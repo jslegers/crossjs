@@ -114,8 +114,32 @@ test("EventSource reconnects with Last-Event-ID and honors server retry", async 
   assert.equal(event.data, "first");
   assert.equal(event.lastEventId, "42");
   await closed;
+  for (let attempt = 0; attempt < 20 && source.readyState !== 2; attempt++) {
+    await new Promise(resolve => setTimeout(resolve, 1));
+  }
   assert.equal(requests.length, 2);
   assert.equal(requests[1].headers["Last-Event-ID"], "42");
   assert.equal(requests[1].credentials, "same-origin");
+  assert.equal(source.readyState, 2);
+});
+
+test("EventSource decodes streamed UTF-8 across chunk and CRLF boundaries", async () => {
+  const { createEventSource } = await import("../../src/web/eventsource.js");
+  const encoded = new TextEncoder().encode("id: 8\r\ndata: café ☕\r\n\r\n");
+  const split = encoded.findIndex((byte, index) => byte === 0xC3 && index > 0) + 1;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(encoded.slice(0, split));
+      controller.enqueue(encoded.slice(split));
+      controller.close();
+    }
+  });
+  const source = createEventSource("https://example.test/stream", {
+    reconnect: false,
+    fetch: async () => ({ status: 200, ok: true, body })
+  });
+  const event = await new Promise(resolve => { source.onmessage = resolve; });
+  assert.equal(event.data, "café ☕");
+  assert.equal(event.lastEventId, "8");
   assert.equal(source.readyState, 2);
 });
