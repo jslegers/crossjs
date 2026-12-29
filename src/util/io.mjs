@@ -603,7 +603,9 @@ async function transformBytes(input, format, direction, options = {}) {
   const pair = nodeMethods[codec];
   if (!pair) throw new RangeError('Unsupported compression codec: ' + format);
   if (zlib && typeof zlib[pair[direction === 'compress' ? 0 : 1]] === 'function') {
-    const result = zlib[pair[direction === 'compress' ? 0 : 1]](bytes, options.zlib || {});
+    const zlibOptions = { ...(options.zlib || {}) };
+    if (direction === 'decompress' && options.maxBytes != null) zlibOptions.maxOutputLength = options.maxBytes;
+    const result = zlib[pair[direction === 'compress' ? 0 : 1]](bytes, zlibOptions);
     const output = new Uint8Array(result.buffer, result.byteOffset, result.byteLength);
     if (options.maxBytes != null && output.byteLength > options.maxBytes) throw new RangeError('Output exceeds maxBytes (' + options.maxBytes + ')');
     return new Uint8Array(output);

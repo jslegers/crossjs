@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — Expanded standalone utility library
+- Add a dedicated `crossjs/io` package surface with ZIP archive creation/reading (STORE and raw DEFLATE), CRC-32 validation, bounded extraction, and a pure-JavaScript Bzip2 decoder adapted under the upstream MIT notice. Keep the ZIP/DEFLATE interfaces compatible with common JSZip/pako archive conventions without adding runtime dependencies.
 - Added `crossjs/util/tensor`, built from vendored TensorFlow.js shape and dtype utilities.
 - Fixed the browser smoke test still serving the removed `modules/` folder.
 - Canvas: vendored node-canvas native source (`npm run build:canvas`), added a JavaScript renderer, and removed the optional `canvas` peer dependency.
