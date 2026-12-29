@@ -19,20 +19,20 @@ standards-oriented fallback modules live under `src/web/polyfills/`, while
 native-first platform adapters and shared Web services live alongside them.
 They are both Web-domain source, not a second top-level source tree.
 
-## core-js ownership
+## Third-party compatibility
 
-The vendored core-js builds are scoped to the feature sets they actually
-provide:
+The ECMAScript core-js compatibility bundle is retained under
+`src/es/vendor/core-js/` and exposed through `crossjs/es/core-js`.
+The legacy `crossjs/web/core-js` entry delegates to the ES bundle; it no
+longer ships a second Web-specific core-js build. Web API behavior belongs to
+CrossJS's own `src/web` modules and reusable helpers under `src/web/util/`.
 
-- `src/es/vendor/core-js/` contains the ECMAScript build, exposed through
-  `crossjs/es/core-js`.
-- `src/web/vendor/core-js/` contains the Web build, exposed through
-  `crossjs/web/core-js`.
+CrossJS does not bundle an HTTP/WebSocket runtime under `src/web/vendor`.
+Native Fetch and WebSocket are preferred. Node consumers may install Undici
+as an optional peer dependency when their runtime lacks a required transport.
+The compatibility exports named `loadVendoredUndici` are deprecated aliases
+to this external optional adapter.
 
-These are distinct upstream builds, not duplicate copies. core-js does not
-provide CrossJS Node.js adapters or CrossJS runtime facilities, so there are no
-artificial `node/core-js` or `runtime/core-js` bundles. Node and runtime
-capabilities remain implemented by their respective CrossJS modules.
 
 ## Source, generated files and public paths
 

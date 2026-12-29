@@ -20,11 +20,11 @@ test('the es bundle restores missing language built-ins', () => {
   assert.deepEqual(JSON.parse(result), [2, true, 2, 'function', 'undefined']);
 });
 
-test('the web bundle provides web built-ins on its own', () => {
-  const realm = vm.createContext({});
-  vm.runInContext(read('web'), realm);
-  const result = vm.runInContext("JSON.stringify([new URL('/b', 'https://a.example/').href, structuredClone(new Map([[1, 2]])).get(1), typeof queueMicrotask])", realm);
-  assert.deepEqual(JSON.parse(result), ['https://a.example/b', 2, 'function']);
+test('the web compatibility entry delegates to the ES core-js bundle', async () => {
+  const web = await import('crossjs/web/core-js');
+  assert.equal(web.version, '3.51.0');
+  assert.equal(typeof web.install, 'function');
+  assert.equal(web.default.version, '3.51.0');
 });
 
 test('install() patches the current realm from both module systems', async () => {

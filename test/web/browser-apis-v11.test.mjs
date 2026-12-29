@@ -392,20 +392,27 @@ test("domMinSupport notes non-100 percent", async () => {
   assert.ok(s.note.includes("Playwright"));
 });
 
-// Vendored Undici declares engines.node >=22.19.
-const [major, minor] = process.versions.node.split(".").map(Number);
-const undiciUnsupported = major < 22 || (major === 22 && minor < 19);
-test("vendored undici loads on Node", { skip: undiciUnsupported && "needs Node 22.19+" }, async () => {
-  const { loadVendoredUndici, getUndiciFetch } = await import(
-    "../../src/web/browser-apis.js"
-  );
-  const { module, source } = await loadVendoredUndici();
-  assert.ok(module);
-  assert.equal(source, "vendored-undici");
-  assert.equal(typeof module.fetch, "function");
-  assert.equal(typeof module.WebSocket, "function");
-  const http = await getUndiciFetch();
-  assert.equal(http.source, "vendored-undici");
+test("optional external Undici adapter accepts a host-provided transport", async () => {
+  const {
+    loadExternalUndici, getExternalUndiciFetch,
+    getExternalUndiciWebSocket, resetExternalUndiciCache
+  } = await import("../../src/web/http-adapters.js");
+  const fake = {
+    fetch() {},
+    WebSocket: class WebSocket {},
+    Request: class Request {},
+    Response: class Response {},
+    Headers: class Headers {}
+  };
+  const importer = async () => fake;
+  const loaded = await loadExternalUndici(importer);
+  assert.equal(loaded.module, fake);
+  assert.equal(loaded.source, "external-undici");
+  const fetchApi = await getExternalUndiciFetch(importer);
+  assert.equal(fetchApi.source, "external-undici");
+  assert.equal(typeof fetchApi.fetch, "function");
+  assert.equal((await getExternalUndiciWebSocket(importer)).WebSocket, fake.WebSocket);
+  resetExternalUndiciCache(importer);
 });
 
 test("webGpuSupport reports no pure-js polyfill", async () => {
@@ -425,7 +432,8 @@ test("platformMatrix documents playwright external for node DOM", async () => {
   const m = platformMatrix();
   assert.ok(m.node.htmlCssDom.includes("Playwright"));
   assert.ok(m.browser.webGpu.includes("native"));
-  assert.ok(m.node.fetch.includes("undici") || m.node.fetch.includes("zero"));
+  assert.ok(m.node.fetch.toLowerCase().includes("native"));
+  assert.ok(m.node.fetch.toLowerCase().includes("undici"));
 });
 
 test("Dawn/wgpu not internalized", async () => {

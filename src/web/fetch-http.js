@@ -1,11 +1,12 @@
 /**
  * @module fetch-http
- * HTTP resolution with shared resolver cache — native first, then vendored undici.
+ * HTTP resolution: host-native Fetch first, optional external Undici second.
  */
 import { resolveFetch, createFetchAdapter, getFetch } from "./fetch.js";
 import { installHeaders, createHeaders } from "./headers.js";
-import { getUndiciFetch, loadVendoredUndici } from "./undici-vendor.js";
+import { getExternalUndiciFetch } from "./http-adapters.js";
 import { cached } from "./resolver-cache.js";
+import { isNode } from "./node-adapters.js";
 
 export function httpSupport(target = globalThis) {
   return {
@@ -14,47 +15,28 @@ export function httpSupport(target = globalThis) {
     Response: typeof target.Response === "function",
     Headers: typeof target.Headers === "function",
     WebSocket: typeof target.WebSocket === "function",
-    undiciVendored: true
+    externalUndiciFallback: isNode()
   };
 }
-
 export async function resolveHttpFetch(target = globalThis) {
   return cached(target, "http-fetch", async () => {
     if (typeof target.fetch === "function") {
       return {
-        fetch: target.fetch.bind(target),
-        source: "native",
-        Request: target.Request,
-        Response: target.Response,
-        Headers: target.Headers
+        fetch: target.fetch.bind(target), source: "native",
+        Request: target.Request, Response: target.Response,
+        Headers: target.Headers, FormData: target.FormData, WebSocket: target.WebSocket
       };
     }
-    try {
-      return await getUndiciFetch();
-    } catch {
-      /* */
-    }
-    try {
-      const undici = await import("undici");
-      if (typeof undici.fetch === "function") {
-        return {
-          fetch: undici.fetch.bind(undici),
-          source: "undici-external",
-          Request: undici.Request,
-          Response: undici.Response,
-          Headers: undici.Headers,
-          WebSocket: undici.WebSocket
-        };
-      }
-    } catch {
-      /* */
+    if (isNode()) {
+      try { return await getExternalUndiciFetch(); }
+      catch { /* Optional peer dependency is deliberately not bundled. */ }
     }
     throw new Error(
-      "No Fetch implementation available. Use Node 18+, a browser, Deno, or vendored undici on Node."
+      "No Fetch implementation available. Use a runtime with native Fetch " +
+      "or install 'undici' as an optional dependency in Node."
     );
   });
 }
-
 export async function ensureHttp(target = globalThis) {
   installHeaders(target);
   const http = await resolveHttpFetch(target);
@@ -66,5 +48,4 @@ export async function ensureHttp(target = globalThis) {
   if (http.FormData && typeof target.FormData !== "function") target.FormData = http.FormData;
   return http;
 }
-
-export { resolveFetch, createFetchAdapter, getFetch, createHeaders, loadVendoredUndici };
+export { resolveFetch, createFetchAdapter, getFetch, createHeaders };

@@ -233,6 +233,7 @@ test('WASI context covers argv, environment, clocks, descriptors and exit', () =
 test('EventSource parses named events, dispatches listeners and handles close/errors', async () => {
   const seen = [];
   const source = createEventSource('https://events.test/stream', {
+    reconnect: false,
     fetch: async (url, init) => {
       assert.equal(url, 'https://events.test/stream');
       assert.equal(init.headers.Accept, 'text/event-stream');
@@ -249,12 +250,13 @@ test('EventSource parses named events, dispatches listeners and handles close/er
   source.addEventListener('message', removed);
   source.removeEventListener('message', removed);
   const closed = createEventSource('https://events.test/closed', {
+    reconnect: false,
     fetch: async () => ({ text: async () => 'data: ignored\n\n' })
   });
   closed.close();
   await tick();
   assert.equal(closed.readyState, 2);
-  const failed = createEventSource('/failure', { fetch: async () => { throw new Error('network down'); } });
+  const failed = createEventSource('/failure', { reconnect: false, fetch: async () => { throw new Error('network down'); } });
   const errorEvent = new Promise(resolve => { failed.onerror = resolve; });
   const error = await errorEvent;
   assert.equal(failed.readyState, 2);
