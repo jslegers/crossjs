@@ -476,10 +476,14 @@ function compressionCodec(codec) {
   const aliases = { GZ: 'GZIP', ZLIB: 'ZLIB', DEFLATE: 'DEFLATE', DEFLATERAW: 'DEFLATERAW', RAWDEFLATE: 'DEFLATERAW', LZ4RAW: 'LZ4RAW', BR: 'BROTLI', ZST: 'ZSTD', ZSTANDARD: 'ZSTD' };
   return aliases[name] || name;
 }
+
 function compressionZlib() {
-  try { return typeof process !== 'undefined' && typeof process.getBuiltinModule === 'function' ? process.getBuiltinModule('node:zlib') : null; }
-  catch (_) { return null; }
+  try {
+    return typeof process !== 'undefined' && typeof process.getBuiltinModule === 'function'
+      ? process.getBuiltinModule('node:zlib') : null;
+  } catch (_) { return null; }
 }
+
 
 function snappyOutputLength(input) {
   let length = 0, shift = 0;
@@ -575,10 +579,20 @@ function decompressLz4(input, outputLength) {
 }
 
 async function transformBytes(input, format, direction, options = {}) {
-  const bytes = toUint8Array(input); let codec = compressionCodec(format); const zlib = compressionZlib();
+  const bytes = toUint8Array(input);
+  let codec = compressionCodec(format);
   if (codec === 'AUTO') codec = detectCompression(bytes) || 'UNCOMPRESSED';
   if (codec === 'UNCOMPRESSED') return new Uint8Array(bytes);
-  const nodeMethods = { GZIP: ['gzipSync', 'gunzipSync'], ZLIB: ['deflateSync', 'inflateSync'], DEFLATE: ['deflateRawSync', 'inflateRawSync'], DEFLATERAW: ['deflateRawSync', 'inflateRawSync'], BROTLI: ['brotliCompressSync', 'brotliDecompressSync'], ZSTD: ['zstdCompressSync', 'zstdDecompressSync'] };
+  const zlib = compressionZlib();
+  const method = direction === 'compress' ? 'compress' : 'decompress';
+  const nodeMethods = {
+    GZIP: ['gzipSync', 'gunzipSync'],
+    ZLIB: ['deflateSync', 'inflateSync'],
+    DEFLATE: ['deflateRawSync', 'inflateRawSync'],
+    DEFLATERAW: ['deflateRawSync', 'inflateRawSync'],
+    BROTLI: ['brotliCompressSync', 'brotliDecompressSync'],
+    ZSTD: ['zstdCompressSync', 'zstdDecompressSync']
+  };
   if (codec === 'SNAPPY' || codec === 'LZ4' || codec === 'LZ4RAW') {
     const output = codec === 'SNAPPY' ? decompressSnappy(bytes, options.outputLength) : codec === 'LZ4' ? decompressLz4(bytes, options.outputLength) : decompressLz4Raw(bytes, options.outputLength);
     if (options.maxBytes != null && output.byteLength > options.maxBytes) throw new RangeError('Output exceeds maxBytes (' + options.maxBytes + ')');
@@ -590,15 +604,13 @@ async function transformBytes(input, format, direction, options = {}) {
     const result = zlib[pair[direction === 'compress' ? 0 : 1]](bytes, options.zlib || {});
     const output = new Uint8Array(result.buffer, result.byteOffset, result.byteLength);
     if (options.maxBytes != null && output.byteLength > options.maxBytes) throw new RangeError('Output exceeds maxBytes (' + options.maxBytes + ')');
-    if (options.outputLength != null && output.byteLength !== options.outputLength) throw new Error('Unexpected decompressed output length');
     return new Uint8Array(output);
   }
-  const streamFormat = codec === 'GZIP' ? 'gzip' : codec === 'ZLIB' ? 'deflate' : (codec === 'DEFLATE' || codec === 'DEFLATERAW') ? 'deflate-raw' : null;
+  const streamFormat = codec === 'GZIP' ? 'gzip' : codec === 'DEFLATE' || codec === 'ZLIB' ? 'deflate' : codec === 'DEFLATERAW' ? 'deflate-raw' : null;
   const Constructor = direction === 'compress' ? globalThis.CompressionStream : globalThis.DecompressionStream;
-  if (!streamFormat || typeof Constructor !== 'function') throw new Error(codec + ' ' + direction + ' is not supported in this runtime');
-  const output = await collectBytes(new Blob([bytes]).stream().pipeThrough(new Constructor(streamFormat)), options);
-  if (options.outputLength != null && output.byteLength !== options.outputLength) throw new Error('Unexpected decompressed output length');
-  return output;
+  if (!streamFormat || typeof Constructor !== 'function') throw new Error(codec + ' ' + method + ' is not supported in this runtime');
+  const stream = new Blob([bytes]).stream().pipeThrough(new Constructor(streamFormat));
+  return collectBytes(stream, options);
 }
 
 /**
@@ -655,7 +667,7 @@ module.exports = {
   encodeText, decodeText, encodeJSON, decodeJSON, encodeJSONBytes, decodeJSONBytes,
   detectDelimiter, parseCSV, stringifyCSV, streamBytes, collectBytes, readBytes,
   readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes,
-  compressBytes, decompressBytes, createFileAdapter
+  compressBytes, decompressBytes, detectCompression, createFileAdapter
 };
 })(module, module.exports);
 
