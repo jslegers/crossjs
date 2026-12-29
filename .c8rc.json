@@ -7,6 +7,7 @@
   ],
   "exclude": [
     "**/*.d.ts",
+    "modules/core-js/vendor/**",
     "modules/web/src/vendor/undici/lib/milo/no-simd.js"
   ],
   "reporter": [

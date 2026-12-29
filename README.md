@@ -2,7 +2,7 @@
 
 Compatibility layer for JavaScript runtimes: selective ECMAScript and Node.js
 polyfills, Web API compatibility shims, native-first Web adapters, and optional
-runtime primitives. No runtime dependencies to install (Undici is vendored).
+runtime primitives. No runtime dependencies to install (Undici and core-js are vendored).
 
 > **Status: release candidate (`1.0.0-rc.21`), experimental.** Most APIs are
 > subsets, not drop-in replacements. Review the [support matrix](#api-and-support-matrix)
@@ -51,6 +51,19 @@ await ensurePlatform();
 Runnable examples are indexed in [examples](examples/README.md), with focused
 [core](examples/core/), [Web](examples/web/README.md), and
 [runtime](examples/runtime/README.md) walkthroughs.
+
+## core-js features
+
+`crossjs/core-js` vendors the [core-js](https://github.com/zloirock/core-js) 3.51.0
+global bundle (MIT). Importing it changes nothing; `install()` patches globals.
+
+```js
+require('crossjs/core-js').install();
+```
+
+In ES modules `install()` returns a promise, so `await` it. It offers the whole bundle only, not per-feature imports, and the `es/*` helpers
+and `install({ features })` do not use it.
+It does not add Temporal, Intl, Proxy, fetch or Streams.
 
 ## API and support matrix
 

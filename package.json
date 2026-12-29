@@ -416,6 +416,10 @@
     "./web/dom": {
       "import": "./modules/web/src/dom-min.js",
       "require": "./modules/web/cjs/dom-min.cjs"
+    },
+    "./core-js": {
+      "require": "./modules/core-js/index.cjs",
+      "import": "./modules/core-js/index.mjs"
     }
   },
   "sideEffects": false,

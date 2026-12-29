@@ -589,3 +589,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./web/worker-node` | import: `./modules/web/src/worker-node.js`<br>require: `./modules/web/cjs/worker-node.cjs` |
 | `./web/xhr` | import: `./modules/web/src/xhr.js`<br>require: `./modules/web/cjs/xhr.cjs` |
 | `./web/dom` | import: `./modules/web/src/dom-min.js`<br>require: `./modules/web/cjs/dom-min.cjs` |
+| `./core-js` | require: `./modules/core-js/index.cjs`<br>import: `./modules/core-js/index.mjs` |

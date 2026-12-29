@@ -2,6 +2,8 @@
 
 ## Unreleased — Runtime foundations hardening
 
+- Added opt-in `crossjs/core-js`, vendoring the core-js 3.51.0 global bundle.
+
 - `structuredClonePolyfill` is now always synchronous: without native `structuredClone` it returns a JSON copy instead of a Promise from the `MessageChannel` path.
 - Consolidate the unified Web API under `crossjs/web` and `modules/web/`, move Web docs, examples, benchmarks, scripts and tests into matching `web/` directories, and expose the earlier lightweight compatibility modules under `crossjs/web/polyfills/*`.
 
