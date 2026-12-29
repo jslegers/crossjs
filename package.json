@@ -540,6 +540,7 @@
       "types": "./types/util.d.ts",
       "require": "./src/util/io.cjs",
       "import": "./src/util/io.mjs"
+    },
     "./util/when": {
       "types": "./types/util.d.ts",
       "require": "./src/util/when.cjs",
