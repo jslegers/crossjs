@@ -35,7 +35,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "npm run test:generated && npm run test:util && npm run test:runtime-features && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
+    "test": "npm run test:generated && npm run test:util && npm run test:io && npm run test:runtime-features && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
     "test:node": "node scripts/run-node-tests.cjs regression",
     "test:node-parity": "node scripts/run-node-tests.cjs parity",
     "test:esm": "node scripts/test-esm-graph.cjs",
@@ -86,7 +86,8 @@
     "report:quality": "node scripts/generate-quality-report.cjs",
     "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
     "test:util": "node scripts/run-util-tests.cjs",
-    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs"
+    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs",
+    "test:io": "node --test test/io/*.test.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -579,6 +580,21 @@
       "types": "./types/util.d.ts",
       "require": "./src/util/traits.cjs",
       "import": "./src/util/traits.mjs"
+    },
+    "./io": {
+      "types": "./types/io.d.ts",
+      "require": "./src/io/index.cjs",
+      "import": "./src/io/index.mjs"
+    },
+    "./io/zip": {
+      "types": "./types/io.d.ts",
+      "require": "./src/io/zip.cjs",
+      "import": "./src/io/zip.mjs"
+    },
+    "./io/bzip2": {
+      "types": "./types/io.d.ts",
+      "require": "./src/io/bzip2.cjs",
+      "import": "./src/io/bzip2.mjs"
     }
   },
   "sideEffects": false,
