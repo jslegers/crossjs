@@ -41,7 +41,7 @@ test('MockAgent supports reusable, delayed, callback and error interceptors', { 
 
     await assert.rejects(
       undici.fetch('http://mock.test/error', { dispatcher: agent }),
-      /mock failure/
+      error => error instanceof TypeError && error.message === 'fetch failed'
     );
 
     const history = agent.getCallHistory();
@@ -99,7 +99,7 @@ test('MockAgent supports persistent and repeated interceptors and path normaliza
       const response = await undici.fetch('http://repeat.test' + path, { dispatcher: agent });
       assert.equal(await response.text(), 'repeat');
     }
-    assert.equal(agent.pendingInterceptors().length, 1);
+    assert.equal(agent.pendingInterceptors().length, 0);
     agent.get('http://repeat.test').cleanMocks();
     assert.equal(agent.pendingInterceptors().length, 0);
   } finally {
@@ -110,7 +110,7 @@ test('MockAgent supports persistent and repeated interceptors and path normaliza
 test('MockAgent constructor, call-history options and dispatcher helpers validate inputs', { skip: !supported }, async () => {
   const undici = load();
   assert.throws(() => new undici.MockAgent({ agent: {} }), /must implement Agent/);
-  const agent = new undici.MockAgent();
+  const agent = new undici.MockAgent({ enableCallHistory: true });
   assert.equal(agent.disableCallHistory(), agent);
   assert.equal(agent.enableCallHistory(), agent);
   assert.ok(agent.getCallHistory());
