@@ -149,3 +149,130 @@ test('Fetch rejects invalid requests and honors an already-aborted signal withou
     error => error === reason || error.cause === reason
   );
 });
+
+test('default retry policy covers status filtering and immediate Retry-After retries', { skip: !supported }, async () => {
+  const RetryHandler = require('../../modules/web/src/vendor/undici/lib/handler/retry-handler.js');
+  const { kRetryHandlerDefaultRetry } = require('../../modules/web/src/vendor/undici/lib/core/symbols.js');
+  const retry = RetryHandler[kRetryHandlerDefaultRetry];
+  const retryOptions = {
+    maxRetries: 2,
+    minTimeout: 1,
+    maxTimeout: 5,
+    timeoutFactor: 2,
+    statusCodes: [429, 500, 503],
+    errorCodes: ['ECONNRESET'],
+    methods: ['GET'],
+    retryAfter: true
+  };
+  const context = (_statusCode, counter = 0) => ({
+    state: { counter },
+    opts: { method: 'GET', retryOptions }
+  });
+
+  const disallowedStatus = Object.assign(new Error('not retryable'), { statusCode: 404 });
+  let rejected;
+  retry(disallowedStatus, context(404), error => { rejected = error; });
+  assert.equal(rejected, disallowedStatus);
+
+  const retryableUndiciError = Object.assign(new Error('retry marker'), { code: 'UND_ERR_REQ_RETRY' });
+  let retried;
+  const timer = retry(retryableUndiciError, context(null), error => { retried = error; });
+  assert.ok(timer);
+  await new Promise(resolve => setTimeout(resolve, 10));
+  assert.equal(retried, null);
+
+  const retryAfterZero = Object.assign(new Error('rate limited'), {
+    statusCode: 429,
+    headers: { 'retry-after': '0' }
+  });
+  let immediate;
+  const immediateTimer = retry(retryAfterZero, context(429), error => { immediate = error; });
+  assert.ok(immediateTimer);
+  await new Promise(resolve => setTimeout(resolve, 10));
+  assert.equal(immediate, null);
+});
+
+test('default retry policy bounds numeric and date Retry-After delays', { skip: !supported }, async () => {
+  const RetryHandler = require('../../modules/web/src/vendor/undici/lib/handler/retry-handler.js');
+  const { kRetryHandlerDefaultRetry } = require('../../modules/web/src/vendor/undici/lib/core/symbols.js');
+  const retry = RetryHandler[kRetryHandlerDefaultRetry];
+  const retryOptions = {
+    maxRetries: 2,
+    minTimeout: 1,
+    maxTimeout: 2,
+    timeoutFactor: 2,
+    statusCodes: [429, 503],
+    errorCodes: ['ECONNRESET'],
+    methods: ['GET'],
+    retryAfter: true
+  };
+  const context = { state: { counter: 1 }, opts: { method: 'GET', retryOptions } };
+
+  for (const retryAfter of ['1', new Date(Date.now() + 10000).toUTCString()]) {
+    const error = Object.assign(new Error('retry later'), {
+      statusCode: 503,
+      headers: { 'retry-after': retryAfter }
+    });
+    let result;
+    const started = Date.now();
+    const timer = retry(error, context, value => { result = value; });
+    assert.ok(timer);
+    await new Promise(resolve => setTimeout(resolve, 10));
+    assert.equal(result, null);
+    assert.ok(Date.now() - started < 100);
+  }
+});
+
+
+
+test('default retry policy normalizes falsy errors and ignores disabled or invalid Retry-After values', { skip: !supported }, async () => {
+  const RetryHandler = require('../../modules/web/src/vendor/undici/lib/handler/retry-handler.js');
+  const { kRetryHandlerDefaultRetry } = require('../../modules/web/src/vendor/undici/lib/core/symbols.js');
+  const retry = RetryHandler[kRetryHandlerDefaultRetry];
+
+  for (const malformed of [undefined, null, false, 0, '']) {
+    let result;
+    retry(malformed, {
+      state: { counter: 0 },
+      opts: {
+        method: 'GET',
+        retryOptions: {
+          maxRetries: 1,
+          minTimeout: 1,
+          maxTimeout: 2,
+          timeoutFactor: 2,
+          statusCodes: [503],
+          errorCodes: ['ECONNRESET'],
+          methods: ['GET'],
+          retryAfter: true
+        }
+      }
+    }, error => { result = error; });
+    assert.equal(result.name, 'AbortError');
+  }
+
+  const retryOptions = {
+    maxRetries: 2,
+    minTimeout: 1,
+    maxTimeout: 4,
+    timeoutFactor: 2,
+    statusCodes: [503],
+    errorCodes: ['ECONNRESET'],
+    methods: ['GET'],
+    retryAfter: false
+  };
+  for (const headers of [
+    { 'retry-after': '100' },
+    { 'retry-after': 'not-a-date' }
+  ]) {
+    let result;
+    const timer = retry(
+      Object.assign(new Error('retry later'), { statusCode: 503, headers }),
+      { state: { counter: 1 }, opts: { method: 'GET', retryOptions } },
+      error => { result = error; }
+    );
+    assert.ok(timer);
+    await new Promise(resolve => setTimeout(resolve, 10));
+    assert.equal(result, null);
+  }
+});
