@@ -373,3 +373,68 @@ test('CacheHandler stores cacheable responses and streams response bodies', { sk
   assert.equal(stored[0].value.headers['x-hop'], undefined);
   assert.deepEqual(received, ['status:200', 'cached', 'end']);
 });
+
+
+test('Cache API matches request URLs, Vary headers, keys and cache lifecycle', { skip: !supported }, async () => {
+  const undici = load();
+  const name = 'crossjs-coverage-' + process.pid + '-' + Date.now();
+  const cache = await undici.caches.open(name);
+  const url = 'https://cache-api.test/item?version=1';
+
+  try {
+    const request = new undici.Request(url, {
+      headers: { accept: 'application/json' }
+    });
+    await cache.put(request, new undici.Response('cached body', {
+      headers: { 'content-type': 'text/plain', vary: 'accept' }
+    }));
+
+    assert.equal(await undici.caches.has(name), true);
+    assert.deepEqual(await undici.caches.keys(), [name]);
+    assert.equal(await (await cache.match(url)).text(), 'cached body');
+    assert.equal(await cache.match('https://cache-api.test/item?version=2'), undefined);
+    assert.equal(
+      await (await cache.match('https://cache-api.test/item?version=2', { ignoreSearch: true })).text(),
+      'cached body'
+    );
+
+    const differentVary = new undici.Request(url, { headers: { accept: 'text/html' } });
+    assert.equal(await cache.match(differentVary), undefined);
+    assert.equal(
+      await (await cache.match(differentVary, { ignoreVary: true })).text(),
+      'cached body'
+    );
+
+    const matches = await cache.matchAll();
+    assert.equal(matches.length, 1);
+    assert.equal(await matches[0].text(), 'cached body');
+    const keys = await cache.keys();
+    assert.equal(keys.length, 1);
+    assert.equal(keys[0].url, url);
+    assert.equal(await cache.delete('https://cache-api.test/item?version=2'), false);
+    assert.equal(await cache.delete(url), true);
+    assert.equal(await cache.match(url), undefined);
+
+    await assert.rejects(
+      cache.put('ftp://cache-api.test/item', new undici.Response('invalid')),
+      /http\/s scheme/
+    );
+    await assert.rejects(
+      cache.put('https://cache-api.test/partial', new undici.Response('partial', { status: 206 })),
+      /206/
+    );
+    await assert.rejects(
+      cache.put('https://cache-api.test/vary', new undici.Response('vary', { headers: { vary: '*' } })),
+      /vary/
+    );
+    await assert.rejects(
+      cache.put(new undici.Request('https://cache-api.test/post', { method: 'POST' }), new undici.Response('post')),
+      /GET/
+    );
+  } finally {
+    await undici.caches.delete(name);
+  }
+
+  assert.equal(await undici.caches.has(name), false);
+  assert.equal((await undici.caches.keys()).includes(name), false);
+});
