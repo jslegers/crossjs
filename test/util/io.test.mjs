@@ -44,6 +44,7 @@ test('CSV serialization escapes fields and round-trips object rows', () => {
   const csv = stringifyCSV(rows);
   assert.deepEqual(parseCSV(csv), rows.map(row => ({ ...row, score: String(row.score) })));
   assert.equal(stringifyCSV([{ value: '=SUM(A1:A2)' }], { formulaEscape: true }), "value\n'=SUM(A1:A2)");
+  assert.equal(stringifyCSV([{ value: -5 }], { formulaEscape: true }), 'value\n-5');
   assert.equal(stringifyCSV([[1, 2], [3, 4]], { headers: false }), '1,2\n3,4');
   assert.deepEqual(parseCSV(decodeText(saveCSV(rows))), parseCSV(csv));
 });
