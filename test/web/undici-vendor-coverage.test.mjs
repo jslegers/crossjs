@@ -446,13 +446,13 @@ test('EventSourceStream parses chunked UTF-8 fields, line endings and ignored fi
   stream.write(Buffer.from([0xEF]));
   stream.write(Buffer.from([0xBB]));
   stream.end(Buffer.from([
-    0xBF, ...Buffer.from('event: update\\r\\ndata: first\\r\\ndata: second\\r\\nid: 42\\r\\nretry: 1500\\r\\nunknown: ignored\\r\\n: comment\\r\\n\\r\\n')
+    0xBF, ...Buffer.from('event: update\r\ndata: first\r\ndata: second\r\nid: 42\r\nretry: 1500\r\nunknown: ignored\r\n: comment\r\n\r\n')
   ]));
   await once(stream, 'end');
 
   assert.deepEqual(received, [{
     type: 'update',
-    options: { data: 'first\\nsecond', lastEventId: '42', origin: 'https://events.test' }
+    options: { data: 'first\nsecond', lastEventId: '42', origin: 'https://events.test' }
   }]);
   assert.equal(stream.state.lastEventId, '42');
   assert.equal(stream.state.reconnectionTime, 1500);
@@ -465,7 +465,7 @@ test('EventSourceStream validates IDs, retry values and event size limits', { sk
   const stream = new EventSourceStream({ eventSourceSettings: { lastEventId: 'initial' } });
   const received = [];
   stream.on('data', event => received.push(event));
-  stream.end(Buffer.from('id: invalid\\u0000id\\nretry: 1.5\\ndata: retained\\n\\nid:\\nretry: 250\\n\\n'));
+  stream.end(Buffer.from('id: invalid\u0000id\nretry: 1.5\ndata: retained\n\nid:\nretry: 250\n\n'));
   await once(stream, 'end');
 
   assert.deepEqual(received.map(event => event.options.data), ['retained']);
@@ -474,7 +474,7 @@ test('EventSourceStream validates IDs, retry values and event size limits', { sk
 
   const limited = new EventSourceStream({ maxEventSize: 4 });
   const errorPromise = once(limited, 'error');
-  limited.end(Buffer.from('data: too-large\\n\\n'));
+  limited.end(Buffer.from('data: too-large\n\n'));
   const [error] = await errorPromise;
   assert.match(error.message, /message size exceeded/);
 });
