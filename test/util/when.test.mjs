@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { when, resolve, reject, all, join, map, reduce, any, some, settle, isPromiseLike, defer } from '../../src/util/when.mjs';
 import * as Utility from '../../src/util/index.mjs';
+import * as PackageWhen from 'crossjs/util/when';
 
 const require = createRequire(import.meta.url);
 const cjs = require('../../src/util/when.cjs');
@@ -49,6 +50,7 @@ test('when helpers are attached to the function and exported from the utility ro
   assert.equal(when.resolve, resolve);
   assert.equal(when.some, some);
   assert.equal(typeof Utility.when, 'function');
+  assert.equal(await PackageWhen.when.resolve(8), 8);
   assert.equal(await Utility.when.join(1, 2).then(values => values[1]), 2);
   assert.equal(await cjs.when.resolve(7), 7);
   assert.equal(await cjs.some([Promise.resolve(3)], 1).then(values => values[0]), 3);
