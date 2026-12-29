@@ -579,34 +579,6 @@ URL and URLSearchParams compatibility subset. Exports URL and URLSearchParams wi
 
 Standalone array utilities.
 
-### Module: `util.function`
-
-**Module:** `util.function`  
-**Source:** `src/util/function.cjs`
-
-Standalone function utilities.
-
-### Module: `util.object`
-
-**Module:** `util.object`  
-**Source:** `src/util/object.cjs`
-
-Standalone object utilities.
-
-### Module: `util.number`
-
-**Module:** `util.number`  
-**Source:** `src/util/number.cjs`
-
-Standalone number utilities.
-
-### Module: `util.string`
-
-**Module:** `util.string`  
-**Source:** `src/util/string.cjs`
-
-Standalone string utilities.
-
 ### Module: `util.async`
 
 **Module:** `util.async`  
@@ -621,12 +593,40 @@ Standalone async utilities.
 
 Standalone date utilities.
 
+### Module: `util.function`
+
+**Module:** `util.function`  
+**Source:** `src/util/function.cjs`
+
+Standalone function utilities.
+
+### Module: `util.number`
+
+**Module:** `util.number`  
+**Source:** `src/util/number.cjs`
+
+Standalone number utilities.
+
+### Module: `util.object`
+
+**Module:** `util.object`  
+**Source:** `src/util/object.cjs`
+
+Standalone object utilities.
+
 ### Module: `util.random`
 
 **Module:** `util.random`  
 **Source:** `src/util/random.cjs`
 
 Standalone random utilities.
+
+### Module: `util.string`
+
+**Module:** `util.string`  
+**Source:** `src/util/string.cjs`
+
+Standalone string utilities.
 
 ## Runtime VirtualFS API inventory
 
