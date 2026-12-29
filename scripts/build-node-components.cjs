@@ -3,7 +3,7 @@
 // `--check` fails instead of writing when a generated file is stale.
 const fs = require('fs'), path = require('path'), esbuild = require('esbuild');
 const root = path.join(__dirname, '..');
-const deno = 'src/node/internal/deno/';
+const deno = 'src/node/internal/';
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const compile = file => esbuild.transformSync(read(file), { loader: file.endsWith('.ts') ? 'ts' : 'js', legalComments: 'none' }).code.trim();
 const wrap = file => `function (__bootstrap) {\nreturn ${compile(file)}\n}`;
@@ -12,7 +12,7 @@ const header = (file, project) => `'use strict';\n// GENERATED from ${file} by s
 const outputs = {};
 function denoModule(name, file, dependencies = {}) {
   const registered = Object.entries(dependencies).map(([id, dep]) => `__deno.register('${id}', ${wrap(deno + dep)});\n`).join('');
-  outputs[name] = `${header(deno + file, 'Deno')}const __deno = require('./deno-bootstrap.cjs');\n${registered}module.exports = __deno.load(${wrap(deno + file)});\n`;
+  const source = file.startsWith('src/') ? file : deno + file;\n  outputs[name] = `${header(source, 'Deno')}const __deno = require('./internal/deno-bootstrap.cjs');\n${registered}module.exports = __deno.load(${wrap(source)});\n`;
 }
 denoModule('util-mime', 'internal/mime.ts');
 denoModule('util-parse-args', 'internal/util/parse_args/parse_args.js', {

@@ -31,7 +31,7 @@ const shared = {
   'node/buffer': [[], 'BufferCompat'], 'node/events': [[], 'EventEmitter'],
   'node/os': [[]], 'node/path': [[]], 'node/process': [[]], 'node/string-decoder': [[]],
   'node/timers': [[]], 'node/util': [[]],
-  'node/deno-bootstrap': [['register', 'load']], 'node/util-almostnode': [[]], 'node/util-mime': [[]],
+  'node/internal/deno-bootstrap': [['register', 'load']], 'node/util-almostnode': [[]], 'node/util-mime': [[]],
   'node/util-parse-args': [[]], 'node/diagnostics-channel': [['channel', 'hasSubscribers', 'subscribe', 'tracingChannel', 'unsubscribe', 'Channel']], 'node/readline': [['Interface', 'createInterface', 'promises']],
   'web/polyfills/abort-controller': [['AbortController', 'AbortSignal', 'detect', 'install']],
   'web/polyfills/blob': [['Blob', 'File', 'available', 'detect', 'install']],
@@ -44,8 +44,8 @@ for (const [id, [names, self]] of Object.entries(shared)) {
   const source = `src/${id}.cjs`, imports = new Map();
   // Sibling require() calls become static imports.
   const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';\n/m, '')
-    .replace(/require\('\.\/([\w-]+)\.cjs'\)/g, (_, dep) => {
-      const local = '__' + dep.replace(/-/g, '_');
+    .replace(/require\('\.\/([\w./-]+)\.cjs'\)/g, (_, dep) => {
+      const local = '__' + dep.replace(/[./-]/g, '_');
       imports.set(dep, local);
       return local;
     }).trimEnd();
