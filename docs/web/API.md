@@ -6,7 +6,6 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 
 | Symbol | Module | File |
 |--------|--------|------|
-| `_resetUndiciCache` | undici-vendor | `undici-vendor.js` |
 | `abortSupport` | abort | `abort.js` |
 | `abortTimeout` | abort | `abort.js` |
 | `atobPolyfill` | base64 | `base64.js` |
@@ -72,14 +71,14 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `eventTargetSupport` | events | `events.js` |
 | `featureReport` | install | `install.js` |
 | `getCrypto` | webcrypto | `webcrypto.js` |
+| `getExternalUndiciFetch` | http-adapters | `http-adapters.js` |
+| `getExternalUndiciWebSocket` | http-adapters | `http-adapters.js` |
 | `getFetch` | fetch | `fetch.js` |
 | `getQueueMicrotask` | queue-microtask | `queue-microtask.js` |
 | `getReadableStream` | streams | `streams.js` |
 | `getRecord` | indexeddb | `indexeddb.js` |
 | `getRuntimeGlobal` | node-adapters | `node-adapters.js` |
 | `getTransformStream` | streams | `streams.js` |
-| `getUndiciFetch` | undici-vendor | `undici-vendor.js` |
-| `getUndiciWebSocket` | undici-vendor | `undici-vendor.js` |
 | `getURLPattern` | url | `url.js` |
 | `getWebAssembly` | wasm | `wasm.js` |
 | `getWebSocket` | websocket | `websocket.js` |
@@ -119,7 +118,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `instantiateStreaming` | wasm | `wasm.js` |
 | `instantiateWasm` | wasm | `wasm.js` |
 | `isNode` | node-adapters | `node-adapters.js` |
-| `loadVendoredUndici` | undici-vendor | `undici-vendor.js` |
+| `loadExternalUndici` | http-adapters | `http-adapters.js` |
 | `matches` | dom-traversal | `dom-traversal.js` |
 | `MISSING_FEATURES` | api-manifest | `api-manifest.js` |
 | `openCache` | cache | `cache.js` |
@@ -136,6 +135,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `requestLock` | locks | `locks.js` |
 | `requestToPromise` | indexeddb | `indexeddb.js` |
 | `requestWebGpuDevice` | webgpu | `webgpu.js` |
+| `resetExternalUndiciCache` | http-adapters | `http-adapters.js` |
 | `resolveFetch` | fetch | `fetch.js` |
 | `resolveFetchWithHeaders` | fetch | `fetch.js` |
 | `resolveHttpFetch` | fetch-http | `fetch-http.js` |
@@ -388,12 +388,11 @@ Sufficient for basic addEventListener / dispatchEvent / removeEventListener.
 #### createEventSource
 
 ```
-EventSource (SSE) — try undici, else pure-JS fetch stream parser */
 ```
 
 ### `fetch-http.js` (fetch-http)
 
-HTTP resolution with shared resolver cache — native first, then vendored undici.
+HTTP resolution: host-native Fetch first, optional external Undici second.
 
 **Functions:** `httpSupport`, `resolveHttpFetch`, `ensureHttp`
 
@@ -450,6 +449,12 @@ Headers polyfill (Fetch standard, pure JS).
 Prefer native Headers when present.
 /
 ```
+
+### \`http-adapters.js\` (http-adapters)
+
+Optional Node HTTP adapters. CrossJS owns its Web API behavior. Network transports are host-native first; Undici is an optional external adapter and is never bundled.
+
+**Functions:** \`loadExternalUndici\`, \`getExternalUndiciFetch\`, \`getExternalUndiciWebSocket\`, \`resetExternalUndiciCache\`
 
 ### `indexeddb.js` (indexeddb)
 
@@ -757,8 +762,6 @@ Prefer platform streams when present; this is the zero-dep fallback.
 
 ### `streams.js` (streams)
 
-Web Streams compatibility helpers. Design notes (inspired by Deno's ext/web streams surface and @std/streams): - Prefer the platform native ReadableStream / WritableStream / TransformStream. - Provide portable utilities that work on top of native streams. - Do not embed a full WHATWG Streams engine (Deno's 06_streams.js is ~8k LOC and depends on runtime ops/primordials). For environments without native streams, load an external polyfill such as web-streams-polyfill, then use these helpers. - Fail explicitly with actionable messages when APIs are absent. Copyright note: patterns informed by the Deno authors' MIT-licensed work (https://github.com/denoland/deno). This file is original CrossJS code.
-
 **Functions:** `getReadableStream`, `getWritableStream`, `getTransformStream`, `createIdentityTransform`, `readStreamToUint8Array`, `readableStreamFrom`, `concatReadableStreams`, `streamsSupport`, `ensureStreams`
 
 #### createIdentityTransform
@@ -832,21 +835,14 @@ Transfer lists and platform-specific host objects require native support.
 
 ### `undici-vendor.js` (undici-vendor)
 
-Lazy-load vendored undici (Node only). Cached after first successful import.
-
-**Functions:** `loadVendoredUndici`, `getUndiciFetch`, `getUndiciWebSocket`, `_resetUndiciCache`
-
-#### loadVendoredUndici
-
-```
-Load vendored undici once; concurrent callers share the same promise.
-/
-```
+Install "undici" as an optional dependency to use the Node fallback.
 
 #### _resetUndiciCache
 
 ```
-Test helper: clear cache */
+@deprecated Compatibility aliases for the former bundled Undici adapter.
+Install "undici" as an optional dependency to use the Node fallback.
+/
 ```
 
 ### `url.js` (url)
@@ -1007,7 +1003,7 @@ Mirrors the upstream snippet:
 
 ### `websocket.js` (websocket)
 
-WebSocket resolution — native first, then vendored undici (cached).
+WebSocket resolution — native first, optional external Undici on Node.
 
 **Functions:** `webSocketSupport`, `resolveWebSocket`, `getWebSocket`, `installWebSocket`
 
