@@ -6,6 +6,8 @@
 - Add immutable native-Date arithmetic and intervals, promise orchestration with bounded concurrency/retries, functional composition, object path operations, string transformations, numeric statistics and collection transforms.
 - Add cryptographically secure Nano ID-style URL-friendly identifiers with custom alphabets and injectable random-byte sources; no insecure random fallback.
 - Expose the combined utility API and each module as CommonJS/ESM package subpaths with TypeScript declarations, tests, examples and upstream attribution.
+- Add a platform-neutral `crossjs/util/io` module for UTF-8 and JSON codecs, CSV parsing/serialization, byte streams and bounded collection, URL/Blob/Response readers, native compression streams, and injected filesystem adapters.
+- Expose the IO module through CommonJS, ESM, browser ESM, the aggregate utility entry and TypeScript declarations; add generated API documentation, tests and usage examples.
 - Keep utility APIs separate from compatibility feature registration; imports do not patch globals.
 
 - Expand selective ECMAScript coverage with ES5/ES2015 Array, Object, Number/Math, String and Function.bind fallbacks informed by Dojo Framework shim and cujojs/poly APIs.
