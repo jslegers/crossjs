@@ -16,7 +16,7 @@ class LRUCache {
   constructor(maxSize, { onEvict } = {}) {
     if (!Number.isInteger(maxSize) || maxSize < 1) throw new InvalidArgumentError('maxSize must be a positive integer');
     if (onEvict !== undefined && typeof onEvict !== 'function') throw new InvalidArgumentError('onEvict must be a function');
-    this.maxSize = maxSize; this.onEvict = onEvict;
+    Object.defineProperty(this, 'maxSize', { value: maxSize, enumerable: true }); this.onEvict = onEvict;
   }
   /** Current number of stored entries. */
   get size() { return this.#entries.size; }
