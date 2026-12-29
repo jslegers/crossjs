@@ -535,6 +535,31 @@
       "types": "./types/util.d.ts",
       "require": "./src/util/timing.cjs",
       "import": "./src/util/timing.mjs"
+    },
+    "./es/array-classic": {
+      "types": "./types/index.d.ts",
+      "require": "./src/es/array-classic.cjs",
+      "import": "./src/es/array-classic.mjs"
+    },
+    "./es/object-classic": {
+      "types": "./types/index.d.ts",
+      "require": "./src/es/object-classic.cjs",
+      "import": "./src/es/object-classic.mjs"
+    },
+    "./es/number-math": {
+      "types": "./types/index.d.ts",
+      "require": "./src/es/number-math.cjs",
+      "import": "./src/es/number-math.mjs"
+    },
+    "./es/string-classic": {
+      "types": "./types/index.d.ts",
+      "require": "./src/es/string-classic.cjs",
+      "import": "./src/es/string-classic.mjs"
+    },
+    "./es/function-bind": {
+      "types": "./types/index.d.ts",
+      "require": "./src/es/function-bind.cjs",
+      "import": "./src/es/function-bind.mjs"
     }
   },
   "sideEffects": false,
