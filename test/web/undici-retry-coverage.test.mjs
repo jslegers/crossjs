@@ -129,7 +129,7 @@ test('default retry policy normalizes malformed errors and rejects disallowed re
 
   const exhausted = Object.assign(new Error('exhausted'), { code: 'ECONNRESET' });
   let exhaustedResult;
-  retry(exhausted, context('GET', 2), error => { exhaustedResult = error; });
+  retry(exhausted, context('GET', 3), error => { exhaustedResult = error; });
   assert.equal(exhaustedResult, exhausted);
 });
 
