@@ -74,7 +74,7 @@ test('structured clone chooses native and synchronous structured fallback paths'
 });
 
 test('EventSource parses named events, IDs and data lines', async () => {
-  const source = eventsource.createEventSource('/events', { reconnect: false, fetch: async () => new Response('id: 9\nevent: update\ndata: one\ndata: two\n\ndata: done\n\n') });
+  const source = eventsource.createEventSource('/events', { reconnect: false, fetch: async () => new Response('id: 9\nevent: update\ndata: one\ndata: two\n\ndata: done\n\n', { headers: { 'content-type': 'text/event-stream' } }) });
   const received = [];
   source.addEventListener('update', e => received.push([e.data, e.lastEventId]));
   source.onmessage = e => received.push([e.data, e.lastEventId]);
