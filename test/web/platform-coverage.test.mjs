@@ -340,9 +340,7 @@ test("Wasm adapters validate missing hosts and use streaming fallbacks", async (
       return { bytes, imports, fallback: true };
     }
   };
-  const response = {
-    async arrayBuffer() { return new Uint8Array([1, 2, 3]).buffer; }
-  };
+  const response = new Response(new Uint8Array([1, 2, 3]));
   const fallback = await instantiateStreaming(response, { env: {} }, {
     WebAssembly: fake
   });
