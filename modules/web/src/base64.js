@@ -42,8 +42,8 @@ export function atobPolyfill(str) {
     const enc4 = chars.indexOf(str.charAt(i + 3));
     const bitmap = (enc1 << 18) | (enc2 << 12) | ((enc3 & 63) << 6) | (enc4 & 63);
     output += String.fromCharCode((bitmap >> 16) & 255);
-    if (enc3 !== 64 && str.charAt(i + 2) !== "=") output += String.fromCharCode((bitmap >> 8) & 255);
-    if (enc4 !== 64 && str.charAt(i + 3) !== "=") output += String.fromCharCode(bitmap & 255);
+    if (i + 2 < str.length) output += String.fromCharCode((bitmap >> 8) & 255);
+    if (i + 3 < str.length) output += String.fromCharCode(bitmap & 255);
   }
   return output;
 }
