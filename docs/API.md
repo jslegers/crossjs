@@ -1151,13 +1151,6 @@ Standalone random utilities.
 
 Standalone string utilities.
 
-### Module: `util.traits`
-
-**Module:** `util.traits`
-**Source:** `src/util/traits.cjs`
-
-Lightweight structural traits for JavaScript objects. A trait describes required methods and optional default methods.
-
 ### Function: `debounce`
 
 **Module:** `util.timing`
@@ -1199,6 +1192,13 @@ Reject after ms or when aborted. The underlying promise is not cancelled.
 - `{PromiseLike<unknown>|unknown} value`
 - `{number} ms`
 - `{{signal?:AbortSignal,message?:string}} [options]`
+
+### Module: `util.traits`
+
+**Module:** `util.traits`
+**Source:** `src/util/traits.cjs`
+
+Lightweight structural traits for JavaScript objects. A trait describes required methods/properties and optional default methods. Unlike Rust traits, conformance is checked at runtime and implementations are attached to individual objects or prototypes.
 
 ### Function: `all`
 
@@ -1545,7 +1545,6 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/cache` | types: `./types/util.d.ts`<br>require: `./src/util/cache.cjs`<br>import: `./src/util/cache.mjs` |
 | `./util/timing` | types: `./types/util.d.ts`<br>require: `./src/util/timing.cjs`<br>import: `./src/util/timing.mjs` |
 | `./util/io` | types: `./types/util.d.ts`<br>require: `./src/util/io.cjs`<br>import: `./src/util/io.mjs` |
-
 | `./util/when` | types: `./types/util.d.ts`<br>require: `./src/util/when.cjs`<br>import: `./src/util/when.mjs` |
 | `./es/array-classic` | types: `./types/es-array-classic.d.ts`<br>require: `./src/es/array-classic.cjs`<br>import: `./src/es/array-classic.mjs` |
 | `./es/object-classic` | types: `./types/es-object-classic.d.ts`<br>require: `./src/es/object-classic.cjs`<br>import: `./src/es/object-classic.mjs` |
