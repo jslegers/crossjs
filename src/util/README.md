@@ -103,6 +103,50 @@ The following helpers complement existing CrossJS APIs and are independently exp
 
 Already-present equivalents are reused instead of duplicated: `cluster` covers chunking, `get` covers path access, and `pipe`/`compose`/`memoize` are already part of the function module.
 
+## Structural traits
+
+Rust-inspired traits provide named capability contracts for JavaScript objects.
+A trait declares required methods and properties, may supply default methods,
+and can be checked or implemented at runtime. JavaScript has no compile-time
+trait bounds, coherence rules or associated types, so CrossJS uses structural
+conformance and explicit object/prototype implementation instead.
+
+```js
+import { defineTrait, implementTrait, assertTrait } from 'crossjs/util/traits';
+
+const Printable = defineTrait('Printable', {
+  methods: ['print'],
+  properties: ['label'],
+  defaults: {
+    describe() { return String(this.label); }
+  }
+});
+
+class Report {
+  constructor(label) { this.label = label; }
+}
+implementTrait(Report.prototype, Printable, {
+  print() { return this.describe(); }
+});
+
+const report = new Report('quarterly');
+assertTrait(report, Printable);
+report.print(); // 'quarterly'
+```
+
+- `defineTrait(name, { methods, properties, defaults })` creates an immutable
+  contract. Method keys may be strings or symbols; defaults must be functions.
+- `implementTrait(target, trait, implementation)` installs the supplied
+  methods and any missing defaults as non-enumerable own properties, then
+  validates the target. Pass a class prototype to implement a capability for
+  all its instances.
+- `isTrait(value, trait)` performs a non-throwing structural check.
+- `assertTrait(value, trait)` throws a `TypeError` listing missing members.
+
+Traits do not modify built-in prototypes, register global implementations or
+require decorators, reflection packages, or runtime dependencies. Compose
+capabilities by validating an object against more than one trait.
+
 ## Existing utility modules
 
 - `array`: `groupBy`, `zip`, `zipToObject`, `sum`, `mean`, `first`, `last`, `unique`, `compact`, `cluster`, `chunkBy`, `range`, `select`, `move`, `toggle`.
