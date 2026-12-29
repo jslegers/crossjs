@@ -421,6 +421,21 @@
     "./core-js": {
       "require": "./modules/core-js/index.cjs",
       "import": "./modules/core-js/index.mjs"
+    },
+    "./es/iterator-helpers": {
+      "types": "./types/es-iterator-helpers.d.ts",
+      "require": "./modules/es/iterator-helpers.cjs",
+      "import": "./modules/es/iterator-helpers.mjs"
+    },
+    "./node/readline": {
+      "types": "./types/node-readline.d.ts",
+      "require": "./modules/node/readline.cjs",
+      "import": "./modules/node/readline.mjs"
+    },
+    "./node/readline/promises": {
+      "types": "./types/node-readline-promises.d.ts",
+      "require": "./modules/node/readline-promises.cjs",
+      "import": "./modules/node/readline-promises.mjs"
     }
   },
   "sideEffects": false,

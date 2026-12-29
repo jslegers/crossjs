@@ -30,7 +30,7 @@ export const { ${names.join(', ')} } = module.exports;
 const shared = {
   'node/buffer': [[], 'BufferCompat'], 'node/events': [[], 'EventEmitter'],
   'node/os': [[]], 'node/path': [[]], 'node/process': [[]], 'node/string-decoder': [[]],
-  'node/timers': [[]], 'node/util': [[]],
+  'node/timers': [[]], 'node/util': [[]], 'node/readline': [['Interface', 'createInterface', 'promises']],
   'web/abort-controller': [['AbortController', 'AbortSignal', 'detect', 'install']],
   'web/blob': [['Blob', 'File', 'available', 'detect', 'install']],
   'web/form-data': [['FormData']],
