@@ -441,7 +441,8 @@ async function transformBytes(input, format, direction, options = {}) {
  * @module util.io
  * @function compressBytes
  * @param {ArrayBuffer | ArrayBufferView} input
- * @param {string} format?
+ * @param {string} format
+ * @param {object} [options]
  * @returns {Promise<Uint8Array>}
  */
 function compressBytes(input, format = 'gzip', options = {}) {
@@ -454,7 +455,8 @@ function compressBytes(input, format = 'gzip', options = {}) {
  * @module util.io
  * @function decompressBytes
  * @param {ArrayBuffer | ArrayBufferView} input
- * @param {string} format?
+ * @param {string} format
+ * @param {object} [options]
  * @returns {Promise<Uint8Array>}
  */
 function decompressBytes(input, format = 'gzip', options = {}) {
