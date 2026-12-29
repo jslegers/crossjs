@@ -26,6 +26,7 @@ function Interface(options) {
   this._line = '';
   this._skipLF = false;
   this._closed = false;
+  this.closed = false;
   this._paused = false;
   this._queue = [];
   this._iteratorActive = false;
@@ -118,7 +119,18 @@ Interface.prototype.question = function (query, options, callback) {
   if (typeof options === 'function') { callback = options; options = undefined; }
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
   if (this._closed) throw new Error('Interface is closed');
-  this._write(query); this._question.push(callback);
+  var self = this, signal = options && options.signal, wrapped = callback, abort;
+  if (signal && signal.aborted) { callback(signal.reason || new Error('The operation was aborted')); return; }
+  if (signal && signal.addEventListener) {
+    wrapped = function (error, answer) { signal.removeEventListener('abort', abort); callback(error, answer); };
+    abort = function () {
+      var index = self._question.indexOf(wrapped);
+      if (index !== -1) self._question.splice(index, 1);
+      wrapped(signal.reason || new Error('The operation was aborted'));
+    };
+    signal.addEventListener('abort', abort, { once: true });
+  }
+  this._write(query); this._question.push(wrapped);
 };
 Interface.prototype.pause = function () {
   if (!this._closed && !this._paused) { this._paused = true; if (this.input && this.input.pause) this.input.pause(); this.emit('pause'); }
@@ -131,6 +143,7 @@ Interface.prototype.resume = function () {
 Interface.prototype.close = function () {
   if (this._closed) return;
   this._closed = true;
+  this.closed = true;
   if (this._inputHandlers && this.input) {
     var h = this._inputHandlers;
     var remove = this.input.removeListener || this.input.off;
