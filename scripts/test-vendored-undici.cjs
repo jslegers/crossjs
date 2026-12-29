@@ -14,6 +14,15 @@ if (!process.env.NODE_V8_COVERAGE) {
   process.exit(0);
 }
 
+// Undici 8.14.1 declares Node >=22.19. Its upstream test harness and
+// development dependencies are not compatible with Node 18/20; keep those
+// lanes focused on CrossJS's supported API surface instead of counting
+// unsupported upstream tests as runtime failures or coverage.
+if (Number(process.versions.node.split('.')[0]) < 22) {
+  process.stdout.write('Skipping upstream Undici 8.14.1 suite: Node >=22.19 is required.\\n');
+  process.exit(0);
+}
+
 var root = path.resolve(__dirname, '..');
 var vendor = path.join(root, 'modules/web/src/vendor/undici');
 var checkout = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-undici-tests-'));
