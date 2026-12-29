@@ -30,8 +30,8 @@ export const { ${names.join(', ')} } = module.exports;
 const shared = {
   'node/buffer': [[], 'BufferCompat'], 'node/events': [[], 'EventEmitter'],
   'node/os': [[]], 'node/path': [[]], 'node/process': [[]], 'node/string-decoder': [[]],
-  'node/timers': [[]], 'node/util': [[]],
-  'node/internal/deno-bootstrap': [['register', 'load']], 'node/util-almostnode': [[]], 'node/util-mime': [[]],
+  'node/timers': [[]], 'node/util': [[]], 'util/bytes': [['toUint8Array', 'concatUint8Arrays']],
+  'node/compat/deno-bootstrap': [['register', 'load']], 'node/util-almostnode': [[]], 'node/util-mime': [[]],
   'node/util-parse-args': [[]], 'node/diagnostics-channel': [['channel', 'hasSubscribers', 'subscribe', 'tracingChannel', 'unsubscribe', 'Channel']], 'node/readline': [['Interface', 'createInterface', 'promises']],
   'web/polyfills/abort-controller': [['AbortController', 'AbortSignal', 'detect', 'install']],
   'web/polyfills/blob': [['Blob', 'File', 'available', 'detect', 'install']],
