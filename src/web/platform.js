@@ -1,7 +1,7 @@
 /**
  * @module platform
  * Cross-platform bootstrap: ensurePlatform, capability matrix, Wasm/HTTP/WebGPU resolution.
- * See docs/STRATEGY.md for browser vs Node policy.
+ * See src/web/docs/STRATEGY.md for browser vs Node policy.
  */
 /**
  * Cross-platform capability matrix and bootstrap.
@@ -128,7 +128,7 @@ export async function ensurePlatform(target = globalThis, options = {}) {
 
   report.features = featureReport(target);
   report.matrix = platformMatrix();
-  report.strategy = "docs/STRATEGY.md";
+  report.strategy = "src/web/docs/STRATEGY.md";
   return report;
 }
 

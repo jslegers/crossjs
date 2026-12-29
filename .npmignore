@@ -9,7 +9,6 @@ scripts/
 .github/
 .githooks/
 browser-tests/
-examples/
 sandbox/
 dist/
 src/esm/
@@ -22,10 +21,10 @@ coverage/
 *.log
 .DS_Store
 docs/QUALITY-ROADMAP.md
-docs/web-platform/releases/
-docs/runtime/
-docs/web-platform/CHANGELOG-upstream.md
-docs/web-platform/CI.md
-docs/web-platform/COMPATIBILITY.md
-docs/web-platform/GUIDE.md
-docs/web-platform/THIRD_PARTY.md
+src/web/docs/releases/
+src/runtime/docs/
+src/web/docs/CHANGELOG-upstream.md
+src/web/docs/CI.md
+src/web/docs/COMPATIBILITY.md
+src/web/docs/GUIDE.md
+src/web/docs/THIRD_PARTY.md

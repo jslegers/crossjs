@@ -61,6 +61,6 @@ const rows = db.features.slice().sort((a,b) => a.id.localeCompare(b.id)).map(f =
 const webManifest = fs.readFileSync(path.join(root, 'src/web/api-manifest.js'), 'utf8');
 const webBlock = (webManifest.match(/PUBLIC_API_SYMBOLS\s*=\s*\[([\s\S]*?)\]/) || [null, ''])[1];
 const webSymbols = Array.from(webBlock.matchAll(/\"([^\"]+)\"/g), m => m[1]);
-const featureDoc = '# Feature registry\n\n| Feature | Domain | Status |\n|---|---|---|\n' + rows.join('\n') + '\n\n## Integrated Web API surface\n\n' + webSymbols.map(name => `- \`${name}\``).join('\n') + '\n\nThe Web symbols above are public API entry points, not a claim of full standards conformance. See docs/web/COMPATIBILITY.md and the README for limits.\n';
+const featureDoc = '# Feature registry\n\n| Feature | Domain | Status |\n|---|---|---|\n' + rows.join('\n') + '\n\n## Integrated Web API surface\n\n' + webSymbols.map(name => `- \`${name}\``).join('\n') + '\n\nThe Web symbols above are public API entry points, not a claim of full standards conformance. See src/web/docs/COMPATIBILITY.md and the README for limits.\n';
 fs.writeFileSync(path.join(root, 'FEATURES.md'), featureDoc);
 console.log(`Generated ${entries.length} JSDoc API entries, ${Object.keys(pkg.exports || {}).length} package exports, ${rows.length} core feature records and ${webSymbols.length} Web API symbols.`);

@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, basename } from "node:path";
 
 const srcDir = new URL("../../src/web/", import.meta.url);
-const outDir = new URL("../../docs/web/", import.meta.url);
+const outDir = new URL("../../src/web/docs/", import.meta.url);
 mkdirSync(outDir, { recursive: true });
 
 const files = readdirSync(srcDir)

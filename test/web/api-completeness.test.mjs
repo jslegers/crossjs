@@ -18,7 +18,7 @@ describe("API completeness", () => {
   });
 
   it("docs/API.md exists and lists installAll", () => {
-    const apiMd = join(root, "docs", "web", "API.md");
+    const apiMd = join(root, "src", "web", "docs", "API.md");
     assert.ok(existsSync(apiMd), "docs/API.md must exist (run npm run docs:api)");
     const text = readFileSync(apiMd, "utf8");
     assert.ok(text.includes("installAll"), "API.md should document installAll");

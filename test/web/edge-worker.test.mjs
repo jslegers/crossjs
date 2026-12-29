@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker from '../../edge/worker.mjs';
+import worker from '../../src/web/edge/worker.mjs';
 
 test('edge worker entry responds with CrossJS runtime capability smoke result', async () => {
   const response = await worker.fetch();

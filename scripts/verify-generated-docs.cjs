@@ -2,7 +2,7 @@
 
 const { execFileSync } = require('node:child_process');
 
-const files = ['docs/API.md', 'FEATURES.md', 'docs/web/API.md'];
+const files = ['docs/API.md', 'FEATURES.md', 'src/web/docs/API.md'];
 
 function git(args, options = {}) {
   return execFileSync('git', args, {
@@ -20,7 +20,7 @@ function fail(message, details) {
   console.error('\nRegenerate and commit the documentation with:');
   console.error('  npm run docs');
   console.error('  npm run docs:web');
-  console.error('  git add docs/API.md FEATURES.md docs/web/API.md');
+  console.error('  git add docs/API.md FEATURES.md src/web/docs/API.md');
   console.error('  git commit');
   process.exit(1);
 }

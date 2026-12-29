@@ -150,7 +150,7 @@ export async function resolveWebGpu(target = globalThis, options = {}) {
     error:
       "WebGPU unavailable. Dawn/wgpu are native and not internalized. " +
       "Browser: use Chromium/Firefox with WebGPU. Node: `npm install webgpu` (Dawn) " +
-      "or use external Playwright + Chromium. See docs/STRATEGY.md"
+      "or use external Playwright + Chromium. See src/web/docs/STRATEGY.md"
   };
 }
 

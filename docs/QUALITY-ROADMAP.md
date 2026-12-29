@@ -44,7 +44,7 @@ The current coverage configuration includes `index.mjs`, `src/**` and `modules/*
 ## Current focused coverage areas
 
 - **Package installer:** CommonJS/ESM tar parsing, checksums, malformed fields, path traversal, duplicate entries, SRI, semver ranges and unpacked-size ceilings.
-- **VirtualFS:** CommonJS/ESM link resolution, snapshot restoration, descriptor permissions/offsets, metadata, watchers and callback/Promise entry points. See [the VirtualFS contract](runtime/VIRTUAL-FS.md) and its paired tests under `test/web/`.
+- **VirtualFS:** CommonJS/ESM link resolution, snapshot restoration, descriptor permissions/offsets, metadata, watchers and callback/Promise entry points. See [the VirtualFS contract](../src/runtime/docs/VIRTUAL-FS.md) and its paired tests under `test/web/`.
 - **Examples:** Offline-safe runtime examples execute through `npm test`; registry-backed package download remains an explicit manual example because it requires network access.
 
 These are focused regression areas, not exhaustive coverage of the complete public surface. Use the generated c8 report to identify the next low-hit source files and branches.

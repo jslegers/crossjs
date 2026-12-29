@@ -42,7 +42,7 @@ to this external optional adapter.
   source files. Run `npm run generate` after changing a generator input.
 - Run `npm run test:generated` to detect stale generated ESM files. Never edit
   files marked `GENERATED` by hand.
-- `docs/API.md`, `docs/web/API.md` and `FEATURES.md` are generated from
+- `docs/API.md`, `src/web/docs/API.md` and `FEATURES.md` are generated from
   source metadata. Update JSDoc or feature metadata, then run `npm run docs`
   and `npm run docs:web`; do not hand-edit generated output.
 - `package.json` defines the supported public package paths. Consumers should
@@ -53,13 +53,13 @@ The package paths are the compatibility contract. Internal source-file
 locations may evolve, but a source reorganization must preserve the declared
 package exports unless an intentional breaking change is documented.
 
-## Examples and tests
+## Examples, docs and tests
 
-The `examples/` tree demonstrates supported public behavior using local
-repository entry points so examples can run from a checkout. Comments beside
-imports show the corresponding package specifier for installed consumers.
-Prefer these package specifiers in application code; do not copy private
-relative paths from the examples.
+Each component keeps its examples in `src/<component>/examples/`, and `runtime`
+and `web` keep their guides in `src/<component>/docs/`. Documentation that covers
+several components stays in the top-level `docs/`. The edge worker lives in
+`src/web/edge/`. Examples import local files so they can run from a checkout;
+prefer the package specifiers shown in their comments in application code.
 
 When adding a feature:
 

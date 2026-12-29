@@ -79,4 +79,4 @@
 - `createDOMParser`
 - `installDOMParser`
 
-The Web symbols above are public API entry points, not a claim of full standards conformance. See docs/web/COMPATIBILITY.md and the README for limits.
+The Web symbols above are public API entry points, not a claim of full standards conformance. See src/web/docs/COMPATIBILITY.md and the README for limits.
