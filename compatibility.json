@@ -265,8 +265,8 @@
     {
       "id": "web.structured-clone",
       "domain": "web",
-      "status": "planned",
-      "notes": "",
+      "status": "partial",
+      "notes": "Synchronous fallback supports common structured-clone data types; transfer lists and platform-specific host objects require native structuredClone.",
       "spec": null,
       "support": {
         "node": {},
