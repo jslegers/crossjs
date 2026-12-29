@@ -1,7 +1,91 @@
 # CrossJS utility library
 
-The `crossjs/util/*` subpaths expose standalone, side-effect-free helpers. They never install polyfills or modify globals. Modules cover arrays, functions, objects, numbers, strings, async orchestration, native-Date arithmetic and secure URL-friendly IDs, alongside the existing bytes and collection utilities.
+The `crossjs/util` entry point and `crossjs/util/*` subpaths expose dependency-free, side-effect-free helpers. They never install polyfills or modify globals. Every utility can be imported independently; the aggregate entry re-exports all utility modules.
+
+## Cache and memoization
+
+### `LRUCache<K, V>`
+
+A bounded Map-backed least-recently-used cache. It uses Map insertion order, avoiding a separate linked list and keeping lookup, recency updates and eviction O(1) on average.
+
+```js
+import { LRUCache, memoizeLRU } from 'crossjs/util';
+
+const cache = new LRUCache(2, {
+  onEvict(key, value) { console.log('evicted', key, value); }
+});
+cache.set('a', 1).set('b', 2);
+cache.get('a');                 // marks a as most recently used
+cache.set('c', 3);              // evicts b
+[...cache.keys()];              // ['a', 'c']
+
+const square = memoizeLRU(n => n * n, 128);
+square(12); square(12);         // second call uses cached value
+```
+
+Constructor requires a positive integer `maxSize`. The optional `onEvict(key, value)` callback runs after removal. `get` updates recency; `peek` and `has` do not. Iterators enumerate from least to most recently used. Values may be `undefined`; use `has` to distinguish a miss. `clear` does not invoke eviction callbacks.
+
+Public methods: `get`, `peek`, `has`, `set`, `delete`, `clear`, `keys`, `values`, `entries`, iteration, and the read-only `size` property.
+
+### `memoizeLRU(fn, maxSize = 128, keyOf = (...args) => args[0])`
+
+Memoizes synchronous function results in an `LRUCache`. The optional key selector receives the original arguments and function receiver. The wrapper exposes `.cache` and `.clear()`. This is distinct from the existing unbounded `memoize` helper. Rejected promises are not specially evicted; use the async workflow helpers when async coalescing or retry behavior is required.
+
+## Structured errors
+
+All CrossJS utility errors extend `CrossJSError`, which extends native `Error`. Constructors accept native Error options (including `cause`), set `name` and a stable string `code`, and expose `toJSON()` with only `name`, `code` and `message`.
+
+| Class | Code | Intended use |
+|---|---|---|
+| `CrossJSError` | `ERR_CROSSJS` | Base class for utility errors |
+| `InvalidArgumentError` | `ERR_INVALID_ARGUMENT` | Invalid arguments or options |
+| `OutOfBoundsError` | `ERR_OUT_OF_BOUNDS` | Index or value outside supported bounds |
+| `NotFoundError` | `ERR_NOT_FOUND` | Missing resource or key |
+| `NotImplementedError` | `ERR_NOT_IMPLEMENTED` | Deliberately unsupported operation |
+| `ParseError` | `ERR_PARSE` | Invalid or malformed input |
+| `TimeoutError` | `ERR_TIMEOUT` | Time limit exceeded |
+| `CancelError` | `ERR_CANCELLED` | Operation cancelled |
+| `RequestError` | `ERR_REQUEST` | Request failure; optionally includes `status` and `url` |
+
+`isCrossJSError(value)` checks the hierarchy. `ensure(condition, message, ErrorClass = InvalidArgumentError)` throws the selected typed error when the condition is falsy and otherwise returns `undefined`.
+
+## Timing and promise primitives
+
+### `deferred<T>()`
+
+Returns `{ promise, resolve, reject, settled }`. Settlement is idempotent: only the first resolve/reject takes effect. `settled` is a live read-only getter.
+
+### `debounce(fn, wait = 0)`
+
+Returns a wrapper that delays execution until `wait` milliseconds after the latest call. The latest call's arguments and receiver are used. The wrapper exposes `cancel()` and `pending()`. It does not return the wrapped function's result.
+
+### `throttle(fn, wait = 0)`
+
+Invokes immediately on the first call, then at most once per interval. Calls during the interval are coalesced and the latest arguments/receiver are invoked at the end of the interval. The wrapper exposes `cancel()` and `pending()`.
+
+### `withTimeout(value, ms, { signal, message } = {})`
+
+Wraps a value or promise and rejects with `TimeoutError` after `ms`, or with `CancelError` when the optional `AbortSignal` aborts. The underlying operation is not cancelled; pass the same signal to the operation itself if it supports cancellation. Invalid timeout values reject with `InvalidArgumentError`.
+
+The existing `retry`, `sleep`, `mapLimit`, `promiseProps`, `flowAsync` and `debounceAsync` remain in `crossjs/util/async`; this addition avoids a second retry implementation with incompatible option names.
+
+## Pareto-inspired functional helpers
+
+The following helpers complement existing CrossJS APIs and are independently exported:
+
+- Arrays: `flatten(items, depth = Infinity)`, `flatMap(items, mapper)`, `tail(items)`, and stable `sortBy(items, selector)`. `flatMap` flattens one array level; `sortBy` returns a sorted copy and accepts a property key or selector function.
+- Functions: `curry(fn, arity = fn.length)` supports partial application until the requested arity is met; `memoizeLRU` provides bounded memoization.
+- Objects: `prop(path)` creates a property-path accessor using CrossJS's existing safe `get`; `matches(value, pattern)` checks own pattern keys using `Object.is`.
+
+Already-present equivalents are reused instead of duplicated: `cluster` covers chunking, `get` covers path access, and `pipe`/`compose`/`memoize` are already part of the function module.
+
+## Existing utility modules
+
+- `array`: `groupBy`, `zip`, `zipToObject`, `sum`, `mean`, `first`, `last`, `unique`, `compact`, `cluster`, `chunkBy`, `range`, `select`, `move`, `toggle`.
+- `function`: `identity`, `noop`, `constant`, `once`, `memoize`, `pipe`, `compose`, `converge`, `tap`, `tryCatch`, `times`, `mapArgs`, `ifElse`.
+- `object`: `get`, `has`, `set`, `pick`, `omit`, `mapValues`, `mapKeys`, `mapEntries`, `invert`, `isPlainObject`, `shallowClone`.
+- `number`, `string`, `async`, `date`, `random`, `bytes`, `collections`, and `arrays`: see generated [API reference](../../docs/API.md) and TypeScript declarations.
 
 Date helpers use local calendar operations unless named ISO/UTC; they do not implement locale token formatting or time-zone database conversion. ID generation requires cryptographically secure randomness and has no insecure random fallback.
 
-These are independent implementations informed by public API concepts from futil-js, Lodash, date-fns, Radash and nano-id; upstream source code is not copied. See licenses/UPSTREAM.md for attribution.
+These are independent implementations informed by public API concepts from futil-js, Lodash, date-fns, Radash, nano-id, pymath2 and Pareto.js; upstream source code is not copied. See licenses/UPSTREAM.md for attribution.
