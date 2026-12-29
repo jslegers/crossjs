@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Expanded standalone utility library
+
+- Add modular array, function, object, number, string, async, date and secure random-ID helpers inspired by futil-js, Lodash, date-fns, Radash and nano-id.
+- Add immutable native-Date arithmetic and intervals, promise orchestration with bounded concurrency/retries, functional composition, object path operations, string transformations, numeric statistics and collection transforms.
+- Add cryptographically secure Nano ID-style URL-friendly identifiers with custom alphabets and injectable random-byte sources; no insecure random fallback.
+- Expose the combined utility API and each module as CommonJS/ESM package subpaths with TypeScript declarations, tests, examples and upstream attribution.
+- Keep utility APIs separate from compatibility feature registration; imports do not patch globals.
+
+
 ## Unreleased — Utility library and first-party Web architecture
 
 - Expand `src/util/` beyond shared compatibility internals into a standalone low-level utility library: ArrayList, native Map/Set-backed HashMap/HashSet, Stack, comparator-driven TreeMap/TreeSet, and Arrays sorting/list conversion.

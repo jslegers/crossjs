@@ -42,7 +42,7 @@ api += `> Generated from inline JSDoc comments in \`src/\`. Generated JSDoc entr
 api += '## Public modules and classes\n\n';
 for (const e of entries) {
   api += `### ${e.kind}: \`${e.title}\`\n\n`;
-  if (e.module) api += `**Module:** \`${e.module}\`  \n`;
+  if (e.module) api += `**Module:** \`${e.module}\`\n`;
   api += `**Source:** \`${e.file}\`\n\n`;
   if (e.description) api += `${e.description}\n\n`;
   if (e.params.length) { api += '**Parameters**\n\n'; for (const p of e.params) api += `- \`${p}\`\n`; api += '\n'; }
@@ -55,7 +55,7 @@ api += '`mkdir`, `mkdtemp`, `readdir`, `opendir`, `stat`, `lstat`, `statfs`, `fs
 api += 'File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `wx`, `wx+`, `ax`, `ax+`). Directory handles expose `read`, `readSync`, `close`, `closeSync`, and async iteration. Unsupported native `fs` behavior is explicitly listed in the README.\n';
 const pkg = require(path.join(root, 'package.json'));
 api += '## Package subpath exports\n\n| Import | CommonJS / ESM target |\n|---|---|\n';
-for (const [name, target] of Object.entries(pkg.exports || {})) { const values = typeof target === 'string' ? [target] : Object.entries(target).filter(([k,v]) => ['require','import','types','default'].includes(k) && typeof v === 'string').map(([k,v]) => `${k}: \`${v}\``); api += `| \`${name}\` | ${values.join('<br>')} |\n`; }
+for (const [name, target] of Object.entries(pkg.exports || {})) { const values = typeof target === 'string' ? [target] : Object.entries(target).filter(([k,v]) => ['require','import','types','default','browser'].includes(k) && typeof v === 'string').map(([k,v]) => `${k}: \`${v}\``); api += `| \`${name}\` | ${values.join('<br>')} |\n`; }
 fs.writeFileSync(path.join(root, 'docs', 'API.md'), api);
 const rows = db.features.slice().sort((a,b) => a.id.localeCompare(b.id)).map(f => `| \`${f.id}\` | ${f.domain} | ${f.status} |`);
 const webManifest = fs.readFileSync(path.join(root, 'src/web/api-manifest.js'), 'utf8');

@@ -32,6 +32,15 @@ const shared = {
   'node/os': [[]], 'node/path': [[]], 'node/process': [[]], 'node/string-decoder': [[]],
   'node/timers': [[]], 'node/util': [[]], 'util/bytes': [['toUint8Array', 'concatUint8Arrays']],
   'util/collections': [['ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet']], 'util/arrays': [['Arrays']],
+  'util/array': [['groupBy', 'zip', 'zipToObject', 'sum', 'mean', 'first', 'last', 'unique', 'compact', 'cluster', 'chunkBy', 'range', 'select', 'move', 'toggle']],
+  'util/function': [['identity', 'noop', 'constant', 'once', 'memoize', 'pipe', 'compose', 'converge', 'tap', 'tryCatch', 'times', 'mapArgs', 'ifElse']],
+  'util/object': [['get', 'has', 'set', 'pick', 'omit', 'mapValues', 'mapKeys', 'mapEntries', 'invert', 'isPlainObject', 'shallowClone']],
+  'util/number': [['clamp', 'inRange', 'toFloat', 'toInt', 'round', 'lerp', 'percentage', 'sum', 'average', 'median', 'randomInt']],
+  'util/string': [['words', 'capitalize', 'titleCase', 'camelCase', 'pascalCase', 'kebabCase', 'snakeCase', 'truncate', 'pad', 'escapeHtml', 'includes', 'slugify', 'reverse', 'repeat']],
+  'util/async': [['promiseProps', 'sleep', 'retry', 'mapLimit', 'flowAsync', 'debounceAsync']],
+  'util/date': [['toDate', 'compareAsc', 'isValid', 'isBefore', 'isAfter', 'isSameDay', 'startOfDay', 'endOfDay', 'startOfWeek', 'endOfWeek', 'startOfMonth', 'endOfMonth', 'startOfYear', 'endOfYear', 'addDays', 'addMonths', 'addYears', 'differenceInMilliseconds', 'differenceInSeconds', 'differenceInMinutes', 'differenceInHours', 'differenceInDays', 'differenceInCalendarDays', 'differenceInMonths', 'eachDayOfInterval', 'formatISO', 'parseISO', 'min', 'max']],
+  'util/random': [['DEFAULT_ALPHABET', 'secureBytes', 'customRandom', 'customAlphabet', 'nanoid']],
+  'util/index': [['groupBy', 'zip', 'zipToObject', 'sum', 'mean', 'first', 'last', 'unique', 'compact', 'cluster', 'chunkBy', 'range', 'select', 'move', 'toggle', 'identity', 'noop', 'constant', 'once', 'memoize', 'pipe', 'compose', 'converge', 'tap', 'tryCatch', 'times', 'mapArgs', 'ifElse', 'get', 'has', 'set', 'pick', 'omit', 'mapValues', 'mapKeys', 'mapEntries', 'invert', 'isPlainObject', 'shallowClone', 'clamp', 'inRange', 'toFloat', 'toInt', 'round', 'lerp', 'percentage', 'average', 'median', 'randomInt', 'words', 'capitalize', 'titleCase', 'camelCase', 'pascalCase', 'kebabCase', 'snakeCase', 'truncate', 'pad', 'escapeHtml', 'includes', 'slugify', 'reverse', 'repeat', 'promiseProps', 'sleep', 'retry', 'mapLimit', 'flowAsync', 'debounceAsync', 'toDate', 'compareAsc', 'isValid', 'isBefore', 'isAfter', 'isSameDay', 'startOfDay', 'endOfDay', 'startOfWeek', 'endOfWeek', 'startOfMonth', 'endOfMonth', 'startOfYear', 'endOfYear', 'addDays', 'addMonths', 'addYears', 'differenceInMilliseconds', 'differenceInSeconds', 'differenceInMinutes', 'differenceInHours', 'differenceInDays', 'differenceInCalendarDays', 'differenceInMonths', 'eachDayOfInterval', 'formatISO', 'parseISO', 'min', 'max', 'DEFAULT_ALPHABET', 'secureBytes', 'customRandom', 'customAlphabet', 'nanoid', 'toUint8Array', 'concatUint8Arrays', 'ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet', 'Arrays']],
   'node/compat/deno-bootstrap': [['register', 'load']], 'node/util-almostnode': [[]], 'node/util-mime': [[]],
   'node/util-parse-args': [[]], 'node/diagnostics-channel': [['channel', 'hasSubscribers', 'subscribe', 'tracingChannel', 'unsubscribe', 'Channel']], 'node/readline': [['Interface', 'createInterface', 'promises']],
   'web/polyfills/abort-controller': [['AbortController', 'AbortSignal', 'detect', 'install']],
@@ -45,13 +54,15 @@ for (const [id, [names, self]] of Object.entries(shared)) {
   const source = `src/${id}.cjs`, imports = new Map();
   // Sibling require() calls become static imports.
   const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';\n/m, '')
+    .replace(/typeof require==='function'/g, 'true')
+    .replace(/require\('node:crypto'\)/g, () => { imports.set('node:crypto', '__node_crypto'); return '__node_crypto'; })
     .replace(/require\('((?:\.\.\/|\.\/)[\w./-]+)\.cjs'\)/g, (_, dep) => {
       const local = '__' + dep.replace(/[./-]/g, '_');
       imports.set(dep, local);
       return local;
     }).trimEnd();
   if (/\brequire\(/.test(body)) throw new Error(`${source}: only sibling require() calls can be generated`);
-  const head = [...imports].map(([dep, local]) => `import ${local} from '${dep}.mjs';\n`).join('');
+  const head = [...imports].map(([dep, local]) => dep.startsWith('node:') ? `import * as ${local} from '${dep}';\n` : `import ${local} from '${dep}.mjs';\n`).join('');
   const alias = self ? `export const ${self} = module.exports;\n` : '';
   const named = names.length ? `export const { ${names.join(', ')} } = module.exports;\n` : '';
   emit(path.join(root, 'src', id + '.mjs'), `// GENERATED from ${source} by scripts/generate-esm.cjs. Do not edit.
