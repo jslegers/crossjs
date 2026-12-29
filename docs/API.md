@@ -851,6 +851,7 @@ Throttle calls with configurable leading/trailing execution. The latest pending 
 - `{{leading?:boolean,trailing?:boolean}} [options] Execution-edge options; both default to true.`
 
 **Returns:** {Function} A throttled function with cancel, flush and pending methods.
+
 ### Function: `withTimeout`
 
 **Module:** `util.timing`
