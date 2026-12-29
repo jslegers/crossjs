@@ -456,11 +456,33 @@ function writeBytes(value) {
   return new Uint8Array(toUint8Array(value));
 }
 
+function compressionCodec(codec) {
+  const name = String(codec || 'gzip').toUpperCase().replace(/[-_]/g, '');
+  const aliases = { GZ: 'GZIP', ZLIB: 'ZLIB', DEFLATE: 'DEFLATE', DEFLATERAW: 'DEFLATERAW', RAWDEFLATE: 'DEFLATERAW', BR: 'BROTLI', ZST: 'ZSTD', ZSTANDARD: 'ZSTD' };
+  return aliases[name] || name;
+}
+function compressionZlib() {
+  try { return typeof process !== 'undefined' && typeof process.getBuiltinModule === 'function' ? process.getBuiltinModule('node:zlib') : null; }
+  catch (_) { return null; }
+}
 async function transformBytes(input, format, direction, options = {}) {
+  const bytes = toUint8Array(input), codec = compressionCodec(format), zlib = compressionZlib();
+  const nodeMethods = { GZIP: ['gzipSync', 'gunzipSync'], ZLIB: ['deflateSync', 'inflateSync'], DEFLATE: ['deflateRawSync', 'inflateRawSync'], DEFLATERAW: ['deflateRawSync', 'inflateRawSync'], BROTLI: ['brotliCompressSync', 'brotliDecompressSync'], ZSTD: ['zstdCompressSync', 'zstdDecompressSync'] };
+  const pair = nodeMethods[codec];
+  if (!pair) throw new RangeError('Unsupported compression codec: ' + format);
+  if (zlib && typeof zlib[pair[direction === 'compress' ? 0 : 1]] === 'function') {
+    const result = zlib[pair[direction === 'compress' ? 0 : 1]](bytes, options.zlib || {});
+    const output = new Uint8Array(result.buffer, result.byteOffset, result.byteLength);
+    if (options.maxBytes != null && output.byteLength > options.maxBytes) throw new RangeError('Output exceeds maxBytes (' + options.maxBytes + ')');
+    if (options.outputLength != null && output.byteLength !== options.outputLength) throw new Error('Unexpected decompressed output length');
+    return new Uint8Array(output);
+  }
+  const streamFormat = codec === 'GZIP' ? 'gzip' : codec === 'ZLIB' ? 'deflate' : (codec === 'DEFLATE' || codec === 'DEFLATERAW') ? 'deflate-raw' : null;
   const Constructor = direction === 'compress' ? globalThis.CompressionStream : globalThis.DecompressionStream;
-  if (typeof Constructor !== 'function') throw new Error(`${direction}ion streams are not supported in this runtime`);
-  const stream = new Blob([toUint8Array(input)]).stream().pipeThrough(new Constructor(format));
-  return collectBytes(stream, options);
+  if (!streamFormat || typeof Constructor !== 'function') throw new Error(codec + ' ' + direction + ' is not supported in this runtime');
+  const output = await collectBytes(new Blob([bytes]).stream().pipeThrough(new Constructor(streamFormat)), options);
+  if (options.outputLength != null && output.byteLength !== options.outputLength) throw new Error('Unexpected decompressed output length');
+  return output;
 }
 
 /**
