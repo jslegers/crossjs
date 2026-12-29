@@ -26,7 +26,7 @@ function close(iterator, error) {
   }
   if (error) throw error;
 }
-function makeHelper(next, upstream) {
+function makeHelper(next, upstream, cleanup) {
   var done = false;
   var helper = {
     next: function () {
@@ -38,12 +38,12 @@ function makeHelper(next, upstream) {
         return result;
       } catch (error) {
         done = true;
-        if (upstream) close(upstream, error);
+        if (cleanup) { try { cleanup(); } catch (_) {} }\n        if (upstream) close(upstream, error);
         throw error;
       }
     },
     return: function (value) {
-      if (!done) { done = true; if (upstream) close(upstream); }
+      if (!done) { done = true; if (cleanup) cleanup(); if (upstream) close(upstream); }
       return { value: value, done: true };
     }
   };
@@ -140,7 +140,7 @@ Iterator.prototype.toArray = function () {
 Iterator.prototype.forEach = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
   var source = getIterator(this), index = 0, step;
-  while (!(step = source.next()).done) callback(step.value, index++);
+  try { while (!(step = source.next()).done) callback(step.value, index++); } catch (error) { close(source, error); }
 };
 Iterator.prototype.reduce = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
