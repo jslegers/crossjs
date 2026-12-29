@@ -168,12 +168,14 @@ test('memory storage follows the Storage method contract', () => {
   assert.equal(s.length, 0);
 });
 
-test('structuredClone install fallback copies JSON data and rejects the rest', () => {
+test('structuredClone install fallback preserves structured values and rejects transfer lists', () => {
   const target = {};
   assert.deepEqual(clone.installStructuredClone(target).installed, ['structuredClone']);
   assert.deepEqual(clone.installStructuredClone(target).installed, []);
   assert.deepEqual(target.structuredClone({ a: [1] }), { a: [1] });
-  assert.throws(() => target.structuredClone(1n), { name: 'DataCloneError' });
+  assert.equal(target.structuredClone(1n), 1n);
+  const date = new Date('2024-01-02T03:04:05.000Z');
+  assert.equal(target.structuredClone(date).getTime(), date.getTime());
   assert.throws(() => target.structuredClone({}, { transfer: [{}] }), { name: 'DataCloneError' });
 });
 
