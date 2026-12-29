@@ -21,6 +21,8 @@ test('Array classic methods preserve generic receivers and iterable semantics',(
   assert.deepEqual(array.from.call(Array,new Set([1,2]),v=>v*2),[2,4]);
   assert.deepEqual(array.from.call(Array,{0:'a',2:'c',length:3}),['a',undefined,'c']);
   assert.deepEqual(array.of.call(Array,1,2,3),[1,2,3]);
+  let closed=false; const iterable={[Symbol.iterator](){return {next(){return {value:1,done:false};},return(){closed=true;return {done:true};}};}};
+  assert.throws(()=>array.from.call(Array,iterable,()=>{throw new Error('mapper failed');}),/mapper failed/); assert.equal(closed,true);
   assert.throws(()=>array.from(null),TypeError);
   assert.throws(()=>array.find.call([],null),TypeError);
 });
@@ -50,12 +52,12 @@ test('Number and Math fallbacks use non-coercing predicates and stable hypot',()
 
 test('String classic methods preserve surrogate pairs and validate inputs',()=>{
   assert.equal(string.fromCodePoint(0x1f600),'😀');
-  assert.equal(string.methods.codePointAt.call('😀',0),0x1f600);
+  assert.equal(string.methods.codePointAt.call('😀',0),0x1f600); assert.equal(string.methods.codePointAt.call('😀',-0.5),0x1f600);
   assert.equal(string.methods.trim.call('\uFEFF hello \u00a0'),'hello');
   assert.equal(string.methods.startsWith.call('foobar','foo'),true);
   assert.equal(string.methods.endsWith.call('foobar','bar'),true);
   assert.equal(string.methods.includes.call('foobar','oba'),true);
-  assert.equal(string.methods.repeat.call('ab',3),'ababab');
+  assert.equal(string.methods.repeat.call('ab',3),'ababab'); assert.equal(string.methods.repeat.call('ab',-0.5),'');
   assert.throws(()=>string.fromCodePoint(0x110000),RangeError);
 });
 
