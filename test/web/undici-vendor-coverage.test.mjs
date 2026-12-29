@@ -412,7 +412,7 @@ test('Cache API matches request URLs, Vary headers, keys and cache lifecycle', {
     assert.equal(keys.length, 1);
     assert.equal(keys[0].url, url);
     assert.equal(await cache.delete('https://cache-api.test/item?version=2'), false);
-    assert.equal(await cache.delete(url), true);
+    assert.equal(await cache.delete(request), true);
     assert.equal(await cache.match(url), undefined);
 
     await assert.rejects(
