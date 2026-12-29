@@ -82,9 +82,9 @@ ECMAScript Iterator Helpers compatibility subset (ES2025). Implements Iterator.f
 
 Map.groupBy.
 
-### Module: `es.number.math`
+### Module: `es.number-math`
 
-**Module:** `es.number.math`
+**Module:** `es.number-math`
 **Source:** `src/es/number-math.cjs`
 
 ES2015 Number predicates and Math methods.
@@ -1021,8 +1021,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/errors` | types: `./types/util.d.ts`<br>require: `./src/util/errors.cjs`<br>import: `./src/util/errors.mjs` |
 | `./util/cache` | types: `./types/util.d.ts`<br>require: `./src/util/cache.cjs`<br>import: `./src/util/cache.mjs` |
 | `./util/timing` | types: `./types/util.d.ts`<br>require: `./src/util/timing.cjs`<br>import: `./src/util/timing.mjs` |
-
-| `./es/array-classic` | types: `./types/es-array-classic.d.ts`<br>require: `./src/es/array-classic.cjs`<br>import: `./src/es/array-classic.mjs` |
+| `./es/array-classic` | require: `./src/es/array-classic.cjs`<br>import: `./src/es/array-classic.mjs`<br>types: `./types/es-array-classic.d.ts` |
 | `./es/object-classic` | types: `./types/es-object-classic.d.ts`<br>require: `./src/es/object-classic.cjs`<br>import: `./src/es/object-classic.mjs` |
 | `./es/number-math` | types: `./types/es-number-math.d.ts`<br>require: `./src/es/number-math.cjs`<br>import: `./src/es/number-math.mjs` |
 | `./es/string-classic` | types: `./types/es-string-classic.d.ts`<br>require: `./src/es/string-classic.cjs`<br>import: `./src/es/string-classic.mjs` |
