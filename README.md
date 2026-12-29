@@ -123,7 +123,7 @@ native implementations where they exist.
 | Streams | 375 / 818 | 2478 / 2615 |
 | Text encoding | 4179 / 12187 | 12156 / 12428 |
 
-See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for the detailed inventory and
+See [the test-report guide](docs/REPORTS.md) for help interpreting CI results, [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for the detailed inventory and
 [compatibility.json](compatibility.json) for machine-readable feature status.
 A feature marked `implemented` means code exists; it does not guarantee
 complete specification parity.
