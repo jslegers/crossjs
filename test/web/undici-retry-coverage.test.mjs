@@ -223,3 +223,56 @@ test('default retry policy bounds numeric and date Retry-After delays', { skip: 
   }
 });
 
+
+
+test('default retry policy normalizes falsy errors and ignores disabled or invalid Retry-After values', { skip: !supported }, async () => {
+  const RetryHandler = require('../../modules/web/src/vendor/undici/lib/handler/retry-handler.js');
+  const { kRetryHandlerDefaultRetry } = require('../../modules/web/src/vendor/undici/lib/core/symbols.js');
+  const retry = RetryHandler[kRetryHandlerDefaultRetry];
+
+  for (const malformed of [undefined, null, false, 0, '']) {
+    let result;
+    retry(malformed, {
+      state: { counter: 0 },
+      opts: {
+        method: 'GET',
+        retryOptions: {
+          maxRetries: 1,
+          minTimeout: 1,
+          maxTimeout: 2,
+          timeoutFactor: 2,
+          statusCodes: [503],
+          errorCodes: ['ECONNRESET'],
+          methods: ['GET'],
+          retryAfter: true
+        }
+      }
+    }, error => { result = error; });
+    assert.equal(result.name, 'AbortError');
+  }
+
+  const retryOptions = {
+    maxRetries: 2,
+    minTimeout: 1,
+    maxTimeout: 4,
+    timeoutFactor: 2,
+    statusCodes: [503],
+    errorCodes: ['ECONNRESET'],
+    methods: ['GET'],
+    retryAfter: false
+  };
+  for (const headers of [
+    { 'retry-after': '100' },
+    { 'retry-after': 'not-a-date' }
+  ]) {
+    let result;
+    const timer = retry(
+      Object.assign(new Error('retry later'), { statusCode: 503, headers }),
+      { state: { counter: 1 }, opts: { method: 'GET', retryOptions } },
+      error => { result = error; }
+    );
+    assert.ok(timer);
+    await new Promise(resolve => setTimeout(resolve, 10));
+    assert.equal(result, null);
+  }
+});
