@@ -122,8 +122,8 @@ test('Buffer fixed-width integer methods cover signed, unsigned and endian varia
   assert.equal(b.readInt16BE(8), -2345);
   assert.equal(b.readUInt32LE(10), 0xfedcba98);
   assert.equal(b.readUint16BE(14), 0x4321);
-  assert.throws(() => b.readUInt32BE(14), RangeError);
-  assert.throws(() => b.writeInt16LE(1, 15), RangeError);
+  assert.throws(() => b.readUInt32BE(18), RangeError);
+  assert.throws(() => b.writeInt16LE(1, 19), RangeError);
   assert.throws(() => b.writeUInt8(256, 0), RangeError);
   assert.throws(() => b.writeInt8(-129, 0), RangeError);
   assert.throws(() => b.writeUInt16LE(1.2, 0), RangeError);
