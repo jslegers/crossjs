@@ -57,5 +57,5 @@ test('throttle cancel drops pending work and validates options', async () => {
   await wait(15);
   assert.deepEqual(calls, [1]);
   assert.equal(fn.pending(), false);
-  assert.throws(() => throttle(() => {}, 1, null), TypeError);
+  assert.throws(() => throttle(() => {}, 1, null), /options must be an object/);
 });
