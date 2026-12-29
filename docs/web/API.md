@@ -806,7 +806,7 @@ Does not ship a full engine; points to web-streams-polyfill / Deno patterns.
 
 ### `structured-clone.js` (structured-clone)
 
-structuredClone helper with progressive fallbacks. Prefer native structuredClone; otherwise asynchronous MessageChannel structured cloning; finally a synchronous JSON copy for plain data (with documented limitations).
+structuredClone helper with progressive fallbacks. Prefer native structuredClone; otherwise a synchronous JSON copy for plain data (with documented limitations).
 
 **Functions:** `structuredCloneSupport`, `structuredClonePolyfill`, `structuredCloneSync`, `installStructuredClone`
 
@@ -814,9 +814,8 @@ structuredClone helper with progressive fallbacks. Prefer native structuredClone
 
 ```
 structuredClone helper with progressive fallbacks.
-Prefer native structuredClone; otherwise asynchronous MessageChannel
-structured cloning; finally a synchronous JSON copy for plain data
-(with documented limitations).
+Prefer native structuredClone; otherwise a synchronous JSON copy
+for plain data (with documented limitations).
 /
 ```
 
@@ -824,7 +823,7 @@ structured cloning; finally a synchronous JSON copy for plain data
 
 ```
 Synchronous structured clone when native exists; otherwise JSON-only
-sync path (loses types such as Date, Map and undefined; rejects cycles and BigInt).
+(loses types such as Date, Map and undefined; rejects cycles and BigInt).
 /
 ```
 
