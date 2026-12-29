@@ -1,4 +1,5 @@
 // GENERATED from src/node/buffer.cjs by scripts/generate-esm.cjs. Do not edit.
+import __bytes from '../util/bytes.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 /**

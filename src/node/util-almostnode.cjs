@@ -1,5 +1,5 @@
 'use strict';
-// GENERATED from src/node/internal/util-compat.ts by scripts/build-node-components.cjs. Do not edit.
+// GENERATED from src/node/util/compat.ts by scripts/build-node-components.cjs. Do not edit.
 // Copyright the almostnode authors. MIT license: see src/node/licenses.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -41,7 +41,7 @@ __export(stdin_exports, {
 });
 module.exports = __toCommonJS(stdin_exports);
 
-// src/node/internal/util-compat.ts
+// src/node/util/compat.ts
 function inspect(obj, options) {
   const seen = /* @__PURE__ */ new WeakSet();
   const depth = options?.depth ?? 2;

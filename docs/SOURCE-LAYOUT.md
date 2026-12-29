@@ -9,8 +9,8 @@ second, checked-in `modules/` implementation tree.
 | Path | Responsibility | Examples |
 |---|---|---|
 | `src/es/` | ECMAScript compatibility features and the opt-in ECMAScript core-js bundle | `array-at.cjs`, `iterator-helpers.cjs`, `vendor/core-js/` |
-| `src/node/` | Node.js API compatibility adapters and their shared internal implementations | `buffer.cjs`, `path.cjs`, `readline.cjs`, `diagnostics-channel.impl.js`, `internal/` |
-| `src/runtime/` | CrossJS runtime facilities that are not Node or Web platform polyfills | VirtualFS, package installer, sandbox, workers, crypto and compression adapters |
+| `src/node/` | Node.js API compatibility adapters and Node-specific implementation details | `buffer.cjs`, `path.cjs`, `readline.cjs`, `util/`, `compat/` |
+| `src/util/` | Cross-domain utilities shared by Node, Web and runtime implementations | `bytes.cjs`, `bytes.mjs` |\n| `src/runtime/` | CrossJS runtime facilities that are not Node or Web platform polyfills | VirtualFS, package installer, sandbox, workers, crypto and compression adapters |
 | `src/web/` | Web API shims, native-first adapters, Web installers and their CommonJS facades | Fetch, Streams, DOM helpers, WebGPU, WebAssembly and `cjs/` |
 | `src/index.cjs` | Main feature registry, installation and capability APIs | `install()`, `detect()`, `capabilities()` |
 
@@ -25,7 +25,7 @@ The ECMAScript core-js compatibility bundle is retained under
 `src/es/vendor/core-js/` and exposed through `crossjs/es/core-js`.
 The legacy `crossjs/web/core-js` entry delegates to the ES bundle; it no
 longer ships a second Web-specific core-js build. Web API behavior belongs to
-CrossJS's own `src/web` modules and reusable helpers under `src/web/util/`.
+CrossJS's own `src/web` modules; feature-neutral helpers shared across domains live under `src/util/`.
 
 CrossJS does not bundle an HTTP/WebSocket runtime under `src/web/vendor`.
 Native Fetch and WebSocket are preferred. Node consumers may install Undici

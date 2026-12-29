@@ -1,4 +1,4 @@
-import { concatUint8Arrays, toUint8Array } from "./util/bytes.js";
+import { concatUint8Arrays, toUint8Array } from "../util/bytes.mjs";
 /**
  * Web Streams compatibility helpers.
  *

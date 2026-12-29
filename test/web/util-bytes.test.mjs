@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { concatUint8Arrays, toUint8Array } from "../../src/web/util/bytes.js";
+import { concatUint8Arrays, toUint8Array } from "../../src/util/bytes.mjs";
 
 test("byte conversion preserves the exact view window", () => {
   const backing = new Uint8Array([0, 1, 2, 3, 4]);
