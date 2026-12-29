@@ -57,15 +57,15 @@ child.on('close', function (status, signal) {
   clearTimeout(timer);
   if (killTimer) clearTimeout(killTimer);
   function count(name) {
-    var match = output.match(new RegExp('^# ' + name + ' (\\d+)$', 'm'));
+    var match = output.match(new RegExp('^# ' + name + ' (\d+)$', 'm'));
     return match ? Number(match[1]) : null;
   }
   var failed = output.split(/\r?\n/).filter(function (line) {
-    return /^\\s*not ok \\d+ - /.test(line) && line.indexOf('# TODO') === -1;
+    return /^\s*not ok \d+ - /.test(line) && line.indexOf('# TODO') === -1;
   }).map(function (line) { return line.trim(); });
   var details = [], lines = output.split(/\r?\n/);
   for (var i = 0; i < lines.length; i++) {
-    if (/^\\s*not ok \\d+ - /.test(lines[i]) && lines[i].indexOf('# TODO') === -1) {
+    if (/^\s*not ok \d+ - /.test(lines[i]) && lines[i].indexOf('# TODO') === -1) {
       var detail = [lines[i]];
       for (var j = i + 1; j < lines.length; j++) { detail.push(lines[j]); if (lines[j].trim() === '...') break; }
       details.push(detail.join('\n'));
