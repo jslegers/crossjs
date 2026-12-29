@@ -1,0 +1,15 @@
+/**
+ * ES2015 Object utility methods.
+ * @module es.object.classic
+ * @publicApi
+ * Provides Object.assign, Object.is, Object.values and Object.entries fallbacks.
+ */
+'use strict';
+function is(x,y){return x===y?(x!==0||1/x===1/y):(x!==x&&y!==y);}
+function assign(target){if(target==null)throw new TypeError('Object.assign target must not be null or undefined');var out=Object(target);for(var s=1;s<arguments.length;s++){var source=arguments[s];if(source==null)continue;var from=Object(source),keys=Object.keys(from);if(typeof Object.getOwnPropertySymbols==='function')Object.getOwnPropertySymbols(from).forEach(function(k){if(Object.prototype.propertyIsEnumerable.call(from,k))keys.push(k);});for(var i=0;i<keys.length;i++)out[keys[i]]=from[keys[i]];}return out;}
+function values(value){if(value==null)throw new TypeError('Object.values called on null or undefined');var o=Object(value),keys=Object.keys(o),out=[];for(var i=0;i<keys.length;i++)out.push(o[keys[i]]);return out;}
+function entries(value){if(value==null)throw new TypeError('Object.entries called on null or undefined');var o=Object(value),keys=Object.keys(o),out=[];for(var i=0;i<keys.length;i++)out.push([keys[i],o[keys[i]]]);return out;}
+var methods={assign:assign,is:is,values:values,entries:entries};
+function detect(g){return !!(g.Object&&g.Object.assign&&g.Object.is&&g.Object.values&&g.Object.entries);}
+function install(g){var O=g.Object;if(!O)return;Object.keys(methods).forEach(function(k){if(typeof O[k]!=='function')Object.defineProperty(O,k,{value:methods[k],configurable:true,writable:true});});}
+module.exports={detect:detect,install:install,assign:assign,is:is,values:values,entries:entries};
