@@ -100,9 +100,9 @@ Web primitives and injected adapters instead of vendoring format engines.
 ```js
 import { loadCSV, saveCSV, loadJSON, saveJSON } from 'crossjs/util/io';
 
-const rows = await loadCSV('/data/measurements.csv', { dynamicTyping: true });
+const rows = await loadCSV(new Blob(['name,count\\nAda,3\\n']), { dynamicTyping: true });
 const csvBytes = saveCSV(rows);
-const config = await loadJSON('/data/config.json');
+const config = await loadJSON(new Blob(['{"theme":"dark"}']));
 const jsonBytes = saveJSON(config, { space: 2 });
 ```
 
@@ -118,6 +118,18 @@ const jsonBytes = saveJSON(config, { space: 2 });
 - Filesystem integration: `createFileAdapter(fs)` wraps an injected
   `readFile`/`writeFile` implementation, keeping platform-specific file
   access out of the portable module.
+
+For Node.js files, inject `node:fs/promises` rather than importing Node APIs
+into the portable module:
+
+```js
+import { createFileAdapter } from 'crossjs/util/io';
+import * as fs from 'node:fs/promises';
+
+const files = createFileAdapter(fs);
+await files.writeJSON('./config.json', { theme: 'dark' });
+const config = await files.readJSON('./config.json');
+```
 
 NPY/NPZ, Arrow, Parquet, SQLite and dataframe-specific serialization are not
 implemented by this utility module; they belong in future specialized
