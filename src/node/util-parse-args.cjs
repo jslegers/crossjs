@@ -1,7 +1,7 @@
 'use strict';
-// GENERATED from src/vendor/deno/ext/node/polyfills/internal/util/parse_args/parse_args.js by scripts/build-vendor.cjs. Do not edit.
-// Copyright the Deno authors. MIT license: see src/vendor.
-const __deno = require('./deno-bootstrap.cjs');
+// GENERATED from src/node/internal/parse-args/parse-args.js by scripts/build-node-components.cjs. Do not edit.
+// Copyright the Deno authors. MIT license: see src/node/licenses.
+const __deno = require('./internal/deno-bootstrap.cjs');
 __deno.register('ext:deno_node/internal/util/parse_args/utils.js', function (__bootstrap) {
 return (function() {
   const { core, primordials } = __bootstrap;

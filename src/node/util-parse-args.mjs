@@ -1,9 +1,9 @@
 // GENERATED from src/node/util-parse-args.cjs by scripts/generate-esm.cjs. Do not edit.
-import __deno_bootstrap from './deno-bootstrap.mjs';
+import __deno_bootstrap from './internal/deno-bootstrap.mjs';
 const module = { exports: {} };
 (function (module, exports) {
-// GENERATED from src/vendor/deno/ext/node/polyfills/internal/util/parse_args/parse_args.js by scripts/build-vendor.cjs. Do not edit.
-// Copyright the Deno authors. MIT license: see src/vendor.
+// GENERATED from src/node/internal/parse-args/parse-args.js by scripts/build-node-components.cjs. Do not edit.
+// Copyright the Deno authors. MIT license: see src/node/licenses.
 const __deno = __deno_bootstrap;
 __deno.register('ext:deno_node/internal/util/parse_args/utils.js', function (__bootstrap) {
 return (function() {
