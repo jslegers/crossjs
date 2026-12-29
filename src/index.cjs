@@ -26,6 +26,11 @@ var arrayWith = require('./es/array-with.cjs');
 var objectGroupBy = require('./es/object-group-by.cjs');
 var mapGroupBy = require('./es/map-group-by.cjs');
 var promiseTry = require('./es/promise-try.cjs');
+var arrayClassic = require('./es/array-classic.cjs');
+var objectClassic = require('./es/object-classic.cjs');
+var numberMath = require('./es/number-math.cjs');
+var stringClassic = require('./es/string-classic.cjs');
+var functionBind = require('./es/function-bind.cjs');
 var EventEmitter = require('./node/events.cjs');
 var BufferCompat = require('./node/buffer.cjs');
 var textEncoder = require('./web/polyfills/text-encoding.cjs');
@@ -56,6 +61,11 @@ var polyfills = {
   'es.object.groupBy': objectGroupBy,
   'es.map.groupBy': mapGroupBy,
   'es.promise.try': promiseTry,
+  'es.array.classic': arrayClassic,
+  'es.object.classic': objectClassic,
+  'es.number.math': numberMath,
+  'es.string.classic': stringClassic,
+  'es.function.bind': functionBind,
   'node.stream': { install: function (root) { Object.keys(streamNode).forEach(function (k) { if (!root[k]) root[k] = streamNode[k]; }); } },
   'node.process': { install: function (root) { if (!root.process) root.process = processNode; } },
   'node.util': utilNode,
