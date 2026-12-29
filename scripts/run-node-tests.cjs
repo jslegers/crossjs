@@ -10,6 +10,6 @@ var outputLines=output.split(/\r?\n/);var failureDetails=[];for(var i=0;i<output
 var report={suite:kind,status:r.status===0?'passed':'failed',total:count('tests'),passed:count('pass'),failed:count('fail'),skipped:count('skipped'),failureTests:failureTests,failureDetails:failureDetails,node:process.version};
 var dir=path.join(root,'reports');fs.mkdirSync(dir,{recursive:true});
 fs.writeFileSync(path.join(dir,(kind==='parity'?'node-parity':'node-regression')+'.json'),JSON.stringify(report,null,2)+'\n');
-if(failureTests.length)process.stderr.write('Failed tests: '+failureTests.join(' | ')+'\\n');
+if(failureTests.length)process.stderr.write('Failed tests: '+failureTests.join(' | ')+'\n');
 process.stdout.write(output);
 if(r.status!==0)process.exit(r.status||1);
