@@ -5,9 +5,9 @@
 - Removed the bundled Undici HTTP/WebSocket runtime and the duplicate Web core-js bundle from `src/web/vendor`; native Web APIs are preferred and Undici is now an optional Node peer (`^6`).
 - Kept the former `crossjs/web/core-js` entry as a compatibility alias to the ES-domain bundle; Web API behavior is implemented by CrossJS Web modules.
 - Replaced upstream Undici coverage with CrossJS-owned tests for optional transport resolution, native Fetch/WebSocket preference, EventSource parsing and shared byte utilities.
-- Added reusable byte-view and concatenation helpers under `src/web/util`, shared by Blob and Streams implementations.
+- Moved byte-view and concatenation helpers into the cross-domain `src/util` component; Web Blob/Streams, Node Buffer and runtime compression now reuse the same implementation.
 - Kept deprecated `loadVendoredUndici` compatibility exports as aliases to the optional external adapter; no vendored Undici source is shipped.
-- Removed `src/vendor`; moved MIME parsing, `parseArgs`, diagnostics-channel, util compatibility helpers and shared bootstrap into their owning `src/node` components, retaining upstream MIT notices under `src/node/licenses`.
+- Removed `src/vendor`; moved Node-specific MIME parsing, `parseArgs`, util compatibility helpers and bootstrap into their owning `src/node` component directories, retaining upstream MIT notices under `src/node/licenses`.
 - Replaced `vendor:build` with the component-oriented generator and updated generated ESM/CJS validation.
 
 - Added `util.parseArgs`, `MIMEType`, `promisify`, `callbackify`, `inspect` and `diagnostics_channel`, built from vendored Deno and almostnode sources.

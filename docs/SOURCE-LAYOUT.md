@@ -1,71 +1,47 @@
 # Source layout
 
-CrossJS has one maintained implementation tree: `src/`. The public package
-entry points and subpath exports resolve to files in this tree; there is no
-second, checked-in `modules/` implementation tree.
+CrossJS has one maintained implementation tree: `src/`. Public package entry points resolve to this tree; there is no parallel checked-in `modules/` implementation tree.
 
-## Canonical domains
+## Canonical components
 
 | Path | Responsibility | Examples |
 |---|---|---|
-| `src/es/` | ECMAScript compatibility features and the opt-in ECMAScript core-js bundle | `array-at.cjs`, `iterator-helpers.cjs`, `vendor/core-js/` |
-| `src/node/` | Node.js API compatibility adapters and their shared internal implementations | `buffer.cjs`, `path.cjs`, `readline.cjs`, `diagnostics-channel.impl.js`, `internal/` |
-| `src/runtime/` | CrossJS runtime facilities that are not Node or Web platform polyfills | VirtualFS, package installer, sandbox, workers, crypto and compression adapters |
-| `src/web/` | Web API shims, native-first adapters, Web installers and their CommonJS facades | Fetch, Streams, DOM helpers, WebGPU, WebAssembly and `cjs/` |
+| `src/es/` | ECMAScript compatibility features and the opt-in core-js bundle | `array-at.cjs`, `iterator-helpers.cjs`, `vendor/core-js/` |
+| `src/node/` | Node.js API compatibility components and Node-specific implementation details | `buffer.cjs`, `path.cjs`, `util/`, `compat/` |
+| `src/util/` | Feature-neutral helpers shared across component boundaries | Byte views and byte concatenation |
+| `src/runtime/` | Runtime facilities that are not Node or Web platform polyfills | VirtualFS, package installer, sandbox, workers, crypto and compression |
+| `src/web/` | Web API shims, native-first adapters and Web installers | Fetch, Streams, DOM helpers, WebGPU, WebAssembly and `cjs/` |
 | `src/index.cjs` | Main feature registry, installation and capability APIs | `install()`, `detect()`, `capabilities()` |
 
-The Node tree keeps each public API implementation beside the internal algorithms it uses. Shared Node compatibility primitives live under `src/node/internal/`; these are private implementation details, not a second vendor source tree.\n\nThe Web tree deliberately keeps two implementation styles together:
-standards-oriented fallback modules live under `src/web/polyfills/`, while
-native-first platform adapters and shared Web services live alongside them.
-They are both Web-domain source, not a second top-level source tree.
+The shared `src/util/` component contains only feature-neutral helpers that can be reused without depending on a particular platform API. Byte conversion and concatenation are used by Web Blob/Streams, Node Buffer and runtime compression.
+
+Node-specific implementation details remain with their owning component: MIME parsing, `parseArgs` and util compatibility helpers live under `src/node/util/`; the small bootstrap adapter for upstream-derived Node implementations lives under `src/node/compat/`. These are not cross-domain utilities.
 
 ## Third-party compatibility
 
-The ECMAScript core-js compatibility bundle is retained under
-`src/es/vendor/core-js/` and exposed through `crossjs/es/core-js`.
-The legacy `crossjs/web/core-js` entry delegates to the ES bundle; it no
-longer ships a second Web-specific core-js build. Web API behavior belongs to
-CrossJS's own `src/web` modules and reusable helpers under `src/web/util/`.
+The ECMAScript core-js compatibility bundle is retained under `src/es/vendor/core-js/` and exposed through `crossjs/es/core-js`. The legacy `crossjs/web/core-js` entry delegates to the ES bundle; it no longer ships a second Web-specific core-js build.
 
-CrossJS does not bundle an HTTP/WebSocket runtime under `src/web/vendor`.
-Native Fetch and WebSocket are preferred. Node consumers may install Undici
-as an optional peer dependency when their runtime lacks a required transport.
-The compatibility exports named `loadVendoredUndici` are deprecated aliases
-to this external optional adapter.
-
+CrossJS does not bundle an HTTP/WebSocket runtime under `src/web/vendor`. Native Fetch and WebSocket are preferred. Node consumers may install Undici as an optional peer dependency when their runtime lacks a required transport. The compatibility exports named `loadVendoredUndici` are deprecated aliases to this external optional adapter.
 
 ## Source, generated files and public paths
 
-- Edit maintained implementations under `src/`; do not recreate a parallel
-  `modules/` source tree.
-- The ESM adapters generated from CommonJS sources are written beside their
-  source files. Run `npm run generate` after changing a generator input.
-- Run `npm run test:generated` to detect stale generated ESM files. Never edit
-  files marked `GENERATED` by hand.
-- `docs/API.md`, `src/web/docs/API.md` and `FEATURES.md` are generated from
-  source metadata. Update JSDoc or feature metadata, then run `npm run docs`
-  and `npm run docs:web`; do not hand-edit generated output.
-- `package.json` defines the supported public package paths. Consumers should
-  import `crossjs`, `crossjs/es/*`, `crossjs/node/*`, `crossjs/runtime/*`
-  or `crossjs/web/*`, rather than depending on private `src/` paths.
+- Edit maintained implementations under `src/`; do not recreate a parallel `modules/` source tree.
+- ESM adapters generated from CommonJS sources are written beside their source files. Run `npm run generate` after changing a generator input.
+- Run `npm run test:generated` to detect stale generated ESM files. Never edit files marked `GENERATED` by hand.
+- `docs/API.md`, `src/web/docs/API.md` and `FEATURES.md` are generated from source metadata. Update JSDoc or feature metadata, then run `npm run docs` and `npm run docs:web`; do not hand-edit generated output.
+- `package.json` defines supported public package paths. Consumers should import `crossjs`, `crossjs/es/*`, `crossjs/node/*`, `crossjs/runtime/*` or `crossjs/web/*`, rather than depending on private `src/` paths.
 
-The package paths are the compatibility contract. Internal source-file
-locations may evolve, but a source reorganization must preserve the declared
-package exports unless an intentional breaking change is documented.
+The package paths are the compatibility contract. Internal source-file locations may evolve, but a source reorganization must preserve declared package exports unless an intentional breaking change is documented.
 
 ## Examples, docs and tests
 
-Each component keeps its examples in `src/<component>/examples/`, and `runtime`
-and `web` keep their guides in `src/<component>/docs/`. Documentation that covers
-several components stays in the top-level `docs/`. The edge worker lives in
-`src/web/edge/`. Examples import local files so they can run from a checkout;
-prefer the package specifiers shown in their comments in application code.
+Each component keeps examples in `src/<component>/examples/`; `runtime` and `web` keep their guides in `src/<component>/docs/`. Documentation covering several components stays in top-level `docs/`. The edge worker lives in `src/web/edge/`. Examples import local files so they can run from a checkout.
 
 When adding a feature:
 
-1. Place it in the domain that owns its behavior.
-2. Register it in the core feature registry or the relevant domain entry point.
-3. Add or update CJS/ESM package exports only when the feature is public.
-4. Add focused tests and a runnable example where they improve discoverability.
-5. Regenerate ESM and API documentation, then verify generated output and the
-   full supported runtime/browser matrix.
+1. Place it in the component that owns its behavior.
+2. Put reusable, feature-neutral helpers in `src/util/` only when multiple components can share the same semantics.
+3. Register it in the core feature registry or the relevant component entry point.
+4. Add or update package exports only when the feature is public.
+5. Add focused tests and a runnable example where they improve discoverability.
+6. Regenerate ESM and API documentation, then verify generated output and the full supported runtime/browser matrix.

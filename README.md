@@ -72,7 +72,7 @@ installAll(); // CrossJS Web API polyfills (native APIs are preserved)
 
 ## Node component implementations
 
-Node compatibility features are implemented in their owning `src/node` modules. The `util` component composes formatting, inspection, type predicates, `parseArgs`, and MIME support; `diagnostics-channel` is implemented as a first-party Node component. Shared compatibility primitives live under `src/node/internal/` and are reused by these modules.
+Node compatibility features are implemented in their owning `src/node` modules. The `util` component composes formatting, inspection, type predicates, `parseArgs`, and MIME support; `diagnostics-channel` is implemented as a first-party Node component. Cross-domain byte helpers live under `src/util/`; Node-specific MIME, argument parsing and compatibility helpers stay with the Node util component.
 
 Some algorithms are adapted from Deno and almostnode (MIT). Their notices are retained in `src/node/licenses/`; the implementation sources and build inputs now live with the Node component rather than in a separate vendor tree.
 ## API and support matrix

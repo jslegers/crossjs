@@ -1,6 +1,6 @@
 // GENERATED from src/web/polyfills/blob.cjs by scripts/generate-esm.cjs. Do not edit.
-import __streams from './streams.mjs';
-import __text_encoding from './text-encoding.mjs';
+import ____streams from './streams.mjs';
+import ____text_encoding from './text-encoding.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 /**
@@ -11,8 +11,8 @@ const module = { exports: {} };
  * @publicApi
  */
 
-const {ReadableStream}=__streams;
-const te = __text_encoding.TextEncoder;
+const {ReadableStream}=____streams;
+const te = ____text_encoding.TextEncoder;
 function bytes(part) {
   if (part == null) return new Uint8Array(0);
   if (part instanceof Blob) return part._bytes;
@@ -29,7 +29,7 @@ function Blob(parts, options) {
 }
 Blob.prototype.arrayBuffer = async function () { return this._bytes.slice().buffer; };
 Blob.prototype.stream = function () { const bytes=this._bytes;let offset=0;return new ReadableStream({type:'bytes',pull(controller){if(offset>=bytes.length){controller.close();return;}const end=Math.min(offset+65536,bytes.length);controller.enqueue(bytes.slice(offset,end));offset=end;}}); };
-Blob.prototype.text = async function () { return new (__text_encoding.TextDecoder)().decode(this._bytes); };
+Blob.prototype.text = async function () { return new (____text_encoding.TextDecoder)().decode(this._bytes); };
 Blob.prototype.slice = function (start, end, type) { const n=this.size, s=start===undefined?0:Number(start), e=end===undefined?n:Number(end); const a=s<0?Math.max(n+s,0):Math.min(s,n), b=e<0?Math.max(n+e,0):Math.min(e,n); return new Blob([this._bytes.slice(a,Math.max(a,b))],{type:type||''}); };
 Object.defineProperty(Blob.prototype, Symbol.toStringTag, {value:'Blob'});
 function File(parts, name, options) { options=options||{}; Blob.call(this,parts,options); this.name=String(name).replace(/[\\/]/g,'').replace(/[\r\n]/g,''); this.lastModified=options.lastModified===undefined?Date.now():Number(options.lastModified); }

@@ -1,5 +1,7 @@
-'use strict';
-// The parts of Deno's internal runtime that the vendored pure-JS Node polyfills rely on.
+// GENERATED from src/node/compat/deno-bootstrap.cjs by scripts/generate-esm.cjs. Do not edit.
+const module = { exports: {} };
+(function (module, exports) {
+// The parts of Deno's internal runtime that the adapted Node component implementations rely on.
 const uncurry = fn => Function.prototype.call.bind(fn);
 function fail(Type, code, message) { const e = new Type(message); e.code = code; return e; }
 const invalidType = (name, expected, value) => fail(TypeError, 'ERR_INVALID_ARG_TYPE', 'The "' + name + '" argument must be of type ' + [].concat(expected).join(' or ') + '. Received ' + (value === null ? 'null' : typeof value));
@@ -87,3 +89,7 @@ const core = {
 const bootstrap = { core, primordials };
 exports.register = (id, factory) => { factories[id] = factory; };
 exports.load = factory => factory(bootstrap);
+})(module, module.exports);
+
+export default module.exports;
+export const { register, load } = module.exports;

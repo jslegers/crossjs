@@ -1,6 +1,6 @@
 // GENERATED from src/node/readline.cjs by scripts/generate-esm.cjs. Do not edit.
-import __events from './events.mjs';
-import __string_decoder from './string-decoder.mjs';
+import ____events from './events.mjs';
+import ____string_decoder from './string-decoder.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 /**
@@ -12,8 +12,8 @@ const module = { exports: {} };
  * @module node.readline
  * @publicApi
  */
-var EventEmitter = __events;
-var StringDecoder = __string_decoder.StringDecoder;
+var EventEmitter = ____events;
+var StringDecoder = ____string_decoder.StringDecoder;
 
 function Interface(options) {
   if (!(this instanceof Interface)) return new Interface(options);

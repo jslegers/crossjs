@@ -4,7 +4,7 @@
 
 1. **Native first** — never replace a working platform API.
 2. **CrossJS-owned features** — Web API behavior lives in first-party `src/web` modules.
-3. **Reusable utilities** — byte conversion, stream collection, resolver caching and other feature-neutral helpers live in reusable utility modules.
+3. **Reusable utilities** — byte conversion and other feature-neutral helpers live in the top-level `src/util/` component; Web-only stream collection and resolver caching stay with their owning Web features.
 4. **Optional transports** — network transports are supplied by the runtime; Node may use an externally installed optional `undici` package when native Fetch/WebSocket are unavailable.
 5. **Cached resolution** — HTTP and WebSocket resolution is memoized per target.
 6. **Idempotent install** — installers leave existing native APIs untouched.
@@ -19,7 +19,7 @@
 ├──────────────────────────────────────────┤
 │ CrossJS Web API implementations/polyfills   │
 ├──────────────────────────────────────────┤
-│ Shared utilities (bytes, streams, caching)  │
+│ Cross-domain utilities (byte views and concatenation)  │
 ├──────────────────────────────────────────┤
 │ Host runtime APIs / optional external peers │
 └──────────────────────────────────────────┘
