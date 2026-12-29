@@ -28,6 +28,23 @@ var child = cp.spawn(process.execPath, args, {
 var output = '';
 var timedOut = false;
 var killTimer;
+var cancelledSignal = null;
+function terminate(signal) {
+  if (cancelledSignal) return;
+  cancelledSignal = signal;
+  clearTimeout(timer);
+  process.stderr.write('Node test runner received ' + signal + '; terminating test process.\\n');
+  if (process.platform !== 'win32' && child.pid) {
+    try { process.kill(-child.pid, 'SIGTERM'); } catch (_) { child.kill('SIGTERM'); }
+  } else child.kill('SIGTERM');
+  killTimer = setTimeout(function () {
+    if (process.platform !== 'win32' && child.pid) {
+      try { process.kill(-child.pid, 'SIGKILL'); } catch (_) { child.kill('SIGKILL'); }
+    } else child.kill('SIGKILL');
+  }, 3000);
+}
+process.on('SIGINT', function () { terminate('SIGINT'); });
+process.on('SIGTERM', function () { terminate('SIGTERM'); });
 function append(chunk, stream) {
   var text = chunk.toString();
   output += text;
@@ -84,6 +101,7 @@ child.on('close', function (status, signal) {
   var stem = kind === 'parity' ? 'node-parity' : 'node-regression';
   fs.writeFileSync(path.join(reports, stem + '-node' + major + '.json'), JSON.stringify(report, null, 2) + '\n');
   fs.writeFileSync(path.join(reports, stem + '.json'), JSON.stringify(report, null, 2) + '\n');
-  if (timedOut) process.exitCode = 124;
+  if (cancelledSignal) process.exitCode = cancelledSignal === 'SIGINT' ? 130 : 143;
+  else if (timedOut) process.exitCode = 124;
   else if (status !== 0) process.exitCode = status || 1;
 });

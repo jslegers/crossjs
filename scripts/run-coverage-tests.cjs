@@ -44,6 +44,7 @@ var child = childProcess.spawn(process.execPath, args, {
 });
 var timedOut = false;
 var killTimer;
+var cancelledSignal = null;
 var timer = setTimeout(function () {
   timedOut = true;
   process.stderr.write('\nComplete unit coverage suite exceeded ' + timeoutMs + ' ms; terminating child process.\n');
@@ -57,6 +58,23 @@ var timer = setTimeout(function () {
   }, 3000);
 }, timeoutMs);
 
+function terminate(signal) {
+  if (cancelledSignal) return;
+  cancelledSignal = signal;
+  clearTimeout(timer);
+  process.stderr.write('Coverage test runner received ' + signal + '; terminating test process.\\n');
+  if (process.platform !== 'win32' && child.pid) {
+    try { process.kill(-child.pid, 'SIGTERM'); } catch (_) { child.kill('SIGTERM'); }
+  } else child.kill('SIGTERM');
+  killTimer = setTimeout(function () {
+    if (process.platform !== 'win32' && child.pid) {
+      try { process.kill(-child.pid, 'SIGKILL'); } catch (_) { child.kill('SIGKILL'); }
+    } else child.kill('SIGKILL');
+  }, 3000);
+}
+process.on('SIGINT', function () { terminate('SIGINT'); });
+process.on('SIGTERM', function () { terminate('SIGTERM'); });
+
 child.on('error', function (error) {
   clearTimeout(timer);
   if (killTimer) clearTimeout(killTimer);
@@ -66,7 +84,8 @@ child.on('error', function (error) {
 child.on('close', function (status, signal) {
   clearTimeout(timer);
   if (killTimer) clearTimeout(killTimer);
-  if (timedOut) process.exitCode = 124;
+  if (cancelledSignal) process.exitCode = cancelledSignal === 'SIGINT' ? 130 : 143;
+  else if (timedOut) process.exitCode = 124;
   else if (status !== 0) {
     process.stderr.write('Coverage test runner exited with status ' + status + (signal ? ' (' + signal + ')' : '') + '.\n');
     process.exitCode = status || 1;
