@@ -31,26 +31,61 @@ function isPromiseLike(value) {
   try { return typeof value.then === 'function'; } catch { return false; }
 }
 
-/** Resolve a value or thenable with the native Promise constructor. @publicApi @module util.when @function resolve */
+/**
+ * Resolve a value or thenable with the native Promise constructor.
+ * @publicApi
+ * @module util.when
+ * @function resolve
+ */
 function resolve(value) { return Promise.resolve(value); }
-/** Create a rejected native promise. @publicApi @module util.when @function reject */
+/**
+ * Create a rejected native promise.
+ * @publicApi
+ * @module util.when
+ * @function reject
+ */
 function reject(reason) { return Promise.reject(reason); }
-/** Resolve when every item in an iterable fulfills. @publicApi @module util.when @function all */
+/**
+ * Resolve when every item in an iterable fulfills.
+ * @publicApi
+ * @module util.when
+ * @function all
+ */
 function all(values) { return Promise.all(Array.from(values)); }
-/** Resolve all supplied values as an ordered tuple-like array. @publicApi @module util.when @function join */
+/**
+ * Resolve all supplied values as an ordered tuple-like array.
+ * @publicApi
+ * @module util.when
+ * @function join
+ */
 function join(...values) { return Promise.all(values); }
-/** Map an iterable with an asynchronous mapper while preserving input order. @publicApi @module util.when @function map */
+/**
+ * Map an iterable with an asynchronous mapper while preserving input order.
+ * @publicApi
+ * @module util.when
+ * @function map
+ */
 function map(values, mapper) {
   if (typeof mapper !== 'function') return Promise.reject(new TypeError('mapper must be a function'));
   return Promise.all(Array.from(values, (value, index) => Promise.resolve(value).then(result => mapper(result, index))));
 }
-/** Reduce an iterable sequentially; reducer results may be promises. @publicApi @module util.when @function reduce */
+/**
+ * Reduce an iterable sequentially; reducer results may be promises.
+ * @publicApi
+ * @module util.when
+ * @function reduce
+ */
 function reduce(values, reducer, initial) {
   if (typeof reducer !== 'function') return Promise.reject(new TypeError('reducer must be a function'));
   let index = 0;
   return Array.from(values).reduce((chain, value) => chain.then(acc => Promise.resolve(value).then(result => reducer(acc, result, index++))), Promise.resolve(initial));
 }
-/** Resolve with the first fulfilled input, rejecting only if all inputs reject. @publicApi @module util.when @function any */
+/**
+ * Resolve with the first fulfilled input, rejecting only if all inputs reject.
+ * @publicApi
+ * @module util.when
+ * @function any
+ */
 function any(values) { return Promise.any(Array.from(values)); }
 /**
  * Resolve with the first count fulfilled values, or reject when that count is impossible.
@@ -68,9 +103,19 @@ function some(values, count = 1) {
     throw new AggregateError(results.filter(result => result.status === 'rejected').map(result => result.reason), 'Not enough promises fulfilled');
   });
 }
-/** Wait for every input to settle, returning native allSettled result records. @publicApi @module util.when @function settle */
+/**
+ * Wait for every input to settle, returning native allSettled result records.
+ * @publicApi
+ * @module util.when
+ * @function settle
+ */
 function settle(values) { return Promise.allSettled(Array.from(values)); }
-/** Create an externally controlled promise capability. @publicApi @module util.when @function defer */
+/**
+ * Create an externally controlled promise capability.
+ * @publicApi
+ * @module util.when
+ * @function defer
+ */
 function defer() { return deferred(); }
 
 Object.assign(when, { resolve, reject, all, join, map, reduce, any, some, settle, isPromiseLike, defer });
