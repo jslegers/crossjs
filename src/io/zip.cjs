@@ -159,6 +159,7 @@ function readZip(input, options = {}) {
         const localNameLength = u16(view, localOffset + 26), localExtraLength = u16(view, localOffset + 28);
         const dataOffset = localOffset + 30 + localNameLength + localExtraLength;
         checkRange(bytes, dataOffset, compressedSize, 'entry data');
+        if (dataOffset + compressedSize > centralOffset) throw new Error('Invalid ZIP: entry data overlaps the central directory');
         const packed = bytes.subarray(dataOffset, dataOffset + compressedSize);
         const outputLimit = extractOptions.maxBytes == null ? maxEntryBytes : extractOptions.maxBytes;
         if (!Number.isSafeInteger(outputLimit) || outputLimit < 0) throw new RangeError('maxBytes must be a non-negative safe integer');
