@@ -32,6 +32,7 @@ for (const id of Object.keys(core.polyfills)) {
 const docs = fs.readFileSync(path.join(root, 'docs/API.md'), 'utf8');
 const sourceRoot = path.join(root, 'src');
 let annotated = 0;
+const utilityClasses = [];
 function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
@@ -48,6 +49,10 @@ function walk(directory) {
   }
 }
 walk(sourceRoot);
+if (utilityClasses.length && !docs.includes('## Standalone utility class index')) errors.push('Generated API docs are missing the standalone utility class index; run npm run docs');
+for (const className of utilityClasses) {
+  if (!docs.includes(`- **${className}**`)) errors.push('Public utility class ' + className + ' missing from generated utility class index');
+}
 if (!annotated) errors.push('No @publicApi JSDoc annotations found');
 if (!docs.includes('Generated JSDoc entries: ' + annotated)) errors.push('API docs are stale; run npm run docs');
 const result = {
