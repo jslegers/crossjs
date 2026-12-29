@@ -248,7 +248,7 @@ const module = { exports: {} };
           decoded -= 1;
           if (decoded <= 0) {
             decoded = 50;
-            if (selectorPointer <= selectors.length) {
+            if (selectorPointer < selectors.length) {
               t = tables[selectors[selectorPointer]];
               selectorPointer += 1;
             }
@@ -258,6 +258,7 @@ const module = { exports: {} };
               continue; // eslint-disable-line no-continue
             }
             if (bits < b) {
+              if (index >= bytes.length) throw new Error('Truncated bzip2 stream');
               bitfield = (bitfield << 8) + bytes[index];
               index += 1;
               bits += 8;
