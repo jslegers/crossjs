@@ -129,7 +129,7 @@ Iterator.prototype.flatMap = function (callback) {
       if (step.done) return step;
       inner = getIterator(callback(step.value, index++));
     }
-  }, source);
+  }, source, function () { if (inner) { close(inner); inner = null; } });
   Object.setPrototypeOf(helper, Iterator.prototype); return helper;
 };
 Iterator.prototype.toArray = function () {
