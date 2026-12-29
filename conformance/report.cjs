@@ -15,6 +15,13 @@ const categories = ['node-regression', 'node-parity', 'test262', ...browsers.map
   return { name, status: r.status, counts, reason: r.reason || null, node: r.node || null, browserVersion: r.browserVersion || null,
     unexecutedFiles: r.unexecutedFiles ? r.unexecutedFiles.length : 0, harnessErrors: r.harnessErrors ?? null };
 });
+for (const major of [18, 20, 22, 24]) {
+  for (const stem of ['node-regression', 'node-parity']) {
+    const file = path.join(out, stem + '-node' + major + '.json');
+    const r = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { status: 'not-run', reason: 'No result file' };
+    categories.push({ name: stem + '-node' + major, status: r.status, counts: { total: r.total, passed: r.passed, failed: r.failed, skipped: r.skipped }, reason: r.reason || null, node: r.node || null });
+  }
+}
 const test262Path = path.join(out, 'test262.json');
 const test262Result = fs.existsSync(test262Path) ? JSON.parse(fs.readFileSync(test262Path, 'utf8')) : { status: 'not-run', byFeature: {} };
 const test262ByFeature = test262Result.byFeature || {};
@@ -48,18 +55,20 @@ for (const browser of browsers) {
   if (r.status === 'not-run') blockers.push(`${browser}: pinned WPT runner not executed`);
   if ((r.unexecutedFiles || 0) > 0) blockers.push(`${browser}: ${r.unexecutedFiles} WPT files are outside the current *.any.js runner`);
 }
-const nodeRegression = categories.find(c => c.name === 'node-regression');
-const nodeParity = categories.find(c => c.name === 'node-parity');
-if (!nodeRegression || nodeRegression.status !== 'passed') blockers.push('Node regression suite has not passed');
-if (!nodeParity || nodeParity.status !== 'passed') blockers.push('Node parity suite has not passed');
+for (const major of [18, 20, 22, 24]) for (const stem of ['node-regression', 'node-parity']) {
+  const category = categories.find(c => c.name === stem + '-node' + major);
+  if (!category || category.status !== 'passed') blockers.push('Node ' + major + ' ' + stem + ' suite has not passed');
+}
 const fullConformance = blockers.length === 0;
-const data = { version: require('../package.json').version, generatedAt: new Date().toISOString(), fullConformance, test262ByFeature,
+const performancePath = path.join(out, 'performance-report.json');
+const performanceReport = fs.existsSync(performancePath) ? JSON.parse(fs.readFileSync(performancePath, 'utf8')) : null;
+const data = { version: require('../package.json').version, generatedAt: new Date().toISOString(), fullConformance, test262ByFeature, performanceReport,
   releaseGate: { status: fullConformance ? 'passed' : 'blocked', thresholds, blockers },
   suites: { test262: lock.test262.commit, wpt: lock.wpt.commit }, categories, perApi };
 const rows = categories.map(c => { const n = c.counts || {}; return `| ${c.name} | ${c.status} | ${n.total ?? '-'} | ${n.passed ?? '-'} | ${n.failed ?? '-'} | ${n.skipped ?? '-'} | ${c.reason || ''} |`; });
 const test262Rows = Object.entries(test262ByFeature).map(([api, v]) => `| ${api} | ${v.esm?.total ?? '-'} | ${v.esm?.passed ?? '-'} | ${v.esm?.failed ?? '-'} | ${v.cjs?.total ?? '-'} | ${v.cjs?.passed ?? '-'} | ${v.cjs?.failed ?? '-'} |`);
 const apiRows = apiIds.flatMap(api => browsers.map(browser => { const x = perApi[api][browser]; return `| ${api} | ${browser} | ${x.status} | ${x.total ?? '-'} | ${x.passed ?? '-'} | ${x.failed ?? '-'} | ${x.passRate === null ? '—' : (x.passRate * 100).toFixed(2) + '%'} |`; }));
-const md = [`# CrossJS ${data.version} conformance report`, '', `**Full conformance: ${fullConformance ? 'YES' : 'NO'}**`, `**Release gate: ${data.releaseGate.status.toUpperCase()}**`, '', `Generated ${data.generatedAt}.`, '', 'Pinned Test262: `' + lock.test262.commit + '`; WPT: `' + lock.wpt.commit + '`.', '', '## Local test categories', '', '| Category | Status | Tests | Pass | Fail | Skip | Reason |', '|---|---|---:|---:|---:|---:|---|', ...rows, '', '## Test262 per-feature results', '', '| Feature | ESM total | ESM pass | ESM fail | CJS total | CJS pass | CJS fail |', '|---|---:|---:|---:|---:|---:|---:|', ...(test262Rows.length ? test262Rows : ['| — | — | — | — | — | — | — |']), '', '## Official WPT per-API/per-browser results', '', `Release thresholds: ${(thresholds.minimumPassRate * 100).toFixed(0)}% minimum pass rate; zero failures; zero harness errors; all required browsers.`, '', '| API | Browser | Status | Tests | Pass | Fail | Pass rate |', '|---|---|---|---:|---:|---:|---:|', ...apiRows, '', '## Release blockers', '', ...blockers.map(b => '- ' + b), '', 'WPT pass rates are null when suites did not execute; local regression tests are not substituted for WPT results.', ''].join('\n');
+const md = [`# CrossJS ${data.version} conformance report`, '', `**Full conformance: ${fullConformance ? 'YES' : 'NO'}**`, `**Release gate: ${data.releaseGate.status.toUpperCase()}**`, '', `Generated ${data.generatedAt}.`, '', 'Node runtime matrix: Node 18, 20, 22 and 24; browser matrix: ' + browsers.join(', ') + '.', '', 'Pinned Test262: `' + lock.test262.commit + '`; WPT: `' + lock.wpt.commit + '`.', '', '## Local test categories', '', '| Category | Status | Tests | Pass | Fail | Skip | Reason |', '|---|---|---:|---:|---:|---:|---|', ...rows, '', '## Test262 per-feature results', '', '| Feature | ESM total | ESM pass | ESM fail | CJS total | CJS pass | CJS fail |', '|---|---:|---:|---:|---:|---:|---:|', ...(test262Rows.length ? test262Rows : ['| — | — | — | — | — | — | — |']), '', '## Official WPT per-API/per-browser results', '', `Release thresholds: ${(thresholds.minimumPassRate * 100).toFixed(0)}% minimum pass rate; zero failures; zero harness errors; all required browsers.`, '', '| API | Browser | Status | Tests | Pass | Fail | Pass rate |', '|---|---|---|---:|---:|---:|---:|', ...apiRows, '', '## Release blockers', '', ...blockers.map(b => '- ' + b), '', 'WPT pass rates are null when suites did not execute; local regression tests are not substituted for WPT results.', ''].join('\n');
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'conformance-report.json'), JSON.stringify(data, null, 2) + '\n');
 fs.writeFileSync(path.join(out, 'conformance-report.md'), md);
