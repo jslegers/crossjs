@@ -37,7 +37,7 @@ test('parseHttpDate handles RFC 850 two-digit year boundaries and leap days', ()
     ['Sunday, 06-Nov-94 08:49:37 GMT', Date.UTC(1994, 10, 6, 8, 49, 37)],
     ['Saturday, 29-Feb-20 12:34:56 GMT', Date.UTC(2020, 1, 29, 12, 34, 56)],
     ['Saturday, 01-Jan-00 00:00:00 GMT', Date.UTC(2000, 0, 1)],
-    ['Wednesday, 01-Jan-69 00:00:00 GMT', Date.UTC(2069, 0, 1)],
+    ['Tuesday, 01-Jan-69 00:00:00 GMT', Date.UTC(2069, 0, 1)],
     ['Thursday, 01-Jan-70 00:00:00 GMT', Date.UTC(1970, 0, 1)]
   ];
 
