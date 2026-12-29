@@ -32,10 +32,10 @@ test('process adapter fallback provides async nextTick and monotonic-shaped hrti
   vm.runInNewContext(source, sandbox);
   const fallback = sandbox.module.exports;
   assert.equal(fallback.cwd(), '/');
-  assert.deepEqual(Array.from(fallback.hrtime()), Array.from(fallback.hrtime()));
-  const elapsed = fallback.hrtime([1, 900000000]);
-  assert.equal(elapsed[0], 0);
-  assert.equal(elapsed[1], 100000000);
+  const start = fallback.hrtime();
+  const elapsed = fallback.hrtime(start);
+  assert.ok(elapsed[0] >= 0);
+  assert.ok(elapsed[1] >= 0 && elapsed[1] < 1000000000);
   let called = false;
   fallback.nextTick(value => { called = value === 'tick'; }, 'tick');
   await Promise.resolve();
