@@ -64,8 +64,8 @@ test('Buffer allocation, fill, concatenation, comparison and copy cover boundari
   assert.equal(source.write('4142', 'hex'), 2);
   assert.deepEqual([...source.subarray(0, 2)], [0x41, 0x42]);
   assert.deepEqual([...source.slice(1, 3)], [0x42, 0x58]);
-  assert.equal(source.equals(BufferCompat.from([0x41, 0x42, 0x58, 0x28])), true);
-  assert.equal(source.compare(BufferCompat.from([0x41, 0x42, 0x58, 0x29])), -1);
+  assert.equal(source.equals(BufferCompat.from([0x41, 0x42, 0x59, 0x28])), true);
+  assert.equal(source.compare(BufferCompat.from([0x41, 0x42, 0x5a, 0x28])), -1);
 });
 
 test('Buffer string conversion handles all output encodings and slices', () => {
