@@ -24,8 +24,8 @@ function from(source,mapFn,thisArg) { if(source==null)throw new TypeError('Array
 function of() { var C=typeof this==='function'?this:Array, out=new C(arguments.length);for(var i=0;i<arguments.length;i++)out[i]=arguments[i];out.length=arguments.length;return out; }
 var methods={forEach:forEach,map:map,some:some,every:every,indexOf:indexOf,lastIndexOf:lastIndexOf,reduce:reduce,reduceRight:reduceRight,find:find,findIndex:findIndex};
 var staticMethods={from:from,of:of,isArray:function(value){return Object.prototype.toString.call(value)==='[object Array]';}};
-function detect(g){return !!(g.Array&&g.Array.prototype&&Object.keys(methods).every(function(k){return typeof g.Array.prototype[k]==='function';})&&Object.keys(staticMethods).every(function(k){return typeof g.Array[k]==='function';}));}
-function install(g){var A=g.Array;if(!A)return;Object.keys(methods).forEach(function(k){if(typeof A.prototype[k]!=='function')Object.defineProperty(A.prototype,k,{value:methods[k],configurable:true,writable:true});});Object.keys(staticMethods).forEach(function(k){if(typeof A[k]!=='function')Object.defineProperty(A,k,{value:staticMethods[k],configurable:true,writable:true});});}
+function detect(g){return !!(g.Array&&g.Array.prototype&&['forEach','map','some','every','indexOf','lastIndexOf','reduce','reduceRight','find','findIndex'].every(function(k){return typeof g.Array.prototype[k]==='function';})&&['from','of','isArray'].every(function(k){return typeof g.Array[k]==='function';}));}
+function install(g){var A=g.Array;if(!A)return;['forEach','map','some','every','indexOf','lastIndexOf','reduce','reduceRight','find','findIndex'].forEach(function(k){if(typeof A.prototype[k]!=='function')Object.defineProperty(A.prototype,k,{value:methods[k],configurable:true,writable:true});});['from','of','isArray'].forEach(function(k){if(typeof A[k]!=='function')Object.defineProperty(A,k,{value:staticMethods[k],configurable:true,writable:true});});}
 module.exports={detect:detect,install:install,methods:methods,staticMethods:staticMethods,find:find,findIndex:findIndex,from:from,of:of};
 })(module, module.exports);
 
