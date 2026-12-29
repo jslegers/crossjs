@@ -391,10 +391,10 @@ test('Cache API matches request URLs, Vary headers, keys and cache lifecycle', {
 
     assert.equal(await undici.caches.has(name), true);
     assert.deepEqual(await undici.caches.keys(), [name]);
-    assert.equal(await (await cache.match(url)).text(), 'cached body');
+    assert.equal(await (await cache.match(request)).text(), 'cached body');
     assert.equal(await cache.match('https://cache-api.test/item?version=2'), undefined);
     assert.equal(
-      await (await cache.match('https://cache-api.test/item?version=2', { ignoreSearch: true })).text(),
+      await (await cache.match(new undici.Request('https://cache-api.test/item?version=2', { headers: { accept: 'application/json' } }), { ignoreSearch: true })).text(),
       'cached body'
     );
 
