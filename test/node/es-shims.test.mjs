@@ -42,7 +42,10 @@ test('Number and Math fallbacks use non-coercing predicates and stable hypot',()
   assert.equal(numeric.number.isSafeInteger(9007199254740992),false);
   assert.equal(numeric.math.sign(-0),-0); assert.equal(numeric.math.trunc(-1.9),-1);
   assert.equal(numeric.math.imul(0xffffffff,5),-5); assert.equal(numeric.math.clz32(1),31);
-  assert.equal(numeric.math.hypot(3,4),5); assert.equal(numeric.math.hypot(1e308,1e308),Math.SQRT2*1e308);
+  assert.equal(numeric.math.hypot(3,4),5); assert.equal(numeric.math.hypot(1e308,1e308),Math.SQRT2*1e308); assert.ok(Number.isNaN(numeric.math.hypot(NaN)));
+  assert.equal(numeric.math.acosh(1),0); assert.equal(numeric.math.asinh(-0),-0); assert.equal(numeric.math.atanh(1),Infinity);
+  assert.equal(numeric.math.tanh(Infinity),1); assert.equal(numeric.math.expm1(0),0); assert.equal(numeric.math.log1p(0),0);
+  assert.ok(Number.isFinite(numeric.math.sinh(710))); assert.ok(Number.isFinite(numeric.math.cosh(710)));
 });
 
 test('String classic methods preserve surrogate pairs and validate inputs',()=>{
