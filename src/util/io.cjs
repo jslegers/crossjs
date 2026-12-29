@@ -269,7 +269,22 @@ async function* streamBytes(source, options = {}) {
   if (source && typeof source.getReader === 'function') {
     const reader = source.getReader();
     let completed = false;
-    const abort = () => { reader.cancel(signal.reason).catch(() => {}); };
+    let cancellation;
+    const cancelReader = reason => {
+      if (!cancellation) {
+        try {
+          // Cancellation of a TransformStream pipeline can remain pending while
+          // its writable side is backpressured. Start cancellation, but do not
+          // make generator cleanup wait for that promise.
+          cancellation = Promise.resolve(reader.cancel(reason));
+          cancellation.catch(() => {});
+        } catch (_) {
+          cancellation = Promise.resolve();
+        }
+      }
+      return cancellation;
+    };
+    const abort = () => { cancelReader(signal.reason); };
     signal?.addEventListener('abort', abort, { once: true });
     try {
       while (true) {
@@ -281,7 +296,7 @@ async function* streamBytes(source, options = {}) {
       }
     } finally {
       signal?.removeEventListener('abort', abort);
-      if (!completed) await reader.cancel(signal?.reason).catch(() => {});
+      if (!completed) cancelReader(signal?.reason);
       reader.releaseLock();
     }
     return;
