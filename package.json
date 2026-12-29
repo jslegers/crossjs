@@ -536,6 +536,11 @@
       "require": "./src/util/timing.cjs",
       "import": "./src/util/timing.mjs"
     },
+    "./util/io": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/io.cjs",
+      "import": "./src/util/io.mjs"
+    },
     "./es/array-classic": {
       "require": "./src/es/array-classic.cjs",
       "import": "./src/es/array-classic.mjs",
