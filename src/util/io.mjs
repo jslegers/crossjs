@@ -456,6 +456,21 @@ function writeBytes(value) {
   return new Uint8Array(toUint8Array(value));
 }
 
+/**
+ * Detect self-identifying compression formats.
+ * @publicApi
+ * @module util.io
+ * @function detectCompression
+ * @param {ArrayBuffer | ArrayBufferView} input
+ * @returns {'GZIP'|'ZSTD'|null}
+ */
+function detectCompression(input) {
+  const bytes = toUint8Array(input);
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b && bytes[2] === 8) return 'GZIP';
+  if (bytes[0] === 0x28 && bytes[1] === 0xb5 && bytes[2] === 0x2f && bytes[3] === 0xfd) return 'ZSTD';
+  return null;
+}
+
 function compressionCodec(codec) {
   const name = String(codec || 'gzip').toUpperCase().replace(/[-_]/g, '');
   const aliases = { GZ: 'GZIP', ZLIB: 'ZLIB', DEFLATE: 'DEFLATE', DEFLATERAW: 'DEFLATERAW', RAWDEFLATE: 'DEFLATERAW', BR: 'BROTLI', ZST: 'ZSTD', ZSTANDARD: 'ZSTD' };
@@ -466,7 +481,9 @@ function compressionZlib() {
   catch (_) { return null; }
 }
 async function transformBytes(input, format, direction, options = {}) {
-  const bytes = toUint8Array(input), codec = compressionCodec(format), zlib = compressionZlib();
+  const bytes = toUint8Array(input); let codec = compressionCodec(format); const zlib = compressionZlib();
+  if (codec === 'AUTO') codec = detectCompression(bytes) || 'UNCOMPRESSED';
+  if (codec === 'UNCOMPRESSED') return new Uint8Array(bytes);
   const nodeMethods = { GZIP: ['gzipSync', 'gunzipSync'], ZLIB: ['deflateSync', 'inflateSync'], DEFLATE: ['deflateRawSync', 'inflateRawSync'], DEFLATERAW: ['deflateRawSync', 'inflateRawSync'], BROTLI: ['brotliCompressSync', 'brotliDecompressSync'], ZSTD: ['zstdCompressSync', 'zstdDecompressSync'] };
   const pair = nodeMethods[codec];
   if (!pair) throw new RangeError('Unsupported compression codec: ' + format);
@@ -544,4 +561,4 @@ module.exports = {
 })(module, module.exports);
 
 export default module.exports;
-export const { encodeText, decodeText, encodeJSON, decodeJSON, encodeJSONBytes, decodeJSONBytes, detectDelimiter, parseCSV, stringifyCSV, streamBytes, collectBytes, readBytes, readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes, compressBytes, decompressBytes, createFileAdapter } = module.exports;
+export const { encodeText, decodeText, encodeJSON, decodeJSON, encodeJSONBytes, decodeJSONBytes, detectDelimiter, parseCSV, stringifyCSV, streamBytes, collectBytes, readBytes, readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes, compressBytes, decompressBytes, detectCompression, createFileAdapter } = module.exports;
