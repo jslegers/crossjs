@@ -23,8 +23,8 @@ EventEmitter.prototype.emit = function (name) {
   for (var i = 1; i < n; i++) args[i - 1] = arguments[i];
   if (!a || !a.length) { if (name === 'error') throw (args[0] instanceof Error ? args[0] : new Error('Unhandled error event')); return false; }
   // A single listener needs no defensive copy.
-  if (a.length === 1) a[0].apply(this, args);
-  else { var copy = a.slice(); for (var j = 0; j < copy.length; j++) copy[j].apply(this, args); }
+  if (a.length === 1) { var only = a[0]; if (only.apply(this, args) === this._getOnceReturnValue()) this.removeListener(name, only); }
+  else { var copy = a.slice(); for (var j = 0; j < copy.length; j++) { var current = copy[j]; if (current.apply(this, args) === this._getOnceReturnValue()) this.removeListener(name, current); } }
   return true;
 };
 EventEmitter.prototype.removeListener = function(name,fn){ var a=this._list(name,false); if(!a)return this; for(var i=a.length-1;i>=0;i--) if(a[i]===fn||a[i].listener===fn){var removed=a.splice(i,1)[0];if(!a.length)delete this._events[toKey(name)];this.emit('removeListener',name,removed.listener||removed);break;} return this; };
