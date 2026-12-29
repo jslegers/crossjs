@@ -778,7 +778,7 @@ Collect a byte source into one Uint8Array.
 **Parameters**
 
 - `{unknown} source`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {Promise<Uint8Array>}
 
@@ -820,7 +820,7 @@ Parse JSON text or UTF-8 bytes.
 **Parameters**
 
 - `{string | ArrayBuffer | ArrayBufferView} input`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {unknown}
 
@@ -834,7 +834,7 @@ Parse JSON from UTF-8 bytes.
 **Parameters**
 
 - `{ArrayBuffer | ArrayBufferView} value`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {unknown}
 
@@ -848,7 +848,7 @@ Decode bytes into text.
 **Parameters**
 
 - `{ArrayBuffer | ArrayBufferView} value`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {string}
 
@@ -891,7 +891,7 @@ Serialize a value as JSON text.
 **Parameters**
 
 - `{unknown} value`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {string}
 
@@ -905,7 +905,7 @@ Serialize a value as UTF-8 JSON bytes.
 **Parameters**
 
 - `{unknown} value`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {Uint8Array}
 
@@ -933,7 +933,7 @@ Load CSV from a supported byte source.
 **Parameters**
 
 - `{unknown} source`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {Promise<Array<object | unknown[]>>}
 
@@ -947,7 +947,7 @@ Load JSON from a supported byte source.
 **Parameters**
 
 - `{unknown} source`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {Promise<unknown>}
 
@@ -961,7 +961,7 @@ Parse CSV text into rows or header-keyed records.
 **Parameters**
 
 - `{string} input`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {Array<object | unknown[]>}
 
@@ -975,7 +975,7 @@ Read bytes from a URL, Response, Blob, stream or byte buffer.
 **Parameters**
 
 - `{unknown} source`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {Promise<Uint8Array>}
 
@@ -989,7 +989,7 @@ Read and decode text from a supported byte source.
 **Parameters**
 
 - `{unknown} source`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {Promise<string>}
 
@@ -1003,7 +1003,7 @@ Serialize CSV as UTF-8 bytes.
 **Parameters**
 
 - `{Array<object | unknown[]>} data`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {Uint8Array}
 
@@ -1017,7 +1017,7 @@ Serialize JSON as UTF-8 bytes.
 **Parameters**
 
 - `{unknown} value`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {Uint8Array}
 
@@ -1031,7 +1031,7 @@ Yield byte chunks from a buffer, Blob, Response, ReadableStream or async iterabl
 **Parameters**
 
 - `{unknown} source`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {AsyncGenerator<Uint8Array>}
 
@@ -1045,7 +1045,7 @@ Serialize rows or records as CSV text.
 **Parameters**
 
 - `{Array<object | unknown[]>} data`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {string}
 
@@ -1079,7 +1079,7 @@ Encode text as UTF-8 bytes.
 **Parameters**
 
 - `{string} value`
-- `{object} options?`
+- `{object} [options]`
 
 **Returns:** {Uint8Array}
 
