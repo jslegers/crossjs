@@ -75,6 +75,27 @@ installAll(); // CrossJS Web API polyfills (native APIs are preserved)
 Node compatibility features are implemented in their owning `src/node` modules. The `util` component composes formatting, inspection, type predicates, `parseArgs`, and MIME support; `diagnostics-channel` is implemented as a first-party Node component. Cross-domain byte helpers live under `src/util/`; Node-specific MIME, argument parsing and compatibility helpers stay with the Node util component.
 
 Some algorithms are adapted from Deno and almostnode (MIT). Their notices are retained in `src/node/licenses/`; the implementation sources and build inputs now live with the Node component rather than in a separate vendor tree.
+## Standalone utility library
+
+CrossJS also ships a first-party utility library, separate from compatibility
+installation. Utilities are available through the root API and focused
+`crossjs/util/*` subpaths. Imports are side-effect-free and never patch globals.
+
+| Area | Current scope |
+|---|---|
+| Collections | ArrayList, HashMap, HashSet, Stack, TreeMap, TreeSet, Arrays and LRUCache |
+| Functional and object helpers | Composition, currying, memoization, immutable path access, mapping and matching |
+| Arrays and numbers | Iterable transforms, grouping, ranges, statistics, interpolation and numeric conversion |
+| Strings and dates | Case conversion, escaping, formatting, immutable date arithmetic and intervals |
+| Async | Deferred promises, timeouts, retries, bounded concurrency and debounce/throttle |
+| Bytes and errors | Shared Uint8Array conversion/concatenation and typed CrossJS errors |
+| Random IDs | Cryptographically secure Nano ID-style identifiers; no insecure fallback |
+
+The utility API reference is generated from public JSDoc in `src/util/` as part
+of `npm run docs`. Public utility classes are included alongside functions and
+modules; update source JSDoc rather than editing generated API Markdown.
+See the [utility guide](src/util/README.md) for usage and implementation limits.
+
 ## API and support matrix
 
 The links below point to the API reference and runnable examples for each public
@@ -187,23 +208,3 @@ Only suites that actually ran count as evidence; see `reports/`.
 MIT. Inspired by the modular approach of [core-js](https://github.com/zloirock/core-js/); not affiliated with it.
 
 
-## Standalone utility library
-
-CrossJS also ships a first-party utility library, separate from compatibility
-installation. Utilities are available through the root API and focused
-`crossjs/util/*` subpaths. Imports are side-effect-free and never patch globals.
-
-| Area | Current scope |
-|---|---|
-| Collections | ArrayList, HashMap, HashSet, Stack, TreeMap, TreeSet, Arrays and LRUCache |
-| Functional and object helpers | Composition, currying, memoization, immutable path access, mapping and matching |
-| Arrays and numbers | Iterable transforms, grouping, ranges, statistics, interpolation and numeric conversion |
-| Strings and dates | Case conversion, escaping, formatting, immutable date arithmetic and intervals |
-| Async | Deferred promises, timeouts, retries, bounded concurrency and debounce/throttle |
-| Bytes and errors | Shared Uint8Array conversion/concatenation and typed CrossJS errors |
-| Random IDs | Cryptographically secure Nano ID-style identifiers; no insecure fallback |
-
-The utility API reference is generated from public JSDoc in `src/util/` as part
-of `npm run docs`. Public utility classes are included alongside functions and
-modules; update source JSDoc rather than editing generated API Markdown.
-See the [utility guide](src/util/README.md) for usage and implementation limits.
