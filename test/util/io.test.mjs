@@ -33,6 +33,8 @@ test('CSV parser supports quoting, escaped quotes, CRLF, delimiters and typed va
     { name: 'Grace', notes: 'line one\nline two', count: 4, active: false }
   ]);
   assert.deepEqual(parseCSV('a;b\n1;2', { delimiter: 'auto' }), [{ a: '1', b: '2' }]);
+  assert.throws(() => detectDelimiter('a,b', ['']), TypeError);
+  assert.throws(() => stringifyCSV([], { delimiter: '' }), TypeError);
   assert.deepEqual(parseCSV('a|b\n1|2', { delimiter: '|', headers: false }), [['a', 'b'], ['1', '2']]);
   assert.deepEqual(parseCSV('a,b\n1,2', { headers: false }), [['a', 'b'], ['1', '2']]);
   assert.deepEqual(parseCSV('a,b\n1,2\n\n'), [{ a: '1', b: '2' }]);
