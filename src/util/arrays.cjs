@@ -27,7 +27,7 @@ class Arrays {
       : comparator && typeof comparator.compare === 'function' ? comparator.compare.bind(comparator)
       : undefined;
     const sorted = array.slice(fromIndex, toIndex).sort(compare);
-    array.splice(fromIndex, toIndex - fromIndex, ...sorted);
+    for (let i = 0; i < sorted.length; i++) array[fromIndex + i] = sorted[i];
     return array;
   }
 
