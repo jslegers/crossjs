@@ -547,9 +547,9 @@
       "import": "./src/util/when.mjs"
     },
     "./es/array-classic": {
+      "types": "./types/es-array-classic.d.ts",
       "require": "./src/es/array-classic.cjs",
-      "import": "./src/es/array-classic.mjs",
-      "types": "./types/es-array-classic.d.ts"
+      "import": "./src/es/array-classic.mjs"
     },
     "./es/object-classic": {
       "types": "./types/es-object-classic.d.ts",
