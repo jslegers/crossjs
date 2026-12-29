@@ -43,11 +43,19 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm run test:api
+      - name: Verify vendored Undici behavioural tests
+        if: matrix.node == 22
+        continue-on-error: true
+        run: node --test --test-reporter=spec test/web/undici-vendor.test.mjs test/web/undici-vendor-coverage.test.mjs
       - run: rm -rf reports/*.json
       - run: npm test
       - run: npm run test:bundle
+      # Retain detailed Node 22 c8 data for the upstream vendored Undici conformance run.
       - run: npm run test:coverage
         if: matrix.node == 22
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && matrix.node == 22
+        with: { name: coverage-node-22, path: coverage/, if-no-files-found: ignore }
       - run: npm run test:coverage-unit
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always() && matrix.node == 22
