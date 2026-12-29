@@ -150,7 +150,7 @@ Iterator.prototype.flatMap = function (callback) {
 };
 Iterator.prototype.toArray = function () {
   var source = getIteratorDirect(this), values = [], step;
-  while (!(step = iteratorNext(source)).done) values.push(step.value);
+  try { while (!(step = iteratorNext(source)).done) values.push(step.value); } catch (error) { close(source, error); }
   return values;
 };
 Iterator.prototype.forEach = function (callback) {
