@@ -51,6 +51,31 @@ try {
   if (fs.existsSync(lib)) fs.rmSync(lib, { recursive: true, force: true });
   fs.symlinkSync(path.join(vendor, 'lib'), lib, 'dir');
 
+
+  // Node 22 resolves symlinked entrypoints to their real vendored paths. The
+  // upstream stack-trace and esbuild metafile tests assume a physical checkout,
+  // so adapt only those path assertions for this symlink-backed coverage run.
+  if (Number(process.versions.node.split('.')[0]) === 22) {
+    var stackTraceTest = path.join(checkout, 'test/fetch/client-error-stack-trace.js');
+    var stackTraceSource = fs.readFileSync(stackTraceTest, 'utf8');
+    stackTraceSource = stackTraceSource.replace(
+      "const { sep, basename, join } = require('node:path')",
+      "const { sep, basename, dirname, join } = require('node:path')\nconst { realpathSync } = require('node:fs')"
+    ).replace(
+      "const projectFolder = basename(join(__dirname, '..', '..'))",
+      "const projectFolder = basename(dirname(realpathSync(join(__dirname, '..', '..', 'index.js'))))"
+    );
+    fs.writeFileSync(stackTraceTest, stackTraceSource);
+
+    var bundleParserTest = path.join(checkout, 'test/fetch/bundle-parser.js');
+    var bundleParserSource = fs.readFileSync(bundleParserTest, 'utf8');
+    bundleParserSource = bundleParserSource.replace(
+      "  absWorkingDir: join(__dirname, '../..'),",
+      "  absWorkingDir: join(__dirname, '../..'),\n  preserveSymlinks: true,"
+    );
+    fs.writeFileSync(bundleParserTest, bundleParserSource);
+  }
+
   // The GitHub Actions reporter in upstream Undici assumes stack locations are
   // always present. Vendored paths and Node 22 can legitimately produce a
   // null location, so use the normal terminal reporter in this nested run.

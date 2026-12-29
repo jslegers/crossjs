@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { once } from 'node:events';
+import { PassThrough } from 'node:stream';
 
 const require = createRequire(import.meta.url);
 const supported = Number(process.versions.node.split('.')[0]) >= 22;
@@ -236,4 +237,139 @@ test('WebSocket event classes expose their Web IDL fields and defaults', { skip:
   assert.equal(error.lineno, 3);
   assert.equal(error.colno, 4);
   assert.throws(() => new undici.MessageEvent(), TypeError);
+});
+
+
+test('CacheHandler invalidates unsafe request targets and forwards lifecycle events', { skip: !supported }, () => {
+  const CacheHandler = require('../../modules/web/src/vendor/undici/lib/handler/cache-handler.js');
+  const deleted = [];
+  const events = [];
+  const store = {
+    delete(key) { deleted.push({ ...key }); },
+    createWriteStream() { throw new Error('unexpected cache write'); }
+  };
+  const downstream = {
+    onRequestStart() { events.push('request-start'); },
+    onBodySent() { events.push('body-sent'); },
+    onRequestSent() { events.push('request-sent'); },
+    onResponseStart(_controller, status) { events.push('response-' + status); },
+    onResponseEnd() { events.push('response-end'); }
+  };
+  const controller = {
+    pause() {}, resume() {}, abort() {},
+    get aborted() { return false; },
+    get reason() { return undefined; },
+    rawHeaders: [], rawTrailers: []
+  };
+  const key = {
+    origin: 'https://cache-handler.test',
+    path: '/submit',
+    method: 'POST',
+    headers: {}
+  };
+  const handler = new CacheHandler({ store, type: 'shared' }, key, downstream);
+  handler.onRequestStart(controller, {});
+  handler.onBodySent(Buffer.from('payload'));
+  handler.onRequestSent();
+  handler.onResponseStart(controller, 201, {
+    location: '/created?id=1',
+    'content-location': 'https://cache-handler.test/representation'
+  }, 'Created');
+  handler.onResponseEnd(controller, []);
+
+  assert.ok(deleted.some(item => item.path === '/submit'));
+  assert.ok(deleted.some(item => item.path === '/created?id=1'));
+  assert.ok(deleted.some(item => item.path === '/representation'));
+  assert.ok(deleted.some(item => item.method === 'GET' && item.path === '/submit'));
+  assert.deepEqual(events, ['request-start', 'body-sent', 'request-sent', 'response-201', 'response-end']);
+});
+
+test('CacheHandler refuses credentialed and cross-origin redirect chains', { skip: !supported }, () => {
+  const CacheHandler = require('../../modules/web/src/vendor/undici/lib/handler/cache-handler.js');
+  const writes = [];
+  const store = {
+    delete() {},
+    createWriteStream() { writes.push(true); return new PassThrough(); }
+  };
+  const controller = {
+    pause() {}, resume() {}, abort() {},
+    get aborted() { return false; },
+    get reason() { return undefined; },
+    rawHeaders: [], rawTrailers: []
+  };
+  const headers = { 'cache-control': 'public, max-age=60' };
+
+  const credentialed = new CacheHandler({ store, type: 'shared' }, {
+    origin: 'https://cache-handler.test',
+    path: '/alias',
+    method: 'GET',
+    headers: { authorization: 'Bearer secret' }
+  }, {});
+  credentialed.onRequestStart(controller, {
+    history: [new URL('https://cache-handler.test/alias'), new URL('https://cache-handler.test/profile')]
+  });
+  credentialed.onResponseStart(controller, 200, headers, 'OK');
+
+  const crossOrigin = new CacheHandler({ store, type: 'shared' }, {
+    origin: 'https://cache-handler.test',
+    path: '/asset',
+    method: 'GET',
+    headers: {}
+  }, {});
+  crossOrigin.onRequestStart(controller, {
+    history: [new URL('https://cache-handler.test/asset'), new URL('https://other.test/asset')]
+  });
+  crossOrigin.onResponseStart(controller, 200, headers, 'OK');
+  assert.equal(writes.length, 0);
+});
+
+test('CacheHandler stores cacheable responses and streams response bodies', { skip: !supported }, async () => {
+  const CacheHandler = require('../../modules/web/src/vendor/undici/lib/handler/cache-handler.js');
+  const stream = new PassThrough();
+  const stored = [];
+  const received = [];
+  const store = {
+    delete() {},
+    createWriteStream(key, value) {
+      stored.push({ key, value });
+      return stream;
+    }
+  };
+  const controller = {
+    pause() { received.push('pause'); },
+    resume() { received.push('resume'); },
+    abort() {},
+    get aborted() { return false; },
+    get reason() { return undefined; },
+    rawHeaders: [], rawTrailers: []
+  };
+  const downstream = {
+    onResponseStart(_controller, status) { received.push('status:' + status); },
+    onResponseData(_controller, chunk) { received.push(chunk.toString()); },
+    onResponseEnd() { received.push('end'); }
+  };
+  const handler = new CacheHandler({ store, type: 'private' }, {
+    origin: 'https://cache-handler.test',
+    path: '/fresh',
+    method: 'GET',
+    headers: {}
+  }, downstream);
+
+  handler.onRequestStart(controller, {});
+  handler.onResponseStart(controller, 200, {
+    'cache-control': 'max-age=60',
+    'content-type': 'text/plain',
+    connection: 'keep-alive, x-hop',
+    'x-hop': 'remove-me',
+    etag: '"fresh"'
+  }, 'OK');
+  const finished = once(stream, 'finish');
+  handler.onResponseData(controller, Buffer.from('cached'));
+  handler.onResponseEnd(controller, []);
+  await finished;
+
+  assert.equal(stored.length, 1);
+  assert.equal(stored[0].value.etag, '"fresh"');
+  assert.equal(stored[0].value.headers['x-hop'], undefined);
+  assert.deepEqual(received, ['status:200', 'cached', 'end']);
 });
