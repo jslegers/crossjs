@@ -68,10 +68,10 @@ test('readline callback questions support AbortSignal cancellation', () => {
   rl.close();
   const closingInput = new PassThrough();
   const closing = readline.createInterface({ input: closingInput });
-  const pendingController = new AbortController();
-  closing.question('Close? ', { signal: pendingController.signal }, () => {});
-  assert.equal(pendingController.signal.listenerCount, undefined);
+  const signal = { aborted: false, removed: false, addEventListener() {}, removeEventListener() { this.removed = true; } };
+  closing.question('Close? ', { signal }, () => {});
   closing.close();
+  assert.equal(signal.removed, true);
   assert.equal(closing._question.length, 0);
 });
 
