@@ -67,14 +67,14 @@ async function createZip(entries, options = {}) {
     const local = new Uint8Array(30 + nameBytes.length + packed.length);
     const lv = new DataView(local.buffer);
     put32(lv, 0, LOCAL); put16(lv, 4, 20); put16(lv, 6, 0x0800); put16(lv, 8, method);
-    put32(lv, 14, checksum); put32(lv, 18, packed.length); put32(lv, 22, input.length);
+    put16(lv, 10, 0); put16(lv, 12, 0x21); put32(lv, 14, checksum); put32(lv, 18, packed.length); put32(lv, 22, input.length);
     put16(lv, 26, nameBytes.length); put16(lv, 28, 0);
     local.set(nameBytes, 30); local.set(packed, 30 + nameBytes.length);
     locals.push(local);
     const central = new Uint8Array(46 + nameBytes.length);
     const cv = new DataView(central.buffer);
     put32(cv, 0, CENTRAL); put16(cv, 4, 0x031e); put16(cv, 6, 20); put16(cv, 8, 0x0800);
-    put16(cv, 10, method); put32(cv, 16, checksum); put32(cv, 20, packed.length); put32(cv, 24, input.length);
+    put16(cv, 10, method); put16(cv, 12, 0); put16(cv, 14, 0x21); put32(cv, 16, checksum); put32(cv, 20, packed.length); put32(cv, 24, input.length);
     put16(cv, 28, nameBytes.length); put16(cv, 30, 0); put16(cv, 32, 0); put16(cv, 34, 0);
     put32(cv, 38, entry.directory ? 0x10 : 0); put32(cv, 42, offset);
     central.set(nameBytes, 46); centrals.push(central);
@@ -136,7 +136,10 @@ function readZip(input, options = {}) {
         const dataOffset = localOffset + 30 + localNameLength + localExtraLength;
         checkRange(bytes, dataOffset, compressedSize, 'entry data');
         const packed = bytes.subarray(dataOffset, dataOffset + compressedSize);
-        const result = method === 0 ? new Uint8Array(packed) : await decompressBytes(packed, 'deflate-raw', { maxBytes: Math.min(maxEntryBytes, extractOptions.maxBytes ?? maxEntryBytes), outputLength: size });
+        const outputLimit = extractOptions.maxBytes == null ? maxEntryBytes : extractOptions.maxBytes;
+        if (!Number.isSafeInteger(outputLimit) || outputLimit < 0) throw new RangeError('maxBytes must be a non-negative safe integer');
+        if (size > outputLimit) throw new RangeError('ZIP entry exceeds maxBytes');
+        const result = method === 0 ? new Uint8Array(packed) : await decompressBytes(packed, 'deflate-raw', { maxBytes: outputLimit, outputLength: size });
         if (result.length !== size) throw new Error('ZIP entry size mismatch: ' + name);
         if (options.checkCRC !== false && crc32(result) !== checksum) throw new Error('ZIP entry CRC32 mismatch: ' + name);
         return result;
