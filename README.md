@@ -121,6 +121,19 @@ The JavaScript renderer is not pixel-identical to Cairo, and writes uncompressed
 `DOMMatrix` and `DOMPoint` are partial: strings may use only `matrix()` and
 `matrix3d()`, and there is no `DOMMatrixReadOnly`.
 
+## Tensor utilities
+
+`crossjs/util/tensor` provides low-level shape, stride, broadcasting, axis, dtype and
+layout helpers, generated from vendored [TensorFlow.js](https://github.com/tensorflow/tfjs)
+sources (Apache-2.0). It has no tensors, ops, backends or models: it is a base for a
+machine learning library to build on. It needs no Node.js or browser APIs.
+
+```js
+import { assertAndGetBroadcastShape, computeStrides } from 'crossjs/util/tensor';
+assertAndGetBroadcastShape([3, 1], [1, 4]); // [3, 4]
+computeStrides([2, 3, 4]); // [12, 4]
+```
+
 ## API and support matrix
 
 The links below point to the API reference and runnable examples for each public

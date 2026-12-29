@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import * as playwright from "playwright";
 
 const engine = process.argv[2] || "chromium";
-const root = fileURLToPath(new URL("../../modules", import.meta.url));
+const root = fileURLToPath(new URL("../../src", import.meta.url));
 const server = createServer(async (req, res) => {
   const file = resolve(root, "." + req.url.split("?")[0]);
   if (req.url === "/") { res.writeHead(200, { "content-type": "text/html" }); return res.end("<!doctype html>"); }
@@ -27,8 +27,16 @@ try {
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
   const report = await page.evaluate(async () => {
-    const apis = await import("/web/src/browser-apis.js");
+    const apis = await import("/web/browser-apis.js");
+    const check = "t.assertAndGetBroadcastShape([3, 1], [1, 4]).join() + '|' + t.computeStrides([2, 3, 4]).join()";
+    const tensor = await import("/util/tensor.mjs");
+    const worker = new Worker(URL.createObjectURL(new Blob(
+      [`import('${location.origin}/util/tensor.mjs').then(t => postMessage(${check}))`], { type: "text/javascript" })));
+    const inWorker = await new Promise((resolve, reject) => { worker.onmessage = e => resolve(e.data); worker.onerror = () => reject(new Error("worker failed")); });
+    worker.terminate();
     return {
+      tensor: new Function("t", `return ${check}`)(tensor),
+      tensorInWorker: inWorker,
       streams: apis.streamsSupport(),
       wasm: apis.wasmSupport(),
       crypto: apis.webCryptoSupport(),
@@ -37,7 +45,7 @@ try {
     };
   });
   console.log(JSON.stringify({ browser: engine, report }, null, 2));
-  if (!report.streams.readable || !report.wasm.present || !report.fetch) throw new Error("Smoke assertions failed");
+  if (report.tensor !== "3,4|12,4" || report.tensorInWorker !== "3,4|12,4" || !report.streams.readable || !report.wasm.present || !report.fetch) throw new Error("Smoke assertions failed");
   console.log(engine + " smoke OK");
 } finally {
   await browser?.close();

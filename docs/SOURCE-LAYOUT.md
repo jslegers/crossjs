@@ -27,6 +27,8 @@ CrossJS does not bundle an HTTP/WebSocket runtime under `src/web/vendor`. Native
 
 `src/node/vendor/node-canvas/` holds node-canvas's native source (see its README for the changes made). `npm run generate` builds `src/web/geometry.js` from it, with the patches listed in `scripts/build-canvas.cjs`.
 
+`src/util/vendor/tfjs/` holds unmodified TensorFlow.js utility sources. `scripts/build-tensor.cjs` builds `src/util/tensor.cjs` and `tensor.mjs` from them.
+
 ## Source, generated files and public paths
 
 - Edit maintained implementations under `src/`; do not recreate a parallel `modules/` source tree.

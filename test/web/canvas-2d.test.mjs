@@ -3,6 +3,16 @@ import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { createCanvas, canvasToPNG, DOMMatrix } from 'crossjs/web/canvas';
 
+// zlib.crc32 does not exist on Node 18.
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let i = 0; i < 8; i++) crc = crc & 1 ? (crc >>> 1) ^ 0xedb88320 : crc >>> 1;
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
 async function make(width = 20, height = 20) {
   const canvas = await createCanvas(width, height, { backend: 'javascript' });
   return [canvas, canvas.getContext('2d')];
@@ -115,7 +125,7 @@ test('PNG output is valid for images larger than one deflate block', async () =>
   const raw = zlib.inflateSync(png.subarray(41, 41 + length));
   assert.equal(raw.length, 801 * 100);
   assert.deepEqual([...raw.subarray(raw.length - 4)], [0, 255, 0, 255]);
-  assert.equal(png.readUInt32BE(41 + length), zlib.crc32(png.subarray(37, 41 + length)));
+  assert.equal(png.readUInt32BE(41 + length), crc32(png.subarray(37, 41 + length)));
   assert.match(canvas.toDataURL(), /^data:image\/png;base64,iVBOR/);
 });
 

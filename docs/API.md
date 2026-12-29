@@ -1543,3 +1543,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./es/function-bind` | types: `./types/es-function-bind.d.ts`<br>require: `./src/es/function-bind.cjs`<br>import: `./src/es/function-bind.mjs` |
 | `./web/canvas` | import: `./src/web/canvas.js`<br>require: `./src/web/cjs/canvas.cjs` |
 | `./util/traits` | types: `./types/util.d.ts`<br>require: `./src/util/traits.cjs`<br>import: `./src/util/traits.mjs` |
+| `./util/tensor` | types: `./types/util-tensor.d.ts`<br>require: `./src/util/tensor.cjs`<br>import: `./src/util/tensor.mjs` |

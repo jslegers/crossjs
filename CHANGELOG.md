@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased — Expanded standalone utility library
+- Added `crossjs/util/tensor`, built from vendored TensorFlow.js shape and dtype utilities.
+- Fixed the browser smoke test still serving the removed `modules/` folder.
 - Canvas: vendored node-canvas native source (`npm run build:canvas`), added a JavaScript renderer, and removed the optional `canvas` peer dependency.
 - Document the standalone utility API as a first-class project component in the main README, including the complete current utility areas and generated JSDoc reference workflow.
 - Extend throttling with configurable leading/trailing execution, result preservation and an explicit flush operation.
