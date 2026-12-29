@@ -842,7 +842,7 @@ Create a promise together with externally controlled, idempotent settlement func
 **Module:** `util.timing`
 **Source:** `src/util/timing.cjs`
 
-Create a promise together with externally controlled, idempotent settlement functions.
+Throttle calls with configurable leading/trailing execution. The latest pending call is retained. The returned function exposes cancel(), flush() and pending().
 
 **Parameters**
 
