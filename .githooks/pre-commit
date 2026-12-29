@@ -2,7 +2,7 @@
 set -eu
 # Regenerate generated ESM adapters and public API references before consistency checks.
 npm run generate
-git add src/es/*.mjs src/node/buffer.mjs src/node/events.mjs src/node/os.mjs src/node/path.mjs src/node/process.mjs src/node/string-decoder.mjs src/node/readline.mjs src/node/timers.mjs src/node/util.mjs src/web/polyfills/abort-controller.mjs src/web/polyfills/blob.mjs src/web/polyfills/form-data.mjs src/web/polyfills/streams.mjs src/web/polyfills/text-encoding.mjs src/web/polyfills/url.mjs
+git add src/node/deno-bootstrap.mjs src/node/util-*.cjs src/node/util-*.mjs src/node/diagnostics-channel.cjs src/node/diagnostics-channel.mjs src/es/*.mjs src/node/buffer.mjs src/node/events.mjs src/node/os.mjs src/node/path.mjs src/node/process.mjs src/node/string-decoder.mjs src/node/readline.mjs src/node/timers.mjs src/node/util.mjs src/web/polyfills/abort-controller.mjs src/web/polyfills/blob.mjs src/web/polyfills/form-data.mjs src/web/polyfills/streams.mjs src/web/polyfills/text-encoding.mjs src/web/polyfills/url.mjs
 npm run docs
 npm run docs:web
 npm run test:api

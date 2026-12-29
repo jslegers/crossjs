@@ -17,6 +17,7 @@
 | `node.assert` | node | partial |
 | `node.buffer` | node | partial |
 | `node.crypto` | node | planned |
+| `node.diagnostics-channel` | node | partial |
 | `node.events` | node | partial |
 | `node.os` | node | partial |
 | `node.path` | node | partial |

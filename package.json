@@ -73,14 +73,15 @@
     "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
     "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
-    "generate": "node scripts/generate-esm.cjs",
-    "test:generated": "node scripts/generate-esm.cjs --check",
+    "generate": "node scripts/build-vendor.cjs && node scripts/generate-esm.cjs",
+    "test:generated": "node scripts/build-vendor.cjs --check && node scripts/generate-esm.cjs --check",
     "bench": "node bench/suite.mjs",
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
     "bench:web:compare:node": "node bench/web/compare.mjs",
     "report:quality": "node scripts/generate-quality-report.cjs",
-    "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs"
+    "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
+    "vendor:build": "node scripts/build-vendor.cjs"
   },
   "engines": {
     "node": ">=18"
@@ -440,11 +441,16 @@
     "./web/core-js": {
       "require": "./src/web/core-js.cjs",
       "import": "./src/web/core-js.mjs"
+    },
+    "./node/diagnostics-channel": {
+      "require": "./src/node/diagnostics-channel.cjs",
+      "import": "./src/node/diagnostics-channel.mjs"
     }
   },
   "sideEffects": false,
   "devDependencies": {
     "c8": "12.0.0",
+    "esbuild": "0.25.10",
     "playwright": "1.63.0"
   }
 }

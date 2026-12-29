@@ -68,7 +68,7 @@
       "id": "node.buffer",
       "domain": "node",
       "status": "partial",
-      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1–6 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
+      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1\u20136 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
       "spec": null,
       "support": {
         "node": {},
@@ -179,6 +179,17 @@
       "domain": "node",
       "status": "partial",
       "notes": "Subset of node:querystring.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.diagnostics-channel",
+      "domain": "node",
+      "status": "partial",
+      "notes": "Built from Deno's polyfill; no AsyncLocalStorage propagation is provided by CrossJS.",
       "spec": null,
       "support": {
         "node": {},

@@ -69,6 +69,18 @@ and `install({ features })` do not use it.
 Neither adds Temporal, Intl, Proxy, fetch or Streams. core-js has no Node.js or
 runtime modules.
 
+## Features built from vendored projects
+
+`src/vendor` holds unmodified files from [Deno](https://github.com/denoland/deno) and
+[almostnode](https://github.com/macaly/almostnode) (both MIT). `npm run vendor:build`
+turns them into modules in `src/node`.
+
+- `crossjs/node/util` gains `parseArgs`, `MIMEType` and `MIMEParams` (Deno), and
+  `promisify`, `callbackify`, `inspect`, `stripVTControlCharacters` and type
+  predicates (almostnode). `inspect` is a simplified version, not Node's output,
+  and `promisify` does not honour `util.promisify.custom`.
+- `crossjs/node/diagnostics-channel` (Deno).
+
 ## API and support matrix
 
 The links below point to the API reference and runnable examples for each public

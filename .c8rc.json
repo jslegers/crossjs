@@ -6,6 +6,7 @@
   ],
   "exclude": [
     "**/*.d.ts",
+    "src/vendor/**",
     "src/*/vendor/core-js/**",
     "src/web/vendor/undici/lib/milo/no-simd.js",
     "src/web/vendor/undici/**"

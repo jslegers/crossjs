@@ -2,6 +2,7 @@
 
 ## Unreleased — Runtime foundations hardening
 
+- Added `util.parseArgs`, `MIMEType`, `promisify`, `callbackify`, `inspect` and `diagnostics_channel`, built from vendored Deno and almostnode sources.
 - Moved all source into `src/{es,node,runtime,web}` and removed `modules/`. Public package exports are unchanged; deep file paths are not.
 - Added an ES2025 synchronous Iterator Helpers subset (`Iterator.from`, lazy map/filter/take/drop/flatMap and terminal helpers) with iterator closing on early exit and callback errors.
 - Added a Node `readline` subset for stream line parsing, split UTF-8 input, CRLF handling, prompt/question callbacks, promises questions, AbortSignal cancellation and async iteration; TTY editing and completers remain out of scope.

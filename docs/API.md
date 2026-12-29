@@ -608,3 +608,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/readline/promises` | types: `./types/node-readline-promises.d.ts`<br>require: `./src/node/readline-promises.cjs`<br>import: `./src/node/readline-promises.mjs` |
 | `./es/core-js` | require: `./src/es/core-js.cjs`<br>import: `./src/es/core-js.mjs` |
 | `./web/core-js` | require: `./src/web/core-js.cjs`<br>import: `./src/web/core-js.mjs` |
+| `./node/diagnostics-channel` | require: `./src/node/diagnostics-channel.cjs`<br>import: `./src/node/diagnostics-channel.mjs` |
