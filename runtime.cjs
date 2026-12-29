@@ -6,4 +6,5 @@ const compression=require('./src/runtime/compression.cjs');
 const {createSandbox}=require('./src/runtime/sandbox.cjs');
 const {PackageInstaller}=require('./src/runtime/package-installer.cjs');
 const {PersistentVirtualFS}=require('./src/runtime/persistent-fs.cjs');
-module.exports={VirtualFS,createWorkerClient,transfer,createCrypto,compress:compression.compress,decompress:compression.decompress,createSandbox,PackageInstaller,PersistentVirtualFS};
+const featureLoader=require('./src/runtime/feature-loader.cjs');
+module.exports={VirtualFS,createWorkerClient,transfer,createCrypto,compress:compression.compress,decompress:compression.decompress,createSandbox,PackageInstaller,PersistentVirtualFS,...featureLoader};
