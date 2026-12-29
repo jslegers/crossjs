@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { throttle } from '../../src/util/timing.mjs';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const cjsThrottle = require('../../src/util/timing.cjs').throttle;
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -58,4 +61,14 @@ test('throttle cancel drops pending work and validates options', async () => {
   assert.deepEqual(calls, [1]);
   assert.equal(fn.pending(), false);
   assert.throws(() => throttle(() => {}, 1, null), /options must be an object/);
+});
+
+test('CommonJS throttle exposes the same flush and cancellation contract', () => {
+  const calls = [];
+  const fn = cjsThrottle(value => { calls.push(value); return value * 3; }, 100);
+  assert.equal(fn(2), 6);
+  fn(5);
+  assert.equal(fn.flush(), 15);
+  assert.deepEqual(calls, [2, 5]);
+  fn.cancel();
 });
