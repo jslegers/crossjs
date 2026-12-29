@@ -32,7 +32,7 @@ test('map, filter, take, drop and flatMap compose lazily', () => {
   assert.deepEqual(Iterator.from([1, 2, 3]).take('2').toArray(), [1, 2]);
   assert.deepEqual(Iterator.from([1, 2, 3]).drop('1').toArray(), [2, 3]);
   assert.throws(() => Iterator.from([]).take(-1), RangeError);
-  assert.throws(() => Iterator.from([]).drop(1.5), RangeError);
+  assert.deepEqual(Iterator.from([1, 2, 3]).drop(1.5).toArray(), [2, 3]);
   assert.throws(() => Iterator.from([]).map(null), TypeError);
 });
 
