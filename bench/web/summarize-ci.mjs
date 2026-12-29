@@ -75,7 +75,7 @@ md += "\nOverhead = polyfill/native × 100%; lower latency is faster. These are 
 md += `\n## Interpretation\n\n`;
 md += `- **baseline** Node runs: host WebAssembly + vendored undici; no Dawn/WebGPU package, no Wasmtime CLI required.\n`;
 md += `- **with-natives** Node runs: optional \`webgpu\` (Dawn) and/or Wasmtime CLI when install succeeds on the runner.\n`;
-md += `- **browser-*** runs: native \`fetch\` / \`WebAssembly\` / \`navigator.gpu\` (when available) measured in Chromium/Firefox/WebKit via Playwright.\n`;
+md += `- **browser-*** runs: native \`fetch\` / \`WebAssembly\` / \`navigator.gpu\` (when available) measured in Chromium/Firefox/WebKit/Edge via Playwright.\n`;
 md += `- Compare the same bench names across profiles; browser native is the reference for web runtime speed.\n`;
 
 const out = new URL("./out/summary.md", import.meta.url);
