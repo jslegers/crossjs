@@ -96,7 +96,7 @@ The utility API reference is generated from public JSDoc in `src/util/` as part
 of `npm run docs`. Public utility classes are included alongside functions and
 modules; update source JSDoc rather than editing generated API Markdown.
 See the [utility guide](src/util/README.md) for usage and implementation limits.
-=======
+
 ## Canvas
 
 `crossjs/web/canvas` uses `OffscreenCanvas` or a canvas element where the host has
@@ -225,7 +225,3 @@ Only suites that actually ran count as evidence; see `reports/`.
 
 MIT. Inspired by the modular approach of [core-js](https://github.com/zloirock/core-js/); not affiliated with it.
 
-## Standalone utility library
-
-CrossJS includes modular low-level helpers under `crossjs/util/*` for arrays, functions, objects, numbers, strings, async workflows, dates, secure IDs and platform-neutral I/O. The I/O module provides UTF-8/JSON codecs, CSV parsing and serialization, bounded byte-stream collection, URL/Blob/Response readers, native compression streams and injected filesystem adapters. It does not vendor NumPy, pandas, Arrow or Parquet engines. Utilities do not patch globals. See [the utility guide](src/util/README.md).
-=======
