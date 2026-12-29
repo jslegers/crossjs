@@ -180,7 +180,7 @@ test('WASI context covers argv, environment, clocks, descriptors and exit', () =
   assert.equal(view.getUint32(4, true), 10);
   wasi.exports.args_get(8, 32);
   assert.equal(view.getUint32(8, true), 32);
-  assert.equal(new TextDecoder().decode(bytes.slice(32, 41)), 'crossjs\0');
+  assert.equal(new TextDecoder().decode(bytes.slice(32, 40)), 'crossjs\0');
   wasi.exports.environ_sizes_get(16, 20);
   assert.equal(view.getUint32(16, true), 1);
   wasi.exports.environ_get(24, 48);
