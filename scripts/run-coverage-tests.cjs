@@ -39,10 +39,12 @@ var timeoutMs = Number(process.env.CROSSJS_COVERAGE_TEST_TIMEOUT_MS || 900000);
 if (!Number.isFinite(timeoutMs) || timeoutMs < 1000) timeoutMs = 900000;
 var child = childProcess.spawn(process.execPath, args, {
   cwd: root,
-  stdio: ['ignore', 'inherit', 'inherit'],
+  stdio: ['ignore', 'pipe', 'pipe'],
   detached: process.platform !== 'win32'
 });
 var timedOut = false;
+var stdout = '';
+var stderr = '';
 var killTimer;
 var cancelledSignal = null;
 var timer = setTimeout(function () {
@@ -75,6 +77,15 @@ function terminate(signal) {
 process.on('SIGINT', function () { terminate('SIGINT'); });
 process.on('SIGTERM', function () { terminate('SIGTERM'); });
 
+child.stdout.on('data', function (chunk) {
+  stdout += chunk.toString();
+  process.stdout.write(chunk);
+});
+child.stderr.on('data', function (chunk) {
+  stderr += chunk.toString();
+  process.stderr.write(chunk);
+});
+
 child.on('error', function (error) {
   clearTimeout(timer);
   if (killTimer) clearTimeout(killTimer);
@@ -84,6 +95,48 @@ child.on('error', function (error) {
 child.on('close', function (status, signal) {
   clearTimeout(timer);
   if (killTimer) clearTimeout(killTimer);
+
+  function count(name) {
+    var match = stdout.match(new RegExp('^# ' + name + ' (\\d+)$', 'm'));
+    return match ? Number(match[1]) : null;
+  }
+  var lines = stdout.split(/\r?\n/);
+  var failures = [];
+  for (var i = 0; i < lines.length; i++) {
+    if (/^\s*not ok \d+ - /.test(lines[i]) && lines[i].indexOf('# TODO') === -1) {
+      var detail = [lines[i]];
+      for (var j = i + 1; j < lines.length; j++) {
+        detail.push(lines[j]);
+        if (lines[j].trim() === '...') break;
+      }
+      failures.push(detail.join('\n'));
+    }
+  }
+
+  process.stdout.write('\n=== Coverage test summary (' + process.version + ') ===\n');
+  process.stdout.write('Result: ' + (!timedOut && status === 0 && !cancelledSignal ? 'PASSED' : 'FAILED') +
+    ' | tests: ' + (count('tests') == null ? 'unknown' : count('tests')) +
+    ' | passed: ' + (count('pass') == null ? 'unknown' : count('pass')) +
+    ' | failed: ' + (count('fail') == null ? 'unknown' : count('fail')) +
+    ' | skipped: ' + (count('skipped') == null ? 'unknown' : count('skipped')) + '\n');
+
+  if (failures.length) {
+    process.stdout.write('\nFailed tests and diagnostics:\n');
+    failures.forEach(function (failure, index) {
+      process.stdout.write('\n' + (index + 1) + ') ' + failure + '\n');
+    });
+  } else if (timedOut) {
+    process.stdout.write('Timeout: complete coverage suite exceeded ' + timeoutMs + ' ms.\n');
+  } else if (cancelledSignal) {
+    process.stdout.write('Cancelled by ' + cancelledSignal + '.\n');
+  } else if (status !== 0) {
+    process.stdout.write('No TAP failure record was emitted. Process status: ' + status +
+      (signal ? ' (' + signal + ')' : '') + '.\n');
+    if (stderr.trim()) process.stdout.write('\nCaptured stderr:\n' + stderr.trim() + '\n');
+  } else {
+    process.stdout.write('No failed tests.\n');
+  }
+
   if (cancelledSignal) process.exitCode = cancelledSignal === 'SIGINT' ? 130 : 143;
   else if (timedOut) process.exitCode = 124;
   else if (status !== 0) {
