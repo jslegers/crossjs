@@ -16,7 +16,7 @@ export function structuredClonePolyfill(value, options, target = globalThis) {
     return target.structuredClone(value, options);
   }
   if (options && options.transfer && options.transfer.length) {
-    throw cloneError("Transfer lists require native structuredClone");
+    throw cloneError("transfer lists require native structuredClone");
   }
   return structuredCloneSync(value, target);
 }
@@ -161,10 +161,10 @@ export function installStructuredClone(target = globalThis) {
   if (typeof target.structuredClone === "function") return { installed: [] };
   target.structuredClone = function structuredClone(value, options) {
     if (options && options.transfer && options.transfer.length) {
-      throw new DOMExceptionCompat("Transfer list requires native structuredClone", "DataCloneError");
+      throw new DOMExceptionCompat("transfer list requires native structuredClone", "DataCloneError");
     }
     try {
-      return structuredCloneSync(value, target);
+      return cloneValue(value, new WeakMap());
     } catch (error) {
       if (error && error.name === "DataCloneError") throw error;
       throw new DOMExceptionCompat("Failed to clone", "DataCloneError");
