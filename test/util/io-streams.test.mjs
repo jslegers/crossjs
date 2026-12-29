@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   streamBytes, collectBytes, readBytes, readText, loadJSON, loadCSV,
-  compressBytes, decompressBytes, encodeJSONBytes, saveCSV
+  compressBytes, decompressBytes, detectCompression, encodeJSONBytes, saveCSV
 } from '../../src/util/io.mjs';
 
 const encoder = new TextEncoder();
@@ -102,4 +102,7 @@ test('native compression streams round-trip supported formats', async t => {
   const compressed = await compressBytes(bytes, 'gzip');
   assert.ok(compressed.byteLength < bytes.byteLength);
   assert.deepEqual(await decompressBytes(compressed, 'gzip'), bytes);
+  assert.equal(detectCompression(compressed), 'GZIP');
+  assert.deepEqual(await decompressBytes(compressed, 'auto'), bytes);
+  await assert.rejects(compressBytes(bytes, 'unknown'), RangeError);
 });
