@@ -211,3 +211,10 @@ components when CrossJS has the corresponding data structures.
 (`sizeFromShape`, `computeStrides`, `squeezeShape`), broadcasting (`assertAndGetBroadcastShape`),
 axis, concatenation, dtype and batch/space layout helpers from TensorFlow.js. `types/util-tensor.d.ts`
 lists every signature. See [`vendor/tfjs/README.md`](vendor/tfjs/README.md) for the source and licence.
+
+## Machine learning math
+
+`crossjs/util/ml` is a separate subpath; `crossjs/util` does not re-export it. `types/util-ml.d.ts`
+lists every signature. Give `softmax`, `log_softmax` and `medianFilter` floating-point or typed
+input as declared. `Random` is reproducible and must not be used for secrets. See
+[`vendor/transformers/README.md`](vendor/transformers/README.md) for the source and licence.

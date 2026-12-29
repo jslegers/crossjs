@@ -1609,3 +1609,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./io/zip` | types: `./types/io.d.ts`<br>require: `./src/io/zip.cjs`<br>import: `./src/io/zip.mjs` |
 | `./io/bzip2` | types: `./types/io.d.ts`<br>require: `./src/io/bzip2.cjs`<br>import: `./src/io/bzip2.mjs` |
 | `./util/tensor` | types: `./types/util-tensor.d.ts`<br>require: `./src/util/tensor.cjs`<br>import: `./src/util/tensor.mjs` |
+| `./util/ml` | types: `./types/util-ml.d.ts`<br>require: `./src/util/ml.cjs`<br>import: `./src/util/ml.mjs` |

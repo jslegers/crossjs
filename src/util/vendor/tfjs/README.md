@@ -5,4 +5,4 @@ at commit 9f67a8b1fd07e0c63fc01e8901143002b44d6146 (Apache-2.0, see `LICENSE`):
 shape, stride, broadcasting, axis, dtype and layout helpers. No ops, backends or models.
 
 `npm run generate` builds `src/util/tensor.cjs` and `tensor.mjs` from these files
-with `scripts/build-tensor.cjs`, which chooses what is exported.
+with `scripts/build-util-vendor.cjs`, which chooses what is exported.

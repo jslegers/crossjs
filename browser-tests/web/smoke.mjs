@@ -30,6 +30,12 @@ try {
     const apis = await import("/web/browser-apis.js");
     const check = "t.assertAndGetBroadcastShape([3, 1], [1, 4]).join() + '|' + t.computeStrides([2, 3, 4]).join()";
     const tensor = await import("/util/tensor.mjs");
+    const mlCheck = "[m.dot([1, 2], [3, 4]), new m.Random(42).random()].join()";
+    const ml = await import("/util/ml.mjs");
+    const mlWorker = new Worker(URL.createObjectURL(new Blob(
+      [`import('${location.origin}/util/ml.mjs').then(m => postMessage(${mlCheck}))`], { type: "text/javascript" })));
+    const mlInWorker = await new Promise((resolve, reject) => { mlWorker.onmessage = e => resolve(e.data); mlWorker.onerror = () => reject(new Error("worker failed")); });
+    mlWorker.terminate();
     const worker = new Worker(URL.createObjectURL(new Blob(
       [`import('${location.origin}/util/tensor.mjs').then(t => postMessage(${check}))`], { type: "text/javascript" })));
     const inWorker = await new Promise((resolve, reject) => { worker.onmessage = e => resolve(e.data); worker.onerror = () => reject(new Error("worker failed")); });
@@ -37,6 +43,8 @@ try {
     return {
       tensor: new Function("t", `return ${check}`)(tensor),
       tensorInWorker: inWorker,
+      ml: new Function("m", `return ${mlCheck}`)(ml),
+      mlInWorker,
       streams: apis.streamsSupport(),
       wasm: apis.wasmSupport(),
       crypto: apis.webCryptoSupport(),
@@ -45,7 +53,7 @@ try {
     };
   });
   console.log(JSON.stringify({ browser: engine, report }, null, 2));
-  if (report.tensor !== "3,4|12,4" || report.tensorInWorker !== "3,4|12,4" || !report.streams.readable || !report.wasm.present || !report.fetch) throw new Error("Smoke assertions failed");
+  if (report.ml !== "11,0.6394267984578837" || report.mlInWorker !== report.ml || report.tensor !== "3,4|12,4" || report.tensorInWorker !== "3,4|12,4" || !report.streams.readable || !report.wasm.present || !report.fetch) throw new Error("Smoke assertions failed");
   console.log(engine + " smoke OK");
 } finally {
   await browser?.close();

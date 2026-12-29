@@ -1,4 +1,4 @@
-// GENERATED from src/util/vendor/tfjs by scripts/build-tensor.cjs. Do not edit.
+// GENERATED from src/util/vendor/tfjs by scripts/build-util-vendor.cjs. Do not edit.
 // Copyright Google LLC. Apache License 2.0: see src/util/vendor/tfjs/LICENSE.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;

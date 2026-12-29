@@ -134,6 +134,20 @@ assertAndGetBroadcastShape([3, 1], [1, 4]); // [3, 4]
 computeStrides([2, 3, 4]); // [12, 4]
 ```
 
+## Machine learning math utilities
+
+`crossjs/util/ml` provides softmax, cosine similarity, FFT, windows and mel filter
+banks, dynamic time warping, half-float decoding and a Python-compatible seeded
+generator, generated from vendored [Transformers.js](https://github.com/huggingface/transformers.js)
+sources (Apache-2.0). It has no models, pipelines or tokenizers and needs no Node.js
+or browser APIs.
+
+```js
+import { softmax, FFT, Random } from 'crossjs/util/ml';
+softmax([1, 2, 3]);
+new Random(42).random(); // 0.6394267984578837, as in Python
+```
+
 ## API and support matrix
 
 The links below point to the API reference and runnable examples for each public
