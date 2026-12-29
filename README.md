@@ -99,9 +99,9 @@ See the [utility guide](src/util/README.md) for usage and implementation limits.
 
 ## Canvas
 
-`crossjs/web/canvas` uses `OffscreenCanvas` or a canvas element where the host has
-one. In Node, install the optional [`canvas`](https://github.com/Automattic/node-canvas)
-package, which draws with native Cairo code. CrossJS does not draw in JavaScript.
+`crossjs/web/canvas` picks the first canvas available: the host's `OffscreenCanvas`
+or canvas element, then the vendored node-canvas (Node only, once built), then a
+JavaScript renderer. Pass `{ backend: 'cairo' }` or `{ backend: 'javascript' }` to choose.
 
 ```js
 import { createCanvas, canvasToPNG } from 'crossjs/web/canvas';
@@ -110,9 +110,16 @@ canvas.getContext('2d').fillRect(10, 10, 50, 50);
 const png = await canvasToPNG(canvas);
 ```
 
-`DOMMatrix` and `DOMPoint` come from node-canvas's JavaScript source and need no
-native code. They are partial: strings may use only `matrix()` and `matrix3d()`,
-and there is no `DOMMatrixReadOnly`.
+| | JavaScript renderer | Vendored node-canvas |
+|---|---|---|
+| Runs on | Any JavaScript host | Node.js |
+| Setup | None | `npm run build:canvas` ([instructions](src/node/vendor/node-canvas/README.md)) |
+| Paths, fills, strokes, dashes, transforms, clipping, pixel data, PNG | Yes | Yes |
+| Text, images, gradients, patterns, shadows, other compositing modes, `Path2D` | Throws | Provided by node-canvas, except `Path2D` |
+
+The JavaScript renderer is not pixel-identical to Cairo, and writes uncompressed PNGs.
+`DOMMatrix` and `DOMPoint` are partial: strings may use only `matrix()` and
+`matrix3d()`, and there is no `DOMMatrixReadOnly`.
 
 ## API and support matrix
 

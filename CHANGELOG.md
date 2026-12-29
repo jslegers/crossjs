@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — Expanded standalone utility library
+- Canvas: vendored node-canvas native source (`npm run build:canvas`), added a JavaScript renderer, and removed the optional `canvas` peer dependency.
 - Document the standalone utility API as a first-class project component in the main README, including the complete current utility areas and generated JSDoc reference workflow.
 - Extend throttling with configurable leading/trailing execution, result preservation and an explicit flush operation.
 - Make the generated API inventory explicitly cover public utility classes as well as functions and modules; keep JSDoc in maintained `src/util/` sources as the documentation source of truth.

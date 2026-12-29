@@ -27,14 +27,17 @@ test('installCanvas only fills in what is missing', () => {
   assert.equal(canvas.canvasSupport(target).DOMMatrix, true);
 });
 
-test('createCanvas prefers native objects, then the optional package', async () => {
+test('createCanvas picks host, then Cairo, then JavaScript', async () => {
   const offscreen = await canvas.createCanvas(2, 3, { target: { OffscreenCanvas: class { constructor(w, h) { this.size = [w, h]; } } } });
   assert.deepEqual(offscreen.size, [2, 3]);
   const element = await canvas.createCanvas(4, 5, { target: { document: { createElement: () => ({}) } } });
   assert.deepEqual([element.width, element.height], [4, 5]);
-  const external = await canvas.createCanvas(6, 7, { target: {}, importer: async () => ({ default: { createCanvas: (w, h) => ({ w, h }) } }) });
-  assert.deepEqual(external, { w: 6, h: 7 });
-  await assert.rejects(canvas.createCanvas(1, 1, { target: {}, importer: async () => { throw new Error('not installed'); } }), /optional "canvas" package.*not installed/);
+  const cairo = await canvas.createCanvas(6, 7, { target: {}, importer: async () => ({ default: { createCanvas: (w, h) => ({ w, h }) } }) });
+  assert.deepEqual(cairo, { w: 6, h: 7 });
+  const missing = async () => { throw new Error('not built'); };
+  assert.ok(await canvas.createCanvas(1, 1, { target: {}, importer: missing }) instanceof canvas.SoftwareCanvas);
+  await assert.rejects(canvas.createCanvas(1, 1, { backend: 'cairo', importer: missing }), /build:canvas.*not built/);
+  await assert.rejects(canvas.createCanvas(1, 1, { backend: 'other' }), TypeError);
   await assert.rejects(canvas.createCanvas(-1, 1), RangeError);
 });
 

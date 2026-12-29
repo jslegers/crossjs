@@ -52,7 +52,7 @@ The following are **not implemented or not yet verified**. Do not infer support 
 - Complete Streams Standard algorithms, including all BYOB pull-into rules, transfer, tee/pipe cancellation and race behavior.
 - Complete Fetch Standard behavior: browser-independent networking, cookies/credential store, cache, referrer policy, integrity, service-worker interception and every redirect/CORS edge case.
 - Complete HTML form entry-list and multipart algorithms, all successful-control rules and all multipart parser edge cases.
-- A full DOM/HTML/CSS implementation, layout/rendering, Cache Storage, Service Workers, WebTransport, WebRTC, canvas and browser UI APIs. Modules for custom elements, observers, IndexedDB, WebSocket and WebGPU exist but are partial or host-dependent.
+- A full DOM/HTML/CSS implementation, layout/rendering, Cache Storage, Service Workers, WebTransport, WebRTC, complete canvas (see the README) and browser UI APIs. Modules for custom elements, observers, IndexedDB, WebSocket and WebGPU exist but are partial or host-dependent.
 
 **VirtualFS and runtime**
 - Durable, multi-tab-safe persistent storage and an OPFS adapter (`PersistentVirtualFS` only saves snapshots), quotas shared across mounts, mount forwarding for every filesystem method, mount unmount lifecycle coordination and filesystem transactions.

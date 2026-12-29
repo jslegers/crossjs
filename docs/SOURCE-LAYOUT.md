@@ -25,7 +25,7 @@ CrossJS does not bundle an HTTP/WebSocket runtime under `src/web/vendor`. Native
 
 ## Vendored source
 
-`src/web/vendor/node-canvas/` holds node-canvas's unmodified `DOMMatrix.js`. `npm run generate` builds `src/web/geometry.js` from it, with the patches listed in `scripts/build-canvas.cjs`.
+`src/node/vendor/node-canvas/` holds node-canvas's native source (see its README for the changes made). `npm run generate` builds `src/web/geometry.js` from it, with the patches listed in `scripts/build-canvas.cjs`.
 
 ## Source, generated files and public paths
 

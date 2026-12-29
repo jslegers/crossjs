@@ -66,6 +66,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createXMLHttpRequest` | xhr | `xhr.js` |
 | `deleteRecord` | indexeddb | `indexeddb.js` |
 | `domMinSupport` | dom-min | `dom-min.js` |
+| `encodePNG` | canvas-png | `canvas-png.js` |
 | `encodingSupport` | encoding | `encoding.js` |
 | `ensureHttp` | fetch-http | `fetch-http.js` |
 | `ensurePlatform` | platform | `platform.js` |
@@ -88,6 +89,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `getWritableStream` | streams | `streams.js` |
 | `headersSupport` | headers | `headers.js` |
 | `httpSupport` | fetch-http | `fetch-http.js` |
+| `ImageData` | canvas-2d | `canvas-2d.js` |
 | `installAbort` | abort | `abort.js` |
 | `installAll` | install | `install.js` |
 | `installAnimationFrame` | request-animation-frame | `request-animation-frame.js` |
@@ -127,6 +129,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `MISSING_FEATURES` | api-manifest | `api-manifest.js` |
 | `openCache` | cache | `cache.js` |
 | `openDatabase` | indexeddb | `indexeddb.js` |
+| `parseColor` | canvas-color | `canvas-color.js` |
 | `parseHTML` | dom-min | `dom-min.js` |
 | `platformMatrix` | platform | `platform.js` |
 | `PUBLIC_API_SYMBOLS` | api-manifest | `api-manifest.js` |
@@ -149,6 +152,9 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `runtimeReport` | node-adapters | `node-adapters.js` |
 | `runWasiModule` | wasmtime-bridge | `wasmtime-bridge.js` |
 | `runWasmtimeCli` | platform | `platform.js` |
+| `serializeColor` | canvas-color | `canvas-color.js` |
+| `SoftwareCanvas` | canvas-2d | `canvas-2d.js` |
+| `SoftwareContext2D` | canvas-2d | `canvas-2d.js` |
 | `streamsSupport` | streams | `streams.js` |
 | `structuredClonePolyfill` | structured-clone | `structured-clone.js` |
 | `structuredCloneSupport` | structured-clone | `structured-clone.js` |
@@ -261,18 +267,42 @@ Cache Storage adapter. Does not emulate HTTP cache semantics when unavailable.
 Cache Storage adapter. Does not emulate HTTP cache semantics when unavailable. */
 ```
 
+### `canvas-2d.js` (canvas-2d)
+
+Dependency-free software renderer for a subset of the Canvas 2D API: paths, solid fills and strokes, dashes, transforms, clipping, pixel data and PNG. Text, images, gradients, patterns, shadows, filters and compositing modes other than source-over are not implemented and throw.
+
+**Classes:** `ImageData`, `SoftwareContext2D`, `SoftwareCanvas`
+
+### `canvas-color.js` (canvas-color)
+
+CSS colour parsing for the software canvas: hex, rgb(), hsl() and named colours.
+
+**Functions:** `parseColor`, `serializeColor`
+
+#### parseColor
+
+```
+@returns {number[]|null} [r, g, b, a] with a in 0..1, or null when invalid */
+```
+
+### `canvas-png.js` (canvas-png)
+
+Synchronous PNG encoder for 8-bit RGBA. Uses stored (uncompressed) deflate blocks.
+
+**Functions:** `encodePNG`
+
 ### `canvas.js` (canvas)
 
-Native canvas first. In Node, falls back to the optional `canvas` package (node-canvas); CrossJS does not rasterize in JavaScript.
+Picks a canvas: the host's own, then the vendored node-canvas (Cairo) if its native binary is present in Node, then the JavaScript renderer.
 
 **Functions:** `canvasSupport`, `createCanvas`, `canvasToPNG`, `installCanvas`
 
-#### DOMPoint
+#### SoftwareImageData
 
 ```
 @module canvas
-Native canvas first. In Node, falls back to the optional `canvas` package
-(node-canvas); CrossJS does not rasterize in JavaScript.
+Picks a canvas: the host's own, then the vendored node-canvas (Cairo) if its
+native binary is present in Node, then the JavaScript renderer.
 /
 ```
 
@@ -281,8 +311,9 @@ Native canvas first. In Node, falls back to the optional `canvas` package
 ```
 @param {number} width
 @param {number} height
-@param {{ target?: any, importer?: () => Promise<any> }} [options]
-@returns {Promise<any>} an OffscreenCanvas, canvas element or node-canvas Canvas
+@param {{ backend?: "auto"|"cairo"|"javascript", target?: any, importer?: () => Promise<any> }} [options]
+  "auto" prefers the host canvas, then Cairo, then JavaScript.
+@returns {Promise<any>} an OffscreenCanvas, canvas element, node-canvas Canvas or SoftwareCanvas
 /
 ```
 

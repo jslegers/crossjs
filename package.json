@@ -31,7 +31,8 @@
     "LICENSE",
     "docs/LIMITATIONS.md",
     "docs/API.md",
-    "docs/EXAMPLES.md"
+    "docs/EXAMPLES.md",
+    "!src/node/vendor/node-canvas/build/"
   ],
   "scripts": {
     "build": "node scripts/build.cjs",
@@ -85,8 +86,10 @@
     "bench:web:compare:node": "node bench/web/compare.mjs",
     "report:quality": "node scripts/generate-quality-report.cjs",
     "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
-    "test:util": "node scripts/run-util-tests.cjs",
-    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs"
+"test:util": "node scripts/run-util-tests.cjs",
+    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs",
+    "build:canvas": "node src/node/vendor/node-canvas/build.cjs",
+    "test:canvas-native": "node --test test/native/canvas-cairo.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -585,17 +588,18 @@
   "devDependencies": {
     "c8": "12.0.0",
     "esbuild": "0.25.10",
+    "node-addon-api": "7.1.1",
     "playwright": "1.63.0"
   },
   "peerDependencies": {
     "undici": "^6.0.0",
-    "canvas": "^3.0.0"
+    "node-addon-api": "^7.0.0"
   },
   "peerDependenciesMeta": {
     "undici": {
       "optional": true
     },
-    "canvas": {
+    "node-addon-api": {
       "optional": true
     }
   }
