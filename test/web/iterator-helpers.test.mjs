@@ -256,7 +256,10 @@ test('iterator closing preserves the original error and validates return records
 });
 
 test('install fills missing methods on partial native Iterator implementations', () => {
-  const partial = { from() { return 'kept'; }, prototype: { map() { return 'kept-map'; } } };
+  function PartialIterator() {}
+  PartialIterator.from = function () { return 'kept'; };
+  PartialIterator.prototype.map = function () { return 'kept-map'; };
+  const partial = PartialIterator;
   const target = { Iterator: partial };
   assert.equal(install(target), partial);
   assert.equal(partial.from(), 'kept');
