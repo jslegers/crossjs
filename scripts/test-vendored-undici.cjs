@@ -1,109 +1,108 @@
 'use strict';
 
-// Run the upstream Undici JavaScript conformance suite against CrossJS's vendored
-// source while c8 is collecting coverage. The temporary checkout supplies tests
-// and fixtures only; symlinks ensure Node loads the actual vendored files so
-// c8 attributes execution to modules/web/src/vendor/undici.
-var fs = require('node:fs');
-var os = require('node:os');
-var path = require('node:path');
-var childProcess = require('node:child_process');
+ // Run the upstream Undici JavaScript conformance suite against CrossJS's vendored
+ // source while c8 is collecting coverage. The temporary checkout supplies tests
+ // and fixtures only; symlinks ensure Node loads the actual vendored files so
+ // c8 attributes execution to modules/web/src/vendor/undici.
+ var fs = require('node:fs');
+ var os = require('node:os');
+ var path = require('node:path');
+ var childProcess = require('node:child_process');
 
-if (!process.env.NODE_V8_COVERAGE) {
-  process.stdout.write('Skipping upstream Undici suite outside c8 coverage run.\n');
-  process.exit(0);
-}
+ if (!process.env.NODE_V8_COVERAGE) {
+   process.stdout.write('Skipping upstream Undici suite outside c8 coverage run.\n');
+   process.exit(0);
+ }
 
-// Undici 8.14.1 declares Node >=22.19. Its upstream test harness and
-// development dependencies are not compatible with Node 18/20; keep those
-// lanes focused on CrossJS's supported API surface instead of counting
-// unsupported upstream tests as runtime failures or coverage.
-if (Number(process.versions.node.split('.')[0]) < 22) {
-  process.stdout.write('Skipping upstream Undici 8.14.1 suite: Node >=22.19 is required.\\n');
-  process.exit(0);
-}
+ // Undici 8.14.1 declares Node >=22.19. Its upstream test harness and
+ // development dependencies are not compatible with Node 18/20; keep those
+ // lanes focused on CrossJS's supported API surface instead of counting
+ // unsupported upstream tests as runtime failures or coverage.
+ if (Number(process.versions.node.split('.')[0]) < 22) {
+   process.stdout.write('Skipping upstream Undici 8.14.1 suite: Node >=22.19 is required.\\n');
+   process.exit(0);
+ }
 
-var root = path.resolve(__dirname, '..');
-var vendor = path.join(root, 'modules/web/src/vendor/undici');
-var checkout = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-undici-tests-'));
+ var root = path.resolve(__dirname, '..');
+ var vendor = path.join(root, 'modules/web/src/vendor/undici');
+ var checkout = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-undici-tests-'));
 
-function run(command, args, options) {
-  var result = childProcess.spawnSync(command, args, Object.assign({
-    cwd: checkout,
-    stdio: 'inherit',
-    env: process.env
-  }, options || {}));
+ function run(command, args, options) {
+   var result = childProcess.spawnSync(command, args, Object.assign({
+     cwd: checkout,
+     stdio: 'inherit',
+     env: process.env
+   }, options || {}));
 
-  if (result.error) throw result.error;
-  if (result.status !== 0) process.exit(result.status === null ? 1 : result.status);
-}
+   if (result.error) throw result.error;
+   if (result.status !== 0) process.exit(result.status === null ? 1 : result.status);
+ }
 
-try {
-  run('git', [
-    'clone', '--quiet', '--depth', '1', '--branch', 'v8.14.1',
-    'https://github.com/nodejs/undici.git', checkout
-  ]);
+ try {
+   run('git', [
+     'clone', '--quiet', '--depth', '1', '--branch', 'v8.14.1',
+     'https://github.com/nodejs/undici.git', checkout
+   ]);
 
-  run('npm', [
-    'ci', '--ignore-scripts', '--no-audit', '--no-fund'
-  ]);
+   run('npm', [
+     'ci', '--ignore-scripts', '--no-audit', '--no-fund'
+   ]);
 
-  // Replace only the upstream checkout's source entrypoints with symlinks to
-  // the exact vendored files. Keep upstream tests, fixtures and dev tooling.
-  ['index.js', 'index-fetch.js'].forEach(function (name) {
-    var destination = path.join(checkout, name);
-    if (fs.existsSync(destination)) fs.unlinkSync(destination);
-    fs.symlinkSync(path.join(vendor, name), destination);
-  });
+   // Replace only the upstream checkout's source entrypoints with symlinks to
+   // the exact vendored files. Keep upstream tests, fixtures and dev tooling.
+   ['index.js', 'index-fetch.js'].forEach(function (name) {
+     var destination = path.join(checkout, name);
+     if (fs.existsSync(destination)) fs.unlinkSync(destination);
+     fs.symlinkSync(path.join(vendor, name), destination);
+   });
 
-  var lib = path.join(checkout, 'lib');
-  if (fs.existsSync(lib)) fs.rmSync(lib, { recursive: true, force: true });
-  fs.symlinkSync(path.join(vendor, 'lib'), lib, 'dir');
+   var lib = path.join(checkout, 'lib');
+   if (fs.existsSync(lib)) fs.rmSync(lib, { recursive: true, force: true });
+   fs.symlinkSync(path.join(vendor, 'lib'), lib, 'dir');
 
+   // Node 22 and 24 resolve symlinked entrypoints to their real vendored paths.
+   // The upstream stack-trace and esbuild metafile tests assume a physical
+   // checkout, so adapt only those path assertions for this coverage run.
+   if (Number(process.versions.node.split('.')[0]) >= 22) {
+     var stackTraceTest = path.join(checkout, 'test/fetch/client-error-stack-trace.js');
+     var stackTraceSource = fs.readFileSync(stackTraceTest, 'utf8');
+     stackTraceSource = stackTraceSource.replace(
+       "const { sep, basename, join } = require('node:path')",
+       "const { sep, basename, dirname, join } = require('node:path')\nconst { realpathSync } = require('node:fs')"
+     ).replace(
+       "const projectFolder = basename(join(__dirname, '..', '..'))",
+       "const projectFolder = basename(dirname(realpathSync(join(__dirname, '..', '..', 'index.js'))))"
+     );
+     fs.writeFileSync(stackTraceTest, stackTraceSource);
 
-  // Node 22 resolves symlinked entrypoints to their real vendored paths. The
-  // upstream stack-trace and esbuild metafile tests assume a physical checkout,
-  // so adapt only those path assertions for this symlink-backed coverage run.
-  if (Number(process.versions.node.split('.')[0]) === 22) {
-    var stackTraceTest = path.join(checkout, 'test/fetch/client-error-stack-trace.js');
-    var stackTraceSource = fs.readFileSync(stackTraceTest, 'utf8');
-    stackTraceSource = stackTraceSource.replace(
-      "const { sep, basename, join } = require('node:path')",
-      "const { sep, basename, dirname, join } = require('node:path')\nconst { realpathSync } = require('node:fs')"
-    ).replace(
-      "const projectFolder = basename(join(__dirname, '..', '..'))",
-      "const projectFolder = basename(dirname(realpathSync(join(__dirname, '..', '..', 'index.js'))))"
-    );
-    fs.writeFileSync(stackTraceTest, stackTraceSource);
+     var bundleParserTest = path.join(checkout, 'test/fetch/bundle-parser.js');
+     var bundleParserSource = fs.readFileSync(bundleParserTest, 'utf8');
+     bundleParserSource = bundleParserSource.replace(
+       "  absWorkingDir: join(__dirname, '../..'),",
+       "  absWorkingDir: join(__dirname, '../..'),\n  preserveSymlinks: true,"
+     );
+     fs.writeFileSync(bundleParserTest, bundleParserSource);
+   }
 
-    var bundleParserTest = path.join(checkout, 'test/fetch/bundle-parser.js');
-    var bundleParserSource = fs.readFileSync(bundleParserTest, 'utf8');
-    bundleParserSource = bundleParserSource.replace(
-      "  absWorkingDir: join(__dirname, '../..'),",
-      "  absWorkingDir: join(__dirname, '../..'),\n  preserveSymlinks: true,"
-    );
-    fs.writeFileSync(bundleParserTest, bundleParserSource);
-  }
+   // The GitHub Actions reporter in upstream Undici assumes stack locations are
+   // always present. Vendored paths can legitimately produce a null location,
+   // so use the normal terminal reporter in this nested run.
+   var testEnv = Object.assign({}, process.env);
+   delete testEnv.GITHUB_ACTIONS;
 
-  // The GitHub Actions reporter in upstream Undici assumes stack locations are
-  // always present. Vendored paths and Node 22 can legitimately produce a
-  // null location, so use the normal terminal reporter in this nested run.
-  var testEnv = Object.assign({}, process.env);
-  delete testEnv.GITHUB_ACTIONS;
+   run('npm', ['run', 'test:javascript'], { env: testEnv });
 
-  run('npm', ['run', 'test:javascript'], { env: testEnv });
+   // Upstream's default JavaScript script omits the HTTP/2 suites. Run them
+   // explicitly so client-h2 and its Fetch integration are included in c8.
+   run('npm', ['run', 'test:h2'], { env: testEnv });
 
-  // Upstream's default JavaScript script omits the HTTP/2 suites. Run them
-  // explicitly so client-h2 and its Fetch integration are included in c8.
-  run('npm', ['run', 'test:h2'], { env: testEnv });
-
-  // Exercise the experimental SQLite cache-store path on runtimes that expose
-  // node:sqlite, and fuzz the HTTP/1 parser/client with generated byte streams.
-  // These suites are intentionally coverage-only and run on the Node 22+ lane.
-  if (Number(process.versions.node.split('.')[0]) >= 22) {
-    run('npm', ['run', 'test:cache-interceptor:sqlite'], { env: testEnv });
-    run('npm', ['run', 'test:fuzzing'], { env: testEnv });
-  }
-} finally {
-  fs.rmSync(checkout, { recursive: true, force: true });
-}
+   // Exercise the experimental SQLite cache-store path on runtimes that expose
+   // node:sqlite, and fuzz the HTTP/1 parser/client with generated byte streams.
+   // These suites are intentionally coverage-only and run on the Node 22+ lane.
+   if (Number(process.versions.node.split('.')[0]) >= 22) {
+     run('npm', ['run', 'test:cache-interceptor:sqlite'], { env: testEnv });
+     run('npm', ['run', 'test:fuzzing'], { env: testEnv });
+   }
+ } finally {
+   fs.rmSync(checkout, { recursive: true, force: true });
+ }
