@@ -109,7 +109,8 @@ Iterator.prototype.take = function (limit) {
   Object.setPrototypeOf(helper, Iterator.prototype); return helper;
 };
 Iterator.prototype.drop = function (limit) {
-  if (!Number.isInteger(limit) || limit < 0) throw new RangeError('limit must be a non-negative integer');
+  limit = toIntegerOrInfinity(limit);
+  if (limit < 0) throw new RangeError('limit must be a non-negative integer');
   var source = getIterator(this), remaining = limit;
   var helper = makeHelper(function () {
     while (remaining > 0) {
