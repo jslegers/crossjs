@@ -4,25 +4,13 @@
  * Undici is an optional external adapter and is never bundled.
  */
 import { isNode } from "./node-adapters.js";
+import { createOptionalLoader } from "../util/optional-import.mjs";
 const importUndici = () => import("undici");
-const cache = new WeakMap();
-const pending = new WeakMap();
+const undici = createOptionalLoader(module => ({ module, source: "external-undici" }));
 
 export async function loadExternalUndici(importer = importUndici) {
   if (!isNode()) return { module: null, source: null, error: "External Undici is Node-only" };
-  if (cache.has(importer)) return cache.get(importer);
-  if (pending.has(importer)) return pending.get(importer);
-  const request = Promise.resolve().then(importer).then(module => {
-    const result = { module, source: "external-undici" };
-    cache.set(importer, result);
-    pending.delete(importer);
-    return result;
-  }).catch(error => {
-    pending.delete(importer);
-    return { module: null, source: null, error: error?.message || String(error) };
-  });
-  pending.set(importer, request);
-  return request;
+  return undici.load(importer);
 }
 export async function getExternalUndiciFetch(importer = importUndici) {
   const { module, source, error } = await loadExternalUndici(importer);
@@ -39,6 +27,5 @@ export async function getExternalUndiciWebSocket(importer = importUndici) {
   return { WebSocket: module.WebSocket, source };
 }
 export function resetExternalUndiciCache(importer = importUndici) {
-  cache.delete(importer);
-  pending.delete(importer);
+  undici.forget(importer);
 }

@@ -6,6 +6,7 @@
   ],
   "exclude": [
     "**/*.d.ts",
+    "src/web/vendor/**",
     "src/*/examples/**",
     "src/web/edge/**",
     "src/*/vendor/core-js/**",

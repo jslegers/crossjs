@@ -14,6 +14,7 @@ import { structuredCloneSync } from "./structured-clone.js";
 import { getQueueMicrotask } from "./queue-microtask.js";
 import { installFormData } from "./formdata.js";
 import { installBlob } from "./blob.js";
+import { installCanvas } from "./canvas.js";
 import { installURLPattern } from "./urlpattern-full.js";
 import { installMinimalStreams } from "./streams-min.js";
 import { installDomMin, domMinSupport } from "./dom-min.js";
@@ -104,6 +105,7 @@ export function installAll(target = globalThis, options = {}) {
   if (!options.skipHeavy) {
     add(installFormData(target));
     add(installBlob(target));
+    add(installCanvas(target));
     add(installURLPattern(target));
     add(installMinimalStreams(target));
     add(installXHR(target));
