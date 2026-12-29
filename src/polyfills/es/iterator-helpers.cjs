@@ -98,7 +98,7 @@ Iterator.prototype.filter = function (callback) {
   var source = getIteratorDirect(this), index = 0;
   var helper = makeHelper(function () {
     while (true) {
-      var step = source.next();
+      var step = iteratorNext(source);
       if (step.done) return step;
       if (callback(step.value, index++)) return { value: step.value, done: false };
     }
@@ -111,7 +111,7 @@ Iterator.prototype.take = function (limit) {
   var source = getIteratorDirect(this), remaining = limit;
   var helper = makeHelper(function () {
     if (remaining <= 0) { close(source); return { done: true, value: undefined }; }
-    var step = source.next();
+    var step = iteratorNext(source);
     if (!step || step.done) return { done: true, value: undefined };
     remaining--; return { value: step.value, done: false };
   }, source);
@@ -141,7 +141,7 @@ Iterator.prototype.flatMap = function (callback) {
         if (!item.done) return { value: item.value, done: false };
         inner = null;
       }
-      var step = source.next();
+      var step = iteratorNext(source);
       if (step.done) return step;
       inner = getIterator(callback(step.value, index++));
     }
@@ -156,36 +156,36 @@ Iterator.prototype.toArray = function () {
 Iterator.prototype.forEach = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
   var source = getIteratorDirect(this), index = 0, step;
-  try { while (!(step = source.next()).done) callback(step.value, index++); } catch (error) { close(source, error); }
+  try { while (!(step = iteratorNext(source)).done) callback(step.value, index++); } catch (error) { close(source, error); }
 };
 Iterator.prototype.reduce = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
   var source = getIteratorDirect(this), index = 0, step, accumulator;
   if (arguments.length > 1) accumulator = arguments[1];
   else {
-    step = source.next();
+    try { step = iteratorNext(source); } catch (error) { close(source, error); }
     if (step.done) throw new TypeError('Reduce of empty iterator with no initial value');
     accumulator = step.value;
   }
-  while (!(step = source.next()).done) accumulator = callback(accumulator, step.value, index++);
+  try { while (!(step = iteratorNext(source)).done) accumulator = callback(accumulator, step.value, index++); } catch (error) { close(source, error); }
   return accumulator;
 };
 Iterator.prototype.some = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
   var source = getIteratorDirect(this), index = 0, step;
-  while (!(step = source.next()).done) if (callback(step.value, index++)) { close(source); return true; }
+  try { while (!(step = iteratorNext(source)).done) if (callback(step.value, index++)) { close(source); return true; } } catch (error) { close(source, error); }
   return false;
 };
 Iterator.prototype.every = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
   var source = getIteratorDirect(this), index = 0, step;
-  while (!(step = source.next()).done) if (!callback(step.value, index++)) { close(source); return false; }
+  try { while (!(step = iteratorNext(source)).done) if (!callback(step.value, index++)) { close(source); return false; } } catch (error) { close(source, error); }
   return true;
 };
 Iterator.prototype.find = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
   var source = getIteratorDirect(this), index = 0, step;
-  while (!(step = source.next()).done) if (callback(step.value, index++)) { close(source); return step.value; }
+  try { while (!(step = iteratorNext(source)).done) if (callback(step.value, index++)) { close(source); return step.value; } } catch (error) { close(source, error); }
   return undefined;
 };
 function detect(g) {
