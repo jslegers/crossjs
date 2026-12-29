@@ -60,6 +60,9 @@ test('byte readers support buffers, Blob, Response and async iterables', async (
   assert.deepEqual(await collectBytes(chunks()), bytes);
   assert.deepEqual(await readBytes(bytes), bytes);
   assert.deepEqual(await readBytes('https://example.test/data', { fetch: async () => new Response(bytes) }), bytes);
+  const requestController = new AbortController(); let forwardedSignal;
+  await readBytes('https://example.test/signal', { signal: requestController.signal, fetch: async (_url, init) => { forwardedSignal = init.signal; return new Response(bytes); } });
+  assert.equal(forwardedSignal, requestController.signal);
   await assert.rejects(readBytes('https://example.test/missing', { fetch: async () => new Response('missing', { status: 404 }) }), /404/);
   assert.equal(await loadJSON(new Blob([encodeJSONBytes({ ok: true })])).then(x => x.ok), true);
   assert.deepEqual(await loadCSV(new Blob([saveCSV([{ x: '1' }])])), [{ x: '1' }]);
@@ -77,6 +80,18 @@ test('streamBytes chunks byte buffers and validates chunk size', async () => {
   for await (const chunk of streamBytes(bytes, { chunkSize: 2 })) chunks.push([...chunk]);
   assert.deepEqual(chunks, [[0, 1], [2, 3], [4]]);
   await assert.rejects(async () => { for await (const _ of streamBytes(bytes, { chunkSize: 0 })) {} }, RangeError);
+  let cancelled = false;
+  const earlyStream = new ReadableStream({ start(controller) { controller.enqueue(new Uint8Array([1])); }, cancel() { cancelled = true; } });
+  for await (const _ of streamBytes(earlyStream)) break;
+  assert.equal(cancelled, true);
+  let abortReason;
+  const waitingStream = new ReadableStream({ cancel(reason) { abortReason = reason; } });
+  const controller = new AbortController();
+  const pending = collectBytes(waitingStream, { signal: controller.signal });
+  await Promise.resolve();
+  controller.abort(new Error('stream aborted'));
+  await assert.rejects(pending, /stream aborted/);
+  assert.equal(abortReason.message, 'stream aborted');
 });
 
 test('native compression streams round-trip when available', async t => {
