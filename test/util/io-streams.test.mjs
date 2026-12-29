@@ -104,5 +104,8 @@ test('native compression streams round-trip supported formats', async t => {
   assert.deepEqual(await decompressBytes(compressed, 'gzip'), bytes);
   assert.equal(detectCompression(compressed), 'GZIP');
   assert.deepEqual(await decompressBytes(compressed, 'auto'), bytes);
+  assert.deepEqual(await decompressBytes(new Uint8Array([3, 8, 97, 98, 99]), 'snappy'), encoder.encode('abc'));
+  assert.deepEqual(await decompressBytes(new Uint8Array([0x30, 97, 98, 99]), 'lz4_raw', { outputLength: 3 }), encoder.encode('abc'));
+  await assert.rejects(decompressBytes(new Uint8Array([0x30, 97, 98, 99]), 'lz4_raw'), /outputLength/);
   await assert.rejects(compressBytes(bytes, 'unknown'), RangeError);
 });
