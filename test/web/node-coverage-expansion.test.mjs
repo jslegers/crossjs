@@ -68,7 +68,7 @@ test('Blob, File and FileReader exercise byte conversion and reader events', asy
   assert.equal(await blob.text(), 'AABDE7');
   assert.equal(blob.size, 6);
   assert.equal(blob.type, 'text/plain');
-  assert.equal((await blob.arrayBuffer()).byteLength, 5);
+  assert.equal((await blob.arrayBuffer()).byteLength, 6);
   const part = blob.slice(-3, -1, 'application/test');
   assert.equal(await part.text(), 'DE');
   assert.equal(part.type, 'application/test');
