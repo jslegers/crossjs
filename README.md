@@ -96,7 +96,7 @@ The utility API reference is generated from public JSDoc in `src/util/` as part
 of `npm run docs`. Public utility classes are included alongside functions and
 modules; update source JSDoc rather than editing generated API Markdown.
 See the [utility guide](src/util/README.md) for usage and implementation limits.
-=======
+
 ## Canvas
 
 `crossjs/web/canvas` uses `OffscreenCanvas` or a canvas element where the host has
