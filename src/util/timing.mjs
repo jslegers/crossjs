@@ -6,6 +6,8 @@ const { CancelError, TimeoutError, InvalidArgumentError } = ____errors;
 /**
  * Create a promise together with externally controlled, idempotent settlement functions.
  * @publicApi
+ * @module util.timing
+ * @function deferred
  */
 function deferred() {
   let resolve, reject, settled = false;
@@ -19,6 +21,8 @@ function deferred() {
  * Debounce calls until wait milliseconds have elapsed since the last call.
  * The latest call's receiver and arguments are used. cancel() clears pending work.
  * @publicApi
+ * @module util.timing
+ * @function debounce
  */
 function debounce(fn, wait = 0) {
   if (typeof fn !== 'function' || !Number.isFinite(wait) || wait < 0) throw new InvalidArgumentError('Expected a function and non-negative wait');
@@ -31,6 +35,8 @@ function debounce(fn, wait = 0) {
 /**
  * Invoke immediately, then at most once per wait interval with the latest pending call.
  * @publicApi
+ * @module util.timing
+ * @function throttle
  */
 function throttle(fn, wait = 0) {
   if (typeof fn !== 'function' || !Number.isFinite(wait) || wait < 0) throw new InvalidArgumentError('Expected a function and non-negative wait');
@@ -47,9 +53,11 @@ function throttle(fn, wait = 0) {
 /**
  * Reject after ms or when aborted. The underlying promise is not cancelled.
  * @publicApi
+ * @module util.timing
  * @param {PromiseLike<unknown>|unknown} value
  * @param {number} ms
  * @param {{signal?:AbortSignal,message?:string}} [options]
+ * @function withTimeout
  */
 function withTimeout(value, ms, { signal, message } = {}) {
   if (!Number.isFinite(ms) || ms < 0) return Promise.reject(new InvalidArgumentError('ms must be a non-negative finite number'));
