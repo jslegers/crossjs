@@ -89,7 +89,7 @@ Interface.prototype._emitLine = function () {
     this.history.unshift(line); if (this.history.length > this.historySize) this.history.length = this.historySize;
   }
   var question = this._question.shift();
-  if (question) question(null, line);
+  if (question) question(line);
   if (this._waiters.length) this._waiters.shift()({ value: line, done: false });
   else if (this._iteratorActive) this._queue.push(line);
   this.emit('line', line);
@@ -122,11 +122,11 @@ Interface.prototype.question = function (query, options, callback) {
   var self = this, signal = options && options.signal, wrapped = callback, abort;
   if (signal && signal.aborted) { callback(signal.reason || new Error('The operation was aborted')); return; }
   if (signal && signal.addEventListener) {
-    wrapped = function (error, answer) { signal.removeEventListener('abort', abort); callback(error, answer); };
+    wrapped = function (answer) { signal.removeEventListener('abort', abort); callback(answer); };
     abort = function () {
       var index = self._question.indexOf(wrapped);
       if (index !== -1) self._question.splice(index, 1);
-      wrapped(signal.reason || new Error('The operation was aborted'));
+      /* Cancellation removes the pending question without invoking its callback. */
     };
     signal.addEventListener('abort', abort, { once: true });
   }
@@ -151,7 +151,7 @@ Interface.prototype.close = function () {
     this._inputHandlers = null;
   }
   var pending = this._question.splice(0);
-  pending.forEach(function (callback) { callback(new Error('Interface closed')); });
+  pending.forEach(function (callback) { if (typeof callback._onClose === 'function') callback._onClose(new Error('Interface closed')); });
   var waiters = this._waiters.splice(0); waiters.forEach(function (resolve) { resolve({ value: undefined, done: true }); });
   this.emit('close');
 };
@@ -191,10 +191,14 @@ PromiseInterface.prototype.question = function (query, options) {
       if (index !== -1) self._question.splice(index, 1);
       reject(signal.reason || new Error('The operation was aborted'));
     };
-    function done(error, answer) {
+    function done(answer) {
       if (signal && abort) signal.removeEventListener('abort', abort);
-      if (error) reject(error); else resolve(answer);
+      resolve(answer);
     }
+    done._onClose = function (error) {
+      if (signal && abort) signal.removeEventListener('abort', abort);
+      reject(error);
+    };
     if (signal && signal.addEventListener) signal.addEventListener('abort', abort, { once: true });
     self._write(query); self._question.push(done);
   });
