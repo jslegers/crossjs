@@ -6,7 +6,6 @@
     "modules/**"
   ],
   "exclude": [
-    "modules/web-platform/src/vendor/**",
     "**/*.d.ts"
   ],
   "reporter": [
