@@ -12,7 +12,8 @@ function emit(target, out) {
 }
 for (const file of fs.readdirSync(from).filter(f => f.endsWith('.cjs') && f !== 'core-js.cjs')) {
   const names = Object.keys(require(path.join(from, file)));
-  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';\n/m, '').trimEnd();
+  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';
+/m, '').trimEnd();
   const out = `// GENERATED from src/es/${file} by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 // Wrapped so the CommonJS declarations cannot collide with the export names below.
@@ -30,7 +31,10 @@ export const { ${names.join(', ')} } = module.exports;
 const shared = {
   'node/buffer': [[], 'BufferCompat'], 'node/events': [[], 'EventEmitter'],
   'node/os': [[]], 'node/path': [[]], 'node/process': [[]], 'node/string-decoder': [[]],
-  'node/timers': [[]], 'node/util': [[]], 'util/bytes': [['toUint8Array', 'concatUint8Arrays']],\n  'util/errors': [['CrossJSError', 'InvalidArgumentError', 'OutOfBoundsError', 'NotFoundError', 'NotImplementedError', 'ParseError', 'TimeoutError', 'CancelError', 'RequestError', 'isCrossJSError', 'ensure']],\n  'util/cache': [['LRUCache']],\n  'util/timing': [['deferred', 'debounce', 'throttle', 'withTimeout']],
+  'node/timers': [[]], 'node/util': [[]], 'util/bytes': [['toUint8Array', 'concatUint8Arrays']],
+  'util/errors': [['CrossJSError', 'InvalidArgumentError', 'OutOfBoundsError', 'NotFoundError', 'NotImplementedError', 'ParseError', 'TimeoutError', 'CancelError', 'RequestError', 'isCrossJSError', 'ensure']],
+  'util/cache': [['LRUCache']],
+  'util/timing': [['deferred', 'debounce', 'throttle', 'withTimeout']],
   'util/collections': [['ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet']], 'util/arrays': [['Arrays']],
   'util/array': [['groupBy', 'zip', 'zipToObject', 'sum', 'mean', 'first', 'last', 'unique', 'compact', 'cluster', 'chunkBy', 'range', 'select', 'move', 'toggle', 'flatten', 'flatMap', 'tail', 'sortBy']],
   'util/function': [['identity', 'noop', 'constant', 'once', 'memoize', 'memoizeLRU', 'curry', 'pipe', 'compose', 'converge', 'tap', 'tryCatch', 'times', 'mapArgs', 'ifElse']],
@@ -53,7 +57,8 @@ const shared = {
 for (const [id, [names, self]] of Object.entries(shared)) {
   const source = `src/${id}.cjs`, imports = new Map();
   // Sibling require() calls become static imports.
-  const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';\n/m, '')
+  const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';
+/m, '')
     .replace(/typeof require==='function'/g, 'true')
     .replace(/require\('node:crypto'\)/g, () => { imports.set('node:crypto', '__node_crypto'); return '__node_crypto'; })
     .replace(/require\('((?:\.\.\/|\.\/)[\w./-]+)\.cjs'\)/g, (_, dep) => {
@@ -62,9 +67,13 @@ for (const [id, [names, self]] of Object.entries(shared)) {
       return local;
     }).trimEnd();
   if (/\brequire\(/.test(body)) throw new Error(`${source}: only sibling require() calls can be generated`);
-  const head = [...imports].map(([dep, local]) => dep.startsWith('node:') ? `import * as ${local} from '${dep}';\n` : `import ${local} from '${dep}.mjs';\n`).join('');
-  const alias = self ? `export const ${self} = module.exports;\n` : '';
-  const named = names.length ? `export const { ${names.join(', ')} } = module.exports;\n` : '';
+  const head = [...imports].map(([dep, local]) => dep.startsWith('node:') ? `import * as ${local} from '${dep}';
+` : `import ${local} from '${dep}.mjs';
+`).join('');
+  const alias = self ? `export const ${self} = module.exports;
+` : '';
+  const named = names.length ? `export const { ${names.join(', ')} } = module.exports;
+` : '';
   emit(path.join(root, 'src', id + '.mjs'), `// GENERATED from ${source} by scripts/generate-esm.cjs. Do not edit.
 ${head}const module = { exports: {} };
 (function (module, exports) {
