@@ -56,7 +56,7 @@ test('HTTP/1 parser enforces configured response-size and header limits', { skip
         return response.body.text();
       }
     ),
-    /response size exceeded/i
+    /response content exceeded max size/i
   );
 
   await assert.rejects(
