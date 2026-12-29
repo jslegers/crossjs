@@ -6,7 +6,7 @@ CrossJS keeps ECMAScript fills modular under `src/es`. Importing the package is 
 
 - **Array classic methods** — `Array.from`, `Array.of`, `Array.prototype.find`, and `findIndex`. Supports array-like inputs, iterable inputs, mapping callbacks and generic receivers.
 - **Object classic methods** — `Object.assign`, `Object.is`, `Object.values`, and `Object.entries`. Assignment includes enumerable own symbol properties.
-- **Number and Math** — non-coercing `Number.isNaN`, `isFinite`, `isInteger`, and `isSafeInteger`; `Math.sign`, `trunc`, `imul`, `log2`, `log10`, `cbrt`, `clz32`, `fround`, and scale-stable `hypot`.
+- **Number and Math** — non-coercing `Number.isNaN`, `isFinite`, `isInteger`, and `isSafeInteger`; `Math.acosh`, `asinh`, `atanh`, `cosh`, `sinh`, `tanh`, `expm1`, `log1p`, `sign`, `trunc`, `imul`, `log2`, `log10`, `cbrt`, `clz32`, `fround`, and scale-stable `hypot`.
 - **String classic methods** — `String.fromCodePoint`, `codePointAt`, `trim`, `trimStart`, `trimEnd`, `startsWith`, `endsWith`, `includes`, and `repeat`.
 - **Function binding** — `Function.prototype.bind` with bound arguments and constructor invocation support.
 
