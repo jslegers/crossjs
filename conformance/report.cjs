@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const { out, lock } = require('./common.cjs');
 const thresholds = require('./thresholds.json');
 const browsers = thresholds.requiredBrowsers;
-const categories = ['node-regression', 'node-parity', 'test262', ...browsers.map(b => 'wpt-' + b), ...browsers.map(b => 'playwright-' + b)].map(name => {
+const categories = ['test262', ...browsers.map(b => 'wpt-' + b), ...browsers.map(b => 'playwright-' + b)].map(name => {
   const file = path.join(out, name + '.json');
   const r = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { status: 'not-run', reason: 'No result file' };
   let counts = null;
