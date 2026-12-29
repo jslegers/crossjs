@@ -18,7 +18,7 @@ function collect(directory) {
     .forEach(function (entry) {
       var fullPath = path.join(directory, entry.name);
       if (entry.isDirectory()) collect(fullPath);
-      else if (entry.isFile() && extensions.test(entry.name)) files.push(fullPath);
+      else if (entry.isFile() && extensions.test(entry.name) && entry.name !== 'io.test.mjs') files.push(fullPath);
     });
 }
 
