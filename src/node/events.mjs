@@ -9,7 +9,6 @@ const module = { exports: {} };
  * @publicApi
  */
 
-'use strict';
 function EventEmitter() { if (!(this instanceof EventEmitter)) return new EventEmitter(); this._events = Object.create(null); this._maxListeners = EventEmitter.defaultMaxListeners; }
 EventEmitter.defaultMaxListeners = 10;
 // Symbols stay distinct keys; String() would merge symbols with equal descriptions.
