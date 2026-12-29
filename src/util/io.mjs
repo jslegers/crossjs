@@ -4,6 +4,12 @@ import ____errors from './errors.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 
+/**
+ * Portable serialization, CSV and byte-oriented I/O helpers.
+ * @publicApi
+ * @module util.io
+ */
+
 const { toUint8Array, concatUint8Arrays } = ____bytes;
 const { ParseError } = ____errors;
 
@@ -15,7 +21,7 @@ const UTF8 = 'utf-8';
  * @module util.io
  * @function encodeText
  * @param {string} value
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Uint8Array}
  */
 function encodeText(value, options = {}) {
