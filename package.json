@@ -73,7 +73,7 @@
     "bench:web:summarize": "node bench/web/summarize-ci.mjs",
     "examples:web": "node src/web/examples/01-install-all.mjs && node src/web/examples/03-dom-min.mjs && node src/web/examples/04-streams-formdata.mjs && node src/web/examples/05-wasm-wasi.mjs && node src/web/examples/06-broadcast-locks.mjs",
     "examples:runtime": "node src/runtime/examples/01-selective-install.mjs && node src/runtime/examples/02-virtual-fs.mjs && node src/runtime/examples/03-persistent-snapshot.mjs && node src/runtime/examples/05-cli-runner.mjs && node src/runtime/examples/06-crypto-and-compression.mjs && node src/runtime/examples/07-version-ranges.mjs && node src/runtime/examples/08-virtual-fs-links-and-metadata.mjs && node src/runtime/examples/09-virtual-fs-descriptors-and-watchers.mjs",
-    "test:examples": "npm run examples:runtime",
+    "test:examples": "npm run examples:runtime && npm run examples:util",
     "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
     "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
@@ -85,7 +85,8 @@
     "bench:web:compare:node": "node bench/web/compare.mjs",
     "report:quality": "node scripts/generate-quality-report.cjs",
     "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
-    "test:util": "node --test test/util/*.test.mjs"
+    "test:util": "node --test test/util/*.test.mjs",
+    "examples:util": "node src/util/examples/collections.mjs"
   },
   "engines": {
     "node": ">=18"
