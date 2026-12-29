@@ -52,6 +52,7 @@ for (const api of apiIds) {
       passRate: rate, browserVersion: r.browserVersion || null, harnessErrors: r.harnessErrors ?? null };
   }
 }
+const performanceReport = read(path.join(out, 'performance-report.json'));
 const blockers = [];
 for (const major of [18,20,22,24]) for (const stem of ['node-regression','node-parity','test262','code-coverage','feature-completeness']) {
   const c = categories.find(x => x.name === stem + '-node' + major);
@@ -73,7 +74,6 @@ for (const browser of browsers) {
       blockers.push(api + '/' + browser + ': WPT thresholds not met');
   }
 }
-const performanceReport = read(path.join(out, 'performance-report.json'));
 const data = { version: require('../package.json').version, generatedAt: new Date().toISOString(),
   fullConformance: blockers.length === 0, test262ByNode, performanceReport,
   releaseGate: { status: blockers.length ? 'blocked' : 'passed', thresholds, blockers },
@@ -91,7 +91,8 @@ const browserFeatureRows = browsers.map(browser => {
   const r = read(path.join(out, 'browser-features-' + browser + '.json'));
   return r ? '| ' + browser + ' | ' + r.browserVersion + ' | ' + (r.featureCompleteness?.length || 0) + ' | ' + (r.featureCompleteness?.filter(x => x.implementationStatus === 'implemented').length || 0) + ' | ' + (r.featureCompleteness?.filter(x => x.implementationStatus === 'partial').length || 0) + ' | ' + (r.codeCoverage?.status || 'not-run') + ' | ' + (r.codeCoverage?.percent == null ? '—' : r.codeCoverage.percent.toFixed(2) + '%') + ' |' : '| ' + browser + ' | — | — | — | — | not-run | — |';
 });
-const nodePerfRows = (performanceReport?.artifacts || []).filter(a => a.node).flatMap(a => (a.benches || []).map(b => '| ' + a.node + ' | ' + b.name + ' | ' + (b.perOpUs ?? '—') + ' | ' + (b.totalMs ?? '—') + ' |'));\nconst browserPerfRows = (performanceReport?.artifacts || []).filter(a => a.browser).flatMap(a => (a.benches || []).map(b => '| ' + a.browser + ' | ' + b.name + ' | ' + (b.perOpUs ?? '—') + ' | ' + (b.totalMs ?? '—') + ' |'));
+const nodePerfRows = (performanceReport?.artifacts || []).filter(a => a.node).flatMap(a => (a.benches || []).map(b => '| ' + a.node + ' | ' + b.name + ' | ' + (b.perOpUs ?? '—') + ' | ' + (b.totalMs ?? '—') + ' |'));
+const browserPerfRows = (performanceReport?.artifacts || []).filter(a => a.browser).flatMap(a => (a.benches || []).map(b => '| ' + a.browser + ' | ' + b.name + ' | ' + (b.perOpUs ?? '—') + ' | ' + (b.totalMs ?? '—') + ' |'));
 const pairedRows = (performanceReport?.comparisons || []).map(p => '| ' + p.runtime + ' | ' + p.feature + ' | ' + (p.native ?? '—') + ' | ' + (p.polyfill ?? '—') + ' | ' + (p.native > 0 && Number.isFinite(p.polyfill) ? (p.polyfill / p.native * 100).toFixed(1) + '%' : '—') + ' |');
 const md = [
   '# CrossJS ' + data.version + ' conformance report', '',
