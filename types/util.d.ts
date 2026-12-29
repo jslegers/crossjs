@@ -59,7 +59,8 @@ export interface Deferred<T> { promise:Promise<T>; resolve(value:T|PromiseLike<T
 export declare function deferred<T=unknown>():Deferred<T>;
 export interface CancelableFunction<T extends (...args:any[])=>any> { (...args:Parameters<T>):void; cancel():void; pending():boolean; }
 export declare function debounce<T extends (...args:any[])=>any>(fn:T,wait?:number):CancelableFunction<T>;
-export declare function throttle<T extends (...args:any[])=>any>(fn:T,wait?:number):CancelableFunction<T>;
+export interface ThrottledFunction<T extends (...args:any[])=>any> { (...args:Parameters<T>):ReturnType<T>|undefined; cancel():void; flush():ReturnType<T>|undefined; pending():boolean; }
+export declare function throttle<T extends (...args:any[])=>any>(fn:T,wait?:number,options?:{leading?:boolean;trailing?:boolean}):ThrottledFunction<T>;
 export declare function withTimeout<T>(value:T|PromiseLike<T>,ms:number,options?:{signal?:AbortSignal;message?:string}):Promise<Awaited<T>>;
 
 export * from './util-foundation';
