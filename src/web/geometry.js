@@ -1,5 +1,5 @@
-// GENERATED from src/web/vendor/node-canvas/DOMMatrix.js by scripts/build-canvas.cjs. Do not edit.
-// Copyright the node-canvas authors. MIT license: see src/web/vendor/node-canvas/LICENSE.
+// GENERATED from src/node/vendor/node-canvas/lib/DOMMatrix.js by scripts/build-canvas.cjs. Do not edit.
+// Copyright the node-canvas authors. MIT license: see src/node/vendor/node-canvas/LICENSE.
 
 const util = { inspect: { custom: Symbol.for('nodejs.util.inspect.custom') } }
 

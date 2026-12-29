@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import * as esm from 'crossjs/util/tensor';
+
+const cjs = createRequire(import.meta.url)('crossjs/util/tensor');
+
+test('both builds export the same, fully defined names', () => {
+  assert.deepEqual(Object.keys(cjs).sort(), Object.keys(esm).sort());
+  for (const name of Object.keys(esm)) assert.notEqual(esm[name], undefined, name);
+  const declared = [...fs.readFileSync(new URL('../../types/util-tensor.d.ts', import.meta.url), 'utf8').matchAll(/declare (?:function|const) (\w+)/g)].map(m => m[1]);
+  assert.deepEqual(declared.sort(), Object.keys(esm).sort());
+});
+
+for (const [kind, t] of [['cjs', cjs], ['esm', esm]]) {
+  test(`${kind}: shapes, strides and indexing`, () => {
+    assert.equal(t.sizeFromShape([2, 3, 4]), 24);
+    assert.equal(t.sizeFromShape([]), 1);
+    assert.deepEqual(t.computeStrides([2, 3, 4]), [12, 4]);
+    for (let i = 0; i < 24; i++) assert.equal(t.locToIndex(t.indexToLoc(i, 3, [12, 4]), 3, [12, 4]), i);
+    assert.deepEqual(t.inferFromImplicitShape([-1, 4], 12), [3, 4]);
+    assert.throws(() => t.inferFromImplicitShape([-1, -1], 12));
+    assert.deepEqual(t.parseAxisParam(-1, [2, 3]), [1]);
+    assert.throws(() => t.parseAxisParam(2, [2, 3]));
+    assert.deepEqual(t.squeezeShape([1, 3, 1]), { newShape: [3], keptDims: [1] });
+    assert.equal(t.isScalarShape([]), true);
+    assert.throws(() => t.assertShapesMatch([1], [2]));
+    assert.throws(() => t.assertNonNegativeIntegerDimensions([1.5]));
+    assert.deepEqual(t.sizeToSquarishShape(6), [3, 2]);
+    assert.equal(t.nearestDivisor(12, 5), 6);
+  });
+
+  test(`${kind}: broadcasting, axes and concatenation`, () => {
+    assert.deepEqual(t.assertAndGetBroadcastShape([3, 1], [1, 4]), [3, 4]);
+    assert.throws(() => t.assertAndGetBroadcastShape([3], [4]), /could not be broadcast/);
+    assert.deepEqual(t.getBroadcastDims([1, 4], [3, 4]), [0]);
+    assert.deepEqual(t.getReductionAxes([4], [3, 4]), [0]);
+    assert.equal(t.axesAreInnerMostDims([1], 2), true);
+    assert.deepEqual(t.computeOutAndReduceShapes([2, 3, 4], [1]), [[2, 4], [3]]);
+    assert.deepEqual(t.combineLocations([2, 4], [3], [1]), [2, 3, 4]);
+    assert.deepEqual(t.expandShapeToKeepDim([2, 4], [1]), [2, 1, 4]);
+    assert.deepEqual(t.getAxesPermutation([0], 3), [1, 2, 0]);
+    assert.deepEqual(t.getUndoAxesPermutation([1, 2, 0]), [2, 0, 1]);
+    assert.deepEqual(t.getInnerMostAxes(2, 4), [2, 3]);
+    assert.throws(() => t.assertAxesAreInnerMostDims('sum', [0], 2));
+    assert.deepEqual(t.computeConcatShape([[2, 3], [4, 3]], 0), [6, 3]);
+    assert.throws(() => t.assertConcatShapes([[2, 3], [2, 4]], 0));
+  });
+
+  test(`${kind}: dtypes and typed arrays`, () => {
+    assert.equal(t.inferDtype([[1, 2]]), 'float32');
+    assert.equal(t.inferDtype(['a']), 'string');
+    assert.equal(t.isValidDtype('int32'), true);
+    assert.equal(t.isValidDtype('int8'), false);
+    assert.equal(t.bytesPerElement('complex64'), 8);
+    assert.equal(t.hasEncodingLoss('float32', 'int32'), true);
+    assert.equal(t.bytesFromStringArray([new Uint8Array(3), new Uint8Array(2)]), 5);
+    assert.ok(t.getTypedArrayFromDType('int32', 2) instanceof Int32Array);
+    assert.equal(t.getArrayFromDType('string', 2).length, 2);
+    assert.deepEqual([...t.makeZerosTypedArray(2, 'bool')], [0, 0]);
+    assert.deepEqual([...t.makeOnesTypedArray(2, 'float32')], [1, 1]);
+    assert.deepEqual(t.toNestedArray([2, 2], new Int32Array([1, 2, 3, 4])), [[1, 2], [3, 4]]);
+    assert.ok(t.SELU_SCALE > 1 && t.SELU_SCALEALPHA > 1.7);
+  });
+
+  test(`${kind}: batch/space layout helpers`, () => {
+    assert.deepEqual(t.getReshaped([4, 2, 2, 1], [2, 2], 4, true), [2, 2, 1, 2, 2, 1]);
+    assert.deepEqual(t.getPermuted(6, 2, true), [2, 3, 0, 4, 1, 5]);
+    assert.deepEqual(t.getReshapedPermuted([4, 2, 2, 1], [2, 2], 4, true), [1, 4, 4, 1]);
+    assert.deepEqual(t.getSliceBeginCoords([[1, 0], [0, 1]], 2), [0, 1, 0]);
+    assert.deepEqual(t.getSliceSize([1, 4, 4, 1], [[1, 0], [0, 1]], 2), [1, 3, 3]);
+  });
+}
+
+test('the CommonJS build runs without any Node globals', () => {
+  const module = { exports: {} };
+  vm.runInNewContext(fs.readFileSync(new URL('../../src/util/tensor.cjs', import.meta.url), 'utf8'), { module, exports: module.exports });
+  assert.equal(module.exports.sizeFromShape([2, 5]), 10);
+});

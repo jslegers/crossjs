@@ -31,7 +31,8 @@
     "LICENSE",
     "docs/LIMITATIONS.md",
     "docs/API.md",
-    "docs/EXAMPLES.md"
+    "docs/EXAMPLES.md",
+    "!src/node/vendor/node-canvas/build/"
   ],
   "scripts": {
     "build": "node scripts/build.cjs",
@@ -77,8 +78,8 @@
     "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
     "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
-    "generate": "node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-esm.cjs",
-    "test:generated": "node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-esm.cjs --check",
+    "generate": "node scripts/build-tensor.cjs && node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-esm.cjs",
+    "test:generated": "node scripts/build-tensor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-esm.cjs --check",
     "bench": "node bench/suite.mjs",
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
@@ -88,6 +89,8 @@
     "test:util": "node scripts/run-util-tests.cjs",
     "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs",
     "test:io": "node --test test/io/*.test.mjs"
+    "build:canvas": "node src/node/vendor/node-canvas/build.cjs",
+    "test:canvas-native": "node --test test/native/canvas-cairo.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -595,23 +598,28 @@
       "types": "./types/io.d.ts",
       "require": "./src/io/bzip2.cjs",
       "import": "./src/io/bzip2.mjs"
+    "./util/tensor": {
+      "types": "./types/util-tensor.d.ts",
+      "require": "./src/util/tensor.cjs",
+      "import": "./src/util/tensor.mjs"
     }
   },
   "sideEffects": false,
   "devDependencies": {
     "c8": "12.0.0",
     "esbuild": "0.25.10",
+    "node-addon-api": "7.1.1",
     "playwright": "1.63.0"
   },
   "peerDependencies": {
     "undici": "^6.0.0",
-    "canvas": "^3.0.0"
+    "node-addon-api": "^7.0.0"
   },
   "peerDependenciesMeta": {
     "undici": {
       "optional": true
     },
-    "canvas": {
+    "node-addon-api": {
       "optional": true
     }
   }

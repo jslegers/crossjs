@@ -7,3 +7,5 @@ coverage/
 .suites/
 dist/
 .wrangler/
+src/node/vendor/node-canvas/build/
+src/node/vendor/node-canvas/prebuilds/

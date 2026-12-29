@@ -2,6 +2,9 @@
 
 ## Unreleased — Expanded standalone utility library
 - Add a dedicated `crossjs/io` package surface with ZIP archive creation/reading (STORE and raw DEFLATE), CRC-32 validation, bounded extraction, and a pure-JavaScript Bzip2 decoder adapted under the upstream MIT notice. Keep the ZIP/DEFLATE interfaces compatible with common JSZip/pako archive conventions without adding runtime dependencies.
+- Added `crossjs/util/tensor`, built from vendored TensorFlow.js shape and dtype utilities.
+- Fixed the browser smoke test still serving the removed `modules/` folder.
+- Canvas: vendored node-canvas native source (`npm run build:canvas`), added a JavaScript renderer, and removed the optional `canvas` peer dependency.
 - Document the standalone utility API as a first-class project component in the main README, including the complete current utility areas and generated JSDoc reference workflow.
 - Extend throttling with configurable leading/trailing execution, result preservation and an explicit flush operation.
 - Make the generated API inventory explicitly cover public utility classes as well as functions and modules; keep JSDoc in maintained `src/util/` sources as the documentation source of truth.

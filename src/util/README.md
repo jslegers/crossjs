@@ -204,3 +204,10 @@ Archive and additional codec support lives in the separate `crossjs/io` entry po
 NPY/NPZ, Arrow, Parquet, SQLite and dataframe-specific serialization are not
 implemented by this utility module; they belong in future specialized
 components when CrossJS has the corresponding data structures.
+
+## Tensor utilities
+
+`crossjs/util/tensor` is a separate subpath; `crossjs/util` does not re-export it. It holds shape
+(`sizeFromShape`, `computeStrides`, `squeezeShape`), broadcasting (`assertAndGetBroadcastShape`),
+axis, concatenation, dtype and batch/space layout helpers from TensorFlow.js. `types/util-tensor.d.ts`
+lists every signature. See [`vendor/tfjs/README.md`](vendor/tfjs/README.md) for the source and licence.

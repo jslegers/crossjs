@@ -1,0 +1,35 @@
+name: Native canvas
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['src/node/vendor/node-canvas/**', 'src/web/canvas*.js', 'test/native/**', '.github/workflows/native-canvas.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install libraries (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev
+      - name: Install libraries (macOS)
+        if: runner.os == 'macOS'
+        run: brew install pkg-config cairo pango libpng jpeg giflib librsvg
+      - run: npm ci
+      - run: npm run build:canvas -- --prebuild
+      - run: npm run test:canvas-native
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canvas-${{ matrix.os }}
+          path: src/node/vendor/node-canvas/prebuilds/

@@ -1,17 +1,18 @@
 /**
  * @module canvas
- * Native canvas first. In Node, falls back to the optional `canvas` package
- * (node-canvas); CrossJS does not rasterize in JavaScript.
+ * Picks a canvas: the host's own, then the vendored node-canvas (Cairo) if its
+ * native binary is present in Node, then the JavaScript renderer.
  */
 import { createOptionalLoader } from "../util/optional-import.mjs";
 import { DOMMatrix, DOMPoint } from "./geometry.js";
+import { SoftwareCanvas, ImageData } from "./canvas-2d.js";
 
-export { DOMMatrix, DOMPoint };
+export { DOMMatrix, DOMPoint, SoftwareCanvas, ImageData as SoftwareImageData };
 
-// A variable specifier keeps bundlers from requiring the optional package.
+// A variable specifier keeps bundlers from following the Node-only native addon.
 const nativeCanvas = createOptionalLoader();
-const packageName = "canvas";
-const importCanvas = () => import(/* @vite-ignore */ /* webpackIgnore: true */ packageName);
+const nodeCanvasPath = "../node/vendor/node-canvas/index.js";
+const importCanvas = () => import(/* @vite-ignore */ /* webpackIgnore: true */ nodeCanvasPath);
 
 export function canvasSupport(target = globalThis) {
   return {
@@ -25,24 +26,30 @@ export function canvasSupport(target = globalThis) {
 /**
  * @param {number} width
  * @param {number} height
- * @param {{ target?: any, importer?: () => Promise<any> }} [options]
- * @returns {Promise<any>} an OffscreenCanvas, canvas element or node-canvas Canvas
+ * @param {{ backend?: "auto"|"cairo"|"javascript", target?: any, importer?: () => Promise<any> }} [options]
+ *   "auto" prefers the host canvas, then Cairo, then JavaScript.
+ * @returns {Promise<any>} an OffscreenCanvas, canvas element, node-canvas Canvas or SoftwareCanvas
  */
-export async function createCanvas(width, height, { target = globalThis, importer = importCanvas } = {}) {
+export async function createCanvas(width, height, { backend = "auto", target = globalThis, importer = importCanvas } = {}) {
   for (const n of [width, height]) {
     if (!Number.isInteger(n) || n < 0) throw new RangeError("Canvas dimensions must be non-negative integers");
   }
-  if (typeof target.OffscreenCanvas === "function") return new target.OffscreenCanvas(width, height);
-  if (typeof target.document?.createElement === "function") {
-    const canvas = target.document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    return canvas;
+  if (!["auto", "cairo", "javascript"].includes(backend)) throw new TypeError(`Unknown canvas backend: ${backend}`);
+  if (backend === "javascript") return new SoftwareCanvas(width, height);
+  if (backend === "auto") {
+    if (typeof target.OffscreenCanvas === "function") return new target.OffscreenCanvas(width, height);
+    if (typeof target.document?.createElement === "function") {
+      const canvas = target.document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      return canvas;
+    }
   }
   const { module, error } = await nativeCanvas.load(importer);
   const create = module?.createCanvas || module?.default?.createCanvas;
-  if (!create) throw new Error(`No native canvas; install the optional "canvas" package. ${error || ""}`.trim());
-  return create(width, height);
+  if (create) return create(width, height);
+  if (backend === "cairo") throw new Error(`Cairo canvas is not built; run "npm run build:canvas". ${error || ""}`.trim());
+  return new SoftwareCanvas(width, height);
 }
 
 /**
