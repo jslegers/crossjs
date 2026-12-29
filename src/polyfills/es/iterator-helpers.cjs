@@ -3,7 +3,7 @@
  *
  * Implements Iterator.from and the synchronous iterator-helper methods. It
  * relies on the host's Symbol.iterator and generator-capable JavaScript parser.
- * @module es.iterator_helpers
+ * @module es.iterator-helpers
  * @publicApi
  */
 'use strict';
@@ -172,4 +172,25 @@ Iterator.prototype.find = function (callback) {
   while (!(step = source.next()).done) if (callback(step.value, index++)) { close(source); return step.value; }
   return undefined;
 };
-module.exports = { Iterator: Iterator };
+function detect(g) {
+  g = g || (typeof globalThis === 'object' ? globalThis : {});
+  var Native = g.Iterator;
+  if (typeof Native !== 'function' || typeof Native.from !== 'function') return false;
+  return ['map', 'filter', 'take', 'drop', 'flatMap', 'toArray', 'forEach', 'reduce', 'some', 'every', 'find'].every(function (name) {
+    return typeof Native.prototype[name] === 'function';
+  });
+}
+function install(g) {
+  g = g || (typeof globalThis === 'object' ? globalThis : null);
+  if (!g) throw new TypeError('A global object is required');
+  if (!g.Iterator) g.Iterator = Iterator;
+  var Native = g.Iterator;
+  if (typeof Native.from !== 'function') Native.from = Iterator.from;
+  ['map', 'filter', 'take', 'drop', 'flatMap', 'toArray', 'forEach', 'reduce', 'some', 'every', 'find'].forEach(function (name) {
+    if (typeof Native.prototype[name] !== 'function') Object.defineProperty(Native.prototype, name, {
+      configurable: true, writable: true, value: Iterator.prototype[name]
+    });
+  });
+  return Native;
+}
+module.exports = { Iterator: Iterator, detect: detect, install: install };
