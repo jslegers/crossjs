@@ -42,7 +42,7 @@ test('CommonJS trait entry point validates and applies defaults and symbol membe
   assert.equal(traits.isTrait({}, null), false);
   assert.throws(() => traits.defineTrait('bad', { methods: [1] }), /keys/);
   assert.throws(() => traits.defineTrait('bad', { properties: [false] }), /keys/);
-  assert.throws(() => traits.defineTrait('bad', { defaults: null }), /defaults/);
+  assert.throws(() => traits.defineTrait('bad', { defaults: 42 }), /defaults/);
   assert.throws(() => traits.implementTrait({}, null), /trait definition/);
   assert.throws(() => traits.implementTrait({}, trait, null), /implementation/);
   assert.throws(() => traits.assertTrait(null, trait), /expected an object/);
