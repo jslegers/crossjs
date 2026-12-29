@@ -54,6 +54,7 @@ for (const [id, [names, self]] of Object.entries(shared)) {
   const source = `src/${id}.cjs`, imports = new Map();
   // Sibling require() calls become static imports.
   const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';\n/m, '')
+    .replace(/typeof require==='function'/g, 'true')
     .replace(/require\('node:crypto'\)/g, () => { imports.set('node:crypto', '__node_crypto'); return '__node_crypto'; })
     .replace(/require\('((?:\.\.\/|\.\/)[\w./-]+)\.cjs'\)/g, (_, dep) => {
       const local = '__' + dep.replace(/[./-]/g, '_');
