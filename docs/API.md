@@ -842,8 +842,15 @@ Create a promise together with externally controlled, idempotent settlement func
 **Module:** `util.timing`
 **Source:** `src/util/timing.cjs`
 
-Invoke immediately, then at most once per wait interval with the latest pending call.
+Create a promise together with externally controlled, idempotent settlement functions.
 
+**Parameters**
+
+- `{Function} fn Function to invoke.`
+- `{number} [wait=0] Minimum interval between invocations.`
+- `{{leading?:boolean,trailing?:boolean}} [options] Execution-edge options; both default to true.`
+
+**Returns:** {Function} A throttled function with cancel, flush and pending methods.
 ### Function: `withTimeout`
 
 **Module:** `util.timing`
