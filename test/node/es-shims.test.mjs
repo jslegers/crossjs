@@ -66,7 +66,17 @@ test('Function.bind preserves bound arguments and constructor behavior',()=>{
   assert.throws(()=>fn.bind.call({},null),TypeError);
 });
 
-test('all new shims register with the selective CrossJS installer',()=>{
+test('all new shims register with the selective CrossJS installer',async()=>{
   const cross=require('../../src/index.cjs');
-  for(const id of ['es.array.classic','es.object.classic','es.number.math','es.string.classic','es.function.bind']) assert.ok(cross.polyfills[id]);
+  const ids=['es.array.classic','es.object.classic','es.number.math','es.string.classic','es.function.bind'];
+  for(const id of ids) assert.ok(cross.polyfills[id]);
+  function ArrayShim(){} function ObjectShim(){} function NumberShim(){} function StringShim(){} function FunctionShim(){}
+  ArrayShim.prototype={}; ObjectShim.prototype={}; NumberShim.prototype={}; StringShim.prototype={}; FunctionShim.prototype={};
+  const realm={Array:ArrayShim,Object:ObjectShim,Number:NumberShim,String:StringShim,Function:FunctionShim,Math:{}};
+  cross.install({global:realm,features:ids});
+  assert.equal(typeof realm.Array.prototype.find,'function'); assert.equal(typeof realm.Array.from,'function');
+  assert.equal(typeof realm.Object.entries,'function'); assert.equal(typeof realm.Number.isSafeInteger,'function');
+  assert.equal(typeof realm.Math.hypot,'function'); assert.equal(typeof realm.String.prototype.codePointAt,'function');
+  assert.equal(typeof realm.Function.prototype.bind,'function');
+  const esm=await import('../../index.mjs'); for(const id of ids) assert.ok(esm.polyfills[id]);
 });
