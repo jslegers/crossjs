@@ -27,9 +27,7 @@ jobs:
       - name: Generate Web API documentation
         run: npm run docs:web
       - name: Verify generated documentation is committed
-        run: |
-          git diff --check
-          git diff --exit-code -- docs/API.md FEATURES.md docs/web/API.md
+        run: node scripts/verify-generated-docs.cjs
   node:
     runs-on: ubuntu-24.04
     strategy:
