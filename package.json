@@ -88,7 +88,7 @@
     "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
     "test:util": "node scripts/run-util-tests.cjs",
     "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs",
-    "test:io": "node --test test/io/*.test.mjs"
+    "test:io": "node --test test/io/*.test.mjs",
     "build:canvas": "node src/node/vendor/node-canvas/build.cjs",
     "test:canvas-native": "node --test test/native/canvas-cairo.mjs"
   },
@@ -598,6 +598,7 @@
       "types": "./types/io.d.ts",
       "require": "./src/io/bzip2.cjs",
       "import": "./src/io/bzip2.mjs"
+    },
     "./util/tensor": {
       "types": "./types/util-tensor.d.ts",
       "require": "./src/util/tensor.cjs",
