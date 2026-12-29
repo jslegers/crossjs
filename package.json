@@ -62,7 +62,7 @@
     "verify:web:release": "node scripts/web/verify-release.mjs",
     "bench:web": "node bench/web/smoke.mjs",
     "bench:web:arch": "node bench/web/perf-arch.mjs",
-    "bench:web:compare": "node bench/web/compare.mjs --profile=baseline",
+    "bench:web:compare": "node bench/web/compare.mjs",
     "test:web:browser:chromium": "node browser-tests/web/smoke.mjs chromium",
     "test:web:browser:firefox": "node browser-tests/web/smoke.mjs firefox",
     "test:web:browser:webkit": "node browser-tests/web/smoke.mjs webkit",
