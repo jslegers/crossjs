@@ -530,33 +530,12 @@ Sorted set. Supply a comparator for custom value types; insertion is O(n), looku
 
 Map an iterable and flatten returned arrays by one level.
 
-### Function: `flatMap`
-
-**Module:** `util.array`
-**Source:** `src/util/array.cjs`
-
-Map an iterable and flatten returned arrays by one level.
-
 **Parameters**
 
 - `{Iterable<unknown>} xs`
 - `{(value:unknown,index:number)=>unknown} mapper`
 
-**Returns:** unknown[]
-
-### Function: `flatMap`
-
-**Module:** `util.array`
-**Source:** `src/util/array.cjs`
-
-Map an iterable and flatten returned arrays by one level.
-
-**Parameters**
-
-- `{Iterable<unknown>} xs`
-- `{(value:unknown,index:number)=>unknown} mapper`
-
-**Returns:** unknown[]
+**Returns:** {unknown[]}
 
 ### Function: `flatten`
 
@@ -570,7 +549,7 @@ Flatten nested arrays to a maximum depth; Infinity recursively flattens all leve
 - `{Iterable<unknown>} xs`
 - `{number} [depth=Infinity]`
 
-**Returns:** unknown[]
+**Returns:** {unknown[]}
 
 ### Function: `sortBy`
 
@@ -584,7 +563,7 @@ Return a stable sorted copy ordered by a property key or selector.
 - `{Iterable<unknown>} xs`
 - `{string|Function} selector`
 
-**Returns:** unknown[]
+**Returns:** {unknown[]}
 
 ### Function: `tail`
 
@@ -597,7 +576,7 @@ Return a new array containing every item after the first.
 
 - `{Iterable<unknown>} xs`
 
-**Returns:** unknown[]
+**Returns:** {unknown[]}
 
 ### Module: `util.array`
 
