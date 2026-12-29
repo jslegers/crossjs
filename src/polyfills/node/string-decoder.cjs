@@ -13,6 +13,7 @@ function decodeUtf8(bytes, final) {
   var i = 0;
   while (i < bytes.length) {
     var first = bytes[i];
+    if (first < 0x80) { output += String.fromCharCode(first); i++; continue; }
     var needed = first >= 0xc2 && first <= 0xdf ? 2 :
       first >= 0xe0 && first <= 0xef ? 3 :
       first >= 0xf0 && first <= 0xf4 ? 4 : 0;
