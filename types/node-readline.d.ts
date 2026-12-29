@@ -6,7 +6,6 @@ export interface ReadlineOptions {
   historySize?: number;
   prompt?: string;
   encoding?: string;
-  completer?: Function;
 }
 export class Interface implements AsyncIterable<string> {
   readonly input: any;
@@ -23,13 +22,13 @@ export class Interface implements AsyncIterable<string> {
   prompt(preserveCursor?: boolean): void;
   write(data: string | Uint8Array, key?: any): void;
   question(query: string, callback: (answer: string) => void): void;
-  question(query: string, options: object, callback: (answer: string) => void): void;
+  question(query: string, options: { signal?: AbortSignal }, callback: (answer: string) => void): void;
   pause(): this;
   resume(): this;
   close(): void;
   [Symbol.asyncIterator](): AsyncIterator<string>;
 }
-export class PromiseInterface extends Interface {
+declare class PromiseInterface extends Interface {
   question(query: string, options?: { signal?: AbortSignal }): Promise<string>;
 }
 export function createInterface(options: ReadlineOptions): Interface;

@@ -12,6 +12,8 @@ test('Iterator.from wraps iterables and bare iterator records', () => {
   assert.deepEqual(Iterator.from(bare).toArray(), [1, 2]);
   assert.throws(() => Iterator.from(null), TypeError);
   assert.throws(() => Iterator.from({ next: 1 }), TypeError);
+  assert.throws(() => Iterator.prototype.map.call([1, 2], value => value), TypeError);
+  assert.throws(() => Iterator.prototype.toArray.call({ next() { return 1; } }), TypeError);
   assert.throws(() => new Iterator(), TypeError);
 });
 
@@ -27,8 +29,10 @@ test('map, filter, take, drop and flatMap compose lazily', () => {
   assert.deepEqual(calls, [0, 1, 2, 3]);
   assert.deepEqual(Iterator.from([1, 2]).flatMap(value => [value, value * 10]).toArray(), [1, 10, 2, 20]);
   assert.deepEqual(Iterator.from([1, 2]).take(0).toArray(), []);
+  assert.deepEqual(Iterator.from([1, 2, 3]).take('2').toArray(), [1, 2]);
+  assert.deepEqual(Iterator.from([1, 2, 3]).drop('1').toArray(), [2, 3]);
   assert.throws(() => Iterator.from([]).take(-1), RangeError);
-  assert.throws(() => Iterator.from([]).drop(1.5), RangeError);
+  assert.deepEqual(Iterator.from([1, 2, 3]).drop(1.5).toArray(), [2, 3]);
   assert.throws(() => Iterator.from([]).map(null), TypeError);
 });
 

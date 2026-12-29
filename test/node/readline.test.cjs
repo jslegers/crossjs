@@ -56,6 +56,25 @@ test('readline promises interface resolves questions and supports AbortSignal', 
   rl.close();
 });
 
+test('readline callback questions support AbortSignal cancellation', () => {
+  const input = new PassThrough();
+  const rl = readline.createInterface({ input });
+  const controller = new AbortController();
+  let called = false;
+  rl.question('Cancel? ', { signal: controller.signal }, () => { called = true; });
+  controller.abort();
+  assert.equal(called, false);
+  assert.equal(rl._question.length, 0);
+  rl.close();
+  const closingInput = new PassThrough();
+  const closing = readline.createInterface({ input: closingInput });
+  const signal = { aborted: false, removed: false, addEventListener() {}, removeEventListener() { this.removed = true; } };
+  closing.question('Close? ', { signal }, () => {});
+  closing.close();
+  assert.equal(signal.removed, true);
+  assert.equal(closing._question.length, 0);
+});
+
 test('readline validates inputs, callbacks and closed interfaces', () => {
   assert.throws(() => readline.createInterface(), TypeError);
   assert.throws(() => readline.createInterface({ input: {} }), /readable or async-iterable/);
@@ -64,6 +83,7 @@ test('readline validates inputs, callbacks and closed interfaces', () => {
   assert.throws(() => rl.question('question'), TypeError);
   rl.close();
   assert.throws(() => rl.question('question', () => {}), /closed/);
+  assert.equal(rl.closed, true);
   assert.equal(rl.getPrompt(), '> ');
   rl.setPrompt('next> ');
   assert.equal(rl.getPrompt(), 'next> ');
