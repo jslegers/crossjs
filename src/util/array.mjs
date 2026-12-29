@@ -24,6 +24,7 @@ function toggle(xs,v,equals=Object.is){const a=Array.from(xs),i=a.findIndex(x=>e
 /**
  * Flatten nested arrays to a maximum depth; Infinity recursively flattens all levels.
  * @publicApi
+ * @module util.array
  * @function flatten
  * @param {Iterable<unknown>} xs
  * @param {number} [depth=Infinity]
@@ -33,6 +34,7 @@ function flatten(xs,depth=Infinity){if(depth<0)throw new RangeError('depth must 
 /**
  * Map an iterable and flatten returned arrays by one level.
  * @publicApi
+ * @module util.array
  * @function flatMap
  * @param {Iterable<unknown>} xs
  * @param {(value:unknown,index:number)=>unknown} mapper
@@ -42,6 +44,7 @@ function flatMap(xs,mapper){const out=[];let i=0;for(const x of xs){const value=
 /**
  * Return a new array containing every item after the first.
  * @publicApi
+ * @module util.array
  * @function tail
  * @param {Iterable<unknown>} xs
  * @returns {unknown[]}
@@ -50,6 +53,7 @@ function tail(xs){return Array.from(xs).slice(1);}
 /**
  * Return a stable sorted copy ordered by a property key or selector.
  * @publicApi
+ * @module util.array
  * @function sortBy
  * @param {Iterable<unknown>} xs
  * @param {string|Function} selector
