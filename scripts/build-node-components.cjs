@@ -1,13 +1,13 @@
 'use strict';
-// Generates CommonJS modules in src/node from the unmodified sources in src/vendor.
+// Generates CommonJS modules in src/node from the unmodified sources in src/node/licenses.
 // `--check` fails instead of writing when a generated file is stale.
 const fs = require('fs'), path = require('path'), esbuild = require('esbuild');
 const root = path.join(__dirname, '..');
-const deno = 'src/vendor/deno/ext/node/polyfills/';
+const deno = 'src/node/internal/deno/';
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const compile = file => esbuild.transformSync(read(file), { loader: file.endsWith('.ts') ? 'ts' : 'js', legalComments: 'none' }).code.trim();
 const wrap = file => `function (__bootstrap) {\nreturn ${compile(file)}\n}`;
-const header = (file, project) => `'use strict';\n// GENERATED from ${file} by scripts/build-vendor.cjs. Do not edit.\n// Copyright the ${project} authors. MIT license: see src/vendor.\n`;
+const header = (file, project) => `'use strict';\n// GENERATED from ${file} by scripts/build-node-components.cjs. Do not edit.\n// Copyright the ${project} authors. MIT license: see src/node/licenses.\n`;
 
 const outputs = {};
 function denoModule(name, file, dependencies = {}) {
@@ -21,7 +21,7 @@ denoModule('util-parse-args', 'internal/util/parse_args/parse_args.js', {
 denoModule('diagnostics-channel', 'diagnostics_channel.js');
 
 const predicates = ['isBoolean', 'isNull', 'isNullOrUndefined', 'isNumber', 'isString', 'isUndefined', 'isRegExp', 'isObject', 'isDate', 'isError', 'isFunction', 'isPrimitive'];
-const almostnode = 'src/vendor/almostnode/src/shims/util.ts';
+const almostnode = 'src/node/internal/util-compat.ts';
 const bundle = esbuild.buildSync({
   stdin: { contents: `export { ${['promisify', 'callbackify', 'inspect', 'stripVTControlCharacters', ...predicates].join(', ')} } from './${almostnode}';`, resolveDir: root },
   bundle: true, write: false, format: 'cjs', platform: 'neutral', legalComments: 'none'
