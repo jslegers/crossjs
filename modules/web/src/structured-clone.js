@@ -115,7 +115,7 @@ function cloneValue(value, seen) {
     if ("cause" in value) result.cause = cloneValue(value.cause, seen);
     if (value.name) result.name = value.name;
     if (value.stack) result.stack = value.stack;
-    if (value.errors && tag === "[object AggregateError]") {
+    if (value.name === "AggregateError" && value.errors && typeof AggregateError === "function") {
       result = new AggregateError(cloneValue(value.errors, seen), value.message);
       seen.set(value, result);
     }
