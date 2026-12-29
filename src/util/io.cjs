@@ -579,7 +579,9 @@ async function transformBytes(input, format, direction, options = {}) {
   let codec = compressionCodec(format);
   if (codec === 'AUTO') codec = detectCompression(bytes) || 'UNCOMPRESSED';
   if (codec === 'UNCOMPRESSED') return new Uint8Array(bytes);
-  const zlib = compressionZlib();
+  // An injected realm is authoritative: do not silently fall back to the host Node codecs.
+  const runtimeGlobal = options.global || globalThis;
+  const zlib = options.global ? null : compressionZlib();
   const method = direction === 'compress' ? 'compress' : 'decompress';
   const nodeMethods = {
     GZIP: ['gzipSync', 'gunzipSync'],
@@ -603,9 +605,11 @@ async function transformBytes(input, format, direction, options = {}) {
     return new Uint8Array(output);
   }
   const streamFormat = codec === 'GZIP' ? 'gzip' : codec === 'DEFLATE' || codec === 'ZLIB' ? 'deflate' : codec === 'DEFLATERAW' ? 'deflate-raw' : null;
-  const Constructor = direction === 'compress' ? globalThis.CompressionStream : globalThis.DecompressionStream;
+  const Constructor = direction === 'compress' ? runtimeGlobal.CompressionStream : runtimeGlobal.DecompressionStream;
   if (!streamFormat || typeof Constructor !== 'function') throw new Error(codec + ' ' + method + ' is not supported in this runtime');
-  const stream = new Blob([bytes]).stream().pipeThrough(new Constructor(streamFormat));
+  const BlobConstructor = runtimeGlobal.Blob || (options.global ? null : globalThis.Blob);
+  if (typeof BlobConstructor !== 'function') throw new Error(codec + ' ' + method + ' is not supported in this runtime');
+  const stream = new BlobConstructor([bytes]).stream().pipeThrough(new Constructor(streamFormat));
   return collectBytes(stream, options);
 }
 
