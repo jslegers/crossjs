@@ -70,26 +70,11 @@ const { installAll } = await import('crossjs/web/install');
 installAll(); // CrossJS Web API polyfills (native APIs are preserved)
 ```
 
-<<<<<<< HEAD
-In ES modules `install()` returns a promise, so `await` it. Each entry offers its whole bundle only, not per-feature imports, and the `es/*` helpers
-and `install({ features })` do not use it.
-Neither adds Temporal, Intl, Proxy, fetch or Streams. core-js has no Node.js or
-runtime modules.
+## Node component implementations
 
-## Features built from vendored projects
+Node compatibility features are implemented in their owning `src/node` modules. The `util` component composes formatting, inspection, type predicates, `parseArgs`, and MIME support; `diagnostics-channel` is implemented as a first-party Node component. Shared compatibility primitives live under `src/node/internal/` and are reused by these modules.
 
-`src/vendor` holds unmodified files from [Deno](https://github.com/denoland/deno) and
-[almostnode](https://github.com/macaly/almostnode) (both MIT). `npm run vendor:build`
-turns them into modules in `src/node`.
-
-- `crossjs/node/util` gains `parseArgs`, `MIMEType` and `MIMEParams` (Deno), and
-  `promisify`, `callbackify`, `inspect`, `stripVTControlCharacters` and type
-  predicates (almostnode). `inspect` is a simplified version, not Node's output,
-  and `promisify` does not honour `util.promisify.custom`.
-- `crossjs/node/diagnostics-channel` (Deno).
-
-=======
->>>>>>> 84b7f0ca616283257523c58495210c8d7237009d
+Some algorithms are adapted from Deno and almostnode (MIT). Their notices are retained in `src/node/licenses/`; the implementation sources and build inputs now live with the Node component rather than in a separate vendor tree.
 ## API and support matrix
 
 The links below point to the API reference and runnable examples for each public
