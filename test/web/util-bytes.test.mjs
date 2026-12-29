@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { concatUint8Arrays, toUint8Array } from "../../src/web/util/bytes.js";
+
+test("byte conversion preserves the exact view window", () => {
+  const backing = new Uint8Array([0, 1, 2, 3, 4]);
+  const view = backing.subarray(1, 4);
+  const converted = toUint8Array(view);
+  assert.deepEqual([...converted], [1, 2, 3]);
+  assert.equal(converted.buffer, backing.buffer);
+  assert.deepEqual([...toUint8Array(new Uint16Array([0x0102]))], [...new Uint8Array(new Uint16Array([0x0102]).buffer)]);
+  assert.throws(() => toUint8Array("not bytes"), TypeError);
+});
+
+test("byte concatenation handles empty and mixed ArrayBuffer views", () => {
+  const buffer = new Uint8Array([1, 2, 3, 4]).buffer;
+  const joined = concatUint8Arrays([new Uint8Array(buffer, 1, 2), new DataView(buffer, 3, 1)]);
+  assert.deepEqual([...joined], [2, 3, 4]);
+  assert.deepEqual([...concatUint8Arrays([])], []);
+});

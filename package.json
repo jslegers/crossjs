@@ -1,7 +1,7 @@
 {
   "name": "crossjs",
   "version": "1.0.0-rc.21",
-  "description": "Unified CrossJS: modular pure-JS ES/Node/Web polyfills + native-first Web adapters (src/web) with shared install/capabilities API.",
+  "description": "Unified CrossJS: modular pure-JS ES/Node/Web polyfills with native-first Web adapters and reusable utilities.",
   "license": "MIT",
   "main": "./index.cjs",
   "module": "./index.mjs",
@@ -26,12 +26,11 @@
     "examples/",
     "docs/web/API.md",
     "docs/web/STRATEGY.md",
-    "docs/web/ARCHITECTURE.md",
-    "!src/web/vendor/undici/types/"
+    "docs/web/ARCHITECTURE.md"
   ],
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "npm run test:generated && npm run test:runtime-features && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && node scripts/test-vendored-undici.cjs && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
+    "test": "npm run test:generated && npm run test:runtime-features && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
     "test:node": "node scripts/run-node-tests.cjs regression",
     "test:node-parity": "node scripts/run-node-tests.cjs parity",
     "test:esm": "node scripts/test-esm-graph.cjs",
@@ -452,5 +451,13 @@
     "c8": "12.0.0",
     "esbuild": "0.25.10",
     "playwright": "1.63.0"
+  },
+  "peerDependencies": {
+    "undici": "^6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "undici": {
+      "optional": true
+    }
   }
 }
