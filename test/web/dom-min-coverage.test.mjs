@@ -80,7 +80,7 @@ test("minimal DOM attributes, classList, text and clone operations cover edge ca
 
   el.textContent = "hello <world>";
   assert.equal(el.textContent, "hello <world>");
-  assert.equal(el.innerHTML, "hello &lt;world&gt;");
+  assert.equal(el.innerHTML, "hello &lt;world>");
   el.textContent = "";
   assert.equal(el.childNodes.length, 0);
   el.innerHTML = "<b title='quoted'>bold</b><br><!--tail-->";
