@@ -13,6 +13,7 @@ function memoize(fn,keyOf=(...a)=>a[0]){const cache=new Map();function wrapped(.
 /**
  * Create a curried function that accumulates arguments until arity is met.
  * @publicApi
+ * @module util.function
  * @function curry
  * @param {Function} fn
  * @param {number} [arity=fn.length]
@@ -22,6 +23,7 @@ function curry(fn,arity=fn.length){if(typeof fn!=='function'||!Number.isInteger(
 /**
  * Memoize synchronous results in a bounded LRU cache.
  * @publicApi
+ * @module util.function
  * @function memoizeLRU
  * @param {Function} fn
  * @param {number} [maxSize=128]
