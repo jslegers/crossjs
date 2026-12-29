@@ -208,7 +208,8 @@ test('FormData supports append, set, delete, iteration and Blob file values', { 
   assert.equal(visited, 2);
   form.delete('tag');
   assert.equal(form.has('tag'), false);
-  assert.throws(() => form.append('bad', {}), TypeError);
+  form.append('coerced', { toString: () => 'converted' });
+  assert.equal(form.get('coerced'), 'converted');
 });
 
 test('WebSocket event classes expose their Web IDL fields and defaults', { skip: !supported }, () => {
