@@ -376,7 +376,7 @@ Sufficient for basic addEventListener / dispatchEvent / removeEventListener.
 
 ### `eventsource.js` (eventsource)
 
-EventSource adapter built on CrossJS's Fetch resolver. Uses the host Fetch implementation and does not embed a second HTTP stack.
+First-party EventSource adapter built on CrossJS's native-first Fetch resolver. Handles streaming UTF-8, SSE fields, Last-Event-ID and automatic reconnection.
 
 **Functions:** `createEventSource`, `installEventSource`
 
@@ -384,8 +384,8 @@ EventSource adapter built on CrossJS's Fetch resolver. Uses the host Fetch imple
 
 ```
 @module eventsource
-EventSource adapter built on CrossJS's Fetch resolver.
-Uses the host Fetch implementation and does not embed a second HTTP stack.
+First-party EventSource adapter built on CrossJS's native-first Fetch resolver.
+Handles streaming UTF-8, SSE fields, Last-Event-ID and automatic reconnection.
 /
 ```
 
