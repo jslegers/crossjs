@@ -78,16 +78,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
+        browser: [chromium, firefox, webkit, edge]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Install browser
+        run: |
+          if [ "${{ matrix.browser }}" = "edge" ]; then
+            npx playwright install --with-deps msedge
+          else
+            npx playwright install --with-deps ${{ matrix.browser }}
+          fi
       - run: npm run build
       - run: npm run test:browser -- ${{ matrix.browser }}
       - run: npm run test:web:browser:${{ matrix.browser }}
+      - run: node browser-tests/web/run-matrix.mjs --project=${{ matrix.browser }}
       - run: npm run suites:fetch -- wpt
       # Keep pull-request feedback bounded; the exhaustive pinned WPT run is scheduled separately.
       - name: WPT smoke subset
@@ -106,6 +113,7 @@ jobs:
           path: |
             reports/wpt-${{ matrix.browser }}.json
             reports/playwright-${{ matrix.browser }}.json
+            bench/web/out/${{ matrix.browser }}.json
   runtimes:
     runs-on: ubuntu-24.04
     steps:
@@ -149,6 +157,7 @@ jobs:
         with: { path: reports, merge-multiple: true }
       - run: npm run report:compatibility
       - run: npm run report:web:compat
+      - run: npm run bench:web:summarize -- reports
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: conformance-report, path: reports/conformance-report.* }
       - name: Release gate
