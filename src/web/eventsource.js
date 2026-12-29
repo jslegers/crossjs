@@ -33,7 +33,7 @@ export function createEventSource(url, init = {}) {
         signal: init.signal
       });
       if (closed) return;
-      if (!response.ok) throw new Error("EventSource request failed: HTTP " + response.status);
+      if (response.ok === false) throw new Error("EventSource request failed: HTTP " + response.status);
       es.readyState = 1;
       emit("open", { type: "open" });
       const dispatch = block => {
