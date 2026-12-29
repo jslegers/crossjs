@@ -12,8 +12,7 @@ function emit(target, out) {
 }
 for (const file of fs.readdirSync(from).filter(f => f.endsWith('.cjs') && f !== 'core-js.cjs')) {
   const names = Object.keys(require(path.join(from, file)));
-  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';
-/m, '').trimEnd();
+  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';\n/m, '').trimEnd();
   const out = `// GENERATED from src/es/${file} by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 // Wrapped so the CommonJS declarations cannot collide with the export names below.
@@ -57,8 +56,7 @@ const shared = {
 for (const [id, [names, self]] of Object.entries(shared)) {
   const source = `src/${id}.cjs`, imports = new Map();
   // Sibling require() calls become static imports.
-  const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';
-/m, '')
+  const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';\n/m, '')
     .replace(/typeof require==='function'/g, 'true')
     .replace(/require\('node:crypto'\)/g, () => { imports.set('node:crypto', '__node_crypto'); return '__node_crypto'; })
     .replace(/require\('((?:\.\.\/|\.\/)[\w./-]+)\.cjs'\)/g, (_, dep) => {
