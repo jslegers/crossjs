@@ -21,7 +21,7 @@ async function withRawResponse (raw, options, run) {
   try {
     return await run(client);
   } finally {
-    await new Promise(resolve => client.destroy(resolve));
+    await new Promise(resolve => client.destroy(null, resolve));
     await new Promise(resolve => server.close(resolve));
   }
 }
