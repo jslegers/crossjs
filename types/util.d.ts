@@ -55,11 +55,10 @@ export declare class LRUCache<K=unknown,V=unknown> implements Iterable<[K,V]> {
   set(key:K,value:V):this; delete(key:K):boolean; clear():void;
   keys():IterableIterator<K>; values():IterableIterator<V>; entries():IterableIterator<[K,V]>; [Symbol.iterator]():IterableIterator<[K,V]>;
 }
-export interface Deferred<T> { promise:Promise<T>; resolve(value:T|PromiseLike<T>):void; reject(reason?:unknown):void; readonly settled:boolean; }
 export declare function deferred<T=unknown>():Deferred<T>;
 export interface CancelableFunction<T extends (...args:any[])=>any> { (...args:Parameters<T>):void; cancel():void; pending():boolean; }
 export declare function debounce<T extends (...args:any[])=>any>(fn:T,wait?:number):CancelableFunction<T>;
-export interface PromiseSettlement<T> { status:'fulfilled'; value:T } | { status:'rejected'; reason:unknown };
+export type PromiseSettlement<T> = { status:'fulfilled'; value:T } | { status:'rejected'; reason:unknown };
 export interface Deferred<T> { promise:Promise<T>; resolve(value:T|PromiseLike<T>):void; reject(reason?:unknown):void; readonly settled:boolean; }
 export declare function when<T>(value:T|PromiseLike<T>,fulfilled?:(value:Awaited<T>)=>unknown,rejected?:(reason:unknown)=>unknown):Promise<unknown>;
 export declare namespace when {
