@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { Iterator, detect, install } from '../../modules/es/iterator-helpers.mjs';
+const require = createRequire(import.meta.url);
+const cjs = require('../../modules/es/iterator-helpers.cjs');
 
 test('Iterator.from wraps iterables and bare iterator records', () => {
   assert.deepEqual(Iterator.from([1, 2, 3]).toArray(), [1, 2, 3]);
@@ -78,4 +81,11 @@ test('install augments an isolated global without replacing existing methods', (
   install(other);
   assert.equal(other.Iterator, existing);
   assert.equal(existing.prototype.map, existingMap);
+});
+
+test('CommonJS and ESM iterator helper exports stay in parity', () => {
+  assert.deepEqual(cjs.Iterator.from([1, 2, 3]).filter(value => value > 1).toArray(), [2, 3]);
+  assert.deepEqual(Iterator.from([1, 2, 3]).filter(value => value > 1).toArray(), [2, 3]);
+  assert.equal(typeof cjs.install, typeof install);
+  assert.equal(typeof cjs.detect, typeof detect);
 });
