@@ -1,6 +1,7 @@
 'use strict';
 
 const { toUint8Array, concatUint8Arrays } = require('./bytes.cjs');
+const { ParseError } = require('./errors.cjs');
 
 const UTF8 = 'utf-8';
 
@@ -14,8 +15,9 @@ const UTF8 = 'utf-8';
  * @returns {Uint8Array}
  */
 function encodeText(value, options = {}) {
-  const { encoding = UTF8, fatal = false, ignoreBOM = false } = options;
-  return new TextEncoder(encoding).encode(String(value));
+  const encoding = options.encoding || UTF8;
+  if (!/^utf-?8$/i.test(encoding)) throw new RangeError('TextEncoder only supports UTF-8');
+  return new TextEncoder().encode(String(value));
 }
 
 /**
@@ -63,9 +65,7 @@ function decodeJSON(input, options = {}) {
   try {
     return JSON.parse(text, reviver);
   } catch (error) {
-    const wrapped = new SyntaxError(`Invalid JSON: ${error.message}`, { cause: error });
-    wrapped.name = 'ParseError';
-    throw wrapped;
+    throw new ParseError(`Invalid JSON: ${error.message}`, { cause: error });
   }
 }
 
@@ -176,11 +176,7 @@ function parseCSV(input, options = {}) {
   });
 }
 
-/**
- * Coerce a CSV field to a primitive value.
- * @publicApi
- * @module util.io
- * @function coerceCSVValue
+function coerceCSVValue
  * @param {string} value
  * @returns {unknown}
  */
