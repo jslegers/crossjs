@@ -1,8 +1,8 @@
 // GENERATED from src/util/arrays.cjs by scripts/generate-esm.cjs. Do not edit.
-import __collections from './collections.mjs';
+import ____collections from './collections.mjs';
 const module = { exports: {} };
 (function (module, exports) {
-const { ArrayList } = __collections;
+const { ArrayList } = ____collections;
 
 /**
  * Array helpers adapted from the Arrays portion of javascript.util.
