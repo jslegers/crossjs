@@ -8,12 +8,12 @@ CrossJS has one maintained implementation tree: `src/`. Public package entry poi
 |---|---|---|
 | `src/es/` | ECMAScript compatibility features and the opt-in core-js bundle | `array-at.cjs`, `iterator-helpers.cjs`, `vendor/core-js/` |
 | `src/node/` | Node.js API compatibility components and Node-specific implementation details | `buffer.cjs`, `path.cjs`, `util/`, `compat/` |
-| `src/util/` | Feature-neutral helpers shared across component boundaries | Byte views and byte concatenation |
+| `src/util/` | Feature-neutral helpers and standalone low-level utility library | Byte views, collections, sorted maps/sets and array helpers |
 | `src/runtime/` | Runtime facilities that are not Node or Web platform polyfills | VirtualFS, package installer, sandbox, workers, crypto and compression |
 | `src/web/` | Web API shims, native-first adapters and Web installers | Fetch, Streams, DOM helpers, WebGPU, WebAssembly and `cjs/` |
 | `src/index.cjs` | Main feature registry, installation and capability APIs | `install()`, `detect()`, `capabilities()` |
 
-The shared `src/util/` component contains only feature-neutral helpers that can be reused without depending on a particular platform API. Byte conversion and concatenation are used by Web Blob/Streams, Node Buffer and runtime compression.
+The shared `src/util/` component contains cross-domain helpers and standalone utility APIs. Byte conversion and concatenation are reused by Web Blob/Streams, Node Buffer and runtime compression. Collection utilities include ArrayList, HashMap, HashSet, Stack, TreeMap, TreeSet and array helpers. These APIs are library functionality, not compatibility shims, and do not patch globals.
 
 Node-specific implementation details remain with their owning component: MIME parsing, `parseArgs` and util compatibility helpers live under `src/node/util/`; the small bootstrap adapter for upstream-derived Node implementations lives under `src/node/compat/`. These are not cross-domain utilities.
 

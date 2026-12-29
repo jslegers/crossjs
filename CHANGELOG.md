@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased — First-party Web architecture and runtime foundations
+## Unreleased — Utility library and first-party Web architecture
+
+- Expand `src/util/` beyond shared compatibility internals into a standalone low-level utility library: ArrayList, native Map/Set-backed HashMap/HashSet, Stack, comparator-driven TreeMap/TreeSet, and Arrays sorting/list conversion.
+- Expose utilities through `crossjs/util/arrays`, `crossjs/util/collections` and `crossjs/util/bytes`, with CommonJS, ESM and TypeScript declarations. These APIs do not patch globals and are not registered polyfills.
+- Adapt useful collection concepts from `javascript.util` (MIT); modernize behavior around native Map/Set semantics, iterables, explicit comparators and standard JavaScript errors. Preserve upstream attribution and license notice in `src/util/licenses/`.
 
 - Removed the bundled Undici HTTP/WebSocket runtime and the duplicate Web core-js bundle from `src/web/vendor`; native Web APIs are preferred and Undici is now an optional Node peer (`^6`).
 - Kept the former `crossjs/web/core-js` entry as a compatibility alias to the ES-domain bundle; Web API behavior is implemented by CrossJS Web modules.

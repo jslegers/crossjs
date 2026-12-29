@@ -35,7 +35,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "npm run test:generated && npm run test:runtime-features && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
+    "test": "npm run test:generated && npm run test:util && npm run test:runtime-features && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
     "test:node": "node scripts/run-node-tests.cjs regression",
     "test:node-parity": "node scripts/run-node-tests.cjs parity",
     "test:esm": "node scripts/test-esm-graph.cjs",
@@ -73,7 +73,7 @@
     "bench:web:summarize": "node bench/web/summarize-ci.mjs",
     "examples:web": "node src/web/examples/01-install-all.mjs && node src/web/examples/03-dom-min.mjs && node src/web/examples/04-streams-formdata.mjs && node src/web/examples/05-wasm-wasi.mjs && node src/web/examples/06-broadcast-locks.mjs",
     "examples:runtime": "node src/runtime/examples/01-selective-install.mjs && node src/runtime/examples/02-virtual-fs.mjs && node src/runtime/examples/03-persistent-snapshot.mjs && node src/runtime/examples/05-cli-runner.mjs && node src/runtime/examples/06-crypto-and-compression.mjs && node src/runtime/examples/07-version-ranges.mjs && node src/runtime/examples/08-virtual-fs-links-and-metadata.mjs && node src/runtime/examples/09-virtual-fs-descriptors-and-watchers.mjs",
-    "test:examples": "npm run examples:runtime",
+    "test:examples": "npm run examples:runtime && npm run examples:util",
     "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
     "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
@@ -84,7 +84,9 @@
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
     "bench:web:compare:node": "node bench/web/compare.mjs",
     "report:quality": "node scripts/generate-quality-report.cjs",
-    "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs"
+    "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
+    "test:util": "node --test test/util/*.test.mjs",
+    "examples:util": "node src/util/examples/collections.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -448,6 +450,21 @@
     "./node/diagnostics-channel": {
       "require": "./src/node/diagnostics-channel.cjs",
       "import": "./src/node/diagnostics-channel.mjs"
+    },
+    "./util/bytes": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/bytes.cjs",
+      "import": "./src/util/bytes.mjs"
+    },
+    "./util/arrays": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/arrays.cjs",
+      "import": "./src/util/arrays.mjs"
+    },
+    "./util/collections": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/collections.cjs",
+      "import": "./src/util/collections.mjs"
     }
   },
   "sideEffects": false,
