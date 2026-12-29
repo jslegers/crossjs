@@ -337,6 +337,15 @@
     return out.subarray(0, outIndex);
   }
 
+/**
+ * Decompress a bzip2 stream with optional block CRC validation and output bounds.
+ * @publicApi
+ * @module io.bzip2
+ * @function decompressBzip2
+ * @param {ArrayBuffer | ArrayBufferView} input
+ * @param {{checkCRC?:boolean,maxBytes?:number}} [options]
+ * @returns {Uint8Array}
+ */
 function decompressBzip2(input, options = {}) {
   const bytes = input instanceof Uint8Array ? input : new Uint8Array(input.buffer || input, input.byteOffset || 0, input.byteLength);
   return decompress(bytes, options.checkCRC !== false, options);
