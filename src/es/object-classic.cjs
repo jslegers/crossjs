@@ -11,6 +11,6 @@ function keys(value){if(value==null)throw new TypeError('Object.keys called on n
 function values(value){if(value==null)throw new TypeError('Object.values called on null or undefined');var o=Object(value),list=keys(o),out=[];for(var i=0;i<list.length;i++)out.push(o[list[i]]);return out;}
 function entries(value){if(value==null)throw new TypeError('Object.entries called on null or undefined');var o=Object(value),list=keys(o),out=[];for(var i=0;i<list.length;i++)out.push([list[i],o[list[i]]]);return out;}
 var methods={assign:assign,is:is,keys:keys,values:values,entries:entries};
-function detect(g){return !!(g.Object&&g.Object.assign&&g.Object.is&&g.Object.values&&g.Object.entries);}
+function detect(g){return !!(g.Object&&g.Object.assign&&g.Object.is&&g.Object.keys&&g.Object.values&&g.Object.entries);}
 function install(g){var O=g.Object;if(!O)return;var list=['assign','is','keys','values','entries'];for(var i=0;i<list.length;i++){var k=list[i];if(typeof O[k]!=='function')Object.defineProperty(O,k,{value:methods[k],configurable:true,writable:true});}}
 module.exports={detect:detect,install:install,assign:assign,is:is,keys:keys,values:values,entries:entries};
