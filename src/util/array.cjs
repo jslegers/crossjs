@@ -1,4 +1,9 @@
 'use strict';
+/**
+ * Standalone array utilities.
+ * @publicApi
+ * @module util.array
+ */
 function groupBy(xs,keyOf){const m=new Map();let i=0;for(const x of xs){const k=keyOf(x,i++);if(!m.has(k))m.set(k,[]);m.get(k).push(x);}return m;}
 function zip(...xs){const a=xs.map(x=>Array.from(x));const n=a.length?Math.min(...a.map(x=>x.length)):0;return Array.from({length:n},(_,i)=>a.map(x=>x[i]));}
 function zipToObject(keys,values){const o=Object.create(null);let i=0;for(const k of keys){o[k]=typeof values==='function'?values(k,i):Array.isArray(values)?values[i]:values;i++;}return o;}

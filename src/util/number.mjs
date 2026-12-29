@@ -1,6 +1,11 @@
 // GENERATED from src/util/number.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
+/**
+ * Standalone number utilities.
+ * @publicApi
+ * @module util.number
+ */
 function clamp(v,min,max){if(![v,min,max].every(Number.isFinite)||min>max)throw new RangeError('invalid bounds');return Math.min(max,Math.max(min,v));}
 function inRange(v,a,b){if(b===undefined){b=a;a=0;}return [v,a,b].every(Number.isFinite)&&v>=Math.min(a,b)&&v<Math.max(a,b);}
 function toFloat(v,f=0){if(v==null||v==='')return f;const n=parseFloat(v);return Number.isNaN(n)?f:n;}

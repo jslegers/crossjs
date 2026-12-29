@@ -1,6 +1,11 @@
 // GENERATED from src/util/object.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
+/**
+ * Standalone object utilities.
+ * @publicApi
+ * @module util.object
+ */
 function pathOf(p){if(Array.isArray(p))return p;if(typeof p==='number'||typeof p==='symbol')return[p];if(typeof p!=='string'||!p)return[];return p.replace(/\[(?:"([^"]*)"|'([^']*)'|(\d+))\]/g,(_,a,b,c)=>'.'+(a??b??c)).split('.').filter(Boolean);}
 function get(o,p,fallback){let v=o;for(const k of pathOf(p)){if(v==null||!Object.prototype.hasOwnProperty.call(Object(v),k))return fallback;v=v[k];}return v===undefined?fallback:v;}
 function has(o,p){let v=o;for(const k of pathOf(p)){if(v==null||!Object.prototype.hasOwnProperty.call(Object(v),k))return false;v=v[k];}return true;}

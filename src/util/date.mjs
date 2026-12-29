@@ -1,6 +1,11 @@
 // GENERATED from src/util/date.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
+/**
+ * Standalone date utilities.
+ * @publicApi
+ * @module util.date
+ */
 function toDate(v){const d=v instanceof Date?new Date(v.getTime()):new Date(v);if(!Number.isFinite(d.getTime()))throw new RangeError('Invalid time value');return d;}
 function compareAsc(a,b){const x=toDate(a)-toDate(b);return x<0?-1:x>0?1:0;} function isValid(v){return (v instanceof Date||typeof v==='string'||typeof v==='number')&&Number.isFinite(new Date(v).getTime());}
 function isBefore(a,b){return compareAsc(a,b)<0;} function isAfter(a,b){return compareAsc(a,b)>0;}

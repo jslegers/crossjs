@@ -1,6 +1,11 @@
 // GENERATED from src/util/function.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
+/**
+ * Standalone function utilities.
+ * @publicApi
+ * @module util.function
+ */
 const identity=x=>x,noop=()=>undefined,constant=x=>()=>x;
 function once(fn){let called=false,result;return function(...a){if(!called){called=true;result=fn.apply(this,a);}return result;};}
 function memoize(fn,keyOf=(...a)=>a[0]){const cache=new Map();function wrapped(...a){const k=keyOf.apply(this,a);if(cache.has(k))return cache.get(k);const v=fn.apply(this,a);cache.set(k,v);return v;}wrapped.cache=cache;wrapped.clear=()=>cache.clear();return wrapped;}

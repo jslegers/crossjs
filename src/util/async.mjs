@@ -1,6 +1,11 @@
 // GENERATED from src/util/async.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
+/**
+ * Standalone async utilities.
+ * @publicApi
+ * @module util.async
+ */
 function promiseProps(o){const ks=Object.keys(o||{});return Promise.all(ks.map(k=>o[k])).then(v=>Object.fromEntries(ks.map((k,i)=>[k,v[i]])));}
 function sleep(ms,{signal}={}){if(!Number.isFinite(ms)||ms<0)return Promise.reject(new RangeError('invalid delay'));if(signal?.aborted)return Promise.reject(signal.reason||new Error('Aborted'));return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{clean();resolve();},ms);function abort(){clearTimeout(timer);clean();reject(signal.reason||new Error('Aborted'));}function clean(){signal?.removeEventListener('abort',abort);}signal?.addEventListener('abort',abort,{once:true});});}
 async function retry(fn,{retries=3,delay=100,factor=2,signal,retryIf}={}){if(!Number.isInteger(retries)||retries<0||!Number.isFinite(delay)||delay<0||!Number.isFinite(factor)||factor<0)throw new RangeError('invalid retry options');for(let i=0;;i++){if(signal?.aborted)throw signal.reason||new Error('Aborted');try{return await fn(i);}catch(e){if(i>=retries||(retryIf&&!retryIf(e,i)))throw e;await sleep(delay*factor**i,{signal});}}}
