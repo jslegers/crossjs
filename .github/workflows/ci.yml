@@ -57,9 +57,14 @@ jobs:
         if: always() && matrix.node == 22
         with: { name: coverage-node-22, path: coverage/, if-no-files-found: ignore }
       - run: npm run test:coverage-unit
+      - run: npm run bench:web:compare -- --profile=node-${{ matrix.node }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always() && matrix.node == 22
-        with: { name: results-node, path: reports/node-*.json }
+        if: always()
+        with:
+          name: results-node-${{ matrix.node }}
+          path: |
+            reports/node-*-node${{ matrix.node }}.json
+            bench/web/out/node-node-${{ matrix.node }}-*.json
   test262:
     runs-on: ubuntu-24.04
     steps:
@@ -155,11 +160,11 @@ jobs:
       - run: rm -rf reports/*.json
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with: { path: reports, merge-multiple: true }
+      - run: npm run bench:web:summarize -- reports
       - run: npm run report:compatibility
       - run: npm run report:web:compat
-      - run: npm run bench:web:summarize -- reports
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with: { name: conformance-report, path: reports/conformance-report.* }
+        with: { name: conformance-report, path: reports/*.md\n            reports/*.json }
       - name: Release gate
         if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
         run: npm run verify:release
