@@ -7,6 +7,8 @@
 - Replaced upstream Undici coverage with CrossJS-owned tests for optional transport resolution, native Fetch/WebSocket preference, EventSource parsing and shared byte utilities.
 - Added reusable byte-view and concatenation helpers under `src/web/util`, shared by Blob and Streams implementations.
 - Kept deprecated `loadVendoredUndici` compatibility exports as aliases to the optional external adapter; no vendored Undici source is shipped.
+- Removed `src/vendor`; moved MIME parsing, `parseArgs`, diagnostics-channel, util compatibility helpers and shared bootstrap into their owning `src/node` components, retaining upstream MIT notices under `src/node/licenses`.
+- Replaced `vendor:build` with the component-oriented generator and updated generated ESM/CJS validation.
 
 - Added `util.parseArgs`, `MIMEType`, `promisify`, `callbackify`, `inspect` and `diagnostics_channel`, built from vendored Deno and almostnode sources.
 - Moved all source into `src/{es,node,runtime,web}` and removed `modules/`. Public package exports are unchanged; deep file paths are not.
