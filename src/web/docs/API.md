@@ -699,17 +699,26 @@ rAF / cAF polyfill using setTimeout(~16ms).
 
 ### `resolver-cache.js` (resolver-cache)
 
-Shared WeakMap + key caches for expensive resolution.
+Shared WeakMap + bounded LRU key caches for expensive resolution.
 
 **Functions:** `cached`, `clearResolverCache`
 
 #### cached
 
 ```
+Return a cached value or create it once. Concurrent promise lookups share
+the same in-flight promise; rejected promises are removed for retry.
+Entries are bounded per target so long-lived realms cannot accumulate keys forever.
 @param {object} target
 @param {string} key
 @param {() => unknown | Promise<unknown>} factory
 /
+```
+
+#### clearResolverCache
+
+```
+Clear one target's resolver cache. WeakMap keys are intentionally not enumerable. */
 ```
 
 ### `storage-persist.js` (storage-persist)
