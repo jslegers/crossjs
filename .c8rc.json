@@ -18,8 +18,8 @@
   ],
   "reports-dir": "coverage",
   "check-coverage": true,
-  "lines": 85,
-  "statements": 85,
-  "functions": 70,
-  "branches": 73
+  "lines": 90,
+  "statements": 90,
+  "functions": 72,
+  "branches": 74
 }
