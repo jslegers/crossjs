@@ -36,7 +36,7 @@ function encodeText(value, options = {}) {
  * @module util.io
  * @function decodeText
  * @param {ArrayBuffer | ArrayBufferView} value
- * @param {object} options?
+ * @param {object} [options]
  * @returns {string}
  */
 function decodeText(value, options = {}) {
@@ -50,7 +50,7 @@ function decodeText(value, options = {}) {
  * @module util.io
  * @function encodeJSON
  * @param {unknown} value
- * @param {object} options?
+ * @param {object} [options]
  * @returns {string}
  */
 function encodeJSON(value, options = {}) {
@@ -66,7 +66,7 @@ function encodeJSON(value, options = {}) {
  * @module util.io
  * @function decodeJSON
  * @param {string | ArrayBuffer | ArrayBufferView} input
- * @param {object} options?
+ * @param {object} [options]
  * @returns {unknown}
  */
 function decodeJSON(input, options = {}) {
@@ -85,7 +85,7 @@ function decodeJSON(input, options = {}) {
  * @module util.io
  * @function encodeJSONBytes
  * @param {unknown} value
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Uint8Array}
  */
 function encodeJSONBytes(value, options = {}) {
@@ -98,7 +98,7 @@ function encodeJSONBytes(value, options = {}) {
  * @module util.io
  * @function decodeJSONBytes
  * @param {ArrayBuffer | ArrayBufferView} value
- * @param {object} options?
+ * @param {object} [options]
  * @returns {unknown}
  */
 function decodeJSONBytes(value, options = {}) {
@@ -138,7 +138,7 @@ function detectDelimiter(text, candidates = [',', '\t', ';', '|']) {
  * @module util.io
  * @function parseCSV
  * @param {string} input
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Array<object | unknown[]>}
  */
 function parseCSV(input, options = {}) {
@@ -208,7 +208,7 @@ function coerceCSVValue(value) {
  * @module util.io
  * @function stringifyCSV
  * @param {Array<object | unknown[]>} data
- * @param {object} options?
+ * @param {object} [options]
  * @returns {string}
  */
 function stringifyCSV(data, options = {}) {
@@ -246,7 +246,7 @@ function stringifyCSV(data, options = {}) {
  * @module util.io
  * @function streamBytes
  * @param {unknown} source
- * @param {object} options?
+ * @param {object} [options]
  * @returns {AsyncGenerator<Uint8Array>}
  */
 async function* streamBytes(source, options = {}) {
@@ -272,15 +272,20 @@ async function* streamBytes(source, options = {}) {
   }
   if (source && typeof source.getReader === 'function') {
     const reader = source.getReader();
+    let completed = false;
+    const abort = () => { reader.cancel(signal.reason).catch(() => {}); };
+    signal?.addEventListener('abort', abort, { once: true });
     try {
       while (true) {
         if (signal?.aborted) throw signal.reason ?? new Error('The operation was aborted');
         const { done, value } = await reader.read();
-        if (done) break;
+        if (signal?.aborted) throw signal.reason ?? new Error('The operation was aborted');
+        if (done) { completed = true; break; }
         if (value != null) yield toUint8Array(value);
       }
     } finally {
-      if (signal?.aborted) await reader.cancel(signal.reason).catch(() => {});
+      signal?.removeEventListener('abort', abort);
+      if (!completed) await reader.cancel(signal?.reason).catch(() => {});
       reader.releaseLock();
     }
     return;
@@ -301,7 +306,7 @@ async function* streamBytes(source, options = {}) {
  * @module util.io
  * @function collectBytes
  * @param {unknown} source
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Promise<Uint8Array>}
  */
 async function collectBytes(source, options = {}) {
@@ -322,12 +327,16 @@ async function collectBytes(source, options = {}) {
  * @module util.io
  * @function readBytes
  * @param {unknown} source
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Promise<Uint8Array>}
  */
 async function readBytes(source, options = {}) {
   if (typeof source === 'string' || source instanceof URL) {
-    const response = await (options.fetch || globalThis.fetch)(String(source), options.requestInit);
+    const fetcher = options.fetch || globalThis.fetch;
+    if (typeof fetcher !== 'function') throw new Error('Fetch is not available in this runtime');
+    const requestInit = { ...(options.requestInit || {}) };
+    if (options.signal && !requestInit.signal) requestInit.signal = options.signal;
+    const response = await fetcher(String(source), requestInit);
     if (!response.ok) throw new Error(`Request failed: ${response.status} ${response.statusText}`);
     return collectBytes(response, options);
   }
@@ -344,7 +353,7 @@ async function readBytes(source, options = {}) {
  * @module util.io
  * @function readText
  * @param {unknown} source
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Promise<string>}
  */
 async function readText(source, options = {}) {
@@ -358,7 +367,7 @@ async function readText(source, options = {}) {
  * @module util.io
  * @function loadJSON
  * @param {unknown} source
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Promise<unknown>}
  */
 async function loadJSON(source, options = {}) {
@@ -372,7 +381,7 @@ async function loadJSON(source, options = {}) {
  * @module util.io
  * @function loadCSV
  * @param {unknown} source
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Promise<Array<object | unknown[]>>}
  */
 async function loadCSV(source, options = {}) {
@@ -386,7 +395,7 @@ async function loadCSV(source, options = {}) {
  * @module util.io
  * @function saveJSON
  * @param {unknown} value
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Uint8Array}
  */
 function saveJSON(value, options = {}) {
@@ -400,7 +409,7 @@ function saveJSON(value, options = {}) {
  * @module util.io
  * @function saveCSV
  * @param {Array<object | unknown[]>} data
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Uint8Array}
  */
 function saveCSV(data, options = {}) {
@@ -413,7 +422,7 @@ function saveCSV(data, options = {}) {
  * @module util.io
  * @function writeText
  * @param {string} value
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Uint8Array}
  */
 function writeText(value, options = {}) {
