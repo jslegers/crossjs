@@ -50,13 +50,22 @@ jobs:
       - run: rm -rf reports/*.json
       - run: npm test
       - run: npm run test:bundle
-      # Retain detailed Node 22 c8 data for the upstream vendored Undici conformance run.
-      - run: npm run test:coverage
-        if: matrix.node == 22
+      # Every supported Node version gets its own complete c8 coverage report.
+      - run: npx c8 --reporter=text --reporter=json-summary --reporter=html npm test
+      - run: npm run test:test262
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always() && matrix.node == 22
-        with: { name: coverage-node-22, path: coverage/, if-no-files-found: ignore }
+        if: always()
+        with:
+          name: node-quality-${{ matrix.node }}
+          path: |
+            coverage/
+            reports/node-*-node${{ matrix.node }}.json
+            reports/test262.json
+            reports/compatibility-node${{ matrix.node }}.json
+          if-no-files-found: ignore
       - run: npm run test:coverage-unit
+      - run: npm run report:web:compat
+      - run: node scripts/web/compat-report.mjs --node-version=${{ matrix.node }}
       - run: npm run bench:web:compare -- --profile=node-${{ matrix.node }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
@@ -65,6 +74,7 @@ jobs:
           path: |
             reports/node-*-node${{ matrix.node }}.json
             bench/web/out/node-node-${{ matrix.node }}-*.json
+            reports/compatibility-node${{ matrix.node }}.json
   test262:
     runs-on: ubuntu-24.04
     steps:
@@ -118,6 +128,8 @@ jobs:
           path: |
             reports/wpt-${{ matrix.browser }}.json
             reports/playwright-${{ matrix.browser }}.json
+            reports/browser-features-${{ matrix.browser }}.json
+            reports/wpt-${{ matrix.browser }}.json
             bench/web/out/${{ matrix.browser }}.json
   runtimes:
     runs-on: ubuntu-24.04
