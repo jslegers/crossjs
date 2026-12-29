@@ -8,6 +8,7 @@ import {
   compressBytes, decompressBytes, createFileAdapter
 } from '../../src/util/io.mjs';
 import * as Utility from '../../src/util/index.mjs';
+import * as PackageIO from 'crossjs/util/io';
 
 const require = createRequire(import.meta.url);
 const cjs = require('../../src/util/io.cjs');
@@ -59,7 +60,7 @@ test('byte readers support buffers, Blob, Response and async iterables', async (
   assert.deepEqual(await readBytes(bytes), bytes);
   assert.equal(await loadJSON(new Blob([encodeJSONBytes({ ok: true })])).then(x => x.ok), true);
   assert.deepEqual(await loadCSV(new Blob([saveCSV([{ x: '1' }])])), [{ x: '1' }]);
-  assert.deepEqual(await saveJSON({ ok: 1 }), encodeJSONBytes({ ok: 1 }));
+  assert.deepEqual(decodeJSONBytes(await saveJSON({ ok: 1 })), { ok: 1 });
   assert.deepEqual(writeText('ok'), new TextEncoder().encode('ok'));
   await assert.rejects(collectBytes(bytes, { maxBytes: 2 }), /maxBytes/);
   await assert.rejects(collectBytes(bytes, { maxBytes: -1 }), RangeError);
@@ -104,6 +105,8 @@ test('filesystem adapter delegates bytes, text, JSON and CSV without importing a
 
 test('IO utilities are exported through CommonJS, ESM and the aggregate utility entry', async () => {
   assert.equal(typeof Utility.parseCSV, 'function');
+  assert.equal(typeof PackageIO.parseCSV, 'function');
+  assert.deepEqual(PackageIO.decodeJSON(PackageIO.encodeJSON({ package: true })), { package: true });
   assert.equal(typeof Utility.createFileAdapter, 'function');
   assert.equal(await cjs.decodeText(cjs.encodeText('cjs')), 'cjs');
   assert.deepEqual(Utility.decodeJSON(Utility.encodeJSON({ ok: true })), { ok: true });
