@@ -46,7 +46,7 @@ jobs:
       - run: rm -rf reports/*.json
       - run: npm test
       - run: npm run test:bundle
-      # Retain detailed Node 22 c8 data and run the matching upstream Undici suite against vendored source.
+      # Retain detailed Node 22 c8 data and run upstream Undici coverage against the vendored source.
       - run: npm run test:coverage
         if: matrix.node == 22
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
