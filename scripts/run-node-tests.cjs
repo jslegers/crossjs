@@ -96,6 +96,26 @@ child.on('close', function (status, signal) {
     timedOut: timedOut, timeoutMs: timeoutMs, exitSignal: signal || null,
     node: process.version, nodeMajor: major
   };
+  // Keep the full TAP stream available above, but finish with a compact,
+  // human-readable summary so CI logs do not need to be searched manually.
+  process.stdout.write('\\n=== Node test summary (' + kind + ', ' + process.version + ') ===\\n');
+  process.stdout.write('Result: ' + report.status.toUpperCase() +
+    ' | tests: ' + (report.total == null ? 'unknown' : report.total) +
+    ' | passed: ' + (report.passed == null ? 'unknown' : report.passed) +
+    ' | failed: ' + (report.failed == null ? 'unknown' : report.failed) +
+    ' | skipped: ' + (report.skipped == null ? 'unknown' : report.skipped) + '\\n');
+  if (timedOut) process.stdout.write('Timeout: suite exceeded ' + timeoutMs + ' ms.\\n');
+  if (signal) process.stdout.write('Child process signal: ' + signal + '\\n');
+  if (details.length) {
+    process.stdout.write('\\nFailed tests and diagnostics:\\n');
+    details.forEach(function (detail, index) {
+      process.stdout.write('\\n' + (index + 1) + ') ' + detail + '\\n');
+    });
+  } else if (status !== 0 && !timedOut && !cancelledSignal) {
+    process.stdout.write('The test process failed without a TAP not-ok record; inspect stderr above.\\n');
+  } else if (report.status === 'passed') {
+    process.stdout.write('No failed tests.\\n');
+  }
   var reports = path.join(root, 'reports');
   fs.mkdirSync(reports, { recursive: true });
   var stem = kind === 'parity' ? 'node-parity' : 'node-regression';
