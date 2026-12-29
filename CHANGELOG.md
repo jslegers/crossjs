@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased — Expanded standalone utility library
+- Document the standalone utility API as a first-class project component in the main README, including the complete current utility areas and generated JSDoc reference workflow.
+- Make the generated API inventory explicitly cover public utility classes as well as functions and modules; keep JSDoc in maintained `src/util/` sources as the documentation source of truth.
+
 
 - Add modular array, function, object, number, string, async, date and secure random-ID helpers inspired by futil-js, Lodash, date-fns, Radash and nano-id.
 - Add immutable native-Date arithmetic and intervals, promise orchestration with bounded concurrency/retries, functional composition, object path operations, string transformations, numeric statistics and collection transforms.
