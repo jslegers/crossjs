@@ -104,7 +104,7 @@ test('Buffer search helpers support numbers, strings, offsets and empty needles'
 });
 
 test('Buffer fixed-width integer methods cover signed, unsigned and endian variants', () => {
-  const b = BufferCompat.alloc(16);
+  const b = BufferCompat.alloc(20);
   b.writeUInt8(255, 0);
   b.writeInt8(-2, 1);
   b.writeUInt16LE(0x1234, 2);
@@ -112,15 +112,16 @@ test('Buffer fixed-width integer methods cover signed, unsigned and endian varia
   b.writeInt16LE(-1234, 6);
   b.writeInt16BE(-2345, 8);
   b.writeUInt32LE(0xfedcba98, 10);
-  b.writeUint16BE(0x4321, 2);
+  b.writeUint16BE(0x4321, 14);
   assert.equal(b.readUInt8(0), 255);
   assert.equal(b.readUint8(0), 255);
   assert.equal(b.readInt8(1), -2);
-  assert.equal(b.readUInt16LE(2), 0x4321);
+  assert.equal(b.readUInt16LE(2), 0x1234);
   assert.equal(b.readUInt16BE(4), 0x5678);
   assert.equal(b.readInt16LE(6), -1234);
   assert.equal(b.readInt16BE(8), -2345);
   assert.equal(b.readUInt32LE(10), 0xfedcba98);
+  assert.equal(b.readUint16BE(14), 0x4321);
   assert.throws(() => b.readUInt32BE(14), RangeError);
   assert.throws(() => b.writeInt16LE(1, 15), RangeError);
   assert.throws(() => b.writeUInt8(256, 0), RangeError);
