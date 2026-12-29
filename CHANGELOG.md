@@ -1,3 +1,8 @@
+## Unreleased
+
+- Expanded selective ECMAScript coverage with modular Array, Object, Number/Math, String and Function.bind fallbacks, informed by Dojo Framework shim and cujojs/poly APIs.
+- Reduced the Cloudflare Worker smoke bundle to the Web installer, added a bounded readiness wait, early-exit detection and Wrangler log output, and capped the job runtime.
+
 # Changelog
 
 ## Unreleased — Expanded standalone utility library
