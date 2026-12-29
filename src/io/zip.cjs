@@ -45,7 +45,15 @@ function safeName(name) {
   return value;
 }
 
-/** Create a ZIP archive from an object or array of { name, data } entries. */
+/**
+ * Create a ZIP archive from an object or array of `{ name, data }` entries.
+ * @publicApi
+ * @module io.zip
+ * @function createZip
+ * @param {Record<string, ArrayBuffer | ArrayBufferView | string> | Array<{name:string,data:ArrayBuffer | ArrayBufferView | string}>} entries
+ * @param {object} [options]
+ * @returns {Promise<Uint8Array>}
+ */
 async function createZip(entries, options = {}) {
   const list = Array.isArray(entries) ? entries : Object.entries(entries || {}).map(([name, data]) => ({ name, data }));
   if (list.length > 0xffff) throw new RangeError('ZIP64 archives are not supported (too many entries)');
@@ -90,7 +98,15 @@ async function createZip(entries, options = {}) {
   return concatUint8Arrays([...locals, centralBytes, end]);
 }
 
-/** Parse a ZIP central directory. Entry data is extracted lazily with extract(). */
+/**
+ * Parse a ZIP central directory. Entry data is extracted lazily with `extract()`.
+ * @publicApi
+ * @module io.zip
+ * @function readZip
+ * @param {ArrayBuffer | ArrayBufferView} input
+ * @param {object} [options]
+ * @returns {object}
+ */
 function readZip(input, options = {}) {
   const bytes = toUint8Array(input), view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const maxEntries = options.maxEntries == null ? 10000 : options.maxEntries;
