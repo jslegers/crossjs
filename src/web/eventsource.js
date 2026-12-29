@@ -30,7 +30,7 @@ export function createEventSource(url, init = {}) {
       if (timer !== null) clearTimeout(timer);
       timer = null;
       if (activeController) activeController.abort();
-      if (activeController === controller) activeController = null;
+      activeController = null;
     }
   };
 
@@ -190,7 +190,7 @@ export function createEventSource(url, init = {}) {
       emit("error", { error, message: error?.message || String(error) });
       scheduleReconnect();
     } finally {
-      activeController = null;
+      if (activeController === controller) activeController = null;
     }
   }
 
