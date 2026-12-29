@@ -11,6 +11,11 @@ import arrayWith from './src/es/array-with.mjs';
 import objectGroupBy from './src/es/object-group-by.mjs';
 import mapGroupBy from './src/es/map-group-by.mjs';
 import promiseTry from './src/es/promise-try.mjs';
+import arrayClassic from './src/es/array-classic.mjs';
+import objectClassic from './src/es/object-classic.mjs';
+import numberMath from './src/es/number-math.mjs';
+import stringClassic from './src/es/string-classic.mjs';
+import functionBind from './src/es/function-bind.mjs';
 import BufferCompat from './src/node/buffer.mjs';
 import EventEmitter from './src/node/events.mjs';
 import Streams from './src/node/stream.mjs';
@@ -70,6 +75,11 @@ export const polyfills = {
   'es.object.groupBy': objectGroupBy,
   'es.map.groupBy': mapGroupBy,
   'es.promise.try': promiseTry,
+  'es.array.classic': arrayClassic,
+  'es.object.classic': objectClassic,
+  'es.number.math': numberMath,
+  'es.string.classic': stringClassic,
+  'es.function.bind': functionBind,
   'node.buffer': { Buffer: BufferCompat, install: (g) => { if (!g.Buffer) g.Buffer = BufferCompat; } },
   'node.events': { EventEmitter, install: (g) => { if (!g.EventEmitter) g.EventEmitter = EventEmitter; } },
   'node.stream': {
