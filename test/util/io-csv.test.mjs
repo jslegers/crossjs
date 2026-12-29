@@ -5,6 +5,7 @@ import { detectDelimiter, parseCSV, stringifyCSV, saveCSV, loadCSV } from '../..
 test('delimiter detection ignores delimiters inside quoted fields', () => {
   assert.equal(detectDelimiter('name;note\nAda;"a,b;c"'), ';');
   assert.equal(detectDelimiter('a|b|c', [',', '|']), '|');
+  assert.equal(detectDelimiter('\"a,b\";c;d'), ';');
   assert.equal(detectDelimiter('one,two,three'), ',');
 });
 
