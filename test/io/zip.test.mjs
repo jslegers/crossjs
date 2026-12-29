@@ -28,7 +28,21 @@ test('ZIP rejects unsafe names, corrupt archives and oversized extraction', asyn
   const bytes = await createZip({ 'large.txt': '123456789' }, { compression: 'STORE' });
   const archive = readZip(bytes);
   await assert.rejects(archive.extract('large.txt', { maxBytes: 4 }), /maxBytes/);
-  await assert.rejects(readZip(bytes.subarray(0, 12)), /end of central directory/);
+  assert.throws(() => readZip(bytes.subarray(0, 12)), /end of central directory/);
   const corrupt = new Uint8Array(bytes); corrupt[39] ^= 0xff;
   await assert.rejects(readZip(corrupt).extract('large.txt'), /CRC32 mismatch/);
+  assert.deepEqual(await readZip(corrupt, { checkCRC: false }).extract('large.txt'), new Uint8Array([...'123456789'].map((_, i) => '123456789'.charCodeAt(i) ^ (i === 0 ? 0xff : 0))));
+  assert.throws(() => readZip(bytes, { maxEntries: 0 }), /maxEntries/);
+  assert.throws(() => readZip(bytes, { maxEntryBytes: 4 }), /maxEntryBytes/);
+  const unsupported = new Uint8Array(bytes);
+  let central = -1;
+  for (let i = 0; i < unsupported.length - 4; i++) if (unsupported[i] === 0x50 && unsupported[i + 1] === 0x4b && unsupported[i + 2] === 0x01 && unsupported[i + 3] === 0x02) { central = i; break; }
+  assert.ok(central >= 0);
+  unsupported[central + 10] = 99; unsupported[central + 11] = 0;
+  assert.throws(() => readZip(unsupported), /Unsupported ZIP compression method/);
+  const encrypted = new Uint8Array(bytes); encrypted[central + 8] |= 1;
+  assert.throws(() => readZip(encrypted), /Encrypted ZIP entries/);
+  const invalidLocal = new Uint8Array(bytes); invalidLocal[0] = 0;
+  await assert.rejects(readZip(invalidLocal).extract('large.txt'), /local header signature/);
+  assert.equal(readZip(await createZip([])).entries.length, 0);
 });
