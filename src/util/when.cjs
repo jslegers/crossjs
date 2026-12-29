@@ -36,6 +36,8 @@ function isPromiseLike(value) {
  * @publicApi
  * @module util.when
  * @function resolve
+ * @param {unknown|PromiseLike<unknown>} value Value to assimilate.
+ * @returns {Promise<unknown>} A native promise.
  */
 function resolve(value) { return Promise.resolve(value); }
 /**
@@ -43,6 +45,8 @@ function resolve(value) { return Promise.resolve(value); }
  * @publicApi
  * @module util.when
  * @function reject
+ * @param {unknown} reason Rejection reason.
+ * @returns {Promise<never>} A rejected native promise.
  */
 function reject(reason) { return Promise.reject(reason); }
 /**
@@ -50,6 +54,8 @@ function reject(reason) { return Promise.reject(reason); }
  * @publicApi
  * @module util.when
  * @function all
+ * @param {Iterable<unknown>} values Input values or promises.
+ * @returns {Promise<unknown[]>} Fulfilled values in input order.
  */
 function all(values) { return Promise.all(Array.from(values)); }
 /**
@@ -57,6 +63,8 @@ function all(values) { return Promise.all(Array.from(values)); }
  * @publicApi
  * @module util.when
  * @function join
+ * @param {...unknown} values Values or promises to join.
+ * @returns {Promise<unknown[]>} Fulfilled values in argument order.
  */
 function join(...values) { return Promise.all(values); }
 /**
@@ -64,6 +72,9 @@ function join(...values) { return Promise.all(values); }
  * @publicApi
  * @module util.when
  * @function map
+ * @param {Iterable<unknown>} values Input values or promises.
+ * @param {Function} mapper Asynchronous or synchronous mapper.
+ * @returns {Promise<unknown[]>} Mapped values in input order.
  */
 function map(values, mapper) {
   if (typeof mapper !== 'function') return Promise.reject(new TypeError('mapper must be a function'));
@@ -74,6 +85,10 @@ function map(values, mapper) {
  * @publicApi
  * @module util.when
  * @function reduce
+ * @param {Iterable<unknown>} values Input values or promises.
+ * @param {Function} reducer Sequential reducer.
+ * @param {unknown} initial Initial accumulator.
+ * @returns {Promise<unknown>} Final accumulator.
  */
 function reduce(values, reducer, initial) {
   if (typeof reducer !== 'function') return Promise.reject(new TypeError('reducer must be a function'));
@@ -85,6 +100,8 @@ function reduce(values, reducer, initial) {
  * @publicApi
  * @module util.when
  * @function any
+ * @param {Iterable<unknown>} values Input values or promises.
+ * @returns {Promise<unknown>} First fulfilled value.
  */
 function any(values) { return Promise.any(Array.from(values)); }
 /**
@@ -92,6 +109,9 @@ function any(values) { return Promise.any(Array.from(values)); }
  * @publicApi
  * @module util.when
  * @function some
+ * @param {Iterable<unknown>} values Input values or promises.
+ * @param {number} [count=1] Number of fulfilled values required.
+ * @returns {Promise<unknown[]>} First requested number of fulfilled values, in input order.
  */
 function some(values, count = 1) {
   const items = Array.from(values);
@@ -108,6 +128,8 @@ function some(values, count = 1) {
  * @publicApi
  * @module util.when
  * @function settle
+ * @param {Iterable<unknown>} values Input values or promises.
+ * @returns {Promise<PromiseSettledResult<unknown>[]>} Native allSettled result records.
  */
 function settle(values) { return Promise.allSettled(Array.from(values)); }
 /**
@@ -115,6 +137,7 @@ function settle(values) { return Promise.allSettled(Array.from(values)); }
  * @publicApi
  * @module util.when
  * @function defer
+ * @returns {object} Promise capability with promise, resolve, reject and settled.
  */
 function defer() { return deferred(); }
 
