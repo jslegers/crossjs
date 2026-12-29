@@ -3,16 +3,21 @@
 | Feature | Domain | Status |
 |---|---|---|
 | `es.array.at` | ecmascript | implemented |
+| `es.array.classic` | ecmascript | partial |
 | `es.array.toReversed` | ecmascript | implemented |
 | `es.array.toSorted` | ecmascript | implemented |
 | `es.array.toSpliced` | ecmascript | implemented |
 | `es.array.with` | ecmascript | implemented |
+| `es.function.bind` | ecmascript | partial |
 | `es.iterator-helpers` | ecmascript | partial |
 | `es.map.groupBy` | ecmascript | implemented |
+| `es.number.math` | ecmascript | partial |
+| `es.object.classic` | ecmascript | partial |
 | `es.object.groupBy` | ecmascript | implemented |
 | `es.object.hasOwn` | ecmascript | implemented |
 | `es.promise.try` | ecmascript | implemented |
 | `es.promise.withResolvers` | ecmascript | implemented |
+| `es.string.classic` | ecmascript | partial |
 | `es.string.replaceAll` | ecmascript | implemented |
 | `node.assert` | node | partial |
 | `node.buffer` | node | partial |
