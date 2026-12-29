@@ -164,7 +164,11 @@ jobs:
       - run: npm run report:compatibility
       - run: npm run report:web:compat
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with: { name: conformance-report, path: reports/*.md\n            reports/*.json }
+        with:
+          name: conformance-report
+          path: |
+            reports/*.md
+            reports/*.json
       - name: Release gate
         if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
         run: npm run verify:release
