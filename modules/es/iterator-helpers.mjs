@@ -41,7 +41,8 @@ function makeHelper(next, upstream, cleanup) {
         return result;
       } catch (error) {
         done = true;
-        if (cleanup) { try { cleanup(); } catch (_) {} }\n        if (upstream) close(upstream, error);
+        if (cleanup) { try { cleanup(); } catch (_) {} }
+        if (upstream) close(upstream, error);
         throw error;
       }
     },
