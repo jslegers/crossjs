@@ -97,7 +97,7 @@ child.on('close', function (status, signal) {
   if (killTimer) clearTimeout(killTimer);
 
   function count(name) {
-    var match = stdout.match(new RegExp('^# ' + name + ' (\\d+)$', 'm'));
+    var match = stdout.match(new RegExp('^# ' + name + ' (\d+)$', 'm'));
     return match ? Number(match[1]) : null;
   }
   var lines = stdout.split(/\r?\n/);
