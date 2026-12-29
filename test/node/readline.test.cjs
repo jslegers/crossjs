@@ -27,7 +27,7 @@ test('readline question writes its prompt and resolves callback on next line', a
   const input = new PassThrough();
   const output = new PassThrough();
   const rl = readline.createInterface({ input, output, prompt: '>' });
-  const answer = new Promise((resolve, reject) => rl.question('Name? ', (error, value) => error ? reject(error) : resolve(value)));
+  const answer = new Promise((resolve, reject) => rl.question('Name? ', answer => resolve(answer)));
   input.write('Ada Lovelace\n');
   assert.equal(await answer, 'Ada Lovelace');
   assert.equal(output.read().toString(), 'Name? ');
