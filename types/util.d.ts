@@ -38,4 +38,28 @@ export declare class Arrays {
   static asList<T>(values: Iterable<T>): ArrayList<T>;
 }
 
+export declare class CrossJSError extends Error { static code: string; readonly code: string; constructor(message?: string, options?: ErrorOptions); toJSON(): {name:string;code:string;message:string}; }
+export declare class InvalidArgumentError extends CrossJSError { static code: string; }
+export declare class OutOfBoundsError extends CrossJSError { static code: string; }
+export declare class NotFoundError extends CrossJSError { static code: string; }
+export declare class NotImplementedError extends CrossJSError { static code: string; }
+export declare class ParseError extends CrossJSError { static code: string; }
+export declare class TimeoutError extends CrossJSError { static code: string; }
+export declare class CancelError extends CrossJSError { static code: string; }
+export declare class RequestError extends CrossJSError { static code: string; readonly status?: number; readonly url?: string; constructor(message?:string, options?:{status?:number;url?:string;cause?:unknown}); }
+export declare function isCrossJSError(value:unknown): value is CrossJSError;
+export declare function ensure(condition:unknown,message:string,ErrorClass?:typeof CrossJSError):void;
+export declare class LRUCache<K=unknown,V=unknown> implements Iterable<[K,V]> {
+  constructor(maxSize:number, options?:{onEvict?:(key:K,value:V)=>void});
+  readonly maxSize:number; readonly size:number; has(key:K):boolean; peek(key:K):V|undefined; get(key:K):V|undefined;
+  set(key:K,value:V):this; delete(key:K):boolean; clear():void;
+  keys():IterableIterator<K>; values():IterableIterator<V>; entries():IterableIterator<[K,V]>; [Symbol.iterator]():IterableIterator<[K,V]>;
+}
+export interface Deferred<T> { promise:Promise<T>; resolve(value:T|PromiseLike<T>):void; reject(reason?:unknown):void; readonly settled:boolean; }
+export declare function deferred<T=unknown>():Deferred<T>;
+export interface CancelableFunction<T extends (...args:any[])=>any> { (...args:Parameters<T>):void; cancel():void; pending():boolean; }
+export declare function debounce<T extends (...args:any[])=>any>(fn:T,wait?:number):CancelableFunction<T>;
+export declare function throttle<T extends (...args:any[])=>any>(fn:T,wait?:number):CancelableFunction<T>;
+export declare function withTimeout<T>(value:T|PromiseLike<T>,ms:number,options?:{signal?:AbortSignal;message?:string}):Promise<Awaited<T>>;
+
 export * from './util-foundation';

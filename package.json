@@ -520,6 +520,21 @@
       },
       "import": "./src/util/index-browser.mjs",
       "require": "./src/util/index.cjs"
+    },
+    "./util/errors": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/errors.cjs",
+      "import": "./src/util/errors.mjs"
+    },
+    "./util/cache": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/cache.cjs",
+      "import": "./src/util/cache.mjs"
+    },
+    "./util/timing": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/timing.cjs",
+      "import": "./src/util/timing.mjs"
     }
   },
   "sideEffects": false,
