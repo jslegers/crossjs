@@ -6,10 +6,11 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
 test('ZIP STORE archives round-trip entries, comments and CRCs', async () => {
-  const archiveBytes = await createZip({ 'hello.txt': 'hello world', 'folder/data.bin': new Uint8Array([0, 1, 2, 255]) }, { compression: 'STORE', comment: 'fixture' });
+  const archiveBytes = await createZip([{ name: 'hello.txt', data: 'hello world' }, { name: 'folder/data.bin', data: new Uint8Array([0, 1, 2, 255]) }, { name: 'empty-folder', data: new Uint8Array(0), directory: true }], { compression: 'STORE', comment: 'fixture' });
   const archive = readZip(archiveBytes);
   assert.equal(archive.comment, 'fixture');
-  assert.deepEqual(archive.entries.map(entry => entry.name), ['hello.txt', 'folder/data.bin']);
+  assert.deepEqual(archive.entries.map(entry => entry.name), ['hello.txt', 'folder/data.bin', 'empty-folder/']);
+  assert.equal(archive.entries[2].directory, true);
   assert.equal(decoder.decode(await archive.extract('hello.txt')), 'hello world');
   assert.deepEqual(await archive.extract('folder/data.bin'), new Uint8Array([0, 1, 2, 255]));
   assert.equal(crc32(encoder.encode('123456789')), 0xcbf43926);
