@@ -131,7 +131,7 @@ export type CompressionFormatCrossJS = 'gzip' | 'zlib' | 'deflate' | 'deflate-ra
 export declare function detectCompression(input: ArrayBuffer | ArrayBufferView): 'GZIP' | 'ZSTD' | null;
 export declare function compressBytes(input: ArrayBuffer | ArrayBufferView, format?: CompressionFormatCrossJS, options?: { maxBytes?: number; zlib?: Record<string, unknown>; global?: typeof globalThis }): Promise<Uint8Array>;
 export type DecompressionFormatCrossJS = CompressionFormatCrossJS | 'snappy' | 'lz4' | 'lz4_raw' | 'auto';
-export declare function decompressBytes(input: ArrayBuffer | ArrayBufferView, format?: DecompressionFormatCrossJS, options?: { maxBytes?: number; outputLength?: number; zlib?: Record<string, unknown> }): Promise<Uint8Array>;
+export declare function decompressBytes(input: ArrayBuffer | ArrayBufferView, format?: DecompressionFormatCrossJS, options?: { maxBytes?: number; outputLength?: number; zlib?: Record<string, unknown>; global?: typeof globalThis }): Promise<Uint8Array>;
 export interface FileAdapter {
   readBytes(path: string, options?: unknown): Promise<Uint8Array>;
   readText(path: string, options?: IOTextOptions): Promise<string>;
