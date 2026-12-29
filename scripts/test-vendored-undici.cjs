@@ -51,7 +51,17 @@ try {
   if (fs.existsSync(lib)) fs.rmSync(lib, { recursive: true, force: true });
   fs.symlinkSync(path.join(vendor, 'lib'), lib, 'dir');
 
-  run('npm', ['run', 'test:javascript']);
+  // The GitHub Actions reporter in upstream Undici assumes stack locations are
+  // always present. Vendored paths and Node 22 can legitimately produce a
+  // null location, so use the normal terminal reporter in this nested run.
+  var testEnv = Object.assign({}, process.env);
+  delete testEnv.GITHUB_ACTIONS;
+
+  run('npm', ['run', 'test:javascript'], { env: testEnv });
+
+  // Upstream's default JavaScript script omits the HTTP/2 suites. Run them
+  // explicitly so client-h2 and its Fetch integration are included in c8.
+  run('npm', ['run', 'test:h2'], { env: testEnv });
 } finally {
   fs.rmSync(checkout, { recursive: true, force: true });
 }
