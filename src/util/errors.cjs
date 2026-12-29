@@ -1,5 +1,9 @@
 'use strict';
-/** Base class for structured CrossJS utility errors with stable codes and native cause support. @publicApi @class CrossJSError */
+/**
+ * Base class for structured CrossJS utility errors with stable codes and native cause support.
+ * @publicApi
+ * @class CrossJSError
+ */
 class CrossJSError extends Error {
   static code = 'ERR_CROSSJS';
   constructor(message, options = {}) { super(message, options); this.name = new.target.name; this.code = new.target.code; }
@@ -7,21 +11,29 @@ class CrossJSError extends Error {
   toJSON() { return { name: this.name, code: this.code, message: this.message }; }
 }
 function defineError(name, code) { const C = { [name]: class extends CrossJSError {} }[name]; C.code = code; return C; }
-/** Invalid argument or option value. @publicApi @class InvalidArgumentError */
+/** Invalid argument or option value. @publicApi
+ * @class InvalidArgumentError */
 const InvalidArgumentError = defineError('InvalidArgumentError', 'ERR_INVALID_ARGUMENT');
-/** Index or requested value lies outside a supported range. @publicApi @class OutOfBoundsError */
+/** Index or requested value lies outside a supported range. @publicApi
+ * @class OutOfBoundsError */
 const OutOfBoundsError = defineError('OutOfBoundsError', 'ERR_OUT_OF_BOUNDS');
-/** Requested resource or key does not exist. @publicApi @class NotFoundError */
+/** Requested resource or key does not exist. @publicApi
+ * @class NotFoundError */
 const NotFoundError = defineError('NotFoundError', 'ERR_NOT_FOUND');
-/** A deliberately unsupported operation was requested. @publicApi @class NotImplementedError */
+/** A deliberately unsupported operation was requested. @publicApi
+ * @class NotImplementedError */
 const NotImplementedError = defineError('NotImplementedError', 'ERR_NOT_IMPLEMENTED');
-/** Input could not be parsed. @publicApi @class ParseError */
+/** Input could not be parsed. @publicApi
+ * @class ParseError */
 const ParseError = defineError('ParseError', 'ERR_PARSE');
-/** An operation exceeded its allowed time. @publicApi @class TimeoutError */
+/** An operation exceeded its allowed time. @publicApi
+ * @class TimeoutError */
 const TimeoutError = defineError('TimeoutError', 'ERR_TIMEOUT');
-/** An operation was cancelled. @publicApi @class CancelError */
+/** An operation was cancelled. @publicApi
+ * @class CancelError */
 const CancelError = defineError('CancelError', 'ERR_CANCELLED');
-/** Request-related error with optional HTTP status and URL metadata. @publicApi @class RequestError */
+/** Request-related error with optional HTTP status and URL metadata. @publicApi
+ * @class RequestError */
 class RequestError extends CrossJSError {
   static code = 'ERR_REQUEST';
   constructor(message, { status, url, ...options } = {}) { super(message, options); if (status !== undefined) this.status = status; if (url !== undefined) this.url = url; }
