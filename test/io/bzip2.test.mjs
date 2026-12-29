@@ -29,6 +29,7 @@ test('Bzip2 validates headers, truncation and block CRCs', () => {
   const badBlockSize = new Uint8Array(fixture); badBlockSize[3] = 0x30;
   assert.throws(() => decompressBzip2(badBlockSize), /Invalid blocksize/);
   assert.throws(() => decompressBzip2(fixture.subarray(0, 5)), /Truncated bzip2 stream/);
+  for (let length = 4; length < fixture.length; length += 2) assert.throws(() => decompressBzip2(fixture.subarray(0, length)), /Truncated|Invalid|Huffman|MTF|out of bound/);
   const badCRC = new Uint8Array(fixture); badCRC[10] ^= 1;
   assert.throws(() => decompressBzip2(badCRC), /CRC mismatch/);
   assert.doesNotThrow(() => decompressBzip2(badCRC, { checkCRC: false }));
