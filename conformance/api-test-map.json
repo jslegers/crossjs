@@ -90,5 +90,11 @@
   ],
   "web.webcrypto": [
     "test/web/api-edge-conformance.test.mjs"
+  ],
+  "es.iterator-helpers": [
+    "test/web/iterator-helpers.test.mjs"
+  ],
+  "node.readline": [
+    "test/node/readline.test.cjs"
   ]
 }
