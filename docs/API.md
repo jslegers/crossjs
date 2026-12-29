@@ -604,3 +604,6 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./web/xhr` | import: `./modules/web/src/xhr.js`<br>require: `./modules/web/cjs/xhr.cjs` |
 | `./web/dom` | import: `./modules/web/src/dom-min.js`<br>require: `./modules/web/cjs/dom-min.cjs` |
 | `./core-js` | require: `./modules/core-js/index.cjs`<br>import: `./modules/core-js/index.mjs` |
+| `./es/iterator-helpers` | types: `./types/es-iterator-helpers.d.ts`<br>require: `./modules/es/iterator-helpers.cjs`<br>import: `./modules/es/iterator-helpers.mjs` |
+| `./node/readline` | types: `./types/node-readline.d.ts`<br>require: `./modules/node/readline.cjs`<br>import: `./modules/node/readline.mjs` |
+| `./node/readline/promises` | types: `./types/node-readline-promises.d.ts`<br>require: `./modules/node/readline-promises.cjs`<br>import: `./modules/node/readline-promises.mjs` |
