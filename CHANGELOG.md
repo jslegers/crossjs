@@ -1,8 +1,3 @@
-## Unreleased
-
-- Expanded selective ECMAScript coverage with modular Array, Object, Number/Math, String and Function.bind fallbacks, informed by Dojo Framework shim and cujojs/poly APIs.
-- Reduced the Cloudflare Worker smoke bundle to the Web installer, added a bounded readiness wait, early-exit detection and Wrangler log output, and capped the job runtime.
-
 # Changelog
 
 ## Unreleased — Expanded standalone utility library
@@ -12,6 +7,9 @@
 - Add cryptographically secure Nano ID-style URL-friendly identifiers with custom alphabets and injectable random-byte sources; no insecure random fallback.
 - Expose the combined utility API and each module as CommonJS/ESM package subpaths with TypeScript declarations, tests, examples and upstream attribution.
 - Keep utility APIs separate from compatibility feature registration; imports do not patch globals.
+
+- Expand selective ECMAScript coverage with ES5/ES2015 Array, Object, Number/Math, String and Function.bind fallbacks informed by Dojo Framework shim and cujojs/poly APIs.
+- Reduce the Cloudflare Worker smoke bundle to the Web installer, bound its readiness wait, detect early Wrangler exits, print startup logs on failure, and cap the job runtime.
 
 
 ## Unreleased — Utility library and first-party Web architecture
