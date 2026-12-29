@@ -46,10 +46,10 @@ jobs:
       - run: rm -rf reports/*.json reports/coverage/node-${{ matrix.node }}
       - run: npm run test:bundle
       - name: Full test suite and per-version code coverage
-        run: npx c8 --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=text --reporter=json-summary --reporter=html npm test
+        run: npx --yes c8@10.1.3 --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=text --reporter=json-summary --reporter=html npm test
       - name: Include complete unit suite in per-version coverage
         if: always()
-        run: npx c8 --clean=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=json-summary --reporter=html node scripts/run-coverage-tests.cjs
+        run: npx --yes c8@10.1.3 --clean=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=json-summary --reporter=html node scripts/run-coverage-tests.cjs
       - name: Fetch pinned Test262 suite
         if: always()
         run: npm run suites:fetch -- test262
