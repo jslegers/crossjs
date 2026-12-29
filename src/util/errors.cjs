@@ -53,8 +53,11 @@ const TimeoutError = defineError('TimeoutError', 'ERR_TIMEOUT');
  * @class CancelError
  */
 const CancelError = defineError('CancelError', 'ERR_CANCELLED');
-/** Request-related error with optional HTTP status and URL metadata. @publicApi
- * @class RequestError */
+/**
+ * Request failure with optional HTTP status and URL metadata.
+ * @publicApi
+ * @class RequestError
+ */
 class RequestError extends CrossJSError {
   static code = 'ERR_REQUEST';
   constructor(message, { status, url, ...options } = {}) { super(message, options); if (status !== undefined) this.status = status; if (url !== undefined) this.url = url; }
