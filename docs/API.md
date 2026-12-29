@@ -1604,7 +1604,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./es/string-classic` | types: `./types/es-string-classic.d.ts`<br>require: `./src/es/string-classic.cjs`<br>import: `./src/es/string-classic.mjs` |
 | `./es/function-bind` | types: `./types/es-function-bind.d.ts`<br>require: `./src/es/function-bind.cjs`<br>import: `./src/es/function-bind.mjs` |
 | `./web/canvas` | import: `./src/web/canvas.js`<br>require: `./src/web/cjs/canvas.cjs` |
+| `./util/traits` | types: `./types/util.d.ts`<br>require: `./src/util/traits.cjs`<br>import: `./src/util/traits.mjs` |
 | `./io` | types: `./types/io.d.ts`<br>require: `./src/io/index.cjs`<br>import: `./src/io/index.mjs` |
 | `./io/zip` | types: `./types/io.d.ts`<br>require: `./src/io/zip.cjs`<br>import: `./src/io/zip.mjs` |
 | `./io/bzip2` | types: `./types/io.d.ts`<br>require: `./src/io/bzip2.cjs`<br>import: `./src/io/bzip2.mjs` |
-| `./util/traits` | types: `./types/util.d.ts`<br>require: `./src/util/traits.cjs`<br>import: `./src/util/traits.mjs` |
