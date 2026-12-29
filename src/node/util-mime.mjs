@@ -1,10 +1,10 @@
 // GENERATED from src/node/util-mime.cjs by scripts/generate-esm.cjs. Do not edit.
-import __deno_bootstrap from './internal/deno-bootstrap.mjs';
+import __internal_deno_bootstrap from './internal/deno-bootstrap.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 // GENERATED from src/node/internal/mime.ts by scripts/build-node-components.cjs. Do not edit.
 // Copyright the Deno authors. MIT license: see src/node/licenses.
-const __deno = __deno_bootstrap;
+const __deno = __internal_deno_bootstrap;
 module.exports = __deno.load(function (__bootstrap) {
 return (function() {
   const { core, primordials } = __bootstrap;
