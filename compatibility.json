@@ -68,7 +68,7 @@
       "id": "node.buffer",
       "domain": "node",
       "status": "partial",
-      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1\u20136 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
+      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1–6 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
       "spec": null,
       "support": {
         "node": {},
@@ -345,6 +345,28 @@
       "status": "implemented",
       "notes": "Promise.try helper; targeted tests added.",
       "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.iterator-helpers",
+      "domain": "ecmascript",
+      "status": "partial",
+      "notes": "ES2025 synchronous Iterator Helpers subset: Iterator.from, map, filter, take, drop, flatMap, reduce, toArray, forEach, some, every and find. Requires native Symbol.iterator; generator syntax, async iterators and complete iterator protocol edge cases are not polyfilled.",
+      "spec": "https://tc39.es/proposal-iterator-helpers/",
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.readline",
+      "domain": "node",
+      "status": "partial",
+      "notes": "Line-oriented stream input, CRLF and incremental UTF-8 decoding, prompt/question callbacks, promises questions and async iteration. TTY key bindings, cursor editing, completers and full terminal behavior are not implemented.",
+      "spec": "https://nodejs.org/api/readline.html",
       "support": {
         "node": {},
         "browsers": {}
