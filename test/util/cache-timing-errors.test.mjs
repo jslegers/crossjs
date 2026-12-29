@@ -20,6 +20,7 @@ test('LRUCache bounds entries and exposes deterministic recency', () => {
   assert.deepEqual(evicted, [['b', 2]]);
   assert.equal(cache.delete('missing'), false);
   assert.equal(cache.size, 2);
+  assert.throws(() => { cache.maxSize = 10; }, TypeError);
   cache.clear();
   assert.equal(cache.size, 0);
   assert.throws(() => new LRUCache(0), E.InvalidArgumentError);
