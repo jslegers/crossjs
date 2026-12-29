@@ -633,7 +633,7 @@ Assert a condition, throwing a typed error when false.
 - `{string} message`
 - `{typeof CrossJSError} [ErrorClass=InvalidArgumentError]`
 
-**Returns:** void
+**Returns:** {void}
 
 ### Class: `InvalidArgumentError`
 
@@ -653,7 +653,7 @@ Test whether a value belongs to the CrossJS utility error hierarchy.
 
 - `{unknown} value`
 
-**Returns:** boolean
+**Returns:** {boolean}
 
 ### Class: `NotFoundError`
 
@@ -709,7 +709,7 @@ Create a curried function that accumulates arguments until arity is met.
 - `{Function} fn`
 - `{number} [arity=fn.length]`
 
-**Returns:** Function
+**Returns:** {Function}
 
 ### Function: `memoizeLRU`
 
@@ -724,7 +724,7 @@ Memoize synchronous results in a bounded LRU cache.
 - `{number} [maxSize=128]`
 - `{Function} [keyOf]`
 
-**Returns:** Function
+**Returns:** {Function}
 
 ### Module: `util.function`
 
@@ -752,7 +752,7 @@ Check whether an object has all own properties in a shallow pattern. Values are 
 - `{unknown} value`
 - `{object} pattern`
 
-**Returns:** boolean
+**Returns:** {boolean}
 
 ### Function: `prop`
 
@@ -765,7 +765,7 @@ Create a unary accessor for a property path.
 
 - `{string|number|symbol|Array} path`
 
-**Returns:** Function
+**Returns:** {Function}
 
 ### Module: `util.object`
 
