@@ -1,23 +1,24 @@
-import { installAll } from "../install.js";
+import { installAbort } from "../abort.js";
+import { installEncoding } from "../encoding.js";
+import { installHeaders } from "../headers.js";
 
 export default {
   async fetch() {
-    // Exercise CrossJS's native-first Web installer without bundling the full
-    // package entry point (which also pulls in Node and every ES component).
-    const result = installAll(globalThis, {
-      skipDom: true,
-      skipObservers: true,
-      skipHeavy: true
-    });
+    // Keep the isolate smoke bundle intentionally small: exercise the core
+    // Web installers without pulling in the entire CrossJS/browser graph.
+    const installed = [
+      ...installAbort(globalThis).installed,
+      ...installEncoding(globalThis).installed,
+      ...installHeaders(globalThis).installed
+    ];
     const ok = typeof TextEncoder === "function" &&
       typeof AbortController === "function" &&
       typeof Headers === "function" &&
-      typeof fetch === "function" &&
-      Array.isArray(result.installed);
+      typeof fetch === "function";
     return Response.json({
       ok,
       runtime: "worker-or-edge",
-      installed: result.installed.length,
+      installed: installed.length,
       fetch: typeof fetch,
       textEncoder: typeof TextEncoder,
       abortController: typeof AbortController
