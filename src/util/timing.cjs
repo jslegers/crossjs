@@ -3,6 +3,7 @@ const { CancelError, TimeoutError, InvalidArgumentError } = require('./errors.cj
 /**
  * Create a promise together with externally controlled, idempotent settlement functions.
  * @publicApi
+ * @module util.timing
  * @function deferred
  */
 function deferred() {
@@ -17,6 +18,7 @@ function deferred() {
  * Debounce calls until wait milliseconds have elapsed since the last call.
  * The latest call's receiver and arguments are used. cancel() clears pending work.
  * @publicApi
+ * @module util.timing
  * @function debounce
  */
 function debounce(fn, wait = 0) {
@@ -30,6 +32,7 @@ function debounce(fn, wait = 0) {
 /**
  * Invoke immediately, then at most once per wait interval with the latest pending call.
  * @publicApi
+ * @module util.timing
  * @function throttle
  */
 function throttle(fn, wait = 0) {
@@ -47,6 +50,7 @@ function throttle(fn, wait = 0) {
 /**
  * Reject after ms or when aborted. The underlying promise is not cancelled.
  * @publicApi
+ * @module util.timing
  * @param {PromiseLike<unknown>|unknown} value
  * @param {number} ms
  * @param {{signal?:AbortSignal,message?:string}} [options]
