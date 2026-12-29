@@ -16,7 +16,7 @@ const server = http.createServer((req, res) => {
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   let browser;
-  try { browser = await playwright[browserName].launch(); }
+  try { browser = await (browserName === 'edge' ? playwright.chromium.launch({ channel: 'msedge' }) : playwright[browserName].launch()); }
   catch (e) { server.close(); notRun('Browser failed to launch: ' + e.message.split('\n')[0]); }
   const page = await browser.newPage();
   await page.goto('http://127.0.0.1:' + server.address().port + '/');
