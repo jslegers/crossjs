@@ -12,6 +12,19 @@ import { createEventSource, installEventSource } from '../../modules/web/src/eve
 import { installMinimalStreams, ReadableStream as FallbackReadableStream, WritableStream as FallbackWritableStream, TransformStream as FallbackTransformStream, CountQueuingStrategy, ByteLengthQueuingStrategy } from '../../modules/web/src/streams-min.js';
 
 const tick = () => new Promise(resolve => setTimeout(resolve, 10));
+const waitForJson = async (file, expected) => {
+  const serialized = JSON.stringify(expected);
+  for (let attempt = 0; attempt < 100; attempt++) {
+    try {
+      const actual = await fs.readFile(file, 'utf8');
+      if (JSON.stringify(JSON.parse(actual)) === serialized) return;
+    } catch {
+      // The persistence writer may still be replacing the file.
+    }
+    await new Promise(resolve => setTimeout(resolve, 5));
+  }
+  assert.fail(`Timed out waiting for persisted JSON: ${serialized}`);
+};
 
 test('memory and file storage cover key, coercion, reload and persistence paths', async t => {
   const memory = createMemoryStoragePersist();
@@ -33,24 +46,20 @@ test('memory and file storage cover key, coercion, reload and persistence paths'
   const storage = await createFileStorage(file);
   assert.equal(storage.getItem('missing'), null);
   storage.setItem('number', 42);
-  await tick();
-  assert.deepEqual(JSON.parse(await fs.readFile(file, 'utf8')), { number: '42' });
+  await waitForJson(file, { number: '42' });
   storage.setItem('second', 'value');
-  await tick();
+  await waitForJson(file, { number: '42', second: 'value' });
   assert.equal(storage.key(1), 'second');
   storage.removeItem('number');
-  await tick();
-  assert.deepEqual(JSON.parse(await fs.readFile(file, 'utf8')), { second: 'value' });
+  await waitForJson(file, { second: 'value' });
   storage.clear();
-  await tick();
-  assert.deepEqual(JSON.parse(await fs.readFile(file, 'utf8')), {});
+  await waitForJson(file, {});
 
   await fs.writeFile(file, '{invalid json');
   const recovered = await createFileStorage(file);
   assert.equal(recovered.length, 0);
   recovered.setItem('recovered', 'yes');
-  await tick();
-  assert.deepEqual(JSON.parse(await fs.readFile(file, 'utf8')), { recovered: 'yes' });
+  await waitForJson(file, { recovered: 'yes' });
 
   const target = {};
   assert.deepEqual(installStorage(target).installed, ['localStorage', 'sessionStorage']);
