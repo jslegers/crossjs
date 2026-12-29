@@ -127,9 +127,11 @@ export declare function saveJSON(value: unknown, options?: IOJSONOptions): Uint8
 export declare function saveCSV(data: Array<Record<string, unknown> | unknown[]>, options?: CSVStringifyOptions): Uint8Array;
 export declare function writeText(value: unknown, options?: IOTextOptions): Uint8Array;
 export declare function writeBytes(value: ArrayBuffer | ArrayBufferView): Uint8Array;
-export type CompressionFormatCrossJS = 'gzip' | 'deflate' | 'deflate-raw';
-export declare function compressBytes(input: ArrayBuffer | ArrayBufferView, format?: CompressionFormatCrossJS, options?: { maxBytes?: number }): Promise<Uint8Array>;
-export declare function decompressBytes(input: ArrayBuffer | ArrayBufferView, format?: CompressionFormatCrossJS, options?: { maxBytes?: number }): Promise<Uint8Array>;
+export type CompressionFormatCrossJS = 'gzip' | 'zlib' | 'deflate' | 'deflate-raw' | 'brotli' | 'zstd';
+export declare function detectCompression(input: ArrayBuffer | ArrayBufferView): 'GZIP' | 'ZSTD' | null;
+export declare function compressBytes(input: ArrayBuffer | ArrayBufferView, format?: CompressionFormatCrossJS, options?: { maxBytes?: number; zlib?: Record<string, unknown>; global?: typeof globalThis }): Promise<Uint8Array>;
+export type DecompressionFormatCrossJS = CompressionFormatCrossJS | 'snappy' | 'lz4' | 'lz4_raw' | 'auto';
+export declare function decompressBytes(input: ArrayBuffer | ArrayBufferView, format?: DecompressionFormatCrossJS, options?: { maxBytes?: number; outputLength?: number; zlib?: Record<string, unknown>; global?: typeof globalThis }): Promise<Uint8Array>;
 export interface FileAdapter {
   readBytes(path: string, options?: unknown): Promise<Uint8Array>;
   readText(path: string, options?: IOTextOptions): Promise<string>;

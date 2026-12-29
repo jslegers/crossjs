@@ -1,4 +1,5 @@
-import { toUint8Array, concatUint8Arrays } from '../util/bytes.mjs';
-'use strict';
-async function transform(input,format,mode,options={}){const g=options.global||globalThis,C=mode==='compress'?g.CompressionStream:g.DecompressionStream;if(typeof C!=='function')throw new Error(`${mode}ion is not supported in this runtime`);const stream=new C(format),writer=stream.writable.getWriter(),reader=stream.readable.getReader(),bytes=toUint8Array(input),chunks=[];const reading=(async()=>{for(;;){const x=await reader.read();if(x.done)break;chunks.push(x.value);}})();await writer.write(bytes);await writer.close();await reading;return concatUint8Arrays(chunks);}
-export const compress=(b,f,o)=>transform(b,f,'compress',o);export const decompress=(b,f,o)=>transform(b,f,'decompress',o);export default {compress,decompress};
+// Runtime compression delegates to the canonical utility codec implementation.
+import io from '../util/io.mjs';
+export const compress = (input, format = 'gzip', options = {}) => io.compressBytes(input, format, options);
+export const decompress = (input, format = 'gzip', options = {}) => io.decompressBytes(input, format, options);
+export default { compress, decompress };

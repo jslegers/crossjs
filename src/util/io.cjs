@@ -452,10 +452,164 @@ function writeBytes(value) {
   return new Uint8Array(toUint8Array(value));
 }
 
+/**
+ * Detect self-identifying compression formats.
+ * @publicApi
+ * @module util.io
+ * @function detectCompression
+ * @param {ArrayBuffer | ArrayBufferView} input
+ * @returns {'GZIP'|'ZSTD'|null}
+ */
+function detectCompression(input) {
+  const bytes = toUint8Array(input);
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b && bytes[2] === 8) return 'GZIP';
+  if (bytes[0] === 0x28 && bytes[1] === 0xb5 && bytes[2] === 0x2f && bytes[3] === 0xfd) return 'ZSTD';
+  return null;
+}
+
+function compressionCodec(codec) {
+  const name = String(codec || 'gzip').toUpperCase().replace(/[-_]/g, '');
+  const aliases = { GZ: 'GZIP', ZLIB: 'ZLIB', DEFLATE: 'DEFLATE', DEFLATERAW: 'DEFLATERAW', RAWDEFLATE: 'DEFLATERAW', LZ4RAW: 'LZ4RAW', BR: 'BROTLI', ZST: 'ZSTD', ZSTANDARD: 'ZSTD' };
+  return aliases[name] || name;
+}
+
+function compressionZlib() {
+  try {
+    return typeof process !== 'undefined' && typeof process.getBuiltinModule === 'function'
+      ? process.getBuiltinModule('node:zlib') : null;
+  } catch (_) { return null; }
+}
+
+
+function snappyOutputLength(input) {
+  let length = 0, shift = 0;
+  for (let i = 0; i < input.length && i < 5; i++) {
+    const byte = input[i]; length |= (byte & 0x7f) << shift;
+    if (byte < 128) return length >>> 0;
+    shift += 7;
+  }
+  throw new Error('Invalid Snappy length header');
+}
+function decompressSnappy(input, expectedLength) {
+  const outputLength = expectedLength == null ? snappyOutputLength(input) : expectedLength;
+  if (!Number.isSafeInteger(outputLength) || outputLength < 0) throw new RangeError('Invalid Snappy output length');
+  const output = new Uint8Array(outputLength);
+  let pos = 0;
+  while (pos < input.length && input[pos++] >= 128) {}
+  if (pos > input.length) throw new Error('Invalid Snappy length header');
+  let out = 0;
+  while (pos < input.length) {
+    const tag = input[pos++], type = tag & 3;
+    if (type === 0) {
+      let length = (tag >>> 2) + 1;
+      if (length > 60) {
+        const size = length - 60;
+        if (size > 4 || pos + size > input.length) throw new Error('Invalid Snappy literal length');
+        length = 0;
+        for (let i = 0; i < size; i++) length |= input[pos++] << (8 * i);
+        length++;
+      }
+      if (pos + length > input.length || out + length > output.length) throw new Error('Snappy literal exceeds buffer');
+      output.set(input.subarray(pos, pos + length), out); pos += length; out += length;
+      continue;
+    }
+    let length, offset;
+    if (type === 1) {
+      if (pos >= input.length) throw new Error('Truncated Snappy copy');
+      length = ((tag >>> 2) & 7) + 4; offset = input[pos++] | ((tag & 0xe0) << 3);
+    } else if (type === 2) {
+      if (pos + 2 > input.length) throw new Error('Truncated Snappy copy');
+      length = (tag >>> 2) + 1; offset = input[pos] | (input[pos + 1] << 8); pos += 2;
+    } else {
+      if (pos + 4 > input.length) throw new Error('Truncated Snappy copy');
+      length = (tag >>> 2) + 1; offset = (input[pos] | (input[pos + 1] << 8) | (input[pos + 2] << 16) | (input[pos + 3] << 24)) >>> 0; pos += 4;
+    }
+    if (!offset || offset > out || out + length > output.length) throw new Error('Invalid Snappy back-reference');
+    for (let i = 0; i < length; i++) { output[out] = output[out - offset]; out++; }
+  }
+  if (out !== output.length) throw new Error('Snappy output length mismatch');
+  return output;
+}
+function lz4Block(input, output, start) {
+  let i = 0, out = start;
+  while (i < input.length) {
+    const token = input[i++];
+    let literals = token >>> 4;
+    if (literals === 15) { let n; do { if (i >= input.length) throw new Error('Truncated LZ4 literal length'); n = input[i++]; literals += n; } while (n === 255); }
+    if (i + literals > input.length || out + literals > output.length) throw new Error('LZ4 literal exceeds buffer');
+    output.set(input.subarray(i, i + literals), out); i += literals; out += literals;
+    if (i === input.length) break;
+    if (i + 2 > input.length) throw new Error('Truncated LZ4 offset');
+    const offset = input[i] | (input[i + 1] << 8); i += 2;
+    if (!offset || offset > out) throw new Error('Invalid LZ4 offset');
+    let match = token & 15;
+    if (match === 15) { let n; do { if (i >= input.length) throw new Error('Truncated LZ4 match length'); n = input[i++]; match += n; } while (n === 255); }
+    match += 4;
+    if (out + match > output.length) throw new Error('LZ4 match exceeds output buffer');
+    for (let j = 0; j < match; j++) { output[out] = output[out - offset]; out++; }
+  }
+  return out - start;
+}
+function decompressLz4Raw(input, outputLength) {
+  if (!Number.isSafeInteger(outputLength) || outputLength < 0) throw new TypeError('LZ4 requires outputLength');
+  const output = new Uint8Array(outputLength), written = lz4Block(input, output, 0);
+  if (written !== outputLength) throw new Error('LZ4 output length mismatch');
+  return output;
+}
+function decompressLz4(input, outputLength) {
+  if (!Number.isSafeInteger(outputLength) || outputLength < 0) throw new TypeError('LZ4 requires outputLength');
+  try {
+    const output = new Uint8Array(outputLength);
+    let i = 0, out = 0;
+    while (i + 8 <= input.length) {
+      const expectedOut = (input[i] * 0x1000000) + (input[i + 1] << 16) + (input[i + 2] << 8) + input[i + 3];
+      const expectedIn = (input[i + 4] * 0x1000000) + (input[i + 5] << 16) + (input[i + 6] << 8) + input[i + 7]; i += 8;
+      if (expectedIn < 0 || i + expectedIn > input.length || out + expectedOut > output.length) throw new Error('Not Hadoop LZ4');
+      const count = lz4Block(input.subarray(i, i + expectedIn), output, out);
+      if (count !== expectedOut) throw new Error('Not Hadoop LZ4');
+      i += expectedIn; out += expectedOut;
+    }
+    if (i === input.length && out === outputLength) return output;
+  } catch (_) {}
+  return decompressLz4Raw(input, outputLength);
+}
+
 async function transformBytes(input, format, direction, options = {}) {
-  const Constructor = direction === 'compress' ? globalThis.CompressionStream : globalThis.DecompressionStream;
-  if (typeof Constructor !== 'function') throw new Error(`${direction}ion streams are not supported in this runtime`);
-  const stream = new Blob([toUint8Array(input)]).stream().pipeThrough(new Constructor(format));
+  const bytes = toUint8Array(input);
+  let codec = compressionCodec(format);
+  if (codec === 'AUTO') codec = detectCompression(bytes) || 'UNCOMPRESSED';
+  if (codec === 'UNCOMPRESSED') return new Uint8Array(bytes);
+  // An injected realm is authoritative: do not silently fall back to the host Node codecs.
+  const runtimeGlobal = options.global || globalThis;
+  const zlib = options.global ? null : compressionZlib();
+  const method = direction === 'compress' ? 'compress' : 'decompress';
+  const nodeMethods = {
+    GZIP: ['gzipSync', 'gunzipSync'],
+    ZLIB: ['deflateSync', 'inflateSync'],
+    DEFLATE: ['deflateRawSync', 'inflateRawSync'],
+    DEFLATERAW: ['deflateRawSync', 'inflateRawSync'],
+    BROTLI: ['brotliCompressSync', 'brotliDecompressSync'],
+    ZSTD: ['zstdCompressSync', 'zstdDecompressSync']
+  };
+  if (codec === 'SNAPPY' || codec === 'LZ4' || codec === 'LZ4RAW') {
+    const output = codec === 'SNAPPY' ? decompressSnappy(bytes, options.outputLength) : codec === 'LZ4' ? decompressLz4(bytes, options.outputLength) : decompressLz4Raw(bytes, options.outputLength);
+    if (options.maxBytes != null && output.byteLength > options.maxBytes) throw new RangeError('Output exceeds maxBytes (' + options.maxBytes + ')');
+    return output;
+  }
+  const pair = nodeMethods[codec];
+  if (!pair) throw new RangeError('Unsupported compression codec: ' + format);
+  if (zlib && typeof zlib[pair[direction === 'compress' ? 0 : 1]] === 'function') {
+    const result = zlib[pair[direction === 'compress' ? 0 : 1]](bytes, options.zlib || {});
+    const output = new Uint8Array(result.buffer, result.byteOffset, result.byteLength);
+    if (options.maxBytes != null && output.byteLength > options.maxBytes) throw new RangeError('Output exceeds maxBytes (' + options.maxBytes + ')');
+    return new Uint8Array(output);
+  }
+  const streamFormat = codec === 'GZIP' ? 'gzip' : codec === 'DEFLATE' || codec === 'ZLIB' ? 'deflate' : codec === 'DEFLATERAW' ? 'deflate-raw' : null;
+  const Constructor = direction === 'compress' ? runtimeGlobal.CompressionStream : runtimeGlobal.DecompressionStream;
+  if (!streamFormat || typeof Constructor !== 'function') throw new Error(codec + ' ' + method + ' is not supported in this runtime');
+  const BlobConstructor = runtimeGlobal.Blob || (options.global ? null : globalThis.Blob);
+  if (typeof BlobConstructor !== 'function') throw new Error(codec + ' ' + method + ' is not supported in this runtime');
+  const stream = new BlobConstructor([bytes]).stream().pipeThrough(new Constructor(streamFormat));
   return collectBytes(stream, options);
 }
 
@@ -513,5 +667,5 @@ module.exports = {
   encodeText, decodeText, encodeJSON, decodeJSON, encodeJSONBytes, decodeJSONBytes,
   detectDelimiter, parseCSV, stringifyCSV, streamBytes, collectBytes, readBytes,
   readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes,
-  compressBytes, decompressBytes, createFileAdapter
+  compressBytes, decompressBytes, detectCompression, createFileAdapter
 };

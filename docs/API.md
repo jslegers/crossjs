@@ -229,6 +229,13 @@ Immediate and promise timer helpers. Exports setImmediate, clearImmediate and de
 
 Node util compatibility subset. Exports selected formatting, inspection, type and callback utility helpers.
 
+### Module: `runtime.compression`
+
+**Module:** `runtime.compression`
+**Source:** `src/runtime/compression.cjs`
+
+Shared compression facade. Codec selection and byte limits live in util.io.
+
 ### Module: `runtime.persistent-fs`
 
 **Module:** `runtime.persistent-fs`
@@ -277,36 +284,6 @@ Invoke uninstall hooks for selected features where provided.
 **Parameters**
 
 - `{Object} [options] Feature and realm selection.`
-
-### Function: `compress`
-
-**Module:** `src/runtime/compression`
-**Source:** `src/runtime/compression.cjs`
-
-Compress bytes using the host CompressionStream implementation.
-
-**Parameters**
-
-- `{BufferSource} input Input bytes.`
-- `{'gzip'|'deflate'|'deflate-raw'} format Compression format supported by the host.`
-- `{Object} [options] Reserved for future options.`
-
-**Returns:** {Promise<Uint8Array>} Compressed bytes.
-
-### Function: `decompress`
-
-**Module:** `src/runtime/compression`
-**Source:** `src/runtime/compression.cjs`
-
-Decompress bytes using the host DecompressionStream implementation.
-
-**Parameters**
-
-- `{BufferSource} input Compressed bytes.`
-- `{'gzip'|'deflate'|'deflate-raw'} format Compression format supported by the host.`
-- `{Object} [options] Reserved for future options.`
-
-**Returns:** {Promise<Uint8Array>} Decompressed bytes.
 
 ### Function: `createCrypto`
 
@@ -879,6 +856,19 @@ Decompress bytes using a native DecompressionStream format.
 - `{object} [options]`
 
 **Returns:** {Promise<Uint8Array>}
+
+### Function: `detectCompression`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Detect self-identifying compression formats.
+
+**Parameters**
+
+- `{ArrayBuffer | ArrayBufferView} input`
+
+**Returns:** {'GZIP'|'ZSTD'|null}
 
 ### Function: `detectDelimiter`
 
