@@ -32,6 +32,15 @@ describe('EventEmitter compatibility subset', function () {
     assert.strictEqual(calls, 2);
     assert.deepStrictEqual(emitter.eventNames(), []);
   });
+  it('removes listeners when they return the configured once value', function () {
+    var emitter = new EventEmitter(), calls = 0;
+    emitter.on('tick', function () { calls++; return true; });
+    emitter.emit('tick'); emitter.emit('tick');
+    assert.strictEqual(calls, 1);
+    emitter.setOnceReturnValue(false).on('other', function () { calls++; return false; });
+    emitter.emit('other'); emitter.emit('other');
+    assert.strictEqual(calls, 2);
+  });
   it('keeps listener snapshots stable while listeners remove themselves', function () {
     var emitter = new EventEmitter(), calls = [];
     function first() { calls.push('first'); emitter.removeListener('tick', second); }
