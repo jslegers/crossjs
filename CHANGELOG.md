@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased — Runtime foundations hardening
+## Unreleased — First-party Web architecture and runtime foundations
+
+- Removed the bundled Undici HTTP/WebSocket runtime and the duplicate Web core-js bundle from `src/web/vendor`; native Web APIs are preferred and Undici is now an optional Node peer (`^6`).
+- Kept the former `crossjs/web/core-js` entry as a compatibility alias to the ES-domain bundle; Web API behavior is implemented by CrossJS Web modules.
+- Replaced upstream Undici coverage with CrossJS-owned tests for optional transport resolution, native Fetch/WebSocket preference, EventSource parsing and shared byte utilities.
+- Added reusable byte-view and concatenation helpers under `src/web/util`, shared by Blob and Streams implementations.
+- Kept deprecated `loadVendoredUndici` compatibility exports as aliases to the optional external adapter; no vendored Undici source is shipped.
 
 - Moved all source into `src/{es,node,runtime,web}` and removed `modules/`. Public package exports are unchanged; deep file paths are not.
 - Added an ES2025 synchronous Iterator Helpers subset (`Iterator.from`, lazy map/filter/take/drop/flatMap and terminal helpers) with iterator closing on early exit and callback errors.

@@ -192,7 +192,7 @@ test("HTTP resolver prefers and caches native fetch; ensureHttp installs Headers
   };
   clearResolverCache(target);
   assert.deepEqual(httpSupport(target), {
-    fetch: true, Request: true, Response: true, Headers: false, WebSocket: false, undiciVendored: true
+    fetch: true, Request: true, Response: true, Headers: false, WebSocket: false, externalUndiciFallback: true
   });
   const resolved = await resolveHttpFetch(target);
   assert.equal(resolved.source, "native");
@@ -215,7 +215,7 @@ test("WebSocket resolver and installer expose native and missing states", async 
   const target = { WebSocket: NativeSocket };
   clearResolverCache(target);
   assert.deepEqual(webSocketSupport(target), {
-    WebSocket: true, platform: "native", undiciVendored: true
+    WebSocket: true, platform: "native", externalUndiciFallback: true
   });
   assert.equal(getWebSocket(target), NativeSocket);
   assert.equal((await resolveWebSocket(target)).source, "native");
@@ -223,10 +223,10 @@ test("WebSocket resolver and installer expose native and missing states", async 
   assert.throws(() => getWebSocket({}), /WebSocket global missing/);
   assert.deepEqual(installWebSocket({}), {
     installed: [],
-    note: "Use ensurePlatform() or resolveWebSocket() to bind vendored undici on Node"
+    note: "Use ensurePlatform() or resolveWebSocket(); Node fallback requires optional 'undici'."
   });
   assert.deepEqual(webSocketSupport({}), {
-    WebSocket: false, platform: "none", undiciVendored: true
+    WebSocket: false, platform: "none", externalUndiciFallback: true
   });
 });
 

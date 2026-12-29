@@ -1,10 +1,11 @@
 'use strict';
 /**
- * Opt-in access to the vendored core-js 3.51.0 web bundle (MIT). web.* features such as URL and structuredClone.
- * Loading this module changes nothing; install() patches the current realm's globals.
+ * Compatibility entry for the former Web core-js bundle.
+ * ECMAScript polyfills are owned by the ES domain; Web APIs are implemented
+ * by CrossJS's native-first Web modules and installed through web/install.
  */
-function install() {
-  require('./vendor/core-js/core-js.js');
-  return globalThis;
-}
-module.exports = { install: install, version: '3.51.0' };
+var es = require('../es/core-js.cjs');
+module.exports = {
+  install: function install() { es.install(); return globalThis; },
+  version: es.version
+};

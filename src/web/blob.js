@@ -1,26 +1,26 @@
 /**
  * @module blob
  */
+import { concatUint8Arrays, toUint8Array } from "./util/bytes.js";
 /** Blob / File / FileReader pure-JS */
 function toBytes(parts) {
   const chunks = [];
-  for (const p of parts) {
-    if (p == null) continue;
-    if (typeof p === "string") chunks.push(new TextEncoder().encode(p));
-    else if (p instanceof ArrayBuffer) chunks.push(new Uint8Array(p));
-    else if (ArrayBuffer.isView(p)) chunks.push(new Uint8Array(p.buffer, p.byteOffset, p.byteLength));
-    else if (p._isBlob) chunks.push(p._buf);
-    else chunks.push(new TextEncoder().encode(String(p)));
+  const Encoder = globalThis.TextEncoder;
+  for (const part of parts) {
+    if (part == null) continue;
+    if (typeof part === "string") {
+      if (typeof Encoder !== "function") throw new Error("TextEncoder is required to encode Blob strings");
+      chunks.push(new Encoder().encode(part));
+    } else if (part instanceof ArrayBuffer || ArrayBuffer.isView(part)) {
+      chunks.push(toUint8Array(part));
+    } else if (part._isBlob) {
+      chunks.push(toUint8Array(part._buf));
+    } else {
+      if (typeof Encoder !== "function") throw new Error("TextEncoder is required to encode Blob parts");
+      chunks.push(new Encoder().encode(String(part)));
+    }
   }
-  let len = 0;
-  for (const c of chunks) len += c.byteLength;
-  const out = new Uint8Array(len);
-  let o = 0;
-  for (const c of chunks) {
-    out.set(c, o);
-    o += c.byteLength;
-  }
-  return out;
+  return concatUint8Arrays(chunks);
 }
 
 export function createBlob(parts = [], options = {}) {

@@ -1,7 +1,11 @@
-/** Opt-in access to the vendored core-js web bundle. install() is async in ES modules. */
-export const version = '3.51.0';
+/**
+ * Compatibility entry for the former Web core-js bundle.
+ * ECMAScript polyfills live in the ES domain; Web APIs use CrossJS's own modules.
+ */
+import core from "../es/core-js.mjs";
+export const version = core.version;
 export async function install() {
-  await import('./vendor/core-js/core-js.js');
+  await core.install();
   return globalThis;
 }
 export default { install, version };

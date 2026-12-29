@@ -1,3 +1,4 @@
+import { concatUint8Arrays, toUint8Array } from "./util/bytes.js";
 /**
  * Web Streams compatibility helpers.
  *
@@ -64,23 +65,12 @@ export async function readStreamToUint8Array(readable) {
   }
   const reader = readable.getReader();
   const chunks = [];
-  let total = 0;
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
-    if (value) {
-      const view = value instanceof Uint8Array ? value : new Uint8Array(value);
-      chunks.push(view);
-      total += view.byteLength;
-    }
+    if (value) chunks.push(toUint8Array(value));
   }
-  const out = new Uint8Array(total);
-  let offset = 0;
-  for (const c of chunks) {
-    out.set(c, offset);
-    offset += c.byteLength;
-  }
-  return out;
+  return concatUint8Arrays(chunks);
 }
 
 /**

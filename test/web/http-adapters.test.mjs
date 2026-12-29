@@ -1,0 +1,89 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+test("optional external Undici adapter caches successful imports", async () => {
+  const adapters = await import("../../src/web/http-adapters.js");
+  let calls = 0;
+  const fake = {
+    fetch() {},
+    WebSocket: class WebSocket {},
+    Request: class Request {},
+    Response: class Response {},
+    Headers: class Headers {},
+    FormData: class FormData {}
+  };
+  const importer = async () => { calls++; return fake; };
+
+  const [first, second] = await Promise.all([
+    adapters.loadExternalUndici(importer),
+    adapters.loadExternalUndici(importer)
+  ]);
+  assert.equal(first, second);
+  assert.equal(first.module, fake);
+  assert.equal(first.source, "external-undici");
+  assert.equal(calls, 1);
+
+  const fetchApi = await adapters.getExternalUndiciFetch(importer);
+  assert.equal(fetchApi.source, "external-undici");
+  assert.equal(typeof fetchApi.fetch, "function");
+  assert.equal(fetchApi.Request, fake.Request);
+  assert.equal(fetchApi.FormData, fake.FormData);
+
+  const websocketApi = await adapters.getExternalUndiciWebSocket(importer);
+  assert.equal(websocketApi.WebSocket, fake.WebSocket);
+  adapters.resetExternalUndiciCache(importer);
+});
+
+test("optional external Undici adapter retries failed imports and validates exports", async () => {
+  const adapters = await import("../../src/web/http-adapters.js");
+  let attempts = 0;
+  const importer = async () => {
+    attempts++;
+    if (attempts === 1) throw new Error("not installed");
+    return { fetch() {} };
+  };
+
+  const failed = await adapters.loadExternalUndici(importer);
+  assert.equal(failed.module, null);
+  assert.match(failed.error, /not installed/);
+  const succeeded = await adapters.loadExternalUndici(importer);
+  assert.equal(succeeded.source, "external-undici");
+  await assert.rejects(adapters.getExternalUndiciWebSocket(importer), /WebSocket/);
+  adapters.resetExternalUndiciCache(importer);
+});
+
+test("HTTP resolver prefers host Fetch without loading an external transport", async () => {
+  const { resolveHttpFetch } = await import("../../src/web/fetch-http.js");
+  const fetch = async () => new Response("native");
+  const target = { fetch, Request, Response, Headers };
+  const resolved = await resolveHttpFetch(target);
+
+  assert.equal(resolved.source, "native");
+  assert.equal(await (await resolved.fetch("https://example.test")).text(), "native");
+});
+
+test("WebSocket resolver preserves a host implementation", async () => {
+  const { resolveWebSocket } = await import("../../src/web/websocket.js");
+  class NativeWebSocket {}
+  const resolved = await resolveWebSocket({ WebSocket: NativeWebSocket });
+  assert.equal(resolved.source, "native");
+  assert.equal(resolved.WebSocket, NativeWebSocket);
+});
+
+test("CrossJS EventSource parses messages through an injected Fetch transport", async () => {
+  const { createEventSource } = await import("../../src/web/eventsource.js");
+  let resolveMessage;
+  const message = new Promise(resolve => { resolveMessage = resolve; });
+  const source = createEventSource("https://example.test/events", {
+    fetch: async () => ({
+      ok: true,
+      status: 200,
+      text: async () => ": comment\nretry: 1000\nid: 7\nevent: update\ndata: first\ndata: second\n\n"
+    })
+  });
+  source.addEventListener("update", resolveMessage);
+  const event = await message;
+  assert.equal(event.type, "update");
+  assert.equal(event.data, "first\nsecond");
+  assert.equal(event.lastEventId, "7");
+});

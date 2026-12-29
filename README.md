@@ -1,8 +1,7 @@
 # CrossJS
 
 Compatibility layer for JavaScript runtimes: selective ECMAScript and Node.js
-polyfills, Web API compatibility shims, native-first Web adapters, and optional
-runtime primitives. No runtime dependencies to install (Undici and core-js are vendored).
+polyfills, Web API compatibility shims, native-first Web adapters, and runtime primitives. Native platform APIs are preferred; Node may use an optional external Undici transport.
 
 > **Status: release candidate (`1.0.0-rc.21`), experimental.** Most APIs are
 > subsets, not drop-in replacements. Review the [support matrix](#api-and-support-matrix)
@@ -14,7 +13,7 @@ runtime primitives. No runtime dependencies to install (Undici and core-js are v
 npm install crossjs
 ```
 
-Node 18 or newer. The vendored Undici needs Node 22.19 or newer.
+Node 18 or newer. Node's native Fetch is preferred; install the optional `undici` peer (`^6`) only when a Node runtime lacks a required HTTP/WebSocket transport.
 
 ## Quick start
 
@@ -54,20 +53,22 @@ Runnable examples are indexed in [examples](examples/README.md), with focused
 
 The maintained source tree, generated files and package-entry mapping are described in the [source layout guide](docs/SOURCE-LAYOUT.md).
 
-## core-js features
+## core-js compatibility
 
-CrossJS vendors the [core-js](https://github.com/zloirock/core-js) 3.51.0 modules (MIT),
-split into an ECMAScript bundle and a web bundle. Importing it changes nothing; `install()` patches globals.
+The core-js bundle is kept in the ECMAScript domain only. The legacy
+`crossjs/web/core-js` entry remains as a compatibility alias to the ES bundle;
+it does not contain a separate Web API bundle.
+
+Web APIs such as Fetch, Streams, URL, Blob, FormData and EventSource are
+implemented or adapted by CrossJS's own `src/web` modules, preferring native
+platform implementations whenever available. Install Web polyfills through
+`crossjs/web/install` or the individual feature modules.
 
 ```js
-require('crossjs/es/core-js').install();  // ECMAScript and proposals
-require('crossjs/web/core-js').install(); // web.* features
+require('crossjs/es/core-js').install(); // ECMAScript compatibility bundle
+const { installAll } = await import('crossjs/web/install');
+installAll(); // CrossJS Web API polyfills (native APIs are preserved)
 ```
-
-In ES modules `install()` returns a promise, so `await` it. Each entry offers its whole bundle only, not per-feature imports, and the `es/*` helpers
-and `install({ features })` do not use it.
-Neither adds Temporal, Intl, Proxy, fetch or Streams. core-js has no Node.js or
-runtime modules.
 
 ## API and support matrix
 
