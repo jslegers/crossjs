@@ -1156,7 +1156,7 @@ Standalone string utilities.
 **Module:** `util.traits`
 **Source:** `src/util/traits.cjs`
 
-Lightweight structural traits for JavaScript objects.
+Lightweight structural traits for JavaScript objects. A trait describes required methods and optional default methods.
 
 ### Function: `debounce`
 
