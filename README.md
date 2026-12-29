@@ -72,10 +72,47 @@ and its generated summary is [`FEATURES.md`](FEATURES.md).
 | Package installation, CLI and sandbox | `crossjs/runtime` | [Package/runtime API reference](docs/API.md), [runtime guide](docs/runtime/README.md), [security boundaries](docs/runtime/SECURITY.md) | [Package install](examples/runtime/04-package-install.mjs), [trusted CLI runner](examples/runtime/05-cli-runner.mjs), [runtime examples index](examples/runtime/README.md) | Not npm or a general Node execution environment. Dependency solving and semver are bounded subsets; lifecycle scripts and CLI execution require an application-supplied trusted runner; downloaded code is not evaluated by CrossJS. Sandbox deployment and isolation remain integrator responsibilities. |
 | Runtime crypto, compression and workers | `crossjs/runtime` | [Runtime API reference](docs/API.md), [runtime guide](docs/runtime/README.md) | [Crypto/compression](examples/runtime/06-crypto-and-compression.mjs) | Thin adapters over host Web Crypto, Compression Streams and Worker-like endpoints. No bundled cryptographic primitives or universal compression fallback; worker protocol is application-defined. |
 
-For a complete inventory of unsupported and partially implemented behavior, see
-[Limitations](docs/LIMITATIONS.md). Runtime/version verification is reported
-separately in [reports](reports/) and should not be inferred from the presence
-of an API or example.
+## Missing and incomplete features
+
+CrossJS intentionally implements a set of focused compatibility subsets; it is
+not a complete ECMAScript polyfill suite, Node.js runtime, or browser engine.
+The following boundaries are important when selecting APIs:
+
+- **ECMAScript:** broad ES2015–ES2026 polyfill coverage is missing. Symbols,
+  complete iterator/generator semantics, full Map/Set/WeakMap/WeakSet behavior,
+  complete typed-array/DataView coverage, Intl, Temporal and decorators are not
+  provided. Implemented helpers do not imply blanket Test262 conformance.
+- **Node.js:** modules such as `child_process`, `worker_threads`, `cluster`,
+  `net`, `tls`, `http`/`https`, `http2`, `dns`, `dgram`, `readline`,
+  `repl`, `vm`, `module`, `inspector`, `async_hooks` and native addons
+  are not implemented as full Node APIs. Existing `Buffer`, `events`, `path`,
+  `timers`, `process`, `util`, `os`, `stream` and `fs` adapters are
+  subsets with documented edge-case and platform gaps.
+- **Web platform:** complete DOM/CSSOM/layout/paint, full HTML5 parsing,
+  Canvas/WebGL engines, Web Audio/media codecs, WebRTC/WebTransport,
+  Push/Service Worker runtime, full IndexedDB and Cache Storage semantics,
+  complete Fetch/CORS and Streams algorithms, full URLPattern, pure-JS
+  SubtleCrypto and complete File System Access are not provided. Several
+  adapters depend on native host implementations.
+- **VirtualFS and runtime:** VirtualFS is an in-memory abstraction, not an OS
+  filesystem. Complete POSIX/Windows path semantics, native watchers, full
+  descriptor and stream behavior, transactions, durable storage guarantees,
+  complete link semantics and kernel-enforced permissions are unsupported.
+- **Package installation and execution:** the installer is not npm/Arborist.
+  Complete dependency solving, peer placement, workspaces, overrides,
+  lockfile parity, registry signatures/provenance and all archive formats are
+  incomplete. Downloaded code is not executed by CrossJS; CLI and lifecycle
+  execution require an application-supplied trusted runner. Sandbox isolation,
+  resource quotas and deployment-specific CSP configuration remain the
+  integrator's responsibility.
+- **Conformance:** support is verified only for runtime/browser combinations
+  explicitly listed in the [reports](reports/). No blanket WPT, Test262 or
+  cross-browser conformance claim is made.
+
+See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for the detailed inventory and
+[compatibility.json](compatibility.json) for machine-readable feature status.
+A feature marked `implemented` means code exists; it does not guarantee
+complete specification parity.
 
 ## Development
 
