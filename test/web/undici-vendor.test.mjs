@@ -131,6 +131,8 @@ test('vendored Undici cookie helpers parse, serialize, retrieve and delete cooki
 test('vendored Undici MIME helpers accept valid types and reject malformed input', { skip: !supported }, async () => {
   const undici = require('../../modules/web/src/vendor/undici/index.js');
   assert.deepEqual(undici.parseMIMEType(' Text/Plain ; charset=UTF-8 '), {
+    type: 'text',
+    subtype: 'plain',
     essence: 'text/plain',
     parameters: new Map([['charset', 'UTF-8']])
   });
