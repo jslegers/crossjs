@@ -22,7 +22,7 @@ export class Interface implements AsyncIterable<string> {
   prompt(preserveCursor?: boolean): void;
   write(data: string | Uint8Array, key?: any): void;
   question(query: string, callback: (answer: string) => void): void;
-  question(query: string, options: { signal?: AbortSignal }, callback: (error: Error | null, answer?: string) => void): void;
+  question(query: string, options: { signal?: AbortSignal }, callback: (answer: string) => void): void;
   pause(): this;
   resume(): this;
   close(): void;
