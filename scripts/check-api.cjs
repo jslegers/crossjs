@@ -42,6 +42,10 @@ function walk(directory) {
       for (const match of source.matchAll(/\/\*\*([\s\S]*?)\*\//g)) {
         if (!/@publicApi\b/.test(match[1])) continue;
         annotated++;
+        if (path.relative(root, file).startsWith('src/util/')) {
+          const className = (match[1].match(/@class\\s+([^\\s*]+)/) || [])[1];
+          if (className) utilityClasses.push(className);
+        }
         const title = (match[1].match(/@(?:function|class|module)\s+([^\s*]+)/) || [])[1];
         if (title && !docs.includes(title)) errors.push('JSDoc public API entry ' + title + ' missing from docs/API.md (' + path.relative(root, file) + ')');
       }
