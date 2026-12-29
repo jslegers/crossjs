@@ -15,6 +15,12 @@ var iteratorSymbol = typeof Symbol === 'function' && Symbol.iterator;
 var tagSymbol = typeof Symbol === 'function' && Symbol.toStringTag;
 
 function isObject(value) { return value !== null && (typeof value === 'object' || typeof value === 'function'); }
+function toIntegerOrInfinity(value) {
+  var number = +value;
+  if (number !== number || number === 0) return 0;
+  if (number === Infinity || number === -Infinity) return number;
+  return (number < 0 ? -1 : 1) * Math.floor(Math.abs(number));
+}
 function getIterator(value) {
   if (!isObject(value)) throw new TypeError('Iterator value must be an object');
   var method = iteratorSymbol && value[iteratorSymbol];
@@ -94,7 +100,8 @@ Iterator.prototype.filter = function (callback) {
   Object.setPrototypeOf(helper, Iterator.prototype); return helper;
 };
 Iterator.prototype.take = function (limit) {
-  if (!Number.isInteger(limit) || limit < 0) throw new RangeError('limit must be a non-negative integer');
+  limit = toIntegerOrInfinity(limit);
+  if (limit < 0) throw new RangeError('limit must be a non-negative integer');
   var source = getIterator(this), remaining = limit;
   var helper = makeHelper(function () {
     if (remaining <= 0) { close(source); return { done: true, value: undefined }; }
@@ -105,7 +112,8 @@ Iterator.prototype.take = function (limit) {
   Object.setPrototypeOf(helper, Iterator.prototype); return helper;
 };
 Iterator.prototype.drop = function (limit) {
-  if (!Number.isInteger(limit) || limit < 0) throw new RangeError('limit must be a non-negative integer');
+  limit = toIntegerOrInfinity(limit);
+  if (limit < 0) throw new RangeError('limit must be a non-negative integer');
   var source = getIterator(this), remaining = limit;
   var helper = makeHelper(function () {
     while (remaining > 0) {
