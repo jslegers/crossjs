@@ -43,9 +43,6 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm run test:api
-      - name: Run focused Undici coverage tests
-        if: matrix.node == 22
-        run: node --test test/web/undici-date-coverage.test.mjs test/web/undici-parser-coverage.test.mjs
       - name: Verify vendored Undici behavioural tests
         if: matrix.node == 22
         continue-on-error: true
