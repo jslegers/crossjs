@@ -1,7 +1,7 @@
 'use strict';
-// GENERATED from src/vendor/deno/ext/node/polyfills/diagnostics_channel.js by scripts/build-vendor.cjs. Do not edit.
-// Copyright the Deno authors. MIT license: see src/vendor.
-const __deno = require('./deno-bootstrap.cjs');
+// GENERATED from src/node/diagnostics-channel.impl.js by scripts/build-node-components.cjs. Do not edit.
+// Copyright the Deno authors. MIT license: see src/node/licenses.
+const __deno = require('./internal/deno-bootstrap.cjs');
 module.exports = __deno.load(function (__bootstrap) {
 return (function() {
   const { core, primordials } = __bootstrap;

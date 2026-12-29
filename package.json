@@ -77,15 +77,14 @@
     "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
     "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
-    "generate": "node scripts/build-vendor.cjs && node scripts/generate-esm.cjs",
-    "test:generated": "node scripts/build-vendor.cjs --check && node scripts/generate-esm.cjs --check",
+    "generate": "node scripts/build-node-components.cjs && node scripts/generate-esm.cjs",
+    "test:generated": "node scripts/build-node-components.cjs --check && node scripts/generate-esm.cjs --check",
     "bench": "node bench/suite.mjs",
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
     "bench:web:compare:node": "node bench/web/compare.mjs",
     "report:quality": "node scripts/generate-quality-report.cjs",
-    "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
-    "vendor:build": "node scripts/build-vendor.cjs"
+    "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs"
   },
   "engines": {
     "node": ">=18"

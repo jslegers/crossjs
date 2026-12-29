@@ -1,4 +1,4 @@
-// GENERATED from src/node/deno-bootstrap.cjs by scripts/generate-esm.cjs. Do not edit.
+// GENERATED from src/node/internal/deno-bootstrap.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
 // The parts of Deno's internal runtime that the vendored pure-JS Node polyfills rely on.

@@ -1,6 +1,6 @@
 'use strict';
-// GENERATED from src/vendor/almostnode/src/shims/util.ts by scripts/build-vendor.cjs. Do not edit.
-// Copyright the almostnode authors. MIT license: see src/vendor.
+// GENERATED from src/node/internal/util-compat.ts by scripts/build-node-components.cjs. Do not edit.
+// Copyright the almostnode authors. MIT license: see src/node/licenses.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -41,7 +41,7 @@ __export(stdin_exports, {
 });
 module.exports = __toCommonJS(stdin_exports);
 
-// src/vendor/almostnode/src/shims/util.ts
+// src/node/internal/util-compat.ts
 function inspect(obj, options) {
   const seen = /* @__PURE__ */ new WeakSet();
   const depth = options?.depth ?? 2;
