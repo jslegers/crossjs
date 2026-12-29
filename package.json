@@ -433,7 +433,7 @@
       "import": "./modules/node/readline.mjs"
     },
     "./node/readline/promises": {
-      "types": "./types/node-readline.d.ts",
+      "types": "./types/node-readline-promises.d.ts",
       "require": "./modules/node/readline-promises.cjs",
       "import": "./modules/node/readline-promises.mjs"
     }
