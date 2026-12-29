@@ -1,0 +1,285 @@
+'use strict';
+
+const { toUint8Array, concatUint8Arrays } = require('./bytes.cjs');
+
+const UTF8 = 'utf-8';
+
+function encodeText(value, options = {}) {
+  const { encoding = UTF8, fatal = false, ignoreBOM = false } = options;
+  return new TextEncoder(encoding).encode(String(value));
+}
+
+function decodeText(value, options = {}) {
+  const { encoding = UTF8, fatal = false, ignoreBOM = false } = options;
+  return new TextDecoder(encoding, { fatal, ignoreBOM }).decode(toUint8Array(value));
+}
+
+function encodeJSON(value, options = {}) {
+  const { space = 0, replacer = null } = options;
+  const text = JSON.stringify(value, replacer, space);
+  if (text === undefined) throw new TypeError('Value is not JSON serializable');
+  return text;
+}
+
+function decodeJSON(input, options = {}) {
+  const { reviver = undefined } = options;
+  const text = typeof input === 'string' ? input : decodeText(input);
+  try {
+    return JSON.parse(text, reviver);
+  } catch (error) {
+    const wrapped = new SyntaxError(`Invalid JSON: ${error.message}`, { cause: error });
+    wrapped.name = 'ParseError';
+    throw wrapped;
+  }
+}
+
+function encodeJSONBytes(value, options = {}) {
+  return encodeText(encodeJSON(value, options));
+}
+
+function decodeJSONBytes(value, options = {}) {
+  return decodeJSON(value, options);
+}
+
+function detectDelimiter(text, candidates = [',', '\t', ';', '|']) {
+  const line = String(text).replace(/^\uFEFF/, '').split(/\r?\n/, 1)[0] || '';
+  let best = candidates[0], bestCount = -1;
+  for (const delimiter of candidates) {
+    let count = 0, quoted = false;
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === '"') {
+        if (quoted && line[i + 1] === '"') i++;
+        else quoted = !quoted;
+      } else if (!quoted && line.startsWith(delimiter, i)) {
+        count++; i += delimiter.length - 1;
+      }
+    }
+    if (count > bestCount) { best = delimiter; bestCount = count; }
+  }
+  return best;
+}
+
+function parseCSV(input, options = {}) {
+  const {
+    delimiter = 'auto', quote = '"', headers = true, skipEmptyLines = true,
+    dynamicTyping = false, trim = false, comment = null
+  } = options;
+  const text = String(input).replace(/^\uFEFF/, '');
+  const sep = delimiter === 'auto' ? detectDelimiter(text) : delimiter;
+  if (typeof sep !== 'string' || sep.length === 0) throw new TypeError('delimiter must be a non-empty string');
+  if (typeof quote !== 'string' || quote.length !== 1) throw new TypeError('quote must be a single character');
+  const rows = [];
+  let row = [], field = '', quoted = false, atFieldStart = true;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === quote) {
+        if (text[i + 1] === quote) { field += quote; i++; }
+        else quoted = false;
+      } else field += ch;
+      continue;
+    }
+    if (ch === quote && atFieldStart) { quoted = true; atFieldStart = false; continue; }
+    if (text.startsWith(sep, i)) {
+      row.push(trim ? field.trim() : field); field = ''; atFieldStart = true; i += sep.length - 1; continue;
+    }
+    if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(trim ? field.trim() : field); field = ''; atFieldStart = true;
+      if (!(skipEmptyLines && row.length === 1 && row[0] === '') && !(comment && String(row[0]).startsWith(comment))) rows.push(row);
+      row = []; continue;
+    }
+    field += ch; atFieldStart = false;
+  }
+  if (quoted) throw new SyntaxError('Unterminated quoted CSV field');
+  row.push(trim ? field.trim() : field);
+  if (!(skipEmptyLines && row.length === 1 && row[0] === '') && !(comment && String(row[0]).startsWith(comment))) rows.push(row);
+  if (!headers) return dynamicTyping ? rows.map(values => values.map(coerceCSVValue)) : rows;
+  if (!rows.length) return [];
+  const names = rows.shift().map(name => trim ? name.trim() : name);
+  return rows.map(values => {
+    const record = {};
+    for (let i = 0; i < names.length; i++) record[names[i]] = dynamicTyping ? coerceCSVValue(values[i] ?? '') : (values[i] ?? '');
+    return record;
+  });
+}
+
+function coerceCSVValue(value) {
+  if (value === '') return '';
+  if (value === 'true') return true;
+  if (value === 'false') return false;
+  if (value === 'null') return null;
+  if (/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(value)) {
+    const number = Number(value);
+    if (Number.isFinite(number)) return number;
+  }
+  return value;
+}
+
+function stringifyCSV(data, options = {}) {
+  const {
+    delimiter = ',', quote = '"', newline = '\n', headers = true,
+    columns = null, nullValue = '', formulaEscape = false
+  } = options;
+  if (!Array.isArray(data)) throw new TypeError('CSV data must be an array');
+  if (delimiter.length === 0 || quote.length !== 1) throw new TypeError('Invalid delimiter or quote');
+  const objectRows = data.length > 0 && data.some(row => row !== null && typeof row === 'object' && !Array.isArray(row));
+  const keys = columns ? Array.from(columns, String) : objectRows
+    ? Array.from(new Set(data.flatMap(row => row && typeof row === 'object' ? Object.keys(row) : [])))
+    : [];
+  const rows = [];
+  if (headers && objectRows) rows.push(keys);
+  else if (headers && !objectRows && keys.length) rows.push(keys);
+  for (const item of data) {
+    const values = objectRows ? keys.map(key => item == null ? nullValue : item[key]) : (Array.isArray(item) ? item : [item]);
+    rows.push(values.map(value => {
+      let text = value == null ? nullValue : value instanceof Date ? value.toISOString() : String(value);
+      if (formulaEscape && /^[\s]*[=+@\-]/.test(text)) text = `'${text}`;
+      return text;
+    }));
+  }
+  return rows.map(row => row.map(value => {
+    const text = String(value);
+    return text.includes(delimiter) || text.includes(quote) || /[\r\n]/.test(text) || /^\s|\s$/.test(text)
+      ? quote + text.split(quote).join(quote + quote) + quote : text;
+  }).join(delimiter)).join(newline);
+}
+
+async function* streamBytes(source, options = {}) {
+  const { signal, chunkSize = 65536 } = options;
+  if (!Number.isInteger(chunkSize) || chunkSize < 1) throw new RangeError('chunkSize must be a positive integer');
+  if (signal?.aborted) throw signal.reason ?? new Error('The operation was aborted');
+  if (source instanceof ArrayBuffer || ArrayBuffer.isView(source)) {
+    const bytes = toUint8Array(source);
+    for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+      if (signal?.aborted) throw signal.reason ?? new Error('The operation was aborted');
+      yield bytes.subarray(offset, Math.min(offset + chunkSize, bytes.length));
+    }
+    return;
+  }
+  if (typeof Blob !== 'undefined' && source instanceof Blob) {
+    yield* streamBytes(source.stream(), { signal, chunkSize });
+    return;
+  }
+  if (typeof Response !== 'undefined' && source instanceof Response) {
+    if (!source.body) return;
+    yield* streamBytes(source.body, { signal, chunkSize });
+    return;
+  }
+  if (source && typeof source.getReader === 'function') {
+    const reader = source.getReader();
+    try {
+      while (true) {
+        if (signal?.aborted) throw signal.reason ?? new Error('The operation was aborted');
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value != null) yield toUint8Array(value);
+      }
+    } finally {
+      if (signal?.aborted) await reader.cancel(signal.reason).catch(() => {});
+      reader.releaseLock();
+    }
+    return;
+  }
+  if (source && typeof source[Symbol.asyncIterator] === 'function') {
+    for await (const chunk of source) {
+      if (signal?.aborted) throw signal.reason ?? new Error('The operation was aborted');
+      yield toUint8Array(chunk);
+    }
+    return;
+  }
+  throw new TypeError('Unsupported byte source');
+}
+
+async function collectBytes(source, options = {}) {
+  const { maxBytes = Infinity, signal, chunkSize } = options;
+  if (!(maxBytes === Infinity || (Number.isSafeInteger(maxBytes) && maxBytes >= 0))) throw new RangeError('maxBytes must be a non-negative safe integer or Infinity');
+  const chunks = []; let size = 0;
+  for await (const chunk of streamBytes(source, { signal, chunkSize })) {
+    size += chunk.byteLength;
+    if (size > maxBytes) throw new RangeError(`Input exceeds maxBytes (${maxBytes})`);
+    chunks.push(chunk);
+  }
+  return concatUint8Arrays(chunks);
+}
+
+async function readBytes(source, options = {}) {
+  if (typeof source === 'string' || source instanceof URL) {
+    const response = await (options.fetch || globalThis.fetch)(String(source), options.requestInit);
+    if (!response.ok) throw new Error(`Request failed: ${response.status} ${response.statusText}`);
+    return collectBytes(response, options);
+  }
+  if (typeof Response !== 'undefined' && source instanceof Response) {
+    if (!source.ok) throw new Error(`Request failed: ${source.status} ${source.statusText}`);
+    return collectBytes(source, options);
+  }
+  return collectBytes(source, options);
+}
+
+async function readText(source, options = {}) {
+  const { encoding = UTF8, fatal = false, ignoreBOM = false } = options;
+  return new TextDecoder(encoding, { fatal, ignoreBOM }).decode(await readBytes(source, options));
+}
+
+async function loadJSON(source, options = {}) {
+  const { reviver, ...readOptions } = options;
+  return decodeJSON(await readText(source, readOptions), { reviver });
+}
+
+async function loadCSV(source, options = {}) {
+  const { encoding = UTF8, ...csvOptions } = options;
+  return parseCSV(await readText(source, { ...options, encoding }), csvOptions);
+}
+
+function saveJSON(value, options = {}) {
+  const { space = 2, replacer } = options;
+  return encodeJSONBytes(value, { space, replacer });
+}
+
+function saveCSV(data, options = {}) {
+  return encodeText(stringifyCSV(data, options));
+}
+
+function writeText(value, options = {}) {
+  return encodeText(value, options);
+}
+
+function writeBytes(value) {
+  return new Uint8Array(toUint8Array(value));
+}
+
+async function transformBytes(input, format, direction) {
+  const Constructor = direction === 'compress' ? globalThis.CompressionStream : globalThis.DecompressionStream;
+  if (typeof Constructor !== 'function') throw new Error(`${direction}ion streams are not supported in this runtime`);
+  const stream = new Blob([toUint8Array(input)]).stream().pipeThrough(new Constructor(format));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+function compressBytes(input, format = 'gzip') {
+  return transformBytes(input, format, 'compress');
+}
+
+function decompressBytes(input, format = 'gzip') {
+  return transformBytes(input, format, 'decompress');
+}
+
+function createFileAdapter(fs) {
+  if (!fs || typeof fs.readFile !== 'function' || typeof fs.writeFile !== 'function') throw new TypeError('File adapter requires readFile and writeFile methods');
+  return Object.freeze({
+    async readBytes(path, options) { return writeBytes(await fs.readFile(path, options)); },
+    async readText(path, options = {}) { return decodeText(await fs.readFile(path), options); },
+    async readJSON(path, options = {}) { return decodeJSON(await fs.readFile(path), options); },
+    async readCSV(path, options = {}) { return parseCSV(decodeText(await fs.readFile(path), options), options); },
+    async writeBytes(path, data, options) { return fs.writeFile(path, writeBytes(data), options); },
+    async writeText(path, data, options = {}) { return fs.writeFile(path, encodeText(data, options), options); },
+    async writeJSON(path, data, options = {}) { return fs.writeFile(path, saveJSON(data, options), options); },
+    async writeCSV(path, data, options = {}) { return fs.writeFile(path, saveCSV(data, options), options); }
+  });
+}
+
+module.exports = {
+  encodeText, decodeText, encodeJSON, decodeJSON, encodeJSONBytes, decodeJSONBytes,
+  detectDelimiter, parseCSV, stringifyCSV, streamBytes, collectBytes, readBytes,
+  readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes,
+  compressBytes, decompressBytes, createFileAdapter
+};
