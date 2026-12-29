@@ -95,6 +95,7 @@
     "test/web/iterator-helpers.test.mjs"
   ],
   "node.readline": [
-    "test/node/readline.test.cjs"
+    "test/node/readline.test.cjs",
+    "test/node/readline-esm.test.mjs"
   ]
 }
