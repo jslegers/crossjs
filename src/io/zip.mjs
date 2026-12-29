@@ -69,7 +69,7 @@ function safeName(name) {
 async function createZip(entries, options = {}) {
   const list = Array.isArray(entries) ? entries : Object.entries(entries || {}).map(([name, data]) => ({ name, data }));
   if (list.length > 0xffff) throw new RangeError('ZIP64 archives are not supported (too many entries)');
-  const defaultMethod = String(options.compression || 'DEFLATE').toUpperCase();
+  const defaultMethod = String(options.compression || 'STORE').toUpperCase();
   if (defaultMethod !== 'STORE' && defaultMethod !== 'DEFLATE') throw new RangeError('ZIP compression must be STORE or DEFLATE');
   const locals = [], centrals = [];
   let offset = 0;
@@ -163,6 +163,7 @@ function readZip(input, options = {}) {
         const localNameLength = u16(view, localOffset + 26), localExtraLength = u16(view, localOffset + 28);
         const dataOffset = localOffset + 30 + localNameLength + localExtraLength;
         checkRange(bytes, dataOffset, compressedSize, 'entry data');
+        if (dataOffset + compressedSize > centralOffset) throw new Error('Invalid ZIP: entry data overlaps the central directory');
         const packed = bytes.subarray(dataOffset, dataOffset + compressedSize);
         const outputLimit = extractOptions.maxBytes == null ? maxEntryBytes : extractOptions.maxBytes;
         if (!Number.isSafeInteger(outputLimit) || outputLimit < 0) throw new RangeError('maxBytes must be a non-negative safe integer');
