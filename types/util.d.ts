@@ -37,3 +37,5 @@ export declare class Arrays {
   static sort<T>(array: T[], fromIndex: number, toIndex: number, comparator?: ((a: T, b: T) => number) | { compare(a: T, b: T): number }): T[];
   static asList<T>(values: Iterable<T>): ArrayList<T>;
 }
+
+export * from './util-foundation';

@@ -86,7 +86,7 @@
     "report:quality": "node scripts/generate-quality-report.cjs",
     "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
     "test:util": "node --test test/util/*.test.mjs",
-    "examples:util": "node src/util/examples/collections.mjs"
+    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -465,6 +465,51 @@
       "types": "./types/util.d.ts",
       "require": "./src/util/collections.cjs",
       "import": "./src/util/collections.mjs"
+    },
+    "./util/array": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/array.cjs",
+      "import": "./src/util/array.mjs"
+    },
+    "./util/function": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/function.cjs",
+      "import": "./src/util/function.mjs"
+    },
+    "./util/object": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/object.cjs",
+      "import": "./src/util/object.mjs"
+    },
+    "./util/number": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/number.cjs",
+      "import": "./src/util/number.mjs"
+    },
+    "./util/string": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/string.cjs",
+      "import": "./src/util/string.mjs"
+    },
+    "./util/async": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/async.cjs",
+      "import": "./src/util/async.mjs"
+    },
+    "./util/date": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/date.cjs",
+      "import": "./src/util/date.mjs"
+    },
+    "./util/random": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/random.cjs",
+      "import": "./src/util/random.mjs"
+    },
+    "./util": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/index.cjs",
+      "import": "./src/util/index.mjs"
     }
   },
   "sideEffects": false,

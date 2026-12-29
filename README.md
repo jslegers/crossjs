@@ -184,3 +184,8 @@ Only suites that actually ran count as evidence; see `reports/`.
 ## License
 
 MIT. Inspired by the modular approach of [core-js](https://github.com/zloirock/core-js/); not affiliated with it.
+
+
+## Standalone utility library
+
+CrossJS includes modular low-level helpers under `crossjs/util/*` for arrays, functions, objects, numbers, strings, async workflows, dates and secure IDs. They do not patch globals. See [the utility guide](src/util/README.md).

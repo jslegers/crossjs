@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as A from '../../src/util/array.mjs';import * as F from '../../src/util/function.mjs';import * as O from '../../src/util/object.mjs';import * as N from '../../src/util/number.mjs';import * as S from '../../src/util/string.mjs';import * as X from '../../src/util/async.mjs';import * as D from '../../src/util/date.mjs';import * as R from '../../src/util/random.mjs';
+test('array helpers',()=>{assert.deepEqual(A.zip([1,2],['a','b','c']),[[1,'a'],[2,'b']]);assert.equal(A.sum([1,2,3]),6);assert.deepEqual(A.cluster([1,2,3],2),[[1,2],[3]]);assert.deepEqual([...A.range(1,5,2)],[1,3,5]);assert.deepEqual(A.unique([1,1,2]),[1,2]);});
+test('function helpers',()=>{assert.equal(F.pipe(x=>x+1,x=>x*2)(2),6);let n=0;const m=F.memoize(x=>{n++;return x*2;});assert.equal(m(3),6);assert.equal(m(3),6);assert.equal(n,1);});
+test('object helpers',()=>{const o={a:{b:1}},v=O.set(o,'a.b',2);assert.equal(O.get(v,'a.b'),2);assert.equal(O.get(o,'a.b'),1);assert.equal(O.has(v,'a.b'),true);});
+test('number and string helpers',()=>{assert.equal(N.clamp(9,0,5),5);assert.equal(N.median([9,1,5]),5);assert.equal(S.camelCase('hello-world'),'helloWorld');assert.equal(S.escapeHtml('<x>'),'&lt;x&gt;');});
+test('async helpers',async()=>{assert.deepEqual(await X.promiseProps({a:Promise.resolve(1)}),{a:1});assert.deepEqual(await X.mapLimit([1,2,3],2,async x=>x*2),[2,4,6]);let n=0;assert.equal(await X.retry(()=>{if(n++===0)throw Error('retry');return 'ok';},{retries:1,delay:0}),'ok');});
+test('date helpers',()=>{const d=new Date(2024,0,31,12);assert.equal(D.addMonths(d,1).getDate(),29);assert.equal(d.getMonth(),0);assert.equal(D.differenceInDays(new Date(2024,0,3),new Date(2024,0,1)),2);});
+test('secure id helpers',()=>{const make=R.customRandom(n=>new Uint8Array(n).fill(1),'ab',12);assert.equal(make(),'bbbbbbbbbbbb');assert.equal(R.nanoid().length,21);});
