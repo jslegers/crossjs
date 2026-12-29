@@ -1151,6 +1151,13 @@ Standalone random utilities.
 
 Standalone string utilities.
 
+### Module: `util.traits`
+
+**Module:** `util.traits`
+**Source:** `src/util/traits.cjs`
+
+Lightweight structural traits for JavaScript objects.
+
 ### Function: `debounce`
 
 **Module:** `util.timing`
@@ -1400,13 +1407,6 @@ TextEncoder and TextDecoder fallback. Exports UTF-8 encoding and decoding with s
 
 URL and URLSearchParams compatibility subset. Exports URL and URLSearchParams with partial WHATWG URL and IDNA behavior.
 
-### Module: `util.traits`
-
-**Module:** `util.traits`
-**Source:** `src/util/traits.cjs`
-
-Lightweight structural traits for JavaScript objects. Traits declare required methods and properties, support runtime conformance checks, and can supply default methods through explicit implementations. Unlike Rust traits, conformance is checked at runtime and implementations are attached to individual objects or prototypes.
-
 ## Standalone utility class index
 
 The following public utility classes are generated from JSDoc in `src/util/`. Their full constructor and API descriptions appear in the class entries below.
@@ -1545,7 +1545,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/cache` | types: `./types/util.d.ts`<br>require: `./src/util/cache.cjs`<br>import: `./src/util/cache.mjs` |
 | `./util/timing` | types: `./types/util.d.ts`<br>require: `./src/util/timing.cjs`<br>import: `./src/util/timing.mjs` |
 | `./util/io` | types: `./types/util.d.ts`<br>require: `./src/util/io.cjs`<br>import: `./src/util/io.mjs` |
-| `./util/traits` | types: `./types/util.d.ts`; require: `./src/util/traits.cjs`; import: `./src/util/traits.mjs` |
+
 | `./util/when` | types: `./types/util.d.ts`<br>require: `./src/util/when.cjs`<br>import: `./src/util/when.mjs` |
 | `./es/array-classic` | types: `./types/es-array-classic.d.ts`<br>require: `./src/es/array-classic.cjs`<br>import: `./src/es/array-classic.mjs` |
 | `./es/object-classic` | types: `./types/es-object-classic.d.ts`<br>require: `./src/es/object-classic.cjs`<br>import: `./src/es/object-classic.mjs` |
@@ -1553,3 +1553,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./es/string-classic` | types: `./types/es-string-classic.d.ts`<br>require: `./src/es/string-classic.cjs`<br>import: `./src/es/string-classic.mjs` |
 | `./es/function-bind` | types: `./types/es-function-bind.d.ts`<br>require: `./src/es/function-bind.cjs`<br>import: `./src/es/function-bind.mjs` |
 | `./web/canvas` | import: `./src/web/canvas.js`<br>require: `./src/web/cjs/canvas.cjs` |
+| `./util/traits` | types: `./types/util.d.ts`<br>require: `./src/util/traits.cjs`<br>import: `./src/util/traits.mjs` |
