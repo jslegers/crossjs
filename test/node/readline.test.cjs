@@ -66,6 +66,13 @@ test('readline callback questions support AbortSignal cancellation', () => {
   assert.equal(called, false);
   assert.equal(rl._question.length, 0);
   rl.close();
+  const closingInput = new PassThrough();
+  const closing = readline.createInterface({ input: closingInput });
+  const pendingController = new AbortController();
+  closing.question('Close? ', { signal: pendingController.signal }, () => {});
+  assert.equal(pendingController.signal.listenerCount, undefined);
+  closing.close();
+  assert.equal(closing._question.length, 0);
 });
 
 test('readline validates inputs, callbacks and closed interfaces', () => {
