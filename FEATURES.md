@@ -30,7 +30,7 @@
 | `web.fetch` | web | partial |
 | `web.form-data` | web | partial |
 | `web.streams` | web | partial |
-| `web.structured-clone` | web | planned |
+| `web.structured-clone` | web | partial |
 | `web.text-encoding` | web | partial |
 | `web.url` | web | partial |
 

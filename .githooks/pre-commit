@@ -1,7 +1,10 @@
 #!/bin/sh
 set -eu
+# Regenerate every public API reference before running consistency checks.
 npm run docs
+npm run docs:web
 npm run test:api
+npm run test:traceability
 npm run lint
-# Stage generated docs and accuracy report with the commit.
-git add docs/API.md FEATURES.md reports/api-accuracy.json
+# Keep generated references and their readable reports in the commit.
+git add docs/API.md FEATURES.md docs/web/API.md reports/api-accuracy.json reports/api-accuracy.md reports/api-test-traceability.json reports/api-test-traceability.md

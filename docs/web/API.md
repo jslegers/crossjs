@@ -806,7 +806,7 @@ Does not ship a full engine; points to web-streams-polyfill / Deno patterns.
 
 ### `structured-clone.js` (structured-clone)
 
-structuredClone helper with progressive fallbacks. Prefer native structuredClone; otherwise MessageChannel transfer; finally JSON for plain data (with documented limitations).
+structuredClone helper with progressive fallbacks. Prefer native structuredClone; otherwise use the synchronous in-package clone for common structured-clone data types. Transfer lists and platform-specific host objects still require the native implementation.
 
 **Functions:** `structuredCloneSupport`, `structuredClonePolyfill`, `structuredCloneSync`, `installStructuredClone`
 
@@ -814,16 +814,19 @@ structuredClone helper with progressive fallbacks. Prefer native structuredClone
 
 ```
 structuredClone helper with progressive fallbacks.
-Prefer native structuredClone; otherwise MessageChannel transfer;
-finally JSON for plain data (with documented limitations).
+Prefer native structuredClone; otherwise use the synchronous in-package
+clone for common structured-clone data types. Transfer lists and
+platform-specific host objects still require the native implementation.
 /
 ```
 
 #### structuredCloneSync
 
 ```
-Synchronous structured clone when native exists; otherwise JSON-only
-sync path (MessageChannel path is async and not used here).
+Synchronous structured clone fallback for common built-in data types.
+Supports cycles, repeated references, Date, RegExp, Map, Set, ArrayBuffer,
+DataView, typed arrays, Blob, File, Error objects, and plain data objects.
+Transfer lists and platform-specific host objects require native support.
 /
 ```
 

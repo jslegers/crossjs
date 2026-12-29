@@ -10,6 +10,20 @@ Coverage is a feedback signal, not a conformance claim. CrossJS contains many ho
 4. **Prioritize untested code paths.** Use the HTML/Lcov report to select low-hit source files and branches. Add focused regression tests before changing implementation solely to raise a percentage.
 5. **Do not game the denominator.** Keep `all: true`, avoid excluding production modules merely because they are difficult to test, and explain any intentional exclusions such as vendored code.
 
+## Reading the quality reports
+
+The CI report artifact contains a human-readable `quality-summary.md` plus the underlying JSON data. Start with the Markdown summary; open the JSON only when you need individual test records or machine-readable values.
+
+| Report | What it answers | What it does not prove |
+|---|---|---|
+| `api-accuracy.md` | Do package exports, feature records and public JSDoc entries line up? | Runtime behavior or standards parity. |
+| `api-test-traceability.md` | Does each mapped public API point to existing test files? | That every behavior or edge case is tested. |
+| `quality-summary.md` | Which Node checks ran, and what coverage was measured? | Full conformance across browsers or runtimes. |
+| `coverage/node-*/` | Which loaded source lines, functions and branches were exercised? | Correctness of unexecuted behavior. |
+| `test262-node*.json` and WPT reports | Which upstream conformance tests ran and how they performed? | Tests or environments that were not executed. |
+
+A missing report is **not run**, not a pass. Compare only reports produced by the same commit and runtime. Check the report's environment metadata before comparing percentages.
+
 ## Coverage commands
 
 ```sh

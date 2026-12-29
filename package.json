@@ -49,7 +49,7 @@
     "verify:release": "node conformance/report.cjs --gate",
     "test:web": "node --test test/web/*.test.cjs test/web/*.test.mjs",
     "bench:performance": "node bench/performance.cjs",
-    "docs:check": "npm run docs && npm run test:api",
+    "docs:check": "npm run docs && npm run docs:web && npm run test:api && npm run test:traceability",
     "test:api": "node scripts/check-api.cjs",
     "test:coverage": "c8 npm test",
     "test:quality": "npm run lint && npm run test:api && npm run test:traceability && npm run test:coverage",
@@ -79,7 +79,8 @@
     "bench": "node bench/suite.mjs",
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
-    "bench:web:compare:node": "node bench/web/compare.mjs"
+    "bench:web:compare:node": "node bench/web/compare.mjs",
+    "report:quality": "node scripts/generate-quality-report.cjs"
   },
   "engines": {
     "node": ">=18"
