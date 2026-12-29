@@ -28,7 +28,7 @@ export class Interface implements AsyncIterable<string> {
   close(): void;
   [Symbol.asyncIterator](): AsyncIterator<string>;
 }
-export class PromiseInterface extends Interface {
+declare class PromiseInterface extends Interface {
   question(query: string, options?: { signal?: AbortSignal }): Promise<string>;
 }
 export function createInterface(options: ReadlineOptions): Interface;
