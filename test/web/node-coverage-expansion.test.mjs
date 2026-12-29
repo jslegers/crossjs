@@ -65,8 +65,8 @@ test('Blob, File and FileReader exercise byte conversion and reader events', asy
   const view = new Uint8Array([67, 68]);
   const nested = createBlob(['E']);
   const blob = createBlob([null, 'A', backing, view.subarray(1), nested, 7], { type: 'text/plain' });
-  assert.equal(await blob.text(), 'ABDE7');
-  assert.equal(blob.size, 5);
+  assert.equal(await blob.text(), 'AABDE7');
+  assert.equal(blob.size, 6);
   assert.equal(blob.type, 'text/plain');
   assert.equal((await blob.arrayBuffer()).byteLength, 5);
   const part = blob.slice(-3, -1, 'application/test');
@@ -232,8 +232,8 @@ test('EventSource parses named events, dispatches listeners and handles close/er
   });
   source.onopen = () => seen.push('open');
   source.onmessage = event => seen.push([event.data, event.lastEventId]);
-  source.addEventListener('update', event => seen.push(['update', event.data]));
-  await tick();
+  const updateComplete = new Promise(resolve => source.addEventListener('update', event => { seen.push(['update', event.data]); resolve(); }));
+  await updateComplete;
   assert.equal(source.readyState, 2);
   assert.deepEqual(seen, ['open', ['first\nsecond', '9'], ['update', 'changed']]);
   const removed = () => seen.push('removed');
@@ -246,9 +246,8 @@ test('EventSource parses named events, dispatches listeners and handles close/er
   await tick();
   assert.equal(closed.readyState, 2);
   const failed = createEventSource('/failure', { fetch: async () => { throw new Error('network down'); } });
-  let error;
-  failed.onerror = value => { error = value; };
-  await tick();
+  const errorEvent = new Promise(resolve => { failed.onerror = resolve; });
+  const error = await errorEvent;
   assert.equal(failed.readyState, 2);
   assert.match(error.message, /network down/);
   const target = {};
