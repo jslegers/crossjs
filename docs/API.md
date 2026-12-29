@@ -781,6 +781,321 @@ Memoize synchronous results in a bounded LRU cache.
 
 Standalone function utilities.
 
+### Function: `collectBytes`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Collect a byte source into one Uint8Array.
+
+**Parameters**
+
+- `{unknown} source`
+- `{object} [options]`
+
+**Returns:** {Promise<Uint8Array>}
+
+### Function: `compressBytes`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Compress bytes using a native CompressionStream format.
+
+**Parameters**
+
+- `{ArrayBuffer | ArrayBufferView} input`
+- `{string} format`
+- `{object} [options]`
+
+**Returns:** {Promise<Uint8Array>}
+
+### Function: `createFileAdapter`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Create asynchronous text, byte, JSON and CSV helpers around an injected filesystem adapter.
+
+**Parameters**
+
+- `{object} fs`
+
+**Returns:** {object}
+
+### Function: `decodeJSON`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Parse JSON text or UTF-8 bytes.
+
+**Parameters**
+
+- `{string | ArrayBuffer | ArrayBufferView} input`
+- `{object} [options]`
+
+**Returns:** {unknown}
+
+### Function: `decodeJSONBytes`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Parse JSON from UTF-8 bytes.
+
+**Parameters**
+
+- `{ArrayBuffer | ArrayBufferView} value`
+- `{object} [options]`
+
+**Returns:** {unknown}
+
+### Function: `decodeText`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Decode bytes into text.
+
+**Parameters**
+
+- `{ArrayBuffer | ArrayBufferView} value`
+- `{object} [options]`
+
+**Returns:** {string}
+
+### Function: `decompressBytes`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Decompress bytes using a native DecompressionStream format.
+
+**Parameters**
+
+- `{ArrayBuffer | ArrayBufferView} input`
+- `{string} format`
+- `{object} [options]`
+
+**Returns:** {Promise<Uint8Array>}
+
+### Function: `detectDelimiter`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Detect a likely delimiter from the first CSV record.
+
+**Parameters**
+
+- `{string} text`
+- `{string[]} candidates?`
+
+**Returns:** {string}
+
+### Function: `encodeJSON`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Serialize a value as JSON text.
+
+**Parameters**
+
+- `{unknown} value`
+- `{object} [options]`
+
+**Returns:** {string}
+
+### Function: `encodeJSONBytes`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Serialize a value as UTF-8 JSON bytes.
+
+**Parameters**
+
+- `{unknown} value`
+- `{object} [options]`
+
+**Returns:** {Uint8Array}
+
+### Function: `encodeText`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Encode a string as UTF-8 bytes.
+
+**Parameters**
+
+- `{string} value`
+- `{object} [options]`
+
+**Returns:** {Uint8Array}
+
+### Function: `loadCSV`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Load CSV from a supported byte source.
+
+**Parameters**
+
+- `{unknown} source`
+- `{object} [options]`
+
+**Returns:** {Promise<Array<object | unknown[]>>}
+
+### Function: `loadJSON`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Load JSON from a supported byte source.
+
+**Parameters**
+
+- `{unknown} source`
+- `{object} [options]`
+
+**Returns:** {Promise<unknown>}
+
+### Function: `parseCSV`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Parse CSV text into rows or header-keyed records.
+
+**Parameters**
+
+- `{string} input`
+- `{object} [options]`
+
+**Returns:** {Array<object | unknown[]>}
+
+### Function: `readBytes`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Read bytes from a URL, Response, Blob, stream or byte buffer.
+
+**Parameters**
+
+- `{unknown} source`
+- `{object} [options]`
+
+**Returns:** {Promise<Uint8Array>}
+
+### Function: `readText`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Read and decode text from a supported byte source.
+
+**Parameters**
+
+- `{unknown} source`
+- `{object} [options]`
+
+**Returns:** {Promise<string>}
+
+### Function: `saveCSV`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Serialize CSV as UTF-8 bytes.
+
+**Parameters**
+
+- `{Array<object | unknown[]>} data`
+- `{object} [options]`
+
+**Returns:** {Uint8Array}
+
+### Function: `saveJSON`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Serialize JSON as UTF-8 bytes.
+
+**Parameters**
+
+- `{unknown} value`
+- `{object} [options]`
+
+**Returns:** {Uint8Array}
+
+### Function: `streamBytes`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Yield byte chunks from a buffer, Blob, Response, ReadableStream or async iterable.
+
+**Parameters**
+
+- `{unknown} source`
+- `{object} [options]`
+
+**Returns:** {AsyncGenerator<Uint8Array>}
+
+### Function: `stringifyCSV`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Serialize rows or records as CSV text.
+
+**Parameters**
+
+- `{Array<object | unknown[]>} data`
+- `{object} [options]`
+
+**Returns:** {string}
+
+### Module: `util.io`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Portable serialization, CSV and byte-oriented I/O helpers.
+
+### Function: `writeBytes`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Copy an ArrayBuffer or view into a standalone Uint8Array.
+
+**Parameters**
+
+- `{ArrayBuffer | ArrayBufferView} value`
+
+**Returns:** {Uint8Array}
+
+### Function: `writeText`
+
+**Module:** `util.io`
+**Source:** `src/util/io.cjs`
+
+Encode text as UTF-8 bytes.
+
+**Parameters**
+
+- `{string} value`
+- `{object} [options]`
+
+**Returns:** {Uint8Array}
+
 ### Module: `util.number`
 
 **Module:** `util.number`
@@ -1222,6 +1537,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/errors` | types: `./types/util.d.ts`<br>require: `./src/util/errors.cjs`<br>import: `./src/util/errors.mjs` |
 | `./util/cache` | types: `./types/util.d.ts`<br>require: `./src/util/cache.cjs`<br>import: `./src/util/cache.mjs` |
 | `./util/timing` | types: `./types/util.d.ts`<br>require: `./src/util/timing.cjs`<br>import: `./src/util/timing.mjs` |
+| `./util/io` | types: `./types/util.d.ts`<br>require: `./src/util/io.cjs`<br>import: `./src/util/io.mjs` |
 | `./util/when` | types: `./types/util.d.ts`<br>require: `./src/util/when.cjs`<br>import: `./src/util/when.mjs` |
 | `./es/array-classic` | require: `./src/es/array-classic.cjs`<br>import: `./src/es/array-classic.mjs`<br>types: `./types/es-array-classic.d.ts` |
 | `./es/object-classic` | types: `./types/es-object-classic.d.ts`<br>require: `./src/es/object-classic.cjs`<br>import: `./src/es/object-classic.mjs` |

@@ -108,8 +108,53 @@ Already-present equivalents are reused instead of duplicated: `cluster` covers c
 - `array`: `groupBy`, `zip`, `zipToObject`, `sum`, `mean`, `first`, `last`, `unique`, `compact`, `cluster`, `chunkBy`, `range`, `select`, `move`, `toggle`.
 - `function`: `identity`, `noop`, `constant`, `once`, `memoize`, `pipe`, `compose`, `converge`, `tap`, `tryCatch`, `times`, `mapArgs`, `ifElse`.
 - `object`: `get`, `has`, `set`, `pick`, `omit`, `mapValues`, `mapKeys`, `mapEntries`, `invert`, `isPlainObject`, `shallowClone`.
+- `io`: UTF-8 and JSON codecs, CSV parsing/serialization, byte streams and bounded collection, URL/Blob/Response loading, native CompressionStream adapters, and injected filesystem adapters.
 - `number`, `string`, `async`, `date`, `random`, `bytes`, `collections`, and `arrays`: see generated [API reference](../../docs/API.md) and TypeScript declarations.
 
 Date helpers use local calendar operations unless named ISO/UTC; they do not implement locale token formatting or time-zone database conversion. ID generation requires cryptographically secure randomness and has no insecure random fallback.
 
 These are independent implementations informed by public API concepts from futil-js, Lodash, date-fns, Radash, nano-id, pymath2 and Pareto.js; upstream source code is not copied. See licenses/UPSTREAM.md for attribution.
+
+## Serialization and I/O
+
+The `crossjs/util/io` module supplies portable building blocks rather than a
+large dataframe or scientific-file stack. It intentionally relies on native
+Web primitives and injected adapters instead of vendoring format engines.
+
+```js
+import { loadCSV, saveCSV, loadJSON, saveJSON } from 'crossjs/util/io';
+
+const rows = await loadCSV(new Blob(['name,count\\nAda,3\\n']), { dynamicTyping: true });
+const csvBytes = saveCSV(rows);
+const config = await loadJSON(new Blob(['{"theme":"dark"}']));
+const jsonBytes = saveJSON(config, { space: 2 });
+```
+
+- Text and JSON: UTF-8 encoding/decoding, JSON text and byte serialization,
+  typed parse errors and reviver/replacer hooks.
+- CSV: quoted fields, escaped quotes, embedded newlines, CRLF, delimiter
+  detection, optional headers, comments, trimming and dynamic typing.
+- Byte I/O: read from buffers, views, Blob, Response, ReadableStream, async
+  iterables or URLs; stream chunks or collect them with cancellation and a
+  maximum byte limit.
+- Compression: gzip, deflate and deflate-raw through native
+  `CompressionStream`/`DecompressionStream` where available.
+- Filesystem integration: `createFileAdapter(fs)` wraps an injected
+  `readFile`/`writeFile` implementation, keeping platform-specific file
+  access out of the portable module.
+
+For Node.js files, inject `node:fs/promises` rather than importing Node APIs
+into the portable module:
+
+```js
+import { createFileAdapter } from 'crossjs/util/io';
+import * as fs from 'node:fs/promises';
+
+const files = createFileAdapter(fs);
+await files.writeJSON('./config.json', { theme: 'dark' });
+const config = await files.readJSON('./config.json');
+```
+
+NPY/NPZ, Arrow, Parquet, SQLite and dataframe-specific serialization are not
+implemented by this utility module; they belong in future specialized
+components when CrossJS has the corresponding data structures.

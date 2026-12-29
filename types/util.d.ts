@@ -91,3 +91,56 @@ export declare function throttle<T extends (...args:any[])=>any>(fn:T,wait?:numb
 export declare function withTimeout<T>(value:T|PromiseLike<T>,ms:number,options?:{signal?:AbortSignal;message?:string}):Promise<Awaited<T>>;
 
 export * from './util-foundation';
+
+export interface IOTextOptions { encoding?: string; fatal?: boolean; ignoreBOM?: boolean; }
+export interface IOJSONOptions { space?: number; replacer?: ((this: unknown, key: string, value: unknown) => unknown) | Array<string | number>; reviver?: (this: unknown, key: string, value: unknown) => unknown; }
+export interface CSVParseOptions {
+  delimiter?: string | 'auto'; quote?: string; headers?: boolean; skipEmptyLines?: boolean;
+  dynamicTyping?: boolean; trim?: boolean; comment?: string | null;
+}
+export interface CSVStringifyOptions {
+  delimiter?: string; quote?: string; newline?: string; headers?: boolean;
+  columns?: Iterable<string>; nullValue?: string; formulaEscape?: boolean;
+}
+export interface IOReadOptions extends IOTextOptions {
+  signal?: AbortSignal; maxBytes?: number; chunkSize?: number;
+  fetch?: typeof globalThis.fetch; requestInit?: RequestInit;
+}
+export type ByteSource = string | URL | Response | Blob | ArrayBuffer | ArrayBufferView | ReadableStream<Uint8Array> | AsyncIterable<ArrayBuffer | ArrayBufferView>;
+export declare function encodeText(value: unknown, options?: Pick<IOTextOptions, 'encoding'>): Uint8Array;
+export declare function decodeText(value: ArrayBuffer | ArrayBufferView, options?: IOTextOptions): string;
+export declare function encodeJSON(value: unknown, options?: IOJSONOptions): string;
+export declare function decodeJSON(input: string | ArrayBuffer | ArrayBufferView, options?: Pick<IOJSONOptions, 'reviver'>): unknown;
+export declare function encodeJSONBytes(value: unknown, options?: IOJSONOptions): Uint8Array;
+export declare function decodeJSONBytes(value: ArrayBuffer | ArrayBufferView, options?: Pick<IOJSONOptions, 'reviver'>): unknown;
+export declare function detectDelimiter(text: string, candidates?: string[]): string;
+export declare function parseCSV<T extends Record<string, unknown> = Record<string, unknown>>(input: string, options?: CSVParseOptions & { headers?: true }): T[];
+export declare function parseCSV(input: string, options: CSVParseOptions & { headers: false }): unknown[][];
+export declare function stringifyCSV(data: Array<Record<string, unknown> | unknown[]>, options?: CSVStringifyOptions): string;
+export declare function streamBytes(source: ByteSource, options?: Pick<IOReadOptions, 'signal' | 'chunkSize'>): AsyncGenerator<Uint8Array>;
+export declare function collectBytes(source: ByteSource, options?: Pick<IOReadOptions, 'signal' | 'chunkSize' | 'maxBytes'>): Promise<Uint8Array>;
+export declare function readBytes(source: ByteSource, options?: IOReadOptions): Promise<Uint8Array>;
+export declare function readText(source: ByteSource, options?: IOReadOptions): Promise<string>;
+export declare function loadJSON(source: ByteSource, options?: IOReadOptions & Pick<IOJSONOptions, 'reviver'>): Promise<unknown>;
+export declare function loadCSV(source: ByteSource, options?: IOReadOptions & CSVParseOptions): Promise<Array<Record<string, unknown>> | unknown[][]>;
+export declare function saveJSON(value: unknown, options?: IOJSONOptions): Uint8Array;
+export declare function saveCSV(data: Array<Record<string, unknown> | unknown[]>, options?: CSVStringifyOptions): Uint8Array;
+export declare function writeText(value: unknown, options?: IOTextOptions): Uint8Array;
+export declare function writeBytes(value: ArrayBuffer | ArrayBufferView): Uint8Array;
+export type CompressionFormatCrossJS = 'gzip' | 'deflate' | 'deflate-raw';
+export declare function compressBytes(input: ArrayBuffer | ArrayBufferView, format?: CompressionFormatCrossJS, options?: { maxBytes?: number }): Promise<Uint8Array>;
+export declare function decompressBytes(input: ArrayBuffer | ArrayBufferView, format?: CompressionFormatCrossJS, options?: { maxBytes?: number }): Promise<Uint8Array>;
+export interface FileAdapter {
+  readBytes(path: string, options?: unknown): Promise<Uint8Array>;
+  readText(path: string, options?: IOTextOptions): Promise<string>;
+  readJSON(path: string, options?: Pick<IOJSONOptions, 'reviver'>): Promise<unknown>;
+  readCSV(path: string, options?: CSVParseOptions & IOTextOptions): Promise<Array<Record<string, unknown>> | unknown[][]>;
+  writeBytes(path: string, data: ArrayBuffer | ArrayBufferView, options?: unknown): Promise<unknown>;
+  writeText(path: string, data: unknown, options?: IOTextOptions): Promise<unknown>;
+  writeJSON(path: string, data: unknown, options?: IOJSONOptions): Promise<unknown>;
+  writeCSV(path: string, data: Array<Record<string, unknown>> | unknown[][], options?: CSVStringifyOptions): Promise<unknown>;
+}
+export declare function createFileAdapter(fs: {
+  readFile(path: string, options?: unknown): unknown | Promise<unknown>;
+  writeFile(path: string, data: Uint8Array, options?: unknown): unknown | Promise<unknown>;
+}): FileAdapter;
