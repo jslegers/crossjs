@@ -75,6 +75,7 @@ test("CrossJS EventSource parses messages through an injected Fetch transport", 
   let resolveMessage;
   const message = new Promise(resolve => { resolveMessage = resolve; });
   const source = createEventSource("https://example.test/events", {
+    reconnect: false,
     fetch: async () => ({
       ok: true,
       status: 200,
@@ -86,4 +87,35 @@ test("CrossJS EventSource parses messages through an injected Fetch transport", 
   assert.equal(event.type, "update");
   assert.equal(event.data, "first\nsecond");
   assert.equal(event.lastEventId, "7");
+});
+
+test("EventSource reconnects with Last-Event-ID and honors server retry", async () => {
+  const { createEventSource } = await import("../../src/web/eventsource.js");
+  const requests = [];
+  let resolveClosed;
+  const closed = new Promise(resolve => { resolveClosed = resolve; });
+  const source = createEventSource("https://example.test/reconnect", {
+    fetch: async (_url, init) => {
+      requests.push(init);
+      if (requests.length === 1) {
+        return {
+          status: 200,
+          ok: true,
+          headers: { get: () => "text/event-stream; charset=utf-8" },
+          text: async () => "id: 42\nretry: 1\ndata: first\n\n"
+        };
+      }
+      resolveClosed();
+      return { status: 204, ok: true, headers: { get: () => "text/event-stream" } };
+    }
+  });
+  const message = new Promise(resolve => { source.onmessage = resolve; });
+  const event = await message;
+  assert.equal(event.data, "first");
+  assert.equal(event.lastEventId, "42");
+  await closed;
+  assert.equal(requests.length, 2);
+  assert.equal(requests[1].headers["Last-Event-ID"], "42");
+  assert.equal(requests[1].credentials, "same-origin");
+  assert.equal(source.readyState, 2);
 });
