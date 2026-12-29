@@ -51,7 +51,8 @@ jobs:
           npx --yes "c8@$C8_VERSION" --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=text --reporter=json-summary --reporter=html npm test
       - name: Include complete unit suite in per-version coverage
         if: always()
-        run: C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
+        run: |
+          C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
           npx --yes "c8@$C8_VERSION" --clean=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=json-summary --reporter=html node scripts/run-coverage-tests.cjs
       - name: Fetch pinned Test262 suite
         if: always()
