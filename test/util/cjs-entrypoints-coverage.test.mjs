@@ -31,10 +31,14 @@ test('CommonJS trait entry point validates and applies defaults and symbol membe
     defaults: { read() { return this.value; } }
   });
   const target = { ready: true, value: 7, [symbol]() { return 1; } };
+  // Defaults are not present until the trait is implemented.
+  assert.equal(traits.isTrait(target, trait), false);
+  assert.equal(trait.is(target), false);
+  assert.throws(() => trait.assert(target), /read/);
+  traits.implementTrait(target, trait);
   assert.equal(traits.isTrait(target, trait), true);
   assert.equal(trait.is(target), true);
   assert.equal(trait.assert(target), target);
-  traits.implementTrait(target, trait);
   assert.equal(target.read(), 7);
   assert.equal(Object.keys(target).includes('read'), false);
   assert.throws(() => traits.assertTrait({}, trait), /run/);
