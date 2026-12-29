@@ -503,9 +503,10 @@ test('WebSocket ByteParser handles data, fragmented messages and control frames'
     onSocketError() {}
   };
   const parser = new ByteParser(handler, null);
-  const write = buffer => new Promise((resolve, reject) => {
-    parser.write(buffer, error => error ? reject(error) : resolve());
-  });
+  const write = async buffer => {
+    parser.write(buffer);
+    await new Promise(resolve => setImmediate(resolve));
+  };
   const frame = (opcode, data, fin = true) => Buffer.concat([
     Buffer.from([(fin ? 0x80 : 0) | opcode, data.length]),
     data
@@ -559,7 +560,10 @@ test('WebSocket ByteParser rejects malformed frames and enforces payload limits'
     };
     return { parser: new ByteParser(handler, null, options), handler, socket, aborted: () => aborted };
   };
-  const write = (parser, data) => new Promise(resolve => parser.write(data, resolve));
+  const write = async (parser, data) => {
+    parser.write(data);
+    await new Promise(resolve => setImmediate(resolve));
+  };
 
   for (const [label, data, options] of [
     ['masked frame', Buffer.from([0x81, 0x80, 0, 0, 0, 0]), {}],
