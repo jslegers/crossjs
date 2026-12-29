@@ -199,6 +199,8 @@ await files.writeJSON('./config.json', { theme: 'dark' });
 const config = await files.readJSON('./config.json');
 ```
 
-Archive and additional codec support lives in the separate `crossjs/io` entry point. It provides ZIP STORE/DEFLATE archive creation and reading, lazy entry extraction with CRC-32 checks and byte limits, plus Bzip2 decompression. ZIP64, encrypted entries, multi-disk archives, and ZIP compression methods other than STORE/DEFLATE are currently unsupported. The Bzip2 decoder is adapted from SheetJS/bz2 under its MIT license; ZIP parsing and CRC validation are independent implementations informed by JSZip, while DEFLATE uses the shared raw-DEFLATE adapter informed by pako. See `src/io/licenses/UPSTREAM.md` for attribution.\n\nNPY/NPZ, Arrow, Parquet, SQLite and dataframe-specific serialization are not
+Archive and additional codec support lives in the separate `crossjs/io` entry point. It provides ZIP STORE/DEFLATE archive creation and reading, lazy entry extraction with CRC-32 checks and byte limits, plus Bzip2 decompression. ZIP64, encrypted entries, multi-disk archives, and ZIP compression methods other than STORE/DEFLATE are currently unsupported. The Bzip2 decoder is adapted from SheetJS/bz2 under its MIT license; ZIP parsing and CRC validation are independent implementations informed by JSZip, while DEFLATE uses the shared raw-DEFLATE adapter informed by pako. See `src/io/licenses/UPSTREAM.md` for attribution.
+
+NPY/NPZ, Arrow, Parquet, SQLite and dataframe-specific serialization are not
 implemented by this utility module; they belong in future specialized
 components when CrossJS has the corresponding data structures.
