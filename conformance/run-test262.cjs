@@ -79,6 +79,18 @@ async function runOne(feature, variant, source, meta, strict) {
       const flags = list(yaml, 'flags');
       const meta = { flags, includes: list(yaml, 'includes'), negative: /^negative:/m.test(yaml) ? (yaml.match(/type:\s*(\w+)/) || [])[1] : null };
       const base = { variant, feature: feature.id, test: path.relative(suite, file) };
+      // These Test262 cases require Resizable ArrayBuffer, which Node 18 does
+      // not implement. The Array.prototype.at polyfill cannot emulate the
+      // host ArrayBuffer resize operation, so report them as unsupported rather
+      // than as failures in both module formats.
+      if (
+        feature.id === 'es.array.at' &&
+        typeof ArrayBuffer.prototype.resize !== 'function' &&
+        ['coerced-index-resize.js', 'typed-array-resizable-buffer.js'].includes(path.basename(file))
+      ) {
+        results.push({ ...base, status: 'skipped', reason: 'Resizable ArrayBuffer is not supported by this Node runtime' });
+        continue;
+      }
       if (flags.includes('module')) { results.push({ ...base, status: 'skipped', reason: 'module goal unsupported by runner' }); continue; }
       const modes = flags.includes('onlyStrict') ? [true] : flags.includes('noStrict') || flags.includes('raw') ? [false] : [false, true];
       let error = null;

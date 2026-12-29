@@ -373,3 +373,226 @@ test('CacheHandler stores cacheable responses and streams response bodies', { sk
   assert.equal(stored[0].value.headers['x-hop'], undefined);
   assert.deepEqual(received, ['status:200', 'cached', 'end']);
 });
+
+
+test('Cache API stores, matches, lists and deletes cached responses', { skip: !supported }, async () => {
+  const undici = load();
+  const name = 'crossjs-coverage-' + process.pid + '-' + Date.now();
+  const cache = await undici.caches.open(name);
+  const url = 'https://cache-api.test/item?version=1';
+
+  try {
+    await cache.put(url, new undici.Response('cached body', {
+      headers: { 'content-type': 'text/plain' }
+    }));
+
+    assert.equal(await undici.caches.has(name), true);
+    assert.ok((await undici.caches.keys()).includes(name));
+    assert.equal(await (await cache.match(url)).text(), 'cached body');
+    assert.equal(await cache.match('https://cache-api.test/item?version=2'), undefined);
+    assert.equal(
+      await (await cache.match('https://cache-api.test/item?version=2', { ignoreSearch: true })).text(),
+      'cached body'
+    );
+    assert.equal(
+      await (await undici.caches.match(url, { cacheName: name })).text(),
+      'cached body'
+    );
+
+    const matches = await cache.matchAll();
+    assert.equal(matches.length, 1);
+    assert.equal(await matches[0].text(), 'cached body');
+    const keys = await cache.keys();
+    assert.equal(keys.length, 1);
+    assert.equal(keys[0].url, url);
+    assert.equal(await cache.delete('https://cache-api.test/item?version=2'), false);
+    assert.equal(await cache.delete(url), true);
+    assert.equal(await cache.match(url), undefined);
+
+    await assert.rejects(
+      cache.put('ftp://cache-api.test/item', new undici.Response('invalid')),
+      /http\/s scheme/
+    );
+    await assert.rejects(
+      cache.put('https://cache-api.test/partial', new undici.Response('partial', { status: 206 })),
+      /206/
+    );
+    await assert.rejects(
+      cache.put('https://cache-api.test/vary', new undici.Response('vary', { headers: { vary: '*' } })),
+      /vary/
+    );
+    await assert.rejects(
+      cache.put(new undici.Request('https://cache-api.test/post', { method: 'POST' }), new undici.Response('post')),
+      /GET/
+    );
+  } finally {
+    await undici.caches.delete(name);
+  }
+
+  assert.equal(await undici.caches.has(name), false);
+  assert.equal((await undici.caches.keys()).includes(name), false);
+});
+
+
+test('EventSourceStream parses chunked UTF-8 fields, line endings and ignored fields', { skip: !supported }, async () => {
+  const { EventSourceStream } = require('../../modules/web/src/vendor/undici/lib/web/eventsource/eventsource-stream.js');
+  const stream = new EventSourceStream({
+    eventSourceSettings: { origin: 'https://events.test', lastEventId: 'old' }
+  });
+  const received = [];
+  stream.on('data', event => received.push(event));
+
+  // Split the BOM across writes and the event fields across arbitrary chunks.
+  stream.write(Buffer.from([0xEF]));
+  stream.write(Buffer.from([0xBB]));
+  stream.end(Buffer.from([
+    0xBF, ...Buffer.from('event: update\r\ndata: first\r\ndata: second\r\nid: 42\r\nretry: 1500\r\nunknown: ignored\r\n: comment\r\n\r\n')
+  ]));
+  await once(stream, 'end');
+
+  assert.deepEqual(received, [{
+    type: 'update',
+    options: { data: 'first\nsecond', lastEventId: '42', origin: 'https://events.test' }
+  }]);
+  assert.equal(stream.state.lastEventId, '42');
+  assert.equal(stream.state.reconnectionTime, 1500);
+  assert.equal(stream.checkBOM, false);
+  assert.equal(stream.chunks.length, 0);
+});
+
+test('EventSourceStream validates IDs, retry values and event size limits', { skip: !supported }, async () => {
+  const { EventSourceStream } = require('../../modules/web/src/vendor/undici/lib/web/eventsource/eventsource-stream.js');
+  const stream = new EventSourceStream({ eventSourceSettings: { lastEventId: 'initial' } });
+  const received = [];
+  stream.on('data', event => received.push(event));
+  stream.end(Buffer.from('id: invalid\u0000id\nretry: 1.5\ndata: retained\n\nid:\nretry: 250\n\n'));
+  await once(stream, 'end');
+
+  assert.deepEqual(received.map(event => event.options.data), ['retained']);
+  assert.equal(stream.state.lastEventId, '');
+  assert.equal(stream.state.reconnectionTime, 250);
+
+  const limited = new EventSourceStream({ maxEventSize: 4 });
+  const errorPromise = once(limited, 'error');
+  limited.end(Buffer.from('data: too-large\n\n'));
+  const [error] = await errorPromise;
+  assert.match(error.message, /message size exceeded/);
+});
+
+test('WebSocket ByteParser handles data, fragmented messages and control frames', { skip: !supported }, async () => {
+  const { ByteParser } = require('../../modules/web/src/vendor/undici/lib/web/websocket/receiver.js');
+  const { opcodes, states, sentCloseFrameState } = require('../../modules/web/src/vendor/undici/lib/web/websocket/constants.js');
+  const socket = new PassThrough();
+  const socketOutput = [];
+  socket.on('data', chunk => socketOutput.push(chunk));
+  const messages = [];
+  const pings = [];
+  const pongs = [];
+  const handler = {
+    readyState: states.OPEN,
+    socket,
+    closeState: new Set(),
+    controller: { abort() {} },
+    onMessage(opcode, data) { messages.push({ opcode, data: Buffer.from(data) }); },
+    onPing(data) { pings.push(Buffer.from(data)); },
+    onPong(data) { pongs.push(Buffer.from(data)); },
+    onParserError(error) { throw error; },
+    onParserDrain() {},
+    onSocketClose() {},
+    onSocketData() {},
+    onSocketError() {}
+  };
+  const parser = new ByteParser(handler, null);
+  const write = buffer => new Promise((resolve, reject) => {
+    parser.write(buffer, error => error ? reject(error) : resolve());
+  });
+  const frame = (opcode, data, fin = true) => Buffer.concat([
+    Buffer.from([(fin ? 0x80 : 0) | opcode, data.length]),
+    data
+  ]);
+
+  try {
+    await write(frame(opcodes.TEXT, Buffer.from('hello')));
+    assert.equal(messages[0].opcode, opcodes.TEXT);
+    assert.equal(messages[0].data.toString(), 'hello');
+
+    await write(frame(opcodes.TEXT, Buffer.from('hel'), false));
+    await write(frame(opcodes.CONTINUATION, Buffer.from('lo')));
+    assert.equal(messages[1].data.toString(), 'hello');
+
+    await write(frame(opcodes.PING, Buffer.from('p')));
+    await write(frame(opcodes.PONG, Buffer.from('q')));
+    assert.equal(pings[0].toString(), 'p');
+    assert.equal(pongs[0].toString(), 'q');
+    assert.ok(socketOutput.some(chunk => (chunk[0] & 0x0F) === opcodes.PONG));
+
+    await write(frame(opcodes.CLOSE, Buffer.from([0x03, 0xE8])));
+    assert.equal(handler.readyState, states.CLOSING);
+    assert.ok(handler.closeState.has(sentCloseFrameState.RECEIVED));
+    assert.ok(handler.closeState.has(sentCloseFrameState.SENT));
+  } finally {
+    parser.destroy();
+    socket.destroy();
+  }
+});
+
+test('WebSocket ByteParser rejects malformed frames and enforces payload limits', { skip: !supported }, async () => {
+  const { ByteParser } = require('../../modules/web/src/vendor/undici/lib/web/websocket/receiver.js');
+  const { states } = require('../../modules/web/src/vendor/undici/lib/web/websocket/constants.js');
+
+  const makeParser = options => {
+    const socket = new PassThrough();
+    let aborted = 0;
+    const handler = {
+      readyState: states.OPEN,
+      socket,
+      closeState: new Set(),
+      controller: { abort() { aborted++; } },
+      onMessage() {},
+      onPing() {},
+      onPong() {},
+      onParserError() {},
+      onParserDrain() {},
+      onSocketClose() {},
+      onSocketData() {},
+      onSocketError() {}
+    };
+    return { parser: new ByteParser(handler, null, options), handler, socket, aborted: () => aborted };
+  };
+  const write = (parser, data) => new Promise(resolve => parser.write(data, resolve));
+
+  for (const [label, data, options] of [
+    ['masked frame', Buffer.from([0x81, 0x80, 0, 0, 0, 0]), {}],
+    ['reserved bits', Buffer.from([0xC1, 0]), {}],
+    ['unknown opcode', Buffer.from([0x83, 0]), {}],
+    ['oversized payload', Buffer.from([0x81, 3, 97, 98, 99]), { maxPayloadSize: 2 }],
+    ['unexpected continuation', Buffer.from([0x80, 0]), {}]
+  ]) {
+    const item = makeParser(options);
+    try {
+      await write(item.parser, data);
+      assert.ok(item.aborted() > 0, label);
+    } finally {
+      item.parser.destroy();
+      item.socket.destroy();
+    }
+  }
+
+  const parser = new ByteParser({
+    readyState: states.OPEN,
+    socket: new PassThrough(),
+    closeState: new Set(),
+    controller: { abort() {} },
+    onMessage() {}, onPing() {}, onPong() {}, onParserError() {},
+    onParserDrain() {}, onSocketClose() {}, onSocketData() {}, onSocketError() {}
+  }, null);
+  assert.deepEqual(parser.parseCloseBody(Buffer.alloc(0)), {
+    code: undefined, reason: '', error: false
+  });
+  assert.equal(parser.parseCloseBody(Buffer.from([0x03, 0xED])).error, true);
+  assert.deepEqual(parser.parseCloseBody(Buffer.from([0x03, 0xE8, 0xEF, 0xBB, 0xBF, 0x6F, 0x6B])), {
+    code: 1000, reason: 'ok', error: false
+  });
+  assert.equal(parser.parseCloseBody(Buffer.from([0x03, 0xE8, 0xFF])).code, 1007);
+  parser.destroy();
+});

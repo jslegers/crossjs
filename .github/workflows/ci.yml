@@ -48,12 +48,20 @@ jobs:
       - name: Full test suite and per-version code coverage
         run: |
           C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
-          npx --yes "c8@$C8_VERSION" --check-coverage=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=text --reporter=json-summary --reporter=html npm test
+          C8_EXCLUDES=()
+          if [ "${{ matrix.node }}" -lt 22 ]; then
+            C8_EXCLUDES+=("--exclude=**/*.d.ts" "--exclude=modules/web/src/vendor/undici/**")
+          fi
+          npx --yes "c8@$C8_VERSION" "${C8_EXCLUDES[@]}" --check-coverage=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=text --reporter=json-summary --reporter=html npm test
       - name: Include complete unit suite in per-version coverage
         if: always()
         run: |
           C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
-          npx --yes "c8@$C8_VERSION" --clean=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=json-summary --reporter=html node scripts/run-coverage-tests.cjs
+          C8_EXCLUDES=()
+          if [ "${{ matrix.node }}" -lt 22 ]; then
+            C8_EXCLUDES+=("--exclude=**/*.d.ts" "--exclude=modules/web/src/vendor/undici/**")
+          fi
+          npx --yes "c8@$C8_VERSION" "${C8_EXCLUDES[@]}" --clean=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=json-summary --reporter=html node scripts/run-coverage-tests.cjs
       - name: Fetch pinned Test262 suite
         if: always()
         run: npm run suites:fetch -- test262

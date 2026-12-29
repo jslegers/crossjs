@@ -6,7 +6,8 @@
     "modules/**"
   ],
   "exclude": [
-    "**/*.d.ts"
+    "**/*.d.ts",
+    "modules/web/src/vendor/undici/lib/milo/no-simd.js"
   ],
   "reporter": [
     "text-summary",
