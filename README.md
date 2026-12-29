@@ -87,7 +87,7 @@ installation. Utilities are available through the root API and focused
 | Functional and object helpers | Composition, currying, memoization, immutable path access, mapping and matching |
 | Arrays and numbers | Iterable transforms, grouping, ranges, statistics, interpolation and numeric conversion |
 | Strings and dates | Case conversion, escaping, formatting, immutable date arithmetic and intervals |
-| Async | Deferred promises, timeouts, retries, bounded concurrency and debounce/throttle |
+| Async | Deferred promises, native-promise interoperability and aggregation, timeouts, retries, bounded concurrency and debounce/throttle |
 | Bytes and errors | Shared Uint8Array conversion/concatenation and typed CrossJS errors |
 | Random IDs | Cryptographically secure Nano ID-style identifiers; no insecure fallback |
 
