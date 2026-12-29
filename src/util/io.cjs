@@ -525,7 +525,7 @@ function decompressSnappy(input, expectedLength) {
       length = (tag >>> 2) + 1; offset = (input[pos] | (input[pos + 1] << 8) | (input[pos + 2] << 16) | (input[pos + 3] << 24)) >>> 0; pos += 4;
     }
     if (!offset || offset > out || out + length > output.length) throw new Error('Invalid Snappy back-reference');
-    for (let i = 0; i < length; i++) output[out++] = output[out - offset];
+    for (let i = 0; i < length; i++) { output[out] = output[out - offset]; out++; }
   }
   if (out !== output.length) throw new Error('Snappy output length mismatch');
   return output;
@@ -546,7 +546,7 @@ function lz4Block(input, output, start) {
     if (match === 15) { let n; do { if (i >= input.length) throw new Error('Truncated LZ4 match length'); n = input[i++]; match += n; } while (n === 255); }
     match += 4;
     if (out + match > output.length) throw new Error('LZ4 match exceeds output buffer');
-    for (let j = 0; j < match; j++) output[out] = output[out++ - offset];
+    for (let j = 0; j < match; j++) { output[out] = output[out - offset]; out++; }
   }
   return out - start;
 }
