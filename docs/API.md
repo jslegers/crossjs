@@ -906,28 +906,6 @@ TextEncoder and TextDecoder fallback. Exports UTF-8 encoding and decoding with s
 
 URL and URLSearchParams compatibility subset. Exports URL and URLSearchParams with partial WHATWG URL and IDNA behavior.
 
-## Standalone utility class index
-
-The following public utility classes are generated from JSDoc in `src/util/`. Their full constructor and API descriptions appear in the class entries below.
-
-- **Arrays** — `src/util/arrays` (`src/util/arrays.cjs`)
-- **ArrayList** — `src/util/collections` (`src/util/collections.cjs`)
-- **HashMap** — `src/util/collections` (`src/util/collections.cjs`)
-- **HashSet** — `src/util/collections` (`src/util/collections.cjs`)
-- **Stack** — `src/util/collections` (`src/util/collections.cjs`)
-- **TreeMap** — `src/util/collections` (`src/util/collections.cjs`)
-- **TreeSet** — `src/util/collections` (`src/util/collections.cjs`)
-- **LRUCache** — `util.cache` (`src/util/cache.cjs`)
-- **CancelError** — `util.errors` (`src/util/errors.cjs`)
-- **CrossJSError** — `util.errors` (`src/util/errors.cjs`)
-- **InvalidArgumentError** — `util.errors` (`src/util/errors.cjs`)
-- **NotFoundError** — `util.errors` (`src/util/errors.cjs`)
-- **NotImplementedError** — `util.errors` (`src/util/errors.cjs`)
-- **OutOfBoundsError** — `util.errors` (`src/util/errors.cjs`)
-- **ParseError** — `util.errors` (`src/util/errors.cjs`)
-- **RequestError** — `util.errors` (`src/util/errors.cjs`)
-- **TimeoutError** — `util.errors` (`src/util/errors.cjs`)
-
 ### Class: `Arrays`
 
 **Module:** `src/util/arrays`
@@ -1289,6 +1267,28 @@ Reject after ms or when aborted. The underlying promise is not cancelled.
 - `{PromiseLike<unknown>|unknown} value`
 - `{number} ms`
 - `{{signal?:AbortSignal,message?:string}} [options]`
+
+## Standalone utility class index
+
+The following public utility classes are generated from JSDoc in `src/util/`. Their full constructor and API descriptions appear in the class entries below.
+
+- **Arrays** — `src/util/arrays` (`src/util/arrays.cjs`)
+- **ArrayList** — `src/util/collections` (`src/util/collections.cjs`)
+- **HashMap** — `src/util/collections` (`src/util/collections.cjs`)
+- **HashSet** — `src/util/collections` (`src/util/collections.cjs`)
+- **Stack** — `src/util/collections` (`src/util/collections.cjs`)
+- **TreeMap** — `src/util/collections` (`src/util/collections.cjs`)
+- **TreeSet** — `src/util/collections` (`src/util/collections.cjs`)
+- **LRUCache** — `util.cache` (`src/util/cache.cjs`)
+- **CancelError** — `util.errors` (`src/util/errors.cjs`)
+- **CrossJSError** — `util.errors` (`src/util/errors.cjs`)
+- **InvalidArgumentError** — `util.errors` (`src/util/errors.cjs`)
+- **NotFoundError** — `util.errors` (`src/util/errors.cjs`)
+- **NotImplementedError** — `util.errors` (`src/util/errors.cjs`)
+- **OutOfBoundsError** — `util.errors` (`src/util/errors.cjs`)
+- **ParseError** — `util.errors` (`src/util/errors.cjs`)
+- **RequestError** — `util.errors` (`src/util/errors.cjs`)
+- **TimeoutError** — `util.errors` (`src/util/errors.cjs`)
 
 ## Runtime VirtualFS API inventory
 
