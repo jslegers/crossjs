@@ -159,12 +159,12 @@ test('default retry policy covers status filtering and immediate Retry-After ret
     minTimeout: 1,
     maxTimeout: 5,
     timeoutFactor: 2,
-    statusCodes: [500, 503],
+    statusCodes: [429, 500, 503],
     errorCodes: ['ECONNRESET'],
     methods: ['GET'],
     retryAfter: true
   };
-  const context = (statusCode, counter = 0) => ({
+  const context = (_statusCode, counter = 0) => ({
     state: { counter },
     opts: { method: 'GET', retryOptions }
   });
