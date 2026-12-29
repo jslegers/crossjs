@@ -152,7 +152,7 @@ complete specification parity.
 npm ci                  # coverage tooling needs Node 20.19+
 npm test                # includes the examples
 npm run lint
-npm run test:coverage   # first-party code; vendored Undici excluded
+npm run test:coverage   # CrossJS-owned source; optional peers are not bundled
 npm run bench
 npm run build && npm run test:bundle
 ```
