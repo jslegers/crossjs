@@ -25,7 +25,7 @@ function getIterator(value) {
 function close(iterator, error) {
   var method = iterator && iterator.return;
   if (typeof method === 'function') {
-    try { method.call(iterator); } catch (closeError) { if (!error) throw closeError; }
+    try { var result = method.call(iterator); if (!isObject(result)) throw new TypeError('Iterator return result must be an object'); } catch (closeError) { if (!error) throw closeError; }
   }
   if (error) throw error;
 }
