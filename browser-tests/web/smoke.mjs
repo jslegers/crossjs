@@ -23,7 +23,7 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
 let browser;
 try {
-  browser = await playwright[engine].launch();
+  browser = await (engine === 'edge' ? playwright.chromium.launch({ channel: 'msedge' }) : playwright[engine].launch());
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
   const report = await page.evaluate(async () => {
