@@ -28,6 +28,7 @@ function Interface(options) {
   this._closed = false;
   this._paused = false;
   this._queue = [];
+  this._iteratorActive = false;
   this._waiters = [];
   this._question = [];
   this._inputHandlers = null;
@@ -89,7 +90,7 @@ Interface.prototype._emitLine = function () {
   var question = this._question.shift();
   if (question) question(null, line);
   if (this._waiters.length) this._waiters.shift()({ value: line, done: false });
-  else this._queue.push(line);
+  else if (this._iteratorActive) this._queue.push(line);
   this.emit('line', line);
 };
 Interface.prototype._finish = function () {
@@ -130,6 +131,12 @@ Interface.prototype.resume = function () {
 Interface.prototype.close = function () {
   if (this._closed) return;
   this._closed = true;
+  if (this._inputHandlers && this.input) {
+    var h = this._inputHandlers;
+    var remove = this.input.removeListener || this.input.off;
+    if (remove) { remove.call(this.input, 'data', h.data); remove.call(this.input, 'end', h.end); remove.call(this.input, 'error', h.error); remove.call(this.input, 'close', h.close); }
+    this._inputHandlers = null;
+  }
   var pending = this._question.splice(0);
   pending.forEach(function (callback) { callback(new Error('Interface closed')); });
   var waiters = this._waiters.splice(0); waiters.forEach(function (resolve) { resolve({ value: undefined, done: true }); });
@@ -137,6 +144,7 @@ Interface.prototype.close = function () {
 };
 Interface.prototype[Symbol.asyncIterator] = function () {
   var self = this;
+  self._iteratorActive = true;
   return {
     next: function () {
       if (self._queue.length) return Promise.resolve({ value: self._queue.shift(), done: false });
