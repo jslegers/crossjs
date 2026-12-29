@@ -1,6 +1,9 @@
 'use strict';
 const { CancelError, TimeoutError, InvalidArgumentError } = require('./errors.cjs');
-/** Create a promise together with externally controlled, idempotent settlement functions. @publicApi */
+/**
+ * Create a promise together with externally controlled, idempotent settlement functions.
+ * @publicApi
+ */
 function deferred() {
   let resolve, reject, settled = false;
   const promise = new Promise((ok, fail) => {
@@ -22,7 +25,10 @@ function debounce(fn, wait = 0) {
   wrapped.pending = () => timer !== undefined;
   return wrapped;
 }
-/** Invoke immediately, then at most once per wait interval with the latest pending call. @publicApi */
+/**
+ * Invoke immediately, then at most once per wait interval with the latest pending call.
+ * @publicApi
+ */
 function throttle(fn, wait = 0) {
   if (typeof fn !== 'function' || !Number.isFinite(wait) || wait < 0) throw new InvalidArgumentError('Expected a function and non-negative wait');
   let timer = null, pending = null;
