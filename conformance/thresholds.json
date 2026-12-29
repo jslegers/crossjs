@@ -8,6 +8,8 @@
     "edge"
   ],
   "apis": [
+    "web.text-encoding",
+    "web.abort-controller",
     "web.url",
     "web.streams",
     "web.fetch",

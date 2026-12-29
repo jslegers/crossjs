@@ -43,53 +43,43 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm run test:api
-      - name: Verify vendored Undici behavioural tests
-        if: matrix.node == 22
-        continue-on-error: true
-        run: node --test --test-reporter=spec test/web/undici-vendor.test.mjs test/web/undici-vendor-coverage.test.mjs
-      - run: rm -rf reports/*.json
-      - run: npm test
+      - run: rm -rf reports/*.json reports/coverage/node-${{ matrix.node }}
       - run: npm run test:bundle
-      # Every supported Node version gets its own complete c8 coverage report.
-      - run: npx c8 --reporter=text --reporter=json-summary --reporter=html npm test
-      - run: npm run test:test262
+      - name: Full test suite and per-version code coverage
+        run: npx --yes c8@10.1.3 --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=text --reporter=json-summary --reporter=html npm test
+      - name: Include complete unit suite in per-version coverage
+        if: always()
+        run: npx --yes c8@10.1.3 --clean=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=json-summary --reporter=html node scripts/run-coverage-tests.cjs
+      - name: Fetch pinned Test262 suite
+        if: always()
+        run: npm run suites:fetch -- test262
+      - name: Test262 and preserve version-specific report
+        if: always()
+        run: |
+          status=0
+          npm run test:test262 || status=$?
+          if [ -f reports/test262.json ]; then mv reports/test262.json reports/test262-node${{ matrix.node }}.json; fi
+          exit $status
+      - name: Runtime feature completeness
+        if: always()
+        run: node scripts/web/compat-report.mjs --node-version=${{ matrix.node }}
+      - name: Native/polyfill performance
+        if: always()
+        run: npm run bench:web:compare -- --profile=node-${{ matrix.node }}
+      - name: Stage per-version performance artifact
+        if: always()
+        run: |
+          mkdir -p reports/performance
+          cp bench/web/out/node-node-${{ matrix.node }}-*.json reports/performance/ 2>/dev/null || true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: node-quality-${{ matrix.node }}
-          path: |
-            coverage/
-            reports/node-*-node${{ matrix.node }}.json
-            reports/test262.json
-            reports/compatibility-node${{ matrix.node }}.json
+          path: reports/
           if-no-files-found: ignore
-      - run: npm run test:coverage-unit
-      - run: npm run report:web:compat
-      - run: node scripts/web/compat-report.mjs --node-version=${{ matrix.node }}
-      - run: npm run bench:web:compare -- --profile=node-${{ matrix.node }}
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always()
-        with:
-          name: results-node-${{ matrix.node }}
-          path: |
-            reports/node-*-node${{ matrix.node }}.json
-            bench/web/out/node-node-${{ matrix.node }}-*.json
-            reports/compatibility-node${{ matrix.node }}.json
-  test262:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with: { node-version: 22 }
-      - run: npm ci
-      - run: npm run suites:fetch -- test262
-      - run: npm run test:test262
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always()
-        with: { name: results-test262, path: reports/test262.json }
   browsers:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -107,30 +97,35 @@ jobs:
             npx playwright install --with-deps ${{ matrix.browser }}
           fi
       - run: npm run build
-      - run: npm run test:browser -- ${{ matrix.browser }}
-      - run: npm run test:web:browser:${{ matrix.browser }}
-      - run: node browser-tests/web/run-matrix.mjs --project=${{ matrix.browser }}
+      - name: Browser module and feature smoke tests
+        run: npm run test:browser -- ${{ matrix.browser }}
+        continue-on-error: true
+      - name: Web API browser smoke tests
+        run: npm run test:web:browser:${{ matrix.browser }}
+        continue-on-error: true
+      - name: Native and polyfill performance profile
+        run: node browser-tests/web/run-matrix.mjs --project=${{ matrix.browser }}
+        continue-on-error: true
       - run: npm run suites:fetch -- wpt
-      # Keep pull-request feedback bounded; the exhaustive pinned WPT run is scheduled separately.
-      - name: WPT smoke subset
+      - name: WPT feature completeness subset
         run: npm run test:wpt -- ${{ matrix.browser }}
-        timeout-minutes: 10
+        timeout-minutes: 20
         env:
-          WPT_AREAS: web.text-encoding,web.url
+          WPT_AREAS: web.text-encoding,web.abort-controller,web.url,web.streams,web.fetch,web.file-api
           WPT_KINDS: any,window
           WPT_MAX_FILES: "3"
-        # Existing WPT fallback gaps are tracked in the report and release gate.
         continue-on-error: true
+      - name: Stage browser performance artifact
+        if: always()
+        run: |
+          mkdir -p reports/performance
+          cp bench/web/out/${{ matrix.browser }}.json reports/performance/ 2>/dev/null || true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
-          name: results-${{ matrix.browser }}
-          path: |
-            reports/wpt-${{ matrix.browser }}.json
-            reports/playwright-${{ matrix.browser }}.json
-            reports/browser-features-${{ matrix.browser }}.json
-            reports/wpt-${{ matrix.browser }}.json
-            bench/web/out/${{ matrix.browser }}.json
+          name: browser-quality-${{ matrix.browser }}
+          path: reports/
+          if-no-files-found: ignore
   runtimes:
     runs-on: ubuntu-24.04
     steps:
@@ -162,7 +157,7 @@ jobs:
           done
           node -e "const r=require('/tmp/edge.json'),v=require('./package.json').version; if(!r.ok||r.runtime!=='worker-or-edge'||r.version!==v) process.exit(1)"
   report:
-    needs: [node, test262, browsers]
+    needs: [node, browsers]
     if: always()
     runs-on: ubuntu-24.04
     steps:

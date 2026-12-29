@@ -27,7 +27,7 @@ const rows = [];
 for (const f of files) {
   try {
     const j = JSON.parse(readFileSync(f, "utf8"));
-    rows.push({ file: f, ...j });
+    if (Array.isArray(j.benches)) rows.push({ file: f, ...j });
   } catch {
     /* skip */
   }

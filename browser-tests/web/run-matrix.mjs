@@ -1,7 +1,10 @@
 /**
  * Playwright browser matrix: measure native Web APIs in-page and write bench JSON.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { resolve, extname, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
 const project = (process.argv.find((a) => a.startsWith("--project=")) || "--project=chromium").split("=")[1];
@@ -34,8 +37,19 @@ if (!browserType) {
   process.exit(1);
 }
 
-const browser = await browserType.launch(project === 'edge' ? { channel: 'msedge' } : {});
+const root = resolve(fileURLToPath(new URL("../../dist/browser/", import.meta.url)));
+const mime = { ".mjs": "text/javascript", ".js": "text/javascript", ".json": "application/json" };
+const server = createServer((req, res) => {
+  const file = resolve(root, "." + decodeURIComponent((req.url || "/").split("?")[0]));
+  if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403); return res.end(); }
+  if (!file.startsWith(root + sep) || ![".mjs", ".js", ".json"].includes(extname(file))) { res.writeHead(404); return res.end(); }
+  try { res.writeHead(200, { "content-type": mime[extname(file)] }); res.end(readFileSync(file)); }
+  catch { res.writeHead(404); res.end(); }
+});
+await new Promise(ok => server.listen(0, "127.0.0.1", ok));
+const browser = await browserType.launch(project === "edge" ? { channel: "msedge" } : {});
 const page = await browser.newPage();
+await page.goto("http://127.0.0.1:" + server.address().port + "/browser.mjs");
 
 const result = await page.evaluate(async () => {
   const benches = [];
@@ -69,6 +83,31 @@ const result = await page.evaluate(async () => {
     );
   }
 
+  // Compare native browser APIs with CrossJS fallback implementations.
+  const paired = [];
+  async function pairedBench(name, nativeFn, fallbackModule, globalName, fallbackFn) {
+    if (typeof globalThis[globalName] !== "function") return;
+    const Native = globalThis[globalName];
+    paired.push(bench("native." + name, nativeFn, 1000));
+    try {
+      globalThis[globalName] = undefined;
+      const mod = await import(fallbackModule);
+      if (mod.default && typeof mod.default.install === "function") mod.default.install(globalThis);
+      if (typeof globalThis[globalName] !== "function") throw new Error("fallback did not install");
+      const Fallback = globalThis[globalName];
+      paired.push(bench("polyfill." + name, () => fallbackFn(Fallback), 1000));
+    } catch (error) {
+      paired.push({ name: "polyfill." + name, unavailable: error.message });
+    } finally {
+      globalThis[globalName] = Native;
+    }
+  }
+  await pairedBench("text-encode", () => new TextEncoder().encode("CrossJS browser benchmark — Καλημέρα 🌍"),
+    "/modules/web/text-encoding.mjs", "TextEncoder", F => new F().encode("CrossJS browser benchmark — Καλημέρα 🌍"));
+  await pairedBench("abort-controller", () => { const c = new AbortController(); c.abort(); },
+    "/modules/web/abort-controller.mjs", "AbortController", F => { const c = new F(); c.abort(); });
+  benches.push(...paired);
+
   const capability = {
     fetch: typeof fetch === "function",
     webAssembly: typeof WebAssembly !== "undefined",
@@ -91,3 +130,4 @@ const path = new URL(`./${project}.json`, outDir);
 writeFileSync(path, JSON.stringify(result, null, 2));
 console.log(JSON.stringify(result, null, 2));
 await browser.close();
+await new Promise(ok => server.close(ok));
