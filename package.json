@@ -77,7 +77,9 @@
     "generate": "node scripts/generate-esm.cjs",
     "test:generated": "node scripts/generate-esm.cjs --check",
     "bench": "node bench/suite.mjs",
-    "prepare": "npm run setup:hooks"
+    "prepare": "npm run setup:hooks",
+    "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
+    "bench:web:compare:node": "node bench/web/compare.mjs"
   },
   "engines": {
     "node": ">=18"
