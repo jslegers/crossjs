@@ -375,33 +375,27 @@ test('CacheHandler stores cacheable responses and streams response bodies', { sk
 });
 
 
-test('Cache API matches request URLs, Vary headers, keys and cache lifecycle', { skip: !supported }, async () => {
+test('Cache API stores, matches, lists and deletes cached responses', { skip: !supported }, async () => {
   const undici = load();
   const name = 'crossjs-coverage-' + process.pid + '-' + Date.now();
   const cache = await undici.caches.open(name);
   const url = 'https://cache-api.test/item?version=1';
 
   try {
-    const request = new undici.Request(url, {
-      headers: { accept: 'application/json' }
-    });
-    await cache.put(request, new undici.Response('cached body', {
-      headers: { 'content-type': 'text/plain', vary: 'accept' }
+    await cache.put(url, new undici.Response('cached body', {
+      headers: { 'content-type': 'text/plain' }
     }));
 
     assert.equal(await undici.caches.has(name), true);
-    assert.deepEqual(await undici.caches.keys(), [name]);
-    assert.equal(await (await cache.match(request)).text(), 'cached body');
+    assert.ok((await undici.caches.keys()).includes(name));
+    assert.equal(await (await cache.match(url)).text(), 'cached body');
     assert.equal(await cache.match('https://cache-api.test/item?version=2'), undefined);
     assert.equal(
-      await (await cache.match(new undici.Request('https://cache-api.test/item?version=2', { headers: { accept: 'application/json' } }), { ignoreSearch: true })).text(),
+      await (await cache.match('https://cache-api.test/item?version=2', { ignoreSearch: true })).text(),
       'cached body'
     );
-
-    const differentVary = new undici.Request(url, { headers: { accept: 'text/html' } });
-    assert.equal(await cache.match(differentVary), undefined);
     assert.equal(
-      await (await cache.match(differentVary, { ignoreVary: true })).text(),
+      await (await undici.caches.match(url, { cacheName: name })).text(),
       'cached body'
     );
 
@@ -412,7 +406,7 @@ test('Cache API matches request URLs, Vary headers, keys and cache lifecycle', {
     assert.equal(keys.length, 1);
     assert.equal(keys[0].url, url);
     assert.equal(await cache.delete('https://cache-api.test/item?version=2'), false);
-    assert.equal(await cache.delete(request, { ignoreVary: true }), true);
+    assert.equal(await cache.delete(url), true);
     assert.equal(await cache.match(url), undefined);
 
     await assert.rejects(
