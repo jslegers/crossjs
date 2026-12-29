@@ -72,3 +72,13 @@ test('CommonJS throttle exposes the same flush and cancellation contract', () =>
   assert.deepEqual(calls, [2, 5]);
   fn.cancel();
 });
+
+test('throttle can disable both edges without invoking the callback', async () => {
+  const calls = [];
+  const fn = throttle(value => calls.push(value), 5, { leading: false, trailing: false });
+  fn('ignored');
+  await wait(15);
+  assert.deepEqual(calls, []);
+  assert.equal(fn.pending(), false);
+  assert.equal(fn.flush(), undefined);
+});
