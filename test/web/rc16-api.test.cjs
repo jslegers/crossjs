@@ -1,0 +1,2 @@
+'use strict';const test=require('node:test'),assert=require('node:assert/strict');
+test('RC16 CommonJS subpath exports are loadable',()=>{const q=require('../../modules/node/querystring.cjs'),a=require('../../modules/node/assert.cjs'),fsmod=require('../../modules/node/fs.cjs'),runtime=require('../../runtime.cjs');assert.equal(q.parse('a=1').a,'1');a.strictEqual(2,2);assert.equal(typeof fsmod.createFsAdapter,'function');assert.equal(typeof runtime.PersistentVirtualFS.open,'function');});

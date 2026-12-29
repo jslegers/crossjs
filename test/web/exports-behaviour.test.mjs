@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const pkg = require('../../package.json');
+const url = (p) => new URL('../../' + p.slice(2), import.meta.url);
+
+// Every published subpath must load in both module systems.
+for (const [name, entry] of Object.entries(pkg.exports)) {
+  if (typeof entry === 'string') continue;
+  test(`loads ${name}`, async () => {
+    if (entry.import) assert.ok(await import(url(entry.import)));
+    if (entry.require) assert.ok(await require('../../' + entry.require.slice(2)));
+  });
+}
+
+// The same behaviour table runs against the CommonJS source and the generated ESM.
+const cases = {
+  'array-to-reversed': (m) => assert.deepEqual(m.toReversed([1, 2, 3]), [3, 2, 1]),
+  'array-to-sorted': (m) => {
+    assert.deepEqual(m.toSorted([3, 1, 2]), [1, 2, 3]);
+    assert.throws(() => m.toSorted([], 1), TypeError);
+  },
+  'array-to-spliced': (m) => {
+    assert.deepEqual(m.toSpliced([1, 2, 3], -1, 1, 9), [1, 2, 9]);
+    assert.deepEqual(m.toSpliced([1, 2, 3], 1), [1]);
+    assert.deepEqual(m.toSpliced([1, 2]), [1, 2]);
+  },
+  'array-with': (m) => {
+    assert.deepEqual(m.withIndex([1, 2], -1, 9), [1, 9]);
+    assert.throws(() => m.withIndex([1], 2, 0), RangeError);
+  },
+  'string-replace-all': (m) => {
+    const r = (s, a, b) => m.replaceAll.call(s, a, b);
+    assert.equal(r('a.a', 'a', "[$$$&$`$']"), "[$a.a].[$aa.]");
+    assert.equal(r('ab', '', '-'), '-a-b-');
+    assert.equal(r('aaa', /a/g, 'b'), 'bbb');
+    assert.equal(r('aa', 'a', (x, i) => i), '01');
+    assert.throws(() => r('a', /a/, 'b'), TypeError);
+  }
+};
+for (const [slug, check] of Object.entries(cases)) {
+  test(`${slug}: CommonJS`, () => check(require(`../../src/polyfills/es/${slug}.cjs`)));
+  test(`${slug}: ESM`, async () => check(await import(`../../modules/es/${slug}.mjs`)));
+}
+
+for (const [label, path] of [['CommonJS', '../../src/polyfills/web/abort-controller.cjs'], ['ESM', '../../modules/web/abort-controller.mjs']]) {
+  test(`AbortSignal.any ordering and pre-marking: ${label}`, async () => {
+    const m = label === 'ESM' ? await import(path) : require(path);
+    const { AbortController, AbortSignal } = m;
+    const c = new AbortController();
+    const first = AbortSignal.any([c.signal]);
+    const nested = AbortSignal.any([first]);
+    const order = [];
+    const seen = [];
+    c.signal.addEventListener('abort', () => { order.push(0); seen.push(first.aborted, nested.aborted); });
+    first.addEventListener('abort', () => order.push(1));
+    nested.addEventListener('abort', () => order.push(2));
+    c.abort('why');
+    assert.deepEqual(order, [0, 1, 2]);
+    assert.deepEqual(seen, [true, true]);
+    assert.equal(nested.reason, 'why');
+    assert.equal(AbortSignal.any([AbortSignal.abort('x')]).reason, 'x');
+    assert.throws(() => AbortSignal.any([{}]), TypeError);
+  });
+}

@@ -1,0 +1,5033 @@
+{
+  "suite": "test262",
+  "generatedAt": "2026-12-28T19:29:38.756Z",
+  "node": "v22.24.0",
+  "status": "passed",
+  "commit": "3bdf15a6e251c469fea90cc613486b84272785a7",
+  "directories": [
+    "built-ins/Array/prototype/at",
+    "built-ins/Object/hasOwn",
+    "built-ins/String/prototype/replaceAll",
+    "built-ins/Promise/withResolvers",
+    "built-ins/Array/prototype/toReversed",
+    "built-ins/Array/prototype/toSorted",
+    "built-ins/Array/prototype/toSpliced",
+    "built-ins/Array/prototype/with",
+    "built-ins/Object/groupBy",
+    "built-ins/Map/groupBy",
+    "built-ins/Promise/try"
+  ],
+  "summary": {
+    "native": {
+      "total": 264,
+      "passed": 247,
+      "failed": 17,
+      "skipped": 0
+    },
+    "esm": {
+      "total": 264,
+      "passed": 264,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cjs": {
+      "total": 264,
+      "passed": 264,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "byFeature": {
+    "es.array.at": {
+      "native": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+      },
+      "esm": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+      },
+      "cjs": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "es.object.hasOwn": {
+      "native": {
+        "total": 62,
+        "passed": 62,
+        "failed": 0,
+        "skipped": 0
+      },
+      "esm": {
+        "total": 62,
+        "passed": 62,
+        "failed": 0,
+        "skipped": 0
+      },
+      "cjs": {
+        "total": 62,
+        "passed": 62,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "es.string.replaceAll": {
+      "native": {
+        "total": 45,
+        "passed": 41,
+        "failed": 4,
+        "skipped": 0
+      },
+      "esm": {
+        "total": 45,
+        "passed": 45,
+        "failed": 0,
+        "skipped": 0
+      },
+      "cjs": {
+        "total": 45,
+        "passed": 45,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "es.promise.withResolvers": {
+      "native": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "esm": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "cjs": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "es.array.toReversed": {
+      "native": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      "esm": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      "cjs": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "es.array.toSorted": {
+      "native": {
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0
+      },
+      "esm": {
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0
+      },
+      "cjs": {
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "es.array.toSpliced": {
+      "native": {
+        "total": 30,
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0
+      },
+      "esm": {
+        "total": 30,
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0
+      },
+      "cjs": {
+        "total": 30,
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "es.array.with": {
+      "native": {
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0
+      },
+      "esm": {
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0
+      },
+      "cjs": {
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "es.object.groupBy": {
+      "native": {
+        "total": 18,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0
+      },
+      "esm": {
+        "total": 18,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0
+      },
+      "cjs": {
+        "total": 18,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "es.map.groupBy": {
+      "native": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "esm": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "cjs": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "es.promise.try": {
+      "native": {
+        "total": 15,
+        "passed": 2,
+        "failed": 13,
+        "skipped": 0
+      },
+      "esm": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0
+      },
+      "cjs": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/coerced-index-resize.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/index-argument-tointeger.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/index-non-numeric-argument-tointeger-invalid.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/index-non-numeric-argument-tointeger.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/prop-desc.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/return-abrupt-from-this.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-item-relative-index.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-item.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-undefined-for-holes-in-sparse-arrays.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-undefined-for-out-of-range-index.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/typed-array-resizable-buffer.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_exists.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_nonexistent.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwritable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwritable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwriteable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwriteable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_property_exists.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/prototype.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_own_property.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_property_toPrimitive.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_property_toString.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_property_valueOf.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/toobject_before_topropertykey.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/toobject_null.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/toobject_undefined.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-bigint-primitive.js",
+      "status": "failed",
+      "reason": "Test262Error: should not be called"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-boolean-primitive.js",
+      "status": "failed",
+      "reason": "Test262Error: should not be called"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-number-primitive.js",
+      "status": "failed",
+      "reason": "Test262Error: should not be called"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-string-primitive.js",
+      "status": "failed",
+      "reason": "Test262Error: should not be called"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0024.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0026.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0027.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x003C.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0060.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024N.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024NN.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceAll.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-each-match-position.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-matching-empty.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-skip-no-match.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-fn-skip-toString.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-value-replaces-string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-value-tostring.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-empty-string-this-empty-string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-empty-string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-flags-no-g-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-flags-null-undefined-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-flags-toString-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-get-flags-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-isRegExp-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-RegExp-call-fn.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-RegExp-call.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-before-tostring.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-call-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-call.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-is-null.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-method-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-tostring-regexp.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-is-null-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-is-undefined-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-tostring.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/ctx-ctor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/ctx-non-ctor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/ctx-non-object.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/promise.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/resolvers.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/result.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/get-descending-order.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-casted-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/zero-or-one-element.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-called-after-get-elements.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-controls-sort.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-default.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-not-a-function.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-stop-after-error.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-casted-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/zero-or-one-element.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/deleteCount-clamped-between-zero-and-remaining-count.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/deleteCount-missing.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/deleteCount-undefined.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/discarded-element-not-read.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/elements-read-in-order.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-casted-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-clamped-to-2pow53minus1.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/mutate-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-and-deleteCount-missing.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-and-deleteCount-undefineds.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-bigger-than-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-neg-infinity-is-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-neg-less-than-minus-length-is-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-neg-subtracted-from-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-undefined-and-deleteCount-missing.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/unmodified.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-bigger-or-eq-than-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-casted-to-number.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-negative.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-smaller-than-minus-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-throw-completion.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/negative-fractional-index-truncated-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/no-get-replaced-index.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-arg.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-this.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-throws-closes-iterator.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/emptyList.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/evenOdd.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/groupLength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-callback.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-iterable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-property-key-closes-iterator.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-property-key.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/iterator-next-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/null-prototype.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/toPropertyKey-once.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/toPropertyKey.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-arg.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-this.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-throws-closes-iterator.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/emptyList.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/evenOdd.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/groupLength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/invalid-callback.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/invalid-iterable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/iterator-next-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/map-instance.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/negativeZero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/toPropertyKey.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/args.js",
+      "status": "failed",
+      "reason": "Test262:AsyncTestFailure:TypeError: Promise.try is not a function"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/avoids-wrap-for-subclass.js",
+      "status": "failed",
+      "reason": "TypeError: SubPromise.try is not a function"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/avoids-wrap.js",
+      "status": "failed",
+      "reason": "TypeError: Promise.try is not a function"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-ctor-for-error.js",
+      "status": "failed",
+      "reason": "TypeError: SubPromise.try is not a function"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-ctor-throws.js",
+      "status": "failed",
+      "reason": "Test262Error: Expected a Test262Error but got a TypeError"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-ctor.js",
+      "status": "failed",
+      "reason": "TypeError: Cannot read properties of undefined (reading 'call')"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-non-ctor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-non-object.js",
+      "status": "passed"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/length.js",
+      "status": "failed",
+      "reason": "TypeError: Cannot convert undefined or null to object"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/name.js",
+      "status": "failed",
+      "reason": "TypeError: Cannot convert undefined or null to object"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/not-a-constructor.js",
+      "status": "failed",
+      "reason": "Test262Error: isConstructor invoked with a non-function value"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/promise.js",
+      "status": "failed",
+      "reason": "TypeError: Promise.try is not a function"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/prop-desc.js",
+      "status": "failed",
+      "reason": "Test262Error: try should be an own property"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/return-value.js",
+      "status": "failed",
+      "reason": "Test262:AsyncTestFailure:TypeError: Promise.try is not a function"
+    },
+    {
+      "variant": "native",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/throws.js",
+      "status": "failed",
+      "reason": "Test262:AsyncTestFailure:Test262Error: Test262Error: error thrown from callback must become a rejection Expected a Test262Error to be thrown asynchronously but the function threw synchronously"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/coerced-index-resize.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/index-argument-tointeger.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/index-non-numeric-argument-tointeger-invalid.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/index-non-numeric-argument-tointeger.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/prop-desc.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/return-abrupt-from-this.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-item-relative-index.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-item.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-undefined-for-holes-in-sparse-arrays.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-undefined-for-out-of-range-index.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/typed-array-resizable-buffer.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_exists.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_nonexistent.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwritable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwritable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwriteable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwriteable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_property_exists.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/prototype.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_own_property.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_property_toPrimitive.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_property_toString.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_property_valueOf.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/toobject_before_topropertykey.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/toobject_null.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/toobject_undefined.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-bigint-primitive.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-boolean-primitive.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-number-primitive.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-string-primitive.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0024.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0026.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0027.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x003C.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0060.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024N.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024NN.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceAll.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-each-match-position.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-matching-empty.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-skip-no-match.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-fn-skip-toString.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-value-replaces-string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-value-tostring.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-empty-string-this-empty-string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-empty-string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-flags-no-g-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-flags-null-undefined-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-flags-toString-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-get-flags-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-isRegExp-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-RegExp-call-fn.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-RegExp-call.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-before-tostring.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-call-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-call.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-is-null.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-method-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-tostring-regexp.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-is-null-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-is-undefined-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-tostring.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/ctx-ctor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/ctx-non-ctor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/ctx-non-object.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/promise.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/resolvers.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/result.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/get-descending-order.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-casted-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/zero-or-one-element.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-called-after-get-elements.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-controls-sort.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-default.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-not-a-function.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-stop-after-error.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-casted-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/zero-or-one-element.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/deleteCount-clamped-between-zero-and-remaining-count.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/deleteCount-missing.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/deleteCount-undefined.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/discarded-element-not-read.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/elements-read-in-order.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-casted-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-clamped-to-2pow53minus1.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/mutate-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-and-deleteCount-missing.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-and-deleteCount-undefineds.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-bigger-than-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-neg-infinity-is-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-neg-less-than-minus-length-is-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-neg-subtracted-from-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-undefined-and-deleteCount-missing.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/unmodified.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-bigger-or-eq-than-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-casted-to-number.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-negative.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-smaller-than-minus-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-throw-completion.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/negative-fractional-index-truncated-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/no-get-replaced-index.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-arg.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-this.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-throws-closes-iterator.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/emptyList.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/evenOdd.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/groupLength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-callback.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-iterable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-property-key-closes-iterator.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-property-key.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/iterator-next-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/null-prototype.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/toPropertyKey-once.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/toPropertyKey.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-arg.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-this.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-throws-closes-iterator.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/emptyList.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/evenOdd.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/groupLength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/invalid-callback.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/invalid-iterable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/iterator-next-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/map-instance.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/negativeZero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/toPropertyKey.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/args.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/avoids-wrap-for-subclass.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/avoids-wrap.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-ctor-for-error.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-ctor-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-ctor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-non-ctor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-non-object.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/promise.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/prop-desc.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/return-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "esm",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/coerced-index-resize.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/index-argument-tointeger.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/index-non-numeric-argument-tointeger-invalid.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/index-non-numeric-argument-tointeger.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/prop-desc.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/return-abrupt-from-this.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-item-relative-index.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-item.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-undefined-for-holes-in-sparse-arrays.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/returns-undefined-for-out-of-range-index.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.at",
+      "test": "test/built-ins/Array/prototype/at/typed-array-resizable-buffer.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_exists.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_and_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_getter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_nonwritable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_inherited_writable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_nonexistent.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_and_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_getter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwritable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwritable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwriteable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_nonwriteable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_property_exists.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_setter_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_configurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_configurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_nonconfigurable_enumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/hasown_own_writable_nonconfigurable_nonenumerable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/prototype.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_own_property.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_property_toPrimitive.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_property_toString.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/symbol_property_valueOf.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/toobject_before_topropertykey.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/toobject_null.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.hasOwn",
+      "test": "test/built-ins/Object/hasOwn/toobject_undefined.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-bigint-primitive.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-boolean-primitive.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-number-primitive.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/cstm-replaceall-on-string-primitive.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0024.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0026.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0027.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x003C.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024-0x0060.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024N.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/getSubstitution-0x0024NN.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceAll.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-each-match-position.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-matching-empty.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-skip-no-match.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-call-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-fn-skip-toString.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-value-replaces-string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/replaceValue-value-tostring.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-empty-string-this-empty-string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-empty-string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-flags-no-g-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-flags-null-undefined-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-flags-toString-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-get-flags-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-isRegExp-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-RegExp-call-fn.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-RegExp-call.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-before-tostring.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-call-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-call.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-is-null.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-replacer-method-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/searchValue-tostring-regexp.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-is-null-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-is-undefined-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-tostring-abrupt.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.string.replaceAll",
+      "test": "test/built-ins/String/prototype/replaceAll/this-tostring.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/ctx-ctor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/ctx-non-ctor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/ctx-non-object.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/promise.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/resolvers.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.withResolvers",
+      "test": "test/built-ins/Promise/withResolvers/result.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/get-descending-order.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-casted-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toReversed",
+      "test": "test/built-ins/Array/prototype/toReversed/zero-or-one-element.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-called-after-get-elements.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-controls-sort.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-default.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-not-a-function.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/comparefn-stop-after-error.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-casted-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSorted",
+      "test": "test/built-ins/Array/prototype/toSorted/zero-or-one-element.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/deleteCount-clamped-between-zero-and-remaining-count.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/deleteCount-missing.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/deleteCount-undefined.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/discarded-element-not-read.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/elements-read-in-order.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-casted-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-clamped-to-2pow53minus1.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/mutate-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-and-deleteCount-missing.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-and-deleteCount-undefineds.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-bigger-than-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-neg-infinity-is-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-neg-less-than-minus-length-is-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-neg-subtracted-from-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/start-undefined-and-deleteCount-missing.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.toSpliced",
+      "test": "test/built-ins/Array/prototype/toSpliced/unmodified.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/frozen-this-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/holes-not-preserved.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/ignores-species.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/immutable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-bigger-or-eq-than-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-casted-to-number.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-negative.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-smaller-than-minus-length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/index-throw-completion.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-decreased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-exceeding-array-length-limit.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-increased-while-iterating.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length-tolength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/negative-fractional-index-truncated-to-zero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/no-get-replaced-index.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/property-descriptor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/this-value-boolean.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.array.with",
+      "test": "test/built-ins/Array/prototype/with/this-value-nullish.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-arg.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-this.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-throws-closes-iterator.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/callback-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/emptyList.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/evenOdd.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/groupLength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-callback.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-iterable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-property-key-closes-iterator.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/invalid-property-key.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/iterator-next-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/null-prototype.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/toPropertyKey-once.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.object.groupBy",
+      "test": "test/built-ins/Object/groupBy/toPropertyKey.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-arg.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-this.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-throws-closes-iterator.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/callback-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/emptyList.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/evenOdd.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/groupLength.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/invalid-callback.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/invalid-iterable.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/iterator-next-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/map-instance.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/negativeZero.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/string.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.map.groupBy",
+      "test": "test/built-ins/Map/groupBy/toPropertyKey.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/args.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/avoids-wrap-for-subclass.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/avoids-wrap.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-ctor-for-error.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-ctor-throws.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-ctor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-non-ctor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/ctx-non-object.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/length.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/name.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/not-a-constructor.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/promise.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/prop-desc.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/return-value.js",
+      "status": "passed"
+    },
+    {
+      "variant": "cjs",
+      "feature": "es.promise.try",
+      "test": "test/built-ins/Promise/try/throws.js",
+      "status": "passed"
+    }
+  ]
+}

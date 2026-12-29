@@ -1,0 +1,94 @@
+{
+  "node.querystring": [
+    "test/web/rc16-api.test.mjs"
+  ],
+  "node.assert": [
+    "test/web/rc16-api.test.mjs"
+  ],
+  "node.fs": [
+    "test/web/rc16-api.test.mjs"
+  ],
+  "node.stream": [
+    "test/web/rc16-api.test.mjs"
+  ],
+  "runtime.virtual-fs": [
+    "test/web/runtime-foundations.test.cjs",
+    "test/web/rc16-api.test.mjs"
+  ],
+  "runtime.persistent-fs": [
+    "test/web/rc16-api.test.mjs"
+  ],
+  "runtime.package-installer": [
+    "test/web/runtime-foundations.test.cjs"
+  ],
+  "es.array.toReversed": [
+    "test/web/rc16-api.test.mjs",
+    "test/web/ecmascript-conformance.test.mjs"
+  ],
+  "es.array.toSorted": [
+    "test/web/rc16-api.test.mjs",
+    "test/web/ecmascript-conformance.test.mjs"
+  ],
+  "es.array.toSpliced": [
+    "test/web/rc16-api.test.mjs",
+    "test/web/ecmascript-conformance.test.mjs"
+  ],
+  "es.array.with": [
+    "test/web/rc16-api.test.mjs",
+    "test/web/ecmascript-conformance.test.mjs"
+  ],
+  "es.object.groupBy": [
+    "test/web/rc16-api.test.mjs",
+    "test/web/ecmascript-conformance.test.mjs"
+  ],
+  "es.map.groupBy": [
+    "test/web/rc16-api.test.mjs",
+    "test/web/ecmascript-conformance.test.mjs"
+  ],
+  "es.promise.try": [
+    "test/web/rc16-api.test.mjs",
+    "test/web/ecmascript-conformance.test.mjs"
+  ],
+  "web.wasm": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.xhr": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.structured-clone": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.eventsource": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.webgpu": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.headers": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.encoding": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.custom-elements": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.message-channel": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.queue-microtask": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.cache": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.storage-persist": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.performance-api": [
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "web.webcrypto": [
+    "test/web/api-edge-conformance.test.mjs"
+  ]
+}

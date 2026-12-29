@@ -1,0 +1,9 @@
+{
+  "suite": "parity",
+  "status": "passed",
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "skipped": 0,
+  "node": "v22.24.0"
+}

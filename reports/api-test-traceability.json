@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "mappedApis": 28,
+  "testFiles": [
+    "test/web/rc16-api.test.mjs",
+    "test/web/runtime-foundations.test.cjs",
+    "test/web/ecmascript-conformance.test.mjs",
+    "test/web/api-edge-conformance.test.mjs"
+  ],
+  "errors": []
+}

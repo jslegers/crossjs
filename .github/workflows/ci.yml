@@ -1,0 +1,148 @@
+name: CI
+on:
+  # Run the full validation matrix at integration points, not on every branch push.
+  # Pull requests validate the latest proposed change; main is authoritative after merge.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer commit on the same branch supersedes its older queued or running CI.
+# Use the PR source branch for pull_request events and the branch ref for pushes.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  documentation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Generate API documentation
+        run: npm run docs
+      - name: Generate Web API documentation
+        run: npm run docs:web
+      - name: Verify generated documentation is committed
+        run: |
+          git diff --check
+          git diff --exit-code -- docs/API.md FEATURES.md docs/web/API.md
+  node:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm run test:api
+      - run: rm -rf reports/*.json
+      - run: npm test
+      - run: npm run test:bundle
+      - run: npm run test:coverage
+        if: matrix.node == 22
+      - run: npm run test:coverage-unit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && matrix.node == 22
+        with: { name: results-node, path: reports/node-*.json }
+  test262:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run suites:fetch -- test262
+      - run: npm run test:test262
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with: { name: results-test262, path: reports/test262.json }
+  browsers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run build
+      - run: npm run test:browser -- ${{ matrix.browser }}
+      - run: npm run test:web:browser:${{ matrix.browser }}
+      - run: npm run suites:fetch -- wpt
+      # Keep pull-request feedback bounded; the exhaustive pinned WPT run is scheduled separately.
+      - name: WPT smoke subset
+        run: npm run test:wpt -- ${{ matrix.browser }}
+        timeout-minutes: 10
+        env:
+          WPT_AREAS: web.text-encoding,web.url
+          WPT_KINDS: any,window
+          WPT_MAX_FILES: "3"
+        # Existing WPT fallback gaps are tracked in the report and release gate.
+        continue-on-error: true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: results-${{ matrix.browser }}
+          path: |
+            reports/wpt-${{ matrix.browser }}.json
+            reports/playwright-${{ matrix.browser }}.json
+  runtimes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.x }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - run: npm ci
+      - run: npm run test:runtimes
+  cloudflare-worker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Cloudflare Workers isolate smoke test
+        shell: bash
+        run: |
+          npx --yes wrangler@4.173.0 dev --local --ip 127.0.0.1 --port 8787 > /tmp/wrangler.log 2>&1 &
+          pid=$!
+          trap 'kill $pid 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            curl --silent --fail http://127.0.0.1:8787/ -o /tmp/edge.json && break
+            sleep 2
+          done
+          node -e "const r=require('/tmp/edge.json'),v=require('./package.json').version; if(!r.ok||r.runtime!=='worker-or-edge'||r.version!==v) process.exit(1)"
+  report:
+    needs: [node, test262, browsers]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: rm -rf reports/*.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { path: reports, merge-multiple: true }
+      - run: npm run report:compatibility
+      - run: npm run report:web:compat
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: conformance-report, path: reports/conformance-report.* }
+      - name: Release gate
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+        run: npm run verify:release

@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "statusMeaning": {
+      "implemented": "An implementation exists; this is not a blanket claim of full spec conformance.",
+      "partial": "A deliberately limited compatibility subset exists.",
+      "planned": "No implementation is currently registered."
+    },
+    "compatibility": "Only explicitly tested runtime/version combinations may be marked verified."
+  },
+  "features": [
+    {
+      "id": "es.array.at",
+      "domain": "ecmascript",
+      "status": "implemented",
+      "notes": "Array.prototype.at fallback; conformance coverage required",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.object.hasOwn",
+      "domain": "ecmascript",
+      "status": "implemented",
+      "notes": "Object.hasOwn fallback",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.string.replaceAll",
+      "domain": "ecmascript",
+      "status": "implemented",
+      "notes": "String.prototype.replaceAll fallback",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.promise.withResolvers",
+      "domain": "ecmascript",
+      "status": "implemented",
+      "notes": "Promise.withResolvers fallback",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.events",
+      "domain": "node",
+      "status": "partial",
+      "notes": "Expanded EventEmitter semantics; warning behavior and edge cases remain to be verified.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.buffer",
+      "domain": "node",
+      "status": "partial",
+      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1\u20136 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "web.text-encoding",
+      "domain": "web",
+      "status": "partial",
+      "notes": "CrossJS TextEncoder with UTF-8 scalar-value encoding and encodeInto; TextDecoder supports fatal mode, streaming UTF-8, BOM handling, UTF-16LE/BE and Windows-1252 decoding. Other WHATWG encodings and full decoder edge-case conformance remain outstanding.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.path",
+      "domain": "node",
+      "status": "partial",
+      "notes": "New POSIX path implementation; win32 semantics not included",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.timers",
+      "domain": "node",
+      "status": "partial",
+      "notes": "Timer helpers; not a full Node scheduler implementation",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.util",
+      "domain": "node",
+      "status": "partial",
+      "notes": "Selected formatting, inheritance, type and deprecation helpers.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.process",
+      "domain": "node",
+      "status": "partial",
+      "notes": "Browser-safe process facade; not a full Node process implementation.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.stream",
+      "domain": "node",
+      "status": "partial",
+      "notes": "Native ESM Readable, Writable, Duplex, Transform and PassThrough subset with queued writes, high-water-mark backpressure, basic piping and ordering tests. Full Node stream lifecycle, destroy/finalization, object mode, async iterator edge cases and web-stream interoperability remain outstanding.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.crypto",
+      "domain": "node",
+      "status": "planned",
+      "notes": "",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.os",
+      "domain": "node",
+      "status": "partial",
+      "notes": "Browser-safe OS information with intentionally unavailable host metrics.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.assert",
+      "domain": "node",
+      "status": "planned",
+      "notes": "",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.querystring",
+      "domain": "node",
+      "status": "planned",
+      "notes": "",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "node.string-decoder",
+      "domain": "node",
+      "status": "partial",
+      "notes": "Basic decoder; incomplete streaming UTF-8 boundary handling.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "web.abort-controller",
+      "domain": "web",
+      "status": "partial",
+      "notes": "CrossJS AbortController/AbortSignal with abort reasons, event listeners, throwIfAborted, AbortSignal.abort(), any() and timeout(). EventTarget/DOMException integration and full WPT edge cases remain outstanding.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "web.fetch",
+      "domain": "web",
+      "status": "partial",
+      "notes": "Independent Node HTTP/HTTPS transport with streamed bodies, constrained CORS preflight/response checks, redirect-hop validation and sensitive-header stripping. No complete cookie jar/credential store, preflight cache, full Fetch redirect/referrer/cache/integrity algorithms; browser networking delegates to native Fetch.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "web.url",
+      "domain": "web",
+      "status": "partial",
+      "notes": "Independent URL/URLSearchParams subset with NFC and width/dot mapping, Punycode, WHATWG legacy numeric IPv4 parsing, CONTEXTO/limited CONTEXTJ checks and basic bidi validation. Full UTS #46 mapping/status/deviation tables, complete contextual/bidi rules, A-label validation and complete URL state transitions remain open; official WPT pending.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "web.blob",
+      "domain": "web",
+      "status": "partial",
+      "notes": "Independent in-memory Blob/File byte model with slicing, text, arrayBuffer and byte ReadableStream output. Full FileAPI details and WPT coverage remain incomplete.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "web.form-data",
+      "domain": "web",
+      "status": "partial",
+      "notes": "Ordered FormData model with multipart parsing/streaming serialization and partial HTML successful-control filtering plus selected submitter handling. Disabled-fieldset/first-legend rules, custom elements, exact entry-list algorithms and all multipart edge cases remain incomplete.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "web.streams",
+      "domain": "web",
+      "status": "partial",
+      "notes": "Independent readable/writable/transform subset with byte streams, BYOB DataView/typed-array reads and genuine ArrayBuffer transfer/detachment when structuredClone transfer is available. Full pull-into descriptors/minimum-fill, stream transfer, tee/pipe shutdown races and full queue semantics remain incomplete.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "web.structured-clone",
+      "domain": "web",
+      "status": "planned",
+      "notes": "",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.array.toReversed",
+      "domain": "ecmascript",
+      "status": "implemented",
+      "notes": "Array.prototype.toReversed helper; targeted tests added.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.array.toSorted",
+      "domain": "ecmascript",
+      "status": "implemented",
+      "notes": "Array.prototype.toSorted helper; targeted tests added.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.array.toSpliced",
+      "domain": "ecmascript",
+      "status": "implemented",
+      "notes": "Array.prototype.toSpliced helper; targeted tests added.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.array.with",
+      "domain": "ecmascript",
+      "status": "implemented",
+      "notes": "Array.prototype.with helper; targeted tests added.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.object.groupBy",
+      "domain": "ecmascript",
+      "status": "implemented",
+      "notes": "Object.groupBy helper; targeted tests added.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.map.groupBy",
+      "domain": "ecmascript",
+      "status": "implemented",
+      "notes": "Map.groupBy helper; targeted tests added.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.promise.try",
+      "domain": "ecmascript",
+      "status": "implemented",
+      "notes": "Promise.try helper; targeted tests added.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    }
+  ]
+}

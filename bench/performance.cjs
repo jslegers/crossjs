@@ -1,0 +1,51 @@
+'use strict';
+const { performance } = require('node:perf_hooks');
+const fs = require('node:fs');
+const path = require('node:path');
+const BufferCompat = require('../src/polyfills/node/buffer.cjs');
+const { Blob: CompatBlob } = require('../src/polyfills/web/blob.cjs');
+const { TextEncoder: NativeEncoder } = globalThis;
+const { TextEncoder: CompatEncoder } = require('../src/polyfills/web/text-encoding.cjs');
+
+function measure(name, fn, iterations) {
+  for (let i = 0; i < 3; i++) fn();
+  const samples = [];
+  for (let i = 0; i < 7; i++) {
+    const start = performance.now();
+    for (let n = 0; n < iterations; n++) fn();
+    samples.push((performance.now() - start) / iterations);
+  }
+  samples.sort((a, b) => a - b);
+  return { name, medianMs: Number(samples[3].toFixed(4)), iterations };
+}
+
+const text = ('CrossJS performance: café, Ελληνικά, 日本語, 🙂🚀\n').repeat(12000);
+const payload = new Uint8Array(1024 * 1024);
+for (let i = 0; i < payload.length; i++) payload[i] = i & 255;
+const nativeEncoder = new NativeEncoder();
+const compatEncoder = new CompatEncoder();
+function legacyArrayEncoder(value) {
+  const out = [];
+  for (let i = 0; i < value.length; i++) {
+    let cp = value.charCodeAt(i);
+    if (cp >= 0xD800 && cp <= 0xDBFF) { const low = value.charCodeAt(i + 1); if (low >= 0xDC00 && low <= 0xDFFF) { cp = 0x10000 + ((cp - 0xD800) << 10) + low - 0xDC00; i++; } else cp = 0xFFFD; }
+    else if (cp >= 0xDC00 && cp <= 0xDFFF) cp = 0xFFFD;
+    if (cp < 0x80) out.push(cp);
+    else if (cp < 0x800) out.push(0xC0 | (cp >> 6), 0x80 | (cp & 63));
+    else if (cp < 0x10000) out.push(0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+    else out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+  }
+  return new Uint8Array(out);
+}
+const cases = [
+  measure('TextEncoder native · 0.6 MB text', () => nativeEncoder.encode(text), 30),
+  measure('TextEncoder previous array strategy · 0.6 MB text', () => legacyArrayEncoder(text), 30),
+  measure('TextEncoder optimized fallback · 0.6 MB text', () => compatEncoder.encode(text), 30),
+  measure('Buffer.from hex · 1 MB', () => BufferCompat.from('ab'.repeat(512 * 1024), 'hex'), 8),
+  measure('Blob construction · 1 MB view', () => new CompatBlob([payload]), 30)
+];
+const report = { node: process.version, generatedAt: new Date().toISOString(), results: cases };
+const json = JSON.stringify(report, null, 2);
+fs.mkdirSync(path.join(__dirname, '..', 'reports'), { recursive: true });
+fs.writeFileSync(path.join(__dirname, '..', 'reports', 'rc10-performance.json'), json + '\n');
+console.log(json);

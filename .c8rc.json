@@ -1,0 +1,23 @@
+{
+  "all": true,
+  "include": [
+    "index.mjs",
+    "src/**",
+    "modules/**"
+  ],
+  "exclude": [
+    "modules/web-platform/src/vendor/**",
+    "**/*.d.ts"
+  ],
+  "reporter": [
+    "text-summary",
+    "json-summary",
+    "lcov"
+  ],
+  "reports-dir": "coverage",
+  "check-coverage": true,
+  "lines": 82,
+  "statements": 82,
+  "functions": 63,
+  "branches": 69
+}

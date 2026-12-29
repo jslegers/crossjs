@@ -1,0 +1,48 @@
+/** Minimal IndexedDB promise wrappers with explicit transaction completion. */
+export function requestToPromise(request) {
+  return new Promise((resolve, reject) => {
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("IndexedDB request failed"));
+  });
+}
+
+export function transactionToPromise(transaction) {
+  return new Promise((resolve, reject) => {
+    transaction.oncomplete = () => resolve();
+    transaction.onabort = transaction.onerror = () =>
+      reject(transaction.error || new Error("IndexedDB transaction failed"));
+  });
+}
+
+export function openDatabase(indexedDB, name, version, upgrade) {
+  if (!indexedDB || typeof indexedDB.open !== "function") {
+    return Promise.reject(new Error("IndexedDB is unavailable"));
+  }
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(name, version);
+    request.onupgradeneeded = event => {
+      if (typeof upgrade === "function") upgrade(request.result, event.oldVersion, event.newVersion);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Unable to open database"));
+    request.onblocked = () => reject(new Error("IndexedDB open blocked"));
+  });
+}
+
+export async function getRecord(db, storeName, key) {
+  const tx = db.transaction(storeName, "readonly");
+  return requestToPromise(tx.objectStore(storeName).get(key));
+}
+
+export async function putRecord(db, storeName, value, key) {
+  const tx = db.transaction(storeName, "readwrite");
+  const result = await requestToPromise(tx.objectStore(storeName).put(value, key));
+  await transactionToPromise(tx);
+  return result;
+}
+
+export async function deleteRecord(db, storeName, key) {
+  const tx = db.transaction(storeName, "readwrite");
+  await requestToPromise(tx.objectStore(storeName).delete(key));
+  await transactionToPromise(tx);
+}

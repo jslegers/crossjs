@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "release": "1.0.0-rc.9",
+  "requiredBrowsers": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "apis": [
+    "web.url",
+    "web.streams",
+    "web.fetch",
+    "web.file-api"
+  ],
+  "minimumPassRate": 0.98,
+  "maximumFailedTests": 0,
+  "maximumHarnessErrors": 0,
+  "requirePinnedSuite": true,
+  "requireAllBrowsers": true,
+  "notes": "RC9 release thresholds are fail-closed. Window, worker, any and HTML WPT file types are discovered; static runner limitations and unavailable pinned upstream suites are recorded, never counted as passing."
+}

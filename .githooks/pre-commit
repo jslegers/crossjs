@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+npm run docs
+npm run test:api
+npm run lint
+# Stage generated docs and accuracy report with the commit.
+git add docs/API.md FEATURES.md reports/api-accuracy.json

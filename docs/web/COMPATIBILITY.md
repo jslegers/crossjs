@@ -1,0 +1,21 @@
+# Compatibility
+
+| Area | Current support | Notes |
+|---|---|---|
+| DOM traversal | Adapter helpers | Uses native selector matching; opt-in installer only |
+| Web Storage | Promise adapter | Wraps native Storage; memory implementation for testing/fallback |
+| IndexedDB | Promise wrappers | Requires a native IndexedDB implementation |
+| Cache Storage | Adapter | Requires native Cache Storage |
+| Fetch | Resolver / adapter | Prefers global `fetch` (present in modern browsers & Node 18+) |
+| Streams | Probes + helpers | Identity TransformStream; full polyfill not included |
+| Web Crypto | Adapter | Requires `crypto.subtle` |
+| URL / URLPattern | Helpers | Native preferred; minimal pathname fallback for URLPattern |
+| WebAssembly | Helpers | compile / instantiate wrappers; no software interpreter |
+| Node.js tooling | Node 18+ | Tests, lint, verify, compat report, smoke benchmarks |
+| Legacy browsers | Not certified | Requires external transpilation and real-browser verification |
+| Browser matrix | External | See `browser-tests/web/` for intended Chromium/Firefox/WebKit layout |
+
+This table describes the source included in the v1.1.1 archive.
+
+Streams utilities are portable; a full Streams engine is not embedded (see Deno's 06_streams.js for the scale of a complete implementation).
+Wasm helpers require native WebAssembly; `createWasiContext` is a minimal WASI import object only.

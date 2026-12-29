@@ -1,0 +1,68 @@
+{
+  "profile": "baseline",
+  "runtime": "node",
+  "node": "v22.16.0",
+  "platform": "linux",
+  "at": "2026-12-28T16:08:43.379Z",
+  "benches": [
+    {
+      "name": "sha256-1kb",
+      "iterations": 200,
+      "totalMs": 4.6,
+      "perOpUs": 22.999
+    },
+    {
+      "name": "json-roundtrip",
+      "iterations": 200,
+      "totalMs": 0.238,
+      "perOpUs": 1.191
+    },
+    {
+      "name": "wasm-instantiate-empty",
+      "iterations": 100,
+      "totalMs": 0.1,
+      "perOpUs": 0.996
+    },
+    {
+      "name": "resolveHttpFetch-cached",
+      "iterations": 1000,
+      "totalMs": 0.017,
+      "perOpUs": 0.017
+    }
+  ],
+  "capability": {
+    "webGpu": {
+      "navigatorGpu": false,
+      "GPU": false,
+      "dawnInternalized": false,
+      "wgpuInternalized": false,
+      "pureJsPolyfill": false,
+      "note": "Dawn/wgpu are native (C++/Rust) and are not internalized in CrossJS. Use browser navigator.gpu, optional npm `webgpu` (Dawn node), or external Playwright+Chromium."
+    },
+    "dawn": {
+      "module": null,
+      "source": null,
+      "kind": null,
+      "error": "No Dawn/WebGPU Node binding found. Install optional: `npm install webgpu` (https://github.com/dawn-gpu/node-webgpu). Dawn/wgpu binaries are not shipped inside CrossJS."
+    },
+    "wasm": {
+      "present": true,
+      "compile": true,
+      "instantiate": true,
+      "instantiateStreaming": true,
+      "validate": true,
+      "softwareInterpreter": false,
+      "wasmtimeEmbedded": false,
+      "wasmtimeReason": "Wasmtime is a native Rust runtime and cannot be internalized as pure JS. Install the Wasmtime CLI/library for your OS, or use host WebAssembly.",
+      "hostWebAssembly": true
+    },
+    "wasmEngine": {
+      "hostWebAssembly": true,
+      "wasmtimeCli": false,
+      "wasmtimeBinding": false,
+      "engine": "host-webassembly",
+      "runWithWasmtime": null
+    },
+    "fetchSource": "native"
+  }
+}

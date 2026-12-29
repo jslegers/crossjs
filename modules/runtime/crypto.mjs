@@ -1,0 +1,3 @@
+'use strict';
+export function createCrypto(provider=globalThis.crypto){if(!provider?.subtle)throw new Error('Web Crypto is unavailable; provide a Crypto provider');return {subtle:provider.subtle,getRandomValues(a){if(!ArrayBuffer.isView(a)||a instanceof DataView)throw new TypeError('Expected an integer typed array');return provider.getRandomValues(a);},randomUUID(){if(provider.randomUUID)return provider.randomUUID();const b=new Uint8Array(16);provider.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;}};}
+export default {createCrypto};

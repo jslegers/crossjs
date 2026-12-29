@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "publicJSDocEntries": 50,
+  "registeredFeatures": 27,
+  "compatibilityRecords": 31,
+  "packageExports": 83,
+  "errors": [],
+  "warnings": []
+}

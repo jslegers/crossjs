@@ -1,0 +1,63 @@
+'use strict';
+// src/polyfills/**/*.cjs is the single source; the matching modules/**/*.mjs is generated.
+// node/stream and web/fetch still differ between builds and are maintained by hand.
+// `--check` fails instead of writing when a generated file is stale.
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..'), from = path.join(root, 'src/polyfills/es'), to = path.join(root, 'modules/es');
+const stale = [];
+function emit(target, out) {
+  if (fs.existsSync(target) && fs.readFileSync(target, 'utf8') === out) return;
+  if (process.argv.includes('--check')) stale.push(path.relative(root, target));
+  else fs.writeFileSync(target, out);
+}
+for (const file of fs.readdirSync(from).filter(f => f.endsWith('.cjs'))) {
+  const names = Object.keys(require(path.join(from, file)));
+  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';\n/m, '').trimEnd();
+  const out = `// GENERATED from src/polyfills/es/${file} by scripts/generate-esm.cjs. Do not edit.
+const module = { exports: {} };
+// Wrapped so the CommonJS declarations cannot collide with the export names below.
+(function (module, exports) {
+${body}
+})(module, module.exports);
+
+export default module.exports;
+export const { ${names.join(', ')} } = module.exports;
+`;
+  const target = path.join(to, file.replace(/\.cjs$/, '.mjs'));
+  emit(target, out);
+}
+// Node and Web modules: [named exports, name under which module.exports itself is exported].
+const shared = {
+  'node/buffer': [[], 'BufferCompat'], 'node/events': [[], 'EventEmitter'],
+  'node/os': [[]], 'node/path': [[]], 'node/process': [[]], 'node/string-decoder': [[]],
+  'node/timers': [[]], 'node/util': [[]],
+  'web/abort-controller': [['AbortController', 'AbortSignal', 'detect', 'install']],
+  'web/blob': [['Blob', 'File', 'available', 'detect', 'install']],
+  'web/form-data': [['FormData']],
+  'web/streams': [['ReadableStream', 'TransformStream', 'WritableStream', 'transferArrayBuffer']],
+  'web/text-encoding': [['TextDecoder', 'TextEncoder', 'detect', 'install']],
+  'web/url': [['URL', 'URLSearchParams']]
+};
+for (const [id, [names, self]] of Object.entries(shared)) {
+  const source = `src/polyfills/${id}.cjs`, imports = new Map();
+  // Sibling require() calls become static imports.
+  const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';\n/m, '')
+    .replace(/require\('\.\/([\w-]+)\.cjs'\)/g, (_, dep) => {
+      const local = '__' + dep.replace(/-/g, '_');
+      imports.set(dep, local);
+      return local;
+    }).trimEnd();
+  if (/\brequire\(/.test(body)) throw new Error(`${source}: only sibling require() calls can be generated`);
+  const head = [...imports].map(([dep, local]) => `import ${local} from './${dep}.mjs';\n`).join('');
+  const alias = self ? `export const ${self} = module.exports;\n` : '';
+  const named = names.length ? `export const { ${names.join(', ')} } = module.exports;\n` : '';
+  emit(path.join(root, 'modules', id + '.mjs'), `// GENERATED from ${source} by scripts/generate-esm.cjs. Do not edit.
+${head}const module = { exports: {} };
+(function (module, exports) {
+${body}
+})(module, module.exports);
+
+export default module.exports;
+${alias}${named}`);
+}
+if (stale.length) { console.error('Stale generated files (run npm run generate): ' + stale.join(', ')); process.exit(1); }

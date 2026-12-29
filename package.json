@@ -1,0 +1,423 @@
+{
+  "name": "crossjs",
+  "version": "1.0.0-rc.21",
+  "description": "Unified CrossJS: modular pure-JS ES/Node/Web polyfills + native-first Web adapters (modules/web) with shared install/capabilities API.",
+  "license": "MIT",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "browser": "./browser.mjs",
+  "types": "./types/index.d.ts",
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "browser.mjs",
+    "browser.js",
+    "runtime.cjs",
+    "runtime.mjs",
+    "modules/",
+    "src/",
+    "types/",
+    "compatibility.json",
+    "README.md",
+    "CHANGELOG.md",
+    "FEATURES.md",
+    "LICENSE",
+    "docs/LIMITATIONS.md",
+    "docs/API.md",
+    "examples/",
+    "docs/web/API.md",
+    "docs/web/STRATEGY.md",
+    "docs/web/ARCHITECTURE.md",
+    "!modules/web/src/vendor/undici/types/"
+  ],
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "npm run test:generated && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
+    "test:node": "node scripts/run-node-tests.cjs regression",
+    "test:node-parity": "node scripts/run-node-tests.cjs parity",
+    "test:esm": "node scripts/test-esm-graph.cjs",
+    "test:test262": "node conformance/run-test262.cjs",
+    "test:wpt": "node conformance/run-wpt.cjs",
+    "test:browser": "node conformance/run-browser.cjs",
+    "test:bundle": "npm run build && node scripts/test-bundle.cjs",
+    "report:compatibility": "node conformance/report.cjs",
+    "test:compat": "node scripts/validate-compatibility.cjs",
+    "lint": "node scripts/check-syntax.cjs",
+    "docs": "node scripts/generate-docs.cjs",
+    "prepack": "npm run docs && npm run test:api",
+    "suites:fetch": "node conformance/fetch-suites.cjs",
+    "verify:release": "node conformance/report.cjs --gate",
+    "test:web": "node --test test/web/*.test.cjs test/web/*.test.mjs",
+    "bench:performance": "node bench/performance.cjs",
+    "docs:check": "npm run docs && npm run test:api",
+    "test:api": "node scripts/check-api.cjs",
+    "test:coverage": "c8 npm test",
+    "test:quality": "npm run lint && npm run test:api && npm run test:traceability && npm run test:coverage",
+    "setup:hooks": "node scripts/setup-hooks.cjs",
+    "test:traceability": "node scripts/check-traceability.cjs",
+    "docs:web": "node scripts/web/generate-api-docs.mjs",
+    "verify:web": "npm run docs:web && npm run test:web",
+    "report:web:compat": "node scripts/web/compat-report.mjs",
+    "lint:web": "node scripts/web/lint.mjs",
+    "verify:web:release": "node scripts/web/verify-release.mjs",
+    "bench:web": "node bench/web/smoke.mjs",
+    "bench:web:arch": "node bench/web/perf-arch.mjs",
+    "bench:web:compare": "node bench/web/compare.mjs --profile=baseline",
+    "test:web:browser:chromium": "node browser-tests/web/smoke.mjs chromium",
+    "test:web:browser:firefox": "node browser-tests/web/smoke.mjs firefox",
+    "test:web:browser:webkit": "node browser-tests/web/smoke.mjs webkit",
+    "test:web:browser:matrix": "node browser-tests/web/run-matrix.mjs --project=chromium",
+    "bench:web:summarize": "node bench/web/summarize-ci.mjs",
+    "examples:web": "node examples/web/01-install-all.mjs && node examples/web/03-dom-min.mjs && node examples/web/04-streams-formdata.mjs && node examples/web/05-wasm-wasi.mjs && node examples/web/06-broadcast-locks.mjs",
+    "examples:runtime": "node examples/runtime/01-selective-install.mjs && node examples/runtime/02-virtual-fs.mjs && node examples/runtime/03-persistent-snapshot.mjs && node examples/runtime/05-cli-runner.mjs && node examples/runtime/06-crypto-and-compression.mjs && node examples/runtime/07-version-ranges.mjs && node examples/runtime/08-virtual-fs-links-and-metadata.mjs && node examples/runtime/09-virtual-fs-descriptors-and-watchers.mjs",
+    "test:examples": "npm run examples:runtime",
+    "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
+    "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
+    "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
+    "generate": "node scripts/generate-esm.cjs",
+    "test:generated": "node scripts/generate-esm.cjs --check",
+    "bench": "node bench/suite.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "require": "./index.cjs",
+      "import": "./index.mjs"
+    },
+    "./browser": "./browser.mjs",
+    "./node/path": {
+      "require": "./modules/node/path.cjs",
+      "import": "./modules/node/path.mjs"
+    },
+    "./node/timers": {
+      "require": "./modules/node/timers.cjs",
+      "import": "./modules/node/timers.mjs"
+    },
+    "./compatibility": "./compatibility.json",
+    "./es/array-at": {
+      "require": "./modules/es/array-at.cjs",
+      "import": "./modules/es/array-at.mjs"
+    },
+    "./es/object-has-own": {
+      "require": "./modules/es/object-has-own.cjs",
+      "import": "./modules/es/object-has-own.mjs"
+    },
+    "./es/string-replace-all": {
+      "require": "./modules/es/string-replace-all.cjs",
+      "import": "./modules/es/string-replace-all.mjs"
+    },
+    "./es/promise-with-resolvers": {
+      "require": "./modules/es/promise-with-resolvers.cjs",
+      "import": "./modules/es/promise-with-resolvers.mjs"
+    },
+    "./node/events": {
+      "require": "./modules/node/events.cjs",
+      "import": "./modules/node/events.mjs"
+    },
+    "./node/buffer": {
+      "require": "./modules/node/buffer.cjs",
+      "import": "./modules/node/buffer.mjs"
+    },
+    "./web/polyfills/text-encoding": {
+      "require": "./modules/web/text-encoding.cjs",
+      "import": "./modules/web/text-encoding.mjs"
+    },
+    "./node/stream": {
+      "require": "./modules/node/stream.cjs",
+      "import": "./modules/node/stream.mjs"
+    },
+    "./node/process": {
+      "require": "./modules/node/process.cjs",
+      "import": "./modules/node/process.mjs"
+    },
+    "./node/util": {
+      "require": "./modules/node/util.cjs",
+      "import": "./modules/node/util.mjs"
+    },
+    "./node/os": {
+      "require": "./modules/node/os.cjs",
+      "import": "./modules/node/os.mjs"
+    },
+    "./node/string-decoder": {
+      "require": "./modules/node/string-decoder.cjs",
+      "import": "./modules/node/string-decoder.mjs"
+    },
+    "./web/polyfills/abort-controller": {
+      "require": "./modules/web/abort-controller.cjs",
+      "import": "./modules/web/abort-controller.mjs"
+    },
+    "./web/polyfills/fetch": {
+      "require": "./modules/web/fetch.cjs",
+      "import": "./modules/web/fetch.mjs"
+    },
+    "./web/polyfills/streams": {
+      "require": "./modules/web/streams.cjs",
+      "import": "./modules/web/streams.mjs"
+    },
+    "./web/polyfills/url": {
+      "require": "./modules/web/url.cjs",
+      "import": "./modules/web/url.mjs"
+    },
+    "./web/polyfills/blob": {
+      "require": "./modules/web/blob.cjs",
+      "import": "./modules/web/blob.mjs"
+    },
+    "./web/polyfills/form-data": {
+      "require": "./modules/web/form-data.cjs",
+      "import": "./modules/web/form-data.mjs"
+    },
+    "./runtime": {
+      "types": "./types/runtime.d.ts",
+      "require": "./runtime.cjs",
+      "import": "./runtime.mjs"
+    },
+    "./node/querystring": {
+      "types": "./types/node-querystring.d.ts",
+      "require": "./modules/node/querystring.cjs",
+      "import": "./modules/node/querystring.mjs"
+    },
+    "./node/assert": {
+      "types": "./types/node-assert.d.ts",
+      "require": "./modules/node/assert.cjs",
+      "import": "./modules/node/assert.mjs"
+    },
+    "./node/fs": {
+      "types": "./types/node-fs.d.ts",
+      "require": "./modules/node/fs.cjs",
+      "import": "./modules/node/fs.mjs"
+    },
+    "./runtime/persistent-fs": {
+      "require": "./modules/runtime/persistent-fs.cjs",
+      "import": "./modules/runtime/persistent-fs.mjs"
+    },
+    "./es/array-to-reversed": {
+      "require": "./modules/es/array-to-reversed.cjs",
+      "import": "./modules/es/array-to-reversed.mjs"
+    },
+    "./es/array-to-sorted": {
+      "require": "./modules/es/array-to-sorted.cjs",
+      "import": "./modules/es/array-to-sorted.mjs"
+    },
+    "./es/array-to-spliced": {
+      "require": "./modules/es/array-to-spliced.cjs",
+      "import": "./modules/es/array-to-spliced.mjs"
+    },
+    "./es/array-with": {
+      "require": "./modules/es/array-with.cjs",
+      "import": "./modules/es/array-with.mjs"
+    },
+    "./es/object-group-by": {
+      "require": "./modules/es/object-group-by.cjs",
+      "import": "./modules/es/object-group-by.mjs"
+    },
+    "./es/map-group-by": {
+      "require": "./modules/es/map-group-by.cjs",
+      "import": "./modules/es/map-group-by.mjs"
+    },
+    "./es/promise-try": {
+      "require": "./modules/es/promise-try.cjs",
+      "import": "./modules/es/promise-try.mjs"
+    },
+    "./web": {
+      "types": "./types/web.d.ts",
+      "import": "./modules/web/index.mjs",
+      "require": "./modules/web/index.cjs"
+    },
+    "./web/core": {
+      "import": "./modules/web/src/core.js",
+      "require": "./modules/web/cjs/core.cjs"
+    },
+    "./web/install": {
+      "import": "./modules/web/src/install.js",
+      "require": "./modules/web/cjs/install.cjs"
+    },
+    "./web/platform": {
+      "import": "./modules/web/src/platform.js",
+      "require": "./modules/web/cjs/platform.cjs"
+    },
+    "./web/abort": {
+      "import": "./modules/web/src/abort.js",
+      "require": "./modules/web/cjs/abort.cjs"
+    },
+    "./web/api-manifest": {
+      "import": "./modules/web/src/api-manifest.js",
+      "require": "./modules/web/cjs/api-manifest.cjs"
+    },
+    "./web/base64": {
+      "import": "./modules/web/src/base64.js",
+      "require": "./modules/web/cjs/base64.cjs"
+    },
+    "./web/blob": {
+      "import": "./modules/web/src/blob.js",
+      "require": "./modules/web/cjs/blob.cjs"
+    },
+    "./web/broadcast-channel": {
+      "import": "./modules/web/src/broadcast-channel.js",
+      "require": "./modules/web/cjs/broadcast-channel.cjs"
+    },
+    "./web/browser-apis": {
+      "import": "./modules/web/src/browser-apis.js",
+      "require": "./modules/web/cjs/browser-apis.cjs"
+    },
+    "./web/cache": {
+      "import": "./modules/web/src/cache.js",
+      "require": "./modules/web/cjs/cache.cjs"
+    },
+    "./web/custom-elements": {
+      "import": "./modules/web/src/custom-elements.js",
+      "require": "./modules/web/cjs/custom-elements.cjs"
+    },
+    "./web/dom-min": {
+      "import": "./modules/web/src/dom-min.js",
+      "require": "./modules/web/cjs/dom-min.cjs"
+    },
+    "./web/dom-parser": {
+      "import": "./modules/web/src/dom-parser.js",
+      "require": "./modules/web/cjs/dom-parser.cjs"
+    },
+    "./web/dom-traversal": {
+      "import": "./modules/web/src/dom-traversal.js",
+      "require": "./modules/web/cjs/dom-traversal.cjs"
+    },
+    "./web/encoding": {
+      "import": "./modules/web/src/encoding.js",
+      "require": "./modules/web/cjs/encoding.cjs"
+    },
+    "./web/events": {
+      "import": "./modules/web/src/events.js",
+      "require": "./modules/web/cjs/events.cjs"
+    },
+    "./web/eventsource": {
+      "import": "./modules/web/src/eventsource.js",
+      "require": "./modules/web/cjs/eventsource.cjs"
+    },
+    "./web/fetch-http": {
+      "import": "./modules/web/src/fetch-http.js",
+      "require": "./modules/web/cjs/fetch-http.cjs"
+    },
+    "./web/fetch": {
+      "import": "./modules/web/src/fetch-http.js",
+      "require": "./modules/web/cjs/fetch-http.cjs"
+    },
+    "./web/formdata": {
+      "import": "./modules/web/src/formdata.js",
+      "require": "./modules/web/cjs/formdata.cjs"
+    },
+    "./web/headers": {
+      "import": "./modules/web/src/headers.js",
+      "require": "./modules/web/cjs/headers.cjs"
+    },
+    "./web/indexeddb": {
+      "import": "./modules/web/src/indexeddb.js",
+      "require": "./modules/web/cjs/indexeddb.cjs"
+    },
+    "./web/locks": {
+      "import": "./modules/web/src/locks.js",
+      "require": "./modules/web/cjs/locks.cjs"
+    },
+    "./web/message-channel": {
+      "import": "./modules/web/src/message-channel.js",
+      "require": "./modules/web/cjs/message-channel.cjs"
+    },
+    "./web/node-adapters": {
+      "import": "./modules/web/src/node-adapters.js",
+      "require": "./modules/web/cjs/node-adapters.cjs"
+    },
+    "./web/observers": {
+      "import": "./modules/web/src/observers.js",
+      "require": "./modules/web/cjs/observers.cjs"
+    },
+    "./web/performance-api": {
+      "import": "./modules/web/src/performance-api.js",
+      "require": "./modules/web/cjs/performance-api.cjs"
+    },
+    "./web/permissions-stub": {
+      "import": "./modules/web/src/permissions-stub.js",
+      "require": "./modules/web/cjs/permissions-stub.cjs"
+    },
+    "./web/queue-microtask": {
+      "import": "./modules/web/src/queue-microtask.js",
+      "require": "./modules/web/cjs/queue-microtask.cjs"
+    },
+    "./web/request-animation-frame": {
+      "import": "./modules/web/src/request-animation-frame.js",
+      "require": "./modules/web/cjs/request-animation-frame.cjs"
+    },
+    "./web/resolver-cache": {
+      "import": "./modules/web/src/resolver-cache.js",
+      "require": "./modules/web/cjs/resolver-cache.cjs"
+    },
+    "./web/storage-persist": {
+      "import": "./modules/web/src/storage-persist.js",
+      "require": "./modules/web/cjs/storage-persist.cjs"
+    },
+    "./web/storage": {
+      "import": "./modules/web/src/storage.js",
+      "require": "./modules/web/cjs/storage.cjs"
+    },
+    "./web/streams-min": {
+      "import": "./modules/web/src/streams-min.js",
+      "require": "./modules/web/cjs/streams-min.cjs"
+    },
+    "./web/streams": {
+      "import": "./modules/web/src/streams.js",
+      "require": "./modules/web/cjs/streams.cjs"
+    },
+    "./web/structured-clone": {
+      "import": "./modules/web/src/structured-clone.js",
+      "require": "./modules/web/cjs/structured-clone.cjs"
+    },
+    "./web/undici-vendor": {
+      "import": "./modules/web/src/undici-vendor.js",
+      "require": "./modules/web/cjs/undici-vendor.cjs"
+    },
+    "./web/url": {
+      "import": "./modules/web/src/url.js",
+      "require": "./modules/web/cjs/url.cjs"
+    },
+    "./web/urlpattern-full": {
+      "import": "./modules/web/src/urlpattern-full.js",
+      "require": "./modules/web/cjs/urlpattern-full.cjs"
+    },
+    "./web/wasm": {
+      "import": "./modules/web/src/wasm.js",
+      "require": "./modules/web/cjs/wasm.cjs"
+    },
+    "./web/wasmtime-bridge": {
+      "import": "./modules/web/src/wasmtime-bridge.js",
+      "require": "./modules/web/cjs/wasmtime-bridge.cjs"
+    },
+    "./web/webcrypto": {
+      "import": "./modules/web/src/webcrypto.js",
+      "require": "./modules/web/cjs/webcrypto.cjs"
+    },
+    "./web/webgpu": {
+      "import": "./modules/web/src/webgpu.js",
+      "require": "./modules/web/cjs/webgpu.cjs"
+    },
+    "./web/websocket": {
+      "import": "./modules/web/src/websocket.js",
+      "require": "./modules/web/cjs/websocket.cjs"
+    },
+    "./web/worker-node": {
+      "import": "./modules/web/src/worker-node.js",
+      "require": "./modules/web/cjs/worker-node.cjs"
+    },
+    "./web/xhr": {
+      "import": "./modules/web/src/xhr.js",
+      "require": "./modules/web/cjs/xhr.cjs"
+    },
+    "./web/dom": {
+      "import": "./modules/web/src/dom-min.js",
+      "require": "./modules/web/cjs/dom-min.cjs"
+    }
+  },
+  "sideEffects": false,
+  "devDependencies": {
+    "c8": "12.0.0",
+    "playwright": "1.63.0"
+  }
+}

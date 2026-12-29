@@ -1,0 +1,1052 @@
+# Cross Web — API reference
+
+_Auto-generated from JSDoc and exports in `modules/web/src/`._
+
+## Export index
+
+| Symbol | Module | File |
+|--------|--------|------|
+| `_resetUndiciCache` | undici-vendor | `undici-vendor.js` |
+| `abortSupport` | abort | `abort.js` |
+| `abortTimeout` | abort | `abort.js` |
+| `atobPolyfill` | base64 | `base64.js` |
+| `attachShadow` | custom-elements | `custom-elements.js` |
+| `btoaPolyfill` | base64 | `base64.js` |
+| `ByteLengthQueuingStrategy` | streams-min | `streams-min.js` |
+| `cached` | resolver-cache | `resolver-cache.js` |
+| `clearResolverCache` | resolver-cache | `resolver-cache.js` |
+| `closest` | dom-traversal | `dom-traversal.js` |
+| `compileWasm` | wasm | `wasm.js` |
+| `concatReadableStreams` | streams | `streams.js` |
+| `CountQueuingStrategy` | streams-min | `streams-min.js` |
+| `createAbortController` | abort | `abort.js` |
+| `createBlob` | blob | `blob.js` |
+| `createBroadcastChannel` | broadcast-channel | `broadcast-channel.js` |
+| `createCacheAdapter` | cache | `cache.js` |
+| `createComment` | dom-min | `dom-min.js` |
+| `createCustomElementRegistry` | custom-elements | `custom-elements.js` |
+| `createDocument` | dom-min | `dom-min.js` |
+| `createDocumentFragment` | dom-min | `dom-min.js` |
+| `createDOMParser` | dom-parser | `dom-parser.js` |
+| `createElement` | dom-min | `dom-min.js` |
+| `createEvent` | events | `events.js` |
+| `createEventSource` | eventsource | `eventsource.js` |
+| `createEventTarget` | events | `events.js` |
+| `createFetchAdapter` | fetch | `fetch.js` |
+| `createFile` | blob | `blob.js` |
+| `createFileReader` | blob | `blob.js` |
+| `createFileStorage` | storage-persist | `storage-persist.js` |
+| `createFormData` | formdata | `formdata.js` |
+| `createHeaders` | headers | `headers.js` |
+| `createIdentityTransform` | streams | `streams.js` |
+| `createIntersectionObserver` | observers | `observers.js` |
+| `createLocks` | locks | `locks.js` |
+| `createMemoryStorage` | storage | `storage.js` |
+| `createMemoryStoragePersist` | storage-persist | `storage-persist.js` |
+| `createMessageChannel` | message-channel | `message-channel.js` |
+| `createMutationObserver` | observers | `observers.js` |
+| `createNodeCompatGlobal` | node-adapters | `node-adapters.js` |
+| `createNodeWorker` | worker-node | `worker-node.js` |
+| `createPerformance` | performance-api | `performance-api.js` |
+| `createPerformanceObserver` | observers | `observers.js` |
+| `createPermissions` | permissions-stub | `permissions-stub.js` |
+| `createResizeObserver` | observers | `observers.js` |
+| `createStorageAdapter` | storage | `storage.js` |
+| `createTextDecoder` | encoding | `encoding.js` |
+| `createTextEncoder` | encoding | `encoding.js` |
+| `createTextNode` | dom-min | `dom-min.js` |
+| `createURL` | url | `url.js` |
+| `createURLPattern` | url | `url.js` |
+| `createURLPatternFull` | urlpattern-full | `urlpattern-full.js` |
+| `createURLSearchParams` | url | `url.js` |
+| `createWasiContext` | wasm | `wasm.js` |
+| `createWebCryptoAdapter` | webcrypto | `webcrypto.js` |
+| `createXMLHttpRequest` | xhr | `xhr.js` |
+| `deleteRecord` | indexeddb | `indexeddb.js` |
+| `domMinSupport` | dom-min | `dom-min.js` |
+| `encodingSupport` | encoding | `encoding.js` |
+| `ensureHttp` | fetch-http | `fetch-http.js` |
+| `ensurePlatform` | platform | `platform.js` |
+| `ensureStreams` | streams | `streams.js` |
+| `ensureWebCrypto` | webcrypto | `webcrypto.js` |
+| `eventTargetSupport` | events | `events.js` |
+| `featureReport` | install | `install.js` |
+| `getCrypto` | webcrypto | `webcrypto.js` |
+| `getFetch` | fetch | `fetch.js` |
+| `getQueueMicrotask` | queue-microtask | `queue-microtask.js` |
+| `getReadableStream` | streams | `streams.js` |
+| `getRecord` | indexeddb | `indexeddb.js` |
+| `getRuntimeGlobal` | node-adapters | `node-adapters.js` |
+| `getTransformStream` | streams | `streams.js` |
+| `getUndiciFetch` | undici-vendor | `undici-vendor.js` |
+| `getUndiciWebSocket` | undici-vendor | `undici-vendor.js` |
+| `getURLPattern` | url | `url.js` |
+| `getWebAssembly` | wasm | `wasm.js` |
+| `getWebSocket` | websocket | `websocket.js` |
+| `getWritableStream` | streams | `streams.js` |
+| `headersSupport` | headers | `headers.js` |
+| `httpSupport` | fetch-http | `fetch-http.js` |
+| `installAbort` | abort | `abort.js` |
+| `installAll` | install | `install.js` |
+| `installAnimationFrame` | request-animation-frame | `request-animation-frame.js` |
+| `installBase64` | base64 | `base64.js` |
+| `installBlob` | blob | `blob.js` |
+| `installBroadcastChannel` | broadcast-channel | `broadcast-channel.js` |
+| `installCustomElements` | custom-elements | `custom-elements.js` |
+| `installDawnGpu` | webgpu | `webgpu.js` |
+| `installDomMin` | dom-min | `dom-min.js` |
+| `installDOMParser` | dom-parser | `dom-parser.js` |
+| `installDOMTraversal` | dom-traversal | `dom-traversal.js` |
+| `installEncoding` | encoding | `encoding.js` |
+| `installEventSource` | eventsource | `eventsource.js` |
+| `installEventTarget` | events | `events.js` |
+| `installFormData` | formdata | `formdata.js` |
+| `installHeaders` | headers | `headers.js` |
+| `installLocks` | locks | `locks.js` |
+| `installMessageChannel` | message-channel | `message-channel.js` |
+| `installMinimalStreams` | streams-min | `streams-min.js` |
+| `installObservers` | observers | `observers.js` |
+| `installPerformance` | performance-api | `performance-api.js` |
+| `installPermissions` | permissions-stub | `permissions-stub.js` |
+| `installQueueMicrotask` | queue-microtask | `queue-microtask.js` |
+| `installStorage` | storage-persist | `storage-persist.js` |
+| `installStructuredClone` | structured-clone | `structured-clone.js` |
+| `installURLPattern` | urlpattern-full | `urlpattern-full.js` |
+| `installWebGpu` | webgpu | `webgpu.js` |
+| `installWebSocket` | websocket | `websocket.js` |
+| `installWorker` | worker-node | `worker-node.js` |
+| `installXHR` | xhr | `xhr.js` |
+| `instantiateStreaming` | wasm | `wasm.js` |
+| `instantiateWasm` | wasm | `wasm.js` |
+| `isNode` | node-adapters | `node-adapters.js` |
+| `loadVendoredUndici` | undici-vendor | `undici-vendor.js` |
+| `matches` | dom-traversal | `dom-traversal.js` |
+| `MISSING_FEATURES` | api-manifest | `api-manifest.js` |
+| `openCache` | cache | `cache.js` |
+| `openDatabase` | indexeddb | `indexeddb.js` |
+| `parseHTML` | dom-min | `dom-min.js` |
+| `platformMatrix` | platform | `platform.js` |
+| `PUBLIC_API_SYMBOLS` | api-manifest | `api-manifest.js` |
+| `putRecord` | indexeddb | `indexeddb.js` |
+| `querySelectorAll` | dom-traversal | `dom-traversal.js` |
+| `queueMicrotaskSupport` | queue-microtask | `queue-microtask.js` |
+| `ReadableStream` | streams-min | `streams-min.js` |
+| `readableStreamFrom` | streams | `streams.js` |
+| `readStreamToUint8Array` | streams | `streams.js` |
+| `requestLock` | locks | `locks.js` |
+| `requestToPromise` | indexeddb | `indexeddb.js` |
+| `requestWebGpuDevice` | webgpu | `webgpu.js` |
+| `resolveFetch` | fetch | `fetch.js` |
+| `resolveFetchWithHeaders` | fetch | `fetch.js` |
+| `resolveHttpFetch` | fetch-http | `fetch-http.js` |
+| `resolveWasmEngine` | platform | `platform.js` |
+| `resolveWebGpu` | webgpu | `webgpu.js` |
+| `resolveWebSocket` | websocket | `websocket.js` |
+| `runtimeReport` | node-adapters | `node-adapters.js` |
+| `runWasiModule` | wasmtime-bridge | `wasmtime-bridge.js` |
+| `runWasmtimeCli` | platform | `platform.js` |
+| `streamsSupport` | streams | `streams.js` |
+| `structuredClonePolyfill` | structured-clone | `structured-clone.js` |
+| `structuredCloneSupport` | structured-clone | `structured-clone.js` |
+| `structuredCloneSync` | structured-clone | `structured-clone.js` |
+| `transactionToPromise` | indexeddb | `indexeddb.js` |
+| `TransformStream` | streams-min | `streams-min.js` |
+| `tryLoadDawn` | webgpu | `webgpu.js` |
+| `tryLoadWasmtime` | wasmtime-bridge | `wasmtime-bridge.js` |
+| `urlSupport` | url | `url.js` |
+| `wasmSupport` | wasm | `wasm.js` |
+| `wasmtimeSupport` | wasmtime-bridge | `wasmtime-bridge.js` |
+| `webCryptoSupport` | webcrypto | `webcrypto.js` |
+| `webGpuSupport` | webgpu | `webgpu.js` |
+| `webRtcSupport` | permissions-stub | `permissions-stub.js` |
+| `webSocketSupport` | websocket | `websocket.js` |
+| `WritableStream` | streams-min | `streams-min.js` |
+
+## Modules
+
+### `abort.js` (abort)
+
+AbortController / AbortSignal polyfill (pure JS). Prefer native; install only when missing.
+
+**Functions:** `abortSupport`, `createAbortController`, `abortTimeout`, `installAbort`
+
+#### abortSupport
+
+```
+AbortController / AbortSignal polyfill (pure JS).
+Prefer native; install only when missing.
+/
+```
+
+#### abortTimeout
+
+```
+AbortSignal.timeout(ms) style helper (works with native or polyfill signal). */
+```
+
+#### installAbort
+
+```
+Opt-in installer for AbortController / AbortSignal on a target global.
+/
+```
+
+### `api-manifest.js` (api-manifest)
+
+Canonical list of public API symbols for completeness tests and docs. Keep in sync with browser-apis.js re-exports (tested in CI).
+
+### `base64.js` (base64)
+
+atob / btoa polyfills for non-browser runtimes.
+
+**Functions:** `btoaPolyfill`, `atobPolyfill`, `installBase64`
+
+#### btoaPolyfill
+
+```
+@param {string} str
+@returns {string}
+/
+```
+
+#### atobPolyfill
+
+```
+@param {string} str
+@returns {string}
+/
+```
+
+#### installBase64
+
+```
+@param {typeof globalThis} [target]
+/
+```
+
+### `blob.js` (blob)
+
+**Functions:** `createBlob`, `createFile`, `createFileReader`, `installBlob`
+
+### `broadcast-channel.js` (broadcast-channel)
+
+**Functions:** `createBroadcastChannel`, `installBroadcastChannel`
+
+#### createBroadcastChannel
+
+```
+@module broadcast-channel
+/
+```
+
+#### createBroadcastChannel
+
+```
+BroadcastChannel pure-JS (same-realm / process bus) */
+```
+
+### `cache.js` (cache)
+
+Cache Storage adapter. Does not emulate HTTP cache semantics when unavailable.
+
+**Functions:** `createCacheAdapter`, `openCache`
+
+#### createCacheAdapter
+
+```
+Cache Storage adapter. Does not emulate HTTP cache semantics when unavailable. */
+```
+
+### `core.js` (core)
+
+Lightweight entry: install + featureReport + common pure-JS APIs. Does not re-export platform/undici (use main barrel or /platform for those).
+
+#### featureReport
+
+```
+@module core
+Lightweight entry: install + featureReport + common pure-JS APIs.
+Does not re-export platform/undici (use main barrel or /platform for those).
+/
+```
+
+### `custom-elements.js` (custom-elements)
+
+Lightweight Custom Elements + Shadow DOM registry (no layout). Prefer native browser implementations when present.
+
+**Functions:** `createCustomElementRegistry`, `attachShadow`, `installCustomElements`
+
+#### createCustomElementRegistry
+
+```
+Create an in-memory customElements registry.
+@returns {CustomElementRegistryLite}
+/
+```
+
+#### attachShadow
+
+```
+Attach a minimal open shadow root to a host element-like object.
+@param {object} host
+@param {{mode?: string}} [init]
+/
+```
+
+#### installCustomElements
+
+```
+@param {typeof globalThis} [target]
+/
+```
+
+### `dom-min.js` (dom-min)
+
+Minimal pure-JS DOM (Document / Element / Text / fragment). Design informed by linkedom (MIT) — original CrossJS implementation. NOT a full browser engine. No layout, CSSOM, canvas, WebGL, or HTML parsing parity with Chromium/Firefox/WebKit. Playwright cannot be internalized for DOM: it automates real browsers and requires external browser binaries. jsdom is a large multi-package DOM implementation and is not vendored here (zero production dependencies). Use this for light SSR / testing. For 100% DOM, run in a real browser (or drive one via Playwright externally).
+
+**Functions:** `createTextNode`, `createComment`, `createElement`, `createDocumentFragment`, `createDocument`, `parseHTML`, `domMinSupport`, `installDomMin`
+
+#### parseHTML
+
+```
+Very small HTML subset parser (tags + text). Not a full HTML5 parser. */
+```
+
+### `dom-parser.js` (dom-parser)
+
+DOMParser subset using parseHTML (text/html only).
+
+**Functions:** `createDOMParser`, `installDOMParser`
+
+#### createDOMParser
+
+```
+@returns {{ parseFromString: (str: string, type: string) => object }}
+/
+```
+
+#### installDOMParser
+
+```
+@param {typeof globalThis} [target]
+/
+```
+
+### `dom-traversal.js` (dom-traversal)
+
+Safe, opt-in DOM compatibility helpers. These helpers do not replace native browser implementations.
+
+**Functions:** `matches`, `closest`, `querySelectorAll`, `installDOMTraversal`
+
+#### matches
+
+```
+Safe, opt-in DOM compatibility helpers.
+These helpers do not replace native browser implementations.
+/
+```
+
+### `encoding.js` (encoding)
+
+TextEncoder / TextDecoder pure-JS fallbacks (UTF-8 only). Prefer native implementations.
+
+**Functions:** `encodingSupport`, `createTextEncoder`, `createTextDecoder`, `installEncoding`
+
+#### encodingSupport
+
+```
+TextEncoder / TextDecoder pure-JS fallbacks (UTF-8 only).
+Prefer native implementations.
+/
+```
+
+### `events.js` (events)
+
+Minimal EventTarget polyfill (pure JS). Sufficient for basic addEventListener / dispatchEvent / removeEventListener.
+
+**Functions:** `eventTargetSupport`, `createEventTarget`, `createEvent`, `installEventTarget`
+
+#### eventTargetSupport
+
+```
+Minimal EventTarget polyfill (pure JS).
+Sufficient for basic addEventListener / dispatchEvent / removeEventListener.
+/
+```
+
+### `eventsource.js` (eventsource)
+
+**Functions:** `createEventSource`, `installEventSource`
+
+#### createEventSource
+
+```
+@module eventsource
+/
+```
+
+#### createEventSource
+
+```
+EventSource (SSE) — try undici, else pure-JS fetch stream parser */
+```
+
+### `fetch-http.js` (fetch-http)
+
+HTTP resolution with shared resolver cache — native first, then vendored undici.
+
+**Functions:** `httpSupport`, `resolveHttpFetch`, `ensureHttp`
+
+### `fetch.js` (fetch)
+
+Fetch compatibility helpers. Prefers platform global `fetch`. Pairs with headers.js polyfill when needed. Does not re-implement the full HTTP stack or CORS rules.
+
+**Functions:** `getFetch`, `createFetchAdapter`, `resolveFetch`, `resolveFetchWithHeaders`
+
+#### getFetch
+
+```
+Fetch compatibility helpers.
+Prefers platform global `fetch`. Pairs with headers.js polyfill when needed.
+Does not re-implement the full HTTP stack or CORS rules.
+/
+```
+
+#### resolveFetchWithHeaders
+
+```
+Ensure Headers exists (polyfill) then return fetch adapter.
+Still requires a real fetch implementation for network I/O.
+/
+```
+
+### `formdata.js` (formdata)
+
+**Functions:** `createFormData`, `installFormData`
+
+#### createFormData
+
+```
+@module formdata
+/
+```
+
+#### createFormData
+
+```
+FormData pure-JS — expanded subset (multipart toBlob, iterate, getAll) */
+```
+
+### `headers.js` (headers)
+
+Headers polyfill (Fetch standard, pure JS). Prefer native Headers when present.
+
+**Functions:** `headersSupport`, `createHeaders`, `installHeaders`
+
+#### headersSupport
+
+```
+Headers polyfill (Fetch standard, pure JS).
+Prefer native Headers when present.
+/
+```
+
+### `indexeddb.js` (indexeddb)
+
+Minimal IndexedDB promise wrappers with explicit transaction completion.
+
+**Functions:** `requestToPromise`, `transactionToPromise`, `openDatabase`, `getRecord`, `putRecord`, `deleteRecord`
+
+#### requestToPromise
+
+```
+Minimal IndexedDB promise wrappers with explicit transaction completion. */
+```
+
+### `install.js` (install)
+
+Opt-in installers — skip work when native already present (fast path). import { installAll, featureReport } from "crossjs/web/core"; installAll();
+
+**Functions:** `installAll`, `featureReport`
+
+#### installAll
+
+```
+@param {typeof globalThis} [target]
+@param {{ skipDom?: boolean, skipObservers?: boolean, skipHeavy?: boolean }} [options]
+  skipHeavy: skip FormData/Blob/URLPattern/streams/XHR/EventSource installers
+/
+```
+
+#### featureReport
+
+```
+Capability snapshot — avoids loading undici. Cached per target.
+@param {typeof globalThis} [target]
+@param {{ fresh?: boolean }} [opts]
+/
+```
+
+### `locks.js` (locks)
+
+**Functions:** `requestLock`, `createLocks`, `installLocks`
+
+#### requestLock
+
+```
+@module locks
+/
+```
+
+#### requestLock
+
+```
+Web Locks API subset (exclusive, same-realm) */
+```
+
+### `message-channel.js` (message-channel)
+
+MessageChannel / MessagePort pure-JS (same realm).
+
+**Functions:** `createMessageChannel`, `installMessageChannel`
+
+#### createMessageChannel
+
+```
+@module message-channel
+MessageChannel / MessagePort pure-JS (same realm).
+/
+```
+
+#### createMessageChannel
+
+```
+@returns {{ port1: object, port2: object }}
+/
+```
+
+#### installMessageChannel
+
+```
+@param {typeof globalThis} [target]
+/
+```
+
+### `node-adapters.js` (node-adapters)
+
+Node.js environment adapters. Detects the Node runtime and exposes thin shims that align Node globals with the browser-oriented polyfill surface used elsewhere in the package. Requires Node >= 18 for the built-in test/tooling baseline; many APIs (fetch, streams, webcrypto, wasm) are already present in modern Node.
+
+**Functions:** `isNode`, `getRuntimeGlobal`, `createNodeCompatGlobal`, `runtimeReport`
+
+#### isNode
+
+```
+Node.js environment adapters.
+Detects the Node runtime and exposes thin shims that align Node globals
+with the browser-oriented polyfill surface used elsewhere in the package.
+Requires Node >= 18 for the built-in test/tooling baseline; many APIs
+(fetch, streams, webcrypto, wasm) are already present in modern Node.
+/
+```
+
+#### getRuntimeGlobal
+
+```
+Return a consistent globalThis-like object that prefers Node's global
+when running under Node.
+/
+```
+
+#### createNodeCompatGlobal
+
+```
+Ensure common Web constructors are reachable from a single
+object for adapter code that expects browser-like names.
+/
+```
+
+#### runtimeReport
+
+```
+Simple environment report used by verification scripts and reports.
+/
+```
+
+### `observers.js` (observers)
+
+MutationObserver / ResizeObserver / IntersectionObserver / PerformanceObserver subsets
+
+**Functions:** `createMutationObserver`, `createResizeObserver`, `createIntersectionObserver`, `createPerformanceObserver`, `installObservers`
+
+#### createMutationObserver
+
+```
+MutationObserver / ResizeObserver / IntersectionObserver / PerformanceObserver subsets */
+```
+
+### `performance-api.js` (performance-api)
+
+performance.now / mark / measure subset.
+
+**Functions:** `createPerformance`, `installPerformance`
+
+#### createPerformance
+
+```
+@module performance-api
+performance.now / mark / measure subset.
+/
+```
+
+#### createPerformance
+
+```
+@returns {Performance}
+/
+```
+
+#### installPerformance
+
+```
+@param {typeof globalThis} [target]
+/
+```
+
+### `permissions-stub.js` (permissions-stub)
+
+Permissions / Notification stubs — explicit capability reports. Full Push/WebRTC/Notification UI requires browser (or Playwright).
+
+**Functions:** `createPermissions`, `installPermissions`, `webRtcSupport`
+
+#### createPermissions
+
+```
+Permissions / Notification stubs — explicit capability reports.
+Full Push/WebRTC/Notification UI requires browser (or Playwright).
+/
+```
+
+### `platform.js` (platform)
+
+Cross-platform bootstrap: ensurePlatform, capability matrix, Wasm/HTTP/WebGPU resolution. See docs/STRATEGY.md for browser vs Node policy.
+
+**Functions:** `platformMatrix`, `ensurePlatform`, `resolveWasmEngine`, `runWasmtimeCli`
+
+#### ensurePlatform
+
+```
+Bootstrap the best available web surface for the current runtime.
+Mutates globals only via opt-in installers for pure-JS gaps.
+/
+```
+
+#### resolveWasmEngine
+
+```
+Resolve Wasm execution engine:
+1. Host WebAssembly (always preferred for in-process)
+2. Wasmtime CLI on PATH (real Wasmtime process execution)
+3. Optional wasmtime language binding npm module
+/
+```
+
+#### runWasmtimeCli
+
+```
+Execute a .wasm (or WAT via wasmtime) file with the real Wasmtime CLI.
+Requires `wasmtime` installed on the system PATH.
+https://docs.wasmtime.dev/cli-install.html
+/
+```
+
+### `queue-microtask.js` (queue-microtask)
+
+queueMicrotask polyfill.
+
+**Functions:** `queueMicrotaskSupport`, `getQueueMicrotask`, `installQueueMicrotask`
+
+#### queueMicrotaskSupport
+
+```
+queueMicrotask polyfill.
+/
+```
+
+### `request-animation-frame.js` (request-animation-frame)
+
+rAF / cAF polyfill using setTimeout(~16ms).
+
+**Functions:** `installAnimationFrame`
+
+#### installAnimationFrame
+
+```
+@module request-animation-frame
+rAF / cAF polyfill using setTimeout(~16ms).
+/
+```
+
+#### installAnimationFrame
+
+```
+@param {typeof globalThis} [target]
+/
+```
+
+### `resolver-cache.js` (resolver-cache)
+
+Shared WeakMap + key caches for expensive resolution.
+
+**Functions:** `cached`, `clearResolverCache`
+
+#### cached
+
+```
+@param {object} target
+@param {string} key
+@param {() => unknown | Promise<unknown>} factory
+/
+```
+
+### `storage-persist.js` (storage-persist)
+
+File-backed localStorage for Node (zero deps, node:fs)
+
+**Functions:** `createMemoryStoragePersist`, `createFileStorage`, `installStorage`
+
+#### createMemoryStoragePersist
+
+```
+File-backed localStorage for Node (zero deps, node:fs) */
+```
+
+### `storage.js` (storage)
+
+Promise-oriented storage adapters. Local/session storage remain synchronous at the platform boundary; errors (including quota/security errors) propagate.
+
+**Functions:** `createStorageAdapter`, `createMemoryStorage`
+
+#### createStorageAdapter
+
+```
+Promise-oriented storage adapters. Local/session storage remain synchronous
+at the platform boundary; errors (including quota/security errors) propagate.
+/
+```
+
+### `streams-min.js` (streams-min)
+
+**Functions:** `installMinimalStreams`
+
+**Classes:** `CountQueuingStrategy`, `ByteLengthQueuingStrategy`, `ReadableStream`, `WritableStream`, `TransformStream`
+
+#### installMinimalStreams
+
+```
+@module streams-min
+/
+```
+
+#### installMinimalStreams
+
+```
+Pure-JS Streams engine (WHATWG-inspired subset).
+Prefer platform streams when present; this is the zero-dep fallback.
+/
+```
+
+### `streams.js` (streams)
+
+Web Streams compatibility helpers. Design notes (inspired by Deno's ext/web streams surface and @std/streams): - Prefer the platform native ReadableStream / WritableStream / TransformStream. - Provide portable utilities that work on top of native streams. - Do not embed a full WHATWG Streams engine (Deno's 06_streams.js is ~8k LOC and depends on runtime ops/primordials). For environments without native streams, load an external polyfill such as web-streams-polyfill, then use these helpers. - Fail explicitly with actionable messages when APIs are absent. Copyright note: patterns informed by the Deno authors' MIT-licensed work (https://github.com/denoland/deno). This file is original CrossJS code.
+
+**Functions:** `getReadableStream`, `getWritableStream`, `getTransformStream`, `createIdentityTransform`, `readStreamToUint8Array`, `readableStreamFrom`, `concatReadableStreams`, `streamsSupport`, `ensureStreams`
+
+#### createIdentityTransform
+
+```
+Identity TransformStream (passthrough). */
+```
+
+#### readStreamToUint8Array
+
+```
+Collect a ReadableStream into a single Uint8Array. */
+```
+
+#### readableStreamFrom
+
+```
+Create a ReadableStream from an async iterable or iterable
+(Deno / WHATWG ReadableStream.from style).
+/
+```
+
+#### concatReadableStreams
+
+```
+Concatenate multiple ReadableStreams into one (ordered).
+Inspired by @std/streams concatReadableStreams.
+/
+```
+
+#### streamsSupport
+
+```
+Feature snapshot for streams support.
+/
+```
+
+#### ensureStreams
+
+```
+Optional installer: if streams are missing, throw with polyfill guidance.
+Does not ship a full engine; points to web-streams-polyfill / Deno patterns.
+/
+```
+
+### `structured-clone.js` (structured-clone)
+
+structuredClone helper with progressive fallbacks. Prefer native structuredClone; otherwise MessageChannel transfer; finally JSON for plain data (with documented limitations).
+
+**Functions:** `structuredCloneSupport`, `structuredClonePolyfill`, `structuredCloneSync`, `installStructuredClone`
+
+#### structuredCloneSupport
+
+```
+structuredClone helper with progressive fallbacks.
+Prefer native structuredClone; otherwise MessageChannel transfer;
+finally JSON for plain data (with documented limitations).
+/
+```
+
+#### structuredCloneSync
+
+```
+Synchronous structured clone when native exists; otherwise JSON-only
+sync path (MessageChannel path is async and not used here).
+/
+```
+
+### `undici-vendor.js` (undici-vendor)
+
+Lazy-load vendored undici (Node only). Cached after first successful import.
+
+**Functions:** `loadVendoredUndici`, `getUndiciFetch`, `getUndiciWebSocket`, `_resetUndiciCache`
+
+#### loadVendoredUndici
+
+```
+Load vendored undici once; concurrent callers share the same promise.
+/
+```
+
+#### _resetUndiciCache
+
+```
+Test helper: clear cache */
+```
+
+### `url.js` (url)
+
+URL and URLPattern compatibility helpers. Prefers platform URL / URLSearchParams / URLPattern. Provides construction helpers and a minimal pattern matcher fallback only when URLPattern is absent (very limited; not a full WHATWG URLPattern polyfill).
+
+**Functions:** `createURL`, `createURLSearchParams`, `getURLPattern`, `createURLPattern`, `urlSupport`
+
+#### createURL
+
+```
+URL and URLPattern compatibility helpers.
+Prefers platform URL / URLSearchParams / URLPattern. Provides construction
+helpers and a minimal pattern matcher fallback only when URLPattern is absent
+(very limited; not a full WHATWG URLPattern polyfill).
+/
+```
+
+#### getURLPattern
+
+```
+Resolve a URLPattern constructor when available.
+/
+```
+
+#### createURLPattern
+
+```
+Create a URLPattern or fall back to a minimal pathname-only matcher.
+The fallback only supports simple path strings (no groups, no wildcards beyond *).
+Prefer the native implementation.
+/
+```
+
+### `urlpattern-full.js` (urlpattern-full)
+
+**Functions:** `createURLPatternFull`, `installURLPattern`
+
+#### createURLPatternFull
+
+```
+@module urlpattern-full
+/
+```
+
+#### createURLPatternFull
+
+```
+URLPattern-like matcher — expanded pure-JS subset of the URL Pattern API.
+Groups: :name, *, optional segments, regexp groups (limited).
+/
+```
+
+### `wasm.js` (wasm)
+
+**Functions:** `wasmSupport`, `getWebAssembly`, `compileWasm`, `instantiateWasm`, `instantiateStreaming`, `createWasiContext`
+
+#### wasmSupport
+
+```
+@module wasm
+/
+```
+
+#### wasmSupport
+
+```
+WebAssembly adapters + expanded WASI preview1-ish context */
+```
+
+#### createWasiContext
+
+```
+Expanded WASI snapshot preview1 subset (not full Preview1/2).
+Covers: args, environ, clocks, random, fd read/write for stdout/stderr/stdin buffer, proc_exit.
+/
+```
+
+### `wasmtime-bridge.js` (wasmtime-bridge)
+
+Wasmtime bridge — does NOT embed Wasmtime. Wasmtime (https://github.com/bytecodealliance/wasmtime) is a native Rust runtime (Cranelift JIT, WASI, Component Model). It cannot be shipped as pure JavaScript. Official embeddings: Rust, C/C++, Python, .NET, Go, Ruby — not a pure-JS interpreter. CrossJS strategy: 1. Prefer host WebAssembly (browsers, Node, Deno) 2. Optional: detect external wasmtime Node bindings if the user installs them 3. Provide WASI import object (createWasiContext) for native modules For a software interpreter in pure JS, no production-grade option exists that matches Wasmtime; use host Wasm or run Wasmtime as a native dependency.
+
+**Functions:** `wasmtimeSupport`, `runWasiModule`, `tryLoadWasmtime`
+
+#### runWasiModule
+
+```
+Run a WASI command-style module with host WebAssembly + our WASI context.
+This is the practical substitute for "light" Wasmtime use cases in JS.
+/
+```
+
+#### tryLoadWasmtime
+
+```
+Attempt to load an external wasmtime binding (optional peer). Always fails
+soft if not installed — CrossJS never ships the native binary.
+/
+```
+
+### `webcrypto.js` (webcrypto)
+
+WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto. No pure-JS SubtleCrypto suite.
+
+**Functions:** `webCryptoSupport`, `getCrypto`, `createWebCryptoAdapter`, `ensureWebCrypto`
+
+#### webCryptoSupport
+
+```
+WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto.
+No pure-JS SubtleCrypto suite.
+/
+```
+
+### `webgpu.js` (webgpu)
+
+**Functions:** `webGpuSupport`, `tryLoadDawn`, `installDawnGpu`, `resolveWebGpu`, `requestWebGpuDevice`, `installWebGpu`
+
+#### webGpuSupport
+
+```
+WebGPU — native-first; Dawn/wgpu are NOT internalized.
+
+Dawn (Google, C++) and wgpu (Rust) are native GPU stacks. They ship as
+platform binaries / Node native addons (e.g. npm `webgpu` = dawn.node).
+CrossJS cannot embed those binaries while keeping zero required deps and
+browser portability — same policy as Wasmtime.
+
+Resolution order:
+1. navigator.gpu (browsers, or already installed globals)
+2. Optional dynamic import of known Node Dawn bindings (`webgpu`, etc.)
+3. Explicit error + guidance to install `webgpu` or use Playwright+Chromium
+
+@see https://github.com/google/dawn
+@see https://github.com/gfx-rs/wgpu
+@see https://github.com/dawn-gpu/node-webgpu  (npm: webgpu)
+/
+```
+
+#### tryLoadDawn
+
+```
+Try to load a Dawn-backed Node binding (npm package `webgpu` from dawn-gpu/node-webgpu).
+Does not download or vendor native binaries.
+/
+```
+
+#### installDawnGpu
+
+```
+Install Dawn globals onto a target (Node) when the optional `webgpu` package is present.
+Mirrors the upstream snippet:
+  import { create, globals } from 'webgpu';
+  Object.assign(globalThis, globals);
+  navigator.gpu = create([]);
+/
+```
+
+### `websocket.js` (websocket)
+
+WebSocket resolution — native first, then vendored undici (cached).
+
+**Functions:** `webSocketSupport`, `resolveWebSocket`, `getWebSocket`, `installWebSocket`
+
+#### webSocketSupport
+
+```
+@module websocket
+WebSocket resolution — native first, then vendored undici (cached).
+/
+```
+
+### `worker-node.js` (worker-node)
+
+Worker bridge for Node via worker_threads (not SharedWorker)
+
+**Functions:** `createNodeWorker`, `installWorker`
+
+#### createNodeWorker
+
+```
+Worker bridge for Node via worker_threads (not SharedWorker) */
+```
+
+### `xhr.js` (xhr)
+
+**Functions:** `createXMLHttpRequest`, `installXHR`
+
+#### createXMLHttpRequest
+
+```
+@module xhr
+/
+```
+
+#### createXMLHttpRequest
+
+```
+XMLHttpRequest on top of fetch (native or vendored undici) */
+```
+
+
+## See also
+
+- [README](../README.md) — supported vs missing features
+- [STRATEGY](./STRATEGY.md)
