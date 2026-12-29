@@ -598,6 +598,7 @@
       "types": "./types/io.d.ts",
       "require": "./src/io/bzip2.cjs",
       "import": "./src/io/bzip2.mjs"
+    },
     "./util/tensor": {
       "types": "./types/util-tensor.d.ts",
       "require": "./src/util/tensor.cjs",
