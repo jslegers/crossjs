@@ -34,7 +34,10 @@ import {
   requestWebGpuDevice,
   installWebGpu
 } from "../../modules/web/src/webgpu.js";
-import { wasmtimeSupport } from "../../modules/web/src/wasmtime-bridge.js";
+import { wasmtimeSupport, runWasiModule, tryLoadWasmtime } from "../../modules/web/src/wasmtime-bridge.js";
+import { tryLoadDawn, installDawnGpu } from "../../modules/web/src/webgpu.js";
+import { ensurePlatform, resolveWasmEngine } from "../../modules/web/src/platform.js";
+import { instantiateStreaming, wasmSupport, getWebAssembly } from "../../modules/web/src/wasm.js";
 
 test("URL helpers cover native constructors, missing APIs and fallback patterns", () => {
   const target = { URL, URLSearchParams };
@@ -256,4 +259,131 @@ test("Wasmtime support reports host WebAssembly without claiming embedded Wasmti
   assert.equal(support.wasmtimeEmbedded, false);
   assert.match(support.wasmtimeReason, /native Rust runtime/);
   assert.equal(wasmtimeSupport({}).hostWebAssembly, false);
+});
+
+
+test("Dawn loading and installation fail softly when optional native bindings are absent", async () => {
+  const loaded = await tryLoadDawn();
+  assert.equal(loaded.module, null);
+  assert.equal(loaded.source, null);
+  assert.match(loaded.error, /optional/);
+  const installed = await installDawnGpu({});
+  assert.equal(installed.installed, false);
+  assert.match(installed.error, /Dawn\/WebGPU Node binding/);
+  const resolved = await resolveWebGpu({});
+  assert.equal(resolved.source, null);
+  assert.equal(resolved.adapter, null);
+  assert.match(resolved.error, /WebGPU unavailable/);
+  assert.equal(webGpuSupport({ GPUAdapter: class {} }).GPU, true);
+});
+
+test("Wasmtime bridge runs host WASI modules and reports optional binding absence", async () => {
+  const memory = new WebAssembly.Memory({ initial: 1 });
+  const target = {
+    WebAssembly: {
+      async instantiate(bytes, imports) {
+        assert.ok(imports.wasi_snapshot_preview1);
+        return {
+          instance: {
+            exports: {
+              memory,
+              _start() {
+                throw Object.assign(new Error("WASI exit"), { exitCode: 9 });
+              }
+            }
+          }
+        };
+      }
+    }
+  };
+  const result = await runWasiModule(new Uint8Array([0]), { args: ["tool", "arg"], env: { MODE: "test" } }, target);
+  assert.equal(result.exitCode, 9);
+  assert.equal(result.engine, "host-webassembly+crossjs-wasi");
+  assert.equal(result.instance.exports.memory, memory);
+
+  const initialized = await runWasiModule(new Uint8Array([0]), {}, {
+    WebAssembly: {
+      async instantiate() {
+        return { instance: { exports: { _initialize() {} } } };
+      }
+    }
+  });
+  assert.equal(initialized.exitCode, 0);
+  assert.equal(initialized.stdout, "");
+  await assert.rejects(() => runWasiModule(new Uint8Array([0]), {}, {
+    WebAssembly: {
+      async instantiate() {
+        return { instance: { exports: { _start() { throw new Error("module trap"); } } } };
+      }
+    }
+  }), /module trap/);
+
+  const optional = await tryLoadWasmtime();
+  assert.equal(optional.module, null);
+  assert.equal(optional.source, null);
+  assert.match(optional.error, /host WebAssembly/);
+});
+
+test("Wasm adapters validate missing hosts and use streaming fallbacks", async () => {
+  assert.throws(() => getWebAssembly({}), /WebAssembly unavailable/);
+  assert.deepEqual(wasmSupport({}), {
+    present: false,
+    compile: false,
+    instantiate: false,
+    instantiateStreaming: false,
+    validate: false,
+    softwareInterpreter: false
+  });
+
+  const fake = {
+    async instantiate(bytes, imports) {
+      return { bytes, imports, fallback: true };
+    }
+  };
+  const response = {
+    async arrayBuffer() { return new Uint8Array([1, 2, 3]).buffer; }
+  };
+  const fallback = await instantiateStreaming(response, { env: {} }, {
+    WebAssembly: fake
+  });
+  assert.equal(fallback.fallback, true);
+  assert.deepEqual([...new Uint8Array(fallback.bytes)], [1, 2, 3]);
+  assert.deepEqual(fallback.imports, { env: {} });
+
+  const native = {
+    async instantiateStreaming(source, imports) {
+      return { source, imports, native: true };
+    }
+  };
+  const nativeResult = await instantiateStreaming(response, { native: true }, {
+    WebAssembly: native
+  });
+  assert.equal(nativeResult.native, true);
+  assert.equal(nativeResult.source, response);
+});
+
+test("platform bootstrap reports native capabilities and catches missing integrations", async () => {
+  const target = {
+    fetch: async () => new Response("ok"),
+    Request,
+    Response,
+    Headers,
+    WebSocket: class {},
+    WebAssembly,
+    ReadableStream,
+    WritableStream,
+    TransformStream,
+    navigator: {}
+  };
+  const report = await ensurePlatform(target, { installPolyfills: false });
+  assert.equal(report.http.source, "native");
+  assert.equal(report.webSocket.source, "native");
+  assert.equal(report.streams.source, "native");
+  assert.equal(report.wasm.hostWebAssembly, true);
+  assert.equal(report.webGpu.navigatorGpu, false);
+  assert.equal(report.dom.fullBrowserDOM, false);
+  assert.ok(Array.isArray(report.installed));
+  const engine = await resolveWasmEngine({ WebAssembly }, { preferWasmtimeCli: true });
+  assert.equal(engine.hostWebAssembly, true);
+  assert.equal(engine.engine.includes("host-webassembly"), true);
 });
