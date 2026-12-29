@@ -225,6 +225,3 @@ Only suites that actually ran count as evidence; see `reports/`.
 
 MIT. Inspired by the modular approach of [core-js](https://github.com/zloirock/core-js/); not affiliated with it.
 
-## Standalone utility library
-
-CrossJS includes modular low-level helpers under `crossjs/util/*` for arrays, functions, objects, numbers, strings, async workflows, dates, secure IDs and platform-neutral I/O. The I/O module provides UTF-8/JSON codecs, CSV parsing and serialization, bounded byte-stream collection, URL/Blob/Response readers, native compression streams and injected filesystem adapters. It does not vendor NumPy, pandas, Arrow or Parquet engines. Utilities do not patch globals. See [the utility guide](src/util/README.md).
