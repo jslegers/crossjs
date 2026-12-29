@@ -46,7 +46,7 @@ function next() {
   }
   var file = files[index++];
   process.stdout.write('\n--- utility tests: ' + file + ' ---\n');
-  active = childProcess.spawn(process.execPath, ['--test', '--test-reporter=tap', path.join('test', 'util', file)], {
+  active = childProcess.spawn(process.execPath, ['--test', '--test-reporter=spec', path.join('test', 'util', file)], {
     cwd: root,
     stdio: 'inherit',
     detached: process.platform !== 'win32'
