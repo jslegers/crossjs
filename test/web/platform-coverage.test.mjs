@@ -108,7 +108,7 @@ test("readableStreamFrom supports sync and async iterables and cancellation", as
   assert.deepEqual(await asyncReader.read(), { value: "a", done: false });
   assert.deepEqual(await asyncReader.read(), { value: "b", done: false });
   assert.equal((await asyncReader.read()).done, true);
-  assert.throws(() => readableStreamFrom({}, {}), /iterable must implement/);
+  assert.throws(() => readableStreamFrom({}, { ReadableStream }), /iterable must implement/);
 
   let returned = false;
   const iterable = {
@@ -205,7 +205,6 @@ test("HTTP resolver prefers and caches native fetch; ensureHttp installs Headers
   assert.equal(installed.source, "native");
   assert.equal(typeof isolated.Headers, "function");
   assert.equal(new isolated.Headers({ "x-test": "yes" }).get("x-test"), "yes");
-  assert.deepEqual(ensureHttp ? [] : ["unreachable"], []);
 });
 
 test("WebSocket resolver and installer expose native and missing states", async () => {
