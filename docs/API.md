@@ -792,7 +792,8 @@ Compress bytes using a native CompressionStream format.
 **Parameters**
 
 - `{ArrayBuffer | ArrayBufferView} input`
-- `{string} format?`
+- `{string} format`
+- `{object} [options]`
 
 **Returns:** {Promise<Uint8Array>}
 
@@ -861,7 +862,8 @@ Decompress bytes using a native DecompressionStream format.
 **Parameters**
 
 - `{ArrayBuffer | ArrayBufferView} input`
-- `{string} format?`
+- `{string} format`
+- `{object} [options]`
 
 **Returns:** {Promise<Uint8Array>}
 
