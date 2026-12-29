@@ -376,18 +376,17 @@ Sufficient for basic addEventListener / dispatchEvent / removeEventListener.
 
 ### `eventsource.js` (eventsource)
 
+EventSource adapter built on CrossJS's Fetch resolver. Uses the host Fetch implementation and does not embed a second HTTP stack.
+
 **Functions:** `createEventSource`, `installEventSource`
 
 #### createEventSource
 
 ```
 @module eventsource
+EventSource adapter built on CrossJS's Fetch resolver.
+Uses the host Fetch implementation and does not embed a second HTTP stack.
 /
-```
-
-#### createEventSource
-
-```
 ```
 
 ### `fetch-http.js` (fetch-http)
@@ -450,11 +449,11 @@ Prefer native Headers when present.
 /
 ```
 
-### \`http-adapters.js\` (http-adapters)
+### `http-adapters.js` (http-adapters)
 
 Optional Node HTTP adapters. CrossJS owns its Web API behavior. Network transports are host-native first; Undici is an optional external adapter and is never bundled.
 
-**Functions:** \`loadExternalUndici\`, \`getExternalUndiciFetch\`, \`getExternalUndiciWebSocket\`, \`resetExternalUndiciCache\`
+**Functions:** `loadExternalUndici`, `getExternalUndiciFetch`, `getExternalUndiciWebSocket`, `resetExternalUndiciCache`
 
 ### `indexeddb.js` (indexeddb)
 
@@ -1011,7 +1010,7 @@ WebSocket resolution — native first, optional external Undici on Node.
 
 ```
 @module websocket
-WebSocket resolution — native first, then vendored undici (cached).
+WebSocket resolution — native first, optional external Undici on Node.
 /
 ```
 
