@@ -29,6 +29,6 @@ test('ZIP rejects unsafe names, corrupt archives and oversized extraction', asyn
   const archive = readZip(bytes);
   await assert.rejects(archive.extract('large.txt', { maxBytes: 4 }), /maxBytes/);
   await assert.rejects(readZip(bytes.subarray(0, 12)), /end of central directory/);
-  const corrupt = new Uint8Array(bytes); corrupt[31] ^= 0xff;
+  const corrupt = new Uint8Array(bytes); corrupt[39] ^= 0xff;
   await assert.rejects(readZip(corrupt).extract('large.txt'), /CRC32 mismatch/);
 });
