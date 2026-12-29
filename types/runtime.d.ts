@@ -47,3 +47,19 @@ export declare class PersistentVirtualFS {
   unlinkSync(path: string): void;
   renameSync(oldPath: string, newPath: string): void;
 }
+
+export type CrossJSFeatureStatus = 'implemented' | 'planned' | 'out-of-scope';
+export interface CrossJSFeatureDescriptor { domain: 'es'|'node'|'web'|'runtime'; status: CrossJSFeatureStatus; module?: string; globals?: string[]; }
+export class FeatureResolutionError extends Error { feature: string; domain: string; code: string; }
+export class NotImplementedError extends FeatureResolutionError {}
+export class OutOfScopeError extends FeatureResolutionError {}
+export const registry: Readonly<Record<string, CrossJSFeatureDescriptor>>;
+export function createFeatureRuntime(options?: { global?: Record<string, any> }): {
+  readonly registry: typeof registry; readonly global: Record<string, any>;
+  loadFeature(feature: string): any | Promise<any>;
+  installFeature?(feature: string, options?: { global?: Record<string, any> }): any;
+  installLazyGlobals(features?: string[]): { global: Record<string, any>; installed: string[] } | Promise<any[]>;
+  ensureFeature(feature: string): any | Promise<any>;
+  ensureFeatures(features: string[]): any[] | Promise<any[]>;
+  featureStatus?(feature: string): { feature: string; status: CrossJSFeatureStatus; domain?: string };
+};

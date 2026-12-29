@@ -31,7 +31,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "npm run test:generated && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && node scripts/test-vendored-undici.cjs && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
+    "test": "npm run test:generated && npm run test:runtime-features && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && node scripts/test-vendored-undici.cjs && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
     "test:node": "node scripts/run-node-tests.cjs regression",
     "test:node-parity": "node scripts/run-node-tests.cjs parity",
     "test:esm": "node scripts/test-esm-graph.cjs",
@@ -79,7 +79,8 @@
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
     "bench:web:compare:node": "node bench/web/compare.mjs",
-    "report:quality": "node scripts/generate-quality-report.cjs"
+    "report:quality": "node scripts/generate-quality-report.cjs",
+    "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs"
   },
   "engines": {
     "node": ">=18"

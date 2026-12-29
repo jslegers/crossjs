@@ -1,0 +1,18 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {createFeatureRuntime,NotImplementedError,OutOfScopeError}=require('../src/runtime/feature-loader.cjs');
+test('CommonJS lazy globals load on first access and preserve native implementations',()=>{
+ const target={TextEncoder:function NativeTextEncoder(){}},runtime=createFeatureRuntime({global:target});
+ const result=runtime.installLazyGlobals(['web.text-encoding','web.url']);
+ assert.deepEqual(result.installed.sort(),['TextDecoder','URL','URLSearchParams']);
+ assert.equal(target.TextEncoder.name,'NativeTextEncoder');
+ assert.equal(typeof target.URL,'function');assert.equal(typeof target.TextDecoder,'function');
+});
+test('registry distinguishes implemented, planned and out-of-scope features',()=>{
+ const runtime=createFeatureRuntime({global:{}});
+ assert.equal(runtime.loadFeature('node.buffer'),runtime.loadFeature('node.buffer'));
+ assert.equal(runtime.featureStatus('web.webgpu').status,'planned');
+ assert.throws(()=>runtime.ensureFeature('web.webgpu'),NotImplementedError);
+ assert.throws(()=>runtime.ensureFeature('node.native-addon'),OutOfScopeError);
+ assert.throws(()=>runtime.ensureFeature('node.unknown-feature'),OutOfScopeError);
+});
