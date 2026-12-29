@@ -29,9 +29,9 @@ async function withRawResponse (raw, options, run) {
 test('HTTP/1 parser handles informational responses, chunked bodies and trailers', { skip: !supported }, async () => {
   const infos = [];
   const result = await withRawResponse(
-    'HTTP/1.1 103 Early Hints\\r\\nLink: </style.css>; rel=preload\\r\\n\\r\\n' +
-    'HTTP/1.1 200 OK\\r\\nTransfer-Encoding: chunked\\r\\nTrailer: x-check\\r\\nConnection: close\\r\\n\\r\\n' +
-    '2\\r\\nok\\r\\n3\\r\\nyes\\r\\n0\\r\\nx-check: complete\\r\\n\\r\\n',
+    'HTTP/1.1 103 Early Hints\r\nLink: </style.css>; rel=preload\r\n\r\n' +
+    'HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nTrailer: x-check\r\nConnection: close\r\n\r\n' +
+    '2\r\nok\r\n3\r\nyes\r\n0\r\nx-check: complete\r\n\r\n',
     {},
     client => client.request({
       path: '/',
@@ -49,7 +49,7 @@ test('HTTP/1 parser handles informational responses, chunked bodies and trailers
 test('HTTP/1 parser enforces configured response-size and header limits', { skip: !supported }, async () => {
   await assert.rejects(
     withRawResponse(
-      'HTTP/1.1 200 OK\\r\\nContent-Length: 4\\r\\nConnection: close\\r\\n\\r\\ndata',
+      'HTTP/1.1 200 OK\r\nContent-Length: 4\r\nConnection: close\r\n\r\ndata',
       { maxResponseSize: 2 },
       async client => {
         const response = await client.request({ path: '/', method: 'GET' });
@@ -61,7 +61,7 @@ test('HTTP/1 parser enforces configured response-size and header limits', { skip
 
   await assert.rejects(
     withRawResponse(
-      'HTTP/1.1 200 OK\\r\\nX-Large: ' + 'x'.repeat(256) + '\\r\\nContent-Length: 0\\r\\nConnection: close\\r\\n\\r\\n',
+      'HTTP/1.1 200 OK\r\nX-Large: ' + 'x'.repeat(256) + '\r\nContent-Length: 0\r\nConnection: close\r\n\r\n',
       { maxHeaderSize: 128 },
       client => client.request({ path: '/', method: 'GET' })
     ),
@@ -72,7 +72,7 @@ test('HTTP/1 parser enforces configured response-size and header limits', { skip
 test('HTTP/1 parser rejects invalid status lines and malformed chunk framing', { skip: !supported }, async () => {
   await assert.rejects(
     withRawResponse(
-      'HTTP/1.1 20X Broken\\r\\nContent-Length: 0\\r\\nConnection: close\\r\\n\\r\\n',
+      'HTTP/1.1 20X Broken\r\nContent-Length: 0\r\nConnection: close\r\n\r\n',
       {},
       client => client.request({ path: '/', method: 'GET' })
     )
@@ -80,8 +80,8 @@ test('HTTP/1 parser rejects invalid status lines and malformed chunk framing', {
 
   await assert.rejects(
     withRawResponse(
-      'HTTP/1.1 200 OK\\r\\nTransfer-Encoding: chunked\\r\\nConnection: close\\r\\n\\r\\n' +
-      'Z\\r\\nnot-a-size\\r\\n0\\r\\n\\r\\n',
+      'HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n' +
+      'Z\r\nnot-a-size\r\n0\r\n\r\n',
       {},
       async client => {
         const response = await client.request({ path: '/', method: 'GET' });
@@ -93,7 +93,7 @@ test('HTTP/1 parser rejects invalid status lines and malformed chunk framing', {
 
 test('HTTP/1 parser suppresses response bodies for HEAD and no-content statuses', { skip: !supported }, async () => {
   const head = await withRawResponse(
-    'HTTP/1.1 200 OK\\r\\nContent-Length: 20\\r\\nConnection: close\\r\\n\\r\\n',
+    'HTTP/1.1 200 OK\r\nContent-Length: 20\r\nConnection: close\r\n\r\n',
     {},
     client => client.request({ path: '/', method: 'HEAD' })
   );
@@ -101,7 +101,7 @@ test('HTTP/1 parser suppresses response bodies for HEAD and no-content statuses'
   assert.equal(await head.body.text(), '');
 
   const noContent = await withRawResponse(
-    'HTTP/1.1 204 No Content\\r\\nConnection: close\\r\\n\\r\\n',
+    'HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n',
     {},
     client => client.request({ path: '/', method: 'GET' })
   );
