@@ -9,7 +9,6 @@ const module = { exports: {} };
  * @publicApi
  */
 
-'use strict';
 
 function decodeUtf8(bytes, final) {
   var output = '';
@@ -79,7 +78,6 @@ StringDecoder.prototype.end = function (buf) {
 
 StringDecoder.prototype.text = function (buf) { return this.write(buf); };
 module.exports = { StringDecoder: StringDecoder };
-
 })(module, module.exports);
 
 export default module.exports;
