@@ -51,7 +51,10 @@ test('HTTP/1 parser enforces configured response-size and header limits', { skip
     withRawResponse(
       'HTTP/1.1 200 OK\\r\\nContent-Length: 4\\r\\nConnection: close\\r\\n\\r\\ndata',
       { maxResponseSize: 2 },
-      client => client.request({ path: '/', method: 'GET' })
+      async client => {
+        const response = await client.request({ path: '/', method: 'GET' });
+        return response.body.text();
+      }
     ),
     /response size exceeded/i
   );
@@ -80,7 +83,10 @@ test('HTTP/1 parser rejects invalid status lines and malformed chunk framing', {
       'HTTP/1.1 200 OK\\r\\nTransfer-Encoding: chunked\\r\\nConnection: close\\r\\n\\r\\n' +
       'Z\\r\\nnot-a-size\\r\\n0\\r\\n\\r\\n',
       {},
-      client => client.request({ path: '/', method: 'GET' })
+      async client => {
+        const response = await client.request({ path: '/', method: 'GET' });
+        return response.body.text();
+      }
     )
   );
 });
