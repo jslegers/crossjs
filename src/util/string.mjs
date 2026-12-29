@@ -23,4 +23,4 @@ module.exports={words,capitalize,titleCase,camelCase,pascalCase,kebabCase,snakeC
 })(module, module.exports);
 
 export default module.exports;
-export const { words capitalize titleCase camelCase pascalCase kebabCase snakeCase truncate pad escapeHtml includes slugify reverse repeat } = module.exports;
+export const { words, capitalize, titleCase, camelCase, pascalCase, kebabCase, snakeCase, truncate, pad, escapeHtml, includes, slugify, reverse, repeat } = module.exports;

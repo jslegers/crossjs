@@ -16,4 +16,4 @@ module.exports={promiseProps,sleep,retry,mapLimit,flowAsync,debounceAsync};
 })(module, module.exports);
 
 export default module.exports;
-export const { promiseProps sleep retry mapLimit flowAsync debounceAsync } = module.exports;
+export const { promiseProps, sleep, retry, mapLimit, flowAsync, debounceAsync } = module.exports;

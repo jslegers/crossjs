@@ -25,4 +25,4 @@ module.exports={groupBy,zip,zipToObject,sum,mean,first,last,unique,compact,clust
 })(module, module.exports);
 
 export default module.exports;
-export const { groupBy zip zipToObject sum mean first last unique compact cluster chunkBy range select move toggle } = module.exports;
+export const { groupBy, zip, zipToObject, sum, mean, first, last, unique, compact, cluster, chunkBy, range, select, move, toggle } = module.exports;

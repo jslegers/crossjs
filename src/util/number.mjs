@@ -19,4 +19,4 @@ module.exports={clamp,inRange,toFloat,toInt,round,lerp,percentage,sum,average,me
 })(module, module.exports);
 
 export default module.exports;
-export const { clamp inRange toFloat toInt round lerp percentage sum average median randomInt } = module.exports;
+export const { clamp, inRange, toFloat, toInt, round, lerp, percentage, sum, average, median, randomInt } = module.exports;

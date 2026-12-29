@@ -21,4 +21,4 @@ module.exports={identity,noop,constant,once,memoize,pipe,compose,converge,tap,tr
 })(module, module.exports);
 
 export default module.exports;
-export const { identity noop constant once memoize pipe compose converge tap tryCatch times mapArgs ifElse } = module.exports;
+export const { identity, noop, constant, once, memoize, pipe, compose, converge, tap, tryCatch, times, mapArgs, ifElse } = module.exports;

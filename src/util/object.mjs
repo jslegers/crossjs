@@ -22,4 +22,4 @@ module.exports={get,has,set,pick,omit,mapValues,mapKeys,mapEntries,invert,isPlai
 })(module, module.exports);
 
 export default module.exports;
-export const { get has set pick omit mapValues mapKeys mapEntries invert isPlainObject shallowClone } = module.exports;
+export const { get, has, set, pick, omit, mapValues, mapKeys, mapEntries, invert, isPlainObject, shallowClone } = module.exports;

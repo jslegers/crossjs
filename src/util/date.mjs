@@ -27,4 +27,4 @@ module.exports={toDate,compareAsc,isValid,isBefore,isAfter,isSameDay,startOfDay,
 })(module, module.exports);
 
 export default module.exports;
-export const { toDate compareAsc isValid isBefore isAfter isSameDay startOfDay endOfDay startOfWeek endOfWeek startOfMonth endOfMonth startOfYear endOfYear addDays addMonths addYears differenceInMilliseconds differenceInSeconds differenceInMinutes differenceInHours differenceInDays differenceInCalendarDays differenceInMonths eachDayOfInterval formatISO parseISO min max } = module.exports;
+export const { toDate, compareAsc, isValid, isBefore, isAfter, isSameDay, startOfDay, endOfDay, startOfWeek, endOfWeek, startOfMonth, endOfMonth, startOfYear, endOfYear, addDays, addMonths, addYears, differenceInMilliseconds, differenceInSeconds, differenceInMinutes, differenceInHours, differenceInDays, differenceInCalendarDays, differenceInMonths, eachDayOfInterval, formatISO, parseISO, min, max } = module.exports;
