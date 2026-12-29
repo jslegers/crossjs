@@ -8,6 +8,9 @@
 - Expose the combined utility API and each module as CommonJS/ESM package subpaths with TypeScript declarations, tests, examples and upstream attribution.
 - Keep utility APIs separate from compatibility feature registration; imports do not patch globals.
 
+- Expand selective ECMAScript coverage with ES5/ES2015 Array, Object, Number/Math, String and Function.bind fallbacks informed by Dojo Framework shim and cujojs/poly APIs.
+- Reduce the Cloudflare Worker smoke bundle to the Web installer, bound its readiness wait, detect early Wrangler exits, print startup logs on failure, and cap the job runtime.
+
 
 ## Unreleased — Utility library and first-party Web architecture
 

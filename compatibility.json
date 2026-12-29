@@ -68,7 +68,7 @@
       "id": "node.buffer",
       "domain": "node",
       "status": "partial",
-      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1\u20136 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
+      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1–6 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
       "spec": null,
       "support": {
         "node": {},
@@ -378,6 +378,61 @@
       "status": "partial",
       "notes": "Line-oriented stream input, CRLF and incremental UTF-8 decoding, prompt/question callbacks, promises questions and async iteration. TTY key bindings, cursor editing, completers and full terminal behavior are not implemented.",
       "spec": "https://nodejs.org/api/readline.html",
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.array.classic",
+      "domain": "ecmascript",
+      "status": "partial",
+      "notes": "Array.from, Array.of, Array.prototype.find and findIndex.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.object.classic",
+      "domain": "ecmascript",
+      "status": "partial",
+      "notes": "Object.assign, Object.is, Object.values and Object.entries.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.number.math",
+      "domain": "ecmascript",
+      "status": "partial",
+      "notes": "Non-coercing Number predicates and selected ES2015 Math functions.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.string.classic",
+      "domain": "ecmascript",
+      "status": "partial",
+      "notes": "String.fromCodePoint and common Unicode-aware ES2015 string methods.",
+      "spec": null,
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "es.function.bind",
+      "domain": "ecmascript",
+      "status": "partial",
+      "notes": "Function.prototype.bind with bound arguments and constructor-call support.",
+      "spec": null,
       "support": {
         "node": {},
         "browsers": {}

@@ -7,7 +7,9 @@ test('edge worker entry responds with CrossJS runtime capability smoke result', 
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.ok, true);
-  assert.equal(body.version, '1.0.0-rc.21');
   assert.equal(body.runtime, 'worker-or-edge');
   assert.equal(body.fetch, 'function');
+  assert.equal(body.textEncoder, 'function');
+  assert.equal(body.abortController, 'function');
+  assert.equal(Number.isInteger(body.installed), true);
 });
