@@ -428,11 +428,11 @@ function writeBytes(value) {
   return new Uint8Array(toUint8Array(value));
 }
 
-async function transformBytes(input, format, direction) {
+async function transformBytes(input, format, direction, options = {}) {
   const Constructor = direction === 'compress' ? globalThis.CompressionStream : globalThis.DecompressionStream;
   if (typeof Constructor !== 'function') throw new Error(`${direction}ion streams are not supported in this runtime`);
   const stream = new Blob([toUint8Array(input)]).stream().pipeThrough(new Constructor(format));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  return collectBytes(stream, options);
 }
 
 /**
@@ -444,8 +444,8 @@ async function transformBytes(input, format, direction) {
  * @param {string} format?
  * @returns {Promise<Uint8Array>}
  */
-function compressBytes(input, format = 'gzip') {
-  return transformBytes(input, format, 'compress');
+function compressBytes(input, format = 'gzip', options = {}) {
+  return transformBytes(input, format, 'compress', options);
 }
 
 /**
@@ -457,8 +457,8 @@ function compressBytes(input, format = 'gzip') {
  * @param {string} format?
  * @returns {Promise<Uint8Array>}
  */
-function decompressBytes(input, format = 'gzip') {
-  return transformBytes(input, format, 'decompress');
+function decompressBytes(input, format = 'gzip', options = {}) {
+  return transformBytes(input, format, 'decompress', options);
 }
 
 /**
