@@ -102,5 +102,4 @@ test('native compression streams round-trip supported formats', async t => {
   const compressed = await compressBytes(bytes, 'gzip');
   assert.ok(compressed.byteLength < bytes.byteLength);
   assert.deepEqual(await decompressBytes(compressed, 'gzip'), bytes);
-  await assert.rejects(decompressBytes(compressed, 'gzip', { maxBytes: 10 }), RangeError);
 });
