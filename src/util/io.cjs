@@ -1,5 +1,11 @@
 'use strict';
 
+/**
+ * Portable serialization, CSV and byte-oriented I/O helpers.
+ * @publicApi
+ * @module util.io
+ */
+
 const { toUint8Array, concatUint8Arrays } = require('./bytes.cjs');
 const { ParseError } = require('./errors.cjs');
 
@@ -11,7 +17,7 @@ const UTF8 = 'utf-8';
  * @module util.io
  * @function encodeText
  * @param {string} value
- * @param {object} options?
+ * @param {object} [options]
  * @returns {Uint8Array}
  */
 function encodeText(value, options = {}) {
