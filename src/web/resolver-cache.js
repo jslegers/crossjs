@@ -1,38 +1,40 @@
 /**
  * @module resolver-cache
- * Shared WeakMap + key caches for expensive resolution.
+ * Shared WeakMap + bounded LRU key caches for expensive resolution.
  */
+import { LRUCache } from '../util/cache.mjs';
 
-/** @type {WeakMap<object, Map<string, unknown>>} */
+const RESOLVER_CACHE_LIMIT = 256;
+/** @type {WeakMap<object, LRUCache<string, unknown>>} */
 const byTarget = new WeakMap();
 
 /**
+ * Return a cached value or create it once. Concurrent promise lookups share
+ * the same in-flight promise; rejected promises are removed for retry.
+ * Entries are bounded per target so long-lived realms cannot accumulate keys forever.
  * @param {object} target
  * @param {string} key
  * @param {() => unknown | Promise<unknown>} factory
  */
 export function cached(target, key, factory) {
-  let map = byTarget.get(target);
-  if (!map) {
-    map = new Map();
-    byTarget.set(target, map);
+  let cache = byTarget.get(target);
+  if (!cache) {
+    cache = new LRUCache(RESOLVER_CACHE_LIMIT);
+    byTarget.set(target, cache);
   }
-  if (map.has(key)) return map.get(key);
+  if (cache.has(key)) return cache.get(key);
   const value = factory();
-  map.set(key, value);
-  // If promise, replace with settled value so failures can retry
-  if (value && typeof value.then === "function") {
+  cache.set(key, value);
+  if (value && typeof value.then === 'function') {
     value.then(
-      (v) => map.set(key, v),
-      () => map.delete(key)
+      (resolved) => { if (cache.get(key) === value) cache.set(key, resolved); },
+      () => { if (cache.get(key) === value) cache.delete(key); }
     );
   }
   return value;
 }
 
+/** Clear one target's resolver cache. WeakMap keys are intentionally not enumerable. */
 export function clearResolverCache(target) {
   if (target) byTarget.delete(target);
-  else {
-    // cannot clear all WeakMap entries; no-op for global clear
-  }
 }
