@@ -52,6 +52,8 @@ Runnable examples are indexed in [examples](examples/README.md), with focused
 [core](examples/core/), [Web](examples/web/README.md), and
 [runtime](examples/runtime/README.md) walkthroughs.
 
+The maintained source tree, generated files and package-entry mapping are described in the [source layout guide](docs/SOURCE-LAYOUT.md).
+
 ## core-js features
 
 CrossJS vendors the [core-js](https://github.com/zloirock/core-js) 3.51.0 modules (MIT),
