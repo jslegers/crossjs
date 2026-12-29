@@ -28,7 +28,7 @@ for (const [kind, path] of both('path', pathEsm)) describe(`path (${kind})`, () 
       if (!(fn === 'extname' && p === '..'))
         assert.equal(path[fn](p), nativePath.posix[fn](p), `${fn}(${JSON.stringify(p)})`);
   });
-  it('gives ".." no extension', { todo: 'known bug: extname("..") returns "."' }, () => assert.equal(path.extname('..'), ''));
+  it('gives ".." no extension', () => assert.equal(path.extname('..'), ''));
   it('matches native posix for join and relative', () => {
     for (const a of inputs) for (const b of ['x', '../y', '/z']) {
       assert.equal(path.join(a, b), nativePath.posix.join(a, b), `join(${a}, ${b})`);
