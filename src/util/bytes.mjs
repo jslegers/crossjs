@@ -20,7 +20,6 @@ function concatUint8Arrays(chunks) {
   return result;
 }
 module.exports = { toUint8Array, concatUint8Arrays };
-
 })(module, module.exports);
 
 export default module.exports;

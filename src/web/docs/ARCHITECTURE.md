@@ -19,7 +19,7 @@
 ├──────────────────────────────────────────┤
 │ CrossJS Web API implementations/polyfills   │
 ├──────────────────────────────────────────┤
-│ Shared utilities (bytes, streams, caching)  │
+│ Cross-domain utilities (byte views and concatenation)  │
 ├──────────────────────────────────────────┤
 │ Host runtime APIs / optional external peers │
 └──────────────────────────────────────────┘
