@@ -46,7 +46,8 @@ jobs:
       - run: rm -rf reports/*.json reports/coverage/node-${{ matrix.node }}
       - run: npm run test:bundle
       - name: Full test suite and per-version code coverage
-        run: C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
+        run: |
+          C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
           npx --yes "c8@$C8_VERSION" --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=text --reporter=json-summary --reporter=html npm test
       - name: Include complete unit suite in per-version coverage
         if: always()
