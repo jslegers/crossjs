@@ -13,6 +13,7 @@ test('Iterator.from wraps iterables and bare iterator records', () => {
   assert.throws(() => Iterator.from(null), TypeError);
   assert.throws(() => Iterator.from({ next: 1 }), TypeError);
   assert.throws(() => Iterator.prototype.map.call([1, 2], value => value), TypeError);
+  assert.throws(() => Iterator.prototype.toArray.call({ next() { return 1; } }), TypeError);
   assert.throws(() => new Iterator(), TypeError);
 });
 
