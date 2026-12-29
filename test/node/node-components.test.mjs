@@ -1,4 +1,4 @@
-// Features built from src/vendor, compared with native Node where possible.
+// Integrated Node component features, compared with native Node where possible.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import nativeUtil from 'node:util';
