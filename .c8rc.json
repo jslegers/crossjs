@@ -8,7 +8,8 @@
   "exclude": [
     "**/*.d.ts",
     "modules/core-js/vendor/**",
-    "modules/web/src/vendor/undici/lib/milo/no-simd.js"
+    "modules/web/src/vendor/undici/lib/milo/no-simd.js",
+    "modules/web/src/vendor/undici/**"
   ],
   "reporter": [
     "text-summary",
@@ -17,8 +18,8 @@
   ],
   "reports-dir": "coverage",
   "check-coverage": true,
-  "lines": 82,
-  "statements": 82,
-  "functions": 63,
-  "branches": 69
+  "lines": 90,
+  "statements": 90,
+  "functions": 72,
+  "branches": 74
 }

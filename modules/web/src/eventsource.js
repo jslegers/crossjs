@@ -57,6 +57,7 @@ export function createEventSource(url, init = {}) {
         fetcher = (await resolveHttpFetch()).fetch;
       }
       const res = await fetcher(url, { headers: { Accept: "text/event-stream", ...(init.headers || {}) } });
+      if (closed) return;
       es.readyState = 1;
       emit("open", {});
       const text = await res.text();

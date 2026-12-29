@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
       - run: npm ci
+      - name: Verify generated ESM adapters are current
+        run: npm run test:generated
       - name: Generate API documentation
         run: npm run docs
       - name: Generate Web API documentation
@@ -49,7 +51,7 @@ jobs:
           C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
           C8_EXCLUDES=()
           if [ "${{ matrix.node }}" -lt 22 ]; then
-            C8_EXCLUDES+=("--exclude=**/*.d.ts" "--exclude=modules/web/src/vendor/undici/**")
+            C8_EXCLUDES+=("--exclude=**/*.d.ts" "--exclude=modules/core-js/vendor/**" "--exclude=modules/web/src/vendor/undici/**")
           fi
           npx --yes "c8@$C8_VERSION" "${C8_EXCLUDES[@]}" --check-coverage=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=text --reporter=json-summary --reporter=html npm test
       - name: Include complete unit suite in per-version coverage
@@ -58,7 +60,7 @@ jobs:
           C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
           C8_EXCLUDES=()
           if [ "${{ matrix.node }}" -lt 22 ]; then
-            C8_EXCLUDES+=("--exclude=**/*.d.ts" "--exclude=modules/web/src/vendor/undici/**")
+            C8_EXCLUDES+=("--exclude=**/*.d.ts" "--exclude=modules/core-js/vendor/**" "--exclude=modules/web/src/vendor/undici/**")
           fi
           npx --yes "c8@$C8_VERSION" "${C8_EXCLUDES[@]}" --clean=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=json-summary --reporter=html node scripts/run-coverage-tests.cjs
       - name: Fetch pinned Test262 suite

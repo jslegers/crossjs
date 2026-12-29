@@ -64,7 +64,9 @@ function basename(path, suffix) {
   return name;
 }
 function extname(path) {
-  var name = basename(path), i = name.lastIndexOf('.');
+  var name = basename(path);
+  if (name === '.' || name === '..') return '';
+  var i = name.lastIndexOf('.');
   return i <= 0 ? '' : name.slice(i);
 }
 function isAbsolute(path) {
