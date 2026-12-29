@@ -21,6 +21,7 @@ function shallowClone(v){if(Array.isArray(v))return v.slice();if(v instanceof Ma
 /**
  * Create a unary accessor for a property path.
  * @publicApi
+ * @module util.object
  * @function prop
  * @param {string|number|symbol|Array} path
  * @returns {Function}
@@ -30,6 +31,7 @@ function prop(path){return value=>get(value,path);}
  * Check whether an object has all own properties in a shallow pattern.
  * Values are compared with Object.is.
  * @publicApi
+ * @module util.object
  * @function matches
  * @param {unknown} value
  * @param {object} pattern
