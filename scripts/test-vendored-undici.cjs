@@ -60,7 +60,7 @@ try {
     var stackTraceSource = fs.readFileSync(stackTraceTest, 'utf8');
     stackTraceSource = stackTraceSource.replace(
       "const { sep, basename, join } = require('node:path')",
-      "const { sep, basename, dirname, join } = require('node:path')\\nconst { realpathSync } = require('node:fs')"
+      "const { sep, basename, dirname, join } = require('node:path')\nconst { realpathSync } = require('node:fs')"
     ).replace(
       "const projectFolder = basename(join(__dirname, '..', '..'))",
       "const projectFolder = basename(dirname(realpathSync(join(__dirname, '..', '..', 'index.js'))))"
@@ -71,7 +71,7 @@ try {
     var bundleParserSource = fs.readFileSync(bundleParserTest, 'utf8');
     bundleParserSource = bundleParserSource.replace(
       "  absWorkingDir: join(__dirname, '../..'),",
-      "  absWorkingDir: join(__dirname, '../..'),\\n  preserveSymlinks: true,"
+      "  absWorkingDir: join(__dirname, '../..'),\n  preserveSymlinks: true,"
     );
     fs.writeFileSync(bundleParserTest, bundleParserSource);
   }
