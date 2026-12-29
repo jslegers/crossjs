@@ -213,7 +213,7 @@ function stringifyCSV(data, options = {}) {
     columns = null, nullValue = '', formulaEscape = false
   } = options;
   if (!Array.isArray(data)) throw new TypeError('CSV data must be an array');
-  if (delimiter.length === 0 || quote.length !== 1) throw new TypeError('Invalid delimiter or quote');
+  if (typeof delimiter !== 'string' || delimiter.length === 0 || typeof quote !== 'string' || quote.length !== 1) throw new TypeError('Invalid delimiter or quote');
   const objectRows = data.length > 0 && data.some(row => row !== null && typeof row === 'object' && !Array.isArray(row));
   const keys = columns ? Array.from(columns, String) : objectRows
     ? Array.from(new Set(data.flatMap(row => row && typeof row === 'object' ? Object.keys(row) : [])))
