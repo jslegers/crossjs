@@ -530,12 +530,33 @@ Sorted set. Supply a comparator for custom value types; insertion is O(n), looku
 
 Map an iterable and flatten returned arrays by one level.
 
+### Function: `flatMap`
+
+**Module:** `util.array`
+**Source:** `src/util/array.cjs`
+
+Map an iterable and flatten returned arrays by one level.
+
+**Parameters**
+
+- `{Iterable<unknown>} xs`
+- `{(value:unknown,index:number)=>unknown} mapper`
+
+**Returns:** unknown[]
+
 ### Function: `flatten`
 
 **Module:** `util.array`
 **Source:** `src/util/array.cjs`
 
 Flatten nested arrays to a maximum depth; Infinity recursively flattens all levels.
+
+**Parameters**
+
+- `{Iterable<unknown>} xs`
+- `{number} [depth=Infinity]`
+
+**Returns:** unknown[]
 
 ### Function: `sortBy`
 
@@ -544,12 +565,25 @@ Flatten nested arrays to a maximum depth; Infinity recursively flattens all leve
 
 Return a stable sorted copy ordered by a property key or selector.
 
+**Parameters**
+
+- `{Iterable<unknown>} xs`
+- `{string|Function} selector`
+
+**Returns:** unknown[]
+
 ### Function: `tail`
 
 **Module:** `util.array`
 **Source:** `src/util/array.cjs`
 
 Return a new array containing every item after the first.
+
+**Parameters**
+
+- `{Iterable<unknown>} xs`
+
+**Returns:** unknown[]
 
 ### Class: `LRUCache`
 
@@ -579,6 +613,14 @@ Base class for structured CrossJS utility errors with stable codes and native ca
 
 Assert a condition, throwing a typed error when false.
 
+**Parameters**
+
+- `{unknown} condition`
+- `{string} message`
+- `{typeof CrossJSError} [ErrorClass=InvalidArgumentError]`
+
+**Returns:** void
+
 ### Class: `InvalidArgumentError`
 
 **Module:** `util.errors`
@@ -592,6 +634,12 @@ Error for invalid arguments and option values.
 **Source:** `src/util/errors.cjs`
 
 Test whether a value belongs to the CrossJS utility error hierarchy.
+
+**Parameters**
+
+- `{unknown} value`
+
+**Returns:** boolean
 
 ### Class: `NotFoundError`
 
@@ -642,12 +690,27 @@ Error raised when an operation exceeds its time limit.
 
 Create a curried function that accumulates arguments until arity is met.
 
+**Parameters**
+
+- `{Function} fn`
+- `{number} [arity=fn.length]`
+
+**Returns:** Function
+
 ### Function: `memoizeLRU`
 
 **Module:** `util.function`
 **Source:** `src/util/function.cjs`
 
 Memoize synchronous results in a bounded LRU cache.
+
+**Parameters**
+
+- `{Function} fn`
+- `{number} [maxSize=128]`
+- `{Function} [keyOf]`
+
+**Returns:** Function
 
 ### Function: `matches`
 
@@ -656,12 +719,25 @@ Memoize synchronous results in a bounded LRU cache.
 
 Check whether an object has all own properties in a shallow pattern. Values are compared with Object.is.
 
+**Parameters**
+
+- `{unknown} value`
+- `{object} pattern`
+
+**Returns:** boolean
+
 ### Function: `prop`
 
 **Module:** `util.object`
 **Source:** `src/util/object.cjs`
 
 Create a unary accessor for a property path.
+
+**Parameters**
+
+- `{string|number|symbol|Array} path`
+
+**Returns:** Function
 
 ### Function: `debounce`
 
@@ -690,6 +766,12 @@ Invoke immediately, then at most once per wait interval with the latest pending 
 **Source:** `src/util/timing.cjs`
 
 Reject after ms or when aborted. The underlying promise is not cancelled.
+
+**Parameters**
+
+- `{PromiseLike<unknown>|unknown} value`
+- `{number} ms`
+- `{{signal?:AbortSignal,message?:string}} [options]`
 
 ### Module: `util.array`
 
@@ -908,3 +990,6 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/date` | types: `./types/util.d.ts`<br>require: `./src/util/date.cjs`<br>import: `./src/util/date.mjs` |
 | `./util/random` | types: `./types/util.d.ts`<br>browser: `./src/util/random-browser.mjs`<br>import: `./src/util/random-browser.mjs`<br>require: `./src/util/random.cjs` |
 | `./util` | types: `./types/util.d.ts`<br>browser: `./src/util/index-browser.mjs`<br>import: `./src/util/index-browser.mjs`<br>require: `./src/util/index.cjs` |
+| `./util/errors` | types: `./types/util.d.ts`<br>require: `./src/util/errors.cjs`<br>import: `./src/util/errors.mjs` |
+| `./util/cache` | types: `./types/util.d.ts`<br>require: `./src/util/cache.cjs`<br>import: `./src/util/cache.mjs` |
+| `./util/timing` | types: `./types/util.d.ts`<br>require: `./src/util/timing.cjs`<br>import: `./src/util/timing.mjs` |
