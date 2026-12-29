@@ -12,6 +12,12 @@ test('Array classic methods preserve generic receivers and iterable semantics',(
   assert.equal(array.find.call([,2,3],v=>v===undefined),undefined);
   assert.equal(array.findIndex.call([1,4,7],v=>v>4),2);
   assert.equal(array.findIndex.call([],()=>true),-1);
+  const sparse=[1,,3]; let visited=[]; array.methods.forEach.call(sparse,(v,i)=>visited.push(i)); assert.deepEqual(visited,[0,2]);
+  assert.deepEqual(array.methods.map.call(sparse,v=>v*2),[2,,6]);
+  assert.equal(array.methods.some.call([1,2],v=>v===2),true); assert.equal(array.methods.every.call([2,4],v=>v%2===0),true);
+  assert.equal(array.methods.indexOf.call([1,2,1],1,1),2); assert.equal(array.methods.lastIndexOf.call([1,2,1],1),2);
+  assert.equal(array.methods.reduce.call([1,2,3],(a,b)=>a+b),6); assert.equal(array.methods.reduceRight.call([1,2,3],(a,b)=>a-b),0);
+  assert.equal(array.staticMethods.isArray([]),true); assert.equal(array.staticMethods.isArray({length:0}),false);
   assert.deepEqual(array.from.call(Array,new Set([1,2]),v=>v*2),[2,4]);
   assert.deepEqual(array.from.call(Array,{0:'a',2:'c',length:3}),['a',undefined,'c']);
   assert.deepEqual(array.of.call(Array,1,2,3),[1,2,3]);
@@ -23,6 +29,7 @@ test('Object classic methods handle primitives, symbols and SameValue',()=>{
   const symbol=Symbol('s'), source={a:1}; source[symbol]=2;
   const target=object.assign({},source);
   assert.equal(target.a,1); assert.equal(target[symbol],2);
+  assert.deepEqual(object.keys({a:1,b:2}),['a','b']);
   assert.equal(object.is(NaN,NaN),true); assert.equal(object.is(0,-0),false);
   assert.deepEqual(object.values({a:1,b:2}),[1,2]);
   assert.deepEqual(object.entries({a:1}),[['a',1]]);
