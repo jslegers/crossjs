@@ -24,4 +24,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Generate and verify API documentation before validation
+        run: |
+          npm run docs
+          npm run docs:web
+          node scripts/verify-generated-docs.cjs
       - run: npm run test:api
