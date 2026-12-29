@@ -20,7 +20,7 @@ const textFixture = Uint8Array.from(Buffer.from('QlpoMTFBWSZTWdhtEKwAMNBfgAAQQAU
 test('Bzip2 handles empty streams, long runs and multiple blocks', () => {
   assert.equal(decompressBzip2(emptyFixture).length, 0);
   assert.equal(new TextDecoder().decode(decompressBzip2(repeatedFixture)), 'A'.repeat(250000));
-  assert.equal(new TextDecoder().decode(decompressBzip2(textFixture)), ('CrossJS compression compatibility; ZIP, DEFLATE, Bzip2.\\n').repeat(3000));
+  assert.equal(new TextDecoder().decode(decompressBzip2(textFixture)), ('CrossJS compression compatibility; ZIP, DEFLATE, Bzip2.\n').repeat(3000));
 });
 
 test('Bzip2 validates headers, truncation and block CRCs', () => {
