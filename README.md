@@ -141,8 +141,9 @@ npm run build && npm run test:bundle
 
 - After editing `src/polyfills/**/*.cjs`, run `npm run generate`. Files marked `GENERATED` must
   not be edited. `node/stream`, `web/fetch` and the other unmarked modules are maintained by hand.
-- `npm run docs` regenerates `docs/API.md` and `FEATURES.md` from JSDoc. Don't edit them directly.
-  `npm run setup:hooks` does this on every commit.
+- `npm run docs` regenerates `docs/API.md` and `FEATURES.md` from JSDoc; `npm run docs:web` regenerates the integrated Web API reference. Edit source JSDoc, not generated Markdown.
+- `npm run report:quality` creates `reports/quality-summary.md`, combining API accuracy, API-to-test traceability, per-Node test status and coverage. JSON reports remain available for tooling.
+- `npm run setup:hooks` enables the pre-commit checks and stages regenerated documentation.
 
 ### Conformance
 
