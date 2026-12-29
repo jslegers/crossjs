@@ -1,8 +1,8 @@
 'use strict';
 
-// Node 18/20 do not expand glob patterns passed to `node --test`.
-// The repository has no test/coverage directory, so run the project's
-// existing unit-test files explicitly instead of targeting a nonexistent path.
+// Run the complete unit-test tree with streamed output and a hard watchdog.
+// This runner is used by the per-Node-version coverage pass, which must also
+// terminate promptly when a workflow is cancelled or a test leaks a handle.
 var fs = require('node:fs');
 var path = require('node:path');
 var childProcess = require('node:child_process');
@@ -26,7 +26,6 @@ if (!fs.existsSync(testRoot) || !fs.statSync(testRoot).isDirectory()) {
   process.stderr.write('Test directory not found: ' + path.relative(root, testRoot) + '\n');
   process.exit(1);
 }
-
 collect(testRoot);
 if (files.length === 0) {
   process.stderr.write('No unit test files found under ' + path.relative(root, testRoot) +
@@ -34,16 +33,42 @@ if (files.length === 0) {
   process.exit(1);
 }
 
-var args = ['--test', '--require', './test/mocha-shim.cjs'].concat(files.map(function (file) {
-  return path.relative(root, file);
-}));
-var result = childProcess.spawnSync(process.execPath, args, {
+var args = ['--test', '--test-reporter=tap', '--test-concurrency=2', '--require', './test/mocha-shim.cjs']
+  .concat(files.map(function (file) { return path.relative(root, file); }));
+var timeoutMs = Number(process.env.CROSSJS_COVERAGE_TEST_TIMEOUT_MS || 900000);
+if (!Number.isFinite(timeoutMs) || timeoutMs < 1000) timeoutMs = 900000;
+var child = childProcess.spawn(process.execPath, args, {
   cwd: root,
-  stdio: 'inherit'
+  stdio: ['ignore', 'inherit', 'inherit'],
+  detached: process.platform !== 'win32'
 });
+var timedOut = false;
+var killTimer;
+var timer = setTimeout(function () {
+  timedOut = true;
+  process.stderr.write('\nComplete unit coverage suite exceeded ' + timeoutMs + ' ms; terminating child process.\n');
+  if (process.platform !== 'win32' && child.pid) {
+    try { process.kill(-child.pid, 'SIGTERM'); } catch (_) { child.kill('SIGTERM'); }
+  } else child.kill('SIGTERM');
+  killTimer = setTimeout(function () {
+    if (process.platform !== 'win32' && child.pid) {
+      try { process.kill(-child.pid, 'SIGKILL'); } catch (_) { child.kill('SIGKILL'); }
+    } else child.kill('SIGKILL');
+  }, 3000);
+}, timeoutMs);
 
-if (result.error) {
-  process.stderr.write(String(result.error) + '\n');
-  process.exit(1);
-}
-process.exit(result.status === null ? 1 : result.status);
+child.on('error', function (error) {
+  clearTimeout(timer);
+  if (killTimer) clearTimeout(killTimer);
+  process.stderr.write('Coverage test runner spawn error: ' + error.message + '\n');
+  process.exitCode = 1;
+});
+child.on('close', function (status, signal) {
+  clearTimeout(timer);
+  if (killTimer) clearTimeout(killTimer);
+  if (timedOut) process.exitCode = 124;
+  else if (status !== 0) {
+    process.stderr.write('Coverage test runner exited with status ' + status + (signal ? ' (' + signal + ')' : '') + '.\n');
+    process.exitCode = status || 1;
+  }
+});
