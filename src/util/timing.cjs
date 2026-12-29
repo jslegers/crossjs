@@ -30,20 +30,50 @@ function debounce(fn, wait = 0) {
   return wrapped;
 }
 /**
- * Invoke immediately, then at most once per wait interval with the latest pending call.
+ * Throttle calls with configurable leading/trailing execution. The latest pending call is retained.
+ * The returned function exposes cancel(), flush() and pending().
  * @publicApi
  * @module util.timing
+ * @param {Function} fn Function to invoke.
+ * @param {number} [wait=0] Minimum interval between invocations.
+ * @param {{leading?:boolean,trailing?:boolean}} [options] Execution-edge options; both default to true.
+ * @returns {Function} A throttled function with cancel, flush and pending methods.
  * @function throttle
  */
-function throttle(fn, wait = 0) {
+function throttle(fn, wait = 0, options = {}) {
   if (typeof fn !== 'function' || !Number.isFinite(wait) || wait < 0) throw new InvalidArgumentError('Expected a function and non-negative wait');
-  let timer = null, pending = null;
+  if (options === null || typeof options !== 'object') throw new InvalidArgumentError('options must be an object');
+  const leading = options.leading !== false;
+  const trailing = options.trailing !== false;
+  let timer = null, pending = null, lastResult;
+  const invoke = (self, args) => { lastResult = fn.apply(self, args); return lastResult; };
   const tick = () => {
-    if (!pending) { timer = null; return; }
-    const [self, args] = pending; pending = null; fn.apply(self, args); timer = setTimeout(tick, wait);
+    timer = null;
+    if (!trailing || pending === null) { pending = null; return; }
+    const [self, args] = pending;
+    pending = null;
+    invoke(self, args);
+    timer = setTimeout(tick, wait);
   };
-  function wrapped(...args) { if (timer !== null) { pending = [this, args]; return; } fn.apply(this, args); timer = setTimeout(tick, wait); }
+  function wrapped(...args) {
+    if (timer !== null) {
+      if (trailing) pending = [this, args];
+      return lastResult;
+    }
+    if (leading) invoke(this, args);
+    else if (trailing) pending = [this, args];
+    timer = setTimeout(tick, wait);
+    return lastResult;
+  }
   wrapped.cancel = () => { clearTimeout(timer); timer = null; pending = null; };
+  wrapped.flush = () => {
+    if (timer === null) return lastResult;
+    clearTimeout(timer);
+    timer = null;
+    if (trailing && pending !== null) { const [self, args] = pending; pending = null; return invoke(self, args); }
+    pending = null;
+    return lastResult;
+  };
   wrapped.pending = () => pending !== null;
   return wrapped;
 }
