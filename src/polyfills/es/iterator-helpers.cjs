@@ -18,6 +18,10 @@ function toIntegerOrInfinity(value) {
   if (number === Infinity || number === -Infinity) return number;
   return (number < 0 ? -1 : 1) * Math.floor(Math.abs(number));
 }
+function getIteratorDirect(value) {
+  if (!isObject(value) || typeof value.next !== 'function') throw new TypeError('Iterator receiver must be an iterator');
+  return value;
+}
 function getIterator(value) {
   if (!isObject(value)) throw new TypeError('Iterator value must be an object');
   var method = iteratorSymbol && value[iteratorSymbol];
@@ -76,7 +80,7 @@ Iterator.from = function (value) {
 };
 Iterator.prototype.map = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
-  var source = getIterator(this), index = 0;
+  var source = getIteratorDirect(this), index = 0;
   var helper = makeHelper(function () {
     var step = source.next();
     if (step.done) return step;
@@ -86,7 +90,7 @@ Iterator.prototype.map = function (callback) {
 };
 Iterator.prototype.filter = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
-  var source = getIterator(this), index = 0;
+  var source = getIteratorDirect(this), index = 0;
   var helper = makeHelper(function () {
     while (true) {
       var step = source.next();
@@ -99,7 +103,7 @@ Iterator.prototype.filter = function (callback) {
 Iterator.prototype.take = function (limit) {
   limit = toIntegerOrInfinity(limit);
   if (limit < 0) throw new RangeError('limit must be a non-negative integer');
-  var source = getIterator(this), remaining = limit;
+  var source = getIteratorDirect(this), remaining = limit;
   var helper = makeHelper(function () {
     if (remaining <= 0) { close(source); return { done: true, value: undefined }; }
     var step = source.next();
@@ -111,7 +115,7 @@ Iterator.prototype.take = function (limit) {
 Iterator.prototype.drop = function (limit) {
   limit = toIntegerOrInfinity(limit);
   if (limit < 0) throw new RangeError('limit must be a non-negative integer');
-  var source = getIterator(this), remaining = limit;
+  var source = getIteratorDirect(this), remaining = limit;
   var helper = makeHelper(function () {
     while (remaining > 0) {
       var skipped = source.next();
@@ -124,7 +128,7 @@ Iterator.prototype.drop = function (limit) {
 };
 Iterator.prototype.flatMap = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
-  var source = getIterator(this), inner = null, index = 0;
+  var source = getIteratorDirect(this), inner = null, index = 0;
   var helper = makeHelper(function () {
     while (true) {
       if (inner) {
@@ -141,18 +145,18 @@ Iterator.prototype.flatMap = function (callback) {
   Object.setPrototypeOf(helper, Iterator.prototype); return helper;
 };
 Iterator.prototype.toArray = function () {
-  var source = getIterator(this), values = [], step;
+  var source = getIteratorDirect(this), values = [], step;
   while (!(step = source.next()).done) values.push(step.value);
   return values;
 };
 Iterator.prototype.forEach = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
-  var source = getIterator(this), index = 0, step;
+  var source = getIteratorDirect(this), index = 0, step;
   try { while (!(step = source.next()).done) callback(step.value, index++); } catch (error) { close(source, error); }
 };
 Iterator.prototype.reduce = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
-  var source = getIterator(this), index = 0, step, accumulator;
+  var source = getIteratorDirect(this), index = 0, step, accumulator;
   if (arguments.length > 1) accumulator = arguments[1];
   else {
     step = source.next();
@@ -164,19 +168,19 @@ Iterator.prototype.reduce = function (callback) {
 };
 Iterator.prototype.some = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
-  var source = getIterator(this), index = 0, step;
+  var source = getIteratorDirect(this), index = 0, step;
   while (!(step = source.next()).done) if (callback(step.value, index++)) { close(source); return true; }
   return false;
 };
 Iterator.prototype.every = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
-  var source = getIterator(this), index = 0, step;
+  var source = getIteratorDirect(this), index = 0, step;
   while (!(step = source.next()).done) if (!callback(step.value, index++)) { close(source); return false; }
   return true;
 };
 Iterator.prototype.find = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
-  var source = getIterator(this), index = 0, step;
+  var source = getIteratorDirect(this), index = 0, step;
   while (!(step = source.next()).done) if (callback(step.value, index++)) { close(source); return step.value; }
   return undefined;
 };
