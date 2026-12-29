@@ -65,7 +65,7 @@ function safeName(name) {
 async function createZip(entries, options = {}) {
   const list = Array.isArray(entries) ? entries : Object.entries(entries || {}).map(([name, data]) => ({ name, data }));
   if (list.length > 0xffff) throw new RangeError('ZIP64 archives are not supported (too many entries)');
-  const defaultMethod = String(options.compression || 'DEFLATE').toUpperCase();
+  const defaultMethod = String(options.compression || 'STORE').toUpperCase();
   if (defaultMethod !== 'STORE' && defaultMethod !== 'DEFLATE') throw new RangeError('ZIP compression must be STORE or DEFLATE');
   const locals = [], centrals = [];
   let offset = 0;
