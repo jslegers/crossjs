@@ -452,6 +452,21 @@ function writeBytes(value) {
   return new Uint8Array(toUint8Array(value));
 }
 
+/**
+ * Detect self-identifying compression formats.
+ * @publicApi
+ * @module util.io
+ * @function detectCompression
+ * @param {ArrayBuffer | ArrayBufferView} input
+ * @returns {'GZIP'|'ZSTD'|null}
+ */
+function detectCompression(input) {
+  const bytes = toUint8Array(input);
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b && bytes[2] === 8) return 'GZIP';
+  if (bytes[0] === 0x28 && bytes[1] === 0xb5 && bytes[2] === 0x2f && bytes[3] === 0xfd) return 'ZSTD';
+  return null;
+}
+
 function compressionCodec(codec) {
   const name = String(codec || 'gzip').toUpperCase().replace(/[-_]/g, '');
   const aliases = { GZ: 'GZIP', ZLIB: 'ZLIB', DEFLATE: 'DEFLATE', DEFLATERAW: 'DEFLATERAW', RAWDEFLATE: 'DEFLATERAW', BR: 'BROTLI', ZST: 'ZSTD', ZSTANDARD: 'ZSTD' };
@@ -467,7 +482,9 @@ function compressionZlib() {
 
 async function transformBytes(input, format, direction, options = {}) {
   const bytes = toUint8Array(input);
-  const codec = compressionCodec(format);
+  let codec = compressionCodec(format);
+  if (codec === 'AUTO') codec = detectCompression(bytes) || 'UNCOMPRESSED';
+  if (codec === 'UNCOMPRESSED') return new Uint8Array(bytes);
   const zlib = compressionZlib();
   const method = direction === 'compress' ? 'compress' : 'decompress';
   const nodeMethods = {
@@ -547,5 +564,5 @@ module.exports = {
   encodeText, decodeText, encodeJSON, decodeJSON, encodeJSONBytes, decodeJSONBytes,
   detectDelimiter, parseCSV, stringifyCSV, streamBytes, collectBytes, readBytes,
   readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes,
-  compressBytes, decompressBytes, createFileAdapter
+  compressBytes, decompressBytes, detectCompression, createFileAdapter
 };
