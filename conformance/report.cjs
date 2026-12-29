@@ -53,11 +53,17 @@ for (const api of apiIds) {
   }
 }
 const blockers = [];
-for (const major of [18,20,22,24]) for (const stem of ['node-regression','node-parity','test262']) {
+for (const major of [18,20,22,24]) for (const stem of ['node-regression','node-parity','test262','code-coverage','feature-completeness']) {
   const c = categories.find(x => x.name === stem + '-node' + major);
-  if (!c || !['passed','measured'].includes(c.status)) blockers.push('Node ' + major + ' ' + stem + ' has not passed');
+  const expected = stem === 'code-coverage' || stem === 'feature-completeness' ? 'measured' : 'passed';
+  if (!c || c.status !== expected) blockers.push('Node ' + major + ' ' + stem + ' report missing or failed');
 }
 for (const browser of browsers) {
+  const smoke = categories.find(x => x.name === 'playwright-' + browser);
+  if (!smoke || smoke.status !== 'passed') blockers.push(browser + ': browser smoke/import suite missing or failed');
+  const browserFeature = read(path.join(out, 'browser-features-' + browser + '.json'));
+  if (!browserFeature?.moduleCoverage || browserFeature.moduleCoverage.total === 0) blockers.push(browser + ': module import coverage report missing');
+  if (!(performanceReport?.artifacts || []).some(x => x.browser === browser)) blockers.push(browser + ': performance report missing');
   const wpt = read(path.join(out, 'wpt-' + browser + '.json'), { status: 'not-run' });
   if (wpt.status === 'not-run') blockers.push(browser + ': WPT not run');
   for (const api of apiIds) {
