@@ -1,12 +1,59 @@
-import test from 'node:test';import assert from 'node:assert/strict';
-import {createFeatureRuntime,NotImplementedError,OutOfScopeError} from '../src/runtime/feature-loader.mjs';
-test('ESM resolver loads asynchronously and preserves native globals',async()=>{
- const native=function NativeURL(){},target={URL:native},runtime=createFeatureRuntime({global:target});
- const loaded=await runtime.ensureFeature('web.url');assert.equal(target.URL,native);
- assert.equal(typeof loaded.URL,'function');assert.equal(typeof target.URLSearchParams,'function');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import {
+  createFeatureRuntime,
+  registry,
+  FeatureResolutionError,
+  NotImplementedError,
+  OutOfScopeError
+} from '../src/runtime/feature-loader.mjs';
+
+const require = createRequire(import.meta.url);
+const commonjs = require('../src/runtime/feature-loader.cjs');
+
+test('ESM and CommonJS feature registries remain in sync', () => {
+  assert.deepEqual(registry, commonjs.registry);
+  assert.equal(Object.isFrozen(registry), true);
+  assert.equal(FeatureResolutionError.prototype instanceof Error, true);
 });
-test('ESM resolver distinguishes planned and out-of-scope features',async()=>{
- const runtime=createFeatureRuntime({global:{}});
- await assert.rejects(runtime.ensureFeature('web.webgpu'),NotImplementedError);
- await assert.rejects(runtime.ensureFeature('runtime.untrusted-eval'),OutOfScopeError);
+
+test('ESM resolver loads asynchronously, caches modules and preserves native globals', async () => {
+  const native = function NativeURL() {};
+  const target = { URL: native };
+  const runtime = createFeatureRuntime({ global: target });
+  const first = await runtime.loadFeature('web.url');
+  const second = await runtime.loadFeature('web.url');
+
+  assert.equal(first, second);
+  const loaded = await runtime.ensureFeature('web.url');
+  assert.equal(loaded, first);
+  assert.equal(target.URL, native);
+  assert.equal(typeof loaded.URL, 'function');
+  assert.equal(typeof target.URLSearchParams, 'function');
+});
+
+test('ESM resolver installs missing globals through its async entry point', async () => {
+  const target = {};
+  const runtime = createFeatureRuntime({ global: target });
+  await runtime.installLazyGlobals(['web.url']);
+
+  assert.equal(typeof target.URL, 'function');
+  assert.equal(typeof target.URLSearchParams, 'function');
+});
+
+test('ESM resolver reports feature status and distinguishes planned from out-of-scope', async () => {
+  const runtime = createFeatureRuntime({ global: {} });
+
+  assert.deepEqual(runtime.featureStatus('web.webgpu'), {
+    feature: 'web.webgpu',
+    status: 'planned',
+    domain: 'web'
+  });
+  assert.equal(runtime.featureStatus('runtime.untrusted-eval').status, 'out-of-scope');
+  assert.equal(runtime.featureStatus('runtime.missing').status, 'out-of-scope');
+
+  await assert.rejects(runtime.ensureFeature('web.webgpu'), NotImplementedError);
+  await assert.rejects(runtime.ensureFeature('runtime.untrusted-eval'), OutOfScopeError);
+  await assert.rejects(runtime.ensureFeature('runtime.missing'), OutOfScopeError);
 });
