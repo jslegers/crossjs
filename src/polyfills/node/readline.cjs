@@ -123,6 +123,7 @@ Interface.prototype.question = function (query, options, callback) {
   if (signal && signal.aborted) return;
   if (signal && signal.addEventListener) {
     wrapped = function (answer) { signal.removeEventListener('abort', abort); callback(answer); };
+    wrapped._onClose = function () { signal.removeEventListener('abort', abort); };
     abort = function () {
       var index = self._question.indexOf(wrapped);
       if (index !== -1) self._question.splice(index, 1);
