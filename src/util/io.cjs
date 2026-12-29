@@ -182,7 +182,7 @@ function parseCSV(input, options = {}) {
   });
 }
 
-function coerceCSVValue
+/**
  * @param {string} value
  * @returns {unknown}
  */
