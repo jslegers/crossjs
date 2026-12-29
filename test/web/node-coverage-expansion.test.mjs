@@ -9,6 +9,7 @@ import { createBlob, createFile, createFileReader, installBlob } from '../../mod
 import { getFetch, createFetchAdapter, resolveFetch, resolveFetchWithHeaders } from '../../modules/web/src/fetch.js';
 import { wasmSupport, getWebAssembly, compileWasm, instantiateWasm, instantiateStreaming, createWasiContext } from '../../modules/web/src/wasm.js';
 import { createEventSource, installEventSource } from '../../modules/web/src/eventsource.js';
+import { installMinimalStreams, ReadableStream as FallbackReadableStream, WritableStream as FallbackWritableStream, TransformStream as FallbackTransformStream, CountQueuingStrategy, ByteLengthQueuingStrategy } from '../../modules/web/src/streams-min.js';
 
 const tick = () => new Promise(resolve => setTimeout(resolve, 10));
 
@@ -255,4 +256,89 @@ test('EventSource parses named events, dispatches listeners and handles close/er
   assert.deepEqual(installEventSource(target).installed, []);
   assert.equal(typeof target.EventSource, 'function');
   assert.deepEqual(installEventSource({ EventSource: function EventSource(){} }).installed, []);
+});
+
+test('minimal Streams fallback covers readable, writable, transform and strategy paths', async () => {
+  const target = {};
+  assert.deepEqual(installMinimalStreams(target).installed, [
+    'ReadableStream', 'WritableStream', 'TransformStream',
+    'CountQueuingStrategy', 'ByteLengthQueuingStrategy'
+  ]);
+  assert.deepEqual(installMinimalStreams(target).installed, []);
+  assert.equal(installMinimalStreams(target, { force: true }).installed.length, 5);
+  assert.equal(new CountQueuingStrategy({ highWaterMark: 3 }).highWaterMark, 3);
+  assert.equal(new CountQueuingStrategy().size('anything'), 1);
+  const bytes = new ByteLengthQueuingStrategy();
+  assert.equal(bytes.size(new Uint8Array(4)), 4);
+  assert.equal(bytes.size('abc'), 3);
+  assert.equal(bytes.size(null), 1);
+
+  const started = [];
+  const readable = new FallbackReadableStream({
+    start(controller) { started.push('start'); controller.enqueue('first'); },
+    pull(controller) { controller.enqueue('second'); controller.close(); }
+  });
+  const reader = readable.getReader();
+  assert.deepEqual(await reader.read(), { value: 'first', done: false });
+  assert.deepEqual(await reader.read(), { value: 'second', done: false });
+  assert.deepEqual(await reader.read(), { value: undefined, done: true });
+  assert.deepEqual(started, ['start']);
+  reader.releaseLock();
+  await assert.rejects(reader.read(), TypeError);
+
+  let cancelled;
+  const cancellable = new FallbackReadableStream({
+    start(controller) { controller.enqueue('discard'); },
+    cancel(reason) { cancelled = reason; }
+  });
+  const cancelReader = cancellable.getReader();
+  await cancelReader.cancel('stop');
+  assert.equal(cancelled, 'stop');
+  assert.deepEqual(await cancelReader.read(), { value: undefined, done: true });
+
+  const errored = new FallbackReadableStream({ start(controller) { controller.error(new Error('stream failed')); } });
+  await assert.rejects(errored.getReader().read(), /stream failed/);
+  const pullingError = new FallbackReadableStream({ pull(controller) { controller.error(new Error('pull failed')); } });
+  await assert.rejects(pullingError.getReader().read(), /pull failed/);
+
+  const forkSource = new FallbackReadableStream({ start(controller) { controller.enqueue(1); controller.enqueue(2); controller.close(); } });
+  const [forkA, forkB] = forkSource.tee();
+  assert.deepEqual(await forkA.getReader().read(), { value: 1, done: false });
+  assert.deepEqual(await forkB.getReader().read(), { value: 2, done: false });
+  await forkSource.cancel('cancelled');
+
+  const writes = [];
+  const writable = new FallbackWritableStream({
+    start() { writes.push('start'); },
+    write(chunk) { writes.push(chunk); },
+    close() { writes.push('close'); }
+  });
+  const writer = writable.getWriter();
+  await writer.ready;
+  await writer.write('one');
+  await writer.close();
+  assert.deepEqual(writes, ['start', 'one', 'close']);
+  const aborted = [];
+  const abortWriter = new FallbackWritableStream({ abort(reason) { aborted.push(reason); } }).getWriter();
+  await abortWriter.abort('cancel write');
+  assert.deepEqual(aborted, ['cancel write']);
+  const emptyWriter = new FallbackWritableStream().getWriter();
+  await emptyWriter.write('ignored');
+  await emptyWriter.close();
+  await emptyWriter.abort();
+
+  const transform = new FallbackTransformStream({
+    transform(chunk, controller) { controller.enqueue(chunk.toUpperCase()); },
+    flush(controller) { controller.enqueue('END'); }
+  });
+  const transformWriter = transform.writable.getWriter();
+  await transformWriter.write('hello');
+  await transformWriter.close();
+  const transformReader = transform.readable.getReader();
+  assert.deepEqual(await transformReader.read(), { value: 'HELLO', done: false });
+  assert.deepEqual(await transformReader.read(), { value: 'END', done: false });
+  assert.deepEqual(await transformReader.read(), { value: undefined, done: true });
+  const passthrough = new FallbackTransformStream();
+  await passthrough.writable.getWriter().write('same');
+  assert.equal((await passthrough.readable.getReader().read()).value, 'same');
 });
