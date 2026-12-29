@@ -42,7 +42,7 @@ api += `> Generated from inline JSDoc comments in \`src/\`. Generated JSDoc entr
 api += '## Public modules and classes\n\n';
 for (const e of entries) {
   api += `### ${e.kind}: \`${e.title}\`\n\n`;
-  if (e.module) api += `**Module:** \`${e.module}\`  \n`;
+  if (e.module) api += `**Module:** \`${e.module}\`\n`;
   api += `**Source:** \`${e.file}\`\n\n`;
   if (e.description) api += `${e.description}\n\n`;
   if (e.params.length) { api += '**Parameters**\n\n'; for (const p of e.params) api += `- \`${p}\`\n`; api += '\n'; }
