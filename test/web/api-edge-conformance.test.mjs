@@ -59,16 +59,17 @@ test('XMLHttpRequest adapter drives ready states and exposes response headers', 
   assert.deepEqual(xhr.installXHR({ XMLHttpRequest: function NativeXHR() {} }).installed, []);
 });
 
-test('structured clone chooses native and synchronous JSON JSON fallback paths', async () => {
+test('structured clone chooses native and synchronous structured fallback paths', async () => {
   assert.deepEqual(clone.structuredCloneSync({ a: [1] }, {}), { a: [1] });
   assert.deepEqual(clone.structuredCloneSync({ a: 1 }, { structuredClone: globalThis.structuredClone }), { a: 1 });
   const fallbackTarget = { MessageChannel };
   const copy = clone.structuredClonePolyfill({ nested: true }, undefined, fallbackTarget);
   assert.equal(copy instanceof Promise, false);
   assert.deepEqual(copy, { nested: true });
-  assert.throws(() => clone.structuredClonePolyfill({ a: 1 }, { transfer: [{}] }, {}), /transfer list/);
+  assert.throws(() => clone.structuredClonePolyfill({ a: 1 }, { transfer: [{}] }, {}), /transfer list/i);
   const cyclic = {}; cyclic.self = cyclic;
-  assert.throws(() => clone.structuredCloneSync(cyclic, {}), /JSON fallback failed/);
+  const cyclicCopy = clone.structuredCloneSync(cyclic, {});
+  assert.equal(cyclicCopy.self, cyclicCopy);
   assert.equal(clone.structuredCloneSupport({}).native, false);
 });
 
