@@ -6,18 +6,18 @@ const { root, lock, suiteDir, walk, tally, write } = require('./common.cjs');
 const browserName = process.argv[2] || 'chromium';
 const name = 'wpt-' + browserName;
 const AREAS = [
-  { id: 'web.text-encoding', dir: 'encoding', module: '/dist/browser/modules/web/text-encoding.mjs',
+  { id: 'web.text-encoding', dir: 'encoding', module: '/dist/browser/src/web/polyfills/text-encoding.mjs',
     setup: 'globalThis.TextEncoder=undefined;globalThis.TextDecoder=undefined;m.install(globalThis);' },
-  { id: 'web.abort-controller', dir: 'dom/abort', module: '/dist/browser/modules/web/abort-controller.mjs',
+  { id: 'web.abort-controller', dir: 'dom/abort', module: '/dist/browser/src/web/polyfills/abort-controller.mjs',
     setup: 'globalThis.AbortController=undefined;globalThis.AbortSignal=undefined;const fresh=await import(M+"?fallback");Object.assign(globalThis,fresh.default);' },
-  { id: 'web.url', dir: 'url', module: '/dist/browser/modules/web/url.mjs',
+  { id: 'web.url', dir: 'url', module: '/dist/browser/src/web/polyfills/url.mjs',
     setup: 'globalThis.URL=undefined;globalThis.URLSearchParams=undefined;Object.assign(globalThis,m.default);' },
-  { id: 'web.streams', dir: 'streams', module: '/dist/browser/modules/web/streams.mjs',
+  { id: 'web.streams', dir: 'streams', module: '/dist/browser/src/web/polyfills/streams.mjs',
     setup: 'globalThis.ReadableStream=undefined;globalThis.WritableStream=undefined;globalThis.TransformStream=undefined;Object.assign(globalThis,m.default);' },
-  { id: 'web.fetch', dir: 'fetch', module: '/dist/browser/modules/web/fetch.mjs',
+  { id: 'web.fetch', dir: 'fetch', module: '/dist/browser/src/web/polyfills/fetch.mjs',
     setup: 'globalThis.fetch=undefined;Object.assign(globalThis,m.default);globalThis.fetch=m.fetch;' },
-  { id: 'web.file-api', dir: 'FileAPI', module: '/dist/browser/modules/web/blob.mjs',
-    setup: "globalThis.Blob=undefined;globalThis.File=undefined;Object.assign(globalThis,m.default);const F=await import('/dist/browser/modules/web/form-data.mjs');globalThis.FormData=F.FormData;" }
+  { id: 'web.file-api', dir: 'FileAPI', module: '/dist/browser/src/web/polyfills/blob.mjs',
+    setup: "globalThis.Blob=undefined;globalThis.File=undefined;Object.assign(globalThis,m.default);const F=await import('/dist/browser/src/web/polyfills/form-data.mjs');globalThis.FormData=F.FormData;" }
 ];
 // WPT_AREAS=web.url,web.streams limits a run; the report then covers only those areas.
 if (process.env.WPT_AREAS) { const only = process.env.WPT_AREAS.split(','); AREAS.splice(0, AREAS.length, ...AREAS.filter(a => only.includes(a.id))); }

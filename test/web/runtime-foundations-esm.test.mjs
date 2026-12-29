@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {VirtualFS,createCrypto,compress,decompress,PackageInstaller} from '../../runtime.mjs';
 test('runtime ESM exports work independently',async()=>{const fs=new VirtualFS();fs.mkdirSync('/project',{recursive:true});fs.writeFileSync('/project/a','esm');assert.equal(fs.readFileSync('/project/a','utf8'),'esm');assert.equal(VirtualFS.fromSnapshot(fs.snapshot()).readFileSync('/project/a','utf8'),'esm');assert.equal(typeof createCrypto,'function');assert.equal(typeof PackageInstaller,'function');if(typeof CompressionStream==='function'&&typeof DecompressionStream==='function'){const data=new TextEncoder().encode('esm runtime');const result=await decompress(await compress(data,'gzip'),'gzip');assert.equal(new TextDecoder().decode(result),'esm runtime');}});
 test('ESM VirtualFS exposes Promise aliases and Node-style descriptor helpers',async()=>{const fs=new VirtualFS();fs.mkdirSync('/esm',{recursive:true});fs.writeFileSync('/esm/a','abc');fs.appendFileSync('/esm/a','d');assert.equal(await fs.promises.readFile('/esm/a','utf8'),'abcd');const fd=fs.openSync('/esm/a','r'),buf=new Uint8Array(2);assert.equal(fs.readSync(fd,buf,0,2,1),2);assert.equal(new TextDecoder().decode(buf),'bc');fs.closeSync(fd);fs.renameSync('/esm','/moved');assert.equal(fs.readFileSync('/moved/a','utf8'),'abcd');});
-import { satisfiesVersion, parseTar } from '../../modules/runtime/package-installer.mjs';
+import { satisfiesVersion, parseTar } from '../../src/runtime/package-installer.mjs';
 test('RC13 ESM npm semver parity',()=>{assert.equal(satisfiesVersion('1.9.0','^1.2.0'),true);assert.equal(satisfiesVersion('2.0.0','^1.2.0'),false);});
 
 test('RC14 ESM VirtualFS descriptor modes, directory iteration and metadata snapshots', async () => {

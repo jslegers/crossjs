@@ -5,7 +5,7 @@ import {
   resolveFetch,
   featureReport,
   installAll
-} from "../../modules/web/src/browser-apis.js";
+} from "../../src/web/browser-apis.js";
 
 const pkg = JSON.parse(await readFile(new URL("../../package.json", import.meta.url), "utf8"));
 if (pkg.version !== "1.0.0-rc.17") {

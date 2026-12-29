@@ -5,7 +5,7 @@ import {
   createWasiContext,
   instantiateWasm,
   resolveWasmEngine
-} from "../../modules/web/src/browser-apis.js";
+} from "../../src/web/browser-apis.js";
 
 const eng = await resolveWasmEngine();
 console.log("wasm engine:", eng.engine, "host:", eng.hostWebAssembly);

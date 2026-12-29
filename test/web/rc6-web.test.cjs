@@ -1,10 +1,10 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {Blob,File}=require('../../src/polyfills/web/blob.cjs');
-const {FormData}=require('../../src/polyfills/web/form-data.cjs');
-const {ReadableStream,WritableStream}=require('../../src/polyfills/web/streams.cjs');
-const {URL,URLSearchParams}=require('../../src/polyfills/web/url.cjs');
-const {fetch}=require('../../src/polyfills/web/fetch.cjs');
+const {Blob,File}=require('../../src/web/polyfills/blob.cjs');
+const {FormData}=require('../../src/web/polyfills/form-data.cjs');
+const {ReadableStream,WritableStream}=require('../../src/web/polyfills/streams.cjs');
+const {URL,URLSearchParams}=require('../../src/web/polyfills/url.cjs');
+const {fetch}=require('../../src/web/polyfills/fetch.cjs');
 const http=require('node:http');
 (async()=>{
  const b=new Blob(['hello ',new Uint8Array([0x77,0x6f,0x72,0x6c,0x64])],{type:'text/plain'});assert.equal(b.size,11);assert.equal(await b.text(),'hello world');assert.equal(await b.slice(6).text(),'world');

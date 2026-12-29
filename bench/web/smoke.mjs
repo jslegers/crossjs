@@ -9,7 +9,7 @@ import {
   createURL,
   createURLPattern,
   streamsSupport
-} from "../../modules/web/src/browser-apis.js";
+} from "../../src/web/browser-apis.js";
 
 function bench(name, fn, iterations = 5000) {
   const start = performance.now();

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import Buffer from '../../modules/node/buffer.mjs';          // crossjs/node/buffer
-import EventEmitter from '../../modules/node/events.mjs';    // crossjs/node/events
-import path from '../../modules/node/path.mjs';              // crossjs/node/path
-import { parse, stringify } from '../../modules/node/querystring.mjs'; // crossjs/node/querystring
+import Buffer from '../../src/node/buffer.mjs';          // crossjs/node/buffer
+import EventEmitter from '../../src/node/events.mjs';    // crossjs/node/events
+import path from '../../src/node/path.mjs';              // crossjs/node/path
+import { parse, stringify } from '../../src/node/querystring.mjs'; // crossjs/node/querystring
 
 const hex = Buffer.from('héllo').toString('hex');
 assert.equal(Buffer.from(hex, 'hex').toString(), 'héllo');

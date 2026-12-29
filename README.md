@@ -54,16 +54,18 @@ Runnable examples are indexed in [examples](examples/README.md), with focused
 
 ## core-js features
 
-`crossjs/core-js` vendors the [core-js](https://github.com/zloirock/core-js) 3.51.0
-global bundle (MIT). Importing it changes nothing; `install()` patches globals.
+CrossJS vendors the [core-js](https://github.com/zloirock/core-js) 3.51.0 modules (MIT),
+split into an ECMAScript bundle and a web bundle. Importing it changes nothing; `install()` patches globals.
 
 ```js
-require('crossjs/core-js').install();
+require('crossjs/es/core-js').install();  // ECMAScript and proposals
+require('crossjs/web/core-js').install(); // web.* features
 ```
 
-In ES modules `install()` returns a promise, so `await` it. It offers the whole bundle only, not per-feature imports, and the `es/*` helpers
+In ES modules `install()` returns a promise, so `await` it. Each entry offers its whole bundle only, not per-feature imports, and the `es/*` helpers
 and `install({ features })` do not use it.
-It does not add Temporal, Intl, Proxy, fetch or Streams.
+Neither adds Temporal, Intl, Proxy, fetch or Streams. core-js has no Node.js or
+runtime modules.
 
 ## API and support matrix
 
@@ -152,7 +154,7 @@ npm run bench
 npm run build && npm run test:bundle
 ```
 
-- After editing `src/polyfills/**/*.cjs`, run `npm run generate`. Files marked `GENERATED` must
+- After editing `src/**/*.cjs`, run `npm run generate`. Files marked `GENERATED` must
   not be edited. `node/stream`, `web/fetch` and the other unmarked modules are maintained by hand.
 - `npm run docs` regenerates `docs/API.md` and `FEATURES.md` from JSDoc; `npm run docs:web` regenerates the integrated Web API reference. Edit source JSDoc, not generated Markdown.
 - `npm run report:quality` creates `reports/quality-summary.md`, combining API accuracy, API-to-test traceability, per-Node test status and coverage. JSON reports remain available for tooling.

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import url from '../../modules/web/url.mjs';
-import streams from '../../modules/web/streams.mjs';
-import blob from '../../modules/web/blob.mjs';
-import form from '../../modules/web/form-data.mjs';
+import url from '../../src/web/polyfills/url.mjs';
+import streams from '../../src/web/polyfills/streams.mjs';
+import blob from '../../src/web/polyfills/blob.mjs';
+import form from '../../src/web/polyfills/form-data.mjs';
 assert.equal(new url.URL('https://例え.テスト/').hostname, 'xn--r8jz45g.xn--zckzah');
 assert.equal(new url.URL('https://[::1]/').hostname, '[::1]');
 assert.equal(new url.URLSearchParams([['a', '~ *']]).toString(), 'a=%7E+*');
@@ -15,7 +15,7 @@ const fd = new form.FormData(); fd.append('x', 'y');
 const multipart = await fd.encodeMultipart('crossjs-test-boundary');
 assert.match(await multipart.text(), /name="x"/);
 console.log('RC7 ESM conformance tests passed');
-import fetchModule from '../../modules/web/fetch.mjs';
+import fetchModule from '../../src/web/polyfills/fetch.mjs';
 import http from 'node:http';
 const server = http.createServer(async (req, res) => {
   const chunks = []; for await (const chunk of req) chunks.push(chunk);

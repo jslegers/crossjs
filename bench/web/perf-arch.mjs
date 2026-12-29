@@ -4,7 +4,7 @@ import {
   resolveHttpFetch,
   resolveWebSocket,
   featureReport
-} from "../../modules/web/src/browser-apis.js";
+} from "../../src/web/browser-apis.js";
 
 function bench(name, fn, n = 1000) {
   for (let i = 0; i < 50; i++) fn();

@@ -21,7 +21,7 @@ function makeController() {
 }
 
 test('RetryHandler controller proxy follows the active attempt and forwards state', { skip: !supported }, () => {
-  const RetryHandler = require('../../modules/web/src/vendor/undici/lib/handler/retry-handler.js');
+  const RetryHandler = require('../../src/web/vendor/undici/lib/handler/retry-handler.js');
   const handler = new RetryHandler({ method: 'GET' }, { dispatch() {}, handler: {} });
   const first = makeController();
   handler.onRequestStart(first, {});
@@ -44,7 +44,7 @@ test('RetryHandler controller proxy follows the active attempt and forwards stat
 });
 
 test('RetryHandler retries a retryable transport error through a fresh dispatch', { skip: !supported }, () => {
-  const RetryHandler = require('../../modules/web/src/vendor/undici/lib/handler/retry-handler.js');
+  const RetryHandler = require('../../src/web/vendor/undici/lib/handler/retry-handler.js');
   const attempts = [];
   const delivered = [];
   const handler = new RetryHandler({
@@ -72,7 +72,7 @@ test('RetryHandler retries a retryable transport error through a fresh dispatch'
 });
 
 test('RetryHandler propagates a retry-policy rejection without dispatching again', { skip: !supported }, () => {
-  const RetryHandler = require('../../modules/web/src/vendor/undici/lib/handler/retry-handler.js');
+  const RetryHandler = require('../../src/web/vendor/undici/lib/handler/retry-handler.js');
   const failure = new Error('policy rejected retry');
   const delivered = [];
   let dispatches = 0;
@@ -95,8 +95,8 @@ test('RetryHandler propagates a retry-policy rejection without dispatching again
 });
 
 test('default retry policy normalizes malformed errors and rejects disallowed retries', { skip: !supported }, () => {
-  const RetryHandler = require('../../modules/web/src/vendor/undici/lib/handler/retry-handler.js');
-  const { kRetryHandlerDefaultRetry } = require('../../modules/web/src/vendor/undici/lib/core/symbols.js');
+  const RetryHandler = require('../../src/web/vendor/undici/lib/handler/retry-handler.js');
+  const { kRetryHandlerDefaultRetry } = require('../../src/web/vendor/undici/lib/core/symbols.js');
   const retry = RetryHandler[kRetryHandlerDefaultRetry];
   const retryOptions = {
     maxRetries: 2,
@@ -134,7 +134,7 @@ test('default retry policy normalizes malformed errors and rejects disallowed re
 });
 
 test('Fetch rejects invalid requests and honors an already-aborted signal without network access', { skip: !supported }, async () => {
-  const undici = require('../../modules/web/src/vendor/undici/index.js');
+  const undici = require('../../src/web/vendor/undici/index.js');
   await assert.rejects(undici.fetch('not a valid URL'), TypeError);
   await assert.rejects(
     undici.fetch('https://fetch-coverage.test/', { method: 'GET', body: 'not allowed' }),
@@ -151,8 +151,8 @@ test('Fetch rejects invalid requests and honors an already-aborted signal withou
 });
 
 test('default retry policy covers status filtering and immediate Retry-After retries', { skip: !supported }, async () => {
-  const RetryHandler = require('../../modules/web/src/vendor/undici/lib/handler/retry-handler.js');
-  const { kRetryHandlerDefaultRetry } = require('../../modules/web/src/vendor/undici/lib/core/symbols.js');
+  const RetryHandler = require('../../src/web/vendor/undici/lib/handler/retry-handler.js');
+  const { kRetryHandlerDefaultRetry } = require('../../src/web/vendor/undici/lib/core/symbols.js');
   const retry = RetryHandler[kRetryHandlerDefaultRetry];
   const retryOptions = {
     maxRetries: 2,
@@ -193,8 +193,8 @@ test('default retry policy covers status filtering and immediate Retry-After ret
 });
 
 test('default retry policy bounds numeric and date Retry-After delays', { skip: !supported }, async () => {
-  const RetryHandler = require('../../modules/web/src/vendor/undici/lib/handler/retry-handler.js');
-  const { kRetryHandlerDefaultRetry } = require('../../modules/web/src/vendor/undici/lib/core/symbols.js');
+  const RetryHandler = require('../../src/web/vendor/undici/lib/handler/retry-handler.js');
+  const { kRetryHandlerDefaultRetry } = require('../../src/web/vendor/undici/lib/core/symbols.js');
   const retry = RetryHandler[kRetryHandlerDefaultRetry];
   const retryOptions = {
     maxRetries: 2,
@@ -226,8 +226,8 @@ test('default retry policy bounds numeric and date Retry-After delays', { skip: 
 
 
 test('default retry policy normalizes falsy errors and ignores disabled or invalid Retry-After values', { skip: !supported }, async () => {
-  const RetryHandler = require('../../modules/web/src/vendor/undici/lib/handler/retry-handler.js');
-  const { kRetryHandlerDefaultRetry } = require('../../modules/web/src/vendor/undici/lib/core/symbols.js');
+  const RetryHandler = require('../../src/web/vendor/undici/lib/handler/retry-handler.js');
+  const { kRetryHandlerDefaultRetry } = require('../../src/web/vendor/undici/lib/core/symbols.js');
   const retry = RetryHandler[kRetryHandlerDefaultRetry];
 
   for (const malformed of [undefined, null, false, 0, '']) {

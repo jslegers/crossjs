@@ -22,7 +22,7 @@ const include = n => { if (!harness.has(n)) harness.set(n, fs.readFileSync(path.
 
 function implementation(feature, variant) {
   if (variant === 'native') return '';
-  const file = variant === 'esm' ? `modules/es/${feature.file}.mjs` : `src/polyfills/es/${feature.file}.cjs`;
+  const file = variant === 'esm' ? `src/es/${feature.file}.mjs` : `src/es/${feature.file}.cjs`;
   let src = fs.readFileSync(path.join(root, file), 'utf8');
   // Module code is always strict; keep that when evaluating it as a script.
   if (variant === 'esm') src = "'use strict';\n" + src.replace(/^export default module\.exports;$/m, 'var exports = module.exports;').replace(/^export const \{.*$/m, '');

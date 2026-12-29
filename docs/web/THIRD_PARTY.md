@@ -4,7 +4,7 @@
 
 ### undici 8.x — https://github.com/nodejs/undici
 - **License:** MIT
-- **Location:** `modules/web/src/vendor/undici/`
+- **Location:** `src/web/vendor/undici/`
 - **Copyright:** Matteo Collina and Undici contributors
 - **Used for:** Node.js `fetch`, `Request`, `Response`, `Headers`, `FormData`, `WebSocket` when globals are missing
 - Full LICENSE file retained under `vendor/undici/LICENSE`

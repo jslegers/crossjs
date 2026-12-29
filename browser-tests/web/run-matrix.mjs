@@ -103,9 +103,9 @@ const result = await page.evaluate(async () => {
     }
   }
   await pairedBench("text-encode", () => new TextEncoder().encode("CrossJS browser benchmark — Καλημέρα 🌍"),
-    "/modules/web/text-encoding.mjs", "TextEncoder", F => new F().encode("CrossJS browser benchmark — Καλημέρα 🌍"));
+    "/src/web/polyfills/text-encoding.mjs", "TextEncoder", F => new F().encode("CrossJS browser benchmark — Καλημέρα 🌍"));
   await pairedBench("abort-controller", () => { const c = new AbortController(); c.abort(); },
-    "/modules/web/abort-controller.mjs", "AbortController", F => { const c = new F(); c.abort(); });
+    "/src/web/polyfills/abort-controller.mjs", "AbortController", F => { const c = new F(); c.abort(); });
   benches.push(...paired);
 
   const capability = {

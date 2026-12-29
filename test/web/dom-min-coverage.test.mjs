@@ -14,7 +14,7 @@ import {
   COMMENT_NODE,
   DOCUMENT_NODE,
   DOCUMENT_FRAGMENT_NODE
-} from "../../modules/web/src/dom-min.js";
+} from "../../src/web/dom-min.js";
 
 test("minimal DOM creates nodes, maintains ownership and supports tree mutations", () => {
   const doc = createDocument();

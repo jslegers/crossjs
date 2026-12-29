@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 const supported = Number(process.versions.node.split('.')[0]) >= 22;
 
 test('vendored Undici loader is cached and exposes fetch and WebSocket adapters', { skip: !supported }, async () => {
-  const vendor = await import('../../modules/web/src/undici-vendor.js');
+  const vendor = await import('../../src/web/undici-vendor.js');
   vendor._resetUndiciCache();
 
   const [first, second] = await Promise.all([
@@ -31,7 +31,7 @@ test('vendored Undici loader is cached and exposes fetch and WebSocket adapters'
 });
 
 test('vendored Undici Fetch works through MockAgent without network access', { skip: !supported }, async () => {
-  const undici = require('../../modules/web/src/vendor/undici/index.js');
+  const undici = require('../../src/web/vendor/undici/index.js');
   const dispatcher = new undici.MockAgent();
   dispatcher.disableNetConnect();
 
@@ -54,7 +54,7 @@ test('vendored Undici Fetch works through MockAgent without network access', { s
 });
 
 test('vendored Undici request API handles response bodies and request options', { skip: !supported }, async () => {
-  const undici = require('../../modules/web/src/vendor/undici/index.js');
+  const undici = require('../../src/web/vendor/undici/index.js');
   const dispatcher = new undici.MockAgent();
   dispatcher.disableNetConnect();
 
@@ -73,7 +73,7 @@ test('vendored Undici request API handles response bodies and request options', 
 });
 
 test('vendored Undici Request, Response and Headers enforce Fetch semantics', { skip: !supported }, async () => {
-  const undici = require('../../modules/web/src/vendor/undici/index.js');
+  const undici = require('../../src/web/vendor/undici/index.js');
   const headers = new undici.Headers({ 'x-test': 'one' });
   headers.append('x-test', 'two');
   assert.equal(headers.get('x-test'), 'one, two');
@@ -101,7 +101,7 @@ test('vendored Undici Request, Response and Headers enforce Fetch semantics', { 
 });
 
 test('vendored Undici cookie helpers parse, serialize, retrieve and delete cookies', { skip: !supported }, async () => {
-  const undici = require('../../modules/web/src/vendor/undici/index.js');
+  const undici = require('../../src/web/vendor/undici/index.js');
   const headers = new undici.Headers();
 
   undici.setCookie(headers, {
@@ -129,7 +129,7 @@ test('vendored Undici cookie helpers parse, serialize, retrieve and delete cooki
 });
 
 test('vendored Undici MIME helpers accept valid types and reject malformed input', { skip: !supported }, async () => {
-  const undici = require('../../modules/web/src/vendor/undici/index.js');
+  const undici = require('../../src/web/vendor/undici/index.js');
   assert.deepEqual(undici.parseMIMEType(' Text/Plain ; charset=UTF-8 '), {
     type: 'text',
     subtype: 'plain',
@@ -141,7 +141,7 @@ test('vendored Undici MIME helpers accept valid types and reject malformed input
 });
 
 test('CrossJS HTTP resolver prefers native Fetch and exposes vendored Undici fallback', { skip: !supported }, async () => {
-  const http = await import('../../modules/web/src/fetch-http.js');
+  const http = await import('../../src/web/fetch-http.js');
   const nativeTarget = { fetch: async () => new Response('native') };
   const native = await http.resolveHttpFetch(nativeTarget);
   assert.equal(native.source, 'native');

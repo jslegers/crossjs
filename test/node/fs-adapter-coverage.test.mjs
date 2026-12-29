@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { createRequire } from 'node:module';
-import { createFsAdapter as createEsmFsAdapter } from '../../modules/node/fs.mjs';
+import { createFsAdapter as createEsmFsAdapter } from '../../src/node/fs.mjs';
 
 const require = createRequire(import.meta.url);
-const { createFsAdapter: createCjsFsAdapter } = require('../../modules/node/fs.cjs');
+const { createFsAdapter: createCjsFsAdapter } = require('../../src/node/fs.cjs');
 
 function makeVfs() {
   const calls = [];

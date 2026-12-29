@@ -5,7 +5,7 @@ import {
   installMinimalStreams,
   createFormData,
   createBlob
-} from "../../modules/web/src/browser-apis.js";
+} from "../../src/web/browser-apis.js";
 
 const g = {};
 installMinimalStreams(g, { force: true });

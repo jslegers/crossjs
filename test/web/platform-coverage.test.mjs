@@ -8,7 +8,7 @@ import {
   getURLPattern,
   createURLPattern,
   urlSupport
-} from "../../modules/web/src/url.js";
+} from "../../src/web/url.js";
 import {
   getReadableStream,
   getWritableStream,
@@ -19,25 +19,25 @@ import {
   concatReadableStreams,
   streamsSupport,
   ensureStreams
-} from "../../modules/web/src/streams.js";
-import { httpSupport, resolveHttpFetch, ensureHttp } from "../../modules/web/src/fetch-http.js";
+} from "../../src/web/streams.js";
+import { httpSupport, resolveHttpFetch, ensureHttp } from "../../src/web/fetch-http.js";
 import {
   webSocketSupport,
   resolveWebSocket,
   getWebSocket,
   installWebSocket
-} from "../../modules/web/src/websocket.js";
-import { cached, clearResolverCache } from "../../modules/web/src/resolver-cache.js";
+} from "../../src/web/websocket.js";
+import { cached, clearResolverCache } from "../../src/web/resolver-cache.js";
 import {
   webGpuSupport,
   resolveWebGpu,
   requestWebGpuDevice,
   installWebGpu
-} from "../../modules/web/src/webgpu.js";
-import { wasmtimeSupport, runWasiModule, tryLoadWasmtime } from "../../modules/web/src/wasmtime-bridge.js";
-import { tryLoadDawn, installDawnGpu } from "../../modules/web/src/webgpu.js";
-import { ensurePlatform, resolveWasmEngine } from "../../modules/web/src/platform.js";
-import { instantiateStreaming, wasmSupport, getWebAssembly } from "../../modules/web/src/wasm.js";
+} from "../../src/web/webgpu.js";
+import { wasmtimeSupport, runWasiModule, tryLoadWasmtime } from "../../src/web/wasmtime-bridge.js";
+import { tryLoadDawn, installDawnGpu } from "../../src/web/webgpu.js";
+import { ensurePlatform, resolveWasmEngine } from "../../src/web/platform.js";
+import { instantiateStreaming, wasmSupport, getWebAssembly } from "../../src/web/wasm.js";
 
 test("URL helpers cover native constructors, missing APIs and fallback patterns", () => {
   const target = { URL, URLSearchParams };

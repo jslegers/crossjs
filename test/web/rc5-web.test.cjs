@@ -1,8 +1,8 @@
 'use strict';
 var assert=require('assert');
-var url=require('../../src/polyfills/web/url.cjs');
-var streams=require('../../src/polyfills/web/streams.cjs');
-var fetch=require('../../src/polyfills/web/fetch.cjs');
+var url=require('../../src/web/polyfills/url.cjs');
+var streams=require('../../src/web/polyfills/streams.cjs');
+var fetch=require('../../src/web/polyfills/fetch.cjs');
 (async function(){
  var u=new url.URL('../items?x=1#top','https://example.test/a/b');assert.strictEqual(u.href,'https://example.test/items?x=1#top');u.searchParams.append('q','hello world');assert.strictEqual(u.search,'?x=1&q=hello+world');
  var p=new url.URLSearchParams('a=1&a=2');assert.deepStrictEqual(p.getAll('a'),['1','2']);p.set('a','3');assert.strictEqual(p.toString(),'a=3');p.append('b','1');p.delete('b','2');assert.strictEqual(p.has('b','1'),true);p.delete('b');assert.strictEqual(p.has('b'),false);

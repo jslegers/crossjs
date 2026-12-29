@@ -5,7 +5,7 @@ import {
   resolveHttpFetch,
   createXMLHttpRequest,
   installXHR
-} from "../../modules/web/src/browser-apis.js";
+} from "../../src/web/browser-apis.js";
 
 const http = await resolveHttpFetch();
 console.log("fetch source:", http.source);

@@ -2,14 +2,13 @@
   "all": true,
   "include": [
     "index.mjs",
-    "src/**",
-    "modules/**"
+    "src/**"
   ],
   "exclude": [
     "**/*.d.ts",
-    "modules/core-js/vendor/**",
-    "modules/web/src/vendor/undici/lib/milo/no-simd.js",
-    "modules/web/src/vendor/undici/**"
+    "src/*/vendor/core-js/**",
+    "src/web/vendor/undici/lib/milo/no-simd.js",
+    "src/web/vendor/undici/**"
   ],
   "reporter": [
     "text-summary",

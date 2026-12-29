@@ -5,20 +5,20 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import nativePath from 'node:path';
 import nativeQs from 'node:querystring';
-import pathEsm from '../../modules/node/path.mjs';
-import utilEsm from '../../modules/node/util.mjs';
-import osEsm from '../../modules/node/os.mjs';
-import timersEsm from '../../modules/node/timers.mjs';
-import processEsm from '../../modules/node/process.mjs';
-import decoderEsm from '../../modules/node/string-decoder.mjs';
-import * as qsEsm from '../../modules/node/querystring.mjs';
-import assertEsm from '../../modules/node/assert.mjs';
-import EventsEsm from '../../modules/node/events.mjs';
-import BufferEsm from '../../modules/node/buffer.mjs';
-import encodingEsm from '../../modules/web/text-encoding.mjs';
+import pathEsm from '../../src/node/path.mjs';
+import utilEsm from '../../src/node/util.mjs';
+import osEsm from '../../src/node/os.mjs';
+import timersEsm from '../../src/node/timers.mjs';
+import processEsm from '../../src/node/process.mjs';
+import decoderEsm from '../../src/node/string-decoder.mjs';
+import * as qsEsm from '../../src/node/querystring.mjs';
+import assertEsm from '../../src/node/assert.mjs';
+import EventsEsm from '../../src/node/events.mjs';
+import BufferEsm from '../../src/node/buffer.mjs';
+import encodingEsm from '../../src/web/polyfills/text-encoding.mjs';
 
 const require = createRequire(import.meta.url);
-const cjs = name => require(`../../modules/node/${name}.cjs`);
+const cjs = name => require(`../../src/node/${name}.cjs`);
 const both = (name, esm) => [['cjs', cjs(name)], ['esm', esm]];
 
 for (const [kind, path] of both('path', pathEsm)) describe(`path (${kind})`, () => {

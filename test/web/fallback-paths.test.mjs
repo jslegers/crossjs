@@ -2,17 +2,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import * as base64 from '../../modules/web/src/base64.js';
-import * as encoding from '../../modules/web/src/encoding.js';
-import * as events from '../../modules/web/src/events.js';
-import * as headers from '../../modules/web/src/headers.js';
-import * as idb from '../../modules/web/src/indexeddb.js';
-import * as dom from '../../modules/web/src/dom-traversal.js';
-import * as storage from '../../modules/web/src/storage-persist.js';
-import * as clone from '../../modules/web/src/structured-clone.js';
-import * as webgpu from '../../modules/web/src/webgpu.js';
-import * as websocket from '../../modules/web/src/websocket.js';
-import { installAnimationFrame } from '../../modules/web/src/request-animation-frame.js';
+import * as base64 from '../../src/web/base64.js';
+import * as encoding from '../../src/web/encoding.js';
+import * as events from '../../src/web/events.js';
+import * as headers from '../../src/web/headers.js';
+import * as idb from '../../src/web/indexeddb.js';
+import * as dom from '../../src/web/dom-traversal.js';
+import * as storage from '../../src/web/storage-persist.js';
+import * as clone from '../../src/web/structured-clone.js';
+import * as webgpu from '../../src/web/webgpu.js';
+import * as websocket from '../../src/web/websocket.js';
+import { installAnimationFrame } from '../../src/web/request-animation-frame.js';
 
 const require = createRequire(import.meta.url);
 
@@ -213,7 +213,7 @@ test('groupBy fallbacks install on a realm that lacks them', () => {
     'map-group-by': { Map: function FakeMap() { return new Map(); } }
   };
   for (const [file, realm] of Object.entries(realms)) {
-    const mod = require(`../../src/polyfills/es/${file}.cjs`);
+    const mod = require(`../../src/es/${file}.cjs`);
     assert.equal(mod.detect(realm), false);
     const groupBy = mod.install(realm);
     assert.equal(mod.detect(realm), true);

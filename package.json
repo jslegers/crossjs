@@ -1,7 +1,7 @@
 {
   "name": "crossjs",
   "version": "1.0.0-rc.21",
-  "description": "Unified CrossJS: modular pure-JS ES/Node/Web polyfills + native-first Web adapters (modules/web) with shared install/capabilities API.",
+  "description": "Unified CrossJS: modular pure-JS ES/Node/Web polyfills + native-first Web adapters (src/web) with shared install/capabilities API.",
   "license": "MIT",
   "main": "./index.cjs",
   "module": "./index.mjs",
@@ -14,7 +14,6 @@
     "browser.js",
     "runtime.cjs",
     "runtime.mjs",
-    "modules/",
     "src/",
     "types/",
     "compatibility.json",
@@ -28,7 +27,7 @@
     "docs/web/API.md",
     "docs/web/STRATEGY.md",
     "docs/web/ARCHITECTURE.md",
-    "!modules/web/src/vendor/undici/types/"
+    "!src/web/vendor/undici/types/"
   ],
   "scripts": {
     "build": "node scripts/build.cjs",
@@ -93,85 +92,85 @@
     },
     "./browser": "./browser.mjs",
     "./node/path": {
-      "require": "./modules/node/path.cjs",
-      "import": "./modules/node/path.mjs"
+      "require": "./src/node/path.cjs",
+      "import": "./src/node/path.mjs"
     },
     "./node/timers": {
-      "require": "./modules/node/timers.cjs",
-      "import": "./modules/node/timers.mjs"
+      "require": "./src/node/timers.cjs",
+      "import": "./src/node/timers.mjs"
     },
     "./compatibility": "./compatibility.json",
     "./es/array-at": {
-      "require": "./modules/es/array-at.cjs",
-      "import": "./modules/es/array-at.mjs"
+      "require": "./src/es/array-at.cjs",
+      "import": "./src/es/array-at.mjs"
     },
     "./es/object-has-own": {
-      "require": "./modules/es/object-has-own.cjs",
-      "import": "./modules/es/object-has-own.mjs"
+      "require": "./src/es/object-has-own.cjs",
+      "import": "./src/es/object-has-own.mjs"
     },
     "./es/string-replace-all": {
-      "require": "./modules/es/string-replace-all.cjs",
-      "import": "./modules/es/string-replace-all.mjs"
+      "require": "./src/es/string-replace-all.cjs",
+      "import": "./src/es/string-replace-all.mjs"
     },
     "./es/promise-with-resolvers": {
-      "require": "./modules/es/promise-with-resolvers.cjs",
-      "import": "./modules/es/promise-with-resolvers.mjs"
+      "require": "./src/es/promise-with-resolvers.cjs",
+      "import": "./src/es/promise-with-resolvers.mjs"
     },
     "./node/events": {
-      "require": "./modules/node/events.cjs",
-      "import": "./modules/node/events.mjs"
+      "require": "./src/node/events.cjs",
+      "import": "./src/node/events.mjs"
     },
     "./node/buffer": {
-      "require": "./modules/node/buffer.cjs",
-      "import": "./modules/node/buffer.mjs"
+      "require": "./src/node/buffer.cjs",
+      "import": "./src/node/buffer.mjs"
     },
     "./web/polyfills/text-encoding": {
-      "require": "./modules/web/text-encoding.cjs",
-      "import": "./modules/web/text-encoding.mjs"
+      "require": "./src/web/polyfills/text-encoding.cjs",
+      "import": "./src/web/polyfills/text-encoding.mjs"
     },
     "./node/stream": {
-      "require": "./modules/node/stream.cjs",
-      "import": "./modules/node/stream.mjs"
+      "require": "./src/node/stream.cjs",
+      "import": "./src/node/stream.mjs"
     },
     "./node/process": {
-      "require": "./modules/node/process.cjs",
-      "import": "./modules/node/process.mjs"
+      "require": "./src/node/process.cjs",
+      "import": "./src/node/process.mjs"
     },
     "./node/util": {
-      "require": "./modules/node/util.cjs",
-      "import": "./modules/node/util.mjs"
+      "require": "./src/node/util.cjs",
+      "import": "./src/node/util.mjs"
     },
     "./node/os": {
-      "require": "./modules/node/os.cjs",
-      "import": "./modules/node/os.mjs"
+      "require": "./src/node/os.cjs",
+      "import": "./src/node/os.mjs"
     },
     "./node/string-decoder": {
-      "require": "./modules/node/string-decoder.cjs",
-      "import": "./modules/node/string-decoder.mjs"
+      "require": "./src/node/string-decoder.cjs",
+      "import": "./src/node/string-decoder.mjs"
     },
     "./web/polyfills/abort-controller": {
-      "require": "./modules/web/abort-controller.cjs",
-      "import": "./modules/web/abort-controller.mjs"
+      "require": "./src/web/polyfills/abort-controller.cjs",
+      "import": "./src/web/polyfills/abort-controller.mjs"
     },
     "./web/polyfills/fetch": {
-      "require": "./modules/web/fetch.cjs",
-      "import": "./modules/web/fetch.mjs"
+      "require": "./src/web/polyfills/fetch.cjs",
+      "import": "./src/web/polyfills/fetch.mjs"
     },
     "./web/polyfills/streams": {
-      "require": "./modules/web/streams.cjs",
-      "import": "./modules/web/streams.mjs"
+      "require": "./src/web/polyfills/streams.cjs",
+      "import": "./src/web/polyfills/streams.mjs"
     },
     "./web/polyfills/url": {
-      "require": "./modules/web/url.cjs",
-      "import": "./modules/web/url.mjs"
+      "require": "./src/web/polyfills/url.cjs",
+      "import": "./src/web/polyfills/url.mjs"
     },
     "./web/polyfills/blob": {
-      "require": "./modules/web/blob.cjs",
-      "import": "./modules/web/blob.mjs"
+      "require": "./src/web/polyfills/blob.cjs",
+      "import": "./src/web/polyfills/blob.mjs"
     },
     "./web/polyfills/form-data": {
-      "require": "./modules/web/form-data.cjs",
-      "import": "./modules/web/form-data.mjs"
+      "require": "./src/web/polyfills/form-data.cjs",
+      "import": "./src/web/polyfills/form-data.mjs"
     },
     "./runtime": {
       "types": "./types/runtime.d.ts",
@@ -180,262 +179,266 @@
     },
     "./node/querystring": {
       "types": "./types/node-querystring.d.ts",
-      "require": "./modules/node/querystring.cjs",
-      "import": "./modules/node/querystring.mjs"
+      "require": "./src/node/querystring.cjs",
+      "import": "./src/node/querystring.mjs"
     },
     "./node/assert": {
       "types": "./types/node-assert.d.ts",
-      "require": "./modules/node/assert.cjs",
-      "import": "./modules/node/assert.mjs"
+      "require": "./src/node/assert.cjs",
+      "import": "./src/node/assert.mjs"
     },
     "./node/fs": {
       "types": "./types/node-fs.d.ts",
-      "require": "./modules/node/fs.cjs",
-      "import": "./modules/node/fs.mjs"
+      "require": "./src/node/fs.cjs",
+      "import": "./src/node/fs.mjs"
     },
     "./runtime/persistent-fs": {
-      "require": "./modules/runtime/persistent-fs.cjs",
-      "import": "./modules/runtime/persistent-fs.mjs"
+      "require": "./src/runtime/persistent-fs.cjs",
+      "import": "./src/runtime/persistent-fs.mjs"
     },
     "./es/array-to-reversed": {
-      "require": "./modules/es/array-to-reversed.cjs",
-      "import": "./modules/es/array-to-reversed.mjs"
+      "require": "./src/es/array-to-reversed.cjs",
+      "import": "./src/es/array-to-reversed.mjs"
     },
     "./es/array-to-sorted": {
-      "require": "./modules/es/array-to-sorted.cjs",
-      "import": "./modules/es/array-to-sorted.mjs"
+      "require": "./src/es/array-to-sorted.cjs",
+      "import": "./src/es/array-to-sorted.mjs"
     },
     "./es/array-to-spliced": {
-      "require": "./modules/es/array-to-spliced.cjs",
-      "import": "./modules/es/array-to-spliced.mjs"
+      "require": "./src/es/array-to-spliced.cjs",
+      "import": "./src/es/array-to-spliced.mjs"
     },
     "./es/array-with": {
-      "require": "./modules/es/array-with.cjs",
-      "import": "./modules/es/array-with.mjs"
+      "require": "./src/es/array-with.cjs",
+      "import": "./src/es/array-with.mjs"
     },
     "./es/object-group-by": {
-      "require": "./modules/es/object-group-by.cjs",
-      "import": "./modules/es/object-group-by.mjs"
+      "require": "./src/es/object-group-by.cjs",
+      "import": "./src/es/object-group-by.mjs"
     },
     "./es/map-group-by": {
-      "require": "./modules/es/map-group-by.cjs",
-      "import": "./modules/es/map-group-by.mjs"
+      "require": "./src/es/map-group-by.cjs",
+      "import": "./src/es/map-group-by.mjs"
     },
     "./es/promise-try": {
-      "require": "./modules/es/promise-try.cjs",
-      "import": "./modules/es/promise-try.mjs"
+      "require": "./src/es/promise-try.cjs",
+      "import": "./src/es/promise-try.mjs"
     },
     "./web": {
       "types": "./types/web.d.ts",
-      "import": "./modules/web/index.mjs",
-      "require": "./modules/web/index.cjs"
+      "import": "./src/web/index.mjs",
+      "require": "./src/web/index.cjs"
     },
     "./web/core": {
-      "import": "./modules/web/src/core.js",
-      "require": "./modules/web/cjs/core.cjs"
+      "import": "./src/web/core.js",
+      "require": "./src/web/cjs/core.cjs"
     },
     "./web/install": {
-      "import": "./modules/web/src/install.js",
-      "require": "./modules/web/cjs/install.cjs"
+      "import": "./src/web/install.js",
+      "require": "./src/web/cjs/install.cjs"
     },
     "./web/platform": {
-      "import": "./modules/web/src/platform.js",
-      "require": "./modules/web/cjs/platform.cjs"
+      "import": "./src/web/platform.js",
+      "require": "./src/web/cjs/platform.cjs"
     },
     "./web/abort": {
-      "import": "./modules/web/src/abort.js",
-      "require": "./modules/web/cjs/abort.cjs"
+      "import": "./src/web/abort.js",
+      "require": "./src/web/cjs/abort.cjs"
     },
     "./web/api-manifest": {
-      "import": "./modules/web/src/api-manifest.js",
-      "require": "./modules/web/cjs/api-manifest.cjs"
+      "import": "./src/web/api-manifest.js",
+      "require": "./src/web/cjs/api-manifest.cjs"
     },
     "./web/base64": {
-      "import": "./modules/web/src/base64.js",
-      "require": "./modules/web/cjs/base64.cjs"
+      "import": "./src/web/base64.js",
+      "require": "./src/web/cjs/base64.cjs"
     },
     "./web/blob": {
-      "import": "./modules/web/src/blob.js",
-      "require": "./modules/web/cjs/blob.cjs"
+      "import": "./src/web/blob.js",
+      "require": "./src/web/cjs/blob.cjs"
     },
     "./web/broadcast-channel": {
-      "import": "./modules/web/src/broadcast-channel.js",
-      "require": "./modules/web/cjs/broadcast-channel.cjs"
+      "import": "./src/web/broadcast-channel.js",
+      "require": "./src/web/cjs/broadcast-channel.cjs"
     },
     "./web/browser-apis": {
-      "import": "./modules/web/src/browser-apis.js",
-      "require": "./modules/web/cjs/browser-apis.cjs"
+      "import": "./src/web/browser-apis.js",
+      "require": "./src/web/cjs/browser-apis.cjs"
     },
     "./web/cache": {
-      "import": "./modules/web/src/cache.js",
-      "require": "./modules/web/cjs/cache.cjs"
+      "import": "./src/web/cache.js",
+      "require": "./src/web/cjs/cache.cjs"
     },
     "./web/custom-elements": {
-      "import": "./modules/web/src/custom-elements.js",
-      "require": "./modules/web/cjs/custom-elements.cjs"
+      "import": "./src/web/custom-elements.js",
+      "require": "./src/web/cjs/custom-elements.cjs"
     },
     "./web/dom-min": {
-      "import": "./modules/web/src/dom-min.js",
-      "require": "./modules/web/cjs/dom-min.cjs"
+      "import": "./src/web/dom-min.js",
+      "require": "./src/web/cjs/dom-min.cjs"
     },
     "./web/dom-parser": {
-      "import": "./modules/web/src/dom-parser.js",
-      "require": "./modules/web/cjs/dom-parser.cjs"
+      "import": "./src/web/dom-parser.js",
+      "require": "./src/web/cjs/dom-parser.cjs"
     },
     "./web/dom-traversal": {
-      "import": "./modules/web/src/dom-traversal.js",
-      "require": "./modules/web/cjs/dom-traversal.cjs"
+      "import": "./src/web/dom-traversal.js",
+      "require": "./src/web/cjs/dom-traversal.cjs"
     },
     "./web/encoding": {
-      "import": "./modules/web/src/encoding.js",
-      "require": "./modules/web/cjs/encoding.cjs"
+      "import": "./src/web/encoding.js",
+      "require": "./src/web/cjs/encoding.cjs"
     },
     "./web/events": {
-      "import": "./modules/web/src/events.js",
-      "require": "./modules/web/cjs/events.cjs"
+      "import": "./src/web/events.js",
+      "require": "./src/web/cjs/events.cjs"
     },
     "./web/eventsource": {
-      "import": "./modules/web/src/eventsource.js",
-      "require": "./modules/web/cjs/eventsource.cjs"
+      "import": "./src/web/eventsource.js",
+      "require": "./src/web/cjs/eventsource.cjs"
     },
     "./web/fetch-http": {
-      "import": "./modules/web/src/fetch-http.js",
-      "require": "./modules/web/cjs/fetch-http.cjs"
+      "import": "./src/web/fetch-http.js",
+      "require": "./src/web/cjs/fetch-http.cjs"
     },
     "./web/fetch": {
-      "import": "./modules/web/src/fetch-http.js",
-      "require": "./modules/web/cjs/fetch-http.cjs"
+      "import": "./src/web/fetch-http.js",
+      "require": "./src/web/cjs/fetch-http.cjs"
     },
     "./web/formdata": {
-      "import": "./modules/web/src/formdata.js",
-      "require": "./modules/web/cjs/formdata.cjs"
+      "import": "./src/web/formdata.js",
+      "require": "./src/web/cjs/formdata.cjs"
     },
     "./web/headers": {
-      "import": "./modules/web/src/headers.js",
-      "require": "./modules/web/cjs/headers.cjs"
+      "import": "./src/web/headers.js",
+      "require": "./src/web/cjs/headers.cjs"
     },
     "./web/indexeddb": {
-      "import": "./modules/web/src/indexeddb.js",
-      "require": "./modules/web/cjs/indexeddb.cjs"
+      "import": "./src/web/indexeddb.js",
+      "require": "./src/web/cjs/indexeddb.cjs"
     },
     "./web/locks": {
-      "import": "./modules/web/src/locks.js",
-      "require": "./modules/web/cjs/locks.cjs"
+      "import": "./src/web/locks.js",
+      "require": "./src/web/cjs/locks.cjs"
     },
     "./web/message-channel": {
-      "import": "./modules/web/src/message-channel.js",
-      "require": "./modules/web/cjs/message-channel.cjs"
+      "import": "./src/web/message-channel.js",
+      "require": "./src/web/cjs/message-channel.cjs"
     },
     "./web/node-adapters": {
-      "import": "./modules/web/src/node-adapters.js",
-      "require": "./modules/web/cjs/node-adapters.cjs"
+      "import": "./src/web/node-adapters.js",
+      "require": "./src/web/cjs/node-adapters.cjs"
     },
     "./web/observers": {
-      "import": "./modules/web/src/observers.js",
-      "require": "./modules/web/cjs/observers.cjs"
+      "import": "./src/web/observers.js",
+      "require": "./src/web/cjs/observers.cjs"
     },
     "./web/performance-api": {
-      "import": "./modules/web/src/performance-api.js",
-      "require": "./modules/web/cjs/performance-api.cjs"
+      "import": "./src/web/performance-api.js",
+      "require": "./src/web/cjs/performance-api.cjs"
     },
     "./web/permissions-stub": {
-      "import": "./modules/web/src/permissions-stub.js",
-      "require": "./modules/web/cjs/permissions-stub.cjs"
+      "import": "./src/web/permissions-stub.js",
+      "require": "./src/web/cjs/permissions-stub.cjs"
     },
     "./web/queue-microtask": {
-      "import": "./modules/web/src/queue-microtask.js",
-      "require": "./modules/web/cjs/queue-microtask.cjs"
+      "import": "./src/web/queue-microtask.js",
+      "require": "./src/web/cjs/queue-microtask.cjs"
     },
     "./web/request-animation-frame": {
-      "import": "./modules/web/src/request-animation-frame.js",
-      "require": "./modules/web/cjs/request-animation-frame.cjs"
+      "import": "./src/web/request-animation-frame.js",
+      "require": "./src/web/cjs/request-animation-frame.cjs"
     },
     "./web/resolver-cache": {
-      "import": "./modules/web/src/resolver-cache.js",
-      "require": "./modules/web/cjs/resolver-cache.cjs"
+      "import": "./src/web/resolver-cache.js",
+      "require": "./src/web/cjs/resolver-cache.cjs"
     },
     "./web/storage-persist": {
-      "import": "./modules/web/src/storage-persist.js",
-      "require": "./modules/web/cjs/storage-persist.cjs"
+      "import": "./src/web/storage-persist.js",
+      "require": "./src/web/cjs/storage-persist.cjs"
     },
     "./web/storage": {
-      "import": "./modules/web/src/storage.js",
-      "require": "./modules/web/cjs/storage.cjs"
+      "import": "./src/web/storage.js",
+      "require": "./src/web/cjs/storage.cjs"
     },
     "./web/streams-min": {
-      "import": "./modules/web/src/streams-min.js",
-      "require": "./modules/web/cjs/streams-min.cjs"
+      "import": "./src/web/streams-min.js",
+      "require": "./src/web/cjs/streams-min.cjs"
     },
     "./web/streams": {
-      "import": "./modules/web/src/streams.js",
-      "require": "./modules/web/cjs/streams.cjs"
+      "import": "./src/web/streams.js",
+      "require": "./src/web/cjs/streams.cjs"
     },
     "./web/structured-clone": {
-      "import": "./modules/web/src/structured-clone.js",
-      "require": "./modules/web/cjs/structured-clone.cjs"
+      "import": "./src/web/structured-clone.js",
+      "require": "./src/web/cjs/structured-clone.cjs"
     },
     "./web/undici-vendor": {
-      "import": "./modules/web/src/undici-vendor.js",
-      "require": "./modules/web/cjs/undici-vendor.cjs"
+      "import": "./src/web/undici-vendor.js",
+      "require": "./src/web/cjs/undici-vendor.cjs"
     },
     "./web/url": {
-      "import": "./modules/web/src/url.js",
-      "require": "./modules/web/cjs/url.cjs"
+      "import": "./src/web/url.js",
+      "require": "./src/web/cjs/url.cjs"
     },
     "./web/urlpattern-full": {
-      "import": "./modules/web/src/urlpattern-full.js",
-      "require": "./modules/web/cjs/urlpattern-full.cjs"
+      "import": "./src/web/urlpattern-full.js",
+      "require": "./src/web/cjs/urlpattern-full.cjs"
     },
     "./web/wasm": {
-      "import": "./modules/web/src/wasm.js",
-      "require": "./modules/web/cjs/wasm.cjs"
+      "import": "./src/web/wasm.js",
+      "require": "./src/web/cjs/wasm.cjs"
     },
     "./web/wasmtime-bridge": {
-      "import": "./modules/web/src/wasmtime-bridge.js",
-      "require": "./modules/web/cjs/wasmtime-bridge.cjs"
+      "import": "./src/web/wasmtime-bridge.js",
+      "require": "./src/web/cjs/wasmtime-bridge.cjs"
     },
     "./web/webcrypto": {
-      "import": "./modules/web/src/webcrypto.js",
-      "require": "./modules/web/cjs/webcrypto.cjs"
+      "import": "./src/web/webcrypto.js",
+      "require": "./src/web/cjs/webcrypto.cjs"
     },
     "./web/webgpu": {
-      "import": "./modules/web/src/webgpu.js",
-      "require": "./modules/web/cjs/webgpu.cjs"
+      "import": "./src/web/webgpu.js",
+      "require": "./src/web/cjs/webgpu.cjs"
     },
     "./web/websocket": {
-      "import": "./modules/web/src/websocket.js",
-      "require": "./modules/web/cjs/websocket.cjs"
+      "import": "./src/web/websocket.js",
+      "require": "./src/web/cjs/websocket.cjs"
     },
     "./web/worker-node": {
-      "import": "./modules/web/src/worker-node.js",
-      "require": "./modules/web/cjs/worker-node.cjs"
+      "import": "./src/web/worker-node.js",
+      "require": "./src/web/cjs/worker-node.cjs"
     },
     "./web/xhr": {
-      "import": "./modules/web/src/xhr.js",
-      "require": "./modules/web/cjs/xhr.cjs"
+      "import": "./src/web/xhr.js",
+      "require": "./src/web/cjs/xhr.cjs"
     },
     "./web/dom": {
-      "import": "./modules/web/src/dom-min.js",
-      "require": "./modules/web/cjs/dom-min.cjs"
-    },
-    "./core-js": {
-      "require": "./modules/core-js/index.cjs",
-      "import": "./modules/core-js/index.mjs"
+      "import": "./src/web/dom-min.js",
+      "require": "./src/web/cjs/dom-min.cjs"
     },
     "./es/iterator-helpers": {
       "types": "./types/es-iterator-helpers.d.ts",
-      "require": "./modules/es/iterator-helpers.cjs",
-      "import": "./modules/es/iterator-helpers.mjs"
+      "require": "./src/es/iterator-helpers.cjs",
+      "import": "./src/es/iterator-helpers.mjs"
     },
     "./node/readline": {
       "types": "./types/node-readline.d.ts",
-      "require": "./modules/node/readline.cjs",
-      "import": "./modules/node/readline.mjs"
+      "require": "./src/node/readline.cjs",
+      "import": "./src/node/readline.mjs"
     },
     "./node/readline/promises": {
       "types": "./types/node-readline-promises.d.ts",
-      "require": "./modules/node/readline-promises.cjs",
-      "import": "./modules/node/readline-promises.mjs"
+      "require": "./src/node/readline-promises.cjs",
+      "import": "./src/node/readline-promises.mjs"
+    },
+    "./es/core-js": {
+      "require": "./src/es/core-js.cjs",
+      "import": "./src/es/core-js.mjs"
+    },
+    "./web/core-js": {
+      "require": "./src/web/core-js.cjs",
+      "import": "./src/web/core-js.mjs"
     }
   },
   "sideEffects": false,

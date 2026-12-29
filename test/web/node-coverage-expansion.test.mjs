@@ -4,12 +4,12 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
-import { createMemoryStoragePersist, createFileStorage, installStorage } from '../../modules/web/src/storage-persist.js';
-import { createBlob, createFile, createFileReader, installBlob } from '../../modules/web/src/blob.js';
-import { getFetch, createFetchAdapter, resolveFetch, resolveFetchWithHeaders } from '../../modules/web/src/fetch.js';
-import { wasmSupport, getWebAssembly, compileWasm, instantiateWasm, instantiateStreaming, createWasiContext } from '../../modules/web/src/wasm.js';
-import { createEventSource, installEventSource } from '../../modules/web/src/eventsource.js';
-import { installMinimalStreams, ReadableStream as FallbackReadableStream, WritableStream as FallbackWritableStream, TransformStream as FallbackTransformStream, CountQueuingStrategy, ByteLengthQueuingStrategy } from '../../modules/web/src/streams-min.js';
+import { createMemoryStoragePersist, createFileStorage, installStorage } from '../../src/web/storage-persist.js';
+import { createBlob, createFile, createFileReader, installBlob } from '../../src/web/blob.js';
+import { getFetch, createFetchAdapter, resolveFetch, resolveFetchWithHeaders } from '../../src/web/fetch.js';
+import { wasmSupport, getWebAssembly, compileWasm, instantiateWasm, instantiateStreaming, createWasiContext } from '../../src/web/wasm.js';
+import { createEventSource, installEventSource } from '../../src/web/eventsource.js';
+import { installMinimalStreams, ReadableStream as FallbackReadableStream, WritableStream as FallbackWritableStream, TransformStream as FallbackTransformStream, CountQueuingStrategy, ByteLengthQueuingStrategy } from '../../src/web/streams-min.js';
 
 const tick = () => new Promise(resolve => setTimeout(resolve, 10));
 const waitForJson = async (file, expected) => {

@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PassThrough } from 'node:stream';
-import readline, { Interface, createInterface, promises } from '../../modules/node/readline.mjs';
-import promiseApi from '../../modules/node/readline-promises.mjs';
+import readline, { Interface, createInterface, promises } from '../../src/node/readline.mjs';
+import promiseApi from '../../src/node/readline-promises.mjs';
 
 test('generated readline ESM exposes matching named and default APIs', () => {
   assert.equal(readline.Interface, Interface);

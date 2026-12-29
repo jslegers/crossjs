@@ -2,11 +2,11 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import { Buffer as NativeBuffer } from 'node:buffer';
-import BufferCompat from '../../modules/node/buffer.mjs';
-import { EventEmitter } from '../../modules/node/events.mjs';
-import { Readable, Writable, Transform, PassThrough } from '../../modules/node/stream.mjs';
+import BufferCompat from '../../src/node/buffer.mjs';
+import { EventEmitter } from '../../src/node/events.mjs';
+import { Readable, Writable, Transform, PassThrough } from '../../src/node/stream.mjs';
 const require = createRequire(import.meta.url);
-const CJSBuffer = require('../../src/polyfills/node/buffer.cjs');
+const CJSBuffer = require('../../src/node/buffer.cjs');
 
 test('Buffer string encodings match native Node for supported common encodings', () => {
   for (const encoding of ['utf8','hex','base64','ascii','latin1','utf16le']) {
@@ -62,7 +62,7 @@ test('Native ESM package root loads without CommonJS and installs selected strea
 
 
 test('Duplex shares readable and writable lifecycle events', async () => {
-  const { Duplex } = await import('../../modules/node/stream.mjs');const seen=[];
+  const { Duplex } = await import('../../src/node/stream.mjs');const seen=[];
   class Echo extends Duplex {_write(chunk,enc,cb){this.push(chunk);cb();}}
   const d=new Echo();d.on('data',v=>seen.push(String(v)));const finished=new Promise(resolve=>d.once('finish',resolve));d.write('duplex');d.end();await finished;assert.deepEqual(seen,['duplex']);
 });

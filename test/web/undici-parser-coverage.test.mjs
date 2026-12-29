@@ -7,7 +7,7 @@ import { once } from 'node:events';
 const require = createRequire(import.meta.url);
 const supported = Number(process.versions.node.split('.')[0]) >= 22;
 async function withRawResponse (raw, options, run) {
-  const undici = require('../../modules/web/src/vendor/undici/index.js');
+  const undici = require('../../src/web/vendor/undici/index.js');
   const server = net.createServer(socket => {
     socket.once('data', () => socket.end(raw));
   });

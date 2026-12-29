@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { VirtualFS } = require('../../runtime.cjs');
 const { PackageInstaller: CommonJSInstaller } = require('../../src/runtime/package-installer.cjs');
-const { PackageInstaller: ESMInstaller } = await import('../../modules/runtime/package-installer.mjs');
+const { PackageInstaller: ESMInstaller } = await import('../../src/runtime/package-installer.mjs');
 
 function makeTarball() {
   const content = Buffer.from(JSON.stringify({ name: 'lock-metadata-fixture', version: '1.2.3' }));

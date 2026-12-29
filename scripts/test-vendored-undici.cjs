@@ -3,7 +3,7 @@
  // Run the upstream Undici JavaScript conformance suite against CrossJS's vendored
  // source while c8 is collecting coverage. The temporary checkout supplies tests
  // and fixtures only; symlinks ensure Node loads the actual vendored files so
- // c8 attributes execution to modules/web/src/vendor/undici.
+ // c8 attributes execution to src/web/vendor/undici.
  var fs = require('node:fs');
  var os = require('node:os');
  var path = require('node:path');
@@ -24,7 +24,7 @@
  }
 
  var root = path.resolve(__dirname, '..');
- var vendor = path.join(root, 'modules/web/src/vendor/undici');
+ var vendor = path.join(root, 'src/web/vendor/undici');
  var checkout = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-undici-tests-'));
 
  function run(command, args, options) {

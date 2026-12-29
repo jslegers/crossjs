@@ -5,7 +5,7 @@ import { writeFile, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import {
   runtimeReport, wasmSupport, webCryptoSupport, streamsSupport, urlSupport, resolveFetch
-} from "../../modules/web/src/browser-apis.js";
+} from "../../src/web/browser-apis.js";
 
 const require = createRequire(import.meta.url);
 const manifest = require("../../compatibility.json");

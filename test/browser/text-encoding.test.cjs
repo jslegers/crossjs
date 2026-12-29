@@ -1,6 +1,6 @@
 'use strict';
 var assert = require('assert');
-var encoding = require('../../src/polyfills/web/text-encoding.cjs');
+var encoding = require('../../src/web/polyfills/text-encoding.cjs');
 describe('Text encoding fallback', function () {
   it('round-trips UTF-8 text', function () { var bytes=new encoding.TextEncoder().encode('hello 🌍'); assert.strictEqual(new encoding.TextDecoder().decode(bytes),'hello 🌍'); });
   it('encodes into a caller-provided buffer without splitting code points', function () { var dst=new Uint8Array(4); var r=new encoding.TextEncoder().encodeInto('A🌍B',dst); assert.deepStrictEqual(r,{read:1,written:1}); assert.strictEqual(dst[0],65); });

@@ -1,33 +1,33 @@
 // CrossJS unified ESM root — polyfill modules + native-first web adapters.
 // Graph intentionally avoids CommonJS imports.
-import arrayAt from './modules/es/array-at.mjs';
-import objectHasOwn from './modules/es/object-has-own.mjs';
-import stringReplaceAll from './modules/es/string-replace-all.mjs';
-import promiseWithResolvers from './modules/es/promise-with-resolvers.mjs';
-import arrayToReversed from './modules/es/array-to-reversed.mjs';
-import arrayToSorted from './modules/es/array-to-sorted.mjs';
-import arrayToSpliced from './modules/es/array-to-spliced.mjs';
-import arrayWith from './modules/es/array-with.mjs';
-import objectGroupBy from './modules/es/object-group-by.mjs';
-import mapGroupBy from './modules/es/map-group-by.mjs';
-import promiseTry from './modules/es/promise-try.mjs';
-import BufferCompat from './modules/node/buffer.mjs';
-import EventEmitter from './modules/node/events.mjs';
-import Streams from './modules/node/stream.mjs';
-import path from './modules/node/path.mjs';
-import timers from './modules/node/timers.mjs';
-import processCompat from './modules/node/process.mjs';
-import util from './modules/node/util.mjs';
-import os from './modules/node/os.mjs';
-import stringDecoder from './modules/node/string-decoder.mjs';
-import webStreams from './modules/web/streams.mjs';
-import abortController from './modules/web/abort-controller.mjs';
-import textEncoding from './modules/web/text-encoding.mjs';
-import fetchCompat from './modules/web/fetch.mjs';
-import url from './modules/web/url.mjs';
-import blob from './modules/web/blob.mjs';
-import formData from './modules/web/form-data.mjs';
-import * as web from './modules/web/index.mjs';
+import arrayAt from './src/es/array-at.mjs';
+import objectHasOwn from './src/es/object-has-own.mjs';
+import stringReplaceAll from './src/es/string-replace-all.mjs';
+import promiseWithResolvers from './src/es/promise-with-resolvers.mjs';
+import arrayToReversed from './src/es/array-to-reversed.mjs';
+import arrayToSorted from './src/es/array-to-sorted.mjs';
+import arrayToSpliced from './src/es/array-to-spliced.mjs';
+import arrayWith from './src/es/array-with.mjs';
+import objectGroupBy from './src/es/object-group-by.mjs';
+import mapGroupBy from './src/es/map-group-by.mjs';
+import promiseTry from './src/es/promise-try.mjs';
+import BufferCompat from './src/node/buffer.mjs';
+import EventEmitter from './src/node/events.mjs';
+import Streams from './src/node/stream.mjs';
+import path from './src/node/path.mjs';
+import timers from './src/node/timers.mjs';
+import processCompat from './src/node/process.mjs';
+import util from './src/node/util.mjs';
+import os from './src/node/os.mjs';
+import stringDecoder from './src/node/string-decoder.mjs';
+import webStreams from './src/web/polyfills/streams.mjs';
+import abortController from './src/web/polyfills/abort-controller.mjs';
+import textEncoding from './src/web/polyfills/text-encoding.mjs';
+import fetchCompat from './src/web/polyfills/fetch.mjs';
+import url from './src/web/polyfills/url.mjs';
+import blob from './src/web/polyfills/blob.mjs';
+import formData from './src/web/polyfills/form-data.mjs';
+import * as web from './src/web/index.mjs';
 
 export const version = '1.0.0-rc.21';
 
@@ -168,7 +168,7 @@ export function capabilities(g = typeof globalThis !== 'undefined' ? globalThis 
  * @param {object} [options]
  * @param {string[]} [options.features] feature ids (default: all pure polyfills; exclude web.* unless listed)
  * @param {'polyfill'|'native-first'|'both'|'web'} [options.mode]
- *   - polyfill: only modules/* pure installers (default feature set excludes web.*)
+ *   - polyfill: only src/* pure installers (default feature set excludes web.*)
  *   - native-first / web: only web.installAll
  *   - both: pure polyfills first, then web.all
  * @param {object} [options.global]

@@ -1,10 +1,10 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { URL, URLSearchParams } = require('../../src/polyfills/web/url.cjs');
-const { ReadableStream } = require('../../src/polyfills/web/streams.cjs');
-const { Blob } = require('../../src/polyfills/web/blob.cjs');
-const { FormData } = require('../../src/polyfills/web/form-data.cjs');
-const { fetch } = require('../../src/polyfills/web/fetch.cjs');
+const { URL, URLSearchParams } = require('../../src/web/polyfills/url.cjs');
+const { ReadableStream } = require('../../src/web/polyfills/streams.cjs');
+const { Blob } = require('../../src/web/polyfills/blob.cjs');
+const { FormData } = require('../../src/web/polyfills/form-data.cjs');
+const { fetch } = require('../../src/web/polyfills/fetch.cjs');
 const http = require('node:http');
 (async () => {
   assert.equal(new URL('https://例え.テスト/').hostname, 'xn--r8jz45g.xn--zckzah');

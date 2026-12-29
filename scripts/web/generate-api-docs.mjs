@@ -1,10 +1,10 @@
 /**
- * Generate docs/API.md from JSDoc-style comments in modules/web/src/*.js
+ * Generate docs/API.md from JSDoc-style comments in src/web/*.js
  */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, basename } from "node:path";
 
-const srcDir = new URL("../../modules/web/src/", import.meta.url);
+const srcDir = new URL("../../src/web/", import.meta.url);
 const outDir = new URL("../../docs/web/", import.meta.url);
 mkdirSync(outDir, { recursive: true });
 
@@ -83,7 +83,7 @@ for (const file of files) {
 }
 
 let md = `# Cross Web — API reference\n\n`;
-md += `_Auto-generated from JSDoc and exports in \`modules/web/src/\`._\n\n`;
+md += `_Auto-generated from JSDoc and exports in \`src/web/\`._\n\n`;
 md += `## Export index\n\n| Symbol | Module | File |\n|--------|--------|------|\n`;
 for (const e of exportsIndex.sort((a, b) => a.name.localeCompare(b.name))) {
   md += `| \`${e.name}\` | ${e.module} | \`${e.file}\` |\n`;

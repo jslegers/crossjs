@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import * as api from "../../modules/web/src/browser-apis.js";
-import { PUBLIC_API_SYMBOLS, MISSING_FEATURES } from "../../modules/web/src/api-manifest.js";
+import * as api from "../../src/web/browser-apis.js";
+import { PUBLIC_API_SYMBOLS, MISSING_FEATURES } from "../../src/web/api-manifest.js";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";

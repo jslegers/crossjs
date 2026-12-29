@@ -6,7 +6,7 @@ import { PassThrough } from 'node:stream';
 
 const require = createRequire(import.meta.url);
 const supported = Number(process.versions.node.split('.')[0]) >= 22;
-const load = () => require('../../modules/web/src/vendor/undici/index.js');
+const load = () => require('../../src/web/vendor/undici/index.js');
 
 test('MockAgent supports reusable, delayed, callback and error interceptors', { skip: !supported }, async () => {
   const undici = load();
@@ -241,7 +241,7 @@ test('WebSocket event classes expose their Web IDL fields and defaults', { skip:
 
 
 test('CacheHandler invalidates unsafe request targets and forwards lifecycle events', { skip: !supported }, () => {
-  const CacheHandler = require('../../modules/web/src/vendor/undici/lib/handler/cache-handler.js');
+  const CacheHandler = require('../../src/web/vendor/undici/lib/handler/cache-handler.js');
   const deleted = [];
   const events = [];
   const store = {
@@ -285,7 +285,7 @@ test('CacheHandler invalidates unsafe request targets and forwards lifecycle eve
 });
 
 test('CacheHandler refuses credentialed and cross-origin redirect chains', { skip: !supported }, () => {
-  const CacheHandler = require('../../modules/web/src/vendor/undici/lib/handler/cache-handler.js');
+  const CacheHandler = require('../../src/web/vendor/undici/lib/handler/cache-handler.js');
   const writes = [];
   const store = {
     delete() {},
@@ -324,7 +324,7 @@ test('CacheHandler refuses credentialed and cross-origin redirect chains', { ski
 });
 
 test('CacheHandler stores cacheable responses and streams response bodies', { skip: !supported }, async () => {
-  const CacheHandler = require('../../modules/web/src/vendor/undici/lib/handler/cache-handler.js');
+  const CacheHandler = require('../../src/web/vendor/undici/lib/handler/cache-handler.js');
   const stream = new PassThrough();
   const stored = [];
   const received = [];
@@ -435,7 +435,7 @@ test('Cache API stores, matches, lists and deletes cached responses', { skip: !s
 
 
 test('EventSourceStream parses chunked UTF-8 fields, line endings and ignored fields', { skip: !supported }, async () => {
-  const { EventSourceStream } = require('../../modules/web/src/vendor/undici/lib/web/eventsource/eventsource-stream.js');
+  const { EventSourceStream } = require('../../src/web/vendor/undici/lib/web/eventsource/eventsource-stream.js');
   const stream = new EventSourceStream({
     eventSourceSettings: { origin: 'https://events.test', lastEventId: 'old' }
   });
@@ -461,7 +461,7 @@ test('EventSourceStream parses chunked UTF-8 fields, line endings and ignored fi
 });
 
 test('EventSourceStream validates IDs, retry values and event size limits', { skip: !supported }, async () => {
-  const { EventSourceStream } = require('../../modules/web/src/vendor/undici/lib/web/eventsource/eventsource-stream.js');
+  const { EventSourceStream } = require('../../src/web/vendor/undici/lib/web/eventsource/eventsource-stream.js');
   const stream = new EventSourceStream({ eventSourceSettings: { lastEventId: 'initial' } });
   const received = [];
   stream.on('data', event => received.push(event));
@@ -480,8 +480,8 @@ test('EventSourceStream validates IDs, retry values and event size limits', { sk
 });
 
 test('WebSocket ByteParser handles data, fragmented messages and control frames', { skip: !supported }, async () => {
-  const { ByteParser } = require('../../modules/web/src/vendor/undici/lib/web/websocket/receiver.js');
-  const { opcodes, states, sentCloseFrameState } = require('../../modules/web/src/vendor/undici/lib/web/websocket/constants.js');
+  const { ByteParser } = require('../../src/web/vendor/undici/lib/web/websocket/receiver.js');
+  const { opcodes, states, sentCloseFrameState } = require('../../src/web/vendor/undici/lib/web/websocket/constants.js');
   const socket = new PassThrough();
   const socketOutput = [];
   socket.on('data', chunk => socketOutput.push(chunk));
@@ -538,8 +538,8 @@ test('WebSocket ByteParser handles data, fragmented messages and control frames'
 });
 
 test('WebSocket ByteParser rejects malformed frames and enforces payload limits', { skip: !supported }, async () => {
-  const { ByteParser } = require('../../modules/web/src/vendor/undici/lib/web/websocket/receiver.js');
-  const { states } = require('../../modules/web/src/vendor/undici/lib/web/websocket/constants.js');
+  const { ByteParser } = require('../../src/web/vendor/undici/lib/web/websocket/receiver.js');
+  const { states } = require('../../src/web/vendor/undici/lib/web/websocket/constants.js');
 
   const makeParser = options => {
     const socket = new PassThrough();

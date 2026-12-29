@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { PassThrough, Readable } = require('node:stream');
-const readline = require('../../modules/node/readline.cjs');
+const readline = require('../../src/node/readline.cjs');
 
 test('readline parses LF, CRLF and split UTF-8 input and emits close once', async () => {
   const input = new PassThrough();

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   createMemoryStorage, createStorageAdapter, matches, closest,
   requestToPromise, transactionToPromise, createCacheAdapter
-} from "../../modules/web/src/browser-apis.js";
+} from "../../src/web/browser-apis.js";
 
 test("memory storage follows Web Storage string semantics", async () => {
   const raw = createMemoryStorage();

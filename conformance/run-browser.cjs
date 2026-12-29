@@ -34,7 +34,7 @@ const server = http.createServer((req, res) => {
   }
   await check('es polyfills behave when natives are removed', async () => {
     delete Array.prototype.at; delete Object.hasOwn; delete String.prototype.replaceAll; delete Promise.withResolvers;
-    for (const n of ['array-at', 'object-has-own', 'string-replace-all', 'promise-with-resolvers']) (await import(`/modules/es/${n}.mjs`)).default.install(globalThis);
+    for (const n of ['array-at', 'object-has-own', 'string-replace-all', 'promise-with-resolvers']) (await import(`/src/es/${n}.mjs`)).default.install(globalThis);
     const d = Promise.withResolvers(); d.resolve(1);
     return [1, 2].at(-1) === 2 && Object.hasOwn({ a: 1 }, 'a') && 'aa'.replaceAll('a', 'b') === 'bb' && await d.promise === 1;
   });

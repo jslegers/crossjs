@@ -19,10 +19,10 @@ for (const feature of db.features) {
   const domain = parts[0];
   const slug = parts.slice(1).join('-').replace(/[A-Z]/g, match => '-' + match.toLowerCase());
   const candidates = [
-    path.join(root, 'src', 'polyfills', domain, slug + '.cjs'),
-    path.join(root, 'modules', domain, slug + '.cjs'),
-    path.join(root, 'modules', domain, 'src', slug + '.js'),
-    path.join(root, 'modules', domain, 'cjs', slug + '.cjs')
+    path.join(root, 'src', domain, slug + '.cjs'),
+    path.join(root, 'src', domain, 'polyfills', slug + '.cjs'),
+    path.join(root, 'src', domain, slug + '.js'),
+    path.join(root, 'src', domain, 'cjs', slug + '.cjs')
   ];
   if (!candidates.some(fs.existsSync)) errors.push('Feature ' + feature.id + ' is marked ' + feature.status + ' but has no implementation source');
 }
@@ -36,7 +36,7 @@ function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
     if (entry.isDirectory()) walk(file);
-    else if (/\.(?:cjs|mjs)$/.test(entry.name)) {
+    else if (/\.cjs$/.test(entry.name)) {
       const source = fs.readFileSync(file, 'utf8');
       for (const match of source.matchAll(/\/\*\*([\s\S]*?)\*\//g)) {
         if (!/@publicApi\b/.test(match[1])) continue;

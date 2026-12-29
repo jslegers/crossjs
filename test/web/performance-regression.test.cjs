@@ -1,9 +1,9 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { TextEncoder, TextDecoder } = require('../../src/polyfills/web/text-encoding.cjs');
-const BufferCompat = require('../../src/polyfills/node/buffer.cjs');
-const { Blob } = require('../../src/polyfills/web/blob.cjs');
+const { TextEncoder, TextDecoder } = require('../../src/web/polyfills/text-encoding.cjs');
+const BufferCompat = require('../../src/node/buffer.cjs');
+const { Blob } = require('../../src/web/polyfills/blob.cjs');
 
 test('optimized UTF-8 encoder matches native output for ASCII, BMP and astral text', () => {
   const values = ['', 'plain ASCII', 'café Ελληνικά 日本語', '🙂🚀𐐷', '\uD800x\uDC00'];

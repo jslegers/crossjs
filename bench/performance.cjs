@@ -2,10 +2,10 @@
 const { performance } = require('node:perf_hooks');
 const fs = require('node:fs');
 const path = require('node:path');
-const BufferCompat = require('../src/polyfills/node/buffer.cjs');
-const { Blob: CompatBlob } = require('../src/polyfills/web/blob.cjs');
+const BufferCompat = require('../src/node/buffer.cjs');
+const { Blob: CompatBlob } = require('../src/web/polyfills/blob.cjs');
 const { TextEncoder: NativeEncoder } = globalThis;
-const { TextEncoder: CompatEncoder } = require('../src/polyfills/web/text-encoding.cjs');
+const { TextEncoder: CompatEncoder } = require('../src/web/polyfills/text-encoding.cjs');
 
 function measure(name, fn, iterations) {
   for (let i = 0; i < 3; i++) fn();

@@ -1,18 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import arrayAt from '../../modules/es/array-at.mjs';
-import toReversed from '../../modules/es/array-to-reversed.mjs';
-import toSorted from '../../modules/es/array-to-sorted.mjs';
-import toSpliced from '../../modules/es/array-to-spliced.mjs';
-import arrayWith from '../../modules/es/array-with.mjs';
-import objectGroupBy from '../../modules/es/object-group-by.mjs';
-import mapGroupBy from '../../modules/es/map-group-by.mjs';
-import promiseTry from '../../modules/es/promise-try.mjs';
-import replaceAll from '../../modules/es/string-replace-all.mjs';
-import cjsObjectGroupBy from '../../modules/es/object-group-by.cjs';
-import cjsMapGroupBy from '../../modules/es/map-group-by.cjs';
-import cjsPromiseTry from '../../modules/es/promise-try.cjs';
+import arrayAt from '../../src/es/array-at.mjs';
+import toReversed from '../../src/es/array-to-reversed.mjs';
+import toSorted from '../../src/es/array-to-sorted.mjs';
+import toSpliced from '../../src/es/array-to-spliced.mjs';
+import arrayWith from '../../src/es/array-with.mjs';
+import objectGroupBy from '../../src/es/object-group-by.mjs';
+import mapGroupBy from '../../src/es/map-group-by.mjs';
+import promiseTry from '../../src/es/promise-try.mjs';
+import replaceAll from '../../src/es/string-replace-all.mjs';
+import cjsObjectGroupBy from '../../src/es/object-group-by.cjs';
+import cjsMapGroupBy from '../../src/es/map-group-by.cjs';
+import cjsPromiseTry from '../../src/es/promise-try.cjs';
 
 test('Array.prototype.at fallback follows ToIntegerOrInfinity and generic receiver semantics', () => {
   assert.equal(arrayAt.at.call({ 0: 'a', 1: 'b', length: 2 }, -1), 'b');

@@ -2,10 +2,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
-const urlImpl = require('../../src/polyfills/web/url.cjs');
-const streams = require('../../src/polyfills/web/streams.cjs');
-const { FormData } = require('../../src/polyfills/web/form-data.cjs');
-const fetchImpl = require('../../src/polyfills/web/fetch.cjs');
+const urlImpl = require('../../src/web/polyfills/url.cjs');
+const streams = require('../../src/web/polyfills/streams.cjs');
+const { FormData } = require('../../src/web/polyfills/form-data.cjs');
+const fetchImpl = require('../../src/web/polyfills/fetch.cjs');
 
 test('RC9 URL host parsing', () => {
   assert.equal(new urlImpl.URL('http://0x7f.1/').hostname, '127.0.0.1');
@@ -46,7 +46,7 @@ test('RC9 BYOB close responds with EOF and invalidates stale requests', async ()
 test('RC9 multipart round trip preserves text and file bytes', async () => {
   const form = new FormData();
   form.append('title', 'hello');
-  form.append('upload', new (require('../../src/polyfills/web/blob.cjs').File)([new Uint8Array([0, 255, 13, 10])], 'bytes.bin', { type: 'application/octet-stream' }));
+  form.append('upload', new (require('../../src/web/polyfills/blob.cjs').File)([new Uint8Array([0, 255, 13, 10])], 'bytes.bin', { type: 'application/octet-stream' }));
   const encoded = await form.encodeMultipart('crossjs-rc8-boundary');
   const decoded = FormData.parseMultipart(new Uint8Array(await encoded.arrayBuffer()), encoded.type);
   assert.equal(decoded.get('title'), 'hello');

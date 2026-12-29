@@ -1,7 +1,7 @@
 /**
  * Sample: minimal DOM on Node — parse HTML and query.
  */
-import { parseHTML, createDocument, createDOMParser } from "../../modules/web/src/browser-apis.js";
+import { parseHTML, createDocument, createDOMParser } from "../../src/web/browser-apis.js";
 
 const doc = parseHTML(`
   <main class="app">

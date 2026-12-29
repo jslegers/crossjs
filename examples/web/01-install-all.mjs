@@ -1,7 +1,7 @@
 /**
  * Sample: opt-in polyfills on a clean object (or globalThis).
  */
-import { installAll, featureReport } from "../../modules/web/src/browser-apis.js";
+import { installAll, featureReport } from "../../src/web/browser-apis.js";
 
 const sandbox = Object.create(null);
 // Provide minimal globals some installers expect

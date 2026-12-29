@@ -2,11 +2,12 @@
 
 ## Unreleased — Runtime foundations hardening
 
+- Moved all source into `src/{es,node,runtime,web}` and removed `modules/`. Public package exports are unchanged; deep file paths are not.
 - Added an ES2025 synchronous Iterator Helpers subset (`Iterator.from`, lazy map/filter/take/drop/flatMap and terminal helpers) with iterator closing on early exit and callback errors.
 - Added a Node `readline` subset for stream line parsing, split UTF-8 input, CRLF handling, prompt/question callbacks, promises questions, AbortSignal cancellation and async iteration; TTY editing and completers remain out of scope.
 - Added CommonJS/ESM package exports, TypeScript declarations, compatibility records and focused tests for both new API families.
 
-- Added opt-in `crossjs/core-js`, vendoring the core-js 3.51.0 global bundle.
+- Added opt-in `crossjs/es/core-js` and `crossjs/web/core-js`, vendoring the core-js 3.51.0 global bundle.
 
 - `structuredClonePolyfill` is now always synchronous: without native `structuredClone` it returns a JSON copy instead of a Promise from the `MessageChannel` path.
 - Consolidate the unified Web API under `crossjs/web` and `modules/web/`, move Web docs, examples, benchmarks, scripts and tests into matching `web/` directories, and expose the earlier lightweight compatibility modules under `crossjs/web/polyfills/*`.

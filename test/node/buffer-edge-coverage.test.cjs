@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const BufferCompat = require('../../src/polyfills/node/buffer.cjs');
+const BufferCompat = require('../../src/node/buffer.cjs');
 
 test('Buffer construction, encodings and input normalization cover supported forms', () => {
   const callable = BufferCompat('hello');

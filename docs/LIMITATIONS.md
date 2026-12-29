@@ -5,7 +5,7 @@
 This inventory is intentionally conservative. A feature marked partial is not a drop-in replacement for the corresponding Node.js or Web implementation. A registry status of `implemented` means code is present, **not** that every specification edge case has passed conformance tests. See `compatibility.json`, `FEATURES.md`, [`API.md`](API.md), and `reports/` for the machine-readable inventory and measured results.
 
 ### ECMAScript gaps
-- The gaps below describe the CrossJS helpers. The opt-in `crossjs/core-js` entry point covers what core-js 3.51.0 provides.
+- The gaps below describe the CrossJS helpers. The opt-in `crossjs/es/core-js` and `crossjs/web/core-js` entry point covers what core-js 3.51.0 provides.
 - Broad ES2015–ES2026 coverage is not implemented. RC16 added `Array.prototype.toReversed`, `toSorted`, `toSpliced`, `with`, `Object.groupBy`, `Map.groupBy` and `Promise.try` as selective helpers. Current built-in coverage remains limited to the feature IDs in `compatibility.json`; complete spec edge cases and automatic installation into all realms are not guaranteed.
 - The `crossjs/es/iterator-helpers` entry adds the synchronous ES2025 Iterator Helpers subset (`from`, `map`, `filter`, `take`, `drop`, `flatMap`, terminal helpers). Missing or incomplete areas still include Symbols, Reflect, Proxy fallbacks, complete iterator/generator and async-iterator semantics, Map/Set/WeakMap/WeakSet fallbacks, typed-array/DataView coverage, Intl, Temporal, decorators and the full Promise surface.
 - No blanket Test262 conformance claim is made; only actually executed tests count.

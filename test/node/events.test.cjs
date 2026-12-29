@@ -1,6 +1,6 @@
 'use strict';
 var assert = require('assert');
-var EventEmitter = require('../../src/polyfills/node/events.cjs');
+var EventEmitter = require('../../src/node/events.cjs');
 
 describe('EventEmitter compatibility subset', function () {
   it('emits arguments and supports once', function () {

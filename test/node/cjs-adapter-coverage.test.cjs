@@ -1,9 +1,9 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const cjsAssert = require('../../modules/node/assert.cjs');
-const querystring = require('../../modules/node/querystring.cjs');
-const { PersistentVirtualFS } = require('../../modules/runtime/persistent-fs.cjs');
+const cjsAssert = require('../../src/node/assert.cjs');
+const querystring = require('../../src/node/querystring.cjs');
+const { PersistentVirtualFS } = require('../../src/runtime/persistent-fs.cjs');
 
 test('CommonJS assert adapter covers equality, exception and promise helpers', async () => {
   cjsAssert.ok(true);

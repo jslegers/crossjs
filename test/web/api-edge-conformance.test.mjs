@@ -2,20 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MessageChannel } from 'node:worker_threads';
 import { webcrypto } from 'node:crypto';
-import * as wasm from '../../modules/web/src/wasm.js';
-import * as xhr from '../../modules/web/src/xhr.js';
-import * as clone from '../../modules/web/src/structured-clone.js';
-import * as eventsource from '../../modules/web/src/eventsource.js';
-import * as webgpu from '../../modules/web/src/webgpu.js';
-import * as headers from '../../modules/web/src/headers.js';
-import * as encoding from '../../modules/web/src/encoding.js';
-import * as customElements from '../../modules/web/src/custom-elements.js';
-import * as messageChannel from '../../modules/web/src/message-channel.js';
-import * as microtask from '../../modules/web/src/queue-microtask.js';
-import * as cache from '../../modules/web/src/cache.js';
-import * as storage from '../../modules/web/src/storage-persist.js';
-import * as performanceApi from '../../modules/web/src/performance-api.js';
-import * as cryptoApi from '../../modules/web/src/webcrypto.js';
+import * as wasm from '../../src/web/wasm.js';
+import * as xhr from '../../src/web/xhr.js';
+import * as clone from '../../src/web/structured-clone.js';
+import * as eventsource from '../../src/web/eventsource.js';
+import * as webgpu from '../../src/web/webgpu.js';
+import * as headers from '../../src/web/headers.js';
+import * as encoding from '../../src/web/encoding.js';
+import * as customElements from '../../src/web/custom-elements.js';
+import * as messageChannel from '../../src/web/message-channel.js';
+import * as microtask from '../../src/web/queue-microtask.js';
+import * as cache from '../../src/web/cache.js';
+import * as storage from '../../src/web/storage-persist.js';
+import * as performanceApi from '../../src/web/performance-api.js';
+import * as cryptoApi from '../../src/web/webcrypto.js';
 
 test('WASI preview1 subset exposes args, environment, stdin/stdout and exit', () => {
   const wasi = wasm.createWasiContext({ args: ['app', 'arg'], env: { MODE: 'test' }, stdin: 'input' });
@@ -231,15 +231,15 @@ test('WebCrypto adapter reports capabilities and exposes native subtle crypto', 
   assert.equal((await cryptoApi.ensureWebCrypto({})).source, 'node:crypto.webcrypto');
 });
 
-import * as nodeAdapters from '../../modules/web/src/node-adapters.js';
-import * as workerNode from '../../modules/web/src/worker-node.js';
-import * as observers from '../../modules/web/src/observers.js';
-import * as traversal from '../../modules/web/src/dom-traversal.js';
-import * as streamsMin from '../../modules/web/src/streams-min.js';
-import * as base64 from '../../modules/web/src/base64.js';
-import * as abortApi from '../../modules/web/src/abort.js';
-import * as blobApi from '../../modules/web/src/blob.js';
-import urlPolyfill from '../../modules/web/url.mjs';
+import * as nodeAdapters from '../../src/web/node-adapters.js';
+import * as workerNode from '../../src/web/worker-node.js';
+import * as observers from '../../src/web/observers.js';
+import * as traversal from '../../src/web/dom-traversal.js';
+import * as streamsMin from '../../src/web/streams-min.js';
+import * as base64 from '../../src/web/base64.js';
+import * as abortApi from '../../src/web/abort.js';
+import * as blobApi from '../../src/web/blob.js';
+import urlPolyfill from '../../src/web/polyfills/url.mjs';
 
 test('Node adapters report host capabilities and create an isolated compatibility global', () => {
   assert.equal(nodeAdapters.isNode(), true);

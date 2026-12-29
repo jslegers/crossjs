@@ -1,7 +1,7 @@
 /**
  * Sample: BroadcastChannel + navigator.locks.
  */
-import { createBroadcastChannel, createLocks } from "../../modules/web/src/browser-apis.js";
+import { createBroadcastChannel, createLocks } from "../../src/web/browser-apis.js";
 
 const a = createBroadcastChannel("demo");
 const b = createBroadcastChannel("demo");

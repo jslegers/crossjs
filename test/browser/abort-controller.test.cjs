@@ -1,5 +1,5 @@
 'use strict';
-var assert=require('assert'); var api=require('../../src/polyfills/web/abort-controller.cjs');
+var assert=require('assert'); var api=require('../../src/web/polyfills/abort-controller.cjs');
 describe('AbortController fallback',function(){
  it('aborts once with a reason and dispatches events',function(){var c=new api.AbortController(),n=0,reason=new Error('stop');c.signal.addEventListener('abort',function(){n++;});c.abort(reason);c.abort();assert.strictEqual(c.signal.aborted,true);assert.strictEqual(c.signal.reason,reason);assert.strictEqual(n,1);assert.throws(function(){c.signal.throwIfAborted();},function(e){return e===reason;});});
  it('supports static abort',function(){var s=api.AbortSignal.abort('x');assert.strictEqual(s.aborted,true);assert.strictEqual(s.reason,'x');});

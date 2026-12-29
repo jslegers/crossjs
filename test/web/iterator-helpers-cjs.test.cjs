@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { Iterator, detect, install } = require('../../modules/es/iterator-helpers.cjs');
+const { Iterator, detect, install } = require('../../src/es/iterator-helpers.cjs');
 
 test('CommonJS Iterator.from handles iterables, bare iterators and validation', () => {
   assert.deepEqual(Iterator.from([1, 2, 3]).toArray(), [1, 2, 3]);

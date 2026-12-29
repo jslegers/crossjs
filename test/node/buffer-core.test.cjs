@@ -1,5 +1,5 @@
 'use strict';
-var assert=require('assert'); var BufferCompat=require('../../src/polyfills/node/buffer.cjs');
+var assert=require('assert'); var BufferCompat=require('../../src/node/buffer.cjs');
 describe('Buffer Core 1.0 numeric operations',function(){
  it('round-trips floating point values',function(){var b=BufferCompat.alloc(12);b.writeFloatLE(1.25,0);b.writeDoubleBE(Math.PI,4);assert.strictEqual(b.readFloatLE(0),1.25);assert.strictEqual(b.readDoubleBE(4),Math.PI);});
  it('supports signed and unsigned variable-width integers',function(){var b=BufferCompat.alloc(8);b.writeInt16BE(-1234,0);b.writeUInt32LE(0xfedcba98,2);assert.strictEqual(b.readInt16BE(0),-1234);assert.strictEqual(b.readUInt32LE(2),0xfedcba98);});

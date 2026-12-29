@@ -1,6 +1,6 @@
 # Cross Web — API reference
 
-_Auto-generated from JSDoc and exports in `modules/web/src/`._
+_Auto-generated from JSDoc and exports in `src/web/`._
 
 ## Export index
 

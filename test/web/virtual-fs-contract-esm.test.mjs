@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VirtualFS } from '../../modules/runtime/virtual-fs.mjs';
+import { VirtualFS } from '../../src/runtime/virtual-fs.mjs';
 
 test('ESM VirtualFS preserves symbolic and hard links across snapshots', () => {
   const fs = new VirtualFS();

@@ -4,7 +4,7 @@ import {
   structuredClonePolyfill,
   structuredCloneSync,
   installStructuredClone
-} from "../../modules/web/src/structured-clone.js";
+} from "../../src/web/structured-clone.js";
 
 const fallback = {};
 

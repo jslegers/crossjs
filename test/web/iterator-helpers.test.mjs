@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { Iterator, detect, install } from '../../modules/es/iterator-helpers.mjs';
+import { Iterator, detect, install } from '../../src/es/iterator-helpers.mjs';
 const require = createRequire(import.meta.url);
-const cjs = require('../../modules/es/iterator-helpers.cjs');
+const cjs = require('../../src/es/iterator-helpers.cjs');
 
 test('Iterator.from wraps iterables and bare iterator records', () => {
   assert.deepEqual(Iterator.from([1, 2, 3]).toArray(), [1, 2, 3]);

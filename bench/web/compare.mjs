@@ -31,7 +31,7 @@ const results = {
 
 // Capability probes
 const { webGpuSupport, tryLoadDawn, wasmtimeSupport, resolveWasmEngine, createAbortController, createHeaders, createTextEncoder } = await import(
-  "../../modules/web/src/browser-apis.js"
+  "../../src/web/browser-apis.js"
 );
 results.capability.webGpu = webGpuSupport();
 results.capability.dawn = await tryLoadDawn();
@@ -69,7 +69,7 @@ if (typeof WebAssembly !== "undefined") {
 }
 
 // Fetch resolve path
-const { resolveHttpFetch } = await import("../../modules/web/src/browser-apis.js");
+const { resolveHttpFetch } = await import("../../src/web/browser-apis.js");
 const http = await resolveHttpFetch();
 results.capability.fetchSource = http.source;
 results.benches.push(

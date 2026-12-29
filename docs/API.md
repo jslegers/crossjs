@@ -22,175 +22,175 @@ const report = crossjs.capabilities();
 ### Module: `es.array-to-reversed`
 
 **Module:** `es.array-to-reversed`  
-**Source:** `src/polyfills/es/array-to-reversed.cjs`
+**Source:** `src/es/array-to-reversed.cjs`
 
 Array.prototype.toReversed.
 
 ### Module: `es.array-to-sorted`
 
 **Module:** `es.array-to-sorted`  
-**Source:** `src/polyfills/es/array-to-sorted.cjs`
+**Source:** `src/es/array-to-sorted.cjs`
 
 Array.prototype.toSorted.
 
 ### Module: `es.array-to-spliced`
 
 **Module:** `es.array-to-spliced`  
-**Source:** `src/polyfills/es/array-to-spliced.cjs`
+**Source:** `src/es/array-to-spliced.cjs`
 
 Array.prototype.toSpliced.
 
 ### Module: `es.array-with`
 
 **Module:** `es.array-with`  
-**Source:** `src/polyfills/es/array-with.cjs`
+**Source:** `src/es/array-with.cjs`
 
 Array.prototype.with.
 
 ### Module: `es.array.at`
 
 **Module:** `es.array.at`  
-**Source:** `src/polyfills/es/array-at.cjs`
+**Source:** `src/es/array-at.cjs`
 
 Array.prototype.at fallback. Installs a negative-index-aware at(index) fallback for array-like receivers.
 
 ### Module: `es.iterator-helpers`
 
 **Module:** `es.iterator-helpers`  
-**Source:** `src/polyfills/es/iterator-helpers.cjs`
+**Source:** `src/es/iterator-helpers.cjs`
 
 ECMAScript Iterator Helpers compatibility subset (ES2025). Implements Iterator.from and the synchronous iterator-helper methods. It relies on the host's Symbol.iterator and generator-capable JavaScript parser.
 
 ### Module: `es.map-group-by`
 
 **Module:** `es.map-group-by`  
-**Source:** `src/polyfills/es/map-group-by.cjs`
+**Source:** `src/es/map-group-by.cjs`
 
 Map.groupBy.
 
 ### Module: `es.object-group-by`
 
 **Module:** `es.object-group-by`  
-**Source:** `src/polyfills/es/object-group-by.cjs`
+**Source:** `src/es/object-group-by.cjs`
 
 Object.groupBy.
 
 ### Module: `es.object.hasOwn`
 
 **Module:** `es.object.hasOwn`  
-**Source:** `src/polyfills/es/object-has-own.cjs`
+**Source:** `src/es/object-has-own.cjs`
 
 Object.hasOwn fallback. Installs Object.hasOwn when absent, using an own-property check.
 
 ### Module: `es.promise-try`
 
 **Module:** `es.promise-try`  
-**Source:** `src/polyfills/es/promise-try.cjs`
+**Source:** `src/es/promise-try.cjs`
 
 Promise.try.
 
 ### Module: `es.promise.withResolvers`
 
 **Module:** `es.promise.withResolvers`  
-**Source:** `src/polyfills/es/promise-with-resolvers.cjs`
+**Source:** `src/es/promise-with-resolvers.cjs`
 
 Promise.withResolvers fallback. Installs the promise capability factory returning promise, resolve and reject.
 
 ### Module: `es.string.replaceAll`
 
 **Module:** `es.string.replaceAll`  
-**Source:** `src/polyfills/es/string-replace-all.cjs`
+**Source:** `src/es/string-replace-all.cjs`
 
 String.prototype.replaceAll fallback. Installs a replaceAll fallback for string and global-regexp search values.
 
 ### Module: `node.assert`
 
 **Module:** `node.assert`  
-**Source:** `src/polyfills/node/assert.cjs`
+**Source:** `src/node/assert.cjs`
 
 Node assert subset with strict and deep equality helpers.
 
 ### Module: `node.buffer`
 
 **Module:** `node.buffer`  
-**Source:** `src/polyfills/node/buffer.cjs`
+**Source:** `src/node/buffer.cjs`
 
 Buffer compatibility subset. Exports a Uint8Array-backed Buffer-like class with encodings, concatenation, comparison, numeric reads/writes and JSON support.
 
 ### Module: `node.events`
 
 **Module:** `node.events`  
-**Source:** `src/polyfills/node/events.cjs`
+**Source:** `src/node/events.cjs`
 
 EventEmitter compatibility subset. Exports an EventEmitter class with listener registration, once, prepend, removal and event inspection methods.
 
 ### Module: `node.fs`
 
 **Module:** `node.fs`  
-**Source:** `src/polyfills/node/fs.cjs`
+**Source:** `src/node/fs.cjs`
 
 Node fs adapter for VirtualFS, including promise and stream helpers.
 
 ### Module: `node.os`
 
 **Module:** `node.os`  
-**Source:** `src/polyfills/node/os.cjs`
+**Source:** `src/node/os.cjs`
 
 OS compatibility adapter. Exports selected platform and environment information with explicit synthetic/default values.
 
 ### Module: `node.path`
 
 **Module:** `node.path`  
-**Source:** `src/polyfills/node/path.cjs`
+**Source:** `src/node/path.cjs`
 
 POSIX path compatibility subset. Exports POSIX-oriented normalize, resolve, join, relative, dirname, basename, extname, parse and format helpers.
 
 ### Module: `node.process`
 
 **Module:** `node.process`  
-**Source:** `src/polyfills/node/process.cjs`
+**Source:** `src/node/process.cjs`
 
 Process compatibility adapter. Exports a constrained process facade for browser/runtime compatibility; host process semantics are not emulated.
 
 ### Module: `node.querystring`
 
 **Module:** `node.querystring`  
-**Source:** `src/polyfills/node/querystring.cjs`
+**Source:** `src/node/querystring.cjs`
 
 Node querystring encoder/decoder subset.
 
 ### Module: `node.readline`
 
 **Module:** `node.readline`  
-**Source:** `src/polyfills/node/readline.cjs`
+**Source:** `src/node/readline.cjs`
 
 Node.js readline compatibility subset. Provides line-oriented input, prompt/question helpers and async iteration. Terminal key bindings, cursor editing, completers and full TTY behavior are intentionally outside this implementation.
 
 ### Module: `node.stream`
 
 **Module:** `node.stream`  
-**Source:** `src/polyfills/node/stream.cjs`
+**Source:** `src/node/stream.cjs`
 
 Node-style stream compatibility subset. Exports Readable, Writable, Duplex, Transform and PassThrough stream primitives.
 
 ### Module: `node.string_decoder`
 
 **Module:** `node.string_decoder`  
-**Source:** `src/polyfills/node/string-decoder.cjs`
+**Source:** `src/node/string-decoder.cjs`
 
 StringDecoder compatibility subset. Exports incremental decoding helpers for supported text encodings.
 
 ### Module: `node.timers`
 
 **Module:** `node.timers`  
-**Source:** `src/polyfills/node/timers.cjs`
+**Source:** `src/node/timers.cjs`
 
 Immediate and promise timer helpers. Exports setImmediate, clearImmediate and delay helpers where supported.
 
 ### Module: `node.util`
 
 **Module:** `node.util`  
-**Source:** `src/polyfills/node/util.cjs`
+**Source:** `src/node/util.cjs`
 
 Node util compatibility subset. Exports selected formatting, inspection, type and callback utility helpers.
 
@@ -463,49 +463,49 @@ Clone a value while transferring ownership of transferable objects. Uses native 
 ### Module: `web.abort-controller`
 
 **Module:** `web.abort-controller`  
-**Source:** `src/polyfills/web/abort-controller.cjs`
+**Source:** `src/web/polyfills/abort-controller.cjs`
 
 AbortController and AbortSignal fallback. Exports AbortController and AbortSignal implementations including abort, any and timeout helpers.
 
 ### Module: `web.blob`
 
 **Module:** `web.blob`  
-**Source:** `src/polyfills/web/blob.cjs`
+**Source:** `src/web/polyfills/blob.cjs`
 
 Blob and File data models. Exports byte-backed Blob and File classes with slicing, text, arrayBuffer and stream methods.
 
 ### Module: `web.fetch`
 
 **Module:** `web.fetch`  
-**Source:** `src/polyfills/web/fetch.cjs`
+**Source:** `src/web/polyfills/fetch.cjs`
 
 Fetch API compatibility facade. Exports Headers, Request, Response and fetch facade; network behavior delegates to host transport adapters.
 
 ### Module: `web.form-data`
 
 **Module:** `web.form-data`  
-**Source:** `src/polyfills/web/form-data.cjs`
+**Source:** `src/web/polyfills/form-data.cjs`
 
 FormData and multipart helpers. Exports ordered FormData entries and multipart parsing/serialization helpers.
 
 ### Module: `web.streams`
 
 **Module:** `web.streams`  
-**Source:** `src/polyfills/web/streams.cjs`
+**Source:** `src/web/polyfills/streams.cjs`
 
 Web Streams compatibility subset. Exports ReadableStream, WritableStream and TransformStream with selected queuing, reader and BYOB behavior.
 
 ### Module: `web.text-encoding`
 
 **Module:** `web.text-encoding`  
-**Source:** `src/polyfills/web/text-encoding.cjs`
+**Source:** `src/web/polyfills/text-encoding.cjs`
 
 TextEncoder and TextDecoder fallback. Exports UTF-8 encoding and decoding with streaming, fatal and BOM options, plus supported legacy decode labels.
 
 ### Module: `web.url`
 
 **Module:** `web.url`  
-**Source:** `src/polyfills/web/url.cjs`
+**Source:** `src/web/polyfills/url.cjs`
 
 URL and URLSearchParams compatibility subset. Exports URL and URLSearchParams with partial WHATWG URL and IDNA behavior.
 
@@ -522,88 +522,89 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 |---|---|
 | `.` | types: `./types/index.d.ts`<br>require: `./index.cjs`<br>import: `./index.mjs` |
 | `./browser` | ./browser.mjs |
-| `./node/path` | require: `./modules/node/path.cjs`<br>import: `./modules/node/path.mjs` |
-| `./node/timers` | require: `./modules/node/timers.cjs`<br>import: `./modules/node/timers.mjs` |
+| `./node/path` | require: `./src/node/path.cjs`<br>import: `./src/node/path.mjs` |
+| `./node/timers` | require: `./src/node/timers.cjs`<br>import: `./src/node/timers.mjs` |
 | `./compatibility` | ./compatibility.json |
-| `./es/array-at` | require: `./modules/es/array-at.cjs`<br>import: `./modules/es/array-at.mjs` |
-| `./es/object-has-own` | require: `./modules/es/object-has-own.cjs`<br>import: `./modules/es/object-has-own.mjs` |
-| `./es/string-replace-all` | require: `./modules/es/string-replace-all.cjs`<br>import: `./modules/es/string-replace-all.mjs` |
-| `./es/promise-with-resolvers` | require: `./modules/es/promise-with-resolvers.cjs`<br>import: `./modules/es/promise-with-resolvers.mjs` |
-| `./node/events` | require: `./modules/node/events.cjs`<br>import: `./modules/node/events.mjs` |
-| `./node/buffer` | require: `./modules/node/buffer.cjs`<br>import: `./modules/node/buffer.mjs` |
-| `./web/polyfills/text-encoding` | require: `./modules/web/text-encoding.cjs`<br>import: `./modules/web/text-encoding.mjs` |
-| `./node/stream` | require: `./modules/node/stream.cjs`<br>import: `./modules/node/stream.mjs` |
-| `./node/process` | require: `./modules/node/process.cjs`<br>import: `./modules/node/process.mjs` |
-| `./node/util` | require: `./modules/node/util.cjs`<br>import: `./modules/node/util.mjs` |
-| `./node/os` | require: `./modules/node/os.cjs`<br>import: `./modules/node/os.mjs` |
-| `./node/string-decoder` | require: `./modules/node/string-decoder.cjs`<br>import: `./modules/node/string-decoder.mjs` |
-| `./web/polyfills/abort-controller` | require: `./modules/web/abort-controller.cjs`<br>import: `./modules/web/abort-controller.mjs` |
-| `./web/polyfills/fetch` | require: `./modules/web/fetch.cjs`<br>import: `./modules/web/fetch.mjs` |
-| `./web/polyfills/streams` | require: `./modules/web/streams.cjs`<br>import: `./modules/web/streams.mjs` |
-| `./web/polyfills/url` | require: `./modules/web/url.cjs`<br>import: `./modules/web/url.mjs` |
-| `./web/polyfills/blob` | require: `./modules/web/blob.cjs`<br>import: `./modules/web/blob.mjs` |
-| `./web/polyfills/form-data` | require: `./modules/web/form-data.cjs`<br>import: `./modules/web/form-data.mjs` |
+| `./es/array-at` | require: `./src/es/array-at.cjs`<br>import: `./src/es/array-at.mjs` |
+| `./es/object-has-own` | require: `./src/es/object-has-own.cjs`<br>import: `./src/es/object-has-own.mjs` |
+| `./es/string-replace-all` | require: `./src/es/string-replace-all.cjs`<br>import: `./src/es/string-replace-all.mjs` |
+| `./es/promise-with-resolvers` | require: `./src/es/promise-with-resolvers.cjs`<br>import: `./src/es/promise-with-resolvers.mjs` |
+| `./node/events` | require: `./src/node/events.cjs`<br>import: `./src/node/events.mjs` |
+| `./node/buffer` | require: `./src/node/buffer.cjs`<br>import: `./src/node/buffer.mjs` |
+| `./web/polyfills/text-encoding` | require: `./src/web/polyfills/text-encoding.cjs`<br>import: `./src/web/polyfills/text-encoding.mjs` |
+| `./node/stream` | require: `./src/node/stream.cjs`<br>import: `./src/node/stream.mjs` |
+| `./node/process` | require: `./src/node/process.cjs`<br>import: `./src/node/process.mjs` |
+| `./node/util` | require: `./src/node/util.cjs`<br>import: `./src/node/util.mjs` |
+| `./node/os` | require: `./src/node/os.cjs`<br>import: `./src/node/os.mjs` |
+| `./node/string-decoder` | require: `./src/node/string-decoder.cjs`<br>import: `./src/node/string-decoder.mjs` |
+| `./web/polyfills/abort-controller` | require: `./src/web/polyfills/abort-controller.cjs`<br>import: `./src/web/polyfills/abort-controller.mjs` |
+| `./web/polyfills/fetch` | require: `./src/web/polyfills/fetch.cjs`<br>import: `./src/web/polyfills/fetch.mjs` |
+| `./web/polyfills/streams` | require: `./src/web/polyfills/streams.cjs`<br>import: `./src/web/polyfills/streams.mjs` |
+| `./web/polyfills/url` | require: `./src/web/polyfills/url.cjs`<br>import: `./src/web/polyfills/url.mjs` |
+| `./web/polyfills/blob` | require: `./src/web/polyfills/blob.cjs`<br>import: `./src/web/polyfills/blob.mjs` |
+| `./web/polyfills/form-data` | require: `./src/web/polyfills/form-data.cjs`<br>import: `./src/web/polyfills/form-data.mjs` |
 | `./runtime` | types: `./types/runtime.d.ts`<br>require: `./runtime.cjs`<br>import: `./runtime.mjs` |
-| `./node/querystring` | types: `./types/node-querystring.d.ts`<br>require: `./modules/node/querystring.cjs`<br>import: `./modules/node/querystring.mjs` |
-| `./node/assert` | types: `./types/node-assert.d.ts`<br>require: `./modules/node/assert.cjs`<br>import: `./modules/node/assert.mjs` |
-| `./node/fs` | types: `./types/node-fs.d.ts`<br>require: `./modules/node/fs.cjs`<br>import: `./modules/node/fs.mjs` |
-| `./runtime/persistent-fs` | require: `./modules/runtime/persistent-fs.cjs`<br>import: `./modules/runtime/persistent-fs.mjs` |
-| `./es/array-to-reversed` | require: `./modules/es/array-to-reversed.cjs`<br>import: `./modules/es/array-to-reversed.mjs` |
-| `./es/array-to-sorted` | require: `./modules/es/array-to-sorted.cjs`<br>import: `./modules/es/array-to-sorted.mjs` |
-| `./es/array-to-spliced` | require: `./modules/es/array-to-spliced.cjs`<br>import: `./modules/es/array-to-spliced.mjs` |
-| `./es/array-with` | require: `./modules/es/array-with.cjs`<br>import: `./modules/es/array-with.mjs` |
-| `./es/object-group-by` | require: `./modules/es/object-group-by.cjs`<br>import: `./modules/es/object-group-by.mjs` |
-| `./es/map-group-by` | require: `./modules/es/map-group-by.cjs`<br>import: `./modules/es/map-group-by.mjs` |
-| `./es/promise-try` | require: `./modules/es/promise-try.cjs`<br>import: `./modules/es/promise-try.mjs` |
-| `./web` | types: `./types/web.d.ts`<br>import: `./modules/web/index.mjs`<br>require: `./modules/web/index.cjs` |
-| `./web/core` | import: `./modules/web/src/core.js`<br>require: `./modules/web/cjs/core.cjs` |
-| `./web/install` | import: `./modules/web/src/install.js`<br>require: `./modules/web/cjs/install.cjs` |
-| `./web/platform` | import: `./modules/web/src/platform.js`<br>require: `./modules/web/cjs/platform.cjs` |
-| `./web/abort` | import: `./modules/web/src/abort.js`<br>require: `./modules/web/cjs/abort.cjs` |
-| `./web/api-manifest` | import: `./modules/web/src/api-manifest.js`<br>require: `./modules/web/cjs/api-manifest.cjs` |
-| `./web/base64` | import: `./modules/web/src/base64.js`<br>require: `./modules/web/cjs/base64.cjs` |
-| `./web/blob` | import: `./modules/web/src/blob.js`<br>require: `./modules/web/cjs/blob.cjs` |
-| `./web/broadcast-channel` | import: `./modules/web/src/broadcast-channel.js`<br>require: `./modules/web/cjs/broadcast-channel.cjs` |
-| `./web/browser-apis` | import: `./modules/web/src/browser-apis.js`<br>require: `./modules/web/cjs/browser-apis.cjs` |
-| `./web/cache` | import: `./modules/web/src/cache.js`<br>require: `./modules/web/cjs/cache.cjs` |
-| `./web/custom-elements` | import: `./modules/web/src/custom-elements.js`<br>require: `./modules/web/cjs/custom-elements.cjs` |
-| `./web/dom-min` | import: `./modules/web/src/dom-min.js`<br>require: `./modules/web/cjs/dom-min.cjs` |
-| `./web/dom-parser` | import: `./modules/web/src/dom-parser.js`<br>require: `./modules/web/cjs/dom-parser.cjs` |
-| `./web/dom-traversal` | import: `./modules/web/src/dom-traversal.js`<br>require: `./modules/web/cjs/dom-traversal.cjs` |
-| `./web/encoding` | import: `./modules/web/src/encoding.js`<br>require: `./modules/web/cjs/encoding.cjs` |
-| `./web/events` | import: `./modules/web/src/events.js`<br>require: `./modules/web/cjs/events.cjs` |
-| `./web/eventsource` | import: `./modules/web/src/eventsource.js`<br>require: `./modules/web/cjs/eventsource.cjs` |
-| `./web/fetch-http` | import: `./modules/web/src/fetch-http.js`<br>require: `./modules/web/cjs/fetch-http.cjs` |
-| `./web/fetch` | import: `./modules/web/src/fetch-http.js`<br>require: `./modules/web/cjs/fetch-http.cjs` |
-| `./web/formdata` | import: `./modules/web/src/formdata.js`<br>require: `./modules/web/cjs/formdata.cjs` |
-| `./web/headers` | import: `./modules/web/src/headers.js`<br>require: `./modules/web/cjs/headers.cjs` |
-| `./web/indexeddb` | import: `./modules/web/src/indexeddb.js`<br>require: `./modules/web/cjs/indexeddb.cjs` |
-| `./web/locks` | import: `./modules/web/src/locks.js`<br>require: `./modules/web/cjs/locks.cjs` |
-| `./web/message-channel` | import: `./modules/web/src/message-channel.js`<br>require: `./modules/web/cjs/message-channel.cjs` |
-| `./web/node-adapters` | import: `./modules/web/src/node-adapters.js`<br>require: `./modules/web/cjs/node-adapters.cjs` |
-| `./web/observers` | import: `./modules/web/src/observers.js`<br>require: `./modules/web/cjs/observers.cjs` |
-| `./web/performance-api` | import: `./modules/web/src/performance-api.js`<br>require: `./modules/web/cjs/performance-api.cjs` |
-| `./web/permissions-stub` | import: `./modules/web/src/permissions-stub.js`<br>require: `./modules/web/cjs/permissions-stub.cjs` |
-| `./web/queue-microtask` | import: `./modules/web/src/queue-microtask.js`<br>require: `./modules/web/cjs/queue-microtask.cjs` |
-| `./web/request-animation-frame` | import: `./modules/web/src/request-animation-frame.js`<br>require: `./modules/web/cjs/request-animation-frame.cjs` |
-| `./web/resolver-cache` | import: `./modules/web/src/resolver-cache.js`<br>require: `./modules/web/cjs/resolver-cache.cjs` |
-| `./web/storage-persist` | import: `./modules/web/src/storage-persist.js`<br>require: `./modules/web/cjs/storage-persist.cjs` |
-| `./web/storage` | import: `./modules/web/src/storage.js`<br>require: `./modules/web/cjs/storage.cjs` |
-| `./web/streams-min` | import: `./modules/web/src/streams-min.js`<br>require: `./modules/web/cjs/streams-min.cjs` |
-| `./web/streams` | import: `./modules/web/src/streams.js`<br>require: `./modules/web/cjs/streams.cjs` |
-| `./web/structured-clone` | import: `./modules/web/src/structured-clone.js`<br>require: `./modules/web/cjs/structured-clone.cjs` |
-| `./web/undici-vendor` | import: `./modules/web/src/undici-vendor.js`<br>require: `./modules/web/cjs/undici-vendor.cjs` |
-| `./web/url` | import: `./modules/web/src/url.js`<br>require: `./modules/web/cjs/url.cjs` |
-| `./web/urlpattern-full` | import: `./modules/web/src/urlpattern-full.js`<br>require: `./modules/web/cjs/urlpattern-full.cjs` |
-| `./web/wasm` | import: `./modules/web/src/wasm.js`<br>require: `./modules/web/cjs/wasm.cjs` |
-| `./web/wasmtime-bridge` | import: `./modules/web/src/wasmtime-bridge.js`<br>require: `./modules/web/cjs/wasmtime-bridge.cjs` |
-| `./web/webcrypto` | import: `./modules/web/src/webcrypto.js`<br>require: `./modules/web/cjs/webcrypto.cjs` |
-| `./web/webgpu` | import: `./modules/web/src/webgpu.js`<br>require: `./modules/web/cjs/webgpu.cjs` |
-| `./web/websocket` | import: `./modules/web/src/websocket.js`<br>require: `./modules/web/cjs/websocket.cjs` |
-| `./web/worker-node` | import: `./modules/web/src/worker-node.js`<br>require: `./modules/web/cjs/worker-node.cjs` |
-| `./web/xhr` | import: `./modules/web/src/xhr.js`<br>require: `./modules/web/cjs/xhr.cjs` |
-| `./web/dom` | import: `./modules/web/src/dom-min.js`<br>require: `./modules/web/cjs/dom-min.cjs` |
-| `./core-js` | require: `./modules/core-js/index.cjs`<br>import: `./modules/core-js/index.mjs` |
-| `./es/iterator-helpers` | types: `./types/es-iterator-helpers.d.ts`<br>require: `./modules/es/iterator-helpers.cjs`<br>import: `./modules/es/iterator-helpers.mjs` |
-| `./node/readline` | types: `./types/node-readline.d.ts`<br>require: `./modules/node/readline.cjs`<br>import: `./modules/node/readline.mjs` |
-| `./node/readline/promises` | types: `./types/node-readline-promises.d.ts`<br>require: `./modules/node/readline-promises.cjs`<br>import: `./modules/node/readline-promises.mjs` |
+| `./node/querystring` | types: `./types/node-querystring.d.ts`<br>require: `./src/node/querystring.cjs`<br>import: `./src/node/querystring.mjs` |
+| `./node/assert` | types: `./types/node-assert.d.ts`<br>require: `./src/node/assert.cjs`<br>import: `./src/node/assert.mjs` |
+| `./node/fs` | types: `./types/node-fs.d.ts`<br>require: `./src/node/fs.cjs`<br>import: `./src/node/fs.mjs` |
+| `./runtime/persistent-fs` | require: `./src/runtime/persistent-fs.cjs`<br>import: `./src/runtime/persistent-fs.mjs` |
+| `./es/array-to-reversed` | require: `./src/es/array-to-reversed.cjs`<br>import: `./src/es/array-to-reversed.mjs` |
+| `./es/array-to-sorted` | require: `./src/es/array-to-sorted.cjs`<br>import: `./src/es/array-to-sorted.mjs` |
+| `./es/array-to-spliced` | require: `./src/es/array-to-spliced.cjs`<br>import: `./src/es/array-to-spliced.mjs` |
+| `./es/array-with` | require: `./src/es/array-with.cjs`<br>import: `./src/es/array-with.mjs` |
+| `./es/object-group-by` | require: `./src/es/object-group-by.cjs`<br>import: `./src/es/object-group-by.mjs` |
+| `./es/map-group-by` | require: `./src/es/map-group-by.cjs`<br>import: `./src/es/map-group-by.mjs` |
+| `./es/promise-try` | require: `./src/es/promise-try.cjs`<br>import: `./src/es/promise-try.mjs` |
+| `./web` | types: `./types/web.d.ts`<br>import: `./src/web/index.mjs`<br>require: `./src/web/index.cjs` |
+| `./web/core` | import: `./src/web/core.js`<br>require: `./src/web/cjs/core.cjs` |
+| `./web/install` | import: `./src/web/install.js`<br>require: `./src/web/cjs/install.cjs` |
+| `./web/platform` | import: `./src/web/platform.js`<br>require: `./src/web/cjs/platform.cjs` |
+| `./web/abort` | import: `./src/web/abort.js`<br>require: `./src/web/cjs/abort.cjs` |
+| `./web/api-manifest` | import: `./src/web/api-manifest.js`<br>require: `./src/web/cjs/api-manifest.cjs` |
+| `./web/base64` | import: `./src/web/base64.js`<br>require: `./src/web/cjs/base64.cjs` |
+| `./web/blob` | import: `./src/web/blob.js`<br>require: `./src/web/cjs/blob.cjs` |
+| `./web/broadcast-channel` | import: `./src/web/broadcast-channel.js`<br>require: `./src/web/cjs/broadcast-channel.cjs` |
+| `./web/browser-apis` | import: `./src/web/browser-apis.js`<br>require: `./src/web/cjs/browser-apis.cjs` |
+| `./web/cache` | import: `./src/web/cache.js`<br>require: `./src/web/cjs/cache.cjs` |
+| `./web/custom-elements` | import: `./src/web/custom-elements.js`<br>require: `./src/web/cjs/custom-elements.cjs` |
+| `./web/dom-min` | import: `./src/web/dom-min.js`<br>require: `./src/web/cjs/dom-min.cjs` |
+| `./web/dom-parser` | import: `./src/web/dom-parser.js`<br>require: `./src/web/cjs/dom-parser.cjs` |
+| `./web/dom-traversal` | import: `./src/web/dom-traversal.js`<br>require: `./src/web/cjs/dom-traversal.cjs` |
+| `./web/encoding` | import: `./src/web/encoding.js`<br>require: `./src/web/cjs/encoding.cjs` |
+| `./web/events` | import: `./src/web/events.js`<br>require: `./src/web/cjs/events.cjs` |
+| `./web/eventsource` | import: `./src/web/eventsource.js`<br>require: `./src/web/cjs/eventsource.cjs` |
+| `./web/fetch-http` | import: `./src/web/fetch-http.js`<br>require: `./src/web/cjs/fetch-http.cjs` |
+| `./web/fetch` | import: `./src/web/fetch-http.js`<br>require: `./src/web/cjs/fetch-http.cjs` |
+| `./web/formdata` | import: `./src/web/formdata.js`<br>require: `./src/web/cjs/formdata.cjs` |
+| `./web/headers` | import: `./src/web/headers.js`<br>require: `./src/web/cjs/headers.cjs` |
+| `./web/indexeddb` | import: `./src/web/indexeddb.js`<br>require: `./src/web/cjs/indexeddb.cjs` |
+| `./web/locks` | import: `./src/web/locks.js`<br>require: `./src/web/cjs/locks.cjs` |
+| `./web/message-channel` | import: `./src/web/message-channel.js`<br>require: `./src/web/cjs/message-channel.cjs` |
+| `./web/node-adapters` | import: `./src/web/node-adapters.js`<br>require: `./src/web/cjs/node-adapters.cjs` |
+| `./web/observers` | import: `./src/web/observers.js`<br>require: `./src/web/cjs/observers.cjs` |
+| `./web/performance-api` | import: `./src/web/performance-api.js`<br>require: `./src/web/cjs/performance-api.cjs` |
+| `./web/permissions-stub` | import: `./src/web/permissions-stub.js`<br>require: `./src/web/cjs/permissions-stub.cjs` |
+| `./web/queue-microtask` | import: `./src/web/queue-microtask.js`<br>require: `./src/web/cjs/queue-microtask.cjs` |
+| `./web/request-animation-frame` | import: `./src/web/request-animation-frame.js`<br>require: `./src/web/cjs/request-animation-frame.cjs` |
+| `./web/resolver-cache` | import: `./src/web/resolver-cache.js`<br>require: `./src/web/cjs/resolver-cache.cjs` |
+| `./web/storage-persist` | import: `./src/web/storage-persist.js`<br>require: `./src/web/cjs/storage-persist.cjs` |
+| `./web/storage` | import: `./src/web/storage.js`<br>require: `./src/web/cjs/storage.cjs` |
+| `./web/streams-min` | import: `./src/web/streams-min.js`<br>require: `./src/web/cjs/streams-min.cjs` |
+| `./web/streams` | import: `./src/web/streams.js`<br>require: `./src/web/cjs/streams.cjs` |
+| `./web/structured-clone` | import: `./src/web/structured-clone.js`<br>require: `./src/web/cjs/structured-clone.cjs` |
+| `./web/undici-vendor` | import: `./src/web/undici-vendor.js`<br>require: `./src/web/cjs/undici-vendor.cjs` |
+| `./web/url` | import: `./src/web/url.js`<br>require: `./src/web/cjs/url.cjs` |
+| `./web/urlpattern-full` | import: `./src/web/urlpattern-full.js`<br>require: `./src/web/cjs/urlpattern-full.cjs` |
+| `./web/wasm` | import: `./src/web/wasm.js`<br>require: `./src/web/cjs/wasm.cjs` |
+| `./web/wasmtime-bridge` | import: `./src/web/wasmtime-bridge.js`<br>require: `./src/web/cjs/wasmtime-bridge.cjs` |
+| `./web/webcrypto` | import: `./src/web/webcrypto.js`<br>require: `./src/web/cjs/webcrypto.cjs` |
+| `./web/webgpu` | import: `./src/web/webgpu.js`<br>require: `./src/web/cjs/webgpu.cjs` |
+| `./web/websocket` | import: `./src/web/websocket.js`<br>require: `./src/web/cjs/websocket.cjs` |
+| `./web/worker-node` | import: `./src/web/worker-node.js`<br>require: `./src/web/cjs/worker-node.cjs` |
+| `./web/xhr` | import: `./src/web/xhr.js`<br>require: `./src/web/cjs/xhr.cjs` |
+| `./web/dom` | import: `./src/web/dom-min.js`<br>require: `./src/web/cjs/dom-min.cjs` |
+| `./es/iterator-helpers` | types: `./types/es-iterator-helpers.d.ts`<br>require: `./src/es/iterator-helpers.cjs`<br>import: `./src/es/iterator-helpers.mjs` |
+| `./node/readline` | types: `./types/node-readline.d.ts`<br>require: `./src/node/readline.cjs`<br>import: `./src/node/readline.mjs` |
+| `./node/readline/promises` | types: `./types/node-readline-promises.d.ts`<br>require: `./src/node/readline-promises.cjs`<br>import: `./src/node/readline-promises.mjs` |
+| `./es/core-js` | require: `./src/es/core-js.cjs`<br>import: `./src/es/core-js.mjs` |
+| `./web/core-js` | require: `./src/web/core-js.cjs`<br>import: `./src/web/core-js.mjs` |

@@ -3,10 +3,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
-const timers = require('../../src/polyfills/node/timers.cjs');
-const util = require('../../src/polyfills/node/util.cjs');
-const os = require('../../src/polyfills/node/os.cjs');
-const processAdapter = require('../../src/polyfills/node/process.cjs');
+const timers = require('../../src/node/timers.cjs');
+const util = require('../../src/node/util.cjs');
+const os = require('../../src/node/os.cjs');
+const processAdapter = require('../../src/node/process.cjs');
 
 test('timer adapter validates callbacks, forwards arguments and clears handles', async () => {
   assert.throws(() => timers.setImmediate(null), TypeError);
@@ -27,7 +27,7 @@ test('process adapter exposes the host process when available', () => {
 });
 
 test('process adapter fallback provides async nextTick and monotonic-shaped hrtime', async () => {
-  const source = require('node:fs').readFileSync(require.resolve('../../src/polyfills/node/process.cjs'), 'utf8');
+  const source = require('node:fs').readFileSync(require.resolve('../../src/node/process.cjs'), 'utf8');
   const sandbox = { module: { exports: {} }, Promise, Date, Array, globalThis: {} };
   vm.runInNewContext(source, sandbox);
   const fallback = sandbox.module.exports;
@@ -63,7 +63,7 @@ test('OS adapter exposes stable defaults and platform details', () => {
 });
 
 test('OS adapter reads navigator and location when present in its realm', () => {
-  const source = require('node:fs').readFileSync(require.resolve('../../src/polyfills/node/os.cjs'), 'utf8');
+  const source = require('node:fs').readFileSync(require.resolve('../../src/node/os.cjs'), 'utf8');
   const sandbox = {
     exports: {},
     navigator: { userAgent: 'CoverageOS/1.0' },

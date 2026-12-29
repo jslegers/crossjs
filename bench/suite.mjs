@@ -7,10 +7,10 @@ import nativePath from 'node:path';
 import NativeEmitter from 'node:events';
 
 const require = createRequire(import.meta.url);
-const Compat = require('../src/polyfills/node/buffer.cjs');
-const Emitter = require('../src/polyfills/node/events.cjs');
-const path = require('../src/polyfills/node/path.cjs');
-const encoding = (await import('../modules/web/text-encoding.mjs')).default;
+const Compat = require('../src/node/buffer.cjs');
+const Emitter = require('../src/node/events.cjs');
+const path = require('../src/node/path.cjs');
+const encoding = (await import('../src/web/polyfills/text-encoding.mjs')).default;
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')));
 const bytes = Buffer.alloc(1 << 20).map((_, i) => i % 251);

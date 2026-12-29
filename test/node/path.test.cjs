@@ -1,6 +1,6 @@
 'use strict';
 var assert = require('assert');
-var path = require('../../src/polyfills/node/path.cjs');
+var path = require('../../src/node/path.cjs');
 describe('node.path (POSIX subset)', function () {
   it('normalizes dot segments', function () { assert.strictEqual(path.normalize('/a/./b/../c'), '/a/c'); });
   it('joins and resolves', function () {

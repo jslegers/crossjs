@@ -40,11 +40,11 @@ const cases = {
   }
 };
 for (const [slug, check] of Object.entries(cases)) {
-  test(`${slug}: CommonJS`, () => check(require(`../../src/polyfills/es/${slug}.cjs`)));
-  test(`${slug}: ESM`, async () => check(await import(`../../modules/es/${slug}.mjs`)));
+  test(`${slug}: CommonJS`, () => check(require(`../../src/es/${slug}.cjs`)));
+  test(`${slug}: ESM`, async () => check(await import(`../../src/es/${slug}.mjs`)));
 }
 
-for (const [label, path] of [['CommonJS', '../../src/polyfills/web/abort-controller.cjs'], ['ESM', '../../modules/web/abort-controller.mjs']]) {
+for (const [label, path] of [['CommonJS', '../../src/web/polyfills/abort-controller.cjs'], ['ESM', '../../src/web/polyfills/abort-controller.mjs']]) {
   test(`AbortSignal.any ordering and pre-marking: ${label}`, async () => {
     const m = label === 'ESM' ? await import(path) : require(path);
     const { AbortController, AbortSignal } = m;

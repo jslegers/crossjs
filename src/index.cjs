@@ -15,34 +15,34 @@
 
 var version = '1.0.0-rc.21';
 
-var arrayAt = require('./polyfills/es/array-at.cjs');
-var objectHasOwn = require('./polyfills/es/object-has-own.cjs');
-var stringReplaceAll = require('./polyfills/es/string-replace-all.cjs');
-var promiseWithResolvers = require('./polyfills/es/promise-with-resolvers.cjs');
-var arrayToReversed = require('./polyfills/es/array-to-reversed.cjs');
-var arrayToSorted = require('./polyfills/es/array-to-sorted.cjs');
-var arrayToSpliced = require('./polyfills/es/array-to-spliced.cjs');
-var arrayWith = require('./polyfills/es/array-with.cjs');
-var objectGroupBy = require('./polyfills/es/object-group-by.cjs');
-var mapGroupBy = require('./polyfills/es/map-group-by.cjs');
-var promiseTry = require('./polyfills/es/promise-try.cjs');
-var EventEmitter = require('./polyfills/node/events.cjs');
-var BufferCompat = require('./polyfills/node/buffer.cjs');
-var textEncoder = require('./polyfills/web/text-encoding.cjs');
-var abortController = require('./polyfills/web/abort-controller.cjs');
-var webURL = require('./polyfills/web/url.cjs');
-var webStreams = require('./polyfills/web/streams.cjs');
-var webFetch = require('./polyfills/web/fetch.cjs');
-var webBlob = require('./polyfills/web/blob.cjs');
-var webFormData = require('./polyfills/web/form-data.cjs');
-var pathCompat = require('./polyfills/node/path.cjs');
-var timersCompat = require('./polyfills/node/timers.cjs');
+var arrayAt = require('./es/array-at.cjs');
+var objectHasOwn = require('./es/object-has-own.cjs');
+var stringReplaceAll = require('./es/string-replace-all.cjs');
+var promiseWithResolvers = require('./es/promise-with-resolvers.cjs');
+var arrayToReversed = require('./es/array-to-reversed.cjs');
+var arrayToSorted = require('./es/array-to-sorted.cjs');
+var arrayToSpliced = require('./es/array-to-spliced.cjs');
+var arrayWith = require('./es/array-with.cjs');
+var objectGroupBy = require('./es/object-group-by.cjs');
+var mapGroupBy = require('./es/map-group-by.cjs');
+var promiseTry = require('./es/promise-try.cjs');
+var EventEmitter = require('./node/events.cjs');
+var BufferCompat = require('./node/buffer.cjs');
+var textEncoder = require('./web/polyfills/text-encoding.cjs');
+var abortController = require('./web/polyfills/abort-controller.cjs');
+var webURL = require('./web/polyfills/url.cjs');
+var webStreams = require('./web/polyfills/streams.cjs');
+var webFetch = require('./web/polyfills/fetch.cjs');
+var webBlob = require('./web/polyfills/blob.cjs');
+var webFormData = require('./web/polyfills/form-data.cjs');
+var pathCompat = require('./node/path.cjs');
+var timersCompat = require('./node/timers.cjs');
 
-var streamNode = require('./polyfills/node/stream.cjs');
-var processNode = require('./polyfills/node/process.cjs');
-var utilNode = require('./polyfills/node/util.cjs');
-var osNode = require('./polyfills/node/os.cjs');
-var stringDecoderNode = require('./polyfills/node/string-decoder.cjs');
+var streamNode = require('./node/stream.cjs');
+var processNode = require('./node/process.cjs');
+var utilNode = require('./node/util.cjs');
+var osNode = require('./node/os.cjs');
+var stringDecoderNode = require('./node/string-decoder.cjs');
 
 var polyfills = {
   'es.array.at': arrayAt,
@@ -159,7 +159,7 @@ function capabilities() {
   };
 }
 
-function loadWeb() { return import('../modules/web/index.mjs'); }
+function loadWeb() { return import('./web/index.mjs'); }
 
 module.exports = {
   version: version,

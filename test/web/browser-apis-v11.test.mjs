@@ -22,7 +22,7 @@ import {
   compileWasm,
   isNode,
   runtimeReport
-} from "../../modules/web/src/browser-apis.js";
+} from "../../src/web/browser-apis.js";
 
 test("memory storage follows Web Storage string semantics", async () => {
   const raw = createMemoryStorage();
@@ -143,7 +143,7 @@ test("runtimeReport and isNode", () => {
 
 test("readableStreamFrom yields iterable values", async () => {
   const { readableStreamFrom, readStreamToUint8Array } = await import(
-    "../../modules/web/src/browser-apis.js"
+    "../../src/web/browser-apis.js"
   );
   if (typeof ReadableStream !== "function") return;
   const rs = readableStreamFrom([new Uint8Array([1]), new Uint8Array([2, 3])]);
@@ -153,7 +153,7 @@ test("readableStreamFrom yields iterable values", async () => {
 
 test("concatReadableStreams concatenates in order", async () => {
   const { readableStreamFrom, concatReadableStreams, readStreamToUint8Array } =
-    await import("../../modules/web/src/browser-apis.js");
+    await import("../../src/web/browser-apis.js");
   if (typeof ReadableStream !== "function") return;
   const a = readableStreamFrom([new Uint8Array([10])]);
   const b = readableStreamFrom([new Uint8Array([20])]);
@@ -162,14 +162,14 @@ test("concatReadableStreams concatenates in order", async () => {
 });
 
 test("ensureStreams succeeds on modern Node", async () => {
-  const { ensureStreams } = await import("../../modules/web/src/browser-apis.js");
+  const { ensureStreams } = await import("../../src/web/browser-apis.js");
   const s = ensureStreams();
   assert.equal(s.readable, true);
 });
 
 test("createWasiContext exposes exports and memory hook", async () => {
   const { createWasiContext, wasmSupport } = await import(
-    "../../modules/web/src/browser-apis.js"
+    "../../src/web/browser-apis.js"
   );
   const ctx = createWasiContext({ args: ["prog"], env: { FOO: "bar" } });
   assert.equal(typeof ctx.exports.args_get, "function");
@@ -179,7 +179,7 @@ test("createWasiContext exposes exports and memory hook", async () => {
 
 
 test("createAbortController aborts and notifies", async () => {
-  const { createAbortController } = await import("../../modules/web/src/browser-apis.js");
+  const { createAbortController } = await import("../../src/web/browser-apis.js");
   const c = createAbortController();
   assert.equal(c.signal.aborted, false);
   let fired = false;
@@ -192,7 +192,7 @@ test("createAbortController aborts and notifies", async () => {
 });
 
 test("createHeaders stores and retrieves values", async () => {
-  const { createHeaders } = await import("../../modules/web/src/browser-apis.js");
+  const { createHeaders } = await import("../../src/web/browser-apis.js");
   const h = createHeaders({ "Content-Type": "text/plain" });
   assert.equal(h.get("content-type"), "text/plain");
   h.append("X-A", "1");
@@ -202,7 +202,7 @@ test("createHeaders stores and retrieves values", async () => {
 
 test("createTextEncoder encodes UTF-8", async () => {
   const { createTextEncoder, createTextDecoder } = await import(
-    "../../modules/web/src/browser-apis.js"
+    "../../src/web/browser-apis.js"
   );
   const enc = createTextEncoder();
   const bytes = enc.encode("hi");
@@ -213,7 +213,7 @@ test("createTextEncoder encodes UTF-8", async () => {
 
 test("createEventTarget dispatches events", async () => {
   const { createEventTarget, createEvent } = await import(
-    "../../modules/web/src/browser-apis.js"
+    "../../src/web/browser-apis.js"
   );
   const t = createEventTarget();
   let got = null;
@@ -225,7 +225,7 @@ test("createEventTarget dispatches events", async () => {
 });
 
 test("structuredCloneSync clones plain objects", async () => {
-  const { structuredCloneSync } = await import("../../modules/web/src/browser-apis.js");
+  const { structuredCloneSync } = await import("../../src/web/browser-apis.js");
   const o = { a: 1, b: [2, 3] };
   const c = structuredCloneSync(o);
   assert.deepEqual(c, o);
@@ -233,7 +233,7 @@ test("structuredCloneSync clones plain objects", async () => {
 });
 
 test("getQueueMicrotask schedules", async () => {
-  const { getQueueMicrotask } = await import("../../modules/web/src/browser-apis.js");
+  const { getQueueMicrotask } = await import("../../src/web/browser-apis.js");
   const q = getQueueMicrotask();
   let ran = false;
   await new Promise((resolve) => {
@@ -246,7 +246,7 @@ test("getQueueMicrotask schedules", async () => {
 });
 
 test("installAll reports installed list without throwing", async () => {
-  const { installAll, featureReport } = await import("../../modules/web/src/browser-apis.js");
+  const { installAll, featureReport } = await import("../../src/web/browser-apis.js");
   const target = Object.create(globalThis);
   // fresh object won't have constructors; but install checks typeof on target
   const result = installAll(globalThis);
@@ -257,7 +257,7 @@ test("installAll reports installed list without throwing", async () => {
 });
 
 test("createFormData append get delete", async () => {
-  const { createFormData } = await import("../../modules/web/src/browser-apis.js");
+  const { createFormData } = await import("../../src/web/browser-apis.js");
   const fd = createFormData();
   fd.append("a", "1");
   fd.append("a", "2");
@@ -270,7 +270,7 @@ test("createFormData append get delete", async () => {
 });
 
 test("createBlob text and arrayBuffer", async () => {
-  const { createBlob } = await import("../../modules/web/src/browser-apis.js");
+  const { createBlob } = await import("../../src/web/browser-apis.js");
   const b = createBlob(["hello"], { type: "text/plain" });
   assert.equal(await b.text(), "hello");
   const ab = await b.arrayBuffer();
@@ -278,7 +278,7 @@ test("createBlob text and arrayBuffer", async () => {
 });
 
 test("createFileReader readAsText", async () => {
-  const { createBlob, createFileReader } = await import("../../modules/web/src/browser-apis.js");
+  const { createBlob, createFileReader } = await import("../../src/web/browser-apis.js");
   const b = createBlob(["xyz"]);
   const r = createFileReader();
   await new Promise((resolve, reject) => {
@@ -296,7 +296,7 @@ test("createFileReader readAsText", async () => {
 });
 
 test("createURLPatternFull named groups", async () => {
-  const { createURLPatternFull } = await import("../../modules/web/src/browser-apis.js");
+  const { createURLPatternFull } = await import("../../src/web/browser-apis.js");
   const p = createURLPatternFull({ pathname: "/users/:id" });
   assert.equal(p.test({ pathname: "/users/42" }), true);
   const m = p.exec({ pathname: "/users/42" });
@@ -305,7 +305,7 @@ test("createURLPatternFull named groups", async () => {
 });
 
 test("installMinimalStreams provides ReadableStream when forced", async () => {
-  const { installMinimalStreams } = await import("../../modules/web/src/browser-apis.js");
+  const { installMinimalStreams } = await import("../../src/web/browser-apis.js");
   // On modern Node, native exists — installer no-ops
   const r = installMinimalStreams(globalThis);
   assert.ok(Array.isArray(r.installed));
@@ -325,7 +325,7 @@ test("installMinimalStreams provides ReadableStream when forced", async () => {
 
 test("httpSupport and resolveHttpFetch use native fetch on Node", async () => {
   const { httpSupport, resolveHttpFetch } = await import(
-    "../../modules/web/src/browser-apis.js"
+    "../../src/web/browser-apis.js"
   );
   const s = httpSupport();
   assert.equal(typeof s.fetch, "boolean");
@@ -336,7 +336,7 @@ test("httpSupport and resolveHttpFetch use native fetch on Node", async () => {
 
 test("wasmtimeSupport documents non-embedding", async () => {
   const { wasmtimeSupport, tryLoadWasmtime } = await import(
-    "../../modules/web/src/browser-apis.js"
+    "../../src/web/browser-apis.js"
   );
   const s = wasmtimeSupport();
   assert.equal(s.wasmtimeEmbedded, false);
@@ -346,14 +346,14 @@ test("wasmtimeSupport documents non-embedding", async () => {
 });
 
 test("webSocketSupport probe", async () => {
-  const { webSocketSupport } = await import("../../modules/web/src/browser-apis.js");
+  const { webSocketSupport } = await import("../../src/web/browser-apis.js");
   const s = webSocketSupport();
   assert.equal(typeof s.WebSocket, "boolean");
 });
 
 test("ensurePlatform bootstraps http and wasm engine info", async () => {
   const { ensurePlatform, platformMatrix } = await import(
-    "../../modules/web/src/browser-apis.js"
+    "../../src/web/browser-apis.js"
   );
   const report = await ensurePlatform(globalThis, { installPolyfills: true });
   assert.ok(report.runtime);
@@ -364,14 +364,14 @@ test("ensurePlatform bootstraps http and wasm engine info", async () => {
 });
 
 test("resolveWasmEngine reports host webassembly", async () => {
-  const { resolveWasmEngine } = await import("../../modules/web/src/browser-apis.js");
+  const { resolveWasmEngine } = await import("../../src/web/browser-apis.js");
   const eng = await resolveWasmEngine();
   assert.equal(eng.hostWebAssembly, true);
   assert.equal(typeof eng.runWasi, "function");
 });
 
 test("minimal DOM createElement and querySelector", async () => {
-  const { createDocument, parseHTML } = await import("../../modules/web/src/browser-apis.js");
+  const { createDocument, parseHTML } = await import("../../src/web/browser-apis.js");
   const doc = createDocument();
   const div = doc.createElement("div");
   div.id = "x";
@@ -387,7 +387,7 @@ test("minimal DOM createElement and querySelector", async () => {
 });
 
 test("domMinSupport notes non-100 percent", async () => {
-  const { domMinSupport } = await import("../../modules/web/src/browser-apis.js");
+  const { domMinSupport } = await import("../../src/web/browser-apis.js");
   const s = domMinSupport();
   assert.ok(s.note.includes("Playwright"));
 });
@@ -397,7 +397,7 @@ const [major, minor] = process.versions.node.split(".").map(Number);
 const undiciUnsupported = major < 22 || (major === 22 && minor < 19);
 test("vendored undici loads on Node", { skip: undiciUnsupported && "needs Node 22.19+" }, async () => {
   const { loadVendoredUndici, getUndiciFetch } = await import(
-    "../../modules/web/src/browser-apis.js"
+    "../../src/web/browser-apis.js"
   );
   const { module, source } = await loadVendoredUndici();
   assert.ok(module);
@@ -410,7 +410,7 @@ test("vendored undici loads on Node", { skip: undiciUnsupported && "needs Node 2
 
 test("webGpuSupport reports no pure-js polyfill", async () => {
   const { webGpuSupport, resolveWebGpu } = await import(
-    "../../modules/web/src/browser-apis.js"
+    "../../src/web/browser-apis.js"
   );
   const s = webGpuSupport();
   assert.equal(s.pureJsPolyfill, false);
@@ -421,7 +421,7 @@ test("webGpuSupport reports no pure-js polyfill", async () => {
 });
 
 test("platformMatrix documents playwright external for node DOM", async () => {
-  const { platformMatrix } = await import("../../modules/web/src/browser-apis.js");
+  const { platformMatrix } = await import("../../src/web/browser-apis.js");
   const m = platformMatrix();
   assert.ok(m.node.htmlCssDom.includes("Playwright"));
   assert.ok(m.browser.webGpu.includes("native"));
@@ -430,7 +430,7 @@ test("platformMatrix documents playwright external for node DOM", async () => {
 
 test("Dawn/wgpu not internalized", async () => {
   const { webGpuSupport, tryLoadDawn } = await import(
-    "../../modules/web/src/browser-apis.js"
+    "../../src/web/browser-apis.js"
   );
   const s = webGpuSupport();
   assert.equal(s.dawnInternalized, false);
@@ -441,7 +441,7 @@ test("Dawn/wgpu not internalized", async () => {
 });
 
 test("BroadcastChannel postMessage", async () => {
-  const { createBroadcastChannel } = await import("../../modules/web/src/browser-apis.js");
+  const { createBroadcastChannel } = await import("../../src/web/browser-apis.js");
   const a = createBroadcastChannel("t");
   const b = createBroadcastChannel("t");
   const got = new Promise((r) => {
@@ -454,7 +454,7 @@ test("BroadcastChannel postMessage", async () => {
 });
 
 test("navigator.locks exclusive", async () => {
-  const { createLocks } = await import("../../modules/web/src/browser-apis.js");
+  const { createLocks } = await import("../../src/web/browser-apis.js");
   const locks = createLocks();
   const order = [];
   await Promise.all([
@@ -471,7 +471,7 @@ test("navigator.locks exclusive", async () => {
 });
 
 test("URLPattern hostname and pathname groups", async () => {
-  const { createURLPatternFull } = await import("../../modules/web/src/browser-apis.js");
+  const { createURLPatternFull } = await import("../../src/web/browser-apis.js");
   const p = createURLPatternFull({ pathname: "/users/:id" });
   const m = p.exec("http://localhost/users/42");
   assert.ok(m);
@@ -480,7 +480,7 @@ test("URLPattern hostname and pathname groups", async () => {
 
 test("installAll includes new APIs", async () => {
   const g = {};
-  const { installAll } = await import("../../modules/web/src/browser-apis.js");
+  const { installAll } = await import("../../src/web/browser-apis.js");
   const { installed } = installAll(g);
   assert.ok(installed.includes("BroadcastChannel") || g.BroadcastChannel);
   assert.ok(g.XMLHttpRequest || installed.includes("XMLHttpRequest"));
