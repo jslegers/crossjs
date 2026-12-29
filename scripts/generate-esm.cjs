@@ -54,13 +54,14 @@ for (const [id, [names, self]] of Object.entries(shared)) {
   const source = `src/${id}.cjs`, imports = new Map();
   // Sibling require() calls become static imports.
   const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';\n/m, '')
+    .replace(/require\('node:crypto'\)/g, () => { imports.set('node:crypto', '__node_crypto'); return '__node_crypto'; })
     .replace(/require\('((?:\.\.\/|\.\/)[\w./-]+)\.cjs'\)/g, (_, dep) => {
       const local = '__' + dep.replace(/[./-]/g, '_');
       imports.set(dep, local);
       return local;
     }).trimEnd();
   if (/\brequire\(/.test(body)) throw new Error(`${source}: only sibling require() calls can be generated`);
-  const head = [...imports].map(([dep, local]) => `import ${local} from '${dep}.mjs';\n`).join('');
+  const head = [...imports].map(([dep, local]) => dep.startsWith('node:') ? `import * as ${local} from '${dep}';\n` : `import ${local} from '${dep}.mjs';\n`).join('');
   const alias = self ? `export const ${self} = module.exports;\n` : '';
   const named = names.length ? `export const { ${names.join(', ')} } = module.exports;\n` : '';
   emit(path.join(root, 'src', id + '.mjs'), `// GENERATED from ${source} by scripts/generate-esm.cjs. Do not edit.

@@ -503,13 +503,23 @@
     },
     "./util/random": {
       "types": "./types/util.d.ts",
-      "require": "./src/util/random.cjs",
-      "import": "./src/util/random.mjs"
+      "browser": "./src/util/random-browser.mjs",
+      "node": {
+        "import": "./src/util/random.mjs",
+        "require": "./src/util/random.cjs"
+      },
+      "import": "./src/util/random-browser.mjs",
+      "require": "./src/util/random.cjs"
     },
     "./util": {
       "types": "./types/util.d.ts",
-      "require": "./src/util/index.cjs",
-      "import": "./src/util/index.mjs"
+      "browser": "./src/util/index-browser.mjs",
+      "node": {
+        "import": "./src/util/index.mjs",
+        "require": "./src/util/index.cjs"
+      },
+      "import": "./src/util/index-browser.mjs",
+      "require": "./src/util/index.cjs"
     }
   },
   "sideEffects": false,

@@ -738,5 +738,5 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/string` | types: `./types/util.d.ts`<br>require: `./src/util/string.cjs`<br>import: `./src/util/string.mjs` |
 | `./util/async` | types: `./types/util.d.ts`<br>require: `./src/util/async.cjs`<br>import: `./src/util/async.mjs` |
 | `./util/date` | types: `./types/util.d.ts`<br>require: `./src/util/date.cjs`<br>import: `./src/util/date.mjs` |
-| `./util/random` | types: `./types/util.d.ts`<br>require: `./src/util/random.cjs`<br>import: `./src/util/random.mjs` |
-| `./util` | types: `./types/util.d.ts`<br>require: `./src/util/index.cjs`<br>import: `./src/util/index.mjs` |
+| `./util/random` | types: `./types/util.d.ts`<br>browser: `./src/util/random-browser.mjs`<br>import: `./src/util/random-browser.mjs`<br>require: `./src/util/random.cjs` |
+| `./util` | types: `./types/util.d.ts`<br>browser: `./src/util/index-browser.mjs`<br>import: `./src/util/index-browser.mjs`<br>require: `./src/util/index.cjs` |
