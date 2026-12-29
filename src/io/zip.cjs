@@ -18,6 +18,14 @@ for (let n = 0; n < 256; n++) {
   for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
   crcTable[n] = c >>> 0;
 }
+/**
+ * Compute the ZIP/IEEE CRC-32 checksum.
+ * @publicApi
+ * @module io.zip
+ * @function crc32
+ * @param {ArrayBuffer | ArrayBufferView} input
+ * @returns {number}
+ */
 function crc32(input) {
   const bytes = toUint8Array(input);
   let crc = 0xffffffff;
