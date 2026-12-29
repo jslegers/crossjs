@@ -11,26 +11,47 @@ class CrossJSError extends Error {
   toJSON() { return { name: this.name, code: this.code, message: this.message }; }
 }
 function defineError(name, code) { const C = { [name]: class extends CrossJSError {} }[name]; C.code = code; return C; }
-/** Invalid argument or option value. @publicApi
- * @class InvalidArgumentError */
+/**
+ * Error for invalid arguments and option values.
+ * @publicApi
+ * @class InvalidArgumentError
+ */
 const InvalidArgumentError = defineError('InvalidArgumentError', 'ERR_INVALID_ARGUMENT');
-/** Index or requested value lies outside a supported range. @publicApi
- * @class OutOfBoundsError */
+/**
+ * Error for an index or value outside supported bounds.
+ * @publicApi
+ * @class OutOfBoundsError
+ */
 const OutOfBoundsError = defineError('OutOfBoundsError', 'ERR_OUT_OF_BOUNDS');
-/** Requested resource or key does not exist. @publicApi
- * @class NotFoundError */
+/**
+ * Error for a missing resource or key.
+ * @publicApi
+ * @class NotFoundError
+ */
 const NotFoundError = defineError('NotFoundError', 'ERR_NOT_FOUND');
-/** A deliberately unsupported operation was requested. @publicApi
- * @class NotImplementedError */
+/**
+ * Error for an intentionally unsupported operation.
+ * @publicApi
+ * @class NotImplementedError
+ */
 const NotImplementedError = defineError('NotImplementedError', 'ERR_NOT_IMPLEMENTED');
-/** Input could not be parsed. @publicApi
- * @class ParseError */
+/**
+ * Error for malformed or unparseable input.
+ * @publicApi
+ * @class ParseError
+ */
 const ParseError = defineError('ParseError', 'ERR_PARSE');
-/** An operation exceeded its allowed time. @publicApi
- * @class TimeoutError */
+/**
+ * Error raised when an operation exceeds its time limit.
+ * @publicApi
+ * @class TimeoutError
+ */
 const TimeoutError = defineError('TimeoutError', 'ERR_TIMEOUT');
-/** An operation was cancelled. @publicApi
- * @class CancelError */
+/**
+ * Error raised when an operation is cancelled.
+ * @publicApi
+ * @class CancelError
+ */
 const CancelError = defineError('CancelError', 'ERR_CANCELLED');
 /** Request-related error with optional HTTP status and URL metadata. @publicApi
  * @class RequestError */
@@ -38,9 +59,23 @@ class RequestError extends CrossJSError {
   static code = 'ERR_REQUEST';
   constructor(message, { status, url, ...options } = {}) { super(message, options); if (status !== undefined) this.status = status; if (url !== undefined) this.url = url; }
 }
-/** Test whether a value belongs to the CrossJS utility error hierarchy. @publicApi */
+/**
+ * Test whether a value belongs to the CrossJS utility error hierarchy.
+ * @publicApi
+ * @function isCrossJSError
+ * @param {unknown} value
+ * @returns {boolean}
+ */
 function isCrossJSError(value) { return value instanceof CrossJSError; }
-/** Assert a condition, throwing a typed error when false. @publicApi */
+/**
+ * Assert a condition, throwing a typed error when false.
+ * @publicApi
+ * @function ensure
+ * @param {unknown} condition
+ * @param {string} message
+ * @param {typeof CrossJSError} [ErrorClass=InvalidArgumentError]
+ * @returns {void}
+ */
 function ensure(condition, message, ErrorClass = InvalidArgumentError) {
   if (typeof ErrorClass !== 'function' || !(ErrorClass.prototype instanceof Error)) throw new TypeError('ErrorClass must be an Error constructor');
   if (!condition) throw new ErrorClass(message);
