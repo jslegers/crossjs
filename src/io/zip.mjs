@@ -169,7 +169,8 @@ function readZip(input, options = {}) {
         const outputLimit = extractOptions.maxBytes == null ? maxEntryBytes : extractOptions.maxBytes;
         if (!Number.isSafeInteger(outputLimit) || outputLimit < 0) throw new RangeError('maxBytes must be a non-negative safe integer');
         if (size > outputLimit) throw new RangeError('ZIP entry exceeds maxBytes');
-        const result = method === 0 ? new Uint8Array(packed) : await decompressBytes(packed, 'deflate-raw', { maxBytes: outputLimit, outputLength: size });
+        const inflateLimit = Math.max(1, Math.min(outputLimit, size));
+        const result = method === 0 ? new Uint8Array(packed) : await decompressBytes(packed, 'deflate-raw', { maxBytes: inflateLimit, outputLength: size });
         if (result.length !== size) throw new Error('ZIP entry size mismatch: ' + name);
         if (options.checkCRC !== false && crc32(result) !== checksum) throw new Error('ZIP entry CRC32 mismatch: ' + name);
         return result;
