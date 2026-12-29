@@ -86,7 +86,7 @@ async function runOne(feature, variant, source, meta, strict) {
       if (
         feature.id === 'es.array.at' &&
         typeof ArrayBuffer.prototype.resize !== 'function' &&
-        /(?:coerced-index-resize|typed-array-resizable-buffer)\\.js$/.test(file)
+        ['coerced-index-resize.js', 'typed-array-resizable-buffer.js'].includes(path.basename(file))
       ) {
         results.push({ ...base, status: 'skipped', reason: 'Resizable ArrayBuffer is not supported by this Node runtime' });
         continue;
