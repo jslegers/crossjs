@@ -120,7 +120,7 @@ Interface.prototype.question = function (query, options, callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
   if (this._closed) throw new Error('Interface is closed');
   var self = this, signal = options && options.signal, wrapped = callback, abort;
-  if (signal && signal.aborted) { callback(signal.reason || new Error('The operation was aborted')); return; }
+  if (signal && signal.aborted) return;
   if (signal && signal.addEventListener) {
     wrapped = function (answer) { signal.removeEventListener('abort', abort); callback(answer); };
     abort = function () {
