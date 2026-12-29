@@ -22,6 +22,11 @@ function getIteratorDirect(value) {
   if (!isObject(value) || typeof value.next !== 'function') throw new TypeError('Iterator receiver must be an iterator');
   return value;
 }
+function iteratorNext(iterator) {
+  var result = iterator.next();
+  if (!isObject(result)) throw new TypeError('Iterator result must be an object');
+  return result;
+}
 function getIterator(value) {
   if (!isObject(value)) throw new TypeError('Iterator value must be an object');
   var method = iteratorSymbol && value[iteratorSymbol];
@@ -82,7 +87,7 @@ Iterator.prototype.map = function (callback) {
   if (typeof callback !== 'function') throw new TypeError('callback must be a function');
   var source = getIteratorDirect(this), index = 0;
   var helper = makeHelper(function () {
-    var step = source.next();
+    var step = iteratorNext(source);
     if (step.done) return step;
     return { value: callback(step.value, index++), done: false };
   }, source);
@@ -118,11 +123,11 @@ Iterator.prototype.drop = function (limit) {
   var source = getIteratorDirect(this), remaining = limit;
   var helper = makeHelper(function () {
     while (remaining > 0) {
-      var skipped = source.next();
+      var skipped = iteratorNext(source);
       if (skipped.done) return skipped;
       remaining--;
     }
-    return source.next();
+    return iteratorNext(source);
   }, source);
   Object.setPrototypeOf(helper, Iterator.prototype); return helper;
 };
@@ -132,8 +137,7 @@ Iterator.prototype.flatMap = function (callback) {
   var helper = makeHelper(function () {
     while (true) {
       if (inner) {
-        var item = inner.next();
-        if (!isObject(item)) throw new TypeError('Iterator result must be an object');
+        var item = iteratorNext(inner);
         if (!item.done) return { value: item.value, done: false };
         inner = null;
       }
@@ -146,7 +150,7 @@ Iterator.prototype.flatMap = function (callback) {
 };
 Iterator.prototype.toArray = function () {
   var source = getIteratorDirect(this), values = [], step;
-  while (!(step = source.next()).done) values.push(step.value);
+  while (!(step = iteratorNext(source)).done) values.push(step.value);
   return values;
 };
 Iterator.prototype.forEach = function (callback) {
