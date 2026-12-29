@@ -44,7 +44,7 @@ test('CSV serialization escapes fields and round-trips object rows', () => {
   assert.deepEqual(parseCSV(csv), rows.map(row => ({ ...row, score: String(row.score) })));
   assert.equal(stringifyCSV([{ value: '=SUM(A1:A2)' }], { formulaEscape: true }), "value\n'=SUM(A1:A2)");
   assert.equal(stringifyCSV([[1, 2], [3, 4]], { headers: false }), '1,2\n3,4');
-  assert.deepEqual(parseCSV(saveCSV(rows)), parseCSV(csv));
+  assert.deepEqual(parseCSV(decodeText(saveCSV(rows))), parseCSV(csv));
 });
 
 test('byte readers support buffers, Blob, Response and async iterables', async () => {
@@ -61,7 +61,7 @@ test('byte readers support buffers, Blob, Response and async iterables', async (
   assert.deepEqual(await loadCSV(new Blob([saveCSV([{ x: '1' }])])), [{ x: '1' }]);
   assert.deepEqual(await saveJSON({ ok: 1 }), encodeJSONBytes({ ok: 1 }));
   assert.deepEqual(writeText('ok'), new TextEncoder().encode('ok'));
-  assert.throws(() => collectBytes(bytes, { maxBytes: 2 }), /maxBytes/);
+  await assert.rejects(collectBytes(bytes, { maxBytes: 2 }), /maxBytes/);
   await assert.rejects(collectBytes(bytes, { maxBytes: -1 }), RangeError);
   const controller = new AbortController(); controller.abort(new Error('stop'));
   await assert.rejects(collectBytes(chunks(), { signal: controller.signal }), /stop/);
