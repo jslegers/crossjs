@@ -171,8 +171,8 @@ jobs:
           cleanup() { kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }
           trap cleanup EXIT
           ready=0
-          for i in $(seq 1 45); do
-            if curl --silent --show-error --fail --connect-timeout 2 --max-time 4 http://127.0.0.1:8787/ -o /tmp/edge.json 2>/dev/null; then
+          for i in $(seq 1 30); do
+            if curl --silent --show-error --fail --connect-timeout 1 --max-time 2 http://127.0.0.1:8787/ -o /tmp/edge.json 2>/dev/null; then
               ready=1
               break
             fi
@@ -181,7 +181,7 @@ jobs:
               cat /tmp/wrangler.log
               exit 1
             fi
-            sleep 2
+            sleep 1
           done
           if [ "$ready" -ne 1 ]; then
             echo "Cloudflare worker did not become ready within 90 seconds."
