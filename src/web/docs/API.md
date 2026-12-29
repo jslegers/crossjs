@@ -13,6 +13,8 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `btoaPolyfill` | base64 | `base64.js` |
 | `ByteLengthQueuingStrategy` | streams-min | `streams-min.js` |
 | `cached` | resolver-cache | `resolver-cache.js` |
+| `canvasSupport` | canvas | `canvas.js` |
+| `canvasToPNG` | canvas | `canvas.js` |
 | `clearResolverCache` | resolver-cache | `resolver-cache.js` |
 | `closest` | dom-traversal | `dom-traversal.js` |
 | `compileWasm` | wasm | `wasm.js` |
@@ -22,6 +24,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createBlob` | blob | `blob.js` |
 | `createBroadcastChannel` | broadcast-channel | `broadcast-channel.js` |
 | `createCacheAdapter` | cache | `cache.js` |
+| `createCanvas` | canvas | `canvas.js` |
 | `createComment` | dom-min | `dom-min.js` |
 | `createCustomElementRegistry` | custom-elements | `custom-elements.js` |
 | `createDocument` | dom-min | `dom-min.js` |
@@ -91,6 +94,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `installBase64` | base64 | `base64.js` |
 | `installBlob` | blob | `blob.js` |
 | `installBroadcastChannel` | broadcast-channel | `broadcast-channel.js` |
+| `installCanvas` | canvas | `canvas.js` |
 | `installCustomElements` | custom-elements | `custom-elements.js` |
 | `installDawnGpu` | webgpu | `webgpu.js` |
 | `installDomMin` | dom-min | `dom-min.js` |
@@ -204,7 +208,7 @@ atob / btoa polyfills for non-browser runtimes.
 #### btoaPolyfill
 
 ```
-@param {string} str
+@param {string} str characters in the range U+0000-U+00FF
 @returns {string}
 /
 ```
@@ -255,6 +259,40 @@ Cache Storage adapter. Does not emulate HTTP cache semantics when unavailable.
 
 ```
 Cache Storage adapter. Does not emulate HTTP cache semantics when unavailable. */
+```
+
+### `canvas.js` (canvas)
+
+Native canvas first. In Node, falls back to the optional `canvas` package (node-canvas); CrossJS does not rasterize in JavaScript.
+
+**Functions:** `canvasSupport`, `createCanvas`, `canvasToPNG`, `installCanvas`
+
+#### DOMPoint
+
+```
+@module canvas
+Native canvas first. In Node, falls back to the optional `canvas` package
+(node-canvas); CrossJS does not rasterize in JavaScript.
+/
+```
+
+#### createCanvas
+
+```
+@param {number} width
+@param {number} height
+@param {{ target?: any, importer?: () => Promise<any> }} [options]
+@returns {Promise<any>} an OffscreenCanvas, canvas element or node-canvas Canvas
+/
+```
+
+#### canvasToPNG
+
+```
+Encode any canvas returned by createCanvas() as PNG bytes.
+@param {any} canvas
+@returns {Promise<Uint8Array>}
+/
 ```
 
 ### `core.js` (core)
@@ -348,7 +386,7 @@ These helpers do not replace native browser implementations.
 
 ### `encoding.js` (encoding)
 
-TextEncoder / TextDecoder pure-JS fallbacks (UTF-8 only). Prefer native implementations.
+TextEncoder / TextDecoder pure-JS fallbacks (UTF-8 only). Native first; the fallback is the shared web/polyfills/text-encoding implementation.
 
 **Functions:** `encodingSupport`, `createTextEncoder`, `createTextDecoder`, `installEncoding`
 
@@ -356,7 +394,7 @@ TextEncoder / TextDecoder pure-JS fallbacks (UTF-8 only). Prefer native implemen
 
 ```
 TextEncoder / TextDecoder pure-JS fallbacks (UTF-8 only).
-Prefer native implementations.
+Native first; the fallback is the shared web/polyfills/text-encoding implementation.
 /
 ```
 
@@ -433,6 +471,17 @@ Still requires a real fetch implementation for network I/O.
 
 ```
 FormData pure-JS — expanded subset (multipart toBlob, iterate, getAll) */
+```
+
+### `geometry.js` (geometry)
+
+#### (see file)
+
+```
+Instantiates a DOMMatrix, bypassing the constructor.
+@param {Float64Array} values Value to assign to `_values`. This is assigned
+  without copying (okay because all usages are followed by a  multiply).
+/
 ```
 
 ### `headers.js` (headers)

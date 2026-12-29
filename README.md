@@ -75,6 +75,23 @@ installAll(); // CrossJS Web API polyfills (native APIs are preserved)
 Node compatibility features are implemented in their owning `src/node` modules. The `util` component composes formatting, inspection, type predicates, `parseArgs`, and MIME support; `diagnostics-channel` is implemented as a first-party Node component. Cross-domain byte helpers live under `src/util/`; Node-specific MIME, argument parsing and compatibility helpers stay with the Node util component.
 
 Some algorithms are adapted from Deno and almostnode (MIT). Their notices are retained in `src/node/licenses/`; the implementation sources and build inputs now live with the Node component rather than in a separate vendor tree.
+## Canvas
+
+`crossjs/web/canvas` uses `OffscreenCanvas` or a canvas element where the host has
+one. In Node, install the optional [`canvas`](https://github.com/Automattic/node-canvas)
+package, which draws with native Cairo code. CrossJS does not draw in JavaScript.
+
+```js
+import { createCanvas, canvasToPNG } from 'crossjs/web/canvas';
+const canvas = await createCanvas(200, 100);
+canvas.getContext('2d').fillRect(10, 10, 50, 50);
+const png = await canvasToPNG(canvas);
+```
+
+`DOMMatrix` and `DOMPoint` come from node-canvas's JavaScript source and need no
+native code. They are partial: strings may use only `matrix()` and `matrix3d()`,
+and there is no `DOMMatrixReadOnly`.
+
 ## API and support matrix
 
 The links below point to the API reference and runnable examples for each public

@@ -2,6 +2,8 @@
 
 ## Unreleased — Expanded standalone utility library
 
+- Added `crossjs/web/canvas` with `DOMMatrix`/`DOMPoint` from node-canvas and an optional native `canvas` fallback.
+- Fixed the fallback `btoa`/`atob` and UTF-8 codecs; UTF-8 and optional-dependency loading now have one implementation each.
 - Add modular array, function, object, number, string, async, date and secure random-ID helpers inspired by futil-js, Lodash, date-fns, Radash and nano-id.
 - Add immutable native-Date arithmetic and intervals, promise orchestration with bounded concurrency/retries, functional composition, object path operations, string transformations, numeric statistics and collection transforms.
 - Add cryptographically secure Nano ID-style URL-friendly identifiers with custom alphabets and injectable random-byte sources; no insecure random fallback.
