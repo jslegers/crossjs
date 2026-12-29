@@ -172,7 +172,7 @@ jobs:
           trap cleanup EXIT
           ready=0
           for i in $(seq 1 45); do
-            if curl --silent --show-error --fail http://127.0.0.1:8787/ -o /tmp/edge.json 2>/dev/null; then
+            if curl --silent --show-error --fail --connect-timeout 2 --max-time 4 http://127.0.0.1:8787/ -o /tmp/edge.json 2>/dev/null; then
               ready=1
               break
             fi
