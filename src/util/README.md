@@ -61,7 +61,31 @@ Returns a wrapper that delays execution until `wait` milliseconds after the late
 
 ### `throttle(fn, wait = 0)`
 
-Invokes immediately on the first call, then at most once per interval. Calls during the interval are coalesced and the latest arguments/receiver are invoked at the end of the interval. The wrapper exposes `cancel()` and `pending()`.
+Invokes immediately by default, then at most once per interval. Calls during the interval are coalesced to the latest arguments/receiver. `{ leading, trailing }` options control either edge; the wrapper exposes `cancel()`, `flush()` and `pending()`.
+
+### `when(value, fulfilled, rejected)`
+
+Assimilates plain values, native promises and foreign thenables using native
+Promise resolution. It returns a native promise and does not introduce a
+second promise implementation. The exported `when` function also exposes
+`resolve`, `reject`, `all`, `join`, `map`, `reduce`, `any`, `some`,
+`settle`, `isPromiseLike` and `defer`. The named helpers are also exported
+from `crossjs/util` and `crossjs/util/when`.
+
+```js
+import { when, map, some, settle } from 'crossjs/util/when';
+
+const values = await map([Promise.resolve(2), 3], (value, index) => value + index);
+const firstTwo = await some([Promise.resolve('a'), Promise.resolve('b')], 2);
+const states = await settle([Promise.resolve('ok'), Promise.reject(Error('no'))]);
+await when(Promise.resolve(values), result => console.log(result));
+```
+
+`some(values, count)` waits for all inputs to settle, then returns the first
+`count` fulfilled values in input order; it rejects with `AggregateError`
+when too few fulfill. `settle` returns the standard
+`Promise.allSettled` result records. `defer()` reuses CrossJS's existing
+idempotent deferred capability.
 
 ### `withTimeout(value, ms, { signal, message } = {})`
 

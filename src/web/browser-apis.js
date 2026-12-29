@@ -41,5 +41,6 @@ export * from "./core.js";
 export * from "./request-animation-frame.js";
 export * from "./message-channel.js";
 export * from "./base64.js";
+export * from "./canvas.js";
 export * from "./custom-elements.js";
 export * from "./install.js";

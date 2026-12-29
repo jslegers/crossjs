@@ -49,6 +49,10 @@ for (const e of entries) {
   if (e.returns.length) api += `**Returns:** ${e.returns.join(' ')}\n\n`;
   for (const ex of e.examples) api += `**Example**\n\n\`\`\`js\n${ex}\n\`\`\`\n\n`;
 }
+const utilClasses = entries.filter(entry => entry.kind === 'Class' && entry.file.startsWith('src/util/'));
+api += '## Standalone utility class index\n\n';
+api += 'The following public utility classes are generated from JSDoc in `src/util/`. Their full constructor and API descriptions appear in the class entries below.\n\n';
+api += utilClasses.map(entry => `- **${entry.title}** — \`${entry.module}\` (\`${entry.file}\`)`).join('\n') + '\n\n';
 api += '## Runtime VirtualFS API inventory\n\n';
 api += 'The `VirtualFS` class exposes synchronous `*Sync` operations and Promise-compatible aliases for the documented operations. Callback forms are available for the common file and directory methods. The exact implemented names are listed below.\n\n';
 api += '`mkdir`, `mkdtemp`, `readdir`, `opendir`, `stat`, `lstat`, `statfs`, `fstat`, `access`, `exists`, `realpath`, `readlink`, `readFile`, `writeFile`, `appendFile`, `copyFile`, `rename`, `unlink`, `rmdir`, `rm`, `truncate`, `utimes`, `symlink`, `link`, `chmod`, `chown`, `open`, `close`, `read`, `write`, `ftruncate`, `fchmod`, `fchown`, `fdatasync`, `fsync`, `futimes`, `watch`, `mount`, `mounts`, `snapshot`, and `fromSnapshot`.\n\n';

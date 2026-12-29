@@ -77,8 +77,8 @@
     "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
     "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
-    "generate": "node scripts/build-node-components.cjs && node scripts/generate-esm.cjs",
-    "test:generated": "node scripts/build-node-components.cjs --check && node scripts/generate-esm.cjs --check",
+    "generate": "node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-esm.cjs",
+    "test:generated": "node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-esm.cjs --check",
     "bench": "node bench/suite.mjs",
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
@@ -540,6 +540,10 @@
       "types": "./types/util.d.ts",
       "require": "./src/util/io.cjs",
       "import": "./src/util/io.mjs"
+    "./util/when": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/when.cjs",
+      "import": "./src/util/when.mjs"
     },
     "./es/array-classic": {
       "require": "./src/es/array-classic.cjs",
@@ -565,6 +569,10 @@
       "types": "./types/es-function-bind.d.ts",
       "require": "./src/es/function-bind.cjs",
       "import": "./src/es/function-bind.mjs"
+    },
+    "./web/canvas": {
+      "import": "./src/web/canvas.js",
+      "require": "./src/web/cjs/canvas.cjs"
     }
   },
   "sideEffects": false,
@@ -574,10 +582,14 @@
     "playwright": "1.63.0"
   },
   "peerDependencies": {
-    "undici": "^6.0.0"
+    "undici": "^6.0.0",
+    "canvas": "^3.0.0"
   },
   "peerDependenciesMeta": {
     "undici": {
+      "optional": true
+    },
+    "canvas": {
       "optional": true
     }
   }
