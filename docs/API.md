@@ -523,55 +523,6 @@ Sorted map. Supply a comparator for custom key types; insertion is O(n), lookup 
 
 Sorted set. Supply a comparator for custom value types; insertion is O(n), lookup O(log n).
 
-### Module: `web.abort-controller`
-
-**Module:** `web.abort-controller`
-**Source:** `src/web/polyfills/abort-controller.cjs`
-
-AbortController and AbortSignal fallback. Exports AbortController and AbortSignal implementations including abort, any and timeout helpers.
-
-### Module: `web.blob`
-
-**Module:** `web.blob`
-**Source:** `src/web/polyfills/blob.cjs`
-
-Blob and File data models. Exports byte-backed Blob and File classes with slicing, text, arrayBuffer and stream methods.
-
-### Module: `web.fetch`
-
-**Module:** `web.fetch`
-**Source:** `src/web/polyfills/fetch.cjs`
-
-Fetch API compatibility facade. Exports Headers, Request, Response and fetch facade; network behavior delegates to host transport adapters.
-
-### Module: `web.form-data`
-
-**Module:** `web.form-data`
-**Source:** `src/web/polyfills/form-data.cjs`
-
-FormData and multipart helpers. Exports ordered FormData entries and multipart parsing/serialization helpers.
-
-### Module: `web.streams`
-
-**Module:** `web.streams`
-**Source:** `src/web/polyfills/streams.cjs`
-
-Web Streams compatibility subset. Exports ReadableStream, WritableStream and TransformStream with selected queuing, reader and BYOB behavior.
-
-### Module: `web.text-encoding`
-
-**Module:** `web.text-encoding`
-**Source:** `src/web/polyfills/text-encoding.cjs`
-
-TextEncoder and TextDecoder fallback. Exports UTF-8 encoding and decoding with streaming, fatal and BOM options, plus supported legacy decode labels.
-
-### Module: `web.url`
-
-**Module:** `web.url`
-**Source:** `src/web/polyfills/url.cjs`
-
-URL and URLSearchParams compatibility subset. Exports URL and URLSearchParams with partial WHATWG URL and IDNA behavior.
-
 ### Module: `util.array`
 
 **Module:** `util.array`
@@ -627,6 +578,55 @@ Standalone random utilities.
 **Source:** `src/util/string.cjs`
 
 Standalone string utilities.
+
+### Module: `web.abort-controller`
+
+**Module:** `web.abort-controller`
+**Source:** `src/web/polyfills/abort-controller.cjs`
+
+AbortController and AbortSignal fallback. Exports AbortController and AbortSignal implementations including abort, any and timeout helpers.
+
+### Module: `web.blob`
+
+**Module:** `web.blob`
+**Source:** `src/web/polyfills/blob.cjs`
+
+Blob and File data models. Exports byte-backed Blob and File classes with slicing, text, arrayBuffer and stream methods.
+
+### Module: `web.fetch`
+
+**Module:** `web.fetch`
+**Source:** `src/web/polyfills/fetch.cjs`
+
+Fetch API compatibility facade. Exports Headers, Request, Response and fetch facade; network behavior delegates to host transport adapters.
+
+### Module: `web.form-data`
+
+**Module:** `web.form-data`
+**Source:** `src/web/polyfills/form-data.cjs`
+
+FormData and multipart helpers. Exports ordered FormData entries and multipart parsing/serialization helpers.
+
+### Module: `web.streams`
+
+**Module:** `web.streams`
+**Source:** `src/web/polyfills/streams.cjs`
+
+Web Streams compatibility subset. Exports ReadableStream, WritableStream and TransformStream with selected queuing, reader and BYOB behavior.
+
+### Module: `web.text-encoding`
+
+**Module:** `web.text-encoding`
+**Source:** `src/web/polyfills/text-encoding.cjs`
+
+TextEncoder and TextDecoder fallback. Exports UTF-8 encoding and decoding with streaming, fatal and BOM options, plus supported legacy decode labels.
+
+### Module: `web.url`
+
+**Module:** `web.url`
+**Source:** `src/web/polyfills/url.cjs`
+
+URL and URLSearchParams compatibility subset. Exports URL and URLSearchParams with partial WHATWG URL and IDNA behavior.
 
 ## Runtime VirtualFS API inventory
 
@@ -731,7 +731,6 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/bytes` | types: `./types/util.d.ts`<br>require: `./src/util/bytes.cjs`<br>import: `./src/util/bytes.mjs` |
 | `./util/arrays` | types: `./types/util.d.ts`<br>require: `./src/util/arrays.cjs`<br>import: `./src/util/arrays.mjs` |
 | `./util/collections` | types: `./types/util.d.ts`<br>require: `./src/util/collections.cjs`<br>import: `./src/util/collections.mjs` |
-| `./util` | types: `./types/util.d.ts`<br>require: `./src/util/index.cjs`<br>import: `./src/util/index.mjs` |
 | `./util/array` | types: `./types/util.d.ts`<br>require: `./src/util/array.cjs`<br>import: `./src/util/array.mjs` |
 | `./util/function` | types: `./types/util.d.ts`<br>require: `./src/util/function.cjs`<br>import: `./src/util/function.mjs` |
 | `./util/object` | types: `./types/util.d.ts`<br>require: `./src/util/object.cjs`<br>import: `./src/util/object.mjs` |
@@ -740,3 +739,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/async` | types: `./types/util.d.ts`<br>require: `./src/util/async.cjs`<br>import: `./src/util/async.mjs` |
 | `./util/date` | types: `./types/util.d.ts`<br>require: `./src/util/date.cjs`<br>import: `./src/util/date.mjs` |
 | `./util/random` | types: `./types/util.d.ts`<br>require: `./src/util/random.cjs`<br>import: `./src/util/random.mjs` |
+| `./util` | types: `./types/util.d.ts`<br>require: `./src/util/index.cjs`<br>import: `./src/util/index.mjs` |
