@@ -4,16 +4,43 @@ const { toUint8Array, concatUint8Arrays } = require('./bytes.cjs');
 
 const UTF8 = 'utf-8';
 
+/**
+ * Encode a string as UTF-8 bytes.
+ * @publicApi
+ * @module util.io
+ * @function encodeText
+ * @param {string} value
+ * @param {object} options?
+ * @returns {Uint8Array}
+ */
 function encodeText(value, options = {}) {
   const { encoding = UTF8, fatal = false, ignoreBOM = false } = options;
   return new TextEncoder(encoding).encode(String(value));
 }
 
+/**
+ * Decode bytes into text.
+ * @publicApi
+ * @module util.io
+ * @function decodeText
+ * @param {ArrayBuffer | ArrayBufferView} value
+ * @param {object} options?
+ * @returns {string}
+ */
 function decodeText(value, options = {}) {
   const { encoding = UTF8, fatal = false, ignoreBOM = false } = options;
   return new TextDecoder(encoding, { fatal, ignoreBOM }).decode(toUint8Array(value));
 }
 
+/**
+ * Serialize a value as JSON text.
+ * @publicApi
+ * @module util.io
+ * @function encodeJSON
+ * @param {unknown} value
+ * @param {object} options?
+ * @returns {string}
+ */
 function encodeJSON(value, options = {}) {
   const { space = 0, replacer = null } = options;
   const text = JSON.stringify(value, replacer, space);
@@ -21,6 +48,15 @@ function encodeJSON(value, options = {}) {
   return text;
 }
 
+/**
+ * Parse JSON text or UTF-8 bytes.
+ * @publicApi
+ * @module util.io
+ * @function decodeJSON
+ * @param {string | ArrayBuffer | ArrayBufferView} input
+ * @param {object} options?
+ * @returns {unknown}
+ */
 function decodeJSON(input, options = {}) {
   const { reviver = undefined } = options;
   const text = typeof input === 'string' ? input : decodeText(input);
@@ -33,14 +69,41 @@ function decodeJSON(input, options = {}) {
   }
 }
 
+/**
+ * Serialize a value as UTF-8 JSON bytes.
+ * @publicApi
+ * @module util.io
+ * @function encodeJSONBytes
+ * @param {unknown} value
+ * @param {object} options?
+ * @returns {Uint8Array}
+ */
 function encodeJSONBytes(value, options = {}) {
   return encodeText(encodeJSON(value, options));
 }
 
+/**
+ * Parse JSON from UTF-8 bytes.
+ * @publicApi
+ * @module util.io
+ * @function decodeJSONBytes
+ * @param {ArrayBuffer | ArrayBufferView} value
+ * @param {object} options?
+ * @returns {unknown}
+ */
 function decodeJSONBytes(value, options = {}) {
   return decodeJSON(value, options);
 }
 
+/**
+ * Detect a likely delimiter from the first CSV record.
+ * @publicApi
+ * @module util.io
+ * @function detectDelimiter
+ * @param {string} text
+ * @param {string[]} candidates?
+ * @returns {string}
+ */
 function detectDelimiter(text, candidates = [',', '\t', ';', '|']) {
   const line = String(text).replace(/^\uFEFF/, '').split(/\r?\n/, 1)[0] || '';
   let best = candidates[0], bestCount = -1;
@@ -59,6 +122,15 @@ function detectDelimiter(text, candidates = [',', '\t', ';', '|']) {
   return best;
 }
 
+/**
+ * Parse CSV text into rows or header-keyed records.
+ * @publicApi
+ * @module util.io
+ * @function parseCSV
+ * @param {string} input
+ * @param {object} options?
+ * @returns {Array<object | unknown[]>}
+ */
 function parseCSV(input, options = {}) {
   const {
     delimiter = 'auto', quote = '"', headers = true, skipEmptyLines = true,
@@ -104,6 +176,14 @@ function parseCSV(input, options = {}) {
   });
 }
 
+/**
+ * Coerce a CSV field to a primitive value.
+ * @publicApi
+ * @module util.io
+ * @function coerceCSVValue
+ * @param {string} value
+ * @returns {unknown}
+ */
 function coerceCSVValue(value) {
   if (value === '') return '';
   if (value === 'true') return true;
@@ -116,6 +196,15 @@ function coerceCSVValue(value) {
   return value;
 }
 
+/**
+ * Serialize rows or records as CSV text.
+ * @publicApi
+ * @module util.io
+ * @function stringifyCSV
+ * @param {Array<object | unknown[]>} data
+ * @param {object} options?
+ * @returns {string}
+ */
 function stringifyCSV(data, options = {}) {
   const {
     delimiter = ',', quote = '"', newline = '\n', headers = true,
@@ -145,6 +234,15 @@ function stringifyCSV(data, options = {}) {
   }).join(delimiter)).join(newline);
 }
 
+/**
+ * Yield byte chunks from a buffer, Blob, Response, ReadableStream or async iterable.
+ * @publicApi
+ * @module util.io
+ * @function streamBytes
+ * @param {unknown} source
+ * @param {object} options?
+ * @returns {AsyncGenerator<Uint8Array>}
+ */
 async function* streamBytes(source, options = {}) {
   const { signal, chunkSize = 65536 } = options;
   if (!Number.isInteger(chunkSize) || chunkSize < 1) throw new RangeError('chunkSize must be a positive integer');
@@ -191,6 +289,15 @@ async function* streamBytes(source, options = {}) {
   throw new TypeError('Unsupported byte source');
 }
 
+/**
+ * Collect a byte source into one Uint8Array.
+ * @publicApi
+ * @module util.io
+ * @function collectBytes
+ * @param {unknown} source
+ * @param {object} options?
+ * @returns {Promise<Uint8Array>}
+ */
 async function collectBytes(source, options = {}) {
   const { maxBytes = Infinity, signal, chunkSize } = options;
   if (!(maxBytes === Infinity || (Number.isSafeInteger(maxBytes) && maxBytes >= 0))) throw new RangeError('maxBytes must be a non-negative safe integer or Infinity');
@@ -203,6 +310,15 @@ async function collectBytes(source, options = {}) {
   return concatUint8Arrays(chunks);
 }
 
+/**
+ * Read bytes from a URL, Response, Blob, stream or byte buffer.
+ * @publicApi
+ * @module util.io
+ * @function readBytes
+ * @param {unknown} source
+ * @param {object} options?
+ * @returns {Promise<Uint8Array>}
+ */
 async function readBytes(source, options = {}) {
   if (typeof source === 'string' || source instanceof URL) {
     const response = await (options.fetch || globalThis.fetch)(String(source), options.requestInit);
@@ -216,34 +332,96 @@ async function readBytes(source, options = {}) {
   return collectBytes(source, options);
 }
 
+/**
+ * Read and decode text from a supported byte source.
+ * @publicApi
+ * @module util.io
+ * @function readText
+ * @param {unknown} source
+ * @param {object} options?
+ * @returns {Promise<string>}
+ */
 async function readText(source, options = {}) {
   const { encoding = UTF8, fatal = false, ignoreBOM = false } = options;
   return new TextDecoder(encoding, { fatal, ignoreBOM }).decode(await readBytes(source, options));
 }
 
+/**
+ * Load JSON from a supported byte source.
+ * @publicApi
+ * @module util.io
+ * @function loadJSON
+ * @param {unknown} source
+ * @param {object} options?
+ * @returns {Promise<unknown>}
+ */
 async function loadJSON(source, options = {}) {
   const { reviver, ...readOptions } = options;
   return decodeJSON(await readText(source, readOptions), { reviver });
 }
 
+/**
+ * Load CSV from a supported byte source.
+ * @publicApi
+ * @module util.io
+ * @function loadCSV
+ * @param {unknown} source
+ * @param {object} options?
+ * @returns {Promise<Array<object | unknown[]>>}
+ */
 async function loadCSV(source, options = {}) {
   const { encoding = UTF8, ...csvOptions } = options;
   return parseCSV(await readText(source, { ...options, encoding }), csvOptions);
 }
 
+/**
+ * Serialize JSON as UTF-8 bytes.
+ * @publicApi
+ * @module util.io
+ * @function saveJSON
+ * @param {unknown} value
+ * @param {object} options?
+ * @returns {Uint8Array}
+ */
 function saveJSON(value, options = {}) {
   const { space = 2, replacer } = options;
   return encodeJSONBytes(value, { space, replacer });
 }
 
+/**
+ * Serialize CSV as UTF-8 bytes.
+ * @publicApi
+ * @module util.io
+ * @function saveCSV
+ * @param {Array<object | unknown[]>} data
+ * @param {object} options?
+ * @returns {Uint8Array}
+ */
 function saveCSV(data, options = {}) {
   return encodeText(stringifyCSV(data, options));
 }
 
+/**
+ * Encode text as UTF-8 bytes.
+ * @publicApi
+ * @module util.io
+ * @function writeText
+ * @param {string} value
+ * @param {object} options?
+ * @returns {Uint8Array}
+ */
 function writeText(value, options = {}) {
   return encodeText(value, options);
 }
 
+/**
+ * Copy an ArrayBuffer or view into a standalone Uint8Array.
+ * @publicApi
+ * @module util.io
+ * @function writeBytes
+ * @param {ArrayBuffer | ArrayBufferView} value
+ * @returns {Uint8Array}
+ */
 function writeBytes(value) {
   return new Uint8Array(toUint8Array(value));
 }
@@ -255,14 +433,40 @@ async function transformBytes(input, format, direction) {
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
+/**
+ * Compress bytes using a native CompressionStream format.
+ * @publicApi
+ * @module util.io
+ * @function compressBytes
+ * @param {ArrayBuffer | ArrayBufferView} input
+ * @param {string} format?
+ * @returns {Promise<Uint8Array>}
+ */
 function compressBytes(input, format = 'gzip') {
   return transformBytes(input, format, 'compress');
 }
 
+/**
+ * Decompress bytes using a native DecompressionStream format.
+ * @publicApi
+ * @module util.io
+ * @function decompressBytes
+ * @param {ArrayBuffer | ArrayBufferView} input
+ * @param {string} format?
+ * @returns {Promise<Uint8Array>}
+ */
 function decompressBytes(input, format = 'gzip') {
   return transformBytes(input, format, 'decompress');
 }
 
+/**
+ * Create asynchronous text, byte, JSON and CSV helpers around an injected filesystem adapter.
+ * @publicApi
+ * @module util.io
+ * @function createFileAdapter
+ * @param {object} fs
+ * @returns {object}
+ */
 function createFileAdapter(fs) {
   if (!fs || typeof fs.readFile !== 'function' || typeof fs.writeFile !== 'function') throw new TypeError('File adapter requires readFile and writeFile methods');
   return Object.freeze({
