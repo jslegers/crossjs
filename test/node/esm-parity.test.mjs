@@ -156,9 +156,14 @@ for (const [kind, mod] of both('string-decoder', decoderEsm)) describe(`string_d
     assert.equal(d.text(Buffer.from('a')), 'a');
     assert.equal(d.end(), '');
   });
-  it('joins a character split across chunks', { todo: 'known bug: partial bytes are not buffered' }, () => {
+  it('joins a character split across chunks', () => {
     const d = new mod.StringDecoder(), bytes = Buffer.from('€');
     assert.equal(d.write(bytes.subarray(0, 1)) + d.end(bytes.subarray(1)), '€');
+    const split = new mod.StringDecoder();
+    assert.equal(split.write(bytes.subarray(0, 1)) + split.write(bytes.subarray(1, 2)) + split.end(bytes.subarray(2)), '€');
+    const incomplete = new mod.StringDecoder();
+    assert.equal(incomplete.write(bytes.subarray(0, 1)), '');
+    assert.equal(incomplete.end(), '�');
   });
 });
 
