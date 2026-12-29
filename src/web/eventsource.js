@@ -67,9 +67,14 @@ export function createEventSource(url, init = {}) {
     const Controller = globalThis.AbortController;
     const controller = typeof Controller === "function" ? new Controller() : null;
     activeController = controller;
+    let abortFromInit = null;
     if (init.signal && controller) {
-      if (init.signal.aborted) controller.abort(init.signal.reason);
-      else init.signal.addEventListener("abort", () => controller.abort(init.signal.reason), { once: true });
+      if (init.signal.aborted) {
+        es.close();
+        return;
+      }
+      abortFromInit = () => es.close();
+      init.signal.addEventListener("abort", abortFromInit, { once: true });
     }
 
     try {
@@ -190,6 +195,7 @@ export function createEventSource(url, init = {}) {
       emit("error", { error, message: error?.message || String(error) });
       scheduleReconnect();
     } finally {
+      if (abortFromInit) init.signal.removeEventListener("abort", abortFromInit);
       if (activeController === controller) activeController = null;
     }
   }
