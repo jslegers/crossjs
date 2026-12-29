@@ -4,6 +4,7 @@ const { InvalidArgumentError } = require('./errors.cjs');
  * Bounded least-recently-used cache. Map insertion order provides O(1) lookup,
  * recency updates and eviction without a linked-list allocation.
  * @publicApi
+ * @module util.cache
  * @class LRUCache
  */
 class LRUCache {
