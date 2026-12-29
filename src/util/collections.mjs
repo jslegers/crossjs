@@ -12,7 +12,7 @@ class ArrayList {
     this._items = Array.from(values);
   }
   add(value) { this._items.push(value); return true; }
-  addAll(values) { for (const value of values) this.add(value); return true; }
+  addAll(values) { for (const value of Array.from(values)) this.add(value); return true; }
   get(index) { this._assertIndex(index); return this._items[index]; }
   set(index, value) { this._assertIndex(index); const previous = this._items[index]; this._items[index] = value; return previous; }
   remove(value) { const index = this._items.indexOf(value); if (index < 0) return false; this._items.splice(index, 1); return true; }
@@ -71,11 +71,15 @@ class Stack {
 
 function defaultCompare(a, b) {
   if (Object.is(a, b)) return 0;
-  if (a == null || b == null) return a == null ? -1 : 1;
-  if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
-  if (typeof a === 'number' && typeof b === 'number') return a < b ? -1 : 1;
-  if (typeof a === 'bigint' && typeof b === 'bigint') return a < b ? -1 : 1;
-  if (typeof a === 'string' && typeof b === 'string') return a < b ? -1 : 1;
+  if (a == null || b == null) return a == null && b == null ? 0 : a == null ? -1 : 1;
+  if (a instanceof Date && b instanceof Date) return defaultCompare(a.getTime(), b.getTime());
+  if (typeof a !== typeof b) throw new TypeError('Tree collection keys must have compatible types');
+  if (typeof a === 'number') {
+    if (Number.isNaN(a)) return 1;
+    if (Number.isNaN(b)) return -1;
+    return a < b ? -1 : 1;
+  }
+  if (typeof a === 'bigint' || typeof a === 'string' || typeof a === 'boolean') return a < b ? -1 : 1;
   throw new TypeError('Tree collections require comparable keys or a comparator');
 }
 function lowerBound(items, value, compare, keyOf = item => item) {
