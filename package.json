@@ -85,7 +85,7 @@
     "bench:web:compare:node": "node bench/web/compare.mjs",
     "report:quality": "node scripts/generate-quality-report.cjs",
     "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
-    "test:util": "node --test test/util/*.test.mjs",
+    "test:util": "node scripts/run-util-tests.cjs",
     "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs"
   },
   "engines": {
@@ -574,6 +574,11 @@
     "./web/canvas": {
       "import": "./src/web/canvas.js",
       "require": "./src/web/cjs/canvas.cjs"
+    },
+    "./util/traits": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/traits.cjs",
+      "import": "./src/util/traits.mjs"
     }
   },
   "sideEffects": false,

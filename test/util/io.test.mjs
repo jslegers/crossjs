@@ -96,6 +96,19 @@ test('streamBytes chunks byte buffers and validates chunk size', async () => {
   assert.equal(abortReason.message, 'stream aborted');
 });
 
+test('streamBytes does not block generator cleanup on pending source cancellation', async () => {
+  let cancellationStarted = false;
+  const stream = new ReadableStream({
+    start(controller) { controller.enqueue(new Uint8Array([1])); },
+    cancel() {
+      cancellationStarted = true;
+      return new Promise(() => {});
+    }
+  });
+  for await (const _ of streamBytes(stream)) break;
+  assert.equal(cancellationStarted, true);
+});
+
 test('native compression streams round-trip when available', async t => {
   if (typeof CompressionStream !== 'function' || typeof DecompressionStream !== 'function') {
     t.skip('native compression streams are unavailable');
