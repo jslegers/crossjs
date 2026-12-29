@@ -2,7 +2,7 @@
 set -eu
 # Regenerate generated ESM adapters and public API references before consistency checks.
 npm run generate
-git add modules/es/*.mjs modules/node/buffer.mjs modules/node/events.mjs modules/node/os.mjs modules/node/path.mjs modules/node/process.mjs modules/node/string-decoder.mjs modules/node/timers.mjs modules/node/util.mjs modules/web/abort-controller.mjs modules/web/blob.mjs modules/web/form-data.mjs modules/web/streams.mjs modules/web/text-encoding.mjs modules/web/url.mjs
+git add modules/es/*.mjs modules/node/buffer.mjs modules/node/events.mjs modules/node/os.mjs modules/node/path.mjs modules/node/process.mjs modules/node/string-decoder.mjs modules/node/readline.mjs modules/node/timers.mjs modules/node/util.mjs modules/web/abort-controller.mjs modules/web/blob.mjs modules/web/form-data.mjs modules/web/streams.mjs modules/web/text-encoding.mjs modules/web/url.mjs
 npm run docs
 npm run docs:web
 npm run test:api
