@@ -32,8 +32,16 @@ function createFeatureRuntime(options={}){
  function loadFeature(feature){const entry=getFeature(feature);if(!cache.has(feature))cache.set(feature,require(path.join(__dirname,entry.module)));return cache.get(feature);}
  function installFeature(feature,installOptions={}){
   const entry=getFeature(feature),loaded=loadFeature(feature),root=installOptions.global||target;
+  // Resolve lazy properties before invoking module installers: installers often
+  // probe the target global (for example, URL), which would otherwise re-enter
+  // this getter recursively.
+  for(const name of entry.globals||[]){
+   const d=Object.getOwnPropertyDescriptor(root,name),lazy=!!(d&&d.get&&d.get.__crossjsLazy);
+   if(!lazy&&name in root)continue;
+   const value=Object.prototype.hasOwnProperty.call(loaded,name)?loaded[name]:(name==='path'?loaded:undefined);
+   if(value!==undefined)Object.defineProperty(root,name,{configurable:true,writable:true,enumerable:true,value});
+  }
   if(typeof loaded.install==='function')loaded.install(root,installOptions);
-  for(const name of entry.globals||[]){const d=Object.getOwnPropertyDescriptor(root,name),lazy=d&&d.get&&d.get.__crossjsLazy;if(!lazy&&root[name]!==undefined)continue;const value=Object.prototype.hasOwnProperty.call(loaded,name)?loaded[name]:(name==='path'?loaded:undefined);if(value!==undefined)Object.defineProperty(root,name,{configurable:true,writable:true,enumerable:true,value});}
   return loaded;
  }
  function installLazyGlobals(features=Object.keys(registry).filter(k=>registry[k].status==='implemented')){
