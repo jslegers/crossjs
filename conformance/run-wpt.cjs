@@ -94,7 +94,7 @@ const server = http.createServer((req, res) => {
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   let browser;
-  try { browser = await playwright[browserName].launch(); }
+  try { browser = await (browserName === 'edge' ? playwright.chromium.launch({ channel: 'msedge' }) : playwright[browserName].launch()); }
   catch (e) { server.close(); notRun('Browser failed to launch: ' + e.message.split('\n')[0]); }
   const results = [], files = [], unexecuted = [];
   for (const area of AREAS) {
@@ -117,9 +117,9 @@ const server = http.createServer((req, res) => {
         if(!['window','worker'].includes(globalType)){unexecuted.push({area:area.id,test:rel,reason:'unsupported WPT global: '+globalType});continue;}
         console.log('[wpt] running ' + area.id + '/' + rel + ' global=' + globalType + ' variant=' + variant);
         // A test can take the whole browser down; record it and carry on with a fresh one.
-        if (!browser.isConnected()) browser = await playwright[browserName].launch();
+        if (!browser.isConnected()) browser = await (browserName === 'edge' ? playwright.chromium.launch({ channel: 'msedge' }) : playwright[browserName].launch());
         let tab;
-        try { tab = await browser.newPage(); } catch (_) { browser = await playwright[browserName].launch(); tab = await browser.newPage(); }
+        try { tab = await browser.newPage(); } catch (_) { browser = await (browserName === 'edge' ? playwright.chromium.launch({ channel: 'msedge' }) : playwright[browserName].launch()); tab = await browser.newPage(); }
         let done;
         try {
           const useWorker=globalType==='worker',route=kind==='html'?'__html':useWorker?'__worker':'__run';

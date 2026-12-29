@@ -16,6 +16,7 @@ try {
   console.warn("playwright not installed — writing stub results");
   const stub = {
     profile: "browser-native",
+    browserChannel: project === 'edge' ? 'msedge' : project,
     runtime: "browser",
     project,
     at: new Date().toISOString(),
@@ -27,13 +28,13 @@ try {
   process.exit(0);
 }
 
-const browserType = playwright[project];
+const browserType = project === 'edge' ? playwright.chromium : playwright[project];
 if (!browserType) {
   console.error("Unknown project", project);
   process.exit(1);
 }
 
-const browser = await browserType.launch();
+const browser = await browserType.launch(project === 'edge' ? { channel: 'msedge' } : {});
 const page = await browser.newPage();
 
 const result = await page.evaluate(async () => {
@@ -78,6 +79,7 @@ const result = await page.evaluate(async () => {
   return {
     profile: "browser-native",
     runtime: "browser",
+    browserChannel: project === 'edge' ? 'msedge' : project,
     benches,
     capability
   };

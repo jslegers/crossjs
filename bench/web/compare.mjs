@@ -30,7 +30,7 @@ const results = {
 };
 
 // Capability probes
-const { webGpuSupport, tryLoadDawn, wasmtimeSupport, resolveWasmEngine } = await import(
+const { webGpuSupport, tryLoadDawn, wasmtimeSupport, resolveWasmEngine, createAbortController, createHeaders, createTextEncoder } = await import(
   "../../modules/web/src/browser-apis.js"
 );
 results.capability.webGpu = webGpuSupport();
@@ -82,6 +82,23 @@ results.benches.push(
     1000
   )
 );
+
+// Paired native/polyfill microbenchmarks; fallback functions are called directly.
+const NativeTextEncoder = globalThis.TextEncoder;
+if (typeof NativeTextEncoder === 'function') {
+  const sample = 'CrossJS UTF-8 benchmark — Καλημέρα 🌍';
+  results.benches.push(bench('native.text-encode', () => new NativeTextEncoder().encode(sample), 1000));
+  try { globalThis.TextEncoder = undefined; const fallback = createTextEncoder(); results.benches.push(bench('polyfill.text-encode', () => fallback.encode(sample), 1000)); }
+  finally { globalThis.TextEncoder = NativeTextEncoder; }
+}
+if (typeof globalThis.Headers === 'function') {
+  results.benches.push(bench('native.headers-create-set-get', () => { const h = new Headers({ accept: 'application/json' }); h.set('x-crossjs', '1'); h.get('accept'); }, 1000));
+  results.benches.push(bench('polyfill.headers-create-set-get', () => { const h = createHeaders({ accept: 'application/json' }); h.set('x-crossjs', '1'); h.get('accept'); }, 1000));
+}
+if (typeof globalThis.AbortController === 'function') {
+  results.benches.push(bench('native.abort-controller', () => { const c = new AbortController(); c.abort(); }, 1000));
+  results.benches.push(bench('polyfill.abort-controller', () => { const c = createAbortController(); c.abort(); }, 1000));
+}
 
 const file = new URL(`./out/node-${profile}-${process.version.replace(/\W/g, "_")}.json`, import.meta.url);
 writeFileSync(file, JSON.stringify(results, null, 2));

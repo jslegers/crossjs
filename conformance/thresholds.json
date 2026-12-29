@@ -4,7 +4,8 @@
   "requiredBrowsers": [
     "chromium",
     "firefox",
-    "webkit"
+    "webkit",
+    "edge"
   ],
   "apis": [
     "web.url",
@@ -17,5 +18,5 @@
   "maximumHarnessErrors": 0,
   "requirePinnedSuite": true,
   "requireAllBrowsers": true,
-  "notes": "RC9 release thresholds are fail-closed. Window, worker, any and HTML WPT file types are discovered; static runner limitations and unavailable pinned upstream suites are recorded, never counted as passing."
+  "notes": "RC9 release thresholds are fail-closed. Window, worker, any and HTML WPT file types are discovered; static runner limitations and unavailable pinned upstream suites are recorded, never counted as passing. Edge is executed through Playwright's installed Microsoft Edge channel."
 }
