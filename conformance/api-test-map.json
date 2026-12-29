@@ -92,7 +92,8 @@
     "test/web/api-edge-conformance.test.mjs"
   ],
   "es.iterator-helpers": [
-    "test/web/iterator-helpers.test.mjs"
+    "test/web/iterator-helpers.test.mjs",
+    "test/web/iterator-helpers-cjs.test.cjs"
   ],
   "node.readline": [
     "test/node/readline.test.cjs",
