@@ -59,6 +59,34 @@ export interface Deferred<T> { promise:Promise<T>; resolve(value:T|PromiseLike<T
 export declare function deferred<T=unknown>():Deferred<T>;
 export interface CancelableFunction<T extends (...args:any[])=>any> { (...args:Parameters<T>):void; cancel():void; pending():boolean; }
 export declare function debounce<T extends (...args:any[])=>any>(fn:T,wait?:number):CancelableFunction<T>;
+export interface PromiseSettlement<T> { status:'fulfilled'; value:T } | { status:'rejected'; reason:unknown };
+export interface Deferred<T> { promise:Promise<T>; resolve(value:T|PromiseLike<T>):void; reject(reason?:unknown):void; readonly settled:boolean; }
+export declare function when<T>(value:T|PromiseLike<T>,fulfilled?:(value:Awaited<T>)=>unknown,rejected?:(reason:unknown)=>unknown):Promise<unknown>;
+export declare namespace when {
+  function resolve<T>(value:T|PromiseLike<T>):Promise<Awaited<T>>;
+  function reject(reason?:unknown):Promise<never>;
+  function all<T>(values:Iterable<T|PromiseLike<T>>):Promise<Awaited<T>[]>;
+  function join<T extends readonly unknown[]>(...values:T):Promise<{[K in keyof T]:Awaited<T[K]>}>;
+  function map<T,U>(values:Iterable<T|PromiseLike<T>>,mapper:(value:Awaited<T>,index:number)=>U|PromiseLike<U>):Promise<Awaited<U>[]>;
+  function reduce<T,U>(values:Iterable<T|PromiseLike<T>>,reducer:(accumulator:U,value:Awaited<T>,index:number)=>U|PromiseLike<U>,initial:U):Promise<U>;
+  function any<T>(values:Iterable<T|PromiseLike<T>>):Promise<Awaited<T>>;
+  function some<T>(values:Iterable<T|PromiseLike<T>>,count?:number):Promise<Awaited<T>[]>;
+  function settle<T>(values:Iterable<T|PromiseLike<T>>):Promise<PromiseSettledResult<Awaited<T>>[]>;
+  function isPromiseLike(value:unknown):value is PromiseLike<unknown>;
+  function defer<T=unknown>():Deferred<T>;
+}
+export declare const resolve: typeof when.resolve;
+export declare const reject: typeof when.reject;
+export declare const all: typeof when.all;
+export declare const join: typeof when.join;
+export declare const map: typeof when.map;
+export declare const reduce: typeof when.reduce;
+export declare const any: typeof when.any;
+export declare const some: typeof when.some;
+export declare const settle: typeof when.settle;
+export declare const isPromiseLike: typeof when.isPromiseLike;
+export declare const defer: typeof when.defer;
+
 export interface ThrottledFunction<T extends (...args:any[])=>any> { (...args:Parameters<T>):ReturnType<T>|undefined; cancel():void; flush():ReturnType<T>|undefined; pending():boolean; }
 export declare function throttle<T extends (...args:any[])=>any>(fn:T,wait?:number,options?:{leading?:boolean;trailing?:boolean}):ThrottledFunction<T>;
 export declare function withTimeout<T>(value:T|PromiseLike<T>,ms:number,options?:{signal?:AbortSignal;message?:string}):Promise<Awaited<T>>;
