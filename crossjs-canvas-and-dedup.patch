@@ -1,0 +1,2396 @@
+From 2035687bd2b3cee17422cb5ab6381033cb227d1d Mon Sep 17 00:00:00 2001
+From: c <c@x>
+Date: Tue, 29 Dec 2026 18:19:20 +0000
+Subject: [PATCH] Add canvas support; deduplicate codecs and optional imports
+
+---
+ .c8rc.json                              |   1 +
+ CHANGELOG.md                            |   2 +
+ README.md                               |  17 +
+ docs/API.md                             |  16 +-
+ docs/SOURCE-LAYOUT.md                   |   4 +
+ package-lock.json                       |   4 +
+ package.json                            |  14 +-
+ scripts/build-canvas.cjs                |  27 +
+ scripts/generate-esm.cjs                |   2 +-
+ src/util/optional-import.cjs            |  30 ++
+ src/util/optional-import.mjs            |  36 ++
+ src/web/base64.js                       |  56 +-
+ src/web/browser-apis.js                 |   1 +
+ src/web/canvas.js                       |  73 +++
+ src/web/cjs/canvas.cjs                  |   2 +
+ src/web/docs/API.md                     |  55 +-
+ src/web/encoding.js                     | 146 +----
+ src/web/geometry.js                     | 679 ++++++++++++++++++++++++
+ src/web/http-adapters.js                |  21 +-
+ src/web/install.js                      |   2 +
+ src/web/vendor/node-canvas/DOMMatrix.js | 678 +++++++++++++++++++++++
+ src/web/vendor/node-canvas/LICENSE      |  24 +
+ src/web/vendor/node-canvas/package.json |   1 +
+ test/web/canvas.test.mjs                | 121 +++++
+ 24 files changed, 1831 insertions(+), 181 deletions(-)
+ create mode 100644 scripts/build-canvas.cjs
+ create mode 100644 src/util/optional-import.cjs
+ create mode 100644 src/util/optional-import.mjs
+ create mode 100644 src/web/canvas.js
+ create mode 100644 src/web/cjs/canvas.cjs
+ create mode 100644 src/web/geometry.js
+ create mode 100644 src/web/vendor/node-canvas/DOMMatrix.js
+ create mode 100644 src/web/vendor/node-canvas/LICENSE
+ create mode 100644 src/web/vendor/node-canvas/package.json
+ create mode 100644 test/web/canvas.test.mjs
+
+diff --git a/.c8rc.json b/.c8rc.json
+index 889a1a1..f9a1a0e 100644
+--- a/.c8rc.json
++++ b/.c8rc.json
+@@ -6,6 +6,7 @@
+   ],
+   "exclude": [
+     "**/*.d.ts",
++    "src/web/vendor/**",
+     "src/*/examples/**",
+     "src/web/edge/**",
+     "src/*/vendor/core-js/**",
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0c96c5f..c6b0313 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,8 @@
+ 
+ ## Unreleased — Expanded standalone utility library
+ 
++- Added `crossjs/web/canvas` with `DOMMatrix`/`DOMPoint` from node-canvas and an optional native `canvas` fallback.
++- Fixed the fallback `btoa`/`atob` and UTF-8 codecs; UTF-8 and optional-dependency loading now have one implementation each.
+ - Add modular array, function, object, number, string, async, date and secure random-ID helpers inspired by futil-js, Lodash, date-fns, Radash and nano-id.
+ - Add immutable native-Date arithmetic and intervals, promise orchestration with bounded concurrency/retries, functional composition, object path operations, string transformations, numeric statistics and collection transforms.
+ - Add cryptographically secure Nano ID-style URL-friendly identifiers with custom alphabets and injectable random-byte sources; no insecure random fallback.
+diff --git a/README.md b/README.md
+index 1b76c06..10fe3d9 100644
+--- a/README.md
++++ b/README.md
+@@ -75,6 +75,23 @@ installAll(); // CrossJS Web API polyfills (native APIs are preserved)
+ Node compatibility features are implemented in their owning `src/node` modules. The `util` component composes formatting, inspection, type predicates, `parseArgs`, and MIME support; `diagnostics-channel` is implemented as a first-party Node component. Cross-domain byte helpers live under `src/util/`; Node-specific MIME, argument parsing and compatibility helpers stay with the Node util component.
+ 
+ Some algorithms are adapted from Deno and almostnode (MIT). Their notices are retained in `src/node/licenses/`; the implementation sources and build inputs now live with the Node component rather than in a separate vendor tree.
++## Canvas
++
++`crossjs/web/canvas` uses `OffscreenCanvas` or a canvas element where the host has
++one. In Node, install the optional [`canvas`](https://github.com/Automattic/node-canvas)
++package, which draws with native Cairo code. CrossJS does not draw in JavaScript.
++
++```js
++import { createCanvas, canvasToPNG } from 'crossjs/web/canvas';
++const canvas = await createCanvas(200, 100);
++canvas.getContext('2d').fillRect(10, 10, 50, 50);
++const png = await canvasToPNG(canvas);
++```
++
++`DOMMatrix` and `DOMPoint` come from node-canvas's JavaScript source and need no
++native code. They are partial: strings may use only `matrix()` and `matrix3d()`,
++and there is no `DOMMatrixReadOnly`.
++
+ ## API and support matrix
+ 
+ The links below point to the API reference and runnable examples for each public
+diff --git a/docs/API.md b/docs/API.md
+index b980d5e..79b2be3 100644
+--- a/docs/API.md
++++ b/docs/API.md
+@@ -1,6 +1,6 @@
+ # CrossJS API reference
+ 
+-> Generated from inline JSDoc comments in `src/`. Generated JSDoc entries: 98. Do not edit this file directly.
++> Generated from inline JSDoc comments in `src/`. Generated JSDoc entries: 99. Do not edit this file directly.
+ 
+ ## Public modules and classes
+ 
+@@ -558,6 +558,19 @@ Sorted map. Supply a comparator for custom key types; insertion is O(n), lookup
+ 
+ Sorted set. Supply a comparator for custom value types; insertion is O(n), lookup O(log n).
+ 
++### Function: `createOptionalLoader`
++
++**Module:** `src/util/optional-import`
++**Source:** `src/util/optional-import.cjs`
++
++Create a loader that imports once per importer and remembers success. Failures are not cached, so they can be retried.
++
++**Parameters**
++
++- `{(module: object) => object} [onLoad] builds the cached success result`
++
++**Returns:** {{load: (importer: () => Promise<object>) => Promise<object>, forget: (importer: () => Promise<object>) => void}}
++
+ ### Function: `flatMap`
+ 
+ **Module:** `util.array`
+@@ -1026,3 +1039,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
+ | `./es/number-math` | types: `./types/es-number-math.d.ts`<br>require: `./src/es/number-math.cjs`<br>import: `./src/es/number-math.mjs` |
+ | `./es/string-classic` | types: `./types/es-string-classic.d.ts`<br>require: `./src/es/string-classic.cjs`<br>import: `./src/es/string-classic.mjs` |
+ | `./es/function-bind` | types: `./types/es-function-bind.d.ts`<br>require: `./src/es/function-bind.cjs`<br>import: `./src/es/function-bind.mjs` |
++| `./web/canvas` | import: `./src/web/canvas.js`<br>require: `./src/web/cjs/canvas.cjs` |
+diff --git a/docs/SOURCE-LAYOUT.md b/docs/SOURCE-LAYOUT.md
+index 16a7615..e742709 100644
+--- a/docs/SOURCE-LAYOUT.md
++++ b/docs/SOURCE-LAYOUT.md
+@@ -23,6 +23,10 @@ The ECMAScript core-js compatibility bundle is retained under `src/es/vendor/cor
+ 
+ CrossJS does not bundle an HTTP/WebSocket runtime under `src/web/vendor`. Native Fetch and WebSocket are preferred. Node consumers may install Undici as an optional peer dependency when their runtime lacks a required transport. The compatibility exports named `loadVendoredUndici` are deprecated aliases to this external optional adapter.
+ 
++## Vendored source
++
++`src/web/vendor/node-canvas/` holds node-canvas's unmodified `DOMMatrix.js`. `npm run generate` builds `src/web/geometry.js` from it, with the patches listed in `scripts/build-canvas.cjs`.
++
+ ## Source, generated files and public paths
+ 
+ - Edit maintained implementations under `src/`; do not recreate a parallel `modules/` source tree.
+diff --git a/package-lock.json b/package-lock.json
+index f92276b..42877fe 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -17,9 +17,13 @@
+         "node": ">=18"
+       },
+       "peerDependencies": {
++        "canvas": "^3.0.0",
+         "undici": "^6.0.0"
+       },
+       "peerDependenciesMeta": {
++        "canvas": {
++          "optional": true
++        },
+         "undici": {
+           "optional": true
+         }
+diff --git a/package.json b/package.json
+index 9480002..8c63671 100644
+--- a/package.json
++++ b/package.json
+@@ -77,8 +77,8 @@
+     "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
+     "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
+     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
+-    "generate": "node scripts/build-node-components.cjs && node scripts/generate-esm.cjs",
+-    "test:generated": "node scripts/build-node-components.cjs --check && node scripts/generate-esm.cjs --check",
++    "generate": "node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-esm.cjs",
++    "test:generated": "node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-esm.cjs --check",
+     "bench": "node bench/suite.mjs",
+     "prepare": "npm run setup:hooks",
+     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
+@@ -560,6 +560,10 @@
+       "types": "./types/es-function-bind.d.ts",
+       "require": "./src/es/function-bind.cjs",
+       "import": "./src/es/function-bind.mjs"
++    },
++    "./web/canvas": {
++      "import": "./src/web/canvas.js",
++      "require": "./src/web/cjs/canvas.cjs"
+     }
+   },
+   "sideEffects": false,
+@@ -569,11 +573,15 @@
+     "playwright": "1.63.0"
+   },
+   "peerDependencies": {
+-    "undici": "^6.0.0"
++    "undici": "^6.0.0",
++    "canvas": "^3.0.0"
+   },
+   "peerDependenciesMeta": {
+     "undici": {
+       "optional": true
++    },
++    "canvas": {
++      "optional": true
+     }
+   }
+ }
+diff --git a/scripts/build-canvas.cjs b/scripts/build-canvas.cjs
+new file mode 100644
+index 0000000..db0c2d0
+--- /dev/null
++++ b/scripts/build-canvas.cjs
+@@ -0,0 +1,27 @@
++'use strict';
++// Generates src/web/geometry.js from the unmodified node-canvas DOMMatrix source.
++// `--check` fails instead of writing when the generated file is stale.
++const fs = require('fs'), path = require('path');
++const root = path.join(__dirname, '..');
++const source = 'src/web/vendor/node-canvas/DOMMatrix.js';
++let body = fs.readFileSync(path.join(root, source), 'utf8').replace(/\r\n/g, '\n');
++
++function patch(search, replacement) {
++  if (!body.includes(search)) throw new Error(`${source}: patch no longer applies: ${search}`);
++  body = body.split(search).join(replacement);
++}
++patch("'use strict'\n", '');
++// Browsers have no node:util.
++patch("const util = require('util')", "const util = { inspect: { custom: Symbol.for('nodejs.util.inspect.custom') } }");
++// Upstream drops the 3D flag on non-mutating calls, so toString() loses the z terms.
++patch('newInstance(this._values).', 'newInstance(this._values, this._is2D).');
++patch('function newInstance (values) {', 'function newInstance (values, is2D = true) {');
++patch('instance._is2D = true', 'instance._is2D = is2D');
++patch('module.exports = { DOMMatrix, DOMPoint }', 'export { DOMMatrix, DOMPoint };');
++
++const output = `// GENERATED from ${source} by scripts/build-canvas.cjs. Do not edit.\n// Copyright the node-canvas authors. MIT license: see src/web/vendor/node-canvas/LICENSE.\n${body}`;
++const target = path.join(root, 'src/web/geometry.js');
++if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== output) {
++  if (process.argv.includes('--check')) { console.error('Stale src/web/geometry.js (run npm run generate)'); process.exit(1); }
++  fs.writeFileSync(target, output);
++}
+diff --git a/scripts/generate-esm.cjs b/scripts/generate-esm.cjs
+index b63f912..58ca3ca 100644
+--- a/scripts/generate-esm.cjs
++++ b/scripts/generate-esm.cjs
+@@ -32,7 +32,7 @@ const shared = {
+   'node/os': [[]], 'node/path': [[]], 'node/process': [[]], 'node/string-decoder': [[]],
+   'node/timers': [[]], 'node/util': [[]], 'util/bytes': [['toUint8Array', 'concatUint8Arrays']],
+   'util/errors': [['CrossJSError', 'InvalidArgumentError', 'OutOfBoundsError', 'NotFoundError', 'NotImplementedError', 'ParseError', 'TimeoutError', 'CancelError', 'RequestError', 'isCrossJSError', 'ensure']],
+-  'util/cache': [['LRUCache']],
++  'util/cache': [['LRUCache']], 'util/optional-import': [['createOptionalLoader']],
+   'util/timing': [['deferred', 'debounce', 'throttle', 'withTimeout']],
+   'util/collections': [['ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet']], 'util/arrays': [['Arrays']],
+   'util/array': [['groupBy', 'zip', 'zipToObject', 'sum', 'mean', 'first', 'last', 'unique', 'compact', 'cluster', 'chunkBy', 'range', 'select', 'move', 'toggle', 'flatten', 'flatMap', 'tail', 'sortBy']],
+diff --git a/src/util/optional-import.cjs b/src/util/optional-import.cjs
+new file mode 100644
+index 0000000..441d10a
+--- /dev/null
++++ b/src/util/optional-import.cjs
+@@ -0,0 +1,30 @@
++'use strict';
++/**
++ * Lazy, cached loading of optional peer dependencies.
++ * @module util.optional-import
++ */
++/**
++ * Create a loader that imports once per importer and remembers success.
++ * Failures are not cached, so they can be retried.
++ * @publicApi
++ * @function createOptionalLoader
++ * @param {(module: object) => object} [onLoad] builds the cached success result
++ * @returns {{load: (importer: () => Promise<object>) => Promise<object>, forget: (importer: () => Promise<object>) => void}}
++ */
++function createOptionalLoader(onLoad) {
++  const cache = new WeakMap();
++  const describe = onLoad || (module => ({ module }));
++  return {
++    load(importer) {
++      if (!cache.has(importer)) {
++        cache.set(importer, Promise.resolve().then(importer).then(describe, error => {
++          cache.delete(importer);
++          return { module: null, source: null, error: (error && error.message) || String(error) };
++        }));
++      }
++      return cache.get(importer);
++    },
++    forget(importer) { cache.delete(importer); }
++  };
++}
++exports.createOptionalLoader = createOptionalLoader;
+diff --git a/src/util/optional-import.mjs b/src/util/optional-import.mjs
+new file mode 100644
+index 0000000..fe274b8
+--- /dev/null
++++ b/src/util/optional-import.mjs
+@@ -0,0 +1,36 @@
++// GENERATED from src/util/optional-import.cjs by scripts/generate-esm.cjs. Do not edit.
++const module = { exports: {} };
++(function (module, exports) {
++/**
++ * Lazy, cached loading of optional peer dependencies.
++ * @module util.optional-import
++ */
++/**
++ * Create a loader that imports once per importer and remembers success.
++ * Failures are not cached, so they can be retried.
++ * @publicApi
++ * @function createOptionalLoader
++ * @param {(module: object) => object} [onLoad] builds the cached success result
++ * @returns {{load: (importer: () => Promise<object>) => Promise<object>, forget: (importer: () => Promise<object>) => void}}
++ */
++function createOptionalLoader(onLoad) {
++  const cache = new WeakMap();
++  const describe = onLoad || (module => ({ module }));
++  return {
++    load(importer) {
++      if (!cache.has(importer)) {
++        cache.set(importer, Promise.resolve().then(importer).then(describe, error => {
++          cache.delete(importer);
++          return { module: null, source: null, error: (error && error.message) || String(error) };
++        }));
++      }
++      return cache.get(importer);
++    },
++    forget(importer) { cache.delete(importer); }
++  };
++}
++exports.createOptionalLoader = createOptionalLoader;
++})(module, module.exports);
++
++export default module.exports;
++export const { createOptionalLoader } = module.exports;
+diff --git a/src/web/base64.js b/src/web/base64.js
+index 1419554..ed6072e 100644
+--- a/src/web/base64.js
++++ b/src/web/base64.js
+@@ -3,25 +3,34 @@
+  * atob / btoa polyfills for non-browser runtimes.
+  */
+ 
++const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
++
++function invalidCharacter() {
++  const error = new Error("Invalid character");
++  error.name = "InvalidCharacterError";
++  return error;
++}
++
+ /**
+- * @param {string} str
++ * @param {string} str characters in the range U+0000-U+00FF
+  * @returns {string}
+  */
+ export function btoaPolyfill(str) {
+   if (typeof btoa === "function") return btoa(str);
+-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
++  str = String(str);
+   let output = "";
+-  const bytes = new TextEncoder().encode(String(str));
+-  for (let i = 0; i < bytes.length; i += 3) {
+-    const a = bytes[i];
+-    const b = bytes[i + 1];
+-    const c = bytes[i + 2];
+-    const bitmap = (a << 16) | ((b || 0) << 8) | (c || 0);
++  for (let i = 0; i < str.length; i += 3) {
++    let bitmap = 0;
++    for (let j = 0; j < 3; j++) {
++      const code = i + j < str.length ? str.charCodeAt(i + j) : 0;
++      if (code > 255) throw invalidCharacter();
++      bitmap = (bitmap << 8) | code;
++    }
+     output +=
+-      chars.charAt((bitmap >> 18) & 63) +
+-      chars.charAt((bitmap >> 12) & 63) +
+-      (i + 1 < bytes.length ? chars.charAt((bitmap >> 6) & 63) : "=") +
+-      (i + 2 < bytes.length ? chars.charAt(bitmap & 63) : "=");
++      CHARS[bitmap >> 18] +
++      CHARS[(bitmap >> 12) & 63] +
++      (i + 1 < str.length ? CHARS[(bitmap >> 6) & 63] : "=") +
++      (i + 2 < str.length ? CHARS[bitmap & 63] : "=");
+   }
+   return output;
+ }
+@@ -32,18 +41,19 @@ export function btoaPolyfill(str) {
+  */
+ export function atobPolyfill(str) {
+   if (typeof atob === "function") return atob(str);
+-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+-  str = String(str).replace(/=+$/, "");
++  str = String(str).replace(/[\t\n\f\r ]/g, "");
++  if (str.length % 4 === 0) str = str.replace(/==?$/, "");
++  if (str.length % 4 === 1 || /[^A-Za-z0-9+/]/.test(str)) throw invalidCharacter();
+   let output = "";
+-  for (let i = 0; i < str.length; i += 4) {
+-    const enc1 = chars.indexOf(str.charAt(i));
+-    const enc2 = chars.indexOf(str.charAt(i + 1));
+-    const enc3 = chars.indexOf(str.charAt(i + 2));
+-    const enc4 = chars.indexOf(str.charAt(i + 3));
+-    const bitmap = (enc1 << 18) | (enc2 << 12) | ((enc3 & 63) << 6) | (enc4 & 63);
+-    output += String.fromCharCode((bitmap >> 16) & 255);
+-    if (i + 2 < str.length) output += String.fromCharCode((bitmap >> 8) & 255);
+-    if (i + 3 < str.length) output += String.fromCharCode(bitmap & 255);
++  let buffer = 0;
++  let bits = 0;
++  for (const char of str) {
++    buffer = ((buffer << 6) | CHARS.indexOf(char)) & 0xffffff;
++    bits += 6;
++    if (bits >= 8) {
++      bits -= 8;
++      output += String.fromCharCode((buffer >> bits) & 255);
++    }
+   }
+   return output;
+ }
+diff --git a/src/web/browser-apis.js b/src/web/browser-apis.js
+index 43460a1..b5aeafb 100644
+--- a/src/web/browser-apis.js
++++ b/src/web/browser-apis.js
+@@ -41,5 +41,6 @@ export * from "./core.js";
+ export * from "./request-animation-frame.js";
+ export * from "./message-channel.js";
+ export * from "./base64.js";
++export * from "./canvas.js";
+ export * from "./custom-elements.js";
+ export * from "./install.js";
+diff --git a/src/web/canvas.js b/src/web/canvas.js
+new file mode 100644
+index 0000000..5994809
+--- /dev/null
++++ b/src/web/canvas.js
+@@ -0,0 +1,73 @@
++/**
++ * @module canvas
++ * Native canvas first. In Node, falls back to the optional `canvas` package
++ * (node-canvas); CrossJS does not rasterize in JavaScript.
++ */
++import { createOptionalLoader } from "../util/optional-import.mjs";
++import { DOMMatrix, DOMPoint } from "./geometry.js";
++
++export { DOMMatrix, DOMPoint };
++
++// A variable specifier keeps bundlers from requiring the optional package.
++const nativeCanvas = createOptionalLoader();
++const packageName = "canvas";
++const importCanvas = () => import(/* @vite-ignore */ /* webpackIgnore: true */ packageName);
++
++export function canvasSupport(target = globalThis) {
++  return {
++    OffscreenCanvas: typeof target.OffscreenCanvas === "function",
++    HTMLCanvasElement: typeof target.document?.createElement === "function",
++    DOMMatrix: typeof target.DOMMatrix === "function",
++    DOMPoint: typeof target.DOMPoint === "function"
++  };
++}
++
++/**
++ * @param {number} width
++ * @param {number} height
++ * @param {{ target?: any, importer?: () => Promise<any> }} [options]
++ * @returns {Promise<any>} an OffscreenCanvas, canvas element or node-canvas Canvas
++ */
++export async function createCanvas(width, height, { target = globalThis, importer = importCanvas } = {}) {
++  for (const n of [width, height]) {
++    if (!Number.isInteger(n) || n < 0) throw new RangeError("Canvas dimensions must be non-negative integers");
++  }
++  if (typeof target.OffscreenCanvas === "function") return new target.OffscreenCanvas(width, height);
++  if (typeof target.document?.createElement === "function") {
++    const canvas = target.document.createElement("canvas");
++    canvas.width = width;
++    canvas.height = height;
++    return canvas;
++  }
++  const { module, error } = await nativeCanvas.load(importer);
++  const create = module?.createCanvas || module?.default?.createCanvas;
++  if (!create) throw new Error(`No native canvas; install the optional "canvas" package. ${error || ""}`.trim());
++  return create(width, height);
++}
++
++/**
++ * Encode any canvas returned by createCanvas() as PNG bytes.
++ * @param {any} canvas
++ * @returns {Promise<Uint8Array>}
++ */
++export async function canvasToPNG(canvas) {
++  let blob;
++  if (typeof canvas?.convertToBlob === "function") blob = await canvas.convertToBlob({ type: "image/png" });
++  else if (typeof canvas?.toBlob === "function") {
++    blob = await new Promise((resolve, reject) =>
++      canvas.toBlob(b => (b ? resolve(b) : reject(new Error("Canvas encoding failed"))), "image/png"));
++  } else if (typeof canvas?.toBuffer === "function") return new Uint8Array(canvas.toBuffer("image/png"));
++  else throw new TypeError("Unsupported canvas object");
++  return new Uint8Array(await blob.arrayBuffer());
++}
++
++export function installCanvas(target = globalThis) {
++  const installed = [];
++  for (const [name, value] of [["DOMMatrix", DOMMatrix], ["DOMPoint", DOMPoint]]) {
++    if (typeof target[name] !== "function") {
++      target[name] = value;
++      installed.push(name);
++    }
++  }
++  return { installed };
++}
+diff --git a/src/web/cjs/canvas.cjs b/src/web/cjs/canvas.cjs
+new file mode 100644
+index 0000000..f57b56d
+--- /dev/null
++++ b/src/web/cjs/canvas.cjs
+@@ -0,0 +1,2 @@
++'use strict';
++module.exports = import('../canvas.js');
+diff --git a/src/web/docs/API.md b/src/web/docs/API.md
+index 4a0e356..9587386 100644
+--- a/src/web/docs/API.md
++++ b/src/web/docs/API.md
+@@ -13,6 +13,8 @@ _Auto-generated from JSDoc and exports in `src/web/`._
+ | `btoaPolyfill` | base64 | `base64.js` |
+ | `ByteLengthQueuingStrategy` | streams-min | `streams-min.js` |
+ | `cached` | resolver-cache | `resolver-cache.js` |
++| `canvasSupport` | canvas | `canvas.js` |
++| `canvasToPNG` | canvas | `canvas.js` |
+ | `clearResolverCache` | resolver-cache | `resolver-cache.js` |
+ | `closest` | dom-traversal | `dom-traversal.js` |
+ | `compileWasm` | wasm | `wasm.js` |
+@@ -22,6 +24,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
+ | `createBlob` | blob | `blob.js` |
+ | `createBroadcastChannel` | broadcast-channel | `broadcast-channel.js` |
+ | `createCacheAdapter` | cache | `cache.js` |
++| `createCanvas` | canvas | `canvas.js` |
+ | `createComment` | dom-min | `dom-min.js` |
+ | `createCustomElementRegistry` | custom-elements | `custom-elements.js` |
+ | `createDocument` | dom-min | `dom-min.js` |
+@@ -91,6 +94,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
+ | `installBase64` | base64 | `base64.js` |
+ | `installBlob` | blob | `blob.js` |
+ | `installBroadcastChannel` | broadcast-channel | `broadcast-channel.js` |
++| `installCanvas` | canvas | `canvas.js` |
+ | `installCustomElements` | custom-elements | `custom-elements.js` |
+ | `installDawnGpu` | webgpu | `webgpu.js` |
+ | `installDomMin` | dom-min | `dom-min.js` |
+@@ -204,7 +208,7 @@ atob / btoa polyfills for non-browser runtimes.
+ #### btoaPolyfill
+ 
+ ```
+-@param {string} str
++@param {string} str characters in the range U+0000-U+00FF
+ @returns {string}
+ /
+ ```
+@@ -257,6 +261,40 @@ Cache Storage adapter. Does not emulate HTTP cache semantics when unavailable.
+ Cache Storage adapter. Does not emulate HTTP cache semantics when unavailable. */
+ ```
+ 
++### `canvas.js` (canvas)
++
++Native canvas first. In Node, falls back to the optional `canvas` package (node-canvas); CrossJS does not rasterize in JavaScript.
++
++**Functions:** `canvasSupport`, `createCanvas`, `canvasToPNG`, `installCanvas`
++
++#### DOMPoint
++
++```
++@module canvas
++Native canvas first. In Node, falls back to the optional `canvas` package
++(node-canvas); CrossJS does not rasterize in JavaScript.
++/
++```
++
++#### createCanvas
++
++```
++@param {number} width
++@param {number} height
++@param {{ target?: any, importer?: () => Promise<any> }} [options]
++@returns {Promise<any>} an OffscreenCanvas, canvas element or node-canvas Canvas
++/
++```
++
++#### canvasToPNG
++
++```
++Encode any canvas returned by createCanvas() as PNG bytes.
++@param {any} canvas
++@returns {Promise<Uint8Array>}
++/
++```
++
+ ### `core.js` (core)
+ 
+ Lightweight entry: install + featureReport + common pure-JS APIs. Does not re-export platform/undici (use main barrel or /platform for those).
+@@ -348,7 +386,7 @@ These helpers do not replace native browser implementations.
+ 
+ ### `encoding.js` (encoding)
+ 
+-TextEncoder / TextDecoder pure-JS fallbacks (UTF-8 only). Prefer native implementations.
++TextEncoder / TextDecoder pure-JS fallbacks (UTF-8 only). Native first; the fallback is the shared web/polyfills/text-encoding implementation.
+ 
+ **Functions:** `encodingSupport`, `createTextEncoder`, `createTextDecoder`, `installEncoding`
+ 
+@@ -356,7 +394,7 @@ TextEncoder / TextDecoder pure-JS fallbacks (UTF-8 only). Prefer native implemen
+ 
+ ```
+ TextEncoder / TextDecoder pure-JS fallbacks (UTF-8 only).
+-Prefer native implementations.
++Native first; the fallback is the shared web/polyfills/text-encoding implementation.
+ /
+ ```
+ 
+@@ -435,6 +473,17 @@ Still requires a real fetch implementation for network I/O.
+ FormData pure-JS — expanded subset (multipart toBlob, iterate, getAll) */
+ ```
+ 
++### `geometry.js` (geometry)
++
++#### (see file)
++
++```
++Instantiates a DOMMatrix, bypassing the constructor.
++@param {Float64Array} values Value to assign to `_values`. This is assigned
++  without copying (okay because all usages are followed by a  multiply).
++/
++```
++
+ ### `headers.js` (headers)
+ 
+ Headers polyfill (Fetch standard, pure JS). Prefer native Headers when present.
+diff --git a/src/web/encoding.js b/src/web/encoding.js
+index 0432dd4..31ca175 100644
+--- a/src/web/encoding.js
++++ b/src/web/encoding.js
+@@ -1,7 +1,9 @@
+ /**
+  * TextEncoder / TextDecoder pure-JS fallbacks (UTF-8 only).
+- * Prefer native implementations.
++ * Native first; the fallback is the shared web/polyfills/text-encoding implementation.
+  */
++import polyfill from "./polyfills/text-encoding.mjs";
++
+ export function encodingSupport(target = globalThis) {
+   return {
+     TextEncoder: typeof target.TextEncoder === "function",
+@@ -9,146 +11,24 @@ export function encodingSupport(target = globalThis) {
+   };
+ }
+ 
++const encoderClass = () => (typeof TextEncoder === "function" ? TextEncoder : polyfill.TextEncoder);
++const decoderClass = () => (typeof TextDecoder === "function" ? TextDecoder : polyfill.TextDecoder);
++
+ export function createTextEncoder() {
+-  return {
+-    encoding: "utf-8",
+-    encode(str = "") {
+-      str = String(str);
+-      // Prefer native if available on this realm
+-      if (typeof TextEncoder === "function") {
+-        return new TextEncoder().encode(str);
+-      }
+-      const bytes = [];
+-      for (let i = 0; i < str.length; i++) {
+-        let code = str.charCodeAt(i);
+-        if (code >= 0xd800 && code <= 0xdbff && i + 1 < str.length) {
+-          const low = str.charCodeAt(i + 1);
+-          if (low >= 0xdc00 && low <= 0xdfff) {
+-            code = 0x10000 + ((code - 0xd800) << 10) + (low - 0xdc00);
+-            i++;
+-          }
+-        }
+-        if (code <= 0x7f) bytes.push(code);
+-        else if (code <= 0x7ff) {
+-          bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+-        } else if (code <= 0xffff) {
+-          bytes.push(
+-            0xe0 | (code >> 12),
+-            0x80 | ((code >> 6) & 0x3f),
+-            0x80 | (code & 0x3f)
+-          );
+-        } else {
+-          bytes.push(
+-            0xf0 | (code >> 18),
+-            0x80 | ((code >> 12) & 0x3f),
+-            0x80 | ((code >> 6) & 0x3f),
+-            0x80 | (code & 0x3f)
+-          );
+-        }
+-      }
+-      return new Uint8Array(bytes);
+-    },
+-    encodeInto(str, dest) {
+-      const encoded = this.encode(str);
+-      const len = Math.min(encoded.length, dest.length);
+-      dest.set(encoded.subarray(0, len));
+-      return { read: str.length, written: len };
+-    }
+-  };
++  return new (encoderClass())();
+ }
+ 
+ export function createTextDecoder(label = "utf-8", options = {}) {
+-  const fatal = !!options.fatal;
+-  const ignoreBOM = !!options.ignoreBOM;
+-  if (String(label).toLowerCase().replace(/[_ ]/g, "-") !== "utf-8" &&
+-      String(label).toLowerCase() !== "utf8" &&
+-      String(label).toLowerCase() !== "unicode-1-1-utf-8") {
+-    // Only UTF-8 supported in pure-JS path
+-  }
+-  return {
+-    encoding: "utf-8",
+-    fatal,
+-    ignoreBOM,
+-    decode(input, opts = {}) {
+-      if (typeof TextDecoder === "function") {
+-        return new TextDecoder("utf-8", { fatal, ignoreBOM }).decode(input, opts);
+-      }
+-      const stream = !!opts.stream;
+-      void stream; // streaming state not kept in this minimal fallback
+-      const bytes =
+-        input == null
+-          ? new Uint8Array()
+-          : input instanceof Uint8Array
+-            ? input
+-            : new Uint8Array(input);
+-      let i = 0;
+-      if (!ignoreBOM && bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+-        i = 3;
+-      }
+-      const out = [];
+-      while (i < bytes.length) {
+-        const b0 = bytes[i++];
+-        let code;
+-        if (b0 <= 0x7f) code = b0;
+-        else if ((b0 & 0xe0) === 0xc0 && i < bytes.length) {
+-          code = ((b0 & 0x1f) << 6) | (bytes[i++] & 0x3f);
+-        } else if ((b0 & 0xf0) === 0xe0 && i + 1 < bytes.length) {
+-          code = ((b0 & 0x0f) << 12) | ((bytes[i++] & 0x3f) << 6) | (bytes[i++] & 0x3f);
+-        } else if ((b0 & 0xf8) === 0xf0 && i + 2 < bytes.length) {
+-          code =
+-            ((b0 & 0x07) << 18) |
+-            ((bytes[i++] & 0x3f) << 12) |
+-            ((bytes[i++] & 0x3f) << 6) |
+-            (bytes[i++] & 0x3f);
+-        } else if (fatal) {
+-          throw new TypeError("Invalid UTF-8");
+-        } else {
+-          code = 0xfffd;
+-        }
+-        if (code > 0xffff) {
+-          code -= 0x10000;
+-          out.push(String.fromCharCode(0xd800 + (code >> 10), 0xdc00 + (code & 0x3ff)));
+-        } else {
+-          out.push(String.fromCharCode(code));
+-        }
+-      }
+-      return out.join("");
+-    }
+-  };
++  return new (decoderClass())(label, options);
+ }
+ 
+ export function installEncoding(target = globalThis) {
+   const installed = [];
+-  if (typeof target.TextEncoder !== "function") {
+-    target.TextEncoder = class TextEncoder {
+-      get encoding() {
+-        return "utf-8";
+-      }
+-      encode(s) {
+-        return createTextEncoder().encode(s);
+-      }
+-      encodeInto(s, d) {
+-        return createTextEncoder().encodeInto(s, d);
+-      }
+-    };
+-    installed.push("TextEncoder");
+-  }
+-  if (typeof target.TextDecoder !== "function") {
+-    target.TextDecoder = class TextDecoder {
+-      #label;
+-      #opts;
+-      constructor(label, opts) {
+-        this.#label = label;
+-        this.#opts = opts;
+-      }
+-      get encoding() {
+-        return "utf-8";
+-      }
+-      decode(input, opts) {
+-        return createTextDecoder(this.#label, this.#opts).decode(input, opts);
+-      }
+-    };
+-    installed.push("TextDecoder");
++  for (const name of ["TextEncoder", "TextDecoder"]) {
++    if (typeof target[name] !== "function") {
++      target[name] = polyfill[name];
++      installed.push(name);
++    }
+   }
+   return { installed };
+ }
+diff --git a/src/web/geometry.js b/src/web/geometry.js
+new file mode 100644
+index 0000000..fc01377
+--- /dev/null
++++ b/src/web/geometry.js
+@@ -0,0 +1,679 @@
++// GENERATED from src/web/vendor/node-canvas/DOMMatrix.js by scripts/build-canvas.cjs. Do not edit.
++// Copyright the node-canvas authors. MIT license: see src/web/vendor/node-canvas/LICENSE.
++
++const util = { inspect: { custom: Symbol.for('nodejs.util.inspect.custom') } }
++
++// DOMMatrix per https://drafts.fxtf.org/geometry/#DOMMatrix
++
++class DOMPoint {
++  constructor (x, y, z, w) {
++    if (typeof x === 'object' && x !== null) {
++      w = x.w
++      z = x.z
++      y = x.y
++      x = x.x
++    }
++    this.x = typeof x === 'number' ? x : 0
++    this.y = typeof y === 'number' ? y : 0
++    this.z = typeof z === 'number' ? z : 0
++    this.w = typeof w === 'number' ? w : 1
++  }
++
++  matrixTransform(init) {
++    // TODO: this next line is wrong. matrixTransform is supposed to only take
++    // an object with the DOMMatrix properties called DOMMatrixInit
++    const m = init instanceof DOMMatrix ? init : new DOMMatrix(init)
++    return m.transformPoint(this)
++  }
++
++  toJSON() {
++    return {
++      x: this.x,
++      y: this.y,
++      z: this.z,
++      w: this.w
++    }
++  }
++
++  static fromPoint(other) {
++    return new this(other.x, other.y, other.z, other.w)
++  }
++}
++
++// Constants to index into _values (col-major)
++const M11 = 0; const M12 = 1; const M13 = 2; const M14 = 3
++const M21 = 4; const M22 = 5; const M23 = 6; const M24 = 7
++const M31 = 8; const M32 = 9; const M33 = 10; const M34 = 11
++const M41 = 12; const M42 = 13; const M43 = 14; const M44 = 15
++
++const DEGREE_PER_RAD = 180 / Math.PI
++const RAD_PER_DEGREE = Math.PI / 180
++
++function parseMatrix (init) {
++  let parsed = init.replace('matrix(', '')
++  parsed = parsed.split(',', 7) // 6 + 1 to handle too many params
++  if (parsed.length !== 6) throw new Error(`Failed to parse ${init}`)
++  parsed = parsed.map(parseFloat)
++  return [
++    parsed[0], parsed[1], 0, 0,
++    parsed[2], parsed[3], 0, 0,
++    0, 0, 1, 0,
++    parsed[4], parsed[5], 0, 1
++  ]
++}
++
++function parseMatrix3d (init) {
++  let parsed = init.replace('matrix3d(', '')
++  parsed = parsed.split(',', 17) // 16 + 1 to handle too many params
++  if (parsed.length !== 16) throw new Error(`Failed to parse ${init}`)
++  return parsed.map(parseFloat)
++}
++
++function parseTransform (tform) {
++  const type = tform.split('(', 1)[0]
++  switch (type) {
++    case 'matrix':
++      return parseMatrix(tform)
++    case 'matrix3d':
++      return parseMatrix3d(tform)
++    // TODO This is supposed to support any CSS transform value.
++    default:
++      throw new Error(`${type} parsing not implemented`)
++  }
++}
++
++class DOMMatrix {
++  constructor (init) {
++    this._is2D = true
++    this._values = new Float64Array([
++      1, 0, 0, 0,
++      0, 1, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ])
++
++    let i
++
++    if (typeof init === 'string') { // parse CSS transformList
++      if (init === '') return // default identity matrix
++      const tforms = init.split(/\)\s+/, 20).map(parseTransform)
++      if (tforms.length === 0) return
++      init = tforms[0]
++      for (i = 1; i < tforms.length; i++) init = multiply(tforms[i], init)
++    }
++
++    i = 0
++    if (init && init.length === 6) {
++      setNumber2D(this, M11, init[i++])
++      setNumber2D(this, M12, init[i++])
++      setNumber2D(this, M21, init[i++])
++      setNumber2D(this, M22, init[i++])
++      setNumber2D(this, M41, init[i++])
++      setNumber2D(this, M42, init[i++])
++    } else if (init && init.length === 16) {
++      setNumber2D(this, M11, init[i++])
++      setNumber2D(this, M12, init[i++])
++      setNumber3D(this, M13, init[i++])
++      setNumber3D(this, M14, init[i++])
++      setNumber2D(this, M21, init[i++])
++      setNumber2D(this, M22, init[i++])
++      setNumber3D(this, M23, init[i++])
++      setNumber3D(this, M24, init[i++])
++      setNumber3D(this, M31, init[i++])
++      setNumber3D(this, M32, init[i++])
++      setNumber3D(this, M33, init[i++])
++      setNumber3D(this, M34, init[i++])
++      setNumber2D(this, M41, init[i++])
++      setNumber2D(this, M42, init[i++])
++      setNumber3D(this, M43, init[i++])
++      setNumber3D(this, M44, init[i])
++    } else if (init !== undefined) {
++      throw new TypeError('Expected string or array.')
++    }
++  }
++
++  toString () {
++    return this.is2D
++      ? `matrix(${this.a}, ${this.b}, ${this.c}, ${this.d}, ${this.e}, ${this.f})`
++      : `matrix3d(${this._values.join(', ')})`
++  }
++
++  multiply (other) {
++    return newInstance(this._values, this._is2D).multiplySelf(other)
++  }
++
++  multiplySelf (other) {
++    this._values = multiply(other._values, this._values)
++    if (!other.is2D) this._is2D = false
++    return this
++  }
++
++  preMultiplySelf (other) {
++    this._values = multiply(this._values, other._values)
++    if (!other.is2D) this._is2D = false
++    return this
++  }
++
++  translate (tx, ty, tz) {
++    return newInstance(this._values, this._is2D).translateSelf(tx, ty, tz)
++  }
++
++  translateSelf (tx, ty, tz) {
++    if (typeof tx !== 'number') tx = 0
++    if (typeof ty !== 'number') ty = 0
++    if (typeof tz !== 'number') tz = 0
++    this._values = multiply([
++      1, 0, 0, 0,
++      0, 1, 0, 0,
++      0, 0, 1, 0,
++      tx, ty, tz, 1
++    ], this._values)
++    if (tz !== 0) this._is2D = false
++    return this
++  }
++
++  scale (scaleX, scaleY, scaleZ, originX, originY, originZ) {
++    return newInstance(this._values, this._is2D).scaleSelf(scaleX, scaleY, scaleZ, originX, originY, originZ)
++  }
++
++  scale3d (scale, originX, originY, originZ) {
++    return newInstance(this._values, this._is2D).scale3dSelf(scale, originX, originY, originZ)
++  }
++
++  scale3dSelf (scale, originX, originY, originZ) {
++    return this.scaleSelf(scale, scale, scale, originX, originY, originZ)
++  }
++
++  /**
++   * @deprecated
++   */
++  scaleNonUniform(scaleX, scaleY) {
++    return this.scale(scaleX, scaleY)
++  }
++
++  scaleSelf (scaleX, scaleY, scaleZ, originX, originY, originZ) {
++    // Not redundant with translate's checks because we need to negate the values later.
++    if (typeof originX !== 'number') originX = 0
++    if (typeof originY !== 'number') originY = 0
++    if (typeof originZ !== 'number') originZ = 0
++    this.translateSelf(originX, originY, originZ)
++    if (typeof scaleX !== 'number') scaleX = 1
++    if (typeof scaleY !== 'number') scaleY = scaleX
++    if (typeof scaleZ !== 'number') scaleZ = 1
++    this._values = multiply([
++      scaleX, 0, 0, 0,
++      0, scaleY, 0, 0,
++      0, 0, scaleZ, 0,
++      0, 0, 0, 1
++    ], this._values)
++    this.translateSelf(-originX, -originY, -originZ)
++    if (scaleZ !== 1 || originZ !== 0) this._is2D = false
++    return this
++  }
++
++  rotateFromVector (x, y) {
++    return newInstance(this._values, this._is2D).rotateFromVectorSelf(x, y)
++  }
++
++  rotateFromVectorSelf (x, y) {
++    if (typeof x !== 'number') x = 0
++    if (typeof y !== 'number') y = 0
++    const theta = (x === 0 && y === 0) ? 0 : Math.atan2(y, x) * DEGREE_PER_RAD
++    return this.rotateSelf(theta)
++  }
++
++  rotate (rotX, rotY, rotZ) {
++    return newInstance(this._values, this._is2D).rotateSelf(rotX, rotY, rotZ)
++  }
++
++  rotateSelf (rotX, rotY, rotZ) {
++    if (rotY === undefined && rotZ === undefined) {
++      rotZ = rotX
++      rotX = rotY = 0
++    }
++    if (typeof rotY !== 'number') rotY = 0
++    if (typeof rotZ !== 'number') rotZ = 0
++    if (rotX !== 0 || rotY !== 0) this._is2D = false
++    rotX *= RAD_PER_DEGREE
++    rotY *= RAD_PER_DEGREE
++    rotZ *= RAD_PER_DEGREE
++    let c, s
++    c = Math.cos(rotZ)
++    s = Math.sin(rotZ)
++    this._values = multiply([
++      c, s, 0, 0,
++      -s, c, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ], this._values)
++    c = Math.cos(rotY)
++    s = Math.sin(rotY)
++    this._values = multiply([
++      c, 0, -s, 0,
++      0, 1, 0, 0,
++      s, 0, c, 0,
++      0, 0, 0, 1
++    ], this._values)
++    c = Math.cos(rotX)
++    s = Math.sin(rotX)
++    this._values = multiply([
++      1, 0, 0, 0,
++      0, c, s, 0,
++      0, -s, c, 0,
++      0, 0, 0, 1
++    ], this._values)
++    return this
++  }
++
++  rotateAxisAngle (x, y, z, angle) {
++    return newInstance(this._values, this._is2D).rotateAxisAngleSelf(x, y, z, angle)
++  }
++
++  rotateAxisAngleSelf (x, y, z, angle) {
++    if (typeof x !== 'number') x = 0
++    if (typeof y !== 'number') y = 0
++    if (typeof z !== 'number') z = 0
++    // Normalize axis
++    const length = Math.sqrt(x * x + y * y + z * z)
++    if (length === 0) return this
++    if (length !== 1) {
++      x /= length
++      y /= length
++      z /= length
++    }
++    angle *= RAD_PER_DEGREE
++    const c = Math.cos(angle)
++    const s = Math.sin(angle)
++    const t = 1 - c
++    const tx = t * x
++    const ty = t * y
++    // NB: This is the generic transform. If the axis is a major axis, there are
++    // faster transforms.
++    this._values = multiply([
++      tx * x + c, tx * y + s * z, tx * z - s * y, 0,
++      tx * y - s * z, ty * y + c, ty * z + s * x, 0,
++      tx * z + s * y, ty * z - s * x, t * z * z + c, 0,
++      0, 0, 0, 1
++    ], this._values)
++    if (x !== 0 || y !== 0) this._is2D = false
++    return this
++  }
++
++  skewX (sx) {
++    return newInstance(this._values, this._is2D).skewXSelf(sx)
++  }
++
++  skewXSelf (sx) {
++    if (typeof sx !== 'number') return this
++    const t = Math.tan(sx * RAD_PER_DEGREE)
++    this._values = multiply([
++      1, 0, 0, 0,
++      t, 1, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ], this._values)
++    return this
++  }
++
++  skewY (sy) {
++    return newInstance(this._values, this._is2D).skewYSelf(sy)
++  }
++
++  skewYSelf (sy) {
++    if (typeof sy !== 'number') return this
++    const t = Math.tan(sy * RAD_PER_DEGREE)
++    this._values = multiply([
++      1, t, 0, 0,
++      0, 1, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ], this._values)
++    return this
++  }
++
++  flipX () {
++    return newInstance(multiply([
++      -1, 0, 0, 0,
++      0, 1, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ], this._values))
++  }
++
++  flipY () {
++    return newInstance(multiply([
++      1, 0, 0, 0,
++      0, -1, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ], this._values))
++  }
++
++  inverse () {
++    return newInstance(this._values, this._is2D).invertSelf()
++  }
++
++  invertSelf () {
++    const m = this._values
++    const inv = m.map(v => 0)
++
++    inv[0] = m[5] * m[10] * m[15] -
++            m[5] * m[11] * m[14] -
++            m[9] * m[6] * m[15] +
++            m[9] * m[7] * m[14] +
++            m[13] * m[6] * m[11] -
++            m[13] * m[7] * m[10]
++
++    inv[4] = -m[4] * m[10] * m[15] +
++            m[4] * m[11] * m[14] +
++            m[8] * m[6] * m[15] -
++            m[8] * m[7] * m[14] -
++            m[12] * m[6] * m[11] +
++            m[12] * m[7] * m[10]
++
++    inv[8] = m[4] * m[9] * m[15] -
++            m[4] * m[11] * m[13] -
++            m[8] * m[5] * m[15] +
++            m[8] * m[7] * m[13] +
++            m[12] * m[5] * m[11] -
++            m[12] * m[7] * m[9]
++
++    inv[12] = -m[4] * m[9] * m[14] +
++            m[4] * m[10] * m[13] +
++            m[8] * m[5] * m[14] -
++            m[8] * m[6] * m[13] -
++            m[12] * m[5] * m[10] +
++            m[12] * m[6] * m[9]
++
++    // If the determinant is zero, this matrix cannot be inverted, and all
++    // values should be set to NaN, with the is2D flag set to false.
++
++    const det = m[0] * inv[0] + m[1] * inv[4] + m[2] * inv[8] + m[3] * inv[12]
++
++    if (det === 0) {
++      this._values = m.map(v => NaN)
++      this._is2D = false
++      return this
++    }
++
++    inv[1] = -m[1] * m[10] * m[15] +
++            m[1] * m[11] * m[14] +
++            m[9] * m[2] * m[15] -
++            m[9] * m[3] * m[14] -
++            m[13] * m[2] * m[11] +
++            m[13] * m[3] * m[10]
++
++    inv[5] = m[0] * m[10] * m[15] -
++            m[0] * m[11] * m[14] -
++            m[8] * m[2] * m[15] +
++            m[8] * m[3] * m[14] +
++            m[12] * m[2] * m[11] -
++            m[12] * m[3] * m[10]
++
++    inv[9] = -m[0] * m[9] * m[15] +
++            m[0] * m[11] * m[13] +
++            m[8] * m[1] * m[15] -
++            m[8] * m[3] * m[13] -
++            m[12] * m[1] * m[11] +
++            m[12] * m[3] * m[9]
++
++    inv[13] = m[0] * m[9] * m[14] -
++            m[0] * m[10] * m[13] -
++            m[8] * m[1] * m[14] +
++            m[8] * m[2] * m[13] +
++            m[12] * m[1] * m[10] -
++            m[12] * m[2] * m[9]
++
++    inv[2] = m[1] * m[6] * m[15] -
++            m[1] * m[7] * m[14] -
++            m[5] * m[2] * m[15] +
++            m[5] * m[3] * m[14] +
++            m[13] * m[2] * m[7] -
++            m[13] * m[3] * m[6]
++
++    inv[6] = -m[0] * m[6] * m[15] +
++            m[0] * m[7] * m[14] +
++            m[4] * m[2] * m[15] -
++            m[4] * m[3] * m[14] -
++            m[12] * m[2] * m[7] +
++            m[12] * m[3] * m[6]
++
++    inv[10] = m[0] * m[5] * m[15] -
++            m[0] * m[7] * m[13] -
++            m[4] * m[1] * m[15] +
++            m[4] * m[3] * m[13] +
++            m[12] * m[1] * m[7] -
++            m[12] * m[3] * m[5]
++
++    inv[14] = -m[0] * m[5] * m[14] +
++            m[0] * m[6] * m[13] +
++            m[4] * m[1] * m[14] -
++            m[4] * m[2] * m[13] -
++            m[12] * m[1] * m[6] +
++            m[12] * m[2] * m[5]
++
++    inv[3] = -m[1] * m[6] * m[11] +
++            m[1] * m[7] * m[10] +
++            m[5] * m[2] * m[11] -
++            m[5] * m[3] * m[10] -
++            m[9] * m[2] * m[7] +
++            m[9] * m[3] * m[6]
++
++    inv[7] = m[0] * m[6] * m[11] -
++            m[0] * m[7] * m[10] -
++            m[4] * m[2] * m[11] +
++            m[4] * m[3] * m[10] +
++            m[8] * m[2] * m[7] -
++            m[8] * m[3] * m[6]
++
++    inv[11] = -m[0] * m[5] * m[11] +
++            m[0] * m[7] * m[9] +
++            m[4] * m[1] * m[11] -
++            m[4] * m[3] * m[9] -
++            m[8] * m[1] * m[7] +
++            m[8] * m[3] * m[5]
++
++    inv[15] = m[0] * m[5] * m[10] -
++            m[0] * m[6] * m[9] -
++            m[4] * m[1] * m[10] +
++            m[4] * m[2] * m[9] +
++            m[8] * m[1] * m[6] -
++            m[8] * m[2] * m[5]
++
++    inv.forEach((v, i) => { inv[i] = v / det })
++    this._values = inv
++    return this
++  }
++
++  setMatrixValue (transformList) {
++    const temp = new DOMMatrix(transformList)
++    this._values = temp._values
++    this._is2D = temp._is2D
++    return this
++  }
++
++  transformPoint (point) {
++    point = new DOMPoint(point)
++    const x = point.x
++    const y = point.y
++    const z = point.z
++    const w = point.w
++    const values = this._values
++    const nx = values[M11] * x + values[M21] * y + values[M31] * z + values[M41] * w
++    const ny = values[M12] * x + values[M22] * y + values[M32] * z + values[M42] * w
++    const nz = values[M13] * x + values[M23] * y + values[M33] * z + values[M43] * w
++    const nw = values[M14] * x + values[M24] * y + values[M34] * z + values[M44] * w
++    return new DOMPoint(nx, ny, nz, nw)
++  }
++
++  toFloat32Array () {
++    return Float32Array.from(this._values)
++  }
++
++  toFloat64Array () {
++    return this._values.slice(0)
++  }
++
++  static fromMatrix (init) {
++    if (!(init instanceof DOMMatrix)) throw new TypeError('Expected DOMMatrix')
++    return new DOMMatrix(init._values)
++  }
++
++  static fromFloat32Array (init) {
++    if (!(init instanceof Float32Array)) throw new TypeError('Expected Float32Array')
++    return new DOMMatrix(init)
++  }
++
++  static fromFloat64Array (init) {
++    if (!(init instanceof Float64Array)) throw new TypeError('Expected Float64Array')
++    return new DOMMatrix(init)
++  }
++
++  [util.inspect.custom] (depth, options) {
++    if (depth < 0) return '[DOMMatrix]'
++
++    return `DOMMatrix [
++      a: ${this.a}
++      b: ${this.b}
++      c: ${this.c}
++      d: ${this.d}
++      e: ${this.e}
++      f: ${this.f}
++      m11: ${this.m11}
++      m12: ${this.m12}
++      m13: ${this.m13}
++      m14: ${this.m14}
++      m21: ${this.m21}
++      m22: ${this.m22}
++      m23: ${this.m23}
++      m24: ${this.m24}
++      m31: ${this.m31}
++      m32: ${this.m32}
++      m33: ${this.m33}
++      m34: ${this.m34}
++      m41: ${this.m41}
++      m42: ${this.m42}
++      m43: ${this.m43}
++      m44: ${this.m44}
++      is2D: ${this.is2D}
++      isIdentity: ${this.isIdentity} ]`
++  }
++}
++
++/**
++ * Checks that `value` is a number and sets the value.
++ */
++function setNumber2D (receiver, index, value) {
++  if (typeof value !== 'number') throw new TypeError('Expected number')
++  return (receiver._values[index] = value)
++}
++
++/**
++ * Checks that `value` is a number, sets `_is2D = false` if necessary and sets
++ * the value.
++ */
++function setNumber3D (receiver, index, value) {
++  if (typeof value !== 'number') throw new TypeError('Expected number')
++  if (index === M33 || index === M44) {
++    if (value !== 1) receiver._is2D = false
++  } else if (value !== 0) receiver._is2D = false
++  return (receiver._values[index] = value)
++}
++
++Object.defineProperties(DOMMatrix.prototype, {
++  m11: { get () { return this._values[M11] }, set (v) { return setNumber2D(this, M11, v) } },
++  m12: { get () { return this._values[M12] }, set (v) { return setNumber2D(this, M12, v) } },
++  m13: { get () { return this._values[M13] }, set (v) { return setNumber3D(this, M13, v) } },
++  m14: { get () { return this._values[M14] }, set (v) { return setNumber3D(this, M14, v) } },
++  m21: { get () { return this._values[M21] }, set (v) { return setNumber2D(this, M21, v) } },
++  m22: { get () { return this._values[M22] }, set (v) { return setNumber2D(this, M22, v) } },
++  m23: { get () { return this._values[M23] }, set (v) { return setNumber3D(this, M23, v) } },
++  m24: { get () { return this._values[M24] }, set (v) { return setNumber3D(this, M24, v) } },
++  m31: { get () { return this._values[M31] }, set (v) { return setNumber3D(this, M31, v) } },
++  m32: { get () { return this._values[M32] }, set (v) { return setNumber3D(this, M32, v) } },
++  m33: { get () { return this._values[M33] }, set (v) { return setNumber3D(this, M33, v) } },
++  m34: { get () { return this._values[M34] }, set (v) { return setNumber3D(this, M34, v) } },
++  m41: { get () { return this._values[M41] }, set (v) { return setNumber2D(this, M41, v) } },
++  m42: { get () { return this._values[M42] }, set (v) { return setNumber2D(this, M42, v) } },
++  m43: { get () { return this._values[M43] }, set (v) { return setNumber3D(this, M43, v) } },
++  m44: { get () { return this._values[M44] }, set (v) { return setNumber3D(this, M44, v) } },
++
++  a: { get () { return this.m11 }, set (v) { return (this.m11 = v) } },
++  b: { get () { return this.m12 }, set (v) { return (this.m12 = v) } },
++  c: { get () { return this.m21 }, set (v) { return (this.m21 = v) } },
++  d: { get () { return this.m22 }, set (v) { return (this.m22 = v) } },
++  e: { get () { return this.m41 }, set (v) { return (this.m41 = v) } },
++  f: { get () { return this.m42 }, set (v) { return (this.m42 = v) } },
++
++  is2D: { get () { return this._is2D } }, // read-only
++
++  isIdentity: {
++    get () {
++      const values = this._values
++      return (values[M11] === 1 && values[M12] === 0 && values[M13] === 0 && values[M14] === 0 &&
++             values[M21] === 0 && values[M22] === 1 && values[M23] === 0 && values[M24] === 0 &&
++             values[M31] === 0 && values[M32] === 0 && values[M33] === 1 && values[M34] === 0 &&
++             values[M41] === 0 && values[M42] === 0 && values[M43] === 0 && values[M44] === 1)
++    }
++  },
++
++  toJSON: {
++    value() {
++      return {
++        a: this.a,
++        b: this.b,
++        c: this.c,
++        d: this.d,
++        e: this.e,
++        f: this.f,
++        m11: this.m11,
++        m12: this.m12,
++        m13: this.m13,
++        m14: this.m14,
++        m21: this.m21,
++        m22: this.m22,
++        m23: this.m23,
++        m24: this.m24,
++        m31: this.m31,
++        m32: this.m32,
++        m33: this.m33,
++        m34: this.m34,
++        m41: this.m41,
++        m42: this.m42,
++        m43: this.m43,
++        m44: this.m44,
++        is2D: this.is2D,
++        isIdentity: this.isIdentity,
++      }
++    }
++  }
++})
++
++/**
++ * Instantiates a DOMMatrix, bypassing the constructor.
++ * @param {Float64Array} values Value to assign to `_values`. This is assigned
++ *   without copying (okay because all usages are followed by a  multiply).
++ */
++function newInstance (values, is2D = true) {
++  const instance = Object.create(DOMMatrix.prototype)
++  instance.constructor = DOMMatrix
++  instance._is2D = is2D
++  instance._values = values
++  return instance
++}
++
++function multiply (A, B) {
++  const dest = new Float64Array(16)
++  for (let i = 0; i < 4; i++) {
++    for (let j = 0; j < 4; j++) {
++      let sum = 0
++      for (let k = 0; k < 4; k++) {
++        sum += A[i * 4 + k] * B[k * 4 + j]
++      }
++      dest[i * 4 + j] = sum
++    }
++  }
++  return dest
++}
++
++export { DOMMatrix, DOMPoint };
+diff --git a/src/web/http-adapters.js b/src/web/http-adapters.js
+index 971d6ff..2696bd0 100644
+--- a/src/web/http-adapters.js
++++ b/src/web/http-adapters.js
+@@ -4,25 +4,13 @@
+  * Undici is an optional external adapter and is never bundled.
+  */
+ import { isNode } from "./node-adapters.js";
++import { createOptionalLoader } from "../util/optional-import.mjs";
+ const importUndici = () => import("undici");
+-const cache = new WeakMap();
+-const pending = new WeakMap();
++const undici = createOptionalLoader(module => ({ module, source: "external-undici" }));
+ 
+ export async function loadExternalUndici(importer = importUndici) {
+   if (!isNode()) return { module: null, source: null, error: "External Undici is Node-only" };
+-  if (cache.has(importer)) return cache.get(importer);
+-  if (pending.has(importer)) return pending.get(importer);
+-  const request = Promise.resolve().then(importer).then(module => {
+-    const result = { module, source: "external-undici" };
+-    cache.set(importer, result);
+-    pending.delete(importer);
+-    return result;
+-  }).catch(error => {
+-    pending.delete(importer);
+-    return { module: null, source: null, error: error?.message || String(error) };
+-  });
+-  pending.set(importer, request);
+-  return request;
++  return undici.load(importer);
+ }
+ export async function getExternalUndiciFetch(importer = importUndici) {
+   const { module, source, error } = await loadExternalUndici(importer);
+@@ -39,6 +27,5 @@ export async function getExternalUndiciWebSocket(importer = importUndici) {
+   return { WebSocket: module.WebSocket, source };
+ }
+ export function resetExternalUndiciCache(importer = importUndici) {
+-  cache.delete(importer);
+-  pending.delete(importer);
++  undici.forget(importer);
+ }
+diff --git a/src/web/install.js b/src/web/install.js
+index 4b31316..fc48d54 100644
+--- a/src/web/install.js
++++ b/src/web/install.js
+@@ -14,6 +14,7 @@ import { structuredCloneSync } from "./structured-clone.js";
+ import { getQueueMicrotask } from "./queue-microtask.js";
+ import { installFormData } from "./formdata.js";
+ import { installBlob } from "./blob.js";
++import { installCanvas } from "./canvas.js";
+ import { installURLPattern } from "./urlpattern-full.js";
+ import { installMinimalStreams } from "./streams-min.js";
+ import { installDomMin, domMinSupport } from "./dom-min.js";
+@@ -104,6 +105,7 @@ export function installAll(target = globalThis, options = {}) {
+   if (!options.skipHeavy) {
+     add(installFormData(target));
+     add(installBlob(target));
++    add(installCanvas(target));
+     add(installURLPattern(target));
+     add(installMinimalStreams(target));
+     add(installXHR(target));
+diff --git a/src/web/vendor/node-canvas/DOMMatrix.js b/src/web/vendor/node-canvas/DOMMatrix.js
+new file mode 100644
+index 0000000..b197f7a
+--- /dev/null
++++ b/src/web/vendor/node-canvas/DOMMatrix.js
+@@ -0,0 +1,678 @@
++'use strict'
++
++const util = require('util')
++
++// DOMMatrix per https://drafts.fxtf.org/geometry/#DOMMatrix
++
++class DOMPoint {
++  constructor (x, y, z, w) {
++    if (typeof x === 'object' && x !== null) {
++      w = x.w
++      z = x.z
++      y = x.y
++      x = x.x
++    }
++    this.x = typeof x === 'number' ? x : 0
++    this.y = typeof y === 'number' ? y : 0
++    this.z = typeof z === 'number' ? z : 0
++    this.w = typeof w === 'number' ? w : 1
++  }
++
++  matrixTransform(init) {
++    // TODO: this next line is wrong. matrixTransform is supposed to only take
++    // an object with the DOMMatrix properties called DOMMatrixInit
++    const m = init instanceof DOMMatrix ? init : new DOMMatrix(init)
++    return m.transformPoint(this)
++  }
++
++  toJSON() {
++    return {
++      x: this.x,
++      y: this.y,
++      z: this.z,
++      w: this.w
++    }
++  }
++
++  static fromPoint(other) {
++    return new this(other.x, other.y, other.z, other.w)
++  }
++}
++
++// Constants to index into _values (col-major)
++const M11 = 0; const M12 = 1; const M13 = 2; const M14 = 3
++const M21 = 4; const M22 = 5; const M23 = 6; const M24 = 7
++const M31 = 8; const M32 = 9; const M33 = 10; const M34 = 11
++const M41 = 12; const M42 = 13; const M43 = 14; const M44 = 15
++
++const DEGREE_PER_RAD = 180 / Math.PI
++const RAD_PER_DEGREE = Math.PI / 180
++
++function parseMatrix (init) {
++  let parsed = init.replace('matrix(', '')
++  parsed = parsed.split(',', 7) // 6 + 1 to handle too many params
++  if (parsed.length !== 6) throw new Error(`Failed to parse ${init}`)
++  parsed = parsed.map(parseFloat)
++  return [
++    parsed[0], parsed[1], 0, 0,
++    parsed[2], parsed[3], 0, 0,
++    0, 0, 1, 0,
++    parsed[4], parsed[5], 0, 1
++  ]
++}
++
++function parseMatrix3d (init) {
++  let parsed = init.replace('matrix3d(', '')
++  parsed = parsed.split(',', 17) // 16 + 1 to handle too many params
++  if (parsed.length !== 16) throw new Error(`Failed to parse ${init}`)
++  return parsed.map(parseFloat)
++}
++
++function parseTransform (tform) {
++  const type = tform.split('(', 1)[0]
++  switch (type) {
++    case 'matrix':
++      return parseMatrix(tform)
++    case 'matrix3d':
++      return parseMatrix3d(tform)
++    // TODO This is supposed to support any CSS transform value.
++    default:
++      throw new Error(`${type} parsing not implemented`)
++  }
++}
++
++class DOMMatrix {
++  constructor (init) {
++    this._is2D = true
++    this._values = new Float64Array([
++      1, 0, 0, 0,
++      0, 1, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ])
++
++    let i
++
++    if (typeof init === 'string') { // parse CSS transformList
++      if (init === '') return // default identity matrix
++      const tforms = init.split(/\)\s+/, 20).map(parseTransform)
++      if (tforms.length === 0) return
++      init = tforms[0]
++      for (i = 1; i < tforms.length; i++) init = multiply(tforms[i], init)
++    }
++
++    i = 0
++    if (init && init.length === 6) {
++      setNumber2D(this, M11, init[i++])
++      setNumber2D(this, M12, init[i++])
++      setNumber2D(this, M21, init[i++])
++      setNumber2D(this, M22, init[i++])
++      setNumber2D(this, M41, init[i++])
++      setNumber2D(this, M42, init[i++])
++    } else if (init && init.length === 16) {
++      setNumber2D(this, M11, init[i++])
++      setNumber2D(this, M12, init[i++])
++      setNumber3D(this, M13, init[i++])
++      setNumber3D(this, M14, init[i++])
++      setNumber2D(this, M21, init[i++])
++      setNumber2D(this, M22, init[i++])
++      setNumber3D(this, M23, init[i++])
++      setNumber3D(this, M24, init[i++])
++      setNumber3D(this, M31, init[i++])
++      setNumber3D(this, M32, init[i++])
++      setNumber3D(this, M33, init[i++])
++      setNumber3D(this, M34, init[i++])
++      setNumber2D(this, M41, init[i++])
++      setNumber2D(this, M42, init[i++])
++      setNumber3D(this, M43, init[i++])
++      setNumber3D(this, M44, init[i])
++    } else if (init !== undefined) {
++      throw new TypeError('Expected string or array.')
++    }
++  }
++
++  toString () {
++    return this.is2D
++      ? `matrix(${this.a}, ${this.b}, ${this.c}, ${this.d}, ${this.e}, ${this.f})`
++      : `matrix3d(${this._values.join(', ')})`
++  }
++
++  multiply (other) {
++    return newInstance(this._values).multiplySelf(other)
++  }
++
++  multiplySelf (other) {
++    this._values = multiply(other._values, this._values)
++    if (!other.is2D) this._is2D = false
++    return this
++  }
++
++  preMultiplySelf (other) {
++    this._values = multiply(this._values, other._values)
++    if (!other.is2D) this._is2D = false
++    return this
++  }
++
++  translate (tx, ty, tz) {
++    return newInstance(this._values).translateSelf(tx, ty, tz)
++  }
++
++  translateSelf (tx, ty, tz) {
++    if (typeof tx !== 'number') tx = 0
++    if (typeof ty !== 'number') ty = 0
++    if (typeof tz !== 'number') tz = 0
++    this._values = multiply([
++      1, 0, 0, 0,
++      0, 1, 0, 0,
++      0, 0, 1, 0,
++      tx, ty, tz, 1
++    ], this._values)
++    if (tz !== 0) this._is2D = false
++    return this
++  }
++
++  scale (scaleX, scaleY, scaleZ, originX, originY, originZ) {
++    return newInstance(this._values).scaleSelf(scaleX, scaleY, scaleZ, originX, originY, originZ)
++  }
++
++  scale3d (scale, originX, originY, originZ) {
++    return newInstance(this._values).scale3dSelf(scale, originX, originY, originZ)
++  }
++
++  scale3dSelf (scale, originX, originY, originZ) {
++    return this.scaleSelf(scale, scale, scale, originX, originY, originZ)
++  }
++
++  /**
++   * @deprecated
++   */
++  scaleNonUniform(scaleX, scaleY) {
++    return this.scale(scaleX, scaleY)
++  }
++
++  scaleSelf (scaleX, scaleY, scaleZ, originX, originY, originZ) {
++    // Not redundant with translate's checks because we need to negate the values later.
++    if (typeof originX !== 'number') originX = 0
++    if (typeof originY !== 'number') originY = 0
++    if (typeof originZ !== 'number') originZ = 0
++    this.translateSelf(originX, originY, originZ)
++    if (typeof scaleX !== 'number') scaleX = 1
++    if (typeof scaleY !== 'number') scaleY = scaleX
++    if (typeof scaleZ !== 'number') scaleZ = 1
++    this._values = multiply([
++      scaleX, 0, 0, 0,
++      0, scaleY, 0, 0,
++      0, 0, scaleZ, 0,
++      0, 0, 0, 1
++    ], this._values)
++    this.translateSelf(-originX, -originY, -originZ)
++    if (scaleZ !== 1 || originZ !== 0) this._is2D = false
++    return this
++  }
++
++  rotateFromVector (x, y) {
++    return newInstance(this._values).rotateFromVectorSelf(x, y)
++  }
++
++  rotateFromVectorSelf (x, y) {
++    if (typeof x !== 'number') x = 0
++    if (typeof y !== 'number') y = 0
++    const theta = (x === 0 && y === 0) ? 0 : Math.atan2(y, x) * DEGREE_PER_RAD
++    return this.rotateSelf(theta)
++  }
++
++  rotate (rotX, rotY, rotZ) {
++    return newInstance(this._values).rotateSelf(rotX, rotY, rotZ)
++  }
++
++  rotateSelf (rotX, rotY, rotZ) {
++    if (rotY === undefined && rotZ === undefined) {
++      rotZ = rotX
++      rotX = rotY = 0
++    }
++    if (typeof rotY !== 'number') rotY = 0
++    if (typeof rotZ !== 'number') rotZ = 0
++    if (rotX !== 0 || rotY !== 0) this._is2D = false
++    rotX *= RAD_PER_DEGREE
++    rotY *= RAD_PER_DEGREE
++    rotZ *= RAD_PER_DEGREE
++    let c, s
++    c = Math.cos(rotZ)
++    s = Math.sin(rotZ)
++    this._values = multiply([
++      c, s, 0, 0,
++      -s, c, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ], this._values)
++    c = Math.cos(rotY)
++    s = Math.sin(rotY)
++    this._values = multiply([
++      c, 0, -s, 0,
++      0, 1, 0, 0,
++      s, 0, c, 0,
++      0, 0, 0, 1
++    ], this._values)
++    c = Math.cos(rotX)
++    s = Math.sin(rotX)
++    this._values = multiply([
++      1, 0, 0, 0,
++      0, c, s, 0,
++      0, -s, c, 0,
++      0, 0, 0, 1
++    ], this._values)
++    return this
++  }
++
++  rotateAxisAngle (x, y, z, angle) {
++    return newInstance(this._values).rotateAxisAngleSelf(x, y, z, angle)
++  }
++
++  rotateAxisAngleSelf (x, y, z, angle) {
++    if (typeof x !== 'number') x = 0
++    if (typeof y !== 'number') y = 0
++    if (typeof z !== 'number') z = 0
++    // Normalize axis
++    const length = Math.sqrt(x * x + y * y + z * z)
++    if (length === 0) return this
++    if (length !== 1) {
++      x /= length
++      y /= length
++      z /= length
++    }
++    angle *= RAD_PER_DEGREE
++    const c = Math.cos(angle)
++    const s = Math.sin(angle)
++    const t = 1 - c
++    const tx = t * x
++    const ty = t * y
++    // NB: This is the generic transform. If the axis is a major axis, there are
++    // faster transforms.
++    this._values = multiply([
++      tx * x + c, tx * y + s * z, tx * z - s * y, 0,
++      tx * y - s * z, ty * y + c, ty * z + s * x, 0,
++      tx * z + s * y, ty * z - s * x, t * z * z + c, 0,
++      0, 0, 0, 1
++    ], this._values)
++    if (x !== 0 || y !== 0) this._is2D = false
++    return this
++  }
++
++  skewX (sx) {
++    return newInstance(this._values).skewXSelf(sx)
++  }
++
++  skewXSelf (sx) {
++    if (typeof sx !== 'number') return this
++    const t = Math.tan(sx * RAD_PER_DEGREE)
++    this._values = multiply([
++      1, 0, 0, 0,
++      t, 1, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ], this._values)
++    return this
++  }
++
++  skewY (sy) {
++    return newInstance(this._values).skewYSelf(sy)
++  }
++
++  skewYSelf (sy) {
++    if (typeof sy !== 'number') return this
++    const t = Math.tan(sy * RAD_PER_DEGREE)
++    this._values = multiply([
++      1, t, 0, 0,
++      0, 1, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ], this._values)
++    return this
++  }
++
++  flipX () {
++    return newInstance(multiply([
++      -1, 0, 0, 0,
++      0, 1, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ], this._values))
++  }
++
++  flipY () {
++    return newInstance(multiply([
++      1, 0, 0, 0,
++      0, -1, 0, 0,
++      0, 0, 1, 0,
++      0, 0, 0, 1
++    ], this._values))
++  }
++
++  inverse () {
++    return newInstance(this._values).invertSelf()
++  }
++
++  invertSelf () {
++    const m = this._values
++    const inv = m.map(v => 0)
++
++    inv[0] = m[5] * m[10] * m[15] -
++            m[5] * m[11] * m[14] -
++            m[9] * m[6] * m[15] +
++            m[9] * m[7] * m[14] +
++            m[13] * m[6] * m[11] -
++            m[13] * m[7] * m[10]
++
++    inv[4] = -m[4] * m[10] * m[15] +
++            m[4] * m[11] * m[14] +
++            m[8] * m[6] * m[15] -
++            m[8] * m[7] * m[14] -
++            m[12] * m[6] * m[11] +
++            m[12] * m[7] * m[10]
++
++    inv[8] = m[4] * m[9] * m[15] -
++            m[4] * m[11] * m[13] -
++            m[8] * m[5] * m[15] +
++            m[8] * m[7] * m[13] +
++            m[12] * m[5] * m[11] -
++            m[12] * m[7] * m[9]
++
++    inv[12] = -m[4] * m[9] * m[14] +
++            m[4] * m[10] * m[13] +
++            m[8] * m[5] * m[14] -
++            m[8] * m[6] * m[13] -
++            m[12] * m[5] * m[10] +
++            m[12] * m[6] * m[9]
++
++    // If the determinant is zero, this matrix cannot be inverted, and all
++    // values should be set to NaN, with the is2D flag set to false.
++
++    const det = m[0] * inv[0] + m[1] * inv[4] + m[2] * inv[8] + m[3] * inv[12]
++
++    if (det === 0) {
++      this._values = m.map(v => NaN)
++      this._is2D = false
++      return this
++    }
++
++    inv[1] = -m[1] * m[10] * m[15] +
++            m[1] * m[11] * m[14] +
++            m[9] * m[2] * m[15] -
++            m[9] * m[3] * m[14] -
++            m[13] * m[2] * m[11] +
++            m[13] * m[3] * m[10]
++
++    inv[5] = m[0] * m[10] * m[15] -
++            m[0] * m[11] * m[14] -
++            m[8] * m[2] * m[15] +
++            m[8] * m[3] * m[14] +
++            m[12] * m[2] * m[11] -
++            m[12] * m[3] * m[10]
++
++    inv[9] = -m[0] * m[9] * m[15] +
++            m[0] * m[11] * m[13] +
++            m[8] * m[1] * m[15] -
++            m[8] * m[3] * m[13] -
++            m[12] * m[1] * m[11] +
++            m[12] * m[3] * m[9]
++
++    inv[13] = m[0] * m[9] * m[14] -
++            m[0] * m[10] * m[13] -
++            m[8] * m[1] * m[14] +
++            m[8] * m[2] * m[13] +
++            m[12] * m[1] * m[10] -
++            m[12] * m[2] * m[9]
++
++    inv[2] = m[1] * m[6] * m[15] -
++            m[1] * m[7] * m[14] -
++            m[5] * m[2] * m[15] +
++            m[5] * m[3] * m[14] +
++            m[13] * m[2] * m[7] -
++            m[13] * m[3] * m[6]
++
++    inv[6] = -m[0] * m[6] * m[15] +
++            m[0] * m[7] * m[14] +
++            m[4] * m[2] * m[15] -
++            m[4] * m[3] * m[14] -
++            m[12] * m[2] * m[7] +
++            m[12] * m[3] * m[6]
++
++    inv[10] = m[0] * m[5] * m[15] -
++            m[0] * m[7] * m[13] -
++            m[4] * m[1] * m[15] +
++            m[4] * m[3] * m[13] +
++            m[12] * m[1] * m[7] -
++            m[12] * m[3] * m[5]
++
++    inv[14] = -m[0] * m[5] * m[14] +
++            m[0] * m[6] * m[13] +
++            m[4] * m[1] * m[14] -
++            m[4] * m[2] * m[13] -
++            m[12] * m[1] * m[6] +
++            m[12] * m[2] * m[5]
++
++    inv[3] = -m[1] * m[6] * m[11] +
++            m[1] * m[7] * m[10] +
++            m[5] * m[2] * m[11] -
++            m[5] * m[3] * m[10] -
++            m[9] * m[2] * m[7] +
++            m[9] * m[3] * m[6]
++
++    inv[7] = m[0] * m[6] * m[11] -
++            m[0] * m[7] * m[10] -
++            m[4] * m[2] * m[11] +
++            m[4] * m[3] * m[10] +
++            m[8] * m[2] * m[7] -
++            m[8] * m[3] * m[6]
++
++    inv[11] = -m[0] * m[5] * m[11] +
++            m[0] * m[7] * m[9] +
++            m[4] * m[1] * m[11] -
++            m[4] * m[3] * m[9] -
++            m[8] * m[1] * m[7] +
++            m[8] * m[3] * m[5]
++
++    inv[15] = m[0] * m[5] * m[10] -
++            m[0] * m[6] * m[9] -
++            m[4] * m[1] * m[10] +
++            m[4] * m[2] * m[9] +
++            m[8] * m[1] * m[6] -
++            m[8] * m[2] * m[5]
++
++    inv.forEach((v, i) => { inv[i] = v / det })
++    this._values = inv
++    return this
++  }
++
++  setMatrixValue (transformList) {
++    const temp = new DOMMatrix(transformList)
++    this._values = temp._values
++    this._is2D = temp._is2D
++    return this
++  }
++
++  transformPoint (point) {
++    point = new DOMPoint(point)
++    const x = point.x
++    const y = point.y
++    const z = point.z
++    const w = point.w
++    const values = this._values
++    const nx = values[M11] * x + values[M21] * y + values[M31] * z + values[M41] * w
++    const ny = values[M12] * x + values[M22] * y + values[M32] * z + values[M42] * w
++    const nz = values[M13] * x + values[M23] * y + values[M33] * z + values[M43] * w
++    const nw = values[M14] * x + values[M24] * y + values[M34] * z + values[M44] * w
++    return new DOMPoint(nx, ny, nz, nw)
++  }
++
++  toFloat32Array () {
++    return Float32Array.from(this._values)
++  }
++
++  toFloat64Array () {
++    return this._values.slice(0)
++  }
++
++  static fromMatrix (init) {
++    if (!(init instanceof DOMMatrix)) throw new TypeError('Expected DOMMatrix')
++    return new DOMMatrix(init._values)
++  }
++
++  static fromFloat32Array (init) {
++    if (!(init instanceof Float32Array)) throw new TypeError('Expected Float32Array')
++    return new DOMMatrix(init)
++  }
++
++  static fromFloat64Array (init) {
++    if (!(init instanceof Float64Array)) throw new TypeError('Expected Float64Array')
++    return new DOMMatrix(init)
++  }
++
++  [util.inspect.custom] (depth, options) {
++    if (depth < 0) return '[DOMMatrix]'
++
++    return `DOMMatrix [
++      a: ${this.a}
++      b: ${this.b}
++      c: ${this.c}
++      d: ${this.d}
++      e: ${this.e}
++      f: ${this.f}
++      m11: ${this.m11}
++      m12: ${this.m12}
++      m13: ${this.m13}
++      m14: ${this.m14}
++      m21: ${this.m21}
++      m22: ${this.m22}
++      m23: ${this.m23}
++      m24: ${this.m24}
++      m31: ${this.m31}
++      m32: ${this.m32}
++      m33: ${this.m33}
++      m34: ${this.m34}
++      m41: ${this.m41}
++      m42: ${this.m42}
++      m43: ${this.m43}
++      m44: ${this.m44}
++      is2D: ${this.is2D}
++      isIdentity: ${this.isIdentity} ]`
++  }
++}
++
++/**
++ * Checks that `value` is a number and sets the value.
++ */
++function setNumber2D (receiver, index, value) {
++  if (typeof value !== 'number') throw new TypeError('Expected number')
++  return (receiver._values[index] = value)
++}
++
++/**
++ * Checks that `value` is a number, sets `_is2D = false` if necessary and sets
++ * the value.
++ */
++function setNumber3D (receiver, index, value) {
++  if (typeof value !== 'number') throw new TypeError('Expected number')
++  if (index === M33 || index === M44) {
++    if (value !== 1) receiver._is2D = false
++  } else if (value !== 0) receiver._is2D = false
++  return (receiver._values[index] = value)
++}
++
++Object.defineProperties(DOMMatrix.prototype, {
++  m11: { get () { return this._values[M11] }, set (v) { return setNumber2D(this, M11, v) } },
++  m12: { get () { return this._values[M12] }, set (v) { return setNumber2D(this, M12, v) } },
++  m13: { get () { return this._values[M13] }, set (v) { return setNumber3D(this, M13, v) } },
++  m14: { get () { return this._values[M14] }, set (v) { return setNumber3D(this, M14, v) } },
++  m21: { get () { return this._values[M21] }, set (v) { return setNumber2D(this, M21, v) } },
++  m22: { get () { return this._values[M22] }, set (v) { return setNumber2D(this, M22, v) } },
++  m23: { get () { return this._values[M23] }, set (v) { return setNumber3D(this, M23, v) } },
++  m24: { get () { return this._values[M24] }, set (v) { return setNumber3D(this, M24, v) } },
++  m31: { get () { return this._values[M31] }, set (v) { return setNumber3D(this, M31, v) } },
++  m32: { get () { return this._values[M32] }, set (v) { return setNumber3D(this, M32, v) } },
++  m33: { get () { return this._values[M33] }, set (v) { return setNumber3D(this, M33, v) } },
++  m34: { get () { return this._values[M34] }, set (v) { return setNumber3D(this, M34, v) } },
++  m41: { get () { return this._values[M41] }, set (v) { return setNumber2D(this, M41, v) } },
++  m42: { get () { return this._values[M42] }, set (v) { return setNumber2D(this, M42, v) } },
++  m43: { get () { return this._values[M43] }, set (v) { return setNumber3D(this, M43, v) } },
++  m44: { get () { return this._values[M44] }, set (v) { return setNumber3D(this, M44, v) } },
++
++  a: { get () { return this.m11 }, set (v) { return (this.m11 = v) } },
++  b: { get () { return this.m12 }, set (v) { return (this.m12 = v) } },
++  c: { get () { return this.m21 }, set (v) { return (this.m21 = v) } },
++  d: { get () { return this.m22 }, set (v) { return (this.m22 = v) } },
++  e: { get () { return this.m41 }, set (v) { return (this.m41 = v) } },
++  f: { get () { return this.m42 }, set (v) { return (this.m42 = v) } },
++
++  is2D: { get () { return this._is2D } }, // read-only
++
++  isIdentity: {
++    get () {
++      const values = this._values
++      return (values[M11] === 1 && values[M12] === 0 && values[M13] === 0 && values[M14] === 0 &&
++             values[M21] === 0 && values[M22] === 1 && values[M23] === 0 && values[M24] === 0 &&
++             values[M31] === 0 && values[M32] === 0 && values[M33] === 1 && values[M34] === 0 &&
++             values[M41] === 0 && values[M42] === 0 && values[M43] === 0 && values[M44] === 1)
++    }
++  },
++
++  toJSON: {
++    value() {
++      return {
++        a: this.a,
++        b: this.b,
++        c: this.c,
++        d: this.d,
++        e: this.e,
++        f: this.f,
++        m11: this.m11,
++        m12: this.m12,
++        m13: this.m13,
++        m14: this.m14,
++        m21: this.m21,
++        m22: this.m22,
++        m23: this.m23,
++        m24: this.m24,
++        m31: this.m31,
++        m32: this.m32,
++        m33: this.m33,
++        m34: this.m34,
++        m41: this.m41,
++        m42: this.m42,
++        m43: this.m43,
++        m44: this.m44,
++        is2D: this.is2D,
++        isIdentity: this.isIdentity,
++      }
++    }
++  }
++})
++
++/**
++ * Instantiates a DOMMatrix, bypassing the constructor.
++ * @param {Float64Array} values Value to assign to `_values`. This is assigned
++ *   without copying (okay because all usages are followed by a  multiply).
++ */
++function newInstance (values) {
++  const instance = Object.create(DOMMatrix.prototype)
++  instance.constructor = DOMMatrix
++  instance._is2D = true
++  instance._values = values
++  return instance
++}
++
++function multiply (A, B) {
++  const dest = new Float64Array(16)
++  for (let i = 0; i < 4; i++) {
++    for (let j = 0; j < 4; j++) {
++      let sum = 0
++      for (let k = 0; k < 4; k++) {
++        sum += A[i * 4 + k] * B[k * 4 + j]
++      }
++      dest[i * 4 + j] = sum
++    }
++  }
++  return dest
++}
++
++module.exports = { DOMMatrix, DOMPoint }
+diff --git a/src/web/vendor/node-canvas/LICENSE b/src/web/vendor/node-canvas/LICENSE
+new file mode 100644
+index 0000000..0c340fc
+--- /dev/null
++++ b/src/web/vendor/node-canvas/LICENSE
+@@ -0,0 +1,24 @@
++node-canvas (https://github.com/Automattic/node-canvas), commit 6a78c3b3b21393cb3c03e9e2350138908a12424b
++
++(The MIT License)
++
++Copyright (c) 2010 LearnBoost, and contributors &lt;dev@learnboost.com&gt;
++
++Copyright (c) 2014 Automattic, Inc and contributors &lt;dev@automattic.com&gt;
++
++Permission is hereby granted, free of charge, to any person obtaining a copy of
++this software and associated documentation files (the 'Software'), to deal in
++the Software without restriction, including without limitation the rights to
++use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
++the Software, and to permit persons to whom the Software is furnished to do so,
++subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
++FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
++COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
++IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
++CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+diff --git a/src/web/vendor/node-canvas/package.json b/src/web/vendor/node-canvas/package.json
+new file mode 100644
+index 0000000..729ac4d
+--- /dev/null
++++ b/src/web/vendor/node-canvas/package.json
+@@ -0,0 +1 @@
++{"type":"commonjs"}
+diff --git a/test/web/canvas.test.mjs b/test/web/canvas.test.mjs
+new file mode 100644
+index 0000000..b2b6c76
+--- /dev/null
++++ b/test/web/canvas.test.mjs
+@@ -0,0 +1,121 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import * as canvas from 'crossjs/web/canvas';
++import * as base64 from '../../src/web/base64.js';
++import * as encoding from '../../src/web/encoding.js';
++import { createOptionalLoader } from '../../src/util/optional-import.mjs';
++
++const { DOMMatrix, DOMPoint } = canvas;
++const close = (actual, expected) => actual.forEach((v, i) => assert.ok(Math.abs(v - expected[i]) < 1e-9, `${actual} != ${expected}`));
++
++test('DOMMatrix transforms, inverts and keeps the 3D flag', () => {
++  const m = new DOMMatrix().translate(10, 20).scale(2).rotate(90);
++  const p = m.transformPoint(new DOMPoint(1, 0));
++  close([p.x, p.y], [10, 22]);
++  const back = m.inverse().transformPoint(p);
++  close([back.x, back.y], [1, 0]);
++  assert.equal(String(new DOMMatrix('matrix(1, 0, 0, 1, 5, 6)')), 'matrix(1, 0, 0, 1, 5, 6)');
++  const deep = new DOMMatrix().translate(0, 0, 5).scale(2);
++  assert.equal(deep.is2D, false);
++  assert.match(String(deep), /^matrix3d\(/);
++});
++
++test('installCanvas only fills in what is missing', () => {
++  const target = { DOMPoint: class {} };
++  assert.deepEqual(canvas.installCanvas(target).installed, ['DOMMatrix']);
++  assert.deepEqual(canvas.installCanvas(target).installed, []);
++  assert.equal(canvas.canvasSupport(target).DOMMatrix, true);
++});
++
++test('createCanvas prefers native objects, then the optional package', async () => {
++  const offscreen = await canvas.createCanvas(2, 3, { target: { OffscreenCanvas: class { constructor(w, h) { this.size = [w, h]; } } } });
++  assert.deepEqual(offscreen.size, [2, 3]);
++  const element = await canvas.createCanvas(4, 5, { target: { document: { createElement: () => ({}) } } });
++  assert.deepEqual([element.width, element.height], [4, 5]);
++  const external = await canvas.createCanvas(6, 7, { target: {}, importer: async () => ({ default: { createCanvas: (w, h) => ({ w, h }) } }) });
++  assert.deepEqual(external, { w: 6, h: 7 });
++  await assert.rejects(canvas.createCanvas(1, 1, { target: {}, importer: async () => { throw new Error('not installed'); } }), /optional "canvas" package.*not installed/);
++  await assert.rejects(canvas.createCanvas(-1, 1), RangeError);
++});
++
++test('canvasToPNG handles every canvas flavour', async () => {
++  const blob = new Blob([new Uint8Array([1, 2])]);
++  for (const fake of [{ convertToBlob: async () => blob }, { toBlob: done => done(blob) }, { toBuffer: () => Buffer.from([1, 2]) }]) {
++    assert.deepEqual(await canvas.canvasToPNG(fake), new Uint8Array([1, 2]));
++  }
++  await assert.rejects(canvas.canvasToPNG({ toBlob: done => done(null) }), /encoding failed/);
++  await assert.rejects(canvas.canvasToPNG({}), TypeError);
++});
++
++test('optional imports are cached and retried after failure', async () => {
++  let calls = 0;
++  const importer = async () => { if (++calls === 1) throw new Error('once'); return { ok: true }; };
++  const loader = createOptionalLoader();
++  assert.equal((await loader.load(importer)).error, 'once');
++  assert.equal((await loader.load(importer)).module.ok, true);
++  await loader.load(importer);
++  assert.equal(calls, 2);
++  loader.forget(importer);
++  await loader.load(importer);
++  assert.equal(calls, 3);
++});
++
++test('base64 and UTF-8 fallbacks match native behaviour', () => {
++  const native = { btoa, atob, TextEncoder, TextDecoder };
++  const inputs = ['', 'a', 'ab', 'abc', 'é\u00ff\u0000'];
++  const bad = ['€'];
++  const encodedInputs = ['YQ', 'YQ==', ' Y W J j \n', 'a', '!!!!', 'YQ='];
++  const outcome = fn => { try { return fn(); } catch (e) { return e.name; } };
++  const expectedEncode = [...inputs, ...bad].map(s => outcome(() => native.btoa(s)));
++  const expectedDecode = encodedInputs.map(s => outcome(() => native.atob(s)));
++  try {
++    for (const name of Object.keys(native)) globalThis[name] = undefined;
++    assert.deepEqual([...inputs, ...bad].map(s => outcome(() => base64.btoaPolyfill(s))), expectedEncode);
++    assert.deepEqual(encodedInputs.map(s => outcome(() => base64.atobPolyfill(s))), expectedDecode);
++    const decoder = encoding.createTextDecoder('utf-8', { fatal: true });
++    assert.throws(() => decoder.decode(new Uint8Array([0xc3, 0x28])), TypeError);
++    assert.equal(decoder.decode(new Uint8Array([0xc3]), { stream: true }) + decoder.decode(new Uint8Array([0xa9])), 'é');
++    assert.deepEqual(encoding.createTextEncoder().encodeInto('ab€', new Uint8Array(4)), { read: 2, written: 2 });
++  } finally {
++    Object.assign(globalThis, native);
++  }
++});
++
++test('DOMMatrix operations agree with each other', () => {
++  const values = m => Array.from(m.toFloat64Array());
++  const base = new DOMMatrix([1, 2, 3, 4, 5, 6]);
++  close(values(base.multiply(base.inverse())), values(new DOMMatrix()));
++  close(values(base.scale3d(2)), values(base.scale(2, 2, 2)));
++  close(values(base.scaleNonUniform(2, 3)), values(base.scale(2, 3)));
++  close(values(base.flipX()), values(base.multiply(new DOMMatrix([-1, 0, 0, 1, 0, 0]))));
++  close(values(base.flipY()), values(base.multiply(new DOMMatrix([1, 0, 0, -1, 0, 0]))));
++  close(values(base.rotateFromVector(0, 1)), values(base.rotate(90)));
++  close(values(base.rotateAxisAngle(0, 0, 5, 30)), values(base.rotate(30)));
++  close(values(new DOMMatrix().skewX(45).skewY(0)), [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
++  const shift = new DOMMatrix([1, 0, 0, 1, 1, 0]);
++  const double = new DOMMatrix([2, 0, 0, 2, 0, 0]);
++  close(values(DOMMatrix.fromMatrix(shift).preMultiplySelf(double)), values(double.multiply(shift)));
++  assert.equal(new DOMMatrix([1, 2, 2, 4, 0, 0]).inverse().is2D, false);
++});
++
++test('DOMMatrix and DOMPoint conversions and accessors', () => {
++  const m = new DOMMatrix();
++  assert.equal(m.isIdentity, true);
++  for (const [i, key] of ['a', 'b', 'c', 'd', 'e', 'f'].entries()) { m[key] = i + 1; assert.equal(m[key], i + 1); }
++  assert.equal(m.toJSON().m42, 6);
++  assert.equal(m.toFloat32Array().length, 16);
++  assert.deepEqual(DOMMatrix.fromFloat32Array(m.toFloat32Array()).toJSON(), m.toJSON());
++  assert.deepEqual(DOMMatrix.fromFloat64Array(m.toFloat64Array()).toJSON(), m.toJSON());
++  assert.equal(new DOMMatrix().setMatrixValue('matrix(1, 2, 3, 4, 5, 6)').d, 4);
++  m.m13 = 1; m.m33 = 2;
++  assert.equal(m.is2D, false);
++  assert.match(m[Symbol.for('nodejs.util.inspect.custom')](0, {}), /^DOMMatrix \[/);
++  assert.equal(m[Symbol.for('nodejs.util.inspect.custom')](-1, {}), '[DOMMatrix]');
++  const point = DOMPoint.fromPoint({ x: 1, y: 2, z: 3, w: 1 });
++  assert.deepEqual(point.matrixTransform(new DOMMatrix()).toJSON(), { x: 1, y: 2, z: 3, w: 1 });
++  for (const bad of ['rotate(1deg)', 'matrix(1)', 'matrix3d(1)']) assert.throws(() => new DOMMatrix(bad));
++  assert.throws(() => new DOMMatrix({}), TypeError);
++  assert.throws(() => DOMMatrix.fromMatrix({}), TypeError);
++  assert.throws(() => DOMMatrix.fromFloat32Array([]), TypeError);
++  assert.throws(() => DOMMatrix.fromFloat64Array([]), TypeError);
++});
+-- 
+2.43.0
+

@@ -75,6 +75,45 @@ installAll(); // CrossJS Web API polyfills (native APIs are preserved)
 Node compatibility features are implemented in their owning `src/node` modules. The `util` component composes formatting, inspection, type predicates, `parseArgs`, and MIME support; `diagnostics-channel` is implemented as a first-party Node component. Cross-domain byte helpers live under `src/util/`; Node-specific MIME, argument parsing and compatibility helpers stay with the Node util component.
 
 Some algorithms are adapted from Deno and almostnode (MIT). Their notices are retained in `src/node/licenses/`; the implementation sources and build inputs now live with the Node component rather than in a separate vendor tree.
+
+## Standalone utility library
+
+CrossJS also ships a first-party utility library, separate from compatibility
+installation. Utilities are available through the root API and focused
+`crossjs/util/*` subpaths. Imports are side-effect-free and never patch globals.
+
+| Area | Current scope |
+|---|---|
+| Collections | ArrayList, HashMap, HashSet, Stack, TreeMap, TreeSet, Arrays and LRUCache |
+| Functional and object helpers | Composition, currying, memoization, immutable path access, mapping and matching |
+| Arrays and numbers | Iterable transforms, grouping, ranges, statistics, interpolation and numeric conversion |
+| Strings and dates | Case conversion, escaping, formatting, immutable date arithmetic and intervals |
+| Async | Deferred promises, native-promise interoperability and aggregation, timeouts, retries, bounded concurrency and debounce/throttle |
+| Bytes and errors | Shared Uint8Array conversion/concatenation and typed CrossJS errors |
+| Random IDs | Cryptographically secure Nano ID-style identifiers; no insecure fallback |
+
+The utility API reference is generated from public JSDoc in `src/util/` as part
+of `npm run docs`. Public utility classes are included alongside functions and
+modules; update source JSDoc rather than editing generated API Markdown.
+See the [utility guide](src/util/README.md) for usage and implementation limits.
+=======
+## Canvas
+
+`crossjs/web/canvas` uses `OffscreenCanvas` or a canvas element where the host has
+one. In Node, install the optional [`canvas`](https://github.com/Automattic/node-canvas)
+package, which draws with native Cairo code. CrossJS does not draw in JavaScript.
+
+```js
+import { createCanvas, canvasToPNG } from 'crossjs/web/canvas';
+const canvas = await createCanvas(200, 100);
+canvas.getContext('2d').fillRect(10, 10, 50, 50);
+const png = await canvasToPNG(canvas);
+```
+
+`DOMMatrix` and `DOMPoint` come from node-canvas's JavaScript source and need no
+native code. They are partial: strings may use only `matrix()` and `matrix3d()`,
+and there is no `DOMMatrixReadOnly`.
+
 ## API and support matrix
 
 The links below point to the API reference and runnable examples for each public
@@ -88,6 +127,7 @@ and its generated summary is [`FEATURES.md`](FEATURES.md).
 | Core installer and capability APIs | `crossjs` | [Core API reference](docs/API.md) | [Selective install](src/es/examples/01-polyfills.mjs) | Implemented. Importing is side-effect-free; global installation is explicit and feature-selective. |
 | ECMAScript polyfills | `crossjs/es/*` | [ECMAScript and core API reference](docs/API.md) | [Polyfill installation](src/es/examples/01-polyfills.mjs) | Selective built-ins include ES5/ES2015 Array, Object, String, Number/Math and Function.bind fallback groups, plus an ES2025 synchronous Iterator Helpers subset at `crossjs/es/iterator-helpers`. Symbols, Reflect, Proxy, complete Map/Set/WeakMap semantics, async iterators, Intl and Temporal remain unsupported; full Test262 conformance is not claimed. See [ECMAScript shim coverage](docs/ES-SHIMS.md). |
 | Node.js compatibility APIs | `crossjs/node/*` | [Node API reference](docs/API.md) | [Node API examples](src/node/examples/02-node-apis.mjs), [VirtualFS example](src/runtime/examples/10-fs-adapter.mjs) | Partial subsets only. Full Node parity and many modules (including `child_process`, `net`, `tls`, `http2`, `dns`, `zlib` and the module loader) are unsupported. `node:assert`, `node:querystring` and `node:readline` are partial subsets. |
+| Standalone utilities | `crossjs/util/*` | [Generated API reference](docs/API.md), [utility guide](src/util/README.md) | [Utility examples](src/util/examples/) | First-party, side-effect-free helpers for collections, arrays, objects, functions, numbers, strings, async workflows, dates, bytes, errors and secure IDs. Native Map/Set/Promise/Date/typed arrays are preferred; no global patching. |
 | Web compatibility shims | `crossjs/web/polyfills/*` | [Core Web shim reference](docs/API.md) and [integrated Web reference](src/web/docs/API.md) | [Fetch and XHR](src/web/examples/02-fetch-and-xhr.mjs), [Streams and FormData](src/web/examples/04-streams-formdata.mjs) | Partial standards subsets. Fetch, URL, Streams, Blob/File, FormData, Abort and text encoding have documented edge-case gaps; no full browser engine is included. |
 | Unified Web API and native-first adapters | `crossjs/web`, `crossjs/web/*` | [Web API reference](src/web/docs/API.md), [Web guide](src/web/docs/GUIDE.md), [compatibility notes](src/web/docs/COMPATIBILITY.md) | [Web examples](src/web/examples/README.md) | Adapter-first and host-dependent. Full DOM/CSSOM/layout, complete HTML parsing, Canvas/WebGL engines, WebRTC/WebTransport, Service Workers, full IndexedDB/Cache semantics and complete WebGPU/WASI implementations are unsupported or partial. |
 | Browser entry point | `crossjs/browser` | [Web API reference](src/web/docs/API.md), [Web architecture](src/web/docs/ARCHITECTURE.md) | [Web examples](src/web/examples/README.md) | Uses native browser capabilities where available and selected fallbacks; it does not emulate missing browser engines or certify legacy browsers. |
@@ -186,6 +226,3 @@ Only suites that actually ran count as evidence; see `reports/`.
 MIT. Inspired by the modular approach of [core-js](https://github.com/zloirock/core-js/); not affiliated with it.
 
 
-## Standalone utility library
-
-CrossJS includes modular low-level helpers under `crossjs/util/*` for arrays, functions, objects, numbers, strings, async workflows, dates and secure IDs. They do not patch globals. See [the utility guide](src/util/README.md).

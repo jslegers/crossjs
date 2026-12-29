@@ -3,25 +3,34 @@
  * atob / btoa polyfills for non-browser runtimes.
  */
 
+const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+function invalidCharacter() {
+  const error = new Error("Invalid character");
+  error.name = "InvalidCharacterError";
+  return error;
+}
+
 /**
- * @param {string} str
+ * @param {string} str characters in the range U+0000-U+00FF
  * @returns {string}
  */
 export function btoaPolyfill(str) {
   if (typeof btoa === "function") return btoa(str);
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+  str = String(str);
   let output = "";
-  const bytes = new TextEncoder().encode(String(str));
-  for (let i = 0; i < bytes.length; i += 3) {
-    const a = bytes[i];
-    const b = bytes[i + 1];
-    const c = bytes[i + 2];
-    const bitmap = (a << 16) | ((b || 0) << 8) | (c || 0);
+  for (let i = 0; i < str.length; i += 3) {
+    let bitmap = 0;
+    for (let j = 0; j < 3; j++) {
+      const code = i + j < str.length ? str.charCodeAt(i + j) : 0;
+      if (code > 255) throw invalidCharacter();
+      bitmap = (bitmap << 8) | code;
+    }
     output +=
-      chars.charAt((bitmap >> 18) & 63) +
-      chars.charAt((bitmap >> 12) & 63) +
-      (i + 1 < bytes.length ? chars.charAt((bitmap >> 6) & 63) : "=") +
-      (i + 2 < bytes.length ? chars.charAt(bitmap & 63) : "=");
+      CHARS[bitmap >> 18] +
+      CHARS[(bitmap >> 12) & 63] +
+      (i + 1 < str.length ? CHARS[(bitmap >> 6) & 63] : "=") +
+      (i + 2 < str.length ? CHARS[bitmap & 63] : "=");
   }
   return output;
 }
@@ -32,18 +41,19 @@ export function btoaPolyfill(str) {
  */
 export function atobPolyfill(str) {
   if (typeof atob === "function") return atob(str);
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
-  str = String(str).replace(/=+$/, "");
+  str = String(str).replace(/[\t\n\f\r ]/g, "");
+  if (str.length % 4 === 0) str = str.replace(/==?$/, "");
+  if (str.length % 4 === 1 || /[^A-Za-z0-9+/]/.test(str)) throw invalidCharacter();
   let output = "";
-  for (let i = 0; i < str.length; i += 4) {
-    const enc1 = chars.indexOf(str.charAt(i));
-    const enc2 = chars.indexOf(str.charAt(i + 1));
-    const enc3 = chars.indexOf(str.charAt(i + 2));
-    const enc4 = chars.indexOf(str.charAt(i + 3));
-    const bitmap = (enc1 << 18) | (enc2 << 12) | ((enc3 & 63) << 6) | (enc4 & 63);
-    output += String.fromCharCode((bitmap >> 16) & 255);
-    if (i + 2 < str.length) output += String.fromCharCode((bitmap >> 8) & 255);
-    if (i + 3 < str.length) output += String.fromCharCode(bitmap & 255);
+  let buffer = 0;
+  let bits = 0;
+  for (const char of str) {
+    buffer = ((buffer << 6) | CHARS.indexOf(char)) & 0xffffff;
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      output += String.fromCharCode((buffer >> bits) & 255);
+    }
   }
   return output;
 }

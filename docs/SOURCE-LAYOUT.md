@@ -23,6 +23,10 @@ The ECMAScript core-js compatibility bundle is retained under `src/es/vendor/cor
 
 CrossJS does not bundle an HTTP/WebSocket runtime under `src/web/vendor`. Native Fetch and WebSocket are preferred. Node consumers may install Undici as an optional peer dependency when their runtime lacks a required transport. The compatibility exports named `loadVendoredUndici` are deprecated aliases to this external optional adapter.
 
+## Vendored source
+
+`src/web/vendor/node-canvas/` holds node-canvas's unmodified `DOMMatrix.js`. `npm run generate` builds `src/web/geometry.js` from it, with the patches listed in `scripts/build-canvas.cjs`.
+
 ## Source, generated files and public paths
 
 - Edit maintained implementations under `src/`; do not recreate a parallel `modules/` source tree.

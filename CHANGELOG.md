@@ -1,7 +1,14 @@
 # Changelog
 
 ## Unreleased — Expanded standalone utility library
+- Document the standalone utility API as a first-class project component in the main README, including the complete current utility areas and generated JSDoc reference workflow.
+- Extend throttling with configurable leading/trailing execution, result preservation and an explicit flush operation.
+- Make the generated API inventory explicitly cover public utility classes as well as functions and modules; keep JSDoc in maintained `src/util/` sources as the documentation source of truth.
+- Add `when`-style native Promise interoperability, aggregation, mapping/reduction, settlement and deferred helpers; expose both named helpers and a dedicated `crossjs/util/when` entry.
 
+
+- Added `crossjs/web/canvas` with `DOMMatrix`/`DOMPoint` from node-canvas and an optional native `canvas` fallback.
+- Fixed the fallback `btoa`/`atob` and UTF-8 codecs; UTF-8 and optional-dependency loading now have one implementation each.
 - Add modular array, function, object, number, string, async, date and secure random-ID helpers inspired by futil-js, Lodash, date-fns, Radash and nano-id.
 - Add immutable native-Date arithmetic and intervals, promise orchestration with bounded concurrency/retries, functional composition, object path operations, string transformations, numeric statistics and collection transforms.
 - Add cryptographically secure Nano ID-style URL-friendly identifiers with custom alphabets and injectable random-byte sources; no insecure random fallback.
