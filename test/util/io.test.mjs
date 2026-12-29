@@ -58,6 +58,8 @@ test('byte readers support buffers, Blob, Response and async iterables', async (
   assert.equal(await readText(chunks()), 'hello world');
   assert.deepEqual(await collectBytes(chunks()), bytes);
   assert.deepEqual(await readBytes(bytes), bytes);
+  assert.deepEqual(await readBytes('https://example.test/data', { fetch: async () => new Response(bytes) }), bytes);
+  await assert.rejects(readBytes('https://example.test/missing', { fetch: async () => new Response('missing', { status: 404 }) }), /404/);
   assert.equal(await loadJSON(new Blob([encodeJSONBytes({ ok: true })])).then(x => x.ok), true);
   assert.deepEqual(await loadCSV(new Blob([saveCSV([{ x: '1' }])])), [{ x: '1' }]);
   assert.deepEqual(decodeJSONBytes(await saveJSON({ ok: 1 })), { ok: 1 });
@@ -85,6 +87,7 @@ test('native compression streams round-trip when available', async t => {
   const compressed = await compressBytes(bytes);
   assert.ok(compressed.byteLength < bytes.byteLength);
   assert.deepEqual(await decompressBytes(compressed), bytes);
+  await assert.rejects(decompressBytes(compressed, 'gzip', { maxBytes: 10 }), /maxBytes/);
 });
 
 test('filesystem adapter delegates bytes, text, JSON and CSV without importing a platform fs', async () => {
