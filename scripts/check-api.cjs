@@ -43,7 +43,7 @@ function walk(directory) {
         if (!/@publicApi\b/.test(match[1])) continue;
         annotated++;
         if (path.relative(root, file).startsWith('src/util/')) {
-          const className = (match[1].match(/@class\\s+([^\\s*]+)/) || [])[1];
+          const className = (match[1].match(/@class\s+([^\s*]+)/) || [])[1];
           if (className) utilityClasses.push(className);
         }
         const title = (match[1].match(/@(?:function|class|module)\s+([^\s*]+)/) || [])[1];
