@@ -574,6 +574,11 @@
     "./web/canvas": {
       "import": "./src/web/canvas.js",
       "require": "./src/web/cjs/canvas.cjs"
+    },
+    "./util/traits": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/traits.cjs",
+      "import": "./src/util/traits.mjs"
     }
   },
   "sideEffects": false,

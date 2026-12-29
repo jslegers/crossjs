@@ -1,18 +1,89 @@
 'use strict';
-// Node-version-specific result files prevent matrix jobs from overwriting one another.
-var cp=require('child_process'),fs=require('fs'),path=require('path');var kind=process.argv[2];
-var root=path.resolve(__dirname,'..');
-var args=kind==='parity'?['--test','--test-reporter=tap','test/node/rc2-parity.test.mjs']:['--test','--test-reporter=tap','--require','./test/mocha-shim.cjs'].concat(['node','browser','web'].flatMap(function(dir){return fs.readdirSync(path.join(root,'test',dir)).filter(function(f){return f.endsWith('.test.cjs')||f.endsWith('.test.mjs')||f==='exports.test.mjs';}).sort().map(function(f){return 'test/'+dir+'/'+f;});}));
-var r=cp.spawnSync(process.execPath,args,{cwd:root,encoding:'utf8',maxBuffer:128*1024*1024});var output=(r.stdout||'')+(r.stderr||'');if(r.error)process.stderr.write('Node test runner spawn error: '+r.error.message+'\n');
-function count(name){var m=output.match(new RegExp('^# '+name+' (\\d+)$','m'));return m?Number(m[1]):null;}
-var failureTests=output.split(/\r?\n/).filter(function(line){return /^\s*not ok \d+ - /.test(line)&&line.indexOf('# TODO')===-1;}).map(function(line){return line.trim();});
-var outputLines=output.split(/\r?\n/);var failureDetails=[];for(var i=0;i<outputLines.length;i++){if(/^\s*not ok \d+ - /.test(outputLines[i])&&outputLines[i].indexOf('# TODO')===-1){var detail=[outputLines[i]];for(var j=i+1;j<outputLines.length;j++){detail.push(outputLines[j]);if(outputLines[j].trim()==='...')break;}failureDetails.push(detail.join('\n'));}}
-var major=process.versions.node.split('.')[0];
-var report={suite:kind,status:r.status===0?'passed':'failed',total:count('tests'),passed:count('pass'),failed:count('fail'),skipped:count('skipped'),failureTests:failureTests,failureDetails:failureDetails,node:process.version,nodeMajor:Number(major)};
-var dir=path.join(root,'reports');fs.mkdirSync(dir,{recursive:true});
-var stem=kind==='parity'?'node-parity':'node-regression';
-fs.writeFileSync(path.join(dir,stem+'-node'+major+'.json'),JSON.stringify(report,null,2)+'\n');
-fs.writeFileSync(path.join(dir,stem+'.json'),JSON.stringify(report,null,2)+'\n');
-if(failureTests.length)process.stderr.write('Failed tests: '+failureTests.join(' | ')+'\n');
-process.stdout.write(output);
-if(r.status!==0)process.exit(r.status||1);
+
+// Stream TAP output as it is produced and bound execution time so an open handle
+// or stalled test cannot leave CI apparently frozen forever.
+var cp = require('node:child_process');
+var fs = require('node:fs');
+var path = require('node:path');
+var kind = process.argv[2];
+var root = path.resolve(__dirname, '..');
+var dirs = kind === 'parity' ? [] : ['node', 'browser', 'web'];
+var args = ['--test', '--test-reporter=tap', '--test-concurrency=2'];
+if (kind !== 'parity') args.push('--require', './test/mocha-shim.cjs');
+var files = kind === 'parity'
+  ? ['test/node/rc2-parity.test.mjs']
+  : dirs.flatMap(function (dir) {
+    return fs.readdirSync(path.join(root, 'test', dir)).filter(function (file) {
+      return file.endsWith('.test.cjs') || file.endsWith('.test.mjs') || file === 'exports.test.mjs';
+    }).sort().map(function (file) { return 'test/' + dir + '/' + file; });
+  });
+args = args.concat(files);
+var timeoutMs = Number(process.env.CROSSJS_TEST_TIMEOUT_MS || 900000);
+if (!Number.isFinite(timeoutMs) || timeoutMs < 1000) timeoutMs = 900000;
+var child = cp.spawn(process.execPath, args, {
+  cwd: root,
+  stdio: ['ignore', 'pipe', 'pipe'],
+  detached: process.platform !== 'win32'
+});
+var output = '';
+var timedOut = false;
+var killTimer;
+function append(chunk, stream) {
+  var text = chunk.toString();
+  output += text;
+  stream.write(chunk);
+}
+child.stdout.on('data', function (chunk) { append(chunk, process.stdout); });
+child.stderr.on('data', function (chunk) { append(chunk, process.stderr); });
+var timer = setTimeout(function () {
+  timedOut = true;
+  process.stderr.write('\nNode test suite exceeded ' + timeoutMs + ' ms; terminating child process.\n');
+  if (process.platform !== 'win32' && child.pid) {
+    try { process.kill(-child.pid, 'SIGTERM'); } catch (_) { child.kill('SIGTERM'); }
+  } else child.kill('SIGTERM');
+  killTimer = setTimeout(function () {
+    if (process.platform !== 'win32' && child.pid) {
+      try { process.kill(-child.pid, 'SIGKILL'); } catch (_) { child.kill('SIGKILL'); }
+    } else child.kill('SIGKILL');
+  }, 3000);
+}, timeoutMs);
+child.on('error', function (error) {
+  clearTimeout(timer);
+  if (killTimer) clearTimeout(killTimer);
+  process.stderr.write('Node test runner spawn error: ' + error.message + '\n');
+  process.exitCode = 1;
+});
+child.on('close', function (status, signal) {
+  clearTimeout(timer);
+  if (killTimer) clearTimeout(killTimer);
+  function count(name) {
+    var match = output.match(new RegExp('^# ' + name + ' (\\d+)$', 'm'));
+    return match ? Number(match[1]) : null;
+  }
+  var failed = output.split(/\r?\n/).filter(function (line) {
+    return /^\\s*not ok \\d+ - /.test(line) && line.indexOf('# TODO') === -1;
+  }).map(function (line) { return line.trim(); });
+  var details = [], lines = output.split(/\r?\n/);
+  for (var i = 0; i < lines.length; i++) {
+    if (/^\\s*not ok \\d+ - /.test(lines[i]) && lines[i].indexOf('# TODO') === -1) {
+      var detail = [lines[i]];
+      for (var j = i + 1; j < lines.length; j++) { detail.push(lines[j]); if (lines[j].trim() === '...') break; }
+      details.push(detail.join('\n'));
+    }
+  }
+  var major = Number(process.versions.node.split('.')[0]);
+  var report = {
+    suite: kind, status: !timedOut && status === 0 ? 'passed' : 'failed',
+    total: count('tests'), passed: count('pass'), failed: count('fail'),
+    skipped: count('skipped'), failureTests: failed, failureDetails: details,
+    timedOut: timedOut, timeoutMs: timeoutMs, exitSignal: signal || null,
+    node: process.version, nodeMajor: major
+  };
+  var reports = path.join(root, 'reports');
+  fs.mkdirSync(reports, { recursive: true });
+  var stem = kind === 'parity' ? 'node-parity' : 'node-regression';
+  fs.writeFileSync(path.join(reports, stem + '-node' + major + '.json'), JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(path.join(reports, stem + '.json'), JSON.stringify(report, null, 2) + '\n');
+  if (timedOut) process.exitCode = 124;
+  else if (status !== 0) process.exitCode = status || 1;
+});
