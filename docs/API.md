@@ -544,6 +544,20 @@ Map an iterable and flatten returned arrays by one level.
 
 **Returns:** unknown[]
 
+### Function: `flatMap`
+
+**Module:** `util.array`
+**Source:** `src/util/array.cjs`
+
+Map an iterable and flatten returned arrays by one level.
+
+**Parameters**
+
+- `{Iterable<unknown>} xs`
+- `{(value:unknown,index:number)=>unknown} mapper`
+
+**Returns:** unknown[]
+
 ### Function: `flatten`
 
 **Module:** `util.array`
@@ -585,12 +599,33 @@ Return a new array containing every item after the first.
 
 **Returns:** unknown[]
 
+### Module: `util.array`
+
+**Module:** `util.array`
+**Source:** `src/util/array.cjs`
+
+Standalone array utilities.
+
+### Module: `util.async`
+
+**Module:** `util.async`
+**Source:** `src/util/async.cjs`
+
+Standalone async utilities.
+
 ### Class: `LRUCache`
 
 **Module:** `util.cache`
 **Source:** `src/util/cache.cjs`
 
 Bounded least-recently-used cache. Map insertion order provides O(1) lookup, recency updates and eviction without a linked-list allocation.
+
+### Module: `util.date`
+
+**Module:** `util.date`
+**Source:** `src/util/date.cjs`
+
+Standalone date utilities.
 
 ### Class: `CancelError`
 
@@ -712,6 +747,20 @@ Memoize synchronous results in a bounded LRU cache.
 
 **Returns:** Function
 
+### Module: `util.function`
+
+**Module:** `util.function`
+**Source:** `src/util/function.cjs`
+
+Standalone function utilities.
+
+### Module: `util.number`
+
+**Module:** `util.number`
+**Source:** `src/util/number.cjs`
+
+Standalone number utilities.
+
 ### Function: `matches`
 
 **Module:** `util.object`
@@ -738,6 +787,27 @@ Create a unary accessor for a property path.
 - `{string|number|symbol|Array} path`
 
 **Returns:** Function
+
+### Module: `util.object`
+
+**Module:** `util.object`
+**Source:** `src/util/object.cjs`
+
+Standalone object utilities.
+
+### Module: `util.random`
+
+**Module:** `util.random`
+**Source:** `src/util/random.cjs`
+
+Standalone random utilities.
+
+### Module: `util.string`
+
+**Module:** `util.string`
+**Source:** `src/util/string.cjs`
+
+Standalone string utilities.
 
 ### Function: `debounce`
 
@@ -772,62 +842,6 @@ Reject after ms or when aborted. The underlying promise is not cancelled.
 - `{PromiseLike<unknown>|unknown} value`
 - `{number} ms`
 - `{{signal?:AbortSignal,message?:string}} [options]`
-
-### Module: `util.array`
-
-**Module:** `util.array`
-**Source:** `src/util/array.cjs`
-
-Standalone array utilities.
-
-### Module: `util.async`
-
-**Module:** `util.async`
-**Source:** `src/util/async.cjs`
-
-Standalone async utilities.
-
-### Module: `util.date`
-
-**Module:** `util.date`
-**Source:** `src/util/date.cjs`
-
-Standalone date utilities.
-
-### Module: `util.function`
-
-**Module:** `util.function`
-**Source:** `src/util/function.cjs`
-
-Standalone function utilities.
-
-### Module: `util.number`
-
-**Module:** `util.number`
-**Source:** `src/util/number.cjs`
-
-Standalone number utilities.
-
-### Module: `util.object`
-
-**Module:** `util.object`
-**Source:** `src/util/object.cjs`
-
-Standalone object utilities.
-
-### Module: `util.random`
-
-**Module:** `util.random`
-**Source:** `src/util/random.cjs`
-
-Standalone random utilities.
-
-### Module: `util.string`
-
-**Module:** `util.string`
-**Source:** `src/util/string.cjs`
-
-Standalone string utilities.
 
 ### Module: `web.abort-controller`
 
