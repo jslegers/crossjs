@@ -8,7 +8,7 @@ var path = require('node:path');
 var root = path.resolve(__dirname, '..');
 var testDir = path.join(root, 'test', 'util');
 var files = fs.readdirSync(testDir).filter(function (name) {
-  return (name.endsWith('.test.mjs') || name.endsWith('.test.cjs')) && name !== 'io.test.mjs';
+  return (name.endsWith('.test.mjs') || name.endsWith('.test.cjs'));
 }).sort();
 var timeoutMs = Number(process.env.CROSSJS_UTIL_TEST_TIMEOUT_MS || 60000);
 if (!Number.isFinite(timeoutMs) || timeoutMs < 1000) timeoutMs = 60000;
