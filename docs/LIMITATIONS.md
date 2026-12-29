@@ -1,6 +1,6 @@
 # Limitations
 
-## Missing and incomplete features (RC17)
+## Missing and incomplete features
 
 This inventory is intentionally conservative. A feature marked partial is not a drop-in replacement for the corresponding Node.js or Web implementation. A registry status of `implemented` means code is present, **not** that every specification edge case has passed conformance tests. See `compatibility.json`, `FEATURES.md`, [`API.md`](API.md), and `reports/` for the machine-readable inventory and measured results.
 
@@ -50,10 +50,10 @@ The following are **not implemented or not yet verified**. Do not infer support 
 - Complete Streams Standard algorithms, including all BYOB pull-into rules, transfer, tee/pipe cancellation and race behavior.
 - Complete Fetch Standard behavior: browser-independent networking, cookies/credential store, cache, referrer policy, integrity, service-worker interception and every redirect/CORS edge case.
 - Complete HTML form entry-list and multipart algorithms, all successful-control rules and all multipart parser edge cases.
-- A DOM/HTML/CSS implementation, layout/rendering, custom elements, Mutation/Resize/Intersection observers, IndexedDB, Cache Storage, Service Workers, WebSocket, WebTransport, WebRTC, WebGPU, canvas and browser UI APIs.
+- A full DOM/HTML/CSS implementation, layout/rendering, Cache Storage, Service Workers, WebTransport, WebRTC, canvas and browser UI APIs. Modules for custom elements, observers, IndexedDB, WebSocket and WebGPU exist but are partial or host-dependent.
 
 **VirtualFS and runtime**
-- Persistent storage adapters (IndexedDB/OPFS), quotas shared across mounts, mount forwarding for every filesystem method, mount unmount lifecycle coordination and filesystem transactions.
+- Durable, multi-tab-safe persistent storage and an OPFS adapter (`PersistentVirtualFS` only saves snapshots), quotas shared across mounts, mount forwarding for every filesystem method, mount unmount lifecycle coordination and filesystem transactions.
 - Full Node descriptor semantics (`O_*` bit flags, numeric flags, descriptor duplication, read/write overloads for strings and typed views, streams, locking, sync guarantees and open-file behavior after rename/unlink).
 - Complete symbolic-link/hard-link semantics for directory links, cross-device boundaries, link counts and every path traversal/error case. Permission and ownership fields are simulated metadata only; they are not security controls.
 - Complete `statfs` capacity accounting, inode allocation, file timestamps/ownership persistence guarantees, watch event coalescing and platform-specific watcher behavior.

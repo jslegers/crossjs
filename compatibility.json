@@ -166,8 +166,8 @@
     {
       "id": "node.assert",
       "domain": "node",
-      "status": "planned",
-      "notes": "",
+      "status": "partial",
+      "notes": "Subset of assertion functions; not full node:assert.",
       "spec": null,
       "support": {
         "node": {},
@@ -177,8 +177,8 @@
     {
       "id": "node.querystring",
       "domain": "node",
-      "status": "planned",
-      "notes": "",
+      "status": "partial",
+      "notes": "Subset of node:querystring.",
       "spec": null,
       "support": {
         "node": {},

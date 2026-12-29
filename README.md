@@ -64,7 +64,7 @@ and its generated summary is [`FEATURES.md`](FEATURES.md).
 |---|---|---|---|---|
 | Core installer and capability APIs | `crossjs` | [Core API reference](docs/API.md) | [Selective install](examples/core/01-polyfills.mjs) | Implemented. Importing is side-effect-free; global installation is explicit and feature-selective. |
 | ECMAScript polyfills | `crossjs/es/*` | [ECMAScript and core API reference](docs/API.md) | [Polyfill installation](examples/core/01-polyfills.mjs) | Selective built-ins only. Broad ES2015–ES2026 coverage, Symbols, Reflect, Proxy, complete collections, Intl and Temporal are unsupported; full Test262 conformance is not claimed. |
-| Node.js compatibility APIs | `crossjs/node/*` | [Node API reference](docs/API.md) | [Node API examples](examples/core/02-node-apis.mjs), [VirtualFS example](examples/core/03-virtual-fs.mjs) | Partial subsets only. Full Node parity and many modules (including `child_process`, `net`, `tls`, `http2`, `dns`, `zlib` and the module loader) are unsupported. `node:assert` and `node:querystring` are listed as planned in the feature registry. |
+| Node.js compatibility APIs | `crossjs/node/*` | [Node API reference](docs/API.md) | [Node API examples](examples/core/02-node-apis.mjs), [VirtualFS example](examples/core/03-virtual-fs.mjs) | Partial subsets only. Full Node parity and many modules (including `child_process`, `net`, `tls`, `http2`, `dns`, `zlib` and the module loader) are unsupported. `node:assert` and `node:querystring` are partial subsets. |
 | Web compatibility shims | `crossjs/web/polyfills/*` | [Core Web shim reference](docs/API.md) and [integrated Web reference](docs/web/API.md) | [Fetch and XHR](examples/web/02-fetch-and-xhr.mjs), [Streams and FormData](examples/web/04-streams-formdata.mjs) | Partial standards subsets. Fetch, URL, Streams, Blob/File, FormData, Abort and text encoding have documented edge-case gaps; no full browser engine is included. |
 | Unified Web API and native-first adapters | `crossjs/web`, `crossjs/web/*` | [Web API reference](docs/web/API.md), [Web guide](docs/web/GUIDE.md), [compatibility notes](docs/web/COMPATIBILITY.md) | [Web examples](examples/web/README.md) | Adapter-first and host-dependent. Full DOM/CSSOM/layout, complete HTML parsing, Canvas/WebGL engines, WebRTC/WebTransport, Service Workers, full IndexedDB/Cache semantics and complete WebGPU/WASI implementations are unsupported or partial. |
 | Browser entry point | `crossjs/browser` | [Web API reference](docs/web/API.md), [Web architecture](docs/web/ARCHITECTURE.md) | [Web examples](examples/web/README.md) | Uses native browser capabilities where available and selected fallbacks; it does not emulate missing browser engines or certify legacy browsers. |
@@ -84,9 +84,11 @@ The following boundaries are important when selecting APIs:
   provided. Implemented helpers do not imply blanket Test262 conformance.
 - **Node.js:** modules such as `child_process`, `worker_threads`, `cluster`,
   `net`, `tls`, `http`/`https`, `http2`, `dns`, `dgram`, `readline`,
-  `repl`, `vm`, `module`, `inspector`, `async_hooks` and native addons
+  `repl`, `vm`, `module`, `inspector`, `async_hooks`, `perf_hooks`, `tty`,
+  `zlib` and native addons
   are not implemented as full Node APIs. Existing `Buffer`, `events`, `path`,
-  `timers`, `process`, `util`, `os`, `stream` and `fs` adapters are
+  `timers`, `process`, `util`, `os`, `stream`, `string_decoder`, `assert`,
+  `querystring` and `fs` adapters are
   subsets with documented edge-case and platform gaps.
 - **Web platform:** complete DOM/CSSOM/layout/paint, full HTML5 parsing,
   Canvas/WebGL engines, Web Audio/media codecs, WebRTC/WebTransport,
@@ -108,6 +110,18 @@ The following boundaries are important when selecting APIs:
 - **Conformance:** support is verified only for runtime/browser combinations
   explicitly listed in the [reports](reports/). No blanket WPT, Test262 or
   cross-browser conformance claim is made.
+
+Web fallbacks measured against WPT (CrossJS 1.0.0-rc.21, Chromium, `.any.js`
+files only, custom runner; see [the summary](reports/wpt-summary.md)). Prefer
+native implementations where they exist.
+
+| Area | CrossJS subtests passed | Native subtests passed |
+|---|---|---|
+| AbortController | 34 / 35 | 35 / 35 |
+| Blob/File/FormData | 361 / 585 | 563 / 613 |
+| URL | 235 / 645 | 602 / 645 |
+| Streams | 375 / 818 | 2478 / 2615 |
+| Text encoding | 4179 / 12187 | 12156 / 12428 |
 
 See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for the detailed inventory and
 [compatibility.json](compatibility.json) for machine-readable feature status.

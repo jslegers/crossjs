@@ -13,14 +13,14 @@
 | `es.promise.try` | ecmascript | implemented |
 | `es.promise.withResolvers` | ecmascript | implemented |
 | `es.string.replaceAll` | ecmascript | implemented |
-| `node.assert` | node | planned |
+| `node.assert` | node | partial |
 | `node.buffer` | node | partial |
 | `node.crypto` | node | planned |
 | `node.events` | node | partial |
 | `node.os` | node | partial |
 | `node.path` | node | partial |
 | `node.process` | node | partial |
-| `node.querystring` | node | planned |
+| `node.querystring` | node | partial |
 | `node.stream` | node | partial |
 | `node.string-decoder` | node | partial |
 | `node.timers` | node | partial |

@@ -1,7 +1,7 @@
 /**
  * structuredClone helper with progressive fallbacks.
- * Prefer native structuredClone; otherwise MessageChannel transfer;
- * finally JSON for plain data (with documented limitations).
+ * Prefer native structuredClone; otherwise a synchronous JSON copy
+ * for plain data (with documented limitations).
  */
 export function structuredCloneSupport(target = globalThis) {
   return {
@@ -22,34 +22,13 @@ export function structuredClonePolyfill(value, options, target = globalThis) {
     );
   }
 
-  // MessageChannel structured clone algorithm (same realm)
-  if (typeof target.MessageChannel === "function") {
-    return new Promise((resolve, reject) => {
-      const { port1, port2 } = new target.MessageChannel();
-      const cleanup = () => {
-        try { port1.close?.(); } catch {}
-        try { port2.close?.(); } catch {}
-      };
-      port2.onmessage = (ev) => { cleanup(); resolve(ev.data); };
-      port2.onmessageerror = (ev) => { cleanup(); reject(ev); };
-      try { port1.postMessage(value); }
-      catch (error) { cleanup(); reject(error); }
-    });
-  }
-
-  // Sync JSON fallback — loses functions, undefined, bigint, cyclic, etc.
-  try {
-    return JSON.parse(JSON.stringify(value));
-  } catch (e) {
-    throw new Error(
-      "structuredClone unavailable and JSON fallback failed: " + e.message
-    );
-  }
+  // MessageChannel delivers asynchronously, so it cannot back this synchronous API.
+  return structuredCloneSync(value, target);
 }
 
 /**
  * Synchronous structured clone when native exists; otherwise JSON-only
- * sync path (MessageChannel path is async and not used here).
+ * (loses types such as Date, Map and undefined; rejects cycles and BigInt).
  */
 export function structuredCloneSync(value, target = globalThis) {
   if (typeof target.structuredClone === "function") {
