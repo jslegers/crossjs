@@ -101,7 +101,7 @@ export declare function writeText(value: unknown, options?: IOTextOptions): Uint
 export declare function writeBytes(value: ArrayBuffer | ArrayBufferView): Uint8Array;
 export type CompressionFormatCrossJS = 'gzip' | 'deflate' | 'deflate-raw';
 export declare function compressBytes(input: ArrayBuffer | ArrayBufferView, format?: CompressionFormatCrossJS, options?: { maxBytes?: number }): Promise<Uint8Array>;
-export declare function decompressBytes(input: ArrayBuffer | ArrayBufferView, format?: CompressionFormatCrossJS): Promise<Uint8Array>;
+export declare function decompressBytes(input: ArrayBuffer | ArrayBufferView, format?: CompressionFormatCrossJS, options?: { maxBytes?: number }): Promise<Uint8Array>;
 export interface FileAdapter {
   readBytes(path: string, options?: unknown): Promise<Uint8Array>;
   readText(path: string, options?: IOTextOptions): Promise<string>;
