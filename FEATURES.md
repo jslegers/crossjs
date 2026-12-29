@@ -7,6 +7,7 @@
 | `es.array.toSorted` | ecmascript | implemented |
 | `es.array.toSpliced` | ecmascript | implemented |
 | `es.array.with` | ecmascript | implemented |
+| `es.iterator-helpers` | ecmascript | partial |
 | `es.map.groupBy` | ecmascript | implemented |
 | `es.object.groupBy` | ecmascript | implemented |
 | `es.object.hasOwn` | ecmascript | implemented |
@@ -21,6 +22,7 @@
 | `node.path` | node | partial |
 | `node.process` | node | partial |
 | `node.querystring` | node | partial |
+| `node.readline` | node | partial |
 | `node.stream` | node | partial |
 | `node.string-decoder` | node | partial |
 | `node.timers` | node | partial |

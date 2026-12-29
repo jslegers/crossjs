@@ -15,7 +15,7 @@ test('generated readline ESM exposes matching named and default APIs', () => {
 test('generated readline ESM parses input and supports promise questions', async () => {
   const input = new PassThrough();
   const rl = createInterface({ input });
-  const answer = new Promise(resolve => rl.question('Name? ', resolve));
+  const answer = new Promise((resolve, reject) => rl.question('Name? ', (error, value) => error ? reject(error) : resolve(value)));
   input.write('Grace Hopper\n');
   assert.equal(await answer, 'Grace Hopper');
   rl.close();
