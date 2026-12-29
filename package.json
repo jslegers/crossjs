@@ -32,7 +32,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "npm run test:generated && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
+    "test": "npm run test:generated && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && node scripts/test-vendored-undici.cjs && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
     "test:node": "node scripts/run-node-tests.cjs regression",
     "test:node-parity": "node scripts/run-node-tests.cjs parity",
     "test:esm": "node scripts/test-esm-graph.cjs",
