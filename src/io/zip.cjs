@@ -70,7 +70,8 @@ async function createZip(entries, options = {}) {
   const locals = [], centrals = [];
   let offset = 0;
   for (const entry of list) {
-    const name = safeName(entry.name);
+    const rawName = String(entry.name);
+    const name = safeName(entry.directory && !rawName.endsWith('/') ? rawName + '/' : rawName);
     const nameBytes = textEncoder.encode(name);
     if (nameBytes.length > 0xffff) throw new RangeError('ZIP entry name is too long');
     const input = asBytes(entry.data == null ? new Uint8Array(0) : entry.data);
@@ -152,7 +153,7 @@ function readZip(input, options = {}) {
     const name = textDecoder.decode(bytes.subarray(cursor + 46, cursor + 46 + nameLength));
     const entry = {
       name, method: method === 0 ? 'STORE' : 'DEFLATE', crc32: checksum,
-      compressedSize, uncompressedSize: size, directory: name.endsWith('/'),
+      compressedSize, uncompressedSize: size, directory: name.endsWith('/') || (u32(view, cursor + 38) & 0x10) !== 0,
       async extract(extractOptions = {}) {
         checkRange(bytes, localOffset, 30, 'local header');
         if (u32(view, localOffset) !== LOCAL) throw new Error('Invalid ZIP: local header signature mismatch');
