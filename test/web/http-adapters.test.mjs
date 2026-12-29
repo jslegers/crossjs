@@ -141,5 +141,8 @@ test("EventSource decodes streamed UTF-8 across chunk and CRLF boundaries", asyn
   const event = await new Promise(resolve => { source.onmessage = resolve; });
   assert.equal(event.data, "café ☕");
   assert.equal(event.lastEventId, "8");
+  for (let attempt = 0; attempt < 20 && source.readyState !== 2; attempt++) {
+    await new Promise(resolve => setTimeout(resolve, 1));
+  }
   assert.equal(source.readyState, 2);
 });
