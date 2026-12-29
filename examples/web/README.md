@@ -1,4 +1,4 @@
-# Examples
+# Web API examples
 
 Run from the package root:
 
@@ -20,4 +20,6 @@ node examples/web/06-broadcast-locks.mjs
 | `05-wasm-wasi.mjs` | Host Wasm, WASI context |
 | `06-broadcast-locks.mjs` | BroadcastChannel, locks |
 
-See also [docs/API.md](../../docs/web/API.md) and [docs/GUIDE.md](../../docs/web/GUIDE.md).
+Documentation: [Web API reference](../../docs/web/API.md),
+[Web guide](../../docs/web/GUIDE.md), [compatibility notes](../../docs/web/COMPATIBILITY.md),
+and the [root API/support matrix](../../README.md#api-and-support-matrix).

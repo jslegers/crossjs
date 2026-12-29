@@ -76,7 +76,8 @@
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
     "generate": "node scripts/generate-esm.cjs",
     "test:generated": "node scripts/generate-esm.cjs --check",
-    "bench": "node bench/suite.mjs"
+    "bench": "node bench/suite.mjs",
+    "prepare": "npm run setup:hooks"
   },
   "engines": {
     "node": ">=18"

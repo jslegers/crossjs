@@ -1,11 +1,12 @@
 # CrossJS
 
-Compatibility layer for JavaScript runtimes: modular ES, Node and Web polyfills,
-plus native-first Web adapters. No runtime dependencies to install
-(Undici is vendored).
+Compatibility layer for JavaScript runtimes: selective ECMAScript and Node.js
+polyfills, Web API compatibility shims, native-first Web adapters, and optional
+runtime primitives. No runtime dependencies to install (Undici is vendored).
 
 > **Status: release candidate (`1.0.0-rc.21`), experimental.** Most APIs are
-> subsets, not drop-in replacements. Check [limitations](docs/LIMITATIONS.md) before relying on one.
+> subsets, not drop-in replacements. Review the [support matrix](#api-and-support-matrix)
+> and [limitations](docs/LIMITATIONS.md) before relying on an API.
 
 ## Install
 
@@ -47,43 +48,71 @@ install({ mode: 'both' });
 await ensurePlatform();
 ```
 
-Runnable versions are in [examples](examples/README.md). There are also [runtime examples](examples/runtime/README.md)
-(`npm run examples:runtime`; the package-install one needs a network and is run separately).
+Runnable examples are indexed in [examples](examples/README.md), with focused
+[core](examples/core/), [Web](examples/web/README.md), and
+[runtime](examples/runtime/README.md) walkthroughs.
 
-## What's included
+## API and support matrix
 
-| Domain | Entry points (`crossjs/...`) |
-|---|---|
-| ECMAScript | `es/array-at`, `es/array-with`, `es/array-to-{reversed,sorted,spliced}`, `es/object-has-own`, `es/object-group-by`, `es/map-group-by`, `es/string-replace-all`, `es/promise-try`, `es/promise-with-resolvers` |
-| Node | `node/{assert,buffer,events,fs,os,path,process,querystring,stream,string-decoder,timers,util}` |
-| Web | `web/{abort-controller,blob,fetch,form-data,streams,text-encoding,url}` |
-| Runtime | `runtime`, `runtime/persistent-fs`: VirtualFS, package installer, sandbox, worker, crypto, compression |
-| Web | `web` and focused subpaths |
+The links below point to the API reference and runnable examples for each public
+API family. The support column is deliberately conservative: **implemented**
+means an implementation exists, not that it is fully specification-conformant.
+The machine-readable feature registry is [`compatibility.json`](compatibility.json)
+and its generated summary is [`FEATURES.md`](FEATURES.md).
 
-The unified API is available from `crossjs/web`; the earlier lightweight compatibility shims remain available under `crossjs/web/polyfills/*`.
-
-`install()` feature IDs and their status are listed in [`compatibility.json`](compatibility.json).
-`implemented` means code exists, not that it conforms to the specification.
+| API family | Package entry points | API documentation | Examples | Current support and gaps |
+|---|---|---|---|---|
+| Core installer and capability APIs | `crossjs` | [Core API reference](docs/API.md) | [Selective install](examples/core/01-polyfills.mjs) | Implemented. Importing is side-effect-free; global installation is explicit and feature-selective. |
+| ECMAScript polyfills | `crossjs/es/*` | [ECMAScript and core API reference](docs/API.md) | [Polyfill installation](examples/core/01-polyfills.mjs) | Selective built-ins only. Broad ES2015–ES2026 coverage, Symbols, Reflect, Proxy, complete collections, Intl and Temporal are unsupported; full Test262 conformance is not claimed. |
+| Node.js compatibility APIs | `crossjs/node/*` | [Node API reference](docs/API.md) | [Node API examples](examples/core/02-node-apis.mjs), [VirtualFS example](examples/core/03-virtual-fs.mjs) | Partial subsets only. Full Node parity and many modules (including `child_process`, `net`, `tls`, `http2`, `dns`, `zlib` and the module loader) are unsupported. `node:assert` and `node:querystring` are listed as planned in the feature registry. |
+| Web compatibility shims | `crossjs/web/polyfills/*` | [Core Web shim reference](docs/API.md) and [integrated Web reference](docs/web/API.md) | [Fetch and XHR](examples/web/02-fetch-and-xhr.mjs), [Streams and FormData](examples/web/04-streams-formdata.mjs) | Partial standards subsets. Fetch, URL, Streams, Blob/File, FormData, Abort and text encoding have documented edge-case gaps; no full browser engine is included. |
+| Unified Web API and native-first adapters | `crossjs/web`, `crossjs/web/*` | [Web API reference](docs/web/API.md), [Web guide](docs/web/GUIDE.md), [compatibility notes](docs/web/COMPATIBILITY.md) | [Web examples](examples/web/README.md) | Adapter-first and host-dependent. Full DOM/CSSOM/layout, complete HTML parsing, Canvas/WebGL engines, WebRTC/WebTransport, Service Workers, full IndexedDB/Cache semantics and complete WebGPU/WASI implementations are unsupported or partial. |
+| Browser entry point | `crossjs/browser` | [Web API reference](docs/web/API.md), [Web architecture](docs/web/ARCHITECTURE.md) | [Web examples](examples/web/README.md) | Uses native browser capabilities where available and selected fallbacks; it does not emulate missing browser engines or certify legacy browsers. |
+| Runtime and VirtualFS | `crossjs/runtime`, `crossjs/runtime/persistent-fs` | [Runtime API reference](docs/API.md), [runtime guide](docs/runtime/README.md), [VirtualFS contract](docs/runtime/VIRTUAL-FS.md) | [Runtime examples](examples/runtime/README.md), [VirtualFS basics](examples/runtime/02-virtual-fs.mjs), [links/descriptors/watchers](examples/runtime/08-virtual-fs-links-and-metadata.mjs) | Experimental and partial. VirtualFS is in-memory and POSIX-oriented; permissions are simulated metadata, mounts have limited forwarding, and complete Node filesystem semantics, durable transactions and all descriptor/stream behavior are unsupported. |
+| Package installation, CLI and sandbox | `crossjs/runtime` | [Package/runtime API reference](docs/API.md), [runtime guide](docs/runtime/README.md), [security boundaries](docs/runtime/SECURITY.md) | [Package install](examples/runtime/04-package-install.mjs), [trusted CLI runner](examples/runtime/05-cli-runner.mjs), [runtime examples index](examples/runtime/README.md) | Not npm or a general Node execution environment. Dependency solving and semver are bounded subsets; lifecycle scripts and CLI execution require an application-supplied trusted runner; downloaded code is not evaluated by CrossJS. Sandbox deployment and isolation remain integrator responsibilities. |
+| Runtime crypto, compression and workers | `crossjs/runtime` | [Runtime API reference](docs/API.md), [runtime guide](docs/runtime/README.md) | [Crypto/compression](examples/runtime/06-crypto-and-compression.mjs) | Thin adapters over host Web Crypto, Compression Streams and Worker-like endpoints. No bundled cryptographic primitives or universal compression fallback; worker protocol is application-defined. |
 
 ## Missing and incomplete features
 
-- **ECMAScript:** no broad ES2015+ coverage (Symbols, Reflect, Proxy, collections, Intl, Temporal).
-- **Node:** every module is a subset. No `child_process`, `net`, `tls`, `http`, `dns`, `zlib` or module loader.
-- **Web:** no full DOM/CSSOM, Canvas, WebRTC or Service Worker runtime. URL, Streams and Fetch are partial.
-- **CommonJS and ESM can differ:** `stream`, `fetch` and some other modules are still written twice.
-- **Runtime:** the sandbox is not a security certification, and the installer is not npm.
+CrossJS intentionally implements a set of focused compatibility subsets; it is
+not a complete ECMAScript polyfill suite, Node.js runtime, or browser engine.
+The following boundaries are important when selecting APIs:
 
-The full list is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+- **ECMAScript:** broad ES2015–ES2026 polyfill coverage is missing. Symbols,
+  complete iterator/generator semantics, full Map/Set/WeakMap/WeakSet behavior,
+  complete typed-array/DataView coverage, Intl, Temporal and decorators are not
+  provided. Implemented helpers do not imply blanket Test262 conformance.
+- **Node.js:** modules such as `child_process`, `worker_threads`, `cluster`,
+  `net`, `tls`, `http`/`https`, `http2`, `dns`, `dgram`, `readline`,
+  `repl`, `vm`, `module`, `inspector`, `async_hooks` and native addons
+  are not implemented as full Node APIs. Existing `Buffer`, `events`, `path`,
+  `timers`, `process`, `util`, `os`, `stream` and `fs` adapters are
+  subsets with documented edge-case and platform gaps.
+- **Web platform:** complete DOM/CSSOM/layout/paint, full HTML5 parsing,
+  Canvas/WebGL engines, Web Audio/media codecs, WebRTC/WebTransport,
+  Push/Service Worker runtime, full IndexedDB and Cache Storage semantics,
+  complete Fetch/CORS and Streams algorithms, full URLPattern, pure-JS
+  SubtleCrypto and complete File System Access are not provided. Several
+  adapters depend on native host implementations.
+- **VirtualFS and runtime:** VirtualFS is an in-memory abstraction, not an OS
+  filesystem. Complete POSIX/Windows path semantics, native watchers, full
+  descriptor and stream behavior, transactions, durable storage guarantees,
+  complete link semantics and kernel-enforced permissions are unsupported.
+- **Package installation and execution:** the installer is not npm/Arborist.
+  Complete dependency solving, peer placement, workspaces, overrides,
+  lockfile parity, registry signatures/provenance and all archive formats are
+  incomplete. Downloaded code is not executed by CrossJS; CLI and lifecycle
+  execution require an application-supplied trusted runner. Sandbox isolation,
+  resource quotas and deployment-specific CSP configuration remain the
+  integrator's responsibility.
+- **Conformance:** support is verified only for runtime/browser combinations
+  explicitly listed in the [reports](reports/). No blanket WPT, Test262 or
+  cross-browser conformance claim is made.
 
-## Documentation
-
-| Topic | Link |
-|---|---|
-| API reference | [Core](docs/API.md), [Web](docs/web/API.md) |
-| Runtime and security | [Guide](docs/runtime/README.md), [VirtualFS contract](docs/runtime/VIRTUAL-FS.md), [security](docs/runtime/SECURITY.md) |
-| Performance | [Strategy](docs/PERFORMANCE.md), [benchmarks](bench/README.md) |
-| Design | [Web architecture](docs/web/ARCHITECTURE.md) |
-| History | [Changelog](CHANGELOG.md) |
+See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for the detailed inventory and
+[compatibility.json](compatibility.json) for machine-readable feature status.
+A feature marked `implemented` means code exists; it does not guarantee
+complete specification parity.
 
 ## Development
 
