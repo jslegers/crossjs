@@ -8,4 +8,7 @@ CrossJS independently implements utility APIs informed by public concepts and AP
 - [Radash](https://github.com/sodiray/radash) — MIT; typed array, object, string, number and async helper concepts.
 - [nano-id](https://github.com/zelark/nano-id) — MIT; cryptographically secure URL-friendly ID generation and custom alphabets.
 
+- [pymath2](https://github.com/jslegers/pymath2) — MIT; bounded LRU caching, structured error classes, deferred promises and timing helper API concepts.
+- [Pareto.js](https://github.com/concretesolutions/pareto.js) — MIT; small functional helpers such as currying, flattening, property accessors and predicate matching.
+
 These references do not imply endorsement or affiliation.
