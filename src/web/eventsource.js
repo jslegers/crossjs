@@ -30,7 +30,7 @@ export function createEventSource(url, init = {}) {
       if (timer !== null) clearTimeout(timer);
       timer = null;
       if (activeController) activeController.abort();
-      activeController = null;
+      if (activeController === controller) activeController = null;
     }
   };
 
@@ -45,8 +45,12 @@ export function createEventSource(url, init = {}) {
   };
 
   const scheduleReconnect = () => {
-    if (closed || init.reconnect === false) {
+    if (closed) return;
+    if (init.reconnect === false) {
+      closed = true;
       es.readyState = 2;
+      if (activeController) activeController.abort();
+      activeController = null;
       return;
     }
     es.readyState = 0;
@@ -61,10 +65,11 @@ export function createEventSource(url, init = {}) {
     if (closed) return;
     es.readyState = 0;
     const Controller = globalThis.AbortController;
-    activeController = typeof Controller === "function" ? new Controller() : null;
-    if (init.signal && activeController) {
-      if (init.signal.aborted) activeController.abort(init.signal.reason);
-      else init.signal.addEventListener("abort", () => activeController?.abort(init.signal.reason), { once: true });
+    const controller = typeof Controller === "function" ? new Controller() : null;
+    activeController = controller;
+    if (init.signal && controller) {
+      if (init.signal.aborted) controller.abort(init.signal.reason);
+      else init.signal.addEventListener("abort", () => controller.abort(init.signal.reason), { once: true });
     }
 
     try {
@@ -83,7 +88,7 @@ export function createEventSource(url, init = {}) {
         method: "GET",
         headers,
         credentials: es.withCredentials ? "include" : "same-origin",
-        signal: activeController?.signal
+        signal: controller?.signal
       });
       if (closed) return;
 
