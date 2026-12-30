@@ -239,3 +239,7 @@ Reusable algorithms and provider adapters belong in util; es modules install sta
 Compression is already centralized in util/io/portable: ZIP uses the shared raw-DEFLATE path, Node uses its built-in zlib codecs when available, and browsers use native Compression Streams. These are runtime backends for one codec-selection and byte-limit layer, not separate compression implementations. Bzip2 remains its own decoder; its CRC polynomial differs from ZIP's IEEE CRC-32, so those checksum loops should not be merged as if they were equivalent.
 
 CrossJS does not implement cryptographic algorithms in JavaScript. util/crypto centralizes host-provider validation, secure random bytes, typed-array validation and UUID fallback; Web and runtime adapters delegate to it. Actual hashing, signing, key management and encryption remain the responsibility of the host Web Crypto provider.
+
+Base64 byte encoding and decoding are shared in util/bytes and reused by the Web atob/btoa polyfills and Node Buffer compatibility layer. Their adapters retain their own input validation rules while delegating the byte codec.
+
+The Web TextDecoder and Node StringDecoder UTF-8 paths remain separate for now: their malformed-sequence replacement, fatal-mode, BOM and streaming contracts are not identical. They should only be unified behind a shared decoder after conformance tests prove that the observable behavior remains equivalent.
