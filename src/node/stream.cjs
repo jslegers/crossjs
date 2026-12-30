@@ -26,7 +26,7 @@ Readable.prototype.push=function(chunk){
  if(this._asyncWaiters.length){this._asyncWaiters.shift().resolve({value:chunk,done:false});return this._queue.length<this._highWaterMark;}
  var wasEmpty=this._queue.length===0;this._queue.push(chunk);if(this._flowing)this._flow();else if(wasEmpty)this.emit('readable');return this._queue.length<this._highWaterMark;
 };
-Readable.prototype.read=function(){if(!this._queue.length){if(this._ended)this._emitEnd();else this._readMore();return null;}var value=this._queue.shift();if(this._ended&&!this._queue.length)this._emitEnd();else if(!this._flowing&&this._queue.length<this._highWaterMark)this._readMore();return value;};
+Readable.prototype.read=function(){if(!this._queue.length){if(this._ended)this._emitEnd();else this._readMore();if(!this._queue.length)return null;}var value=this._queue.shift();if(this._ended&&!this._queue.length)this._emitEnd();else if(!this._flowing&&this._queue.length<this._highWaterMark)this._readMore();return value;};
 Readable.prototype._emitEnd=function(){if(this._endEmitted||!this._ended||this._queue.length)return;this._endEmitted=true;var self=this;queueMicrotask(function(){self.emit('end');});};
 Readable.prototype._flow=function(){while(this._flowing&&this._queue.length)this.emit('data',this._queue.shift());if(this._ended&&!this._queue.length)this._emitEnd();else if(this._flowing&&this._queue.length<this._highWaterMark)this._readMore();};
 Readable.prototype.resume=function(){this._flowing=true;this._flow();if(!this._queue.length&&!this._ended)this._readMore();return this;};
@@ -50,7 +50,7 @@ Writable.prototype.destroy=function(error){var pending=this._writeQueue.splice(0
 function Duplex(options){Readable.call(this,options);initWritable(this,options);this.allowHalfOpen=!(options&&options.allowHalfOpen===false);}
 Duplex.prototype=Object.create(Readable.prototype);Duplex.prototype.constructor=Duplex;
 ['write','end','_write','_final','_flush','_finish'].forEach(function(name){Duplex.prototype[name]=Writable.prototype[name];});
-Duplex.prototype.destroy=function(error){Readable.prototype.destroy.call(this,error);if(!this.destroyed)Writable.prototype.destroy.call(this,error);return this;};
+Duplex.prototype.destroy=function(error){var pending=this._writeQueue.splice(0);this._writeLength=0;pending.forEach(function(item){if(item.callback)item.callback(error||Object.assign(new Error('stream destroyed'),{code:'ERR_STREAM_DESTROYED'}));});return Readable.prototype.destroy.call(this,error);};
 function Transform(options){Duplex.call(this,options);options=options||{};this._transform=options.transform||function(chunk,encoding,callback){callback(null,chunk);};this._flushTransform=options.flush||null;}
 Transform.prototype=Object.create(Duplex.prototype);Transform.prototype.constructor=Transform;
 Transform.prototype._write=function(chunk,encoding,callback){var self=this;try{this._transform(chunk,encoding,function(error,output){if(error){callback(error);return;}if(output!==undefined&&output!==null)self.push(output);callback();});}catch(error){callback(error);}};
