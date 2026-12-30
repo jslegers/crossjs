@@ -2,7 +2,9 @@
 
 ## Test262 / WPT
 
-Pinned in `suites.lock.json`. Fetch then run:
+Pinned in `suites.lock.json`. The ECMAScript feature-to-Test262 mapping is maintained in the `test262` metadata for each ECMAScript entry in the root `compatibility.json`; `run-test262.cjs` derives its feature list from that registry rather than maintaining a second hard-coded list.
+
+Fetch then run:
 
 ```bash
 npm run suites:fetch

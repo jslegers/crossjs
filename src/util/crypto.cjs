@@ -11,6 +11,20 @@ function resolveCryptoProvider(target = (typeof globalThis !== 'undefined' ? glo
   return candidate && typeof candidate.getRandomValues === 'function' ? candidate : null;
 }
 /**
+ * Resolve a Web Crypto provider for a runtime target, preferring an explicit provider.
+ * @publicApi
+ * @module util.crypto
+ * @function resolveCryptoProvider
+ * @param {object} [target=globalThis] Runtime target.
+ * @param {Crypto} [provider] Explicit provider.
+ * @returns {Crypto|null}
+ */
+function resolveCryptoProvider(target = (typeof globalThis !== 'undefined' ? globalThis : null), provider) {
+  if (provider !== undefined && provider !== null) return getCryptoProvider(provider, target);
+  const candidate = target && target.crypto;
+  return candidate && typeof candidate.getRandomValues === 'function' ? candidate : null;
+}
+/**
  * Resolve a Crypto provider with a secure random source.
  * @publicApi
  * @module util.crypto

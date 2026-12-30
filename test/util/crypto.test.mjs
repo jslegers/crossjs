@@ -52,5 +52,7 @@ test('WebCrypto facade delegates to native or explicitly injected providers', as
   assert.match(adapter.randomUUID(), /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
   assert.equal((await ensureWebCrypto(target)).source, 'native');
   assert.equal((await ensureWebCrypto({}, provider)).source, 'injected');
-  await assert.rejects(ensureWebCrypto({}), /No usable Web Crypto provider/);
+  const nodeFallback = await ensureWebCrypto({});
+  assert.equal(nodeFallback.source, 'node:crypto.webcrypto');
+  assert.equal(typeof nodeFallback.crypto.subtle.digest, 'function');
 });
