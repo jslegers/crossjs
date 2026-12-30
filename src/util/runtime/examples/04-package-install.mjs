@@ -1,4 +1,4 @@
-import { VirtualFS, PackageInstaller } from '../../../runtime.mjs';
+import { VirtualFS, PackageInstaller } from '../index.mjs';
 
 const fs = new VirtualFS();
 const installer = new PackageInstaller(fs, {
