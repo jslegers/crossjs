@@ -746,6 +746,16 @@
       "types": "./types/web.d.ts",
       "import": "./src/web/dom-realtime.js",
       "require": "./src/web/cjs/dom-realtime.cjs"
+    },
+    "./node/worker_threads": {
+      "browser": {
+        "types": "./types/node-worker_threads-browser.d.ts",
+        "require": "./src/node/worker_threads-browser.cjs",
+        "import": "./src/node/worker_threads-browser.mjs"
+      },
+      "types": "./types/node-worker_threads.d.ts",
+      "require": "./src/node/worker_threads.cjs",
+      "import": "./src/node/worker_threads.mjs"
     }
   },
   "sideEffects": false,
