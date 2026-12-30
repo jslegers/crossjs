@@ -118,6 +118,46 @@
       ],
       "status": "public-api",
       "notes": "Public Node-only namespace for 35 direct Alan Gutierrez modules. Individual versions, export names, source paths and license metadata are tracked in src/util/bigeasy/manifest.json. Includes separately licensed helper components and retains vendored runtime dependency closure."
+    },
+    {
+      "name": "delta-api",
+      "version": "3.8.22",
+      "license": "MIT",
+      "upstream": "https://github.com/ConvergentMachines/delta-api",
+      "upstreamCommit": "c06c3fad1c46606b88decb6412ffdb54330a97e0",
+      "packageName": "@webqit/observer",
+      "status": "vendored-submodule",
+      "notes": "Pinned upstream source snapshot; internalization and dependency-closure review pending."
+    },
+    {
+      "name": "reflex-js",
+      "version": "0.5.50",
+      "license": "MIT",
+      "upstream": "https://github.com/ConvergentMachines/reflex-js",
+      "upstreamCommit": "e936c0e7f3711545ab819927e43223f4e0ca5488",
+      "packageName": "@webqit/use-live",
+      "status": "vendored-submodule",
+      "notes": "Pinned upstream source snapshot; internalization and dependency-closure review pending."
+    },
+    {
+      "name": "linked-dom",
+      "version": "5.0.17",
+      "license": "MIT",
+      "upstream": "https://github.com/ConvergentMachines/linked-dom",
+      "upstreamCommit": "4e90f1a3b79a9ee4af7107355267628c290b9ff5",
+      "packageName": "@webqit/oohtml",
+      "status": "vendored-submodule",
+      "notes": "Pinned upstream source snapshot; internalization and dependency-closure review pending."
+    },
+    {
+      "name": "linked-ql",
+      "version": "1.1.19",
+      "license": "MIT",
+      "upstream": "https://github.com/ConvergentMachines/linked-ql",
+      "upstreamCommit": "4d1debee3cab8e9ede841f761495e03d2c8c9ee4",
+      "packageName": "@linked-db/linked-ql",
+      "status": "vendored-submodule",
+      "notes": "Pinned upstream source snapshot; internalization and dependency-closure review pending. Only the upstream repository is referenced here; no runtime dependency is added."
     }
   ]
 }

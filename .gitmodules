@@ -1,0 +1,12 @@
+[submodule "vendor/convergent-machines/delta-api"]
+	path = vendor/convergent-machines/delta-api
+	url = https://github.com/ConvergentMachines/delta-api.git
+[submodule "vendor/convergent-machines/reflex-js"]
+	path = vendor/convergent-machines/reflex-js
+	url = https://github.com/ConvergentMachines/reflex-js.git
+[submodule "vendor/convergent-machines/linked-dom"]
+	path = vendor/convergent-machines/linked-dom
+	url = https://github.com/ConvergentMachines/linked-dom.git
+[submodule "vendor/convergent-machines/linked-ql"]
+	path = vendor/convergent-machines/linked-ql
+	url = https://github.com/ConvergentMachines/linked-ql.git
