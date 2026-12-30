@@ -1044,7 +1044,6 @@ Return population variance by default; set sample:true for sample variance.
 
 **Returns:** {number|null}
 
-
 ### Module: `util.async`
 
 **Module:** `util.async`
