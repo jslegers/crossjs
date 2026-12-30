@@ -181,3 +181,6 @@ export declare function decodeBase64(value: string, options?: { urlSafe?: boolea
 
 export * from './util-webgpu';
 export * from './util-gpu';
+
+/** Shared Web Crypto provider helpers. */
+export * from './util-crypto';

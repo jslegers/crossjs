@@ -21,7 +21,7 @@ Buffer compatibility subset. Exports a Uint8Array-backed Buffer-like class with 
 **Module:** `node.crypto`
 **Source:** `src/node/crypto.cjs`
 
-Native-first Node.js crypto compatibility adapter. Uses the host's node:crypto implementation when available and exposes a small Web Crypto fallback for secure random values and UUIDs. Operations without a secure equivalent are reported as unavailable.
+Exact native Node.js crypto API passthrough. Preserves native Buffer return types, callbacks, errors, constants and the complete host API. Use its `webcrypto` export with the shared Web Crypto provider helpers for cross-runtime operations.
 ### Module: `node.events`
 
 **Module:** `node.events`

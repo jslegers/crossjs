@@ -166,7 +166,7 @@
       "id": "node.crypto",
       "domain": "node",
       "status": "partial",
-      "notes": "Native-first Node.js crypto adapter. Forwards the host node:crypto API when present and supplies a limited Web Crypto fallback for secure random bytes, random filling and UUIDs; operations without a secure equivalent remain unavailable.",
+      "notes": "Exact passthrough to the host node:crypto module. Preserves the complete native API and semantics; cross-runtime Web Crypto provider resolution is implemented in util.crypto and web.webcrypto.",
       "spec": "https://nodejs.org/api/crypto.html",
       "support": {
         "node": {},
