@@ -447,11 +447,7 @@ function arrayReduce(callback){const o=arrayToObject(this,'Array.prototype.reduc
 function arrayReduceRight(callback){const o=arrayToObject(this,'Array.prototype.reduceRight'),len=arrayToLength(o.length);if(typeof callback!=='function')throw new TypeError('callback must be a function');let i=len-1,a;if(arguments.length>1)a=arguments[1];else{while(i>=0&&!(i in o))i--;if(i<0)throw new TypeError('Reduce of empty array with no initial value');a=o[i--];}for(;i>=0;i--)if(i in o)a=callback(a,o[i],i,o);return a;}
 function arrayFind(callback,thisArg){const o=arrayToObject(this,'Array.prototype.find'),len=arrayToLength(o.length);if(typeof callback!=='function')throw new TypeError('callback must be a function');for(let i=0;i<len;i++){const v=o[i];if(callback.call(thisArg,v,i,o))return v;}}
 function arrayFindIndex(callback,thisArg){const o=arrayToObject(this,'Array.prototype.findIndex'),len=arrayToLength(o.length);if(typeof callback!=='function')throw new TypeError('callback must be a function');for(let i=0;i<len;i++)if(callback.call(thisArg,o[i],i,o))return i;return -1;}
-/**
- * Spec-compatible classic Array prototype method implementations.
- * @publicApi
- * @module util.array
- */
+// Shared classic Array prototype methods used by the ES installers and Web facade.
 const arrayClassicMethods={
   forEach(callback,thisArg){return arrayForEach.call(this,callback,thisArg);},
   map(callback,thisArg){return arrayMap.call(this,callback,thisArg);},
@@ -466,11 +462,7 @@ const arrayClassicMethods={
 };
 const arrayFromMethod={from(source,mapFn,thisArg){if(source==null)throw new TypeError('Array.from requires an array-like or iterable object');const C=typeof this==='function'?this:Array;let out,i=0;const iteratorMethod=typeof Symbol==='function'&&source[Symbol.iterator];if(mapFn!==undefined&&typeof mapFn!=='function')throw new TypeError('mapper must be a function');if(iteratorMethod!=null){const iterator=iteratorMethod.call(source);if(iterator==null||typeof iterator.next!=='function')throw new TypeError('iterator is not an object');out=new C();while(true){let step;try{step=iterator.next();if(step==null||typeof step!=='object')throw new TypeError('iterator result is not an object');if(step.done)break;out[i]=mapFn?mapFn.call(thisArg,step.value,i):step.value;i++;}catch(e){try{if(typeof iterator.return==='function')iterator.return.call(iterator);}catch{}throw e;}}out.length=i;return out;}const o=Object(source),len=arrayToLength(o.length);out=new C(len);for(;i<len;i++)out[i]=mapFn?mapFn.call(thisArg,o[i],i):o[i];out.length=len;return out;}}.from;
 const arrayOfMethod={of(){const C=typeof this==='function'?this:Array,out=new C(arguments.length);for(let i=0;i<arguments.length;i++)out[i]=arguments[i];out.length=arguments.length;return out;}}.of;
-/**
- * Spec-compatible Array static method implementations.
- * @publicApi
- * @module util.array
- */
+// Shared classic Array static methods used by the ES installers and Web facade.
 const arrayClassicStaticMethods={from:arrayFromMethod,of:arrayOfMethod,isArray:v=>Object.prototype.toString.call(v)==='[object Array]'};
 
 module.exports={groupBy,zip,zipToObject,sum,mean,first,last,unique,compact,cluster,chunkBy,range,select,move,toggle,flatten,flatMap,tail,sortBy,min,max,median,mode,variance,standardDeviation,normed,rescale,sequentialFill,toArray,isArrayLike,forEach,map,filter,every,some,indexOf,lastIndexOf,contains,sortXY,uniqueXY,closestXY,filterXY,maxXY,covarianceXY,numSort,Arrays,arrayAt,arrayToReversed,arrayToSorted,arrayToSpliced,arrayWithIndex,arrayClassicMethods,arrayClassicStaticMethods};
