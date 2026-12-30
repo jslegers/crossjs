@@ -2515,3 +2515,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/lazy` | types: `./types/util-lazy.d.ts`<br>browser: `./src/util/lazy.mjs`<br>require: `./src/util/lazy.cjs`<br>import: `./src/util/lazy.mjs` |
 | `./web/webgl` | types: `./types/webgl.d.ts`<br>import: `./src/web/webgl.js`<br>require: `./src/web/cjs/webgl.cjs` |
 | `./node/crypto` | types: `./types/node-crypto.d.ts`<br>require: `./src/node/crypto.cjs`<br>import: `./src/node/crypto.mjs` |
+| `./web/dom-realtime` | types: `./types/web.d.ts`<br>import: `./src/web/dom-realtime.js`<br>require: `./src/web/cjs/dom-realtime.cjs` |
