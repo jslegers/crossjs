@@ -170,6 +170,7 @@ See the [Web compatibility notes](src/web/docs/COMPATIBILITY.md) and [limitation
 ## Documentation
 
 - [API reference](docs/API.md) — generated from public JSDoc.
+- [Cryptography architecture](docs/CRYPTO.md) — shared Web Crypto provider model, native Node crypto, and optional provider integrations.
 - [Feature registry](FEATURES.md) — implemented, partial and planned features.
 - [Examples index](docs/EXAMPLES.md)
 - [Limitations and security boundaries](docs/LIMITATIONS.md)
