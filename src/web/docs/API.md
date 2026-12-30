@@ -78,6 +78,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `defineCustomEventTarget` | events | `events.js` |
 | `defineEventAttribute` | events | `events.js` |
 | `deleteRecord` | web.indexeddb | `indexeddb.js` |
+| `destroyRealDOM` | dom-realtime | `dom-realtime.js` |
 | `destroyWebGLContext` | web.webgl | `webgl.js` |
 | `detectCanvasFeatures` | canvas | `canvas.js` |
 | `domMinSupport` | dom-min | `dom-min.js` |
@@ -98,6 +99,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `getFetch` | fetch | `fetch.js` |
 | `getQueueMicrotask` | queue-microtask | `queue-microtask.js` |
 | `getReadableStream` | streams | `streams.js` |
+| `getRealDOM` | dom-realtime | `dom-realtime.js` |
 | `getRecord` | web.indexeddb | `indexeddb.js` |
 | `getRuntimeGlobal` | node-adapters | `node-adapters.js` |
 | `getTransformStream` | streams | `streams.js` |
@@ -133,6 +135,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `installPerformance` | performance-api | `performance-api.js` |
 | `installPermissions` | permissions-stub | `permissions-stub.js` |
 | `installQueueMicrotask` | queue-microtask | `queue-microtask.js` |
+| `installRealDOM` | dom-realtime | `dom-realtime.js` |
 | `installStorage` | storage-persist | `storage-persist.js` |
 | `installStructuredClone` | structured-clone | `structured-clone.js` |
 | `installURLPattern` | urlpattern-full | `urlpattern-full.js` |
@@ -146,6 +149,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `isNode` | node-adapters | `node-adapters.js` |
 | `loadExternalUndici` | http-adapters | `http-adapters.js` |
 | `loadHeadlessGL` | web.webgl | `webgl.js` |
+| `loadRealDOM` | dom-realtime | `dom-realtime.js` |
 | `matches` | dom-traversal | `dom-traversal.js` |
 | `MISSING_FEATURES` | api-manifest | `api-manifest.js` |
 | `openCache` | cache | `cache.js` |
@@ -161,6 +165,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `ReadableStream` | streams-min | `streams-min.js` |
 | `readableStreamFrom` | streams | `streams.js` |
 | `readStreamToUint8Array` | streams | `streams.js` |
+| `realDOMSupport` | dom-realtime | `dom-realtime.js` |
 | `requestLock` | locks | `locks.js` |
 | `requestToPromise` | web.indexeddb | `indexeddb.js` |
 | `requestWebGpuDevice` | web.webgpu | `webgpu.js` |
@@ -200,7 +205,6 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `webRtcSupport` | permissions-stub | `permissions-stub.js` |
 | `webSocketSupport` | websocket | `websocket.js` |
 | `WritableStream` | streams-min | `streams-min.js` |
-
 ## Modules
 
 ### `abort.js` (abort)
@@ -444,6 +448,49 @@ DOMParser subset using parseHTML (text/html only).
 ```
 @param {typeof globalThis} [target]
 /
+```
+
+### `dom-realtime.js` (dom-realtime)
+
+Optional reactive DOM utilities powered by the vendored RealDOM 2.1.40 implementation. Importing this module does not load RealDOM or patch the host. Call installRealDOM() explicitly in a real DOM environment.
+
+**Functions:** `realDOMSupport`, `loadRealDOM`, `installRealDOM`, `getRealDOM`, `destroyRealDOM`
+
+#### realDOMSupport
+
+```
+Reports whether the target has the real DOM primitives required by RealDOM.
+This is a capability check, not a claim of full DOM standards conformance.
+```
+
+#### loadRealDOM
+
+```
+Loads the internalized RealDOM module without initializing it.
+The optional importer exists for deterministic tests and custom bundlers.
+```
+
+#### installRealDOM
+
+```
+Explicitly initializes RealDOM on a browser-like target.
+Prototype polyfills are disabled by default; set polyfills: true only if
+the host needs RealDOM's CSS.escape, Node.isConnected and Element.matches
+fallbacks. Query-selector prototype interception is a separate opt-in.
+```
+
+#### getRealDOM
+
+```
+Returns the initialized RealDOM API from a target, if present.
+```
+
+#### destroyRealDOM
+
+```
+Destroys the RealDOM scheduler and active live-query observers.
+Direct realtime observers created by the caller must be disconnected using
+the disconnectable returned by their observe/query call.
 ```
 
 ### `dom-traversal.js` (dom-traversal)
