@@ -64,6 +64,42 @@ path.join('/srv', 'app', '../data.json');
 Buffer.from('hi').toString('hex');
 ```
 
+### Native-first and lazy loading
+
+CrossJS resolves compatibility implementations on demand. The CommonJS root entry loads only the feature registry and resolver; `detect()` and `capabilities()` use metadata and do not import component implementations. Accessing a compatibility export (for example `crossjs.URL`) loads only that implementation and its actual dependencies. During installation, native capabilities are checked before a fallback module is loaded.
+
+```js
+const crossjs = require('crossjs');
+
+// No ES, Node or Web implementation modules are loaded by this import.
+const native = crossjs.detect();
+
+// Only the selected feature is resolved; an existing native implementation is retained.
+crossjs.install({ features: ['web.url'] });
+```
+
+For ESM, existing root named exports remain synchronous and retain their established behavior. Static ESM named exports must be linked before evaluation, so the legacy `crossjs` root continues to load its compatibility export modules. For a lightweight, asynchronous ESM entry point, use `crossjs/lazy`:
+
+```js
+import { loadFeature, installFeature } from 'crossjs/lazy';
+
+const urlModule = await loadFeature('web.url');
+await installFeature('web.url');
+```
+
+The async resolver is backed by the same generated feature registry as CommonJS. It caches successful module loads and retries failed imports rather than retaining rejected promises. Import a focused package subpath when a synchronous ESM API is required and startup cost matters.
+
+The CommonJS `crossjs/util` aggregate is a lazy namespace: property access loads only the utility module that owns that export, while enumeration preserves the complete export-key surface. The existing ESM `crossjs/util` aggregate keeps its synchronous named exports. For lazy ESM utility loading, use `crossjs/util/lazy`:
+
+```js
+import { loadUtilModule, loadUtils } from 'crossjs/util/lazy';
+
+const { range } = await loadUtilModule('array');
+const textTools = await loadUtils(['string', 'object']);
+```
+
+The registry source is `src/util/runtime/feature-registry.json`. Generated CommonJS/ESM registry files and ESM dynamic-import loaders are checked by `npm run test:generated`. The utility export index is generated from the canonical module order in `src/util/modules.cjs`.
+
 ### Utility modules
 
 The `util` component groups general-purpose APIs by responsibility:
