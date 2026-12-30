@@ -32,12 +32,16 @@ test('standalone Array feature shims do not import the general array utility', (
 test('Array feature helper implementations preserve generic receiver semantics', () => {
   assert.equal(at.at.call({ 0: 'a', 1: 'b', length: 2 }, -1), 'b');
   assert.equal(at.at.call('crossjs', -1), 's');
+  assert.throws(() => at.at.call([1], 1n), TypeError);
   assert.deepEqual(reversed.toReversed({ 0: 'a', 2: 'c', length: 3 }), ['c', undefined, 'a']);
+  assert.throws(() => reversed.toReversed({ length: 1n }), TypeError);
   assert.deepEqual(sorted.toSorted([3, , 1]), [1, 3, undefined]);
+  assert.throws(() => sorted.toSorted({ length: 1n }), TypeError);
   assert.deepEqual(spliced.toSpliced([1, 2, 3], 1, 1, 'x', 'y'), [1, 'x', 'y', 3]);
   assert.deepEqual(spliced.toSpliced([1, 2, 3], 1), [1]);
   assert.deepEqual(withValue.withIndex([1, 2, 3], -1, 9), [1, 2, 9]);
   assert.throws(() => withValue.withIndex([1], 1, 9), RangeError);
+  assert.throws(() => withValue.withIndex([1], 1n, 9), TypeError);
 });
 
 test('classic Array methods preserve sparse-array and callback semantics', () => {
