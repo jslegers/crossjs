@@ -1521,7 +1521,6 @@ Encode text as UTF-8 bytes.
 **Source:** `src/util/io/gltf.cjs`
 
 Cesium-compatible glTF parsing and transformation utilities.
-
 ### Module: `util.ml`
 
 **Module:** `util.ml`
