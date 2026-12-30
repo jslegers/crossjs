@@ -4,8 +4,36 @@
  * @module es.array-with
  * @publicApi
  */
-var array=require('../util/array.cjs'),method=array.__polyfillMethods.with;
-function withIndex(receiver,index,value){return array.arrayWithIndex(receiver,index,value);}
-function detect(g){return !!(g.Array&&g.Array.prototype&&typeof g.Array.prototype.with==='function');}
-function install(g){g=g||globalThis;if(!g.Array||!g.Array.prototype)return;if(!detect(g))Object.defineProperty(g.Array.prototype,'with',{value:method,configurable:true,writable:true});return g.Array.prototype.with;}
-module.exports={withIndex:withIndex,detect:detect,install:install};
+function toObject(value) {
+  if (value === null || value === undefined) throw new TypeError('Array.prototype.with called on null or undefined');
+  return Object(value);
+}
+function toIntegerOrInfinity(value) {
+  const number = Number(value);
+  if (number !== number || number === 0) return 0;
+  if (number === Infinity || number === -Infinity) return number;
+  return number < 0 ? Math.ceil(number) : Math.floor(number);
+}
+function toLength(value) {
+  const length = toIntegerOrInfinity(value);
+  if (length <= 0) return 0;
+  return Math.min(length, 9007199254740991);
+}
+function withIndex(receiver, index, value) {
+  const object = toObject(receiver), length = toLength(object.length);
+  let actualIndex = toIntegerOrInfinity(index);
+  if (actualIndex < 0) actualIndex += length;
+  if (actualIndex < 0 || actualIndex >= length) throw new RangeError('Invalid index');
+  const result = new Array(length);
+  for (let offset = 0; offset < length; offset++) result[offset] = offset === actualIndex ? value : object[offset];
+  return result;
+}
+function method(index, value) { return withIndex(this, index, value); }
+function detect(g) { return !!(g && g.Array && g.Array.prototype && typeof g.Array.prototype.with === 'function'); }
+function install(g) {
+  g = g || globalThis;
+  if (!g.Array || !g.Array.prototype) return;
+  if (!detect(g)) Object.defineProperty(g.Array.prototype, 'with', { configurable: true, writable: true, value: method });
+  return g.Array.prototype.with;
+}
+module.exports = { withIndex, detect, install };
