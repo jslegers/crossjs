@@ -1,7 +1,7 @@
 {
   "name": "crossjs",
   "version": "1.0.0-rc.21",
-  "description": "Unified CrossJS: modular pure-JS ES/Node/Web polyfills with native-first Web adapters and reusable utilities.",
+  "description": "CrossJS: four-component JavaScript compatibility library (ES, Node, Web) with cross-platform utilities.",
   "license": "MIT",
   "main": "./index.cjs",
   "module": "./index.mjs",
