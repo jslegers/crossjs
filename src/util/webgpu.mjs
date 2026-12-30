@@ -17,7 +17,11 @@ const module = { exports: {} };
  * @returns {GPU|null}
  */
 function getWebGPU(target = globalThis) {
-  return target && target.navigator && target.navigator.gpu || null;
+  try {
+    return target && target.navigator && target.navigator.gpu || null;
+  } catch (_) {
+    return null;
+  }
 }
 
 /**
