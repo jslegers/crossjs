@@ -23,6 +23,17 @@ function validate(feature) {
   if (entry.status !== 'implemented') throw new NotImplementedError(feature, entry);
   return entry;
 }
+function valueAtPath(root, pathName) {
+  return pathName.split('.').reduce((value, key) => value == null ? undefined : value[key], root);
+}
+function hasNativeFeature(entry, root) {
+  if (entry.native) return valueAtPath(root, entry.native) !== undefined;
+  if (!entry.globals || entry.globals.length === 0) return false;
+  return entry.globals.every(name => {
+    const descriptor = Object.getOwnPropertyDescriptor(root, name);
+    return name in root && !(descriptor && descriptor.get && descriptor.get.__crossjsLazy);
+  });
+}
 function createFeatureRuntime(options = {}) {
   const target = options.global || (typeof globalThis !== 'undefined' ? globalThis : {});
   const cache = new Map();
@@ -76,6 +87,7 @@ function createFeatureRuntime(options = {}) {
       throw new Error('Feature ' + feature + ' requires installFeatureAsync()');
     }
     const root = installOptions.global || target;
+    if (hasNativeFeature(entry, root)) return undefined;
     const loaded = loadFeature(feature);
     applyFeature(feature, loaded, root, installOptions);
     return loaded;
@@ -83,6 +95,7 @@ function createFeatureRuntime(options = {}) {
   async function installFeatureAsync(feature, installOptions = {}) {
     const entry = validate(feature);
     const root = installOptions.global || target;
+    if (hasNativeFeature(entry, root)) return undefined;
     const loaded = loadFeature(feature);
     await applyFeature(feature, loaded, root, installOptions);
     return loaded;
