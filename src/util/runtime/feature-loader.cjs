@@ -47,7 +47,8 @@ function hasNativeFeature(entry, root) {
   if (!entry.globals || entry.globals.length === 0) return false;
   return entry.globals.every(name => {
     const descriptor = Object.getOwnPropertyDescriptor(root, name);
-    return nativeGlobal(name, root) && !(descriptor && descriptor.get && descriptor.get.__crossjsLazy);
+    if (descriptor && descriptor.get && descriptor.get.__crossjsLazy) return false;
+    return nativeGlobal(name, root);
   });
 }
 function createFeatureRuntime(options = {}) {
