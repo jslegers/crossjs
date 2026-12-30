@@ -14,7 +14,8 @@ CrossJS exposes Node-specific adapters under `crossjs/node/*`. The design is **n
 | `crossjs/node/timers` | Host-backed timeout/interval/immediate functions and Promise timer helpers | Browser handles cannot keep a process alive; `ref()` / `unref()` semantics are unavailable outside Node. |
 | `crossjs/node/buffer` | Uint8Array-backed Buffer implementation | Core construction, encoding, views, numeric accessors, searching, copying, transcode and inspection; no pooled unsafe allocator or complete module parity. |
 | `crossjs/node/util` | Node-style formatting and inspection helpers | `inspect`, `format`, `formatWithOptions`, callback adapters, type predicates and MIME/argument helpers; advanced inspector features remain partial. |
-| `crossjs/node/path`, `os` | Focused compatibility adapters | See the generated API reference and limitations inventory for exact scope. |
+| `crossjs/node/path` | Exact native `node:path` passthrough in Node | Includes the complete host API and both `posix` and `win32` namespaces; platform semantics follow the running Node release. |
+| `crossjs/node/os` | Exact native `node:os` passthrough in Node | Reports real host information; no synthetic browser values or emulated OS capabilities. |
 
 ## Events and timers
 
