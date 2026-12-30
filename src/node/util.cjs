@@ -142,13 +142,16 @@ function formatWithOptions(options) {
   var args = Array.prototype.slice.call(arguments, 1);
   if (!args.length) return '';
   var first = args[0];
-  if (typeof first !== 'string') return args.map(function(item) { return inspect(item, options); }).join(' ');
+  function formatArg(item, inspectOptions) {
+    return item !== null && (typeof item === 'object' || typeof item === 'function') ? inspect(item, inspectOptions) : String(item);
+  }
+  if (typeof first !== 'string') return args.map(function(item) { return formatArg(item, options); }).join(' ');
   var index = 0;
   var output = first.replace(/%[sdifjoO%]/g, function(token) {
     if (token === '%%') return '%';
     if (index + 1 >= args.length) return token;
     var value = args[++index];
-    if (token === '%s') return value !== null && typeof value === 'object' ? inspect(value, options) : String(value);
+    if (token === '%s') return value !== null && (typeof value === 'object' || typeof value === 'function') ? inspect(value, Object.assign({}, options || {}, { depth: 0 })) : String(value);
     if (token === '%d') { try { return typeof value === 'bigint' ? String(value) : String(Number(value)); } catch (_) { return 'NaN'; } }
     if (token === '%i') { try { return String(parseInt(value, 10)); } catch (_) { return 'NaN'; } }
     if (token === '%f') { try { return String(parseFloat(value)); } catch (_) { return 'NaN'; } }
@@ -156,7 +159,7 @@ function formatWithOptions(options) {
     if (token === '%o') return inspect(value, Object.assign({}, options || {}, { showHidden: true, depth: 4 }));
     return inspect(value, options);
   });
-  for (var i = index + 1; i < args.length; i++) output += ' ' + inspect(args[i], options);
+  for (var i = index + 1; i < args.length; i++) output += ' ' + formatArg(args[i], options);
   return output;
 }
 exports.inspect = inspect;

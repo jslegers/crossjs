@@ -194,17 +194,17 @@ test('util format covers placeholders, missing values, JSON and circular values'
   const circular = {};
   circular.self = circular;
   assert.equal(util.format('%s %d %i %f', 'x', '2', '3', '4.5'), 'x 2 3 4.5');
-  assert.equal(util.format('%% %j %o %O', { ok: true }, 'plain', 3), '% {"ok":true} plain 3');
+  assert.equal(util.format('%% %j %o %O', { ok: true }, 'plain', 3), '% {"ok":true} \'plain\' 3');
   assert.equal(util.format('%s %d', 'only'), 'only %d');
   assert.equal(util.format('%j', circular), '[Circular]');
-  assert.equal(util.format({ value: 1 }, 'tail'), '[object Object] tail');
+  assert.equal(util.format({ value: 1 }, 'tail'), '{ value: 1 } tail');
   assert.equal(util.format('%s', 'a', 'b', 3), 'a b 3');
 });
 
 test('util deprecate warns once and preserves receiver and arguments', () => {
-  const originalWarn = console.warn;
+  const originalEmitWarning = process.emitWarning;
   const warnings = [];
-  console.warn = message => warnings.push(message);
+  process.emitWarning = warning => warnings.push(String(warning));
   try {
     const receiver = { value: 4, add(n) { return this.value + n; } };
     const deprecated = util.deprecate(receiver.add, 'legacy API');
@@ -212,7 +212,7 @@ test('util deprecate warns once and preserves receiver and arguments', () => {
     assert.equal(deprecated.call(receiver, 5), 9);
     assert.deepEqual(warnings, ['legacy API']);
   } finally {
-    console.warn = originalWarn;
+    process.emitWarning = originalEmitWarning;
   }
 });
 
