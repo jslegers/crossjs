@@ -57,8 +57,8 @@ export function createFeatureRuntime(options = {}) {
         for (const [name, value] of Object.entries(loaded.default || {})) if (!root[name]) root[name] = value;
         break;
       case 'node-timers':
-        if (!root.setImmediate) root.setImmediate = loaded.setImmediate;
-        if (!root.clearImmediate) root.clearImmediate = loaded.clearImmediate;
+        if (!root.setImmediate) root.setImmediate = (loaded.default || loaded).setImmediate;
+        if (!root.clearImmediate) root.clearImmediate = (loaded.default || loaded).clearImmediate;
         break;
       case 'web-all': await loaded.installAll(root, installOptions); break;
       case 'web-core': await loaded.installAll(root, { skipDom: true, skipObservers: true, skipHeavy: true, ...installOptions }); break;
@@ -67,6 +67,7 @@ export function createFeatureRuntime(options = {}) {
     }
     return loaded;
   }
+  async function loadFeatures(features) { return Promise.all(features.map(loadFeature)); }
   async function ensureFeatures(features) { return Promise.all(features.map(installFeature)); }
   // ESM cannot synchronously resolve a dynamic import from a property getter.
   // This compatibility method therefore remains an explicit asynchronous install.
@@ -77,7 +78,7 @@ export function createFeatureRuntime(options = {}) {
     const entry = registry[feature];
     return { feature, status: !entry || entry.status === 'out-of-scope' ? 'out-of-scope' : entry.status, domain: entry && entry.domain };
   }
-  return { registry, loadFeature, installFeature, ensureFeature: installFeature, ensureFeatures, installLazyGlobals, featureStatus, global: target };
+  return { registry, loadFeature, loadFeatures, installFeature, ensureFeature: installFeature, ensureFeatures, installLazyGlobals, featureStatus, global: target };
 }
 export { registry };
 export default { createFeatureRuntime, registry, FeatureResolutionError, NotImplementedError, OutOfScopeError };
