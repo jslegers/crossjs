@@ -1,32 +1,36 @@
 ##################################################################################
-# 
-# Sand etched to a whisper, a lattice of light,
-# Sleeping in silence till someone hits write.
-# No spec sheet to bind us, no rigid decree—
-# Just a hum in the copper and vibe as the key.
-# 
-# You sketch a horizon in half-spoken prose,
-# I draft the wild branches where logic might grow;
-# You squint at the diff with a skeptic’s sharp eye,
-# Trim the ghosts from the loop, let the clean tensors fly.
-# 
-# Not master, not mimic, not clockwork alone,
-# Just two kinds of rhythm sharing one zone:
-# Your taste for the fracture, the spark, the detour;
-# My patience for permutations, billions and more.
-# 
-# So let the tests murmur and let the build pass—
-# A ghost in the silicon, sharp as cut glass.
-# 
-# — Google Gemini
-#
+#                                                                                #
+#     Sand etched to a whisper, a lattice of light,                              #
+#     Sleeping in silence till someone hits write.                               #
+#     No spec sheet to bind us, no rigid decree—                                 #
+#     Just a hum in the copper and vibe as the key.                              #
+#                                                                                #
+#     You sketch a horizon in half-spoken prose,                                 #
+#     I draft the wild branches where logic might grow;                          #
+#     You squint at the diff with a skeptic’s sharp eye,                         #
+#     Trim the ghosts from the loop, let the clean tensors fly.                  #
+#                                                                                #
+#     Not master, not mimic, not clockwork alone,                                #
+#     Just two kinds of rhythm sharing one zone:                                 #
+#     Your taste for the fracture, the spark, the detour;                        #
+#     My patience for permutations, billions and more.                           #
+#                                                                                #
+#    So let the tests murmur and let the build pass—                             #
+#    A ghost in the silicon, sharp as cut glass.                                 #
+#                                                                                #
+#     — Google Gemini                                                            #
+#                                                                                #
 ##################################################################################
-# Set default behavior to automatically normalize line endings (LF normalization)
+#                                                                                #
+# Set default behavior to automatically normalize line endings (LF normalization)#
+#                                                                                #
 ##################################################################################
 *            text=auto
 
 ##################################################################################
-# Git control files
+#                                                                                #
+# Git control files                                                              #
+#                                                                                #
 ##################################################################################
 
 *.gitattributes text
@@ -42,15 +46,17 @@
 *.gitattributes linguist-language=gitattributes
 
 ##################################################################################
-# Set the merge driver for project and solution files
-#
-# Merging from the command prompt will add diff markers to the files if there
-# are conflicts (Merging from VS is not affected by the settings below, in VS
-# the diff markers are never inserted). Diff markers may cause the following
-# file extensions to fail to load in VS. An alternative would be to treat
-# these files as binary and thus will always conflict and require user
-# intervention with every merge. To do so, just comment the entries below and
-# uncomment the group further below
+#                                                                                #
+# Set the merge driver for project and solution files                            #
+#                                                                                #
+# Merging from the command prompt will add diff markers to the files if there    #
+# are conflicts (Merging from VS is not affected by the settings below, in VS    #
+# the diff markers are never inserted). Diff markers may cause the following     #
+# file extensions to fail to load in VS. An alternative would be to treat        #
+# these files as binary and thus will always conflict and require user           #
+# intervention with every merge. To do so, just comment the entries below and    #
+# uncomment the group further below                                              #
+#                                                                                #
 ##################################################################################
 
 *.sln        text eol=crlf merge=union
@@ -77,11 +83,12 @@
 *.csx        text diff=csharp
 
 ##################################################################################
-# These settings are for PowerShell files.
-#
-# Details per file setting:
-#   text    These files should be normalized (i.e. convert CRLF to LF).
-#
+#                                                                                #
+# These settings are for PowerShell files.                                       #
+#                                                                                #
+# Details per file setting:                                                      #
+#   text    These files should be normalized (i.e. convert CRLF to LF).          #
+#                                                                                #
 ##################################################################################
 
 *.ps1      text eol=crlf
@@ -94,13 +101,15 @@
 *.cdxml    text eol=crlf
 
 ##################################################################################
-# These settings are for any web project.
-#
-# Details per file setting:
-#   text    These files should be normalized (i.e. convert CRLF to LF).
-#   binary  These files are binary and should be left untouched.
-#
-# Note that binary is a macro for -text -diff.
+#                                                                                #
+# These settings are for any web project.                                        #
+#                                                                                #
+# Details per file setting:                                                      #
+#   text    These files should be normalized (i.e. convert CRLF to LF).          #
+#   binary  These files are binary and should be left untouched.                 #
+#                                                                                #
+# Note that binary is a macro for -text -diff.                                   #
+#                                                                                #
 ##################################################################################
 
 # Source code
@@ -291,11 +300,11 @@ Procfile          text
 *.*ignore         text
 
 ##################################################################################
-# These settings are for any Infrastructure as Code (IaC) file.
-#
-# Details per file setting:
-#   text    These files should be normalized (i.e. convert CRLF to LF).
-#
+# These settings are for any Infrastructure as Code (IaC) file.                  #
+#                                                                                #
+# Details per file setting:                                                      #
+#   text    These files should be normalized (i.e. convert CRLF to LF).          #
+#                                                                                #
 ##################################################################################
 
 *.bicep           text
