@@ -1,10 +1,11 @@
 'use strict';
 
 /**
- * Standalone archive and compression codecs.
+ * Portable serialization, CSV, byte I/O, archive and compression helpers.
  * @publicApi
- * @module io
+ * @module util.io
  */
+const portable = require('../io.cjs');
 const zip = require('./zip.cjs');
 const bzip2 = require('./bzip2.cjs');
-module.exports = { ...zip, ...bzip2 };
+module.exports = { ...portable, ...zip, ...bzip2 };
