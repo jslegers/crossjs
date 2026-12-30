@@ -17,11 +17,14 @@ const commonjs = require('../src/util/runtime/feature-loader.cjs');
 test('ESM and CommonJS feature registries remain in sync', () => {
   assert.deepEqual(Object.keys(registry), Object.keys(commonjs.registry));
   for (const [feature, descriptor] of Object.entries(registry)) {
-    const { domain, status, globals } = descriptor;
     const cjs = commonjs.registry[feature];
-    assert.equal(cjs.domain, domain, feature);
-    assert.equal(cjs.status, status, feature);
-    assert.deepEqual(cjs.globals || [], globals || [], feature);
+    assert.equal(cjs.domain, descriptor.domain, feature);
+    assert.equal(cjs.status, descriptor.status, feature);
+    assert.deepEqual(cjs.globals || [], descriptor.globals || [], feature);
+    assert.deepEqual(cjs.native || null, descriptor.native || null, feature);
+    assert.equal(cjs.installer || null, descriptor.installer || null, feature);
+    assert.equal(cjs.root || false, descriptor.root || false, feature);
+    if (Array.isArray(descriptor.native)) assert.equal(Object.isFrozen(descriptor.native), true);
   }
   assert.equal(Object.isFrozen(registry), true);
   assert.equal(FeatureResolutionError.prototype instanceof Error, true);
