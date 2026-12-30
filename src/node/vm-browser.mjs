@@ -1,0 +1,15 @@
+import { createUnavailableModule } from './unavailable-module.mjs';
+const api = createUnavailableModule('node:vm');
+export const Script = api.Script;
+export const createContext = api.createContext;
+export const isContext = api.isContext;
+export const runInContext = api.runInContext;
+export const runInNewContext = api.runInNewContext;
+export const runInThisContext = api.runInThisContext;
+export const compileFunction = api.compileFunction;
+export const measureMemory = api.measureMemory;
+export const constants = api.constants;
+export const SourceTextModule = api.SourceTextModule;
+export const SyntheticModule = api.SyntheticModule;
+export const Module = api.Module;
+export default api;
