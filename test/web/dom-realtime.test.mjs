@@ -85,8 +85,8 @@ test('installRealDOM loads the vendored package without patching host prototypes
   assert.equal(target.requestAnimationFrame ? target.frameCount() : 0, 0);
   assert.deepEqual(Object.keys(nodePrototype), []);
   assert.deepEqual(Object.keys(elementPrototype), []);
-  assert.equal(result.realdom.querySelector('p').tagName, 'P');
-  assert.equal(result.realdom.querySelectorAll('p').length, 1);
+  assert.equal(result.realdom.querySelector.call(target.document, 'p').tagName, 'P');
+  assert.equal(result.realdom.querySelectorAll.call(target.document, 'p').length, 1);
 
   const reused = await installRealDOM(target);
   assert.equal(reused.reused, true);
