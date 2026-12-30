@@ -11,3 +11,41 @@ test("createIndexedDB prefers the native host implementation", async () => {
 test("createIndexedDB requires an explicit path for its Node persistent backend", async () => {
   await assert.rejects(createIndexedDB({ target: {} }), /directory is required/);
 });
+
+test("createIndexedDB adapts the persistent Node factory and respects lifecycle ownership", async () => {
+  const calls = [];
+  const factory = { open() {} };
+  const lifecycle = { destroy() { calls.push("destroy"); } };
+  const result = await createIndexedDB({
+    target: {},
+    directory: "/tmp/crossjs-indexeddb-test",
+    destructible: lifecycle,
+    importer: async name => {
+      assert.equal(name, "indexeddb");
+      return { default: { create(owner, directory) {
+        assert.equal(owner, lifecycle);
+        assert.equal(directory, "/tmp/crossjs-indexeddb-test");
+        return factory;
+      } } };
+    }
+  });
+  assert.equal(result.indexedDB, factory);
+  await result.close();
+  assert.deepEqual(calls, []);
+});
+
+test("createIndexedDB closes a lifecycle it creates itself", async () => {
+  let destroyed = false;
+  class Destructible { destroy() { destroyed = true; } }
+  const factory = { open() {} };
+  const result = await createIndexedDB({
+    target: {},
+    directory: "/tmp/crossjs-indexeddb-owned",
+    importer: async name => name === "indexeddb"
+      ? { default: { create() { return factory; } } }
+      : { default: Destructible }
+  });
+  assert.equal(result.indexedDB, factory);
+  await result.close();
+  assert.equal(destroyed, true);
+});
