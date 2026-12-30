@@ -16,6 +16,13 @@ export class NotImplementedError extends FeatureResolutionError {
 export class OutOfScopeError extends FeatureResolutionError {
   constructor(feature, details) { super('OutOfScopeError', feature, 'The feature "' + feature + '" is outside the scope of CrossJS.', details); }
 }
+function valueAtPath(root, pathName) {
+  return pathName.split('.').reduce((value, key) => value == null ? undefined : value[key], root);
+}
+function hasNativeFeature(entry, root) {
+  if (entry.native) return valueAtPath(root, entry.native) !== undefined;
+  return !!(entry.globals && entry.globals.length) && entry.globals.every(name => name in root);
+}
 function validate(feature) {
   const entry = registry[feature];
   if (!entry || entry.status === 'out-of-scope') throw new OutOfScopeError(feature, entry);
@@ -37,8 +44,9 @@ export function createFeatureRuntime(options = {}) {
   }
   async function installFeature(feature, installOptions = {}) {
     const entry = validate(feature);
-    const loaded = await loadFeature(feature);
     const root = installOptions.global || target;
+    if (hasNativeFeature(entry, root)) return undefined;
+    const loaded = await loadFeature(feature);
     for (const name of entry.globals || []) {
       if (name in root) continue;
       const value = Object.prototype.hasOwnProperty.call(loaded, name)
