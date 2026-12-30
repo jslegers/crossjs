@@ -4,15 +4,40 @@
  * @publicApi
  * @module util.crypto
  */
+/**
+ * Resolve a host-provided Web Crypto provider with secure random support.
+ * @publicApi
+ * @module util.crypto
+ * @function getCryptoProvider
+ * @param {Crypto} [provider]
+ * @returns {Crypto}
+ */
 function getCryptoProvider(provider) {
   const crypto = provider || (typeof globalThis !== 'undefined' && globalThis.crypto);
   if (!crypto || typeof crypto.getRandomValues !== 'function') throw new Error('Secure Web Crypto provider is unavailable');
   return crypto;
 }
+/**
+ * Fill a new byte array using the host's cryptographically secure random source.
+ * @publicApi
+ * @module util.crypto
+ * @function secureRandomBytes
+ * @param {number} length
+ * @param {Crypto} [provider]
+ * @returns {Uint8Array}
+ */
 function secureRandomBytes(length, provider) {
   if (!Number.isSafeInteger(length) || length < 0) throw new RangeError('length must be a non-negative safe integer');
   return getCryptoProvider(provider).getRandomValues(new Uint8Array(length));
 }
+/**
+ * Create a small adapter exposing native Web Crypto random and UUID operations.
+ * @publicApi
+ * @module util.crypto
+ * @function createCryptoAdapter
+ * @param {Crypto} [provider]
+ * @returns {object}
+ */
 function createCryptoAdapter(provider) {
   const crypto = getCryptoProvider(provider);
   return {
@@ -31,6 +56,14 @@ function createCryptoAdapter(provider) {
     }
   };
 }
+/**
+ * Create an adapter that requires the provider's native SubtleCrypto implementation.
+ * @publicApi
+ * @module util.crypto
+ * @function createCrypto
+ * @param {Crypto} [provider]
+ * @returns {object}
+ */
 function createCrypto(provider) {
   const crypto = getCryptoProvider(provider);
   if (!crypto.subtle) throw new Error('Web Crypto SubtleCrypto is unavailable; provide a Crypto provider');
