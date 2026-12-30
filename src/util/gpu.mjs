@@ -1,4 +1,30 @@
 // GENERATED from src/util/gpu.cjs by scripts/generate-esm.cjs. Do not edit.
-import ____cjs from './gpu.cjs';
-export default ____cjs;
-export const { loadGPUJS, createGPU } = ____cjs;
+const module = { exports: {} };
+(function (module, exports) {
+'use strict';
+/**
+ * Optional GPU.js integration. GPU.js is loaded only when requested.
+ * @publicApi
+ * @module util.gpu
+ */
+async function loadGPUJS() {
+  try {
+    const module = await import('gpu.js');
+    const GPU = module.GPU || module.default && (module.default.GPU || module.default);
+    if (typeof GPU !== 'function') throw new TypeError('gpu.js does not expose a GPU constructor');
+    return { module, GPU };
+  } catch (error) {
+    if (error && error.code === 'ERR_MODULE_NOT_FOUND') return null;
+    throw error;
+  }
+}
+async function createGPU(options = {}) {
+  const loaded = await loadGPUJS();
+  if (!loaded) throw new Error('GPU.js is not installed. Install it with: npm install gpu.js');
+  return new loaded.GPU(options);
+}
+module.exports = { loadGPUJS, createGPU };
+})(module, module.exports);
+
+export default module.exports;
+export const { loadGPUJS, createGPU } = module.exports;
