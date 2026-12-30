@@ -192,5 +192,8 @@
   ],
   "node.vm": [
     "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.http2": [
+    "test/node/http2-native-parity.test.mjs"
   ]
 }
