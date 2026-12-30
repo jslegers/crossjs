@@ -452,7 +452,7 @@ DOMParser subset using parseHTML (text/html only).
 
 ### `dom-realtime.js` (dom-realtime)
 
-Optional reactive DOM utilities powered by the vendored RealDOM 2.1.40 implementation. Importing this module does not load RealDOM or patch the host. Call installRealDOM() explicitly in a real DOM environment.
+Optional reactive DOM utilities powered by the vendored @webqit/realdom 2.1.40 implementation. Importing this module does not load RealDOM or patch the host. Call installRealDOM() explicitly in a real DOM environment. The adapter disables upstream prototype polyfills by default. It also uses a demand-driven requestAnimationFrame scheduler and exposes destroy().
 
 **Functions:** `realDOMSupport`, `loadRealDOM`, `installRealDOM`, `getRealDOM`, `destroyRealDOM`
 
@@ -461,6 +461,11 @@ Optional reactive DOM utilities powered by the vendored RealDOM 2.1.40 implement
 ```
 Reports whether the target has the real DOM primitives required by RealDOM.
 This is a capability check, not a claim of full DOM standards conformance.
+
+@function realDOMSupport
+@param {object} [target=globalThis] Window-like host.
+@returns {{available:boolean,document:boolean,querySelector:boolean,mutationObserver:boolean,requestAnimationFrame:boolean,version:string}}
+/
 ```
 
 #### loadRealDOM
@@ -468,21 +473,38 @@ This is a capability check, not a claim of full DOM standards conformance.
 ```
 Loads the internalized RealDOM module without initializing it.
 The optional importer exists for deterministic tests and custom bundlers.
+
+@function loadRealDOM
+@param {{importer?:(specifier:string)=>Promise<object>}} [options]
+@returns {Promise<object>} The RealDOM module namespace.
+/
 ```
 
 #### installRealDOM
 
 ```
 Explicitly initializes RealDOM on a browser-like target.
-Prototype polyfills are disabled by default; set polyfills: true only if
+
+Prototype polyfills are disabled by default; set `polyfills: true` only if
 the host needs RealDOM's CSS.escape, Node.isConnected and Element.matches
 fallbacks. Query-selector prototype interception is a separate opt-in.
+
+@function installRealDOM
+@param {object} [target=globalThis] Window-like host with a real Document and MutationObserver.
+@param {{polyfills?:boolean,polyfillQuerySelectors?:boolean,importer?:(specifier:string)=>Promise<object>}} [options]
+@returns {Promise<{installed:string[],reused:boolean,realdom:object,support:object,destroy:()=>boolean}>}
+/
 ```
 
 #### getRealDOM
 
 ```
 Returns the initialized RealDOM API from a target, if present.
+
+@function getRealDOM
+@param {object} [target=globalThis]
+@returns {object|null}
+/
 ```
 
 #### destroyRealDOM
@@ -491,6 +513,11 @@ Returns the initialized RealDOM API from a target, if present.
 Destroys the RealDOM scheduler and active live-query observers.
 Direct realtime observers created by the caller must be disconnected using
 the disconnectable returned by their observe/query call.
+
+@function destroyRealDOM
+@param {object} [target=globalThis]
+@returns {boolean} Whether an initialized RealDOM instance was destroyed.
+/
 ```
 
 ### `dom-traversal.js` (dom-traversal)
