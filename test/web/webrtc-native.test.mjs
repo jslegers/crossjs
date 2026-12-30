@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { resolveWebRTC } from "../../src/web/webrtc.js";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -12,7 +13,9 @@ test("bundled WebRTC establishes a local data channel", {
   skip: !supportedNode || !fs.existsSync(binary),
   timeout: 15000
 }, async () => {
-  const { RTCPeerConnection } = await import("../../src/web/webrtc/vendor/dist/index.js");
+  const provider = await resolveWebRTC({});
+  assert.equal(provider.kind, "node");
+  const { RTCPeerConnection } = provider;
   const left = new RTCPeerConnection({ iceServers: [] });
   const right = new RTCPeerConnection({ iceServers: [] });
   const message = "crossjs local WebRTC";
