@@ -2,7 +2,7 @@
 
 Third-party source code that CrossJS adopts or internalizes belongs here, grouped by upstream project. Preserve the upstream license and notices in each project directory, record the exact upstream version/commit, and keep local patches reproducible.
 
-This directory is being established as the destination for the remaining optional integrations. It is not yet a claim that every optional peer has been copied: several current adapters still dynamically load external packages, and the Dawn/WebGPU and Canvas integrations also rely on native binaries or system libraries that cannot be replaced by copying JavaScript source alone.
+This directory contains upstream JavaScript source grouped by package. Keep platform-specific native addons outside this tree in the top-level `binaries/` directory; the WebGPU wrapper resolves those assets locally. The long-term destination for adopted JavaScript is `src/util/`, but move it only when its module boundaries, generation, licenses, and tests have been consolidated.
 
 ## Current inventory
 
