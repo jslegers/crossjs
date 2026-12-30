@@ -53,10 +53,12 @@ export async function deleteRecord(db, storeName, key) {
  * @publicApi
  * @module web.indexeddb
  */
-export async function createIndexedDB({ target = globalThis, directory, destructible, importer = specifier => import(specifier) } = {}) {
-  if (target && target.indexedDB && typeof target.indexedDB.open === "function") {
+export async function createIndexedDB({ target = globalThis, directory, backend = "auto", destructible, importer = specifier => import(specifier) } = {}) {
+  if (!["auto", "native", "node"].includes(backend)) throw new TypeError("backend must be auto, native, or node");
+  if (backend !== "node" && target && target.indexedDB && typeof target.indexedDB.open === "function") {
     return { indexedDB: target.indexedDB, close: async () => {} };
   }
+  if (backend === "native") throw new Error("Native IndexedDB is unavailable");
   if (!directory) throw new TypeError("A directory is required for the persistent Node IndexedDB backend");
   let indexedDBModule, lifecycle = destructible;
   const ownsLifecycle = !lifecycle;
