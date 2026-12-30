@@ -34,7 +34,7 @@ test('Destructible and all formerly private licensed helpers are public', async 
   assert.equal(typeof bigeasy.sprintfJs.sprintf, 'function');
   assert.equal(typeof bigeasy.stacktraceParser.parse, 'function');
   assert.equal(typeof bigeasy.location, 'function');
-  assert.equal(typeof bigeasy.identifier, 'object');
+  assert.equal(typeof bigeasy.identifier, 'string');
 
   const lifecycle = new bigeasy.Destructible('bigeasy-api-test');
   let cleaned = false;

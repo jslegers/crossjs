@@ -66,7 +66,7 @@ export declare const nop: () => void;
 export declare const sprintfJs: SprintfJS;
 export declare const stacktraceParser: LegacyBigeasyModule;
 export declare const location: (stack: string) => [string | null, number | null];
-export declare const identifier: Record<string, unknown>;
+export declare const identifier: string;
 
 declare const bigeasy: {
   amalgamate: typeof amalgamate; ascension: typeof ascension; avenue: typeof avenue;
