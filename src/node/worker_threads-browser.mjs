@@ -72,8 +72,9 @@ function unavailable(name) {
   });
 }
 export function markAsUntransferable() { throw unavailable('markAsUntransferable'); }
+export function markAsUncloneable() { throw unavailable('markAsUncloneable'); }
 export function moveMessagePortToContext() { throw unavailable('moveMessagePortToContext'); }
 export function receiveMessageOnPort() { throw unavailable('receiveMessageOnPort'); }
 export function postMessageToThread() { throw unavailable('postMessageToThread'); }
-const api = { Worker, MessageChannel, MessagePort, BroadcastChannel, isMainThread, parentPort, workerData, threadId, resourceLimits, SHARE_ENV, isInternalThread, getEnvironmentData, setEnvironmentData, isMarkedAsUntransferable, markAsUntransferable, moveMessagePortToContext, receiveMessageOnPort, postMessageToThread };
+const api = { Worker, MessageChannel, MessagePort, BroadcastChannel, isMainThread, parentPort, workerData, threadId, resourceLimits, SHARE_ENV, isInternalThread, getEnvironmentData, setEnvironmentData, isMarkedAsUntransferable, markAsUntransferable, markAsUncloneable, moveMessagePortToContext, receiveMessageOnPort, postMessageToThread };
 export default api;
