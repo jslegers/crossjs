@@ -4,6 +4,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import nativePath from 'node:path';
+import nativeOs from 'node:os';
 import nativeQs from 'node:querystring';
 import pathEsm from '../../src/node/path.mjs';
 import utilEsm from '../../src/node/util.mjs';
@@ -22,26 +23,27 @@ const cjs = name => require(`../../src/node/${name}.cjs`);
 const both = (name, esm) => [['cjs', cjs(name)], ['esm', esm]];
 
 for (const [kind, path] of both('path', pathEsm)) describe(`path (${kind})`, () => {
+  const posix = path.posix;
   const inputs = ['', '.', '..', '/', 'a', '/a/b/c.txt', 'a/../../b', '//a//b', '.hidden', 'a.tar.gz', '/a/./b/..'];
   it('matches native posix for single-path functions', () => {
     for (const p of inputs) for (const fn of ['normalize', 'isAbsolute', 'extname'])
       if (!(fn === 'extname' && p === '..'))
-        assert.equal(path[fn](p), nativePath.posix[fn](p), `${fn}(${JSON.stringify(p)})`);
+        assert.equal(posix[fn](p), nativePath.posix[fn](p), `${fn}(${JSON.stringify(p)})`);
   });
-  it('gives ".." no extension', () => assert.equal(path.extname('..'), ''));
+  it('gives ".." no extension', () => assert.equal(posix.extname('..'), ''));
   it('matches native posix for join and relative', () => {
     for (const a of inputs) for (const b of ['x', '../y', '/z']) {
-      assert.equal(path.join(a, b), nativePath.posix.join(a, b), `join(${a}, ${b})`);
-      assert.equal(path.relative('/r/' + a, '/r/' + b), nativePath.posix.relative('/r/' + a, '/r/' + b));
+      assert.equal(posix.join(a, b), nativePath.posix.join(a, b), `join(${a}, ${b})`);
+      assert.equal(posix.relative('/r/' + a, '/r/' + b), nativePath.posix.relative('/r/' + a, '/r/' + b));
     }
   });
   it('splits, rebuilds and rejects bad input', () => {
-    assert.equal(path.resolve('/a', 'b', '../c'), '/a/c');
-    assert.equal(path.dirname('/a/b'), '/a');
-    assert.equal(path.basename('/a/b.js', '.js'), 'b');
-    assert.equal(path.format(path.parse('/a/b.js')), '/a/b.js');
-    assert.throws(() => path.join(1), TypeError);
-    assert.throws(() => path.format(null), TypeError);
+    assert.equal(posix.resolve('/a', 'b', '../c'), '/a/c');
+    assert.equal(posix.dirname('/a/b'), '/a');
+    assert.equal(posix.basename('/a/b.js', '.js'), 'b');
+    assert.equal(posix.format(posix.parse('/a/b.js')), '/a/b.js');
+    assert.throws(() => posix.join(1), TypeError);
+    assert.throws(() => posix.format(null), TypeError);
   });
 });
 
@@ -66,11 +68,16 @@ for (const [kind, util] of both('util', utilEsm)) describe(`util (${kind})`, () 
 });
 
 for (const [kind, os] of both('os', osEsm)) describe(`os (${kind})`, () => {
-  it('returns values of the documented types', () => {
-    for (const fn of ['arch', 'platform', 'type', 'release', 'hostname', 'homedir', 'tmpdir']) assert.equal(typeof os[fn](), 'string', fn);
-    for (const fn of ['totalmem', 'freemem', 'uptime']) assert.equal(os[fn](), 0);
-    assert.deepEqual(os.cpus(), []);
-    assert.deepEqual(os.networkInterfaces(), {});
+  it('preserves the native Node OS module and host metadata', () => {
+    assert.strictEqual(os, nativeOs);
+    for (const fn of ['arch', 'cpus', 'endianness', 'freemem', 'homedir', 'hostname',
+      'loadavg', 'networkInterfaces', 'platform', 'release', 'tmpdir', 'totalmem',
+      'type', 'uptime', 'userInfo', 'version']) {
+      assert.strictEqual(os[fn], nativeOs[fn], fn);
+    }
+    assert.ok(Array.isArray(os.cpus()));
+    assert.equal(typeof os.platform(), 'string');
+    assert.equal(typeof os.arch(), 'string');
     assert.ok(['LE', 'BE'].includes(os.endianness()));
   });
 });
