@@ -15,7 +15,7 @@ Node assert subset with strict and deep equality helpers.
 **Module:** `node.buffer`
 **Source:** `src/node/buffer.cjs`
 
-Node Buffer compatibility implementation. Provides typed-array-backed Buffer construction, byte encodings, memory views, numeric and BigInt accessors, searching, copying, inspection and transcode helpers.
+Node Buffer compatibility implementation. Provides Node-style typed-array-backed construction, shared ArrayBuffer views, typed-array element copies, common encodings, numeric and BigInt accessors, searching, copying, transcode and custom inspection.
 ### Module: `node.crypto`
 
 **Module:** `node.crypto`
@@ -87,4 +87,4 @@ Node-compatible timers with browser fallbacks. Exposes timeout, interval and imm
 **Module:** `node.util`
 **Source:** `src/node/util.cjs`
 
-Node util compatibility layer. Exports Node-style inspect/format helpers, type predicates, callback adapters, argument parsing and MIME types. Runtime-specific diagnostics remain limited.
+Node util compatibility layer. Provides Node-style object inspection and printf formatting, circular references, custom inspection hooks, type predicates, callback adapters, deep equality, argument parsing and MIME helpers.
