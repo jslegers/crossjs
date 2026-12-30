@@ -51,7 +51,7 @@ export interface WebCryptoFacade {
   readonly subtle: SubtleCrypto | null;
   getRandomValues<T extends ArrayBufferView>(array: T): T;
   randomUUID(): string;
-  ensure(): Promise<{ source: 'native' | 'injected'; crypto: Crypto }>;
+  ensure(): Promise<{ source: 'native' | 'injected' | 'node:crypto.webcrypto'; crypto: Crypto }>;
 }
 export function webCryptoSupport(target?: typeof globalThis, provider?: Crypto): WebCryptoSupport;
 export function getCrypto(target?: typeof globalThis, provider?: Crypto): Crypto;
