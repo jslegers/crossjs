@@ -1,1 +1,1 @@
-{"name":"stacktrace-parser","version":"0.1.10","main":"dist/stack-trace-parser.cjs.js","license":"MIT"}
+{"name":"stacktrace-parser","version":"0.1.10","main":"index.cjs","license":"MIT"}
