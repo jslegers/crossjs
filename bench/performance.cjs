@@ -39,7 +39,7 @@ function measureColdImport(name, expression) {
   return { name, medianMs: Number(samples[3].toFixed(4)), samples: samples.length, process: 'fresh Node.js process' };
 }
 
-const text = ('CrossJS performance: café, Ελληνικά, 日本語, 🙂🚀\\n').repeat(12000);
+const text = ('CrossJS performance: café, Ελληνικά, 日本語, 🙂🚀\n').repeat(12000);
 const payload = new Uint8Array(1024 * 1024);
 for (let i = 0; i < payload.length; i++) payload[i] = i & 255;
 const nativeEncoder = new NativeEncoder();
@@ -73,5 +73,5 @@ const coldImports = [
 const report = { node: process.version, generatedAt: new Date().toISOString(), coldImports, results: cases };
 const json = JSON.stringify(report, null, 2);
 fs.mkdirSync(path.join(__dirname, '..', 'reports'), { recursive: true });
-fs.writeFileSync(path.join(__dirname, '..', 'reports', 'performance.json'), json + '\\n');
+fs.writeFileSync(path.join(__dirname, '..', 'reports', 'performance.json'), json + '\n');
 console.log(json);
