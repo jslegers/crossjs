@@ -41,7 +41,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "npm run test:generated && npm run test:util && npm run test:io && npm run test:runtime-features && npm run test:node && npm run test:crypto && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
+    "test": "npm run test:generated && npm run test:vendor && npm run test:util && npm run test:io && npm run test:runtime-features && npm run test:node && npm run test:crypto && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
     "test:node": "node scripts/run-node-tests.cjs regression",
     "test:node-parity": "node scripts/run-node-tests.cjs parity",
     "test:esm": "node scripts/test-esm-graph.cjs",
@@ -94,6 +94,7 @@
     "test:util": "node scripts/run-util-tests.cjs",
     "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
     "test:io": "node --test test/io/*.test.mjs",
+    "test:vendor": "node --test test/vendor-boundaries.test.mjs",
     "build:canvas": "node src/node/canvas/build.cjs",
     "test:canvas-native": "node --test test/native/canvas-cairo.mjs",
     "docs:components": "node scripts/generate-component-docs.cjs",
