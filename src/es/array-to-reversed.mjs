@@ -23,7 +23,7 @@ function toReversed(receiver) {
   for (let index = 0; index < length; index++) result[index] = object[length - index - 1];
   return result;
 }
-function method() { return toReversed(this); }
+const method = { toReversed() { return toReversed(this); } }.toReversed;
 function detect(g) { return !!(g && g.Array && g.Array.prototype && typeof g.Array.prototype.toReversed === 'function'); }
 function install(g) {
   g = g || globalThis;
