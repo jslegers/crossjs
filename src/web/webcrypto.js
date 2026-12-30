@@ -1,4 +1,5 @@
 /**
+ * Browser/runtime Web Crypto facade over the shared provider contract.
  * Uses native browser Crypto or lazily loads node:crypto.webcrypto only in a detected Node runtime.
  * No pure-JavaScript cryptographic primitives.
  */
