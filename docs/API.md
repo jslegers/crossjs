@@ -2406,7 +2406,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./web/dom-parser` | import: `./src/web/dom-parser.js`<br>require: `./src/web/cjs/dom-parser.cjs` |
 | `./web/dom-traversal` | import: `./src/web/dom-traversal.js`<br>require: `./src/web/cjs/dom-traversal.cjs` |
 | `./web/encoding` | import: `./src/web/encoding.js`<br>require: `./src/web/cjs/encoding.cjs` |
-| `./web/events` | import: `./src/web/events.js`<br>require: `./src/web/cjs/events.cjs` |
+| `./web/events` | types: `./types/web-events.d.ts`<br>import: `./src/web/events.js`<br>require: `./src/web/cjs/events.cjs` |
 | `./web/eventsource` | import: `./src/web/eventsource.js`<br>require: `./src/web/cjs/eventsource.cjs` |
 | `./web/fetch-http` | import: `./src/web/fetch-http.js`<br>require: `./src/web/cjs/fetch-http.cjs` |
 | `./web/fetch` | import: `./src/web/fetch-http.js`<br>require: `./src/web/cjs/fetch-http.cjs` |
