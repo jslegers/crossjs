@@ -26,6 +26,7 @@ export * from "./wasmtime-bridge.js";
 export * from "./platform.js";
 export * from "./dom-min.js";
 export * from "./webgpu.js";
+export * from "./webgl.js";
 export * from "./broadcast-channel.js";
 export * from "./locks.js";
 export * from "./xhr.js";

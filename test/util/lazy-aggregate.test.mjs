@@ -10,6 +10,8 @@ test('CommonJS utility aggregate exposes the full key surface without eager modu
   const keys = Object.keys(util);
   assert.ok(keys.includes('range'));
   assert.ok(keys.includes('parseCSV'));
+  assert.ok(keys.includes('getGPUCapabilities'));
+  assert.ok(keys.includes('resolveComputeBackend'));
   assert.equal(require.cache[require.resolve('../../src/util/gpu.cjs')], undefined);
   assert.equal(require.cache[require.resolve('../../src/util/io/index.cjs')], undefined);
   const commonRange = [...util.range(1, 3)];
@@ -31,4 +33,11 @@ test('ESM utility loader imports and caches only selected modules', async () => 
   assert.deepEqual([...first.range(1, 3)], [...commonArray.range(1, 3)]);
   assert.deepEqual(Object.keys(first).sort(), Object.keys(commonArray).sort());
   await assert.rejects(loadUtilModule('not-a-module'), RangeError);
+});
+
+
+test('Node ESM utility aggregate exposes GPU backend helpers', async () => {
+  const util = await import('../../src/util/index.mjs');
+  assert.equal(typeof util.getGPUCapabilities, 'function');
+  assert.equal(typeof util.resolveComputeBackend, 'function');
 });

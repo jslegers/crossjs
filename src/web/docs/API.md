@@ -72,11 +72,13 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createURLSearchParams` | url | `url.js` |
 | `createWasiContext` | wasm | `wasm.js` |
 | `createWebCryptoAdapter` | webcrypto | `webcrypto.js` |
+| `createWebGLContext` | web.webgl | `webgl.js` |
 | `createXMLHttpRequest` | xhr | `xhr.js` |
 | `CustomEvent` | events | `events.js` |
 | `defineCustomEventTarget` | events | `events.js` |
 | `defineEventAttribute` | events | `events.js` |
 | `deleteRecord` | web.indexeddb | `indexeddb.js` |
+| `destroyWebGLContext` | web.webgl | `webgl.js` |
 | `detectCanvasFeatures` | canvas | `canvas.js` |
 | `domMinSupport` | dom-min | `dom-min.js` |
 | `encodePNG` | canvas-png | `canvas-png.js` |
@@ -143,6 +145,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `instantiateWasm` | wasm | `wasm.js` |
 | `isNode` | node-adapters | `node-adapters.js` |
 | `loadExternalUndici` | http-adapters | `http-adapters.js` |
+| `loadHeadlessGL` | web.webgl | `webgl.js` |
 | `matches` | dom-traversal | `dom-traversal.js` |
 | `MISSING_FEATURES` | api-manifest | `api-manifest.js` |
 | `openCache` | cache | `cache.js` |
@@ -150,6 +153,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `parseColor` | canvas-color | `canvas-color.js` |
 | `parseHTML` | dom-min | `dom-min.js` |
 | `platformMatrix` | platform | `platform.js` |
+| `probeWebGL` | web.webgl | `webgl.js` |
 | `PUBLIC_API_SYMBOLS` | api-manifest | `api-manifest.js` |
 | `putRecord` | web.indexeddb | `indexeddb.js` |
 | `querySelectorAll` | dom-traversal | `dom-traversal.js` |
@@ -165,6 +169,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `resolveFetchWithHeaders` | fetch | `fetch.js` |
 | `resolveHttpFetch` | fetch-http | `fetch-http.js` |
 | `resolveWasmEngine` | platform | `platform.js` |
+| `resolveWebGL` | web.webgl | `webgl.js` |
 | `resolveWebGpu` | web.webgpu | `webgpu.js` |
 | `resolveWebRTC` | web.webrtc | `webrtc.js` |
 | `resolveWebSocket` | websocket | `websocket.js` |
@@ -189,6 +194,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `wasmSupport` | wasm | `wasm.js` |
 | `wasmtimeSupport` | wasmtime-bridge | `wasmtime-bridge.js` |
 | `webCryptoSupport` | webcrypto | `webcrypto.js` |
+| `webGLSupport` | web.webgl | `webgl.js` |
 | `webGpuSupport` | web.webgpu | `webgpu.js` |
 | `webRTCAvailable` | web.webrtc | `webrtc.js` |
 | `webRtcSupport` | permissions-stub | `permissions-stub.js` |
@@ -1086,6 +1092,77 @@ WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto. No pu
 WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto.
 No pure-JS SubtleCrypto suite.
 /
+```
+
+### `webgl.js` (web.webgl)
+
+Native-first WebGL context resolution for browsers and Node.js. Browser contexts use the supplied canvas, OffscreenCanvas or DOM canvas. Node.js can opt into the separately installed BSD-2-Clause `gl` (headless-gl) package. No backend is loaded or initialized at import time.
+
+**Functions:** `webGLSupport`, `loadHeadlessGL`, `resolveWebGL`, `createWebGLContext`, `destroyWebGLContext`, `probeWebGL`
+
+#### webGLSupport
+
+```
+Native-first WebGL context resolution for browsers and Node.js.
+
+Browser contexts use the supplied canvas, OffscreenCanvas or DOM canvas.
+Node.js can opt into the separately installed BSD-2-Clause `gl`
+(headless-gl) package. No backend is loaded or initialized at import time.
+
+@publicApi
+@module web.webgl
+/
+```
+
+#### webGLSupport
+
+```
+Return non-invasive WebGL capability hints without creating a context. */
+```
+
+#### loadHeadlessGL
+
+```
+Load the optional Node headless-gl package on demand.
+An importer can be supplied for testing or custom module resolution.
+/
+```
+
+#### resolveWebGL
+
+```
+Resolve an actual WebGL context.
+
+@param {{
+  width?: number, height?: number, version?: 1|2,
+  backend?: "auto"|"native"|"headless",
+  canvas?: any, target?: any, attributes?: WebGLContextAttributes,
+  importer?: (specifier:string)=>Promise<any>,
+  fallbackToWebGL1?: boolean
+}} [options]
+@returns {Promise<{context:any, canvas:any, source:"native"|"headless-gl", version:1|2}>}
+/
+```
+
+#### createWebGLContext
+
+```
+Resolve a WebGL context and return the context directly. */
+```
+
+#### destroyWebGLContext
+
+```
+Release a context where the host exposes an explicit destruction mechanism.
+Browser contexts use WEBGL_lose_context; headless-gl may expose
+STACKGL_destroy_context.
+/
+```
+
+#### probeWebGL
+
+```
+Probe a real context and release it immediately afterwards. */
 ```
 
 ### `webgpu.js` (web.webgpu)

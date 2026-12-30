@@ -701,6 +701,11 @@
       "browser": "./src/util/lazy.mjs",
       "require": "./src/util/lazy.cjs",
       "import": "./src/util/lazy.mjs"
+    },
+    "./web/webgl": {
+      "types": "./types/webgl.d.ts",
+      "import": "./src/web/webgl.js",
+      "require": "./src/web/cjs/webgl.cjs"
     }
   },
   "sideEffects": false,

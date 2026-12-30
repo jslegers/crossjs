@@ -62,6 +62,12 @@ Detection describes native capability probing, not standards conformance. Node e
 - `resolveHttpFetch`
 - `resolveWebSocket`
 - `resolveWebGpu`
+- `webGLSupport`
+- `loadHeadlessGL`
+- `resolveWebGL`
+- `createWebGLContext`
+- `destroyWebGLContext`
+- `probeWebGL`
 - `resolveWasmEngine`
 - `createWasiContext`
 - `runWasiModule`

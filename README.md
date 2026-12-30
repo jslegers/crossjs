@@ -129,7 +129,7 @@ Runnable examples are indexed in [docs/EXAMPLES.md](docs/EXAMPLES.md). Each comp
 
 Web APIs are implemented or adapted by CrossJS's own `src/web` modules. Native browser APIs are preferred whenever available. `crossjs/web/webrtc` uses the browser's native WebRTC constructors or the bundled `@webrtc-node/webrtc` backend on Node.js 20+. The Node backend supports peer connections and data channels; it does not implement media tracks, transceivers, audio or video. Its native binaries are packaged locally, with no install-time or runtime downloads.
 
-`crossjs/web/canvas` selects a host canvas implementation, the optional Cairo-backed node-canvas build in Node.js, or the JavaScript renderer:
+`crossjs/web/canvas` selects a host canvas implementation, the optional Cairo-backed node-canvas build in Node.js, or the JavaScript renderer. For GPU rendering, `crossjs/web/webgl` resolves native WebGL 1/2 contexts first and can optionally use the separately installed `gl` (headless-gl) package in Node.js:
 
 ```js
 import { createCanvas, canvasToPNG } from 'crossjs/web/canvas';

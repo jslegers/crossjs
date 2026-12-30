@@ -5,14 +5,16 @@ import {
   getWebGPU, webGPUAvailable, requestGPUAdapter, requestGPUDevice,
   loadDawn, createDawnGPU
 } from "../../src/util/webgpu.mjs";
-import { loadGPUJS, createGPU } from "../../src/util/gpu.mjs";
+import { loadGPUJS, createGPU, getGPUCapabilities, resolveComputeBackend } from "../../src/util/gpu.mjs";
 const require = createRequire(import.meta.url);
 const webgpuCjs = require("../../src/util/webgpu.cjs");
 const gpuCjs = require("../../src/util/gpu.cjs");
 
 test("GPU utility CommonJS and ESM exports remain in parity", () => {
   assert.deepEqual(Object.keys(webgpuCjs).sort(), ["getWebGPU", "webGPUAvailable", "requestGPUAdapter", "requestGPUDevice", "loadDawn", "createDawnGPU"].sort());
-  assert.deepEqual(Object.keys(gpuCjs).sort(), ["loadGPUJS", "createGPU", "createGPUMock", "gpuMock"].sort());
+  assert.deepEqual(Object.keys(gpuCjs).sort(), ["loadGPUJS", "createGPU", "createGPUMock", "gpuMock", "getGPUCapabilities", "resolveComputeBackend"].sort());
+  assert.equal(typeof getGPUCapabilities, "function");
+  assert.equal(typeof resolveComputeBackend, "function");
 });
 
 test("shared WebGPU helpers resolve native providers and request adapters/devices", async () => {

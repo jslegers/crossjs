@@ -48,6 +48,7 @@ export const PUBLIC_API_SYMBOLS: string[];
 export const MISSING_FEATURES: string[];
 
 export * from './web-array';
+export * from './webgl';
 
 /** WebRTC constructors supplied by the host or bundled Node data-channel backend. */
 export function getWebRTC(target?: typeof globalThis): Record<string, any> | null;
