@@ -19,7 +19,7 @@ for (const component of components) {
     '',
     ...entries.map(section => section.trimEnd()),
     ''
-  ].join('\\n');
+  ].join('\n');
   const target = path.join(root, 'src', component, 'docs', 'API.md');
   if (process.argv.includes('--check')) {
     if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== output) {
