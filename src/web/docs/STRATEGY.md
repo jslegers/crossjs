@@ -19,8 +19,8 @@
 | URL / encoding / Blob | Native or CrossJS polyfill | Native or CrossJS polyfill | CrossJS implementation where supported |
 | WebAssembly | Native | Host WebAssembly | Host-specific runtime/CLI optional |
 | WebGPU | Native where available | Vendored Dawn wrapper plus a platform-matched local binary | No pure-JS WebGPU implementation; GPU drivers remain host requirements |
-| GPU.js | WebGPU/WebGL/CPU backends | Optional GPU.js package | Shared lazy adapter in `util/gpu`; CPU fallback depends on GPU.js |
-| IndexedDB | Native browser IndexedDB | Optional persistent `bigeasy/indexeddb` adapter | Node adapter is opt-in and requires a storage directory; browser always prefers native IndexedDB |
+| GPU.js | WebGPU/WebGL/CPU backends where supported | CrossJS-bundled GPU.js | Shared lazy adapter in `util/gpu`; CPU mock API available without GPU hardware |
+| IndexedDB | Native browser IndexedDB | Optional `bigeasy/indexeddb` package | Node adapter is opt-in and requires a storage directory; bundled Destructible manages lifecycle; browser always prefers native IndexedDB |
 | DOM / HTML / CSS | Browser engine | Minimal DOM only | External browser engine |
 
 ## Third-party code policy
@@ -35,11 +35,9 @@ Native engines remain responsible for full DOM/CSS, WebGPU, WebRTC, media
 codecs, and other features that cannot be implemented faithfully in portable
 JavaScript.
 
-## Optional GPU and IndexedDB packages
+## GPU and IndexedDB integration
 
-GPU.js and the persistent Node IndexedDB adapter remain optional external integrations. Dawn is loaded from CrossJS's vendored wrapper and local platform binary; no webgpu package installation is required.
+GPU.js and gpu-mock.js are bundled under `src/util/gpu` and loaded lazily; no consumer-installed GPU.js package is required. Dawn uses the internalized Node wrapper and locally packaged native artifact; no `webgpu` package installation is required. The persistent Node IndexedDB adapter still requires the optional `indexeddb` package, while its Destructible lifecycle manager is bundled with CrossJS.
 
 The browser always uses its native `navigator.gpu` and `indexedDB` implementations.
-The vendored Dawn wrapper and GPU.js adapter are loaded lazily; neither is needed for browser native APIs. The `bigeasy/indexeddb` adapter is Node-only and requires a durable
-storage directory. Its upstream package has a substantial legacy dependency tree,
-so it remains opt-in rather than a default dependency.
+The internalized Dawn wrapper and GPU.js adapter are loaded lazily; neither is needed for browser native APIs. The `bigeasy/indexeddb` adapter is Node-only and requires a durable storage directory. Its upstream package has a substantial legacy dependency tree, so it remains opt-in rather than a default dependency.
