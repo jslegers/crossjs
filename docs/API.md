@@ -1359,13 +1359,6 @@ Memoize synchronous results in a bounded LRU cache.
 
 Standalone function utilities.
 
-### Module: `util.gpu`
-
-**Module:** `util.gpu`
-**Source:** `src/util/gpu.cjs`
-
-Optional GPU.js integration. GPU.js is loaded only when requested.
-
 ### Function: `createGPU`
 
 **Module:** `util.gpu`
@@ -1387,6 +1380,13 @@ Create a GPU.js instance.
 Lazily load the optional GPU.js package.
 
 **Returns:** {Promise<object|null>}
+
+### Module: `util.gpu`
+
+**Module:** `util.gpu`
+**Source:** `src/util/gpu.cjs`
+
+Optional GPU.js integration. GPU.js is loaded only when requested.
 
 ### Function: `collectBytes`
 
@@ -1834,13 +1834,6 @@ Reject after ms or when aborted. The underlying promise is not cancelled.
 
 Lightweight structural traits for JavaScript objects. A trait describes required methods/properties and optional default methods. Unlike Rust traits, conformance is checked at runtime and implementations are attached to individual objects or prototypes.
 
-### Module: `util.webgpu`
-
-**Module:** `util.webgpu`
-**Source:** `src/util/webgpu.cjs`
-
-Shared WebGPU capability and device helpers. Platform-specific bindings are loaded lazily by adapters.
-
 ### Function: `createDawnGPU`
 
 **Module:** `util.webgpu`
@@ -1917,6 +1910,13 @@ Check whether a target exposes navigator.gpu.
 - `{object} [target]`
 
 **Returns:** {boolean}
+
+### Module: `util.webgpu`
+
+**Module:** `util.webgpu`
+**Source:** `src/util/webgpu.cjs`
+
+Shared WebGPU capability and device helpers. Platform-specific bindings are loaded lazily by adapters.
 
 ### Function: `all`
 
