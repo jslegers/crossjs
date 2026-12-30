@@ -26,9 +26,15 @@ function isNodeRuntime(g) {
 function valueAtPath(root, path) {
   return path.split('.').reduce(function (value, key) { return value == null ? undefined : value[key]; }, root);
 }
+function nativeGlobal(name, root) {
+  return name === 'path' || name === 'process' ? !!root[name] : typeof root[name] === 'function';
+}
 function nativeAvailable(entry, root) {
-  if (entry.native) return valueAtPath(root, entry.native) !== undefined;
-  if (entry.globals && entry.globals.length) return entry.globals.every(function (name) { return root[name] !== undefined; });
+  if (entry.native) {
+    var value = valueAtPath(root, entry.native);
+    return entry.native === '__core-js_shared__' ? !!value : typeof value === 'function';
+  }
+  if (entry.globals && entry.globals.length) return entry.globals.every(function (name) { return nativeGlobal(name, root); });
   return false;
 }
 function hasWebCore(g) {
@@ -53,7 +59,7 @@ function detectFeature(name, entry, g) {
 }
 function nativeReady(name, entry, g) {
   if (name === 'web.all' || name === 'web.core' || name === 'web.dom') return detectFeature(name, entry, g);
-  if (entry.domain === 'node') return !!(entry.globals && entry.globals.length) && entry.globals.every(function (key) { return g[key] !== undefined; });
+  if (entry.domain === 'node') return !!(entry.globals && entry.globals.length) && entry.globals.every(function (key) { return nativeGlobal(key, g); });
   return nativeAvailable(entry, g);
 }
 
