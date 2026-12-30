@@ -1,11 +1,8 @@
 # CrossJS NODE — API reference
 
-Public API entries: 39.
-
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
 Public API entries: 39.
-
 
 ### Module: `node.assert`
 
@@ -17,7 +14,7 @@ Node assert subset with strict and deep equality helpers.
 ### Module: `node.async_hooks`
 
 **Module:** `node.async_hooks`
-**Source:** `src/node/async-hooks.cjs`
+**Source:** `src/node/async_hooks.cjs`
 
 Native Node.js asynchronous context and lifecycle hooks API passthrough.
 
@@ -150,7 +147,7 @@ Native Node.js path compatibility adapter. Exposes the complete platform-aware N
 ### Module: `node.perf_hooks`
 
 **Module:** `node.perf_hooks`
-**Source:** `src/node/perf-hooks.cjs`
+**Source:** `src/node/perf_hooks.cjs`
 
 Native Node.js performance measurement and event-loop instrumentation API passthrough.
 
@@ -227,7 +224,7 @@ Native Node.js tls API passthrough. Browser and worker consumers receive explici
 ### Module: `node.trace_events`
 
 **Module:** `node.trace_events`
-**Source:** `src/node/trace-events.cjs`
+**Source:** `src/node/trace_events.cjs`
 
 Native Node.js tracing category and tracing-session API passthrough.
 
