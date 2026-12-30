@@ -1378,7 +1378,7 @@ Create a GPU.js instance.
 **Module:** `util.gpu`
 **Source:** `src/util/gpu.cjs`
 
-Lazily load the optional GPU.js package.
+Lazily load the vendored GPU.js runtime.
 
 **Parameters**
 
@@ -1391,7 +1391,7 @@ Lazily load the optional GPU.js package.
 **Module:** `util.gpu`
 **Source:** `src/util/gpu.cjs`
 
-Optional GPU.js integration. GPU.js is loaded only when requested.
+Vendored GPU.js integration. The local UMD runtime is loaded only when requested.
 
 ### Function: `collectBytes`
 
@@ -1873,7 +1873,7 @@ Resolve a target's WebGPU provider.
 **Module:** `util.webgpu`
 **Source:** `src/util/webgpu.cjs`
 
-Lazily load a Dawn/WebGPU Node binding.
+Lazily load the vendored Dawn/WebGPU Node wrapper.
 
 **Parameters**
 
