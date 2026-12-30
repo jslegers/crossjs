@@ -12,9 +12,11 @@ function emit(target, out) {
 }
 for (const file of fs.readdirSync(from).filter(f => f.endsWith('.cjs') && f !== 'core-js.cjs')) {
   const names = Object.keys(require(path.join(from, file)));
-  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';\n/m, '').trimEnd();
+  const needsArray = ['array-at.cjs', 'array-classic.cjs', 'array-to-reversed.cjs', 'array-to-sorted.cjs', 'array-to-spliced.cjs', 'array-with.cjs'].includes(file);
+  const dependency = needsArray ? "import ____array from '../util/array.mjs';\\n" : '';
+  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';\n/m, '').replace("require('../util/array.cjs')", '____array').trimEnd();
   const out = `// GENERATED from src/es/${file} by scripts/generate-esm.cjs. Do not edit.
-const module = { exports: {} };
+${dependency}const module = { exports: {} };
 // Wrapped so the CommonJS declarations cannot collide with the export names below.
 (function (module, exports) {
 ${body}
@@ -36,7 +38,7 @@ const shared = {
   'util/cache': [['LRUCache']], 'util/optional-import': [['createOptionalLoader']],
   'util/timing': [['deferred', 'debounce', 'throttle', 'withTimeout']],
   'util/collections': [['ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet']], 'util/traits': [['defineTrait', 'implementTrait', 'isTrait', 'assertTrait']],
-  'util/array': [['Arrays', 'groupBy', 'zip', 'zipToObject', 'sum', 'mean', 'first', 'last', 'unique', 'compact', 'cluster', 'chunkBy', 'range', 'select', 'move', 'toggle', 'flatten', 'flatMap', 'tail', 'sortBy', 'min', 'max', 'median', 'mode', 'variance', 'standardDeviation', 'normed', 'rescale', 'sequentialFill', 'toArray', 'isArrayLike', 'forEach', 'map', 'filter', 'every', 'some', 'indexOf', 'lastIndexOf', 'contains', 'sortXY', 'uniqueXY', 'closestXY', 'filterXY', 'maxXY', 'covarianceXY', 'numSort']],
+  'util/array': [['Arrays', 'groupBy', 'zip', 'zipToObject', 'sum', 'mean', 'first', 'last', 'unique', 'compact', 'cluster', 'chunkBy', 'range', 'select', 'move', 'toggle', 'flatten', 'flatMap', 'tail', 'sortBy', 'min', 'max', 'median', 'mode', 'variance', 'standardDeviation', 'normed', 'rescale', 'sequentialFill', 'toArray', 'isArrayLike', 'forEach', 'map', 'filter', 'every', 'some', 'indexOf', 'lastIndexOf', 'contains', 'sortXY', 'uniqueXY', 'closestXY', 'filterXY', 'maxXY', 'covarianceXY', 'numSort', 'arrayAt', 'arrayAtMethod', 'arrayToReversed', 'arrayToReversedMethod', 'arrayToSorted', 'arrayToSortedMethod', 'arrayToSpliced', 'arrayToSplicedMethod', 'arrayWithIndex', 'arrayWithMethod', 'arrayClassicMethods', 'arrayClassicStaticMethods']],
   'util/function': [['identity', 'noop', 'constant', 'once', 'memoize', 'memoizeLRU', 'curry', 'pipe', 'compose', 'converge', 'tap', 'tryCatch', 'times', 'mapArgs', 'ifElse']],
   'util/object': [['get', 'has', 'set', 'pick', 'omit', 'mapValues', 'mapKeys', 'mapEntries', 'invert', 'isPlainObject', 'shallowClone', 'prop', 'matches']],
   'util/number': [['clamp', 'inRange', 'toFloat', 'toInt', 'round', 'lerp', 'percentage', 'sum', 'average', 'median', 'randomInt']],
