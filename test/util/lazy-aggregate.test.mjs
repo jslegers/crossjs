@@ -26,6 +26,7 @@ test('ESM utility loader imports and caches only selected modules', async () => 
   const selected = await loadUtils(['string']);
   assert.equal(typeof selected.camelCase, 'function');
   assert.equal(selected.range, undefined);
+  assert.equal(Object.prototype.hasOwnProperty.call(selected, 'default'), false);
   const commonArray = require('../../src/util/array.cjs');
   assert.deepEqual([...first.range(1, 3)], [...commonArray.range(1, 3)]);
   await assert.rejects(loadUtilModule('not-a-module'), RangeError);
