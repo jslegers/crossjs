@@ -10,13 +10,14 @@ const { DBDatabase } = require('./database')
 
 const comparator = require('./compare')
 
-const { Queue } = require('avenue')
-const Future = require('perhaps')
-const Destructible = require('destructible')
-const Turnstile = require('turnstile')
-const Memento = require('memento')
+const { Queue } = require('../../../vendor/node_modules/avenue')
+const Future = require('../../../vendor/node_modules/perhaps')
+const Destructible = require('../../../src/util/destructible.cjs')
+const Turnstile = require('../../../vendor/node_modules/turnstile')
+const Memento = require('../../../vendor/node_modules/memento')
 
-const { Event } = require('event-target-shim')
+const { Event } = require('../../../vendor/node_modules/event-target-shim')
+const rescue = require('../../../vendor/node_modules/rescue')
 
 const Loop = require('./loop')
 
@@ -95,8 +96,8 @@ class Database {
 class DBFactory {
     static CREATE = Symbol('CREATE')
 
-    constructor ({ directory }) {
-        this._destructible = new Destructible(`indexeddb: ${directory}`)
+    constructor ({ directory, destructible }) {
+        this._destructible = destructible || new Destructible(`indexeddb: ${directory}`)
         this._requests = new Turnstile(this._destructible.durable($ => $(), { isolated: true }, 'requests'))
         this._directory = directory
         this._queue = new Queue
@@ -155,7 +156,7 @@ class DBFactory {
                         })
                         const memento = await Memento.open({
                             destructible: destructible.durable('memento'),
-                            turnstile: this._turnstile,
+                            turnstile: this._requests,
                             directory: directory,
                             comparators: { indexeddb: comparator }
                         }, async update => {

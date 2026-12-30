@@ -1,6 +1,7 @@
 export * from "./dom-traversal.js";
 export * from "./storage.js";
 export * from "./indexeddb.js";
+export * from "./webrtc.js";
 export * from "./cache.js";
 export * from "./fetch.js";
 export * from "./streams.js";

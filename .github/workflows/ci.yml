@@ -44,8 +44,13 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
+      - name: Build the pinned WebRTC JavaScript backend
+        run: node scripts/build-webrtc.cjs
       - name: Fetch and verify the host Dawn binary
         run: node scripts/fetch-dawn-binaries.cjs --target=linux-x64
+      - name: Fetch the bundled WebRTC binary on supported Node versions
+        if: ${{ matrix.node != '18' }}
+        run: node scripts/fetch-webrtc-binaries.cjs --target=linux-x64-glibc
       - run: npm run test:api
       - run: rm -rf reports/*.json reports/coverage/node-${{ matrix.node }}
       - run: npm run test:bundle

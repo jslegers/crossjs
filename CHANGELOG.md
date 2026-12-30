@@ -12,6 +12,8 @@
 - Internalize Destructible and its runtime helper closure under `src/util/destructible`, expose the Node-only `./util/destructible` API, and use it for the optional Node IndexedDB lifecycle instead of resolving an external destructible package.
 - Guard WebGPU feature detection against throwing host navigator accessors, enforce Snappy/LZ4 output-size limits before decoding, and add the Node 18 zlib fallback for raw-deflate streams.
 - Preserve upstream GPU.js, gpu-mock.js and Dawn licensing alongside the internalized source; remaining vendor packages stay grouped until their dependency graphs and runtime boundaries are audited.
+- Move the IndexedDB implementation from `vendor/node_modules/indexeddb` into `src/web/indexeddb`, resolve its local source directly, and retain shared vendored support packages through explicit local paths.
+- Add browser-native WebRTC resolution and a bundled Node.js 20+ `RTCPeerConnection` / `RTCDataChannel` backend from `webrtc-node/webrtc` v1.1.0; package eight SHA-256-verified native targets during prepack only, with no install-time or runtime downloads.
 
 
 ## Unreleased — Component documentation and vendoring groundwork

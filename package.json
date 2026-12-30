@@ -50,7 +50,7 @@
     "test:compat": "node scripts/validate-compatibility.cjs",
     "lint": "node scripts/check-syntax.cjs",
     "docs": "node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs",
-    "prepack": "npm run docs && npm run test:api && node scripts/fetch-dawn-binaries.cjs",
+    "prepack": "npm run docs && npm run test:api && node scripts/build-webrtc.cjs && node scripts/fetch-webrtc-binaries.cjs --target=all && node scripts/fetch-dawn-binaries.cjs",
     "suites:fetch": "node conformance/fetch-suites.cjs",
     "verify:release": "node conformance/report.cjs --gate",
     "test:web": "node --test test/web/*.test.cjs test/web/*.test.mjs",
@@ -675,6 +675,11 @@
       "types": "./types/util-destructible.d.ts",
       "require": "./src/util/destructible.cjs",
       "import": "./src/util/destructible.mjs"
+    },
+    "./web/webrtc": {
+      "types": "./types/web.d.ts",
+      "import": "./src/web/webrtc.js",
+      "require": "./src/web/cjs/webrtc.cjs"
     }
   },
   "sideEffects": false,

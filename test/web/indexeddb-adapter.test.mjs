@@ -30,10 +30,10 @@ test("createIndexedDB adapts the persistent Node factory and respects lifecycle 
     backend: "node",
     destructible: lifecycle,
     importer: async name => {
-      assert.equal(name, "indexeddb");
-      return { default: { create(owner, directory) {
-        assert.equal(owner, lifecycle);
-        assert.equal(directory, "/tmp/crossjs-indexeddb-test");
+      assert.equal(name, "./indexeddb/indexeddb.js");
+      return { default: { create(options) {
+        assert.equal(options.destructible, lifecycle);
+        assert.equal(options.directory, "/tmp/crossjs-indexeddb-test");
         return factory;
       } } };
     }
@@ -50,11 +50,17 @@ test("createIndexedDB closes a lifecycle it creates itself", async () => {
   const result = await createIndexedDB({
     target: {},
     directory: "/tmp/crossjs-indexeddb-owned",
-    importer: async name => name === "indexeddb"
+    importer: async name => name === "./indexeddb/indexeddb.js"
       ? { default: { create() { return factory; } } }
       : (name === "../util/destructible.mjs" ? { default: Destructible } : null)
   });
   assert.equal(result.indexedDB, factory);
   await result.close();
   assert.equal(destroyed, true);
+});
+
+test("the relocated IndexedDB implementation loads from the web source tree", async () => {
+  const bundled = await import("../../src/web/indexeddb/indexeddb.js");
+  const factory = bundled.default || bundled;
+  assert.equal(typeof factory.create, "function");
 });

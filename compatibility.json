@@ -550,8 +550,20 @@
       "id": "web.indexeddb",
       "domain": "web",
       "status": "partial",
-      "notes": "Native browser IndexedDB is preferred. An opt-in persistent Node adapter is available through bigeasy/indexeddb; complete cross-runtime WPT conformance is not claimed.",
+      "notes": "Native browser IndexedDB is preferred. The opt-in persistent Node backend now loads the local implementation under src/web/indexeddb and uses bundled support modules; complete cross-runtime WPT conformance is not claimed.",
       "spec": "https://w3c.github.io/IndexedDB/",
+      "support": {
+        "node": {},
+        "browsers": {}
+      },
+      "detection": "native-api"
+    },
+    {
+      "id": "web.webrtc",
+      "domain": "web",
+      "status": "partial",
+      "notes": "Browser runtimes use native RTCPeerConnection and RTCDataChannel. Node.js 20+ uses the bundled webrtc-node/webrtc v1.1.0 backend and packaged Node-API binaries for peer connections and data channels; media tracks, transceivers, audio/video, and full WebRTC conformance are not implemented.",
+      "spec": "https://w3c.github.io/webrtc-pc/",
       "support": {
         "node": {},
         "browsers": {}

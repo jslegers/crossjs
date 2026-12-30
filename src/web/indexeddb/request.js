@@ -1,4 +1,4 @@
-const { EventTarget, getEventAttributeValue, setEventAttributeValue } = require('event-target-shim')
+const { EventTarget, getEventAttributeValue, setEventAttributeValue } = require('../../../vendor/node_modules/event-target-shim')
 
 class DBRequest extends EventTarget {
     constructor () {

@@ -43,10 +43,10 @@
       "license": "MIT",
       "upstream": "https://github.com/bigeasy/indexeddb",
       "usedBy": [
-        "src/web/indexeddb.js"
+        "src/web/indexeddb/**"
       ],
-      "status": "vendored-source; external-loader",
-      "notes": "The upstream source is present under vendor/node_modules/indexeddb but is not yet the runtime loader's source of truth; the Node IndexedDB adapter still resolves the package through its injected importer."
+      "status": "internalized",
+      "notes": "The IndexedDB implementation now lives under src/web/indexeddb with a native-first ESM adapter in src/web/indexeddb.js. Its legacy support packages remain vendored and are resolved explicitly; the runtime no longer imports the external indexeddb package."
     },
     {
       "name": "destructible",
@@ -58,7 +58,7 @@
         "src/web/indexeddb.js"
       ],
       "status": "internalized",
-      "notes": "Destructible and its runtime helper closure (interrupt, perhaps, extant, nop, keyify, sprintf-js, stacktrace-parser) are copied under src/util/destructible with upstream licenses preserved. Exposed through the Node-only ./util/destructible package subpath; the cross-platform util aggregate remains browser-safe."
+      "notes": "Destructible and its runtime helper closure (interrupt, perhaps, extant, nop, keyify, sprintf-js, stacktrace-parser) are copied under src/util/destructible with upstream licenses preserved. Exposed through the Node-only ./util/destructible package subpath; the cross-platform util aggregate remains browser-safe. A small vendor compatibility bridge forwards legacy package imports to this single implementation."
     },
     {
       "name": "node-addon-api",
@@ -90,6 +90,19 @@
       "usedBy": [],
       "status": "audit-required",
       "notes": "This is a Node.js filesystem-backed storage engine, not a small portable utility. It has 14 direct runtime dependencies plus a transitive closure and exposes a multi-class storage lifecycle; internalization needs a dedicated Node-only subpath, dependency/licence audit, and adapted upstream conformance tests before becoming public."
+    },
+    {
+      "name": "@webrtc-node/webrtc",
+      "version": "1.1.0",
+      "license": "MPL-2.0",
+      "upstream": "https://github.com/webrtc-node/webrtc",
+      "usedBy": [
+        "src/web/webrtc.js",
+        "src/web/webrtc/upstream/**",
+        "binaries/webrtc/**"
+      ],
+      "status": "source-internalized; native-binaries-packaged",
+      "notes": "Pinned upstream TypeScript sources are kept under src/web/webrtc/upstream and compiled into local CommonJS during pretest/prepack. Eight Node-API v8 native binaries are fetched and SHA-256 verified during package preparation; no install-time or runtime downloads. Node 20+ only; upstream supports peer connections and data channels, not media tracks."
     }
   ]
 }

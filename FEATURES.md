@@ -48,6 +48,7 @@
 | `web.text-encoding` | web | partial | native-api |
 | `web.url` | web | partial | native-api |
 | `web.webgpu` | web | partial | native-api |
+| `web.webrtc` | web | partial | native-api |
 
 Detection describes native capability probing, not standards conformance. Node entries require a detected Node runtime; `es.core-js` checks its bundle marker; planned entries have no detector.
 
@@ -85,6 +86,11 @@ Detection describes native capability probing, not standards conformance. Node e
 - `createNodeWorker`
 - `createFileStorage`
 - `createIndexedDB`
+- `getWebRTC`
+- `webRTCAvailable`
+- `resolveWebRTC`
+- `installWebRTC`
+- `createPeerConnection`
 - `createCustomElementRegistry`
 - `attachShadow`
 - `btoaPolyfill`
