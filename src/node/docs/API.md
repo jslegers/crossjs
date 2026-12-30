@@ -69,7 +69,7 @@ Node.js readline compatibility subset. Provides line-oriented input, prompt/ques
 **Module:** `node.stream`
 **Source:** `src/node/stream.cjs`
 
-Node-style stream compatibility subset. Provides queued Readable/Writable/Transform primitives, async iteration, backpressure-aware piping, and completion helpers.
+Native Node.js stream API passthrough. In Node, expose the host module unchanged. Browser and worker consumers use the explicitly scoped portable fallback through the package browser export.
 ### Module: `node.string_decoder`
 
 **Module:** `node.string_decoder`
