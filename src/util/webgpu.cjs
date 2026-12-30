@@ -88,7 +88,7 @@ async function loadDawn(importer = specifier => {
       const gpu = module.gpu || module.default && module.default.gpu;
       if (gpu) return { module, source: name, kind: 'gpu-export', gpu };
     } catch {
-      // Optional peer not installed or native binding unavailable; try the next provider.
+      // The vendored wrapper is unavailable or its native Dawn binary cannot be loaded.
     }
   }
   return null;
