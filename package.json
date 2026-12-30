@@ -714,6 +714,11 @@
       "types": "./types/node-crypto.d.ts",
       "require": "./src/node/crypto.cjs",
       "import": "./src/node/crypto.mjs"
+    },
+    "./web/dom-realtime": {
+      "types": "./types/web.d.ts",
+      "import": "./src/web/dom-realtime.js",
+      "require": "./src/web/cjs/dom-realtime.cjs"
     }
   },
   "sideEffects": false,

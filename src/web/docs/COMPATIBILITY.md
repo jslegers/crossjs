@@ -2,7 +2,7 @@
 
 | Area | Current support | Notes |
 |---|---|---|
-| DOM traversal | Adapter helpers | Uses native selector matching; opt-in installer only |
+| DOM traversal | Adapter helpers | Uses native selector matching; opt-in installer only |\n| Reactive DOM | Optional RealDOM 2.1.40 adapter | Live queries and mutation/attribute observation; requires native Document and MutationObserver; no layout/CSSOM engine |
 | Events | Internalized WHATWG Event/EventTarget shim + native preference | Supports once/passive/signal listeners, listener objects and event attributes; no DOM tree propagation |
 | Web Storage | Promise adapter | Wraps native Storage; memory implementation for testing/fallback |
 | IndexedDB | Native browser API + promise wrappers; opt-in local Node backend | Implementation is internalized under `src/web/indexeddb`; Node backend requires an explicit directory and remains a limited subset, not full IndexedDB conformance |
@@ -24,3 +24,5 @@ This table describes the source included in the v1.1.1 archive.
 
 Streams utilities are portable; a full Streams engine is not embedded (see Deno's 06_streams.js for the scale of a complete implementation).
 Wasm helpers require native WebAssembly; `createWasiContext` is a minimal WASI import object only.
+
+Reactive DOM is optional; see [DOM.md](./DOM.md) for installation, observation and lifecycle examples.

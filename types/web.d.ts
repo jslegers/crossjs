@@ -84,3 +84,38 @@ export function createPeerConnection(configuration?: Record<string, unknown>, op
 
 /** WHATWG Event and EventTarget support. */
 export * from './web-events';
+
+/** Optional, opt-in reactive DOM support from the internalized RealDOM package. */
+export interface RealDOMSupport {
+  available: boolean;
+  document: boolean;
+  querySelector: boolean;
+  mutationObserver: boolean;
+  requestAnimationFrame: boolean;
+  version: '2.1.40';
+}
+export interface RealDOMInstallResult {
+  installed: string[];
+  reused: boolean;
+  realdom: {
+    ready(...args: any[]): any;
+    meta(...args: any[]): any;
+    realtime(context: any, namespace?: 'dom' | 'attr'): any;
+    querySelector(selector: string, options?: Record<string, unknown>): any;
+    querySelectorAll(selector: string, options?: Record<string, unknown>): any;
+    schedule(type: 'read' | 'write' | 'cycle', ...args: any[]): any;
+    synthesizeWhile(callback: () => any): Promise<any>;
+    destroy(): boolean;
+  };
+  support: RealDOMSupport;
+  destroy(): boolean;
+}
+export function realDOMSupport(target?: typeof globalThis): RealDOMSupport;
+export function loadRealDOM(options?: { importer?: (specifier: string) => Promise<any> }): Promise<any>;
+export function installRealDOM(target?: typeof globalThis, options?: {
+  polyfills?: boolean;
+  polyfillQuerySelectors?: boolean;
+  importer?: (specifier: string) => Promise<any>;
+}): Promise<RealDOMInstallResult>;
+export function getRealDOM(target?: typeof globalThis): RealDOMInstallResult['realdom'] | null;
+export function destroyRealDOM(target?: typeof globalThis): boolean;

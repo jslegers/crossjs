@@ -40,6 +40,7 @@
 | `web.canvas` | web | partial | native-api |
 | `web.core` | web | implemented | native-api |
 | `web.dom` | web | implemented | native-api |
+| `web.dom-realtime` | web | partial | native-api |
 | `web.events` | web | implemented | native-api |
 | `web.fetch` | web | partial | native-api |
 | `web.form-data` | web | partial | native-api |
@@ -110,6 +111,11 @@ Each entry links its edition, normative specification clause, maintained CommonJ
 - `createMessageChannel`
 - `installMinimalStreams`
 - `installDomMin`
+- `realDOMSupport`
+- `loadRealDOM`
+- `installRealDOM`
+- `getRealDOM`
+- `destroyRealDOM`
 - `loadVendoredUndici`
 - `webGpuSupport`
 - `wasmtimeSupport`
