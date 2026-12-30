@@ -12,6 +12,7 @@
     "lazy.cjs",
     "lazy.mjs",
     "index.mjs",
+    "index.browser.mjs",
     "browser.mjs",
     "browser.js",
     "runtime.cjs",
