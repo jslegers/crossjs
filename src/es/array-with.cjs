@@ -1,5 +1,9 @@
 'use strict';
-/** Array.prototype.with installer; implementation is shared in util/array. @publicApi */
+/**
+ * Array.prototype.with.
+ * @module es.array-with
+ * @publicApi
+ */
 var array=require('../util/array.cjs'),method=array.__polyfillMethods.with;
 function withIndex(receiver,index,value){return array.arrayWithIndex(receiver,index,value);}
 function detect(g){return !!(g.Array&&g.Array.prototype&&typeof g.Array.prototype.with==='function');}
