@@ -207,6 +207,13 @@ Node assert subset with strict and deep equality helpers.
 
 Node Buffer compatibility implementation. Provides Node-style typed-array-backed construction, shared ArrayBuffer views, typed-array element copies, common encodings, numeric and BigInt accessors, searching, copying, transcode and custom inspection.
 
+### Module: `node.child_process`
+
+**Module:** `node.child_process`
+**Source:** `src/node/child_process.cjs`
+
+Native Node.js child_process API passthrough. Browser and worker consumers receive explicit unavailable-operation errors; CrossJS does not emulate shells or spawn processes outside Node.
+
 ### Module: `node.crypto`
 
 **Module:** `node.crypto`
