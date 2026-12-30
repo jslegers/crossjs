@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { concatUint8Arrays, toUint8Array } from "../../src/util/bytes.mjs";
+import { concatUint8Arrays, toUint8Array, encodeBase64, decodeBase64 } from "../../src/util/bytes.mjs";
 
 test("byte conversion preserves the exact view window", () => {
   const backing = new Uint8Array([0, 1, 2, 3, 4]);
@@ -17,4 +17,16 @@ test("byte concatenation handles empty and mixed ArrayBuffer views", () => {
   const joined = concatUint8Arrays([new Uint8Array(buffer, 1, 2), new DataView(buffer, 3, 1)]);
   assert.deepEqual([...joined], [2, 3, 4]);
   assert.deepEqual([...concatUint8Arrays([])], []);
+});
+
+
+test("Base64 byte helpers share standard and URL-safe encoding", () => {
+  const bytes = new Uint8Array([0, 1, 2, 250, 251, 252]);
+  assert.equal(encodeBase64(bytes), "AAEC+vv8");
+  assert.equal(encodeBase64(bytes, { urlSafe: true, padding: false }), "AAEC-vv8");
+  assert.deepEqual([...decodeBase64("AAEC+vv8")], [...bytes]);
+  assert.deepEqual([...decodeBase64("AAEC-vv8", { urlSafe: true })], [...bytes]);
+  assert.deepEqual([...decodeBase64("Zg")], [102]);
+  assert.throws(() => decodeBase64("A"), TypeError);
+  assert.throws(() => decodeBase64("Zg==="), TypeError);
 });
