@@ -326,7 +326,8 @@
     },
     "./web/indexeddb": {
       "import": "./src/web/indexeddb.js",
-      "require": "./src/web/cjs/indexeddb.cjs"
+      "require": "./src/web/cjs/indexeddb.cjs",
+      "types": "./types/web.d.ts"
     },
     "./web/locks": {
       "import": "./src/web/locks.js",
@@ -656,11 +657,13 @@
     },
     "./util/webgpu": {
       "require": "./src/util/webgpu.cjs",
-      "import": "./src/util/webgpu.mjs"
+      "import": "./src/util/webgpu.mjs",
+      "types": "./types/util-webgpu.d.ts"
     },
     "./util/gpu": {
       "require": "./src/util/gpu.cjs",
-      "import": "./src/util/gpu.mjs"
+      "import": "./src/util/gpu.mjs",
+      "types": "./types/util-gpu.d.ts"
     }
   },
   "sideEffects": false,
