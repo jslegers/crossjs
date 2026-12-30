@@ -42,7 +42,7 @@ test('node transforms are returned as column-major matrices', () => {
 });
 
 test('GLB v2 JSON chunks parse and receive pipeline extras', () => {
-  const json = JSON.stringify({ asset: { version: '2.0' }, buffers: [] });
+  const json = JSON.stringify({ asset: { version: '2.0' }, buffers: [{ byteLength: 0 }] });
   const padded = json.padEnd(Math.ceil(json.length / 4) * 4, ' ');
   const jsonBytes = new TextEncoder().encode(padded);
   const totalLength = 20 + jsonBytes.length;
@@ -56,11 +56,11 @@ test('GLB v2 JSON chunks parse and receive pipeline extras', () => {
   new Uint8Array(buffer, 20).set(jsonBytes);
   const parsed = gltf.parseGlb(new Uint8Array(buffer));
   assert.equal(parsed.asset.version, '2.0');
-  assert.ok(parsed.extras && parsed.extras._pipeline);
+  assert.ok(parsed.buffers[0].extras && parsed.buffers[0].extras._pipeline);
   assert.equal(gltf.usesExtension(parsed, 'KHR_draco_mesh_compression'), false);
 });
 
 test('invalid GLB magic and unsupported component types retain upstream error behavior', () => {
   assert.throws(() => gltf.parseGlb(new Uint8Array([0, 0, 0, 0])), /valid binary glTF/i);
-  assert.throws(() => gltf.getComponentReader(9999), /component type/i);
+  assert.throws(() => gltf.getComponentReader(9999), /componentType/i);
 });
