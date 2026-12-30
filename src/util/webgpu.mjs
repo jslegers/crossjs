@@ -77,7 +77,7 @@ async function loadDawn(importer = specifier => import(specifier)) {
   // Dawn is shipped with CrossJS. Never resolve an unrelated consumer-installed
   // package or trigger a package-manager/network fallback at runtime.
   if (typeof process === 'undefined' || !process.versions || !process.versions.node) return null;
-  const source = '../../vendor/node_modules/webgpu/index.js';
+  const source = '../web/webgpu/node.mjs';
   try {
     const imported = await importer(source);
     const module = imported && typeof imported.create !== 'function' && imported.default
@@ -86,7 +86,7 @@ async function loadDawn(importer = specifier => import(specifier)) {
     if (typeof module?.create !== 'function') {
       throw new TypeError('Vendored Dawn wrapper does not expose create()');
     }
-    return { module, source: 'crossjs:vendor/webgpu', kind: 'dawn-node', create: module.create, globals: module.globals || {} };
+    return { module, source: 'crossjs:web/webgpu/node', kind: 'dawn-node', create: module.create, globals: module.globals || {} };
   } catch (error) {
     if (error && (error.code === 'MODULE_NOT_FOUND' || error.code === 'ERR_MODULE_NOT_FOUND')) return null;
     throw error;
