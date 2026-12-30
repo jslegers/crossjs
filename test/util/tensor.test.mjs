@@ -139,7 +139,9 @@ for (const [kind, t] of [['cjs', cjs], ['esm', esm], ['typescript-source', sourc
     assert.ok(t.getArrayFromDType('float32', 2) instanceof Float32Array);
     assert.ok(t.getArrayFromDType('int32', 2) instanceof Int32Array);
     assert.ok(t.getArrayFromDType('bool', 2) instanceof Uint8Array);
-    assert.deepEqual(t.getArrayFromDType('string', 2), [undefined, undefined]);
+    const strings = t.getArrayFromDType('string', 2);
+    assert.equal(strings.length, 2);
+    assert.deepEqual(Array.from(strings), [undefined, undefined]);
     assert.throws(() => t.getArrayFromDType('complex64', 1), /Unknown data type/);
     assert.equal(t.isValidDtype('string'), true);
     assert.equal(t.isValidDtype('unknown'), false);
