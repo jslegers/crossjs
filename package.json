@@ -15,6 +15,7 @@
     "runtime.cjs",
     "runtime.mjs",
     "src/",
+    "vendor/",
     "!src/util/runtime/docs/",
     "!src/web/docs/releases/",
     "!src/web/docs/CHANGELOG-upstream.md",
@@ -679,7 +680,6 @@
   },
   "peerDependencies": {
     "undici": "^6.0.0",
-    "node-addon-api": "^7.0.0",
     "webgpu": "^0.6.2",
     "gpu.js": "^2.24.1",
     "indexeddb": "0.0.1",
@@ -687,9 +687,6 @@
   },
   "peerDependenciesMeta": {
     "undici": {
-      "optional": true
-    },
-    "node-addon-api": {
       "optional": true
     },
     "webgpu": {
