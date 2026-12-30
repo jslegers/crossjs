@@ -8,7 +8,7 @@ const errors = [];
 const entries = Object.entries(map);
 for (const [api, tests] of entries) {
   const slug = api.split('.').slice(1).join('-').replace(/[A-Z]/g, match => '-' + match.toLowerCase());
-  const canonicalExport = './' + api.replace(/\\./g, '/');
+  const canonicalExport = './' + api.split('.').join('/');
   const hasExport = Object.keys(pkg.exports).some(name =>
     name === canonicalExport || name.endsWith('/' + slug) || name === api ||
     (api.startsWith('runtime.') && name === './runtime'));
