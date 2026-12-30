@@ -6,7 +6,9 @@
     "test/web/rc16-api.test.mjs"
   ],
   "node.fs": [
-    "test/web/rc16-api.test.mjs"
+    "test/web/rc16-api.test.mjs",
+    "test/node/fs-adapter-coverage.test.mjs",
+    "test/node/fs-interoperability.test.mjs"
   ],
   "node.stream": [
     "test/web/rc16-api.test.mjs"
