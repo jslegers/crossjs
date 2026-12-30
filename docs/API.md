@@ -2282,7 +2282,6 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./web/formdata` | import: `./src/web/formdata.js`<br>require: `./src/web/cjs/formdata.cjs` |
 | `./web/headers` | import: `./src/web/headers.js`<br>require: `./src/web/cjs/headers.cjs` |
 | `./web/indexeddb` | types: `./types/web.d.ts`<br>require: `./src/web/cjs/indexeddb.cjs`<br>import: `./src/web/indexeddb.js` |
-| `./web/webrtc` | import: `./src/web/webrtc.js`<br>require: `./src/web/cjs/webrtc.cjs` |
 | `./web/locks` | import: `./src/web/locks.js`<br>require: `./src/web/cjs/locks.cjs` |
 | `./web/message-channel` | import: `./src/web/message-channel.js`<br>require: `./src/web/cjs/message-channel.cjs` |
 | `./web/node-adapters` | import: `./src/web/node-adapters.js`<br>require: `./src/web/cjs/node-adapters.cjs` |
@@ -2356,3 +2355,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/webgpu` | types: `./types/util-webgpu.d.ts`<br>require: `./src/util/webgpu.cjs`<br>import: `./src/util/webgpu.mjs` |
 | `./util/gpu` | types: `./types/util-gpu.d.ts`<br>require: `./src/util/gpu.cjs`<br>import: `./src/util/gpu.mjs` |
 | `./util/destructible` | types: `./types/util-destructible.d.ts`<br>require: `./src/util/destructible.cjs`<br>import: `./src/util/destructible.mjs` |
+| `./web/webrtc` | import: `./src/web/webrtc.js`<br>require: `./src/web/cjs/webrtc.cjs` |
