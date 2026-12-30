@@ -1,73 +1,150 @@
 {
-  "schemaVersion": 1,
-  "policy": "No third-party JavaScript runtime dependency should be required from the consumer's node_modules. Vendored source must include upstream license and version metadata.",
-  "packages": [
+  "schemaVersion": 2,
+  "policy": "All production JavaScript runtime dependencies must resolve from vendor/ or be embedded in a vendored bundle. No consumer-installed peer or runtime package is required.",
+  "runtimePeers": [
     {
       "name": "undici",
-      "version": "^6.0.0",
-      "license": "MIT",
+      "version": "6.21.3",
+      "path": "vendor/node_modules/undici",
       "upstream": "https://github.com/nodejs/undici",
+      "license": "MIT",
+      "entrypoint": "index.js",
       "usedBy": [
         "src/web/http-adapters.js"
       ],
-      "status": "not-yet-vendored",
-      "notes": "Optional Node HTTP/WebSocket fallback. Native Node fetch is preferred; current fallback still dynamically imports the package."
+      "status": "vendored"
     },
     {
       "name": "webgpu",
-      "version": "^0.6.2",
-      "license": "MIT",
+      "version": "0.6.2",
+      "path": "vendor/node_modules/webgpu",
       "upstream": "https://github.com/dawn-gpu/node-webgpu",
+      "license": "MIT",
+      "entrypoint": "index.js",
       "usedBy": [
         "src/util/webgpu.cjs",
         "src/web/webgpu.js"
       ],
-      "status": "native-provider-not-vendored",
-      "notes": "Node binding around Dawn. Vendoring the JavaScript wrapper does not supply the platform-specific Dawn native binary or GPU driver."
+      "status": "javascript-wrapper-vendored",
+      "nativeArtifacts": "Dawn .node binaries and Windows DLLs intentionally excluded; a matching native build and GPU driver are still required for Node WebGPU."
     },
     {
       "name": "gpu.js",
-      "version": "^2.24.1",
-      "license": "MIT",
+      "version": "2.24.2",
+      "path": "vendor/node_modules/gpu.js",
       "upstream": "https://github.com/gpujs/gpu.js",
+      "license": "MIT",
+      "entrypoint": "dist/gpu-browser.js",
       "usedBy": [
         "src/util/gpu.cjs"
       ],
-      "status": "not-yet-vendored",
-      "notes": "GPU.js and its runtime/transitive backend sources need to be imported together before the external loader can be removed."
+      "status": "vendored-bundled",
+      "notes": "Uses upstream self-contained UMD distribution; Acorn and GPU.js JavaScript implementation dependencies are embedded in the bundle. CPU kernels are supported without a native graphics runtime."
     },
     {
       "name": "indexeddb",
       "version": "0.0.1",
-      "license": "MIT",
+      "path": "vendor/node_modules/indexeddb",
       "upstream": "https://github.com/bigeasy/indexeddb",
+      "license": "MIT",
+      "entrypoint": "indexeddb.js",
       "usedBy": [
         "src/web/indexeddb.js"
       ],
-      "status": "not-yet-vendored",
-      "notes": "Legacy persistent Node IndexedDB backend; requires the destructible lifecycle package."
+      "status": "vendored",
+      "notes": "Persistent Node-only backend; upstream lifecycle construction is locally extended with an owned close() method."
     },
     {
       "name": "destructible",
-      "version": "*",
-      "license": "MIT",
+      "version": "7.0.0-alpha.72",
+      "path": "vendor/node_modules/destructible",
       "upstream": "https://github.com/bigeasy/destructible",
+      "license": "MIT",
+      "entrypoint": "destructible.js",
       "usedBy": [
-        "src/web/indexeddb.js"
+        "vendor/node_modules/indexeddb/factory.js"
       ],
-      "status": "not-yet-vendored",
-      "notes": "Lifecycle dependency of the legacy Node IndexedDB backend."
+      "status": "vendored"
+    }
+  ],
+  "transitivePackages": [
+    "satiate@0.0.6",
+    "nop@1.0.0",
+    "b-tree@2.0.0-alpha.128",
+    "errno@1.0.0",
+    "prr@1.0.1",
+    "semblance@3.0.1",
+    "writeahead@0.0.51",
+    "riffle@2.0.0-alpha.99",
+    "constrain@2.0.0-alpha.7",
+    "debug@4.4.3",
+    "ms@2.1.3",
+    "dilute@2.0.0-alpha.9",
+    "memento@0.1.51",
+    "avenue@0.6.13",
+    "memento/node_modules/avenue@0.6.18",
+    "sequester@2.0.0-alpha.3",
+    "amalgamate@0.1.82",
+    "sprintf-js@1.1.2",
+    "homogenize@2.0.0-alpha.29",
+    "interrupt@11.0.0-alpha.26",
+    "designate@2.0.0-alpha.24",
+    "reciprocate@0.0.10",
+    "journalist@0.1.31",
+    "vivifyer@3.0.2",
+    "extant@2.0.0-alpha.5",
+    "verbatim@0.1.9",
+    "rescue@7.0.0-alpha.19",
+    "gpu-mock.js@1.4.1",
+    "magazine@6.0.0-alpha.10",
+    "operation@6.0.0-alpha.13",
+    "mvcc@2.0.0-alpha.5",
+    "hash.fnv@1.0.10",
+    "eject@0.3.2",
+    "turnstile@6.0.0-alpha.83",
+    "keyify@3.0.1",
+    "fracture@0.3.0-alpha.74",
+    "twiddle@2.0.0-alpha.10",
+    "skip@0.2.60",
+    "ascension@3.0.0-alpha.13",
+    "perhaps@0.0.13",
+    "event-target-shim@6.0.2",
+    "splice@3.0.0-alpha.81",
+    "transcript@0.1.7",
+    "stacktrace-parser@0.1.10",
+    "whittle@0.0.6",
+    "gpu.js/node_modules/webgpu@0.2.9"
+  ],
+  "embeddedOrTypeOnly": [
+    {
+      "name": "acorn",
+      "version": "8.14.0",
+      "reason": "Included in the self-contained GPU.js UMD bundle; no separate package resolution is used."
     },
+    {
+      "name": "@webgpu/types",
+      "version": "0.1.74",
+      "reason": "Type declarations only; not a JavaScript runtime dependency."
+    },
+    {
+      "name": "type-fest",
+      "version": "0.7.1",
+      "reason": "Type declarations only; not a JavaScript runtime dependency."
+    }
+  ],
+  "buildTimeOnly": [
     {
       "name": "node-addon-api",
       "version": "^7.0.0",
-      "license": "MIT",
       "upstream": "https://github.com/nodejs/node-addon-api",
       "usedBy": [
         "src/node/canvas/binding.gyp"
       ],
-      "status": "build-time-only",
-      "notes": "Already a development dependency for compiling the optional Canvas native addon; it should not be a production peer dependency."
+      "status": "developmentDependency"
     }
+  ],
+  "nativeArtifactsExcluded": [
+    "webgpu 0.6.2 platform-specific dawn.node files and Windows DLLs",
+    "gpu.js optional headless-gl native backend"
   ]
 }
