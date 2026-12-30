@@ -757,6 +757,16 @@
       "types": "./types/node-worker_threads.d.ts",
       "require": "./src/node/worker_threads.cjs",
       "import": "./src/node/worker_threads.mjs"
+    },
+    "./node/child_process": {
+      "browser": {
+        "types": "./types/node-child_process-browser.d.ts",
+        "require": "./src/node/child_process-browser.cjs",
+        "import": "./src/node/child_process-browser.mjs"
+      },
+      "types": "./types/node-child_process.d.ts",
+      "require": "./src/node/child_process.cjs",
+      "import": "./src/node/child_process.mjs"
     }
   },
   "sideEffects": false,
