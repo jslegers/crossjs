@@ -18,3 +18,6 @@ export declare function readZip(input: ArrayBuffer | ArrayBufferView, options?: 
 export declare function decompressBzip2(input: ArrayBuffer | ArrayBufferView, options?: { checkCRC?: boolean; maxBytes?: number }): Uint8Array;
 
 export * from './util.d.ts';
+
+/** Cesium-compatible glTF parsing and transformation utilities. */
+export declare const gltf: typeof import('../src/util/io/gltf/index');

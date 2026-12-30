@@ -1,0 +1,15 @@
+export { default as addDefaults } from './upstream/Source/addDefaults.js';
+export { default as addPipelineExtras } from './upstream/Source/addPipelineExtras.js';
+export { default as constructBoundingVolumeJson } from './upstream/Source/constructBoundingVolumeJson.js';
+export { default as forEachBuffer } from './upstream/Source/forEachBuffer.js';
+export { default as getAccessorByteStride } from './upstream/Source/getAccessorByteStride.js';
+export { default as getComponentReader } from './upstream/Source/getComponentReader.js';
+export { default as getNodeTransform } from './upstream/Source/getNodeTransform.js';
+export { default as numberOfComponentsForType } from './upstream/Source/numberOfComponentsForType.js';
+export { default as parseGlb } from './upstream/Source/parseGlb.js';
+export { default as removePipelineExtras } from './upstream/Source/removePipelineExtras.js';
+export { default as updateVersion } from './upstream/Source/updateVersion.js';
+export { default as usesExtension } from './upstream/Source/usesExtension.js';
+export type * from './upstream/SchemaTypes/index.js';
+export type { ComponentReader } from './upstream/Source/ComponentReader.js';
+export type { ForEachElementHandler } from './upstream/Source/ForEachElementHandler.js';

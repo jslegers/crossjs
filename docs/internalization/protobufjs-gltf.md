@@ -73,6 +73,15 @@ The package is deliberately independent of Cesium rendering and resource loading
 
 The published type surface additionally re-exports the generated glTF 1.0, 2.0, and 2.1 schema types and the public ComponentReader and ForEachElementHandler types. The complete generated schema type tree is part of the compatibility target.
 
+### Cesium glTF source baseline
+
+- Selected package baseline: `@cesium/gltf` 0.2.1
+- Upstream repository: https://github.com/CesiumGS/cesium
+- Upstream source commit: `11c2f951814fc4e01257bfce2e5b2bbbb5e96164`
+- License: Apache-2.0
+- Internalized source: all 12 published runtime exports, their transitive JavaScript implementation, generated glTF 1.0/2.0/2.1 schema source types, and public type helpers.
+- `@cesium/core` is not retained as a runtime dependency. Only the primitives required by the glTF implementation are implemented in `src/util/io/gltf/core.js`.
+
 ### Integration boundary
 
 - glTF runtime and schema types belong under `crossjs/util/io`.

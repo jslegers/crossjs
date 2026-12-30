@@ -8,6 +8,7 @@
 
 const { toUint8Array, concatUint8Arrays } = require('../bytes.cjs');
 const { ParseError } = require('../errors.cjs');
+const { gltf } = require('./gltf.cjs');
 
 const UTF8 = 'utf-8';
 
@@ -680,5 +681,5 @@ module.exports = {
   encodeText, decodeText, encodeJSON, decodeJSON, encodeJSONBytes, decodeJSONBytes,
   detectDelimiter, parseCSV, stringifyCSV, streamBytes, collectBytes, readBytes,
   readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes,
-  compressBytes, decompressBytes, detectCompression, createFileAdapter
+  compressBytes, decompressBytes, detectCompression, createFileAdapter, gltf
 };
