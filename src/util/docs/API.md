@@ -1564,7 +1564,6 @@ Standalone object utilities.
 **Source:** `src/util/protobufjs.cjs`
 
 ProtobufJS-compatible Protocol Buffers runtime exposed through CrossJS utilities.
-
 ### Module: `util.random`
 
 **Module:** `util.random`
