@@ -277,6 +277,13 @@ Native Node.js http API passthrough. Browser and worker consumers receive explic
 
 Native Node.js https API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
+### Module: `node.inspector`
+
+**Module:** `node.inspector`
+**Source:** `src/node/inspector.cjs`
+
+Native Node.js inspector API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+
 ### Module: `node.module`
 
 **Module:** `node.module`
