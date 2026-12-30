@@ -1,5 +1,7 @@
 # CrossJS
 
+> Utility architecture: array and legacy `Arrays` helpers share `crossjs/util/array`; machine-learning math and tensor-layout helpers share `crossjs/util/ml`; serialization, CSV, streaming, archive and compression helpers share `crossjs/util/io`. CommonJS and ESM entry points use the same canonical modules.
+
 **Cross-platform JavaScript compatibility and utility library.**
 
 CrossJS is organized around four components: ECMAScript standards, Node.js standards, Web-platform standards, and reusable cross-platform utilities. It prefers native platform behavior, provides selective compatibility installers, and keeps imports side-effect-free.

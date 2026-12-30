@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import * as io from '../../src/util/io.mjs';
+import * as io from '../../src/util/io/index.mjs';
 import * as utility from '../../src/util/index.mjs';
 import * as packageIO from 'crossjs/util/io';
 
 const require = createRequire(import.meta.url);
-const cjs = require('../../src/util/io.cjs');
+const cjs = require('../../src/util/io/index.cjs');
 
 test('UTF-8 text encoding and decoding handles Unicode and byte views', () => {
   const value = 'CrossJS — café 🌍';

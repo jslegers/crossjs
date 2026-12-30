@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   streamBytes, collectBytes, readBytes, readText, loadJSON, loadCSV,
   compressBytes, decompressBytes, detectCompression, encodeJSONBytes, saveCSV
-} from '../../src/util/io.mjs';
+} from '../../src/util/io/index.mjs';
 
 const encoder = new TextEncoder();
 

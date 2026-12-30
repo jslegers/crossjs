@@ -1,4 +1,5 @@
 'use strict';
+const { ArrayList } = require('./collections.cjs');
 /**
  * Standalone array utilities.
  * @publicApi
@@ -331,4 +332,45 @@ function covarianceXY(series,{sample=false}={}){const {x,y}=validateXY(series);i
  */
 function numSort(a,b){return a-b;}
 
-module.exports={groupBy,zip,zipToObject,sum,mean,first,last,unique,compact,cluster,chunkBy,range,select,move,toggle,flatten,flatMap,tail,sortBy,min,max,median,mode,variance,standardDeviation,normed,rescale,sequentialFill,toArray,isArrayLike,forEach,map,filter,every,some,indexOf,lastIndexOf,contains,sortXY,uniqueXY,closestXY,filterXY,maxXY,covarianceXY,numSort};
+const { ArrayList } = require('./collections.cjs');
+
+/**
+ * Array helpers adapted from the Arrays portion of javascript.util.
+ * @publicApi
+ * @class Arrays
+ */
+class Arrays {
+  /**
+   * Sort an array in place, optionally restricting the sort to [fromIndex, toIndex).
+   * A comparator may be either a function or an object with compare(a, b).
+   * @publicApi
+   * @function Arrays.sort
+   */
+  static sort(array, fromIndex = 0, toIndex = array.length, comparator) {
+    if (!Array.isArray(array)) throw new TypeError('Expected an array');
+    if (typeof fromIndex === 'function' || (fromIndex && typeof fromIndex.compare === 'function')) {
+      comparator = fromIndex; fromIndex = 0; toIndex = array.length;
+    } else if (typeof toIndex === 'function' || (toIndex && typeof toIndex.compare === 'function')) {
+      comparator = toIndex; toIndex = array.length;
+    }
+    if (!Number.isInteger(fromIndex) || !Number.isInteger(toIndex) || fromIndex < 0 || toIndex < fromIndex || toIndex > array.length) {
+      throw new RangeError('Invalid array sort range');
+    }
+    const compare = typeof comparator === 'function' ? comparator
+      : comparator && typeof comparator.compare === 'function' ? comparator.compare.bind(comparator)
+      : undefined;
+    const sorted = array.slice(fromIndex, toIndex).sort(compare);
+    for (let i = 0; i < sorted.length; i++) array[fromIndex + i] = sorted[i];
+    return array;
+  }
+
+  /**
+   * Create an independent ArrayList from an array or iterable.
+   * @publicApi
+   * @function Arrays.asList
+   */
+  static asList(values) { return new ArrayList(values); }
+}
+
+
+module.exports={groupBy,zip,zipToObject,sum,mean,first,last,unique,compact,cluster,chunkBy,range,select,move,toggle,flatten,flatMap,tail,sortBy,min,max,median,mode,variance,standardDeviation,normed,rescale,sequentialFill,toArray,isArrayLike,forEach,map,filter,every,some,indexOf,lastIndexOf,contains,sortXY,uniqueXY,closestXY,filterXY,maxXY,covarianceXY,numSort,Arrays};

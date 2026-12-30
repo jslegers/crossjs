@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Arrays } from '../../src/util/arrays.mjs';
+import { Arrays } from '../../src/util/array.mjs';
 
 test('Arrays.sort sorts the full array or a selected range in place', () => {
   const values = [9, 4, 3, 8, 1];

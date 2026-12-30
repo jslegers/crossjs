@@ -76,6 +76,6 @@ for (const [kind, t] of [['cjs', cjs], ['esm', esm]]) {
 
 test('the CommonJS build runs without any Node globals', () => {
   const module = { exports: {} };
-  vm.runInNewContext(fs.readFileSync(new URL('../../src/util/tensor.cjs', import.meta.url), 'utf8'), { module, exports: module.exports });
+  vm.runInNewContext(fs.readFileSync(new URL('../../src/util/ml/tensor.cjs', import.meta.url), 'utf8'), { module, exports: module.exports });
   assert.equal(module.exports.sizeFromShape([2, 5]), 10);
 });

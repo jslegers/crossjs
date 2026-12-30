@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Utility source consolidation
+- Merge the legacy `Arrays` class into `util/array` and keep `util/arrays` as a package-export compatibility alias.
+- Move TensorFlow.js-derived shape/layout helpers into `util/ml` and keep the tensor package subpath mapped to the unified ML entry point.
+- Consolidate portable serialization, CSV, byte streaming and archive codecs in `util/io`.
+- Move selected Transformers.js math, audio and deterministic random source modules to first-party utility paths, remove the Transformers vendor subtree, and preserve its Apache-2.0 licence and attribution.
+- Update generated CommonJS/ESM outputs, package exports, tests and API documentation for the consolidated layout.
+
+
 ## Unreleased — Expanded cross-platform utilities
 - Expand `crossjs/util/array` with descriptive statistics, normalization/rescaling, sequence generation, array-like adapters and aligned x/y series operations inspired by mljs/array and Dojo's array utilities.
 - Expand `crossjs/util/ml` with vector distances, similarity/correlation measures, regression error metrics and pairwise distance matrices; keep the combined numerical and tensor API under that single entry point.

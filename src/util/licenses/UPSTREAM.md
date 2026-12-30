@@ -12,3 +12,5 @@ CrossJS independently implements utility APIs informed by public concepts and AP
 - [Pareto.js](https://github.com/concretesolutions/pareto.js) — MIT; small functional helpers such as currying, flattening, property accessors and predicate matching.
 
 These references do not imply endorsement or affiliation.
+
+- [Hugging Face Transformers.js](https://github.com/huggingface/transformers.js) — Apache-2.0; selected math, audio and deterministic random helpers are retained as first-party build inputs under `src/util/{math,audio,random}.js`. The upstream licence is preserved at `src/util/licenses/transformers-apache-2.0.txt`.

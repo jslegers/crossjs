@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { detectDelimiter, parseCSV, stringifyCSV, saveCSV, loadCSV } from '../../src/util/io.mjs';
+import { detectDelimiter, parseCSV, stringifyCSV, saveCSV, loadCSV } from '../../src/util/io/index.mjs';
 
 test('delimiter detection ignores delimiters inside quoted fields', () => {
   assert.equal(detectDelimiter('name;note\nAda;"a,b;c"'), ';');
