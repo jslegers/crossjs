@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 32.
+Public API entries: 33.
 
 ### Module: `node.assert`
 
@@ -70,6 +70,12 @@ Node-style filesystem adapter for a VirtualFS instance. The adapter deliberately
 **Source:** `src/node/http.cjs`
 
 Native Node.js http API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.http2`
+
+**Module:** `node.http2`
+**Source:** `src/node/http2.cjs`
+
+Native Node.js http2 API passthrough.
 ### Module: `node.https`
 
 **Module:** `node.https`
