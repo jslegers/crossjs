@@ -72,6 +72,9 @@ test('lightweight ESM entry loads selected features asynchronously and caches im
   const [second] = await loadLazyFeatures(['web.url']);
   assert.equal(first, second);
   assert.equal(typeof first.URL, 'function');
+  const common = require('../lazy.cjs');
+  const commonFeature = await common.loadFeature('web.url');
+  assert.deepEqual(Object.keys(first).sort(), Object.keys(commonFeature).sort());
   assert.equal(lazyFeatureStatus('web.url').status, 'implemented');
 });
 
