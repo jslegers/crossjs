@@ -42,11 +42,13 @@ for (const [format, createAdapter] of [
     fs.writeFileSync('/stream.txt', '0123456789');
 
     const reader = fs.createReadStream('/stream.txt', { start: 2, end: 7, highWaterMark: 2 });
+    const readerClosed = once(reader, 'close');
     const chunks = [];
     for await (const chunk of reader) chunks.push(Buffer.from(chunk).toString());
     assert.deepEqual(chunks, ['23', '45', '67']);
     assert.equal(reader.bytesRead, 6);
     assert.equal(reader.path, '/stream.txt');
+    await readerClosed;
     assert.equal(reader.closed, true);
   });
 
