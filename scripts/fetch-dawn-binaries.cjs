@@ -29,7 +29,7 @@ async function isValid(filename, asset) {
 async function fetchAsset(asset) {
   const destination = path.join(outputDirectory, asset.filename);
   if (await isValid(destination, asset)) {
-    process.stdout.write('Verified Dawn binary: ' + asset.target + '\\n');
+    process.stdout.write('Verified Dawn binary: ' + asset.target + '\n');
     return;
   }
 
@@ -58,8 +58,9 @@ async function fetchAsset(asset) {
         ' (expected ' + asset.size + ' bytes / ' + asset.sha256 +
         ', received ' + size + ' bytes / ' + actualDigest + ')');
     }
+    fs.rmSync(destination, { force: true });
     fs.renameSync(temporary, destination);
-    process.stdout.write('Downloaded and verified Dawn binary: ' + asset.target + '\\n');
+    process.stdout.write('Downloaded and verified Dawn binary: ' + asset.target + '\n');
   } catch (error) {
     try { fs.rmSync(temporary, { force: true }); } catch {}
     throw error;
@@ -75,6 +76,6 @@ async function main() {
 
 main().catch(error => {
   process.stderr.write((error && error.stack) || String(error));
-  process.stderr.write('\\n');
+  process.stderr.write('\n');
   process.exitCode = 1;
 });
