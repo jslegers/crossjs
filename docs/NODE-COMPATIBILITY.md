@@ -64,7 +64,7 @@ fs.writeFileSync('/notes.txt', 'hello');
 const text = fs.readFileSync('/notes.txt', 'utf8');
 ```
 
-The adapter exposes supported synchronous operations, callback/Promise wrappers, and basic `createReadStream()` / `createWriteStream()` helpers. Read streams support async iteration and byte accounting; write streams persist their buffered output to the supplied VirtualFS on completion. This is a convenience adapter for virtual files, not a complete replacement for Node's filesystem, descriptors, watchers, `FileHandle` or native disk streams.
+The adapter exposes supported synchronous operations, callback/Promise wrappers, and `createReadStream()` / `createWriteStream()` helpers. Descriptor-capable VirtualFS backends read and write incrementally, support inclusive `start`/`end` ranges, common string encodings, append flags, byte accounting and automatic descriptor cleanup. Minimal filesystem-like backends use an explicit chunked-read/buffered-write fallback. Promise methods remain limited to the backend's supported operations; `open()` returns a virtual descriptor, not Node's `FileHandle`. This is a virtual-filesystem adapter, not a replacement for host disk access or native watcher semantics.
 
 The stream compatibility module provides queued readable and writable primitives, transforms, pass-through streams, async iteration, piping with backpressure, `pipeline()` and completion helpers. Its implementation is tested in both CommonJS and ESM forms. Use native `node:stream` in Node.js applications that require full Node lifecycle semantics, advanced stream composition or complete interoperability guarantees.
 
