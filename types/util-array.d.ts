@@ -45,3 +45,9 @@ export declare function filterXY<X,Y>(series:XYSeries<X,Y>,predicate:(x:X,y:Y,in
 export declare function maxXY<X,Y extends number>(series:XYSeries<X,Y>):{x:X;y:Y;index:number}|null;
 export declare function covarianceXY(series:XYSeries<number,number>,options?:{sample?:boolean}):number|null;
 export declare function numSort(a:number,b:number):number;
+
+export declare class Arrays {
+  static sort<T>(array:T[], comparator?:((a:T,b:T)=>number)|{compare(a:T,b:T):number}):T[];
+  static sort<T>(array:T[], fromIndex:number, toIndex?:number, comparator?:((a:T,b:T)=>number)|{compare(a:T,b:T):number}):T[];
+  static asList<T>(values:Iterable<T>): import('./util.d.ts').ArrayList<T>;
+}

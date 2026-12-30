@@ -461,9 +461,9 @@
       "import": "./src/util/bytes.mjs"
     },
     "./util/arrays": {
-      "types": "./types/util.d.ts",
-      "require": "./src/util/arrays.cjs",
-      "import": "./src/util/arrays.mjs"
+      "types": "./types/util-array.d.ts",
+      "require": "./src/util/array.cjs",
+      "import": "./src/util/array.mjs"
     },
     "./util/collections": {
       "types": "./types/util.d.ts",

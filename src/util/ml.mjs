@@ -1,6 +1,6 @@
-// GENERATED from src/util/vendor/transformers by scripts/build-util-vendor.cjs. Do not edit.
-// Copyright Hugging Face. Apache License 2.0: see src/util/vendor/transformers/LICENSE.
-// src/util/vendor/transformers/src/utils/maths.js
+// GENERATED from src/util by scripts/build-util-vendor.cjs. Do not edit.
+// Copyright Hugging Face. Apache License 2.0: see src/util/licenses/transformers-apache-2.0.txt.
+// src/util/math.js
 function interpolate_data(input, [in_channels, in_height, in_width], [out_height, out_width], mode = "bilinear", align_corners = false) {
   const x_scale = out_width / in_width;
   const y_scale = out_height / in_height;
@@ -781,7 +781,7 @@ var apis = { get IS_CRYPTO_AVAILABLE() {
   return typeof ((_a = globalThis.crypto) == null ? void 0 : _a.getRandomValues) === "function";
 } };
 
-// src/util/vendor/transformers/src/utils/random.js
+// src/util/random.js
 var Random = class {
   constructor(seed) {
     this._mt = new Uint32Array(624);
@@ -943,7 +943,7 @@ var random = Object.freeze({
   choices: _default.choices.bind(_default)
 });
 
-// src/util/vendor/transformers/src/utils/audio.js
+// src/util/audio.js
 function generalized_cosine_window(M, a_0) {
   if (M < 1) {
     return new Float64Array();

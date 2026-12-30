@@ -2,6 +2,8 @@
 
 The `crossjs/util` entry point and `crossjs/util/*` subpaths expose dependency-free, side-effect-free helpers. They never install polyfills or modify globals. Every utility can be imported independently; the aggregate entry re-exports all utility modules.
 
+The utility source is organized around canonical submodules: `array` (including the `Arrays` class), `ml` (including tensor layout helpers), and `io` (including portable codecs, streaming, ZIP and BZip2). The previous `arrays`, root-level tensor and root-level I/O implementation files are consolidated into these modules; package-level legacy subpaths remain aliases where applicable.
+
 ## Cache and memoization
 
 ### `LRUCache<K, V>`

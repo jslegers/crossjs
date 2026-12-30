@@ -1,8 +1,4 @@
-// GENERATED from src/util/io.cjs by scripts/generate-esm.cjs. Do not edit.
-import ____bytes from './bytes.mjs';
-import ____errors from './errors.mjs';
-const module = { exports: {} };
-(function (module, exports) {
+'use strict';
 
 /**
  * Portable serialization, CSV and byte-oriented I/O helpers.
@@ -10,8 +6,8 @@ const module = { exports: {} };
  * @module util.io
  */
 
-const { toUint8Array, concatUint8Arrays } = ____bytes;
-const { ParseError } = ____errors;
+const { toUint8Array, concatUint8Arrays } = require('../bytes.cjs');
+const { ParseError } = require('../errors.cjs');
 
 const UTF8 = 'utf-8';
 
@@ -675,7 +671,3 @@ module.exports = {
   readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes,
   compressBytes, decompressBytes, detectCompression, createFileAdapter
 };
-})(module, module.exports);
-
-export default module.exports;
-export const { encodeText, decodeText, encodeJSON, decodeJSON, encodeJSONBytes, decodeJSONBytes, detectDelimiter, parseCSV, stringifyCSV, streamBytes, collectBytes, readBytes, readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes, compressBytes, decompressBytes, detectCompression, createFileAdapter } = module.exports;

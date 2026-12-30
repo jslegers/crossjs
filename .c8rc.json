@@ -13,7 +13,10 @@
     "src/node/diagnostics-channel.impl.js",
     "src/node/util/mime.ts",
     "src/node/util/parse-args/**",
-    "src/node/util/compat.ts"
+    "src/node/util/compat.ts",
+    "src/util/math.js",
+    "src/util/audio.js",
+    "src/util/random.js"
   ],
   "reporter": [
     "text-summary",

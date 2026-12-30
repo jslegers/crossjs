@@ -1,10 +1,10 @@
 'use strict';
-// Generates src/util/{tensor,ml}.{cjs,mjs} from the unmodified sources in src/util/vendor.
+// Generates ML utilities from the selected upstream sources; --check verifies generated output.
 // `--check` fails instead of writing when a generated file is stale.
 const fs = require('fs'), path = require('path'), esbuild = require('esbuild');
 const root = path.join(__dirname, '..');
 const vendor = path.join(root, 'src/util/vendor/tfjs/src');
-const transformers = path.join(root, 'src/util/vendor/transformers/src/utils');
+const transformers = path.join(root, 'src/util');
 
 // Only tensor-specific helpers. Generic ones (clamp, shuffle, ...) live elsewhere in src/util.
 const tensorEntry = `
@@ -30,7 +30,7 @@ const useUtilBase = {
 
 const mlEntry = `
 export { softmax, log_softmax, dot, cos_sim, min, max, FFT, medianFilter, round, bankers_round,
-  dynamic_time_warping, uint16_to_float32, interpolate_data, permute_data } from './maths.js';
+  dynamic_time_warping, uint16_to_float32, interpolate_data, permute_data } from './math.js';
 export { Random } from './random.js';
 export { mel_filter_bank, window_function, hanning, hamming } from './audio.js';
 `;
@@ -52,14 +52,14 @@ const stubImports = {
 
 const modules = [
   { name: 'tensor', entry: tensorEntry, resolveDir: vendor, loader: 'ts', plugin: useUtilBase,
-    origin: 'src/util/vendor/tfjs', owner: 'Google LLC' },
+    origin: 'src/util/vendor/tfjs', owner: 'Google LLC', license: 'src/util/vendor/tfjs/LICENSE', targetDir: 'src/util/ml' },
   { name: 'ml', entry: mlEntry, resolveDir: transformers, loader: 'js', plugin: stubImports,
-    origin: 'src/util/vendor/transformers', owner: 'Hugging Face' }
+    origin: 'src/util', owner: 'Hugging Face', license: 'src/util/licenses/transformers-apache-2.0.txt' }
 ];
 
 async function main() {
   const stale = [];
-  for (const { name, entry, resolveDir, loader, plugin, origin, owner } of modules) for (const [format, extension] of [['cjs', 'cjs'], ['esm', 'mjs']]) {
+  for (const { name, entry, resolveDir, loader, plugin, origin, owner, license, targetDir } of modules) for (const [format, extension] of [['cjs', 'cjs'], ['esm', 'mjs']]) {
     const result = await esbuild.build({
       stdin: { contents: entry, resolveDir, loader },
       bundle: true, write: false, format, platform: 'neutral', target: 'es2018',
@@ -67,9 +67,9 @@ async function main() {
     });
     if (result.warnings.length) throw new Error(result.warnings.map(w => w.text).join('\n'));
     const code = `// GENERATED from ${origin} by scripts/build-util-vendor.cjs. Do not edit.
-// Copyright ${owner}. Apache License 2.0: see ${origin}/LICENSE.
+// Copyright ${owner}. Apache License 2.0: see ${license}.
 ${result.outputFiles[0].text}`;
-    const target = path.join(root, `src/util/${name}.${extension}`);
+    const target = path.join(root, `${targetDir || 'src/util'}/${name}.${extension}`);
     if (fs.existsSync(target) && fs.readFileSync(target, 'utf8') === code) continue;
     if (process.argv.includes('--check')) stale.push(`${name}.${extension}`);
     else fs.writeFileSync(target, code);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createFileAdapter } from '../../src/util/io.mjs';
+import { createFileAdapter } from '../../src/util/io/index.mjs';
 
 test('file adapter delegates byte, text, JSON, and CSV operations to an injected filesystem', async () => {
   const files = new Map();
