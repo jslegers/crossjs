@@ -5,7 +5,7 @@
  * @module node.fs
  * @publicApi
  */
-import { Readable, Writable } from './stream.mjs';
+import { Readable, Writable } from './stream-browser.mjs';
 
 const SYNC_METHODS = [
   'accessSync', 'appendFileSync', 'chmodSync', 'chownSync', 'closeSync',
