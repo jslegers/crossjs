@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 156.
+Public API entries: 157.
 
 ### Function: `decompressBzip2`
 
@@ -1515,6 +1515,13 @@ Encode text as UTF-8 bytes.
 - `{object} [options]`
 
 **Returns:** {Uint8Array}
+### Module: `util.io.gltf`
+
+**Module:** `util.io.gltf`
+**Source:** `src/util/io/gltf.cjs`
+
+Cesium-compatible glTF parsing and transformation utilities.
+
 ### Module: `util.ml`
 
 **Module:** `util.ml`
