@@ -1151,7 +1151,7 @@ Return the host's native WebRTC constructors, or null when unavailable.
 #### webRTCAvailable
 
 ```
-Whether the target exposes a usable RTCPeerConnection constructor.
+Whether the target exposes a native RTCPeerConnection constructor.
 @publicApi
 @module web.webrtc
 ```
