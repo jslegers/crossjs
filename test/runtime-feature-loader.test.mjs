@@ -82,3 +82,13 @@ test('root ESM and CommonJS installers derive feature groups from the shared reg
   assert.deepEqual(Object.keys(rootCjs.polyfills).sort(), expected);
   assert.deepEqual(rootEsm.featureGroups, rootCjs.featureGroups);
 });
+
+test('ESM feature installer avoids resolving an already-satisfied native API', async () => {
+  const nativeURL = function NativeURL() {};
+  const nativeParams = function NativeURLSearchParams() {};
+  const target = { URL: nativeURL, URLSearchParams: nativeParams };
+  const runtime = createFeatureRuntime({ global: target });
+  assert.equal(await runtime.installFeature('web.url'), undefined);
+  assert.equal(target.URL, nativeURL);
+  assert.equal(target.URLSearchParams, nativeParams);
+});
