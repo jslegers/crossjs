@@ -116,6 +116,19 @@ CrossJS is deliberately modular and native-first. A feature marked implemented o
 - Utility runtime features such as VirtualFS and the package installer are abstractions, not complete operating-system or npm implementations.
 - Imports do not modify globals. Use explicit installers when global installation is desired.
 
+## Known missing Web-platform features
+
+CrossJS intentionally does not implement every browser API or the complete browser engine. Important gaps include:
+
+- Full DOM/CSSOM, layout and paint; a complete HTML5 parser.
+- Full Canvas 2D/WebGL/WebGPU engines and Web Audio/media codecs.
+- WebRTC, Push API, Service Worker runtime and SharedWorker.
+- Full IndexedDB, WHATWG Streams edge cases and URL Pattern conformance.
+- Full WASI runtime, embedded Wasmtime/Dawn binaries and a pure-JavaScript SubtleCrypto suite.
+- Payment Request, Credential Management, Bluetooth/USB/Serial/HID, WebXR and full File System Access.
+
+See the [Web compatibility notes](src/web/docs/COMPATIBILITY.md) and [limitations inventory](docs/LIMITATIONS.md) for precise scope.
+
 ## Documentation
 
 - [API reference](docs/API.md) — generated from public JSDoc.
