@@ -25,9 +25,9 @@ CrossJS vendors the MIT-licensed core-js 3.51.0 `/es` bundle as a broad fallback
 ```js
 import crossjs from 'crossjs';
 
-crossjs.install({ features: ['es.core-js'] });
+await crossjs.installAsync({ features: ['es.core-js'] });
 ```
 
-The bundle is deliberately opt-in and excluded from the default installer: it patches the current `globalThis` realm and cannot honor CrossJS's arbitrary `options.global` realm contract. Selecting it with a different realm is rejected rather than silently patching the wrong global. Use the focused CrossJS installers when a custom realm is required. The former `crossjs/web/core-js` entry remains a compatibility alias; core-js is an ECMAScript fallback, not the implementation of CrossJS Web APIs.
+The bundle is deliberately opt-in and excluded from the default installer: it patches the current `globalThis` realm and cannot honor CrossJS's arbitrary `options.global` realm contract. Selecting it with the synchronous root `install()` API is rejected with a clear instruction to use `installAsync()`. Selecting it with a different realm is rejected rather than silently patching the wrong global. Use the focused CrossJS installers when a custom realm is required. The former `crossjs/web/core-js` entry remains a compatibility alias; core-js is an ECMAScript fallback, not the implementation of CrossJS Web APIs.
 
 The upstream `/es` entry point is the source for stable ECMAScript coverage. The broader `/actual` inventory (stable ECMAScript, Web standards and Stage 3 proposals) is used as a coverage roadmap, not loaded wholesale: Web APIs remain owned by `src/web`, and proposal support is added selectively with explicit compatibility status. Early-stage proposals are not enabled implicitly. The vendored bundle version and its exact scope are recorded here; it does not provide Temporal, Intl or Proxy.

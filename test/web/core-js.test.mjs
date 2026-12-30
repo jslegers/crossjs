@@ -27,7 +27,8 @@ test('the root registry exposes core-js as an explicit opt-in feature', async ()
   assert.equal(api.polyfills['es.core-js'].version, '3.51.0');
   assert.equal(api.coreJS.version, '3.51.0');
   assert.equal(typeof api.polyfills['es.core-js'].detect, 'function');
-  assert.equal(typeof api.polyfills['es.core-js'].install, 'function');
+  assert.equal(typeof api.polyfills['es.core-js'].installAsync, 'function');
+  assert.equal(typeof api.installAsync, 'function');
 });
 
 test('the core-js installer rejects unsupported custom realms', async () => {
@@ -57,4 +58,13 @@ test('the CommonJS root registers the same explicit core-js feature', () => {
   assert.equal(api.polyfills['es.core-js'].version, '3.51.0');
   assert.equal(api.coreJS.version, '3.51.0');
   assert.throws(() => api.coreJS.install({}), /current globalThis realm/);
+  assert.equal(typeof api.installAsync, 'function');
+});
+
+test('the root async installer awaits the core-js feature', async () => {
+  const api = await import('../../index.mjs');
+  const result = await api.installAsync({ features: ['es.core-js'] });
+  assert.deepEqual(result.installed, ['es.core-js']);
+  assert.equal(result.global, globalThis);
+  assert.ok(globalThis['__core-js_shared__']);
 });

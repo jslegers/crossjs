@@ -67,7 +67,7 @@ var polyfills = {
   'es.number.math': numberMath,
   'es.string.classic': stringClassic,
   'es.function.bind': functionBind,
-  'es.core-js': coreJS,
+  'es.core-js': { detect: coreJS.detect, installAsync: coreJS.install, version: coreJS.version },
   'node.stream': { install: function (root) { Object.keys(streamNode).forEach(function (k) { if (!root[k]) root[k] = streamNode[k]; }); } },
   'node.process': { install: function (root) { if (!root.process) root.process = processNode; } },
   'node.util': utilNode,
@@ -125,6 +125,9 @@ function install(options) {
   selected.forEach(function (key) {
     var p = polyfills[key];
     if (!p) throw new Error('Unknown CrossJS feature: ' + key);
+    if (typeof p.installAsync === 'function') {
+      throw new Error('Feature ' + key + ' requires installAsync()');
+    }
     if (typeof p.install === 'function') {
       p.install(g, options);
       installed.push(key);
@@ -139,6 +142,32 @@ function install(options) {
  * @function uninstall
  * @param {Object} [options] Feature and realm selection.
  */
+/**
+ * Install selected features, awaiting asynchronous installers such as core-js ESM.
+ * @publicApi
+ * @param {Object} [options] Feature selection and target realm.
+ * @returns {Promise<{global:Object,installed:string[]}>}
+ */
+function installAsync(options) {
+  options = options || {};
+  var g = options.global || getGlobal();
+  var selected = options.features || Object.keys(polyfills).filter(function (key) { return key !== 'es.core-js' && key.indexOf('web.') !== 0; });
+  var installed = [];
+  return selected.reduce(function (chain, key) {
+    return chain.then(function () {
+      var p = polyfills[key];
+      if (!p) throw new Error('Unknown CrossJS feature: ' + key);
+      var result;
+      if (typeof p.installAsync === 'function') result = p.installAsync(g, options);
+      else if (typeof p.install === 'function') result = p.install(g, options);
+      else return;
+      return Promise.resolve(result).then(function () { installed.push(key); });
+    });
+  }, Promise.resolve()).then(function () {
+    return { global: g, installed: installed };
+  });
+}
+
 function uninstall(options) {
   options = options || {};
   var g = options.global || getGlobal();
@@ -179,6 +208,7 @@ module.exports = {
   installWeb: function (target, options) { return loadWeb().then(function (api) { return api.installAll(target || getGlobal(), options || {}); }); },
   ensureWeb: function (target, options) { return loadWeb().then(function (api) { return api.ensurePlatform(target || getGlobal(), options || {}); }); },
   install: install,
+  installAsync: installAsync,
   uninstall: uninstall,
   detect: detect,
   capabilities: capabilities,
