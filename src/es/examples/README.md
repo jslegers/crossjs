@@ -8,6 +8,6 @@ node src/es/examples/01-polyfills.mjs
 
 | File | Demonstrates |
 |---|---|
-| `01-polyfills.mjs` | Selective feature installation into an isolated target and capability reporting |
+| `01-polyfills.mjs` | Standalone Array.at, Object.hasOwn and String.replaceAll fallbacks without modifying globals |
 
-The example uses a local CommonJS entry so it can run directly from a source checkout. In an application, install the package and replace the relative entry with `require('crossjs')`.
+The example imports the component's standalone fallback functions directly. It does not patch the host realm.
