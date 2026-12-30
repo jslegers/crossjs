@@ -1109,6 +1109,20 @@ Remove duplicate x coordinates while preserving aligned y values.
 
 Standalone array utilities.
 
+### Module: `util.array`
+
+**Module:** `util.array`
+**Source:** `src/util/array.cjs`
+
+Spec-compatible classic Array prototype method implementations.
+
+### Module: `util.array`
+
+**Module:** `util.array`
+**Source:** `src/util/array.cjs`
+
+Spec-compatible Array static method implementations.
+
 ### Function: `variance`
 
 **Module:** `util.array`
