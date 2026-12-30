@@ -569,6 +569,7 @@
       },
       "detection": "native-api",
       "edition": [
+        "ES5.1",
         "ES2015",
         "ES2017"
       ],
@@ -602,6 +603,7 @@
       },
       "detection": "native-api",
       "edition": [
+        "ES5.1",
         "ES2015",
         "ES2019"
       ],
