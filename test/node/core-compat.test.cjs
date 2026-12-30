@@ -2,7 +2,7 @@
 var assert=require('assert');
 var BufferCompat=require('../../src/node/buffer.cjs');
 var EE=require('../../src/node/events.cjs');
-var streams=require('../../src/node/stream.cjs');
+var streams=require('../../src/node/stream-browser.cjs');
 var AC=require('../../src/web/polyfills/abort-controller.cjs').AbortController;
 describe('Core Compatibility 1.0 foundations',function(){
  it('Buffer supports encodings, concat, compare and integer operations',function(){var b=BufferCompat.from('cafe','hex');assert.strictEqual(b.toString('hex'),'cafe');assert.strictEqual(BufferCompat.compare(b,BufferCompat.from('cafe','hex')),0);var x=BufferCompat.alloc(4);x.writeUInt32LE(0x12345678,0);assert.strictEqual(x.readUInt32LE(0),0x12345678);assert.strictEqual(BufferCompat.concat([b,b]).length,4);});
