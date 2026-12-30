@@ -1,8 +1,16 @@
 import test from "node:test";
-import assert from "node:assert/strict";\nimport { createRequire } from "node:module";
-import { createIndexedDB } from "../../src/web/indexeddb.js";\nconst require = createRequire(import.meta.url);
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { createIndexedDB } from "../../src/web/indexeddb.js";
+const require = createRequire(import.meta.url);
 
-test("IndexedDB CommonJS and ESM entrypoints expose matching APIs", async () => {\n  const cjs = await require("../../src/web/cjs/indexeddb.cjs");\n  const esm = await import("../../src/web/indexeddb.js");\n  assert.deepEqual(Object.keys(cjs).sort(), Object.keys(esm).sort());\n});\n\ntest("createIndexedDB prefers the native host implementation", async () => {
+test("IndexedDB CommonJS and ESM entrypoints expose matching APIs", async () => {
+  const cjs = await require("../../src/web/cjs/indexeddb.cjs");
+  const esm = await import("../../src/web/indexeddb.js");
+  assert.deepEqual(Object.keys(cjs).sort(), Object.keys(esm).sort());
+});
+
+test("createIndexedDB prefers the native host implementation", async () => {
   const indexedDB = { open() {} };
   const result = await createIndexedDB({ target: { indexedDB } });
   assert.equal(result.indexedDB, indexedDB);
