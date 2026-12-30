@@ -144,5 +144,11 @@
   ],
   "node.child_process": [
     "test/node/child-process-native-parity.test.mjs"
+  ],
+  "node.net": [
+    "test/node/net-tls-native-parity.test.mjs"
+  ],
+  "node.tls": [
+    "test/node/net-tls-native-parity.test.mjs"
   ]
 }
