@@ -1,6 +1,6 @@
 /**
- * Browser/runtime Web Crypto facade over the shared provider contract.
- * No Node built-in imports and no pure-JavaScript cryptographic primitives.
+ * Uses native browser Crypto or lazily loads node:crypto.webcrypto only in a detected Node runtime.
+ * No pure-JavaScript cryptographic primitives.
  */
 import {
   resolveCryptoProvider,
@@ -48,14 +48,33 @@ export function createWebCryptoAdapter(target = globalThis, provider) {
       return adapter.randomUUID();
     },
     get subtle() { return adapter?.subtle || null; },
-    ensure: () => ensureWebCrypto(target, crypto)
+    ensure: () => ensureWebCrypto(target, provider)
   };
+}
+
+function isNodeRuntime() {
+  const process = typeof globalThis !== 'undefined' ? globalThis.process : null;
+  return !!(process && process.release?.name === 'node' && process.versions?.node);
 }
 
 export async function ensureWebCrypto(target = globalThis, provider) {
   const crypto = resolveCryptoProvider(target, provider);
   if (crypto?.subtle) {
     return { source: provider ? 'injected' : 'native', crypto };
+
+  }
+  if (!provider && isNodeRuntime()) {
+    try {
+      const nodeCrypto = await import(/* @vite-ignore */ /* webpackIgnore: true */ 'node:crypto');
+      if (nodeCrypto.webcrypto?.subtle) {
+        if (target && !target.crypto) {
+          try { target.crypto = nodeCrypto.webcrypto; } catch (_) {}
+        }
+        return { source: 'node:crypto.webcrypto', crypto: nodeCrypto.webcrypto };
+      }
+    } catch (_) {
+      // The Node built-in is only attempted in a detected Node runtime.
+    }
   }
   throw new Error(
     'No usable Web Crypto provider. Supply a native Crypto implementation ' +

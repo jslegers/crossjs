@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 153.
+Public API entries: 155.
 
 ### Function: `decompressBzip2`
 
@@ -803,7 +803,7 @@ The examples below are complete, executable programs. Each one introduces a prac
 
 A first look at the namespace: serialize an object with a stable key order, restore it, select a non-null value, hash the resulting bytes, and register orderly shutdown with Destructible.
 
-**Source:** [`bigeasy.mjs`](../examples/bigeasy.mjs)  
+**Source:** [`bigeasy.mjs`](../examples/bigeasy.mjs)
 **Run:** `node src/util/examples/bigeasy.mjs`
 
 ```js
@@ -837,7 +837,7 @@ console.log({
 
 Use an async iterator to consume queued work. The example attaches its consumer before publishing entries and sends a null sentinel to close the stream cleanly.
 
-**Source:** [`bigeasy-queue.mjs`](../examples/bigeasy-queue.mjs)  
+**Source:** [`bigeasy-queue.mjs`](../examples/bigeasy-queue.mjs)
 **Run:** `node src/util/examples/bigeasy-queue.mjs`
 
 ```js
@@ -869,7 +869,7 @@ console.log(received);
 
 Define a named error family with a stable code, then create an instance that callers can classify without parsing an error message.
 
-**Source:** [`bigeasy-errors.mjs`](../examples/bigeasy-errors.mjs)  
+**Source:** [`bigeasy-errors.mjs`](../examples/bigeasy-errors.mjs)
 **Run:** `node src/util/examples/bigeasy-errors.mjs`
 
 ```js
@@ -892,7 +892,7 @@ console.log({
 
 The linked-list building block used by Destructible is also exported for direct use. This example shows insertion, snapshotting, removal and iteration.
 
-**Source:** [`bigeasy-list.mjs`](../examples/bigeasy-list.mjs)  
+**Source:** [`bigeasy-list.mjs`](../examples/bigeasy-list.mjs)
 **Run:** `node src/util/examples/bigeasy-list.mjs`
 
 ```js
@@ -946,56 +946,50 @@ Bounded least-recently-used cache. Map insertion order provides O(1) lookup, rec
 **Module:** `util.crypto`
 **Source:** `src/util/crypto.cjs`
 
-Create an adapter that requires the provider's native SubtleCrypto implementation.
-
-**Parameters**
-
-- `{Crypto} [provider]`
-
-**Returns:** {object}
+Create an adapter that requires the provider's native SubtleCrypto API.
 ### Function: `createCryptoAdapter`
 
 **Module:** `util.crypto`
 **Source:** `src/util/crypto.cjs`
 
-Create a small adapter exposing native Web Crypto random and UUID operations.
+Create a small adapter exposing a selected provider's Web Crypto operations.
+### Function: `getCryptoCapabilities`
 
-**Parameters**
+**Module:** `util.crypto`
+**Source:** `src/util/crypto.cjs`
 
-- `{Crypto} [provider]`
-
-**Returns:** {object}
+Report provider API capabilities. This reports available operations, not supported algorithms; algorithm support must be tested per provider.
 ### Function: `getCryptoProvider`
 
 **Module:** `util.crypto`
 **Source:** `src/util/crypto.cjs`
 
-Resolve a host-provided Web Crypto provider with secure random support.
+Resolve a Crypto provider with a secure random source.
+### Function: `resolveCryptoProvider`
+
+**Module:** `util.crypto`
+**Source:** `src/util/crypto.cjs`
+
+Resolve a Web Crypto provider for a runtime target, preferring an explicit provider.
 
 **Parameters**
 
-- `{Crypto} [provider]`
+- `{object} [target=globalThis] Runtime target.`
+- `{Crypto} [provider] Explicit provider.`
 
-**Returns:** {Crypto}
+**Returns:** {Crypto|null}
 ### Function: `secureRandomBytes`
 
 **Module:** `util.crypto`
 **Source:** `src/util/crypto.cjs`
 
-Fill a new byte array using the host's cryptographically secure random source.
-
-**Parameters**
-
-- `{number} length`
-- `{Crypto} [provider]`
-
-**Returns:** {Uint8Array}
+Fill a new byte array using the provider's cryptographically secure RNG. Web Crypto limits each getRandomValues call to 65,536 bytes; larger requests are safely chunked without weakening the random source.
 ### Module: `util.crypto`
 
 **Module:** `util.crypto`
 **Source:** `src/util/crypto.cjs`
 
-Shared adapters for host-provided Web Crypto; CrossJS does not implement cryptographic algorithms.
+Shared provider resolution and capability helpers for the Web Crypto API. CrossJS delegates cryptographic primitives to the selected host/provider.
 ### Module: `util.date`
 
 **Module:** `util.date`
