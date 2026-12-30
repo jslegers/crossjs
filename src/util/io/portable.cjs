@@ -592,7 +592,13 @@ async function transformBytes(input, format, direction, options = {}) {
     ZSTD: ['zstdCompressSync', 'zstdDecompressSync']
   };
   if (codec === 'SNAPPY' || codec === 'LZ4' || codec === 'LZ4RAW') {
-    const output = codec === 'SNAPPY' ? decompressSnappy(bytes, options.outputLength) : codec === 'LZ4' ? decompressLz4(bytes, options.outputLength) : decompressLz4Raw(bytes, options.outputLength);
+    const expectedLength = codec === 'SNAPPY'
+      ? (options.outputLength == null ? snappyOutputLength(bytes) : options.outputLength)
+      : options.outputLength;
+    if (options.maxBytes != null && expectedLength != null && expectedLength > options.maxBytes) {
+      throw new RangeError('Output exceeds maxBytes (' + options.maxBytes + ')');
+    }
+    const output = codec === 'SNAPPY' ? decompressSnappy(bytes, expectedLength) : codec === 'LZ4' ? decompressLz4(bytes, expectedLength) : decompressLz4Raw(bytes, expectedLength);
     if (options.maxBytes != null && output.byteLength > options.maxBytes) throw new RangeError('Output exceeds maxBytes (' + options.maxBytes + ')');
     return output;
   }
