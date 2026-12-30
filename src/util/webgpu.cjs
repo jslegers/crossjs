@@ -24,9 +24,9 @@
   if (!adapter || typeof adapter.requestDevice !== 'function') throw new TypeError('Expected a WebGPU adapter');
   return adapter.requestDevice(descriptor);
 }
-/**\n * Lazily load the optional Dawn Node binding.\n * @publicApi\n * @function loadDawn\n * @returns {Promise<object|null>}\n */\nasync function loadDawn() {
+/**\n * Lazily load the optional Dawn Node binding.\n * @publicApi\n * @function loadDawn\n * @returns {Promise<object|null>}\n */\nasync function loadDawn(importer = specifier => import(specifier)) {
   try {
-    const packageName = 'webgpu';\n    const module = await import(packageName);
+    const packageName = 'webgpu';\n    const module = await importer(packageName);
     if (typeof module.create !== 'function') throw new TypeError('The webgpu package does not expose create()');
     return { module, create: module.create, globals: module.globals || {} };
   } catch (error) {
