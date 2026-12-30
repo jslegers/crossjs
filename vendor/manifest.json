@@ -81,6 +81,15 @@
       ],
       "status": "internalized",
       "notes": "The upstream CPU mock kernel implementation is incorporated into src/util/gpu.cjs and exported through the util API."
+    },
+    {
+      "name": "b-tree",
+      "version": "2.0.0-alpha.128",
+      "license": "MIT",
+      "upstream": "https://github.com/bigeasy/strata",
+      "usedBy": [],
+      "status": "audit-required",
+      "notes": "This is a Node.js filesystem-backed storage engine, not a small portable utility. It has 14 direct runtime dependencies plus a transitive closure and exposes a multi-class storage lifecycle; internalization needs a dedicated Node-only subpath, dependency/licence audit, and adapted upstream conformance tests before becoming public."
     }
   ]
 }
