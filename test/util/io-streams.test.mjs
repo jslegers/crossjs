@@ -130,10 +130,18 @@ test('Snappy and LZ4 decoders handle back-references and reject malformed blocks
 
 test('compression codecs enforce output limits and support zlib aliases', async () => {
   const input = encoder.encode('codec aliases '.repeat(24));
-  for (const codec of ['gzip', 'gz', 'zlib', 'deflate', 'deflate-raw', 'brotli']) {
+  const codecs = ['gzip', 'gz', 'zlib', 'deflate'];
+  // Node 18 has CompressionStream but lacks process.getBuiltinModule(); its
+  // stream implementation does not support raw deflate or Brotli.
+  if (typeof process.getBuiltinModule === 'function') codecs.push('deflate-raw', 'brotli');
+  for (const codec of codecs) {
     const compressed = await compressBytes(input, codec);
     const restored = await decompressBytes(compressed, codec);
     assert.deepEqual(restored, input, codec);
+  }
+  if (typeof process.getBuiltinModule !== 'function') {
+    await assert.rejects(compressBytes(input, 'deflate-raw'), /not supported/);
+    await assert.rejects(compressBytes(input, 'brotli'), /not supported/);
   }
   const gzip = await compressBytes(input, 'gzip');
   await assert.rejects(decompressBytes(gzip, 'gzip', { maxBytes: 2 }), /maxOutputLength|larger than/);
