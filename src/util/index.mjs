@@ -13,6 +13,7 @@ import ____date from './date.mjs';
 import ____random from './random.mjs';
 import ____crypto from './crypto.mjs';
 import ____bytes from './bytes.mjs';
+import ____protobufjs from './protobufjs.mjs';
 import ____io_index from './io/index.mjs';
 import ____collections from './collections.mjs';
 import ____traits from './traits.mjs';
@@ -20,7 +21,7 @@ import ____webgpu from './webgpu.mjs';
 import ____gpu from './gpu.mjs';
 const module = { exports: {} };
 (function (module, exports) {
-module.exports={...____errors,...____cache,...____timing,...____function,...____object,...____number,...____string,...____array,...____async,...____when,...____date,...____random,...____crypto,...____bytes,...____io_index,...____collections,...____traits,...____webgpu,...____gpu};
+module.exports={...____errors,...____cache,...____timing,...____function,...____object,...____number,...____string,...____array,...____async,...____when,...____date,...____random,...____crypto,...____bytes,...____protobufjs,...____io_index,...____collections,...____traits,...____webgpu,...____gpu};
 })(module, module.exports);
 
 export default module.exports;

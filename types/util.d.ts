@@ -184,3 +184,6 @@ export * from './util-gpu';
 
 /** Shared Web Crypto provider helpers. */
 export * from './util-crypto';
+
+/** Complete ProtobufJS-compatible runtime namespace. */
+export declare const protobufjs: typeof import('../src/util/protobufjs/upstream');

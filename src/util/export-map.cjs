@@ -179,6 +179,7 @@ module.exports = Object.freeze({
   "concatUint8Arrays": "bytes",
   "encodeBase64": "bytes",
   "decodeBase64": "bytes",
+  "protobufjs": "protobufjs",
   "encodeText": "io/index",
   "decodeText": "io/index",
   "encodeJSON": "io/index",

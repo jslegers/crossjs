@@ -15,6 +15,7 @@ module.exports = Object.freeze([
   "random",
   "crypto",
   "bytes",
+  "protobufjs",
   "io/index",
   "collections",
   "traits",
