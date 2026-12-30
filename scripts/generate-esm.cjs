@@ -64,6 +64,15 @@ export default nativeCrypto;
 `);
     continue;
   }
+  if (id === 'node/path' || id === 'node/os') {
+    const builtin = id === 'node/path' ? 'node:path' : 'node:os';
+    emit(path.join(root, 'src', id + '.mjs'), `// GENERATED from src/${id}.cjs by scripts/generate-esm.cjs. Do not edit.
+export * from '${builtin}';
+import nativeModule from '${builtin}';
+export default nativeModule;
+`);
+    continue;
+  }
   // The CommonJS utility aggregate is now a lazy Proxy. Keep the existing ESM
   // aggregate as a generated, synchronous named-export compatibility surface;
   // the additive src/util/lazy.mjs entry provides true asynchronous ESM loading.
