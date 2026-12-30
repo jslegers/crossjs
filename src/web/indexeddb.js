@@ -85,7 +85,10 @@ export async function createIndexedDB({ target = globalThis, directory, backend 
   return {
     indexedDB: instance,
     close: async () => {
-      if (ownsLifecycle && lifecycle && typeof lifecycle.destroy === "function") await lifecycle.destroy();
+      if (ownsLifecycle && lifecycle && typeof lifecycle.destroy === "function") {
+        lifecycle.destroy();
+        if (lifecycle.promise) await lifecycle.promise;
+      }
     }
   };
 }
