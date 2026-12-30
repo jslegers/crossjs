@@ -966,7 +966,7 @@ Uses the locally vendored Undici package for the Node fallback; no consumer inst
 
 ```
 @deprecated Compatibility aliases for the former bundled Undici adapter.
-Install "undici" as an optional dependency to use the Node fallback.
+Uses the locally vendored Undici package for the Node fallback; no consumer install is required.
 /
 ```
 
@@ -1132,7 +1132,7 @@ Native-first installer; it never replaces an existing WebGPU implementation. */
 
 ### `websocket.js` (websocket)
 
-WebSocket resolution — native first, optional external Undici on Node.
+WebSocket resolution — native first, vendored Undici fallback on supported Node versions.
 
 **Functions:** `webSocketSupport`, `resolveWebSocket`, `getWebSocket`, `installWebSocket`
 
