@@ -224,7 +224,7 @@ Node assert subset with strict and deep equality helpers.
 **Module:** `node.async_hooks`
 **Source:** `src/node/async_hooks.cjs`
 
-Native Node.js asynchronous context and lifecycle hooks API passthrough.
+Native Node.js asynchronous context and lifecycle hooks API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.buffer`
@@ -256,7 +256,7 @@ Native Node.js cluster API passthrough. Browser and worker consumers receive exp
 **Module:** `node.constants`
 **Source:** `src/node/constants.cjs`
 
-Native Node.js platform and system constants API passthrough.
+Native Node.js platform and system constants API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.crypto`
@@ -288,7 +288,7 @@ Native Node.js dns API passthrough. Browser and worker consumers receive explici
 **Module:** `node.domain`
 **Source:** `src/node/domain.cjs`
 
-Native Node.js legacy domain error-context API passthrough.
+Native Node.js legacy domain error-context API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.events`
@@ -320,7 +320,7 @@ Native Node.js http API passthrough. Browser and worker consumers receive explic
 **Module:** `node.http2`
 **Source:** `src/node/http2.cjs`
 
-Native Node.js HTTP/2 client and server API passthrough.
+Native Node.js HTTP/2 client and server API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.https`
@@ -336,7 +336,7 @@ Native Node.js https API passthrough. Browser and worker consumers receive expli
 **Module:** `node.inspector`
 **Source:** `src/node/inspector.cjs`
 
-Native Node.js inspector and debugging protocol API passthrough.
+Native Node.js inspector and debugging protocol API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.module`
@@ -344,7 +344,7 @@ Native Node.js inspector and debugging protocol API passthrough.
 **Module:** `node.module`
 **Source:** `src/node/module.cjs`
 
-Native Node.js module loader, resolution and registration API passthrough.
+Native Node.js module loader, resolution and registration API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.net`
@@ -376,7 +376,7 @@ Native Node.js path compatibility adapter. Exposes the complete platform-aware N
 **Module:** `node.perf_hooks`
 **Source:** `src/node/perf_hooks.cjs`
 
-Native Node.js performance measurement and event-loop instrumentation API passthrough.
+Native Node.js performance measurement and event-loop instrumentation API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.process`
@@ -424,7 +424,7 @@ Native Node.js stream API passthrough. In Node, expose the host module unchanged
 **Module:** `node.stream_consumers`
 **Source:** `src/node/stream-consumers.cjs`
 
-Native Node.js stream consumption helpers passthrough.
+Native Node.js stream consumption helpers passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.stream_promises`
@@ -432,7 +432,7 @@ Native Node.js stream consumption helpers passthrough.
 **Module:** `node.stream_promises`
 **Source:** `src/node/stream-promises.cjs`
 
-Native Node.js stream promise utilities passthrough.
+Native Node.js stream promise utilities passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.string_decoder`
@@ -464,7 +464,7 @@ Native Node.js tls API passthrough. Browser and worker consumers receive explici
 **Module:** `node.trace_events`
 **Source:** `src/node/trace_events.cjs`
 
-Native Node.js tracing category and tracing-session API passthrough.
+Native Node.js tracing category and tracing-session API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.tty`
@@ -488,7 +488,7 @@ Node util compatibility layer. Provides Node-style object inspection and printf 
 **Module:** `node.v8`
 **Source:** `src/node/v8.cjs`
 
-Native V8 engine diagnostics, serialization and snapshot API passthrough.
+Native V8 engine diagnostics, serialization and snapshot API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.vm`
@@ -496,7 +496,7 @@ Native V8 engine diagnostics, serialization and snapshot API passthrough.
 **Module:** `node.vm`
 **Source:** `src/node/vm.cjs`
 
-Native Node.js virtual-machine contexts and module evaluation API passthrough.
+Native Node.js virtual-machine contexts and module evaluation API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.wasi`
@@ -504,7 +504,7 @@ Native Node.js virtual-machine contexts and module evaluation API passthrough.
 **Module:** `node.wasi`
 **Source:** `src/node/wasi.cjs`
 
-Native Node.js WASI runtime API passthrough.
+Native Node.js WASI runtime API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 
 ### Module: `node.worker_threads`
