@@ -1873,7 +1873,7 @@ Resolve a target's WebGPU provider.
 **Module:** `util.webgpu`
 **Source:** `src/util/webgpu.cjs`
 
-Lazily load the optional Dawn Node binding.
+Lazily load a Dawn/WebGPU Node binding.
 
 **Parameters**
 
@@ -1909,6 +1909,13 @@ Request a device from a GPU adapter.
 
 **Returns:** {Promise<GPUDevice>}
 
+### Module: `util.webgpu`
+
+**Module:** `util.webgpu`
+**Source:** `src/util/webgpu.cjs`
+
+Shared WebGPU capability and device helpers. Platform-specific bindings are loaded lazily by adapters.
+
 ### Function: `webGPUAvailable`
 
 **Module:** `util.webgpu`
@@ -1921,13 +1928,6 @@ Check whether a target exposes navigator.gpu.
 - `{object} [target]`
 
 **Returns:** {boolean}
-
-### Module: `util.webgpu`
-
-**Module:** `util.webgpu`
-**Source:** `src/util/webgpu.cjs`
-
-Shared WebGPU capability and device helpers. Platform-specific bindings are loaded lazily by adapters.
 
 ### Function: `all`
 
