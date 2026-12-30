@@ -9,7 +9,7 @@
  * @module node.fs
  * @publicApi
  */
-const stream = require('./stream.cjs');
+const stream = require('./stream-browser.cjs');
 
 const SYNC_METHODS = [
   'accessSync', 'appendFileSync', 'chmodSync', 'chownSync', 'closeSync',
