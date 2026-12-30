@@ -198,7 +198,7 @@ test('WebGPU and WebSocket resolution use what the host provides', async () => {
   assert.deepEqual(await webgpu.requestWebGpuDevice(adapter, { a: 1 }), { d: { a: 1 } });
   await assert.rejects(webgpu.requestWebGpuDevice(null), /Invalid/);
   assert.match(webgpu.installWebGpu({ navigator: { gpu } }).note, /Native/);
-  assert.match(webgpu.installWebGpu({}).note, /not internalized/);
+  assert.match(webgpu.installWebGpu({}).note, /vendored|packaged/i);
   class WebSocket {}
   assert.equal((await websocket.resolveWebSocket({ WebSocket })).source, 'native');
   assert.equal(websocket.getWebSocket({ WebSocket }), WebSocket);

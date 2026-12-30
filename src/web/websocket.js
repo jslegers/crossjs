@@ -1,6 +1,6 @@
 /**
  * @module websocket
- * WebSocket resolution — native first, optional external Undici on Node.
+ * WebSocket resolution — native first, vendored Undici fallback on supported Node versions.
  */
 import { getExternalUndiciWebSocket } from "./http-adapters.js";
 import { cached } from "./resolver-cache.js";

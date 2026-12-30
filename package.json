@@ -16,6 +16,7 @@
     "runtime.mjs",
     "src/",
     "vendor/",
+    "binaries/",
     "!src/util/runtime/docs/",
     "!src/web/docs/releases/",
     "!src/web/docs/CHANGELOG-upstream.md",
@@ -49,7 +50,7 @@
     "test:compat": "node scripts/validate-compatibility.cjs",
     "lint": "node scripts/check-syntax.cjs",
     "docs": "node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs",
-    "prepack": "npm run docs && npm run test:api",
+    "prepack": "npm run docs && npm run test:api && node scripts/fetch-dawn-binaries.cjs",
     "suites:fetch": "node conformance/fetch-suites.cjs",
     "verify:release": "node conformance/report.cjs --gate",
     "test:web": "node --test test/web/*.test.cjs test/web/*.test.mjs",
@@ -679,19 +680,11 @@
     "playwright": "1.63.0"
   },
   "peerDependencies": {
-    "undici": "^6.0.0",
-    "webgpu": "^0.6.2",
     "gpu.js": "^2.24.1",
     "indexeddb": "0.0.1",
     "destructible": "*"
   },
   "peerDependenciesMeta": {
-    "undici": {
-      "optional": true
-    },
-    "webgpu": {
-      "optional": true
-    },
     "gpu.js": {
       "optional": true
     },

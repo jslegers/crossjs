@@ -262,18 +262,29 @@ test("Wasmtime support reports host WebAssembly without claiming embedded Wasmti
 });
 
 
-test("Dawn loading and installation fail softly when optional native bindings are absent", async () => {
+test("Dawn loading and installation handle packaged and unavailable native bindings", async () => {
   const loaded = await tryLoadDawn();
-  assert.equal(loaded.module, null);
-  assert.equal(loaded.source, null);
-  assert.match(loaded.error, /optional/);
   const installed = await installDawnGpu({});
-  assert.equal(installed.installed, false);
-  assert.match(installed.error, /Dawn\/WebGPU Node binding/);
-  const resolved = await resolveWebGpu({});
-  assert.equal(resolved.source, null);
-  assert.equal(resolved.adapter, null);
-  assert.match(resolved.error, /WebGPU unavailable/);
+  if (loaded.module) {
+    assert.equal(loaded.source, "crossjs:vendor/webgpu");
+    assert.equal(typeof loaded.module.create, "function");
+    assert.equal(installed.installed, true);
+    assert.equal(installed.kind, "dawn-node");
+    const resolved = await resolveWebGpu({});
+    assert.equal(resolved.source, "crossjs:vendor/webgpu");
+    assert.ok(resolved.gpu);
+    assert.ok(resolved.adapter === null || typeof resolved.adapter.requestDevice === "function");
+  } else {
+    assert.equal(loaded.module, null);
+    assert.equal(loaded.source, null);
+    assert.match(loaded.error, /Dawn|binary|optional/i);
+    assert.equal(installed.installed, false);
+    assert.match(installed.error, /Dawn|WebGPU|binary/i);
+    const resolved = await resolveWebGpu({});
+    assert.equal(resolved.source, null);
+    assert.equal(resolved.adapter, null);
+    assert.match(resolved.error, /WebGPU unavailable/);
+  }
   assert.equal(webGpuSupport({ GPUAdapter: class {} }).GPU, true);
 });
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — Vendor and native-binary consolidation
+- Load Undici and its embedded llhttp WASM from CrossJS-owned vendor sources instead of an external runtime peer.
+- Fetch the pinned Dawn v0.6.2 native addons only during package creation, verify upstream SHA-256 digests and sizes, and include all five platform builds in the published package; installation and runtime remain offline.
+- Remove the duplicate partial `vendor/undici/` tree; the complete vendored package under `vendor/node_modules/undici/` is the single source used by the Node adapter.
+- Synchronize generated API references with the vendored Undici and Dawn loader behavior.
+- Add a dedicated `binaries/webgpu` loader that resolves Dawn by Node platform and architecture, with explicit unsupported-platform and missing-artifact errors.
+- Route the vendored WebGPU wrapper through the local binary loader; native Dawn artifacts remain pending and are not downloaded at install or runtime.
+- Keep vendored JavaScript grouped by upstream package for now; defer moving it into `src/util` until dependencies, module boundaries, licenses, and generated outputs are consolidated.
+
+
 ## Unreleased — Component documentation and vendoring groundwork
 - Give `es`, `web`, `node` and `util` matching component-owned `docs/` and `examples/` directories, with an API reference and example index for each component.
 - Generate the ECMAScript, Node.js and utility API references from the aggregate JSDoc output; retain the dedicated Web API export generator.

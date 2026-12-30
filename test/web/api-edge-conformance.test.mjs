@@ -95,7 +95,10 @@ test('WebGPU reports native adapters and cleanly describes unavailable optional 
   assert.deepEqual((await webgpu.requestWebGpuDevice(resolved.adapter, { label: 'test' })).descriptor, { label: 'test' });
   await assert.rejects(webgpu.requestWebGpuDevice(null), /Invalid WebGPU adapter/);
   assert.equal((await webgpu.resolveWebGpu({}, { tryDawn: false })).source, null);
-  assert.equal((await webgpu.installDawnGpu({})).installed, false);
+  const dawnInstall = await webgpu.installDawnGpu({});
+  assert.equal(typeof dawnInstall.installed, "boolean");
+  if (dawnInstall.installed) assert.equal(dawnInstall.kind, "dawn-node");
+  else assert.match(dawnInstall.error, /Dawn|WebGPU|binary/i);
 });
 
 test('Headers validates tokens and values and preserves iterable behavior', () => {

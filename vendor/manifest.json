@@ -4,26 +4,26 @@
   "packages": [
     {
       "name": "undici",
-      "version": "^6.0.0",
+      "version": "6.21.3",
       "license": "MIT",
       "upstream": "https://github.com/nodejs/undici",
       "usedBy": [
         "src/web/http-adapters.js"
       ],
-      "status": "not-yet-vendored",
-      "notes": "Optional Node HTTP/WebSocket fallback. Native Node fetch is preferred; current fallback still dynamically imports the package."
+      "status": "vendored-and-loaded",
+      "notes": "Vendored JavaScript and embedded llhttp WASM are loaded directly from vendor/node_modules/undici; Node native fetch remains preferred. No external Undici package is required."
     },
     {
       "name": "webgpu",
-      "version": "^0.6.2",
+      "version": "0.6.2",
       "license": "MIT",
       "upstream": "https://github.com/dawn-gpu/node-webgpu",
       "usedBy": [
         "src/util/webgpu.cjs",
         "src/web/webgpu.js"
       ],
-      "status": "native-provider-not-vendored",
-      "notes": "Node binding around Dawn. Vendoring the JavaScript wrapper does not supply the platform-specific Dawn native binary or GPU driver."
+      "status": "vendored-wrapper; native-binaries-pending",
+      "notes": "The JavaScript wrapper is vendored. Platform resolution is owned by binaries/webgpu; the matching Dawn .dawn.node artifacts are not yet present. Node WebGPU remains unavailable until those artifacts are included and tested."
     },
     {
       "name": "gpu.js",
