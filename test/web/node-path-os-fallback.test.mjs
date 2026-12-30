@@ -34,3 +34,16 @@ test('portable OS fallback reports only constrained sentinel values', () => {
   assert.equal(cjs.platform(), 'browser');
   assert.equal(cjs.EOL, '\n');
 });
+
+test('package browser condition selects the portable path and os adapters', () => {
+  const esm = require('node:child_process').spawnSync(process.execPath, [
+    '--conditions=browser', '--input-type=module', '-e',
+    "import path from 'crossjs/node/path'; import os from 'crossjs/node/os'; if (path.win32 || path.normalize('/a/../b') !== '/b' || os.platform() !== 'browser') process.exit(2);"
+  ], { cwd: process.cwd(), encoding: 'utf8' });
+  assert.equal(esm.status, 0, esm.stderr || esm.stdout);
+  const cjs = require('node:child_process').spawnSync(process.execPath, [
+    '--conditions=browser', '-e',
+    "const path = require('crossjs/node/path'); const os = require('crossjs/node/os'); if (path.win32 || path.normalize('/a/../b') !== '/b' || os.platform() !== 'browser') process.exit(2);"
+  ], { cwd: process.cwd(), encoding: 'utf8' });
+  assert.equal(cjs.status, 0, cjs.stderr || cjs.stdout);
+});
