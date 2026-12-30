@@ -38,8 +38,14 @@ db.features.filter(function (feature) { return feature.domain === 'ecmascript'; 
   }
   var runtimeEntry = runtimeRegistry[feature.id];
   var expectedModule = './es/' + path.basename(feature.module);
-  if (!runtimeEntry || runtimeEntry.cjs !== expectedModule) {
+  if (typeof feature.rootFeature !== 'boolean') {
+    throw new Error('Missing root installer metadata: ' + feature.id);
+  }
+  if (feature.rootFeature && (!runtimeEntry || runtimeEntry.cjs !== expectedModule)) {
     throw new Error('Compatibility/runtime registry module mismatch: ' + feature.id);
+  }
+  if (!feature.rootFeature && runtimeEntry) {
+    throw new Error('Standalone ECMAScript module must not be registered as a root installer: ' + feature.id);
   }
   if (feature.test262) {
     var test262 = feature.test262;
