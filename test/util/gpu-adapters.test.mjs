@@ -12,7 +12,7 @@ const gpuCjs = require("../../src/util/gpu.cjs");
 
 test("GPU utility CommonJS and ESM exports remain in parity", () => {
   assert.deepEqual(Object.keys(webgpuCjs).sort(), ["getWebGPU", "webGPUAvailable", "requestGPUAdapter", "requestGPUDevice", "loadDawn", "createDawnGPU"].sort());
-  assert.deepEqual(Object.keys(gpuCjs).sort(), ["loadGPUJS", "createGPU"].sort());
+  assert.deepEqual(Object.keys(gpuCjs).sort(), ["loadGPUJS", "createGPU", "createGPUMock", "gpuMock"].sort());
 });
 
 test("shared WebGPU helpers resolve native providers and request adapters/devices", async () => {
@@ -52,7 +52,7 @@ test("optional Dawn and GPU.js loaders are injectable and lazy", async () => {
   assert.equal(target.navigator.gpu, gpu);
 
   class FakeGPU { constructor(options) { this.options = options; } }
-  const loaded = await loadGPUJS(async () => ({ GPU: FakeGPU }));
+  const loaded = await loadGPUJS(async specifier => { assert.equal(specifier, "crossjs:util/gpu"); return { GPU: FakeGPU }; });
   assert.equal(loaded.GPU, FakeGPU);
   const instance = await createGPU({ mode: "cpu" }, async () => ({ GPU: FakeGPU }));
   assert.deepEqual(instance.options, { mode: "cpu" });
@@ -69,4 +69,37 @@ test("optional Dawn and GPU.js loaders are injectable and lazy", async () => {
     loadDawn(async () => ({ createGPU: () => gpu })),
     /Vendored Dawn wrapper does not expose create/
   );
+});
+
+
+test("GPU.js is bundled and executes CPU kernels without an external package", async () => {
+  const loaded = await loadGPUJS();
+  assert.equal(typeof loaded.GPU, "function");
+  const gpu = await createGPU({ mode: "cpu" });
+  try {
+    const kernel = gpu.createKernel(function (values) {
+      return values[this.thread.x] * 2;
+    }, { output: [3] });
+    assert.deepEqual(Array.from(kernel([1, 2, 3])), [2, 4, 6]);
+    kernel.destroy();
+  } finally {
+    if (typeof gpu.destroy === "function") gpu.destroy();
+  }
+});
+
+test("GPU mock exposes deterministic one-, two- and three-dimensional kernels", () => {
+  const one = gpuCjs.createGPUMock(function (value) {
+    return value[this.thread.x] + this.thread.x;
+  }, { output: [3] });
+  assert.deepEqual(Array.from(one([1, 2, 3])), [1, 3, 5]);
+
+  const two = gpuCjs.gpuMock(function () {
+    return this.thread.x + this.thread.y;
+  }, { output: [2, 2] });
+  assert.deepEqual(two(), [[0, 1], [1, 2]]);
+
+  const three = gpuCjs.createGPUMock(function () {
+    return this.thread.x + this.thread.y + this.thread.z;
+  }, { output: [2, 1, 2] });
+  assert.deepEqual(three(), [[[0, 1]], [[1, 2]]]);
 });
