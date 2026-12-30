@@ -1,6 +1,7 @@
 /**
  * Browser/runtime Web Crypto facade over the shared provider contract.
- * No Node built-in imports and no pure-JavaScript cryptographic primitives.
+ * Uses native browser Crypto or lazily loads node:crypto.webcrypto only in a detected Node runtime.
+ * No pure-JavaScript cryptographic primitives.
  */
 import {
   resolveCryptoProvider,
