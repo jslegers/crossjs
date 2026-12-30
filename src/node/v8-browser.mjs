@@ -1,0 +1,14 @@
+import { createUnavailableModule } from './unavailable-module.mjs';
+const api = createUnavailableModule('node:v8');
+export const cachedDataVersionTag = api.cachedDataVersionTag;
+export const getHeapCodeStatistics = api.getHeapCodeStatistics;
+export const getHeapSnapshot = api.getHeapSnapshot;
+export const getHeapSpaceStatistics = api.getHeapSpaceStatistics;
+export const getHeapStatistics = api.getHeapStatistics;
+export const setFlagsFromString = api.setFlagsFromString;
+export const serialize = api.serialize;
+export const deserialize = api.deserialize;
+export const startupSnapshot = api.startupSnapshot;
+export const promiseHooks = api.promiseHooks;
+export const GCProfiler = api.GCProfiler;
+export default api;
