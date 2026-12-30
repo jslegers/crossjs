@@ -16,6 +16,7 @@
     "runtime.mjs",
     "src/",
     "vendor/",
+    "binaries/",
     "!src/util/runtime/docs/",
     "!src/web/docs/releases/",
     "!src/web/docs/CHANGELOG-upstream.md",
