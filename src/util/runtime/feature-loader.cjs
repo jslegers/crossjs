@@ -26,7 +26,17 @@ function validate(feature) {
 function valueAtPath(root, pathName) {
   return pathName.split('.').reduce((value, key) => value == null ? undefined : value[key], root);
 }
+function hasWebCore(root) {
+  return ['AbortController','AbortSignal','TextEncoder','TextDecoder','URL','URLSearchParams','fetch','Headers','Request','Response','ReadableStream','WritableStream','TransformStream']
+    .every(name => typeof root[name] === 'function');
+}
+function hasWebAll(root) {
+  return hasWebCore(root) && ['Blob','File','FormData'].every(name => typeof root[name] === 'function');
+}
 function hasNativeFeature(entry, root) {
+  if (entry.installer === 'web-all') return hasWebAll(root);
+  if (entry.installer === 'web-core') return hasWebCore(root);
+  if (entry.installer === 'web-dom') return !!(root.document && typeof root.document.createElement === 'function');
   if (entry.native) return valueAtPath(root, entry.native) !== undefined;
   if (!entry.globals || entry.globals.length === 0) return false;
   return entry.globals.every(name => {
