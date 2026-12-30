@@ -52,8 +52,12 @@ export async function resolveWebGpu(target = globalThis, options = {}) {
     source: null, adapter: null, dawnInternalized: false,
     error: "WebGPU unavailable. Browsers require a WebGPU-capable engine; Node requires optional npm package webgpu."
   };
-  const adapter = await requestGPUAdapter(gpu, options.adapterOptions || {});
-  return { source, adapter, gpu, dawn: source !== "native" };
+  try {
+    const adapter = await requestGPUAdapter(gpu, options.adapterOptions || {});
+    return { source, adapter, gpu, dawn: source !== "native" };
+  } catch (error) {
+    return { source, adapter: null, gpu, error: error && error.message || String(error), dawn: source !== "native" };
+  }
 }
 
 /** Request a device from a validated WebGPU adapter. */
