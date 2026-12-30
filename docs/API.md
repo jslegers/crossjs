@@ -205,7 +205,7 @@ Node assert subset with strict and deep equality helpers.
 **Module:** `node.async_hooks`
 **Source:** `src/node/async_hooks.cjs`
 
-Native Node.js async_hooks API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+Native Node.js async_hooks API passthrough.
 
 ### Module: `node.buffer`
 
@@ -282,14 +282,14 @@ Native Node.js https API passthrough. Browser and worker consumers receive expli
 **Module:** `node.inspector`
 **Source:** `src/node/inspector.cjs`
 
-Native Node.js inspector API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+Native Node.js inspector API passthrough.
 
 ### Module: `node.module`
 
 **Module:** `node.module`
 **Source:** `src/node/module.cjs`
 
-Native Node.js module API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+Native Node.js module API passthrough.
 
 ### Module: `node.net`
 
@@ -317,7 +317,7 @@ Native Node.js path compatibility adapter. Exposes the complete platform-aware N
 **Module:** `node.perf_hooks`
 **Source:** `src/node/perf_hooks.cjs`
 
-Native Node.js perf_hooks API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+Native Node.js perf_hooks API passthrough.
 
 ### Module: `node.process`
 
@@ -389,12 +389,19 @@ Native Node.js tty API passthrough. Browser and worker consumers receive explici
 
 Node util compatibility layer. Provides Node-style object inspection and printf formatting, circular references, custom inspection hooks, type predicates, callback adapters, deep equality, argument parsing and MIME helpers.
 
+### Module: `node.v8`
+
+**Module:** `node.v8`
+**Source:** `src/node/v8.cjs`
+
+Native Node.js v8 API passthrough.
+
 ### Module: `node.vm`
 
 **Module:** `node.vm`
 **Source:** `src/node/vm.cjs`
 
-Native Node.js vm API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+Native Node.js vm API passthrough.
 
 ### Module: `node.worker_threads`
 
