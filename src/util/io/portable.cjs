@@ -473,11 +473,16 @@ function compressionCodec(codec) {
   return aliases[name] || name;
 }
 
-function compressionZlib() {
+async function compressionZlib() {
   try {
-    return typeof process !== 'undefined' && typeof process.getBuiltinModule === 'function'
-      ? process.getBuiltinModule('node:zlib') : null;
-  } catch (_) { return null; }
+    if (typeof process === 'undefined') return null;
+    if (typeof process.getBuiltinModule === 'function') return process.getBuiltinModule('node:zlib');
+    if (process.versions && process.versions.node) {
+      const zlibSpecifier = 'node:zlib';
+      return await import(zlibSpecifier);
+    }
+  } catch (_) {}
+  return null;
 }
 
 
@@ -581,7 +586,7 @@ async function transformBytes(input, format, direction, options = {}) {
   if (codec === 'UNCOMPRESSED') return new Uint8Array(bytes);
   // An injected realm is authoritative: do not silently fall back to the host Node codecs.
   const runtimeGlobal = options.global || globalThis;
-  const zlib = options.global ? null : compressionZlib();
+  const zlib = options.global ? null : await compressionZlib();
   const method = direction === 'compress' ? 'compress' : 'decompress';
   const nodeMethods = {
     GZIP: ['gzipSync', 'gunzipSync'],
@@ -604,19 +609,6 @@ async function transformBytes(input, format, direction, options = {}) {
   }
   const pair = nodeMethods[codec];
   if (!pair) throw new RangeError('Unsupported compression codec: ' + format);
-  if (codec === 'DEFLATERAW' && !zlib && !options.global && typeof process !== 'undefined' && process.versions && process.versions.node) {
-    const zlibSpecifier = 'node:zlib';
-    const nodeZlib = await import(zlibSpecifier);
-    const method = pair[direction === 'compress' ? 0 : 1];
-    if (typeof nodeZlib[method] === 'function') {
-      const zlibOptions = { ...(options.zlib || {}) };
-      if (direction === 'decompress' && options.maxBytes != null) zlibOptions.maxOutputLength = options.maxBytes;
-      const result = nodeZlib[method](bytes, zlibOptions);
-      const output = new Uint8Array(result.buffer, result.byteOffset, result.byteLength);
-      if (options.maxBytes != null && output.byteLength > options.maxBytes) throw new RangeError('Output exceeds maxBytes (' + options.maxBytes + ')');
-      return new Uint8Array(output);
-    }
-  }
   if (zlib && typeof zlib[pair[direction === 'compress' ? 0 : 1]] === 'function') {
     const zlibOptions = { ...(options.zlib || {}) };
     if (direction === 'decompress' && options.maxBytes != null) zlibOptions.maxOutputLength = options.maxBytes;
