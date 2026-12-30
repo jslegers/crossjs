@@ -1,6 +1,7 @@
 // GENERATED from src/util/io/portable.cjs by scripts/generate-esm.cjs. Do not edit.
 import _____bytes from '../bytes.mjs';
 import _____errors from '../errors.mjs';
+import ____gltf from './gltf.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 
@@ -12,6 +13,7 @@ const module = { exports: {} };
 
 const { toUint8Array, concatUint8Arrays } = _____bytes;
 const { ParseError } = _____errors;
+const { gltf } = ____gltf;
 
 const UTF8 = 'utf-8';
 
@@ -684,9 +686,9 @@ module.exports = {
   encodeText, decodeText, encodeJSON, decodeJSON, encodeJSONBytes, decodeJSONBytes,
   detectDelimiter, parseCSV, stringifyCSV, streamBytes, collectBytes, readBytes,
   readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes,
-  compressBytes, decompressBytes, detectCompression, createFileAdapter
+  compressBytes, decompressBytes, detectCompression, createFileAdapter, gltf
 };
 })(module, module.exports);
 
 export default module.exports;
-export const { encodeText, decodeText, encodeJSON, decodeJSON, encodeJSONBytes, decodeJSONBytes, detectDelimiter, parseCSV, stringifyCSV, streamBytes, collectBytes, readBytes, readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes, compressBytes, decompressBytes, detectCompression, createFileAdapter } = module.exports;
+export const { encodeText, decodeText, encodeJSON, decodeJSON, encodeJSONBytes, decodeJSONBytes, detectDelimiter, parseCSV, stringifyCSV, streamBytes, collectBytes, readBytes, readText, loadJSON, loadCSV, saveJSON, saveCSV, writeText, writeBytes, compressBytes, decompressBytes, detectCompression, createFileAdapter, gltf } = module.exports;

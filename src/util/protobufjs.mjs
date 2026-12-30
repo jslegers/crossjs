@@ -1,5 +1,5 @@
 // GENERATED from src/util/protobufjs.cjs by scripts/generate-esm.cjs. Do not edit.
-import __protobufjs_index from './protobufjs/index.mjs';
+import ____protobufjs_index from './protobufjs/index.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 /**
@@ -7,7 +7,7 @@ const module = { exports: {} };
  * @module util.protobufjs
  * @publicApi
  */
-module.exports = { protobufjs: __protobufjs_index };
+module.exports = { protobufjs: ____protobufjs_index };
 })(module, module.exports);
 
 export default module.exports;

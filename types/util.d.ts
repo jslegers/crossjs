@@ -187,3 +187,6 @@ export * from './util-crypto';
 
 /** Complete ProtobufJS-compatible runtime namespace. */
 export declare const protobufjs: typeof import('../src/util/protobufjs/upstream');
+
+/** Cesium-compatible glTF utilities exposed through the utility aggregate. */
+export declare const gltf: typeof import('../src/util/io/gltf/index');
