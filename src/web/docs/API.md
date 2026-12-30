@@ -566,6 +566,13 @@ Native-first IndexedDB helpers with transaction completion promises and an opt-i
 
 **Functions:** `requestToPromise`, `transactionToPromise`, `openDatabase`, `getRecord`, `putRecord`, `deleteRecord`, `createIndexedDB`
 
+#### createIndexedDB
+
+```
+Resolve native IndexedDB or optionally create the persistent Node implementation. The Node backend is opt-in and requires a storage directory.
+/
+```
+
 #### requestToPromise
 
 ```
