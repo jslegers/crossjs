@@ -1486,7 +1486,7 @@ Install and return a Dawn-backed GPU provider on a target.
 
 - `{object} [target]`
 - `{string[]} [options]`
-- `{(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.`
+- `{(specifier:string)=>Promise<any>} [importer]`
 - `{object} [loadedDawn]`
 
 **Returns:** {Promise<GPU|null>}
@@ -1511,7 +1511,7 @@ Lazily load the vendored Dawn/WebGPU Node wrapper and its host-native binary.
 
 **Parameters**
 
-- `{(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.`
+- `{(specifier:string)=>Promise<any>} [importer]`
 
 **Returns:** {Promise<object|null>}
 ### Function: `requestGPUAdapter`
