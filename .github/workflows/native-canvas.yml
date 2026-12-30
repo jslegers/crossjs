@@ -5,6 +5,11 @@ on:
   pull_request:
     paths: ['src/node/canvas/**', 'src/web/canvas/**', 'src/web/canvas.js', 'test/native/**', '.github/workflows/native-canvas.yml']
 
+# New runs on the same source branch supersede older queued/running Cairo builds.
+concurrency:
+  group: native-canvas-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
