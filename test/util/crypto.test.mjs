@@ -45,6 +45,7 @@ test('WebCrypto facade delegates to native or explicitly injected providers', as
   assert.throws(() => getCrypto({}), /Secure Web Crypto provider is unavailable/);
   assert.equal(webCryptoSupport(target).random, true);
   assert.equal(webCryptoSupport(target).subtle, true);
+  assert.equal(webCryptoSupport({}).crypto, false);
   const adapter = createWebCryptoAdapter(target);
   assert.equal(adapter.isSupported, true);
   assert.equal(adapter.getRandomValues(new Uint8Array(2)).length, 2);
