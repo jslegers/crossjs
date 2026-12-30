@@ -316,7 +316,8 @@ function getGPUCapabilities(target = globalThis) {
     webgl: webgl1,
     webassembly: wasm,
     node: !!(target.process && target.process.versions && target.process.versions.node),
-    nativeFirstOrder: Object.freeze(['webgpu', 'webgl2', 'webgl', 'webassembly', 'cpu'])
+    nativeFirstOrder: Object.freeze(['webgpu', 'webgl2', 'webgl', 'webassembly', 'cpu']),
+    headlessGL: node ? null : false
   };
 }
 

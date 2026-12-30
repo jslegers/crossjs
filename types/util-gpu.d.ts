@@ -28,6 +28,7 @@ export interface GPUCapabilities {
   webassembly: boolean;
   node: boolean;
   nativeFirstOrder: readonly string[];
+  headlessGL: boolean | null;
 }
 export declare function getGPUCapabilities(target?: any): GPUCapabilities;
 export interface ComputeBackendOptions {

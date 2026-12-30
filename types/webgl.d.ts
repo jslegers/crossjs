@@ -22,7 +22,7 @@ export declare function webGLSupport(target?: any): {
   offscreenCanvas: boolean;
   domCanvas: boolean;
   node: boolean;
-  headlessGL: false;
+  headlessGL: boolean | null;
   contextProbeRequired: true;
 };
 export declare function loadHeadlessGL(importer?: (specifier: string) => Promise<any>): Promise<{ createGL: Function; module: any; source: 'headless-gl' } | null>;

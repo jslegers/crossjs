@@ -19,7 +19,7 @@ export function webGLSupport(target = globalThis) {
     offscreenCanvas: typeof target.OffscreenCanvas === "function",
     domCanvas: typeof target.document?.createElement === "function",
     node,
-    headlessGL: false,
+    headlessGL: null,
     contextProbeRequired: true
   };
 }
@@ -28,7 +28,7 @@ export function webGLSupport(target = globalThis) {
  * Load the optional Node headless-gl package on demand.
  * An importer can be supplied for testing or custom module resolution.
  */
-export async function loadHeadlessGL(importer = specifier => import(specifier)) {
+export async function loadHeadlessGL(importer = specifier => import(/* @vite-ignore */ /* webpackIgnore: true */ specifier)) {
   if (typeof process === "undefined" || !process.versions?.node) return null;
   try {
     const imported = await importer("gl");
