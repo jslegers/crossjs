@@ -58,6 +58,6 @@ test("WebAssembly is selected only when a module is supplied", async () => {
 });
 
 test("CPU remains the safe fallback when acceleration is unavailable", async () => {
-  const result = await resolveComputeBackend({ target: {}, preference: ["webgpu", "webgl", "wasm", "cpu"] });
+  const result = await resolveComputeBackend({ target: {}, preference: ["webgpu", "webgl", "wasm", "cpu"], tryDawn: false });
   assert.equal(result.backend, "cpu");
 });

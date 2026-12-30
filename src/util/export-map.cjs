@@ -223,5 +223,7 @@ module.exports = Object.freeze({
   "loadGPUJS": "gpu",
   "createGPU": "gpu",
   "createGPUMock": "gpu",
-  "gpuMock": "gpu"
+  "gpuMock": "gpu",
+  "getGPUCapabilities": "gpu",
+  "resolveComputeBackend": "gpu"
 });

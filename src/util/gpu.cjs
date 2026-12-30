@@ -472,4 +472,4 @@ function gpuMock(fn, settings = {}) {
   return createGPUMock(fn, settings);
 }
 
-module.exports = { loadGPUJS, createGPU, createGPUMock, gpuMock };
+module.exports = { loadGPUJS, createGPU, createGPUMock, gpuMock, getGPUCapabilities, resolveComputeBackend };

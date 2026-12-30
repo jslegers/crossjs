@@ -21,33 +21,6 @@ export interface GPUMockKernel extends Function {
   getPixels(flip?: boolean): Uint8ClampedArray;
   color(r: number, g: number, b: number, a?: number): void;
 }
-export interface GPUCapabilities {
-  webgpu: boolean;
-  webgl2: boolean;
-  webgl: boolean;
-  webassembly: boolean;
-  node: boolean;
-  nativeFirstOrder: readonly string[];
-}
-export declare function getGPUCapabilities(target?: any): GPUCapabilities;
-export interface ComputeBackendOptions {
-  target?: any;
-  preference?: Array<'webgpu' | 'webgl' | 'wasm' | 'cpu'>;
-  tryDawn?: boolean;
-  adapterOptions?: Record<string, unknown>;
-  dawnOptions?: string[];
-  width?: number;
-  height?: number;
-  webglVersion?: 1 | 2;
-  webglBackend?: 'auto' | 'native' | 'headless';
-  canvas?: any;
-  attributes?: WebGLContextAttributes;
-  webglImporter?: (specifier: string) => Promise<any>;
-  wasmModule?: WebAssembly.Module | BufferSource;
-  wasmImports?: WebAssembly.Imports;
-  fallbackToWebGL1?: boolean;
-}
-export declare function resolveComputeBackend(options?: ComputeBackendOptions): Promise<Record<string, any>>;
 export declare function loadGPUJS(importer?: (specifier: string) => Promise<any>): Promise<{ module: any; GPU: new (options?: GPUJSOptions) => any } | null>;
 export declare function createGPU(options?: GPUJSOptions, importer?: (specifier: string) => Promise<any>): Promise<any>;
 export declare function createGPUMock(fn: (...args: any[]) => unknown, settings?: GPUMockSettings): GPUMockKernel;
