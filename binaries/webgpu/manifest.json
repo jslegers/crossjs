@@ -8,30 +8,35 @@
     {
       "target": "darwin-universal",
       "filename": "darwin-universal.dawn.node",
+      "url": "https://github.com/dawn-gpu/node-webgpu/releases/download/v0.6.2/darwin-universal.dawn.node",
       "size": 21881112,
       "sha256": "f5b278f3dc65276bf1f8a667f91650d32585431d5b2d148ca729f67924c574a3"
     },
     {
       "target": "linux-arm64",
       "filename": "linux-arm64.dawn.node",
+      "url": "https://github.com/dawn-gpu/node-webgpu/releases/download/v0.6.2/linux-arm64.dawn.node",
       "size": 19643120,
       "sha256": "474a272ac9be570b04fa3791576d32e56f574818e60190c6788a83be90233980"
     },
     {
       "target": "linux-x64",
       "filename": "linux-x64.dawn.node",
+      "url": "https://github.com/dawn-gpu/node-webgpu/releases/download/v0.6.2/linux-x64.dawn.node",
       "size": 21526416,
       "sha256": "ab18a659f8325e874ea45c80347b64336d7f748601102753d2bc669fdecfd710"
     },
     {
       "target": "win32-arm64",
       "filename": "win32-arm64.dawn.node",
+      "url": "https://github.com/dawn-gpu/node-webgpu/releases/download/v0.6.2/win32-arm64.dawn.node",
       "size": 13224960,
       "sha256": "d0ef6fe1551cd08fb0fee2a8281d38008434697e5d9a6f3bfdcbb9ab00755672"
     },
     {
       "target": "win32-x64",
       "filename": "win32-x64.dawn.node",
+      "url": "https://github.com/dawn-gpu/node-webgpu/releases/download/v0.6.2/win32-x64.dawn.node",
       "size": 12177408,
       "sha256": "75fff5db8a7541ad7a2d22c468e6f8bc3614b87c3b649c8ce712f7f5148ef338"
     }
