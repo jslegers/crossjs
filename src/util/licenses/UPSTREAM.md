@@ -13,4 +13,4 @@ CrossJS independently implements utility APIs informed by public concepts and AP
 
 These references do not imply endorsement or affiliation.
 
-- [Hugging Face Transformers.js](https://github.com/huggingface/transformers.js) — Apache-2.0; selected math, audio and deterministic random helpers are retained as first-party build inputs under `src/util/{math,audio,random}.js`. The upstream licence is preserved at `src/util/licenses/transformers-apache-2.0.txt`.
+- [Hugging Face Transformers.js](https://github.com/huggingface/transformers.js) — Apache-2.0; selected math, audio and deterministic random helpers are retained as first-party build inputs under `src/util/{math,audio,random}.js`. The upstream licence is preserved at `src/util/licenses/transformers-apache-2.0.txt`.\n- [TensorFlow.js](https://github.com/tensorflow/tfjs) — Apache-2.0; selected shape, stride, broadcasting, axis, dtype and layout helpers are maintained as first-party sources under `src/util/ml/transformers/`. The upstream licence is preserved at `src/util/licenses/tfjs-apache-2.0.txt`.
