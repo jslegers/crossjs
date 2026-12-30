@@ -411,7 +411,8 @@
     },
     "./web/webgpu": {
       "import": "./src/web/webgpu.js",
-      "require": "./src/web/cjs/webgpu.cjs"
+      "require": "./src/web/cjs/webgpu.cjs",
+      "types": "./types/web.d.ts"
     },
     "./web/websocket": {
       "import": "./src/web/websocket.js",
