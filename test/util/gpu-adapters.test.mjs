@@ -56,4 +56,20 @@ test("optional Dawn and GPU.js loaders are injectable and lazy", async () => {
   assert.equal(loaded.GPU, FakeGPU);
   const instance = await createGPU({ mode: "cpu" }, async () => ({ GPU: FakeGPU }));
   assert.deepEqual(instance.options, { mode: "cpu" });
+
+  let globalsInstalled = false;
+  const legacyGPU = { requestAdapter: async () => null };
+  const legacy = await loadDawn(async name => {
+    if (name === "webgpu") {
+      const error = new Error("not installed");
+      error.code = "ERR_MODULE_NOT_FOUND";
+      throw error;
+    }
+    return { createGPU: () => legacyGPU, installGlobals: ({ gpu: value }) => { globalsInstalled = value === legacyGPU; } };
+  });
+  assert.equal(legacy.kind, "webgpu-node");
+  const legacyTarget = { navigator: {} };
+  assert.equal(await createDawnGPU(legacyTarget, [], undefined, legacy), legacyGPU);
+  assert.equal(legacyTarget.navigator.gpu, legacyGPU);
+  assert.equal(globalsInstalled, true);
 });
