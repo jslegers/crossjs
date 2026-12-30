@@ -30,7 +30,7 @@ export function btoaPolyfill(str) {
  * @returns {string}
  */
 export function atobPolyfill(str) {
-  str = String(str).replace(/[\\t\\n\\f\\r ]/g, "");
+  str = String(str).replace(/[\t\n\f\r ]/g, "");
   if (str.length % 4 === 0) str = str.replace(/==?$/, "");
   if (str.length % 4 === 1 || /[^A-Za-z0-9+/]/.test(str)) throw invalidCharacter();
   try {
