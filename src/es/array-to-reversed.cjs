@@ -1,5 +1,9 @@
 'use strict';
-/** Array.prototype.toReversed installer; implementation is shared in util/array. @publicApi */
+/**
+ * Array.prototype.toReversed.
+ * @module es.array-to-reversed
+ * @publicApi
+ */
 var array=require('../util/array.cjs'),method=array.__polyfillMethods.toReversed;
 function toReversed(receiver){return array.arrayToReversed(receiver);}
 function detect(g){return !!(g.Array&&g.Array.prototype&&typeof g.Array.prototype.toReversed==='function');}
