@@ -2354,4 +2354,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/crypto` | types: `./types/util-crypto.d.ts`<br>require: `./src/util/crypto.cjs`<br>import: `./src/util/crypto.mjs` |
 | `./util/webgpu` | types: `./types/util-webgpu.d.ts`<br>require: `./src/util/webgpu.cjs`<br>import: `./src/util/webgpu.mjs` |
 | `./util/gpu` | types: `./types/util-gpu.d.ts`<br>require: `./src/util/gpu.cjs`<br>import: `./src/util/gpu.mjs` |
-| `./util/destructible` | types: `./types/util-destructible.d.ts` · require: `./src/util/destructible.cjs` · import: `./src/util/destructible.mjs` |
+| `./util/destructible` | types: `./types/util-destructible.d.ts`<br>require: `./src/util/destructible.cjs`<br>import: `./src/util/destructible.mjs` |
