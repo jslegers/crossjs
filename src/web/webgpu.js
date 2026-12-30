@@ -20,8 +20,8 @@ export function webGpuSupport(target = globalThis) {
     native: !!gpu,
     nodeRuntime: !!(target.process && target.process.versions && target.process.versions.node),
     note:
-      "Dawn/wgpu are native (C++/Rust) and are not internalized in CrossJS. " +
-      "Use browser navigator.gpu, optional npm webgpu (Dawn node), or external Playwright+Chromium."
+      "The Dawn JavaScript wrapper is vendored; platform-specific native binaries and GPU drivers are not. " +
+      "Use browser navigator.gpu or provide a compatible native Dawn build for Node."
   };
 }
 
@@ -36,8 +36,7 @@ export async function tryLoadDawn() {
     source: null,
     kind: null,
     error:
-      "No Dawn/WebGPU Node binding found. Install optional: npm install webgpu " +
-      "(https://github.com/dawn-gpu/node-webgpu). Dawn/wgpu binaries are not shipped inside CrossJS."
+      "The vendored Dawn wrapper could not load a compatible native binary. CrossJS vendors its JavaScript wrapper, not platform-specific Dawn binaries."
   };
 }
 
@@ -51,7 +50,7 @@ export async function installDawnGpu(target = globalThis, dawnOptions = []) {
   if (!dawn) {
     return {
       installed: false,
-      error: "No Dawn/WebGPU Node binding found. Install optional: npm install webgpu"
+      error: "The vendored Dawn wrapper could not load a compatible native binary"
     };
   }
   const gpu = await createDawnGPU(target, dawnOptions, undefined, dawn);
@@ -77,9 +76,7 @@ export async function resolveWebGpu(target = globalThis, options = {}) {
       adapter: null,
       dawnInternalized: false,
       error:
-        "WebGPU unavailable. Dawn/wgpu are native and not internalized. " +
-        "Browser: use Chromium/Firefox with WebGPU. Node: npm install webgpu (Dawn) " +
-        "or use external Playwright + Chromium. See src/web/docs/STRATEGY.md"
+        "WebGPU unavailable. Browser: use a host navigator.gpu implementation. Node: provide a compatible native Dawn binary for the vendored JavaScript wrapper. See src/web/docs/STRATEGY.md"
     };
   }
 
@@ -112,6 +109,6 @@ export function installWebGpu(target = globalThis) {
     support,
     note: support.navigatorGpu
       ? "Native WebGPU present"
-      : "Dawn/wgpu not internalized; call await installDawnGpu() if npm webgpu is installed"
+      : "Dawn's JavaScript wrapper is vendored; call await installDawnGpu() when a compatible native binary is available"
   };
 }
