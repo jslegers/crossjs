@@ -1,0 +1,15 @@
+import { createUnavailableModule } from './unavailable-module.mjs';
+const api = createUnavailableModule('node:module');
+export const Module = api.Module;
+export const createRequire = api.createRequire;
+export const isBuiltin = api.isBuiltin;
+export const findSourceMap = api.findSourceMap;
+export const SourceMap = api.SourceMap;
+export const syncBuiltinESMExports = api.syncBuiltinESMExports;
+export const register = api.register;
+export const registerHooks = api.registerHooks;
+export const stripTypeScriptTypes = api.stripTypeScriptTypes;
+export const constants = api.constants;
+export const builtinModules = api.builtinModules;
+export const runMain = api.runMain;
+export default api;
