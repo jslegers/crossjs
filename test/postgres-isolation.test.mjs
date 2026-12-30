@@ -30,7 +30,7 @@ test('MySQL and MariaDB imports do not load PostgreSQL packages', () => {
     "await import('./vendor/node_modules/@linked-db/linked-ql/src/clients/mariadb/MariaDBClient.js');",
     "const loaded = Object.keys(require.cache).filter((path) => path.includes('/src/web/database/postgress/node_modules/'));",
     "if (loaded.length) { console.error(loaded.join('\n')); process.exit(1); }"
-  ].join('\n');
+  ].join(' ');
   const result = spawnSync(process.execPath, ['--input-type=module','-e',script], { cwd: root, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
