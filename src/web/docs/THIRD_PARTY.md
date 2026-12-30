@@ -70,3 +70,10 @@ Not vendored; large browser-engine reimplementation with a substantial dependenc
 
 ### node-addon-api
 Build-time-only dependency for the optional native Canvas addon; not a production runtime dependency.
+
+### RealDOM 2.1.40 — https://github.com/webqit/realdom
+- **License:** MIT
+- **Location:** `vendor/node_modules/@webqit/realdom/`
+- **Used for:** Optional live DOM queries, mutation and attribute observation, DOM-ready helpers, and read/write scheduling.
+- CrossJS loads it only through the explicit `crossjs/web/dom-realtime` adapter. Its `@webqit/observer` 3.8.22 and `@webqit/util` 0.8.19 runtime dependencies are also internalized under `vendor/node_modules/@webqit/`; all three packages retain their MIT license files.
+- CrossJS disables RealDOM's prototype polyfills and query-selector interception by default. Its scheduler was adjusted to request animation frames only while callbacks are pending and exposes deterministic cleanup. RealDOM is an enhancement layer for a real DOM, not a server-side DOM or layout engine.
