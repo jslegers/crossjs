@@ -106,7 +106,7 @@ function resolveFeatures(options, fallback) {
       selected = selected.concat(featureGroups[name]);
     });
   }
-  if (!selected.length) selected = fallback.slice();
+  if (!Array.isArray(options.features) && options.groups === undefined) selected = fallback.slice();
   return selected.filter(function (name, index) { return selected.indexOf(name) === index; });
 }
 
@@ -234,7 +234,7 @@ module.exports = {
   ensureWeb: function (target, options) { return loadWeb().then(function (api) { return api.ensurePlatform(target || getGlobal(), options || {}); }); },
   install: install,
   installAsync: installAsync,
-  installGroup: function (group, options) { options = options || {}; options.groups = [group]; return install(options); },
+  installGroup: function (group, options) { options = options || {}; var next = {}; Object.keys(options).forEach(function (key) { next[key] = options[key]; }); next.groups = [group]; return install(next); },
   featureGroups: featureGroups,
   featureInstallers: polyfills,
   uninstall: uninstall,
