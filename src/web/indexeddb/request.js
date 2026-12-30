@@ -1,4 +1,4 @@
-const { EventTarget, getEventAttributeValue, setEventAttributeValue } = require('../../../vendor/node_modules/event-target-shim')
+const { EventTarget, getEventAttributeValue, setEventAttributeValue } = require('../events/upstream.cjs')
 
 class DBRequest extends EventTarget {
     constructor () {

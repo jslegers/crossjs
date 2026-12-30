@@ -46,7 +46,7 @@
         "src/web/indexeddb/**"
       ],
       "status": "internalized",
-      "notes": "The IndexedDB implementation lives under src/web/indexeddb. Its Avenue, Memento, Turnstile, Rescue and Destructible dependencies now resolve from the self-contained src/util/bigeasy namespace; non-Bigeasy support such as event-target-shim remains in vendor/node_modules."
+      "notes": "The IndexedDB implementation lives under src/web/indexeddb. Its Avenue, Memento, Turnstile, Rescue and Destructible dependencies now resolve from the self-contained src/util/bigeasy namespace; non-Bigeasy support such as event-target-shim is internalized under src/web/events/."
     },
     {
       "name": "destructible",

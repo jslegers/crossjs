@@ -69,18 +69,23 @@ test('EventTarget, Event and CustomEvent fallbacks dispatch and cancel', () => {
   const bus = new target.EventTarget();
   const seen = [];
   const listener = e => { seen.push(e.detail); e.preventDefault(); };
-  bus.addEventListener('x', listener);
-  bus.addEventListener('x', () => { throw new Error('isolated'); });
-  bus.addEventListener('x', 'not a function');
-  bus.addEventListener('y', () => seen.push('once'), { once: true });
-  assert.equal(bus.dispatchEvent(new target.CustomEvent('x', { detail: 1, cancelable: true })), false);
-  assert.equal(bus.dispatchEvent(new target.Event('y')), true);
-  bus.dispatchEvent(new target.Event('y'));
-  bus.removeEventListener('x', listener);
-  bus.dispatchEvent(new target.CustomEvent('x', { detail: 2 }));
-  assert.deepEqual(seen, [1, 'once']);
-  assert.throws(() => bus.dispatchEvent({}), TypeError);
-  assert.equal(events.eventTargetSupport({}).Event, false);
+  events.setErrorHandler(() => {});
+  try {
+    bus.addEventListener('x', listener);
+    bus.addEventListener('x', () => { throw new Error('isolated'); });
+    assert.throws(() => bus.addEventListener('x', 'not a function'), TypeError);
+    bus.addEventListener('y', () => seen.push('once'), { once: true });
+    assert.equal(bus.dispatchEvent(new target.CustomEvent('x', { detail: 1, cancelable: true })), false);
+    assert.equal(bus.dispatchEvent(new target.Event('y')), true);
+    bus.dispatchEvent(new target.Event('y'));
+    bus.removeEventListener('x', listener);
+    bus.dispatchEvent(new target.CustomEvent('x', { detail: 2 }));
+    assert.deepEqual(seen, [1, 'once']);
+    assert.throws(() => bus.dispatchEvent({}), TypeError);
+    assert.equal(events.eventTargetSupport({}).Event, false);
+  } finally {
+    events.setErrorHandler(undefined);
+  }
 });
 
 test('Headers fallback normalizes, combines, iterates and validates', () => {

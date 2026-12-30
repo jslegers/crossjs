@@ -307,6 +307,7 @@
       "require": "./src/web/cjs/encoding.cjs"
     },
     "./web/events": {
+      "types": "./types/web-events.d.ts",
       "import": "./src/web/events.js",
       "require": "./src/web/cjs/events.cjs"
     },

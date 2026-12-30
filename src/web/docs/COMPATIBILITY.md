@@ -3,6 +3,7 @@
 | Area | Current support | Notes |
 |---|---|---|
 | DOM traversal | Adapter helpers | Uses native selector matching; opt-in installer only |
+| Events | Internalized WHATWG Event/EventTarget shim + native preference | Supports once/passive/signal listeners, listener objects and event attributes; no DOM tree propagation |
 | Web Storage | Promise adapter | Wraps native Storage; memory implementation for testing/fallback |
 | IndexedDB | Native browser API + promise wrappers; opt-in local Node backend | Implementation is internalized under `src/web/indexeddb`; Node backend requires an explicit directory and remains a limited subset, not full IndexedDB conformance |
 | Cache Storage | Adapter | Requires native Cache Storage |

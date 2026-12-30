@@ -6,9 +6,9 @@ Alan Gutierrez modules already used by CrossJS, the nested legacy B-tree
 runtime dependency graph.
 
 All source now lives under
-`src/util/bigeasy/node_modules` (with Destructible under
-`src/util/bigeasy/destructible`). Nothing in this dependency graph remains
-under the repository's `vendor/node_modules`. The published package includes
+`src/util/bigeasy/packages` (with Destructible under
+`src/util/bigeasy/destructible`). No `node_modules` directory remains in this
+dependency graph. The published package includes
 the nested source tree; no consumer install, runtime download, or external
 JavaScript dependency is required.
 

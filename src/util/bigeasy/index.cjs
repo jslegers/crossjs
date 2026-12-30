@@ -19,7 +19,7 @@
  */
 const Destructible = require('./destructible/destructible.cjs');
 const List = require('./destructible/list.cjs');
-const local = name => require('./node_modules/' + name);
+const local = name => require('./packages/' + name);
 
 const bigeasy = {
     amalgamate: local('amalgamate'),

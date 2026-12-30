@@ -1,4 +1,4 @@
-const Future = require('../../util/bigeasy/node_modules/perhaps')
+const Future = require('../../util/bigeasy/packages/perhaps')
 
 class Loop {
     constructor () {

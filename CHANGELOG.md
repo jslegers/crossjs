@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased — Vendor and native-binary consolidation
+- Internalize `event-target-shim` 6.0.2 under `src/web/events/`; preserve the existing ESM/CommonJS entry points and add WHATWG Event, EventTarget and CustomEvent support with `once`, `passive`, `signal`, listener objects and event attributes.
+- Prefer host-native Event/EventTarget/CustomEvent constructors where available; install only missing constructors, and route IndexedDB's event classes through the internalized shim.
+- Adapt upstream dispatch wrapping so passive listeners cannot cancel the original native Event and malformed dispatch arguments are rejected even when no listeners are registered.
+- Remove `vendor/node_modules/event-target-shim`; retain its MIT license and upstream attribution beside the internalized source.
+- Move all 41 Bigeasy package directories from `src/util/bigeasy/node_modules` to `src/util/bigeasy/packages`, rewrite internal package imports to local relative imports, and update consumers, manifest paths and tests so the Bigeasy namespace contains no `node_modules` directory.
+- Add Event/EventTarget regression coverage for cancellation, `once`, `passive`, `signal`, listener objects, event attributes, custom targets, native preservation and CommonJS/ESM parity.
 - Expose all 35 direct Alan Gutierrez packages from the Node-only `crossjs/util/bigeasy` namespace, with pinned versions, provenance and MIT license metadata; expose Destructible's formerly private licensed helpers as public namespace components.
 - Move every Alan Gutierrez package out of `vendor/node_modules` into `src/util/bigeasy`, including the nested historical `b-tree/efcb` source, and internalize the full runtime dependency closure required by those packages.
 - Consolidate the Bigeasy components' MIT and BSD-3-Clause notices into `src/util/bigeasy/LICENSE`; remove per-package license files from the internalized dependency tree.

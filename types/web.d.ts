@@ -55,3 +55,6 @@ export function webRTCAvailable(target?: typeof globalThis): boolean;
 export function resolveWebRTC(target?: typeof globalThis, options?: { importer?: (specifier: string) => Promise<any> }): Promise<Record<string, any> | null>;
 export function installWebRTC(target?: typeof globalThis, options?: { importer?: (specifier: string) => Promise<any> }): Promise<Record<string, any> | null>;
 export function createPeerConnection(configuration?: Record<string, unknown>, options?: { target?: typeof globalThis; importer?: (specifier: string) => Promise<any> }): Promise<any>;
+
+/** WHATWG Event and EventTarget support. */
+export * from './web-events';

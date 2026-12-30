@@ -73,6 +73,9 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createWasiContext` | wasm | `wasm.js` |
 | `createWebCryptoAdapter` | webcrypto | `webcrypto.js` |
 | `createXMLHttpRequest` | xhr | `xhr.js` |
+| `CustomEvent` | events | `events.js` |
+| `defineCustomEventTarget` | events | `events.js` |
+| `defineEventAttribute` | events | `events.js` |
 | `deleteRecord` | web.indexeddb | `indexeddb.js` |
 | `detectCanvasFeatures` | canvas | `canvas.js` |
 | `domMinSupport` | dom-min | `dom-min.js` |
@@ -82,9 +85,12 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `ensurePlatform` | platform | `platform.js` |
 | `ensureStreams` | streams | `streams.js` |
 | `ensureWebCrypto` | webcrypto | `webcrypto.js` |
+| `Event` | events | `events.js` |
+| `EventTarget` | events | `events.js` |
 | `eventTargetSupport` | events | `events.js` |
 | `featureReport` | install | `install.js` |
 | `getCrypto` | webcrypto | `webcrypto.js` |
+| `getEventAttributeValue` | events | `events.js` |
 | `getExternalUndiciFetch` | http-adapters | `http-adapters.js` |
 | `getExternalUndiciWebSocket` | http-adapters | `http-adapters.js` |
 | `getFetch` | fetch | `fetch.js` |
@@ -166,6 +172,9 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `runWasiModule` | wasmtime-bridge | `wasmtime-bridge.js` |
 | `runWasmtimeCli` | platform | `platform.js` |
 | `serializeColor` | canvas-color | `canvas-color.js` |
+| `setErrorHandler` | events | `events.js` |
+| `setEventAttributeValue` | events | `events.js` |
+| `setWarningHandler` | events | `events.js` |
 | `SoftwareCanvas` | canvas-2d | `canvas-2d.js` |
 | `SoftwareContext2D` | canvas-2d | `canvas-2d.js` |
 | `streamsSupport` | streams | `streams.js` |
@@ -461,17 +470,9 @@ Native first; the fallback is the shared web/polyfills/text-encoding implementat
 
 ### `events.js` (events)
 
-Minimal EventTarget polyfill (pure JS). Sufficient for basic addEventListener / dispatchEvent / removeEventListener.
+WHATWG Event and EventTarget support. Internalized from mysticatea/event-target-shim 6.0.2.
 
 **Functions:** `eventTargetSupport`, `createEventTarget`, `createEvent`, `installEventTarget`
-
-#### eventTargetSupport
-
-```
-Minimal EventTarget polyfill (pure JS).
-Sufficient for basic addEventListener / dispatchEvent / removeEventListener.
-/
-```
 
 ### `eventsource.js` (eventsource)
 

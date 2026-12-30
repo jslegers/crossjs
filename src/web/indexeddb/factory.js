@@ -10,14 +10,14 @@ const { DBDatabase } = require('./database')
 
 const comparator = require('./compare')
 
-const { Queue } = require('../../util/bigeasy/node_modules/avenue')
-const Future = require('../../util/bigeasy/node_modules/perhaps')
+const { Queue } = require('../../util/bigeasy/packages/avenue')
+const Future = require('../../util/bigeasy/packages/perhaps')
 const Destructible = require('../../util/bigeasy/destructible/destructible.cjs')
-const Turnstile = require('../../util/bigeasy/node_modules/turnstile')
-const Memento = require('../../util/bigeasy/node_modules/memento')
+const Turnstile = require('../../util/bigeasy/packages/turnstile')
+const Memento = require('../../util/bigeasy/packages/memento')
 
-const { Event } = require('../../../vendor/node_modules/event-target-shim')
-const rescue = require('../../util/bigeasy/node_modules/rescue')
+const { Event } = require('../events/upstream.cjs')
+const rescue = require('../../util/bigeasy/packages/rescue')
 
 const Loop = require('./loop')
 

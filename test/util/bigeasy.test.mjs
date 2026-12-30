@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import bigeasy, * as esm from 'crossjs/util/bigeasy';
 
 const require = createRequire(import.meta.url);
@@ -45,7 +46,7 @@ test('Destructible and all formerly private licensed helpers are public', async 
 });
 
 test('keyify uses the one canonical internalized implementation', () => {
-  const vendored = require('../../src/util/bigeasy/node_modules/keyify');
+  const vendored = require('../../src/util/bigeasy/packages/keyify');
   assert.equal(bigeasy.keyify, vendored);
   const first = { b: 2, a: 1 };
   const second = { a: 1, b: 2 };
@@ -54,22 +55,20 @@ test('keyify uses the one canonical internalized implementation', () => {
 });
 
 test('shared helper components use their canonical internalized modules', () => {
-  assert.equal(bigeasy.extant, require('../../src/util/bigeasy/node_modules/extant'));
-  assert.equal(bigeasy.interrupt, require('../../src/util/bigeasy/node_modules/interrupt'));
-  assert.equal(bigeasy.perhaps, require('../../src/util/bigeasy/node_modules/perhaps'));
-  assert.equal(bigeasy.nop, require('../../src/util/bigeasy/node_modules/nop'));
-  assert.equal(bigeasy.sprintfJs, require('../../src/util/bigeasy/node_modules/sprintf-js'));
-  assert.equal(bigeasy.stacktraceParser, require('../../src/util/bigeasy/node_modules/stacktrace-parser'));
+  assert.equal(bigeasy.extant, require('../../src/util/bigeasy/packages/extant'));
+  assert.equal(bigeasy.interrupt, require('../../src/util/bigeasy/packages/interrupt'));
+  assert.equal(bigeasy.perhaps, require('../../src/util/bigeasy/packages/perhaps'));
+  assert.equal(bigeasy.nop, require('../../src/util/bigeasy/packages/nop'));
+  assert.equal(bigeasy.sprintfJs, require('../../src/util/bigeasy/packages/sprintf-js'));
+  assert.equal(bigeasy.stacktraceParser, require('../../src/util/bigeasy/packages/stacktrace-parser'));
   assert.equal(bigeasy.extant.coalesce(null, undefined, 'value'), 'value');
   assert.equal(bigeasy.sprintfJs.sprintf('value: %s', 42), 'value: 42');
 });
 
-test('Memento resolves the shared Avenue package instead of a nested duplicate', () => {
-  const mementoRequire = createRequire(new URL('../../src/util/bigeasy/node_modules/memento/memento.js', import.meta.url));
-  const avenuePath = mementoRequire.resolve('avenue');
-  assert.equal(avenuePath, require.resolve('../../src/util/bigeasy/node_modules/avenue/queue.js'));
-  assert.equal(mementoRequire('avenue'), bigeasy.avenue);
-  assert.equal(mementoRequire('destructible'), bigeasy.Destructible);
+test('Memento uses canonical internalized package entrypoints', () => {
+  assert.equal(bigeasy.memento, require('../../src/util/bigeasy/packages/memento'));
+  assert.equal(bigeasy.avenue, require('../../src/util/bigeasy/packages/avenue'));
+  assert.equal(bigeasy.Destructible, require('../../src/util/bigeasy/destructible/destructible.cjs'));
   assert.ok(bigeasy.memento);
 });
 
@@ -86,7 +85,8 @@ test('List remains available as a public Destructible building block', () => {
 test('Alan Gutierrez packages and their private runtime closure are internalized', () => {
   const fs = require('node:fs');
   const vendor = new URL('../../vendor/node_modules/', import.meta.url);
-  const internal = new URL('../../src/util/bigeasy/node_modules/', import.meta.url);
+  const internal = new URL('../../src/util/bigeasy/packages/', import.meta.url);
+  assert.equal(fs.existsSync(new URL('../../src/util/bigeasy/node_modules/', import.meta.url)), false);
   for (const name of names) {
     const packageName = name === 'bTree' ? 'b-tree' : name === 'hashFnv' ? 'hash.fnv' : name;
     assert.equal(fs.existsSync(new URL(packageName + '/', vendor)), false, packageName + ' is absent from vendor');
@@ -107,4 +107,21 @@ test('the Bigeasy license file consolidates the component notices', () => {
   assert.match(license, /Georg Tavonius/);
   assert.match(license, /Rod Vagg/);
   assert.match(license, /BSD-3-CLAUSE-LICENSED COMPONENT/);
+});
+
+test('all declared Bigeasy package dependencies resolve inside the packages tree', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const rootPath = fileURLToPath(new URL('../../src/util/bigeasy/packages/', import.meta.url));
+  for (const entry of fs.readdirSync(rootPath, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const directory = path.join(rootPath, entry.name);
+    const metadataPath = path.join(directory, 'package.json');
+    if (!fs.existsSync(metadataPath)) continue;
+    const metadata = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
+    for (const dependency of Object.keys(metadata.dependencies || {})) {
+      assert.ok(fs.existsSync(path.join(rootPath, dependency)), `${entry.name} dependency ${dependency} is internalized`);
+    }
+    assert.equal(fs.existsSync(path.join(directory, 'node_modules')), false, `${entry.name} has no nested node_modules`);
+  }
 });

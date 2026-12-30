@@ -25,11 +25,23 @@
 - **Location:** Incorporated into `src/util/gpu.cjs`
 - **Used for:** Deterministic CPU-backed mock kernels compatible with the GPU.js kernel API.
 
+### event-target-shim 6.0.2 — https://github.com/mysticatea/event-target-shim
+- **License:** MIT
+- **Location:** `src/web/events/`
+- **Used for:** WHATWG Event and EventTarget semantics, including listener options, abort signals, listener objects and event attributes.
+- The upstream implementation is internalized; Web API consumers use the CrossJS event module and no external package installation is required. CrossJS additionally prevents passive-listener cancellation from reaching wrapped native Event objects.
+
+### B-tree / Strata 2.0.0-alpha.128 — https://github.com/bigeasy/strata
+- **License:** MIT (consolidated in `src/util/bigeasy/LICENSE`)
+- **Location:** `src/util/bigeasy/packages/b-tree/`
+- **Used for:** The Bigeasy Memento storage engine and direct `crossjs/util/bigeasy` API.
+- The package and its runtime dependency closure are internalized under the Node-only Bigeasy namespace; its historical `efcb` source is retained but not exposed as an independent API.
+
 ### Destructible 7.0.0-alpha.72 — https://github.com/bigeasy/destructible
 - **License:** MIT
-- **Location:** `src/util/destructible/`
+- **Location:** `src/util/bigeasy/destructible/`
 - **Used for:** Structured asynchronous lifecycle, cancellation and cleanup coordination.
-- Its runtime helper closure (Interrupt, Perhaps, Extant, Nop, Keyify, sprintf-js and stacktrace-parser) is copied under the private implementation directory with upstream license notices retained. It is exposed through the Node-only `crossjs/util/destructible` subpath and is not loaded by the browser-safe util aggregate.
+- Its runtime helper closure (Interrupt, Perhaps, Extant, Nop, Keyify, sprintf-js and stacktrace-parser) is internalized under `src/util/bigeasy/packages/` with imports rewritten to local package paths and license notices consolidated. It is exposed through the Node-only `crossjs/util/destructible` subpath and is not loaded by the browser-safe util aggregate.
 
 ## Not yet internalized
 
@@ -39,11 +51,6 @@
 - **Used for:** Optional persistent Node.js IndexedDB-compatible backend. Browser environments continue to use native IndexedDB.
 - The Node adapter still resolves the `indexeddb` package through its injected importer. Its lifecycle manager is now bundled Destructible; consumers no longer need to install `destructible`.
 
-### B-tree / Strata — https://github.com/bigeasy/strata
-- **Package:** `b-tree` 2.0.0-alpha.128
-- **License:** MIT
-- **Location:** `vendor/node_modules/b-tree/`
-- This is a Node.js filesystem-backed storage engine with 14 direct runtime dependencies and a larger transitive closure. It remains in the vendor tree pending a dedicated dependency, licensing and API audit; if exposed, it should use a Node-only package subpath rather than the cross-platform util aggregate.
 
 ## Native or development-only requirements
 

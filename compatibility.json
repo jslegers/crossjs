@@ -82,7 +82,7 @@
       "id": "node.buffer",
       "domain": "node",
       "status": "partial",
-      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1–6 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
+      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1\u20136 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
       "spec": null,
       "support": {
         "node": {},
@@ -233,6 +233,18 @@
         "browsers": {}
       },
       "detection": "node-runtime"
+    },
+    {
+      "id": "web.events",
+      "domain": "web",
+      "status": "implemented",
+      "notes": "Internalized mysticatea/event-target-shim 6.0.2 provides Event and EventTarget fallback semantics, including once/passive/signal options, listener objects and event attributes. Native constructors are preserved when available. EventTarget does not implement DOM tree propagation.",
+      "spec": "https://dom.spec.whatwg.org/#events",
+      "support": {
+        "node": {},
+        "browsers": {}
+      },
+      "detection": "native-api"
     },
     {
       "id": "web.abort-controller",
