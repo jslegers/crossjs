@@ -89,7 +89,7 @@
     "report:quality": "node scripts/generate-quality-report.cjs",
     "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
     "test:util": "node scripts/run-util-tests.cjs",
-    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs",
+    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/bigeasy.mjs",
     "test:io": "node --test test/io/*.test.mjs",
     "build:canvas": "node src/node/canvas/build.cjs",
     "test:canvas-native": "node --test test/native/canvas-cairo.mjs",
@@ -680,6 +680,11 @@
       "types": "./types/web.d.ts",
       "import": "./src/web/webrtc.js",
       "require": "./src/web/cjs/webrtc.cjs"
+    },
+    "./util/bigeasy": {
+      "types": "./types/util-bigeasy.d.ts",
+      "require": "./src/util/bigeasy/index.cjs",
+      "import": "./src/util/bigeasy/index.mjs"
     }
   },
   "sideEffects": false,
@@ -691,17 +696,13 @@
   },
   "peerDependencies": {
     "gpu.js": "^2.24.1",
-    "indexeddb": "0.0.1",
-    "destructible": "*"
+    "indexeddb": "0.0.1"
   },
   "peerDependenciesMeta": {
     "gpu.js": {
       "optional": true
     },
     "indexeddb": {
-      "optional": true
-    },
-    "destructible": {
       "optional": true
     }
   }

@@ -54,11 +54,12 @@
       "license": "MIT",
       "upstream": "https://github.com/bigeasy/destructible",
       "usedBy": [
+        "src/util/bigeasy/destructible/**",
         "src/util/destructible.cjs",
         "src/web/indexeddb.js"
       ],
-      "status": "internalized",
-      "notes": "Destructible and its runtime helper closure (interrupt, perhaps, extant, nop, keyify, sprintf-js, stacktrace-parser) are copied under src/util/destructible with upstream licenses preserved. Exposed through the Node-only ./util/destructible package subpath; the cross-platform util aggregate remains browser-safe. A small vendor compatibility bridge forwards legacy package imports to this single implementation."
+      "status": "public-api",
+      "notes": "Destructible and its helper closure now live under src/util/bigeasy/destructible and are exposed through the Node-only ./util/bigeasy namespace. The legacy ./util/destructible subpath remains a compatibility alias. Its formerly private helper sources are deduplicated against canonical vendored modules (interrupt, perhaps, extant, nop, keyify, sprintf-js, stacktrace-parser); the vendor destructible package remains a local compatibility bridge for legacy package imports."
     },
     {
       "name": "node-addon-api",
@@ -87,9 +88,11 @@
       "version": "2.0.0-alpha.128",
       "license": "MIT",
       "upstream": "https://github.com/bigeasy/strata",
-      "usedBy": [],
-      "status": "audit-required",
-      "notes": "This is a Node.js filesystem-backed storage engine, not a small portable utility. It has 14 direct runtime dependencies plus a transitive closure and exposes a multi-class storage lifecycle; internalization needs a dedicated Node-only subpath, dependency/licence audit, and adapted upstream conformance tests before becoming public."
+      "usedBy": [
+        "src/util/bigeasy/index.cjs"
+      ],
+      "status": "public-api",
+      "notes": "Node-only B-tree storage engine exposed as bigeasy.bTree through crossjs/util/bigeasy. Its 14 direct runtime dependencies are resolved from CrossJS's local vendor tree; this is a filesystem/storage API, not a browser utility. The historical nested efcb 1.x source snapshot is not exported separately because it is unused and has an incomplete dependency closure."
     },
     {
       "name": "@webrtc-node/webrtc",
@@ -103,6 +106,18 @@
       ],
       "status": "source-internalized; native-binaries-packaged",
       "notes": "Pinned upstream TypeScript sources are kept under src/web/webrtc/upstream and compiled into local CommonJS during pretest/prepack. Eight Node-API v8 native binaries are fetched and SHA-256 verified during package preparation; no install-time or runtime downloads. Node 20+ only; upstream supports peer connections and data channels, not media tracks."
+    },
+    {
+      "name": "bigeasy",
+      "version": "multiple pinned upstream versions",
+      "license": "MIT (Alan Gutierrez modules); helper licenses are recorded in src/util/bigeasy/manifest.json",
+      "upstream": "https://github.com/bigeasy",
+      "usedBy": [
+        "src/util/bigeasy/index.cjs",
+        "src/util/bigeasy/index.mjs"
+      ],
+      "status": "public-api",
+      "notes": "Public Node-only namespace for 35 direct Alan Gutierrez modules. Individual versions, export names, source paths and license metadata are tracked in src/util/bigeasy/manifest.json. Includes separately licensed helper components and retains vendored runtime dependency closure."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 150.
+Public API entries: 151.
 
 ### Function: `decompressBzip2`
 
@@ -777,6 +777,23 @@ Return population variance by default; set sample:true for sample variance.
 **Source:** `src/util/async.cjs`
 
 Standalone async utilities.
+### Module: `util.bigeasy`
+
+**Module:** `util.bigeasy`
+**Source:** `src/util/bigeasy/index.cjs`
+
+Public Node.js namespace for the Alan Gutierrez (bigeasy) utility modules vendored by CrossJS, plus the licensed helpers used by Destructible. The package subpath is intentionally Node-only. It exposes the original module APIs without requiring consumers to install their npm dependencies.
+
+**Example**
+
+```js
+const { Destructible, keyify } = require('crossjs/util/bigeasy');
+const key = keyify.stringify({ b: 2, a: 1 });
+const lifecycle = new Destructible('worker');
+lifecycle.destruct(() => console.log('stopped'));
+lifecycle.destroy();
+await lifecycle.promise;
+```
 ### Function: `decodeBase64`
 
 **Module:** `util.bytes`
@@ -875,7 +892,7 @@ Standalone date utilities.
 **Module:** `util.destructible`
 **Source:** `src/util/destructible.cjs`
 
-Structured asynchronous lifecycle and cancellation coordinator. This Node.js utility is available through the dedicated util/destructible subpath so importing the cross-platform util aggregate remains browser-safe.
+Structured asynchronous lifecycle and cancellation coordinator.
 
 **Parameters**
 
@@ -889,9 +906,7 @@ Structured asynchronous lifecycle and cancellation coordinator. This Node.js uti
 **Example**
 
 ```js
-const lifecycle = new Destructible('server');
-lifecycle.destruct(() => server.close());
-await lifecycle.promise;
+const { Destructible } = require('crossjs/util/bigeasy');
 ```
 ### Class: `CancelError`
 
