@@ -80,8 +80,8 @@
     "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
     "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
-    "generate": "node scripts/build-util-vendor.cjs && node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-esm.cjs",
-    "test:generated": "node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-esm.cjs --check && node scripts/generate-component-docs.cjs --check && node scripts/generate-example-docs.cjs --check",
+    "generate": "node scripts/build-util-vendor.cjs && node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-feature-registry.cjs && node scripts/generate-util-export-map.cjs && node scripts/generate-esm.cjs",
+    "test:generated": "node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-feature-registry.cjs --check && node scripts/generate-util-export-map.cjs --check && node scripts/generate-esm.cjs --check && node scripts/generate-component-docs.cjs --check && node scripts/generate-example-docs.cjs --check",
     "bench": "node bench/suite.mjs",
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
@@ -687,6 +687,16 @@
       "types": "./types/util-bigeasy.d.ts",
       "require": "./src/util/bigeasy/index.cjs",
       "import": "./src/util/bigeasy/index.mjs"
+    },
+    "./lazy": {
+      "types": "./types/lazy.d.ts",
+      "require": "./lazy.cjs",
+      "import": "./lazy.mjs"
+    },
+    "./util/lazy": {
+      "types": "./types/util-lazy.d.ts",
+      "require": "./src/util/lazy.cjs",
+      "import": "./src/util/lazy.mjs"
     }
   },
   "sideEffects": false,
