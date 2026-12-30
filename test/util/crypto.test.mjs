@@ -21,6 +21,7 @@ test('WebCrypto facade delegates random operations to the shared util adapter', 
   const provider = { getRandomValues(bytes) { bytes.fill(0); return bytes; } };
   const target = { crypto: provider };
   assert.equal(getCrypto(target), provider);
+  assert.throws(() => getCrypto({}), /WebCrypto unavailable/);
   assert.equal(webCryptoSupport(target).random, true);
   const adapter = createWebCryptoAdapter(target);
   assert.equal(adapter.isSupported, true);

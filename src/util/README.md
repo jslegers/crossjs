@@ -230,3 +230,12 @@ components when CrossJS has the corresponding data structures.
 lists every signature. It includes Euclidean, Manhattan, Chebyshev, Minkowski and Hamming distances, cosine similarity, Pearson correlation, regression errors, R-squared and pairwise distance matrices. Give `softmax`, `log_softmax` and `medianFilter` floating-point or typed
 input as declared. `Random` is reproducible and must not be used for secrets. See
 [`vendor/transformers/README.md`](vendor/transformers/README.md) for the source and licence.
+
+
+## Shared platform implementations
+
+Reusable algorithms and provider adapters belong in util; es modules install standards-compatible behavior into a selected realm, while web and node expose host-facing adapters. The Array proposal/classic algorithms are implemented in util/array, with es installers and a non-mutating web/array facade.
+
+Compression is already centralized in util/io/portable: ZIP uses the shared raw-DEFLATE path, Node uses its built-in zlib codecs when available, and browsers use native Compression Streams. These are runtime backends for one codec-selection and byte-limit layer, not separate compression implementations. Bzip2 remains its own decoder; its CRC polynomial differs from ZIP's IEEE CRC-32, so those checksum loops should not be merged as if they were equivalent.
+
+CrossJS does not implement cryptographic algorithms in JavaScript. util/crypto centralizes host-provider validation, secure random bytes, typed-array validation and UUID fallback; Web and runtime adapters delegate to it. Actual hashing, signing, key management and encryption remain the responsibility of the host Web Crypto provider.

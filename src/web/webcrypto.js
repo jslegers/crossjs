@@ -16,6 +16,7 @@ export function webCryptoSupport(target = globalThis) {
 }
 
 export function getCrypto(target = globalThis) {
+  if (!target.crypto) throw new Error("WebCrypto unavailable");
   return getCryptoProvider(target.crypto);
 }
 
