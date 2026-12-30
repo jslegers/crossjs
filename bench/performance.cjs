@@ -66,8 +66,12 @@ const cases = [
 ];
 const coldImports = [
   measureColdImport('root CommonJS entry', "require('./index.cjs')"),
-  measureColdImport('root ESM entry', "import('./index.mjs')"),
+  measureColdImport('root ESM entry (synchronous named exports)', "import('./index.mjs')"),
+  measureColdImport('lazy ESM resolver entry', "import('./lazy.mjs')"),
+  measureColdImport('lazy ESM feature resolution · web.url', "import('./lazy.mjs').then(m => m.loadFeature('web.url'))"),
   measureColdImport('aggregate utility entry', "require('./src/util/index.cjs')"),
+  measureColdImport('lazy ESM utility resolver entry', "import('./src/util/lazy.mjs')"),
+  measureColdImport('lazy ESM utility resolution · array', "import('./src/util/lazy.mjs').then(m => m.loadUtilModule('array'))"),
   measureColdImport('focused array utility', "require('./src/util/array.cjs')")
 ];
 const report = { node: process.version, generatedAt: new Date().toISOString(), coldImports, results: cases };
