@@ -80,7 +80,7 @@ test('CommonJS utility modules execute their public APIs directly', async () => 
   const array = require('../../src/util/array.cjs');
   assert.deepEqual([...array.groupBy([1, 2, 3], x => x % 2)], [[1, [1, 3]], [0, [2]]]);
   assert.deepEqual(array.zip([1, 2], ['a']), [[1, 'a']]);
-  assert.deepEqual(array.zipToObject(['a', 'b'], (key, i) => key + i), { a: 'a0', b: 'b1' });
+  assert.deepEqual({ ...array.zipToObject(['a', 'b'], (key, i) => key + i) }, { a: 'a0', b: 'b1' });
   assert.equal(array.sum([1, 2], (x, i) => x + i), 4);
   assert.equal(array.mean([]), null);
   assert.equal(array.first([], 'fallback'), 'fallback');
