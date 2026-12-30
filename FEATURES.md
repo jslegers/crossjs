@@ -8,8 +8,8 @@
 | `es.array.toSorted` | ecmascript | implemented |
 | `es.array.toSpliced` | ecmascript | implemented |
 | `es.array.with` | ecmascript | implemented |
-| `es.function.bind` | ecmascript | partial |
 | `es.core-js` | ecmascript | implemented |
+| `es.function.bind` | ecmascript | partial |
 | `es.iterator-helpers` | ecmascript | partial |
 | `es.map.groupBy` | ecmascript | implemented |
 | `es.number.math` | ecmascript | partial |

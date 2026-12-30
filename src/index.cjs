@@ -139,6 +139,7 @@ function install(options) {
 /**
  * Install selected features, awaiting asynchronous installers such as core-js ESM.
  * @publicApi
+ * @function installAsync
  * @param {Object} [options] Feature selection and target realm.
  * @returns {Promise<{global:Object,installed:string[]}>}
  */
