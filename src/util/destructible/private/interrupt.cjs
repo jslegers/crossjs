@@ -1,8 +1,8 @@
 // Return the first non-`null` like parameter.
-const { coalesce } = require('extant')
+const { coalesce } = require('./extant.cjs')
 
 // Deep differences.
-const Keyify = require('keyify')
+const Keyify = require('./keyify.cjs')
 
 // Weak map of instances to construction material used for de-duplication and
 // reporting to report the errors of our errors. Errors in JavaScript are simple
@@ -14,11 +14,11 @@ const Instances = new WeakMap
 const Prototypes = new WeakMap
 
 // Parse the file and line number from a Node.js stack trace.
-const location = require('./location')
+const location = require('./location.cjs')
 
 // `sprintf` supports named parameters so we can use our parameters object to
 // fill in the `sprintf` place-holders.
-const sprintf = require('sprintf-js').sprintf
+const sprintf = require('./sprintf.cjs').sprintf
 
 // Used to assert that the constructor is only ever called from a generated
 // derived Interrupt class.
@@ -1564,7 +1564,7 @@ const RE = {
     nycArrowTrace: new RegExp(`^(${identifier})=>{${identifier}\\(\\)\\.f\\[\\d+]\\+\\+;${identifier}\\(\\).s\\[\\d+]\\+\\+;return(${identifier})\\(\\);}$`)
 }
 
-const unstacker = require('stacktrace-parser')
+const unstacker = require('./stacktrace-parser.cjs')
 
 const Dedents = new Map
 
