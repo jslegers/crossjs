@@ -4,6 +4,8 @@ import * as canvas from 'crossjs/web/canvas';
 import * as base64 from '../../src/web/base64.js';
 import * as encoding from '../../src/web/encoding.js';
 import { createOptionalLoader } from '../../src/util/optional-import.mjs';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 
 const { DOMMatrix, DOMPoint } = canvas;
 const close = (actual, expected) => actual.forEach((v, i) => assert.ok(Math.abs(v - expected[i]) < 1e-9, `${actual} != ${expected}`));
@@ -25,6 +27,7 @@ test('installCanvas only fills in what is missing', () => {
   assert.deepEqual(canvas.installCanvas(target).installed, ['DOMMatrix']);
   assert.deepEqual(canvas.installCanvas(target).installed, []);
   assert.equal(canvas.canvasSupport(target).DOMMatrix, true);
+  assert.equal(canvas.canvasSupport(target).software, true);
 });
 
 test('createCanvas picks host, then Cairo, then JavaScript', async () => {
@@ -121,4 +124,114 @@ test('DOMMatrix and DOMPoint conversions and accessors', () => {
   assert.throws(() => DOMMatrix.fromMatrix({}), TypeError);
   assert.throws(() => DOMMatrix.fromFloat32Array([]), TypeError);
   assert.throws(() => DOMMatrix.fromFloat64Array([]), TypeError);
+});
+
+test('canvas feature detection probes Cairo only in Node', async () => {
+  let calls = 0;
+  const browser = await canvas.detectCanvasFeatures({
+    target: { OffscreenCanvas: class {}, DOMMatrix, DOMPoint },
+    importer: async () => { calls++; return { createCanvas() {} }; }
+  });
+  assert.equal(browser.OffscreenCanvas, true);
+  assert.equal(browser.node, false);
+  assert.equal(browser.cairo, false);
+  assert.equal(calls, 0);
+
+  const node = await canvas.detectCanvasFeatures({
+    target: { process: { versions: { node: '22.0.0' } } },
+    importer: async () => { calls++; return { createCanvas() {}, cairoVersion: '1.18.0' }; }
+  });
+  assert.equal(node.node, true);
+  assert.equal(node.cairo, true);
+  assert.equal(node.cairoVersion, '1.18.0');
+  assert.equal(calls, 1);
+
+  const missing = await canvas.detectCanvasFeatures({
+    target: { process: { versions: { node: '22.0.0' } } },
+    importer: async () => { throw new Error('Cairo unavailable'); }
+  });
+  assert.equal(missing.cairo, false);
+  assert.equal(missing.cairoVersion, null);
+});
+
+test('CommonJS and ESM Canvas entry points expose the same API', async () => {
+  const require = createRequire(import.meta.url);
+  const cjs = await require('crossjs/web/canvas');
+  assert.deepEqual(Object.keys(cjs).sort(), Object.keys(canvas).sort());
+  for (const key of Object.keys(canvas)) {
+    assert.equal(typeof cjs[key], typeof canvas[key], key);
+  }
+});
+
+
+test('Canvas DOMMatrix CommonJS source covers its transform and conversion API', () => {
+  const fs = require('node:fs');
+  const Module = require('node:module');
+  const path = require('node:path');
+  const { fileURLToPath } = require('node:url');
+  const sourcePath = fileURLToPath(new URL('../../src/web/canvas/DOMMatrix.js', import.meta.url));
+  const filename = sourcePath;
+  const loaded = new Module(filename);
+  loaded.filename = filename;
+  loaded.paths = Module._nodeModulePaths(path.dirname(filename));
+  loaded._compile(fs.readFileSync(sourcePath, 'utf8'), filename);
+  const { DOMMatrix: Matrix, DOMPoint: Point } = loaded.exports;
+  const closeSource = (actual, expected) => actual.forEach((value, index) =>
+    assert.ok(Math.abs(value - expected[index]) < 1e-8, `index ${index}: ${value} != ${expected[index]}`));
+  const values = value => Array.from(value.toFloat64Array());
+
+  const identity = new Matrix();
+  assert.equal(identity.isIdentity, true);
+  assert.equal(identity.is2D, true);
+  assert.equal(new Matrix('').isIdentity, true);
+  const base = new Matrix([1, 2, 3, 4, 5, 6]);
+  closeSource(values(base.multiply(base.inverse())), values(identity));
+  closeSource(values(base.scale3d(2)), values(base.scale(2, 2, 2)));
+  closeSource(values(base.scaleNonUniform(2, 3)), values(base.scale(2, 3)));
+  closeSource(values(base.flipX()), values(base.multiply(new Matrix([-1, 0, 0, 1, 0, 0]))));
+  closeSource(values(base.flipY()), values(base.multiply(new Matrix([1, 0, 0, -1, 0, 0]))));
+  closeSource(values(base.rotateFromVector(0, 1)), values(base.rotate(90)));
+  closeSource(values(base.rotateAxisAngle(0, 0, 5, 30)), values(base.rotate(30)));
+  closeSource(values(new Matrix().skewX(45).skewY(0)), [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+
+  const translated = new Matrix().translate(10, 20, 0);
+  assert.deepEqual(translated.transformPoint(new Point(1, 2)).toJSON(), { x: 11, y: 22, z: 0, w: 1 });
+  const mutable = new Matrix();
+  assert.equal(mutable.translateSelf(1, 2), mutable);
+  assert.equal(mutable.scaleSelf(2, 3), mutable);
+  assert.equal(mutable.rotateSelf(15), mutable);
+  assert.equal(mutable.rotateFromVectorSelf(1, 1), mutable);
+  assert.equal(mutable.rotateAxisAngleSelf(0, 0, 1, 30), mutable);
+  assert.equal(mutable.skewXSelf(10), mutable);
+  assert.equal(mutable.skewYSelf(10), mutable);
+  assert.equal(mutable.multiplySelf(identity), mutable);
+  assert.equal(mutable.preMultiplySelf(identity), mutable);
+  assert.equal(mutable.invertSelf(), mutable);
+
+  const deep = new Matrix([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  deep.m13 = 1;
+  assert.equal(deep.is2D, false);
+  assert.match(deep.toString(), /^matrix3d/);
+  assert.equal(new Matrix([1, 2, 3, 4, 5, 6]).toString(), 'matrix(1, 2, 3, 4, 5, 6)');
+  assert.equal(new Matrix().setMatrixValue('matrix(1, 2, 3, 4, 5, 6)').d, 4);
+  assert.deepEqual(Matrix.fromMatrix(base).toJSON(), base.toJSON());
+  assert.deepEqual(Matrix.fromFloat32Array(base.toFloat32Array()).toJSON(), base.toJSON());
+  assert.deepEqual(Matrix.fromFloat64Array(base.toFloat64Array()).toJSON(), base.toJSON());
+  assert.equal(base.toFloat32Array().length, 16);
+  assert.equal(base.toFloat64Array().length, 16);
+
+  const point = Point.fromPoint({ x: 1, y: 2, z: 3, w: 1 });
+  assert.deepEqual(point.matrixTransform(identity).toJSON(), { x: 1, y: 2, z: 3, w: 1 });
+  assert.deepEqual(new Point().toJSON(), { x: 0, y: 0, z: 0, w: 1 });
+  assert.equal(point.matrixTransform(new Matrix().translate(1, 0)).x, 2);
+
+  for (const bad of ['rotate(1deg)', 'matrix(1)', 'matrix3d(1)']) assert.throws(() => new Matrix(bad));
+  assert.throws(() => new Matrix({}), TypeError);
+  assert.throws(() => Matrix.fromMatrix({}), TypeError);
+  assert.throws(() => Matrix.fromFloat32Array([]), TypeError);
+  assert.throws(() => Matrix.fromFloat64Array([]), TypeError);
+  assert.equal(new Matrix([1, 2, 2, 4, 0, 0]).inverse().is2D, false);
+  assert.ok(Number.isNaN(new Matrix([1, 2, 2, 4, 0, 0]).invertSelf().a));
+  assert.equal(new Matrix().rotateSelf('x').is2D, true);
+  assert.equal(new Matrix().scaleSelf(2, 2, 2).is2D, false);
 });

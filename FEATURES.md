@@ -37,6 +37,7 @@
 | `web.abort-controller` | web | partial | native-api |
 | `web.all` | web | implemented | native-api |
 | `web.blob` | web | partial | native-api |
+| `web.canvas` | web | partial | native-api |
 | `web.core` | web | implemented | native-api |
 | `web.dom` | web | implemented | native-api |
 | `web.fetch` | web | partial | native-api |

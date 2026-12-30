@@ -65,6 +65,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createWebCryptoAdapter` | webcrypto | `webcrypto.js` |
 | `createXMLHttpRequest` | xhr | `xhr.js` |
 | `deleteRecord` | indexeddb | `indexeddb.js` |
+| `detectCanvasFeatures` | canvas | `canvas.js` |
 | `domMinSupport` | dom-min | `dom-min.js` |
 | `encodePNG` | canvas-png | `canvas-png.js` |
 | `encodingSupport` | encoding | `encoding.js` |
@@ -293,16 +294,28 @@ Synchronous PNG encoder for 8-bit RGBA. Uses stored (uncompressed) deflate block
 
 ### `canvas.js` (canvas)
 
-Picks a canvas: the host's own, then the vendored node-canvas (Cairo) if its native binary is present in Node, then the JavaScript renderer.
+Browser-compatible Canvas interfaces with host-first selection and an optional Node/Cairo backend; the dependency-free software renderer is the final fallback.
 
-**Functions:** `canvasSupport`, `createCanvas`, `canvasToPNG`, `installCanvas`
+**Functions:** `canvasSupport`, `detectCanvasFeatures`, `createCanvas`, `canvasToPNG`, `installCanvas`
 
 #### SoftwareImageData
 
 ```
 @module canvas
-Picks a canvas: the host's own, then the vendored node-canvas (Cairo) if its
-native binary is present in Node, then the JavaScript renderer.
+Browser-compatible Canvas interfaces with host-first selection and an optional
+Node/Cairo backend; the dependency-free software renderer is the final fallback.
+/
+```
+
+#### detectCanvasFeatures
+
+```
+Probe the optional Cairo backend without making it a requirement for browser
+consumers. The returned `cairo` flag means the native addon loaded successfully.
+@publicApi
+@function detectCanvasFeatures
+@param {{ target?: any, importer?: () => Promise<any> }} [options]
+@returns {Promise<{ OffscreenCanvas: boolean, HTMLCanvasElement: boolean, CanvasRenderingContext2D: boolean, ImageData: boolean, DOMMatrix: boolean, DOMPoint: boolean, software: boolean, node: boolean, cairo: boolean, cairoVersion: string|null }>}
 /
 ```
 

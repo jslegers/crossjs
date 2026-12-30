@@ -4,13 +4,13 @@ import { createRequire } from 'node:module';
 import { inspect } from 'node:util';
 
 const require = createRequire(import.meta.url);
-const { DOMMatrix, DOMPoint } = require('../../src/node/vendor/node-canvas/lib/DOMMatrix.js');
+const { DOMMatrix, DOMPoint } = require('../../src/web/canvas/node/lib/DOMMatrix.js');
 const close = (actual, expected) => actual.forEach((value, index) => {
   assert.ok(Math.abs(value - expected[index]) < 1e-8, `index ${index}: ${value} != ${expected[index]}`);
 });
 const values = matrix => Array.from(matrix.toFloat64Array());
 
-test('vendored DOMMatrix parses 2D and 3D inputs and exposes matrix accessors', () => {
+test('Canvas DOMMatrix parses 2D and 3D inputs and exposes matrix accessors', () => {
   const identity = new DOMMatrix();
   assert.equal(identity.isIdentity, true);
   assert.equal(identity.is2D, true);
@@ -33,7 +33,7 @@ test('vendored DOMMatrix parses 2D and 3D inputs and exposes matrix accessors', 
   assert.match(twoD.toString(), /^matrix3d/);
 });
 
-test('vendored DOMMatrix transformation methods preserve expected matrix operations', () => {
+test('Canvas DOMMatrix transformation methods preserve expected matrix operations', () => {
   const base = new DOMMatrix([1, 2, 3, 4, 5, 6]);
   close(values(base.multiply(base.inverse())), values(new DOMMatrix()));
   close(values(base.scale3d(2)), values(base.scale(2, 2, 2)));
@@ -62,7 +62,7 @@ test('vendored DOMMatrix transformation methods preserve expected matrix operati
   assert.equal(mutable.translateSelf('x', null, undefined), mutable);
 });
 
-test('vendored DOMMatrix inversion, points, typed arrays and Node inspection', () => {
+test('Canvas DOMMatrix inversion, points, typed arrays and Node inspection', () => {
   const singular = new DOMMatrix([1, 2, 2, 4, 0, 0]).invertSelf();
   assert.equal(singular.is2D, false);
   assert.ok(Number.isNaN(singular.a));

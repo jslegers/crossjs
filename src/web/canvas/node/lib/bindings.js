@@ -3,8 +3,10 @@
 // CrossJS patch: a prebuilt binary takes precedence over a local build.
 const fs = require('fs')
 const path = require('path')
-const prebuilt = path.join(__dirname, '..', 'prebuilds', `${process.platform}-${process.arch}`, 'canvas.node')
-const bindings = require(fs.existsSync(prebuilt) ? prebuilt : '../build/Release/canvas.node')
+const nativeRoot = path.resolve(__dirname, '../../../../node/canvas')
+const prebuilt = path.join(nativeRoot, 'prebuilds', `${process.platform}-${process.arch}`, 'canvas.node')
+const localBuild = path.join(nativeRoot, 'build/Release/canvas.node')
+const bindings = require(fs.existsSync(prebuilt) ? prebuilt : localBuild)
 
 module.exports = bindings
 

@@ -1,7 +1,7 @@
 /**
  * @module canvas
- * Picks a canvas: the host's own, then the vendored node-canvas (Cairo) if its
- * native binary is present in Node, then the JavaScript renderer.
+ * Browser-compatible Canvas interfaces with host-first selection and an optional
+ * Node/Cairo backend; the dependency-free software renderer is the final fallback.
  */
 import { createOptionalLoader } from "../util/optional-import.mjs";
 import { DOMMatrix, DOMPoint } from "./geometry.js";
@@ -11,16 +11,49 @@ export { DOMMatrix, DOMPoint, SoftwareCanvas, ImageData as SoftwareImageData };
 
 // A variable specifier keeps bundlers from following the Node-only native addon.
 const nativeCanvas = createOptionalLoader();
-const nodeCanvasPath = "../node/vendor/node-canvas/index.js";
+const nodeCanvasPath = "./canvas/node/index.js";
 const importCanvas = () => import(/* @vite-ignore */ /* webpackIgnore: true */ nodeCanvasPath);
 
 export function canvasSupport(target = globalThis) {
+  const element = typeof target.document?.createElement === "function"
+    ? target.document.createElement("canvas")
+    : null;
+  const context = element?.getContext?.("2d");
   return {
     OffscreenCanvas: typeof target.OffscreenCanvas === "function",
-    HTMLCanvasElement: typeof target.document?.createElement === "function",
+    HTMLCanvasElement: !!element && typeof element.getContext === "function",
+    CanvasRenderingContext2D: typeof target.CanvasRenderingContext2D === "function" || !!context,
+    ImageData: typeof target.ImageData === "function",
     DOMMatrix: typeof target.DOMMatrix === "function",
-    DOMPoint: typeof target.DOMPoint === "function"
+    DOMPoint: typeof target.DOMPoint === "function",
+    software: true,
+    node: typeof target.process?.versions?.node === "string"
   };
+}
+
+/**
+ * Probe the optional Cairo backend without making it a requirement for browser
+ * consumers. The returned `cairo` flag means the native addon loaded successfully.
+ * @publicApi
+ * @function detectCanvasFeatures
+ * @param {{ target?: any, importer?: () => Promise<any> }} [options]
+ * @returns {Promise<{ OffscreenCanvas: boolean, HTMLCanvasElement: boolean, CanvasRenderingContext2D: boolean, ImageData: boolean, DOMMatrix: boolean, DOMPoint: boolean, software: boolean, node: boolean, cairo: boolean, cairoVersion: string|null }>}
+ */
+export async function detectCanvasFeatures({ target = globalThis, importer = importCanvas } = {}) {
+  const features = canvasSupport(target);
+  let cairo = false;
+  let cairoVersion = null;
+  if (features.node) {
+    try {
+      const loaded = await importer();
+      const api = loaded?.default || loaded;
+      cairo = typeof api?.createCanvas === "function";
+      cairoVersion = api?.cairoVersion || null;
+    } catch {
+      // The addon is optional: missing binaries or system libraries are normal.
+    }
+  }
+  return { ...features, cairo, cairoVersion };
 }
 
 /**

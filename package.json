@@ -32,7 +32,7 @@
     "docs/LIMITATIONS.md",
     "docs/API.md",
     "docs/EXAMPLES.md",
-    "!src/node/vendor/node-canvas/build/"
+    "!src/node/canvas/build/"
   ],
   "scripts": {
     "build": "node scripts/build.cjs",
@@ -89,7 +89,7 @@
     "test:util": "node scripts/run-util-tests.cjs",
     "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs",
     "test:io": "node --test test/io/*.test.mjs",
-    "build:canvas": "node src/node/vendor/node-canvas/build.cjs",
+    "build:canvas": "node src/node/canvas/build.cjs",
     "test:canvas-native": "node --test test/native/canvas-cairo.mjs"
   },
   "engines": {

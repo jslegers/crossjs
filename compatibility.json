@@ -533,6 +533,18 @@
         "browsers": {}
       },
       "detection": "native-api"
+    },
+    {
+      "id": "web.canvas",
+      "domain": "web",
+      "status": "partial",
+      "notes": "Host-first Canvas API selection, DOMMatrix/DOMPoint, software 2D renderer and optional backend detection; browser-native Canvas is preserved.",
+      "spec": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "support": {
+        "node": {},
+        "browsers": {}
+      },
+      "detection": "native-api"
     }
   ]
 }

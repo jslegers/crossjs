@@ -1,5 +1,5 @@
 'use strict';
-// Compiles the vendored node-canvas addon with node-gyp.
+// Compiles the internalized node-canvas native addon with node-gyp.
 // `--prebuild` also copies the binary to prebuilds/<platform>-<arch>/.
 const fs = require('fs'), path = require('path');
 const { spawnSync } = require('child_process');

@@ -1,10 +1,10 @@
-// Needs the vendored addon (npm run build:canvas). Compares the JavaScript renderer with Cairo.
+// Needs the internalized addon (npm run build:canvas). Compares the JavaScript renderer with Cairo.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { createCanvas, canvasToPNG } from 'crossjs/web/canvas';
 
-const cairo = createRequire(import.meta.url)('../../src/node/vendor/node-canvas/index.js');
+const cairo = createRequire(import.meta.url)('../../src/web/canvas/node/index.js');
 
 const scenes = {
   rects: c => { c.fillStyle = 'rebeccapurple'; c.fillRect(2.5, 3.25, 30, 20); c.clearRect(10, 8, 5, 5); c.lineWidth = 3; c.strokeRect(20, 30, 30, 20); },
@@ -67,7 +67,7 @@ test('Cairo reads PNG produced by the JavaScript renderer', async () => {
   assert.deepEqual([...check.getImageData(299, 99, 1, 1).data], [18, 52, 86, 255]);
 });
 
-test('vendored Cairo canvas renders text', async () => {
+test('Cairo-backed canvas renders text', async () => {
   const context = (await createCanvas(60, 30, { backend: 'cairo' })).getContext('2d');
   context.font = '20px sans-serif';
   context.fillText('Hi', 5, 22);
