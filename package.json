@@ -159,6 +159,12 @@
       "import": "./src/web/polyfills/text-encoding.mjs"
     },
     "./node/stream": {
+      "browser": {
+        "types": "./types/node-stream-browser.d.ts",
+        "require": "./src/node/stream-browser.cjs",
+        "import": "./src/node/stream-browser.mjs"
+      },
+      "types": "./types/node-stream.d.ts",
       "require": "./src/node/stream.cjs",
       "import": "./src/node/stream.mjs"
     },
