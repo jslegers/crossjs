@@ -219,5 +219,23 @@
   ],
   "node.stream/consumers": [
     "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.test": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
+  ],
+  "node.sqlite": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
+  ],
+  "node.sea": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
+  ],
+  "node.test/reporters": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
+  ],
+  "node.inspector/promises": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
+  ],
+  "node.stream/web": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
   ]
 }

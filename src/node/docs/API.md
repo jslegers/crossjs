@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 39.
+Public API entries: 45.
 
 ### Module: `node.assert`
 
@@ -100,6 +100,12 @@ Native Node.js https API passthrough. Browser and worker consumers receive expli
 **Source:** `src/node/inspector.cjs`
 
 Native Node.js inspector API passthrough.
+### Module: `node.inspector_promises`
+
+**Module:** `node.inspector_promises`
+**Source:** `src/node/inspector-promises.cjs`
+
+Native Node.js promise-based inspector API passthrough.
 ### Module: `node.module`
 
 **Module:** `node.module`
@@ -154,6 +160,18 @@ Node.js readline compatibility subset. Provides line-oriented input, prompt/ques
 **Source:** `src/node/repl.cjs`
 
 Native Node.js repl API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.sea`
+
+**Module:** `node.sea`
+**Source:** `src/node/sea.cjs`
+
+Native Node.js Single Executable Applications asset API passthrough.
+### Module: `node.sqlite`
+
+**Module:** `node.sqlite`
+**Source:** `src/node/sqlite.cjs`
+
+Native Node.js SQLite database API passthrough.
 ### Module: `node.stream`
 
 **Module:** `node.stream`
@@ -181,12 +199,31 @@ Native Node.js stream consumption helpers passthrough.
 
 Native Node.js stream promise utilities passthrough.
 
+### Module: `node.stream_web`
+
+**Module:** `node.stream_web`
+**Source:** `src/node/stream-web.cjs`
+
+Native Node.js Web Streams API passthrough.
+
 ### Module: `node.string_decoder`
 
 **Module:** `node.string_decoder`
 **Source:** `src/node/string-decoder.cjs`
 
 StringDecoder compatibility subset. Exports incremental decoding helpers for supported text encodings.
+### Module: `node.test`
+
+**Module:** `node.test`
+**Source:** `src/node/test.cjs`
+
+Native Node.js test runner API passthrough.
+### Module: `node.test_reporters`
+
+**Module:** `node.test_reporters`
+**Source:** `src/node/test-reporters.cjs`
+
+Native Node.js test runner reporter API passthrough.
 ### Module: `node.timers`
 
 **Module:** `node.timers`
