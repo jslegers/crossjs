@@ -600,14 +600,14 @@
       "import": "./src/util/io/bzip2.mjs"
     },
     "./util/tensor": {
-      "types": "./types/util-tensor.d.ts",
-      "require": "./src/util/tensor.cjs",
-      "import": "./src/util/tensor.mjs"
+      "types": "./types/util-ml.d.ts",
+      "require": "./src/util/ml/index.cjs",
+      "import": "./src/util/ml/index.mjs"
     },
     "./util/ml": {
       "types": "./types/util-ml.d.ts",
-      "require": "./src/util/ml.cjs",
-      "import": "./src/util/ml.mjs"
+      "require": "./src/util/ml/index.cjs",
+      "import": "./src/util/ml/index.mjs"
     },
     "./es/*": {
       "require": "./src/es/*.cjs",
