@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 
 import { createURLPattern, getURLPattern, urlSupport } from "../../src/web/url.js";
 import {
-  URLPattern as VendoredURLPattern,
+  URLPattern as PolyfillURLPattern,
   createURLPatternFull,
   installURLPattern
 } from "../../src/web/urlpattern-full.js";
 
-test("URLPattern helper falls back to the vendored standards implementation", () => {
+test("URLPattern helper falls back to the library-owned standards implementation", () => {
   const pattern = createURLPattern({ pathname: "/users/:id" }, {});
-  assert.ok(pattern instanceof VendoredURLPattern);
+  assert.ok(pattern instanceof PolyfillURLPattern);
   assert.equal(pattern.test("https://example.test/users/42"), true);
   assert.equal(pattern.test("https://example.test/other/42"), false);
   assert.equal(pattern.exec("https://example.test/users/42").pathname.groups.id, "42");
@@ -25,7 +25,7 @@ test("URLPattern supports full pattern syntax and baseURL resolution", () => {
   );
 });
 
-test("native URLPattern is preferred over the vendored implementation", () => {
+test("native URLPattern is preferred over the library-owned implementation", () => {
   class NativeURLPattern {
     constructor(input) { this.input = input; }
   }
@@ -37,7 +37,7 @@ test("native URLPattern is preferred over the vendored implementation", () => {
 test("installURLPattern installs only when the target has no native implementation", () => {
   const target = {};
   assert.deepEqual(installURLPattern(target), { installed: ["URLPattern"] });
-  assert.equal(target.URLPattern, VendoredURLPattern);
+  assert.equal(target.URLPattern, PolyfillURLPattern);
   assert.deepEqual(installURLPattern(target), { installed: [] });
 
   class NativeURLPattern {}
@@ -46,7 +46,7 @@ test("installURLPattern installs only when the target has no native implementati
   assert.equal(nativeTarget.URLPattern, NativeURLPattern);
 });
 
-test("urlSupport reports the vendored URLPattern fallback as available", () => {
+test("urlSupport reports the library-owned URLPattern fallback as available", () => {
   const support = urlSupport({
     URL: globalThis.URL,
     URLSearchParams: globalThis.URLSearchParams

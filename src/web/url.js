@@ -1,6 +1,6 @@
 /**
  * URL and URLPattern compatibility helpers.
- * Prefer native constructors and fall back to CrossJS's vendored
+ * Prefer native constructors and fall back to CrossJS's library-owned
  * standards-oriented URLPattern implementation.
  */
 import { URLPattern as PolyfillURLPattern } from "./urlpattern-full.js";
@@ -31,7 +31,7 @@ export function getURLPattern(target = globalThis) {
 
 /**
  * Create a URLPattern using the native implementation when available and
- * the vendored polyfill otherwise. Constructor errors are deliberately
+ * the library-owned polyfill otherwise. Constructor errors are deliberately
  * propagated instead of silently degrading to a weaker matcher.
  */
 export function createURLPattern(init, target = globalThis) {
