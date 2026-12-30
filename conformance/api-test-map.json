@@ -138,5 +138,8 @@
     "test/web/node-path-os-fallback.test.mjs",
     "test/node/esm-parity.test.mjs",
     "test/node/adapter-edge-coverage.test.cjs"
+  ],
+  "node.worker_threads": [
+    "test/node/worker-threads-native-parity.test.mjs"
   ]
 }

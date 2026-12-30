@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 14.
+Public API entries: 15.
 
 ### Module: `node.assert`
 
@@ -88,3 +88,9 @@ Node-compatible timers with browser fallbacks. Exposes timeout, interval and imm
 **Source:** `src/node/util.cjs`
 
 Node util compatibility layer. Provides Node-style object inspection and printf formatting, circular references, custom inspection hooks, type predicates, callback adapters, deep equality, argument parsing and MIME helpers.
+### Module: `node.worker_threads`
+
+**Module:** `node.worker_threads`
+**Source:** `src/node/worker_threads.cjs`
+
+Native Node.js worker_threads API passthrough. Browser and worker consumers receive the explicitly scoped Web Worker facade.
