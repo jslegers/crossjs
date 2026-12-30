@@ -90,7 +90,7 @@ Runnable examples are indexed in [docs/EXAMPLES.md](docs/EXAMPLES.md). Each comp
 
 ## Web and Canvas
 
-Web APIs are implemented or adapted by CrossJS's own `src/web` modules. Native browser APIs are preferred whenever available.
+Web APIs are implemented or adapted by CrossJS's own `src/web` modules. Native browser APIs are preferred whenever available. `crossjs/web/webrtc` uses the browser's native WebRTC constructors or the bundled `@webrtc-node/webrtc` backend on Node.js 20+. The Node backend supports peer connections and data channels; it does not implement media tracks, transceivers, audio or video. Its native binaries are packaged locally, with no install-time or runtime downloads.
 
 `crossjs/web/canvas` selects a host canvas implementation, the optional Cairo-backed node-canvas build in Node.js, or the JavaScript renderer:
 
@@ -123,7 +123,7 @@ CrossJS intentionally does not implement every browser API or the complete brows
 
 - Full DOM/CSSOM, layout and paint; a complete HTML5 parser.
 - Full Canvas 2D/WebGL/WebGPU engines and Web Audio/media codecs.
-- WebRTC, Push API, Service Worker runtime and SharedWorker.
+- WebRTC media tracks, transceivers, audio/video, Push API, Service Worker runtime and SharedWorker.
 - Full IndexedDB, WHATWG Streams edge cases and URL Pattern conformance.
 - Full WASI runtime, embedded Wasmtime/Dawn binaries and a pure-JavaScript SubtleCrypto suite.
 - Payment Request, Credential Management, Bluetooth/USB/Serial/HID, WebXR and full File System Access.
