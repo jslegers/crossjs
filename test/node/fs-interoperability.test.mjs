@@ -17,6 +17,9 @@ for (const [format, createAdapter] of [
     const fs = createAdapter(vfs);
     fs.writeFileSync('/message.txt', 'hello', { encoding: 'utf8' });
     assert.equal(fs.readFileSync('/message.txt', { encoding: 'utf8' }), 'hello');
+    fs.writeFileSync('/latin1.txt', '\u0080', { encoding: 'latin1' });
+    assert.equal(fs.readFileSync('/latin1.txt', { encoding: 'latin1' }), '\u0080');
+    assert.ok(fs.readFileSync('/latin1.txt', { encoding: 'buffer' }) instanceof Uint8Array);
     assert.equal(new TextDecoder().decode(await fs.readFile('/message.txt')), 'hello');
     assert.equal(await fs.readFile('/message.txt', { encoding: 'utf8' }), 'hello');
 
