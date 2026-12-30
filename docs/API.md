@@ -1369,6 +1369,7 @@ Create a GPU.js instance.
 **Parameters**
 
 - `{object} [options]`
+- `{(specifier:string)=>Promise<any>} [importer]`
 
 **Returns:** {Promise<GPU>}
 
@@ -1378,6 +1379,10 @@ Create a GPU.js instance.
 **Source:** `src/util/gpu.cjs`
 
 Lazily load the optional GPU.js package.
+
+**Parameters**
+
+- `{(specifier:string)=>Promise<any>} [importer]`
 
 **Returns:** {Promise<object|null>}
 
@@ -1845,6 +1850,7 @@ Install and return a Dawn-backed GPU provider on a target.
 
 - `{object} [target]`
 - `{string[]} [options]`
+- `{(specifier:string)=>Promise<any>} [importer]`
 
 **Returns:** {Promise<GPU|null>}
 
@@ -1867,6 +1873,10 @@ Resolve a target's WebGPU provider.
 **Source:** `src/util/webgpu.cjs`
 
 Lazily load the optional Dawn Node binding.
+
+**Parameters**
+
+- `{(specifier:string)=>Promise<any>} [importer]`
 
 **Returns:** {Promise<object|null>}
 
