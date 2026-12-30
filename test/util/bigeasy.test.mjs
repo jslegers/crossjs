@@ -88,8 +88,9 @@ test('Alan Gutierrez packages and their private runtime closure are internalized
   const vendor = new URL('../../vendor/node_modules/', import.meta.url);
   const internal = new URL('../../src/util/bigeasy/node_modules/', import.meta.url);
   for (const name of names) {
-    assert.equal(fs.existsSync(new URL(name + '/', vendor)), false, name + ' is absent from vendor');
-    assert.ok(fs.existsSync(new URL(name + '/', internal)), name + ' is internalized');
+    const packageName = name === 'bTree' ? 'b-tree' : name === 'hashFnv' ? 'hash.fnv' : name;
+    assert.equal(fs.existsSync(new URL(packageName + '/', vendor)), false, packageName + ' is absent from vendor');
+    assert.ok(fs.existsSync(new URL(packageName + '/', internal)), packageName + ' is internalized');
   }
   for (const name of ['nop', 'sprintf-js', 'stacktrace-parser', 'errno', 'prr', 'destructible']) {
     assert.equal(fs.existsSync(new URL(name + '/', vendor)), false, name + ' helper is absent from vendor');

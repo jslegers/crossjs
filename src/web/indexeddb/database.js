@@ -2,7 +2,7 @@ const { DBObjectStore } = require('./store')
 const { DBRequest } = require('./request')
 const { DBTransaction } = require('./transaction')
 
-const Queue = require('../../../vendor/node_modules/avenue')
+const Queue = require('../../util/bigeasy/node_modules/avenue')
 
 const Loop = require('./loop')
 
