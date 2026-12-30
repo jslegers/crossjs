@@ -1,5 +1,4 @@
 // GENERATED from src/es/array-to-spliced.cjs by scripts/generate-esm.cjs. Do not edit.
-import ____array from '../util/array.mjs';
 const module = { exports: {} };
 // Wrapped so the CommonJS declarations cannot collide with the export names below.
 (function (module, exports) {
@@ -8,11 +7,47 @@ const module = { exports: {} };
  * @module es.array-to-spliced
  * @publicApi
  */
-var array=____array,method=array.__polyfillMethods.toSpliced;
-function toSpliced(receiver){return array.arrayToSpliced.apply(null,[receiver].concat(Array.prototype.slice.call(arguments,1)));}
-function detect(g){return !!(g.Array&&g.Array.prototype&&typeof g.Array.prototype.toSpliced==='function');}
-function install(g){g=g||globalThis;if(!g.Array||!g.Array.prototype)return;if(!detect(g))Object.defineProperty(g.Array.prototype,'toSpliced',{value:method,configurable:true,writable:true});return g.Array.prototype.toSpliced;}
-module.exports={toSpliced:toSpliced,detect:detect,install:install};
+function toObject(value) {
+  if (value === null || value === undefined) throw new TypeError('Array.prototype.toSpliced called on null or undefined');
+  return Object(value);
+}
+function toIntegerOrInfinity(value) {
+  const number = Number(value);
+  if (number !== number || number === 0) return 0;
+  if (number === Infinity || number === -Infinity) return number;
+  return number < 0 ? Math.ceil(number) : Math.floor(number);
+}
+function toLength(value) {
+  const length = toIntegerOrInfinity(value);
+  if (length <= 0) return 0;
+  return Math.min(length, 9007199254740991);
+}
+function toSpliced(receiver) {
+  const object = toObject(receiver), length = toLength(object.length), args = Array.prototype.slice.call(arguments, 1);
+  const relativeStart = toIntegerOrInfinity(args[0]);
+  const actualStart = relativeStart === -Infinity ? 0 : relativeStart < 0 ? Math.max(length + relativeStart, 0) : Math.min(relativeStart, length);
+  let actualDeleteCount;
+  if (args.length === 0) actualDeleteCount = 0;
+  else if (args.length === 1) actualDeleteCount = length - actualStart;
+  else actualDeleteCount = Math.min(Math.max(toIntegerOrInfinity(args[1]), 0), length - actualStart);
+  const insertCount = Math.max(args.length - 2, 0), newLength = length + insertCount - actualDeleteCount;
+  if (newLength > 9007199254740991) throw new TypeError('Invalid array length');
+  const result = new Array(newLength);
+  let target = 0, index = 0;
+  for (; index < actualStart; index++) result[target++] = object[index];
+  for (index = 2; index < args.length; index++) result[target++] = args[index];
+  for (index = actualStart + actualDeleteCount; index < length; index++) result[target++] = object[index];
+  return result;
+}
+function method() { return toSpliced.apply(undefined, [this].concat(Array.prototype.slice.call(arguments))); }
+function detect(g) { return !!(g && g.Array && g.Array.prototype && typeof g.Array.prototype.toSpliced === 'function'); }
+function install(g) {
+  g = g || globalThis;
+  if (!g.Array || !g.Array.prototype) return;
+  if (!detect(g)) Object.defineProperty(g.Array.prototype, 'toSpliced', { configurable: true, writable: true, value: method });
+  return g.Array.prototype.toSpliced;
+}
+module.exports = { toSpliced, detect, install };
 })(module, module.exports);
 
 export default module.exports;
