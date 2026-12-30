@@ -17,7 +17,7 @@ for (const [format, createAdapter] of [
     const fs = createAdapter(vfs);
     fs.writeFileSync('/message.txt', 'hello', { encoding: 'utf8' });
     assert.equal(fs.readFileSync('/message.txt', { encoding: 'utf8' }), 'hello');
-    assert.equal(await fs.readFile('/message.txt'), 'hello');
+    assert.equal(new TextDecoder().decode(await fs.readFile('/message.txt')), 'hello');
     assert.equal(await fs.readFile('/message.txt', { encoding: 'utf8' }), 'hello');
 
     const callbackResult = await new Promise((resolve, reject) => {
