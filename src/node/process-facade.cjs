@@ -1,7 +1,4 @@
-/**
- * Internal factory for the constrained browser/worker process facade.
- * @module node.process-facade
- */
+/** Internal factory for the constrained browser/worker process facade. */
 'use strict';
 
 function unavailable(name){

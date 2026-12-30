@@ -109,12 +109,12 @@ test('process facade factory covers timing, scheduling, events and unavailable o
     assert.equal(facade.eventNames().length, 0, kind);
 
     const warnings = [];
-    facade.on('warning', warning => warnings.push(warning));
+    const warning = new Error('warning object');
+    facade.on('warning', value => warnings.push(value));
     const previousWarn = console.warn;
     console.warn = () => {};
     try {
       facade.emitWarning('compat warning');
-      const warning = new Error('warning object');
       facade.emitWarning(warning);
     } finally {
       console.warn = previousWarn;
