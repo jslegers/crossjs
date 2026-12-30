@@ -556,7 +556,7 @@ Prefer native Headers when present.
 
 ### `http-adapters.js` (http-adapters)
 
-Optional Node HTTP adapters. CrossJS owns its Web API behavior. Network transports are host-native first; Undici is an optional external adapter and is never bundled.
+Vendored Node HTTP adapters. CrossJS owns its Web API behavior. Network transports are host-native first; Undici is loaded from CrossJS's vendored source.
 
 **Functions:** `loadExternalUndici`, `getExternalUndiciFetch`, `getExternalUndiciWebSocket`, `resetExternalUndiciCache`
 
