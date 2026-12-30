@@ -28,8 +28,8 @@ const ASYNC_METHODS = [
 ];
 
 function encodingOf(options) {
-  if (typeof options === 'string') return options;
-  return options && options.encoding != null ? options.encoding : null;
+  if (typeof options === 'string') return options === 'buffer' ? null : options;
+  return options && options.encoding != null && options.encoding !== 'buffer' ? options.encoding : null;
 }
 function encodeString(value, encoding) {
   const name = String(encoding || 'utf8').toLowerCase().replace(/[-_]/g, '');
@@ -40,6 +40,17 @@ function encodeString(value, encoding) {
     return out;
   }
   throw Object.assign(new TypeError('Unsupported VirtualFS string encoding: ' + encoding), { code: 'ERR_INVALID_ARG_VALUE' });
+}
+function decodeBytes(bytes, encoding) {
+  const name = String(encoding || 'utf8').toLowerCase().replace(/[-_]/g, '');
+  if (name === 'ascii' || name === 'latin1' || name === 'binary') {
+    let output = '';
+    for (let i = 0; i < bytes.length; i++) output += String.fromCharCode(bytes[i] & (name === 'ascii' ? 0x7f : 0xff));
+    return output;
+  }
+  if (name === 'utf8' || name === 'utf') return new TextDecoder('utf-8').decode(bytes);
+  if (name === 'utf16le' || name === 'ucs2') return new TextDecoder('utf-16le').decode(bytes);
+  return new TextDecoder(encoding).decode(bytes);
 }
 function asBytes(chunk, encoding) {
   if (typeof chunk === 'string') return encodeString(chunk, encoding);
@@ -57,7 +68,12 @@ function createFsAdapter(vfs) {
 
   if (api.readFileSync) {
     const read = api.readFileSync;
-    api.readFileSync = (path, options) => read(path, encodingOf(options));
+    api.readFileSync = (path, options) => {
+      const encoding = encodingOf(options);
+      if (!encoding) return read(path);
+      const bytes = read(path);
+      return typeof bytes === 'string' ? bytes : decodeBytes(bytes, encoding);
+    };
   }
   if (api.writeFileSync) {
     const write = api.writeFileSync;
