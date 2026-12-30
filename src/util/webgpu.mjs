@@ -74,23 +74,20 @@ async function requestGPUDevice(adapter, descriptor = {}) {
  * @returns {Promise<object|null>}
  */
 async function loadDawn(importer = specifier => import(specifier)) {
-  const candidates = ['webgpu', 'webgpu-node', 'node-dawn'];
-  for (const name of candidates) {
-    try {
-      const module = await importer(name);
-      if (typeof module.create === 'function') {
-        return { module, source: name, kind: 'dawn-node', create: module.create, globals: module.globals || {} };
-      }
-      if (typeof module.createGPU === 'function') {
-        return { module, source: name, kind: 'webgpu-node', createGPU: module.createGPU, installGlobals: module.installGlobals };
-      }
-      const gpu = module.gpu || module.default && module.default.gpu;
-      if (gpu) return { module, source: name, kind: 'gpu-export', gpu };
-    } catch {
-      // Optional peer not installed or native binding unavailable; try the next provider.
+  // Dawn is shipped with CrossJS. Never resolve a consumer-installed package
+  // or trigger a package-manager/network fallback at runtime.
+  if (typeof process === 'undefined' || !process.versions || !process.versions.node) return null;
+  const source = '../../vendor/node_modules/webgpu/index.js';
+  try {
+    const module = await importer(source);
+    if (typeof module.create !== 'function') {
+      throw new TypeError('Vendored Dawn wrapper does not expose create()');
     }
+    return { module, source: 'crossjs:vendor/webgpu', kind: 'dawn-node', create: module.create, globals: module.globals || {} };
+  } catch (error) {
+    if (error && (error.code === 'MODULE_NOT_FOUND' || error.code === 'ERR_MODULE_NOT_FOUND')) return null;
+    throw error;
   }
-  return null;
 }
 
 function setNavigatorGPU(target, gpu) {
