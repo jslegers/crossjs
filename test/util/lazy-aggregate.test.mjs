@@ -12,7 +12,8 @@ test('CommonJS utility aggregate exposes the full key surface without eager modu
   assert.ok(keys.includes('parseCSV'));
   assert.equal(require.cache[require.resolve('../../src/util/gpu.cjs')], undefined);
   assert.equal(require.cache[require.resolve('../../src/util/io/index.cjs')], undefined);
-  assert.deepEqual([...util.range(1, 3)], [1, 2, 3]);
+  const commonRange = [...util.range(1, 3)];
+  assert.deepEqual(commonRange, [1, 2, 3]);
   assert.ok(require.cache[require.resolve('../../src/util/array.cjs')]);
   assert.equal(require.cache[require.resolve('../../src/util/gpu.cjs')], undefined);
 });
@@ -25,5 +26,7 @@ test('ESM utility loader imports and caches only selected modules', async () => 
   const selected = await loadUtils(['string']);
   assert.equal(typeof selected.camelCase, 'function');
   assert.equal(selected.range, undefined);
+  const commonArray = require('../../src/util/array.cjs');
+  assert.deepEqual([...first.range(1, 3)], [...commonArray.range(1, 3)]);
   await assert.rejects(loadUtilModule('not-a-module'), RangeError);
 });
