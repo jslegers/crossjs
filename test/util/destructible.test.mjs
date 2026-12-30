@@ -43,3 +43,66 @@ test("Destructible exposes countdown and progress controls", async () => {
   await lifecycle.promise;
   assert.equal(lifecycle.destroyed, true);
 });
+
+
+test("Destructible drains active ephemeral work before resolving drain", async () => {
+  const lifecycle = new Destructible("drain-test");
+  let finish;
+  const work = lifecycle.ephemeral("work", () => new Promise(resolve => { finish = resolve; }));
+  let drained = false;
+  const draining = lifecycle.drain().then(() => { drained = true; });
+
+  await Promise.resolve();
+  assert.equal(drained, false);
+  finish("done");
+  await work;
+  await draining;
+  assert.equal(drained, true);
+
+  lifecycle.destroy();
+  await lifecycle.promise;
+});
+
+test("destroying a parent destroys child destructibles and runs child cleanup", async () => {
+  const parent = new Destructible("parent-test");
+  const child = parent.ephemeral("child-test");
+  const events = [];
+  child.destruct(() => events.push("child-cleanup"));
+
+  parent.destroy();
+  await parent.promise;
+
+  assert.equal(child.destroyed, true);
+  assert.deepEqual(events, ["child-cleanup"]);
+});
+
+test("ephemeral failures reject the lifecycle and invoke panic handlers", async () => {
+  const lifecycle = new Destructible("failure-test");
+  let panics = 0;
+  lifecycle.panic(() => { panics++; });
+  lifecycle.ephemeral("failing-task", () => Promise.reject(new Error("task failed")));
+
+  await assert.rejects(lifecycle.promise, /ERRORED|task failed/);
+  assert.equal(lifecycle.destroyed, true);
+  assert.equal(lifecycle.errored, true);
+  assert.equal(panics, 1);
+});
+
+test("durable work that exits before destruction is reported as an error", async () => {
+  const lifecycle = new Destructible("durable-test");
+  lifecycle.durable("server", Promise.resolve());
+
+  await assert.rejects(lifecycle.promise, /DURABLE|durable/i);
+  assert.equal(lifecycle.destroyed, true);
+});
+
+test("clear accepts a collection of cleanup handles", async () => {
+  const lifecycle = new Destructible("clear-many-test");
+  const calls = [];
+  const first = lifecycle.destruct(() => calls.push("first"));
+  const second = lifecycle.destruct(() => calls.push("second"));
+  lifecycle.clear([first, second]);
+  lifecycle.destroy();
+  await lifecycle.promise;
+  assert.deepEqual(calls, []);
+});
