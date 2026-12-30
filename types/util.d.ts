@@ -148,8 +148,7 @@ export declare function createFileAdapter(fs: {
 }): FileAdapter;
 
 
-export declare function min(values: Iterable<number>): number | null;
-export declare function max(values: Iterable<number>): number | null;
+export declare function mean(values: Iterable<number>): number | null;
 export declare function median(values: Iterable<number>): number | null;
 export declare function mode<T>(values: Iterable<T>): T | null;
 export declare function variance(values: Iterable<number>, options?: { sample?: boolean }): number | null;
