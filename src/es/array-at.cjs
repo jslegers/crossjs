@@ -23,14 +23,14 @@ function toLength(value) {
   if (length <= 0) return 0;
   return Math.min(length, 9007199254740991);
 }
-function at(index) {
+const at = { at(index) {
   const object = toObject(this);
   const length = toLength(object.length);
   let relativeIndex = toIntegerOrInfinity(index);
   if (relativeIndex < 0) relativeIndex += length;
   if (relativeIndex < 0 || relativeIndex >= length) return undefined;
   return object[relativeIndex];
-}
+} }.at;
 function detect(g) { return !!(g && g.Array && g.Array.prototype && typeof g.Array.prototype.at === 'function'); }
 function install(g) {
   g = g || globalThis;
