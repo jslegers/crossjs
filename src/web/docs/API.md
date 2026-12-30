@@ -1099,19 +1099,23 @@ Report native WebGPU capability without loading a native backend.
 #### tryLoadDawn
 
 ```
-Load the optional Dawn Node binding without making it a package dependency. */
+Try to load a Dawn-backed Node binding (npm package webgpu from dawn-gpu/node-webgpu).
+Does not download or vendor native binaries.
+/
 ```
 
 #### installDawnGpu
 
 ```
-Install Dawn on a Node target without overwriting existing WebGPU globals. */
+Install Dawn globals onto a target (Node) when an optional provider is present.
+Existing native navigator.gpu providers are never overwritten.
+/
 ```
 
 #### resolveWebGpu
 
 ```
-Resolve an existing browser/Node WebGPU provider, optionally loading Dawn in Node. */
+Resolve a native browser or optional Node Dawn WebGPU provider. */
 ```
 
 #### requestWebGpuDevice
