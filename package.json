@@ -670,6 +670,11 @@
       "types": "./types/util-gpu.d.ts",
       "require": "./src/util/gpu.cjs",
       "import": "./src/util/gpu.mjs"
+    },
+    "./util/destructible": {
+      "types": "./types/util-destructible.d.ts",
+      "require": "./src/util/destructible.cjs",
+      "import": "./src/util/destructible.mjs"
     }
   },
   "sideEffects": false,

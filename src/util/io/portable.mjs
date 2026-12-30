@@ -477,11 +477,16 @@ function compressionCodec(codec) {
   return aliases[name] || name;
 }
 
-function compressionZlib() {
+async function compressionZlib() {
   try {
-    return typeof process !== 'undefined' && typeof process.getBuiltinModule === 'function'
-      ? process.getBuiltinModule('node:zlib') : null;
-  } catch (_) { return null; }
+    if (typeof process === 'undefined') return null;
+    if (typeof process.getBuiltinModule === 'function') return process.getBuiltinModule('node:zlib');
+    if (process.versions && process.versions.node) {
+      const zlibSpecifier = 'node:zlib';
+      return await import(zlibSpecifier);
+    }
+  } catch (_) {}
+  return null;
 }
 
 
@@ -585,7 +590,7 @@ async function transformBytes(input, format, direction, options = {}) {
   if (codec === 'UNCOMPRESSED') return new Uint8Array(bytes);
   // An injected realm is authoritative: do not silently fall back to the host Node codecs.
   const runtimeGlobal = options.global || globalThis;
-  const zlib = options.global ? null : compressionZlib();
+  const zlib = options.global ? null : await compressionZlib();
   const method = direction === 'compress' ? 'compress' : 'decompress';
   const nodeMethods = {
     GZIP: ['gzipSync', 'gunzipSync'],
@@ -596,7 +601,13 @@ async function transformBytes(input, format, direction, options = {}) {
     ZSTD: ['zstdCompressSync', 'zstdDecompressSync']
   };
   if (codec === 'SNAPPY' || codec === 'LZ4' || codec === 'LZ4RAW') {
-    const output = codec === 'SNAPPY' ? decompressSnappy(bytes, options.outputLength) : codec === 'LZ4' ? decompressLz4(bytes, options.outputLength) : decompressLz4Raw(bytes, options.outputLength);
+    const expectedLength = codec === 'SNAPPY'
+      ? (options.outputLength == null ? snappyOutputLength(bytes) : options.outputLength)
+      : options.outputLength;
+    if (options.maxBytes != null && expectedLength != null && expectedLength > options.maxBytes) {
+      throw new RangeError('Output exceeds maxBytes (' + options.maxBytes + ')');
+    }
+    const output = codec === 'SNAPPY' ? decompressSnappy(bytes, expectedLength) : codec === 'LZ4' ? decompressLz4(bytes, expectedLength) : decompressLz4Raw(bytes, expectedLength);
     if (options.maxBytes != null && output.byteLength > options.maxBytes) throw new RangeError('Output exceeds maxBytes (' + options.maxBytes + ')');
     return output;
   }

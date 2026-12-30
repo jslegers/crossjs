@@ -1,57 +1,65 @@
 # Third-party acknowledgements
 
-## Vendored (shipped in this package)
+## Vendored and internalized (shipped in this package)
 
-### undici 8.x — https://github.com/nodejs/undici
+### Undici 6.21.3 — https://github.com/nodejs/undici
 - **License:** MIT
-- **Location:** `src/web/vendor/undici/`
-- **Copyright:** Matteo Collina and Undici contributors
-- **Used for:** Node.js `fetch`, `Request`, `Response`, `Headers`, `FormData`, `WebSocket` when globals are missing
-- Full LICENSE file retained under `vendor/undici/LICENSE`
+- **Location:** `vendor/node_modules/undici/`
+- **Used for:** Node.js HTTP adapters and the embedded llhttp WASM implementation.
+- The complete package source and license are retained under the vendor directory and loaded directly by CrossJS.
 
-## Design-informed pure JS (original CrossJS code)
+### Dawn Node WebGPU 0.6.2 — https://github.com/dawn-gpu/node-webgpu
+- **Wrapper license:** BSD-3-Clause (Dawn & Tint Authors)
+- **Wrapper location:** `src/web/webgpu/node.mjs`
+- **Native artifacts:** `binaries/webgpu/dist/`
+- The Node wrapper and GPUDevice buffer-unmapping patch are internalized. The five pinned platform binaries are fetched and hash/size-verified during package creation, then shipped in the package. Installation and runtime never download or compile binaries; GPU drivers and the host graphics stack remain system requirements.
 
-| Area | Reference | License |
-|------|-----------|---------|
-| Streams utilities / minimal engine | [web-streams-polyfill](https://github.com/MattiasBuelens/web-streams-polyfill) | MIT |
-| FormData | [jimmywarting/FormData](https://github.com/jimmywarting/FormData) | MIT |
-| Blob | [eligrey/Blob.js](https://github.com/eligrey/Blob.js) | MIT |
-| URLPattern | [kenchris/urlpattern-polyfill](https://github.com/kenchris/urlpattern-polyfill) | MIT |
-| Minimal DOM | [linkedom](https://github.com/WebReflection/linkedom) | MIT |
-| Deno patterns | [denoland/deno](https://github.com/denoland/deno) | MIT |
-
-## Not vendored
-
-### Wasmtime — https://github.com/bytecodealliance/wasmtime
-Native Rust runtime. Use host WebAssembly + WASI, or Wasmtime CLI on PATH.
-
-### Playwright — not a DOM implementation
-Automates real browsers; cannot provide a pure-JS DOM.
-
-### jsdom — not vendored
-Large incomplete browser engine reimplementation; use external if needed.
-
-
-### Dawn / wgpu — NOT vendored
-- [Dawn](https://github.com/google/dawn) (C++, Google) — native WebGPU
-- [wgpu](https://github.com/gfx-rs/wgpu) (Rust) — native WebGPU
-- Node binding: [npm `webgpu`](https://github.com/dawn-gpu/node-webgpu) (optional consumer install)
-- CrossJS only detects/loads these if the user installs them; binaries are not shipped in this package.
-
-### Dawn Node WebGPU — https://github.com/dawn-gpu/node-webgpu
-- **Package:** `webgpu`
+### GPU.js 2.24.2 — https://github.com/gpujs/gpu.js
 - **License:** MIT
-- **Used for:** Optional Node.js Dawn native WebGPU provider; loaded lazily by `util/webgpu` and exposed through `web/webgpu`.
-- Native Dawn binaries are not vendored or installed as required dependencies.
+- **Location:** `src/util/gpu/vendor.js`
+- **Used for:** Bundled GPU compute kernels with CPU, WebGL, WebGL2, WebGPU and WebAssembly backends where supported by the host.
+- The runtime is loaded from CrossJS source; no consumer-installed `gpu.js` package is required.
 
-### GPU.js — https://github.com/gpujs/gpu.js
-- **Package:** `gpu.js`
+### gpu-mock.js 1.4.1 — https://github.com/gpujs/gpu-mock.js
 - **License:** MIT
-- **Used for:** Optional GPU compute kernels with WebGPU, WebGL, WebAssembly, and CPU backends; loaded lazily through `util/gpu`.
-- GPU.js remains an optional consumer dependency to avoid imposing native graphics toolchains on all installations.
+- **Location:** Incorporated into `src/util/gpu.cjs`
+- **Used for:** Deterministic CPU-backed mock kernels compatible with the GPU.js kernel API.
+
+### Destructible 7.0.0-alpha.72 — https://github.com/bigeasy/destructible
+- **License:** MIT
+- **Location:** `src/util/destructible/`
+- **Used for:** Structured asynchronous lifecycle, cancellation and cleanup coordination.
+- Its runtime helper closure (Interrupt, Perhaps, Extant, Nop, Keyify, sprintf-js and stacktrace-parser) is copied under the private implementation directory with upstream license notices retained. It is exposed through the Node-only `crossjs/util/destructible` subpath and is not loaded by the browser-safe util aggregate.
+
+## Not yet internalized
 
 ### IndexedDB — https://github.com/bigeasy/indexeddb
 - **Package:** `indexeddb` 0.0.1
 - **License:** MIT
-- **Used for:** Optional persistent Node.js IndexedDB-compatible backend. Browser environments continue to use their native IndexedDB implementation.
-- The upstream Node backend also requires `destructible`; consumers opt in by installing both packages. Its upstream manifest includes a substantial legacy dependency tree (including jsdom), so it is intentionally not installed by CrossJS.
+- **Used for:** Optional persistent Node.js IndexedDB-compatible backend. Browser environments continue to use native IndexedDB.
+- The Node adapter still resolves the `indexeddb` package through its injected importer. Its lifecycle manager is now bundled Destructible; consumers no longer need to install `destructible`.
+
+### B-tree / Strata — https://github.com/bigeasy/strata
+- **Package:** `b-tree` 2.0.0-alpha.128
+- **License:** MIT
+- **Location:** `vendor/node_modules/b-tree/`
+- This is a Node.js filesystem-backed storage engine with 14 direct runtime dependencies and a larger transitive closure. It remains in the vendor tree pending a dedicated dependency, licensing and API audit; if exposed, it should use a Node-only package subpath rather than the cross-platform util aggregate.
+
+## Native or development-only requirements
+
+### Dawn / wgpu engines
+- Dawn's C++ engine is represented by the precompiled Node addon artifacts listed above; CrossJS does not ship a Dawn source checkout or build toolchain.
+- The Rust `wgpu` engine is not bundled.
+- Host GPU drivers and the platform graphics stack are required for native GPU execution.
+
+### Wasmtime — https://github.com/bytecodealliance/wasmtime
+Native Rust runtime. Use host WebAssembly + WASI, or Wasmtime CLI on PATH.
+
+### Playwright
+Browser automation framework, not a DOM implementation.
+
+### jsdom
+Not vendored; large browser-engine reimplementation with a substantial dependency tree.
+
+### node-addon-api
+Build-time-only dependency for the optional native Canvas addon; not a production runtime dependency.

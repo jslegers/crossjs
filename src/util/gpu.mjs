@@ -1,47 +1,376 @@
 // GENERATED from src/util/gpu.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
+
 /**
- * Optional GPU.js integration. GPU.js is loaded only when requested.
+ * CrossJS GPU.js and deterministic CPU mock integration.
+ * The upstream GPU.js runtime is vendored in this component; no runtime
+ * package resolution or network access is required.
  * @publicApi
  * @module util.gpu
  */
+
 /**
- * Lazily load the optional GPU.js package.
+ * Resolve the upstream gpu-mock.js implementation in an isolated module scope.
+ * @private
+ */
+/* c8 ignore start -- upstream gpu-mock.js implementation */
+// gpu-mock.js is upstream vendored implementation; wrapper APIs below remain covered.
+/* c8 ignore start */
+const mockModule = { exports: {} };
+(function (module, exports) {
+function setupArguments(args) {
+  const newArguments = new Array(args.length);
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg.toArray) {
+      newArguments[i] = arg.toArray();
+    } else {
+      newArguments[i] = arg;
+    }
+  }
+  return newArguments;
+}
+
+function mock1D() {
+  const args = setupArguments(arguments);
+  let row = null;
+  for (let x = 0; x < this.output.x; x++) {
+    this.thread.x = x;
+    this.thread.y = 0;
+    this.thread.z = 0;
+    const value = this._fn.apply(this, args);
+    if (row === null) {
+      // an array-returning kernel yields a Float32Array per thread, like the
+      // real backends; a number-returning kernel yields a flat Float32Array
+      row = typeof value === 'number' || typeof value === 'boolean' ? new Float32Array(this.output.x) : new Array(this.output.x);
+    }
+    row[x] = typeof value === 'object' ? new Float32Array(value) : value;
+  }
+  return row;
+}
+
+function mock2D() {
+  const args = setupArguments(arguments);
+  const matrix = new Array(this.output.y);
+  for (let y = 0; y < this.output.y; y++) {
+    let row = null;
+    for (let x = 0; x < this.output.x; x++) {
+      this.thread.x = x;
+      this.thread.y = y;
+      this.thread.z = 0;
+      const value = this._fn.apply(this, args);
+      if (row === null) {
+        row = typeof value === 'number' || typeof value === 'boolean' ? new Float32Array(this.output.x) : new Array(this.output.x);
+      }
+      row[x] = typeof value === 'object' ? new Float32Array(value) : value;
+    }
+    matrix[y] = row;
+  }
+  return matrix;
+}
+
+function mock2DGraphical() {
+  const args = setupArguments(arguments);
+  for (let y = 0; y < this.output.y; y++) {
+    for (let x = 0; x < this.output.x; x++) {
+      this.thread.x = x;
+      this.thread.y = y;
+      this.thread.z = 0;
+      this._fn.apply(this, args);
+    }
+  }
+}
+
+function mock3D() {
+  const args = setupArguments(arguments);
+  const cube = new Array(this.output.z);
+  for (let z = 0; z < this.output.z; z++) {
+    const matrix = new Array(this.output.y);
+    for (let y = 0; y < this.output.y; y++) {
+      let row = null;
+      for (let x = 0; x < this.output.x; x++) {
+        this.thread.x = x;
+        this.thread.y = y;
+        this.thread.z = z;
+        const value = this._fn.apply(this, args);
+        if (row === null) {
+          row = typeof value === 'number' || typeof value === 'boolean' ? new Float32Array(this.output.x) : new Array(this.output.x);
+        }
+        row[x] = typeof value === 'object' ? new Float32Array(value) : value;
+      }
+      matrix[y] = row;
+    }
+    cube[z] = matrix;
+  }
+  return cube;
+}
+
+function apiDecorate(kernel) {
+  kernel.setOutput = (output) => {
+    kernel.output = setupOutput(output);
+    if (kernel.graphical) {
+      setupGraphical(kernel);
+    }
+  };
+  kernel.toJSON = () => {
+    throw new Error('Not usable with gpuMock');
+  };
+  kernel.setConstants = (flag) => {
+    kernel.constants = flag;
+    return kernel;
+  };
+  kernel.setGraphical = (flag) => {
+    kernel.graphical = flag;
+    return kernel;
+  };
+  kernel.setCanvas = (flag) => {
+    kernel.canvas = flag;
+    return kernel;
+  };
+  kernel.setContext = (flag) => {
+    kernel.context = flag;
+    return kernel;
+  };
+  kernel.destroy = () => {};
+  kernel.validateSettings = () => {};
+  if (kernel.graphical && kernel.output) {
+    setupGraphical(kernel);
+  }
+  kernel.exec = function() {
+    return new Promise((resolve, reject) => {
+      try {
+        resolve(kernel.apply(kernel, arguments));
+      } catch(e) {
+        reject(e);
+      }
+    });
+  };
+  kernel.getPixels = (flip) => {
+    const {x, y} = kernel.output;
+    // cpu is not flipped by default
+    return flip ? flipPixels(kernel._imageData.data, x, y) : kernel._imageData.data.slice(0);
+  };
+  kernel.color = function(r, g, b, a) {
+    if (typeof a === 'undefined') {
+      a = 1;
+    }
+
+    r = Math.floor(r * 255);
+    g = Math.floor(g * 255);
+    b = Math.floor(b * 255);
+    a = Math.floor(a * 255);
+
+    const width = kernel.output.x;
+    const height = kernel.output.y;
+
+    const x = kernel.thread.x;
+    const y = height - kernel.thread.y - 1;
+
+    const index = x + y * width;
+
+    kernel._colorData[index * 4 + 0] = r;
+    kernel._colorData[index * 4 + 1] = g;
+    kernel._colorData[index * 4 + 2] = b;
+    kernel._colorData[index * 4 + 3] = a;
+  };
+
+  // these are added for api compatibility, but have no affect
+  const mockMethod = () => kernel;
+  const methods = [
+    'setWarnVarUsage',
+    'setArgumentTypes',
+    'setTactic',
+    'setOptimizeFloatMemory',
+    'setDebug',
+    'setLoopMaxIterations',
+    'setConstantTypes',
+    'setFunctions',
+    'setNativeFunctions',
+    'setInjectedNative',
+    'setPipeline',
+    'setPrecision',
+    'setOutputToTexture',
+    'setImmutable',
+    'setStrictIntegers',
+    'setDynamicOutput',
+    'setHardcodeConstants',
+    'setDynamicArguments',
+    'setUseLegacyEncoder',
+    'setWarnVarUsage',
+    'addSubKernel',
+  ];
+  for (let i = 0; i < methods.length; i++) {
+    kernel[methods[i]] = mockMethod;
+  }
+  return kernel;
+}
+
+function setupGraphical(kernel) {
+  const {x, y} = kernel.output;
+  if (kernel.context && kernel.context.createImageData) {
+    const data = new Uint8ClampedArray(x * y * 4);
+    kernel._imageData = kernel.context.createImageData(x, y);
+    kernel._colorData = data;
+  } else {
+    const data = new Uint8ClampedArray(x * y * 4);
+    kernel._imageData = { data };
+    kernel._colorData = data;
+  }
+}
+
+function setupOutput(output) {
+  let result = null;
+  if (output.length) {
+    if (output.length === 3) {
+      const [x,y,z] = output;
+      result = { x, y, z };
+    } else if (output.length === 2) {
+      const [x,y] = output;
+      result = { x, y };
+    } else {
+      const [x] = output;
+      result = { x };
+    }
+  } else {
+    result = output;
+  }
+  return result;
+}
+
+function gpuMock(fn, settings = {}) {
+  const output = settings.output ? setupOutput(settings.output) : null;
+  function kernel() {
+    if (kernel.output.z) {
+      return mock3D.apply(kernel, arguments);
+    } else if (kernel.output.y) {
+      if (kernel.graphical) {
+        return mock2DGraphical.apply(kernel, arguments);
+      }
+      return mock2D.apply(kernel, arguments);
+    } else {
+      return mock1D.apply(kernel, arguments);
+    }
+  }
+  kernel._fn = fn;
+  kernel.constants = settings.constants || null;
+  kernel.context = settings.context || null;
+  kernel.canvas = settings.canvas || null;
+  kernel.graphical = settings.graphical || false;
+  kernel._imageData = null;
+  kernel._colorData = null;
+  kernel.output = output;
+  kernel.thread = {
+    x: 0,
+    y: 0,
+    z: 0
+  };
+  return apiDecorate(kernel);
+}
+
+function flipPixels(pixels, width, height) {
+  // https://stackoverflow.com/a/41973289/1324039
+  const halfHeight = height / 2 | 0; // the | 0 keeps the result an int
+  const bytesPerRow = width * 4;
+  // make a temp buffer to hold one row
+  const temp = new Uint8ClampedArray(width * 4);
+  const result = pixels.slice(0);
+  for (let y = 0; y < halfHeight; ++y) {
+    const topOffset = y * bytesPerRow;
+    const bottomOffset = (height - y - 1) * bytesPerRow;
+
+    // make copy of a row on the top half
+    temp.set(result.subarray(topOffset, topOffset + bytesPerRow));
+
+    // copy a row from the bottom half to the top
+    result.copyWithin(topOffset, bottomOffset, bottomOffset + bytesPerRow);
+
+    // copy the copy of the top half row to the bottom half
+    result.set(temp, bottomOffset);
+  }
+  return result;
+}
+
+module.exports = {
+  gpuMock
+};
+
+})(mockModule, mockModule.exports);
+/* c8 ignore stop */
+const upstreamGpuMock = mockModule.exports.gpuMock;
+/* c8 ignore stop */
+
+/**
+ * Lazily resolve the bundled GPU.js constructor.
  * @publicApi
  * @function loadGPUJS
  * @module util.gpu
- * @param {(specifier:string)=>Promise<any>} [importer]
+ * @param {(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.
  * @returns {Promise<object|null>}
  */
-async function loadGPUJS(importer = specifier => import(specifier)) {
+async function loadGPUJS(importer) {
   try {
-    const packageName = 'gpu.js';
-    const module = await importer(packageName);
-    const GPU = module.GPU || module.default && (module.default.GPU || module.default);
-    if (typeof GPU !== 'function') throw new TypeError('gpu.js does not expose a GPU constructor');
+    const bundled = typeof importer !== 'function';
+    const imported = bundled
+      ? await import('./gpu/vendor.js')
+      : await importer('crossjs:util/gpu');
+    const module = imported && imported.default ? imported.default : imported;
+    const GPU = typeof module === 'function'
+      ? module
+      : module && (module.GPU || module.default && (module.default.GPU || module.default))
+        || (bundled && typeof globalThis !== 'undefined' ? globalThis.GPU : undefined);
+    if (typeof GPU !== 'function') throw new TypeError('CrossJS GPU.js bundle does not expose a GPU constructor');
     return { module, GPU };
   } catch (error) {
-    if (error && error.code === 'ERR_MODULE_NOT_FOUND') return null;
+    if (error && (error.code === 'ERR_MODULE_NOT_FOUND' || error.code === 'MODULE_NOT_FOUND')) return null;
     throw error;
   }
 }
+
 /**
- * Create a GPU.js instance.
+ * Create a GPU.js instance using CrossJS's bundled implementation.
  * @publicApi
  * @function createGPU
  * @module util.gpu
  * @param {object} [options]
- * @param {(specifier:string)=>Promise<any>} [importer]
+ * @param {(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.
  * @returns {Promise<GPU>}
  */
 async function createGPU(options = {}, importer) {
   const loaded = await loadGPUJS(importer);
-  if (!loaded) throw new Error('GPU.js is not installed. Install it with: npm install gpu.js');
+  if (!loaded) throw new Error('The CrossJS GPU.js runtime could not be loaded');
   return new loaded.GPU(options);
 }
-module.exports = { loadGPUJS, createGPU };
+
+/**
+ * Create a deterministic CPU-backed GPU.js-compatible mock kernel.
+ * @publicApi
+ * @function createGPUMock
+ * @module util.gpu
+ * @param {Function} fn Kernel function.
+ * @param {object} [settings] gpu-mock.js kernel settings.
+ * @returns {Function} Mock kernel with GPU.js-compatible helper methods.
+ */
+function createGPUMock(fn, settings = {}) {
+  if (typeof fn !== 'function') throw new TypeError('Expected a GPU mock kernel function');
+  return upstreamGpuMock(fn, settings);
+}
+
+/**
+ * Upstream-compatible alias for createGPUMock.
+ * @publicApi
+ * @function gpuMock
+ * @module util.gpu
+ * @param {Function} fn Kernel function.
+ * @param {object} [settings] gpu-mock.js kernel settings.
+ * @returns {Function} Mock kernel with GPU.js-compatible helper methods.
+ */
+function gpuMock(fn, settings = {}) {
+  return createGPUMock(fn, settings);
+}
+
+module.exports = { loadGPUJS, createGPU, createGPUMock, gpuMock };
 })(module, module.exports);
 
 export default module.exports;
-export const { loadGPUJS, createGPU } = module.exports;
+export const { loadGPUJS, createGPU, createGPUMock, gpuMock } = module.exports;

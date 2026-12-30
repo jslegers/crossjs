@@ -52,7 +52,7 @@ test("createIndexedDB closes a lifecycle it creates itself", async () => {
     directory: "/tmp/crossjs-indexeddb-owned",
     importer: async name => name === "indexeddb"
       ? { default: { create() { return factory; } } }
-      : { default: Destructible }
+      : (name === "../util/destructible.mjs" ? { default: Destructible } : null)
   });
   assert.equal(result.indexedDB, factory);
   await result.close();

@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 147.
+Public API entries: 150.
 
 ### Function: `decompressBzip2`
 
@@ -870,6 +870,29 @@ Shared adapters for host-provided Web Crypto; CrossJS does not implement cryptog
 **Source:** `src/util/date.cjs`
 
 Standalone date utilities.
+### Class: `Destructible`
+
+**Module:** `util.destructible`
+**Source:** `src/util/destructible.cjs`
+
+Structured asynchronous lifecycle and cancellation coordinator. This Node.js utility is available through the dedicated util/destructible subpath so importing the cross-platform util aggregate remains browser-safe.
+
+**Parameters**
+
+- `{Function} [tracer] Optional trace callback.`
+- `{number} [timeout=1000] Scram timeout in milliseconds.`
+- `{object} [options] Lifecycle options.`
+- `{string} id Unique lifecycle identifier.`
+
+**Returns:** {Destructible}
+
+**Example**
+
+```js
+const lifecycle = new Destructible('server');
+lifecycle.destruct(() => server.close());
+await lifecycle.promise;
+```
 ### Class: `CancelError`
 
 **Module:** `util.errors`
@@ -988,24 +1011,50 @@ Standalone function utilities.
 **Module:** `util.gpu`
 **Source:** `src/util/gpu.cjs`
 
-Create a GPU.js instance.
+Create a GPU.js instance using CrossJS's bundled implementation.
 
 **Parameters**
 
 - `{object} [options]`
-- `{(specifier:string)=>Promise<any>} [importer]`
+- `{(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.`
 
 **Returns:** {Promise<GPU>}
+### Function: `createGPUMock`
+
+**Module:** `util.gpu`
+**Source:** `src/util/gpu.cjs`
+
+Create a deterministic CPU-backed GPU.js-compatible mock kernel.
+
+**Parameters**
+
+- `{Function} fn Kernel function.`
+- `{object} [settings] gpu-mock.js kernel settings.`
+
+**Returns:** {Function} Mock kernel with GPU.js-compatible helper methods.
+### Function: `gpuMock`
+
+**Module:** `util.gpu`
+**Source:** `src/util/gpu.cjs`
+
+Upstream-compatible alias for createGPUMock.
+
+**Parameters**
+
+- `{Function} fn Kernel function.`
+- `{object} [settings] gpu-mock.js kernel settings.`
+
+**Returns:** {Function} Mock kernel with GPU.js-compatible helper methods.
 ### Function: `loadGPUJS`
 
 **Module:** `util.gpu`
 **Source:** `src/util/gpu.cjs`
 
-Lazily load the optional GPU.js package.
+Lazily resolve the bundled GPU.js constructor.
 
 **Parameters**
 
-- `{(specifier:string)=>Promise<any>} [importer]`
+- `{(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.`
 
 **Returns:** {Promise<object|null>}
 ### Module: `util.gpu`
@@ -1013,7 +1062,7 @@ Lazily load the optional GPU.js package.
 **Module:** `util.gpu`
 **Source:** `src/util/gpu.cjs`
 
-Optional GPU.js integration. GPU.js is loaded only when requested.
+CrossJS GPU.js and deterministic CPU mock integration. The upstream GPU.js runtime is vendored in this component; no runtime package resolution or network access is required.
 ### Function: `collectBytes`
 
 **Module:** `util.io`

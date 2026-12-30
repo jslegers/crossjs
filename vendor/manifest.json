@@ -16,25 +16,26 @@
     {
       "name": "webgpu",
       "version": "0.6.2",
-      "license": "MIT",
+      "license": "BSD-3-Clause",
       "upstream": "https://github.com/dawn-gpu/node-webgpu",
       "usedBy": [
-        "src/util/webgpu.cjs",
+        "src/web/webgpu/node.mjs",
         "src/web/webgpu.js"
       ],
-      "status": "vendored-wrapper; native-binaries-pending",
-      "notes": "The JavaScript wrapper is vendored. Platform resolution is owned by binaries/webgpu; the matching Dawn .dawn.node artifacts are not yet present. Node WebGPU remains unavailable until those artifacts are included and tested."
+      "status": "wrapper-internalized; native-binaries-packaged",
+      "notes": "The Dawn JavaScript wrapper and GPUDevice buffer-unmapping patch now live in src/web/webgpu/node.mjs. The adapter resolves only CrossJS's local binaries/webgpu artifacts; native artifacts are fetched and hash-verified during packaging/CI, never installation or runtime."
     },
     {
       "name": "gpu.js",
-      "version": "^2.24.1",
+      "version": "2.24.2",
       "license": "MIT",
       "upstream": "https://github.com/gpujs/gpu.js",
       "usedBy": [
-        "src/util/gpu.cjs"
+        "src/util/gpu.cjs",
+        "src/util/gpu/vendor.js"
       ],
-      "status": "not-yet-vendored",
-      "notes": "GPU.js and its runtime/transitive backend sources need to be imported together before the external loader can be removed."
+      "status": "internalized",
+      "notes": "GPU.js 2.24.2 is bundled under src/util/gpu and loaded lazily from the local source; no consumer-installed package is required."
     },
     {
       "name": "indexeddb",
@@ -44,19 +45,20 @@
       "usedBy": [
         "src/web/indexeddb.js"
       ],
-      "status": "not-yet-vendored",
-      "notes": "Legacy persistent Node IndexedDB backend; requires the destructible lifecycle package."
+      "status": "vendored-source; external-loader",
+      "notes": "The upstream source is present under vendor/node_modules/indexeddb but is not yet the runtime loader's source of truth; the Node IndexedDB adapter still resolves the package through its injected importer."
     },
     {
       "name": "destructible",
-      "version": "*",
+      "version": "7.0.0-alpha.72",
       "license": "MIT",
       "upstream": "https://github.com/bigeasy/destructible",
       "usedBy": [
+        "src/util/destructible.cjs",
         "src/web/indexeddb.js"
       ],
-      "status": "not-yet-vendored",
-      "notes": "Lifecycle dependency of the legacy Node IndexedDB backend."
+      "status": "internalized",
+      "notes": "Destructible and its runtime helper closure (interrupt, perhaps, extant, nop, keyify, sprintf-js, stacktrace-parser) are copied under src/util/destructible with upstream licenses preserved. Exposed through the Node-only ./util/destructible package subpath; the cross-platform util aggregate remains browser-safe."
     },
     {
       "name": "node-addon-api",
@@ -68,6 +70,26 @@
       ],
       "status": "build-time-only",
       "notes": "Already a development dependency for compiling the optional Canvas native addon; it should not be a production peer dependency."
+    },
+    {
+      "name": "gpu-mock.js",
+      "version": "1.4.1",
+      "license": "MIT",
+      "upstream": "https://github.com/gpujs/gpu-mock.js",
+      "usedBy": [
+        "src/util/gpu.cjs"
+      ],
+      "status": "internalized",
+      "notes": "The upstream CPU mock kernel implementation is incorporated into src/util/gpu.cjs and exported through the util API."
+    },
+    {
+      "name": "b-tree",
+      "version": "2.0.0-alpha.128",
+      "license": "MIT",
+      "upstream": "https://github.com/bigeasy/strata",
+      "usedBy": [],
+      "status": "audit-required",
+      "notes": "This is a Node.js filesystem-backed storage engine, not a small portable utility. It has 14 direct runtime dependencies plus a transitive closure and exposes a multi-class storage lifecycle; internalization needs a dedicated Node-only subpath, dependency/licence audit, and adapted upstream conformance tests before becoming public."
     }
   ]
 }
