@@ -26,7 +26,7 @@ export { SELU_SCALE, SELU_SCALEALPHA } from './ops/selu_util';
 export { getReshaped, getPermuted, getReshapedPermuted, getSliceBeginCoords, getSliceSize } from './ops/array_ops_util';
 `;
 const sourceBuild = await build({
-  stdin: { contents: sourceEntry, resolveDir: transformerDir, loader: 'ts' },
+  stdin: { contents: sourceEntry, resolveDir: transformerDir, sourcefile: 'transformer-coverage-entry.ts', loader: 'ts' },
   bundle: true,
   write: false,
   format: 'cjs',
