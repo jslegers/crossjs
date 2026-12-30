@@ -5,6 +5,6 @@
  * @module util.ml
  */
 const math = require('../ml.cjs');
-const tensor = require('./tensor.cjs');
+const tensor = require('./transformers/tensor.cjs');
 const metrics = require('./metrics.cjs');
 module.exports = { ...math, ...tensor, ...metrics };

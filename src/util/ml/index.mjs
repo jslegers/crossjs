@@ -1,6 +1,6 @@
 // Combined machine-learning and tensor utility exports.
 import * as math from '../ml.mjs';
-import * as tensor from './tensor.mjs';
+import * as tensor from './transformers/tensor.mjs';
 import * as metrics from './metrics.mjs';
 const module = { exports: { ...math, ...tensor, ...metrics } };
 export const { FFT, Random, bankers_round, cos_sim, dot, dynamic_time_warping, hamming, hanning, interpolate_data, log_softmax, max, medianFilter, mel_filter_bank, min, permute_data, round, softmax, uint16_to_float32, window_function, euclideanDistance, manhattanDistance, chebyshevDistance, minkowskiDistance, hammingDistance, cosineSimilarity, pearsonCorrelation, meanAbsoluteError, meanSquaredError, rootMeanSquaredError, rSquared, distanceMatrix, SELU_SCALE, SELU_SCALEALPHA, assertAndGetBroadcastShape, assertAxesAreInnerMostDims, assertConcatShapes, assertNonNegativeIntegerDimensions, assertShapesMatch, axesAreInnerMostDims, bytesFromStringArray, bytesPerElement, combineLocations, computeConcatShape, computeOutAndReduceShapes, computeStrides, expandShapeToKeepDim, getArrayFromDType, getAxesPermutation, getBroadcastDims, getInnerMostAxes, getPermuted, getReductionAxes, getReshaped, getReshapedPermuted, getSliceBeginCoords, getSliceSize, getTypedArrayFromDType, getUndoAxesPermutation, hasEncodingLoss, indexToLoc, inferDtype, inferFromImplicitShape, isScalarShape, isValidDtype, locToIndex, makeOnesTypedArray, makeZerosTypedArray, nearestDivisor, parseAxisParam, sizeFromShape, sizeToSquarishShape, squeezeShape, toNestedArray } = module.exports;
