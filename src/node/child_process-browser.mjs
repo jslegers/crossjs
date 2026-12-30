@@ -3,16 +3,34 @@
  * CrossJS never emulates a shell or executes downloaded package code.
  * @module node.child_process-browser
  */
-import api from './child_process-browser.cjs';
+function unavailable(name) {
+  return Object.assign(new Error(name + ' is unavailable in browser and worker runtimes'), {
+    code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM'
+  });
+}
 
-export const ChildProcess = api.ChildProcess;
-export const spawn = api.spawn;
-export const spawnSync = api.spawnSync;
-export const exec = api.exec;
-export const execSync = api.execSync;
-export const execFile = api.execFile;
-export const execFileSync = api.execFileSync;
-export const fork = api.fork;
-export const _forkChild = api._forkChild;
-export const constants = api.constants;
+function unsupported(name) {
+  return function childProcessUnavailable() {
+    throw unavailable(name);
+  };
+}
+
+export class ChildProcess {
+  constructor() {
+    throw unavailable('ChildProcess');
+  }
+}
+export const spawn = unsupported('spawn');
+export const spawnSync = unsupported('spawnSync');
+export const exec = unsupported('exec');
+export const execSync = unsupported('execSync');
+export const execFile = unsupported('execFile');
+export const execFileSync = unsupported('execFileSync');
+export const fork = unsupported('fork');
+export const _forkChild = unsupported('_forkChild');
+export const constants = Object.freeze({});
+const api = {
+  ChildProcess, spawn, spawnSync, exec, execSync, execFile, execFileSync,
+  fork, _forkChild, constants
+};
 export default api;
