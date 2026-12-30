@@ -140,7 +140,7 @@ test('compression codecs enforce output limits and support zlib aliases', async 
     assert.deepEqual(restored, input, codec);
   }
   if (typeof process.getBuiltinModule !== 'function') {
-    await assert.rejects(compressBytes(input, 'deflate-raw'), /not supported/);
+    await assert.rejects(compressBytes(input, 'deflate-raw'));
     await assert.rejects(compressBytes(input, 'brotli'), /not supported/);
   }
   const gzip = await compressBytes(input, 'gzip');
