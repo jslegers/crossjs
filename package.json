@@ -937,6 +937,26 @@
       "types": "./types/node-http2.d.ts",
       "require": "./src/node/http2.cjs",
       "import": "./src/node/http2.mjs"
+    },
+    "./node/stream/promises": {
+      "browser": {
+        "types": "./types/node-stream-promises-browser.d.ts",
+        "require": "./src/node/stream-promises-browser.cjs",
+        "import": "./src/node/stream-promises-browser.mjs"
+      },
+      "types": "./types/node-stream-promises.d.ts",
+      "require": "./src/node/stream-promises.cjs",
+      "import": "./src/node/stream-promises.mjs"
+    },
+    "./node/timers/promises": {
+      "browser": {
+        "types": "./types/node-timers-promises-browser.d.ts",
+        "require": "./src/node/timers-promises-browser.cjs",
+        "import": "./src/node/timers-promises-browser.mjs"
+      },
+      "types": "./types/node-timers-promises.d.ts",
+      "require": "./src/node/timers-promises.cjs",
+      "import": "./src/node/timers-promises.mjs"
     }
   },
   "sideEffects": false,
