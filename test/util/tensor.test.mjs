@@ -3,9 +3,52 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { Module } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+
 import * as esm from 'crossjs/util/ml';
 
 const cjs = createRequire(import.meta.url)('crossjs/util/ml');
+
+const transformerDir = fileURLToPath(new URL('../../src/util/ml/transformers/', import.meta.url));
+const sourceEntry = `
+export { sizeFromShape, computeStrides, locToIndex, indexToLoc, inferFromImplicitShape, parseAxisParam,
+  squeezeShape, isScalarShape, assertShapesMatch, assertNonNegativeIntegerDimensions, sizeToSquarishShape,
+  nearestDivisor, inferDtype, isValidDtype, bytesPerElement, bytesFromStringArray, hasEncodingLoss,
+  getTypedArrayFromDType, getArrayFromDType, makeZerosTypedArray, makeOnesTypedArray, toNestedArray } from './util_base';
+export { getBroadcastDims, getReductionAxes, assertAndGetBroadcastShape } from './ops/broadcast_util';
+export { axesAreInnerMostDims, combineLocations, computeOutAndReduceShapes, expandShapeToKeepDim,
+  assertAxesAreInnerMostDims, getAxesPermutation, getUndoAxesPermutation, getInnerMostAxes } from './ops/axis_util';
+export { assertParamsConsistent as assertConcatShapes, computeOutShape as computeConcatShape } from './ops/concat_util';
+export { SELU_SCALE, SELU_SCALEALPHA } from './ops/selu_util';
+export { getReshaped, getPermuted, getReshapedPermuted, getSliceBeginCoords, getSliceSize } from './ops/array_ops_util';
+`;
+const sourceBuild = await build({
+  stdin: { contents: sourceEntry, resolveDir: transformerDir, loader: 'ts' },
+  bundle: true,
+  write: false,
+  format: 'cjs',
+  platform: 'neutral',
+  target: 'es2018',
+  sourcemap: 'inline',
+  legalComments: 'none',
+  plugins: [{
+    name: 'transformer-util-base',
+    setup(buildApi) {
+      buildApi.onResolve({ filter: /^\\.\\.\\/util$/ }, () => ({
+        path: path.join(transformerDir, 'util_base.ts')
+      }));
+    }
+  }]
+});
+const sourceModule = new Module(path.join(transformerDir, 'tensor.coverage.cjs'));
+sourceModule.filename = path.join(transformerDir, 'tensor.coverage.cjs');
+sourceModule.paths = Module._nodeModulePaths(transformerDir);
+sourceModule._compile(sourceBuild.outputFiles[0].text, sourceModule.filename);
+const source = sourceModule.exports;
+
 
 test('both builds export the same, fully defined names', () => {
   assert.deepEqual(Object.keys(cjs).sort(), Object.keys(esm).sort());
@@ -14,7 +57,7 @@ test('both builds export the same, fully defined names', () => {
   for (const name of declared) assert.ok(name in esm, name);
 });
 
-for (const [kind, t] of [['cjs', cjs], ['esm', esm]]) {
+for (const [kind, t] of [['cjs', cjs], ['esm', esm], ['typescript-source', source]]) {
   test(`${kind}: shapes, strides and indexing`, () => {
     assert.equal(t.sizeFromShape([2, 3, 4]), 24);
     assert.equal(t.sizeFromShape([]), 1);

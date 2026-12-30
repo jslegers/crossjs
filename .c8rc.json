@@ -14,11 +14,11 @@
     "src/node/util/mime.ts",
     "src/node/util/parse-args/**",
     "src/node/util/compat.ts",
-    "src/util/ml/transformers/**/*.ts",
     "src/util/math.js",
     "src/util/audio.js",
     "src/util/random.js",
-    "src/util/examples/**"
+    "src/util/examples/**",
+    "src/util/ml/transformers/types.ts"
   ],
   "reporter": [
     "text-summary",
