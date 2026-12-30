@@ -485,7 +485,7 @@ Handles streaming UTF-8, SSE fields, Last-Event-ID and automatic reconnection.
 
 ### `fetch-http.js` (fetch-http)
 
-HTTP resolution: host-native Fetch first, optional external Undici second.
+HTTP resolution: host-native Fetch first, locally vendored Undici second.
 
 **Functions:** `httpSupport`, `resolveHttpFetch`, `ensureHttp`
 
@@ -556,7 +556,7 @@ Prefer native Headers when present.
 
 ### `http-adapters.js` (http-adapters)
 
-Optional Node HTTP adapters. CrossJS owns its Web API behavior. Network transports are host-native first; Undici is an optional external adapter and is never bundled.
+Optional Node HTTP adapters. CrossJS owns its Web API behavior. Network transports are host-native first; Undici is vendored locally and loaded only when the Node adapter is requested.
 
 **Functions:** `loadExternalUndici`, `getExternalUndiciFetch`, `getExternalUndiciWebSocket`, `resetExternalUndiciCache`
 
@@ -575,7 +575,7 @@ Native-first IndexedDB helpers with transaction completion promises and an opt-i
 #### createIndexedDB
 
 ```
-Resolve native IndexedDB or optionally create the persistent Node implementation.
+Resolve native IndexedDB or create the vendored persistent Node implementation.
 The Node backend is opt-in, can be selected with backend set to node, and requires a storage directory.
 @param {{target?:object,directory?:string,backend?:'auto'|'native'|'node',destructible?:object,importer?:Function}} [options]
 @returns {Promise<{indexedDB:object,close:Function}>}
@@ -960,7 +960,7 @@ Transfer lists and platform-specific host objects require native support.
 
 ### `undici-vendor.js` (undici-vendor)
 
-Install "undici" as an optional dependency to use the Node fallback.
+Uses the locally vendored Undici package for the Node fallback; no consumer install is required.
 
 #### _resetUndiciCache
 
