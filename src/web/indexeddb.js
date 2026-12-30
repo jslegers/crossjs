@@ -53,7 +53,7 @@ export async function deleteRecord(db, storeName, key) {
  * @publicApi
  * @module web.indexeddb
  */
-export async function createIndexedDB({ target = globalThis, directory, destructible } = {}) {
+export async function createIndexedDB({ target = globalThis, directory, destructible, importer = specifier => import(specifier) } = {}) {
   if (target && target.indexedDB && typeof target.indexedDB.open === "function") {
     return { indexedDB: target.indexedDB, close: async () => {} };
   }
@@ -62,10 +62,10 @@ export async function createIndexedDB({ target = globalThis, directory, destruct
   const ownsLifecycle = !lifecycle;
   try {
     const indexedDBPackage = "indexeddb";
-    indexedDBModule = await import(indexedDBPackage);
+    indexedDBModule = await importer(indexedDBPackage);
     if (!lifecycle) {
       const destructiblePackage = "destructible";
-      const destructibleModule = await import(destructiblePackage);
+      const destructibleModule = await importer(destructiblePackage);
       const Destructible = destructibleModule.default || destructibleModule.Destructible || destructibleModule;
       lifecycle = new Destructible("crossjs-indexeddb");
     }
