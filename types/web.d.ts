@@ -31,7 +31,7 @@ export function wasmtimeSupport(...args: any[]): any;
 export function webCryptoSupport(...args: any[]): any;
 export function tryLoadDawn(...args: any[]): Promise<any>;
 export function createNodeWorker(...args: any[]): Promise<any>;
-export function createFileStorage(...args: any[]): any;
+export function createFileStorage(...args: any[]): any;\nexport function createIndexedDB(options?: { target?: typeof globalThis; directory?: string; destructible?: any }): Promise<{ indexedDB: IDBFactory; close(): Promise<void> }>;
 export function createCustomElementRegistry(...args: any[]): any;
 export function attachShadow(...args: any[]): any;
 export function btoaPolyfill(...args: any[]): string;
