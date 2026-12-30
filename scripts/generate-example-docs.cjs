@@ -60,7 +60,8 @@ function updateDocument(docPath, examples) {
   const next = content.indexOf('\n### ', start + heading.length);
   const end = next < 0 ? content.length : next;
   const block = render(examples, docPath);
-  return content.slice(0, end).replace(/\s*$/, '\n\n') + block + '\n' + content.slice(end).replace(/^\n+/, '');
+  const separator = docPath === 'src/util/docs/API.md' ? '' : '\n';
+  return content.slice(0, end).replace(/\s*$/, '\n\n') + block + separator + content.slice(end).replace(/^\n+/, '');
 }
 
 let stale = false;

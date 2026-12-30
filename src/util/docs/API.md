@@ -909,7 +909,6 @@ console.log('remaining:', [...pending]);
 ```
 
 <!-- END GENERATED EXAMPLES: util.bigeasy -->
-
 ### Function: `decodeBase64`
 
 **Module:** `util.bytes`
