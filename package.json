@@ -692,15 +692,15 @@
     },
     "./lazy": {
       "types": "./types/lazy.d.ts",
+      "browser": "./lazy.mjs",
       "require": "./lazy.cjs",
-      "import": "./lazy.mjs",
-      "browser": "./lazy.mjs"
+      "import": "./lazy.mjs"
     },
     "./util/lazy": {
       "types": "./types/util-lazy.d.ts",
+      "browser": "./src/util/lazy.mjs",
       "require": "./src/util/lazy.cjs",
-      "import": "./src/util/lazy.mjs",
-      "browser": "./src/util/lazy.mjs"
+      "import": "./src/util/lazy.mjs"
     }
   },
   "sideEffects": false,
