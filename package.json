@@ -807,6 +807,26 @@
       "types": "./types/node-https.d.ts",
       "require": "./src/node/https.cjs",
       "import": "./src/node/https.mjs"
+    },
+    "./node/dns": {
+      "browser": {
+        "types": "./types/node-dns-browser.d.ts",
+        "require": "./src/node/dns-browser.cjs",
+        "import": "./src/node/dns-browser.mjs"
+      },
+      "types": "./types/node-dns.d.ts",
+      "require": "./src/node/dns.cjs",
+      "import": "./src/node/dns.mjs"
+    },
+    "./node/dgram": {
+      "browser": {
+        "types": "./types/node-dgram-browser.d.ts",
+        "require": "./src/node/dgram-browser.cjs",
+        "import": "./src/node/dgram-browser.mjs"
+      },
+      "types": "./types/node-dgram.d.ts",
+      "require": "./src/node/dgram.cjs",
+      "import": "./src/node/dgram.mjs"
     }
   },
   "sideEffects": false,
