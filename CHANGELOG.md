@@ -8,6 +8,8 @@
 - Add a dedicated `binaries/webgpu` loader that resolves Dawn by Node platform and architecture, with explicit unsupported-platform and missing-artifact errors.
 - Move the Dawn Node WebGPU wrapper and buffer-unmapping patch into `src/web/webgpu/node.mjs`; resolve only locally packaged native binaries, with no install-time or runtime downloads.
 - Internalize GPU.js 2.24.2 and gpu-mock.js 1.4.1 under `src/util/gpu`, expose bundled GPU creation and deterministic CPU mock APIs, and remove their duplicate vendor trees.
+- Move the Dawn Node WebGPU adapter into `src/web/webgpu/node.mjs`, consolidate the two legacy wrapper trees, and retain only the CrossJS-local native binary resolver.
+- Internalize Destructible and its runtime helper closure under `src/util/destructible`, expose the Node-only `./util/destructible` API, and use it for the optional Node IndexedDB lifecycle instead of resolving an external destructible package.
 - Preserve upstream GPU.js, gpu-mock.js and Dawn licensing alongside the internalized source; remaining vendor packages stay grouped until their dependency graphs and runtime boundaries are audited.
 
 
