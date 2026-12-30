@@ -194,6 +194,8 @@ function detect(target) {
   Object.keys(polyfills).forEach(function (key) {
     result[key] = detectFeature(key, polyfills[key], g);
   });
+  result['web.headers'] = typeof g.Headers === 'function';
+  result['web.broadcastChannel'] = typeof g.BroadcastChannel === 'function';
   return result;
 }
 

@@ -204,6 +204,8 @@ export function detect(g = typeof globalThis !== 'undefined' ? globalThis : {}) 
   for (const [name, feature] of Object.entries(polyfills)) {
     result[name] = detectFeature(name, feature, g);
   }
+  result['web.headers'] = typeof g.Headers === 'function';
+  result['web.broadcastChannel'] = typeof g.BroadcastChannel === 'function';
   return result;
 }
 

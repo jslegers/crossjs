@@ -28,6 +28,8 @@ test('Web aggregate detection never claims support without the required native A
   assert.equal(empty['web.all'], false);
   assert.equal(empty['web.core'], false);
   assert.equal(empty['web.dom'], false);
+  assert.equal(empty['web.headers'], false);
+  assert.equal(empty['web.broadcastChannel'], false);
 
   const native = {
     AbortController, AbortSignal, TextEncoder, TextDecoder, URL, URLSearchParams,
@@ -38,6 +40,8 @@ test('Web aggregate detection never claims support without the required native A
   assert.equal(detected['web.core'], true);
   assert.equal(detected['web.all'], true);
   assert.equal(detected['web.dom'], false);
+  assert.equal(detected['web.headers'], true);
+  assert.equal(detected['web.broadcastChannel'], false);
   assert.deepEqual(cjs.detect(native), detected);
   assert.deepEqual(Object.keys(cjs.capabilities(native).native).sort(), Object.keys(esm.capabilities(native).native).sort());
   assert.equal(esm.capabilities(native).native.filesystem, false);
