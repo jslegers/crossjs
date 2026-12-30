@@ -59,6 +59,7 @@ export async function installDawnGpu(target = globalThis, dawnOptions = []) {
   return { installed: true, source: dawn.source, kind: dawn.kind };
 }
 
+/** Resolve a native browser or optional Node Dawn WebGPU provider. */
 export async function resolveWebGpu(target = globalThis, options = {}) {
   let gpu = getWebGPU(target);
   let source = "native";
@@ -95,6 +96,7 @@ export async function resolveWebGpu(target = globalThis, options = {}) {
   }
 }
 
+/** Request a device from a validated WebGPU adapter. */
 export async function requestWebGpuDevice(adapter, descriptor = {}) {
   if (!adapter || typeof adapter.requestDevice !== "function") {
     throw new Error("Invalid WebGPU adapter");
@@ -102,6 +104,7 @@ export async function requestWebGpuDevice(adapter, descriptor = {}) {
   return requestGPUDevice(adapter, descriptor);
 }
 
+/** Native-first installer; it never replaces an existing WebGPU implementation. */
 export function installWebGpu(target = globalThis) {
   const support = webGpuSupport(target);
   return {
