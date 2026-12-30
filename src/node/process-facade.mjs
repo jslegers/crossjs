@@ -1,10 +1,7 @@
 // GENERATED from src/node/process-facade.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
-/**
- * Internal factory for the constrained browser/worker process facade.
- * @module node.process-facade
- */
+/** Internal factory for the constrained browser/worker process facade. */
 
 function unavailable(name){
   var error=new Error('process.'+name+' is unavailable in this JavaScript runtime');
