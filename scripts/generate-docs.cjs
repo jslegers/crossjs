@@ -61,10 +61,10 @@ const pkg = require(path.join(root, 'package.json'));
 api += '## Package subpath exports\n\n| Import | CommonJS / ESM target |\n|---|---|\n';
 for (const [name, target] of Object.entries(pkg.exports || {})) { const values = typeof target === 'string' ? [target] : Object.entries(target).filter(([k,v]) => ['require','import','types','default','browser'].includes(k) && typeof v === 'string').map(([k,v]) => `${k}: \`${v}\``); api += `| \`${name}\` | ${values.join('<br>')} |\n`; }
 fs.writeFileSync(path.join(root, 'docs', 'API.md'), api);
-const rows = db.features.slice().sort((a,b) => a.id.localeCompare(b.id)).map(f => `| \`${f.id}\` | ${f.domain} | ${f.status} |`);
+const rows = db.features.slice().sort((a,b) => a.id.localeCompare(b.id)).map(f => `| \`${f.id}\` | ${f.domain} | ${f.status} | ${f.detection || 'unspecified'} |`);
 const webManifest = fs.readFileSync(path.join(root, 'src/web/api-manifest.js'), 'utf8');
 const webBlock = (webManifest.match(/PUBLIC_API_SYMBOLS\s*=\s*\[([\s\S]*?)\]/) || [null, ''])[1];
 const webSymbols = Array.from(webBlock.matchAll(/\"([^\"]+)\"/g), m => m[1]);
-const featureDoc = '# Feature registry\n\n| Feature | Domain | Status |\n|---|---|---|\n' + rows.join('\n') + '\n\n## Integrated Web API surface\n\n' + webSymbols.map(name => `- \`${name}\``).join('\n') + '\n\nThe Web symbols above are public API entry points, not a claim of full standards conformance. See src/web/docs/COMPATIBILITY.md and the README for limits.\n';
+const featureDoc = '# Feature registry\n\n| Feature | Domain | Status | Detection |\n|---|---|---|---|\n' + rows.join('\n') + '\n\nDetection describes native capability probing, not standards conformance. Node entries require a detected Node runtime; `es.core-js` checks its bundle marker; planned entries have no detector.\n\n## Integrated Web API surface\n\n' + webSymbols.map(name => `- \`${name}\``).join('\n') + '\n\nThe Web symbols above are public API entry points, not a claim of full standards conformance. See src/web/docs/COMPATIBILITY.md and the README for limits.\n';
 fs.writeFileSync(path.join(root, 'FEATURES.md'), featureDoc);
 console.log(`Generated ${entries.length} JSDoc API entries, ${Object.keys(pkg.exports || {}).length} package exports, ${rows.length} core feature records and ${webSymbols.length} Web API symbols.`);

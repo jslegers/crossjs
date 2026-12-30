@@ -60,6 +60,11 @@ jobs:
           C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
           C8_EXCLUDES=("--exclude=**/*.d.ts" "--exclude=src/**/vendor/**" "--exclude=src/util/math.js" "--exclude=src/util/audio.js" "--exclude=src/util/random.js" "--exclude=src/*/examples/**" "--exclude=src/web/edge/**" "--exclude=src/node/diagnostics-channel.impl.js" "--exclude=src/node/util/mime.ts" "--exclude=src/node/util/parse-args/**" "--exclude=src/node/util/compat.ts")
           npx --yes "c8@$C8_VERSION" "${C8_EXCLUDES[@]}" --clean=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=json-summary --reporter=html node scripts/run-coverage-tests.cjs
+      - name: Publish per-version coverage metrics
+        if: ${{ !cancelled() }}
+        env:
+          CROSSJS_NODE_VERSION: ${{ matrix.node }}
+        run: node scripts/report-node-coverage.cjs reports/coverage/node-${{ matrix.node }}/coverage-summary.json
       - name: Fetch pinned Test262 suite
         if: ${{ !cancelled() }}
         run: npm run suites:fetch -- test262

@@ -155,21 +155,56 @@ function resolveFeatures(options, fallback) {
   return [...new Set(names)];
 }
 
+function isNodeRuntime(g) {
+  return !!(g && g.process && g.process.versions && typeof g.process.versions.node === 'string');
+}
+
+function hasWebCore(g) {
+  return !!(g &&
+    typeof g.AbortController === 'function' &&
+    typeof g.AbortSignal === 'function' &&
+    typeof g.TextEncoder === 'function' &&
+    typeof g.TextDecoder === 'function' &&
+    typeof g.URL === 'function' &&
+    typeof g.URLSearchParams === 'function' &&
+    typeof g.fetch === 'function' &&
+    typeof g.Headers === 'function' &&
+    typeof g.Request === 'function' &&
+    typeof g.Response === 'function' &&
+    typeof g.ReadableStream === 'function' &&
+    typeof g.WritableStream === 'function' &&
+    typeof g.TransformStream === 'function');
+}
+
+function hasWebAll(g) {
+  return hasWebCore(g) && typeof g.Blob === 'function' &&
+    typeof g.File === 'function' && typeof g.FormData === 'function';
+}
+
+function detectFeature(name, feature, g) {
+  if (name === 'web.all') return hasWebAll(g);
+  if (name === 'web.core') return hasWebCore(g);
+  if (name === 'web.dom') return !!(g && g.document &&
+    typeof g.document.createElement === 'function');
+  if (name.indexOf('node.') === 0) return isNodeRuntime(g);
+  if (typeof feature.detect === 'function') {
+    try { return !!feature.detect(g); } catch (_) { return false; }
+  }
+  return false;
+}
+
 /**
- * Detect presence of key host APIs.
+ * Detect registered native capabilities against a supplied realm.
+ * A true result indicates API presence only; it does not assert behavioral conformance.
+ * @param {object} [g] Realm-like object to inspect.
  */
 export function detect(g = typeof globalThis !== 'undefined' ? globalThis : {}) {
-  const result = {
-    'web.headers': typeof g.Headers === 'function',
-    'web.broadcastChannel': typeof g.BroadcastChannel === 'function'
-  };
+  const result = {};
   for (const [name, feature] of Object.entries(polyfills)) {
-    if (!name.startsWith('web.')) result[name] = typeof feature.detect === 'function' && !!feature.detect(g);
+    result[name] = detectFeature(name, feature, g);
   }
-  // Preserved from earlier releases: these ids report the host global.
-  result['node.buffer'] = typeof g.Buffer === 'function';
-  result['node.events'] = typeof g.EventEmitter === 'function';
-  result['node.stream'] = typeof g.Readable === 'function';
+  result['web.headers'] = typeof g.Headers === 'function';
+  result['web.broadcastChannel'] = typeof g.BroadcastChannel === 'function';
   return result;
 }
 
@@ -183,20 +218,17 @@ export function capabilities(g = typeof globalThis !== 'undefined' ? globalThis 
   } catch {
     platform = null;
   }
+  const node = isNodeRuntime(g);
   return {
     version,
-    environment:
-      typeof process !== 'undefined' && process.versions?.node
-        ? 'node'
-        : typeof document !== 'undefined'
-          ? 'browser'
-          : 'unknown',
+    environment: node ? 'node' : (g.document ? 'browser' : 'unknown'),
     features: detect(g),
     native: {
       fetch: typeof g.fetch === 'function',
       streams: typeof g.ReadableStream === 'function',
       crypto: !!g.crypto?.subtle,
-      webAssembly: typeof g.WebAssembly === 'object'
+      webAssembly: typeof g.WebAssembly === 'object',
+      filesystem: node
     },
     web: platform
   };
