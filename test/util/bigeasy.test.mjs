@@ -32,7 +32,7 @@ test('Destructible and all formerly private licensed helpers are public', async 
   assert.equal(typeof bigeasy.nop, 'function');
   assert.equal(typeof bigeasy.perhaps.Future, 'function');
   assert.equal(typeof bigeasy.sprintfJs.sprintf, 'function');
-  assert.equal(typeof bigeasy.stacktraceParser, 'function');
+  assert.equal(typeof bigeasy.stacktraceParser.parse, 'function');
   assert.equal(typeof bigeasy.location, 'function');
   assert.equal(typeof bigeasy.identifier, 'object');
 
