@@ -103,3 +103,66 @@ test("GPU mock exposes deterministic one-, two- and three-dimensional kernels", 
   }, { output: [2, 1, 2] });
   assert.deepEqual(three().map(plane => plane.map(row => Array.from(row))), [[[0, 1]], [[1, 2]]]);
 });
+
+
+test("WebGPU loader distinguishes missing modules from invalid and operational failures", async () => {
+  const missing = Object.assign(new Error("not found"), { code: "MODULE_NOT_FOUND" });
+  assert.equal(await loadDawn(async () => { throw missing; }), null);
+  await assert.rejects(loadDawn(async () => { throw new Error("native loader failed"); }), /native loader failed/);
+  await assert.rejects(loadDawn(async () => ({ default: {} })), /does not expose create/);
+  assert.equal(getWebGPU(null), null);
+  assert.equal(webGPUAvailable({ navigator: { gpu: {} } }), false);
+  await assert.rejects(requestGPUAdapter({ requestAdapter: async () => null }), /No compatible WebGPU adapter/);
+});
+
+test("Dawn installation supports preloaded providers and legacy wrapper shapes", async () => {
+  const existingGPU = { requestAdapter() {} };
+  const existingTarget = { navigator: { gpu: existingGPU } };
+  let created = false;
+  assert.equal(await createDawnGPU(existingTarget, [], null, {
+    kind: "dawn-node", create() { created = true; return {}; }, globals: { GPUBuffer: class {} }
+  }), existingGPU);
+  assert.equal(created, false);
+  assert.equal("GPUBuffer" in existingTarget, false);
+
+  const legacyGPU = { legacy: true };
+  const legacyTarget = {};
+  let installed = null;
+  assert.equal(await createDawnGPU(legacyTarget, [], null, {
+    kind: "webgpu-node",
+    createGPU: () => legacyGPU,
+    installGlobals(value) { installed = value; },
+    globals: { GPUBuffer: class GPUBuffer {} }
+  }), legacyGPU);
+  assert.equal(legacyTarget.navigator.gpu, legacyGPU);
+  assert.equal(installed.gpu, legacyGPU);
+  assert.equal(typeof legacyTarget.GPUBuffer, "function");
+
+  const exportedGPU = { exported: true };
+  const exportTarget = {};
+  assert.equal(await createDawnGPU(exportTarget, [], null, {
+    kind: "gpu-export", gpu: exportedGPU, globals: null
+  }), exportedGPU);
+  assert.equal(exportTarget.navigator.gpu, exportedGPU);
+
+  assert.equal(await createDawnGPU({}, [], null, { kind: "unknown", globals: {} }), null);
+  assert.equal(await createDawnGPU({}, [], null, { kind: "dawn-node", create: () => null }), null);
+});
+
+test("Dawn installation replaces a navigator whose GPU accessor throws", async () => {
+  const target = {};
+  const navigator = {};
+  Object.defineProperty(navigator, "gpu", {
+    configurable: true,
+    get() { throw new Error("restricted navigator"); }
+  });
+  Object.defineProperty(target, "navigator", {
+    configurable: true, writable: true, value: navigator
+  });
+  const gpu = { installed: true };
+  assert.equal(await createDawnGPU(target, [], null, {
+    kind: "gpu-export", gpu, globals: {}
+  }), gpu);
+  assert.notEqual(target.navigator, navigator);
+  assert.equal(target.navigator.gpu, gpu);
+});
