@@ -176,7 +176,7 @@ function installAsync(options) {
     return chain.then(function () {
       var entry = registry[key];
       if (!entry || !entry.root) throw new Error('Unknown CrossJS feature: ' + key);
-      if (detectFeature(key, entry, g)) { installed.push(key); return; }
+      if (nativeReady(key, entry, g)) { installed.push(key); return; }
       var p = polyfills[key];
       if (!p) throw new Error('Unknown CrossJS feature: ' + key);
       var result;
