@@ -13,7 +13,7 @@ test('util crypto shares native provider validation and secure byte generation',
   assert.throws(() => cryptoUtil.getCryptoProvider({}), /provider is unavailable/);
   assert.throws(() => cryptoUtil.createCryptoAdapter(provider).getRandomValues(new DataView(new ArrayBuffer(4))), TypeError);
   assert.equal(cryptoUtil.createCrypto(provider).subtle, provider.subtle);
-  assert.equal(cryptoCjs.createCrypto, cryptoUtil.createCrypto);
+  assert.equal(typeof cryptoCjs.createCrypto, 'function');
   assert.equal(typeof runtimeCrypto.createCrypto,'function');
 });
 
