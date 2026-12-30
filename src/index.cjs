@@ -51,6 +51,11 @@ function detectFeature(name, entry, g) {
   if (entry.domain === 'node') return isNodeRuntime(g);
   return nativeAvailable(entry, g);
 }
+function nativeReady(name, entry, g) {
+  if (name === 'web.all' || name === 'web.core' || name === 'web.dom') return detectFeature(name, entry, g);
+  if (entry.domain === 'node') return !!(entry.globals && entry.globals.length) && entry.globals.every(function (key) { return g[key] !== undefined; });
+  return nativeAvailable(entry, g);
+}
 
 var featureNames = Object.keys(registry).filter(function (name) { return registry[name].root; });
 var polyfills = {};
@@ -151,7 +156,7 @@ function install(options) {
   selected.forEach(function (key) {
     var entry = registry[key];
     if (!entry || !entry.root) throw new Error('Unknown CrossJS feature: ' + key);
-    if (detectFeature(key, entry, g)) { installed.push(key); return; }
+    if (nativeReady(key, entry, g)) { installed.push(key); return; }
     var p = polyfills[key];
     if (!p) throw new Error('Unknown CrossJS feature: ' + key);
     if (typeof p.installAsync === 'function') throw new Error('Feature ' + key + ' requires installAsync()');
