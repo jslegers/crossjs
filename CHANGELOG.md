@@ -2,6 +2,7 @@
 
 ## Unreleased — Vendor and native-binary consolidation
 - Load Undici and its embedded llhttp WASM from CrossJS-owned vendor sources instead of an external runtime peer.
+- Fetch the pinned Dawn v0.6.2 native addons only during package creation, verify upstream SHA-256 digests and sizes, and include all five platform builds in the published package; installation and runtime remain offline.
 - Remove the duplicate partial `vendor/undici/` tree; the complete vendored package under `vendor/node_modules/undici/` is the single source used by the Node adapter.
 - Synchronize generated API references with the vendored Undici and Dawn loader behavior.
 - Add a dedicated `binaries/webgpu` loader that resolves Dawn by Node platform and architecture, with explicit unsupported-platform and missing-artifact errors.

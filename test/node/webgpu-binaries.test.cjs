@@ -2,9 +2,23 @@
 
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
 const test = require('node:test');
 const { resolveDawnBinary, SUPPORTED_TARGETS } = require('../../binaries/webgpu/index.cjs');
+const dawnManifest = require('../../binaries/webgpu/manifest.json');
 const { loadDawn } = require('../../src/util/webgpu.cjs');
+
+test('Dawn binary manifest is pinned and covers every resolver target', () => {
+  assert.equal(dawnManifest.version, '0.6.2');
+  assert.equal(dawnManifest.assets.length, 5);
+  assert.deepEqual(dawnManifest.assets.map(asset => asset.target).sort(), Object.keys(SUPPORTED_TARGETS).sort());
+  for (const asset of dawnManifest.assets) {
+    assert.match(asset.sha256, /^[a-f0-9]{64}$/);
+    assert.ok(asset.size > 0);
+    assert.ok(asset.filename.endsWith('.dawn.node'));
+    assert.equal(asset.url, `https://github.com/dawn-gpu/node-webgpu/releases/download/v${dawnManifest.version}/${asset.filename}`);
+  }
+});
 
 test('Dawn loader recognizes every target published by the pinned upstream release', () => {
   assert.deepEqual(Object.keys(SUPPORTED_TARGETS).sort(), [
