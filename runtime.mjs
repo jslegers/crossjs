@@ -1,16 +1,3 @@
-export {PersistentVirtualFS} from './src/runtime/persistent-fs.mjs';
-export {VirtualFS} from './src/runtime/virtual-fs.mjs';
-export {createWorkerClient,transfer} from './src/runtime/worker.mjs';
-export {createCrypto} from './src/runtime/crypto.mjs';
-export {compress,decompress} from './src/runtime/compression.mjs';
-export {createSandbox} from './src/runtime/sandbox.mjs';
-export {PackageInstaller} from './src/runtime/package-installer.mjs';
-export {createFeatureRuntime,registry,FeatureResolutionError,NotImplementedError,OutOfScopeError} from './src/runtime/feature-loader.mjs';
-import {VirtualFS} from './src/runtime/virtual-fs.mjs';
-import {createWorkerClient,transfer} from './src/runtime/worker.mjs';
-import {createCrypto} from './src/runtime/crypto.mjs';
-import {compress,decompress} from './src/runtime/compression.mjs';
-import {createSandbox} from './src/runtime/sandbox.mjs';
-import {PackageInstaller} from './src/runtime/package-installer.mjs';
-import {createFeatureRuntime,registry,NotImplementedError,OutOfScopeError} from './src/runtime/feature-loader.mjs';
-export default {VirtualFS,createWorkerClient,transfer,createCrypto,compress,decompress,createSandbox,PackageInstaller,createFeatureRuntime,registry,NotImplementedError,OutOfScopeError};
+// @deprecated Use crossjs/util/runtime.
+export * from './src/util/runtime/index.mjs';
+export { default } from './src/util/runtime/index.mjs';
