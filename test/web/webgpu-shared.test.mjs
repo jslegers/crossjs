@@ -33,5 +33,5 @@ test("WebGPU web adapter reports unavailable host without attempting Dawn when d
 test("WebGPU resolver reports adapters that cannot be created", async () => {
   const result = await resolveWebGpu({ navigator: { gpu: { requestAdapter: async () => null } } });
   assert.equal(result.adapter, null);
-  assert.match(result.error, /No compatible WebGPU adapter/);
+  assert.match(result.error, /requestAdapter returned null/);
 });
