@@ -59,6 +59,7 @@ export async function createIndexedDB({ target = globalThis, directory, destruct
   }
   if (!directory) throw new TypeError("A directory is required for the persistent Node IndexedDB backend");
   let indexedDBModule, lifecycle = destructible;
+  const ownsLifecycle = !lifecycle;
   try {
     const indexedDBPackage = "indexeddb";
     indexedDBModule = await import(indexedDBPackage);
@@ -80,7 +81,7 @@ export async function createIndexedDB({ target = globalThis, directory, destruct
   return {
     indexedDB: instance,
     close: async () => {
-      if (lifecycle && typeof lifecycle.destroy === "function") await lifecycle.destroy();
+      if (ownsLifecycle && lifecycle && typeof lifecycle.destroy === "function") await lifecycle.destroy();
     }
   };
 }
