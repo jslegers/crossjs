@@ -1,4 +1,10 @@
 import { createUnavailableModule } from './unavailable-module.mjs';
 const api = createUnavailableModule('node:constants');
-
+export const fs = api.fs;
+export const os = api.os;
+export const crypto = api.crypto;
+export const signals = api.signals;
+export const errno = api.errno;
+export const priority = api.priority;
+export const uv = api.uv;
 export default api;
