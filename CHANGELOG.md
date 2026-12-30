@@ -2,7 +2,8 @@
 
 ## Unreleased — Utility source consolidation
 - Merge the legacy `Arrays` class into `util/array` and keep `util/arrays` as a package-export compatibility alias.
-- Move TensorFlow.js-derived shape/layout helpers into `util/ml` and keep the tensor package subpath mapped to the unified ML entry point.
+- Move the selected TensorFlow.js shape/layout implementations into `util/ml/transformers`, generate both module formats from those first-party sources, and keep the tensor package subpath mapped to the unified ML entry point.
+- Remove the TensorFlow.js vendor subtree; retain its Apache-2.0 licence and attribution under `src/util/licenses`.
 - Consolidate portable serialization, CSV, byte streaming and archive codecs in `util/io`.
 - Move selected Transformers.js math, audio and deterministic random source modules to first-party utility paths, remove the Transformers vendor subtree, and preserve its Apache-2.0 licence and attribution.
 - Update generated CommonJS/ESM outputs, package exports, tests and API documentation for the consolidated layout.
