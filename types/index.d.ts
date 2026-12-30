@@ -13,8 +13,8 @@ export declare function installGroup(group: string, options?: Omit<InstallOption
 export declare const featureGroups: Record<string, string[]>;
 export declare const featureInstallers: Record<string, any>;
 export declare function uninstall(options?: InstallOptions): void;
-export declare function detect(): Record<string, boolean>;
-export declare function capabilities(): {
+export declare function detect(target?: any): Record<string, boolean>;
+export declare function capabilities(target?: any): {
   environment: 'node' | 'browser' | 'unknown';
   features: Record<string, boolean>;
   native: Record<string, boolean>;

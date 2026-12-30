@@ -312,11 +312,7 @@ Report environment and native API availability.
 **Module:** `src/index`
 **Source:** `src/index.cjs`
 
-Detect registered native capabilities against a supplied realm or the current global environment. A true result indicates API presence only; it does not assert behavioral conformance.
-
-**Parameters**
-
-- `{Object} [target] Realm-like object to inspect.`
+Detect registered features against the current global environment.
 
 **Returns:** {Object<string,boolean>} Feature detection map.
 

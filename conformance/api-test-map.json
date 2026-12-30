@@ -99,7 +99,8 @@
     "test/node/readline.test.cjs",
     "test/node/readline-esm.test.mjs"
   ],
-  "feature-detection": [
+  "es.array.at": [
+    "test/web/ecmascript-conformance.test.mjs",
     "test/web/feature-detection.test.mjs"
   ]
 }

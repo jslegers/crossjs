@@ -147,48 +147,12 @@ function getGlobal() {
  * @function detect
  * @returns {Object<string,boolean>} Feature detection map.
  */
-
-function isNodeRuntime(g) {
-  return !!(g && g.process && g.process.versions && typeof g.process.versions.node === 'string');
-}
-
-function hasWebCore(g) {
-  return !!(g &&
-    typeof g.AbortController === 'function' &&
-    typeof g.AbortSignal === 'function' &&
-    typeof g.TextEncoder === 'function' &&
-    typeof g.TextDecoder === 'function' &&
-    typeof g.URL === 'function' &&
-    typeof g.URLSearchParams === 'function' &&
-    typeof g.fetch === 'function' &&
-    typeof g.Headers === 'function' &&
-    typeof g.Request === 'function' &&
-    typeof g.Response === 'function' &&
-    typeof g.ReadableStream === 'function' &&
-    typeof g.WritableStream === 'function' &&
-    typeof g.TransformStream === 'function');
-}
-
-function hasWebAll(g) {
-  return hasWebCore(g) && typeof g.Blob === 'function' &&
-    typeof g.File === 'function' && typeof g.FormData === 'function';
-}
-
-function detectFeature(name, feature, g) {
-  if (name === 'web.all') return hasWebAll(g);
-  if (name === 'web.core') return hasWebCore(g);
-  if (name === 'web.dom') return !!(g && g.document &&
-    typeof g.document.createElement === 'function');
-  if (name.indexOf('node.') === 0) return isNodeRuntime(g);
-  if (typeof feature.detect === 'function') return !!feature.detect(g);
-  return false;
-}
-
 function detect(target) {
   var g = target || getGlobal();
   var result = {};
   Object.keys(polyfills).forEach(function (key) {
-    result[key] = detectFeature(key, polyfills[key], g);
+    var p = polyfills[key];
+    result[key] = typeof p.detect === 'function' ? p.detect(g) : false;
   });
   return result;
 }
@@ -268,19 +232,18 @@ function uninstall(options) {
  * @function capabilities
  * @returns {Object} Environment, feature and native capability report.
  */
-function capabilities(target) {
-  var g = target || getGlobal();
-  var node = isNodeRuntime(g);
+function capabilities() {
+  var g = getGlobal();
   return {
     version: version,
-    environment: node ? 'node' : (g.document ? 'browser' : 'unknown'),
-    features: detect(g),
+    environment: typeof process !== 'undefined' && process.versions && process.versions.node ? 'node' :
+      (typeof document !== 'undefined' ? 'browser' : 'unknown'),
+    features: detect(),
     native: {
       fetch: typeof g.fetch === 'function',
       streams: typeof g.ReadableStream === 'function',
       crypto: !!(g.crypto && g.crypto.subtle),
-      webAssembly: typeof g.WebAssembly === 'object',
-      filesystem: node
+      filesystem: typeof process !== 'undefined' && !!(process.versions && process.versions.node)
     }
   };
 }

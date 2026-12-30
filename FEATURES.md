@@ -1,52 +1,50 @@
 # Feature registry
 
-| Feature | Domain | Status | Detection |
-|---|---|---|---|
-| `es.array.at` | ecmascript | implemented | native-api |
-| `es.array.classic` | ecmascript | partial | native-api |
-| `es.array.toReversed` | ecmascript | implemented | native-api |
-| `es.array.toSorted` | ecmascript | implemented | native-api |
-| `es.array.toSpliced` | ecmascript | implemented | native-api |
-| `es.array.with` | ecmascript | implemented | native-api |
-| `es.core-js` | ecmascript | implemented | native-api |
-| `es.function.bind` | ecmascript | partial | native-api |
-| `es.iterator-helpers` | ecmascript | partial | native-api |
-| `es.map.groupBy` | ecmascript | implemented | native-api |
-| `es.number.math` | ecmascript | partial | native-api |
-| `es.object.classic` | ecmascript | partial | native-api |
-| `es.object.groupBy` | ecmascript | implemented | native-api |
-| `es.object.hasOwn` | ecmascript | implemented | native-api |
-| `es.promise.try` | ecmascript | implemented | native-api |
-| `es.promise.withResolvers` | ecmascript | implemented | native-api |
-| `es.string.classic` | ecmascript | partial | native-api |
-| `es.string.replaceAll` | ecmascript | implemented | native-api |
-| `node.assert` | node | partial | node-runtime |
-| `node.buffer` | node | partial | node-runtime |
-| `node.crypto` | node | planned | not-implemented |
-| `node.diagnostics-channel` | node | partial | node-runtime |
-| `node.events` | node | partial | node-runtime |
-| `node.os` | node | partial | node-runtime |
-| `node.path` | node | partial | node-runtime |
-| `node.process` | node | partial | node-runtime |
-| `node.querystring` | node | partial | node-runtime |
-| `node.readline` | node | partial | node-runtime |
-| `node.stream` | node | partial | node-runtime |
-| `node.string-decoder` | node | partial | node-runtime |
-| `node.timers` | node | partial | node-runtime |
-| `node.util` | node | partial | node-runtime |
-| `web.abort-controller` | web | partial | native-api |
-| `web.all` | web | implemented | native-api |
-| `web.blob` | web | partial | native-api |
-| `web.core` | web | implemented | native-api |
-| `web.dom` | web | implemented | native-api |
-| `web.fetch` | web | partial | native-api |
-| `web.form-data` | web | partial | native-api |
-| `web.streams` | web | partial | native-api |
-| `web.structured-clone` | web | partial | native-api |
-| `web.text-encoding` | web | partial | native-api |
-| `web.url` | web | partial | native-api |
-
-Detection describes native capability probing, not standards conformance. Node entries require a detected Node runtime; planned entries have no detector.
+| Feature | Domain | Status |
+|---|---|---|
+| `es.array.at` | ecmascript | implemented |
+| `es.array.classic` | ecmascript | partial |
+| `es.array.toReversed` | ecmascript | implemented |
+| `es.array.toSorted` | ecmascript | implemented |
+| `es.array.toSpliced` | ecmascript | implemented |
+| `es.array.with` | ecmascript | implemented |
+| `es.core-js` | ecmascript | implemented |
+| `es.function.bind` | ecmascript | partial |
+| `es.iterator-helpers` | ecmascript | partial |
+| `es.map.groupBy` | ecmascript | implemented |
+| `es.number.math` | ecmascript | partial |
+| `es.object.classic` | ecmascript | partial |
+| `es.object.groupBy` | ecmascript | implemented |
+| `es.object.hasOwn` | ecmascript | implemented |
+| `es.promise.try` | ecmascript | implemented |
+| `es.promise.withResolvers` | ecmascript | implemented |
+| `es.string.classic` | ecmascript | partial |
+| `es.string.replaceAll` | ecmascript | implemented |
+| `node.assert` | node | partial |
+| `node.buffer` | node | partial |
+| `node.crypto` | node | planned |
+| `node.diagnostics-channel` | node | partial |
+| `node.events` | node | partial |
+| `node.os` | node | partial |
+| `node.path` | node | partial |
+| `node.process` | node | partial |
+| `node.querystring` | node | partial |
+| `node.readline` | node | partial |
+| `node.stream` | node | partial |
+| `node.string-decoder` | node | partial |
+| `node.timers` | node | partial |
+| `node.util` | node | partial |
+| `web.abort-controller` | web | partial |
+| `web.all` | web | implemented |
+| `web.blob` | web | partial |
+| `web.core` | web | implemented |
+| `web.dom` | web | implemented |
+| `web.fetch` | web | partial |
+| `web.form-data` | web | partial |
+| `web.streams` | web | partial |
+| `web.structured-clone` | web | partial |
+| `web.text-encoding` | web | partial |
+| `web.url` | web | partial |
 
 ## Integrated Web API surface
 

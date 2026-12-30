@@ -39,6 +39,8 @@ test('Web aggregate detection never claims support without the required native A
   assert.equal(detected['web.all'], true);
   assert.equal(detected['web.dom'], false);
   assert.deepEqual(cjs.detect(native), detected);
+  assert.deepEqual(Object.keys(cjs.capabilities(native).native).sort(), Object.keys(esm.capabilities(native).native).sort());
+  assert.equal(esm.capabilities(native).native.filesystem, false);
 });
 
 test('feature detection reports partial native Web API availability accurately', () => {
