@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseTar, parseSRI, parseVersion, compareVersion, satisfiesVersion } from '../../src/runtime/package-installer.mjs';
+import { parseTar, parseSRI, parseVersion, compareVersion, satisfiesVersion } from '../../src/util/runtime/package-installer.mjs';
 
 function entry(name, content = '', type = '0') {
   const data = Buffer.from(content);
