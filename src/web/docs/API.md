@@ -566,17 +566,19 @@ Native-first IndexedDB helpers with transaction completion promises and an opt-i
 
 **Functions:** `requestToPromise`, `transactionToPromise`, `openDatabase`, `getRecord`, `putRecord`, `deleteRecord`, `createIndexedDB`
 
-#### createIndexedDB
-
-```
-Resolve native IndexedDB or optionally create the persistent Node implementation. The Node backend is opt-in, can be selected with backend set to node, and requires a storage directory.
-/
-```
-
 #### requestToPromise
 
 ```
-Minimal IndexedDB promise wrappers with explicit transaction completion. */
+Native-first IndexedDB helpers with transaction completion promises and an opt-in persistent Node backend. */
+```
+
+#### createIndexedDB
+
+```
+Resolve native IndexedDB or optionally create the persistent Node implementation.
+The Node backend is opt-in, can be selected with backend set to node, and requires a storage directory.
+@publicApi
+@module web.indexeddb
 ```
 
 ### `install.js` (install)
@@ -1077,9 +1079,9 @@ No pure-JS SubtleCrypto suite.
 /
 ```
 
-### `webgpu.js` (webgpu)
+### `webgpu.js` (web.webgpu)
 
-Native-first WebGPU integration using shared capability and device helpers from `util/webgpu`. Browser implementations are preserved; Node can opt into Dawn through the optional `webgpu` package.
+Report native WebGPU capability without loading a native backend.
 
 **Functions:** `webGpuSupport`, `tryLoadDawn`, `installDawnGpu`, `resolveWebGpu`, `requestWebGpuDevice`, `installWebGpu`
 
@@ -1087,21 +1089,38 @@ Native-first WebGPU integration using shared capability and device helpers from 
 
 ```
 Report native WebGPU capability without loading a native backend.
-/
+@publicApi
+@module web.webgpu
 ```
 
 #### tryLoadDawn
 
 ```
 Load the optional Dawn Node binding without making it a package dependency.
-/
 ```
 
 #### installDawnGpu
 
 ```
 Install Dawn on a Node target without overwriting existing WebGPU globals.
-/
+```
+
+#### resolveWebGpu
+
+```
+Resolve an existing browser/Node WebGPU provider, optionally loading Dawn in Node.
+```
+
+#### requestWebGpuDevice
+
+```
+Request a device from a validated WebGPU adapter.
+```
+
+#### installWebGpu
+
+```
+Native-first installer; it never replaces an existing WebGPU implementation.
 ```
 
 ### `websocket.js` (websocket)
