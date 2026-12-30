@@ -1,6 +1,6 @@
 // GENERATED from src/util/io/zip.cjs by scripts/generate-esm.cjs. Do not edit.
 import _____bytes from '../bytes.mjs';
-import _____io from '../io.mjs';
+import ____portable from './portable.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 
@@ -10,7 +10,7 @@ const module = { exports: {} };
  * zlib-compatible raw-DEFLATE contract. No JSZip or pako runtime code is used.
  */
 const { toUint8Array, concatUint8Arrays } = _____bytes;
-const { compressBytes, decompressBytes } = _____io;
+const { compressBytes, decompressBytes } = ____portable;
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder('utf-8', { fatal: true });
 const LOCAL = 0x04034b50, CENTRAL = 0x02014b50, END = 0x06054b50;
