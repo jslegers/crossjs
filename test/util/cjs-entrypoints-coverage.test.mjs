@@ -268,7 +268,7 @@ test('CommonJS utility modules execute their public APIs directly', async () => 
 
   const bytes = require('../../src/util/bytes.cjs');
   assert.deepEqual([...bytes.toUint8Array(new Uint16Array([0x0201]))], [1, 2]);
-  assert.deepEqual([...bytes.concatUint8Arrays([[1, 2], new Uint8Array([3])])], [1, 2, 3]);
+  assert.deepEqual([...bytes.concatUint8Arrays([new Uint8Array([1, 2]), new Uint8Array([3])])], [1, 2, 3]);
 
   const errors = require('../../src/util/errors.cjs');
   const error = new errors.RequestError('request failed', { status: 503, url: '/x', cause: new Error('cause') });
