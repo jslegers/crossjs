@@ -11,8 +11,12 @@ function toObject(value, name) {
   if (value === null || value === undefined) throw new TypeError(name + ' called on null or undefined');
   return Object(value);
 }
+function toNumber(value) {
+  if (typeof value === 'bigint') throw new TypeError('Cannot convert a BigInt value to a number');
+  return Number(value);
+}
 function toLength(value) {
-  const number = Number(value);
+  const number = toNumber(value);
   if (number !== number || number <= 0) return 0;
   if (number === Infinity) return 9007199254740991;
   return Math.min(Math.floor(number), 9007199254740991);
@@ -46,7 +50,7 @@ function every(callback, thisArg) {
 function indexOf(search, fromIndex) {
   const object = toObject(this, 'Array.prototype.indexOf'), length = toLength(object.length);
   if (!length) return -1;
-  let index = fromIndex === undefined ? 0 : Number(fromIndex);
+  let index = fromIndex === undefined ? 0 : toNumber(fromIndex);
   if (index !== index) index = 0;
   else if (index === Infinity) return -1;
   else if (index === -Infinity) index = 0;
@@ -58,7 +62,7 @@ function indexOf(search, fromIndex) {
 function lastIndexOf(search, fromIndex) {
   const object = toObject(this, 'Array.prototype.lastIndexOf'), length = toLength(object.length);
   if (!length) return -1;
-  let index = fromIndex === undefined ? length - 1 : Number(fromIndex);
+  let index = fromIndex === undefined ? length - 1 : toNumber(fromIndex);
   if (index !== index) index = 0;
   else if (index === Infinity) index = length - 1;
   else if (index === -Infinity) return -1;
@@ -143,7 +147,10 @@ function of() {
   result.length = arguments.length;
   return result;
 }
-const staticMethods = { from, of, isArray: Array.isArray };
+function isArray(value) {
+  return typeof Array.isArray === 'function' ? Array.isArray(value) : Object.prototype.toString.call(value) === '[object Array]';
+}
+const staticMethods = { from, of, isArray };
 function detect(g) {
   if (!g || !g.Array || !g.Array.prototype) return false;
   for (const key of Object.keys(methods)) if (typeof g.Array.prototype[key] !== 'function') return false;
