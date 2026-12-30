@@ -160,10 +160,8 @@ export declare function sequentialFill(length: number, start?: number, step?: nu
 export declare function toArray<T>(value: Iterable<T> | ArrayLike<T>, offset?: number): T[];
 export declare function isArrayLike(value: unknown): value is ArrayLike<unknown>;
 export declare function forEach<T>(values: Iterable<T> | ArrayLike<T>, callback: (value:T,index:number,source:unknown)=>void, thisArg?: unknown): unknown;
-export declare function map<T,U>(values: Iterable<T> | ArrayLike<T>, callback: (value:T,index:number,source:unknown)=>U, thisArg?: unknown): U[];
 export declare function filter<T>(values: Iterable<T> | ArrayLike<T>, callback: (value:T,index:number,source:unknown)=>unknown, thisArg?: unknown): T[];
 export declare function every<T>(values: Iterable<T> | ArrayLike<T>, callback: (value:T,index:number,source:unknown)=>unknown, thisArg?: unknown): boolean;
-export declare function some<T>(values: Iterable<T> | ArrayLike<T>, callback: (value:T,index:number,source:unknown)=>unknown, thisArg?: unknown): boolean;
 export declare function indexOf<T>(values: Iterable<T>, value:T, fromIndex?:number):number;
 export declare function lastIndexOf<T>(values: Iterable<T>, value:T, fromIndex?:number):number;
 export declare function contains<T>(values: Iterable<T>, value:T):boolean;

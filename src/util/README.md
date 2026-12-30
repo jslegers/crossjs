@@ -148,6 +148,22 @@ Traits do not modify built-in prototypes, register global implementations or
 require decorators, reflection packages, or runtime dependencies. Compose
 capabilities by validating an object against more than one trait.
 
+## Array statistics and data-series helpers
+
+`crossjs/util/array` is a standalone, dependency-free collection. It includes descriptive statistics (`min`, `max`, `mean`, `median`, `mode`, `variance`, `standardDeviation`), normalization (`normed`), min-max rescaling, sequence generation, iterable transforms and Dojo-inspired array-like adapters. `sortXY`, `uniqueXY`, `closestXY`, `filterXY`, `maxXY` and `covarianceXY` operate on paired `{ x, y }` series and always keep coordinates aligned.
+
+```js
+import { median, standardDeviation, normed, sortXY, closestXY } from 'crossjs/util/array';
+
+median([8, 1, 4]);                 // 4
+standardDeviation([1, 2, 3]);      // population standard deviation
+normed([3, 4]);                    // [0.6, 0.8]
+const series = sortXY({ x: [2, 1], y: [20, 10] });
+closestXY(series, 1.8);             // { x: 2, y: 20, index: 1 }
+```
+
+Statistics accept finite numeric iterables; empty inputs return `null` where a scalar statistic is undefined. Variance and standard deviation use population formulas by default; pass `{ sample: true }` for sample statistics. Constant input arrays rescale to the midpoint of the requested output range. All helpers return new arrays/objects and never mutate their input.
+
 ## Existing utility modules
 
 - `array`: iterable transforms, stable sorting, descriptive statistics, normalization/rescaling, sequence generation, array-like adapters and aligned x/y series helpers.
