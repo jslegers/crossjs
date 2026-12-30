@@ -2238,7 +2238,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./web/wasm` | import: `./src/web/wasm.js`<br>require: `./src/web/cjs/wasm.cjs` |
 | `./web/wasmtime-bridge` | import: `./src/web/wasmtime-bridge.js`<br>require: `./src/web/cjs/wasmtime-bridge.cjs` |
 | `./web/webcrypto` | import: `./src/web/webcrypto.js`<br>require: `./src/web/cjs/webcrypto.cjs` |
-| `./web/webgpu` | import: `./src/web/webgpu.js`<br>require: `./src/web/cjs/webgpu.cjs` |
+| `./web/webgpu` | types: `./types/web.d.ts`<br>require: `./src/web/cjs/webgpu.cjs`<br>import: `./src/web/webgpu.js` |
 | `./web/websocket` | import: `./src/web/websocket.js`<br>require: `./src/web/cjs/websocket.cjs` |
 | `./web/worker-node` | import: `./src/web/worker-node.js`<br>require: `./src/web/cjs/worker-node.cjs` |
 | `./web/xhr` | import: `./src/web/xhr.js`<br>require: `./src/web/cjs/xhr.cjs` |
@@ -2287,4 +2287,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/io/bzip2` | types: `./types/io.d.ts`<br>require: `./src/util/io/bzip2.cjs`<br>import: `./src/util/io/bzip2.mjs` |
 | `./util/runtime/*` | require: `./src/util/runtime/*.cjs`<br>import: `./src/util/runtime/*.mjs` |
 | `./web/array` | types: `./types/web-array.d.ts`<br>import: `./src/web/array.js`<br>require: `./src/web/cjs/array.cjs` |
-| `./util/crypto` | types: `./types/util-crypto.d.ts`<br>require: `./src/util/crypto.cjs`<br>import: `./src/util/crypto.mjs` |\n| `./util/gpu` | types: `./types/util-gpu.d.ts`<br>require: `./src/util/gpu.cjs`<br>import: `./src/util/gpu.mjs` |\n| `./util/webgpu` | types: `./types/util-webgpu.d.ts`<br>require: `./src/util/webgpu.cjs`<br>import: `./src/util/webgpu.mjs` |
+| `./util/crypto` | types: `./types/util-crypto.d.ts`<br>require: `./src/util/crypto.cjs`<br>import: `./src/util/crypto.mjs` |\n| `./util/webgpu` | types: `./types/util-webgpu.d.ts`<br>require: `./src/util/webgpu.cjs`<br>import: `./src/util/webgpu.mjs` |\n| `./util/gpu` | types: `./types/util-gpu.d.ts`<br>require: `./src/util/gpu.cjs`<br>import: `./src/util/gpu.mjs` |
