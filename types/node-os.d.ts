@@ -2,8 +2,8 @@ export interface CpuInfo { model: string; speed: number; times: { user: number; 
 export interface NetworkInterfaceInfo { address: string; netmask: string; family: 'IPv4' | 'IPv6'; mac: string; internal: boolean; cidr: string | null; scopeid?: number; }
 export interface UserInfo { uid: number; gid: number; username: string; homedir: string; shell: string | null; }
 export declare const EOL: string;
-export declare const devNull: string;
-export declare const constants: Record<string, number | Record<string, number>>;
+export declare const devNull: string | undefined;
+export declare const constants: Record<string, unknown>;
 export declare function arch(): string;
 export declare function cpus(): CpuInfo[];
 export declare function endianness(): 'BE' | 'LE';
@@ -22,5 +22,5 @@ export declare function type(): string;
 export declare function uptime(): number;
 export declare function userInfo(options?: { encoding?: 'utf8' | 'buffer' }): UserInfo | { uid: number; gid: number; username: Uint8Array; homedir: Uint8Array; shell: Uint8Array | null };
 export declare function version(): string;
-export declare function machine(): string;
-export declare function availableParallelism(): number;
+export declare const machine: (() => string) | undefined;
+export declare const availableParallelism: (() => number) | undefined;
