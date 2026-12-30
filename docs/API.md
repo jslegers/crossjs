@@ -52,7 +52,7 @@ Array.prototype.with.
 **Module:** `es.array.at`
 **Source:** `src/es/array-at.cjs`
 
-Array.prototype.at fallback. Installs a negative-index-aware at(index) fallback for array-like receivers.
+Array.prototype.at fallback.
 
 ### Module: `es.array.classic`
 
