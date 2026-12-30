@@ -33,15 +33,21 @@ function hasWebCore(root) {
 function hasWebAll(root) {
   return hasWebCore(root) && ['Blob','File','FormData'].every(name => typeof root[name] === 'function');
 }
+function nativeGlobal(name, root) {
+  return name === 'path' || name === 'process' ? !!root[name] : typeof root[name] === 'function';
+}
 function hasNativeFeature(entry, root) {
   if (entry.installer === 'web-all') return hasWebAll(root);
   if (entry.installer === 'web-core') return hasWebCore(root);
   if (entry.installer === 'web-dom') return !!(root.document && typeof root.document.createElement === 'function');
-  if (entry.native) return valueAtPath(root, entry.native) !== undefined;
+  if (entry.native) {
+    const value = valueAtPath(root, entry.native);
+    return entry.native === '__core-js_shared__' ? !!value : typeof value === 'function';
+  }
   if (!entry.globals || entry.globals.length === 0) return false;
   return entry.globals.every(name => {
     const descriptor = Object.getOwnPropertyDescriptor(root, name);
-    return name in root && !(descriptor && descriptor.get && descriptor.get.__crossjsLazy);
+    return nativeGlobal(name, root) && !(descriptor && descriptor.get && descriptor.get.__crossjsLazy);
   });
 }
 function createFeatureRuntime(options = {}) {
