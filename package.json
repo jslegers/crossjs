@@ -86,7 +86,7 @@
     "generate": "node scripts/build-util-vendor.cjs && node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-feature-registry.cjs && node scripts/generate-util-export-map.cjs && node scripts/generate-esm.cjs",
     "test:generated": "node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-feature-registry.cjs --check && node scripts/generate-util-export-map.cjs --check && node scripts/generate-esm.cjs --check && node --test test/scripts/verify-generated-docs.test.cjs && npm run docs:verify",
     "bench": "node bench/suite.mjs",
-    "prepare": "npm run setup:hooks",
+    "prepare": "npm run setup:hooks && npm run build:urlpattern-polyfill",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
     "bench:web:compare:node": "node bench/web/compare.mjs",
     "report:quality": "node scripts/generate-quality-report.cjs",
