@@ -62,8 +62,8 @@ export async function ensureWebCrypto(target = globalThis, provider) {
   const crypto = resolveCryptoProvider(target, provider);
   if (crypto?.subtle) {
     return { source: provider ? 'injected' : 'native', crypto };
-
   }
+  
   if (!provider && isNodeRuntime()) {
     try {
       const nodeCrypto = await import(/* @vite-ignore */ /* webpackIgnore: true */ 'node:crypto');
