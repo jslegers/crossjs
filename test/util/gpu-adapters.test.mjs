@@ -1,0 +1,26 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { getWebGPU, webGPUAvailable, requestGPUAdapter, requestGPUDevice, createDawnGPU } from "../../src/util/webgpu.mjs";
+import { loadGPUJS } from "../../src/util/gpu.mjs";
+
+test("shared WebGPU helpers resolve native providers and request adapters/devices", async () => {
+  const device = { label: "device" };
+  const adapter = { requestDevice: async descriptor => ({ ...device, descriptor }) };
+  const gpu = { requestAdapter: async options => ({ ...adapter, options }) };
+  const target = { navigator: { gpu } };
+  assert.equal(getWebGPU(target), gpu);
+  assert.equal(webGPUAvailable(target), true);
+  const resolved = await requestGPUAdapter(target, { powerPreference: "low-power" });
+  assert.equal(resolved.options.powerPreference, "low-power");
+  assert.deepEqual(await requestGPUDevice(resolved, { requiredFeatures: [] }), { ...device, descriptor: { requiredFeatures: [] } });
+});
+test("shared WebGPU helpers reject missing or invalid providers", async () => {
+  assert.equal(webGPUAvailable({}), false);
+  await assert.rejects(requestGPUAdapter({}), /WebGPU is unavailable/);
+  await assert.rejects(requestGPUDevice(null), /WebGPU adapter/);
+});
+test("Dawn loading and GPU.js loading are lazy and report absent optional packages", async () => {
+  assert.equal(await createDawnGPU({ navigator: {} }), null);
+  const gpujs = await loadGPUJS();
+  assert.ok(gpujs === null || typeof gpujs.GPU === "function");
+});
