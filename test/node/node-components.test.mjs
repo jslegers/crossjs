@@ -122,7 +122,7 @@ test('diagnostics_channel covers inactive channels, store lifecycle and tracing 
     assert.equal(ch.hasSubscribers, false);
     assert.equal(ch.unsubscribe(() => {}), false);
     assert.equal(ch.unbindStore({}), false);
-    assert.equal(ch.runStores(2, (a, b) => a + b, null, 3), 5);
+    assert.equal(ch.runStores(2, value => value + 2, null, 3), 5);
     ch.publish('inactive');
 
     const store = { value: null, run(value, fn) { this.value = value; try { return fn(); } finally { this.value = null; } } };
