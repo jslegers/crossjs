@@ -109,3 +109,49 @@ test('native compression streams round-trip supported formats', async t => {
   await assert.rejects(decompressBytes(new Uint8Array([0x30, 97, 98, 99]), 'lz4_raw'), /outputLength/);
   await assert.rejects(compressBytes(bytes, 'unknown'), RangeError);
 });
+
+
+test('Snappy and LZ4 decoders handle back-references and reject malformed blocks', async () => {
+  const snappy = new Uint8Array([9, 8, 97, 98, 99, 9, 3]);
+  assert.equal(new TextDecoder().decode(await decompressBytes(snappy, 'snappy')), 'abcabcabc');
+  const snappyType2 = new Uint8Array([7, 8, 97, 98, 99, 14, 3, 0]);
+  assert.equal(new TextDecoder().decode(await decompressBytes(snappyType2, 'snappy')), 'abcabca');
+  const lz4Block = new Uint8Array([0x32, 97, 98, 99, 3, 0]);
+  assert.equal(new TextDecoder().decode(await decompressBytes(lz4Block, 'lz4_raw', { outputLength: 9 })), 'abcabcabc');
+  const framed = new Uint8Array([0, 0, 0, 9, 0, 0, 0, 6, ...lz4Block]);
+  assert.equal(new TextDecoder().decode(await decompressBytes(framed, 'lz4', { outputLength: 9 })), 'abcabcabc');
+
+  await assert.rejects(decompressBytes(new Uint8Array([0x80]), 'snappy'), /Snappy length header/);
+  await assert.rejects(decompressBytes(new Uint8Array([3, 0x0c]), 'snappy'), /Truncated Snappy copy/);
+  await assert.rejects(decompressBytes(new Uint8Array([3, 0x04, 1]), 'snappy'), /Invalid Snappy back-reference|Snappy output length mismatch/);
+  await assert.rejects(decompressBytes(new Uint8Array([0x0f]), 'lz4_raw', { outputLength: 4 }), /Truncated LZ4 literal length/);
+  await assert.rejects(decompressBytes(new Uint8Array([0x01, 0, 0]), 'lz4_raw', { outputLength: 4 }), /Invalid LZ4 offset/);
+});
+
+test('compression codecs enforce output limits and support zlib aliases', async () => {
+  const input = encoder.encode('codec aliases '.repeat(24));
+  for (const codec of ['gzip', 'gz', 'zlib', 'deflate', 'deflate-raw', 'brotli']) {
+    const compressed = await compressBytes(input, codec);
+    const restored = await decompressBytes(compressed, codec);
+    assert.deepEqual(restored, input, codec);
+  }
+  const gzip = await compressBytes(input, 'gzip');
+  await assert.rejects(decompressBytes(gzip, 'gzip', { maxBytes: 2 }), /maxOutputLength|larger than/);
+  await assert.rejects(decompressBytes(input, 'snappy', { outputLength: 100, maxBytes: 2 }), /maxBytes/);
+  if (typeof (await import('node:zlib')).zstdCompressSync === 'function') {
+    const zstd = await compressBytes(input, 'zstd');
+    assert.deepEqual(await decompressBytes(zstd, 'zstd'), input);
+  }
+});
+
+test('portable compression uses injected CompressionStream implementations', async () => {
+  const input = encoder.encode('portable injected compression');
+  class IdentityCompression {
+    constructor() { return new TransformStream(); }
+  }
+  const realm = { Blob, CompressionStream: IdentityCompression, DecompressionStream: IdentityCompression };
+  assert.deepEqual(await compressBytes(input, 'gzip', { global: realm }), input);
+  assert.deepEqual(await decompressBytes(input, 'gzip', { global: realm }), input);
+  await assert.rejects(compressBytes(input, 'brotli', { global: realm }), /not supported/);
+  await assert.rejects(compressBytes(input, 'gzip', { global: { CompressionStream: IdentityCompression } }), /not supported/);
+});
