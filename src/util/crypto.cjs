@@ -5,7 +5,7 @@
  * @publicApi
  * @module util.crypto
  */
-function resolveCryptoProvider(target, provider) {
+function resolveCryptoProvider(target = (typeof globalThis !== 'undefined' ? globalThis : null), provider) {
   if (provider !== undefined && provider !== null) return getCryptoProvider(provider, target);
   const candidate = target && target.crypto;
   return candidate && typeof candidate.getRandomValues === 'function' ? candidate : null;
@@ -17,7 +17,7 @@ function resolveCryptoProvider(target, provider) {
  * @function getCryptoProvider
  */
 function getCryptoProvider(provider, target) {
-  const crypto = provider || (target && target.crypto) || (typeof globalThis !== 'undefined' && globalThis.crypto);
+  const crypto = provider || (target !== undefined ? (target && target.crypto) : (typeof globalThis !== 'undefined' && globalThis.crypto));
   if (!crypto || typeof crypto.getRandomValues !== 'function') {
     throw new Error('Secure Web Crypto provider is unavailable');
   }
@@ -31,7 +31,7 @@ function getCryptoProvider(provider, target) {
  * @function getCryptoCapabilities
  */
 function getCryptoCapabilities(provider, target) {
-  const crypto = resolveCryptoProvider(target || (typeof globalThis !== 'undefined' ? globalThis : null), provider);
+  const crypto = provider === null ? null : resolveCryptoProvider(target === undefined ? (typeof globalThis !== 'undefined' ? globalThis : null) : target, provider);
   const subtle = crypto && crypto.subtle;
   return Object.freeze({
     available: !!crypto,
