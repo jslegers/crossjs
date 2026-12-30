@@ -1148,7 +1148,6 @@ lifecycle.destroy();
 await lifecycle.promise;
 ```
 
-
 ### Function: `decodeBase64`
 
 **Module:** `util.bytes`
@@ -2204,23 +2203,6 @@ TextEncoder and TextDecoder fallback. Exports UTF-8 encoding and decoding with s
 **Source:** `src/web/polyfills/url.cjs`
 
 URL and URLSearchParams compatibility subset. Exports URL and URLSearchParams with partial WHATWG URL and IDNA behavior.
-
-### Module: `util.bigeasy`
-
-**Module:** `util.bigeasy`
-**Source:** `src/util/bigeasy/index.cjs`
-
-Node-only public namespace for 35 vendored Alan Gutierrez modules and the licensed helper components used by Destructible. See `src/util/bigeasy/README.md` and `manifest.json` for the pinned upstream versions and license inventory.
-
-**Example**
-
-```js
-const { Destructible, keyify } = require('crossjs/util/bigeasy');
-const key = keyify.stringify({ b: 2, a: 1 });
-const lifecycle = new Destructible('worker');
-lifecycle.destroy();
-await lifecycle.promise;
-```
 
 ## Standalone utility class index
 
