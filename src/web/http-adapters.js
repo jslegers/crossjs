@@ -9,7 +9,7 @@ const importUndici = () => import("../../vendor/node_modules/undici/index.js");
 const undici = createOptionalLoader(module => ({ module, source: "vendored-undici" }));
 
 export async function loadExternalUndici(importer = importUndici) {
-  if (!isNode()) return { module: null, source: null, error: "External Undici is Node-only" };
+  if (!isNode()) return { module: null, source: null, error: "Vendored Undici is Node-only" };
   return undici.load(importer);
 }
 export async function getExternalUndiciFetch(importer = importUndici) {
