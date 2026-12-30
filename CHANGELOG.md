@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Component documentation and vendoring groundwork
+- Give `es`, `web`, `node` and `util` matching component-owned `docs/` and `examples/` directories, with an API reference and example index for each component.
+- Generate the ECMAScript, Node.js and utility API references from the aggregate JSDoc output; retain the dedicated Web API export generator.
+- Add component-specific example commands and include all four components in the example test suite.
+- Establish `vendor/manifest.json` to track upstream source, licensing, runtime usage and native-host constraints before copying third-party implementations.
+- Remove `node-addon-api` from production peer metadata; it remains a development-only build dependency for the optional Canvas addon. Other optional runtime integrations remain external until their source and transitive dependencies are vendored.
+
+
 ## Unreleased — Shared implementation consolidation
 - Move ECMAScript Array algorithms into util/array; keep es modules as realm-aware installers and expose non-mutating helpers through web/array.
 - Centralize native Web Crypto provider validation, random-byte generation and UUID fallback in util/crypto; runtime and Web adapters reuse the same implementation. No pure-JavaScript cryptographic algorithms are introduced.
