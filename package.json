@@ -325,9 +325,9 @@
       "require": "./src/web/cjs/headers.cjs"
     },
     "./web/indexeddb": {
-      "import": "./src/web/indexeddb.js",
+      "types": "./types/web.d.ts",
       "require": "./src/web/cjs/indexeddb.cjs",
-      "types": "./types/web.d.ts"
+      "import": "./src/web/indexeddb.js"
     },
     "./web/locks": {
       "import": "./src/web/locks.js",
@@ -410,9 +410,9 @@
       "require": "./src/web/cjs/webcrypto.cjs"
     },
     "./web/webgpu": {
-      "import": "./src/web/webgpu.js",
+      "types": "./types/web.d.ts",
       "require": "./src/web/cjs/webgpu.cjs",
-      "types": "./types/web.d.ts"
+      "import": "./src/web/webgpu.js"
     },
     "./web/websocket": {
       "import": "./src/web/websocket.js",
@@ -657,14 +657,14 @@
       "import": "./src/util/crypto.mjs"
     },
     "./util/webgpu": {
+      "types": "./types/util-webgpu.d.ts",
       "require": "./src/util/webgpu.cjs",
-      "import": "./src/util/webgpu.mjs",
-      "types": "./types/util-webgpu.d.ts"
+      "import": "./src/util/webgpu.mjs"
     },
     "./util/gpu": {
+      "types": "./types/util-gpu.d.ts",
       "require": "./src/util/gpu.cjs",
-      "import": "./src/util/gpu.mjs",
-      "types": "./types/util-gpu.d.ts"
+      "import": "./src/util/gpu.mjs"
     }
   },
   "sideEffects": false,
