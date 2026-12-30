@@ -1,4 +1,4 @@
-import { VirtualFS } from '../../../runtime.mjs';
+import { VirtualFS } from '../index.mjs';
 
 const fs = new VirtualFS({ maxFileSize: 1024 * 1024 });
 fs.mkdirSync('/app/data', { recursive: true });
