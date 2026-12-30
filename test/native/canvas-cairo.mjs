@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { createCanvas, canvasToPNG } from 'crossjs/web/canvas';
 
-const cairo = createRequire(import.meta.url)('../../src/node/vendor/node-canvas/index.js');
+const cairo = createRequire(import.meta.url)('../../src/node/canvas/index.js');
 
 const scenes = {
   rects: c => { c.fillStyle = 'rebeccapurple'; c.fillRect(2.5, 3.25, 30, 20); c.clearRect(10, 8, 5, 5); c.lineWidth = 3; c.strokeRect(20, 30, 30, 20); },
