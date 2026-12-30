@@ -58,11 +58,11 @@ test("optional Dawn and GPU.js loaders are injectable and lazy", async () => {
   assert.deepEqual(instance.options, { mode: "cpu" });
 
   const vendored = await loadDawn(async specifier => {
-    assert.equal(specifier, "../../vendor/node_modules/webgpu/index.js");
+    assert.equal(specifier, "../web/webgpu/node.mjs");
     return { default: { create: () => gpu, globals: {} } };
   });
   assert.equal(vendored.kind, "dawn-node");
-  assert.equal(vendored.source, "crossjs:vendor/webgpu");
+  assert.equal(vendored.source, "crossjs:web/webgpu/node");
   assert.equal(typeof vendored.create, "function");
 
   await assert.rejects(
