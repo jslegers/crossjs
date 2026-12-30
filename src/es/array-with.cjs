@@ -8,8 +8,12 @@ function toObject(value) {
   if (value === null || value === undefined) throw new TypeError('Array.prototype.with called on null or undefined');
   return Object(value);
 }
+function toNumber(value) {
+  if (typeof value === 'bigint') throw new TypeError('Cannot convert a BigInt value to a number');
+  return Number(value);
+}
 function toIntegerOrInfinity(value) {
-  const number = Number(value);
+  const number = toNumber(value);
   if (number !== number || number === 0) return 0;
   if (number === Infinity || number === -Infinity) return number;
   return number < 0 ? Math.ceil(number) : Math.floor(number);
