@@ -14,14 +14,14 @@ export function webGpuSupport(target = globalThis) {
   return {
     navigatorGpu: webGPUAvailable(target),
     GPU: typeof target.GPU === "function" || typeof target.GPUAdapter === "function",
-    dawnInternalized: false,
+    dawnInternalized: true,
     wgpuInternalized: false,
     pureJsPolyfill: false,
     native: !!gpu,
     nodeRuntime: !!(target.process && target.process.versions && target.process.versions.node),
     note:
       "Dawn/wgpu are native (C++/Rust) and are not internalized in CrossJS. " +
-      "Use browser navigator.gpu, optional npm webgpu (Dawn node), or external Playwright+Chromium."
+      "Use browser navigator.gpu or the CrossJS-vendored Dawn binding on supported Node platforms."
   };
 }
 
@@ -36,7 +36,7 @@ export async function tryLoadDawn() {
     source: null,
     kind: null,
     error:
-      "No Dawn/WebGPU Node binding found. Install optional: npm install webgpu " +
+      "No supported CrossJS Dawn binary is available for this Node platform " +
       "(https://github.com/dawn-gpu/node-webgpu). Dawn/wgpu binaries are not shipped inside CrossJS."
   };
 }
@@ -51,7 +51,7 @@ export async function installDawnGpu(target = globalThis, dawnOptions = []) {
   if (!dawn) {
     return {
       installed: false,
-      error: "No Dawn/WebGPU Node binding found. Install optional: npm install webgpu"
+      error: "No supported CrossJS Dawn binary is available for this Node platform"
     };
   }
   const gpu = await createDawnGPU(target, dawnOptions, undefined, dawn);
