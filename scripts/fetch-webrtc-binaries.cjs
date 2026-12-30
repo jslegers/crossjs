@@ -45,11 +45,7 @@ function extractAddon(archive) {
 
 async function fetchAsset(asset) {
   const destination = path.join(outputRoot, asset.target, manifest.module);
-  if (fs.existsSync(destination)) {
-    const existing = fs.readFileSync(destination);
-    const digest = createHash('sha256').update(existing).digest('hex');
-    if (digest === asset.binarySha256) return;
-  }
+  if (fs.existsSync(destination)) fs.rmSync(destination, { force: true });
   const url = 'https://github.com/webrtc-node/webrtc/releases/download/' + manifest.tag + '/' + asset.filename;
   const response = await fetch(url, { signal: AbortSignal.timeout(180000) });
   if (!response.ok) throw new Error('WebRTC binary download failed for ' + asset.target + ': HTTP ' + response.status);
