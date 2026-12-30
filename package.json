@@ -66,7 +66,7 @@
     "test:traceability": "node scripts/check-traceability.cjs",
     "docs:web": "node scripts/web/generate-api-docs.mjs",
     "verify:web": "npm run docs:web && npm run test:web",
-    "report:web:compat": "node scripts/web/compat-report.mjs",
+    "report:web:compat": "npm run build:urlpattern-polyfill && node scripts/web/compat-report.mjs",
     "lint:web": "node scripts/web/lint.mjs",
     "verify:web:release": "node scripts/web/verify-release.mjs",
     "bench:web": "npm run build:urlpattern-polyfill && node bench/web/smoke.mjs",
