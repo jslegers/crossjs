@@ -31,3 +31,37 @@ await crossjs.installAsync({ features: ['es.core-js'] });
 The bundle is deliberately opt-in and excluded from the default installer: it patches the current `globalThis` realm and cannot honor CrossJS's arbitrary `options.global` realm contract. Selecting it with the synchronous root `install()` API is rejected with a clear instruction to use `installAsync()`. Selecting it with a different realm is rejected rather than silently patching the wrong global. Use the focused CrossJS installers when a custom realm is required. The former `crossjs/web/core-js` entry remains a compatibility alias; core-js is an ECMAScript fallback, not the implementation of CrossJS Web APIs.
 
 The upstream `/es` entry point is the source for stable ECMAScript coverage. The broader `/actual` inventory (stable ECMAScript, Web standards and Stage 3 proposals) is used as a coverage roadmap, not loaded wholesale: Web APIs remain owned by `src/web`, and proposal support is added selectively with explicit compatibility status. Early-stage proposals are not enabled implicitly. The vendored bundle version and its exact scope are recorded here; it does not provide Temporal, Intl or Proxy.
+
+
+## Modular feature installers
+
+Every registered feature is available as an installer through the root
+`featureInstallers` (also exposed as `polyfills`) registry. Individual
+installers are also importable from package subpaths, for example:
+
+```js
+import arrayAt from 'crossjs/es/array-at';
+import textEncoding from 'crossjs/web/polyfills/text-encoding';
+
+arrayAt.install(globalThis); // explicit opt-in
+textEncoding.install(globalThis); // explicit opt-in
+```
+
+The installer modules do not patch globals when imported. Their `install`
+methods preserve an existing native implementation; call them only when you
+intend to modify the supplied realm.
+
+The root API exposes feature groups:
+
+```js
+import crossjs from 'crossjs';
+
+crossjs.installGroup('es', { global: globalThis });
+crossjs.install({ groups: ['node', 'web'], global: globalThis });
+```
+
+Supported groups are `es`, `node`, `web`, and `all`. The `es` group
+contains realm-aware ECMAScript installers; the global-only `es.core-js`
+bundle remains separately selectable. Group installation is opt-in and
+returns the same installation report as `install()`. Use `installAsync()`
+for asynchronous individual installers such as `es.core-js`.
