@@ -1851,6 +1851,7 @@ Install and return a Dawn-backed GPU provider on a target.
 - `{object} [target]`
 - `{string[]} [options]`
 - `{(specifier:string)=>Promise<any>} [importer]`
+- `{object} [loadedDawn]`
 
 **Returns:** {Promise<GPU|null>}
 
