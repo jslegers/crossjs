@@ -1,4 +1,4 @@
-const { Queue } = require('avenue')
+const { Queue } = require('../../../vendor/node_modules/avenue')
 
 class Transactor {
     constructor () {
