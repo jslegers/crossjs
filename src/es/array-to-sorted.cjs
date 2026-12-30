@@ -1,5 +1,9 @@
 'use strict';
-/** Array.prototype.toSorted installer; implementation is shared in util/array. @publicApi */
+/**
+ * Array.prototype.toSorted.
+ * @module es.array-to-sorted
+ * @publicApi
+ */
 var array=require('../util/array.cjs'),method=array.__polyfillMethods.toSorted;
 function toSorted(receiver,compareFn){return array.arrayToSorted(receiver,compareFn);}
 function detect(g){return !!(g.Array&&g.Array.prototype&&typeof g.Array.prototype.toSorted==='function');}
