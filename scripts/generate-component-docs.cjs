@@ -20,14 +20,18 @@ for (const component of components) {
     ...entries.map(section => section.trimEnd()),
     ''
   ].join('\n');
+  // Aggregate docs link to examples from docs/API.md; component docs need their own relative links.
+  const componentOutput = component === 'util'
+    ? output.replace(/\]\(\.\.\/src\/util\/examples\//g, '](../examples/')
+    : output;
   const target = path.join(root, 'src', component, 'docs', 'API.md');
   if (process.argv.includes('--check')) {
-    if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== output) {
+    if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== componentOutput) {
       console.error(`Generated component API documentation is stale: src/${component}/docs/API.md`);
       process.exitCode = 1;
     }
   } else {
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, output);
+    fs.writeFileSync(target, componentOutput);
   }
 }

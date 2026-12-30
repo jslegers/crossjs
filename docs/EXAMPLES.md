@@ -18,3 +18,16 @@ npm run test:examples
 Examples are designed to run from the repository root on Node.js 18 or newer. Browser-only examples may require a browser host; examples that need optional native backends or external services document those requirements in their component README.
 
 The component folders own their API references and examples. This file is only the cross-component index.
+
+## Bigeasy utility namespace
+
+The Node-only `crossjs/util/bigeasy` package has focused runnable samples for the public components:
+
+| Topic | Example | Run |
+|---|---|---|
+| Stable keys, hashing and cleanup | [bigeasy.mjs](../src/util/examples/bigeasy.mjs) | `node src/util/examples/bigeasy.mjs` |
+| Async queue consumption | [bigeasy-queue.mjs](../src/util/examples/bigeasy-queue.mjs) | `node src/util/examples/bigeasy-queue.mjs` |
+| Typed errors | [bigeasy-errors.mjs](../src/util/examples/bigeasy-errors.mjs) | `node src/util/examples/bigeasy-errors.mjs` |
+| Linked-list operations | [bigeasy-list.mjs](../src/util/examples/bigeasy-list.mjs) | `node src/util/examples/bigeasy-list.mjs` |
+
+Read the [Bigeasy component guide](../src/util/bigeasy/README.md) for the module groups, dependency boundaries and consolidated licensing. The [generated utility API reference](../src/util/docs/API.md) embeds the sample source and links back to each file.

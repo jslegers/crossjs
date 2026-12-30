@@ -44,8 +44,8 @@ test('Destructible and all formerly private licensed helpers are public', async 
   assert.equal(cleaned, true);
 });
 
-test('keyify uses the one canonical vendored implementation', () => {
-  const vendored = require('../../vendor/node_modules/keyify');
+test('keyify uses the one canonical internalized implementation', () => {
+  const vendored = require('../../src/util/bigeasy/node_modules/keyify');
   assert.equal(bigeasy.keyify, vendored);
   const first = { b: 2, a: 1 };
   const second = { a: 1, b: 2 };
@@ -53,22 +53,23 @@ test('keyify uses the one canonical vendored implementation', () => {
   assert.deepEqual(bigeasy.keyify.parse(bigeasy.keyify.stringify(first)), first);
 });
 
-test('shared helper components use their canonical vendored modules', () => {
-  assert.equal(bigeasy.extant, require('../../vendor/node_modules/extant'));
-  assert.equal(bigeasy.interrupt, require('../../vendor/node_modules/interrupt'));
-  assert.equal(bigeasy.perhaps, require('../../vendor/node_modules/perhaps'));
-  assert.equal(bigeasy.nop, require('../../vendor/node_modules/nop'));
-  assert.equal(bigeasy.sprintfJs, require('../../vendor/node_modules/sprintf-js'));
-  assert.equal(bigeasy.stacktraceParser, require('../../vendor/node_modules/stacktrace-parser'));
+test('shared helper components use their canonical internalized modules', () => {
+  assert.equal(bigeasy.extant, require('../../src/util/bigeasy/node_modules/extant'));
+  assert.equal(bigeasy.interrupt, require('../../src/util/bigeasy/node_modules/interrupt'));
+  assert.equal(bigeasy.perhaps, require('../../src/util/bigeasy/node_modules/perhaps'));
+  assert.equal(bigeasy.nop, require('../../src/util/bigeasy/node_modules/nop'));
+  assert.equal(bigeasy.sprintfJs, require('../../src/util/bigeasy/node_modules/sprintf-js'));
+  assert.equal(bigeasy.stacktraceParser, require('../../src/util/bigeasy/node_modules/stacktrace-parser'));
   assert.equal(bigeasy.extant.coalesce(null, undefined, 'value'), 'value');
   assert.equal(bigeasy.sprintfJs.sprintf('value: %s', 42), 'value: 42');
 });
 
 test('Memento resolves the shared Avenue package instead of a nested duplicate', () => {
-  const mementoRequire = createRequire(new URL('../../vendor/node_modules/memento/memento.js', import.meta.url));
+  const mementoRequire = createRequire(new URL('../../src/util/bigeasy/node_modules/memento/memento.js', import.meta.url));
   const avenuePath = mementoRequire.resolve('avenue');
-  assert.equal(avenuePath, require.resolve('../../vendor/node_modules/avenue/queue.js'));
+  assert.equal(avenuePath, require.resolve('../../src/util/bigeasy/node_modules/avenue/queue.js'));
   assert.equal(mementoRequire('avenue'), bigeasy.avenue);
+  assert.equal(mementoRequire('destructible'), bigeasy.Destructible);
   assert.ok(bigeasy.memento);
 });
 
@@ -80,4 +81,30 @@ test('List remains available as a public Destructible building block', () => {
   assert.deepEqual(list.slice(), ['first', 'second']);
   assert.equal(list.shift(), 'first');
   assert.deepEqual([...list], ['second']);
+});
+
+test('Alan Gutierrez packages and their private runtime closure are internalized', () => {
+  const fs = require('node:fs');
+  const vendor = new URL('../../vendor/node_modules/', import.meta.url);
+  const internal = new URL('../../src/util/bigeasy/node_modules/', import.meta.url);
+  for (const name of names) {
+    const packageName = name === 'bTree' ? 'b-tree' : name === 'hashFnv' ? 'hash.fnv' : name;
+    assert.equal(fs.existsSync(new URL(packageName + '/', vendor)), false, packageName + ' is absent from vendor');
+    assert.ok(fs.existsSync(new URL(packageName + '/', internal)), packageName + ' is internalized');
+  }
+  for (const name of ['nop', 'sprintf-js', 'stacktrace-parser', 'errno', 'prr', 'destructible']) {
+    assert.equal(fs.existsSync(new URL(name + '/', vendor)), false, name + ' helper is absent from vendor');
+    assert.ok(fs.existsSync(new URL(name + '/', internal)), name + ' helper is internalized');
+  }
+  assert.ok(fs.existsSync(new URL('b-tree/efcb/package.json', internal)));
+});
+
+test('the Bigeasy license file consolidates the component notices', () => {
+  const fs = require('node:fs');
+  const license = fs.readFileSync(new URL('../../src/util/bigeasy/LICENSE', import.meta.url), 'utf8');
+  assert.match(license, /Alan Gutierrez/);
+  assert.match(license, /Ian Hansen/);
+  assert.match(license, /Georg Tavonius/);
+  assert.match(license, /Rod Vagg/);
+  assert.match(license, /BSD-3-CLAUSE-LICENSED COMPONENT/);
 });

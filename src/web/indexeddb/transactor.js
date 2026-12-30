@@ -1,4 +1,4 @@
-const { Queue } = require('../../../vendor/node_modules/avenue')
+const { Queue } = require('../../util/bigeasy/node_modules/avenue')
 
 class Transactor {
     constructor () {
