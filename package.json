@@ -678,6 +678,7 @@
       "import": "./src/util/destructible.mjs"
     },
     "./web/webrtc": {
+      "types": "./types/web.d.ts",
       "import": "./src/web/webrtc.js",
       "require": "./src/web/cjs/webrtc.cjs"
     }
