@@ -53,10 +53,10 @@
     "test:compat": "node scripts/validate-compatibility.cjs",
     "lint": "node scripts/check-syntax.cjs",
     "docs": "node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs && node scripts/generate-example-docs.cjs",
-    "prepack": "npm run docs && npm run test:api && node scripts/build-webrtc.cjs && node scripts/fetch-webrtc-binaries.cjs --target=all && node scripts/fetch-dawn-binaries.cjs",
+    "prepack": "npm run build:urlpattern-polyfill && npm run docs && npm run test:api && node scripts/build-webrtc.cjs && node scripts/fetch-webrtc-binaries.cjs --target=all && node scripts/fetch-dawn-binaries.cjs",
     "suites:fetch": "node conformance/fetch-suites.cjs",
     "verify:release": "node conformance/report.cjs --gate",
-    "test:web": "node --test test/web/*.test.cjs test/web/*.test.mjs",
+    "test:web": "npm run build:urlpattern-polyfill && node --test test/web/*.test.cjs test/web/*.test.mjs",
     "bench:performance": "node bench/performance.cjs",
     "docs:check": "npm run docs:verify && npm run test:api && npm run test:traceability",
     "test:api": "node scripts/check-api.cjs",
@@ -103,7 +103,8 @@
     "examples:bigeasy": "node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
     "test:crypto": "node --test test/node-crypto.test.mjs",
     "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs",
-    "build:postgres-runtime": "node scripts/build-postgres-runtime.mjs"
+    "build:postgres-runtime": "node scripts/build-postgres-runtime.mjs",
+    "build:urlpattern-polyfill": "node scripts/build-urlpattern-polyfill.mjs"
   },
   "engines": {
     "node": ">=18"
