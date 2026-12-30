@@ -31,6 +31,13 @@
 - **Used for:** WHATWG Event and EventTarget semantics, including listener options, abort signals, listener objects and event attributes.
 - The upstream implementation is internalized; Web API consumers use the CrossJS event module and no external package installation is required. CrossJS additionally prevents passive-listener cancellation from reaching wrapped native Event objects.
 
+### RealDOM 2.1.40 — https://github.com/webqit/realdom
+- **License:** MIT
+- **Location:** `vendor/node_modules/@webqit/realdom/`
+- **Used for:** Optional live DOM queries, mutation and attribute observation, DOM-ready helpers, and read/write scheduling.
+- CrossJS loads it only through the explicit `crossjs/web/dom-realtime` adapter. Its `@webqit/observer` 3.8.22 and `@webqit/util` 0.8.19 runtime dependencies are also internalized under `vendor/node_modules/@webqit/`; all three packages retain their MIT license files.
+- CrossJS disables RealDOM's prototype polyfills and query-selector interception by default. Its scheduler was adjusted to request animation frames only while callbacks are pending and exposes deterministic cleanup. See `src/web/docs/DOM.md` for the supported API and lifecycle.
+
 ### B-tree / Strata 2.0.0-alpha.128 — https://github.com/bigeasy/strata
 - **License:** MIT (consolidated in `src/util/bigeasy/LICENSE`)
 - **Location:** `src/util/bigeasy/packages/b-tree/`
