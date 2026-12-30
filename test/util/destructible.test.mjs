@@ -82,7 +82,7 @@ test("ephemeral failures reject the lifecycle and invoke panic handlers", async 
   lifecycle.panic(() => { panics++; });
   lifecycle.ephemeral("failing-task", () => Promise.reject(new Error("task failed")));
 
-  await assert.rejects(lifecycle.promise, error => error.code === "ERRORED" && error.cause?.message === "task failed");
+  await assert.rejects(lifecycle.promise, error => error.code === "ERRORED" && error.errors?.[0]?.message === "task failed");
   assert.equal(lifecycle.destroyed, true);
   assert.equal(lifecycle.errored, true);
   assert.equal(panics, 1);
@@ -92,7 +92,7 @@ test("durable work that exits before destruction is reported as an error", async
   const lifecycle = new Destructible("durable-test");
   lifecycle.durable("server", Promise.resolve());
 
-  await assert.rejects(lifecycle.promise, error => error.code === "ERRORED" && error.cause?.code === "DURABLE");
+  await assert.rejects(lifecycle.promise, error => error.code === "ERRORED" && error.errors?.[0]?.code === "DURABLE");
   assert.equal(lifecycle.destroyed, true);
 });
 
