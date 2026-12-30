@@ -7,7 +7,9 @@ const module = { exports: {} };
  * @publicApi
  * @module util.io.gltf
  */
+'use strict';
 module.exports = { gltf: ____gltf_index };
 })(module, module.exports);
+
 export default module.exports;
 export const { gltf } = module.exports;
