@@ -83,8 +83,10 @@ featureNames.forEach(function (name) {
 var installerCache = Object.create(null);
 function getInstaller(name) {
   if (Object.prototype.hasOwnProperty.call(installerCache, name)) return installerCache[name];
-  var loaded = featureRuntime.loadFeature(name);
   var entry = registry[name];
+  var loaded = name === 'node.stream' && !isNodeRuntime(getGlobal())
+    ? require('./node/stream-browser.cjs')
+    : featureRuntime.loadFeature(name);
   var installer;
   switch (entry.installer) {
     case 'core-js':
@@ -270,7 +272,9 @@ function capabilities(target) {
 }
 function loadWeb() { return import('./web/index.mjs'); }
 function exportFrom(feature, name) {
-  var loaded = featureRuntime.loadFeature(feature);
+  var loaded = feature === 'node.stream' && !isNodeRuntime(getGlobal())
+    ? require('./node/stream-browser.cjs')
+    : featureRuntime.loadFeature(feature);
   if (name === 'default') return loaded;
   return loaded[name];
 }
