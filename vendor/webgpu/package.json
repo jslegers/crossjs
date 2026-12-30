@@ -1,0 +1,7 @@
+{
+  "name": "crossjs-vendored-webgpu",
+  "version": "0.6.2",
+  "type": "module",
+  "private": true,
+  "upstream": "https://github.com/dawn-gpu/node-webgpu"
+}
