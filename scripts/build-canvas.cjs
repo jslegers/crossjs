@@ -3,7 +3,7 @@
 // `--check` fails instead of writing when the generated file is stale.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
-const source = 'src/web/canvas/node/lib/DOMMatrix.js';
+const source = 'src/web/canvas/DOMMatrix.js';
 let body = fs.readFileSync(path.join(root, source), 'utf8').replace(/\r\n/g, '\n');
 
 function patch(search, replacement) {
