@@ -62,7 +62,7 @@ test('Native ESM package root loads without CommonJS and installs selected strea
 
 
 test('Duplex shares readable and writable lifecycle events', async () => {
-  const { Duplex } = await import('../../src/node/stream.mjs');const seen=[];
+  const { Duplex } = await import('../../src/node/stream-browser.mjs');const seen=[];
   class Echo extends Duplex {_write(chunk,enc,cb){this.push(chunk);cb();}}
   const d=new Echo();d.on('data',v=>seen.push(String(v)));const finished=new Promise(resolve=>d.once('finish',resolve));d.write('duplex');d.end();await finished;assert.deepEqual(seen,['duplex']);
 });
