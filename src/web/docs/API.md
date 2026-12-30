@@ -581,6 +581,7 @@ The Node backend is opt-in, can be selected with backend set to node, and requir
 @returns {Promise<{indexedDB:object,close:Function}>}
 @publicApi
 @module web.indexeddb
+/
 ```
 
 ### `install.js` (install)
@@ -1093,36 +1094,37 @@ Report native WebGPU capability without loading a native backend.
 Report native WebGPU capability without loading a native backend.
 @publicApi
 @module web.webgpu
+/
 ```
 
 #### tryLoadDawn
 
 ```
-Load the optional Dawn Node binding without making it a package dependency.
+Load the optional Dawn Node binding without making it a package dependency. */
 ```
 
 #### installDawnGpu
 
 ```
-Install Dawn on a Node target without overwriting existing WebGPU globals.
+Install Dawn on a Node target without overwriting existing WebGPU globals. */
 ```
 
 #### resolveWebGpu
 
 ```
-Resolve an existing browser/Node WebGPU provider, optionally loading Dawn in Node.
+Resolve an existing browser/Node WebGPU provider, optionally loading Dawn in Node. */
 ```
 
 #### requestWebGpuDevice
 
 ```
-Request a device from a validated WebGPU adapter.
+Request a device from a validated WebGPU adapter. */
 ```
 
 #### installWebGpu
 
 ```
-Native-first installer; it never replaces an existing WebGPU implementation.
+Native-first installer; it never replaces an existing WebGPU implementation. */
 ```
 
 ### `websocket.js` (websocket)
