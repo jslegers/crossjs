@@ -29,6 +29,8 @@ test('process adapter exposes the host process when available', () => {
 
 test('process facade factory covers timing, scheduling, events and unavailable operations in CJS and ESM', async () => {
   const { default: createProcessFacadeEsm } = await import('../../src/node/process-facade.mjs');
+  const processAdapterEsm = await import('../../src/node/process.mjs');
+  assert.strictEqual(processAdapterEsm.default, processAdapter);
   for (const [kind, createProcessFacade] of [['cjs', createProcessFacadeCjs], ['esm', createProcessFacadeEsm]]) {
     const scheduledErrors = [];
     let now = 100;
