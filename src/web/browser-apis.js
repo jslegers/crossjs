@@ -47,3 +47,4 @@ export * from "./canvas.js";
 export * from "./custom-elements.js";
 export * from "./install.js";
 export * from "./array.js";
+export * from "./dom-realtime.js";
