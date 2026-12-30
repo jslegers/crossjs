@@ -5,6 +5,7 @@ import * as base64 from '../../src/web/base64.js';
 import * as encoding from '../../src/web/encoding.js';
 import { createOptionalLoader } from '../../src/util/optional-import.mjs';
 import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 
 const { DOMMatrix, DOMPoint } = canvas;
 const close = (actual, expected) => actual.forEach((v, i) => assert.ok(Math.abs(v - expected[i]) < 1e-9, `${actual} != ${expected}`));
