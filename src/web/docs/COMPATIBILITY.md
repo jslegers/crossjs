@@ -10,7 +10,9 @@
 | Streams | Probes + helpers | Identity TransformStream; full polyfill not included |
 | Web Crypto | Adapter | Requires `crypto.subtle` |
 | URL / URLPattern | Helpers | Native preferred; minimal pathname fallback for URLPattern |
-| WebAssembly | Helpers | compile / instantiate wrappers; no software interpreter |\n| WebGPU | Native API + shared util helpers | Node Dawn backend is optional (`npm install webgpu`); GPU hardware/driver required |\n| GPU.js | Optional adapter in util | Install `gpu.js`; backend availability depends on host (WebGPU/WebGL/WebAssembly/CPU) |
+| WebAssembly | Helpers | compile / instantiate wrappers; no software interpreter |
+| WebGPU | Native API + shared util helpers | Node Dawn backend is optional (`npm install webgpu`); GPU hardware/driver required |
+| GPU.js | Optional adapter in util | Install `gpu.js`; backend availability depends on host (WebGPU/WebGL/WebAssembly/CPU) |
 | Node.js tooling | Node 18+ | Tests, lint, verify, compat report, smoke benchmarks |
 | Legacy browsers | Not certified | Requires external transpilation and real-browser verification |
 | Canvas | Host-native + software fallback | Canvas API detection is host-first; optional Node Cairo backend requires a successful native build |
