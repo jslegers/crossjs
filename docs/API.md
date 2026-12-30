@@ -1873,7 +1873,7 @@ Resolve a target's WebGPU provider.
 **Module:** `util.webgpu`
 **Source:** `src/util/webgpu.cjs`
 
-Lazily load a Dawn/WebGPU Node binding.
+Lazily load the vendored Dawn/WebGPU Node wrapper and its host-native binary.
 
 **Parameters**
 

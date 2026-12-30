@@ -64,7 +64,7 @@ async function requestGPUDevice(adapter, descriptor = {}) {
 }
 
 /**
- * Lazily load a Dawn/WebGPU Node binding.
+ * Lazily load the vendored Dawn/WebGPU Node wrapper and its host-native binary.
  * @publicApi
  * @function loadDawn
  * @module util.webgpu
