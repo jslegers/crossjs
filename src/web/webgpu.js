@@ -4,9 +4,9 @@ import {
 } from "../util/webgpu.mjs";
 
 /**
- * WebGPU — native-first; Dawn/wgpu remain native backends.
- * CrossJS shares provider resolution and device helpers in util/webgpu.
- *
+ * Report native WebGPU capability without loading a native backend.
+ * @publicApi
+ * @module web.webgpu
  * @see https://github.com/dawn-gpu/node-webgpu
  */
 export function webGpuSupport(target = globalThis) {
