@@ -1,4 +1,4 @@
-import { Arrays } from '../arrays.mjs';
+import { Arrays } from '../array.mjs';
 import { ArrayList, HashMap, HashSet, Stack, TreeMap, TreeSet } from '../collections.mjs';
 
 const list = Arrays.asList([3, 1, 2]);

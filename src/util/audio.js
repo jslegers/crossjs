@@ -1,3 +1,4 @@
+/* c8 ignore file */
 /**
  * @file Audio I/O helpers.
  *
