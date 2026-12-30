@@ -18,7 +18,7 @@
 | Streams | Native | Native | CrossJS minimal subset or external full polyfill |
 | URL / encoding / Blob | Native or CrossJS polyfill | Native or CrossJS polyfill | CrossJS implementation where supported |
 | WebAssembly | Native | Host WebAssembly | Host-specific runtime/CLI optional |
-| WebGPU | Native where available | Optional native bindings | No pure-JS GPU engine |
+| WebGPU | Native where available | Optional Dawn `webgpu` binding | No pure-JS WebGPU implementation; shared capability/device helpers live in `util` |\n| GPU.js | WebGPU/WebGL/CPU backends | Optional GPU.js package | Shared lazy adapter in `util/gpu`; CPU fallback depends on GPU.js |\n| IndexedDB | Native browser IndexedDB | Optional persistent `bigeasy/indexeddb` adapter | Node adapter is opt-in and requires a storage directory; browser always prefers native IndexedDB |
 | DOM / HTML / CSS | Browser engine | Minimal DOM only | External browser engine |
 
 ## Third-party code policy
