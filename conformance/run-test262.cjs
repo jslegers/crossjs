@@ -9,6 +9,7 @@ const FEATURES = compatibility.features
   .filter(feature => feature.domain === 'ecmascript' && feature.test262 && feature.module)
   .map(feature => ({
     id: feature.id,
+    module: feature.module,
     file: path.basename(feature.module, '.cjs'),
     dir: feature.test262.directory,
     target: feature.test262.target,
