@@ -629,6 +629,20 @@
     "./util/runtime/persistent-fs": {
       "require": "./src/util/runtime/persistent-fs.cjs",
       "import": "./src/util/runtime/persistent-fs.mjs"
+    },
+    "./util/io/zip": {
+      "types": "./types/io.d.ts",
+      "require": "./src/util/io/zip.cjs",
+      "import": "./src/util/io/zip.mjs"
+    },
+    "./util/io/bzip2": {
+      "types": "./types/io.d.ts",
+      "require": "./src/util/io/bzip2.cjs",
+      "import": "./src/util/io/bzip2.mjs"
+    },
+    "./util/runtime/*": {
+      "require": "./src/util/runtime/*.cjs",
+      "import": "./src/util/runtime/*.mjs"
     }
   },
   "sideEffects": false,
