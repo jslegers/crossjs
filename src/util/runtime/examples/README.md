@@ -3,18 +3,18 @@
 These examples run from the repository root with Node.js 18 or newer:
 
 ```sh
-node src/runtime/examples/01-selective-install.mjs
-node src/runtime/examples/02-virtual-fs.mjs
-node src/runtime/examples/03-persistent-snapshot.mjs
-node src/runtime/examples/04-package-install.mjs
-node src/runtime/examples/05-cli-runner.mjs
-node src/runtime/examples/06-crypto-and-compression.mjs
-node src/runtime/examples/07-version-ranges.mjs
-node src/runtime/examples/08-virtual-fs-links-and-metadata.mjs
-node src/runtime/examples/09-virtual-fs-descriptors-and-watchers.mjs
+node src/util/runtime/examples/01-selective-install.mjs
+node src/util/runtime/examples/02-virtual-fs.mjs
+node src/util/runtime/examples/03-persistent-snapshot.mjs
+node src/util/runtime/examples/04-package-install.mjs
+node src/util/runtime/examples/05-cli-runner.mjs
+node src/util/runtime/examples/06-crypto-and-compression.mjs
+node src/util/runtime/examples/07-version-ranges.mjs
+node src/util/runtime/examples/08-virtual-fs-links-and-metadata.mjs
+node src/util/runtime/examples/09-virtual-fs-descriptors-and-watchers.mjs
 ```
 
-The snippets use the repository's ESM entry points. When consuming the published package, replace relative imports such as `../../runtime.mjs` with `crossjs/runtime` and `../../index.mjs` with `crossjs`.
+The snippets use the repository's ESM entry points. When consuming the published package, replace relative imports such as `../../runtime.mjs` with `crossjs/util/runtime` and `../../index.mjs` with `crossjs`.
 
 ## Example index
 
