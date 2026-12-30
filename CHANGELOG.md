@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Modular feature installers
+- Expose the canonical feature installer registry and named feature groups (`es`, `node`, `web`, `all`) through both CommonJS and ESM root APIs.
+- Add `installGroup()` and `groups` selection to synchronous/asynchronous installation while keeping the global-only core-js bundle outside the standard groups.
+- Add package wildcard subpaths for individual ES, Node and Web polyfill installers; imports remain side-effect-free and installers preserve existing native implementations.
+- Add CJS/ESM parity, isolated-realm group installation, native-preservation and import-side-effect tests.
+
 ## Unreleased — core-js ECMAScript integration
 - Registered the vendored core-js 3.51.0 `/es` bundle as the explicit `es.core-js` feature and exposed it from the root API through `installAsync()` in both module systems.
 - Kept the broad global bundle opt-in and outside default installation because it patches only the current `globalThis` realm; custom-realm requests now fail clearly instead of mutating the wrong realm.
