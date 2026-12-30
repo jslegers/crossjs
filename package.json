@@ -927,6 +927,16 @@
       "types": "./types/node-vm.d.ts",
       "require": "./src/node/vm.cjs",
       "import": "./src/node/vm.mjs"
+    },
+    "./node/http2": {
+      "browser": {
+        "types": "./types/node-http2-browser.d.ts",
+        "require": "./src/node/http2-browser.cjs",
+        "import": "./src/node/http2-browser.mjs"
+      },
+      "types": "./types/node-http2.d.ts",
+      "require": "./src/node/http2.cjs",
+      "import": "./src/node/http2.mjs"
     }
   },
   "sideEffects": false,
