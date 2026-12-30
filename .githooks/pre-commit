@@ -9,4 +9,4 @@ npm run test:api
 npm run test:traceability
 npm run lint
 # Keep generated references and their readable reports in the commit.
-git add docs/API.md FEATURES.md src/web/docs/API.md reports/api-accuracy.json reports/api-accuracy.md reports/api-test-traceability.json reports/api-test-traceability.md
+git add docs/API.md FEATURES.md src/es/docs/API.md src/node/docs/API.md src/util/docs/API.md src/web/docs/API.md reports/api-accuracy.json reports/api-accuracy.md reports/api-test-traceability.json reports/api-test-traceability.md

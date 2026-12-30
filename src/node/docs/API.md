@@ -69,7 +69,7 @@ Node.js readline compatibility subset. Provides line-oriented input, prompt/ques
 **Module:** `node.stream`
 **Source:** `src/node/stream.cjs`
 
-Node-style stream compatibility subset. Exports Readable, Writable, Duplex, Transform and PassThrough stream primitives.
+Node-style stream compatibility subset. Provides queued Readable/Writable/Transform primitives, async iteration, backpressure-aware piping, and completion helpers.
 ### Module: `node.string_decoder`
 
 **Module:** `node.string_decoder`

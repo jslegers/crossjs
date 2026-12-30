@@ -22,14 +22,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
       - run: npm ci
-      - name: Verify generated ESM adapters are current
+      - name: Verify generated source artifacts and all API documentation
         run: npm run test:generated
-      - name: Generate API documentation
-        run: npm run docs
-      - name: Generate Web API documentation
-        run: npm run docs:web
-      - name: Verify generated documentation is committed
-        run: node scripts/verify-generated-docs.cjs
   node:
     needs: documentation
     runs-on: ubuntu-24.04
