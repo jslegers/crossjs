@@ -378,4 +378,4 @@ module.exports={groupBy,zip,zipToObject,sum,mean,first,last,unique,compact,clust
 })(module, module.exports);
 
 export default module.exports;
-export const { groupBy, zip, zipToObject, sum, mean, first, last, unique, compact, cluster, chunkBy, range, select, move, toggle, flatten, flatMap, tail, sortBy, min, max, median, mode, variance, standardDeviation, normed, rescale, sequentialFill, toArray, isArrayLike, forEach, map, filter, every, some, indexOf, lastIndexOf, contains, sortXY, uniqueXY, closestXY, filterXY, maxXY, covarianceXY, numSort, Arrays } = module.exports;
+export const { Arrays, groupBy, zip, zipToObject, sum, mean, first, last, unique, compact, cluster, chunkBy, range, select, move, toggle, flatten, flatMap, tail, sortBy, min, max, median, mode, variance, standardDeviation, normed, rescale, sequentialFill, toArray, isArrayLike, forEach, map, filter, every, some, indexOf, lastIndexOf, contains, sortXY, uniqueXY, closestXY, filterXY, maxXY, covarianceXY, numSort } = module.exports;
