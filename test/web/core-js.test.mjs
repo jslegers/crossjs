@@ -51,6 +51,10 @@ test('install() patches the current realm from both module systems', async () =>
     assert.equal(require(`crossjs/${d}/core-js`).install(), globalThis);
   }
   assert.ok(globalThis['__core-js_shared__']);
+  const cjs = cjsRequire('../../index.cjs');
+  const cjsResult = await cjs.installAsync({ features: ['es.core-js'] });
+  assert.deepEqual(cjsResult.installed, ['es.core-js']);
+  assert.equal(cjsResult.global, globalThis);
 });
 
 test('the CommonJS root registers the same explicit core-js feature', () => {

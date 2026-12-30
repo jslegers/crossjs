@@ -137,12 +137,6 @@ function install(options) {
 }
 
 /**
- * Invoke uninstall hooks for selected features where provided.
- * @publicApi
- * @function uninstall
- * @param {Object} [options] Feature and realm selection.
- */
-/**
  * Install selected features, awaiting asynchronous installers such as core-js ESM.
  * @publicApi
  * @param {Object} [options] Feature selection and target realm.
@@ -168,6 +162,12 @@ function installAsync(options) {
   });
 }
 
+/**
+ * Invoke uninstall hooks for selected features where provided.
+ * @publicApi
+ * @function uninstall
+ * @param {Object} [options] Feature and realm selection.
+ */
 function uninstall(options) {
   options = options || {};
   var g = options.global || getGlobal();
