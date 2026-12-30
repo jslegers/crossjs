@@ -1,4 +1,4 @@
-// GENERATED from src/io/zip.cjs by scripts/generate-esm.cjs. Do not edit.
+// GENERATED from src/util/io/zip.cjs by scripts/generate-esm.cjs. Do not edit.
 import _____util_bytes from '../bytes.mjs';
 import _____util_io from '../io.mjs';
 const module = { exports: {} };
