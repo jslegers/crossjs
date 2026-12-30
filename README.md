@@ -68,7 +68,7 @@ The `util` component groups general-purpose APIs by responsibility:
 
 | Module | What it provides |
 |---|---|
-| `crossjs/util` | General helpers, collections, arrays, dates, strings, async and byte utilities |
+| `crossjs/util` | General helpers, collections, dates, strings, async and byte utilities; preserves native/date/promise helper names at the aggregate entry |\n| `crossjs/util/array` | Iterable and array-like transforms, statistics, normalization, rescaling and aligned x/y-series helpers |
 | `crossjs/util/io` | Text/JSON/CSV and byte I/O, ZIP archives, CRC-32 and BZIP2 decompression |
 | `crossjs/util/ml` | Unified machine-learning math and tensor primitives: softmax, FFT, similarity, DTW, tensor shape/stride, broadcasting, axis and dtype helpers |
 | `crossjs/util/runtime` | Virtual filesystem, package installer, sandbox/worker adapters, crypto and compression |
