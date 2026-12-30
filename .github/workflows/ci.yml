@@ -53,14 +53,14 @@ jobs:
         timeout-minutes: 20
         run: |
           C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
-          C8_EXCLUDES=("--exclude=**/*.d.ts" "--exclude=src/**/vendor/**" "--exclude=src/util/math.js" "--exclude=src/util/audio.js" "--exclude=src/util/random.js" "--exclude=src/*/examples/**" "--exclude=src/web/edge/**" "--exclude=src/node/diagnostics-channel.impl.js" "--exclude=src/node/util/mime.ts" "--exclude=src/node/util/parse-args/**" "--exclude=src/node/util/compat.ts")
+          C8_EXCLUDES=("--exclude=**/*.d.ts" "--exclude=src/**/vendor/**" "--exclude=src/util/gpu/vendor.cjs" "--exclude=src/util/destructible/destructible.cjs" "--exclude=src/util/destructible/list.cjs" "--exclude=src/util/destructible/private/**" "--exclude=src/web/webgpu/node.mjs" "--exclude=src/util/math.js" "--exclude=src/util/audio.js" "--exclude=src/util/random.js" "--exclude=src/*/examples/**" "--exclude=src/web/edge/**" "--exclude=src/node/diagnostics-channel.impl.js" "--exclude=src/node/util/mime.ts" "--exclude=src/node/util/parse-args/**" "--exclude=src/node/util/compat.ts")
           npx --yes "c8@$C8_VERSION" "${C8_EXCLUDES[@]}" --check-coverage=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=text --reporter=json-summary --reporter=html npm test
       - name: Include complete unit suite in per-version coverage
         if: ${{ !cancelled() }}
         timeout-minutes: 20
         run: |
           C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
-          C8_EXCLUDES=("--exclude=**/*.d.ts" "--exclude=src/**/vendor/**" "--exclude=src/util/math.js" "--exclude=src/util/audio.js" "--exclude=src/util/random.js" "--exclude=src/*/examples/**" "--exclude=src/web/edge/**" "--exclude=src/node/diagnostics-channel.impl.js" "--exclude=src/node/util/mime.ts" "--exclude=src/node/util/parse-args/**" "--exclude=src/node/util/compat.ts")
+          C8_EXCLUDES=("--exclude=**/*.d.ts" "--exclude=src/**/vendor/**" "--exclude=src/util/gpu/vendor.cjs" "--exclude=src/util/destructible/destructible.cjs" "--exclude=src/util/destructible/list.cjs" "--exclude=src/util/destructible/private/**" "--exclude=src/web/webgpu/node.mjs" "--exclude=src/util/math.js" "--exclude=src/util/audio.js" "--exclude=src/util/random.js" "--exclude=src/*/examples/**" "--exclude=src/web/edge/**" "--exclude=src/node/diagnostics-channel.impl.js" "--exclude=src/node/util/mime.ts" "--exclude=src/node/util/parse-args/**" "--exclude=src/node/util/compat.ts")
           npx --yes "c8@$C8_VERSION" "${C8_EXCLUDES[@]}" --clean=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=json-summary --reporter=html node scripts/run-coverage-tests.cjs
       - name: Publish per-version coverage metrics
         if: ${{ !cancelled() }}
