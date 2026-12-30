@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 26.
+Public API entries: 32.
 
 ### Module: `node.assert`
 
@@ -10,6 +10,12 @@ Public API entries: 26.
 **Source:** `src/node/assert.cjs`
 
 Node assert subset with strict and deep equality helpers.
+### Module: `node.async_hooks`
+
+**Module:** `node.async_hooks`
+**Source:** `src/node/async_hooks.cjs`
+
+Native Node.js async_hooks API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.buffer`
 
 **Module:** `node.buffer`
@@ -70,6 +76,12 @@ Native Node.js http API passthrough. Browser and worker consumers receive explic
 **Source:** `src/node/https.cjs`
 
 Native Node.js https API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.module`
+
+**Module:** `node.module`
+**Source:** `src/node/module.cjs`
+
+Native Node.js module API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.net`
 
 **Module:** `node.net`
@@ -88,6 +100,12 @@ Native Node.js operating-system compatibility adapter. Exposes the complete host
 **Source:** `src/node/path.cjs`
 
 Native Node.js path compatibility adapter. Exposes the complete platform-aware Node path API, including posix and win32.
+### Module: `node.perf_hooks`
+
+**Module:** `node.perf_hooks`
+**Source:** `src/node/perf_hooks.cjs`
+
+Native Node.js perf_hooks API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.process`
 
 **Module:** `node.process`
@@ -148,6 +166,12 @@ Native Node.js tty API passthrough. Browser and worker consumers receive explici
 **Source:** `src/node/util.cjs`
 
 Node util compatibility layer. Provides Node-style object inspection and printf formatting, circular references, custom inspection hooks, type predicates, callback adapters, deep equality, argument parsing and MIME helpers.
+### Module: `node.vm`
+
+**Module:** `node.vm`
+**Source:** `src/node/vm.cjs`
+
+Native Node.js vm API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.worker_threads`
 
 **Module:** `node.worker_threads`
