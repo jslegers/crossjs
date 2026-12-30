@@ -18,6 +18,23 @@ node src/util/examples/11-runtime-helpers.mjs
 
 The snippets use the repository's ESM entry points. When consuming the published package, replace relative imports with `crossjs/util/runtime` and `crossjs`; the filesystem adapter example also imports `crossjs/node/fs`.
 
+## Bigeasy namespace examples
+
+The Node-only Bigeasy examples exercise the internalized Alan Gutierrez components:
+
+```sh
+npm run examples:bigeasy
+```
+
+| File | Demonstrates |
+|---|---|
+| `bigeasy.mjs` | Stable object keys, nullish-value selection, FNV hashing and Destructible cleanup |
+| `bigeasy-queue.mjs` | Async iteration over an Avenue queue and clean stream termination |
+| `bigeasy-errors.mjs` | Named Interrupt error types and stable error codes |
+| `bigeasy-list.mjs` | The public linked-list primitive used by Destructible |
+
+The Bigeasy API reference embeds these samples with source links and plain-language explanations. See [the Bigeasy guide](../bigeasy/README.md).
+
 ## Example index
 
 | File | Demonstrates |
@@ -33,6 +50,10 @@ The snippets use the repository's ESM entry points. When consuming the published
 | `09-virtual-fs-descriptors-and-watchers.mjs` | Descriptor offsets, writes, watchers and async APIs |
 | `10-fs-adapter.mjs` | Node-like filesystem adapter backed by VirtualFS |
 | `11-runtime-helpers.mjs` | Compression and Web Crypto helpers |
+| `bigeasy.mjs` | Stable keys, hashing, value selection and lifecycle cleanup |
+| `bigeasy-queue.mjs` | Async queue consumption |
+| `bigeasy-errors.mjs` | Typed errors |
+| `bigeasy-list.mjs` | Linked-list operations |
 
 ## Security and portability notes
 

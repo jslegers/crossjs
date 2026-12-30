@@ -1,82 +1,106 @@
 # Bigeasy utilities
 
-`crossjs/util/bigeasy` is a Node.js-only public namespace for the Alan Gutierrez modules already vendored by CrossJS. It exposes their original module APIs without requiring consumers to install any of their dependencies.
+`crossjs/util/bigeasy` is a Node.js-only namespace containing the 35 direct
+Alan Gutierrez modules already used by CrossJS, the nested legacy B-tree
+`efcb` source, Destructible, and the supporting packages needed by their
+runtime dependency graph.
 
-## Usage
+All source now lives under
+`src/util/bigeasy/node_modules` (with Destructible under
+`src/util/bigeasy/destructible`). Nothing in this dependency graph remains
+under the repository's `vendor/node_modules`. The published package includes
+the nested source tree; no consumer install, runtime download, or external
+JavaScript dependency is required.
+
+## Quick start
+
+ES modules:
 
 ```js
-import bigeasy, {
-  Destructible,
-  extant,
-  keyify,
-  hashFnv
-} from 'crossjs/util/bigeasy';
+import { keyify, extant, hashFnv, Destructible } from 'crossjs/util/bigeasy';
 
-const value = { b: 2, a: 1 };
+const value = { name: 'worker', state: 'ready' };
 const key = keyify.stringify(value);
-console.log(keyify.parse(key));
-console.log(extant.coalesce(null, undefined, 'available'));
+const restored = keyify.parse(key);
+const selected = extant.coalesce(null, undefined, restored.state);
 
 const bytes = new TextEncoder().encode(key);
-console.log(hashFnv(0, bytes, 0, bytes.length));
+const hash = hashFnv(0, bytes, 0, bytes.length);
+console.log({ selected, hash });
 
 const lifecycle = new Destructible('worker');
 lifecycle.destruct(() => console.log('worker stopped'));
 lifecycle.destroy();
 await lifecycle.promise;
-
-// Every vendored package is also available as a namespaced component.
-console.log(typeof bigeasy.bTree, typeof bigeasy.memento);
 ```
 
-## Public Alan Gutierrez modules
+CommonJS:
 
-All 35 direct packages declare the MIT license in their package metadata. Their pinned versions, upstream repositories, and public export names are recorded in [manifest.json](./manifest.json).
+```js
+const { keyify, Destructible } = require('crossjs/util/bigeasy');
+const stableKey = keyify.stringify({ b: 2, a: 1 });
+const lifecycle = new Destructible('worker');
+lifecycle.destroy();
+await lifecycle.promise;
+console.log(stableKey);
+```
 
-| Export | Vendored package | Version |
-|---|---|---:|
-| `amalgamate` | `amalgamate` | 0.1.82 |
-| `ascension` | `ascension` | 3.0.0-alpha.13 |
-| `avenue` | `avenue` | 0.6.18 |
-| `bTree` | `b-tree` | 2.0.0-alpha.128 |
-| `constrain` | `constrain` | 2.0.0-alpha.7 |
-| `designate` | `designate` | 2.0.0-alpha.24 |
-| `dilute` | `dilute` | 2.0.0-alpha.9 |
-| `eject` | `eject` | 0.3.2 |
-| `extant` | `extant` | 2.0.0-alpha.5 |
-| `fracture` | `fracture` | 0.3.0-alpha.74 |
-| `hashFnv` | `hash.fnv` | 1.0.10 |
-| `homogenize` | `homogenize` | 2.0.0-alpha.29 |
-| `interrupt` | `interrupt` | 11.0.0-alpha.26 |
-| `journalist` | `journalist` | 0.1.31 |
-| `keyify` | `keyify` | 3.0.1 |
-| `magazine` | `magazine` | 6.0.0-alpha.10 |
-| `memento` | `memento` | 0.1.51 |
-| `mvcc` | `mvcc` | 2.0.0-alpha.5 |
-| `operation` | `operation` | 6.0.0-alpha.13 |
-| `perhaps` | `perhaps` | 0.0.13 |
-| `reciprocate` | `reciprocate` | 0.0.10 |
-| `rescue` | `rescue` | 7.0.0-alpha.19 |
-| `riffle` | `riffle` | 2.0.0-alpha.99 |
-| `satiate` | `satiate` | 0.0.6 |
-| `semblance` | `semblance` | 3.0.1 |
-| `sequester` | `sequester` | 2.0.0-alpha.3 |
-| `skip` | `skip` | 0.2.60 |
-| `splice` | `splice` | 3.0.0-alpha.81 |
-| `transcript` | `transcript` | 0.1.7 |
-| `turnstile` | `turnstile` | 6.0.0-alpha.83 |
-| `twiddle` | `twiddle` | 2.0.0-alpha.10 |
-| `verbatim` | `verbatim` | 0.1.9 |
-| `vivifyer` | `vivifyer` | 3.0.2 |
-| `whittle` | `whittle` | 0.0.6 |
-| `writeahead` | `writeahead` | 0.0.51 |
+## Component guide
 
-## Destructible helper components
+The namespace exposes the original package APIs; it does not wrap or rename
+their methods. The names below describe the role each group plays in the
+Bigeasy ecosystem.
 
-The namespace also exposes `Destructible` / `destructible`, `List`, `nop`, `sprintfJs`, `stacktraceParser`, `location`, and `identifier`. The external helper licenses remain with their vendored sources: MIT for `nop` and `stacktrace-parser`, and BSD-3-Clause for `sprintf-js`. The Destructible implementation remains MIT-licensed.
+| Area | Components | What they are useful for |
+|---|---|---|
+| Values and identity | `extant`, `keyify`, `hashFnv`, `perhaps` | Nullish-value selection, stable object serialization, hashing and promise/future primitives. |
+| Errors and recovery | `interrupt`, `rescue`, `fracture`, `semblance` | Structured error types, matching/recovery, isolated work and structural comparison. |
+| Async coordination | `avenue`, `turnstile`, `reciprocate`, `operation`, `transcript` | Async queues, serialized work, trampolines, operation lifecycles and recording/replay helpers. |
+| Iteration and MVCC | `ascension`, `constrain`, `designate`, `dilute`, `homogenize`, `mvcc`, `riffle`, `satiate`, `sequester`, `skip`, `splice`, `twiddle`, `whittle` | Ordered iteration, version filtering, iterator composition, selection and transformation. |
+| Storage and persistence | `bTree`, `magazine`, `journalist`, `writeahead`, `amalgamate`, `memento` | Async B-tree storage, page/cache management, journaling, write-ahead logs and transactional stores. |
+| Supporting utilities | `eject`, `reciprocate`, `verbatim`, `vivifyer`, `nop`, `sprintfJs`, `stacktraceParser` | Focused helper APIs used by the larger components and available for direct reuse. |
+| Lifecycle | `Destructible`, `List`, `location`, `identifier` | Coordinated asynchronous cleanup and the shared low-level structures used by the lifecycle implementation. |
 
-The former private copies of `extant`, `keyify`, `perhaps`, `nop`, `sprintf-js`, `stacktrace-parser`, `location`, and `identifier` have been removed. Destructible now uses the single canonical vendored implementations. The duplicate nested Avenue source in Memento has also been removed; the root Avenue package is pinned to 0.6.18, matching Memento's exact dependency.
+The full pinned package versions, upstream URLs, exports, dependency roles and
+license identifiers are recorded in [manifest.json](./manifest.json).
 
-The historical `b-tree/efcb` subdirectory is not a separate public component: it is an unused legacy 1.x package snapshot with an incomplete dependency closure. The public `bTree` export is the current 2.x package.
+## Runnable examples
 
-These packages are legacy Node.js APIs, not browser APIs. The B-tree and Memento components are filesystem/storage-oriented; importing this subpath is opt-in and does not change the browser-safe `crossjs/util` aggregate.
+These examples run from the repository root with Node.js 18 or newer:
+
+| Example | What it demonstrates | Source |
+|---|---|---|
+| Namespace basics | Stable keys, nullish-value selection, FNV hashing and orderly cleanup | [bigeasy.mjs](../examples/bigeasy.mjs) |
+| Async queue | Streaming consumption from an Avenue queue | [bigeasy-queue.mjs](../examples/bigeasy-queue.mjs) |
+| Typed errors | Creating a named Interrupt error family and stable error codes | [bigeasy-errors.mjs](../examples/bigeasy-errors.mjs) |
+| Linked list | Using Destructible's public List building block directly | [bigeasy-list.mjs](../examples/bigeasy-list.mjs) |
+
+Run all Bigeasy examples with:
+
+```sh
+npm run examples:bigeasy
+```
+
+The generated API references also embed each sample and link to its source:
+[aggregate API](../../../docs/API.md#module-utilbigeasy) ·
+[utility API](../docs/API.md#module-utilbigeasy).
+
+## Dependency and compatibility boundaries
+
+- This subpath is Node.js-only. Do not import it from browser or edge bundles.
+- Importing `crossjs/util` does not load Bigeasy modules or modify globals.
+- Storage-oriented components such as `bTree`, `amalgamate` and `memento`
+  expect Node.js filesystem capabilities and their documented storage options.
+- The historical `b-tree/efcb` 1.1 package snapshot is retained in the
+  internalized source tree for completeness, but is not exposed as an independent
+  API: its old dependency closure references packages not present in the
+  vendored snapshot.
+- The former `crossjs/util/destructible` subpath remains a compatibility alias
+  to the same Destructible implementation.
+
+## Licensing
+
+All component notices are consolidated in the single [Bigeasy license file](./LICENSE).
+It includes the MIT notices for Alan Gutierrez and supporting components and
+the BSD-3-Clause notice for `sprintf-js`. The manifest identifies each
+component's individual license and provenance.

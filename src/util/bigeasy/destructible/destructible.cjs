@@ -2,19 +2,19 @@
 const assert = require('assert')
 
 // Exceptions that you can catch by type.
-const Interrupt = require('../../../../vendor/node_modules/interrupt')
+const Interrupt = require('../node_modules/interrupt')
 
 // A Promise wrapper that captures `resolve` and `reject`.
-const { Future } = require('../../../../vendor/node_modules/perhaps')
+const { Future } = require('../node_modules/perhaps')
 
 // A linked-list to track promises, scrams.
 const List = require('./list.cjs')
 
 // Return the first non-`null`-like value.
-const { coalesce } = require('../../../../vendor/node_modules/extant')
+const { coalesce } = require('../node_modules/extant')
 
 // Do nothing.
-const noop = require('../../../../vendor/node_modules/nop')
+const noop = require('../node_modules/nop')
 
 //
 

@@ -2,6 +2,9 @@
 
 ## Unreleased — Vendor and native-binary consolidation
 - Expose all 35 direct Alan Gutierrez packages from the Node-only `crossjs/util/bigeasy` namespace, with pinned versions, provenance and MIT license metadata; expose Destructible's formerly private licensed helpers as public namespace components.
+- Move every Alan Gutierrez package out of `vendor/node_modules` into `src/util/bigeasy`, including the nested historical `b-tree/efcb` source, and internalize the full runtime dependency closure required by those packages.
+- Consolidate the Bigeasy components' MIT and BSD-3-Clause notices into `src/util/bigeasy/LICENSE`; remove per-package license files from the internalized dependency tree.
+- Add runnable queue, typed-error and linked-list examples; generate links and embedded example source in the aggregate and utility API references from `src/util/examples/manifest.json`.
 - Move the Destructible implementation under `src/util/bigeasy/destructible`, keep `crossjs/util/destructible` as a compatibility alias, and deduplicate its helper sources against the canonical vendored modules.
 - Deduplicate Memento's nested Avenue copy by promoting the byte-identical root package to v0.6.18; add the missing MIT license file for `hash.fnv` and tests/examples for the new namespace.
 - Load Undici and its embedded llhttp WASM from CrossJS-owned vendor sources instead of an external runtime peer.

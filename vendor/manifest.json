@@ -46,7 +46,7 @@
         "src/web/indexeddb/**"
       ],
       "status": "internalized",
-      "notes": "The IndexedDB implementation now lives under src/web/indexeddb with a native-first ESM adapter in src/web/indexeddb.js. Its legacy support packages remain vendored and are resolved explicitly; the runtime no longer imports the external indexeddb package."
+      "notes": "The IndexedDB implementation lives under src/web/indexeddb. Its Avenue, Memento, Turnstile, Rescue and Destructible dependencies now resolve from the self-contained src/util/bigeasy namespace; non-Bigeasy support such as event-target-shim remains in vendor/node_modules."
     },
     {
       "name": "destructible",

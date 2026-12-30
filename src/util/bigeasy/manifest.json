@@ -9,7 +9,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/amalgamate",
-      "source": "vendor/node_modules/amalgamate",
+      "source": "src/util/bigeasy/node_modules/amalgamate",
       "exportName": "amalgamate",
       "status": "public-api"
     },
@@ -19,7 +19,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/ascension",
-      "source": "vendor/node_modules/ascension",
+      "source": "src/util/bigeasy/node_modules/ascension",
       "exportName": "ascension",
       "status": "public-api"
     },
@@ -29,7 +29,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/avenue",
-      "source": "vendor/node_modules/avenue",
+      "source": "src/util/bigeasy/node_modules/avenue",
       "exportName": "avenue",
       "status": "public-api"
     },
@@ -39,7 +39,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/strata",
-      "source": "vendor/node_modules/b-tree",
+      "source": "src/util/bigeasy/node_modules/b-tree",
       "exportName": "bTree",
       "status": "public-api"
     },
@@ -49,7 +49,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/constrain",
-      "source": "vendor/node_modules/constrain",
+      "source": "src/util/bigeasy/node_modules/constrain",
       "exportName": "constrain",
       "status": "public-api"
     },
@@ -59,7 +59,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/designate",
-      "source": "vendor/node_modules/designate",
+      "source": "src/util/bigeasy/node_modules/designate",
       "exportName": "designate",
       "status": "public-api"
     },
@@ -69,7 +69,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/dilute",
-      "source": "vendor/node_modules/dilute",
+      "source": "src/util/bigeasy/node_modules/dilute",
       "exportName": "dilute",
       "status": "public-api"
     },
@@ -79,7 +79,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/eject",
-      "source": "vendor/node_modules/eject",
+      "source": "src/util/bigeasy/node_modules/eject",
       "exportName": "eject",
       "status": "public-api"
     },
@@ -89,7 +89,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/extant",
-      "source": "vendor/node_modules/extant",
+      "source": "src/util/bigeasy/node_modules/extant",
       "exportName": "extant",
       "status": "public-api"
     },
@@ -99,7 +99,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/fracture",
-      "source": "vendor/node_modules/fracture",
+      "source": "src/util/bigeasy/node_modules/fracture",
       "exportName": "fracture",
       "status": "public-api"
     },
@@ -109,7 +109,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/hash",
-      "source": "vendor/node_modules/hash.fnv",
+      "source": "src/util/bigeasy/node_modules/hash.fnv",
       "exportName": "hashFnv",
       "status": "public-api"
     },
@@ -119,7 +119,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/homogenize",
-      "source": "vendor/node_modules/homogenize",
+      "source": "src/util/bigeasy/node_modules/homogenize",
       "exportName": "homogenize",
       "status": "public-api"
     },
@@ -129,7 +129,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/interrupt",
-      "source": "vendor/node_modules/interrupt",
+      "source": "src/util/bigeasy/node_modules/interrupt",
       "exportName": "interrupt",
       "status": "public-api"
     },
@@ -139,7 +139,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/journalist",
-      "source": "vendor/node_modules/journalist",
+      "source": "src/util/bigeasy/node_modules/journalist",
       "exportName": "journalist",
       "status": "public-api"
     },
@@ -149,7 +149,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/keyify",
-      "source": "vendor/node_modules/keyify",
+      "source": "src/util/bigeasy/node_modules/keyify",
       "exportName": "keyify",
       "status": "public-api"
     },
@@ -159,7 +159,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/magazine",
-      "source": "vendor/node_modules/magazine",
+      "source": "src/util/bigeasy/node_modules/magazine",
       "exportName": "magazine",
       "status": "public-api"
     },
@@ -169,7 +169,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/memento",
-      "source": "vendor/node_modules/memento",
+      "source": "src/util/bigeasy/node_modules/memento",
       "exportName": "memento",
       "status": "public-api"
     },
@@ -179,7 +179,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/mvcc",
-      "source": "vendor/node_modules/mvcc",
+      "source": "src/util/bigeasy/node_modules/mvcc",
       "exportName": "mvcc",
       "status": "public-api"
     },
@@ -189,7 +189,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/operation",
-      "source": "vendor/node_modules/operation",
+      "source": "src/util/bigeasy/node_modules/operation",
       "exportName": "operation",
       "status": "public-api"
     },
@@ -199,7 +199,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/perhaps",
-      "source": "vendor/node_modules/perhaps",
+      "source": "src/util/bigeasy/node_modules/perhaps",
       "exportName": "perhaps",
       "status": "public-api"
     },
@@ -209,7 +209,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/reciprocate",
-      "source": "vendor/node_modules/reciprocate",
+      "source": "src/util/bigeasy/node_modules/reciprocate",
       "exportName": "reciprocate",
       "status": "public-api"
     },
@@ -219,7 +219,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/rescue",
-      "source": "vendor/node_modules/rescue",
+      "source": "src/util/bigeasy/node_modules/rescue",
       "exportName": "rescue",
       "status": "public-api"
     },
@@ -229,7 +229,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/riffle",
-      "source": "vendor/node_modules/riffle",
+      "source": "src/util/bigeasy/node_modules/riffle",
       "exportName": "riffle",
       "status": "public-api"
     },
@@ -239,7 +239,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/satiate",
-      "source": "vendor/node_modules/satiate",
+      "source": "src/util/bigeasy/node_modules/satiate",
       "exportName": "satiate",
       "status": "public-api"
     },
@@ -249,7 +249,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/semblance",
-      "source": "vendor/node_modules/semblance",
+      "source": "src/util/bigeasy/node_modules/semblance",
       "exportName": "semblance",
       "status": "public-api"
     },
@@ -259,7 +259,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/sequester",
-      "source": "vendor/node_modules/sequester",
+      "source": "src/util/bigeasy/node_modules/sequester",
       "exportName": "sequester",
       "status": "public-api"
     },
@@ -269,7 +269,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/skip",
-      "source": "vendor/node_modules/skip",
+      "source": "src/util/bigeasy/node_modules/skip",
       "exportName": "skip",
       "status": "public-api"
     },
@@ -279,7 +279,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/splice",
-      "source": "vendor/node_modules/splice",
+      "source": "src/util/bigeasy/node_modules/splice",
       "exportName": "splice",
       "status": "public-api"
     },
@@ -289,7 +289,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/transcript",
-      "source": "vendor/node_modules/transcript",
+      "source": "src/util/bigeasy/node_modules/transcript",
       "exportName": "transcript",
       "status": "public-api"
     },
@@ -299,7 +299,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/turnstile",
-      "source": "vendor/node_modules/turnstile",
+      "source": "src/util/bigeasy/node_modules/turnstile",
       "exportName": "turnstile",
       "status": "public-api"
     },
@@ -309,7 +309,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/twiddle",
-      "source": "vendor/node_modules/twiddle",
+      "source": "src/util/bigeasy/node_modules/twiddle",
       "exportName": "twiddle",
       "status": "public-api"
     },
@@ -319,7 +319,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/verbatim",
-      "source": "vendor/node_modules/verbatim",
+      "source": "src/util/bigeasy/node_modules/verbatim",
       "exportName": "verbatim",
       "status": "public-api"
     },
@@ -329,7 +329,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/vivifyer",
-      "source": "vendor/node_modules/vivifyer",
+      "source": "src/util/bigeasy/node_modules/vivifyer",
       "exportName": "vivifyer",
       "status": "public-api"
     },
@@ -339,7 +339,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/whittle",
-      "source": "vendor/node_modules/whittle",
+      "source": "src/util/bigeasy/node_modules/whittle",
       "exportName": "whittle",
       "status": "public-api"
     },
@@ -349,7 +349,7 @@
       "license": "MIT",
       "author": "Alan Gutierrez",
       "upstream": "https://github.com/bigeasy/writeahead",
-      "source": "vendor/node_modules/writeahead",
+      "source": "src/util/bigeasy/node_modules/writeahead",
       "exportName": "writeahead",
       "status": "public-api"
     }
@@ -368,7 +368,7 @@
       "version": "1.0.0",
       "license": "MIT",
       "author": "Ian Hansen",
-      "source": "vendor/node_modules/nop",
+      "source": "src/util/bigeasy/node_modules/nop",
       "exportName": "nop"
     },
     {
@@ -376,28 +376,28 @@
       "version": "1.1.2",
       "license": "BSD-3-Clause",
       "author": "Alexandru Mărășteanu",
-      "source": "vendor/node_modules/sprintf-js",
+      "source": "src/util/bigeasy/node_modules/sprintf-js",
       "exportName": "sprintfJs"
     },
     {
       "name": "stacktrace-parser",
       "version": "0.1.10",
       "license": "MIT",
-      "source": "vendor/node_modules/stacktrace-parser",
+      "source": "src/util/bigeasy/node_modules/stacktrace-parser",
       "exportName": "stacktraceParser"
     },
     {
       "name": "interrupt/location",
       "license": "MIT",
       "author": "Alan Gutierrez",
-      "source": "vendor/node_modules/interrupt/location.js",
+      "source": "src/util/bigeasy/node_modules/interrupt/location.js",
       "exportName": "location"
     },
     {
       "name": "interrupt/identifier",
       "license": "MIT",
       "author": "Alan Gutierrez",
-      "source": "vendor/node_modules/interrupt/identifier.json",
+      "source": "src/util/bigeasy/node_modules/interrupt/identifier.json",
       "exportName": "identifier"
     },
     {
@@ -406,59 +406,90 @@
       "author": "Alan Gutierrez",
       "source": "src/util/bigeasy/destructible/list.cjs",
       "exportName": "List"
+    },
+    {
+      "name": "errno",
+      "version": "1.0.0",
+      "license": "MIT",
+      "author": "Rod Vagg",
+      "source": "src/util/bigeasy/node_modules/errno",
+      "exportName": null,
+      "scope": "private-runtime-dependency"
+    },
+    {
+      "name": "prr",
+      "version": "1.0.1",
+      "license": "MIT",
+      "author": "Rod Vagg",
+      "source": "src/util/bigeasy/node_modules/prr",
+      "exportName": null,
+      "scope": "private-runtime-dependency"
     }
   ],
   "deduplications": [
     {
       "component": "keyify",
-      "canonical": "vendor/node_modules/keyify/keyify.js",
+      "canonical": "src/util/bigeasy/node_modules/keyify/keyify.js",
       "removed": "src/util/bigeasy/destructible/private/keyify.cjs"
     },
     {
       "component": "extant",
-      "canonical": "vendor/node_modules/extant/extant.js",
+      "canonical": "src/util/bigeasy/node_modules/extant/extant.js",
       "removed": "src/util/bigeasy/destructible/private/extant.cjs"
     },
     {
       "component": "perhaps",
-      "canonical": "vendor/node_modules/perhaps/perhaps.js",
+      "canonical": "src/util/bigeasy/node_modules/perhaps/perhaps.js",
       "removed": "src/util/bigeasy/destructible/private/perhaps.cjs"
     },
     {
       "component": "interrupt",
-      "canonical": "vendor/node_modules/interrupt/interrupt.js",
+      "canonical": "src/util/bigeasy/node_modules/interrupt/interrupt.js",
       "removed": "src/util/bigeasy/destructible/private/interrupt.cjs"
     },
     {
       "component": "location",
-      "canonical": "vendor/node_modules/interrupt/location.js",
+      "canonical": "src/util/bigeasy/node_modules/interrupt/location.js",
       "removed": "src/util/bigeasy/destructible/private/location.cjs"
     },
     {
       "component": "identifier",
-      "canonical": "vendor/node_modules/interrupt/identifier.json",
+      "canonical": "src/util/bigeasy/node_modules/interrupt/identifier.json",
       "removed": "src/util/bigeasy/destructible/private/identifier.json"
     },
     {
       "component": "nop",
-      "canonical": "vendor/node_modules/nop/index.js",
+      "canonical": "src/util/bigeasy/node_modules/nop/index.js",
       "removed": "src/util/bigeasy/destructible/private/nop.cjs"
     },
     {
       "component": "sprintf-js",
-      "canonical": "vendor/node_modules/sprintf-js/src/sprintf.js",
+      "canonical": "src/util/bigeasy/node_modules/sprintf-js/src/sprintf.js",
       "removed": "src/util/bigeasy/destructible/private/sprintf.cjs"
     },
     {
       "component": "stacktrace-parser",
-      "canonical": "vendor/node_modules/stacktrace-parser/dist/stack-trace-parser.cjs.js",
+      "canonical": "src/util/bigeasy/node_modules/stacktrace-parser/dist/stack-trace-parser.cjs.js",
       "removed": "src/util/bigeasy/destructible/private/stacktrace-parser.cjs"
     },
     {
       "component": "avenue",
-      "canonical": "vendor/node_modules/avenue",
+      "canonical": "src/util/bigeasy/node_modules/avenue",
       "removed": "vendor/node_modules/memento/node_modules/avenue",
       "version": "0.6.18"
     }
-  ]
+  ],
+  "legacyComponents": [
+    {
+      "name": "b-tree/efcb",
+      "version": "1.1.0",
+      "license": "MIT",
+      "author": "Alan Gutierrez",
+      "source": "src/util/bigeasy/node_modules/b-tree/efcb",
+      "exportName": null,
+      "status": "internalized-legacy",
+      "notes": "Historical nested package retained as source; not exposed as an independent runtime export because its declared restrictor/cadence dependency closure is absent from the upstream package snapshot."
+    }
+  ],
+  "licenseFile": "src/util/bigeasy/LICENSE"
 }
