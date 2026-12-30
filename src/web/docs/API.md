@@ -48,6 +48,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createFormData` | formdata | `formdata.js` |
 | `createHeaders` | headers | `headers.js` |
 | `createIdentityTransform` | streams | `streams.js` |
+| `createIndexedDB` | web.indexeddb | `indexeddb.js` |
 | `createIntersectionObserver` | observers | `observers.js` |
 | `createLocks` | locks | `locks.js` |
 | `createMemoryStorage` | storage | `storage.js` |
@@ -71,7 +72,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createWasiContext` | wasm | `wasm.js` |
 | `createWebCryptoAdapter` | webcrypto | `webcrypto.js` |
 | `createXMLHttpRequest` | xhr | `xhr.js` |
-| `deleteRecord` | indexeddb | `indexeddb.js` |
+| `deleteRecord` | web.indexeddb | `indexeddb.js` |
 | `detectCanvasFeatures` | canvas | `canvas.js` |
 | `domMinSupport` | dom-min | `dom-min.js` |
 | `encodePNG` | canvas-png | `canvas-png.js` |
@@ -88,7 +89,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `getFetch` | fetch | `fetch.js` |
 | `getQueueMicrotask` | queue-microtask | `queue-microtask.js` |
 | `getReadableStream` | streams | `streams.js` |
-| `getRecord` | indexeddb | `indexeddb.js` |
+| `getRecord` | web.indexeddb | `indexeddb.js` |
 | `getRuntimeGlobal` | node-adapters | `node-adapters.js` |
 | `getTransformStream` | streams | `streams.js` |
 | `getURLPattern` | url | `url.js` |
@@ -106,7 +107,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `installBroadcastChannel` | broadcast-channel | `broadcast-channel.js` |
 | `installCanvas` | canvas | `canvas.js` |
 | `installCustomElements` | custom-elements | `custom-elements.js` |
-| `installDawnGpu` | webgpu | `webgpu.js` |
+| `installDawnGpu` | web.webgpu | `webgpu.js` |
 | `installDomMin` | dom-min | `dom-min.js` |
 | `installDOMParser` | dom-parser | `dom-parser.js` |
 | `installDOMTraversal` | dom-traversal | `dom-traversal.js` |
@@ -125,7 +126,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `installStorage` | storage-persist | `storage-persist.js` |
 | `installStructuredClone` | structured-clone | `structured-clone.js` |
 | `installURLPattern` | urlpattern-full | `urlpattern-full.js` |
-| `installWebGpu` | webgpu | `webgpu.js` |
+| `installWebGpu` | web.webgpu | `webgpu.js` |
 | `installWebSocket` | websocket | `websocket.js` |
 | `installWorker` | worker-node | `worker-node.js` |
 | `installXHR` | xhr | `xhr.js` |
@@ -136,26 +137,26 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `matches` | dom-traversal | `dom-traversal.js` |
 | `MISSING_FEATURES` | api-manifest | `api-manifest.js` |
 | `openCache` | cache | `cache.js` |
-| `openDatabase` | indexeddb | `indexeddb.js` |
+| `openDatabase` | web.indexeddb | `indexeddb.js` |
 | `parseColor` | canvas-color | `canvas-color.js` |
 | `parseHTML` | dom-min | `dom-min.js` |
 | `platformMatrix` | platform | `platform.js` |
 | `PUBLIC_API_SYMBOLS` | api-manifest | `api-manifest.js` |
-| `putRecord` | indexeddb | `indexeddb.js` |
+| `putRecord` | web.indexeddb | `indexeddb.js` |
 | `querySelectorAll` | dom-traversal | `dom-traversal.js` |
 | `queueMicrotaskSupport` | queue-microtask | `queue-microtask.js` |
 | `ReadableStream` | streams-min | `streams-min.js` |
 | `readableStreamFrom` | streams | `streams.js` |
 | `readStreamToUint8Array` | streams | `streams.js` |
 | `requestLock` | locks | `locks.js` |
-| `requestToPromise` | indexeddb | `indexeddb.js` |
-| `requestWebGpuDevice` | webgpu | `webgpu.js` |
+| `requestToPromise` | web.indexeddb | `indexeddb.js` |
+| `requestWebGpuDevice` | web.webgpu | `webgpu.js` |
 | `resetExternalUndiciCache` | http-adapters | `http-adapters.js` |
 | `resolveFetch` | fetch | `fetch.js` |
 | `resolveFetchWithHeaders` | fetch | `fetch.js` |
 | `resolveHttpFetch` | fetch-http | `fetch-http.js` |
 | `resolveWasmEngine` | platform | `platform.js` |
-| `resolveWebGpu` | webgpu | `webgpu.js` |
+| `resolveWebGpu` | web.webgpu | `webgpu.js` |
 | `resolveWebSocket` | websocket | `websocket.js` |
 | `runtimeReport` | node-adapters | `node-adapters.js` |
 | `runWasiModule` | wasmtime-bridge | `wasmtime-bridge.js` |
@@ -167,15 +168,15 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `structuredClonePolyfill` | structured-clone | `structured-clone.js` |
 | `structuredCloneSupport` | structured-clone | `structured-clone.js` |
 | `structuredCloneSync` | structured-clone | `structured-clone.js` |
-| `transactionToPromise` | indexeddb | `indexeddb.js` |
+| `transactionToPromise` | web.indexeddb | `indexeddb.js` |
 | `TransformStream` | streams-min | `streams-min.js` |
-| `tryLoadDawn` | webgpu | `webgpu.js` |
+| `tryLoadDawn` | web.webgpu | `webgpu.js` |
 | `tryLoadWasmtime` | wasmtime-bridge | `wasmtime-bridge.js` |
 | `urlSupport` | url | `url.js` |
 | `wasmSupport` | wasm | `wasm.js` |
 | `wasmtimeSupport` | wasmtime-bridge | `wasmtime-bridge.js` |
 | `webCryptoSupport` | webcrypto | `webcrypto.js` |
-| `webGpuSupport` | webgpu | `webgpu.js` |
+| `webGpuSupport` | web.webgpu | `webgpu.js` |
 | `webRtcSupport` | permissions-stub | `permissions-stub.js` |
 | `webSocketSupport` | websocket | `websocket.js` |
 | `WritableStream` | streams-min | `streams-min.js` |
@@ -559,16 +560,28 @@ Optional Node HTTP adapters. CrossJS owns its Web API behavior. Network transpor
 
 **Functions:** `loadExternalUndici`, `getExternalUndiciFetch`, `getExternalUndiciWebSocket`, `resetExternalUndiciCache`
 
-### `indexeddb.js` (indexeddb)
+### `indexeddb.js` (web.indexeddb)
 
-Minimal IndexedDB promise wrappers with explicit transaction completion.
+Native-first IndexedDB helpers with transaction completion promises and an opt-in persistent Node backend.
 
-**Functions:** `requestToPromise`, `transactionToPromise`, `openDatabase`, `getRecord`, `putRecord`, `deleteRecord`
+**Functions:** `requestToPromise`, `transactionToPromise`, `openDatabase`, `getRecord`, `putRecord`, `deleteRecord`, `createIndexedDB`
 
 #### requestToPromise
 
 ```
-Minimal IndexedDB promise wrappers with explicit transaction completion. */
+Native-first IndexedDB helpers with transaction completion promises and an opt-in persistent Node backend. */
+```
+
+#### createIndexedDB
+
+```
+Resolve native IndexedDB or optionally create the persistent Node implementation.
+The Node backend is opt-in, can be selected with backend set to node, and requires a storage directory.
+@param {{target?:object,directory?:string,backend?:'auto'|'native'|'node',destructible?:object,importer?:Function}} [options]
+@returns {Promise<{indexedDB:object,close:Function}>}
+@publicApi
+@module web.indexeddb
+/
 ```
 
 ### `install.js` (install)
@@ -1069,35 +1082,24 @@ No pure-JS SubtleCrypto suite.
 /
 ```
 
-### `webgpu.js` (webgpu)
+### `webgpu.js` (web.webgpu)
 
 **Functions:** `webGpuSupport`, `tryLoadDawn`, `installDawnGpu`, `resolveWebGpu`, `requestWebGpuDevice`, `installWebGpu`
 
 #### webGpuSupport
 
 ```
-WebGPU — native-first; Dawn/wgpu are NOT internalized.
-
-Dawn (Google, C++) and wgpu (Rust) are native GPU stacks. They ship as
-platform binaries / Node native addons (e.g. npm `webgpu` = dawn.node).
-CrossJS cannot embed those binaries while keeping zero required deps and
-browser portability — same policy as Wasmtime.
-
-Resolution order:
-1. navigator.gpu (browsers, or already installed globals)
-2. Optional dynamic import of known Node Dawn bindings (`webgpu`, etc.)
-3. Explicit error + guidance to install `webgpu` or use Playwright+Chromium
-
-@see https://github.com/google/dawn
-@see https://github.com/gfx-rs/wgpu
-@see https://github.com/dawn-gpu/node-webgpu  (npm: webgpu)
+Report native WebGPU capability without loading a native backend.
+@publicApi
+@module web.webgpu
+@see https://github.com/dawn-gpu/node-webgpu
 /
 ```
 
 #### tryLoadDawn
 
 ```
-Try to load a Dawn-backed Node binding (npm package `webgpu` from dawn-gpu/node-webgpu).
+Try to load a Dawn-backed Node binding (npm package webgpu from dawn-gpu/node-webgpu).
 Does not download or vendor native binaries.
 /
 ```
@@ -1105,12 +1107,27 @@ Does not download or vendor native binaries.
 #### installDawnGpu
 
 ```
-Install Dawn globals onto a target (Node) when the optional `webgpu` package is present.
-Mirrors the upstream snippet:
-  import { create, globals } from 'webgpu';
-  Object.assign(globalThis, globals);
-  navigator.gpu = create([]);
+Install Dawn globals onto a target (Node) when an optional provider is present.
+Existing native navigator.gpu providers are never overwritten.
 /
+```
+
+#### resolveWebGpu
+
+```
+Resolve a native browser or optional Node Dawn WebGPU provider. */
+```
+
+#### requestWebGpuDevice
+
+```
+Request a device from a validated WebGPU adapter. */
+```
+
+#### installWebGpu
+
+```
+Native-first installer; it never replaces an existing WebGPU implementation. */
 ```
 
 ### `websocket.js` (websocket)

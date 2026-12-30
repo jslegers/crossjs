@@ -325,8 +325,9 @@
       "require": "./src/web/cjs/headers.cjs"
     },
     "./web/indexeddb": {
-      "import": "./src/web/indexeddb.js",
-      "require": "./src/web/cjs/indexeddb.cjs"
+      "types": "./types/web.d.ts",
+      "require": "./src/web/cjs/indexeddb.cjs",
+      "import": "./src/web/indexeddb.js"
     },
     "./web/locks": {
       "import": "./src/web/locks.js",
@@ -409,8 +410,9 @@
       "require": "./src/web/cjs/webcrypto.cjs"
     },
     "./web/webgpu": {
-      "import": "./src/web/webgpu.js",
-      "require": "./src/web/cjs/webgpu.cjs"
+      "types": "./types/web.d.ts",
+      "require": "./src/web/cjs/webgpu.cjs",
+      "import": "./src/web/webgpu.js"
     },
     "./web/websocket": {
       "import": "./src/web/websocket.js",
@@ -653,6 +655,16 @@
       "types": "./types/util-crypto.d.ts",
       "require": "./src/util/crypto.cjs",
       "import": "./src/util/crypto.mjs"
+    },
+    "./util/webgpu": {
+      "types": "./types/util-webgpu.d.ts",
+      "require": "./src/util/webgpu.cjs",
+      "import": "./src/util/webgpu.mjs"
+    },
+    "./util/gpu": {
+      "types": "./types/util-gpu.d.ts",
+      "require": "./src/util/gpu.cjs",
+      "import": "./src/util/gpu.mjs"
     }
   },
   "sideEffects": false,
@@ -664,13 +676,29 @@
   },
   "peerDependencies": {
     "undici": "^6.0.0",
-    "node-addon-api": "^7.0.0"
+    "node-addon-api": "^7.0.0",
+    "webgpu": "^0.6.2",
+    "gpu.js": "^2.24.1",
+    "indexeddb": "0.0.1",
+    "destructible": "*"
   },
   "peerDependenciesMeta": {
     "undici": {
       "optional": true
     },
     "node-addon-api": {
+      "optional": true
+    },
+    "webgpu": {
+      "optional": true
+    },
+    "gpu.js": {
+      "optional": true
+    },
+    "indexeddb": {
+      "optional": true
+    },
+    "destructible": {
       "optional": true
     }
   }

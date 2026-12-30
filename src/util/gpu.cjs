@@ -1,0 +1,41 @@
+'use strict';
+/**
+ * Optional GPU.js integration. GPU.js is loaded only when requested.
+ * @publicApi
+ * @module util.gpu
+ */
+/**
+ * Lazily load the optional GPU.js package.
+ * @publicApi
+ * @function loadGPUJS
+ * @module util.gpu
+ * @param {(specifier:string)=>Promise<any>} [importer]
+ * @returns {Promise<object|null>}
+ */
+async function loadGPUJS(importer = specifier => import(specifier)) {
+  try {
+    const packageName = 'gpu.js';
+    const module = await importer(packageName);
+    const GPU = module.GPU || module.default && (module.default.GPU || module.default);
+    if (typeof GPU !== 'function') throw new TypeError('gpu.js does not expose a GPU constructor');
+    return { module, GPU };
+  } catch (error) {
+    if (error && error.code === 'ERR_MODULE_NOT_FOUND') return null;
+    throw error;
+  }
+}
+/**
+ * Create a GPU.js instance.
+ * @publicApi
+ * @function createGPU
+ * @module util.gpu
+ * @param {object} [options]
+ * @param {(specifier:string)=>Promise<any>} [importer]
+ * @returns {Promise<GPU>}
+ */
+async function createGPU(options = {}, importer) {
+  const loaded = await loadGPUJS(importer);
+  if (!loaded) throw new Error('GPU.js is not installed. Install it with: npm install gpu.js');
+  return new loaded.GPU(options);
+}
+module.exports = { loadGPUJS, createGPU };

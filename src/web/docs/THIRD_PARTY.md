@@ -37,3 +37,21 @@ Large incomplete browser engine reimplementation; use external if needed.
 - [wgpu](https://github.com/gfx-rs/wgpu) (Rust) — native WebGPU
 - Node binding: [npm `webgpu`](https://github.com/dawn-gpu/node-webgpu) (optional consumer install)
 - CrossJS only detects/loads these if the user installs them; binaries are not shipped in this package.
+
+### Dawn Node WebGPU — https://github.com/dawn-gpu/node-webgpu
+- **Package:** `webgpu`
+- **License:** MIT
+- **Used for:** Optional Node.js Dawn native WebGPU provider; loaded lazily by `util/webgpu` and exposed through `web/webgpu`.
+- Native Dawn binaries are not vendored or installed as required dependencies.
+
+### GPU.js — https://github.com/gpujs/gpu.js
+- **Package:** `gpu.js`
+- **License:** MIT
+- **Used for:** Optional GPU compute kernels with WebGPU, WebGL, WebAssembly, and CPU backends; loaded lazily through `util/gpu`.
+- GPU.js remains an optional consumer dependency to avoid imposing native graphics toolchains on all installations.
+
+### IndexedDB — https://github.com/bigeasy/indexeddb
+- **Package:** `indexeddb` 0.0.1
+- **License:** MIT
+- **Used for:** Optional persistent Node.js IndexedDB-compatible backend. Browser environments continue to use their native IndexedDB implementation.
+- The upstream Node backend also requires `destructible`; consumers opt in by installing both packages. Its upstream manifest includes a substantial legacy dependency tree (including jsdom), so it is intentionally not installed by CrossJS.
