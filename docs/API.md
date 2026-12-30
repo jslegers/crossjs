@@ -247,7 +247,7 @@ POSIX path compatibility subset. Exports POSIX-oriented normalize, resolve, join
 **Module:** `node.process`
 **Source:** `src/node/process.cjs`
 
-Uses the host process unchanged when one exists. In browser and worker realms, exposes a deliberately constrained process facade with FIFO nextTick scheduling, monotonic timing, mutable environment metadata and EventEmitter-style lifecycle events. It does not emulate an OS process.
+Process compatibility adapter. Uses the host process unchanged when one exists. In browser and worker realms, exposes a deliberately constrained process facade with FIFO nextTick scheduling, monotonic timing, mutable environment metadata and EventEmitter-style lifecycle events. It does not emulate an OS process.
 
 ### Module: `node.querystring`
 
