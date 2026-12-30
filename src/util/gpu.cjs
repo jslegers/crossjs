@@ -291,7 +291,7 @@ module.exports = {
 };
 
 })(mockModule, mockModule.exports);
-const gpuMock = mockModule.exports.gpuMock;
+const upstreamGpuMock = mockModule.exports.gpuMock;
 
 /**
  * Lazily resolve the bundled GPU.js constructor.
@@ -344,7 +344,20 @@ async function createGPU(options = {}, importer) {
  */
 function createGPUMock(fn, settings = {}) {
   if (typeof fn !== 'function') throw new TypeError('Expected a GPU mock kernel function');
-  return gpuMock(fn, settings);
+  return upstreamGpuMock(fn, settings);
+}
+
+/**
+ * Upstream-compatible alias for createGPUMock.
+ * @publicApi
+ * @function gpuMock
+ * @module util.gpu
+ * @param {Function} fn Kernel function.
+ * @param {object} [settings] gpu-mock.js kernel settings.
+ * @returns {Function} Mock kernel with GPU.js-compatible helper methods.
+ */
+function gpuMock(fn, settings = {}) {
+  return createGPUMock(fn, settings);
 }
 
 module.exports = { loadGPUJS, createGPU, createGPUMock, gpuMock };
