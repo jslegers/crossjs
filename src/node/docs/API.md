@@ -46,6 +46,7 @@ Node-style filesystem adapter for a VirtualFS instance. The adapter deliberately
 **Source:** `src/node/net.cjs`
 
 Native Node.js net API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+
 ### Module: `node.os`
 
 **Module:** `node.os`
@@ -100,6 +101,7 @@ Node-compatible timers with browser fallbacks. Exposes timeout, interval and imm
 **Source:** `src/node/tls.cjs`
 
 Native Node.js tls API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+
 ### Module: `node.util`
 
 **Module:** `node.util`
