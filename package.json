@@ -113,6 +113,7 @@
     },
     "./browser": "./browser.mjs",
     "./node/path": {
+      "types": "./types/node-path.d.ts",
       "require": "./src/node/path.cjs",
       "import": "./src/node/path.mjs"
     },
@@ -166,6 +167,7 @@
       "import": "./src/node/util.mjs"
     },
     "./node/os": {
+      "types": "./types/node-os.d.ts",
       "require": "./src/node/os.cjs",
       "import": "./src/node/os.mjs"
     },
