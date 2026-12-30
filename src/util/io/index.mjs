@@ -4,6 +4,11 @@ import ____zip from './zip.mjs';
 import ____bzip2 from './bzip2.mjs';
 const module = { exports: {} };
 (function (module, exports) {
+/**
+ * Portable serialization, CSV, byte I/O, archive and compression helpers.
+ * @publicApi
+ * @module util.io
+ */
 const portable = _____io;
 const zip = ____zip;
 const bzip2 = ____bzip2;
