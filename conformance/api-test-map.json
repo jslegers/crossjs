@@ -174,5 +174,26 @@
   ],
   "node.zlib": [
     "test/node/runtime-misc-native-parity.test.mjs"
+  ],
+  "node.async_hooks": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.inspector": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.module": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.perf_hooks": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.v8": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.vm": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.http2": [
+    "test/node/http2-native-parity.test.mjs"
   ]
 }
