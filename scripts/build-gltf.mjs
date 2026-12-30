@@ -11,7 +11,7 @@ const corePath = path.join(root, 'src/util/io/gltf/core.js');
 const aliasCore = {
   name: 'crossjs-gltf-core',
   setup(build) {
-    build.onResolve({ filter: /^@cesium\\/core$/ }, () => ({ path: corePath }));
+    build.onResolve({ filter: /^@cesium\/core$/ }, () => ({ path: corePath }));
   }
 };
 
