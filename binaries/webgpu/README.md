@@ -1,7 +1,7 @@
 # Dawn native binaries
 
 CrossJS loads the Node WebGPU addon only from this directory. The vendored
-JavaScript wrapper lives under `vendor/node_modules/webgpu/`; this directory
+JavaScript wrapper lives under `src/web/webgpu/node.mjs`; this directory
 owns the platform-specific `dawn.node` binaries and any adjacent runtime
 libraries required by the platform.
 
