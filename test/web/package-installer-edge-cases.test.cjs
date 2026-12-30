@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   parseTar, parseSRI, parseVersion, compareVersion, satisfiesVersion
-} = require('../../src/runtime/package-installer.cjs');
+} = require('../../src/util/runtime/package-installer.cjs');
 
 function tarEntry(name, body = Buffer.alloc(0), type = '0') {
   const data = Buffer.from(body);
