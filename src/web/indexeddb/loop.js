@@ -1,4 +1,4 @@
-const Future = require('perhaps')
+const Future = require('../../../vendor/node_modules/perhaps')
 
 class Loop {
     constructor () {
