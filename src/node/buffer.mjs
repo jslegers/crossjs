@@ -185,7 +185,8 @@ function fromArrayLike(value) {
 }
 BufferCompat.from = function(value, encodingOrOffset, length) {
   if (typeof value === 'string') return makeView(bytesFromString(value, normalizeEncoding(encodingOrOffset)));
-  if (typeof value === 'number' || typeof value === 'bigint') throw new TypeError('The first argument must be a string, Buffer, ArrayBuffer, Array, or array-like object.');
+  if (typeof value === 'number') throw new TypeError('Buffer.from does not accept a number');
+  if (typeof value === 'bigint') throw new TypeError('The first argument must be a string, Buffer, ArrayBuffer, Array, or array-like object.');
   if (value && value.type === 'Buffer' && Array.isArray(value.data)) return fromArrayLike(value.data);
   if (isArrayBuffer(value) || isSharedArrayBuffer(value)) {
     var offset = encodingOrOffset === undefined ? 0 : Number(encodingOrOffset);
@@ -209,9 +210,8 @@ BufferCompat.isEncoding = function(encoding) {
 };
 BufferCompat.byteLength = function(value, encoding) {
   if (typeof value !== 'string') {
-    if (value && typeof value.byteLength === 'number') return value.byteLength;
-    if (value && typeof value.length === 'number') return value.length;
-    throw new TypeError('The "string" argument must be a string or byte-like value.');
+    if (value && typeof value.byteLength === 'number' && (isArrayBuffer(value) || isSharedArrayBuffer(value) || (typeof ArrayBuffer !== 'undefined' && ArrayBuffer.isView && ArrayBuffer.isView(value)))) return value.byteLength;
+    throw new TypeError('The "string" argument must be of type string or an instance of Buffer, ArrayBuffer, or ArrayBufferView.');
   }
   var enc;
   try { enc = normalizeEncoding(encoding); } catch (_) { enc = 'utf8'; }
@@ -230,7 +230,7 @@ BufferCompat.alloc = function(size, fill, encoding) {
 BufferCompat.allocUnsafe = function(size) { return BufferCompat.alloc(size); };
 BufferCompat.allocUnsafeSlow = BufferCompat.allocUnsafe;
 BufferCompat.concat = function(list, totalLength) {
-  if (!Array.isArray(list)) throw new TypeError('"list" argument must be an Array of Buffers or Uint8Arrays.');
+  if (!Array.isArray(list)) throw new TypeError('"list" must be an array of Buffers or Uint8Arrays.');
   var total = totalLength === undefined ? list.reduce(function(n, item) { return n + item.length; }, 0) : totalLength;
   if (!Number.isInteger(total) || total < 0 || total > BufferCompat.constants.MAX_LENGTH) throw new RangeError('"length" is out of range.');
   var out = BufferCompat.alloc(total), offset = 0;
