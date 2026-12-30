@@ -174,3 +174,7 @@ export declare function covarianceXY(series:XYSeries<number,number>, options?:{s
 export declare function numSort(a:number,b:number):number;
 
 export * from './util-crypto.d.ts';
+
+/** Encode and decode Base64 data using shared byte algorithms. */
+export declare function encodeBase64(value: ArrayBuffer | ArrayBufferView, options?: { urlSafe?: boolean; padding?: boolean }): string;
+export declare function decodeBase64(value: string, options?: { urlSafe?: boolean }): Uint8Array;
