@@ -672,13 +672,29 @@
   },
   "peerDependencies": {
     "undici": "^6.0.0",
-    "node-addon-api": "^7.0.0"
+    "node-addon-api": "^7.0.0",
+    "webgpu": "^0.6.2",
+    "gpu.js": "^2.24.1",
+    "indexeddb": "0.0.1",
+    "destructible": "*"
   },
   "peerDependenciesMeta": {
     "undici": {
       "optional": true
     },
     "node-addon-api": {
+      "optional": true
+    },
+    "webgpu": {
+      "optional": true
+    },
+    "gpu.js": {
+      "optional": true
+    },
+    "indexeddb": {
+      "optional": true
+    },
+    "destructible": {
       "optional": true
     }
   }
