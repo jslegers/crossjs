@@ -1,4 +1,4 @@
-/** Minimal IndexedDB promise wrappers with explicit transaction completion. */
+/** Native-first IndexedDB helpers with transaction completion promises and an opt-in persistent Node backend. */
 export function requestToPromise(request) {
   return new Promise((resolve, reject) => {
     request.onsuccess = () => resolve(request.result);
