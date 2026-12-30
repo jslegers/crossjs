@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — core-js ECMAScript integration
+- Registered the vendored core-js 3.51.0 `/es` bundle as the explicit `es.core-js` feature and exposed it from the root API through `installAsync()` in both module systems.
+- Kept the broad global bundle opt-in and outside default installation because it patches only the current `globalThis` realm; custom-realm requests now fail clearly instead of mutating the wrong realm.
+- Kept `crossjs/web/core-js` as a compatibility alias while documenting that `/actual` is a coverage roadmap, not a bundled Web API implementation; Web APIs remain owned by `src/web`.
+- Added CommonJS/ESM parity, async-install dispatch, detection, custom-realm rejection and feature-registration tests.
+
 ## Unreleased — Expanded standalone utility library
 - Added `crossjs/util/ml`, built from vendored Transformers.js numeric utilities.
 - Add a dedicated `crossjs/io` package surface with ZIP archive creation/reading (STORE and raw DEFLATE), CRC-32 validation, bounded extraction, and a pure-JavaScript Bzip2 decoder adapted under the upstream MIT notice. Keep the ZIP/DEFLATE interfaces compatible with common JSZip/pako archive conventions without adding runtime dependencies.

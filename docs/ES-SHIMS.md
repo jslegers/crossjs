@@ -17,3 +17,17 @@ Each group has an independent installer and package subpath. Native implementati
 The API inventory was informed by [Dojo Framework's shim package](https://github.com/dojo/framework/tree/master/src/shim) (New BSD license) and [cujojs/poly](https://github.com/cujojs/poly) (MIT). Their modular array, object, string, function, number, math, iterator, collection and date coverage is a useful checklist. CrossJS implementations are maintained in its own CommonJS source modules and generated ESM adapters; no runtime dependency on either project is introduced.
 
 Dojo's earlier shim documentation explicitly favored functional, modular shims over implicit global augmentation, with narrow exceptions for Promise and Symbol. CrossJS follows the more conservative opt-in model: each feature is registered independently and no module patches a global at import time.
+
+## core-js integration
+
+CrossJS vendors the MIT-licensed core-js 3.51.0 `/es` bundle as a broad fallback for standardized ECMAScript built-ins that are not yet covered by focused CrossJS modules. It is available through `crossjs/es/core-js` and the root registry id `es.core-js`:
+
+```js
+import crossjs from 'crossjs';
+
+await crossjs.installAsync({ features: ['es.core-js'] });
+```
+
+The bundle is deliberately opt-in and excluded from the default installer: it patches the current `globalThis` realm and cannot honor CrossJS's arbitrary `options.global` realm contract. Selecting it with the synchronous root `install()` API is rejected with a clear instruction to use `installAsync()`. Selecting it with a different realm is rejected rather than silently patching the wrong global. Use the focused CrossJS installers when a custom realm is required. The former `crossjs/web/core-js` entry remains a compatibility alias; core-js is an ECMAScript fallback, not the implementation of CrossJS Web APIs.
+
+The upstream `/es` entry point is the source for stable ECMAScript coverage. The broader `/actual` inventory (stable ECMAScript, Web standards and Stage 3 proposals) is used as a coverage roadmap, not loaded wholesale: Web APIs remain owned by `src/web`, and proposal support is added selectively with explicit compatibility status. Early-stage proposals are not enabled implicitly. The vendored bundle version and its exact scope are recorded here; it does not provide Temporal, Intl or Proxy.

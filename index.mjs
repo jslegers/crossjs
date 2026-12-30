@@ -16,6 +16,8 @@ import objectClassic from './src/es/object-classic.mjs';
 import numberMath from './src/es/number-math.mjs';
 import stringClassic from './src/es/string-classic.mjs';
 import functionBind from './src/es/function-bind.mjs';
+import coreJS from './src/es/core-js.mjs';
+export { coreJS };
 import BufferCompat from './src/node/buffer.mjs';
 import EventEmitter from './src/node/events.mjs';
 import Streams from './src/node/stream.mjs';
@@ -80,6 +82,7 @@ export const polyfills = {
   'es.number.math': numberMath,
   'es.string.classic': stringClassic,
   'es.function.bind': functionBind,
+  'es.core-js': { detect: coreJS.detect, installAsync: coreJS.install, version: coreJS.version },
   'node.buffer': { Buffer: BufferCompat, install: (g) => { if (!g.Buffer) g.Buffer = BufferCompat; } },
   'node.events': { EventEmitter, install: (g) => { if (!g.EventEmitter) g.EventEmitter = EventEmitter; } },
   'node.stream': {
@@ -193,6 +196,9 @@ export function install(options = {}) {
     for (const name of names) {
       const feature = polyfills[name];
       if (!feature) throw new Error(`Unknown CrossJS feature: ${name}`);
+      if (typeof feature.installAsync === 'function') {
+        throw new Error(`Feature ${name} requires installAsync()`);
+      }
       if (typeof feature.install === 'function') {
         feature.install(g, options.web || options);
         installed.push(name);
@@ -204,17 +210,39 @@ export function install(options = {}) {
     web.installAll(g, options.web || {});
     installed.push('web.all');
   } else if (mode === 'both') {
-    const pure = Object.keys(polyfills).filter((k) => !k.startsWith('web.'));
+    const pure = Object.keys(polyfills).filter((k) => !k.startsWith('web.') && k !== 'es.core-js');
     runFeatures(options.features || pure);
     web.installAll(g, options.web || {});
     if (!installed.includes('web.all')) installed.push('web.all');
   } else {
     // polyfill mode
-    const defaultFeatures = Object.keys(polyfills).filter((k) => !k.startsWith('web.'));
+    const defaultFeatures = Object.keys(polyfills).filter((k) => !k.startsWith('web.') && k !== 'es.core-js');
     runFeatures(options.features || defaultFeatures);
   }
 
   return { global: g, installed, mode };
+}
+
+/**
+ * Install selected features while awaiting asynchronous installers such as core-js.
+ * @param {object} [options]
+ * @param {string[]} [options.features] Feature ids to install.
+ * @param {object} [options.global] Target realm for realm-aware CrossJS installers.
+ * @returns {Promise<{global:object,installed:string[]}>}
+ */
+export async function installAsync(options = {}) {
+  const g = options.global || (typeof globalThis !== 'undefined' ? globalThis : {});
+  const names = options.features || Object.keys(polyfills).filter((k) => !k.startsWith('web.') && k !== 'es.core-js');
+  const installed = [];
+  for (const name of names) {
+    const feature = polyfills[name];
+    if (!feature) throw new Error(`Unknown CrossJS feature: ${name}`);
+    if (typeof feature.installAsync === 'function') await feature.installAsync(g, options.web || options);
+    else if (typeof feature.install === 'function') await feature.install(g, options.web || options);
+    else continue;
+    installed.push(name);
+  }
+  return { global: g, installed };
 }
 
 export function uninstall() {
@@ -224,10 +252,12 @@ export function uninstall() {
 export default {
   version,
   install,
+  installAsync,
   uninstall,
   detect,
   capabilities,
   polyfills,
+  coreJS,
   web,
   installAll,
   featureReport,

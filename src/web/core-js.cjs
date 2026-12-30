@@ -6,6 +6,7 @@
  */
 var es = require('../es/core-js.cjs');
 module.exports = {
-  install: function install() { es.install(); return globalThis; },
+  detect: es.detect,
+  install: function install(target) { return es.install(target); },
   version: es.version
 };

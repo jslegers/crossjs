@@ -13,11 +13,11 @@ test('CommonJS and ESM register the same features', () => {
   assert.deepEqual(core(cjs.polyfills), core(esm.polyfills));
 });
 for (const [label, api] of [['cjs', cjs], ['esm', esm]]) {
-  test(`${label} default install restores every ES feature in a stripped realm`, () => {
+  test(`${label} default install restores every realm-aware ES feature in a stripped realm`, () => {
     const g = vm.runInContext('globalThis', vm.createContext({}));
     const at = (path) => path.split('.').reduce((o, k) => o[k], g);
     for (const [target, key] of ES) delete at(target)[key];
-    api.install({ global: g, features: core(api.polyfills).filter((k) => k.startsWith('es.')) });
+    api.install({ global: g, features: core(api.polyfills).filter((k) => k.startsWith('es.') && k !== 'es.core-js') });
     for (const [target, key] of ES) assert.equal(typeof at(target)[key], 'function', `${target}.${key}`);
   });
 }

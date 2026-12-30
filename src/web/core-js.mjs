@@ -4,8 +4,9 @@
  */
 import core from "../es/core-js.mjs";
 export const version = core.version;
-export async function install() {
-  await core.install();
+export const detect = core.detect;
+export async function install(target = globalThis) {
+  await core.install(target);
   return globalThis;
 }
-export default { install, version };
+export default { detect, install, version };
