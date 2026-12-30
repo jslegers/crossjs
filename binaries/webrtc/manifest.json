@@ -1,0 +1,56 @@
+{
+  "version": "1.1.0",
+  "tag": "v1.1.0",
+  "upstreamCommit": "ddb7a263b5e480dcc7f86f2aacb2689f0c37c535",
+  "module": "webrtc_node.node",
+  "assets": [
+    {
+      "target": "darwin-arm64",
+      "filename": "webrtc-node-v1.1.0-napi-v8-darwin-arm64.tar.gz",
+      "size": 3428046,
+      "sha256": "9824d75d7eee0d713586e488ebb8d1016eaf25a5714641b7c94b4aa19af706df"
+    },
+    {
+      "target": "darwin-x64",
+      "filename": "webrtc-node-v1.1.0-napi-v8-darwin-x64.tar.gz",
+      "size": 3176896,
+      "sha256": "528db3b9e63fbc9255687925b402db961d3aea5c2b6ae4cd125f02d748c116d5"
+    },
+    {
+      "target": "linux-arm64-glibc",
+      "filename": "webrtc-node-v1.1.0-napi-v8-linux-arm64-glibc.tar.gz",
+      "size": 4102709,
+      "sha256": "edfc32dbb6df90f01c91fa69b289d0a087d6d85681ff7038982ecdd264cbe837"
+    },
+    {
+      "target": "linux-arm64-musl",
+      "filename": "webrtc-node-v1.1.0-napi-v8-linux-arm64-musl.tar.gz",
+      "size": 4177512,
+      "sha256": "08f680628442f0d96a30ea7ad3367561960dcf230a4e2cf51d6584a95dafdf4a"
+    },
+    {
+      "target": "linux-x64-glibc",
+      "filename": "webrtc-node-v1.1.0-napi-v8-linux-x64-glibc.tar.gz",
+      "size": 3811564,
+      "sha256": "cf2fe4f437502477712423122688584b371b0bcaac0b2f4ce495c27b88595819"
+    },
+    {
+      "target": "linux-x64-musl",
+      "filename": "webrtc-node-v1.1.0-napi-v8-linux-x64-musl.tar.gz",
+      "size": 3923622,
+      "sha256": "7a719051a2ccf399477ab2f0b4564f62004d9cb591f317702c4a6e8e475a4ab3"
+    },
+    {
+      "target": "win32-arm64",
+      "filename": "webrtc-node-v1.1.0-napi-v8-win32-arm64.tar.gz",
+      "size": 3079670,
+      "sha256": "416b706dc1f2961fb0c8435cac9f030750585f175a8ac885d5695a559357dcf0"
+    },
+    {
+      "target": "win32-x64",
+      "filename": "webrtc-node-v1.1.0-napi-v8-win32-x64.tar.gz",
+      "size": 2850754,
+      "sha256": "006d2713dec530763cca3d93175768731129a7540b2d552cfb8365ac009bc2f2"
+    }
+  ]
+}
