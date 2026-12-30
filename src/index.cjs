@@ -268,7 +268,7 @@ function uninstall(options) {
 }
 
 /**
- * Report environment and native API availability for the supplied realm or current global environment.
+ * Report environment and native API availability.
  * @param {Object} [target] Realm-like object to inspect.
  * @publicApi
  * @function capabilities

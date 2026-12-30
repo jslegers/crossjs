@@ -303,7 +303,7 @@ Snapshot-backed persistent VirtualFS adapter.
 **Module:** `src/index`
 **Source:** `src/index.cjs`
 
-Report environment and native API availability for the supplied realm or current global environment.
+Report environment and native API availability.
 
 **Parameters**
 
