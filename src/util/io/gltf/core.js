@@ -217,7 +217,7 @@ export const Matrix3 = Object.freeze({
   }
 });
 
-export const Matrix4 = Object.freeze({
+export const Matrix4 = {
   fromTranslationQuaternionRotationScale(translation, q, scale, result) {
     const r = Matrix3.fromQuaternion(q);
     result = result || new Array(16);
@@ -242,5 +242,5 @@ export const Matrix4 = Object.freeze({
     for (let i = 0; i < 16; i++) if (left[i] !== right[i]) return false;
     return true;
   }
-});
+};
 Matrix4.IDENTITY = Object.freeze([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
