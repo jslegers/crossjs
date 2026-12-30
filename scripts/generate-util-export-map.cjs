@@ -17,6 +17,9 @@ if (process.argv.includes('--check')) {
     const stale = Object.keys(current).filter(name => exportsByName[name] !== current[name]);
     console.error('Stale generated file: src/util/export-map.cjs (run npm run generate)');
     console.error(JSON.stringify({ expectedCount: Object.keys(exportsByName).length, actualCount: Object.keys(current).length, missingOrWrong: missing.map(name => [name, exportsByName[name], current[name]]), staleOrWrong: stale.map(name => [name, current[name], exportsByName[name]]) }, null, 2));
+    console.error('EXPECTED_EXPORT_MAP_BEGIN');
+    console.error(output);
+    console.error('EXPECTED_EXPORT_MAP_END');
     process.exit(1);
   }
 } else {
