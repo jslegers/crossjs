@@ -1023,6 +1023,13 @@ Remove duplicate x coordinates while preserving aligned y values.
 
 **Returns:** {{x:unknown[],y:unknown[]}}
 
+### Module: `util.array`
+
+**Module:** `util.array`
+**Source:** `src/util/array.cjs`
+
+Standalone array utilities.
+
 ### Function: `variance`
 
 **Module:** `util.array`
@@ -1036,13 +1043,6 @@ Return population variance by default; set sample:true for sample variance.
 - `{object} [options]`
 
 **Returns:** {number|null}
-
-### Module: `util.array`
-
-**Module:** `util.array`
-**Source:** `src/util/array.cjs`
-
-Standalone array utilities.
 
 
 ### Module: `util.async`
