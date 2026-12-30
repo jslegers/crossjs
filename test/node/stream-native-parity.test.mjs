@@ -45,3 +45,15 @@ test('portable fallback retains async iteration, transform and pipeline behavior
   await complete;
   assert.deepEqual(output, ['CROSS', 'JS']);
 });
+
+test('browser root entry avoids native Node stream imports in ESM and CommonJS', () => {
+  const esm = spawnSync(process.execPath, ['--conditions=browser', '--input-type=module', '-e',
+    "import * as crossjs from 'crossjs'; import native from 'node:stream'; if (crossjs.Readable === native.Readable) throw new Error('browser root selected native Node streams');"
+  ], { cwd: process.cwd(), encoding: 'utf8' });
+  assert.equal(esm.status, 0, esm.stderr || esm.stdout);
+
+  const cjs = spawnSync(process.execPath, ['--conditions=browser', '-e',
+    "const native = require('node:stream'); globalThis.process = undefined; const crossjs = require('crossjs'); if (crossjs.Readable === native.Readable) throw new Error('browser root selected native Node streams');"
+  ], { cwd: process.cwd(), encoding: 'utf8' });
+  assert.equal(cjs.status, 0, cjs.stderr || cjs.stdout);
+});
