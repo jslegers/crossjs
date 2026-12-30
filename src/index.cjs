@@ -67,46 +67,62 @@ featureNames.forEach(function (name) {
   });
 });
 
+var installerCache = Object.create(null);
 function getInstaller(name) {
+  if (Object.prototype.hasOwnProperty.call(installerCache, name)) return installerCache[name];
   var loaded = featureRuntime.loadFeature(name);
   var entry = registry[name];
+  var installer;
   switch (entry.installer) {
     case 'core-js':
-      return { detect: loaded.detect, installAsync: loaded.install, version: loaded.version };
+      installer = { detect: loaded.detect, installAsync: loaded.install, version: loaded.version };
+      break;
     case 'node-buffer':
-      return { Buffer: loaded, install: function (root) { if (!root.Buffer) root.Buffer = loaded; } };
+      installer = { Buffer: loaded, install: function (root) { if (!root.Buffer) root.Buffer = loaded; } };
+      break;
     case 'node-events':
-      return { EventEmitter: loaded, install: function (root) { if (!root.EventEmitter) root.EventEmitter = loaded; } };
+      installer = { EventEmitter: loaded, install: function (root) { if (!root.EventEmitter) root.EventEmitter = loaded; } };
+      break;
     case 'node-process':
-      return { process: loaded, install: function (root) { if (!root.process) root.process = loaded; } };
+      installer = { process: loaded, install: function (root) { if (!root.process) root.process = loaded; } };
+      break;
     case 'node-path':
-      return { path: loaded, install: function (root) { if (!root.path) root.path = loaded; } };
+      installer = { path: loaded, install: function (root) { if (!root.path) root.path = loaded; } };
+      break;
     case 'node-stream':
-      return Object.assign({}, loaded, { install: function (root) {
+      installer = Object.assign({}, loaded, { install: function (root) {
         Object.keys(loaded).forEach(function (key) { if (!root[key]) root[key] = loaded[key]; });
       } });
+      break;
     case 'node-timers':
-      return Object.assign({}, loaded, { install: function (root) {
+      installer = Object.assign({}, loaded, { install: function (root) {
         if (!root.setImmediate) root.setImmediate = loaded.setImmediate;
         if (!root.clearImmediate) root.clearImmediate = loaded.clearImmediate;
       } });
+      break;
     case 'web-all':
-      return { detect: function () { return true; }, installAsync: function (root, options) { return loaded.installAll(root, options || {}); } };
+      installer = { detect: function () { return true; }, installAsync: function (root, options) { return loaded.installAll(root, options || {}); } };
+      break;
     case 'web-core':
-      return { detect: function () { return true; }, installAsync: function (root, options) {
+      installer = { detect: function () { return true; }, installAsync: function (root, options) {
         var settings = Object.assign({ skipDom: true, skipObservers: true, skipHeavy: true }, options || {});
         return loaded.installAll(root, settings);
       } };
+      break;
     case 'web-dom':
-      return { detect: function () { return true; }, installAsync: function (root) {
+      installer = { detect: function () { return true; }, installAsync: function (root) {
         return Promise.resolve(loaded.load()).then(function (api) {
           if (typeof api.installDomMin === 'function') api.installDomMin(root);
         });
       } };
+      break;
     default:
-      return loaded;
+      installer = loaded;
   }
+  installerCache[name] = installer;
+  return installer;
 }
+
 var featureGroups = {
   es: featureNames.filter(function (key) { return key.indexOf('es.') === 0 && key !== 'es.core-js'; }).sort(),
   node: featureNames.filter(function (key) { return key.indexOf('node.') === 0; }).sort(),
