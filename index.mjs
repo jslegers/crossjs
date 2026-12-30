@@ -128,6 +128,33 @@ export const polyfills = {
   }
 };
 
+export const featureInstallers = polyfills;
+
+// Feature groups are descriptive aliases over the canonical registry. The
+// global core-js bundle remains separately selectable because it is not
+// realm-aware; ordinary groups contain only native-preserving installers.
+export const featureGroups = {
+  es: Object.keys(polyfills).filter((key) => key.startsWith('es.') && key !== 'es.core-js').sort(),
+  node: Object.keys(polyfills).filter((key) => key.startsWith('node.')).sort(),
+  web: Object.keys(polyfills).filter((key) => key.startsWith('web.') && !['web.all', 'web.core', 'web.dom'].includes(key)).sort()
+};
+featureGroups.all = [...featureGroups.es, ...featureGroups.node, ...featureGroups.web].sort();
+
+function resolveFeatures(options, fallback) {
+  const selected = Array.isArray(options.features) ? [...options.features] : [];
+  if (options.groups !== undefined) {
+    const groups = Array.isArray(options.groups) ? options.groups : [options.groups];
+    for (const name of groups) {
+      if (!Object.prototype.hasOwnProperty.call(featureGroups, name)) {
+        throw new Error(`Unknown CrossJS feature group: ${name}`);
+      }
+      selected.push(...featureGroups[name]);
+    }
+  }
+  const names = Array.isArray(options.features) || options.groups !== undefined ? selected : [...fallback];
+  return [...new Set(names)];
+}
+
 /**
  * Detect presence of key host APIs.
  */
@@ -211,13 +238,13 @@ export function install(options = {}) {
     installed.push('web.all');
   } else if (mode === 'both') {
     const pure = Object.keys(polyfills).filter((k) => !k.startsWith('web.') && k !== 'es.core-js');
-    runFeatures(options.features || pure);
+    runFeatures(resolveFeatures(options, pure));
     web.installAll(g, options.web || {});
     if (!installed.includes('web.all')) installed.push('web.all');
   } else {
     // polyfill mode
     const defaultFeatures = Object.keys(polyfills).filter((k) => !k.startsWith('web.') && k !== 'es.core-js');
-    runFeatures(options.features || defaultFeatures);
+    runFeatures(resolveFeatures(options, defaultFeatures));
   }
 
   return { global: g, installed, mode };
@@ -232,7 +259,7 @@ export function install(options = {}) {
  */
 export async function installAsync(options = {}) {
   const g = options.global || (typeof globalThis !== 'undefined' ? globalThis : {});
-  const names = options.features || Object.keys(polyfills).filter((k) => !k.startsWith('web.') && k !== 'es.core-js');
+  const names = resolveFeatures(options, Object.keys(polyfills).filter((k) => !k.startsWith('web.') && k !== 'es.core-js'));
   const installed = [];
   for (const name of names) {
     const feature = polyfills[name];
@@ -243,6 +270,10 @@ export async function installAsync(options = {}) {
     installed.push(name);
   }
   return { global: g, installed };
+}
+
+export function installGroup(group, options = {}) {
+  return install({ ...options, groups: [group] });
 }
 
 export function uninstall() {
@@ -257,6 +288,9 @@ export default {
   detect,
   capabilities,
   polyfills,
+  featureInstallers: polyfills,
+  featureGroups,
+  installGroup,
   coreJS,
   web,
   installAll,

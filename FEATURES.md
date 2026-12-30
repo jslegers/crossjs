@@ -35,7 +35,10 @@
 | `node.timers` | node | partial |
 | `node.util` | node | partial |
 | `web.abort-controller` | web | partial |
+| `web.all` | web | implemented |
 | `web.blob` | web | partial |
+| `web.core` | web | implemented |
+| `web.dom` | web | implemented |
 | `web.fetch` | web | partial |
 | `web.form-data` | web | partial |
 | `web.streams` | web | partial |

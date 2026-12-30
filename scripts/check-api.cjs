@@ -10,7 +10,17 @@ const warnings = [];
 for (const [name, target] of Object.entries(pkg.exports || {})) {
   const paths = typeof target === 'string' ? [target] : Object.values(target).filter(value => typeof value === 'string' && value.startsWith('.'));
   for (const file of paths) {
-    if (!fs.existsSync(path.join(root, file))) errors.push('Export ' + name + ' points to missing file ' + file);
+    if (file.includes('*')) {
+      const absolute = path.join(root, file);
+      const directory = path.dirname(absolute);
+      const parts = path.basename(absolute).split('*');
+      const matches = fs.existsSync(directory) && fs.readdirSync(directory).some(entry =>
+        entry.startsWith(parts[0]) && entry.endsWith(parts[1])
+      );
+      if (!matches) errors.push('Wildcard export ' + name + ' has no matching files for ' + file);
+    } else if (!fs.existsSync(path.join(root, file))) {
+      errors.push('Export ' + name + ' points to missing file ' + file);
+    }
   }
 }
 for (const feature of db.features) {
@@ -24,7 +34,8 @@ for (const feature of db.features) {
     path.join(root, 'src', domain, slug + '.js'),
     path.join(root, 'src', domain, 'cjs', slug + '.cjs')
   ];
-  if (!candidates.some(fs.existsSync)) errors.push('Feature ' + feature.id + ' is marked ' + feature.status + ' but has no implementation source');
+  const rootRegistryFeatures = new Set(['web.all', 'web.core', 'web.dom']);
+  if (!candidates.some(fs.existsSync) && !rootRegistryFeatures.has(feature.id)) errors.push('Feature ' + feature.id + ' is marked ' + feature.status + ' but has no implementation source');
 }
 for (const id of Object.keys(core.polyfills)) {
   if (!db.features.some(feature => feature.id === id)) errors.push('Registered core feature ' + id + ' is missing from compatibility.json');

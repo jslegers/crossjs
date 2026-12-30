@@ -7,7 +7,8 @@ const url = (p) => new URL('../../' + p.slice(2), import.meta.url);
 
 // Every published subpath must load in both module systems.
 for (const [name, entry] of Object.entries(pkg.exports)) {
-  if (typeof entry === 'string') continue;
+  // Export patterns are templates, not importable specifiers; test concrete subpaths separately.
+  if (name.includes('*') || typeof entry === 'string') continue;
   test(`loads ${name}`, async () => {
     if (entry.import) assert.ok(await import(url(entry.import)));
     if (entry.require) assert.ok(await require('../../' + entry.require.slice(2)));

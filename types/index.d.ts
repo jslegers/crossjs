@@ -1,12 +1,17 @@
 export interface InstallOptions {
   global?: any;
   features?: string[];
+  groups?: string | string[];
 }
 export interface InstallResult {
   global: any;
   installed: string[];
 }
 export declare function install(options?: InstallOptions): InstallResult;
+export declare function installAsync(options?: InstallOptions): Promise<InstallResult>;
+export declare function installGroup(group: string, options?: Omit<InstallOptions, 'groups'>): InstallResult;
+export declare const featureGroups: Record<string, string[]>;
+export declare const featureInstallers: Record<string, any>;
 export declare function uninstall(options?: InstallOptions): void;
 export declare function detect(): Record<string, boolean>;
 export declare function capabilities(): {
@@ -39,6 +44,10 @@ declare const CrossJS: {
   detect: typeof detect;
   capabilities: typeof capabilities;
   polyfills: Record<string, any>;
+  featureInstallers: Record<string, any>;
+  featureGroups: Record<string, string[]>;
+  installAsync: typeof installAsync;
+  installGroup: typeof installGroup;
   URL: typeof URL; URLSearchParams: typeof URLSearchParams;
   ReadableStream: typeof ReadableStream; WritableStream: typeof WritableStream; TransformStream: typeof TransformStream;
   fetch: typeof fetch; Headers: typeof Headers; Request: typeof Request; Response: typeof Response;

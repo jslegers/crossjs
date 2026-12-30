@@ -1623,3 +1623,6 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./io/bzip2` | types: `./types/io.d.ts`<br>require: `./src/io/bzip2.cjs`<br>import: `./src/io/bzip2.mjs` |
 | `./util/tensor` | types: `./types/util-tensor.d.ts`<br>require: `./src/util/tensor.cjs`<br>import: `./src/util/tensor.mjs` |
 | `./util/ml` | types: `./types/util-ml.d.ts`<br>require: `./src/util/ml.cjs`<br>import: `./src/util/ml.mjs` |
+| `./es/*` | require: `./src/es/*.cjs`<br>import: `./src/es/*.mjs` |
+| `./node/*` | require: `./src/node/*.cjs`<br>import: `./src/node/*.mjs` |
+| `./web/polyfills/*` | require: `./src/web/polyfills/*.cjs`<br>import: `./src/web/polyfills/*.mjs` |
