@@ -89,6 +89,9 @@ Detection describes native capability probing, not standards conformance. Node e
 - `webGpuSupport`
 - `wasmtimeSupport`
 - `webCryptoSupport`
+- `createWebCryptoAdapter`
+- `getCrypto`
+- `ensureWebCrypto`
 - `tryLoadDawn`
 - `createNodeWorker`
 - `createFileStorage`

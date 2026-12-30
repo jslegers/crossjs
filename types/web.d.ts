@@ -31,7 +31,32 @@ export function installDomMin(...args: any[]): any;
 export function loadVendoredUndici(...args: any[]): Promise<any>;
 export function webGpuSupport(...args: any[]): any;
 export function wasmtimeSupport(...args: any[]): any;
-export function webCryptoSupport(...args: any[]): any;
+export interface WebCryptoSupport {
+  crypto: boolean;
+  random: boolean;
+  subtle: boolean;
+  getRandomValues: boolean;
+  randomUUID: boolean;
+  digest: boolean;
+  encrypt: boolean;
+  decrypt: boolean;
+  sign: boolean;
+  verify: boolean;
+  pureJsSubtle: false;
+}
+export interface WebCryptoFacade {
+  readonly isSupported: boolean;
+  readonly support: WebCryptoSupport;
+  readonly provider: Crypto | null;
+  readonly subtle: SubtleCrypto | null;
+  getRandomValues<T extends ArrayBufferView>(array: T): T;
+  randomUUID(): string;
+  ensure(): Promise<{ source: 'native' | 'injected' | 'node:crypto.webcrypto'; crypto: Crypto }>;
+}
+export function webCryptoSupport(target?: typeof globalThis, provider?: Crypto): WebCryptoSupport;
+export function getCrypto(target?: typeof globalThis, provider?: Crypto): Crypto;
+export function createWebCryptoAdapter(target?: typeof globalThis, provider?: Crypto): WebCryptoFacade;
+export function ensureWebCrypto(target?: typeof globalThis, provider?: Crypto): Promise<{ source: 'native' | 'injected'; crypto: Crypto }>;
 export function tryLoadDawn(...args: any[]): Promise<any>;
 export function createNodeWorker(...args: any[]): Promise<any>;
 export function createFileStorage(...args: any[]): any;
