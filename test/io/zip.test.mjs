@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createZip, readZip, crc32 } from '../../src/io/index.mjs';
+import { createZip, readZip, crc32 } from '../../src/util/io/index.mjs';
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
