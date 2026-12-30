@@ -48,7 +48,7 @@ export async function deleteRecord(db, storeName, key) {
 }
 
 /**
- * Resolve native IndexedDB or optionally create the persistent Node implementation.
+ * Resolve native IndexedDB or create the bundled persistent Node implementation.
  * The Node backend is opt-in, can be selected with backend set to node, and requires a storage directory.
  * @param {{target?:object,directory?:string,backend?:'auto'|'native'|'node',destructible?:object,importer?:Function}} [options]
  * @returns {Promise<{indexedDB:object,close:Function}>}
