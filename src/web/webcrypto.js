@@ -11,7 +11,7 @@ import {
 
 export function webCryptoSupport(target = globalThis, provider) {
   const crypto = resolveCryptoProvider(target, provider);
-  const capabilities = getCryptoCapabilities(crypto);
+  const capabilities = getCryptoCapabilities(crypto, target);
   return {
     crypto: capabilities.available,
     random: capabilities.random,
