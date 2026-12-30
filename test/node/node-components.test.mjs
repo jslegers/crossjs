@@ -153,14 +153,14 @@ test('diagnostics_channel covers inactive channels, store lifecycle and tracing 
 
     const receiver = { base: 4, add(value) { return this.base + value; } };
     assert.equal(tracing.traceSync(receiver.add, { marker: true }, receiver, 3), 7);
-    assert.equal(tracing.tracePromise(() => ({ then(resolve) { resolve(8); } })), await Promise.resolve(8));
-    await assert.rejects(tracing.tracePromise(() => { throw new Error('sync failure'); }), /sync failure/);
+    assert.equal(await tracing.tracePromise(() => ({ then(resolve) { resolve(8); } })), 8);
+    assert.throws(() => tracing.tracePromise(() => { throw new Error('sync failure'); }), /sync failure/);
 
     const callbackResult = await new Promise((resolve, reject) => {
       tracing.traceCallback((callback, value) => callback(null, value + 1), 0, {}, null,
-        error => error ? reject(error) : resolve(arguments[1]), 6);
+        (error, value) => error ? reject(error) : resolve(value), 6);
     }).catch(error => { throw error; });
-    assert.equal(callbackResult, undefined);
+    assert.equal(callbackResult, 7);
 
     assert.throws(() => dc.tracingChannel(42), { code: 'ERR_INVALID_ARG_TYPE' });
     assert.throws(() => dc.tracingChannel({ start: {} }), { code: 'ERR_INVALID_ARG_TYPE' });
