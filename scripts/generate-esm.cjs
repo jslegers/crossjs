@@ -12,11 +12,9 @@ function emit(target, out) {
 }
 for (const file of fs.readdirSync(from).filter(f => f.endsWith('.cjs') && f !== 'core-js.cjs')) {
   const names = Object.keys(require(path.join(from, file)));
-  const needsArray = ['array-at.cjs', 'array-classic.cjs', 'array-to-reversed.cjs', 'array-to-sorted.cjs', 'array-to-spliced.cjs', 'array-with.cjs'].includes(file);
-  const dependency = needsArray ? "import ____array from '../util/array.mjs';\n" : '';
-  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';\n/m, '').replace("require('../util/array.cjs')", '____array').trimEnd();
+  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';\n/m, '').trimEnd();
   const out = `// GENERATED from src/es/${file} by scripts/generate-esm.cjs. Do not edit.
-${dependency}const module = { exports: {} };
+const module = { exports: {} };
 // Wrapped so the CommonJS declarations cannot collide with the export names below.
 (function (module, exports) {
 ${body}
