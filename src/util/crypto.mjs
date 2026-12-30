@@ -7,6 +7,11 @@ const module = { exports: {} };
  * @publicApi
  * @module util.crypto
  */
+function resolveCryptoProvider(target = (typeof globalThis !== 'undefined' ? globalThis : null), provider) {
+  if (provider !== undefined && provider !== null) return getCryptoProvider(provider, target);
+  const candidate = target && target.crypto;
+  return candidate && typeof candidate.getRandomValues === 'function' ? candidate : null;
+}
 /**
  * Resolve a Web Crypto provider for a runtime target, preferring an explicit provider.
  * @publicApi
