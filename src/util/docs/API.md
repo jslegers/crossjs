@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 151.
+Public API entries: 153.
 
 ### Function: `decompressBzip2`
 
@@ -1162,6 +1162,12 @@ Create a deterministic CPU-backed GPU.js-compatible mock kernel.
 - `{object} [settings] gpu-mock.js kernel settings.`
 
 **Returns:** {Function} Mock kernel with GPU.js-compatible helper methods.
+### Function: `getGPUCapabilities`
+
+**Module:** `util.gpu`
+**Source:** `src/util/gpu.cjs`
+
+Report GPU execution capabilities without creating a context or requesting a device.
 ### Function: `gpuMock`
 
 **Module:** `util.gpu`
@@ -1187,6 +1193,18 @@ Lazily resolve the bundled GPU.js constructor.
 - `{(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.`
 
 **Returns:** {Promise<object|null>}
+### Function: `resolveComputeBackend`
+
+**Module:** `util.gpu`
+**Source:** `src/util/gpu.cjs`
+
+Acquire the best requested compute backend in priority order. WebGPU returns an adapter (request a device with requestWebGpuDevice), WebGL returns a context, and WebAssembly is selected only when a module is supplied. No backend is initialized until this function is called.
+
+**Parameters**
+
+- `{object} [options]`
+
+**Returns:** {Promise<object>} Selected backend and its acquired resources.
 ### Module: `util.gpu`
 
 **Module:** `util.gpu`
