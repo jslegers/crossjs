@@ -5,7 +5,9 @@ const path = require('node:path');
 
 const SUPPORTED_TARGETS = Object.freeze({
   'darwin-universal': true,
+  'linux-arm64': true,
   'linux-x64': true,
+  'win32-arm64': true,
   'win32-x64': true
 });
 

@@ -6,9 +6,9 @@ const test = require('node:test');
 const { resolveDawnBinary, SUPPORTED_TARGETS } = require('../../binaries/webgpu/index.cjs');
 const { loadDawn } = require('../../src/util/webgpu.cjs');
 
-test('Dawn loader recognizes only targets with a packaged upstream build', () => {
+test('Dawn loader recognizes every target published by the pinned upstream release', () => {
   assert.deepEqual(Object.keys(SUPPORTED_TARGETS).sort(), [
-    'darwin-universal', 'linux-x64', 'win32-x64'
+    'darwin-universal', 'linux-arm64', 'linux-x64', 'win32-arm64', 'win32-x64'
   ]);
 });
 
@@ -22,9 +22,23 @@ test('macOS resolves to the universal Dawn artifact', () => {
 
 test('unsupported platform and architecture fail explicitly', () => {
   assert.throws(
-    () => resolveDawnBinary({ platform: 'linux', arch: 'arm64', directory: '/missing' }),
+    () => resolveDawnBinary({ platform: 'linux', arch: 'ppc64', directory: '/missing' }),
     { code: 'ERR_CROSSJS_WEBGPU_UNSUPPORTED_PLATFORM' }
   );
+});
+
+
+test('upstream-supported ARM64 targets report missing artifacts until packaged', () => {
+  for (const [platform, arch, filename] of [
+    ['linux', 'arm64', 'linux-arm64.dawn.node'],
+    ['win32', 'arm64', 'win32-arm64.dawn.node']
+  ]) {
+    assert.throws(
+      () => resolveDawnBinary({ platform, arch, directory: '/missing' }),
+      error => error.code === 'ERR_CROSSJS_WEBGPU_BINARY_MISSING' &&
+        error.binaryPath === path.join('/missing', filename)
+    );
+  }
 });
 
 test('supported target with absent artifact reports a packaging error', () => {

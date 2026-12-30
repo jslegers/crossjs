@@ -12,7 +12,9 @@ binaries/webgpu/
   index.cjs
   dist/
     darwin-universal.dawn.node
+    linux-arm64.dawn.node
     linux-x64.dawn.node
+    win32-arm64.dawn.node
     win32-x64.dawn.node
     # Windows runtime DLLs, when required, beside win32-x64.dawn.node
 ```
@@ -27,6 +29,7 @@ The binary artifacts must be built or obtained from the corresponding
 vendored wrapper, and checked into this directory. Do not commit build
 intermediates or Dawn's full source checkout here.
 
-Currently recognized targets: macOS universal (Intel and Apple Silicon),
-Linux x64, and Windows x64. Additional targets must not be enabled until
-their matching native artifacts are included and tested.
+The upstream `webgpu@0.6.2` release publishes macOS universal (Intel and Apple
+Silicon), Linux x64/arm64, and Windows x64/arm64 artifacts. The resolver
+recognizes these five targets, but their matching native artifacts must still
+be packaged and tested before Node WebGPU is available.
