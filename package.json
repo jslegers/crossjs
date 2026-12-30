@@ -608,6 +608,18 @@
       "types": "./types/util-ml.d.ts",
       "require": "./src/util/ml.cjs",
       "import": "./src/util/ml.mjs"
+    },
+    "./es/*": {
+      "require": "./src/es/*.cjs",
+      "import": "./src/es/*.mjs"
+    },
+    "./node/*": {
+      "require": "./src/node/*.cjs",
+      "import": "./src/node/*.mjs"
+    },
+    "./web/polyfills/*": {
+      "require": "./src/web/polyfills/*.cjs",
+      "import": "./src/web/polyfills/*.mjs"
     }
   },
   "sideEffects": false,
