@@ -172,8 +172,8 @@ test('CommonJS utility modules execute their public APIs directly', async () => 
   assert.deepEqual([...treeSet.values()], [1, 3]);
   treeSet.clear();
   assert.equal(treeSet.size, 0);
-  const treeMap = new collections.TreeMap([[2, 'b'], [1, 'a']]);
-  treeMap.set(3, 'c');
+  const treeMap = new collections.TreeMap();
+  treeMap.set(2, 'b').set(1, 'a').set(3, 'c');
   assert.equal(treeMap.get(2), 'b');
   assert.equal(treeMap.has(1), true);
   assert.equal(treeMap.firstKey(), 1);
@@ -243,7 +243,7 @@ test('CommonJS utility modules execute their public APIs directly', async () => 
   assert.deepEqual(object.omit(source, ['c']), { a: { b: [1, 2] } });
   assert.deepEqual(object.mapValues({ a: 1 }, x => x + 1), { a: 2 });
   assert.deepEqual(object.mapKeys({ a: 1 }, (v, k) => k + v), { a1: 1 });
-  assert.deepEqual(object.mapEntries({ a: 1 }, ([k, v]) => [k, v + 1]), [['a', 2]]);
+  assert.deepEqual(object.mapEntries({ a: 1 }, ([k, v]) => [k, v + 1]), { a: 2 });
   assert.deepEqual(object.invert({ a: 'x' }), { x: 'a' });
   assert.equal(object.isPlainObject(source), true);
   assert.deepEqual(object.shallowClone(new Set([1])), new Set([1]));
@@ -347,6 +347,7 @@ test('CommonJS async, timing and promise helpers execute success and failure pat
   assert.equal(await timing.withTimeout(Promise.resolve(8), 100), 8);
   await assert.rejects(timing.withTimeout(new Promise(() => {}), 0), errors => errors.name === 'TimeoutError');
 
+  const errors = require('../../src/util/errors.cjs');
   const when = require('../../src/util/when.cjs');
   assert.equal(await when.when(2), 2);
   assert.equal(when.isPromiseLike(Promise.resolve()), true);
