@@ -1140,7 +1140,7 @@ WebSocket resolution — native first, vendored Undici fallback on supported Nod
 
 ```
 @module websocket
-WebSocket resolution — native first, optional external Undici on Node.
+WebSocket resolution — native first, vendored Undici fallback on supported Node versions.
 /
 ```
 
