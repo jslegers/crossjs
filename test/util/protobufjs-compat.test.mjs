@@ -57,9 +57,14 @@ test('optional upstream extension entry points load and attach their APIs', () =
   const descriptor = require('../../src/util/protobufjs/descriptor.cjs');
   const protojson = require('../../src/util/protobufjs/protojson.cjs');
   const textformat = require('../../src/util/protobufjs/textformat.cjs');
+  const debug = require('../../src/util/protobufjs/debug.cjs');
   assert.ok(descriptor);
   assert.equal(typeof protojson.install, 'function');
   assert.equal(typeof textformat.install, 'function');
+  assert.equal(typeof debug.unusedTypes, 'function');
+  assert.deepEqual(debug.unusedTypes(new protobuf.Root()), []);
+  debug.enable();
+  debug.disable();
 });
 
 test('CrossJS utility aggregate exposes ProtobufJS as a namespace in CJS and ESM', () => {
@@ -72,10 +77,13 @@ test('CrossJS utility aggregate exposes ProtobufJS as a namespace in CJS and ESM
 test('browser ESM bundles share the same ProtobufJS reflection runtime', async () => {
   const browser = await import('../../src/util/protobufjs/index.browser.mjs');
   const protojsonBrowser = await import('../../src/util/protobufjs/protojson.browser.mjs');
+  const debugBrowser = await import('../../src/util/protobufjs/debug.browser.mjs');
   const aggregate = await import('../../src/util/index-browser.mjs');
   assert.equal(browser.default.build, 'full');
   assert.equal(typeof browser.default.parse, 'function');
   assert.equal(protojsonBrowser.default, browser.default.protojson);
+  assert.equal(typeof debugBrowser.default.unusedTypes, 'function');
+  assert.deepEqual(debugBrowser.default.unusedTypes(new browser.default.Root()), []);
   assert.equal(aggregate.protobufjs.build, 'full');
   const Type = new browser.default.Type('BrowserMessage').add(new browser.default.Field('value', 1, 'string'));
   const root = new browser.default.Root().add(Type);
