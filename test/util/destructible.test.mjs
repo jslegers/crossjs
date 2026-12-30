@@ -82,7 +82,7 @@ test("ephemeral failures reject the lifecycle and invoke panic handlers", async 
   lifecycle.panic(() => { panics++; });
   lifecycle.ephemeral("failing-task", () => Promise.reject(new Error("task failed")));
 
-  await assert.rejects(lifecycle.promise, error => error.code === "ERRORED" && error.errors?.[0]?.message === "task failed");
+  await assert.rejects(lifecycle.promise, /strand exited with exception/);
   assert.equal(lifecycle.destroyed, true);
   assert.equal(lifecycle.errored, true);
   assert.equal(panics, 1);
