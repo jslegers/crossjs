@@ -2398,7 +2398,6 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/buffer` | types: `./types/node-buffer.d.ts`<br>require: `./src/node/buffer.cjs`<br>import: `./src/node/buffer.mjs` |
 | `./web/polyfills/text-encoding` | require: `./src/web/polyfills/text-encoding.cjs`<br>import: `./src/web/polyfills/text-encoding.mjs` |
 | `./node/stream` | types: `./types/node-stream.d.ts`<br>require: `./src/node/stream.cjs`<br>import: `./src/node/stream.mjs` |
-| `./node/worker_threads` | types: `./types/node-worker_threads.d.ts`<br>require: `./src/node/worker_threads.cjs`<br>import: `./src/node/worker_threads.mjs` |
 | `./node/process` | require: `./src/node/process.cjs`<br>import: `./src/node/process.mjs` |
 | `./node/util` | types: `./types/node-util.d.ts`<br>require: `./src/node/util.cjs`<br>import: `./src/node/util.mjs` |
 | `./node/os` | types: `./types/node-os.d.ts`<br>require: `./src/node/os.cjs`<br>import: `./src/node/os.mjs` |
@@ -2524,3 +2523,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./web/webgl` | types: `./types/webgl.d.ts`<br>import: `./src/web/webgl.js`<br>require: `./src/web/cjs/webgl.cjs` |
 | `./node/crypto` | types: `./types/node-crypto.d.ts`<br>require: `./src/node/crypto.cjs`<br>import: `./src/node/crypto.mjs` |
 | `./web/dom-realtime` | types: `./types/web.d.ts`<br>import: `./src/web/dom-realtime.js`<br>require: `./src/web/cjs/dom-realtime.cjs` |
+| `./node/worker_threads` | types: `./types/node-worker_threads.d.ts`<br>require: `./src/node/worker_threads.cjs`<br>import: `./src/node/worker_threads.mjs` |
