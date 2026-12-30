@@ -84,6 +84,7 @@ Detection describes native capability probing, not standards conformance. Node e
 - `tryLoadDawn`
 - `createNodeWorker`
 - `createFileStorage`
+- `createIndexedDB`
 - `createCustomElementRegistry`
 - `attachShadow`
 - `btoaPolyfill`
