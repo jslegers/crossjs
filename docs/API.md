@@ -222,7 +222,7 @@ Node assert subset with strict and deep equality helpers.
 ### Module: `node.async_hooks`
 
 **Module:** `node.async_hooks`
-**Source:** `src/node/async-hooks.cjs`
+**Source:** `src/node/async_hooks.cjs`
 
 Native Node.js asynchronous context and lifecycle hooks API passthrough.
 
@@ -374,7 +374,7 @@ Native Node.js path compatibility adapter. Exposes the complete platform-aware N
 ### Module: `node.perf_hooks`
 
 **Module:** `node.perf_hooks`
-**Source:** `src/node/perf-hooks.cjs`
+**Source:** `src/node/perf_hooks.cjs`
 
 Native Node.js performance measurement and event-loop instrumentation API passthrough.
 
@@ -462,7 +462,7 @@ Native Node.js tls API passthrough. Browser and worker consumers receive explici
 ### Module: `node.trace_events`
 
 **Module:** `node.trace_events`
-**Source:** `src/node/trace-events.cjs`
+**Source:** `src/node/trace_events.cjs`
 
 Native Node.js tracing category and tracing-session API passthrough.
 
@@ -2782,3 +2782,16 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/repl` | types: `./types/node-repl.d.ts`<br>require: `./src/node/repl.cjs`<br>import: `./src/node/repl.mjs` |
 | `./node/tty` | types: `./types/node-tty.d.ts`<br>require: `./src/node/tty.cjs`<br>import: `./src/node/tty.mjs` |
 | `./node/zlib` | types: `./types/node-zlib.d.ts`<br>require: `./src/node/zlib.cjs`<br>import: `./src/node/zlib.mjs` |
+| `./node/http2` | browser: `./src/node/http2-browser.mjs` / `./src/node/http2-browser.cjs`<br>types: `./types/node-http2.d.ts`<br>require: `./src/node/http2.cjs`<br>import: `./src/node/http2.mjs` |
+| `./node/async_hooks` | browser: `./src/node/async_hooks-browser.mjs` / `./src/node/async_hooks-browser.cjs`<br>types: `./types/node-async_hooks.d.ts`<br>require: `./src/node/async_hooks.cjs`<br>import: `./src/node/async_hooks.mjs` |
+| `./node/perf_hooks` | browser: `./src/node/perf_hooks-browser.mjs` / `./src/node/perf_hooks-browser.cjs`<br>types: `./types/node-perf_hooks.d.ts`<br>require: `./src/node/perf_hooks.cjs`<br>import: `./src/node/perf_hooks.mjs` |
+| `./node/inspector` | browser: `./src/node/inspector-browser.mjs` / `./src/node/inspector-browser.cjs`<br>types: `./types/node-inspector.d.ts`<br>require: `./src/node/inspector.cjs`<br>import: `./src/node/inspector.mjs` |
+| `./node/trace_events` | browser: `./src/node/trace_events-browser.mjs` / `./src/node/trace_events-browser.cjs`<br>types: `./types/node-trace_events.d.ts`<br>require: `./src/node/trace_events.cjs`<br>import: `./src/node/trace_events.mjs` |
+| `./node/v8` | browser: `./src/node/v8-browser.mjs` / `./src/node/v8-browser.cjs`<br>types: `./types/node-v8.d.ts`<br>require: `./src/node/v8.cjs`<br>import: `./src/node/v8.mjs` |
+| `./node/vm` | browser: `./src/node/vm-browser.mjs` / `./src/node/vm-browser.cjs`<br>types: `./types/node-vm.d.ts`<br>require: `./src/node/vm.cjs`<br>import: `./src/node/vm.mjs` |
+| `./node/module` | browser: `./src/node/module-browser.mjs` / `./src/node/module-browser.cjs`<br>types: `./types/node-module.d.ts`<br>require: `./src/node/module.cjs`<br>import: `./src/node/module.mjs` |
+| `./node/wasi` | browser: `./src/node/wasi-browser.mjs` / `./src/node/wasi-browser.cjs`<br>types: `./types/node-wasi.d.ts`<br>require: `./src/node/wasi.cjs`<br>import: `./src/node/wasi.mjs` |
+| `./node/domain` | browser: `./src/node/domain-browser.mjs` / `./src/node/domain-browser.cjs`<br>types: `./types/node-domain.d.ts`<br>require: `./src/node/domain.cjs`<br>import: `./src/node/domain.mjs` |
+| `./node/constants` | browser: `./src/node/constants-browser.mjs` / `./src/node/constants-browser.cjs`<br>types: `./types/node-constants.d.ts`<br>require: `./src/node/constants.cjs`<br>import: `./src/node/constants.mjs` |
+| `./node/stream/promises` | browser: `./src/node/stream-promises-browser.mjs` / `./src/node/stream-promises-browser.cjs`<br>types: `./types/node-stream-promises.d.ts`<br>require: `./src/node/stream-promises.cjs`<br>import: `./src/node/stream-promises.mjs` |
+| `./node/stream/consumers` | browser: `./src/node/stream-consumers-browser.mjs` / `./src/node/stream-consumers-browser.cjs`<br>types: `./types/node-stream-consumers.d.ts`<br>require: `./src/node/stream-consumers.cjs`<br>import: `./src/node/stream-consumers.mjs` |
