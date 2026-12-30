@@ -1,11 +1,14 @@
 /**
  * CrossJS core public API.
  *
- * The CommonJS root is intentionally lightweight: feature modules are resolved
- * only when a feature installer or compatibility export is accessed.
- * Importing CrossJS never mutates globals by itself.
+ * Installs selected registered compatibility features into a supplied realm or
+ * the detected global object. Importing CrossJS never mutates globals by itself.
  * @module cross
  * @publicApi
+ * @example
+ * const crossjs = require('crossjs');
+ * crossjs.install({ features: ['es.array.at', 'node.events'] });
+ * const report = crossjs.capabilities();
  */
 'use strict';
 
@@ -153,11 +156,12 @@ function resolveFeatures(options, fallback) {
 }
 
 /**
- * Detect registered native capabilities. Detection uses registry metadata and
- * never imports compatibility implementations.
+ * Detect registered native capabilities against a supplied realm or the current global environment.
+ * A true result indicates API presence only; it does not assert behavioral conformance.
  * @param {Object} [target] Realm-like object to inspect.
  * @publicApi
  * @function detect
+ * @returns {Object<string,boolean>} Feature detection map.
  */
 function detect(target) {
   var g = target || getGlobal();
@@ -168,7 +172,13 @@ function detect(target) {
   return result;
 }
 
-/** Install selected compatibility features into a realm. */
+/**
+ * Install selected registered polyfills into a realm. Importing CrossJS alone never mutates globals.
+ * @publicApi
+ * @function install
+ * @param {Object} [options] Options including `features` and `global`.
+ * @returns {{global:Object,installed:string[]}} Installation report.
+ */
 function install(options) {
   options = options || {};
   var g = options.global || getGlobal();
@@ -187,7 +197,13 @@ function install(options) {
   return { global: g, installed: installed };
 }
 
-/** Install selected features, awaiting asynchronous installers. */
+/**
+ * Install selected features, awaiting asynchronous installers such as core-js ESM.
+ * @publicApi
+ * @function installAsync
+ * @param {Object} [options] Feature selection and target realm.
+ * @returns {Promise<{global:Object,installed:string[]}>}
+ */
 function installAsync(options) {
   options = options || {};
   var g = options.global || getGlobal();
@@ -209,6 +225,12 @@ function installAsync(options) {
     });
   }, Promise.resolve()).then(function () { return { global: g, installed: installed }; });
 }
+/**
+ * Invoke uninstall hooks for selected features where provided.
+ * @publicApi
+ * @function uninstall
+ * @param {Object} [options] Feature and realm selection.
+ */
 function uninstall(options) {
   options = options || {};
   var g = options.global || getGlobal();
@@ -219,6 +241,13 @@ function uninstall(options) {
     if (p && typeof p.uninstall === 'function') p.uninstall(g);
   });
 }
+/**
+ * Report environment and native API availability.
+ * @param {Object} [target] Realm-like object to inspect.
+ * @publicApi
+ * @function capabilities
+ * @returns {Object} Environment, feature and native capability report.
+ */
 function capabilities(target) {
   var g = target || getGlobal();
   var node = isNodeRuntime(g);
