@@ -310,6 +310,7 @@ function getGPUCapabilities(target = globalThis) {
   const webgpu = !!(target.navigator && target.navigator.gpu &&
     typeof target.navigator.gpu.requestAdapter === 'function');
   const wasm = !!(target.WebAssembly && typeof target.WebAssembly.instantiate === 'function');
+  const node = !!(target.process && target.process.versions && target.process.versions.node);
   return {
     webgpu,
     webgl2,

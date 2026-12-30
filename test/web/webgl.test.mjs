@@ -13,7 +13,7 @@ test("webGLSupport reports hints without creating a canvas or context", () => {
   };
   assert.deepEqual(webGLSupport(target), {
     webgl2: true, webgl1: true, offscreenCanvas: false,
-    domCanvas: true, node: false, headlessGL: false, contextProbeRequired: true
+    domCanvas: true, node: false, headlessGL: null, contextProbeRequired: true
   });
   assert.equal(created, 0);
 });

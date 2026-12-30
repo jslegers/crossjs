@@ -117,7 +117,7 @@ export async function resolveWebGL(options = {}) {
       }
     }
     if (backend === "native") {
-      throw new Error("A native WebGL context could not be created on the supplied host canvas");
+      throw new Error("WebGL is unavailable: a native context could not be created on the supplied host canvas");
     }
   }
 
