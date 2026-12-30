@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — Runtime dependency internalization
+
+- Vendor Undici 6.21.3, the Dawn WebGPU JavaScript wrapper 0.6.2, GPU.js 2.24.2, IndexedDB 0.0.1, Destructible 7.0.0-alpha.72, and their production JavaScript dependency graph under `vendor/node_modules/`.
+- Replace bare runtime package imports with local vendored paths and remove all five packages from production peer dependency metadata.
+- Use GPU.js's self-contained UMD distribution so its parser and JavaScript implementation dependencies are embedded; CPU kernels work without a native graphics runtime.
+- Extend the vendored IndexedDB factory to accept an options object and expose lifecycle-aware `close()`; the Node backend remains opt-in and requires a storage directory.
+- Retain upstream license files and record exact versions, transitive packages, embedded/type-only dependencies, and native exclusions in `vendor/manifest.json`.
+- Exclude platform-specific Dawn binaries and Windows DLLs, and GPU.js's optional headless-GL native backend. Node WebGPU therefore still requires a compatible native Dawn build and GPU driver; this does not introduce external JavaScript runtime dependencies.
+- Add runtime boundary tests covering local module resolution, GPU.js CPU execution, IndexedDB dependency loading, and removal of the five production peers.
+
 ## Unreleased — Component documentation and vendoring groundwork
 - Give `es`, `web`, `node` and `util` matching component-owned `docs/` and `examples/` directories, with an API reference and example index for each component.
 - Generate the ECMAScript, Node.js and utility API references from the aggregate JSDoc output; retain the dedicated Web API export generator.
