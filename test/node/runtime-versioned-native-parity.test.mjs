@@ -36,8 +36,17 @@ for (const spec of modules) {
     const esm = await import(spec.entry);
     assert.strictEqual(cjs, loaded.value);
     for (const key of Object.keys(loaded.value)) {
-      assert.strictEqual(cjs[key], loaded.value[key], key);
-      if (key in esm) assert.strictEqual(esm[key], loaded.value[key], key);
+      // The CJS module identity assertion above already proves the full native
+      // object is forwarded. Some Node releases expose accessor-backed values
+      // (for example node:test.assert and reporters.lcov) that intentionally
+      // create a fresh object on every read, so identity is not stable.
+      const descriptor = Object.getOwnPropertyDescriptor(loaded.value, key);
+      if (!descriptor?.get && !descriptor?.set) {
+        assert.strictEqual(cjs[key], loaded.value[key], key);
+        if (key in esm) assert.strictEqual(esm[key], loaded.value[key], key);
+      } else if (key in esm) {
+        assert.equal(typeof esm[key], typeof loaded.value[key], key);
+      }
     }
     if (spec.defaultFunction) assert.strictEqual(esm.default, loaded.value);
     else assert.strictEqual(esm.default[spec.probe], loaded.value[spec.probe]);
