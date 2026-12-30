@@ -19,7 +19,7 @@
     "src/util/random.js",
     "src/util/examples/**",
     "src/util/ml/transformers/types.ts",
-    "src/util/gpu/vendor.cjs",
+    "src/util/gpu/vendor.js",
     "src/util/destructible/private/**",
     "src/util/destructible/list.cjs",
     "src/util/destructible/destructible.cjs",
