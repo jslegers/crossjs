@@ -86,6 +86,30 @@ var polyfills = {
   'node.timers': { detect: function (g) { return typeof g.setTimeout === 'function'; }, install: function (root) { if (!root.setImmediate) root.setImmediate = timersCompat.setImmediate; if (!root.clearImmediate) root.clearImmediate = timersCompat.clearImmediate; }, timers: timersCompat }
 };
 
+// Feature groups are descriptive aliases over the canonical registry. The
+// global core-js bundle remains separately selectable because it is not
+// realm-aware; ordinary groups contain only native-preserving installers.
+var featureGroups = {
+  es: Object.keys(polyfills).filter(function (key) { return key.indexOf('es.') === 0 && key !== 'es.core-js'; }),
+  node: Object.keys(polyfills).filter(function (key) { return key.indexOf('node.') === 0; }),
+  web: Object.keys(polyfills).filter(function (key) { return key.indexOf('web.') === 0; })
+};
+featureGroups.all = featureGroups.es.concat(featureGroups.node, featureGroups.web);
+
+function resolveFeatures(options, fallback) {
+  var selected = [];
+  if (Array.isArray(options.features)) selected = selected.concat(options.features);
+  if (options.groups !== undefined) {
+    var groups = Array.isArray(options.groups) ? options.groups : [options.groups];
+    groups.forEach(function (name) {
+      if (!Object.prototype.hasOwnProperty.call(featureGroups, name)) throw new Error('Unknown CrossJS feature group: ' + name);
+      selected = selected.concat(featureGroups[name]);
+    });
+  }
+  if (!selected.length) selected = fallback.slice();
+  return selected.filter(function (name, index) { return selected.indexOf(name) === index; });
+}
+
 function getGlobal() {
   if (typeof globalThis !== 'undefined') return globalThis;
   if (typeof self !== 'undefined') return self;
@@ -120,7 +144,7 @@ function detect(target) {
 function install(options) {
   options = options || {};
   var g = options.global || getGlobal();
-  var selected = options.features || Object.keys(polyfills).filter(function (key) { return key !== 'es.core-js'; });
+  var selected = resolveFeatures(options, Object.keys(polyfills).filter(function (key) { return key.indexOf('web.') !== 0 && key !== 'es.core-js'; }));
   var installed = [];
   selected.forEach(function (key) {
     var p = polyfills[key];
@@ -146,7 +170,7 @@ function install(options) {
 function installAsync(options) {
   options = options || {};
   var g = options.global || getGlobal();
-  var selected = options.features || Object.keys(polyfills).filter(function (key) { return key !== 'es.core-js' && key.indexOf('web.') !== 0; });
+  var selected = resolveFeatures(options, Object.keys(polyfills).filter(function (key) { return key.indexOf('web.') !== 0 && key !== 'es.core-js'; }));
   var installed = [];
   return selected.reduce(function (chain, key) {
     return chain.then(function () {
@@ -210,6 +234,9 @@ module.exports = {
   ensureWeb: function (target, options) { return loadWeb().then(function (api) { return api.ensurePlatform(target || getGlobal(), options || {}); }); },
   install: install,
   installAsync: installAsync,
+  installGroup: function (group, options) { options = options || {}; options.groups = [group]; return install(options); },
+  featureGroups: featureGroups,
+  featureInstallers: polyfills,
   uninstall: uninstall,
   detect: detect,
   capabilities: capabilities,
