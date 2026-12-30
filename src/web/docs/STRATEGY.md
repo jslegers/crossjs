@@ -37,3 +37,19 @@ such as byte conversion and concatenation are shared utilities under
 Native engines remain responsible for full DOM/CSS, WebGPU, WebRTC, media
 codecs, and other features that cannot be implemented faithfully in portable
 JavaScript.
+
+## Optional GPU and IndexedDB packages
+
+Install only the integrations required by the application:
+
+```sh
+npm install webgpu       # Dawn native WebGPU for Node.js
+npm install gpu.js       # GPU compute kernels (WebGPU/WebGL/WebAssembly/CPU)
+npm install indexeddb destructible  # persistent Node IndexedDB backend
+```
+
+The browser always uses its native `navigator.gpu` and `indexedDB` implementations.
+The `webgpu` and `gpu.js` packages are loaded lazily; neither is needed for browser
+native APIs. The `bigeasy/indexeddb` adapter is Node-only and requires a durable
+storage directory. Its upstream package has a substantial legacy dependency tree,
+so it remains opt-in rather than a default dependency.
