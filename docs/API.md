@@ -2381,13 +2381,13 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `.` | types: `./types/index.d.ts`<br>require: `./index.cjs`<br>import: `./index.mjs` |
 | `./browser` | ./browser.mjs |
 | `./node/path` | require: `./src/node/path.cjs`<br>import: `./src/node/path.mjs` |
-| `./node/timers` | require: `./src/node/timers.cjs`<br>import: `./src/node/timers.mjs`<br>types: `./types/node-timers.d.ts` |
+| `./node/timers` | types: `./types/node-timers.d.ts`<br>require: `./src/node/timers.cjs`<br>import: `./src/node/timers.mjs` |
 | `./compatibility` | ./compatibility.json |
 | `./es/array-at` | require: `./src/es/array-at.cjs`<br>import: `./src/es/array-at.mjs` |
 | `./es/object-has-own` | require: `./src/es/object-has-own.cjs`<br>import: `./src/es/object-has-own.mjs` |
 | `./es/string-replace-all` | require: `./src/es/string-replace-all.cjs`<br>import: `./src/es/string-replace-all.mjs` |
 | `./es/promise-with-resolvers` | require: `./src/es/promise-with-resolvers.cjs`<br>import: `./src/es/promise-with-resolvers.mjs` |
-| `./node/events` | require: `./src/node/events.cjs`<br>import: `./src/node/events.mjs`<br>types: `./types/node-events.d.ts` |
+| `./node/events` | types: `./types/node-events.d.ts`<br>require: `./src/node/events.cjs`<br>import: `./src/node/events.mjs` |
 | `./node/buffer` | require: `./src/node/buffer.cjs`<br>import: `./src/node/buffer.mjs` |
 | `./web/polyfills/text-encoding` | require: `./src/web/polyfills/text-encoding.cjs`<br>import: `./src/web/polyfills/text-encoding.mjs` |
 | `./node/stream` | require: `./src/node/stream.cjs`<br>import: `./src/node/stream.mjs` |

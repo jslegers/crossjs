@@ -117,9 +117,9 @@
       "import": "./src/node/path.mjs"
     },
     "./node/timers": {
+      "types": "./types/node-timers.d.ts",
       "require": "./src/node/timers.cjs",
-      "import": "./src/node/timers.mjs",
-      "types": "./types/node-timers.d.ts"
+      "import": "./src/node/timers.mjs"
     },
     "./compatibility": "./compatibility.json",
     "./es/array-at": {
@@ -139,9 +139,9 @@
       "import": "./src/es/promise-with-resolvers.mjs"
     },
     "./node/events": {
+      "types": "./types/node-events.d.ts",
       "require": "./src/node/events.cjs",
-      "import": "./src/node/events.mjs",
-      "types": "./types/node-events.d.ts"
+      "import": "./src/node/events.mjs"
     },
     "./node/buffer": {
       "require": "./src/node/buffer.cjs",
