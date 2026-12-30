@@ -553,12 +553,7 @@
       "notes": "Optional Cairo-backed Canvas native addon; available when the addon builds and required Cairo/Pango system libraries are installed. Native builds are exercised on Node 18, 20, 22 and 24.",
       "spec": "https://github.com/Automattic/node-canvas",
       "support": {
-        "node": {
-          "18": "source-build",
-          "20": "source-build",
-          "22": "source-build",
-          "24": "source-build"
-        },
+        "node": {},
         "browsers": {}
       },
       "detection": "node-runtime"
