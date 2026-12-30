@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { getWebGPU, webGPUAvailable, requestGPUAdapter, requestGPUDevice, createDawnGPU } from "../../src/util/webgpu.mjs";
-import { loadGPUJS } from "../../src/util/gpu.mjs";
+import {
+  getWebGPU, webGPUAvailable, requestGPUAdapter, requestGPUDevice,
+  loadDawn, createDawnGPU
+} from "../../src/util/webgpu.mjs";
+import { loadGPUJS, createGPU } from "../../src/util/gpu.mjs";
 const require = createRequire(import.meta.url);
 const webgpuCjs = require("../../src/util/webgpu.cjs");
 const gpuCjs = require("../../src/util/gpu.cjs");
@@ -23,13 +26,34 @@ test("shared WebGPU helpers resolve native providers and request adapters/device
   assert.equal(resolved.options.powerPreference, "low-power");
   assert.deepEqual(await requestGPUDevice(resolved, { requiredFeatures: [] }), { ...device, descriptor: { requiredFeatures: [] } });
 });
+
 test("shared WebGPU helpers reject missing or invalid providers", async () => {
   assert.equal(webGPUAvailable({}), false);
   await assert.rejects(requestGPUAdapter({}), /WebGPU is unavailable/);
   await assert.rejects(requestGPUDevice(null), /WebGPU adapter/);
 });
-test("Dawn loading and GPU.js loading are lazy and report absent optional packages", async () => {
-  assert.equal(await createDawnGPU({ navigator: {} }), null);
-  const gpujs = await loadGPUJS();
-  assert.ok(gpujs === null || typeof gpujs.GPU === "function");
+
+test("optional Dawn and GPU.js loaders are injectable and lazy", async () => {
+  const missing = async () => {
+    const error = new Error("not installed");
+    error.code = "ERR_MODULE_NOT_FOUND";
+    throw error;
+  };
+  assert.equal(await loadDawn(missing), null);
+  assert.equal(await loadGPUJS(missing), null);
+
+  const gpu = { requestAdapter: async () => null };
+  const target = { navigator: {} };
+  const dawn = await createDawnGPU(target, ["test-option"], async () => ({
+    create: options => { assert.deepEqual(options, ["test-option"]); return gpu; },
+    globals: {}
+  }));
+  assert.equal(dawn, gpu);
+  assert.equal(target.navigator.gpu, gpu);
+
+  class FakeGPU { constructor(options) { this.options = options; } }
+  const loaded = await loadGPUJS(async () => ({ GPU: FakeGPU }));
+  assert.equal(loaded.GPU, FakeGPU);
+  const instance = await createGPU({ mode: "cpu" }, async () => ({ GPU: FakeGPU }));
+  assert.deepEqual(instance.options, { mode: "cpu" });
 });
