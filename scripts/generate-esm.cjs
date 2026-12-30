@@ -58,6 +58,10 @@ const shared = {
   'web/polyfills/url': [['URL', 'URLSearchParams']]
 };
 for (const [id, [names, self]] of Object.entries(shared)) {
+  // The CommonJS utility aggregate is now a lazy Proxy. Keep the existing ESM
+  // aggregate as a generated, synchronous named-export compatibility surface;
+  // the additive src/util/lazy.mjs entry provides true asynchronous ESM loading.
+  if (id === 'util/index') continue;
   const source = `src/${id}.cjs`, imports = new Map();
   // Sibling require() calls become static imports.
   const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';\n/m, '')
