@@ -150,5 +150,11 @@
   ],
   "node.tls": [
     "test/node/net-tls-native-parity.test.mjs"
+  ],
+  "node.http": [
+    "test/node/http-https-native-parity.test.mjs"
+  ],
+  "node.https": [
+    "test/node/http-https-native-parity.test.mjs"
   ]
 }
