@@ -82,6 +82,29 @@ var polyfills = {
   'web.fetch': webFetch,
   'web.blob': webBlob,
   'web.form-data': webFormData,
+  // Deep web integration mirrors the ESM registry. Loading the ESM web
+  // implementation is asynchronous from CommonJS, so these use installAsync.
+  'web.all': {
+    detect: function () { return true; },
+    installAsync: function (root, options) {
+      return require('./web/index.cjs').installAll(root, options || {});
+    }
+  },
+  'web.core': {
+    detect: function () { return true; },
+    installAsync: function (root, options) {
+      var settings = Object.assign({ skipDom: true, skipObservers: true, skipHeavy: true }, options || {});
+      return require('./web/index.cjs').installAll(root, settings);
+    }
+  },
+  'web.dom': {
+    detect: function () { return true; },
+    installAsync: function (root) {
+      return require('./web/index.cjs').load().then(function (api) {
+        if (typeof api.installDomMin === 'function') api.installDomMin(root);
+      });
+    }
+  },
   'node.path': { detect: function (g) { return !!(g.process && g.process.versions && g.process.versions.node); }, install: function (root) { if (!root.path) root.path = pathCompat; }, path: pathCompat },
   'node.timers': { detect: function (g) { return typeof g.setTimeout === 'function'; }, install: function (root) { if (!root.setImmediate) root.setImmediate = timersCompat.setImmediate; if (!root.clearImmediate) root.clearImmediate = timersCompat.clearImmediate; }, timers: timersCompat }
 };
@@ -92,7 +115,7 @@ var polyfills = {
 var featureGroups = {
   es: Object.keys(polyfills).filter(function (key) { return key.indexOf('es.') === 0 && key !== 'es.core-js'; }).sort(),
   node: Object.keys(polyfills).filter(function (key) { return key.indexOf('node.') === 0; }).sort(),
-  web: Object.keys(polyfills).filter(function (key) { return key.indexOf('web.') === 0; }).sort()
+  web: Object.keys(polyfills).filter(function (key) { return key.indexOf('web.') === 0 && key !== 'web.all' && key !== 'web.core' && key !== 'web.dom'; }).sort()
 };
 featureGroups.all = featureGroups.es.concat(featureGroups.node, featureGroups.web).sort();
 
