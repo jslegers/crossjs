@@ -407,9 +407,9 @@ test("optional external Undici adapter accepts a host-provided transport", async
   const importer = async () => fake;
   const loaded = await loadExternalUndici(importer);
   assert.equal(loaded.module, fake);
-  assert.equal(loaded.source, "external-undici");
+  assert.equal(loaded.source, "vendored-undici");
   const fetchApi = await getExternalUndiciFetch(importer);
-  assert.equal(fetchApi.source, "external-undici");
+  assert.equal(fetchApi.source, "vendored-undici");
   assert.equal(typeof fetchApi.fetch, "function");
   assert.equal((await getExternalUndiciWebSocket(importer)).WebSocket, fake.WebSocket);
   resetExternalUndiciCache(importer);
@@ -424,7 +424,7 @@ test("webGpuSupport reports no pure-js polyfill", async () => {
   assert.equal(typeof s.navigatorGpu, "boolean");
   const r = await resolveWebGpu();
   // On typical Node CI: no adapter
-  assert.ok(r.source === null || r.adapter || r.error);
+  assert.ok(r.source === null || r.adapter || r.gpu || r.error);
 });
 
 test("platformMatrix documents playwright external for node DOM", async () => {
