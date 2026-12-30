@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-test("optional external Undici adapter caches successful imports", async () => {
+test("vendored Undici adapter caches successful imports", async () => {
   const adapters = await import("../../src/web/http-adapters.js");
   let calls = 0;
   const fake = {
@@ -20,7 +20,7 @@ test("optional external Undici adapter caches successful imports", async () => {
   ]);
   assert.equal(first, second);
   assert.equal(first.module, fake);
-  assert.equal(first.source, "external-undici");
+  assert.equal(first.source, "vendored-undici");
   assert.equal(calls, 1);
 
   const fetchApi = await adapters.getExternalUndiciFetch(importer);
