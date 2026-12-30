@@ -448,6 +448,39 @@
         "node": {},
         "browsers": {}
       }
+    },
+    {
+      "id": "web.all",
+      "domain": "web",
+      "status": "implemented",
+      "notes": "Aggregate native-first Web API installer registered by the CrossJS root API; installs the complete Web API surface. This is a registry-level installer, not a standalone polyfill module.",
+      "spec": "https://webidl.spec.whatwg.org/",
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "web.core",
+      "domain": "web",
+      "status": "implemented",
+      "notes": "Aggregate installer for the core Web API surface, excluding DOM, observers and heavy integrations by default. Registered by the CrossJS root API.",
+      "spec": "https://webidl.spec.whatwg.org/",
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
+    },
+    {
+      "id": "web.dom",
+      "domain": "web",
+      "status": "implemented",
+      "notes": "Aggregate installer for the minimal DOM compatibility surface, registered by the CrossJS root API.",
+      "spec": "https://dom.spec.whatwg.org/",
+      "support": {
+        "node": {},
+        "browsers": {}
+      }
     }
   ]
 }
