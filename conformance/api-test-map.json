@@ -195,5 +195,23 @@
   ],
   "node.http2": [
     "test/node/http2-native-parity.test.mjs"
+  ],
+  "node.trace_events": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.wasi": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.domain": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.constants": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.stream-promises": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.stream-consumers": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
   ]
 }
