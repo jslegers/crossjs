@@ -2,7 +2,8 @@
 
 ## Unreleased — Expanded cross-platform utilities
 - Expand `crossjs/util/array` with descriptive statistics, normalization/rescaling, sequence generation, array-like adapters and aligned x/y series operations inspired by mljs/array and Dojo's array utilities.
-- Keep the combined numerical and tensor API under `crossjs/util/ml`; update both primary READMEs to describe the merged architecture and expanded utility scope.
+- Expand `crossjs/util/ml` with vector distances, similarity/correlation measures, regression error metrics and pairwise distance matrices; keep the combined numerical and tensor API under that single entry point.
+- Update both primary READMEs to describe the merged architecture and expanded utility scope.
 - Keep implementations first-party, dependency-free, side-effect-free and available through CommonJS and generated ESM exports.
 
 
