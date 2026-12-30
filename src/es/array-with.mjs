@@ -35,7 +35,7 @@ function withIndex(receiver, index, value) {
   for (let offset = 0; offset < length; offset++) result[offset] = offset === actualIndex ? value : object[offset];
   return result;
 }
-function method(index, value) { return withIndex(this, index, value); }
+const method = { with(index, value) { return withIndex(this, index, value); } }.with;
 function detect(g) { return !!(g && g.Array && g.Array.prototype && typeof g.Array.prototype.with === 'function'); }
 function install(g) {
   g = g || globalThis;
