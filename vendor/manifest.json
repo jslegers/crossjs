@@ -126,8 +126,8 @@
       "upstream": "https://github.com/ConvergentMachines/delta-api",
       "upstreamCommit": "c06c3fad1c46606b88decb6412ffdb54330a97e0",
       "packageName": "@webqit/observer",
-      "status": "vendored-submodule",
-      "notes": "Pinned upstream source snapshot; internalization and dependency-closure review pending."
+      "status": "vendored-npm",
+      "notes": "Installed under vendor/node_modules as an npm package; upstream commit c06c3fad1c46606b88decb6412ffdb54330a97e0 is pinned in this manifest. Runtime dependency closure is recorded in vendor/package-lock.json. Kept as a dependency for incremental internalization; remove the npm package only after its source and required dependency closure have been internalized and tested."
     },
     {
       "name": "reflex-js",
@@ -136,8 +136,8 @@
       "upstream": "https://github.com/ConvergentMachines/reflex-js",
       "upstreamCommit": "e936c0e7f3711545ab819927e43223f4e0ca5488",
       "packageName": "@webqit/use-live",
-      "status": "vendored-submodule",
-      "notes": "Pinned upstream source snapshot; internalization and dependency-closure review pending."
+      "status": "vendored-npm",
+      "notes": "Installed under vendor/node_modules as an npm package; upstream commit e936c0e7f3711545ab819927e43223f4e0ca5488 is pinned in this manifest. Runtime dependency closure is recorded in vendor/package-lock.json. Kept as a dependency for incremental internalization; remove the npm package only after its source and required dependency closure have been internalized and tested."
     },
     {
       "name": "linked-dom",
@@ -146,8 +146,8 @@
       "upstream": "https://github.com/ConvergentMachines/linked-dom",
       "upstreamCommit": "4e90f1a3b79a9ee4af7107355267628c290b9ff5",
       "packageName": "@webqit/oohtml",
-      "status": "vendored-submodule",
-      "notes": "Pinned upstream source snapshot; internalization and dependency-closure review pending."
+      "status": "vendored-npm",
+      "notes": "Installed under vendor/node_modules as an npm package; upstream commit 4e90f1a3b79a9ee4af7107355267628c290b9ff5 is pinned in this manifest. Runtime dependency closure is recorded in vendor/package-lock.json. Kept as a dependency for incremental internalization; remove the npm package only after its source and required dependency closure have been internalized and tested."
     },
     {
       "name": "linked-ql",
@@ -156,8 +156,8 @@
       "upstream": "https://github.com/ConvergentMachines/linked-ql",
       "upstreamCommit": "4d1debee3cab8e9ede841f761495e03d2c8c9ee4",
       "packageName": "@linked-db/linked-ql",
-      "status": "vendored-submodule",
-      "notes": "Pinned upstream source snapshot; internalization and dependency-closure review pending. Only the upstream repository is referenced here; no runtime dependency is added."
+      "status": "vendored-npm",
+      "notes": "Installed under vendor/node_modules as an npm package; upstream commit 4d1debee3cab8e9ede841f761495e03d2c8c9ee4 is pinned in this manifest. Runtime dependency closure is recorded in vendor/package-lock.json. Kept as a dependency for incremental internalization; remove the npm package only after its source and required dependency closure have been internalized and tested."
     }
   ]
 }

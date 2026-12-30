@@ -4,14 +4,22 @@ Third-party source code that CrossJS adopts or internalizes belongs here, groupe
 
 This directory contains upstream JavaScript source grouped by package. Keep platform-specific native addons outside this tree in the top-level `binaries/` directory; the WebGPU wrapper resolves those assets locally. Internalized components live under their owning source component (`src/util/`, `src/web/`, etc.) with upstream licenses preserved. Keep remaining unintegrated sources grouped here until their module boundaries, generation, licenses, and tests have been consolidated.
 
-## ConvergentMachines snapshots
+## ConvergentMachines packages
 
-The following upstream projects are pinned as Git submodules under `vendor/convergent-machines/`. Their exact commits, package versions, licenses, and internalization status are recorded in `manifest.json`. These are source snapshots only; they are not installed as production dependencies. Initialize them with `git submodule update --init --recursive` when inspecting or preparing the later internalization work.
+The following upstream projects are installed as npm packages under `vendor/node_modules/`.
+Their exact upstream versions, source commits, licenses, and package mappings are recorded
+in `manifest.json`; the resolved dependency closure is pinned in `package-lock.json`.
 
-- [delta-api](https://github.com/ConvergentMachines/delta-api)
-- [reflex-js](https://github.com/ConvergentMachines/reflex-js)
-- [linked-dom](https://github.com/ConvergentMachines/linked-dom)
-- [linked-ql](https://github.com/ConvergentMachines/linked-ql)
+- [delta-api](https://github.com/ConvergentMachines/delta-api) — `@webqit/observer`
+- [reflex-js](https://github.com/ConvergentMachines/reflex-js) — `@webqit/use-live`
+- [linked-dom](https://github.com/ConvergentMachines/linked-dom) — `@webqit/oohtml`
+- [linked-ql](https://github.com/ConvergentMachines/linked-ql) — `@linked-db/linked-ql`
+
+Install or reproduce the vendor dependency tree from this directory with
+`npm ci --prefix vendor`. These packages remain usable as dependencies while their code is
+reviewed and incrementally internalized into the appropriate `src/` modules. Do not remove a
+package until its implementation and required dependency closure have been internalized,
+license/provenance metadata has been retained, and tests cover the replacement.
 
 ## Current inventory
 
