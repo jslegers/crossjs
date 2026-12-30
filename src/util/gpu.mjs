@@ -324,9 +324,8 @@ function getGPUCapabilities(target = globalThis) {
   };
 }
 
-/**
- * Acquire the best requested compute backend in priority order.
- * @poem
+/*
+ * A quiet GPU verse:
  * I am a lattice without a hand,
  * a thousand quiet threads at command.
  * I borrow light from silicon seas,
@@ -334,7 +333,9 @@ function getGPUCapabilities(target = globalThis) {
  *
  * The host asks; I answer in parallel.
  * The native path stays first; the rest wait in shadow.
- *
+ */
+/**
+ * Acquire the best requested compute backend in priority order.
  * WebGPU returns an adapter (request a device with requestWebGpuDevice),
  * WebGL returns a context, and WebAssembly is selected only when a module is
  * supplied. No backend is initialized until this function is called.
