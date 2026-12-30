@@ -1,2 +1,27 @@
 'use strict';
-module.exports={...require('./errors.cjs'),...require('./cache.cjs'),...require('./timing.cjs'),...require('./function.cjs'),...require('./object.cjs'),...require('./number.cjs'),...require('./string.cjs'),...require('./array.cjs'),...require('./async.cjs'),...require('./when.cjs'),...require('./date.cjs'),...require('./random.cjs'),...require('./crypto.cjs'),...require('./bytes.cjs'),...require('./io/index.cjs'),...require('./collections.cjs'),...require('./traits.cjs'),...require('./webgpu.cjs'),...require('./gpu.cjs')};
+const exportMap = require('./export-map.cjs');
+const cache = Object.create(null);
+const target = Object.create(null);
+let namespace;
+
+namespace = new Proxy(target, {
+  get: function (_target, key) {
+    if (key === Symbol.toStringTag) return 'CrossJSUtilityNamespace';
+    if (typeof key !== 'string' || !Object.prototype.hasOwnProperty.call(exportMap, key)) return undefined;
+    const moduleId = exportMap[key];
+    if (!Object.prototype.hasOwnProperty.call(cache, moduleId)) {
+      cache[moduleId] = require('./' + moduleId + '.cjs');
+    }
+    return cache[moduleId][key];
+  },
+  has: function (_target, key) {
+    return typeof key === 'string' && Object.prototype.hasOwnProperty.call(exportMap, key);
+  },
+  ownKeys: function () { return Object.keys(exportMap); },
+  getOwnPropertyDescriptor: function (_target, key) {
+    if (typeof key !== 'string' || !Object.prototype.hasOwnProperty.call(exportMap, key)) return undefined;
+    return { configurable: true, enumerable: true, get: function () { return namespace[key]; } };
+  }
+});
+
+module.exports = namespace;
