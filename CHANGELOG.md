@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Shared implementation consolidation
+- Move ECMAScript Array algorithms into util/array; keep es modules as realm-aware installers and expose non-mutating helpers through web/array.
+- Centralize native Web Crypto provider validation, random-byte generation and UUID fallback in util/crypto; runtime and Web adapters reuse the same implementation. No pure-JavaScript cryptographic algorithms are introduced.
+- Keep compression codecs centralized in util/io; Node zlib and Web Compression Streams remain host-provided backends rather than duplicate codec implementations.
+
 ## Unreleased — Canvas architecture internalization
 - Move the node-canvas JavaScript polyfill layer into `src/web/canvas/node` and retain only the native addon/build sources in `src/node/canvas`; the old vendor path is removed.
 - Keep browser-facing Canvas selection, software rendering and geometry under `src/web`; keep the Node-facing JavaScript adapters alongside the Canvas polyfill under `src/web/canvas/node`, with Cairo bindings and C++ sources under `src/node/canvas`.

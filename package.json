@@ -643,6 +643,16 @@
     "./util/runtime/*": {
       "require": "./src/util/runtime/*.cjs",
       "import": "./src/util/runtime/*.mjs"
+    },
+    "./web/array": {
+      "types": "./types/web-array.d.ts",
+      "import": "./src/web/array.js",
+      "require": "./src/web/cjs/array.cjs"
+    },
+    "./util/crypto": {
+      "types": "./types/util-crypto.d.ts",
+      "require": "./src/util/crypto.cjs",
+      "import": "./src/util/crypto.mjs"
     }
   },
   "sideEffects": false,

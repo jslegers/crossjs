@@ -24,11 +24,43 @@ function implementation(feature, variant) {
   if (variant === 'native') return '';
   const file = variant === 'esm' ? `src/es/${feature.file}.mjs` : `src/es/${feature.file}.cjs`;
   let src = fs.readFileSync(path.join(root, file), 'utf8');
+  let dependencies = '';
+
+  // Build shared Array utilities inside the test realm so polyfills use that
+  // realm's intrinsics, matching the behavior of a real module dependency.
+  if (['array-at', 'array-to-reversed', 'array-to-sorted', 'array-to-spliced', 'array-with'].includes(feature.file)) {
+    const collections = fs.readFileSync(path.join(root, 'src/util/collections.cjs'), 'utf8').replace(/^'use strict';\n/, '');
+    const array = fs.readFileSync(path.join(root, 'src/util/array.cjs'), 'utf8').replace(/^'use strict';\n/, '');
+    dependencies = `
+var __collectionsModule = { exports: {} };
+(function (module, exports) {
+'use strict';
+${collections}
+})(__collectionsModule, __collectionsModule.exports);
+var __arrayModule = { exports: {} };
+(function (module, exports, require) {
+'use strict';
+${array}
+})(__arrayModule, __arrayModule.exports, function (specifier) {
+  if (specifier === './collections.cjs') return __collectionsModule.exports;
+  throw new Error('Unsupported Test262 dependency: ' + specifier);
+});
+var __crossjsArray = __arrayModule.exports;
+`;
+  }
+
   // Module code is always strict; keep that when evaluating it as a script.
-  if (variant === 'esm') src = "'use strict';\n" + src.replace(/^export default module\.exports;$/m, 'var exports = module.exports;').replace(/^export const \{.*$/m, '');
-  else src = "'use strict';\n" + 'var exports={},module={exports:exports};\n' + src + '\nexports=module.exports;';
+  if (variant === 'esm') {
+    src = src.replace(/^import ____array from '..\/util\/array\.mjs';\n/m, 'var ____array = __crossjsArray;\n');
+    src = "'use strict';\n" + src
+      .replace(/^export default module\.exports;$/m, 'var exports = module.exports;')
+      .replace(/^export const \{.*$/m, '');
+  } else {
+    src = src.replace(/require\('..\/util\/array\.cjs'\)/g, '__crossjsArray');
+    src = "'use strict';\n" + 'var exports={},module={exports:exports};\n' + src + '\nexports=module.exports;';
+  }
   // Evaluated inside the test realm so thrown errors and intrinsics belong to that realm.
-  return `delete ${feature.target}.${feature.key};\n(function(){\n${src}\nexports.install(globalThis);\n})();`;
+  return `${dependencies}\ndelete ${feature.target}.${feature.key};\n(function(){\n${src}\nexports.install(globalThis);\n})();`;
 }
 function realm(feature, variant, logs) {
   const context = vm.createContext({ print: m => logs.push(String(m)), setTimeout, structuredClone });

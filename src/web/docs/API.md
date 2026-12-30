@@ -8,6 +8,13 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 |--------|--------|------|
 | `abortSupport` | abort | `abort.js` |
 | `abortTimeout` | abort | `abort.js` |
+| `arrayAt` | web.array | `array.js` |
+| `arrayClassicMethods` | web.array | `array.js` |
+| `arrayClassicStaticMethods` | web.array | `array.js` |
+| `arrayToReversed` | web.array | `array.js` |
+| `arrayToSorted` | web.array | `array.js` |
+| `arrayToSpliced` | web.array | `array.js` |
+| `arrayWithIndex` | web.array | `array.js` |
 | `atobPolyfill` | base64 | `base64.js` |
 | `attachShadow` | custom-elements | `custom-elements.js` |
 | `btoaPolyfill` | base64 | `base64.js` |
@@ -205,6 +212,10 @@ Opt-in installer for AbortController / AbortSignal on a target global.
 ### `api-manifest.js` (api-manifest)
 
 Canonical list of public API symbols for completeness tests and docs. Keep in sync with browser-apis.js re-exports (tested in CI).
+
+### `array.js` (web.array)
+
+Browser-facing Array algorithm facade. Does not modify Array.prototype.
 
 ### `base64.js` (base64)
 

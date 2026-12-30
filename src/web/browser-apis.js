@@ -44,3 +44,4 @@ export * from "./base64.js";
 export * from "./canvas.js";
 export * from "./custom-elements.js";
 export * from "./install.js";
+export * from "./array.js";

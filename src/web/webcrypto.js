@@ -2,6 +2,7 @@
  * WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto.
  * No pure-JS SubtleCrypto suite.
  */
+import { getCryptoProvider, createCryptoAdapter } from '../util/crypto.mjs';
 export function webCryptoSupport(target = globalThis) {
   const c = target.crypto;
   return {
@@ -14,19 +15,25 @@ export function webCryptoSupport(target = globalThis) {
 }
 
 export function getCrypto(target = globalThis) {
-  if (target.crypto?.getRandomValues) return target.crypto;
-  throw new Error("WebCrypto unavailable");
+  if (!target.crypto) throw new Error("WebCrypto unavailable");
+  return getCryptoProvider(target.crypto);
 }
 
 export function createWebCryptoAdapter(target = globalThis) {
   const support = webCryptoSupport(target);
+  const adapter = support.random ? createCryptoAdapter(getCrypto(target)) : null;
   return {
     isSupported: !!(support.subtle || support.random),
     support,
-    getRandomValues: (arr) => getCrypto(target).getRandomValues(arr),
-    get subtle() {
-      return target.crypto?.subtle || null;
+    getRandomValues: (array) => {
+      if (!adapter) throw new Error("WebCrypto unavailable");
+      return adapter.getRandomValues(array);
     },
+    randomUUID: () => {
+      if (!adapter) throw new Error("WebCrypto unavailable");
+      return adapter.randomUUID();
+    },
+    get subtle() { return adapter?.subtle || null; },
     ensure: () => ensureWebCrypto(target)
   };
 }
