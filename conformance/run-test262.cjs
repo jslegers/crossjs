@@ -34,10 +34,12 @@ function implementation(feature, variant) {
     dependencies = `
 var __collectionsModule = { exports: {} };
 (function (module, exports) {
+'use strict';
 ${collections}
 })(__collectionsModule, __collectionsModule.exports);
 var __arrayModule = { exports: {} };
 (function (module, exports, require) {
+'use strict';
 ${array}
 })(__arrayModule, __arrayModule.exports, function (specifier) {
   if (specifier === './collections.cjs') return __collectionsModule.exports;
