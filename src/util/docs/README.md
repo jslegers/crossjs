@@ -1,0 +1,6 @@
+# Utility component documentation
+
+- [API reference](API.md) — generated from public JSDoc in `src/util`.
+- [Examples](../examples/README.md) — runnable cross-platform utility examples.
+
+Utilities are platform-independent building blocks. Keep Node-only and browser-only behavior in the corresponding component adapters.

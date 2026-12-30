@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "policy": "No third-party JavaScript runtime dependency should be required from the consumer's node_modules. Vendored source must include upstream license and version metadata.",
+  "packages": [
+    {
+      "name": "undici",
+      "version": "^6.0.0",
+      "license": "MIT",
+      "upstream": "https://github.com/nodejs/undici",
+      "usedBy": [
+        "src/web/http-adapters.js"
+      ],
+      "status": "not-yet-vendored",
+      "notes": "Optional Node HTTP/WebSocket fallback. Native Node fetch is preferred; current fallback still dynamically imports the package."
+    },
+    {
+      "name": "webgpu",
+      "version": "^0.6.2",
+      "license": "MIT",
+      "upstream": "https://github.com/dawn-gpu/node-webgpu",
+      "usedBy": [
+        "src/util/webgpu.cjs",
+        "src/web/webgpu.js"
+      ],
+      "status": "native-provider-not-vendored",
+      "notes": "Node binding around Dawn. Vendoring the JavaScript wrapper does not supply the platform-specific Dawn native binary or GPU driver."
+    },
+    {
+      "name": "gpu.js",
+      "version": "^2.24.1",
+      "license": "MIT",
+      "upstream": "https://github.com/gpujs/gpu.js",
+      "usedBy": [
+        "src/util/gpu.cjs"
+      ],
+      "status": "not-yet-vendored",
+      "notes": "GPU.js and its runtime/transitive backend sources need to be imported together before the external loader can be removed."
+    },
+    {
+      "name": "indexeddb",
+      "version": "0.0.1",
+      "license": "MIT",
+      "upstream": "https://github.com/bigeasy/indexeddb",
+      "usedBy": [
+        "src/web/indexeddb.js"
+      ],
+      "status": "not-yet-vendored",
+      "notes": "Legacy persistent Node IndexedDB backend; requires the destructible lifecycle package."
+    },
+    {
+      "name": "destructible",
+      "version": "*",
+      "license": "MIT",
+      "upstream": "https://github.com/bigeasy/destructible",
+      "usedBy": [
+        "src/web/indexeddb.js"
+      ],
+      "status": "not-yet-vendored",
+      "notes": "Lifecycle dependency of the legacy Node IndexedDB backend."
+    },
+    {
+      "name": "node-addon-api",
+      "version": "^7.0.0",
+      "license": "MIT",
+      "upstream": "https://github.com/nodejs/node-addon-api",
+      "usedBy": [
+        "src/node/canvas/binding.gyp"
+      ],
+      "status": "build-time-only",
+      "notes": "Already a development dependency for compiling the optional Canvas native addon; it should not be a production peer dependency."
+    }
+  ]
+}

@@ -81,13 +81,12 @@ The former `crossjs/io` and `crossjs/runtime` entry points remain compatibility 
 
 ## Examples
 
-Runnable examples are indexed in [docs/EXAMPLES.md](docs/EXAMPLES.md), with focused walkthroughs under:
+Runnable examples are indexed in [docs/EXAMPLES.md](docs/EXAMPLES.md). Each component owns its API documentation and examples under matching `docs/` and `examples/` folders:
 
-- [ECMAScript](src/es/examples/)
-- [Node.js](src/node/examples/)
-- [Web platform](src/web/examples/README.md)
-- [Utilities](src/util/examples/)
-- [Utility runtime](src/util/runtime/examples/README.md)
+- [ECMAScript examples and docs](src/es/examples/README.md) · [API](src/es/docs/API.md)
+- [Node.js examples and docs](src/node/examples/README.md) · [API](src/node/docs/API.md)
+- [Web examples and docs](src/web/examples/README.md) · [API](src/web/docs/API.md)
+- [Utility examples and docs](src/util/examples/README.md) · [API](src/util/docs/API.md)
 
 ## Web and Canvas
 

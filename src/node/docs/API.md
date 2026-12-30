@@ -1,0 +1,84 @@
+# CrossJS NODE — API reference
+
+> Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
+
+Public API entries: 13.
+
+### Module: `node.assert`
+
+**Module:** `node.assert`
+**Source:** `src/node/assert.cjs`
+
+Node assert subset with strict and deep equality helpers.
+### Module: `node.buffer`
+
+**Module:** `node.buffer`
+**Source:** `src/node/buffer.cjs`
+
+Buffer compatibility subset. Exports a Uint8Array-backed Buffer-like class with encodings, concatenation, comparison, numeric reads/writes and JSON support.
+### Module: `node.events`
+
+**Module:** `node.events`
+**Source:** `src/node/events.cjs`
+
+EventEmitter compatibility subset. Exports an EventEmitter class with listener registration, once, prepend, removal and event inspection methods.
+### Module: `node.fs`
+
+**Module:** `node.fs`
+**Source:** `src/node/fs.cjs`
+
+Node fs adapter for VirtualFS, including promise and stream helpers.
+### Module: `node.os`
+
+**Module:** `node.os`
+**Source:** `src/node/os.cjs`
+
+OS compatibility adapter. Exports selected platform and environment information with explicit synthetic/default values.
+### Module: `node.path`
+
+**Module:** `node.path`
+**Source:** `src/node/path.cjs`
+
+POSIX path compatibility subset. Exports POSIX-oriented normalize, resolve, join, relative, dirname, basename, extname, parse and format helpers.
+### Module: `node.process`
+
+**Module:** `node.process`
+**Source:** `src/node/process.cjs`
+
+Process compatibility adapter. Exports a constrained process facade for browser/runtime compatibility; host process semantics are not emulated.
+### Module: `node.querystring`
+
+**Module:** `node.querystring`
+**Source:** `src/node/querystring.cjs`
+
+Node querystring encoder/decoder subset.
+### Module: `node.readline`
+
+**Module:** `node.readline`
+**Source:** `src/node/readline.cjs`
+
+Node.js readline compatibility subset. Provides line-oriented input, prompt/question helpers and async iteration. Terminal key bindings, cursor editing, completers and full TTY behavior are intentionally outside this implementation.
+### Module: `node.stream`
+
+**Module:** `node.stream`
+**Source:** `src/node/stream.cjs`
+
+Node-style stream compatibility subset. Exports Readable, Writable, Duplex, Transform and PassThrough stream primitives.
+### Module: `node.string_decoder`
+
+**Module:** `node.string_decoder`
+**Source:** `src/node/string-decoder.cjs`
+
+StringDecoder compatibility subset. Exports incremental decoding helpers for supported text encodings.
+### Module: `node.timers`
+
+**Module:** `node.timers`
+**Source:** `src/node/timers.cjs`
+
+Immediate and promise timer helpers. Exports setImmediate, clearImmediate and delay helpers where supported.
+### Module: `node.util`
+
+**Module:** `node.util`
+**Source:** `src/node/util.cjs`
+
+Node util compatibility subset. Exports selected formatting, inspection, type and callback utility helpers.
