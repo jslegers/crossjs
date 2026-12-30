@@ -65,3 +65,9 @@ contains realm-aware ECMAScript installers; the global-only `es.core-js`
 bundle remains separately selectable. Group installation is opt-in and
 returns the same installation report as `install()`. Use `installAsync()`
 for asynchronous individual installers such as `es.core-js`.
+
+
+## Standalone feature modules
+
+The ES2023 immutable Array helpers (`toReversed`, `toSorted`, `toSpliced` and `with`) are maintained as independent modules. Each fallback contains the required array-like conversion, index normalization and copying behavior directly; importing one does not pull in `crossjs/util/array` or another shared utility aggregate. CommonJS and ESM entry points are generated from the same maintained implementation, and standalone tests cover sparse arrays, coercions, realms, descriptors and function shape. This keeps individual shims usable in small bundles and prevents unrelated utility code from becoming a hidden dependency.
+
