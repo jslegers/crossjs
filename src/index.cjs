@@ -141,15 +141,6 @@ function getGlobal() {
   return {};
 }
 
-/**
- * Detect registered native capabilities against a supplied realm or the current global environment.
- * A true result indicates API presence only; it does not assert behavioral conformance.
- * @param {Object} [target] Realm-like object to inspect.
- * @publicApi
- * @function detect
- * @returns {Object<string,boolean>} Feature detection map.
- */
-
 function isNodeRuntime(g) {
   return !!(g && g.process && g.process.versions && typeof g.process.versions.node === 'string');
 }
@@ -188,6 +179,14 @@ function detectFeature(name, feature, g) {
   return false;
 }
 
+/**
+ * Detect registered native capabilities against a supplied realm or the current global environment.
+ * A true result indicates API presence only; it does not assert behavioral conformance.
+ * @param {Object} [target] Realm-like object to inspect.
+ * @publicApi
+ * @function detect
+ * @returns {Object<string,boolean>} Feature detection map.
+ */
 function detect(target) {
   var g = target || getGlobal();
   var result = {};
@@ -269,7 +268,7 @@ function uninstall(options) {
 }
 
 /**
- * Report environment and native API availability.
+ * Report environment and native API availability for the supplied realm or current global environment.
  * @param {Object} [target] Realm-like object to inspect.
  * @publicApi
  * @function capabilities

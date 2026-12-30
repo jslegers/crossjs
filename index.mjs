@@ -155,12 +155,6 @@ function resolveFeatures(options, fallback) {
   return [...new Set(names)];
 }
 
-/**
- * Detect registered native capabilities against a supplied realm.
- * A true result indicates API presence only; it does not assert behavioral conformance.
- * @param {object} [g] Realm-like object to inspect.
- */
-
 function isNodeRuntime(g) {
   return !!(g && g.process && g.process.versions && typeof g.process.versions.node === 'string');
 }
@@ -199,6 +193,11 @@ function detectFeature(name, feature, g) {
   return false;
 }
 
+/**
+ * Detect registered native capabilities against a supplied realm.
+ * A true result indicates API presence only; it does not assert behavioral conformance.
+ * @param {object} [g] Realm-like object to inspect.
+ */
 export function detect(g = typeof globalThis !== 'undefined' ? globalThis : {}) {
   const result = {};
   for (const [name, feature] of Object.entries(polyfills)) {
