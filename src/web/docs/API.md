@@ -1084,8 +1084,6 @@ No pure-JS SubtleCrypto suite.
 
 ### `webgpu.js` (web.webgpu)
 
-Report native WebGPU capability without loading a native backend.
-
 **Functions:** `webGpuSupport`, `tryLoadDawn`, `installDawnGpu`, `resolveWebGpu`, `requestWebGpuDevice`, `installWebGpu`
 
 #### webGpuSupport
