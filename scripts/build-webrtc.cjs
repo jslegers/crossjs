@@ -14,11 +14,7 @@ function compile() {
   );
   if (!binDirectory) throw new Error('Unable to locate the pinned TypeScript build tools in PATH');
   const nodeModules = path.dirname(binDirectory);
-  const loadedTypeScript = require(require.resolve('typescript', { paths: [nodeModules] }));
-  const ts = loadedTypeScript.default || loadedTypeScript;
-  if (!ts.ScriptTarget || !ts.ModuleKind || !ts.ModuleResolutionKind) {
-    throw new Error('The pinned TypeScript package does not expose the compiler API');
-  }
+  const compiler = path.join(nodeModules, 'typescript', 'bin', 'tsc');
   const files = [];
   function visit(directory) {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -28,33 +24,25 @@ function compile() {
     }
   }
   visit(sourceRoot);
-  const options = {
-    target: ts.ScriptTarget.ES2022,
-    module: ts.ModuleKind.Node16,
-    moduleResolution: ts.ModuleResolutionKind.Node16,
-    rootDir: sourceRoot,
-    outDir: outputRoot,
-    typeRoots: [path.join(nodeModules, '@types')],
-    types: ['node'],
-    strict: true,
-    useDefineForClassFields: false,
-    skipLibCheck: true,
-    noEmitOnError: true,
-    sourceMap: false,
-    declaration: false
-  };
-  const program = ts.createProgram(files, options);
-  const diagnostics = ts.getPreEmitDiagnostics(program);
-  if (diagnostics.length) {
-    process.stderr.write(ts.formatDiagnosticsWithColorAndContext(diagnostics, {
-      getCurrentDirectory: () => root,
-      getCanonicalFileName: filename => filename,
-      getNewLine: () => '\n'
-    }));
-    throw new Error('Pinned upstream WebRTC TypeScript source did not type-check');
-  }
-  const emitted = program.emit();
-  if (emitted.emitSkipped) throw new Error('WebRTC TypeScript compilation was skipped');
+  const args = [
+    compiler,
+    '--target', 'ES2022',
+    '--module', 'Node16',
+    '--moduleResolution', 'Node16',
+    '--moduleDetection', 'auto',
+    '--rootDir', sourceRoot,
+    '--outDir', outputRoot,
+    '--typeRoots', path.join(nodeModules, '@types'),
+    '--types', 'node',
+    '--strict',
+    '--useDefineForClassFields', 'false',
+    '--skipLibCheck',
+    '--noEmitOnError',
+    '--sourceMap', 'false',
+    '--declaration', 'false',
+    ...files
+  ];
+  execFileSync(process.execPath, args, { cwd: root, stdio: 'inherit' });
   for (const relative of ['index.js', 'native/load.js', 'native/target.js']) {
     if (!fs.existsSync(path.join(outputRoot, relative))) throw new Error('Missing compiled WebRTC module: ' + relative);
   }
