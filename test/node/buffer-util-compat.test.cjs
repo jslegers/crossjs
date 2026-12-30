@@ -5,6 +5,8 @@ const NativeBuffer = require('node:buffer').Buffer;
 const nativeUtil = require('node:util');
 const BufferCompat = require('../../src/node/buffer.cjs');
 const utilCompat = require('../../src/node/util.cjs');
+const BufferCompatEsmPromise = import('../../src/node/buffer.mjs');
+const utilCompatEsmPromise = import('../../src/node/util.mjs');
 
 test('Buffer construction follows Node typed-array and ArrayBuffer semantics', () => {
   const words = new Uint16Array([0x1234, 0x1235]);
@@ -133,4 +135,18 @@ test('util type helpers, strict equality and callback adapters cover edge cases'
   assert.equal(result, 6);
   await assert.rejects(new Promise((resolve, reject) => utilCompat.callbackify(() => Promise.reject(null))((error) => error ? reject(error) : resolve())), /falsy value/);
   assert.equal(typeof utilCompat.stripVTControlCharacters('\u001b[31mred\u001b[39m'), 'string');
+});
+
+
+test('CommonJS and ESM Buffer and util surfaces expose matching APIs', async () => {
+  const [bufferModule, utilModule] = await Promise.all([BufferCompatEsmPromise, utilCompatEsmPromise]);
+  assert.equal(bufferModule.Buffer, BufferCompat);
+  assert.equal(bufferModule.BufferCompat, BufferCompat);
+  assert.equal(typeof bufferModule.transcode, 'function');
+  assert.equal(typeof bufferModule.isUtf8, 'function');
+  assert.equal(bufferModule.default.from('esm').toString(), 'esm');
+  assert.equal(utilModule.default.format('%s:%d', 'value', 2), utilCompat.format('%s:%d', 'value', 2));
+  assert.equal(utilModule.inspect({ value: 1 }), utilCompat.inspect({ value: 1 }));
+  assert.equal(typeof utilModule.formatWithOptions, 'function');
+  assert.equal(typeof utilModule.promisify, 'function');
 });
