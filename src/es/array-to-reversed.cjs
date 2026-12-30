@@ -9,6 +9,7 @@ function toObject(value) {
   return Object(value);
 }
 function toLength(value) {
+  if (typeof value === 'bigint') throw new TypeError('Cannot convert a BigInt value to a number');
   const number = Number(value);
   if (number !== number || number <= 0) return 0;
   if (number === Infinity) return 9007199254740991;
