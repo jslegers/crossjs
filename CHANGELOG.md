@@ -2,6 +2,8 @@
 
 ## Unreleased — Vendor and native-binary consolidation
 - Load Undici and its embedded llhttp WASM from CrossJS-owned vendor sources instead of an external runtime peer.
+- Remove the duplicate partial `vendor/undici/` tree; the complete vendored package under `vendor/node_modules/undici/` is the single source used by the Node adapter.
+- Synchronize generated API references with the vendored Undici and Dawn loader behavior.
 - Add a dedicated `binaries/webgpu` loader that resolves Dawn by Node platform and architecture, with explicit unsupported-platform and missing-artifact errors.
 - Route the vendored WebGPU wrapper through the local binary loader; native Dawn artifacts remain pending and are not downloaded at install or runtime.
 - Keep vendored JavaScript grouped by upstream package for now; defer moving it into `src/util` until dependencies, module boundaries, licenses, and generated outputs are consolidated.
