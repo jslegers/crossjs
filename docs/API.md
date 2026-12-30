@@ -2488,5 +2488,5 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/destructible` | types: `./types/util-destructible.d.ts`<br>require: `./src/util/destructible.cjs`<br>import: `./src/util/destructible.mjs` |
 | `./web/webrtc` | types: `./types/web.d.ts`<br>import: `./src/web/webrtc.js`<br>require: `./src/web/cjs/webrtc.cjs` |
 | `./util/bigeasy` | types: `./types/util-bigeasy.d.ts`<br>require: `./src/util/bigeasy/index.cjs`<br>import: `./src/util/bigeasy/index.mjs` |
-| `./lazy` | types: `./types/lazy.d.ts`<br>require: `./lazy.cjs`<br>import: `./lazy.mjs`<br>browser: `./lazy.mjs` |
-| `./util/lazy` | types: `./types/util-lazy.d.ts`<br>require: `./src/util/lazy.cjs`<br>import: `./src/util/lazy.mjs`<br>browser: `./src/util/lazy.mjs` |
+| `./lazy` | types: `./types/lazy.d.ts`<br>browser: `./lazy.mjs`<br>require: `./lazy.cjs`<br>import: `./lazy.mjs` |
+| `./util/lazy` | types: `./types/util-lazy.d.ts`<br>browser: `./src/util/lazy.mjs`<br>require: `./src/util/lazy.cjs`<br>import: `./src/util/lazy.mjs` |
