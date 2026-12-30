@@ -20,7 +20,7 @@ export function webGpuSupport(target = globalThis) {
     native: !!gpu,
     nodeRuntime: !!(target.process && target.process.versions && target.process.versions.node),
     note:
-      "Dawn/wgpu are native (C++/Rust); the wrapper is vendored, but native artifacts are not yet packaged. " +
+      "Dawn/wgpu are native (C++/Rust); the wrapper and supported native artifacts are packaged in CrossJS distributions. " +
       "Use browser navigator.gpu or the CrossJS-vendored Dawn binding on supported Node platforms."
   };
 }
@@ -37,7 +37,7 @@ export async function tryLoadDawn() {
     kind: null,
     error:
       "No supported CrossJS Dawn binary is available for this Node platform. " +
-      "Dawn native artifacts are not yet included in this repository."
+      "Install a CrossJS distribution containing the supported native artifact for this platform."
   };
 }
 
@@ -77,7 +77,7 @@ export async function resolveWebGpu(target = globalThis, options = {}) {
       adapter: null,
       dawnInternalized: false,
       error:
-        "WebGPU unavailable. The Dawn wrapper is vendored, but native artifacts are not yet packaged. " +
+        "WebGPU unavailable. The Dawn wrapper and supported native artifacts are packaged with CrossJS distributions. " +
         "Use browser navigator.gpu or a supported CrossJS Dawn binary on Node; GPU drivers remain a host requirement. " +
         "See src/web/docs/STRATEGY.md"
     };
@@ -112,6 +112,6 @@ export function installWebGpu(target = globalThis) {
     support,
     note: support.navigatorGpu
       ? "Native WebGPU present"
-      : "Dawn wrapper vendored; native binaries must be packaged for the current platform"
+      : "Dawn wrapper vendored; native binary availability depends on the packaged platform target"
   };
 }
