@@ -96,10 +96,10 @@ test("GPU mock exposes deterministic one-, two- and three-dimensional kernels", 
   const two = gpuCjs.gpuMock(function () {
     return this.thread.x + this.thread.y;
   }, { output: [2, 2] });
-  assert.deepEqual(two(), [[0, 1], [1, 2]]);
+  assert.deepEqual(two().map(row => Array.from(row)), [[0, 1], [1, 2]]);
 
   const three = gpuCjs.createGPUMock(function () {
     return this.thread.x + this.thread.y + this.thread.z;
   }, { output: [2, 1, 2] });
-  assert.deepEqual(three(), [[[0, 1]], [[1, 2]]]);
+  assert.deepEqual(three().map(plane => plane.map(row => Array.from(row))), [[[0, 1]], [[1, 2]]]);
 });
