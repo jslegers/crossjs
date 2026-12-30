@@ -98,5 +98,8 @@
   "node.readline": [
     "test/node/readline.test.cjs",
     "test/node/readline-esm.test.mjs"
+  ],
+  "feature-detection": [
+    "test/web/feature-detection.test.mjs"
   ]
 }

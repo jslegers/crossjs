@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import cjs from '../src/index.cjs';
-import * as esm from '../index.mjs';
+import cjs from '../../src/index.cjs';
+import * as esm from '../../index.mjs';
 
 test('CommonJS and ESM expose identical feature detection keys and results', () => {
   const empty = Object.create(null);
@@ -32,7 +32,7 @@ test('Web aggregate detection never claims support without the required native A
   const native = {
     AbortController, AbortSignal, TextEncoder, TextDecoder, URL, URLSearchParams,
     fetch() {}, Headers, Request, Response, ReadableStream, WritableStream,
-    TransformStream, Blob, File, FormData
+    TransformStream, Blob, File: class NativeFile extends Blob {}, FormData
   };
   const detected = esm.detect(native);
   assert.equal(detected['web.core'], true);
