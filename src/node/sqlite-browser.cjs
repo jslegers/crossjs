@@ -9,5 +9,5 @@ class StatementSync { constructor() { throw unavailable('sqlite.StatementSync');
 class SQLTagStore { constructor() { throw unavailable('sqlite.SQLTagStore'); } }
 function backup() { throw unavailable('sqlite.backup'); }
 function setSQLite3MultipleCiphers() { throw unavailable('sqlite.setSQLite3MultipleCiphers'); }
-function constants() { throw unavailable('sqlite.constants'); }
+const constants = Object.freeze({});
 module.exports = { DatabaseSync, StatementSync, SQLTagStore, backup, setSQLite3MultipleCiphers, constants };
