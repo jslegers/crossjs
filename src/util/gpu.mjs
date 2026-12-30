@@ -1,7 +1,6 @@
 // GENERATED from src/util/gpu.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
-'use strict';
 /**
  * Optional GPU.js integration. GPU.js is loaded only when requested.
  * @publicApi
