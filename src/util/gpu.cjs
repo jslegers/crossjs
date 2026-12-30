@@ -324,7 +324,7 @@ function getGPUCapabilities(target = globalThis) {
 
 /**
  * Acquire the best requested compute backend in priority order.
- *
+ * @poem
  * I am a lattice without a hand,
  * a thousand quiet threads at command.
  * I borrow light from silicon seas,
