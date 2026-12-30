@@ -55,7 +55,7 @@ test('browser and worker fallbacks reject unavailable runtime operations', async
       continue;
     }
     const invoke = api => {
-      if (spec.name === 'test') api.test();
+      if (spec.name === 'test') (typeof api === 'function' ? api() : api.test());
       else if (spec.classProbe) new api[spec.probe](':memory:');
       else api[spec.probe]();
     };
@@ -75,7 +75,7 @@ test('browser package conditions route nested Node subpaths to browser-safe expo
     const operation = spec.name === 'stream/web'
       ? `if(api.ReadableStream!==globalThis.ReadableStream)throw new Error('Web Streams globals not forwarded')`
       : spec.name === 'test'
-        ? `try{api();throw new Error('Node test runner unexpectedly available')}catch(e){if(e.code!=='ERR_FEATURE_UNAVAILABLE_ON_PLATFORM')throw e}`
+        ? `try{(typeof api==='function'?api():api.test());throw new Error('Node test runner unexpectedly available')}catch(e){if(e.code!=='ERR_FEATURE_UNAVAILABLE_ON_PLATFORM')throw e}`
         : spec.classProbe
           ? `try{new api.${spec.probe}(':memory:');throw new Error('SQLite unexpectedly available')}catch(e){if(e.code!=='ERR_FEATURE_UNAVAILABLE_ON_PLATFORM')throw e}`
           : `try{api.${spec.probe}();throw new Error('Node-only operation unexpectedly available')}catch(e){if(e.code!=='ERR_FEATURE_UNAVAILABLE_ON_PLATFORM')throw e}`;
