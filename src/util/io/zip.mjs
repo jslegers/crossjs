@@ -1,6 +1,6 @@
 // GENERATED from src/util/io/zip.cjs by scripts/generate-esm.cjs. Do not edit.
-import _____util_bytes from '../bytes.mjs';
-import _____util_io from '../io.mjs';
+import _____bytes from '../bytes.mjs';
+import _____io from '../io.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 
@@ -9,8 +9,8 @@ const module = { exports: {} };
  * approach are informed by JSZip; DEFLATE interoperability follows pako's
  * zlib-compatible raw-DEFLATE contract. No JSZip or pako runtime code is used.
  */
-const { toUint8Array, concatUint8Arrays } = _____util_bytes;
-const { compressBytes, decompressBytes } = _____util_io;
+const { toUint8Array, concatUint8Arrays } = _____bytes;
+const { compressBytes, decompressBytes } = _____io;
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder('utf-8', { fatal: true });
 const LOCAL = 0x04034b50, CENTRAL = 0x02014b50, END = 0x06054b50;
