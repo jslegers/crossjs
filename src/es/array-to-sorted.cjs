@@ -22,7 +22,7 @@ function toSorted(receiver, compareFn) {
   for (let index = 0; index < length; index++) result[index] = object[index];
   return result.sort(compareFn);
 }
-function method(compareFn) { return toSorted(this, compareFn); }
+const method = { toSorted(compareFn) { return toSorted(this, compareFn); } }.toSorted;
 function detect(g) { return !!(g && g.Array && g.Array.prototype && typeof g.Array.prototype.toSorted === 'function'); }
 function install(g) {
   g = g || globalThis;
