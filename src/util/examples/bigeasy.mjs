@@ -3,7 +3,7 @@ import bigeasy, {
   extant,
   hashFnv,
   keyify
-} from '../bigeasy/index.mjs';
+} from 'crossjs/util/bigeasy';
 
 const record = { name: 'worker', state: 'ready' };
 const key = keyify.stringify(record);

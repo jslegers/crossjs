@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import bigeasy, * as esm from '../../src/util/bigeasy/index.mjs';
+import bigeasy, * as esm from 'crossjs/util/bigeasy';
 
 const require = createRequire(import.meta.url);
-const cjs = require('../../src/util/bigeasy/index.cjs');
+const cjs = require('crossjs/util/bigeasy');
 const names = [
   'amalgamate', 'ascension', 'avenue', 'bTree', 'constrain', 'designate',
   'dilute', 'eject', 'extant', 'fracture', 'hashFnv', 'homogenize',
