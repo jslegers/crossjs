@@ -12,5 +12,6 @@ export class REPLServer { constructor() { throw unavailable('REPLServer'); } }
 export class Recoverable { constructor() { throw unavailable('Recoverable'); } }
 export const start = unsupported('start');
 export const writer = unsupported('writer');
-const api = { REPLServer, Recoverable, start, writer };
+export const builtinModules = Object.freeze([]);
+const api = { REPLServer, Recoverable, start, writer, builtinModules };
 export default api;
