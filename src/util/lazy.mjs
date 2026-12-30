@@ -37,6 +37,6 @@ export async function loadUtilModule(name) {
 export async function loadUtils(names) {
   const selected = names === undefined ? utilModules : (Array.isArray(names) ? names : [names]);
   const loaded = await Promise.all(selected.map(loadUtilModule));
-  return Object.assign({}, ...loaded);
+  return Object.assign({}, ...loaded.map(({ default: _default, ...named }) => named));
 }
 export default { utilModules, loadUtilModule, loadUtils };
