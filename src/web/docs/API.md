@@ -580,7 +580,7 @@ Native-first IndexedDB helpers with transaction completion promises and an opt-i
 #### createIndexedDB
 
 ```
-Resolve native IndexedDB or optionally create the persistent Node implementation.
+Resolve native IndexedDB or create the bundled persistent Node implementation.
 The Node backend is opt-in, can be selected with backend set to node, and requires a storage directory.
 @param {{target?:object,directory?:string,backend?:'auto'|'native'|'node',destructible?:object,importer?:Function}} [options]
 @returns {Promise<{indexedDB:object,close:Function}>}
@@ -1147,6 +1147,7 @@ Browser-native WebRTC with a bundled Node data-channel backend.
 Return the host's native WebRTC constructors, or null when unavailable.
 @publicApi
 @module web.webrtc
+/
 ```
 
 #### webRTCAvailable
@@ -1155,6 +1156,7 @@ Return the host's native WebRTC constructors, or null when unavailable.
 Whether the target exposes a native RTCPeerConnection constructor.
 @publicApi
 @module web.webrtc
+/
 ```
 
 #### resolveWebRTC
@@ -1168,6 +1170,7 @@ not media tracks, transceivers, or audio/video codecs.
 @returns {Promise<object|null>}
 @publicApi
 @module web.webrtc
+/
 ```
 
 #### installWebRTC
@@ -1177,6 +1180,7 @@ Install Node WebRTC constructors without overwriting host implementations.
 Browser-native WebRTC is returned unchanged.
 @publicApi
 @module web.webrtc
+/
 ```
 
 #### createPeerConnection
@@ -1185,6 +1189,7 @@ Browser-native WebRTC is returned unchanged.
 Create a peer connection using the host or bundled Node provider.
 @publicApi
 @module web.webrtc
+/
 ```
 
 ### `websocket.js` (websocket)
