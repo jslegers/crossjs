@@ -61,6 +61,7 @@ test('installing a group preserves existing native implementations', () => {
 
 test('CJS and ESM imports do not modify globals', () => {
   const source = `
+    (async () => {
     const before = {
       at: Array.prototype.at,
       hasOwn: Object.hasOwn,
@@ -71,7 +72,8 @@ test('CJS and ESM imports do not modify globals', () => {
     require('./index.cjs');
     if (Array.prototype.at !== before.at || Object.hasOwn !== before.hasOwn ||
         globalThis.fetch !== before.fetch || globalThis.URL !== before.URL) process.exit(9);
+    })().catch((error) => { console.error(error); process.exit(10); });
   `;
-  const result = spawnSync(process.execPath, ['--input-type=commonjs', '-e', source.replace('await import', 'import')], { cwd: process.cwd(), encoding: 'utf8' });
+  const result = spawnSync(process.execPath, ['--input-type=commonjs', '-e', source], { cwd: process.cwd(), encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
