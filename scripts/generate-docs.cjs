@@ -61,7 +61,7 @@ const pkg = require(path.join(root, 'package.json'));
 api += '## Package subpath exports\n\n| Import | CommonJS / ESM target |\n|---|---|\n';
 for (const [name, target] of Object.entries(pkg.exports || {})) { const values = typeof target === 'string' ? [target] : Object.entries(target).filter(([k,v]) => ['require','import','types','default','browser'].includes(k) && typeof v === 'string').map(([k,v]) => `${k}: \`${v}\``); api += `| \`${name}\` | ${values.join('<br>')} |\n`; }
 fs.writeFileSync(path.join(root, 'docs', 'API.md'), api);
-const rows = db.features.slice().sort((a,b) => a.id.localeCompare(b.id)).map(f => `| \`${f.id}\` | ${f.domain} | ${f.status} |`);
+const rows = db.features.slice().sort((a,b) => a.id.localeCompare(b.id)).map(f => `| \`${f.id}\` | ${f.domain} | ${f.status} | ${f.detection || 'unspecified'} |`);
 const webManifest = fs.readFileSync(path.join(root, 'src/web/api-manifest.js'), 'utf8');
 const webBlock = (webManifest.match(/PUBLIC_API_SYMBOLS\s*=\s*\[([\s\S]*?)\]/) || [null, ''])[1];
 const webSymbols = Array.from(webBlock.matchAll(/\"([^\"]+)\"/g), m => m[1]);
