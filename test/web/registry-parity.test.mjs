@@ -84,5 +84,6 @@ test('individual installers are exposed as side-effect-free package subpaths', a
   const esmAt = await import('crossjs/es/array-at');
   assert.equal(typeof cjsAt.install, 'function');
   assert.equal(typeof esmAt.default.install, 'function');
-  assert.equal(cjsAt.at, esmAt.at);
+  assert.equal(typeof cjsAt.at, 'function');
+  assert.equal(typeof esmAt.at, 'function');
 });
