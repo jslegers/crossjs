@@ -1420,10 +1420,10 @@ Upstream-compatible alias for createGPUMock.
 
 **Parameters**
 
-- `{Function} fn`
-- `{object} [settings]`
+- `{Function} fn Kernel function.`
+- `{object} [settings] gpu-mock.js kernel settings.`
 
-**Returns:** {Function}
+**Returns:** {Function} Mock kernel with GPU.js-compatible helper methods.
 
 ### Function: `loadGPUJS`
 
@@ -1434,7 +1434,7 @@ Lazily resolve the bundled GPU.js constructor.
 
 **Parameters**
 
-- `{(specifier:string)=>Promise<any>} [importer]`
+- `{(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.`
 
 **Returns:** {Promise<object|null>}
 
@@ -1902,7 +1902,7 @@ Install and return a Dawn-backed GPU provider on a target.
 
 - `{object} [target]`
 - `{string[]} [options]`
-- `{(specifier:string)=>Promise<any>} [importer]`
+- `{(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.`
 - `{object} [loadedDawn]`
 
 **Returns:** {Promise<GPU|null>}
@@ -1929,7 +1929,7 @@ Lazily load the vendored Dawn/WebGPU Node wrapper and its host-native binary.
 
 **Parameters**
 
-- `{(specifier:string)=>Promise<any>} [importer]`
+- `{(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.`
 
 **Returns:** {Promise<object|null>}
 
