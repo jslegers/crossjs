@@ -8,6 +8,6 @@ export class StatementSync { constructor() { throw unavailable('sqlite.Statement
 export class SQLTagStore { constructor() { throw unavailable('sqlite.SQLTagStore'); } }
 export function backup() { throw unavailable('sqlite.backup'); }
 export function setSQLite3MultipleCiphers() { throw unavailable('sqlite.setSQLite3MultipleCiphers'); }
-export function constants() { throw unavailable('sqlite.constants'); }
+export const constants = Object.freeze({});
 const api = { DatabaseSync, StatementSync, SQLTagStore, backup, setSQLite3MultipleCiphers, constants };
 export default api;
