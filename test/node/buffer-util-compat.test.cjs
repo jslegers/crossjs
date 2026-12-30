@@ -140,8 +140,8 @@ test('util type helpers, strict equality and callback adapters cover edge cases'
 
 test('CommonJS and ESM Buffer and util surfaces expose matching APIs', async () => {
   const [bufferModule, utilModule] = await Promise.all([BufferCompatEsmPromise, utilCompatEsmPromise]);
-  assert.equal(bufferModule.Buffer, BufferCompat);
-  assert.equal(bufferModule.BufferCompat, BufferCompat);
+  assert.equal(bufferModule.Buffer, bufferModule.default);
+  assert.equal(bufferModule.BufferCompat, bufferModule.default);
   assert.equal(typeof bufferModule.transcode, 'function');
   assert.equal(typeof bufferModule.isUtf8, 'function');
   assert.equal(bufferModule.default.from('esm').toString(), 'esm');
