@@ -107,3 +107,22 @@ test('the CommonJS build runs without any host globals', () => {
   assert.equal(module.exports.dot([2], [3]), 6);
   assert.equal(typeof new module.exports.Random().random(), 'number');
 });
+
+test('ML vector distances and regression metrics', () => {
+  for (const ml of [cjs, esm]) {
+    assert.equal(ml.euclideanDistance([0, 0], [3, 4]), 5);
+    assert.equal(ml.manhattanDistance([0, 0], [3, 4]), 7);
+    assert.equal(ml.chebyshevDistance([0, 0], [3, 4]), 4);
+    assert.equal(ml.minkowskiDistance([0, 0], [3, 4], 2), 5);
+    assert.equal(ml.hammingDistance(['a', 'b'], ['a', 'c']), 1);
+    assert.equal(ml.cosineSimilarity([1, 0], [0, 1]), 0);
+    assert.equal(ml.pearsonCorrelation([1, 2, 3], [2, 4, 6]), 1);
+    assert.equal(ml.meanAbsoluteError([1, 2, 3], [2, 2, 4]), 2 / 3);
+    assert.equal(ml.meanSquaredError([1, 2, 3], [2, 2, 4]), 2 / 3);
+    assert.equal(ml.rootMeanSquaredError([1, 2, 3], [2, 2, 4]), Math.sqrt(2 / 3));
+    assert.equal(ml.rSquared([1, 2, 3], [1, 2, 3]), 1);
+    assert.deepEqual(ml.distanceMatrix([[0, 0], [3, 4]]), [[0, 5], [5, 0]]);
+    assert.throws(() => ml.euclideanDistance([1], [1, 2]), RangeError);
+    assert.throws(() => ml.minkowskiDistance([1], [2], 0), RangeError);
+  }
+});
