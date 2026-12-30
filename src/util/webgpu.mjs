@@ -28,7 +28,7 @@ async function requestGPUDevice(adapter, descriptor = {}) {
 }
 async function loadDawn() {
   try {
-    const module = await import('webgpu');
+    const packageName = 'webgpu';\n    const module = await import(packageName);
     if (typeof module.create !== 'function') throw new TypeError('The webgpu package does not expose create()');
     return { module, create: module.create, globals: module.globals || {} };
   } catch (error) {
