@@ -149,6 +149,9 @@ function install(options) {
   var selected = resolveFeatures(options, fallback);
   var installed = [];
   selected.forEach(function (key) {
+    var entry = registry[key];
+    if (!entry || !entry.root) throw new Error('Unknown CrossJS feature: ' + key);
+    if (detectFeature(key, entry, g)) { installed.push(key); return; }
     var p = polyfills[key];
     if (!p) throw new Error('Unknown CrossJS feature: ' + key);
     if (typeof p.installAsync === 'function') throw new Error('Feature ' + key + ' requires installAsync()');
@@ -166,6 +169,9 @@ function installAsync(options) {
   var installed = [];
   return selected.reduce(function (chain, key) {
     return chain.then(function () {
+      var entry = registry[key];
+      if (!entry || !entry.root) throw new Error('Unknown CrossJS feature: ' + key);
+      if (detectFeature(key, entry, g)) { installed.push(key); return; }
       var p = polyfills[key];
       if (!p) throw new Error('Unknown CrossJS feature: ' + key);
       var result;
