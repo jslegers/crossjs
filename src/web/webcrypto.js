@@ -1,9 +1,8 @@
-import { getCryptoProvider, createCryptoAdapter } from '../util/crypto.mjs';
-
 /**
  * WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto.
  * No pure-JS SubtleCrypto suite.
  */
+import { getCryptoProvider, createCryptoAdapter } from '../util/crypto.mjs';
 export function webCryptoSupport(target = globalThis) {
   const c = target.crypto;
   return {
