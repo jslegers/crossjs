@@ -16,7 +16,7 @@
 
 ### GPU.js 2.24.2 — https://github.com/gpujs/gpu.js
 - **License:** MIT
-- **Location:** `src/util/gpu/vendor.cjs`
+- **Location:** `src/util/gpu/vendor.js`
 - **Used for:** Bundled GPU compute kernels with CPU, WebGL, WebGL2, WebGPU and WebAssembly backends where supported by the host.
 - The runtime is loaded from CrossJS source; no consumer-installed `gpu.js` package is required.
 
