@@ -10,8 +10,15 @@ CrossJS exposes Node-specific adapters under `crossjs/node/*`. The design is **n
 | `crossjs/node/process` | Native process object in Node; constrained facade otherwise | No OS process, real environment, TTY or process control in browsers/workers. |
 | `crossjs/node/fs` | Adapter over an injected VirtualFS | Does not read or write the host machine's disk. |
 | `crossjs/node/stream` | Readable, Writable, Duplex, Transform and PassThrough subset | Not full Node stream conformance or a replacement for `node:stream`. |
-| `crossjs/node/events` | EventEmitter compatibility subset | Listener and error semantics are not exhaustive Node parity. |
-| `crossjs/node/path`, `os`, `timers`, `util`, `buffer` | Focused compatibility adapters | See the generated API reference and limitations inventory for exact scope. |
+| `crossjs/node/events` | Node-style EventEmitter semantics with a portable fallback | Core listener ordering, once/prepend, lifecycle events, error handling, listener limits and opt-in rejection capture; not every recent Node extension. |
+| `crossjs/node/timers` | Host-backed timeout/interval/immediate functions and Promise timer helpers | Browser handles cannot keep a process alive; `ref()` / `unref()` semantics are unavailable outside Node. |
+| `crossjs/node/path`, `os`, `util`, `buffer` | Focused compatibility adapters | See the generated API reference and limitations inventory for exact scope. |
+
+## Events and timers
+
+`crossjs/node/events` provides an EventEmitter-compatible implementation with synchronous listener invocation, registration order, `once`, `prependListener`, `prependOnceListener`, `newListener` and `removeListener` notifications, unhandled `error` behavior, listener inspection, max-listener warnings and optional promise-rejection capture. Legacy `defineEvents`, bulk listener helpers and regular-expression `emitEvent` remain available. It is a maintained compatibility implementation, not a byte-for-byte replacement for every recent `node:events` extension.
+
+`crossjs/node/timers` delegates scheduling to the host runtime and provides `setTimeout`, `clearTimeout`, `setInterval`, `clearInterval`, `setImmediate`, `clearImmediate` and a `promises` namespace with `setTimeout`, `setImmediate`, async-iterable `setInterval`, and `scheduler.wait()` / `scheduler.yield()`. Promise timers accept `AbortSignal`. Browser timer handles do not expose Node's `ref()`, `unref()`, `hasRef()` or process-liveness behavior.
 
 ## Process adapter
 

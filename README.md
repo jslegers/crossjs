@@ -176,7 +176,7 @@ See the [Web compatibility notes](src/web/docs/COMPATIBILITY.md) and [limitation
 ## Documentation
 
 - [API reference](docs/API.md) — generated from public JSDoc.
-- [Node.js compatibility](docs/NODE-COMPATIBILITY.md) — native-first Node adapters, process facade, VirtualFS filesystem and stream boundaries.
+- [Node.js compatibility](docs/NODE-COMPATIBILITY.md) — native-first Node adapters, EventEmitter and timers, process facade, VirtualFS filesystem and stream boundaries.
 - [ECMAScript shim guidance](docs/ES-SHIMS.md) — modular standalone fallbacks and opt-in core-js.
 - [Cryptography architecture](docs/CRYPTO.md) — shared Web Crypto provider model, native Node crypto, and optional provider integrations.
 - [Feature registry](FEATURES.md) — implemented, partial and planned features.

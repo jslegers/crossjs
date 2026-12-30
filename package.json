@@ -117,6 +117,7 @@
       "import": "./src/node/path.mjs"
     },
     "./node/timers": {
+      "types": "./types/node-timers.d.ts",
       "require": "./src/node/timers.cjs",
       "import": "./src/node/timers.mjs"
     },
@@ -138,6 +139,7 @@
       "import": "./src/es/promise-with-resolvers.mjs"
     },
     "./node/events": {
+      "types": "./types/node-events.d.ts",
       "require": "./src/node/events.cjs",
       "import": "./src/node/events.mjs"
     },

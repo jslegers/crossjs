@@ -27,7 +27,7 @@ Native Node.js crypto API passthrough. Node's crypto module is already a native 
 **Module:** `node.events`
 **Source:** `src/node/events.cjs`
 
-EventEmitter compatibility subset. Exports an EventEmitter class with listener registration, once, prepend, removal and event inspection methods.
+Node-compatible EventEmitter adapter. Provides Node-style listener ordering, one-shot listeners, error handling, listener lifecycle events, max-listener warnings and inspection methods. Additional legacy bulk-listener helpers are retained for compatibility.
 ### Module: `node.fs`
 
 **Module:** `node.fs`
@@ -81,7 +81,7 @@ StringDecoder compatibility subset. Exports incremental decoding helpers for sup
 **Module:** `node.timers`
 **Source:** `src/node/timers.cjs`
 
-Immediate and promise timer helpers. Exports setImmediate, clearImmediate and delay helpers where supported.
+Node-compatible timers with browser fallbacks. Exposes timeout, interval and immediate scheduling plus abortable Promise helpers and async interval iteration. Uses the host's native scheduling primitives. Browser handles cannot keep a process alive or expose ref/unref.
 ### Module: `node.util`
 
 **Module:** `node.util`
