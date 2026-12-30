@@ -8,7 +8,7 @@ const module = { exports: {} };
  */
 async function loadGPUJS() {
   try {
-    const module = await import('gpu.js');
+    const packageName = 'gpu.js';\n    const module = await import(packageName);
     const GPU = module.GPU || module.default && (module.default.GPU || module.default);
     if (typeof GPU !== 'function') throw new TypeError('gpu.js does not expose a GPU constructor');
     return { module, GPU };
