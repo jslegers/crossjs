@@ -1,0 +1,34 @@
+{
+    "name":                 "transcript",
+    "version":              "0.1.7",
+    "description":
+
+      "Append-only log that supports JSON or binary formats.",
+
+    "keywords":
+    [
+                            "streams", "callbacks", "control", "flow"
+    ],
+    "author":               "Alan Gutierrez <alan@prettyrobots.com>",
+    "contributors":         [],
+    "homepage":             "https://github.com/bigeasy/transcript",
+    "bugs":                 "https://github.com/bigeasy/transcript/issues",
+    "license":              "MIT",
+    "repository":
+    {
+                            "type": "git",
+                            "url": "bigeasy/transcript"
+    },
+    "dependencies":
+    {
+    },
+    "devDependencies":
+    {
+                            "proof":                        "^9.0.3"
+    },
+    "main":                 "transcript.js",
+    "scripts":
+    {
+                            "test": "proof test/*.t.js"
+    }
+}
