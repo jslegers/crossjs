@@ -35,7 +35,7 @@ export function webCryptoSupport(...args: any[]): any;
 export function tryLoadDawn(...args: any[]): Promise<any>;
 export function createNodeWorker(...args: any[]): Promise<any>;
 export function createFileStorage(...args: any[]): any;
-export function createIndexedDB(options?: { target?: typeof globalThis; directory?: string; destructible?: any; importer?: (specifier: string) => Promise<any> }): Promise<{ indexedDB: any; close(): Promise<void> }>;
+export function createIndexedDB(options?: { target?: typeof globalThis; directory?: string; backend?: 'auto' | 'native' | 'node'; destructible?: any; importer?: (specifier: string) => Promise<any> }): Promise<{ indexedDB: any; close(): Promise<void> }>;
 export function createCustomElementRegistry(...args: any[]): any;
 export function attachShadow(...args: any[]): any;
 export function btoaPolyfill(...args: any[]): string;
