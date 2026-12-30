@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { crc32, createZip, readZip, decompressBzip2 } = require('../../src/io/index.cjs');
+const { crc32, createZip, readZip, decompressBzip2 } = require('../../src/util/io/index.cjs');
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const bzipFixture = Uint8Array.from(Buffer.from('QlpoMTFBWSZTWR24RzMAAALfgAAQQAAQAAgQCAAfI95QIAAimhoyGhkaFGjIGjTI0OtE2KmRAqBIX20OLYG9prwJHc3+LuSKcKEgO3COZg==', 'base64'));
