@@ -12,7 +12,8 @@
       "usedBy": [
         "src/web/http-adapters.js"
       ],
-      "status": "vendored"
+      "status": "vendored",
+      "minimumNode": "18.17"
     },
     {
       "name": "webgpu",
