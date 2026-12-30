@@ -1,4 +1,4 @@
-// GENERATED from src/io/bzip2.cjs by scripts/generate-esm.cjs. Do not edit.
+// GENERATED from src/util/io/bzip2.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
 
