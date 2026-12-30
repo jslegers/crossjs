@@ -21,7 +21,7 @@ Node Buffer compatibility implementation. Provides Node-style typed-array-backed
 **Module:** `node.child_process`
 **Source:** `src/node/child_process.cjs`
 
-Native Node.js child_process API passthrough. Browser and worker consumers receive explicit unavailable-operation errors; CrossJS does not emulate shells or spawn processes outside Node.
+Native Node.js child_process API passthrough. Browser and worker consumers receive explicit unsupported-operation errors.
 ### Module: `node.crypto`
 
 **Module:** `node.crypto`
