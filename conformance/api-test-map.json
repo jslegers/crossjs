@@ -121,5 +121,18 @@
     "test/node/buffer-util-compat.test.cjs",
     "test/node/esm-parity.test.mjs",
     "test/node/buffer-util-depth-coverage.test.cjs"
+  ],
+  "node.path": [
+    "test/node/path.test.cjs",
+    "test/node/path-os-parity.test.mjs",
+    "test/web/node-path-os-fallback.test.mjs",
+    "test/node/esm-parity.test.mjs"
+  ],
+  "node.os": [
+    "test/node/os.test.cjs",
+    "test/node/path-os-parity.test.mjs",
+    "test/web/node-path-os-fallback.test.mjs",
+    "test/node/esm-parity.test.mjs",
+    "test/node/adapter-edge-coverage.test.cjs"
   ]
 }

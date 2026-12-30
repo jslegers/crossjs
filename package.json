@@ -113,6 +113,12 @@
     },
     "./browser": "./browser.mjs",
     "./node/path": {
+      "browser": {
+        "types": "./types/node-path-browser.d.ts",
+        "import": "./src/node/path-browser.mjs",
+        "require": "./src/node/path-browser.cjs"
+      },
+      "types": "./types/node-path.d.ts",
       "require": "./src/node/path.cjs",
       "import": "./src/node/path.mjs"
     },
@@ -166,6 +172,12 @@
       "import": "./src/node/util.mjs"
     },
     "./node/os": {
+      "browser": {
+        "types": "./types/node-os-browser.d.ts",
+        "import": "./src/node/os-browser.mjs",
+        "require": "./src/node/os-browser.cjs"
+      },
+      "types": "./types/node-os.d.ts",
       "require": "./src/node/os.cjs",
       "import": "./src/node/os.mjs"
     },

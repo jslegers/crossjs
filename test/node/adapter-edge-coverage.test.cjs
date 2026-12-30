@@ -2,10 +2,11 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const vm = require('node:vm');
 const timers = require('../../src/node/timers.cjs');
 const util = require('../../src/node/util.cjs');
 const os = require('../../src/node/os.cjs');
+const nativeOs = require('node:os');
+const browserOs = require('../../src/node/os-browser.cjs');
 const processAdapter = require('../../src/node/process.cjs');
 const createProcessFacadeCjs = require('../../src/node/process-facade.cjs');
 
@@ -141,37 +142,31 @@ test('process facade factory covers timing, scheduling, events and unavailable o
   assert.equal(fallback.memoryUsage().heapTotal, 0);
 });
 
-test('OS adapter exposes stable defaults and platform details', () => {
-  assert.equal(os.EOL, '\n');
-  assert.equal(os.arch(), 'unknown');
-  assert.equal(os.release(), '');
-  assert.equal(os.homedir(), '/');
-  assert.equal(os.tmpdir(), '/tmp');
-  assert.deepEqual(os.cpus(), []);
-  assert.equal(os.totalmem(), 0);
-  assert.equal(os.freemem(), 0);
-  assert.equal(os.uptime(), 0);
-  assert.deepEqual(os.networkInterfaces(), {});
-  assert.deepEqual(os.constants, {});
-  assert.ok(['LE', 'BE'].includes(os.endianness()));
+test('OS adapter preserves native Node metadata and exports', () => {
+  assert.strictEqual(os, nativeOs);
+  for (const key of ['arch', 'cpus', 'endianness', 'EOL', 'freemem', 'homedir',
+    'hostname', 'loadavg', 'networkInterfaces', 'platform', 'release', 'tmpdir',
+    'totalmem', 'type', 'uptime', 'userInfo', 'version']) {
+    assert.strictEqual(os[key], nativeOs[key], key);
+  }
+  assert.ok(Array.isArray(os.cpus()));
   assert.equal(typeof os.platform(), 'string');
-  assert.equal(typeof os.type(), 'string');
   assert.equal(typeof os.hostname(), 'string');
 });
 
-test('OS adapter reads navigator and location when present in its realm', () => {
-  const source = require('node:fs').readFileSync(require.resolve('../../src/node/os.cjs'), 'utf8');
-  const sandbox = {
-    exports: {},
-    navigator: { userAgent: 'CoverageOS/1.0' },
-    location: { hostname: 'example.test' },
-    process: { platform: 'test-platform' },
-    ArrayBuffer, Uint32Array, Uint8Array
-  };
-  vm.runInNewContext(source, sandbox);
-  assert.equal(sandbox.exports.type(), 'CoverageOS/1.0');
-  assert.equal(sandbox.exports.hostname(), 'example.test');
-  assert.equal(sandbox.exports.platform(), 'test-platform');
+test('browser OS fallback exposes explicit sentinel metadata', () => {
+  assert.equal(browserOs.platform(), 'browser');
+  assert.equal(browserOs.arch(), 'unknown');
+  assert.equal(browserOs.hostname(), '');
+  assert.equal(browserOs.homedir(), '/');
+  assert.equal(browserOs.tmpdir(), '/tmp');
+  assert.deepEqual(browserOs.cpus(), []);
+  assert.equal(browserOs.totalmem(), 0);
+  assert.equal(browserOs.freemem(), 0);
+  assert.equal(browserOs.uptime(), 0);
+  assert.deepEqual(browserOs.networkInterfaces(), {});
+  assert.deepEqual(browserOs.constants, {});
+  assert.ok(['LE', 'BE'].includes(browserOs.endianness()));
 });
 
 test('util adapter handles inheritance, predicates and deep equality', () => {
