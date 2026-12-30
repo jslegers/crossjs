@@ -26,7 +26,7 @@ export function webGpuSupport(target = globalThis) {
 }
 
 /**
- * Try to load a Dawn-backed Node binding (npm package webgpu from dawn-gpu/node-webgpu).
+ * Try to load the vendored Dawn JavaScript wrapper and its host-native binary.
  * Does not download or vendor native binaries.
  */
 export async function tryLoadDawn() {
@@ -41,7 +41,7 @@ export async function tryLoadDawn() {
 }
 
 /**
- * Install Dawn globals onto a target (Node) when an optional provider is present.
+ * Install Dawn globals onto a target (Node) when the native binary is available.
  * Existing native navigator.gpu providers are never overwritten.
  */
 export async function installDawnGpu(target = globalThis, dawnOptions = []) {
@@ -58,7 +58,7 @@ export async function installDawnGpu(target = globalThis, dawnOptions = []) {
   return { installed: true, source: dawn.source, kind: dawn.kind };
 }
 
-/** Resolve a native browser or optional Node Dawn WebGPU provider. */
+/** Resolve a native browser or vendored Node Dawn WebGPU provider. */
 export async function resolveWebGpu(target = globalThis, options = {}) {
   let gpu = getWebGPU(target);
   let source = "native";
