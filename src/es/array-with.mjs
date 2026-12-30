@@ -1,9 +1,12 @@
-// GENERATED from src/es/array-with.cjs by scripts/generate-esm.cjs. Do not edit.
+// GENERATED from src/es/array-with.cjs.cjs by scripts/generate-esm.cjs. Do not edit.
 import ____array from '../util/array.mjs';
 const module = { exports: {} };
-// Wrapped so the CommonJS declarations cannot collide with the export names below.
 (function (module, exports) {
-/** Array.prototype.with installer; implementation is shared in util/array. @publicApi */
+/**
+ * Array.prototype.with.
+ * @module es.array-with
+ * @publicApi
+ */
 var array=____array,method=array.__polyfillMethods.with;
 function withIndex(receiver,index,value){return array.arrayWithIndex(receiver,index,value);}
 function detect(g){return !!(g.Array&&g.Array.prototype&&typeof g.Array.prototype.with==='function');}

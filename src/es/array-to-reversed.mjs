@@ -1,9 +1,12 @@
-// GENERATED from src/es/array-to-reversed.cjs by scripts/generate-esm.cjs. Do not edit.
+// GENERATED from src/es/array-to-reversed.cjs.cjs by scripts/generate-esm.cjs. Do not edit.
 import ____array from '../util/array.mjs';
 const module = { exports: {} };
-// Wrapped so the CommonJS declarations cannot collide with the export names below.
 (function (module, exports) {
-/** Array.prototype.toReversed installer; implementation is shared in util/array. @publicApi */
+/**
+ * Array.prototype.toReversed.
+ * @module es.array-to-reversed
+ * @publicApi
+ */
 var array=____array,method=array.__polyfillMethods.toReversed;
 function toReversed(receiver){return array.arrayToReversed(receiver);}
 function detect(g){return !!(g.Array&&g.Array.prototype&&typeof g.Array.prototype.toReversed==='function');}

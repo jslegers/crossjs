@@ -2,7 +2,15 @@
 import _____crypto from '../crypto.mjs';
 const module = { exports: {} };
 (function (module, exports) {
-/** Backward-compatible runtime facade over the shared util Crypto adapter. @publicApi */
+/**
+ * Create a thin adapter over a native Web Crypto provider.
+ * This module does not implement cryptographic primitives; algorithm availability,
+ * secure-context requirements, and key support are defined by the host provider.
+ * @function createCrypto
+ * @publicApi
+ * @param {Crypto} [provider=globalThis.crypto] Native provider.
+ * @returns {{subtle: SubtleCrypto, getRandomValues: Function, randomUUID: Function}} Adapter.
+ */
 const { createCrypto } = _____crypto;
 module.exports = { createCrypto };
 })(module, module.exports);

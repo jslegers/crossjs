@@ -1,9 +1,12 @@
-// GENERATED from src/es/array-to-spliced.cjs by scripts/generate-esm.cjs. Do not edit.
+// GENERATED from src/es/array-to-spliced.cjs.cjs by scripts/generate-esm.cjs. Do not edit.
 import ____array from '../util/array.mjs';
 const module = { exports: {} };
-// Wrapped so the CommonJS declarations cannot collide with the export names below.
 (function (module, exports) {
-/** Array.prototype.toSpliced installer; implementation is shared in util/array. @publicApi */
+/**
+ * Array.prototype.toSpliced.
+ * @module es.array-to-spliced
+ * @publicApi
+ */
 var array=____array,method=array.__polyfillMethods.toSpliced;
 function toSpliced(receiver){return array.arrayToSpliced.apply(null,[receiver].concat(Array.prototype.slice.call(arguments,1)));}
 function detect(g){return !!(g.Array&&g.Array.prototype&&typeof g.Array.prototype.toSpliced==='function');}
