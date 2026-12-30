@@ -5,8 +5,8 @@
  * approach are informed by JSZip; DEFLATE interoperability follows pako's
  * zlib-compatible raw-DEFLATE contract. No JSZip or pako runtime code is used.
  */
-const { toUint8Array, concatUint8Arrays } = require('../util/bytes.cjs');
-const { compressBytes, decompressBytes } = require('../util/io.cjs');
+const { toUint8Array, concatUint8Arrays } = require('../bytes.cjs');
+const { compressBytes, decompressBytes } = require('../io.cjs');
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder('utf-8', { fatal: true });
 const LOCAL = 0x04034b50, CENTRAL = 0x02014b50, END = 0x06054b50;
