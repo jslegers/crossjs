@@ -6,8 +6,9 @@
 - Remove the duplicate partial `vendor/undici/` tree; the complete vendored package under `vendor/node_modules/undici/` is the single source used by the Node adapter.
 - Synchronize generated API references with the vendored Undici and Dawn loader behavior.
 - Add a dedicated `binaries/webgpu` loader that resolves Dawn by Node platform and architecture, with explicit unsupported-platform and missing-artifact errors.
-- Route the vendored WebGPU wrapper through the local binary loader; native Dawn artifacts remain pending and are not downloaded at install or runtime.
-- Keep vendored JavaScript grouped by upstream package for now; defer moving it into `src/util` until dependencies, module boundaries, licenses, and generated outputs are consolidated.
+- Move the Dawn Node WebGPU wrapper and buffer-unmapping patch into `src/web/webgpu/node.mjs`; resolve only locally packaged native binaries, with no install-time or runtime downloads.
+- Internalize GPU.js 2.24.2 and gpu-mock.js 1.4.1 under `src/util/gpu`, expose bundled GPU creation and deterministic CPU mock APIs, and remove their duplicate vendor trees.
+- Preserve upstream GPU.js, gpu-mock.js and Dawn licensing alongside the internalized source; remaining vendor packages stay grouped until their dependency graphs and runtime boundaries are audited.
 
 
 ## Unreleased — Component documentation and vendoring groundwork
