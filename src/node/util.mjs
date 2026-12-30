@@ -111,7 +111,7 @@ function inspectValue(value, options, depth, seen, anchors) {
       var key = keys[i], descriptor = Object.getOwnPropertyDescriptor(value, key), rendered;
       if (!descriptor) continue;
       if (Object.prototype.hasOwnProperty.call(descriptor, 'value')) rendered = inspectValue(descriptor.value, options, depth - 1, seen, anchors);
-      else if (options.getters && typeof descriptor.get === 'function') {
+      else if ((options.getters === true || options.getters === 'get') && typeof descriptor.get === 'function') {
         try { rendered = inspectValue(descriptor.get.call(value), options, depth - 1, seen, anchors); }
         catch (error) { rendered = '[Getter: ' + error.message + ']'; }
       } else rendered = descriptor.get && descriptor.set ? '[Getter/Setter]' : descriptor.get ? '[Getter]' : '[Setter]';
@@ -205,7 +205,7 @@ exports.types = Object.assign({}, exports.types || {}, {
   isSet: function(v) { return v instanceof Set; },
   isWeakMap: function(v) { return v instanceof WeakMap; },
   isWeakSet: function(v) { return v instanceof WeakSet; },
-  isBoxedPrimitive: function(v) { return v instanceof Number || v instanceof String || v instanceof Boolean; }
+  isBoxedPrimitive: function(v) { var tag = Object.prototype.toString.call(v); return v instanceof Number || v instanceof String || v instanceof Boolean || tag === '[object BigInt]' || tag === '[object Symbol]'; }
 });
 exports.isDeepStrictEqual = function(a, b) {
   var pairs = [];
@@ -229,11 +229,35 @@ exports.isDeepStrictEqual = function(a, b) {
     }
     if (x instanceof Map) {
       if (!(y instanceof Map) || x.size !== y.size) return false;
-      var mapOk = true; x.forEach(function(v, k) { if (!y.has(k) || !equal(v, y.get(k))) mapOk = false; }); return mapOk;
+      var leftEntries = Array.from(x.entries()), rightEntries = Array.from(y.entries()), usedEntries = [];
+      for (var mi = 0; mi < leftEntries.length; mi++) {
+        var foundEntry = false;
+        for (var mj = 0; mj < rightEntries.length; mj++) {
+          if (usedEntries[mj]) continue;
+          var pairCount = pairs.length;
+          if (equal(leftEntries[mi][0], rightEntries[mj][0]) && equal(leftEntries[mi][1], rightEntries[mj][1])) {
+            usedEntries[mj] = true; foundEntry = true; break;
+          }
+          pairs.length = pairCount;
+        }
+        if (!foundEntry) return false;
+      }
+      return true;
     }
     if (x instanceof Set) {
       if (!(y instanceof Set) || x.size !== y.size) return false;
-      var setValues = Array.from(y); return Array.from(x).every(function(v) { return setValues.some(function(w) { return equal(v, w); }); });
+      var leftValues = Array.from(x), rightValues = Array.from(y), usedValues = [];
+      for (var si = 0; si < leftValues.length; si++) {
+        var foundValue = false;
+        for (var sj = 0; sj < rightValues.length; sj++) {
+          if (usedValues[sj]) continue;
+          var savedPairs = pairs.length;
+          if (equal(leftValues[si], rightValues[sj])) { usedValues[sj] = true; foundValue = true; break; }
+          pairs.length = savedPairs;
+        }
+        if (!foundValue) return false;
+      }
+      return true;
     }
     var keysX = Reflect.ownKeys(x), keysY = Reflect.ownKeys(y);
     if (keysX.length !== keysY.length) return false;

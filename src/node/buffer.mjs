@@ -316,6 +316,7 @@ BufferCompat.prototype.toString = function(encoding, start, end) {
 BufferCompat.prototype.write = function(string, offset, length, encoding) {
   if (typeof offset === 'string') { encoding = offset; offset = 0; length = undefined; }
   else if (typeof length === 'string') { encoding = length; length = undefined; }
+  if (typeof string !== 'string') throw new TypeError('"string" argument must be of type string');
   var start = offset === undefined ? 0 : Number(offset);
   if (!Number.isInteger(start) || start < 0 || start > this.length) throw new RangeError('"offset" is out of range');
   var max = length === undefined ? this.length - start : Number(length);
