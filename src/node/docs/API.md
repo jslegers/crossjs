@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 20.
+Public API entries: 22.
 
 ### Module: `node.assert`
 
@@ -28,6 +28,18 @@ Native Node.js child_process API passthrough. Browser and worker consumers recei
 **Source:** `src/node/crypto.cjs`
 
 Native Node.js crypto API passthrough. Node's crypto module is already a native cryptographic provider. Keep its return types, callbacks, errors, constants and full API surface unchanged. For the cross-runtime Web Crypto contract use crossjs/util/crypto or crossjs/web/webcrypto and inject node:crypto.webcrypto explicitly.
+### Module: `node.dgram`
+
+**Module:** `node.dgram`
+**Source:** `src/node/dgram.cjs`
+
+Native Node.js dgram API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.dns`
+
+**Module:** `node.dns`
+**Source:** `src/node/dns.cjs`
+
+Native Node.js dns API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.events`
 
 **Module:** `node.events`

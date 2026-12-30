@@ -156,5 +156,11 @@
   ],
   "node.https": [
     "test/node/http-https-native-parity.test.mjs"
+  ],
+  "node.dns": [
+    "test/node/dns-dgram-native-parity.test.mjs"
+  ],
+  "node.dgram": [
+    "test/node/dns-dgram-native-parity.test.mjs"
   ]
 }
