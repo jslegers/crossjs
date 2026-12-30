@@ -1082,17 +1082,9 @@ soft if not installed — CrossJS never ships the native binary.
 
 ### `webcrypto.js` (webcrypto)
 
-WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto. No pure-JS SubtleCrypto suite.
+Browser/runtime Web Crypto facade over the shared provider contract. No Node built-in imports and no pure-JavaScript cryptographic primitives.
 
 **Functions:** `webCryptoSupport`, `getCrypto`, `createWebCryptoAdapter`, `ensureWebCrypto`
-
-#### webCryptoSupport
-
-```
-WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto.
-No pure-JS SubtleCrypto suite.
-/
-```
 
 ### `webgl.js` (web.webgl)
 
