@@ -1,6 +1,7 @@
-// GENERATED from src/es/array-to-sorted.cjs.cjs by scripts/generate-esm.cjs. Do not edit.
+// GENERATED from src/es/array-to-sorted.cjs by scripts/generate-esm.cjs. Do not edit.
 import ____array from '../util/array.mjs';
 const module = { exports: {} };
+// Wrapped so the CommonJS declarations cannot collide with the export names below.
 (function (module, exports) {
 /**
  * Array.prototype.toSorted.
