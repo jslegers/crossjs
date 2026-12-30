@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 import {
   realDOMSupport,
   loadRealDOM,
@@ -126,4 +128,13 @@ test('RealDOM scheduler requests frames only while work is pending and batches r
 test('RealDOM installation rejects hosts without the required native DOM primitives', async () => {
   await assert.rejects(installRealDOM({ document: {} }), /real Document.*MutationObserver/);
   await assert.rejects(installRealDOM(null), /target must be an object/);
+});
+
+test('CommonJS RealDOM bridge resolves to the same asynchronous Web API', async () => {
+  const bridge = require('../../src/web/cjs/dom-realtime.cjs');
+  assert.equal(typeof bridge.then, 'function');
+  const api = await bridge;
+  assert.equal(typeof api.realDOMSupport, 'function');
+  assert.equal(typeof api.installRealDOM, 'function');
+  assert.equal(typeof api.destroyRealDOM, 'function');
 });
