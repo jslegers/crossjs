@@ -25,7 +25,6 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createBroadcastChannel` | broadcast-channel | `broadcast-channel.js` |
 | `createCacheAdapter` | cache | `cache.js` |
 | `createCanvas` | canvas | `canvas.js` |
-| `detectCanvasFeatures` | canvas | `canvas.js` |
 | `createComment` | dom-min | `dom-min.js` |
 | `createCustomElementRegistry` | custom-elements | `custom-elements.js` |
 | `createDocument` | dom-min | `dom-min.js` |
@@ -66,6 +65,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createWebCryptoAdapter` | webcrypto | `webcrypto.js` |
 | `createXMLHttpRequest` | xhr | `xhr.js` |
 | `deleteRecord` | indexeddb | `indexeddb.js` |
+| `detectCanvasFeatures` | canvas | `canvas.js` |
 | `domMinSupport` | dom-min | `dom-min.js` |
 | `encodePNG` | canvas-png | `canvas-png.js` |
 | `encodingSupport` | encoding | `encoding.js` |
@@ -296,14 +296,14 @@ Synchronous PNG encoder for 8-bit RGBA. Uses stored (uncompressed) deflate block
 
 Browser-compatible Canvas interfaces with host-first selection and an optional Node/Cairo backend; the dependency-free software renderer is the final fallback.
 
-**Functions:** `canvasSupport`, `createCanvas`, `canvasToPNG`, `detectCanvasFeatures`, `installCanvas`
+**Functions:** `canvasSupport`, `detectCanvasFeatures`, `createCanvas`, `canvasToPNG`, `installCanvas`
 
 #### SoftwareImageData
 
 ```
 @module canvas
-Picks a canvas: the host's own, then the vendored node-canvas (Cairo) if its
-native binary is present in Node, then the JavaScript renderer.
+Browser-compatible Canvas interfaces with host-first selection and an optional
+Node/Cairo backend; the dependency-free software renderer is the final fallback.
 /
 ```
 
