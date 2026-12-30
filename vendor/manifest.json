@@ -45,19 +45,20 @@
       "usedBy": [
         "src/web/indexeddb.js"
       ],
-      "status": "not-yet-vendored",
-      "notes": "Legacy persistent Node IndexedDB backend; requires the destructible lifecycle package."
+      "status": "vendored-source; external-loader",
+      "notes": "The upstream source is present under vendor/node_modules/indexeddb but is not yet the runtime loader's source of truth; the Node IndexedDB adapter still resolves the package through its injected importer."
     },
     {
       "name": "destructible",
-      "version": "*",
+      "version": "7.0.0-alpha.72",
       "license": "MIT",
       "upstream": "https://github.com/bigeasy/destructible",
       "usedBy": [
+        "src/util/destructible.cjs",
         "src/web/indexeddb.js"
       ],
-      "status": "not-yet-vendored",
-      "notes": "Lifecycle dependency of the legacy Node IndexedDB backend."
+      "status": "internalized",
+      "notes": "Destructible and its runtime helper closure (interrupt, perhaps, extant, nop, keyify, sprintf-js, stacktrace-parser) are copied under src/util/destructible with upstream licenses preserved. Exposed through the Node-only ./util/destructible package subpath; the cross-platform util aggregate remains browser-safe."
     },
     {
       "name": "node-addon-api",
