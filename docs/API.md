@@ -226,7 +226,7 @@ Node-compatible EventEmitter adapter. Provides Node-style listener ordering, one
 **Module:** `node.fs`
 **Source:** `src/node/fs.cjs`
 
-Node fs adapter for VirtualFS, including promise and stream helpers.
+Node-style filesystem adapter for VirtualFS. Provides callback/Promise wrappers, encoding-aware file helpers and descriptor-backed incremental read/write streams with byte accounting, append support and automatic descriptor cleanup; minimal backends retain a chunked fallback.
 
 ### Module: `node.os`
 
