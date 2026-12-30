@@ -1,0 +1,34 @@
+{
+    "name":                 "semblance",
+    "version":              "3.0.1",
+    "description":
+
+      "A mock HTTP server.",
+
+    "keywords":
+    [
+                            "http", "https", "rest", "json", "curl"
+    ],
+    "author":               "Alan Gutierrez <alan@prettyrobots.com>",
+    "contributors":         [],
+    "homepage":             "https://github.com/bigeasy/semblance",
+    "bugs":                 "https://github.com/bigeasy/semblance/issues",
+    "license":              "MIT",
+    "repository":
+    {
+                            "type": "git",
+                            "url": "bigeasy/semblance"
+    },
+    "dependencies":
+    {
+    },
+    "devDependencies":
+    {
+                            "proof":                        "^9.0.2"
+    },
+    "main":                 "semblance",
+    "scripts":
+    {
+                            "test": "proof test/*.t.js"
+    }
+}

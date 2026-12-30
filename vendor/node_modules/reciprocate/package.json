@@ -1,0 +1,35 @@
+{
+    "name":                 "reciprocate",
+    "version":              "0.0.10",
+    "description":
+
+      "An `async`/`await` trampoline.",
+
+    "keywords":
+    [
+                            "btree", "leveldb", "levelup", "binary", "mvcc",
+                            "database", "json", "b-tree", "concurrent", "persistence",
+                            "async", "trampoline"
+    ],
+    "author":               "Alan Gutierrez <alan@prettyrobots.com>",
+    "homepage":             "https://github.com/bigeasy/reciprocate",
+    "bugs":                 "https://github.com/bigeasy/reciprocate/issues",
+    "license":              "MIT",
+    "repository":
+    {
+                            "type": "git",
+                            "url": "bigeasy/reciprocate"
+    },
+    "dependencies":
+    {
+    },
+    "devDependencies":
+    {
+                            "proof":                        "^9.0.2"
+    },
+    "main":                 "reciprocate",
+    "scripts":
+    {
+                            "test": "proof test/*.t.js"
+    }
+}

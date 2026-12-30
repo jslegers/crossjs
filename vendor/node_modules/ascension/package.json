@@ -1,0 +1,33 @@
+{
+    "name":                 "ascension",
+    "version":              "3.0.0-alpha.13",
+    "description":
+
+      "Comparator function builder.",
+
+    "keywords":
+    [
+                            "bluey", "comparator", "sort"
+    ],
+    "author":               "Alan Gutierrez <alan@prettyrobots.com>",
+    "homepage":             "https://github.com/bigeasy/ascension",
+    "bugs":                 "https://github.com/bigeasy/ascension/issues",
+    "license":              "MIT",
+    "repository":
+    {
+                            "type": "git",
+                            "url": "bigeasy/ascension"
+    },
+    "dependencies":
+    {
+    },
+    "devDependencies":
+    {
+                            "proof":                        "^9.0.1"
+    },
+    "main":                 "ascension",
+    "scripts":
+    {
+                            "test": "proof test/*.t.js"
+    }
+}
