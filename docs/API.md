@@ -1635,3 +1635,8 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./es/*` | require: `./src/es/*.cjs`<br>import: `./src/es/*.mjs` |
 | `./node/*` | require: `./src/node/*.cjs`<br>import: `./src/node/*.mjs` |
 | `./web/polyfills/*` | require: `./src/web/polyfills/*.cjs`<br>import: `./src/web/polyfills/*.mjs` |
+| `./util/runtime` | types: `./types/runtime.d.ts`<br>require: `./src/util/runtime/index.cjs`<br>import: `./src/util/runtime/index.mjs` |
+| `./util/runtime/persistent-fs` | require: `./src/util/runtime/persistent-fs.cjs`<br>import: `./src/util/runtime/persistent-fs.mjs` |
+| `./util/io/zip` | types: `./types/io.d.ts`<br>require: `./src/util/io/zip.cjs`<br>import: `./src/util/io/zip.mjs` |
+| `./util/io/bzip2` | types: `./types/io.d.ts`<br>require: `./src/util/io/bzip2.cjs`<br>import: `./src/util/io/bzip2.mjs` |
+| `./util/runtime/*` | require: `./src/util/runtime/*.cjs`<br>import: `./src/util/runtime/*.mjs` |
