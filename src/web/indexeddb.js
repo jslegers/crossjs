@@ -65,7 +65,7 @@ export async function createIndexedDB({ target = globalThis, directory, backend 
   let indexedDBModule, lifecycle = destructible;
   const ownsLifecycle = !lifecycle;
   try {
-    const indexedDBPackage = "indexeddb";
+    const indexedDBPackage = "./indexeddb/indexeddb.js";
     indexedDBModule = await importer(indexedDBPackage);
     if (!lifecycle) {
       const destructiblePackage = "../util/destructible.mjs";
@@ -75,13 +75,13 @@ export async function createIndexedDB({ target = globalThis, directory, backend 
     }
   } catch (error) {
     if (error && error.code === "ERR_MODULE_NOT_FOUND") {
-      throw new Error("The Node IndexedDB backend requires the optional indexeddb package; its lifecycle manager is bundled with CrossJS.", { cause: error });
+      throw new Error("The bundled Node IndexedDB backend could not load one of its local modules; its lifecycle manager is bundled with CrossJS.", { cause: error });
     }
     throw error;
   }
   const IndexedDB = indexedDBModule.default || indexedDBModule;
   if (!IndexedDB || typeof IndexedDB.create !== "function") throw new TypeError("The indexeddb package does not expose create()");
-  const instance = IndexedDB.create(lifecycle, directory);
+  const instance = IndexedDB.create({ directory, destructible: lifecycle });
   return {
     indexedDB: instance,
     close: async () => {
