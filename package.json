@@ -937,6 +937,66 @@
       "types": "./types/node-http2.d.ts",
       "require": "./src/node/http2.cjs",
       "import": "./src/node/http2.mjs"
+    },
+    "./node/trace_events": {
+      "browser": {
+        "types": "./types/node-trace_events-browser.d.ts",
+        "require": "./src/node/trace_events-browser.cjs",
+        "import": "./src/node/trace_events-browser.mjs"
+      },
+      "types": "./types/node-trace_events.d.ts",
+      "require": "./src/node/trace_events.cjs",
+      "import": "./src/node/trace_events.mjs"
+    },
+    "./node/wasi": {
+      "browser": {
+        "types": "./types/node-wasi-browser.d.ts",
+        "require": "./src/node/wasi-browser.cjs",
+        "import": "./src/node/wasi-browser.mjs"
+      },
+      "types": "./types/node-wasi.d.ts",
+      "require": "./src/node/wasi.cjs",
+      "import": "./src/node/wasi.mjs"
+    },
+    "./node/domain": {
+      "browser": {
+        "types": "./types/node-domain-browser.d.ts",
+        "require": "./src/node/domain-browser.cjs",
+        "import": "./src/node/domain-browser.mjs"
+      },
+      "types": "./types/node-domain.d.ts",
+      "require": "./src/node/domain.cjs",
+      "import": "./src/node/domain.mjs"
+    },
+    "./node/constants": {
+      "browser": {
+        "types": "./types/node-constants-browser.d.ts",
+        "require": "./src/node/constants-browser.cjs",
+        "import": "./src/node/constants-browser.mjs"
+      },
+      "types": "./types/node-constants.d.ts",
+      "require": "./src/node/constants.cjs",
+      "import": "./src/node/constants.mjs"
+    },
+    "./node/stream/promises": {
+      "browser": {
+        "types": "./types/node-stream-promises-browser.d.ts",
+        "require": "./src/node/stream-promises-browser.cjs",
+        "import": "./src/node/stream-promises-browser.mjs"
+      },
+      "types": "./types/node-stream-promises.d.ts",
+      "require": "./src/node/stream-promises.cjs",
+      "import": "./src/node/stream-promises.mjs"
+    },
+    "./node/stream/consumers": {
+      "browser": {
+        "types": "./types/node-stream-consumers-browser.d.ts",
+        "require": "./src/node/stream-consumers-browser.cjs",
+        "import": "./src/node/stream-consumers-browser.mjs"
+      },
+      "types": "./types/node-stream-consumers.d.ts",
+      "require": "./src/node/stream-consumers.cjs",
+      "import": "./src/node/stream-consumers.mjs"
     }
   },
   "sideEffects": false,

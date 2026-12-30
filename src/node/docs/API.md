@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 33.
+Public API entries: 39.
 
 ### Module: `node.assert`
 
@@ -34,6 +34,12 @@ Native Node.js child_process API passthrough. Browser and worker consumers recei
 **Source:** `src/node/cluster.cjs`
 
 Native Node.js cluster API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.constants`
+
+**Module:** `node.constants`
+**Source:** `src/node/constants.cjs`
+
+Native Node.js platform and system constants API passthrough.
 ### Module: `node.crypto`
 
 **Module:** `node.crypto`
@@ -52,6 +58,12 @@ Native Node.js dgram API passthrough. Browser and worker consumers receive expli
 **Source:** `src/node/dns.cjs`
 
 Native Node.js dns API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.domain`
+
+**Module:** `node.domain`
+**Source:** `src/node/domain.cjs`
+
+Native Node.js legacy domain error-context API passthrough.
 ### Module: `node.events`
 
 **Module:** `node.events`
@@ -148,6 +160,18 @@ Native Node.js repl API passthrough. Browser and worker consumers receive explic
 **Source:** `src/node/stream.cjs`
 
 Native Node.js stream API passthrough. In Node, expose the host module unchanged. Browser and worker consumers use the explicitly scoped portable fallback through the package browser export.
+### Module: `node.stream_consumers`
+
+**Module:** `node.stream_consumers`
+**Source:** `src/node/stream-consumers.cjs`
+
+Native Node.js stream consumption helpers passthrough.
+### Module: `node.stream_promises`
+
+**Module:** `node.stream_promises`
+**Source:** `src/node/stream-promises.cjs`
+
+Native Node.js stream promise utilities passthrough.
 ### Module: `node.string_decoder`
 
 **Module:** `node.string_decoder`
@@ -166,6 +190,12 @@ Node-compatible timers with browser fallbacks. Exposes timeout, interval and imm
 **Source:** `src/node/tls.cjs`
 
 Native Node.js tls API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.trace_events`
+
+**Module:** `node.trace_events`
+**Source:** `src/node/trace_events.cjs`
+
+Native Node.js tracing category and tracing-session API passthrough.
 ### Module: `node.tty`
 
 **Module:** `node.tty`
@@ -190,6 +220,12 @@ Native Node.js v8 API passthrough.
 **Source:** `src/node/vm.cjs`
 
 Native Node.js vm API passthrough.
+### Module: `node.wasi`
+
+**Module:** `node.wasi`
+**Source:** `src/node/wasi.cjs`
+
+Native Node.js WASI runtime API passthrough.
 ### Module: `node.worker_threads`
 
 **Module:** `node.worker_threads`
