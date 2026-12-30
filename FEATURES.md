@@ -22,6 +22,7 @@
 | `es.string.replaceAll` | ecmascript | implemented | native-api |
 | `node.assert` | node | partial | node-runtime |
 | `node.buffer` | node | partial | node-runtime |
+| `node.canvas.cairo` | node | partial | node-runtime |
 | `node.crypto` | node | planned | not-implemented |
 | `node.diagnostics-channel` | node | partial | node-runtime |
 | `node.events` | node | partial | node-runtime |
@@ -34,7 +35,6 @@
 | `node.string-decoder` | node | partial | node-runtime |
 | `node.timers` | node | partial | node-runtime |
 | `node.util` | node | partial | node-runtime |
-| `node.canvas.cairo` | node | partial | node-runtime |
 | `web.canvas` | web | partial | native-api |
 | `web.abort-controller` | web | partial | native-api |
 | `web.all` | web | implemented | native-api |
