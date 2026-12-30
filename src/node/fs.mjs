@@ -126,8 +126,7 @@ export function createFsAdapter(vfs) {
         }
       } finally { closeFd(); }
     }
-    const source = Readable.from(chunks(), options);
-    const iterator = source[Symbol.asyncIterator]();
+    const iterator = chunks()[Symbol.asyncIterator]();
     readable._read = () => {
       iterator.next().then(result => {
         if (result.done) readable.push(null);
@@ -146,14 +145,13 @@ export function createFsAdapter(vfs) {
     let fd = options.fd === undefined ? null : options.fd;
     let position = options.start === undefined ? 0 : Number(options.start);
     let closed = false;
+    const bufferedChunks = [];
+    const descriptorMode = typeof api.openSync === 'function' && typeof api.writeSync === 'function' && typeof api.closeSync === 'function';
     const flags = options.flags || 'w';
     if (!Number.isSafeInteger(position) || position < 0) throw Object.assign(new RangeError('Invalid write stream start'), { code: 'ERR_OUT_OF_RANGE' });
     if (position && (flags === 'a' || flags === 'a+')) throw Object.assign(new TypeError('The start option is not supported with append flags'), { code: 'ERR_INVALID_ARG_VALUE' });
     const open = () => {
-      if (fd === null) {
-        if (!api.openSync) throw Object.assign(new Error('VirtualFS backend does not support file descriptors'), { code: 'ENOTSUP' });
-        fd = api.openSync(path, flags, options.mode);
-      }
+      if (fd === null && descriptorMode) fd = api.openSync(path, flags, options.mode);
     };
     const closeFd = () => {
       if (closed) return;
@@ -164,8 +162,14 @@ export function createFsAdapter(vfs) {
     };
     writable._write = (chunk, encoding, callback) => {
       try {
-        open();
         const bytes = asBytes(chunk, encoding);
+        if (!descriptorMode) {
+          bufferedChunks.push(bytes.slice());
+          writable.bytesWritten += bytes.length;
+          callback();
+          return;
+        }
+        open();
         let offset = 0;
         while (offset < bytes.length) {
           const count = api.writeSync(fd, bytes, offset, bytes.length - offset,
@@ -179,7 +183,17 @@ export function createFsAdapter(vfs) {
       } catch (error) { callback(error); }
     };
     writable._final = callback => {
-      try { open(); callback(); } catch (error) { callback(error); }
+      try {
+        if (!descriptorMode) {
+          const total = bufferedChunks.reduce((sum, item) => sum + item.length, 0);
+          const output = new Uint8Array(total);
+          let offset = 0;
+          for (const item of bufferedChunks) { output.set(item, offset); offset += item.length; }
+          if (flags === 'a' || flags === 'a+') api.appendFileSync(path, output);
+          else api.writeFileSync(path, output);
+        } else open();
+        callback();
+      } catch (error) { callback(error); }
     };
     writable.once('finish', closeFd);
     writable.once('close', closeFd);
