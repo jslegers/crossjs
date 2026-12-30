@@ -37,7 +37,8 @@
         "directory": "built-ins/Array/prototype/at",
         "target": "Array.prototype",
         "key": "at"
-      }
+      },
+      "rootFeature": true
     },
     {
       "id": "es.object.hasOwn",
@@ -58,7 +59,8 @@
         "directory": "built-ins/Object/hasOwn",
         "target": "Object",
         "key": "hasOwn"
-      }
+      },
+      "rootFeature": true
     },
     {
       "id": "es.string.replaceAll",
@@ -79,7 +81,8 @@
         "directory": "built-ins/String/prototype/replaceAll",
         "target": "String.prototype",
         "key": "replaceAll"
-      }
+      },
+      "rootFeature": true
     },
     {
       "id": "es.promise.withResolvers",
@@ -100,7 +103,8 @@
         "directory": "built-ins/Promise/withResolvers",
         "target": "Promise",
         "key": "withResolvers"
-      }
+      },
+      "rootFeature": true
     },
     {
       "id": "node.events",
@@ -385,7 +389,8 @@
         "directory": "built-ins/Array/prototype/toReversed",
         "target": "Array.prototype",
         "key": "toReversed"
-      }
+      },
+      "rootFeature": true
     },
     {
       "id": "es.array.toSorted",
@@ -406,7 +411,8 @@
         "directory": "built-ins/Array/prototype/toSorted",
         "target": "Array.prototype",
         "key": "toSorted"
-      }
+      },
+      "rootFeature": true
     },
     {
       "id": "es.array.toSpliced",
@@ -427,7 +433,8 @@
         "directory": "built-ins/Array/prototype/toSpliced",
         "target": "Array.prototype",
         "key": "toSpliced"
-      }
+      },
+      "rootFeature": true
     },
     {
       "id": "es.array.with",
@@ -448,7 +455,8 @@
         "directory": "built-ins/Array/prototype/with",
         "target": "Array.prototype",
         "key": "with"
-      }
+      },
+      "rootFeature": true
     },
     {
       "id": "es.object.groupBy",
@@ -469,7 +477,8 @@
         "directory": "built-ins/Object/groupBy",
         "target": "Object",
         "key": "groupBy"
-      }
+      },
+      "rootFeature": true
     },
     {
       "id": "es.map.groupBy",
@@ -490,7 +499,8 @@
         "directory": "built-ins/Map/groupBy",
         "target": "Map",
         "key": "groupBy"
-      }
+      },
+      "rootFeature": true
     },
     {
       "id": "es.promise.try",
@@ -511,7 +521,8 @@
         "directory": "built-ins/Promise/try",
         "target": "Promise",
         "key": "try"
-      }
+      },
+      "rootFeature": true
     },
     {
       "id": "es.iterator-helpers",
@@ -527,7 +538,8 @@
       "edition": [
         "ES2025"
       ],
-      "module": "src/es/iterator-helpers.cjs"
+      "module": "src/es/iterator-helpers.cjs",
+      "rootFeature": false
     },
     {
       "id": "node.readline",
@@ -555,7 +567,8 @@
       "edition": [
         "ES2015"
       ],
-      "module": "src/es/array-classic.cjs"
+      "module": "src/es/array-classic.cjs",
+      "rootFeature": true
     },
     {
       "id": "es.object.classic",
@@ -573,7 +586,8 @@
         "ES2015",
         "ES2017"
       ],
-      "module": "src/es/object-classic.cjs"
+      "module": "src/es/object-classic.cjs",
+      "rootFeature": true
     },
     {
       "id": "es.number.math",
@@ -589,7 +603,8 @@
       "edition": [
         "ES2015"
       ],
-      "module": "src/es/number-math.cjs"
+      "module": "src/es/number-math.cjs",
+      "rootFeature": true
     },
     {
       "id": "es.string.classic",
@@ -607,7 +622,8 @@
         "ES2015",
         "ES2019"
       ],
-      "module": "src/es/string-classic.cjs"
+      "module": "src/es/string-classic.cjs",
+      "rootFeature": true
     },
     {
       "id": "es.function.bind",
@@ -623,7 +639,8 @@
       "edition": [
         "ES5.1"
       ],
-      "module": "src/es/function-bind.cjs"
+      "module": "src/es/function-bind.cjs",
+      "rootFeature": true
     },
     {
       "id": "es.core-js",
@@ -639,7 +656,8 @@
       "edition": [
         "multiple"
       ],
-      "module": "src/es/core-js.cjs"
+      "module": "src/es/core-js.cjs",
+      "rootFeature": true
     },
     {
       "id": "web.all",
