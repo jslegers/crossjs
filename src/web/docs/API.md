@@ -569,7 +569,7 @@ Native-first IndexedDB helpers with transaction completion promises and an opt-i
 #### createIndexedDB
 
 ```
-Resolve native IndexedDB or optionally create the persistent Node implementation. The Node backend is opt-in and requires a storage directory.
+Resolve native IndexedDB or optionally create the persistent Node implementation. The Node backend is opt-in, can be selected with backend set to node, and requires a storage directory.
 /
 ```
 
