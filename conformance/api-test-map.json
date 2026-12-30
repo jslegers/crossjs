@@ -141,5 +141,8 @@
   ],
   "node.worker_threads": [
     "test/node/worker-threads-native-parity.test.mjs"
+  ],
+  "node.child_process": [
+    "test/node/child-process-native-parity.test.mjs"
   ]
 }
