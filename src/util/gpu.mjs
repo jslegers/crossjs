@@ -14,7 +14,10 @@ const module = { exports: {} };
  * @param {(specifier:string)=>Promise<any>} [importer]
  * @returns {Promise<object|null>}
  */
-async function loadGPUJS(importer = specifier => import(specifier)) {
+async function loadGPUJS(importer = specifier => {
+  if (specifier !== 'gpu.js') throw new Error('Unsupported vendored GPU.js provider');
+  return import('../../vendor/node_modules/gpu.js/dist/gpu-browser.js');
+}) {
   try {
     const packageName = 'gpu.js';
     const module = await importer(packageName);
@@ -37,7 +40,7 @@ async function loadGPUJS(importer = specifier => import(specifier)) {
  */
 async function createGPU(options = {}, importer) {
   const loaded = await loadGPUJS(importer);
-  if (!loaded) throw new Error('GPU.js is not installed. Install it with: npm install gpu.js');
+  if (!loaded) throw new Error('Vendored GPU.js runtime is unavailable');
   return new loaded.GPU(options);
 }
 module.exports = { loadGPUJS, createGPU };
