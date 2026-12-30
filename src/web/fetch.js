@@ -10,7 +10,7 @@ export function getFetch(target = globalThis) {
   throw new Error(
     "Fetch is unavailable in this environment. " +
       "Use Node 18+, a modern browser, Deno, or a dedicated fetch polyfill " +
-      "(e.g. undici in older Node). CrossJS does not embed a network stack."
+      "(e.g. the vendored Undici fallback on supported Node versions). Native Fetch remains preferred."
   );
 }
 
