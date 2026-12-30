@@ -213,6 +213,7 @@ Node Buffer compatibility implementation. Provides Node-style typed-array-backed
 **Source:** `src/node/child_process.cjs`
 
 Native Node.js child_process API passthrough. Browser and worker consumers receive explicit unsupported-operation errors.
+
 ### Module: `node.crypto`
 
 **Module:** `node.crypto`
