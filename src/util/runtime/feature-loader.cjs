@@ -103,11 +103,11 @@ function createFeatureRuntime(options = {}) {
   }
   function installFeature(feature, installOptions = {}) {
     const entry = validate(feature);
+    const root = installOptions.global || target;
+    if (hasNativeFeature(entry, root)) return undefined;
     if (entry.installer && entry.installer.startsWith('web-')) {
       throw new Error('Feature ' + feature + ' requires installFeatureAsync()');
     }
-    const root = installOptions.global || target;
-    if (hasNativeFeature(entry, root)) return undefined;
     const loaded = loadFeature(feature);
     applyFeature(feature, loaded, root, installOptions);
     return loaded;
