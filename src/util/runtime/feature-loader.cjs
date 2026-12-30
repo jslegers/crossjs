@@ -100,7 +100,7 @@ function createFeatureRuntime(options = {}) {
     await applyFeature(feature, loaded, root, installOptions);
     return loaded;
   }
-  function installLazyGlobals(features = Object.keys(registry).filter(key => registry[key].status === 'implemented')) {
+  function installLazyGlobals(features = Object.keys(registry).filter(key => registry[key].status === 'implemented' && registry[key].globals && registry[key].globals.length)) {
     const installed = [];
     for (const feature of features) {
       const entry = validate(feature);
@@ -123,6 +123,6 @@ function createFeatureRuntime(options = {}) {
     const entry = registry[feature];
     return { feature, status: !entry || entry.status === 'out-of-scope' ? 'out-of-scope' : entry.status, domain: entry && entry.domain };
   }
-  return { registry, loadFeature, installFeature, installFeatureAsync, ensureFeature: installFeature, ensureFeatures: features => features.map(installFeature), installLazyGlobals, featureStatus, global: target };
+  return { registry, loadFeature, installFeature, installFeatureAsync, ensureFeature: installFeature, ensureFeatures: features => features.map(feature => installFeature(feature)), installLazyGlobals, featureStatus, global: target };
 }
 module.exports = { registry, createFeatureRuntime, FeatureResolutionError, NotImplementedError, OutOfScopeError };
