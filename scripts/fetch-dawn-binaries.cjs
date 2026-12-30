@@ -71,7 +71,13 @@ async function main() {
   if (typeof fetch !== 'function' || typeof Readable.fromWeb !== 'function') {
     throw new Error('Dawn packaging requires Node.js 18.17 or newer with built-in fetch support');
   }
-  for (const asset of manifest.assets) await fetchAsset(asset);
+  const targetArg = process.argv.find(argument => argument.startsWith('--target='));
+  const target = targetArg ? targetArg.slice('--target='.length) : null;
+  const assets = target ? manifest.assets.filter(asset => asset.target === target) : manifest.assets;
+  if (target && assets.length === 0) {
+    throw new Error('Unknown Dawn target ' + target + '. Supported targets: ' + manifest.assets.map(asset => asset.target).join(', '));
+  }
+  for (const asset of assets) await fetchAsset(asset);
 }
 
 main().catch(error => {
