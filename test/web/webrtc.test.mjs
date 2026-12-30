@@ -23,7 +23,8 @@ test("WebRTC helpers prefer native host constructors", async () => {
   const resolved = await resolveWebRTC(target, {
     importer: async () => { throw new Error("native host should win"); }
   });
-  assert.equal(resolved, provider);
+  assert.equal(resolved.kind, provider.kind);
+  assert.equal(resolved.RTCPeerConnection, PeerConnection);
 });
 
 test("Node backend resolves from the bundled local module on supported Node versions", {
