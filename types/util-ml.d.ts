@@ -50,3 +50,18 @@ export declare function window_function(windowLength: number, name: 'boxcar' | '
 export declare function mel_filter_bank(frequencyBins: number, melFilters: number, minFrequency: number, maxFrequency: number, samplingRate: number, norm?: 'slaney' | null, melScale?: string, triangularizeInMelSpace?: boolean): number[][];
 
 export * from './util-tensor.d.ts';
+
+
+/** Lightweight vector distances and regression metrics. */
+export declare function euclideanDistance(a:ArrayLike<number>,b:ArrayLike<number>):number;
+export declare function manhattanDistance(a:ArrayLike<number>,b:ArrayLike<number>):number;
+export declare function chebyshevDistance(a:ArrayLike<number>,b:ArrayLike<number>):number;
+export declare function minkowskiDistance(a:ArrayLike<number>,b:ArrayLike<number>,p?:number):number;
+export declare function hammingDistance<T>(a:ArrayLike<T>,b:ArrayLike<T>):number;
+export declare function cosineSimilarity(a:ArrayLike<number>,b:ArrayLike<number>):number;
+export declare function pearsonCorrelation(a:ArrayLike<number>,b:ArrayLike<number>):number|null;
+export declare function meanAbsoluteError(actual:ArrayLike<number>,predicted:ArrayLike<number>):number|null;
+export declare function meanSquaredError(actual:ArrayLike<number>,predicted:ArrayLike<number>):number|null;
+export declare function rootMeanSquaredError(actual:ArrayLike<number>,predicted:ArrayLike<number>):number|null;
+export declare function rSquared(actual:ArrayLike<number>,predicted:ArrayLike<number>):number|null;
+export declare function distanceMatrix(vectors:Iterable<ArrayLike<number>>,distance?:(a:ArrayLike<number>,b:ArrayLike<number>)=>number):number[][];
