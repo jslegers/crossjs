@@ -190,9 +190,15 @@ function hasWebAll(g) {
 function valueAtPath(root, path) {
   return path.split('.').reduce((value, key) => value == null ? undefined : value[key], root);
 }
+function nativeGlobal(name, g) {
+  return name === 'path' || name === 'process' ? !!g[name] : typeof g[name] === 'function';
+}
 function nativeAvailable(entry, g) {
-  if (entry.native) return valueAtPath(g, entry.native) !== undefined;
-  return !!(entry.globals && entry.globals.length) && entry.globals.every((name) => g[name] !== undefined);
+  if (entry.native) {
+    const value = valueAtPath(g, entry.native);
+    return entry.native === '__core-js_shared__' ? !!value : typeof value === 'function';
+  }
+  return !!(entry.globals && entry.globals.length) && entry.globals.every((name) => nativeGlobal(name, g));
 }
 function detectFeature(name, entry, g) {
   if (name === 'web.all') return hasWebAll(g);
@@ -203,7 +209,7 @@ function detectFeature(name, entry, g) {
 }
 function nativeReady(name, entry, g) {
   if (name === 'web.all' || name === 'web.core' || name === 'web.dom') return detectFeature(name, entry, g);
-  if (entry.domain === 'node') return !!(entry.globals && entry.globals.length) && entry.globals.every((key) => g[key] !== undefined);
+  if (entry.domain === 'node') return !!(entry.globals && entry.globals.length) && entry.globals.every((key) => nativeGlobal(key, g));
   return nativeAvailable(entry, g);
 }
 
