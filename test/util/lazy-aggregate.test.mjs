@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { loadUtilModule, loadUtils, utilModules } from '../../src/util/lazy.mjs';
+
+const require = createRequire(import.meta.url);
+
+test('CommonJS utility aggregate exposes the full key surface without eager module loading', () => {
+  const util = require('../../src/util/index.cjs');
+  const keys = Object.keys(util);
+  assert.ok(keys.includes('range'));
+  assert.ok(keys.includes('parseCSV'));
+  assert.equal(require.cache[require.resolve('../../src/util/gpu.cjs')], undefined);
+  assert.equal(require.cache[require.resolve('../../src/util/io/index.cjs')], undefined);
+  assert.deepEqual([...util.range(1, 3)], [1, 2, 3]);
+  assert.ok(require.cache[require.resolve('../../src/util/array.cjs')]);
+  assert.equal(require.cache[require.resolve('../../src/util/gpu.cjs')], undefined);
+});
+
+test('ESM utility loader imports and caches only selected modules', async () => {
+  assert.ok(utilModules.includes('array'));
+  const first = await loadUtilModule('array');
+  const second = await loadUtilModule('array');
+  assert.equal(first, second);
+  const selected = await loadUtils(['string']);
+  assert.equal(typeof selected.camelCase, 'function');
+  assert.equal(selected.range, undefined);
+  await assert.rejects(loadUtilModule('not-a-module'), RangeError);
+});
