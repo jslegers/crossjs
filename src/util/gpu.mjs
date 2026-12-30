@@ -15,6 +15,8 @@ const module = { exports: {} };
  * @private
  */
 /* c8 ignore start -- upstream gpu-mock.js implementation */
+// gpu-mock.js is upstream vendored implementation; wrapper APIs below remain covered.
+/* c8 ignore start */
 const mockModule = { exports: {} };
 (function (module, exports) {
 function setupArguments(args) {
@@ -294,6 +296,7 @@ module.exports = {
 };
 
 })(mockModule, mockModule.exports);
+/* c8 ignore stop */
 const upstreamGpuMock = mockModule.exports.gpuMock;
 /* c8 ignore stop */
 
