@@ -5,12 +5,18 @@ export interface DestructibleOptions {
 }
 export declare class Destructible {
   static Error: any;
-  constructor(tracer: ((record: Record<string, unknown>) => unknown) | number | string, timeout?: number, options?: DestructibleOptions, id?: string);
+  constructor(id: string);
+  constructor(timeout: number, id: string);
+  constructor(tracer: (record: Record<string, unknown>) => unknown, id: string);
+  constructor(options: DestructibleOptions, id: string);
+  constructor(timeout: number, options: DestructibleOptions, id: string);
+  constructor(tracer: (record: Record<string, unknown>) => unknown, timeout: number, id: string);
+  constructor(tracer: (record: Record<string, unknown>) => unknown, timeout: number, options: DestructibleOptions, id: string);
   readonly promise: Promise<unknown>;
   readonly countdown: number;
   readonly errored: boolean;
   readonly id: string;
-  readonly path: unknown[];
+  readonly path: string[];
   destroyed: boolean;
   destruct(callback: (...args: any[]) => unknown): any;
   panic(callback: (...args: any[]) => unknown): any;
