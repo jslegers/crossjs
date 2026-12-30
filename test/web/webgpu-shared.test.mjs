@@ -1,6 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 import { webGpuSupport, resolveWebGpu, requestWebGpuDevice } from "../../src/web/webgpu.js";
+
+test("WebGPU CommonJS and ESM entrypoints expose matching APIs", async () => {
+  const cjs = await require("../../src/web/cjs/webgpu.cjs");
+  const esm = await import("../../src/web/webgpu.js");
+  assert.deepEqual(Object.keys(cjs).sort(), Object.keys(esm).sort());
+});
 
 test("WebGPU web adapter prefers the host navigator.gpu implementation", async () => {
   const device = { label: "ready" };
