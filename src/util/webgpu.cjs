@@ -71,8 +71,11 @@ async function requestGPUDevice(adapter, descriptor = {}) {
  * @param {(specifier:string)=>Promise<any>} [importer]
  * @returns {Promise<object|null>}
  */
-async function loadDawn(importer = specifier => import(specifier)) {
-  const candidates = ['webgpu', 'webgpu-node', 'node-dawn'];
+async function loadDawn(importer = specifier => {
+  if (specifier !== 'webgpu') throw new Error('Unsupported vendored WebGPU provider');
+  return import('../../vendor/node_modules/webgpu/index.js');
+}) {
+  const candidates = ['webgpu'];
   for (const name of candidates) {
     try {
       const module = await importer(name);
