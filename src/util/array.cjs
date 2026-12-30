@@ -386,7 +386,6 @@ const arrayAtMethod={at(index){const o=arrayToObject(this,'Array.prototype.at'),
  */
 function arrayAt(receiver,index){return arrayAtMethod.call(receiver,index);}
 const arrayToReversedMethod={toReversed(){const o=arrayToObject(this,'Array.prototype.toReversed'),len=arrayToLength(o.length),out=new Array(len);for(let i=0;i<len;i++)out[i]=o[len-i-1];return out;}}.toReversed;
-/** Return a reversed copy of an array-like value. @publicApi @module util.array @function arrayToReversed */
 /**
  * Return a reversed copy of an array-like value.
  * @publicApi
@@ -397,7 +396,6 @@ const arrayToReversedMethod={toReversed(){const o=arrayToObject(this,'Array.prot
  */
 function arrayToReversed(receiver){return arrayToReversedMethod.call(receiver);}
 const arrayToSortedMethod={toSorted(compareFn){if(compareFn!==undefined&&typeof compareFn!=='function')throw new TypeError('compareFn must be a function or undefined');const o=arrayToObject(this,'Array.prototype.toSorted'),len=arrayToLength(o.length),out=new Array(len);for(let i=0;i<len;i++)out[i]=o[i];return out.sort(compareFn);}}.toSorted;
-/** Return a sorted copy of an array-like value. @publicApi @module util.array @function arrayToSorted */
 /**
  * Return a sorted copy of an array-like value.
  * @publicApi
@@ -409,7 +407,6 @@ const arrayToSortedMethod={toSorted(compareFn){if(compareFn!==undefined&&typeof 
  */
 function arrayToSorted(receiver,compareFn){return arrayToSortedMethod.call(receiver,compareFn);}
 const arrayToSplicedMethod={toSpliced(start,skipCount){const o=arrayToObject(this,'Array.prototype.toSpliced'),len=arrayToLength(o.length),r=Math.trunc(Number(start))||0,from=r<0?Math.max(len+r,0):Math.min(r,len),inserted=Math.max(arguments.length-2,0);let skip=0;if(arguments.length===1)skip=len-from;else if(arguments.length>1)skip=Math.min(Math.max(Math.trunc(Number(skipCount))||0,0),len-from);const size=len+inserted-skip;if(size>Number.MAX_SAFE_INTEGER)throw new TypeError('Resulting array is too long');const out=new Array(size);let k=0,i;for(;k<from;k++)out[k]=o[k];for(i=0;i<inserted;i++)out[k++]=arguments[i+2];for(i=from+skip;k<size;i++)out[k++]=o[i];return out;}}.toSpliced;
-/** Return a spliced copy of an array-like value. @publicApi @module util.array @function arrayToSpliced */
 /**
  * Return a spliced copy of an array-like value.
  * @publicApi
@@ -422,7 +419,6 @@ const arrayToSplicedMethod={toSpliced(start,skipCount){const o=arrayToObject(thi
  */
 function arrayToSpliced(receiver){return arrayToSplicedMethod.apply(receiver,Array.prototype.slice.call(arguments,1));}
 const arrayWithMethod={with(index,value){const o=arrayToObject(this,'Array.prototype.with'),len=arrayToLength(o.length),r=Math.trunc(Number(index))||0,k=r<0?len+r:r;if(k<0||k>=len)throw new RangeError('Invalid index');const out=new Array(len);for(let i=0;i<len;i++)out[i]=i===k?value:o[i];return out;}}.with;
-/** Return a copy with one indexed value replaced. @publicApi @module util.array @function arrayWithIndex */
 /**
  * Return a copy with one indexed value replaced.
  * @publicApi
