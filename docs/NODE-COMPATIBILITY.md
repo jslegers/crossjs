@@ -12,13 +12,21 @@ CrossJS exposes Node-specific adapters under `crossjs/node/*`. The design is **n
 | `crossjs/node/stream` | Readable, Writable, Duplex, Transform and PassThrough subset | Not full Node stream conformance or a replacement for `node:stream`. |
 | `crossjs/node/events` | Node-style EventEmitter semantics with a portable fallback | Core listener ordering, once/prepend, lifecycle events, error handling, listener limits and opt-in rejection capture; not every recent Node extension. |
 | `crossjs/node/timers` | Host-backed timeout/interval/immediate functions and Promise timer helpers | Browser handles cannot keep a process alive; `ref()` / `unref()` semantics are unavailable outside Node. |
-| `crossjs/node/path`, `os`, `util`, `buffer` | Focused compatibility adapters | See the generated API reference and limitations inventory for exact scope. |
+| `crossjs/node/buffer` | Uint8Array-backed Buffer implementation | Core construction, encoding, views, numeric accessors, searching, copying, transcode and inspection; no pooled unsafe allocator or complete module parity. |
+| `crossjs/node/util` | Node-style formatting and inspection helpers | `inspect`, `format`, `formatWithOptions`, callback adapters, type predicates and MIME/argument helpers; advanced inspector features remain partial. |
+| `crossjs/node/path`, `os` | Focused compatibility adapters | See the generated API reference and limitations inventory for exact scope. |
 
 ## Events and timers
 
 `crossjs/node/events` provides an EventEmitter-compatible implementation with synchronous listener invocation, registration order, `once`, `prependListener`, `prependOnceListener`, `newListener` and `removeListener` notifications, unhandled `error` behavior, listener inspection, max-listener warnings and optional promise-rejection capture. Legacy `defineEvents`, bulk listener helpers and regular-expression `emitEvent` remain available. It is a maintained compatibility implementation, not a byte-for-byte replacement for every recent `node:events` extension.
 
 `crossjs/node/timers` delegates scheduling to the host runtime and provides `setTimeout`, `clearTimeout`, `setInterval`, `clearInterval`, `setImmediate`, `clearImmediate` and a `promises` namespace with `setTimeout`, `setImmediate`, async-iterable `setInterval`, and `scheduler.wait()` / `scheduler.yield()`. Promise timers accept `AbortSignal`. Browser timer handles do not expose Node's `ref()`, `unref()`, `hasRef()` or process-liveness behavior.
+
+## Buffer and util adapters
+
+`crossjs/node/buffer` exports a Buffer-compatible `Uint8Array` subclass as its default export and exposes named `Buffer`, `SlowBuffer`, `constants`, `transcode`, `isUtf8` and `isAscii` helpers. ArrayBuffer inputs create shared views; typed-array inputs copy element values; `copyBytesFrom()` copies the selected typed-array element range. Supported encodings include UTF-8, hex, Base64/Base64URL, ASCII, Latin-1/binary and UTF-16LE/UCS-2. The adapter includes integer, floating-point, variable-width and BigInt accessors, search, copy/fill/compare, byte swaps and Node-style Buffer inspection. `allocUnsafe()` is intentionally zero-initialized, and the implementation does not reproduce Node's slab allocator or every version-specific error code.
+
+`crossjs/node/util` provides `inspect()`, `format()`, `formatWithOptions()`, `inherits()`, deep equality, `promisify()`, `callbackify()`, `types`, `debuglog()`, `deprecate()`, `parseArgs()` and MIME helpers. Inspection supports custom hooks, circular references, depth limits, hidden own properties, getters, Maps, Sets, typed arrays and bounded output. Exact multiline layout, ANSI color styling, proxy inspection and the complete native `util.types` inventory are not claimed.
 
 ## Process adapter
 
