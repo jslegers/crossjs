@@ -1,5 +1,9 @@
 'use strict';
-/** Array.prototype.toSpliced installer; implementation is shared in util/array. @publicApi */
+/**
+ * Array.prototype.toSpliced.
+ * @module es.array-to-spliced
+ * @publicApi
+ */
 var array=require('../util/array.cjs'),method=array.__polyfillMethods.toSpliced;
 function toSpliced(receiver){return array.arrayToSpliced.apply(null,[receiver].concat(Array.prototype.slice.call(arguments,1)));}
 function detect(g){return !!(g.Array&&g.Array.prototype&&typeof g.Array.prototype.toSpliced==='function');}
