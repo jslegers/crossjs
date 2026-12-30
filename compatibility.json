@@ -82,7 +82,7 @@
       "id": "node.buffer",
       "domain": "node",
       "status": "partial",
-      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1\u20136 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
+      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1–6 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
       "spec": null,
       "support": {
         "node": {},
@@ -165,14 +165,14 @@
     {
       "id": "node.crypto",
       "domain": "node",
-      "status": "planned",
-      "notes": "",
-      "spec": null,
+      "status": "partial",
+      "notes": "Native-first Node.js crypto adapter. Forwards the host node:crypto API when present and supplies a limited Web Crypto fallback for secure random bytes, random filling and UUIDs; operations without a secure equivalent remain unavailable.",
+      "spec": "https://nodejs.org/api/crypto.html",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "not-implemented"
+      "detection": "node-runtime"
     },
     {
       "id": "node.os",

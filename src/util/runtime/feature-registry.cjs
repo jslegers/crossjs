@@ -455,6 +455,14 @@ const registry = {
     "domain": "runtime",
     "status": "out-of-scope",
     "globals": []
+  },
+  "node.crypto": {
+    "domain": "node",
+    "status": "implemented",
+    "cjs": "./node/crypto.cjs",
+    "esm": "../../node/crypto.mjs",
+    "globals": [],
+    "root": false
   }
 };
 for (const entry of Object.values(registry)) { if (entry.globals) Object.freeze(entry.globals); if (Array.isArray(entry.native)) Object.freeze(entry.native); Object.freeze(entry); }

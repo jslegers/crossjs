@@ -22,7 +22,7 @@
 | `es.string.replaceAll` | ecmascript | implemented | native-api |
 | `node.assert` | node | partial | node-runtime |
 | `node.buffer` | node | partial | node-runtime |
-| `node.crypto` | node | planned | not-implemented |
+| `node.crypto` | node | partial | node-runtime |
 | `node.diagnostics-channel` | node | partial | node-runtime |
 | `node.events` | node | partial | node-runtime |
 | `node.os` | node | partial | node-runtime |
