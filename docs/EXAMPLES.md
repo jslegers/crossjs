@@ -1,18 +1,20 @@
-# Examples
+# Component examples
 
-Run from the repository root after cloning. The examples import local files; the
-comment beside each import gives the package path to use in your own project.
+Each maintained component has its own runnable examples directory and a companion documentation directory:
 
-For the canonical `src/es`, `src/node`, `src/web` and `src/util` layout, generated-file rules and package export mapping, see the [source layout guide](SOURCE-LAYOUT.md).
+| Component | API documentation | Examples | Example command |
+|---|---|---|---|
+| ECMAScript | [src/es/docs](../src/es/docs/) | [src/es/examples](../src/es/examples/) | `npm run examples:es` |
+| Node.js | [src/node/docs](../src/node/docs/) | [src/node/examples](../src/node/examples/) | `npm run examples:node` |
+| Web | [src/web/docs](../src/web/docs/) | [src/web/examples](../src/web/examples/) | `npm run examples:web` |
+| Utilities | [src/util/docs](../src/util/docs/) | [src/util/examples](../src/util/examples/) | `npm run examples:util` |
 
-| Command | Shows |
-|---|---|
-| `node src/es/examples/01-polyfills.mjs` | Selective install and capability report |
-| `node src/node/examples/02-node-apis.mjs` | Buffer, EventEmitter, path, querystring |
-| `node src/util/examples/10-fs-adapter.mjs` | VirtualFS with the `fs` adapter |
-| `node src/util/examples/11-runtime-helpers.mjs` | Compression and Web Crypto adapters |
+Run all examples with:
 
-Runtime features in depth: see [util/runtime/README.md](../src/util/examples/README.md).
+```sh
+npm run test:examples
+```
 
-Web adapters: see [web/README.md](../src/web/examples/README.md).
-`npm test` runs these examples except those that need a network.
+Examples are designed to run from the repository root on Node.js 18 or newer. Browser-only examples may require a browser host; examples that need optional native backends or external services document those requirements in their component README.
+
+The component folders own their API references and examples. This file is only the cross-component index.
