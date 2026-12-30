@@ -867,6 +867,66 @@
       "types": "./types/node-zlib.d.ts",
       "require": "./src/node/zlib.cjs",
       "import": "./src/node/zlib.mjs"
+    },
+    "./node/async_hooks": {
+      "browser": {
+        "types": "./types/node-async_hooks-browser.d.ts",
+        "require": "./src/node/async_hooks-browser.cjs",
+        "import": "./src/node/async_hooks-browser.mjs"
+      },
+      "types": "./types/node-async_hooks.d.ts",
+      "require": "./src/node/async_hooks.cjs",
+      "import": "./src/node/async_hooks.mjs"
+    },
+    "./node/inspector": {
+      "browser": {
+        "types": "./types/node-inspector-browser.d.ts",
+        "require": "./src/node/inspector-browser.cjs",
+        "import": "./src/node/inspector-browser.mjs"
+      },
+      "types": "./types/node-inspector.d.ts",
+      "require": "./src/node/inspector.cjs",
+      "import": "./src/node/inspector.mjs"
+    },
+    "./node/module": {
+      "browser": {
+        "types": "./types/node-module-browser.d.ts",
+        "require": "./src/node/module-browser.cjs",
+        "import": "./src/node/module-browser.mjs"
+      },
+      "types": "./types/node-module.d.ts",
+      "require": "./src/node/module.cjs",
+      "import": "./src/node/module.mjs"
+    },
+    "./node/perf_hooks": {
+      "browser": {
+        "types": "./types/node-perf_hooks-browser.d.ts",
+        "require": "./src/node/perf_hooks-browser.cjs",
+        "import": "./src/node/perf_hooks-browser.mjs"
+      },
+      "types": "./types/node-perf_hooks.d.ts",
+      "require": "./src/node/perf_hooks.cjs",
+      "import": "./src/node/perf_hooks.mjs"
+    },
+    "./node/v8": {
+      "browser": {
+        "types": "./types/node-v8-browser.d.ts",
+        "require": "./src/node/v8-browser.cjs",
+        "import": "./src/node/v8-browser.mjs"
+      },
+      "types": "./types/node-v8.d.ts",
+      "require": "./src/node/v8.cjs",
+      "import": "./src/node/v8.mjs"
+    },
+    "./node/vm": {
+      "browser": {
+        "types": "./types/node-vm-browser.d.ts",
+        "require": "./src/node/vm-browser.cjs",
+        "import": "./src/node/vm-browser.mjs"
+      },
+      "types": "./types/node-vm.d.ts",
+      "require": "./src/node/vm.cjs",
+      "import": "./src/node/vm.mjs"
     }
   },
   "sideEffects": false,
