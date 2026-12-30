@@ -2,19 +2,19 @@
 const assert = require('assert')
 
 // Exceptions that you can catch by type.
-const Interrupt = require('interrupt')
+const Interrupt = require('./private/interrupt.cjs')
 
 // A Promise wrapper that captures `resolve` and `reject`.
-const { Future } = require('perhaps')
+const { Future } = require('./private/perhaps.cjs')
 
 // A linked-list to track promises, scrams.
-const List = require('./list')
+const List = require('./list.cjs')
 
 // Return the first non-`null`-like value.
-const { coalesce } = require('extant')
+const { coalesce } = require('./private/extant.cjs')
 
 // Do nothing.
-const noop = require('nop')
+const noop = require('./private/nop.cjs')
 
 //
 
