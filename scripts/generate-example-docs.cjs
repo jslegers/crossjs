@@ -31,7 +31,7 @@ function render(examples, docPath) {
       '',
       example.explanation,
       '',
-      '**Source:** [' + tick + path.basename(example.file) + tick + '](' + link + ')  ',
+      '**Source:** [' + tick + path.basename(example.file) + tick + '](' + link + ')',
       '**Run:** ' + tick + 'node ' + example.file + tick,
       '',
       fence + 'js',
