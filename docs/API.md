@@ -4,6 +4,122 @@
 
 ## Public modules and classes
 
+<!-- BEGIN GENERATED EXAMPLES: util.bigeasy -->
+#### Runnable examples
+
+The examples below are complete, executable programs. Each one introduces a practical use case, links to its maintained source file, and can be run from the repository root.
+
+##### Namespace basics: stable keys, hashing and cleanup
+
+A first look at the namespace: serialize an object with a stable key order, restore it, select a non-null value, hash the resulting bytes, and register orderly shutdown with Destructible.
+
+**Source:** [`bigeasy.mjs`](../src/util/examples/bigeasy.mjs)
+**Run:** `node src/util/examples/bigeasy.mjs`
+
+```js
+import bigeasy, {
+  Destructible,
+  extant,
+  hashFnv,
+  keyify
+} from 'crossjs/util/bigeasy';
+
+const record = { name: 'worker', state: 'ready' };
+const key = keyify.stringify(record);
+const restored = keyify.parse(key);
+const selected = extant.coalesce(null, undefined, restored.state);
+const bytes = new TextEncoder().encode(key);
+const hash = hashFnv(0, bytes, 0, bytes.length);
+
+const lifecycle = new Destructible('bigeasy-example');
+lifecycle.destruct(() => console.log('worker stopped'));
+lifecycle.destroy();
+await lifecycle.promise;
+
+console.log({
+  selected,
+  hash,
+  availableComponents: Object.keys(bigeasy).length
+});
+```
+
+##### Consume an asynchronous Avenue queue
+
+Use an async iterator to consume queued work. The example attaches its consumer before publishing entries and sends a null sentinel to close the stream cleanly.
+
+**Source:** [`bigeasy-queue.mjs`](../src/util/examples/bigeasy-queue.mjs)
+**Run:** `node src/util/examples/bigeasy-queue.mjs`
+
+```js
+import { avenue } from 'crossjs/util/bigeasy';
+
+// A Queue only retains entries while at least one consumer is attached.
+// The async iterator provides a convenient consumer for streaming work.
+const queue = new avenue.Queue();
+const shifter = queue.shifter();
+const received = [];
+
+const consumer = (async () => {
+  for await (const entry of shifter) {
+    received.push(entry);
+  }
+})();
+
+await queue.push({ type: 'created', id: 1 });
+await queue.push({ type: 'updated', id: 1 });
+
+// A null entry closes the stream and lets the async iterator finish.
+await queue.push(null);
+await consumer;
+
+console.log(received);
+```
+
+##### Create a typed Interrupt error
+
+Define a named error family with a stable code, then create an instance that callers can classify without parsing an error message.
+
+**Source:** [`bigeasy-errors.mjs`](../src/util/examples/bigeasy-errors.mjs)
+**Run:** `node src/util/examples/bigeasy-errors.mjs`
+
+```js
+import { interrupt } from 'crossjs/util/bigeasy';
+
+// Define a named error family with stable error codes.
+const StateError = interrupt.create('Example.StateError', {
+  CLOSED: 'The operation cannot continue because the resource is closed.'
+});
+
+const error = StateError.create('CLOSED');
+console.log({
+  isError: error instanceof Error,
+  code: error.code,
+  message: error.message
+});
+```
+
+##### Use the public Destructible List
+
+The linked-list building block used by Destructible is also exported for direct use. This example shows insertion, snapshotting, removal and iteration.
+
+**Source:** [`bigeasy-list.mjs`](../src/util/examples/bigeasy-list.mjs)
+**Run:** `node src/util/examples/bigeasy-list.mjs`
+
+```js
+import { List } from 'crossjs/util/bigeasy';
+
+// Destructible's linked list is also available as a standalone building block.
+const pending = new List();
+pending.push({ id: 'first' });
+pending.push({ id: 'second' });
+
+console.log('pending:', pending.slice());
+console.log('next:', pending.shift());
+console.log('remaining:', [...pending]);
+```
+
+<!-- END GENERATED EXAMPLES: util.bigeasy -->
+
 ### Module: `cross`
 
 **Module:** `cross`
