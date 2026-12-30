@@ -40,8 +40,8 @@
 | `web.canvas` | web | partial | native-api |
 | `web.core` | web | implemented | native-api |
 | `web.dom` | web | implemented | native-api |
-| `web.fetch` | web | partial | native-api |
 | `web.events` | web | implemented | native-api |
+| `web.fetch` | web | partial | native-api |
 | `web.form-data` | web | partial | native-api |
 | `web.indexeddb` | web | partial | native-api |
 | `web.streams` | web | partial | native-api |
@@ -74,17 +74,6 @@ Detection describes native capability probing, not standards conformance. Node e
 - `createLocks`
 - `createXMLHttpRequest`
 - `createEventSource`
-- `Event`
-- `EventTarget`
-- `CustomEvent`
-- `defineCustomEventTarget`
-- `defineEventAttribute`
-- `getEventAttributeValue`
-- `setEventAttributeValue`
-- `createEventTarget`
-- `createEvent`
-- `eventTargetSupport`
-- `installEventTarget`
 - `createDocument`
 - `parseHTML`
 - `createMessageChannel`
