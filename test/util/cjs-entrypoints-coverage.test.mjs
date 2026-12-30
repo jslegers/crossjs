@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const io = require('../../src/util/io.cjs');
+const io = require('../../src/util/io/index.cjs');
 const traits = require('../../src/util/traits.cjs');
 const optional = require('../../src/util/optional-import.cjs');
 
