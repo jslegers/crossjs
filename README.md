@@ -138,6 +138,6 @@ See the [Web compatibility notes](src/web/docs/COMPATIBILITY.md) and [limitation
 - [Examples index](docs/EXAMPLES.md)
 - [Limitations and security boundaries](docs/LIMITATIONS.md)
 - [Source layout](docs/SOURCE-LAYOUT.md)
-- [Changelog](CHANGELOG.md)
+- [Performance and loading strategy](docs/PERFORMANCE.md) — import-cost observations, optimisation priorities and benchmark methodology.\n- [Changelog](CHANGELOG.md)
 
 Generated documentation is maintained by the repository scripts. Update source JSDoc and metadata, then run `npm run docs`, `npm run docs:web`, and the relevant validation commands.
