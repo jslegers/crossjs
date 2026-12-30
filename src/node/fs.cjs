@@ -3,8 +3,9 @@
  * Node-style filesystem adapter for a VirtualFS instance.
  *
  * The adapter deliberately exposes only operations supported by its backend.
- * Async methods accept callbacks or return promises; streams use descriptors
- * when available and otherwise fall back to bounded chunks of a byte snapshot.
+ * Async methods accept callbacks or return promises; descriptor-capable backends
+ * support bounded, incremental read/write streams with byte accounting and auto-close.
+ * Minimal backends retain a chunked snapshot-read and buffered-write fallback.
  * @module node.fs
  * @publicApi
  */
