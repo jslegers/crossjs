@@ -16,7 +16,7 @@ test("WebGPU web adapter prefers the host navigator.gpu implementation", async (
   const gpu = { requestAdapter: async options => ({ ...adapter, options }) };
   const target = { navigator: { gpu } };
   const support = webGpuSupport(target);
-  assert.equal(support.navigatorGpu, true);
+  assert.equal(support.navigatorGpu, true);\n  assert.equal(support.dawnInternalized, false);\n  assert.equal(support.wgpuInternalized, false);\n  assert.equal(support.pureJsPolyfill, false);\n  assert.equal(support.native, true);
   const resolved = await resolveWebGpu(target, { adapterOptions: { powerPreference: "low-power" } });
   assert.equal(resolved.source, "native");
   assert.equal(resolved.gpu, gpu);
