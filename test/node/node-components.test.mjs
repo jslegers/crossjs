@@ -147,7 +147,8 @@ test('diagnostics_channel covers inactive channels, store lifecycle and tracing 
     tracing.subscribe({});
     assert.equal(tracing.hasSubscribers, false);
     assert.equal(tracing.unsubscribe({}), true);
-    tracing.subscribe({ start: handlers.start });
+    const partialStart = () => events.push('partialStart');
+    tracing.subscribe({ start: partialStart });
     assert.equal(tracing.unsubscribe({ end: handlers.end }), false);
     tracing.subscribe(handlers);
 
@@ -165,6 +166,7 @@ test('diagnostics_channel covers inactive channels, store lifecycle and tracing 
     assert.throws(() => dc.tracingChannel(42), { code: 'ERR_INVALID_ARG_TYPE' });
     assert.throws(() => dc.tracingChannel({ start: {} }), { code: 'ERR_INVALID_ARG_TYPE' });
     tracing.unsubscribe(handlers);
+    tracing.unsubscribe({ start: partialStart });
     assert.equal(tracing.hasSubscribers, false);
     assert.ok(events.includes('start'));
     assert.ok(events.includes('end'));
