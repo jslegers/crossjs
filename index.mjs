@@ -199,9 +199,6 @@ function detectFeature(name, entry, g) {
   if (name === 'web.core') return hasWebCore(g);
   if (name === 'web.dom') return !!(g && g.document && typeof g.document.createElement === 'function');
   if (entry.domain === 'node') return isNodeRuntime(g);
-  if (name === 'es.core-js') {
-    try { return !!coreJS.detect(g); } catch (_) { return false; }
-  }
   return nativeAvailable(entry, g);
 }
 function nativeReady(name, entry, g) {
