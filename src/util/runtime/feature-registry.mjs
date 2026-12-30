@@ -104,7 +104,22 @@ const registry = {
     "cjs": "./es/array-classic.cjs",
     "esm": "../../es/array-classic.mjs",
     "globals": [],
-    "root": true
+    "root": true,
+    "native": [
+      "Array.prototype.forEach",
+      "Array.prototype.map",
+      "Array.prototype.some",
+      "Array.prototype.every",
+      "Array.prototype.indexOf",
+      "Array.prototype.lastIndexOf",
+      "Array.prototype.reduce",
+      "Array.prototype.reduceRight",
+      "Array.prototype.find",
+      "Array.prototype.findIndex",
+      "Array.from",
+      "Array.of",
+      "Array.isArray"
+    ]
   },
   "es.object.classic": {
     "domain": "es",
@@ -112,7 +127,14 @@ const registry = {
     "cjs": "./es/object-classic.cjs",
     "esm": "../../es/object-classic.mjs",
     "globals": [],
-    "root": true
+    "root": true,
+    "native": [
+      "Object.assign",
+      "Object.is",
+      "Object.keys",
+      "Object.values",
+      "Object.entries"
+    ]
   },
   "es.number.math": {
     "domain": "es",
@@ -120,7 +142,30 @@ const registry = {
     "cjs": "./es/number-math.cjs",
     "esm": "../../es/number-math.mjs",
     "globals": [],
-    "root": true
+    "root": true,
+    "native": [
+      "Number.isNaN",
+      "Number.isFinite",
+      "Number.isInteger",
+      "Number.isSafeInteger",
+      "Math.acosh",
+      "Math.asinh",
+      "Math.atanh",
+      "Math.cosh",
+      "Math.sinh",
+      "Math.tanh",
+      "Math.expm1",
+      "Math.log1p",
+      "Math.sign",
+      "Math.trunc",
+      "Math.imul",
+      "Math.log2",
+      "Math.log10",
+      "Math.cbrt",
+      "Math.clz32",
+      "Math.fround",
+      "Math.hypot"
+    ]
   },
   "es.string.classic": {
     "domain": "es",
@@ -128,7 +173,18 @@ const registry = {
     "cjs": "./es/string-classic.cjs",
     "esm": "../../es/string-classic.mjs",
     "globals": [],
-    "root": true
+    "root": true,
+    "native": [
+      "String.fromCodePoint",
+      "String.prototype.codePointAt",
+      "String.prototype.trim",
+      "String.prototype.trimStart",
+      "String.prototype.trimEnd",
+      "String.prototype.startsWith",
+      "String.prototype.endsWith",
+      "String.prototype.includes",
+      "String.prototype.repeat"
+    ]
   },
   "es.function.bind": {
     "domain": "es",
@@ -400,6 +456,6 @@ const registry = {
     "globals": []
   }
 };
-for (const entry of Object.values(registry)) { if (entry.globals) Object.freeze(entry.globals); Object.freeze(entry); }
+for (const entry of Object.values(registry)) { if (entry.globals) Object.freeze(entry.globals); if (Array.isArray(entry.native)) Object.freeze(entry.native); Object.freeze(entry); }
 export { registry };
 export default registry;
