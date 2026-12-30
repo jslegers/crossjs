@@ -74,8 +74,8 @@ for (const [kind, readline] of modules('readline')) {
   test(`readline ${kind}: Web streams and final unterminated line`, async () => {
     const input = new ReadableStream({
       start(controller) {
-        controller.enqueue(new TextEncoder().encode('one\\r'));
-        controller.enqueue(new TextEncoder().encode('\\ntwo'));
+        controller.enqueue(new TextEncoder().encode('one\r'));
+        controller.enqueue(new TextEncoder().encode('\ntwo'));
         controller.close();
       },
     });
@@ -89,7 +89,7 @@ for (const [kind, readline] of modules('readline')) {
 
   test(`readline ${kind}: async-iterable failures close and notify waiters`, async () => {
     async function* source() {
-      yield 'before\\n';
+      yield 'before\n';
       throw new Error('source failed');
     }
     const rl = readline.createInterface({ input: source() });
@@ -108,7 +108,7 @@ for (const [kind, readline] of modules('readline')) {
     rl.setPrompt('next> ');
     assert.equal(rl.getPrompt(), 'next> ');
     const answer = new Promise(resolve => rl.question('Question? ', resolve));
-    input.end('answer\\n');
+    input.end('answer\n');
     assert.equal(await answer, 'answer');
     rl.close();
     rl.close();
