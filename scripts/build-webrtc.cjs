@@ -33,6 +33,7 @@ function compile() {
     typeRoots: [path.join(nodeModules, '@types')],
     types: ['node'],
     strict: true,
+    useDefineForClassFields: false,
     skipLibCheck: true,
     noEmitOnError: true,
     sourceMap: false,
