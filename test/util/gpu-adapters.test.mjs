@@ -57,19 +57,16 @@ test("optional Dawn and GPU.js loaders are injectable and lazy", async () => {
   const instance = await createGPU({ mode: "cpu" }, async () => ({ GPU: FakeGPU }));
   assert.deepEqual(instance.options, { mode: "cpu" });
 
-  let globalsInstalled = false;
-  const legacyGPU = { requestAdapter: async () => null };
-  const legacy = await loadDawn(async name => {
-    if (name === "webgpu") {
-      const error = new Error("not installed");
-      error.code = "ERR_MODULE_NOT_FOUND";
-      throw error;
-    }
-    return { createGPU: () => legacyGPU, installGlobals: ({ gpu: value }) => { globalsInstalled = value === legacyGPU; } };
+  const vendored = await loadDawn(async specifier => {
+    assert.equal(specifier, "../../vendor/node_modules/webgpu/index.js");
+    return { default: { create: () => gpu, globals: {} } };
   });
-  assert.equal(legacy.kind, "webgpu-node");
-  const legacyTarget = { navigator: {} };
-  assert.equal(await createDawnGPU(legacyTarget, [], undefined, legacy), legacyGPU);
-  assert.equal(legacyTarget.navigator.gpu, legacyGPU);
-  assert.equal(globalsInstalled, true);
+  assert.equal(vendored.kind, "dawn-node");
+  assert.equal(vendored.source, "crossjs:vendor/webgpu");
+  assert.equal(typeof vendored.create, "function");
+
+  await assert.rejects(
+    loadDawn(async () => ({ createGPU: () => gpu })),
+    /Vendored Dawn wrapper does not expose create/
+  );
 });
