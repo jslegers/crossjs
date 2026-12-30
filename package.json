@@ -471,7 +471,7 @@
       "import": "./src/util/collections.mjs"
     },
     "./util/array": {
-      "types": "./types/util.d.ts",
+      "types": "./types/util-array.d.ts",
       "require": "./src/util/array.cjs",
       "import": "./src/util/array.mjs"
     },

@@ -25,7 +25,7 @@ The maintained implementation tree and the published package use the same four-p
 | **`es`** | ECMAScript features that are not specific to Node.js or browsers | Array methods, iterator helpers, Promise features, opt-in core-js |
 | **`node`** | Node.js APIs and Node-specific compatibility | Buffer, streams, events, path, process, filesystem adapters |
 | **`web`** | Browser and Web-platform standards | Fetch, Streams, URL, Blob, FormData, DOM, Canvas, Web Crypto |
-| **`util`** | Low-level, reusable, cross-platform utilities that extend standard behavior | Bytes, collections, ML/tensor math, I/O, runtime helpers |
+| **`util`** | Low-level, reusable, cross-platform utilities that extend standard behavior | Bytes, collections, array statistics and transforms, ML/tensor math, I/O, runtime helpers |
 
 `src/index.cjs` is the root compatibility registry and installer. The four directories above are the only component directories directly under `src/`. Utility submodules live inside `src/util/`; they are not additional top-level components.
 
@@ -68,12 +68,12 @@ The `util` component groups general-purpose APIs by responsibility:
 
 | Module | What it provides |
 |---|---|
-| `crossjs/util` | General helpers, collections, arrays, dates, strings, async and byte utilities |
+| `crossjs/util` | General helpers, collections, dates, strings, async and byte utilities; preserves native/date/promise helper names at the aggregate entry |\n| `crossjs/util/array` | Iterable and array-like transforms, statistics, normalization, rescaling and aligned x/y-series helpers |
 | `crossjs/util/io` | Text/JSON/CSV and byte I/O, ZIP archives, CRC-32 and BZIP2 decompression |
-| `crossjs/util/ml` | Machine-learning math plus tensor shape, stride, broadcasting, axis and dtype helpers |
+| `crossjs/util/ml` | Unified machine-learning math and tensor primitives: softmax, FFT, similarity, DTW, tensor shape/stride, broadcasting, axis and dtype helpers |
 | `crossjs/util/runtime` | Virtual filesystem, package installer, sandbox/worker adapters, crypto and compression |
 
-Tensor helpers are part of `crossjs/util/ml`; there is no separate tensor component. The former `crossjs/util/tensor` path remains a compatibility alias to the ML module.
+Tensor helpers and numerical ML primitives are one public API at `crossjs/util/ml`; there is no separate tensor component. The former `crossjs/util/tensor` path remains a compatibility alias to the same combined module. General-purpose descriptive statistics, normalization, rescaling and aligned x/y series operations live in `crossjs/util/array`.
 
 The former `crossjs/io` and `crossjs/runtime` entry points remain compatibility aliases. New code should use `crossjs/util/io` and `crossjs/util/runtime`.
 

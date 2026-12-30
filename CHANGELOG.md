@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Expanded cross-platform utilities
+- Expand `crossjs/util/array` with descriptive statistics, normalization/rescaling, sequence generation, array-like adapters and aligned x/y series operations inspired by mljs/array and Dojo's array utilities.
+- Keep the combined numerical and tensor API under `crossjs/util/ml`; update both primary READMEs to describe the merged architecture and expanded utility scope.
+- Keep implementations first-party, dependency-free, side-effect-free and available through CommonJS and generated ESM exports.
+
+
 ## Unreleased — Four-component source architecture
 - Consolidate the source and package architecture into four components: `es`, `node`, `web`, and `util`.
 - Move archive codecs into `crossjs/util/io` and combine them with the portable serialization, CSV and byte-oriented I/O helpers.

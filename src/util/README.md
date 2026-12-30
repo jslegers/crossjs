@@ -97,9 +97,10 @@ The existing `retry`, `sleep`, `mapLimit`, `promiseProps`, `flowAsync` and `debo
 
 The following helpers complement existing CrossJS APIs and are independently exported:
 
-- Arrays: `flatten(items, depth = Infinity)`, `flatMap(items, mapper)`, `tail(items)`, and stable `sortBy(items, selector)`. `flatMap` flattens one array level; `sortBy` returns a sorted copy and accepts a property key or selector function.
+- Arrays: `flatten(items, depth = Infinity)`, `flatMap(items, mapper)`, `tail(items)`, stable `sortBy(items, selector)`, and generic array-like adapters (`toArray`, `forEach`, `map`, `filter`, `every`, `some`, `indexOf`, `lastIndexOf`). Statistical and numerical helpers include `min`, `max`, `median`, `mode`, `variance`, `standardDeviation`, `normed`, `rescale` and `sequentialFill`.
 - Functions: `curry(fn, arity = fn.length)` supports partial application until the requested arity is met; `memoizeLRU` provides bounded memoization.
 - Objects: `prop(path)` creates a property-path accessor using CrossJS's existing safe `get`; `matches(value, pattern)` checks own pattern keys using `Object.is`.
+- Numeric arrays and signal series: `sortXY`, `uniqueXY`, `closestXY`, `filterXY`, `maxXY`, `covarianceXY` and `numSort` provide aligned x/y data operations without pulling in the broader ML meta-package.
 
 Already-present equivalents are reused instead of duplicated: `cluster` covers chunking, `get` covers path access, and `pipe`/`compose`/`memoize` are already part of the function module.
 
@@ -147,9 +148,25 @@ Traits do not modify built-in prototypes, register global implementations or
 require decorators, reflection packages, or runtime dependencies. Compose
 capabilities by validating an object against more than one trait.
 
+## Array statistics and data-series helpers
+
+`crossjs/util/array` is a standalone, dependency-free collection. It includes descriptive statistics (`min`, `max`, `mean`, `median`, `mode`, `variance`, `standardDeviation`), normalization (`normed`), min-max rescaling, sequence generation, iterable transforms and Dojo-inspired array-like adapters. `sortXY`, `uniqueXY`, `closestXY`, `filterXY`, `maxXY` and `covarianceXY` operate on paired `{ x, y }` series and always keep coordinates aligned.
+
+```js
+import { median, standardDeviation, normed, sortXY, closestXY } from 'crossjs/util/array';
+
+median([8, 1, 4]);                 // 4
+standardDeviation([1, 2, 3]);      // population standard deviation
+normed([3, 4]);                    // [0.6, 0.8]
+const series = sortXY({ x: [2, 1], y: [20, 10] });
+closestXY(series, 1.8);             // { x: 2, y: 20, index: 1 }
+```
+
+Statistics accept finite numeric iterables; empty inputs return `null` where a scalar statistic is undefined. Variance and standard deviation use population formulas by default; pass `{ sample: true }` for sample statistics. Constant input arrays rescale to the midpoint of the requested output range. All helpers return new arrays/objects and never mutate their input.
+
 ## Existing utility modules
 
-- `array`: `groupBy`, `zip`, `zipToObject`, `sum`, `mean`, `first`, `last`, `unique`, `compact`, `cluster`, `chunkBy`, `range`, `select`, `move`, `toggle`.
+- `array`: iterable transforms, stable sorting, descriptive statistics, normalization/rescaling, sequence generation, array-like adapters and aligned x/y series helpers.
 - `function`: `identity`, `noop`, `constant`, `once`, `memoize`, `pipe`, `compose`, `converge`, `tap`, `tryCatch`, `times`, `mapArgs`, `ifElse`.
 - `object`: `get`, `has`, `set`, `pick`, `omit`, `mapValues`, `mapKeys`, `mapEntries`, `invert`, `isPlainObject`, `shallowClone`.
 - `io`: UTF-8 and JSON codecs, CSV parsing/serialization, byte streams and bounded collection, URL/Blob/Response loading, native CompressionStream adapters, and injected filesystem adapters.
@@ -157,7 +174,7 @@ capabilities by validating an object against more than one trait.
 
 Date helpers use local calendar operations unless named ISO/UTC; they do not implement locale token formatting or time-zone database conversion. ID generation requires cryptographically secure randomness and has no insecure random fallback.
 
-These are independent implementations informed by public API concepts from futil-js, Lodash, date-fns, Radash, nano-id, pymath2 and Pareto.js; upstream source code is not copied. See licenses/UPSTREAM.md for attribution.
+These are independent implementations informed by public API concepts from futil-js, Lodash, date-fns, Radash, nano-id, pymath2, Pareto.js, mljs and Dojo; upstream source code is not copied. See licenses/UPSTREAM.md for attribution.
 
 ## Serialization and I/O
 
@@ -205,16 +222,9 @@ NPY/NPZ, Arrow, Parquet, SQLite and dataframe-specific serialization are not
 implemented by this utility module; they belong in future specialized
 components when CrossJS has the corresponding data structures.
 
-## Tensor utilities
+## Unified machine-learning and tensor utilities
 
-`crossjs/util/tensor` is a separate subpath; `crossjs/util` does not re-export it. It holds shape
-(`sizeFromShape`, `computeStrides`, `squeezeShape`), broadcasting (`assertAndGetBroadcastShape`),
-axis, concatenation, dtype and batch/space layout helpers from TensorFlow.js. `types/util-tensor.d.ts`
-lists every signature. See [`vendor/tfjs/README.md`](vendor/tfjs/README.md) for the source and licence.
-
-## Machine learning math
-
-`crossjs/util/ml` is a separate subpath; `crossjs/util` does not re-export it. `types/util-ml.d.ts`
+`crossjs/util/ml` is the canonical combined entry point for both numerical ML helpers and tensor shape/layout utilities. The old `crossjs/util/tensor` subpath remains a compatibility alias to the same merged surface. `types/util-ml.d.ts`
 lists every signature. Give `softmax`, `log_softmax` and `medianFilter` floating-point or typed
 input as declared. `Random` is reproducible and must not be used for secrets. See
 [`vendor/transformers/README.md`](vendor/transformers/README.md) for the source and licence.
