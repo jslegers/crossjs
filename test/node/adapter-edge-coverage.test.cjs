@@ -128,3 +128,65 @@ test('util debuglog is inert and type predicates identify built-ins', async () =
   assert.equal(util.types.isPromise(Promise.resolve()), true);
   assert.equal(util.types.isPromise({}), false);
 });
+
+test('process fallback provides FIFO nextTick, monotonic timing and Node-shaped helpers in CJS and ESM', async () => {
+  const fs = require('node:fs');
+  const cjsSource = fs.readFileSync(require.resolve('../../src/node/process.cjs'), 'utf8');
+  const esmSource = fs.readFileSync(require.resolve('../../src/node/process.mjs'), 'utf8').replace('export default module.exports;', 'globalThis.__process = module.exports;');
+  function load(source, esm) {
+    const sandbox = {
+      Promise, Date, Array, Object, Number, Math, Set, BigInt, Reflect,
+      TypeError, Error, console: { warn() {} }, setTimeout, queueMicrotask,
+      navigator: { userAgent: 'CrossJS test runtime' },
+      performance: { now: (() => { let n = 100; return () => ++n; })(), memory: { totalJSHeapSize: 12, usedJSHeapSize: 5 } },
+      globalThis: null
+    };
+    if (!esm) sandbox.module = { exports: {} };
+    sandbox.globalThis = sandbox;
+    vm.runInNewContext(source, sandbox);
+    return esm ? sandbox.__process : sandbox.module.exports;
+  }
+  for (const [kind, source, esm] of [['cjs', cjsSource, false], ['esm', esmSource, true]]) {
+    const facade = load(source, esm);
+    assert.equal(facade.browser, true, kind);
+    assert.equal(facade.platform, 'browser', kind);
+    assert.equal(facade.cwd(), '/', kind);
+    assert.equal(Object.getPrototypeOf(facade.env), null, kind);
+    assert.equal(facade.stdin, null, kind);
+    assert.equal(facade.stdout, null, kind);
+    assert.equal(facade.stderr, null, kind);
+    assert.equal(facade.umask(), 0, kind);
+    assert.deepEqual(facade.cpuUsage(), { user: 0, system: 0 }, kind);
+    assert.equal(facade.memoryUsage().heapTotal, 12, kind);
+    assert.deepEqual(facade.getActiveResourcesInfo(), [], kind);
+    assert.throws(() => facade.chdir('/tmp'), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' }, kind);
+    assert.throws(() => facade.exit(0), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' }, kind);
+    assert.throws(() => facade.nextTick(null), TypeError, kind);
+    assert.throws(() => facade.hrtime([1]), TypeError, kind);
+    const ticks = [];
+    facade.nextTick(value => { ticks.push(value); facade.nextTick(() => ticks.push('nested')); }, 'first');
+    facade.nextTick(() => ticks.push('second'));
+    await new Promise(resolve => setTimeout(resolve, 0));
+    assert.deepEqual(ticks, ['first', 'second', 'nested'], kind);
+    const start = facade.hrtime();
+    const elapsed = facade.hrtime(start);
+    assert.ok(elapsed[0] >= 0 && elapsed[1] >= 0 && elapsed[1] < 1e9, kind);
+    assert.equal(typeof facade.hrtime.bigint(), 'bigint', kind);
+    assert.ok(facade.uptime() > 0, kind);
+    const symbol = Symbol('process-event');
+    const seen = [];
+    const listener = value => seen.push(value);
+    facade.once(symbol, listener);
+    assert.equal(facade.listenerCount(symbol), 1, kind);
+    assert.equal(facade.emit(symbol, 1), true, kind);
+    assert.equal(facade.emit(symbol, 2), false, kind);
+    assert.deepEqual(seen, [1], kind);
+    assert.deepEqual(facade.listeners(symbol), [], kind);
+    assert.equal(facade.eventNames().length, 0, kind);
+    assert.throws(() => facade.emit('error', new Error('unhandled')), /unhandled/, kind);
+    const warnings = [];
+    facade.on('warning', warning => warnings.push(warning.message));
+    facade.emitWarning('compat warning');
+    assert.deepEqual(warnings, ['compat warning'], kind);
+  }
+});
