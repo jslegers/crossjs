@@ -34,7 +34,8 @@ for (const feature of db.features) {
     path.join(root, 'src', domain, slug + '.js'),
     path.join(root, 'src', domain, 'cjs', slug + '.cjs')
   ];
-  if (!candidates.some(fs.existsSync)) errors.push('Feature ' + feature.id + ' is marked ' + feature.status + ' but has no implementation source');
+  const rootRegistryFeatures = new Set(['web.all', 'web.core', 'web.dom']);
+  if (!candidates.some(fs.existsSync) && !rootRegistryFeatures.has(feature.id)) errors.push('Feature ' + feature.id + ' is marked ' + feature.status + ' but has no implementation source');
 }
 for (const id of Object.keys(core.polyfills)) {
   if (!db.features.some(feature => feature.id === id)) errors.push('Registered core feature ' + id + ' is missing from compatibility.json');
