@@ -47,7 +47,8 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createFileStorage` | storage-persist | `storage-persist.js` |
 | `createFormData` | formdata | `formdata.js` |
 | `createHeaders` | headers | `headers.js` |
-| `createIdentityTransform` | streams | `streams.js` |\n| `createIndexedDB` | indexeddb | `indexeddb.js` |
+| `createIdentityTransform` | streams | `streams.js` |
+| `createIndexedDB` | indexeddb | `indexeddb.js` |
 | `createIntersectionObserver` | observers | `observers.js` |
 | `createLocks` | locks | `locks.js` |
 | `createMemoryStorage` | storage | `storage.js` |
