@@ -21,7 +21,7 @@ const include = n => { if (!harness.has(n)) harness.set(n, fs.readFileSync(path.
 
 function implementation(feature, variant) {
   if (variant === 'native') return '';
-  const file = variant === 'esm' ? feature.module.replace(/\\.cjs$/, '.mjs') : feature.module;
+  const file = variant === 'esm' ? feature.module.replace(/\.cjs$/, '.mjs') : feature.module;
   let src = fs.readFileSync(path.join(root, file), 'utf8');
   let dependencies = '';
 
