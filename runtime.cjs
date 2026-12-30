@@ -1,10 +1,3 @@
 'use strict';
-const {VirtualFS}=require('./src/runtime/virtual-fs.cjs');
-const {createWorkerClient,transfer}=require('./src/runtime/worker.cjs');
-const {createCrypto}=require('./src/runtime/crypto.cjs');
-const compression=require('./src/runtime/compression.cjs');
-const {createSandbox}=require('./src/runtime/sandbox.cjs');
-const {PackageInstaller}=require('./src/runtime/package-installer.cjs');
-const {PersistentVirtualFS}=require('./src/runtime/persistent-fs.cjs');
-const featureLoader=require('./src/runtime/feature-loader.cjs');
-module.exports={VirtualFS,createWorkerClient,transfer,createCrypto,compress:compression.compress,decompress:compression.decompress,createSandbox,PackageInstaller,PersistentVirtualFS,...featureLoader};
+// @deprecated Use crossjs/util/runtime.
+module.exports = require('./src/util/runtime/index.cjs');
