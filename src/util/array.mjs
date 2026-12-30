@@ -335,8 +335,6 @@ function covarianceXY(series,{sample=false}={}){const {x,y}=validateXY(series);i
  */
 function numSort(a,b){return a-b;}
 
-const { ArrayList } = ____collections;
-
 /**
  * Array helpers adapted from the Arrays portion of javascript.util.
  * @publicApi
