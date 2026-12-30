@@ -25,8 +25,9 @@ test("createIndexedDB adapts the persistent Node factory and respects lifecycle 
   const factory = { open() {} };
   const lifecycle = { destroy() { calls.push("destroy"); } };
   const result = await createIndexedDB({
-    target: {},
+    target: { indexedDB: { open() {} } },
     directory: "/tmp/crossjs-indexeddb-test",
+    backend: "node",
     destructible: lifecycle,
     importer: async name => {
       assert.equal(name, "indexeddb");
