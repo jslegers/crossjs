@@ -40,3 +40,35 @@ CrossJS already has a cached feature loader in `src/util/runtime/feature-loader.
 ### Cold import benchmark
 
 The performance benchmark now measures cold import time in fresh Node.js child processes for the CommonJS root, ESM root, aggregate utility entry and focused array utility entry. These are diagnostic measurements, not hard CI thresholds. Compare on the same runtime and hardware before and after each loading change.
+
+## Lazy resolution implementation (next phase)
+
+The implementation now follows a single registry source at `src/util/runtime/feature-registry.json`. The generator emits the CommonJS registry, ESM registry and static dynamic-import loader map. Both runtime resolvers consume those generated artifacts, so feature status, domains, module targets, global names and installer adapters no longer live in separate hand-maintained feature tables.
+
+### CommonJS root
+
+- Importing `crossjs` loads the registry and resolver only; feature implementation modules are not required until a compatibility export or selected installer is accessed.
+- `detect()` and `capabilities()` use registry metadata and native property probes. They do not load fallback modules.
+- `install()` and `installAsync()` check native capabilities before resolving fallback implementations. Existing native globals are retained.
+- Root compatibility exports and `polyfills` remain enumerable, synchronous properties. Their getters resolve the corresponding implementation on first access.
+
+### ESM contract
+
+Synchronous named ESM exports cannot transparently defer their backing module imports until a later property read: the module graph must be linked before evaluation. To avoid breaking the established root exports, the existing `crossjs` ESM entry remains the synchronous compatibility surface.
+
+The additive `crossjs/lazy` entry exposes cached asynchronous `loadFeature`, `loadFeatures` and `installFeature` operations. Its generated loader map contains literal dynamic-import closures, so importing the resolver does not evaluate the feature modules. Consumers needing a synchronous API and minimal startup should use the existing focused component subpaths.
+
+### Utility aggregation
+
+The CommonJS `crossjs/util` aggregate is now a Proxy-backed namespace using a generated export-to-module index. It preserves the flattened export names and spread-order collision behavior while loading only the module that owns the requested property. Enumerating keys does not load implementations.
+
+The existing ESM `crossjs/util` aggregate retains its synchronous named exports. The new `crossjs/util/lazy` entry provides asynchronous module-level loading and selected-module aggregation without evaluating unrelated utility modules.
+
+### Validation added
+
+- Fresh-process tests assert that CommonJS root import and capability detection do not evaluate ES, Node or Web implementations.
+- Native-feature installation tests assert that an already-present native feature does not load its fallback.
+- Utility tests assert that enumeration remains complete, a selected utility loads its owning module, and unrelated GPU/I/O modules remain unloaded.
+- ESM and CommonJS registry parity remains tested; ESM loader tests cover asynchronous module caching and installation.
+
+Run `npm run test:generated`, `npm run test:runtime-features`, `npm run test:util`, `npm run test:esm` and `npm run bench:performance`. Browser CI should continue to run the existing Chromium/Firefox/WebKit compatibility suites. No cross-runtime speedup is claimed until CI and benchmark results are available on the target environments.
