@@ -142,17 +142,57 @@ function getGlobal() {
 }
 
 /**
- * Detect registered features against the current global environment.
+ * Detect registered native capabilities against a supplied realm or the current global environment.
+ * A true result indicates API presence only; it does not assert behavioral conformance.
+ * @param {Object} [target] Realm-like object to inspect.
  * @publicApi
  * @function detect
  * @returns {Object<string,boolean>} Feature detection map.
  */
+
+function isNodeRuntime(g) {
+  return !!(g && g.process && g.process.versions && typeof g.process.versions.node === 'string');
+}
+
+function hasWebCore(g) {
+  return !!(g &&
+    typeof g.AbortController === 'function' &&
+    typeof g.AbortSignal === 'function' &&
+    typeof g.TextEncoder === 'function' &&
+    typeof g.TextDecoder === 'function' &&
+    typeof g.URL === 'function' &&
+    typeof g.URLSearchParams === 'function' &&
+    typeof g.fetch === 'function' &&
+    typeof g.Headers === 'function' &&
+    typeof g.Request === 'function' &&
+    typeof g.Response === 'function' &&
+    typeof g.ReadableStream === 'function' &&
+    typeof g.WritableStream === 'function' &&
+    typeof g.TransformStream === 'function');
+}
+
+function hasWebAll(g) {
+  return hasWebCore(g) && typeof g.Blob === 'function' &&
+    typeof g.File === 'function' && typeof g.FormData === 'function';
+}
+
+function detectFeature(name, feature, g) {
+  if (name === 'web.all') return hasWebAll(g);
+  if (name === 'web.core') return hasWebCore(g);
+  if (name === 'web.dom') return !!(g && g.document &&
+    typeof g.document.createElement === 'function');
+  if (name.indexOf('node.') === 0) return isNodeRuntime(g);
+  if (typeof feature.detect === 'function') {
+    try { return !!feature.detect(g); } catch (_) { return false; }
+  }
+  return false;
+}
+
 function detect(target) {
   var g = target || getGlobal();
   var result = {};
   Object.keys(polyfills).forEach(function (key) {
-    var p = polyfills[key];
-    result[key] = typeof p.detect === 'function' ? p.detect(g) : false;
+    result[key] = detectFeature(key, polyfills[key], g);
   });
   return result;
 }
@@ -228,22 +268,24 @@ function uninstall(options) {
 
 /**
  * Report environment and native API availability.
+ * @param {Object} [target] Realm-like object to inspect.
  * @publicApi
  * @function capabilities
  * @returns {Object} Environment, feature and native capability report.
  */
-function capabilities() {
-  var g = getGlobal();
+function capabilities(target) {
+  var g = target || getGlobal();
+  var node = isNodeRuntime(g);
   return {
     version: version,
-    environment: typeof process !== 'undefined' && process.versions && process.versions.node ? 'node' :
-      (typeof document !== 'undefined' ? 'browser' : 'unknown'),
-    features: detect(),
+    environment: node ? 'node' : (g.document ? 'browser' : 'unknown'),
+    features: detect(g),
     native: {
       fetch: typeof g.fetch === 'function',
       streams: typeof g.ReadableStream === 'function',
       crypto: !!(g.crypto && g.crypto.subtle),
-      filesystem: typeof process !== 'undefined' && !!(process.versions && process.versions.node)
+      webAssembly: typeof g.WebAssembly === 'object',
+      filesystem: node
     }
   };
 }

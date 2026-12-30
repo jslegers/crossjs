@@ -6,7 +6,16 @@
       "partial": "A deliberately limited compatibility subset exists.",
       "planned": "No implementation is currently registered."
     },
-    "compatibility": "Only explicitly tested runtime/version combinations may be marked verified."
+    "compatibility": "Only explicitly tested runtime/version combinations may be marked verified.",
+    "featureDetection": {
+      "meaning": "A true feature-detection result means the target exposes the corresponding native capability. ECMAScript detectors inspect relevant built-ins, except es.core-js which checks the bundle marker; Node feature ids indicate a Node runtime with its built-in modules; Web ids inspect native Web API constructors. Aggregate web.all, web.core and web.dom results require their documented native API sets.",
+      "aggregate": {
+        "web.core": "AbortController, AbortSignal, TextEncoder, TextDecoder, URL, URLSearchParams, Fetch constructors and all three Streams constructors.",
+        "web.all": "web.core plus Blob, File and FormData.",
+        "web.dom": "document.createElement."
+      },
+      "caveat": "Detection is capability presence, not a conformance claim. Use unit and upstream conformance results for behavioral verification."
+    }
   },
   "features": [
     {
@@ -18,7 +27,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.object.hasOwn",
@@ -29,7 +39,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.string.replaceAll",
@@ -40,7 +51,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.promise.withResolvers",
@@ -51,7 +63,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "node.events",
@@ -62,7 +75,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "node.buffer",
@@ -73,7 +87,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "web.text-encoding",
@@ -84,7 +99,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "node.path",
@@ -95,7 +111,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "node.timers",
@@ -106,7 +123,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "node.util",
@@ -117,7 +135,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "node.process",
@@ -128,7 +147,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "node.stream",
@@ -139,7 +159,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "node.crypto",
@@ -150,7 +171,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "not-implemented"
     },
     {
       "id": "node.os",
@@ -161,7 +183,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "node.assert",
@@ -172,7 +195,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "node.querystring",
@@ -183,7 +207,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "node.diagnostics-channel",
@@ -194,7 +219,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "node.string-decoder",
@@ -205,7 +231,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "web.abort-controller",
@@ -216,7 +243,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "web.fetch",
@@ -227,7 +255,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "web.url",
@@ -238,7 +267,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "web.blob",
@@ -249,7 +279,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "web.form-data",
@@ -260,7 +291,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "web.streams",
@@ -271,7 +303,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "web.structured-clone",
@@ -282,7 +315,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.array.toReversed",
@@ -293,7 +327,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.array.toSorted",
@@ -304,7 +339,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.array.toSpliced",
@@ -315,7 +351,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.array.with",
@@ -326,7 +363,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.object.groupBy",
@@ -337,7 +375,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.map.groupBy",
@@ -348,7 +387,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.promise.try",
@@ -359,7 +399,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.iterator-helpers",
@@ -370,7 +411,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "node.readline",
@@ -381,7 +423,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "node-runtime"
     },
     {
       "id": "es.array.classic",
@@ -392,7 +435,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.object.classic",
@@ -403,7 +447,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.number.math",
@@ -414,7 +459,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.string.classic",
@@ -425,7 +471,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.function.bind",
@@ -436,7 +483,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "es.core-js",
@@ -447,7 +495,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "bundle-marker"
     },
     {
       "id": "web.all",
@@ -458,7 +507,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "web.core",
@@ -469,7 +519,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     },
     {
       "id": "web.dom",
@@ -480,7 +531,8 @@
       "support": {
         "node": {},
         "browsers": {}
-      }
+      },
+      "detection": "native-api"
     }
   ]
 }

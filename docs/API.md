@@ -303,7 +303,11 @@ Snapshot-backed persistent VirtualFS adapter.
 **Module:** `src/index`
 **Source:** `src/index.cjs`
 
-Report environment and native API availability.
+Report environment and native API availability for the supplied realm or current global environment.
+
+**Parameters**
+
+- `{Object} [target] Realm-like object to inspect.`
 
 **Returns:** {Object} Environment, feature and native capability report.
 
@@ -312,7 +316,11 @@ Report environment and native API availability.
 **Module:** `src/index`
 **Source:** `src/index.cjs`
 
-Detect registered features against the current global environment.
+Detect registered native capabilities against a supplied realm or the current global environment. A true result indicates API presence only; it does not assert behavioral conformance.
+
+**Parameters**
+
+- `{Object} [target] Realm-like object to inspect.`
 
 **Returns:** {Object<string,boolean>} Feature detection map.
 
