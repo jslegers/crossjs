@@ -195,8 +195,11 @@ function nativeGlobal(name, g) {
 }
 function nativeAvailable(entry, g) {
   if (entry.native) {
-    const value = valueAtPath(g, entry.native);
-    return entry.native === '__core-js_shared__' ? !!value : typeof value === 'function';
+    const paths = Array.isArray(entry.native) ? entry.native : [entry.native];
+    return paths.every((path) => {
+      const value = valueAtPath(g, path);
+      return path === '__core-js_shared__' ? !!value : typeof value === 'function';
+    });
   }
   return !!(entry.globals && entry.globals.length) && entry.globals.every((name) => nativeGlobal(name, g));
 }
