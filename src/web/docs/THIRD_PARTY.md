@@ -51,7 +51,7 @@ Large incomplete browser engine reimplementation; use external if needed.
 - GPU.js remains an optional consumer dependency to avoid imposing native graphics toolchains on all installations.
 
 ### IndexedDB — https://github.com/bigeasy/indexeddb
-- **Package:** `indexeddb`
+- **Package:** `indexeddb` 0.0.1
 - **License:** MIT
 - **Used for:** Optional persistent Node.js IndexedDB-compatible backend. Browser environments continue to use their native IndexedDB implementation.
-- The upstream Node backend also requires `destructible`; consumers opt in by installing both packages.
+- The upstream Node backend also requires `destructible`; consumers opt in by installing both packages. Its upstream manifest includes a substantial legacy dependency tree (including jsdom), so it is intentionally not installed by CrossJS.
