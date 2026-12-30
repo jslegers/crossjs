@@ -1,0 +1,42 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
+const path = require('node:path');
+
+test('CommonJS root import and detection do not evaluate component implementations', () => {
+  const root = path.resolve(__dirname, '..');
+  const source = `
+    const api = require('./index.cjs');
+    const loadedComponents = () => Object.keys(require.cache).filter(file =>
+      /\\/src\\/(?:es|node|web)\\//.test(file)
+    );
+    if (loadedComponents().length) throw new Error('component modules loaded during root import: ' + loadedComponents());
+    api.detect();
+    api.capabilities();
+    if (loadedComponents().length) throw new Error('component modules loaded during detection: ' + loadedComponents());
+    if (typeof api.URL !== 'function') throw new Error('URL export was not resolved');
+    const loaded = loadedComponents();
+    if (loaded.length !== 1 || !loaded[0].endsWith('/src/web/polyfills/url.cjs')) {
+      throw new Error('unexpected modules loaded by URL access: ' + loaded);
+    }
+  `;
+  const result = spawnSync(process.execPath, ['-e', source], { cwd: root, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+});
+
+test('CommonJS installer skips a native ECMAScript feature without loading its fallback', () => {
+  const root = path.resolve(__dirname, '..');
+  const source = `
+    const api = require('./index.cjs');
+    const before = Object.keys(require.cache);
+    const result = api.install({ features: ['es.array.at'], global: { Array } });
+    const after = Object.keys(require.cache);
+    if (!result.installed.includes('es.array.at')) throw new Error('feature not acknowledged');
+    if (after.some(file => !before.includes(file) && file.endsWith('/src/es/array-at.cjs'))) {
+      throw new Error('native Array.prototype.at fallback was loaded');
+    }
+  `;
+  const result = spawnSync(process.execPath, ['-e', source], { cwd: root, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+});
