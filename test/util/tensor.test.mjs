@@ -33,6 +33,7 @@ const sourceBuild = await build({
   platform: 'neutral',
   target: 'es2018',
   sourcemap: 'inline',
+  sourceRoot: '../../../../',
   legalComments: 'none',
   plugins: [{
     name: 'transformer-util-base',
