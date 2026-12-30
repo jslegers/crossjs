@@ -172,3 +172,5 @@ export declare function filterXY<X,Y>(series:XYSeries<X,Y>, predicate:(x:X,y:Y,i
 export declare function maxXY<X,Y extends number>(series:XYSeries<X,Y>):{x:X;y:Y;index:number}|null;
 export declare function covarianceXY(series:XYSeries<number,number>, options?:{sample?:boolean}):number|null;
 export declare function numSort(a:number,b:number):number;
+
+export * from './util-crypto.d.ts';
