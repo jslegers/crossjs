@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 149.
+Public API entries: 150.
 
 ### Function: `decompressBzip2`
 
@@ -977,6 +977,30 @@ Memoize synchronous results in a bounded LRU cache.
 - `{Function} [keyOf]`
 
 **Returns:** {Function}
+### Class: `Destructible`
+
+**Module:** `util.destructible`
+**Source:** `src/util/destructible.cjs`
+
+Structured asynchronous lifecycle and cancellation coordinator. This Node.js utility is available through the dedicated util/destructible subpath so importing the cross-platform util aggregate remains browser-safe.
+
+**Parameters**
+
+- `{Function} [tracer]`
+- `{number} [timeout=1000]`
+- `{object} [options]`
+- `{string} id`
+
+**Returns:** {Destructible}
+
+**Example**
+
+```js
+const lifecycle = new Destructible('server');
+lifecycle.destruct(() => server.close());
+await lifecycle.promise;
+```
+
 ### Module: `util.function`
 
 **Module:** `util.function`
