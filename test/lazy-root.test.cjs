@@ -9,7 +9,7 @@ test('CommonJS root import and detection do not evaluate component implementatio
   const source = `
     const api = require('./index.cjs');
     const loadedComponents = () => Object.keys(require.cache).filter(file =>
-      /\\/src\\/(?:es|node|web)\\//.test(file)
+      file.includes('/src/es/') || file.includes('/src/node/') || file.includes('/src/web/')
     );
     if (loadedComponents().length) throw new Error('component modules loaded during root import: ' + loadedComponents());
     api.detect();
