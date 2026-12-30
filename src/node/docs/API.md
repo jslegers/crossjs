@@ -39,13 +39,13 @@ Node fs adapter for VirtualFS, including promise and stream helpers.
 **Module:** `node.os`
 **Source:** `src/node/os.cjs`
 
-Native Node.js operating-system API passthrough. Exposes the complete host `node:os` surface and reports actual host information.
+Native Node.js operating-system compatibility adapter. Exposes the complete host OS API without synthesizing machine information.
 ### Module: `node.path`
 
 **Module:** `node.path`
 **Source:** `src/node/path.cjs`
 
-Native Node.js path API passthrough. Exposes the complete host `node:path` surface, including platform-specific `posix` and `win32` namespaces.
+Native Node.js path compatibility adapter. Exposes the complete platform-aware Node path API, including posix and win32.
 ### Module: `node.process`
 
 **Module:** `node.process`
