@@ -26,8 +26,8 @@ export function webGpuSupport(target = globalThis) {
 }
 
 /**
- * Try to load a Dawn-backed Node binding (npm package webgpu from dawn-gpu/node-webgpu).
- * Does not download or vendor native binaries.
+ * Load the CrossJS-vendored Dawn wrapper and local platform binary.
+ * No external package installation or runtime download is performed.
  */
 export async function tryLoadDawn() {
   const dawn = await loadDawn();
@@ -36,7 +36,7 @@ export async function tryLoadDawn() {
     source: null,
     kind: null,
     error:
-      "No supported CrossJS Dawn binary is available for this Node platform " +
+      "No supported CrossJS Dawn binary is available for this Node platform. " +
       "Dawn native artifacts are not yet included in this repository."
   };
 }
@@ -77,9 +77,9 @@ export async function resolveWebGpu(target = globalThis, options = {}) {
       adapter: null,
       dawnInternalized: false,
       error:
-        "WebGPU unavailable. Dawn/wgpu are native and not internalized. " +
-        "Browser: use Chromium/Firefox with WebGPU. Node: npm install webgpu (Dawn) " +
-        "or use external Playwright + Chromium. See src/web/docs/STRATEGY.md"
+        "WebGPU unavailable. The Dawn wrapper is vendored, but native artifacts are not yet packaged. " +
+        "Use browser navigator.gpu or a supported CrossJS Dawn binary on Node; GPU drivers remain a host requirement. " +
+        "See src/web/docs/STRATEGY.md"
     };
   }
 
