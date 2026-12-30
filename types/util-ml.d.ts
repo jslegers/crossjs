@@ -48,3 +48,5 @@ export declare function hanning(length: number): Float64Array;
 export declare function hamming(length: number): Float64Array;
 export declare function window_function(windowLength: number, name: 'boxcar' | 'hann' | 'hann_window' | 'hamming' | 'povey', options?: { periodic?: boolean; frame_length?: number | null; center?: boolean }): Float64Array;
 export declare function mel_filter_bank(frequencyBins: number, melFilters: number, minFrequency: number, maxFrequency: number, samplingRate: number, norm?: 'slaney' | null, melScale?: string, triangularizeInMelSpace?: boolean): number[][];
+
+export * from './util-tensor.d.ts';
