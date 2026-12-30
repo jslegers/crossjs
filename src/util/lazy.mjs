@@ -30,13 +30,14 @@ export async function loadUtilModule(name) {
     const pending = loader().catch(error => { cache.delete(name); throw error; });
     cache.set(name, pending);
   }
-  return cache.get(name);
+  const loaded = await cache.get(name);
+  return loaded && loaded.default !== undefined ? loaded.default : loaded;
 }
 
 /** Load and merge only the requested utility modules, preserving aggregator precedence. */
 export async function loadUtils(names) {
   const selected = names === undefined ? utilModules : (Array.isArray(names) ? names : [names]);
   const loaded = await Promise.all(selected.map(loadUtilModule));
-  return Object.assign({}, ...loaded.map(({ default: _default, ...named }) => named));
+  return Object.assign({}, ...loaded);
 }
 export default { utilModules, loadUtilModule, loadUtils };
