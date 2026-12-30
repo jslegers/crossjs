@@ -870,6 +870,30 @@ Shared adapters for host-provided Web Crypto; CrossJS does not implement cryptog
 **Source:** `src/util/date.cjs`
 
 Standalone date utilities.
+### Class: `Destructible`
+
+**Module:** `util.destructible`
+**Source:** `src/util/destructible.cjs`
+
+Structured asynchronous lifecycle and cancellation coordinator. This Node.js utility is available through the dedicated util/destructible subpath so importing the cross-platform util aggregate remains browser-safe.
+
+**Parameters**
+
+- `{Function} [tracer] Optional trace callback.`
+- `{number} [timeout=1000] Scram timeout in milliseconds.`
+- `{object} [options] Lifecycle options.`
+- `{string} id Unique lifecycle identifier.`
+
+**Returns:** {Destructible}
+
+**Example**
+
+```js
+const lifecycle = new Destructible('server');
+lifecycle.destruct(() => server.close());
+await lifecycle.promise;
+```
+
 ### Class: `CancelError`
 
 **Module:** `util.errors`
@@ -977,30 +1001,6 @@ Memoize synchronous results in a bounded LRU cache.
 - `{Function} [keyOf]`
 
 **Returns:** {Function}
-### Class: `Destructible`
-
-**Module:** `util.destructible`
-**Source:** `src/util/destructible.cjs`
-
-Structured asynchronous lifecycle and cancellation coordinator. This Node.js utility is available through the dedicated util/destructible subpath so importing the cross-platform util aggregate remains browser-safe.
-
-**Parameters**
-
-- `{Function} [tracer]`
-- `{number} [timeout=1000]`
-- `{object} [options]`
-- `{string} id`
-
-**Returns:** {Destructible}
-
-**Example**
-
-```js
-const lifecycle = new Destructible('server');
-lifecycle.destruct(() => server.close());
-await lifecycle.promise;
-```
-
 ### Module: `util.function`
 
 **Module:** `util.function`
@@ -1017,7 +1017,7 @@ Create a GPU.js instance using CrossJS's bundled implementation.
 **Parameters**
 
 - `{object} [options]`
-- `{(specifier:string)=>Promise<any>} [importer]`
+- `{(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.`
 
 **Returns:** {Promise<GPU>}
 ### Function: `createGPUMock`
@@ -1029,10 +1029,10 @@ Create a deterministic CPU-backed GPU.js-compatible mock kernel.
 
 **Parameters**
 
-- `{Function} fn`
-- `{object} [settings]`
+- `{Function} fn Kernel function.`
+- `{object} [settings] gpu-mock.js kernel settings.`
 
-**Returns:** {Function}
+**Returns:** {Function} Mock kernel with GPU.js-compatible helper methods.
 
 ### Function: `gpuMock`
 
