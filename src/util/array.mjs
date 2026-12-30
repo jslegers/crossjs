@@ -375,9 +375,10 @@ class Arrays {
 
 
 
-function arrayToLength(v){const n=Number(v);if(Number.isNaN(n)||n<=0)return 0;if(n===Infinity)return Number.MAX_SAFE_INTEGER;return Math.min(Math.floor(n),Number.MAX_SAFE_INTEGER);}
+function arrayToNumber(value){return +value;}
+function arrayToLength(v){const n=arrayToNumber(v);if(Number.isNaN(n)||n<=0)return 0;if(n===Infinity)return Number.MAX_SAFE_INTEGER;return Math.min(Math.floor(n),Number.MAX_SAFE_INTEGER);}
 function arrayToObject(v,n){if(v===null||v===undefined)throw new TypeError(n+' called on null or undefined');return Object(v);}
-const arrayAtMethod={at(index){const o=arrayToObject(this,'Array.prototype.at'),len=arrayToLength(o.length);let k=Math.trunc(Number(index))||0;if(k<0)k+=len;return k<0||k>=len?undefined:o[k];}}.at;
+const arrayAtMethod={at(index){const o=arrayToObject(this,'Array.prototype.at'),len=arrayToLength(o.length);let k=Math.trunc(arrayToNumber(index))||0;if(k<0)k+=len;return k<0||k>=len?undefined:o[k];}}.at;
 /**
  * Return the value at a positive or negative array-like index.
  * @publicApi
@@ -409,7 +410,7 @@ const arrayToSortedMethod={toSorted(compareFn){if(compareFn!==undefined&&typeof 
  * @returns {Array<unknown>}
  */
 function arrayToSorted(receiver,compareFn){return arrayToSortedMethod.call(receiver,compareFn);}
-const arrayToSplicedMethod={toSpliced(start,skipCount){const o=arrayToObject(this,'Array.prototype.toSpliced'),len=arrayToLength(o.length),r=Math.trunc(Number(start))||0,from=r<0?Math.max(len+r,0):Math.min(r,len),inserted=Math.max(arguments.length-2,0);let skip=0;if(arguments.length===1)skip=len-from;else if(arguments.length>1)skip=Math.min(Math.max(Math.trunc(Number(skipCount))||0,0),len-from);const size=len+inserted-skip;if(size>Number.MAX_SAFE_INTEGER)throw new TypeError('Resulting array is too long');const out=new Array(size);let k=0,i;for(;k<from;k++)out[k]=o[k];for(i=0;i<inserted;i++)out[k++]=arguments[i+2];for(i=from+skip;k<size;i++)out[k++]=o[i];return out;}}.toSpliced;
+const arrayToSplicedMethod={toSpliced(start,skipCount){const o=arrayToObject(this,'Array.prototype.toSpliced'),len=arrayToLength(o.length),r=Math.trunc(arrayToNumber(start))||0,from=r<0?Math.max(len+r,0):Math.min(r,len),inserted=Math.max(arguments.length-2,0);let skip=0;if(arguments.length===1)skip=len-from;else if(arguments.length>1)skip=Math.min(Math.max(Math.trunc(arrayToNumber(skipCount))||0,0),len-from);const size=len+inserted-skip;if(size>Number.MAX_SAFE_INTEGER)throw new TypeError('Resulting array is too long');const out=new Array(size);let k=0,i;for(;k<from;k++)out[k]=o[k];for(i=0;i<inserted;i++)out[k++]=arguments[i+2];for(i=from+skip;k<size;i++)out[k++]=o[i];return out;}}.toSpliced;
 /**
  * Return a spliced copy of an array-like value.
  * @publicApi
@@ -421,7 +422,7 @@ const arrayToSplicedMethod={toSpliced(start,skipCount){const o=arrayToObject(thi
  * @returns {Array<unknown>}
  */
 function arrayToSpliced(receiver){return arrayToSplicedMethod.apply(receiver,Array.prototype.slice.call(arguments,1));}
-const arrayWithMethod={with(index,value){const o=arrayToObject(this,'Array.prototype.with'),len=arrayToLength(o.length),r=Math.trunc(Number(index))||0,k=r<0?len+r:r;if(k<0||k>=len)throw new RangeError('Invalid index');const out=new Array(len);for(let i=0;i<len;i++)out[i]=i===k?value:o[i];return out;}}.with;
+const arrayWithMethod={with(index,value){const o=arrayToObject(this,'Array.prototype.with'),len=arrayToLength(o.length),r=Math.trunc(arrayToNumber(index))||0,k=r<0?len+r:r;if(k<0||k>=len)throw new RangeError('Invalid index');const out=new Array(len);for(let i=0;i<len;i++)out[i]=i===k?value:o[i];return out;}}.with;
 /**
  * Return a copy with one indexed value replaced.
  * @publicApi
@@ -437,8 +438,8 @@ function arrayForEach(callback,thisArg){const o=arrayToObject(this,'Array.protot
 function arrayMap(callback,thisArg){const o=arrayToObject(this,'Array.prototype.map'),len=arrayToLength(o.length),out=new Array(len);if(typeof callback!=='function')throw new TypeError('callback must be a function');for(let i=0;i<len;i++)if(i in o)out[i]=callback.call(thisArg,o[i],i,o);return out;}
 function arraySome(callback,thisArg){const o=arrayToObject(this,'Array.prototype.some'),len=arrayToLength(o.length);if(typeof callback!=='function')throw new TypeError('callback must be a function');for(let i=0;i<len;i++)if(i in o&&callback.call(thisArg,o[i],i,o))return true;return false;}
 function arrayEvery(callback,thisArg){const o=arrayToObject(this,'Array.prototype.every'),len=arrayToLength(o.length);if(typeof callback!=='function')throw new TypeError('callback must be a function');for(let i=0;i<len;i++)if(i in o&&!callback.call(thisArg,o[i],i,o))return false;return true;}
-function arrayIndexOf(search,from){const o=arrayToObject(this,'Array.prototype.indexOf'),len=arrayToLength(o.length);if(!len)return -1;let i=Number(from)||0;i=i===Infinity?len:i===-Infinity?0:(i<0?Math.ceil(i):Math.floor(i));if(i<0)i=Math.max(len+i,0);for(;i<len;i++)if(i in o&&o[i]===search)return i;return -1;}
-function arrayLastIndexOf(search,from){const o=arrayToObject(this,'Array.prototype.lastIndexOf'),len=arrayToLength(o.length);if(!len)return -1;let i=from===undefined?len-1:Number(from);i=i===Infinity?len-1:i===-Infinity?-1:(i<0?Math.ceil(i):Math.floor(i));if(i<0)i=len+i;for(i=Math.min(i,len-1);i>=0;i--)if(i in o&&o[i]===search)return i;return -1;}
+function arrayIndexOf(search,from){const o=arrayToObject(this,'Array.prototype.indexOf'),len=arrayToLength(o.length);if(!len)return -1;let i=arrayToNumber(from)||0;i=i===Infinity?len:i===-Infinity?0:(i<0?Math.ceil(i):Math.floor(i));if(i<0)i=Math.max(len+i,0);for(;i<len;i++)if(i in o&&o[i]===search)return i;return -1;}
+function arrayLastIndexOf(search,from){const o=arrayToObject(this,'Array.prototype.lastIndexOf'),len=arrayToLength(o.length);if(!len)return -1;let i=from===undefined?len-1:arrayToNumber(from);i=i===Infinity?len-1:i===-Infinity?-1:(i<0?Math.ceil(i):Math.floor(i));if(i<0)i=len+i;for(i=Math.min(i,len-1);i>=0;i--)if(i in o&&o[i]===search)return i;return -1;}
 function arrayReduce(callback){const o=arrayToObject(this,'Array.prototype.reduce'),len=arrayToLength(o.length);if(typeof callback!=='function')throw new TypeError('callback must be a function');let i=0,a;if(arguments.length>1)a=arguments[1];else{while(i<len&&!(i in o))i++;if(i>=len)throw new TypeError('Reduce of empty array with no initial value');a=o[i++];}for(;i<len;i++)if(i in o)a=callback(a,o[i],i,o);return a;}
 function arrayReduceRight(callback){const o=arrayToObject(this,'Array.prototype.reduceRight'),len=arrayToLength(o.length);if(typeof callback!=='function')throw new TypeError('callback must be a function');let i=len-1,a;if(arguments.length>1)a=arguments[1];else{while(i>=0&&!(i in o))i--;if(i<0)throw new TypeError('Reduce of empty array with no initial value');a=o[i--];}for(;i>=0;i--)if(i in o)a=callback(a,o[i],i,o);return a;}
 function arrayFind(callback,thisArg){const o=arrayToObject(this,'Array.prototype.find'),len=arrayToLength(o.length);if(typeof callback!=='function')throw new TypeError('callback must be a function');for(let i=0;i<len;i++){const v=o[i];if(callback.call(thisArg,v,i,o))return v;}}
