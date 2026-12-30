@@ -14,6 +14,7 @@ const module = { exports: {} };
  * Resolve the upstream gpu-mock.js implementation in an isolated module scope.
  * @private
  */
+/* c8 ignore start -- upstream gpu-mock.js implementation */
 const mockModule = { exports: {} };
 (function (module, exports) {
 function setupArguments(args) {
@@ -294,6 +295,7 @@ module.exports = {
 
 })(mockModule, mockModule.exports);
 const upstreamGpuMock = mockModule.exports.gpuMock;
+/* c8 ignore stop */
 
 /**
  * Lazily resolve the bundled GPU.js constructor.
