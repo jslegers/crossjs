@@ -40,7 +40,11 @@ function toSpliced(receiver) {
   for (index = actualStart + actualDeleteCount; index < length; index++) result[target++] = object[index];
   return result;
 }
-function method() { return toSpliced.apply(undefined, [this].concat(Array.prototype.slice.call(arguments))); }
+const method = { toSpliced(start, deleteCount) {
+  const args = [this];
+  for (let index = 0; index < arguments.length; index++) args.push(arguments[index]);
+  return toSpliced.apply(undefined, args);
+} }.toSpliced;
 function detect(g) { return !!(g && g.Array && g.Array.prototype && typeof g.Array.prototype.toSpliced === 'function'); }
 function install(g) {
   g = g || globalThis;
