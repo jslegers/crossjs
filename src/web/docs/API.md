@@ -577,6 +577,8 @@ Native-first IndexedDB helpers with transaction completion promises and an opt-i
 ```
 Resolve native IndexedDB or optionally create the persistent Node implementation.
 The Node backend is opt-in, can be selected with backend set to node, and requires a storage directory.
+@param {{target?:object,directory?:string,backend?:'auto'|'native'|'node',destructible?:object,importer?:Function}} [options]
+@returns {Promise<{indexedDB:object,close:Function}>}
 @publicApi
 @module web.indexeddb
 ```
