@@ -22,8 +22,7 @@
     "src/util/gpu/vendor.js",
     "src/util/destructible/private/**",
     "src/util/destructible/list.cjs",
-    "src/util/destructible/destructible.cjs",
-    "src/web/webgpu/node.mjs"
+    "src/util/destructible/destructible.cjs"
   ],
   "reporter": [
     "text-summary",
