@@ -5,7 +5,7 @@ export function ensurePlatform(target?: typeof globalThis, options?: Record<stri
 export function platformMatrix(): Record<string, unknown>;
 export function resolveHttpFetch(target?: typeof globalThis): Promise<Record<string, unknown>>;
 export function resolveWebSocket(target?: typeof globalThis): Promise<Record<string, unknown>>;
-export function resolveWebGpu(target?: typeof globalThis): Promise<Record<string, unknown>>;
+export function resolveWebGpu(target?: typeof globalThis, options?: Record<string, unknown>): Promise<Record<string, unknown>>;\nexport function installDawnGpu(target?: typeof globalThis, options?: string[]): Promise<Record<string, unknown>>;\nexport function installWebGpu(target?: typeof globalThis): Record<string, unknown>;\nexport function requestWebGpuDevice(adapter: any, descriptor?: Record<string, unknown>): Promise<any>;
 export function resolveWasmEngine(target?: typeof globalThis, options?: Record<string, unknown>): Promise<Record<string, unknown>>;
 export function createWasiContext(options?: Record<string, unknown>): Record<string, unknown>;
 export function runWasiModule(module: WebAssembly.Module | ArrayBuffer | Uint8Array, imports?: WebAssembly.Imports): Promise<Record<string, unknown>>;
