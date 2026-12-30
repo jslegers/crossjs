@@ -122,9 +122,9 @@ test('Snappy and LZ4 decoders handle back-references and reject malformed blocks
   assert.equal(new TextDecoder().decode(await decompressBytes(framed, 'lz4', { outputLength: 9 })), 'abcabcabc');
 
   await assert.rejects(decompressBytes(new Uint8Array([0x80]), 'snappy'), /Snappy length header/);
-  await assert.rejects(decompressBytes(new Uint8Array([3, 0x0c]), 'snappy'), /Truncated Snappy copy/);
-  await assert.rejects(decompressBytes(new Uint8Array([3, 0x04, 1]), 'snappy'), /Invalid Snappy back-reference|Snappy output length mismatch/);
-  await assert.rejects(decompressBytes(new Uint8Array([0x0f]), 'lz4_raw', { outputLength: 4 }), /Truncated LZ4 literal length/);
+  await assert.rejects(decompressBytes(new Uint8Array([3, 0x01]), 'snappy'), /Truncated Snappy copy/);
+  await assert.rejects(decompressBytes(new Uint8Array([4, 0x01, 0]), 'snappy'), /Invalid Snappy back-reference/);
+  await assert.rejects(decompressBytes(new Uint8Array([0xf0]), 'lz4_raw', { outputLength: 4 }), /Truncated LZ4 literal length/);
   await assert.rejects(decompressBytes(new Uint8Array([0x01, 0, 0]), 'lz4_raw', { outputLength: 4 }), /Invalid LZ4 offset/);
 });
 
