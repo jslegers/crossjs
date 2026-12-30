@@ -148,15 +148,17 @@ Native Node.js tty API passthrough. Browser and worker consumers receive explici
 **Source:** `src/node/util.cjs`
 
 Node util compatibility layer. Provides Node-style object inspection and printf formatting, circular references, custom inspection hooks, type predicates, callback adapters, deep equality, argument parsing and MIME helpers.
-### Module: `node.zlib`
 
-**Module:** `node.zlib`
-**Source:** `src/node/zlib.cjs`
-
-Native Node.js zlib API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.worker_threads`
 
 **Module:** `node.worker_threads`
 **Source:** `src/node/worker_threads.cjs`
 
 Native Node.js worker_threads API passthrough. Browser and worker consumers receive the explicitly scoped Web Worker facade.
+### Module: `node.zlib`
+
+**Module:** `node.zlib`
+**Source:** `src/node/zlib.cjs`
+
+Native Node.js zlib API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+
