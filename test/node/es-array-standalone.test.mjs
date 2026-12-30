@@ -63,6 +63,14 @@ test('Array installers patch only the supplied realm and can be cleanly undone w
   for (const [name, feature] of features) {
     feature.install(realm);
     assert.equal(typeof RealmArray.prototype[name === 'array-at' ? 'at' : name === 'array-to-reversed' ? 'toReversed' : name === 'array-to-sorted' ? 'toSorted' : name === 'array-to-spliced' ? 'toSpliced' : name === 'array-with' ? 'with' : 'map'], 'function', name);
+    const methodName = name === 'array-at' ? 'at' : name === 'array-classic' ? 'map' : name === 'array-to-reversed' ? 'toReversed' : name === 'array-to-sorted' ? 'toSorted' : name === 'array-to-spliced' ? 'toSpliced' : 'with';
+    if (name !== 'array-classic') {
+      const method = RealmArray.prototype[methodName];
+      const expectedLength = { at: 1, toReversed: 0, toSorted: 1, toSpliced: 2, with: 2 }[methodName];
+      assert.equal(method.name, methodName);
+      assert.equal(method.length, expectedLength);
+      assert.throws(() => Reflect.construct(method, []), TypeError);
+    }
     if (feature.uninstall) feature.uninstall(realm);
   }
   assert.deepEqual(['at', 'map', 'toReversed', 'toSorted', 'toSpliced', 'with'].map(key => Array.prototype[key]), hostArrayMethods, 'host realm remains untouched');
