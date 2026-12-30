@@ -248,7 +248,7 @@ BufferCompat.copyBytesFrom = function(view, offset, length) {
   var count = length === undefined ? view.length - start : Number(length);
   if (!Number.isInteger(start) || start < 0 || start > view.length) throw new RangeError('"offset" is out of range');
   if (!Number.isInteger(count) || count < 0 || start + count > view.length) throw new RangeError('"length" is out of range');
-  return make(new Uint8Array(view.buffer, view.byteOffset + start * view.BYTES_PER_ELEMENT, count * view.BYTES_PER_ELEMENT));
+  return make(new Uint8Array(new Uint8Array(view.buffer, view.byteOffset + start * view.BYTES_PER_ELEMENT, count * view.BYTES_PER_ELEMENT)));
 };
 BufferCompat.isAscii = function(input) {
   if (!(input instanceof Uint8Array)) throw new TypeError('The "input" argument must be a Buffer or Uint8Array.');
