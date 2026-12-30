@@ -1076,7 +1076,7 @@ standards-oriented URLPattern implementation.
 
 ```
 Resolve the native URLPattern constructor when present, otherwise the
-library-owned CrossJS polyfill. This does not mutate the supplied target.
+bundled CrossJS polyfill. This does not mutate the supplied target.
 /
 ```
 
@@ -1091,15 +1091,14 @@ propagated instead of silently degrading to a weaker matcher.
 
 ### `urlpattern-full.js` (urlpattern-full)
 
-Full WHATWG URLPattern implementation backed by CrossJS's Web polyfill source (MIT).
+Full WHATWG URLPattern implementation backed by CrossJS's Web polyfill source.
 
 **Functions:** `createURLPatternFull`, `installURLPattern`
 
 #### URLPattern
 
 ```
-Full WHATWG URLPattern implementation maintained in
-src/web/polyfills/urlpattern/ and compiled as part of the Web module graph.
+Full WHATWG URLPattern implementation backed by CrossJS's Web polyfill source.
 
 @module urlpattern-full
 /
