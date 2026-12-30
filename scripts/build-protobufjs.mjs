@@ -15,7 +15,8 @@ const entryPoints = {
   minimal: path.join(upstream, 'minimal.js'),
   descriptor: path.join(upstream, 'ext/descriptor.js'),
   protojson: path.join(upstream, 'ext/protojson.js'),
-  textformat: path.join(upstream, 'ext/textformat.js')
+  textformat: path.join(upstream, 'ext/textformat.js'),
+  debug: path.join(upstream, 'ext/debug/index.js')
 };
 const browserFs = {
   name: 'protobufjs-browser-fs',

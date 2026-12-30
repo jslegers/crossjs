@@ -26,6 +26,7 @@ No upstream JavaScript package may remain a required runtime dependency. `vendor
 - `protobufjs/ext/descriptor`
 - `protobufjs/ext/protojson`
 - `protobufjs/ext/textformat`
+- `protobufjs/ext/debug`
 
 The debug extension is also present in the upstream source tree and must be reviewed for inclusion in the compatibility surface.
 
