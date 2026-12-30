@@ -40,7 +40,7 @@ test('LinkedQL PostgreSQL driver dependencies stay inside the PostgreSQL impleme
         const relativePath = relative(linkedQlSource, file).split(sep).join('/');
         assert.ok(
             relativePath.startsWith('clients/postgres/'),
-            \`PostgreSQL dependency imported outside the PostgreSQL boundary: \${relativePath} (\${imports.join(', ')})\`
+            `PostgreSQL dependency imported outside the PostgreSQL boundary: ${relativePath} (${imports.join(', ')})`
         );
         for (const dependency of imports) found.add(dependency);
     }
