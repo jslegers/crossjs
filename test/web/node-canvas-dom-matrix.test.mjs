@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { inspect } from 'node:util';
 
 const require = createRequire(import.meta.url);
-const { DOMMatrix, DOMPoint } = require('../../src/web/canvas/DOMMatrix.js');
+const { DOMMatrix, DOMPoint } = require('../../src/web/canvas/node/lib/DOMMatrix.js');
 const close = (actual, expected) => actual.forEach((value, index) => {
   assert.ok(Math.abs(value - expected[index]) < 1e-8, `index ${index}: ${value} != ${expected[index]}`);
 });
