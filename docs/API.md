@@ -2217,7 +2217,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./web/fetch` | import: `./src/web/fetch-http.js`<br>require: `./src/web/cjs/fetch-http.cjs` |
 | `./web/formdata` | import: `./src/web/formdata.js`<br>require: `./src/web/cjs/formdata.cjs` |
 | `./web/headers` | import: `./src/web/headers.js`<br>require: `./src/web/cjs/headers.cjs` |
-| `./web/indexeddb` | import: `./src/web/indexeddb.js`<br>require: `./src/web/cjs/indexeddb.cjs` |
+| `./web/indexeddb` | types: `./types/web.d.ts`<br>require: `./src/web/cjs/indexeddb.cjs`<br>import: `./src/web/indexeddb.js` |
 | `./web/locks` | import: `./src/web/locks.js`<br>require: `./src/web/cjs/locks.cjs` |
 | `./web/message-channel` | import: `./src/web/message-channel.js`<br>require: `./src/web/cjs/message-channel.cjs` |
 | `./web/node-adapters` | import: `./src/web/node-adapters.js`<br>require: `./src/web/cjs/node-adapters.cjs` |
