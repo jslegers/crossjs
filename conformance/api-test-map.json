@@ -11,7 +11,9 @@
     "test/node/fs-interoperability.test.mjs"
   ],
   "node.stream": [
-    "test/web/rc16-api.test.mjs"
+    "test/web/rc16-api.test.mjs",
+    "test/node/rc2-parity.test.mjs",
+    "test/node/stream-native-parity.test.mjs"
   ],
   "runtime.virtual-fs": [
     "test/web/runtime-foundations.test.cjs",
