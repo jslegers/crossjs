@@ -55,37 +55,48 @@ export async function deleteRecord(db, storeName, key) {
  * @publicApi
  * @module web.indexeddb
  */
-export async function createIndexedDB({ target = globalThis, directory, backend = "auto", destructible, importer = specifier => import(specifier) } = {}) {
-  if (!["auto", "native", "node"].includes(backend)) throw new TypeError("backend must be auto, native, or node");
+export async function createIndexedDB({
+  target = globalThis,
+  directory,
+  backend = "auto",
+  destructible,
+  importer = specifier => {
+    if (specifier !== "indexeddb") throw new Error("Unsupported vendored IndexedDB provider");
+    return import("../../vendor/node_modules/indexeddb/indexeddb.js");
+  }
+} = {}) {
+  if (!["auto", "native", "node"].includes(backend)) {
+    throw new TypeError("backend must be auto, native, or node");
+  }
   if (backend !== "node" && target && target.indexedDB && typeof target.indexedDB.open === "function") {
     return { indexedDB: target.indexedDB, close: async () => {} };
   }
   if (backend === "native") throw new Error("Native IndexedDB is unavailable");
   if (!directory) throw new TypeError("A directory is required for the persistent Node IndexedDB backend");
-  let indexedDBModule, lifecycle = destructible;
-  const ownsLifecycle = !lifecycle;
+
+  let indexedDBModule;
   try {
-    const indexedDBPackage = "indexeddb";
-    indexedDBModule = await importer(indexedDBPackage);
-    if (!lifecycle) {
-      const destructiblePackage = "destructible";
-      const destructibleModule = await importer(destructiblePackage);
-      const Destructible = destructibleModule.default || destructibleModule.Destructible || destructibleModule;
-      lifecycle = new Destructible("crossjs-indexeddb");
-    }
+    indexedDBModule = await importer("indexeddb");
   } catch (error) {
-    if (error && error.code === "ERR_MODULE_NOT_FOUND") {
-      throw new Error("The Node IndexedDB backend requires optional packages: npm install indexeddb destructible", { cause: error });
-    }
-    throw error;
+    const wrapped = new Error("The vendored Node IndexedDB backend could not be loaded");
+    wrapped.cause = error;
+    throw wrapped;
   }
+
   const IndexedDB = indexedDBModule.default || indexedDBModule;
-  if (!IndexedDB || typeof IndexedDB.create !== "function") throw new TypeError("The indexeddb package does not expose create()");
-  const instance = IndexedDB.create(lifecycle, directory);
+  if (!IndexedDB || typeof IndexedDB.create !== "function") {
+    throw new TypeError("The vendored indexeddb package does not expose create()");
+  }
+
+  const instance = IndexedDB.create({ directory, destructible });
+  if (!instance || typeof instance.open !== "function") {
+    throw new TypeError("The vendored indexeddb factory did not return an IndexedDB factory");
+  }
+
   return {
     indexedDB: instance,
     close: async () => {
-      if (ownsLifecycle && lifecycle && typeof lifecycle.destroy === "function") await lifecycle.destroy();
+      if (typeof instance.close === "function") await instance.close();
     }
   };
 }
