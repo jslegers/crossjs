@@ -9,6 +9,8 @@
   "types": "./types/index.d.ts",
   "files": [
     "index.cjs",
+    "lazy.cjs",
+    "lazy.mjs",
     "index.mjs",
     "browser.mjs",
     "browser.js",
@@ -87,7 +89,7 @@
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
     "bench:web:compare:node": "node bench/web/compare.mjs",
     "report:quality": "node scripts/generate-quality-report.cjs",
-    "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
+    "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs test/lazy-root.test.cjs",
     "test:util": "node scripts/run-util-tests.cjs",
     "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
     "test:io": "node --test test/io/*.test.mjs",
@@ -691,12 +693,14 @@
     "./lazy": {
       "types": "./types/lazy.d.ts",
       "require": "./lazy.cjs",
-      "import": "./lazy.mjs"
+      "import": "./lazy.mjs",
+      "browser": "./lazy.mjs"
     },
     "./util/lazy": {
       "types": "./types/util-lazy.d.ts",
       "require": "./src/util/lazy.cjs",
-      "import": "./src/util/lazy.mjs"
+      "import": "./src/util/lazy.mjs",
+      "browser": "./src/util/lazy.mjs"
     }
   },
   "sideEffects": false,
