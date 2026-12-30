@@ -26,7 +26,7 @@ for (const [kind, EventEmitter] of modules('events')) {
     assert.deepEqual(seen, [['first', 'value'], ['second', 'value']]);
     emitter.removeListeners({ alpha: [first, second], beta: first });
     assert.equal(emitter.listenerCount('alpha'), 0);
-    assert.deepEqual(emitter.getListeners(/^a/), {});
+    assert.deepEqual(Object.keys(emitter.getListeners(/^a/)), []);
     assert.equal(emitter.eventNames().includes('empty'), true);
   });
 
