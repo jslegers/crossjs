@@ -16,13 +16,21 @@ function providerFrom(target, kind, source) {
   return provider;
 }
 
-/** Return the host's native WebRTC constructors, or null when unavailable. */
+/**
+ * Return the host's native WebRTC constructors, or null when unavailable.
+ * @publicApi
+ * @module web.webrtc
+ */
 export function getWebRTC(target = globalThis) {
   if (typeof target?.RTCPeerConnection !== "function") return null;
   return providerFrom(target, "native", "host");
 }
 
-/** Whether the target exposes a usable RTCPeerConnection constructor. */
+/**
+ * Whether the target exposes a usable RTCPeerConnection constructor.
+ * @publicApi
+ * @module web.webrtc
+ */
 export function webRTCAvailable(target = globalThis) {
   return getWebRTC(target) !== null;
 }
@@ -68,7 +76,11 @@ export async function installWebRTC(target = globalThis, options = {}) {
   return provider;
 }
 
-/** Create a peer connection using the host or bundled Node provider. */
+/**
+ * Create a peer connection using the host or bundled Node provider.
+ * @publicApi
+ * @module web.webrtc
+ */
 export async function createPeerConnection(configuration = {}, options = {}) {
   const target = options.target || globalThis;
   const provider = await resolveWebRTC(target, options);
