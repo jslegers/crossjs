@@ -44,6 +44,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
+      - name: Fetch and verify the host Dawn binary
+        run: node scripts/fetch-dawn-binaries.cjs --target=linux-x64
       - run: npm run test:api
       - run: rm -rf reports/*.json reports/coverage/node-${{ matrix.node }}
       - run: npm run test:bundle
