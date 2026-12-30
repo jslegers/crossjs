@@ -8,8 +8,10 @@ const errors = [];
 const entries = Object.entries(map);
 for (const [api, tests] of entries) {
   const slug = api.split('.').slice(1).join('-').replace(/[A-Z]/g, match => '-' + match.toLowerCase());
+  const canonicalExport = './' + api.split('.').join('/');
   const hasExport = Object.keys(pkg.exports).some(name =>
-    name.endsWith('/' + slug) || name === api || (api.startsWith('runtime.') && name === './runtime'));
+    name === canonicalExport || name.endsWith('/' + slug) || name === api ||
+    (api.startsWith('runtime.') && name === './runtime'));
   if (!hasExport) errors.push(api + ': no matching package export (or documented runtime API)');
   for (const test of tests) {
     if (!fs.existsSync(path.join(root, test))) errors.push(api + ': mapped test missing: ' + test);

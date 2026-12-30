@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 33.
+Public API entries: 35.
 
 ### Module: `node.assert`
 
@@ -148,6 +148,12 @@ Native Node.js repl API passthrough. Browser and worker consumers receive explic
 **Source:** `src/node/stream.cjs`
 
 Native Node.js stream API passthrough. In Node, expose the host module unchanged. Browser and worker consumers use the explicitly scoped portable fallback through the package browser export.
+### Module: `node.stream.promises`
+
+**Module:** `node.stream.promises`
+**Source:** `src/node/stream-promises.cjs`
+
+Native Node.js stream/promises API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.string_decoder`
 
 **Module:** `node.string_decoder`
@@ -160,6 +166,12 @@ StringDecoder compatibility subset. Exports incremental decoding helpers for sup
 **Source:** `src/node/timers.cjs`
 
 Node-compatible timers with browser fallbacks. Exposes timeout, interval and immediate scheduling plus abortable Promise helpers and async interval iteration. Uses the host's native scheduling primitives. Browser handles cannot keep a process alive or expose ref/unref.
+### Module: `node.timers.promises`
+
+**Module:** `node.timers.promises`
+**Source:** `src/node/timers-promises.cjs`
+
+Native Node.js timers/promises API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.tls`
 
 **Module:** `node.tls`
