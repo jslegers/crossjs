@@ -17,10 +17,7 @@ test("URLPattern helper falls back to the vendored standards implementation", ()
 });
 
 test("URLPattern supports full pattern syntax and baseURL resolution", () => {
-  const pattern = createURLPatternFull(
-    { pathname: "/files/:name(.*)" },
-    "https://example.test"
-  );
+  const pattern = createURLPatternFull("/files/:name(.*)", "https://example.test");
   assert.equal(pattern.test("https://example.test/files/a/b.txt"), true);
   assert.equal(
     pattern.exec("https://example.test/files/a/b.txt").pathname.groups.name,
