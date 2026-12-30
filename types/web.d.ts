@@ -48,3 +48,10 @@ export const PUBLIC_API_SYMBOLS: string[];
 export const MISSING_FEATURES: string[];
 
 export * from './web-array';
+
+/** WebRTC constructors supplied by the host or bundled Node data-channel backend. */
+export function getWebRTC(target?: typeof globalThis): Record<string, any> | null;
+export function webRTCAvailable(target?: typeof globalThis): boolean;
+export function resolveWebRTC(target?: typeof globalThis, options?: { importer?: (specifier: string) => Promise<any> }): Promise<Record<string, any> | null>;
+export function installWebRTC(target?: typeof globalThis, options?: { importer?: (specifier: string) => Promise<any> }): Promise<Record<string, any> | null>;
+export function createPeerConnection(configuration?: Record<string, unknown>, options?: { target?: typeof globalThis; importer?: (specifier: string) => Promise<any> }): Promise<any>;
