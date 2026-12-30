@@ -1,7 +1,8 @@
 /**
- * Node util compatibility subset.
+ * Node util compatibility layer.
  *
- * Exports selected formatting, inspection, type and callback utility helpers.
+ * Exports Node-style inspect/format helpers, type predicates, callback adapters,
+ * argument parsing and MIME types. Runtime-specific diagnostics remain limited.
  * @module node.util
  * @publicApi
  */

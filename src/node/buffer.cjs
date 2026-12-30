@@ -1,7 +1,8 @@
 /**
- * Buffer compatibility subset.
+ * Node Buffer compatibility implementation.
  *
- * Exports a Uint8Array-backed Buffer-like class with encodings, concatenation, comparison, numeric reads/writes and JSON support.
+ * Provides typed-array-backed Buffer construction, byte encodings, memory views,
+ * numeric and BigInt accessors, searching, copying, inspection and transcode helpers.
  * @module node.buffer
  * @publicApi
  */
@@ -278,7 +279,14 @@ BufferCompat.isUtf8 = function(input) {
 BufferCompat.transcode = function(source, fromEncoding, toEncoding) {
   if (!(source instanceof Uint8Array)) throw new TypeError('"source" must be a Buffer or Uint8Array');
   var from = normalizeEncoding(fromEncoding), to = normalizeEncoding(toEncoding);
-  return BufferCompat.from(BufferCompat.from(source).toString(from), to);
+  if (['utf8', 'utf16le', 'latin1'].indexOf(from) === -1 || ['utf8', 'utf16le', 'latin1', 'ascii'].indexOf(to) === -1) throw new TypeError('Unsupported encoding for transcode');
+  var text = BufferCompat.from(source).toString(from);
+  if (to === 'ascii' || to === 'latin1') {
+    var out = BufferCompat.alloc(text.length);
+    for (var i = 0; i < text.length; i++) out[i] = text.charCodeAt(i) <= (to === 'ascii' ? 0x7f : 0xff) ? text.charCodeAt(i) : 0x3f;
+    return out;
+  }
+  return BufferCompat.from(text, to);
 };
 Object.defineProperty(BufferCompat.prototype, 'parent', { configurable: true, get: function() { return this.buffer; } });
 Object.defineProperty(BufferCompat.prototype, 'offset', { configurable: true, get: function() { return this.byteOffset; } });
@@ -382,3 +390,10 @@ if (typeof Symbol === 'function' && Symbol.for) {
   BufferCompat.prototype[Symbol.for('nodejs.util.inspect.custom')] = function() { return this.inspect(); };
 }
 BufferCompat.isBuffer = function(value) { return value instanceof Uint8Array && value instanceof BufferCompat; };
+
+BufferCompat.Buffer = BufferCompat;
+BufferCompat.SlowBuffer = function(size) { return BufferCompat.alloc(size); };
+BufferCompat.INSPECT_MAX_BYTES = 50;
+BufferCompat.transcode = BufferCompat.transcode;
+BufferCompat.isUtf8 = BufferCompat.isUtf8;
+BufferCompat.isAscii = BufferCompat.isAscii;
