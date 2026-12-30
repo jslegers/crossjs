@@ -208,10 +208,10 @@
   "node.constants": [
     "test/node/runtime-internals-native-parity.test.mjs"
   ],
-  "node.stream.promises": [
+  "node.stream-promises": [
     "test/node/runtime-internals-native-parity.test.mjs"
   ],
-  "node.stream.consumers": [
+  "node.stream-consumers": [
     "test/node/runtime-internals-native-parity.test.mjs"
   ]
 }
