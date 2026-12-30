@@ -58,7 +58,7 @@ Bigeasy ecosystem.
 | Async coordination | `avenue`, `turnstile`, `reciprocate`, `operation`, `transcript` | Async queues, serialized work, trampolines, operation lifecycles and recording/replay helpers. |
 | Iteration and MVCC | `ascension`, `constrain`, `designate`, `dilute`, `homogenize`, `mvcc`, `riffle`, `satiate`, `sequester`, `skip`, `splice`, `twiddle`, `whittle` | Ordered iteration, version filtering, iterator composition, selection and transformation. |
 | Storage and persistence | `bTree`, `magazine`, `journalist`, `writeahead`, `amalgamate`, `memento` | Async B-tree storage, page/cache management, journaling, write-ahead logs and transactional stores. |
-| Supporting utilities | `eject`, `reciprocate`, `verbatim`, `vivifyer`, `nop`, `sprintfJs`, `stacktraceParser` | Focused helper APIs used by the larger components and available for direct reuse. |
+| Supporting utilities | `eject`, `verbatim`, `vivifyer`, `nop`, `sprintfJs`, `stacktraceParser` | Focused helper APIs used by the larger components and available for direct reuse. |
 | Lifecycle | `Destructible`, `List`, `location`, `identifier` | Coordinated asynchronous cleanup and the shared low-level structures used by the lifecycle implementation. |
 
 The full pinned package versions, upstream URLs, exports, dependency roles and

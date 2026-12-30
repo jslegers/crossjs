@@ -44,7 +44,7 @@ test('Destructible and all formerly private licensed helpers are public', async 
   assert.equal(cleaned, true);
 });
 
-test('keyify uses the one canonical vendored implementation', () => {
+test('keyify uses the one canonical internalized implementation', () => {
   const vendored = require('../../src/util/bigeasy/node_modules/keyify');
   assert.equal(bigeasy.keyify, vendored);
   const first = { b: 2, a: 1 };
@@ -53,7 +53,7 @@ test('keyify uses the one canonical vendored implementation', () => {
   assert.deepEqual(bigeasy.keyify.parse(bigeasy.keyify.stringify(first)), first);
 });
 
-test('shared helper components use their canonical vendored modules', () => {
+test('shared helper components use their canonical internalized modules', () => {
   assert.equal(bigeasy.extant, require('../../src/util/bigeasy/node_modules/extant'));
   assert.equal(bigeasy.interrupt, require('../../src/util/bigeasy/node_modules/interrupt'));
   assert.equal(bigeasy.perhaps, require('../../src/util/bigeasy/node_modules/perhaps'));
