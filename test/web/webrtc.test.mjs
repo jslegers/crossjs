@@ -70,3 +70,17 @@ test("Node 18 does not attempt to load an unsupported native backend", {
   assert.equal(imported, false);
   await assert.rejects(createPeerConnection({}, { target: {} }), /Node.js 20 or newer/);
 });
+
+test("createPeerConnection forwards configuration to the resolved provider", {
+  skip: !hasNodeBackend
+}, async () => {
+  class PeerConnection {
+    constructor(configuration) { this.configuration = configuration; }
+  }
+  const configuration = { iceServers: [] };
+  const peer = await createPeerConnection(configuration, {
+    target: {},
+    importer: async () => ({ RTCPeerConnection: PeerConnection })
+  });
+  assert.deepEqual(peer.configuration, configuration);
+});
