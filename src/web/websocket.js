@@ -1,6 +1,6 @@
 /**
  * @module websocket
- * WebSocket resolution — native first, optional external Undici on Node.
+ * WebSocket resolution — native first, vendored Undici fallback on supported Node versions.
  */
 import { getExternalUndiciWebSocket } from "./http-adapters.js";
 import { cached } from "./resolver-cache.js";
@@ -22,7 +22,7 @@ export async function resolveWebSocket(target = globalThis) {
     }
     throw new Error(
       "WebSocket unavailable. Use a runtime with native WebSocket or " +
-      "install 'undici' as an optional dependency in Node."
+      "use the vendored Undici fallback (Node.js 18.17 or newer)."
     );
   });
 }
@@ -32,5 +32,5 @@ export function getWebSocket(target = globalThis) {
 }
 export function installWebSocket(target = globalThis) {
   if (typeof target.WebSocket === "function") return { installed: [] };
-  return { installed: [], note: "Use ensurePlatform() or resolveWebSocket(); Node fallback requires optional 'undici'." };
+  return { installed: [], note: "Use ensurePlatform() or resolveWebSocket(); Node fallback uses vendored Undici 6.21.3 and requires Node.js 18.17 or newer." };
 }
