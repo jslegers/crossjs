@@ -149,7 +149,7 @@ function resolveFeatures(options, fallback) {
       selected.push(...featureGroups[name]);
     }
   }
-  const names = selected.length ? selected : [...fallback];
+  const names = Array.isArray(options.features) || options.groups !== undefined ? selected : [...fallback];
   return [...new Set(names)];
 }
 
