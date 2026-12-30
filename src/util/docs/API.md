@@ -893,7 +893,6 @@ const lifecycle = new Destructible('server');
 lifecycle.destruct(() => server.close());
 await lifecycle.promise;
 ```
-
 ### Class: `CancelError`
 
 **Module:** `util.errors`
@@ -1033,7 +1032,6 @@ Create a deterministic CPU-backed GPU.js-compatible mock kernel.
 - `{object} [settings] gpu-mock.js kernel settings.`
 
 **Returns:** {Function} Mock kernel with GPU.js-compatible helper methods.
-
 ### Function: `gpuMock`
 
 **Module:** `util.gpu`
@@ -1047,7 +1045,6 @@ Upstream-compatible alias for createGPUMock.
 - `{object} [settings] gpu-mock.js kernel settings.`
 
 **Returns:** {Function} Mock kernel with GPU.js-compatible helper methods.
-
 ### Function: `loadGPUJS`
 
 **Module:** `util.gpu`
