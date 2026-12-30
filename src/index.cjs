@@ -64,6 +64,7 @@ function detectFeature(name, entry, g) {
   return nativeAvailable(entry, g);
 }
 function nativeReady(name, entry, g) {
+  if (entry.installer === 'core-js') return false;
   if (name === 'web.all' || name === 'web.core' || name === 'web.dom') return detectFeature(name, entry, g);
   if (entry.domain === 'node') return !!(entry.globals && entry.globals.length) && entry.globals.every(function (key) { return nativeGlobal(key, g); });
   return nativeAvailable(entry, g);
