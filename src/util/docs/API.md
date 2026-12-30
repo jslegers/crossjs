@@ -988,7 +988,7 @@ Standalone function utilities.
 **Module:** `util.gpu`
 **Source:** `src/util/gpu.cjs`
 
-Create a GPU.js instance.
+Create a GPU.js instance using CrossJS's bundled implementation.
 
 **Parameters**
 
@@ -996,12 +996,40 @@ Create a GPU.js instance.
 - `{(specifier:string)=>Promise<any>} [importer]`
 
 **Returns:** {Promise<GPU>}
+### Function: `createGPUMock`
+
+**Module:** `util.gpu`
+**Source:** `src/util/gpu.cjs`
+
+Create a deterministic CPU-backed GPU.js-compatible mock kernel.
+
+**Parameters**
+
+- `{Function} fn`
+- `{object} [settings]`
+
+**Returns:** {Function}
+
+### Function: `gpuMock`
+
+**Module:** `util.gpu`
+**Source:** `src/util/gpu.cjs`
+
+Create a deterministic CPU-backed GPU.js-compatible mock kernel using the upstream gpu-mock.js API.
+
+**Parameters**
+
+- `{Function} fn`
+- `{object} [settings]`
+
+**Returns:** {Function}
+
 ### Function: `loadGPUJS`
 
 **Module:** `util.gpu`
 **Source:** `src/util/gpu.cjs`
 
-Lazily load the optional GPU.js package.
+Lazily resolve the bundled GPU.js constructor.
 
 **Parameters**
 
@@ -1013,7 +1041,7 @@ Lazily load the optional GPU.js package.
 **Module:** `util.gpu`
 **Source:** `src/util/gpu.cjs`
 
-Optional GPU.js integration. GPU.js is loaded only when requested.
+CrossJS GPU.js and deterministic CPU mock integration. The upstream GPU.js runtime is vendored in this component; no runtime package resolution or network access is required.
 ### Function: `collectBytes`
 
 **Module:** `util.io`
