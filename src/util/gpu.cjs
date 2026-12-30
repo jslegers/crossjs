@@ -4,9 +4,9 @@
  * @publicApi
  * @module util.gpu
  */
-/**\n * Lazily load the optional GPU.js package.\n * @publicApi\n * @function loadGPUJS\n * @returns {Promise<object|null>}\n */\nasync function loadGPUJS() {
+/**\n * Lazily load the optional GPU.js package.\n * @publicApi\n * @function loadGPUJS\n * @returns {Promise<object|null>}\n */\nasync function loadGPUJS(importer = specifier => import(specifier)) {
   try {
-    const packageName = 'gpu.js';\n    const module = await import(packageName);
+    const packageName = 'gpu.js';\n    const module = await importer(packageName);
     const GPU = module.GPU || module.default && (module.default.GPU || module.default);
     if (typeof GPU !== 'function') throw new TypeError('gpu.js does not expose a GPU constructor');
     return { module, GPU };
