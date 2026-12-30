@@ -34,8 +34,11 @@ function nativeGlobal(name, root) {
 }
 function nativeAvailable(entry, root) {
   if (entry.native) {
-    var value = valueAtPath(root, entry.native);
-    return entry.native === '__core-js_shared__' ? !!value : typeof value === 'function';
+    var paths = Array.isArray(entry.native) ? entry.native : [entry.native];
+    return paths.every(function (path) {
+      var value = valueAtPath(root, path);
+      return path === '__core-js_shared__' ? !!value : typeof value === 'function';
+    });
   }
   if (entry.globals && entry.globals.length) return entry.globals.every(function (name) { return nativeGlobal(name, root); });
   return false;
