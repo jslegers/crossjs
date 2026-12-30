@@ -85,6 +85,11 @@ Detection describes native capability probing, not standards conformance. Node e
 - `createNodeWorker`
 - `createFileStorage`
 - `createIndexedDB`
+- `getWebRTC`
+- `webRTCAvailable`
+- `resolveWebRTC`
+- `installWebRTC`
+- `createPeerConnection`
 - `createCustomElementRegistry`
 - `attachShadow`
 - `btoaPolyfill`
