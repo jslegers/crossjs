@@ -1,9 +1,18 @@
 import test from "node:test";
-import assert from "node:assert/strict";\nimport { createRequire } from "node:module";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import { getWebGPU, webGPUAvailable, requestGPUAdapter, requestGPUDevice, createDawnGPU } from "../../src/util/webgpu.mjs";
-import { loadGPUJS } from "../../src/util/gpu.mjs";\nconst require = createRequire(import.meta.url);\nconst webgpuCjs = require("../../src/util/webgpu.cjs");\nconst gpuCjs = require("../../src/util/gpu.cjs");
+import { loadGPUJS } from "../../src/util/gpu.mjs";
+const require = createRequire(import.meta.url);
+const webgpuCjs = require("../../src/util/webgpu.cjs");
+const gpuCjs = require("../../src/util/gpu.cjs");
 
-test("GPU utility CommonJS and ESM exports remain in parity", () => {\n  assert.deepEqual(Object.keys(webgpuCjs).sort(), ["getWebGPU", "webGPUAvailable", "requestGPUAdapter", "requestGPUDevice", "loadDawn", "createDawnGPU"].sort());\n  assert.deepEqual(Object.keys(gpuCjs).sort(), ["loadGPUJS", "createGPU"].sort());\n});\n\ntest("shared WebGPU helpers resolve native providers and request adapters/devices", async () => {
+test("GPU utility CommonJS and ESM exports remain in parity", () => {
+  assert.deepEqual(Object.keys(webgpuCjs).sort(), ["getWebGPU", "webGPUAvailable", "requestGPUAdapter", "requestGPUDevice", "loadDawn", "createDawnGPU"].sort());
+  assert.deepEqual(Object.keys(gpuCjs).sort(), ["loadGPUJS", "createGPU"].sort());
+});
+
+test("shared WebGPU helpers resolve native providers and request adapters/devices", async () => {
   const device = { label: "device" };
   const adapter = { requestDevice: async descriptor => ({ ...device, descriptor }) };
   const gpu = { requestAdapter: async options => ({ ...adapter, options }) };
