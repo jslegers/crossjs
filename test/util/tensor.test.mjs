@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import * as esm from 'crossjs/util/tensor';
+import * as esm from 'crossjs/util/ml';
 
-const cjs = createRequire(import.meta.url)('crossjs/util/tensor');
+const cjs = createRequire(import.meta.url)('crossjs/util/ml');
 
 test('both builds export the same, fully defined names', () => {
   assert.deepEqual(Object.keys(cjs).sort(), Object.keys(esm).sort());
