@@ -680,15 +680,11 @@
     "playwright": "1.63.0"
   },
   "peerDependencies": {
-    "webgpu": "^0.6.2",
     "gpu.js": "^2.24.1",
     "indexeddb": "0.0.1",
     "destructible": "*"
   },
   "peerDependenciesMeta": {
-    "webgpu": {
-      "optional": true
-    },
     "gpu.js": {
       "optional": true
     },
