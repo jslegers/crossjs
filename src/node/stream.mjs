@@ -101,13 +101,15 @@ Readable.from=function(source,options={}){
   const iterator=source&&typeof source[Symbol.asyncIterator]==='function'?source[Symbol.asyncIterator]():source[Symbol.iterator]();
   let pulling=false;
   stream._read=()=>{
-    if(pulling||stream._ended||stream.destroyed)return;
+    if(pulling){stream._reading=false;return;}
+    if(stream._ended||stream.destroyed){stream._reading=false;return;}
     pulling=true;
     Promise.resolve().then(()=>iterator.next()).then(result=>{
       if(result.done)stream.push(null);else stream.push(result.value);
     },error=>stream.destroy(error)).finally(()=>{
       pulling=false;
-      if(stream._flowing&&!stream._ended&&stream._buffer.length<stream._highWaterMark)stream._readMore();
+      stream._reading=false;
+      if(!stream._ended&&(stream._flowing||stream._asyncWaiters.length)&&stream._buffer.length<stream._highWaterMark)stream._readMore();
     });
   };
   return stream;
