@@ -7,10 +7,11 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const binary = path.join(root, "binaries", "webrtc", "linux-x64-glibc", "webrtc_node.node");
+const backend = path.join(root, "src", "web", "webrtc", "vendor", "dist", "index.js");
 const supportedNode = Number.parseInt(process.versions.node.split(".")[0], 10) >= 20;
 
 test("bundled WebRTC establishes a local data channel", {
-  skip: !supportedNode || !fs.existsSync(binary),
+  skip: !supportedNode || !fs.existsSync(binary) || !fs.existsSync(backend),
   timeout: 15000
 }, async () => {
   const provider = await resolveWebRTC({});
