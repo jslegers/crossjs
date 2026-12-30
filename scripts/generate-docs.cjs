@@ -15,7 +15,8 @@ function clean(block) {
 }
 function parseBlock(block, file) {
   const lines = clean(block).split('\n');
-  const tags = {};
+  // JSDoc tag names such as `constructor` collide with Object.prototype on plain objects.
+  const tags = Object.create(null);
   const body = [];
   let current = null;
   for (const line of lines) {
