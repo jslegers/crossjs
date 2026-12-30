@@ -742,6 +742,18 @@
         "browsers": {}
       },
       "detection": "native-api"
+    },
+    {
+      "id": "web.dom-realtime",
+      "domain": "web",
+      "status": "partial",
+      "notes": "Opt-in reactive DOM query and mutation/attribute observation powered by internalized RealDOM 2.1.40. Requires a real Document and MutationObserver. Upstream prototype polyfills and query-selector interception are disabled by default; scheduler is demand-driven and can be destroyed. This is an enhancement layer, not a DOM/CSSOM/layout engine or a replacement for native browser APIs.",
+      "spec": "https://dom.spec.whatwg.org/#mutation-observers",
+      "support": {
+        "node": {},
+        "browsers": {}
+      },
+      "detection": "native-api"
     }
   ]
 }
