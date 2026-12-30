@@ -5,7 +5,7 @@ const root = path.join(__dirname, '..');
 const source = path.join(root, 'src', 'util', 'runtime', 'feature-registry.json');
 const registry = JSON.parse(fs.readFileSync(source, 'utf8'));
 const cjs = "'use strict';\nconst registry = "+JSON.stringify(registry,null,2)+";\nfor (const entry of Object.values(registry)) { if (entry.globals) Object.freeze(entry.globals); if (Array.isArray(entry.native)) Object.freeze(entry.native); Object.freeze(entry); }\nmodule.exports = Object.freeze(registry);\n";
-const esm = "const registry = "+JSON.stringify(registry,null,2)+";\nfor (const entry of Object.values(registry)) { if (entry.globals) Object.freeze(entry.globals); Object.freeze(entry); }\nexport { registry };\nexport default registry;\n";
+const esm = "const registry = "+JSON.stringify(registry,null,2)+";\nfor (const entry of Object.values(registry)) { if (entry.globals) Object.freeze(entry.globals); if (Array.isArray(entry.native)) Object.freeze(entry.native); Object.freeze(entry); }\nexport { registry };\nexport default registry;\n";
 const loaders = "export const loaders = Object.freeze({\n"+Object.entries(registry).filter(([,entry])=>entry.status==='implemented'&&entry.esm).map(([name,entry])=>"  "+JSON.stringify(name)+": () => import("+JSON.stringify(entry.esm)+")").join(",\n")+"\n});\n";
 const outputs = [
   ['src/util/runtime/feature-registry.cjs', cjs],
