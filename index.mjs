@@ -134,7 +134,7 @@ export const polyfills = {
 export const featureGroups = {
   es: Object.keys(polyfills).filter((key) => key.startsWith('es.') && key !== 'es.core-js').sort(),
   node: Object.keys(polyfills).filter((key) => key.startsWith('node.')).sort(),
-  web: Object.keys(polyfills).filter((key) => key.startsWith('web.')).sort()
+  web: Object.keys(polyfills).filter((key) => key.startsWith('web.') && !['web.all', 'web.core', 'web.dom'].includes(key)).sort()
 };
 featureGroups.all = [...featureGroups.es, ...featureGroups.node, ...featureGroups.web].sort();
 
