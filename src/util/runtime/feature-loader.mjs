@@ -76,10 +76,10 @@ export function createFeatureRuntime(options = {}) {
     return loaded;
   }
   async function loadFeatures(features) { return Promise.all(features.map(loadFeature)); }
-  async function ensureFeatures(features) { return Promise.all(features.map(installFeature)); }
+  async function ensureFeatures(features) { return Promise.all(features.map(feature => installFeature(feature))); }
   // ESM cannot synchronously resolve a dynamic import from a property getter.
   // This compatibility method therefore remains an explicit asynchronous install.
-  async function installLazyGlobals(features = Object.keys(registry).filter(key => registry[key].status === 'implemented')) {
+  async function installLazyGlobals(features = Object.keys(registry).filter(key => registry[key].status === 'implemented' && registry[key].globals && registry[key].globals.length)) {
     return ensureFeatures(features);
   }
   function featureStatus(feature) {
