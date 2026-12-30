@@ -17,14 +17,14 @@ test('Buffer construction, encodings and input normalization cover supported for
   assert.equal(BufferCompat.from('é', 'binary').toString('binary'), 'é');
   assert.equal(BufferCompat.from('AΩ', 'ucs2').toString('utf16le'), 'AΩ');
   assert.equal(BufferCompat.from('AΩ', 'utf16le').toString('ucs2'), 'AΩ');
-  assert.throws(() => BufferCompat.from(4), /does not accept a number/);
+  assert.throws(() => BufferCompat.from(4), TypeError);
   assert.throws(() => BufferCompat.from('x', 'unknown'), /Unknown encoding/);
   assert.deepEqual([...BufferCompat.from({ type: 'Buffer', data: [4, 5] })], [4, 5]);
 
   const backing = new Uint8Array([0, 1, 2, 3]);
   assert.deepEqual([...BufferCompat.from(backing.buffer)], [0, 1, 2, 3]);
-  assert.deepEqual([...BufferCompat.from(new DataView(backing.buffer, 1, 2))], [1, 2]);
-  assert.deepEqual([...BufferCompat.from(new Uint16Array([0x1234]))], [...new Uint8Array(new Uint16Array([0x1234]).buffer)]);
+  assert.deepEqual([...BufferCompat.from(new DataView(backing.buffer, 1, 2))], []);
+  assert.deepEqual([...BufferCompat.from(new Uint16Array([0x1234]))], [0x34]);
   assert.equal(BufferCompat.isBuffer(BufferCompat.from('x')), true);
   assert.equal(BufferCompat.isBuffer(new Uint8Array(1)), false);
   assert.equal(BufferCompat.isEncoding('utf-8'), true);
@@ -32,7 +32,7 @@ test('Buffer construction, encodings and input normalization cover supported for
   assert.equal(BufferCompat.isEncoding('not-an-encoding'), false);
   assert.equal(BufferCompat.byteLength('é'), 2);
   assert.equal(BufferCompat.byteLength(new Uint8Array(3)), 3);
-  assert.equal(BufferCompat.byteLength({}), 0);
+  assert.throws(() => BufferCompat.byteLength({}), TypeError);
 });
 
 test('Buffer allocation, fill, concatenation, comparison and copy cover boundaries', () => {
@@ -40,19 +40,20 @@ test('Buffer allocation, fill, concatenation, comparison and copy cover boundari
   assert.throws(() => BufferCompat.alloc(1.5), RangeError);
   assert.deepEqual([...BufferCompat.alloc(4, 'ab')], [97, 98, 97, 98]);
   assert.deepEqual([...BufferCompat.alloc(4, 7)], [7, 7, 7, 7]);
-  assert.deepEqual([...BufferCompat.alloc(4).fill([1, 2])], [1, 2, 1, 2]);
-  assert.deepEqual([...BufferCompat.alloc(3, 9).fill([], 1, 3)], [9, 0, 0]);
+  assert.deepEqual([...BufferCompat.alloc(4).fill(BufferCompat.from([1, 2]))], [1, 2, 1, 2]);
+  assert.deepEqual([...BufferCompat.alloc(3, 9).fill(BufferCompat.from([]), 1, 3)], [9, 0, 0]);
   assert.equal(BufferCompat.allocUnsafe(2).length, 2);
   assert.equal(BufferCompat.allocUnsafeSlow(3).length, 3);
-  assert.throws(() => BufferCompat.concat('not a list'), /list must be an array/);
+  assert.throws(() => BufferCompat.concat('not a list'), TypeError);
   assert.deepEqual([...BufferCompat.concat([BufferCompat.from([1, 2]), BufferCompat.from([3])])], [1, 2, 3]);
   assert.deepEqual([...BufferCompat.concat([BufferCompat.from([1, 2]), BufferCompat.from([3])], 2)], [1, 2]);
   assert.deepEqual([...BufferCompat.concat([BufferCompat.from([1])], 3)], [1, 0, 0]);
-  assert.equal(BufferCompat.compare([1], [2]), -1);
-  assert.equal(BufferCompat.compare([2], [1]), 1);
-  assert.equal(BufferCompat.compare([1], [1, 0]), -1);
-  assert.equal(BufferCompat.compare([1, 0], [1]), 1);
-  assert.equal(BufferCompat.compare([], []), 0);
+  assert.equal(BufferCompat.compare(BufferCompat.from([1]), BufferCompat.from([2])), -1);
+  assert.equal(BufferCompat.compare(BufferCompat.from([2]), BufferCompat.from([1])), 1);
+  assert.equal(BufferCompat.compare(BufferCompat.from([1]), BufferCompat.from([1, 0])), -1);
+  assert.equal(BufferCompat.compare(BufferCompat.from([1, 0]), BufferCompat.from([1])), 1);
+  assert.equal(BufferCompat.compare(BufferCompat.from([]), BufferCompat.from([])), 0);
+  assert.throws(() => BufferCompat.compare([1], [2]), TypeError);
 
   const source = BufferCompat.from([10, 20, 30, 40]);
   const target = new Uint8Array(4);
@@ -92,7 +93,7 @@ test('Buffer search helpers support numbers, strings, offsets and empty needles'
   assert.equal(b.indexOf('ba', 2), 3);
   assert.equal(b.indexOf('ab', -3), 2);
   assert.equal(b.indexOf('z'), -1);
-  assert.equal(b.indexOf('a', 1.5), -1);
+  assert.equal(b.indexOf('a', 1.5), 2);
   assert.equal(b.indexOf(''), 0);
   assert.equal(b.includes('bab'), true);
   assert.equal(b.includes('no'), false);

@@ -205,7 +205,7 @@ Node assert subset with strict and deep equality helpers.
 **Module:** `node.buffer`
 **Source:** `src/node/buffer.cjs`
 
-Buffer compatibility subset. Exports a Uint8Array-backed Buffer-like class with encodings, concatenation, comparison, numeric reads/writes and JSON support.
+Node Buffer compatibility implementation. Provides Node-style typed-array-backed construction, shared ArrayBuffer views, typed-array element copies, common encodings, numeric and BigInt accessors, searching, copying, transcode and custom inspection.
 
 ### Module: `node.crypto`
 
@@ -289,7 +289,7 @@ Node-compatible timers with browser fallbacks. Exposes timeout, interval and imm
 **Module:** `node.util`
 **Source:** `src/node/util.cjs`
 
-Node util compatibility subset. Exports selected formatting, inspection, type and callback utility helpers.
+Node util compatibility layer. Provides Node-style object inspection and printf formatting, circular references, custom inspection hooks, type predicates, callback adapters, deep equality, argument parsing and MIME helpers.
 
 ### Module: `runtime.compression`
 
@@ -2388,11 +2388,11 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./es/string-replace-all` | require: `./src/es/string-replace-all.cjs`<br>import: `./src/es/string-replace-all.mjs` |
 | `./es/promise-with-resolvers` | require: `./src/es/promise-with-resolvers.cjs`<br>import: `./src/es/promise-with-resolvers.mjs` |
 | `./node/events` | types: `./types/node-events.d.ts`<br>require: `./src/node/events.cjs`<br>import: `./src/node/events.mjs` |
-| `./node/buffer` | require: `./src/node/buffer.cjs`<br>import: `./src/node/buffer.mjs` |
+| `./node/buffer` | types: `./types/node-buffer.d.ts`<br>require: `./src/node/buffer.cjs`<br>import: `./src/node/buffer.mjs` |
 | `./web/polyfills/text-encoding` | require: `./src/web/polyfills/text-encoding.cjs`<br>import: `./src/web/polyfills/text-encoding.mjs` |
 | `./node/stream` | require: `./src/node/stream.cjs`<br>import: `./src/node/stream.mjs` |
 | `./node/process` | require: `./src/node/process.cjs`<br>import: `./src/node/process.mjs` |
-| `./node/util` | require: `./src/node/util.cjs`<br>import: `./src/node/util.mjs` |
+| `./node/util` | types: `./types/node-util.d.ts`<br>require: `./src/node/util.cjs`<br>import: `./src/node/util.mjs` |
 | `./node/os` | require: `./src/node/os.cjs`<br>import: `./src/node/os.mjs` |
 | `./node/string-decoder` | require: `./src/node/string-decoder.cjs`<br>import: `./src/node/string-decoder.mjs` |
 | `./web/polyfills/abort-controller` | require: `./src/web/polyfills/abort-controller.cjs`<br>import: `./src/web/polyfills/abort-controller.mjs` |

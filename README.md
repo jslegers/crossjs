@@ -25,7 +25,7 @@ The maintained implementation tree and the published package use the same four-p
 | Component | Responsibility | Examples |
 |---|---|---|
 | **`es`** | ECMAScript features that are not specific to Node.js or browsers | Array methods, iterator helpers, Promise features, opt-in core-js |
-| **`node`** | Node.js APIs and Node-specific compatibility | Native crypto passthrough, Buffer, EventEmitter, streams, VirtualFS filesystem adapter, process facade, timers and path |
+| **`node`** | Node.js APIs and Node-specific compatibility | Native crypto passthrough, Buffer and util compatibility, EventEmitter, streams, VirtualFS filesystem adapter, process facade, timers and path |
 | **`web`** | Browser and Web-platform standards | Fetch, Streams, URL, Blob, FormData, DOM, Canvas, Web Crypto |
 | **`util`** | Low-level, reusable, cross-platform utilities that extend standard behavior | Bytes, collections, array statistics and transforms, ML/tensor math, I/O, runtime helpers |
 

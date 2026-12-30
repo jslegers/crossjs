@@ -122,7 +122,7 @@
       "id": "node.buffer",
       "domain": "node",
       "status": "partial",
-      "notes": "Expanded Buffer subset includes fixed-width integers, floats/doubles, variable-width integers (1–6 bytes), BigInt 64-bit operations, swaps, search, JSON and common string encodings. Differential tests cover selected operations; complete Node parity, all encodings and edge cases remain outstanding.",
+      "notes": "Uint8Array-backed Buffer subset with Node-style ArrayBuffer sharing, typed-array element copies, copyBytesFrom, encoding aliases, strict offset checks, search/copy/fill/compare, numeric and BigInt accessors, UTF-8/ASCII validation, transcode and custom inspection. Native differential tests cover supported Node 18–24 behavior; complete Node buffer module parity and allocator pooling remain out of scope.",
       "spec": null,
       "support": {
         "node": {},
@@ -170,7 +170,7 @@
       "id": "node.util",
       "domain": "node",
       "status": "partial",
-      "notes": "Selected formatting, inheritance, type and deprecation helpers.",
+      "notes": "Node-style inspect and format/formatWithOptions with custom hooks, circular references, depth, hidden properties, getters, Maps/Sets, typed arrays and Error values; callbackify/promisify, type predicates, deep strict equality and debug/deprecation helpers. Advanced inspector layout/color/proxy behavior and full util.types coverage remain incomplete.",
       "spec": null,
       "support": {
         "node": {},
