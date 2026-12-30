@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { loadFeature as loadLazyFeature, loadFeatures as loadLazyFeatures, featureStatus as lazyFeatureStatus } from '../lazy.mjs';
+import * as rootEsm from '../index.mjs';
 import {
   createFeatureRuntime,
   registry,
@@ -72,4 +73,12 @@ test('lightweight ESM entry loads selected features asynchronously and caches im
   assert.equal(first, second);
   assert.equal(typeof first.URL, 'function');
   assert.equal(lazyFeatureStatus('web.url').status, 'implemented');
+});
+
+test('root ESM and CommonJS installers derive feature groups from the shared registry', () => {
+  const rootCjs = require('../index.cjs');
+  const expected = Object.keys(registry).filter(feature => registry[feature].root).sort();
+  assert.deepEqual(Object.keys(rootEsm.polyfills).sort(), expected);
+  assert.deepEqual(Object.keys(rootCjs.polyfills).sort(), expected);
+  assert.deepEqual(rootEsm.featureGroups, rootCjs.featureGroups);
 });
