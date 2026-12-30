@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 22.
+Public API entries: 26.
 
 ### Module: `node.assert`
 
@@ -22,6 +22,12 @@ Node Buffer compatibility implementation. Provides Node-style typed-array-backed
 **Source:** `src/node/child_process.cjs`
 
 Native Node.js child_process API passthrough. Browser and worker consumers receive explicit unsupported-operation errors.
+### Module: `node.cluster`
+
+**Module:** `node.cluster`
+**Source:** `src/node/cluster.cjs`
+
+Native Node.js cluster API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.crypto`
 
 **Module:** `node.crypto`
@@ -100,6 +106,12 @@ Node querystring encoder/decoder subset.
 **Source:** `src/node/readline.cjs`
 
 Node.js readline compatibility subset. Provides line-oriented input, prompt/question helpers and async iteration. Terminal key bindings, cursor editing, completers and full TTY behavior are intentionally outside this implementation.
+### Module: `node.repl`
+
+**Module:** `node.repl`
+**Source:** `src/node/repl.cjs`
+
+Native Node.js repl API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.stream`
 
 **Module:** `node.stream`
@@ -124,6 +136,12 @@ Node-compatible timers with browser fallbacks. Exposes timeout, interval and imm
 **Source:** `src/node/tls.cjs`
 
 Native Node.js tls API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.tty`
+
+**Module:** `node.tty`
+**Source:** `src/node/tty.cjs`
+
+Native Node.js tty API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.util`
 
 **Module:** `node.util`
@@ -136,3 +154,9 @@ Node util compatibility layer. Provides Node-style object inspection and printf 
 **Source:** `src/node/worker_threads.cjs`
 
 Native Node.js worker_threads API passthrough. Browser and worker consumers receive the explicitly scoped Web Worker facade.
+### Module: `node.zlib`
+
+**Module:** `node.zlib`
+**Source:** `src/node/zlib.cjs`
+
+Native Node.js zlib API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.

@@ -827,6 +827,46 @@
       "types": "./types/node-dgram.d.ts",
       "require": "./src/node/dgram.cjs",
       "import": "./src/node/dgram.mjs"
+    },
+    "./node/cluster": {
+      "browser": {
+        "types": "./types/node-cluster-browser.d.ts",
+        "require": "./src/node/cluster-browser.cjs",
+        "import": "./src/node/cluster-browser.mjs"
+      },
+      "types": "./types/node-cluster.d.ts",
+      "require": "./src/node/cluster.cjs",
+      "import": "./src/node/cluster.mjs"
+    },
+    "./node/repl": {
+      "browser": {
+        "types": "./types/node-repl-browser.d.ts",
+        "require": "./src/node/repl-browser.cjs",
+        "import": "./src/node/repl-browser.mjs"
+      },
+      "types": "./types/node-repl.d.ts",
+      "require": "./src/node/repl.cjs",
+      "import": "./src/node/repl.mjs"
+    },
+    "./node/tty": {
+      "browser": {
+        "types": "./types/node-tty-browser.d.ts",
+        "require": "./src/node/tty-browser.cjs",
+        "import": "./src/node/tty-browser.mjs"
+      },
+      "types": "./types/node-tty.d.ts",
+      "require": "./src/node/tty.cjs",
+      "import": "./src/node/tty.mjs"
+    },
+    "./node/zlib": {
+      "browser": {
+        "types": "./types/node-zlib-browser.d.ts",
+        "require": "./src/node/zlib-browser.cjs",
+        "import": "./src/node/zlib-browser.mjs"
+      },
+      "types": "./types/node-zlib.d.ts",
+      "require": "./src/node/zlib.cjs",
+      "import": "./src/node/zlib.mjs"
     }
   },
   "sideEffects": false,

@@ -162,5 +162,17 @@
   ],
   "node.dgram": [
     "test/node/dns-dgram-native-parity.test.mjs"
+  ],
+  "node.cluster": [
+    "test/node/runtime-misc-native-parity.test.mjs"
+  ],
+  "node.repl": [
+    "test/node/runtime-misc-native-parity.test.mjs"
+  ],
+  "node.tty": [
+    "test/node/runtime-misc-native-parity.test.mjs"
+  ],
+  "node.zlib": [
+    "test/node/runtime-misc-native-parity.test.mjs"
   ]
 }
