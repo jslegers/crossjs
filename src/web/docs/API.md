@@ -185,6 +185,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `webRtcSupport` | permissions-stub | `permissions-stub.js` |
 | `webSocketSupport` | websocket | `websocket.js` |
 | `WritableStream` | streams-min | `streams-min.js` |
+
 ## Modules
 
 ### `abort.js` (abort)
