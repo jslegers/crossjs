@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Canvas architecture internalization
+- Move the node-canvas JavaScript and native source tree from `src/node/vendor/node-canvas` to the owned `src/node/canvas` component; the old vendor path is removed.
+- Keep browser-facing Canvas selection, software rendering and geometry under `src/web`; isolate Cairo bindings, image loading and Node streams in `src/node/canvas`.
+- Preserve the upstream node-canvas MIT license and attribution at `src/node/canvas/LICENSE`.
+- Expand Canvas feature detection to report host Canvas interfaces, software fallback and optional Cairo availability without requiring native dependencies in browsers.
+- Build and run native Cairo conformance tests across Node 18, 20, 22 and 24.
+
 ## Unreleased — Utility source consolidation
 - Merge the legacy `Arrays` class into `util/array` and keep `util/arrays` as a package-export compatibility alias.
 - Move the selected TensorFlow.js shape/layout implementations into `util/ml/transformers`, generate both module formats from those first-party sources, and keep the tensor package subpath mapped to the unified ML entry point.

@@ -4,6 +4,7 @@ import * as canvas from 'crossjs/web/canvas';
 import * as base64 from '../../src/web/base64.js';
 import * as encoding from '../../src/web/encoding.js';
 import { createOptionalLoader } from '../../src/util/optional-import.mjs';
+import { createRequire } from 'node:module';
 
 const { DOMMatrix, DOMPoint } = canvas;
 const close = (actual, expected) => actual.forEach((v, i) => assert.ok(Math.abs(v - expected[i]) < 1e-9, `${actual} != ${expected}`));
@@ -25,6 +26,7 @@ test('installCanvas only fills in what is missing', () => {
   assert.deepEqual(canvas.installCanvas(target).installed, ['DOMMatrix']);
   assert.deepEqual(canvas.installCanvas(target).installed, []);
   assert.equal(canvas.canvasSupport(target).DOMMatrix, true);
+  assert.equal(canvas.canvasSupport(target).software, true);
 });
 
 test('createCanvas picks host, then Cairo, then JavaScript', async () => {
@@ -121,4 +123,41 @@ test('DOMMatrix and DOMPoint conversions and accessors', () => {
   assert.throws(() => DOMMatrix.fromMatrix({}), TypeError);
   assert.throws(() => DOMMatrix.fromFloat32Array([]), TypeError);
   assert.throws(() => DOMMatrix.fromFloat64Array([]), TypeError);
+});
+
+test('canvas feature detection probes Cairo only in Node', async () => {
+  let calls = 0;
+  const browser = await canvas.detectCanvasFeatures({
+    target: { OffscreenCanvas: class {}, DOMMatrix, DOMPoint },
+    importer: async () => { calls++; return { createCanvas() {} }; }
+  });
+  assert.equal(browser.OffscreenCanvas, true);
+  assert.equal(browser.node, false);
+  assert.equal(browser.cairo, false);
+  assert.equal(calls, 0);
+
+  const node = await canvas.detectCanvasFeatures({
+    target: { process: { versions: { node: '22.0.0' } } },
+    importer: async () => { calls++; return { createCanvas() {}, cairoVersion: '1.18.0' }; }
+  });
+  assert.equal(node.node, true);
+  assert.equal(node.cairo, true);
+  assert.equal(node.cairoVersion, '1.18.0');
+  assert.equal(calls, 1);
+
+  const missing = await canvas.detectCanvasFeatures({
+    target: { process: { versions: { node: '22.0.0' } } },
+    importer: async () => { throw new Error('Cairo unavailable'); }
+  });
+  assert.equal(missing.cairo, false);
+  assert.equal(missing.cairoVersion, null);
+});
+
+test('CommonJS and ESM Canvas entry points expose the same API', async () => {
+  const require = createRequire(import.meta.url);
+  const cjs = await require('crossjs/web/canvas');
+  assert.deepEqual(Object.keys(cjs).sort(), Object.keys(canvas).sort());
+  for (const key of Object.keys(canvas)) {
+    assert.equal(typeof cjs[key], typeof canvas[key], key);
+  }
 });

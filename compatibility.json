@@ -533,6 +533,35 @@
         "browsers": {}
       },
       "detection": "native-api"
+    },
+    {
+      "id": "web.canvas",
+      "domain": "web",
+      "status": "partial",
+      "notes": "Host-first Canvas API selection, DOMMatrix/DOMPoint, software 2D renderer and optional backend detection; browser-native Canvas is preserved.",
+      "spec": "https://html.spec.whatwg.org/multipage/canvas.html",
+      "support": {
+        "node": {},
+        "browsers": {}
+      },
+      "detection": "native-api"
+    },
+    {
+      "id": "node.canvas.cairo",
+      "domain": "node",
+      "status": "partial",
+      "notes": "Optional Cairo-backed Canvas native addon; available when the addon builds and required Cairo/Pango system libraries are installed. Native builds are exercised on Node 18, 20, 22 and 24.",
+      "spec": "https://github.com/Automattic/node-canvas",
+      "support": {
+        "node": {
+          "18": "source-build",
+          "20": "source-build",
+          "22": "source-build",
+          "24": "source-build"
+        },
+        "browsers": {}
+      },
+      "detection": "node-runtime"
     }
   ]
 }
