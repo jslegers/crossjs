@@ -4,14 +4,14 @@
   "packages": [
     {
       "name": "undici",
-      "version": "^6.0.0",
+      "version": "6.21.3",
       "license": "MIT",
       "upstream": "https://github.com/nodejs/undici",
       "usedBy": [
         "src/web/http-adapters.js"
       ],
-      "status": "not-yet-vendored",
-      "notes": "Optional Node HTTP/WebSocket fallback. Native Node fetch is preferred; current fallback still dynamically imports the package."
+      "status": "vendored-and-loaded",
+      "notes": "Vendored JavaScript and embedded llhttp WASM are loaded directly from vendor/node_modules/undici; Node native fetch remains preferred. No external Undici package is required."
     },
     {
       "name": "webgpu",
