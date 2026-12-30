@@ -132,6 +132,7 @@
     "test/node/os.test.cjs",
     "test/node/path-os-parity.test.mjs",
     "test/web/node-path-os-fallback.test.mjs",
-    "test/node/esm-parity.test.mjs"
+    "test/node/esm-parity.test.mjs",
+    "test/node/adapter-edge-coverage.test.cjs"
   ]
 }
