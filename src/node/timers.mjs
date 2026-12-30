@@ -45,12 +45,25 @@ function delay(ms, value, options) {
     if (signal && signal.aborted) { reject(abortError(signal)); return; }
     var settled = false;
     var handle = hostSetTimeout(function () { settled = true; cleanup(); resolve(value); }, Math.max(0, Number(ms) || 0));
+    if (options.ref === false && handle && typeof handle.unref === 'function') handle.unref();
     function cleanup() { if (signal && signal.removeEventListener) signal.removeEventListener('abort', onAbort); }
     function onAbort() { if (settled) return; settled = true; hostClearTimeout(handle); cleanup(); reject(abortError(signal)); }
     if (signal && signal.addEventListener) signal.addEventListener('abort', onAbort, { once: true });
   });
 }
-function immediate(value, options) { return delay(0, value, options); }
+function immediate(value, options) {
+  options = options || {};
+  return new Promise(function (resolve, reject) {
+    var signal = options.signal;
+    if (signal && signal.aborted) { reject(abortError(signal)); return; }
+    var settled = false;
+    var handle = hostSetImmediate(function () { settled = true; cleanup(); resolve(value); });
+    if (options.ref === false && handle && typeof handle.unref === 'function') handle.unref();
+    function cleanup() { if (signal && signal.removeEventListener) signal.removeEventListener('abort', onAbort); }
+    function onAbort() { if (settled) return; settled = true; hostClearImmediate(handle); cleanup(); reject(abortError(signal)); }
+    if (signal && signal.addEventListener) signal.addEventListener('abort', onAbort, { once: true });
+  });
+}
 function intervalIterator(ms, value, options) {
   options = options || {}; var signal = options.signal, stopped = false;
   return {

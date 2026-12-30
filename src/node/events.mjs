@@ -56,10 +56,14 @@ EventEmitter.prototype.emit = function (name) {
     if (name === 'error') throw (args[0] instanceof Error ? args[0] : new Error('Unhandled error event'));
     return false;
   }
+  if (name === 'error' && EventEmitter.errorMonitor) {
+    var monitors = this._list(EventEmitter.errorMonitor, false);
+    if (monitors) monitors.slice().forEach(function (listener) { listener.apply(this, args); }, this);
+  }
   var snapshot = list.slice();
   for (var i = 0; i < snapshot.length; i++) {
     var result = snapshot[i].apply(this, args);
-    if (this._captureRejections && result && typeof result.then === 'function') {
+    if (this._captureRejections && name !== 'error' && result && typeof result.then === 'function') {
       (function (emitter, eventName, promise) {
         promise.then(undefined, function (error) {
           var symbol = typeof Symbol === 'function' && Symbol.for ? Symbol.for('nodejs.rejection') : null;
