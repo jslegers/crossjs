@@ -1,6 +1,6 @@
 // Needs CompressionStream (Node 18+ and current browsers).
 import assert from 'node:assert/strict';
-import { compress, decompress, createCrypto } from '../index.mjs'; // crossjs/util/runtime
+import { compress, decompress, createCrypto } from '../runtime/index.mjs'; // crossjs/util/runtime
 
 const provider = globalThis.crypto ?? (await import('node:crypto')).webcrypto;
 const input = new TextEncoder().encode('crossjs '.repeat(500));

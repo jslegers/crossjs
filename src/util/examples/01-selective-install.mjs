@@ -1,4 +1,4 @@
-import { install, capabilities } from '../../../../index.mjs';
+import { install, capabilities } from '../../../index.mjs';
 
 // Install only the fallback features this application actually needs.
 const result = install({

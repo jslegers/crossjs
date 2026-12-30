@@ -1,4 +1,4 @@
-import { VirtualFS } from '../index.mjs';
+import { VirtualFS } from '../runtime/index.mjs';
 
 const fs = new VirtualFS();
 fs.mkdirSync('/data');

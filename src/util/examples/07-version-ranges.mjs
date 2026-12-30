@@ -1,4 +1,4 @@
-import { satisfiesVersion, compareVersion } from '../package-installer.mjs';
+import { satisfiesVersion, compareVersion } from '../runtime/package-installer.mjs';
 
 const installed = '1.8.4';
 for (const range of ['^1.2.0', '~1.8.0', '>=1.0.0 <2.0.0', '2.x']) {
