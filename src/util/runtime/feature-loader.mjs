@@ -34,8 +34,11 @@ function hasNativeFeature(entry, root) {
   if (entry.installer === 'web-core') return hasWebCore(root);
   if (entry.installer === 'web-dom') return !!(root.document && typeof root.document.createElement === 'function');
   if (entry.native) {
-    const value = valueAtPath(root, entry.native);
-    return entry.native === '__core-js_shared__' ? !!value : typeof value === 'function';
+    const paths = Array.isArray(entry.native) ? entry.native : [entry.native];
+    return paths.every(path => {
+      const value = valueAtPath(root, path);
+      return path === '__core-js_shared__' ? !!value : typeof value === 'function';
+    });
   }
   return !!(entry.globals && entry.globals.length) && entry.globals.every(name => nativeGlobal(name, root));
 }
