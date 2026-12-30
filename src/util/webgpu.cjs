@@ -77,8 +77,11 @@ async function loadDawn(importer = specifier => import(specifier)) {
   if (typeof process === 'undefined' || !process.versions || !process.versions.node) return null;
   const source = '../../vendor/node_modules/webgpu/index.js';
   try {
-    const module = await importer(source);
-    if (typeof module.create !== 'function') {
+    const imported = await importer(source);
+    const module = imported && typeof imported.create !== 'function' && imported.default
+      ? imported.default
+      : imported;
+    if (typeof module?.create !== 'function') {
       throw new TypeError('Vendored Dawn wrapper does not expose create()');
     }
     return { module, source: 'crossjs:vendor/webgpu', kind: 'dawn-node', create: module.create, globals: module.globals || {} };
