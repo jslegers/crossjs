@@ -66,7 +66,7 @@ async function requestGPUDevice(adapter, descriptor = {}) {
 }
 
 /**
- * Lazily load a Dawn/WebGPU Node binding.
+ * Lazily load the vendored Dawn/WebGPU Node wrapper and its host-native binary.
  * @publicApi
  * @function loadDawn
  * @module util.webgpu
@@ -74,8 +74,8 @@ async function requestGPUDevice(adapter, descriptor = {}) {
  * @returns {Promise<object|null>}
  */
 async function loadDawn(importer = specifier => import(specifier)) {
-  // Dawn is shipped with CrossJS. Never resolve a consumer-installed package
-  // or trigger a package-manager/network fallback at runtime.
+  // Dawn is shipped with CrossJS. Never resolve an unrelated consumer-installed
+  // package or trigger a package-manager/network fallback at runtime.
   if (typeof process === 'undefined' || !process.versions || !process.versions.node) return null;
   const source = '../../vendor/node_modules/webgpu/index.js';
   try {
