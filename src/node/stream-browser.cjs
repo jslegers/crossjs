@@ -1,10 +1,7 @@
 /**
- * Node-style stream compatibility subset.
- *
- * Provides queued Readable/Writable/Transform primitives, async iteration,
- * backpressure-aware piping, and completion helpers.
- * @module node.stream
- * @publicApi
+ * Portable Node-style stream fallback for browser and worker builds.
+ * Provides a deliberately scoped queued Readable/Writable/Transform subset.
+ * @module node.stream-browser
  */
 'use strict';
 var EE=require('./events.cjs');
