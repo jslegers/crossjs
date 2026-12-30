@@ -27,7 +27,7 @@ export function getWebRTC(target = globalThis) {
 }
 
 /**
- * Whether the target exposes a usable RTCPeerConnection constructor.
+ * Whether the target exposes a native RTCPeerConnection constructor.
  * @publicApi
  * @module web.webrtc
  */
