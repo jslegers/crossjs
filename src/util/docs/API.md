@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 155.
+Public API entries: 156.
 
 ### Function: `decompressBzip2`
 
@@ -1558,6 +1558,13 @@ Create a unary accessor for a property path.
 **Source:** `src/util/object.cjs`
 
 Standalone object utilities.
+### Module: `util.protobufjs`
+
+**Module:** `util.protobufjs`
+**Source:** `src/util/protobufjs.cjs`
+
+ProtobufJS-compatible Protocol Buffers runtime exposed through CrossJS utilities.
+
 ### Module: `util.random`
 
 **Module:** `util.random`

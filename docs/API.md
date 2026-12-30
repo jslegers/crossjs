@@ -2764,3 +2764,9 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/sqlite` | types: `./types/node-sqlite.d.ts`<br>require: `./src/node/sqlite.cjs`<br>import: `./src/node/sqlite.mjs` |
 | `./node/sea` | types: `./types/node-sea.d.ts`<br>require: `./src/node/sea.cjs`<br>import: `./src/node/sea.mjs` |
 | `./node/stream/web` | types: `./types/node-stream-web.d.ts`<br>require: `./src/node/stream-web.cjs`<br>import: `./src/node/stream-web.mjs` |
+| `./util/protobufjs` | types: `./src/util/protobufjs/upstream/index.d.ts`<br>browser: `./src/util/protobufjs/index.browser.mjs`<br>require: `./src/util/protobufjs/index.cjs`<br>import: `./src/util/protobufjs/index.mjs` |
+| `./util/protobufjs/light` | types: `./src/util/protobufjs/upstream/light.d.ts`<br>browser: `./src/util/protobufjs/light.browser.mjs`<br>require: `./src/util/protobufjs/light.cjs`<br>import: `./src/util/protobufjs/light.mjs` |
+| `./util/protobufjs/minimal` | types: `./src/util/protobufjs/upstream/minimal.d.ts`<br>browser: `./src/util/protobufjs/minimal.browser.mjs`<br>require: `./src/util/protobufjs/minimal.cjs`<br>import: `./src/util/protobufjs/minimal.mjs` |
+| `./util/protobufjs/ext/descriptor` | types: `./src/util/protobufjs/upstream/ext/descriptor.d.ts`<br>browser: `./src/util/protobufjs/descriptor.browser.mjs`<br>require: `./src/util/protobufjs/descriptor.cjs`<br>import: `./src/util/protobufjs/descriptor.mjs` |
+| `./util/protobufjs/ext/protojson` | types: `./src/util/protobufjs/upstream/ext/protojson.d.ts`<br>browser: `./src/util/protobufjs/protojson.browser.mjs`<br>require: `./src/util/protobufjs/protojson.cjs`<br>import: `./src/util/protobufjs/protojson.mjs` |
+| `./util/protobufjs/ext/textformat` | types: `./src/util/protobufjs/upstream/ext/textformat.d.ts`<br>browser: `./src/util/protobufjs/textformat.browser.mjs`<br>require: `./src/util/protobufjs/textformat.cjs`<br>import: `./src/util/protobufjs/textformat.mjs` |
