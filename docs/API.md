@@ -19,14 +19,12 @@ crossjs.install({ features: ['es.array.at', 'node.events'] });
 const report = crossjs.capabilities();
 ```
 
-
 ### Module: `es.array-to-reversed`
 
 **Module:** `es.array-to-reversed`
 **Source:** `src/es/array-to-reversed.cjs`
 
 Array.prototype.toReversed.
-
 
 ### Module: `es.array-to-sorted`
 
@@ -35,14 +33,12 @@ Array.prototype.toReversed.
 
 Array.prototype.toSorted.
 
-
 ### Module: `es.array-to-spliced`
 
 **Module:** `es.array-to-spliced`
 **Source:** `src/es/array-to-spliced.cjs`
 
 Array.prototype.toSpliced.
-
 
 ### Module: `es.array-with`
 
@@ -51,14 +47,12 @@ Array.prototype.toSpliced.
 
 Array.prototype.with.
 
-
 ### Module: `es.array.at`
 
 **Module:** `es.array.at`
 **Source:** `src/es/array-at.cjs`
 
 Array.prototype.at fallback.
-
 
 ### Module: `es.array.classic`
 
@@ -67,14 +61,12 @@ Array.prototype.at fallback.
 
 ES2015 Array static and search methods.
 
-
 ### Module: `es.function.bind`
 
 **Module:** `es.function.bind`
 **Source:** `src/es/function-bind.cjs`
 
 ES5 Function.prototype.bind fallback.
-
 
 ### Module: `es.iterator-helpers`
 
@@ -83,14 +75,12 @@ ES5 Function.prototype.bind fallback.
 
 ECMAScript Iterator Helpers compatibility subset (ES2025). Implements Iterator.from and the synchronous iterator-helper methods. It relies on the host's Symbol.iterator and generator-capable JavaScript parser.
 
-
 ### Module: `es.map-group-by`
 
 **Module:** `es.map-group-by`
 **Source:** `src/es/map-group-by.cjs`
 
 Map.groupBy.
-
 
 ### Module: `es.number-math`
 
@@ -99,14 +89,12 @@ Map.groupBy.
 
 ES2015 Number predicates and Math methods.
 
-
 ### Module: `es.object-group-by`
 
 **Module:** `es.object-group-by`
 **Source:** `src/es/object-group-by.cjs`
 
 Object.groupBy.
-
 
 ### Module: `es.object.classic`
 
@@ -115,14 +103,12 @@ Object.groupBy.
 
 ES2015 Object utility methods.
 
-
 ### Module: `es.object.hasOwn`
 
 **Module:** `es.object.hasOwn`
 **Source:** `src/es/object-has-own.cjs`
 
 Object.hasOwn fallback. Installs Object.hasOwn when absent, using an own-property check.
-
 
 ### Module: `es.promise-try`
 
@@ -131,7 +117,6 @@ Object.hasOwn fallback. Installs Object.hasOwn when absent, using an own-propert
 
 Promise.try.
 
-
 ### Module: `es.promise.withResolvers`
 
 **Module:** `es.promise.withResolvers`
@@ -139,14 +124,12 @@ Promise.try.
 
 Promise.withResolvers fallback. Installs the promise capability factory returning promise, resolve and reject.
 
-
 ### Module: `es.string.classic`
 
 **Module:** `es.string.classic`
 **Source:** `src/es/string-classic.cjs`
 
 ES2015 String static and prototype methods.
-
 
 ### Module: `es.string.replaceAll`
 
@@ -210,14 +193,12 @@ Parse a ZIP central directory. Entry data is extracted lazily with `extract()`.
 
 **Returns:** {object}
 
-
 ### Module: `node.assert`
 
 **Module:** `node.assert`
 **Source:** `src/node/assert.cjs`
 
 Node assert subset with strict and deep equality helpers.
-
 
 ### Module: `node.async_hooks`
 
@@ -226,14 +207,12 @@ Node assert subset with strict and deep equality helpers.
 
 Native Node.js asynchronous context and lifecycle hooks API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
-
 ### Module: `node.buffer`
 
 **Module:** `node.buffer`
 **Source:** `src/node/buffer.cjs`
 
 Node Buffer compatibility implementation. Provides Node-style typed-array-backed construction, shared ArrayBuffer views, typed-array element copies, common encodings, numeric and BigInt accessors, searching, copying, transcode and custom inspection.
-
 
 ### Module: `node.child_process`
 
@@ -242,14 +221,12 @@ Node Buffer compatibility implementation. Provides Node-style typed-array-backed
 
 Native Node.js child_process API passthrough. Browser and worker consumers receive explicit unsupported-operation errors.
 
-
 ### Module: `node.cluster`
 
 **Module:** `node.cluster`
 **Source:** `src/node/cluster.cjs`
 
 Native Node.js cluster API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.constants`
 
@@ -258,14 +235,12 @@ Native Node.js cluster API passthrough. Browser and worker consumers receive exp
 
 Native Node.js platform and system constants API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
-
 ### Module: `node.crypto`
 
 **Module:** `node.crypto`
 **Source:** `src/node/crypto.cjs`
 
 Native Node.js crypto API passthrough. Node's crypto module is already a native cryptographic provider. Keep its return types, callbacks, errors, constants and full API surface unchanged. For the cross-runtime Web Crypto contract use crossjs/util/crypto or crossjs/web/webcrypto and inject node:crypto.webcrypto explicitly.
-
 
 ### Module: `node.dgram`
 
@@ -274,14 +249,12 @@ Native Node.js crypto API passthrough. Node's crypto module is already a native 
 
 Native Node.js dgram API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
-
 ### Module: `node.dns`
 
 **Module:** `node.dns`
 **Source:** `src/node/dns.cjs`
 
 Native Node.js dns API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.domain`
 
@@ -290,14 +263,12 @@ Native Node.js dns API passthrough. Browser and worker consumers receive explici
 
 Native Node.js legacy domain error-context API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
-
 ### Module: `node.events`
 
 **Module:** `node.events`
 **Source:** `src/node/events.cjs`
 
 Node-compatible EventEmitter adapter. Provides Node-style listener ordering, one-shot listeners, error handling, listener lifecycle events, max-listener warnings and inspection methods. Additional legacy bulk-listener helpers are retained for compatibility.
-
 
 ### Module: `node.fs`
 
@@ -306,14 +277,12 @@ Node-compatible EventEmitter adapter. Provides Node-style listener ordering, one
 
 Node-style filesystem adapter for a VirtualFS instance. The adapter deliberately exposes only operations supported by its backend. Async methods accept callbacks or return promises; descriptor-capable backends support bounded, incremental read/write streams with byte accounting and auto-close. Minimal backends retain a chunked snapshot-read and buffered-write fallback.
 
-
 ### Module: `node.http`
 
 **Module:** `node.http`
 **Source:** `src/node/http.cjs`
 
 Native Node.js http API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.http2`
 
@@ -322,14 +291,12 @@ Native Node.js http API passthrough. Browser and worker consumers receive explic
 
 Native Node.js HTTP/2 client and server API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
-
 ### Module: `node.https`
 
 **Module:** `node.https`
 **Source:** `src/node/https.cjs`
 
 Native Node.js https API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.inspector`
 
@@ -338,14 +305,12 @@ Native Node.js https API passthrough. Browser and worker consumers receive expli
 
 Native Node.js inspector and debugging protocol API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
-
 ### Module: `node.module`
 
 **Module:** `node.module`
 **Source:** `src/node/module.cjs`
 
 Native Node.js module loader, resolution and registration API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.net`
 
@@ -354,14 +319,12 @@ Native Node.js module loader, resolution and registration API passthrough. Brows
 
 Native Node.js net API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
-
 ### Module: `node.os`
 
 **Module:** `node.os`
 **Source:** `src/node/os.cjs`
 
 Native Node.js operating-system compatibility adapter. Exposes the complete host OS API without synthesizing machine information.
-
 
 ### Module: `node.path`
 
@@ -370,14 +333,12 @@ Native Node.js operating-system compatibility adapter. Exposes the complete host
 
 Native Node.js path compatibility adapter. Exposes the complete platform-aware Node path API, including posix and win32.
 
-
 ### Module: `node.perf_hooks`
 
 **Module:** `node.perf_hooks`
 **Source:** `src/node/perf_hooks.cjs`
 
 Native Node.js performance measurement and event-loop instrumentation API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.process`
 
@@ -386,14 +347,12 @@ Native Node.js performance measurement and event-loop instrumentation API passth
 
 Process compatibility adapter. Uses the host process unchanged when one exists. In browser and worker realms, exposes a deliberately constrained process facade with FIFO nextTick scheduling, monotonic timing, mutable environment metadata and EventEmitter-style lifecycle events. It does not emulate an OS process.
 
-
 ### Module: `node.querystring`
 
 **Module:** `node.querystring`
 **Source:** `src/node/querystring.cjs`
 
 Node querystring encoder/decoder subset.
-
 
 ### Module: `node.readline`
 
@@ -402,14 +361,12 @@ Node querystring encoder/decoder subset.
 
 Node.js readline compatibility subset. Provides line-oriented input, prompt/question helpers and async iteration. Terminal key bindings, cursor editing, completers and full TTY behavior are intentionally outside this implementation.
 
-
 ### Module: `node.repl`
 
 **Module:** `node.repl`
 **Source:** `src/node/repl.cjs`
 
 Native Node.js repl API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.stream`
 
@@ -418,14 +375,12 @@ Native Node.js repl API passthrough. Browser and worker consumers receive explic
 
 Native Node.js stream API passthrough. In Node, expose the host module unchanged. Browser and worker consumers use the explicitly scoped portable fallback through the package browser export.
 
-
 ### Module: `node.stream_consumers`
 
 **Module:** `node.stream_consumers`
 **Source:** `src/node/stream-consumers.cjs`
 
 Native Node.js stream consumption helpers passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.stream_promises`
 
@@ -434,14 +389,12 @@ Native Node.js stream consumption helpers passthrough. Browser and worker consum
 
 Native Node.js stream promise utilities passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
-
 ### Module: `node.string_decoder`
 
 **Module:** `node.string_decoder`
 **Source:** `src/node/string-decoder.cjs`
 
 StringDecoder compatibility subset. Exports incremental decoding helpers for supported text encodings.
-
 
 ### Module: `node.timers`
 
@@ -450,14 +403,12 @@ StringDecoder compatibility subset. Exports incremental decoding helpers for sup
 
 Node-compatible timers with browser fallbacks. Exposes timeout, interval and immediate scheduling plus abortable Promise helpers and async interval iteration. Uses the host's native scheduling primitives. Browser handles cannot keep a process alive or expose ref/unref.
 
-
 ### Module: `node.tls`
 
 **Module:** `node.tls`
 **Source:** `src/node/tls.cjs`
 
 Native Node.js tls API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.trace_events`
 
@@ -466,14 +417,12 @@ Native Node.js tls API passthrough. Browser and worker consumers receive explici
 
 Native Node.js tracing category and tracing-session API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
-
 ### Module: `node.tty`
 
 **Module:** `node.tty`
 **Source:** `src/node/tty.cjs`
 
 Native Node.js tty API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.util`
 
@@ -482,14 +431,12 @@ Native Node.js tty API passthrough. Browser and worker consumers receive explici
 
 Node util compatibility layer. Provides Node-style object inspection and printf formatting, circular references, custom inspection hooks, type predicates, callback adapters, deep equality, argument parsing and MIME helpers.
 
-
 ### Module: `node.v8`
 
 **Module:** `node.v8`
 **Source:** `src/node/v8.cjs`
 
 Native V8 engine diagnostics, serialization and snapshot API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.vm`
 
@@ -498,14 +445,12 @@ Native V8 engine diagnostics, serialization and snapshot API passthrough. Browse
 
 Native Node.js virtual-machine contexts and module evaluation API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
-
 ### Module: `node.wasi`
 
 **Module:** `node.wasi`
 **Source:** `src/node/wasi.cjs`
 
 Native Node.js WASI runtime API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 
 ### Module: `node.worker_threads`
 
@@ -514,7 +459,6 @@ Native Node.js WASI runtime API passthrough. Browser and worker consumers receiv
 
 Native Node.js worker_threads API passthrough. Browser and worker consumers receive the explicitly scoped Web Worker facade.
 
-
 ### Module: `node.zlib`
 
 **Module:** `node.zlib`
@@ -522,14 +466,12 @@ Native Node.js worker_threads API passthrough. Browser and worker consumers rece
 
 Native Node.js zlib API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
-
 ### Module: `runtime.compression`
 
 **Module:** `runtime.compression`
 **Source:** `src/util/runtime/compression.cjs`
 
 Shared compression facade. Codec selection and byte limits live in util.io.
-
 
 ### Module: `runtime.persistent-fs`
 
@@ -1342,7 +1284,6 @@ Remove duplicate x coordinates while preserving aligned y values.
 
 **Returns:** {{x:unknown[],y:unknown[]}}
 
-
 ### Module: `util.array`
 
 **Module:** `util.array`
@@ -1364,14 +1305,12 @@ Return population variance by default; set sample:true for sample variance.
 
 **Returns:** {number|null}
 
-
 ### Module: `util.async`
 
 **Module:** `util.async`
 **Source:** `src/util/async.cjs`
 
 Standalone async utilities.
-
 
 ### Module: `util.bigeasy`
 
@@ -1590,14 +1529,12 @@ Resolve a Web Crypto provider for a runtime target, preferring an explicit provi
 
 Fill a new byte array using the provider's cryptographically secure RNG. Web Crypto limits each getRandomValues call to 65,536 bytes; larger requests are safely chunked without weakening the random source.
 
-
 ### Module: `util.crypto`
 
 **Module:** `util.crypto`
 **Source:** `src/util/crypto.cjs`
 
 Shared provider resolution and capability helpers for the Web Crypto API. CrossJS delegates cryptographic primitives to the selected host/provider.
-
 
 ### Module: `util.date`
 
@@ -1748,7 +1685,6 @@ Memoize synchronous results in a bounded LRU cache.
 
 **Returns:** {Function}
 
-
 ### Module: `util.function`
 
 **Module:** `util.function`
@@ -1830,7 +1766,6 @@ Acquire the best requested compute backend in priority order. WebGPU returns an 
 - `{object} [options]`
 
 **Returns:** {Promise<object>} Selected backend and its acquired resources.
-
 
 ### Module: `util.gpu`
 
@@ -2133,14 +2068,12 @@ Serialize rows or records as CSV text.
 
 **Returns:** {string}
 
-
 ### Module: `util.io`
 
 **Module:** `util.io`
 **Source:** `src/util/io/index.cjs`
 
 Portable serialization, CSV, byte I/O, archive and compression helpers.
-
 
 ### Module: `util.io`
 
@@ -2176,14 +2109,12 @@ Encode text as UTF-8 bytes.
 
 **Returns:** {Uint8Array}
 
-
 ### Module: `util.ml`
 
 **Module:** `util.ml`
 **Source:** `src/util/ml/index.cjs`
 
 Machine-learning math and tensor-layout utilities.
-
 
 ### Module: `util.number`
 
@@ -2219,7 +2150,6 @@ Create a unary accessor for a property path.
 
 **Returns:** {Function}
 
-
 ### Module: `util.object`
 
 **Module:** `util.object`
@@ -2227,14 +2157,12 @@ Create a unary accessor for a property path.
 
 Standalone object utilities.
 
-
 ### Module: `util.random`
 
 **Module:** `util.random`
 **Source:** `src/util/random.cjs`
 
 Standalone random utilities.
-
 
 ### Module: `util.string`
 
@@ -2284,7 +2212,6 @@ Reject after ms or when aborted. The underlying promise is not cancelled.
 - `{PromiseLike<unknown>|unknown} value`
 - `{number} ms`
 - `{{signal?:AbortSignal,message?:string}} [options]`
-
 
 ### Module: `util.traits`
 
@@ -2362,7 +2289,6 @@ Request a device from a GPU adapter.
 - `{GPUDeviceDescriptor} [descriptor]`
 
 **Returns:** {Promise<GPUDevice>}
-
 
 ### Module: `util.webgpu`
 
@@ -2542,14 +2468,12 @@ Interoperate with values and promises using native Promise assimilation.
 
 **Returns:** {Promise<unknown>} A native promise for the assimilated value or handler result.
 
-
 ### Module: `web.abort-controller`
 
 **Module:** `web.abort-controller`
 **Source:** `src/web/polyfills/abort-controller.cjs`
 
 AbortController and AbortSignal fallback. Exports AbortController and AbortSignal implementations including abort, any and timeout helpers.
-
 
 ### Module: `web.blob`
 
@@ -2558,14 +2482,12 @@ AbortController and AbortSignal fallback. Exports AbortController and AbortSigna
 
 Blob and File data models. Exports byte-backed Blob and File classes with slicing, text, arrayBuffer and stream methods.
 
-
 ### Module: `web.fetch`
 
 **Module:** `web.fetch`
 **Source:** `src/web/polyfills/fetch.cjs`
 
 Fetch API compatibility facade. Exports Headers, Request, Response and fetch facade; network behavior delegates to host transport adapters.
-
 
 ### Module: `web.form-data`
 
@@ -2574,7 +2496,6 @@ Fetch API compatibility facade. Exports Headers, Request, Response and fetch fac
 
 FormData and multipart helpers. Exports ordered FormData entries and multipart parsing/serialization helpers.
 
-
 ### Module: `web.streams`
 
 **Module:** `web.streams`
@@ -2582,14 +2503,12 @@ FormData and multipart helpers. Exports ordered FormData entries and multipart p
 
 Web Streams compatibility subset. Exports ReadableStream, WritableStream and TransformStream with selected queuing, reader and BYOB behavior.
 
-
 ### Module: `web.text-encoding`
 
 **Module:** `web.text-encoding`
 **Source:** `src/web/polyfills/text-encoding.cjs`
 
 TextEncoder and TextDecoder fallback. Exports UTF-8 encoding and decoding with streaming, fatal and BOM options, plus supported legacy decode labels.
-
 
 ### Module: `web.url`
 
