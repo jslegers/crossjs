@@ -13,7 +13,7 @@
 | WebAssembly | Helpers | compile / instantiate wrappers; no software interpreter |
 | Node.js tooling | Node 18+ | Tests, lint, verify, compat report, smoke benchmarks |
 | Legacy browsers | Not certified | Requires external transpilation and real-browser verification |
-| Browser matrix | External | See `browser-tests/web/` for intended Chromium/Firefox/WebKit layout |
+| Canvas | Host-native + software fallback | Canvas API detection is host-first; optional Node Cairo backend requires a successful native build |\n| Node Canvas | Node 18, 20, 22, 24 | Native addon is built from source against installed Cairo/Pango dependencies; CI exercises all four runtimes |\n| Browser matrix | External | See `browser-tests/web/` for intended Chromium/Firefox/WebKit layout |
 
 This table describes the source included in the v1.1.1 archive.
 
