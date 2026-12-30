@@ -4,7 +4,7 @@
  * @publicApi
  * @module util.gpu
  */
-async function loadGPUJS() {
+/**\n * Lazily load the optional GPU.js package.\n * @publicApi\n * @function loadGPUJS\n * @returns {Promise<object|null>}\n */\nasync function loadGPUJS() {
   try {
     const packageName = 'gpu.js';\n    const module = await import(packageName);
     const GPU = module.GPU || module.default && (module.default.GPU || module.default);
@@ -15,7 +15,7 @@ async function loadGPUJS() {
     throw error;
   }
 }
-async function createGPU(options = {}) {
+/**\n * Create a GPU.js instance.\n * @publicApi\n * @function createGPU\n * @param {object} [options]\n * @returns {Promise<GPU>}\n */\nasync function createGPU(options = {}) {
   const loaded = await loadGPUJS();
   if (!loaded) throw new Error('GPU.js is not installed. Install it with: npm install gpu.js');
   return new loaded.GPU(options);
