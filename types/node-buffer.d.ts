@@ -32,20 +32,26 @@ export interface Buffer extends Uint8Array {
   writeBigUInt64LE(value: bigint, offset?: number): number; writeBigUInt64BE(value: bigint, offset?: number): number; writeBigInt64LE(value: bigint, offset?: number): number; writeBigInt64BE(value: bigint, offset?: number): number;
 }
 export interface BufferConstants { MAX_LENGTH: number; MAX_STRING_LENGTH: number; }
-export declare class BufferCompat extends Uint8Array {
-  static readonly poolSize: number; static readonly constants: BufferConstants; static readonly kMaxLength: number; static readonly kStringMaxLength: number; static readonly INSPECT_MAX_BYTES: number;
-  static from(value: string, encoding?: BufferEncoding): Buffer;
-  static from(value: ArrayBufferLike, byteOffset?: number, length?: number): Buffer;
-  static from(value: ArrayLike<number> | Uint8Array | { type: 'Buffer'; data: number[] }): Buffer;
-  static alloc(size: number, fill?: string | number | Uint8Array, encoding?: BufferEncoding): Buffer;
-  static allocUnsafe(size: number): Buffer; static allocUnsafeSlow(size: number): Buffer;
-  static isBuffer(value: unknown): value is Buffer; static isEncoding(encoding: string): boolean;
-  static byteLength(value: string | ArrayBufferView | ArrayBufferLike | ArrayLike<number>, encoding?: BufferEncoding): number;
-  static compare(a: Uint8Array, b: Uint8Array): number; static concat(list: readonly Uint8Array[], totalLength?: number): Buffer;
-  static copyBytesFrom(view: ArrayBufferView, offset?: number, length?: number): Buffer;
-  static transcode(source: Uint8Array, fromEncoding: BufferEncoding, toEncoding: BufferEncoding): Buffer;
+export interface BufferConstructor {
+  (value: string | ArrayBufferLike | ArrayLike<number>, encodingOrOffset?: BufferEncoding | number, length?: number): Buffer;
+  new(value: string | ArrayBufferLike | ArrayLike<number>, encodingOrOffset?: BufferEncoding | number, length?: number): Buffer;
+  readonly poolSize: number; readonly constants: BufferConstants; readonly kMaxLength: number; readonly kStringMaxLength: number; readonly INSPECT_MAX_BYTES: number;
+  from(value: string, encoding?: BufferEncoding): Buffer;
+  from(value: ArrayBufferLike, byteOffset?: number, length?: number): Buffer;
+  from(value: ArrayLike<number> | ArrayBufferView | { type: 'Buffer'; data: number[] }): Buffer;
+  alloc(size: number, fill?: string | number | Uint8Array, encoding?: BufferEncoding): Buffer;
+  allocUnsafe(size: number): Buffer; allocUnsafeSlow(size: number): Buffer;
+  isBuffer(value: unknown): value is Buffer; isEncoding(encoding: string): boolean;
+  byteLength(value: string | ArrayBufferView | ArrayBufferLike | ArrayLike<number>, encoding?: BufferEncoding): number;
+  compare(a: Uint8Array, b: Uint8Array): number; concat(list: readonly Uint8Array[], totalLength?: number): Buffer;
+  copyBytesFrom(view: ArrayBufferView, offset?: number, length?: number): Buffer;
+  transcode(source: Uint8Array, fromEncoding: BufferEncoding, toEncoding: BufferEncoding): Buffer;
+  isUtf8(input: Uint8Array): boolean; isAscii(input: Uint8Array): boolean;
+  Buffer: BufferConstructor; SlowBuffer(size: number): Buffer;
 }
-export declare const Buffer: typeof BufferCompat;
+export type BufferCompat = Buffer;
+export declare const BufferCompat: BufferConstructor;
+export declare const Buffer: BufferConstructor;
 export declare const SlowBuffer: (size: number) => Buffer;
 export declare const constants: BufferConstants;
 export declare const INSPECT_MAX_BYTES: number;
@@ -54,4 +60,4 @@ export declare const kStringMaxLength: number;
 export declare function transcode(source: Uint8Array, fromEncoding: BufferEncoding, toEncoding: BufferEncoding): Buffer;
 export declare function isUtf8(input: Uint8Array): boolean;
 export declare function isAscii(input: Uint8Array): boolean;
-export { BufferCompat as default };
+export default BufferCompat;
