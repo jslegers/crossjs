@@ -6,6 +6,7 @@ import * as io from '../../src/util/io/index.mjs';
 
 const require = createRequire(import.meta.url);
 const cjs = require('../../src/util/io/gltf/index.cjs');
+const ioCjs = require('../../src/util/io/index.cjs');
 
 const publicExports = [
   'addDefaults', 'addPipelineExtras', 'constructBoundingVolumeJson',
@@ -21,6 +22,7 @@ test('the internalized glTF module preserves the complete published runtime expo
   }
   assert.deepEqual(Object.keys(cjs).sort(), [...publicExports].sort());
   assert.equal(io.gltf.numberOfComponentsForType, gltf.numberOfComponentsForType);
+  assert.equal(ioCjs.gltf, cjs);
 });
 
 test('accessor component readers preserve little-endian scalar decoding', () => {

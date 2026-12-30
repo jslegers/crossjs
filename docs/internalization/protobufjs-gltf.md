@@ -1,6 +1,6 @@
 # ProtobufJS and Cesium glTF internalization
 
-This document records the upstream compatibility baselines and the intended CrossJS integration boundary. It is an implementation checklist, not a claim that either package has already been internalized.
+This document records the upstream compatibility baselines and the CrossJS integration boundary for the internalized ProtobufJS and Cesium glTF implementations.
 
 ## Compatibility contract
 
