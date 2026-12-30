@@ -416,6 +416,7 @@
       "require": "./src/web/cjs/wasmtime-bridge.cjs"
     },
     "./web/webcrypto": {
+      "types": "./types/webcrypto.d.ts",
       "import": "./src/web/webcrypto.js",
       "require": "./src/web/cjs/webcrypto.cjs"
     },
