@@ -18,7 +18,10 @@
     "src/util/audio.js",
     "src/util/random.js",
     "src/util/examples/**",
-    "src/util/ml/transformers/types.ts"
+    "src/util/ml/transformers/types.ts",
+    "src/util/gpu/vendor.cjs",
+    "src/util/destructible/private/**",
+    "src/util/destructible/list.cjs"
   ],
   "reporter": [
     "text-summary",
