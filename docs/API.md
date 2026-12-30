@@ -268,7 +268,7 @@ Node.js readline compatibility subset. Provides line-oriented input, prompt/ques
 **Module:** `node.stream`
 **Source:** `src/node/stream.cjs`
 
-Node-style stream compatibility subset. Provides queued Readable/Writable/Transform primitives, async iteration, backpressure-aware piping, and completion helpers.
+Native Node.js stream API passthrough. In Node, expose the host module unchanged. Browser and worker consumers use the explicitly scoped portable fallback through the package browser export.
 
 ### Module: `node.string_decoder`
 
@@ -2390,7 +2390,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/events` | types: `./types/node-events.d.ts`<br>require: `./src/node/events.cjs`<br>import: `./src/node/events.mjs` |
 | `./node/buffer` | types: `./types/node-buffer.d.ts`<br>require: `./src/node/buffer.cjs`<br>import: `./src/node/buffer.mjs` |
 | `./web/polyfills/text-encoding` | require: `./src/web/polyfills/text-encoding.cjs`<br>import: `./src/web/polyfills/text-encoding.mjs` |
-| `./node/stream` | require: `./src/node/stream.cjs`<br>import: `./src/node/stream.mjs` |
+| `./node/stream` | types: `./types/node-stream.d.ts`<br>require: `./src/node/stream.cjs`<br>import: `./src/node/stream.mjs` |
 | `./node/process` | require: `./src/node/process.cjs`<br>import: `./src/node/process.mjs` |
 | `./node/util` | types: `./types/node-util.d.ts`<br>require: `./src/node/util.cjs`<br>import: `./src/node/util.mjs` |
 | `./node/os` | types: `./types/node-os.d.ts`<br>require: `./src/node/os.cjs`<br>import: `./src/node/os.mjs` |

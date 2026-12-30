@@ -9,7 +9,7 @@ CrossJS exposes Node-specific adapters under `crossjs/node/*`. The design is **n
 | `node:crypto` / `crossjs/node/crypto` | Native Node crypto passthrough | No crypto reimplementation; use the shared Web Crypto provider layer for cross-runtime code. |
 | `crossjs/node/process` | Native process object in Node; constrained facade otherwise | No OS process, real environment, TTY or process control in browsers/workers. |
 | `crossjs/node/fs` | Adapter over an injected VirtualFS | Does not read or write the host machine's disk. |
-| `crossjs/node/stream` | Readable, Writable, Duplex, Transform and PassThrough subset | Not full Node stream conformance or a replacement for `node:stream`. |
+| `crossjs/node/stream` | Exact native `node:stream` passthrough in Node; queued stream subset in browser/worker builds | Node receives the complete host API. Browser/worker builds receive a portable fallback with documented subset semantics. |
 | `crossjs/node/events` | Node-style EventEmitter semantics with a portable fallback | Core listener ordering, once/prepend, lifecycle events, error handling, listener limits and opt-in rejection capture; not every recent Node extension. |
 | `crossjs/node/timers` | Host-backed timeout/interval/immediate functions and Promise timer helpers | Browser handles cannot keep a process alive; `ref()` / `unref()` semantics are unavailable outside Node. |
 | `crossjs/node/buffer` | Uint8Array-backed Buffer implementation | Core construction, encoding, views, numeric accessors, searching, copying, transcode and inspection; no pooled unsafe allocator or complete module parity. |
@@ -66,7 +66,7 @@ const text = fs.readFileSync('/notes.txt', 'utf8');
 
 The adapter exposes supported synchronous operations, callback/Promise wrappers, and `createReadStream()` / `createWriteStream()` helpers. Descriptor-capable VirtualFS backends read and write incrementally, support inclusive `start`/`end` ranges, common string encodings, append flags, byte accounting and automatic descriptor cleanup. Minimal filesystem-like backends use an explicit chunked-read/buffered-write fallback. Promise methods remain limited to the backend's supported operations; `open()` returns a virtual descriptor, not Node's `FileHandle`. This is a virtual-filesystem adapter, not a replacement for host disk access or native watcher semantics.
 
-The stream compatibility module provides queued readable and writable primitives, transforms, pass-through streams, async iteration, piping with backpressure, `pipeline()` and completion helpers. Its implementation is tested in both CommonJS and ESM forms. Use native `node:stream` in Node.js applications that require full Node lifecycle semantics, advanced stream composition or complete interoperability guarantees.
+In Node.js, `crossjs/node/stream` re-exports the complete native `node:stream` module unchanged, including advanced stream classes, helpers, lifecycle semantics and the `promises` namespace. Browser/worker builds resolve a deliberately limited portable fallback with queued readable/writable primitives, transforms, pass-through streams, async iteration, piping with backpressure, `pipeline()` and completion helpers. The VirtualFS `node/fs` adapter uses that portable stream implementation internally in both module formats so its behavior remains consistent across runtimes.
 
 ## Validation
 
