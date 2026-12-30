@@ -46,18 +46,18 @@ Node-style filesystem adapter for a VirtualFS instance. The adapter deliberately
 **Source:** `src/node/http.cjs`
 
 Native Node.js http API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-### Module: `node.net`
-
-**Module:** `node.net`
-**Source:** `src/node/net.cjs`
-
-Native Node.js net API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.https`
 
 **Module:** `node.https`
 **Source:** `src/node/https.cjs`
 
 Native Node.js https API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.net`
+
+**Module:** `node.net`
+**Source:** `src/node/net.cjs`
+
+Native Node.js net API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.os`
 
 **Module:** `node.os`
