@@ -231,11 +231,7 @@ var api = {
   featureGroups: featureGroups,
   uninstall: uninstall,
   detect: detect,
-  capabilities: capabilities,
-  loadFeature: featureRuntime.loadFeature,
-  ensureFeature: featureRuntime.installFeature,
-  ensureFeatures: featureRuntime.ensureFeatures,
-  featureStatus: featureRuntime.featureStatus
+  capabilities: capabilities
 };
 Object.defineProperties(api, {
   featureInstallers: { enumerable: true, get: function () { return polyfills; } },
