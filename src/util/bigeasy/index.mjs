@@ -1,5 +1,8 @@
 // Node-only ESM facade over the canonical CommonJS bigeasy namespace.
-import bigeasy from './index.cjs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const bigeasy = require('./index.cjs');
 
 export default bigeasy;
 export const {
