@@ -5,8 +5,9 @@ const module = { exports: {} };
 /**
  * Node Buffer compatibility implementation.
  *
- * Provides typed-array-backed Buffer construction, byte encodings, memory views,
- * numeric and BigInt accessors, searching, copying, inspection and transcode helpers.
+ * Provides Node-style typed-array-backed construction, shared ArrayBuffer views,
+ * typed-array element copies, common encodings, numeric and BigInt accessors,
+ * searching, copying, transcode and custom inspection.
  * @module node.buffer
  * @publicApi
  */

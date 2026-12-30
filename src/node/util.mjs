@@ -7,8 +7,9 @@ const module = { exports: {} };
 /**
  * Node util compatibility layer.
  *
- * Exports Node-style inspect/format helpers, type predicates, callback adapters,
- * argument parsing and MIME types. Runtime-specific diagnostics remain limited.
+ * Provides Node-style object inspection and printf formatting, circular references,
+ * custom inspection hooks, type predicates, callback adapters, deep equality,
+ * argument parsing and MIME helpers.
  * @module node.util
  * @publicApi
  */
