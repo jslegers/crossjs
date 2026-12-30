@@ -12,6 +12,7 @@
     "lazy.cjs",
     "lazy.mjs",
     "index.mjs",
+    "index.browser.mjs",
     "browser.mjs",
     "browser.js",
     "runtime.cjs",
@@ -107,6 +108,10 @@
   },
   "exports": {
     ".": {
+      "browser": {
+        "import": "./index.browser.mjs",
+        "require": "./index.cjs"
+      },
       "types": "./types/index.d.ts",
       "require": "./index.cjs",
       "import": "./index.mjs"
