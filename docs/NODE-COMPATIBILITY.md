@@ -11,6 +11,7 @@ CrossJS exposes Node-specific adapters under `crossjs/node/*`. The design is **n
 | `crossjs/node/fs` | Adapter over an injected VirtualFS | Does not read or write the host machine's disk. |
 | `crossjs/node/stream` | Exact native `node:stream` passthrough in Node; queued stream subset in browser/worker builds | Node receives the complete host API. Browser/worker builds receive a portable fallback with documented subset semantics. |
 | `crossjs/node/child_process` | Exact native `node:child_process` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Process creation, shell execution and IPC are not emulated outside Node. |
+| `crossjs/node/http2` | Exact native `node:http2` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | HTTP/2 sessions, multiplexed streams and Node HTTP/2 servers are not emulated. |
 | `crossjs/node/http` | Exact native `node:http` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Node HTTP client/server, parser, Agent and message-stream semantics are not emulated. |
 | `crossjs/node/https` | Exact native `node:https` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | HTTPS sockets, Agents and TLS-backed request/server semantics are not emulated. |
 | `crossjs/node/net` | Exact native `node:net` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | TCP sockets, servers and address-family utilities require Node networking capabilities. |
