@@ -13,7 +13,7 @@ test('array statistics support arrays and typed arrays', () => {
   assert.equal(array.min([]), null);
   assert.equal(array.median([]), null);
   assert.equal(array.variance([], { sample: true }), null);
-  assert.throws(() => array.mean([1, NaN]), /finite numbers/);
+  assert.throws(() => array.min([1, NaN]), /finite numbers/);
 });
 
 test('normalization, rescaling and sequence generation handle edge cases', () => {
