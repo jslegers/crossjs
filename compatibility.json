@@ -23,48 +23,88 @@
       "domain": "ecmascript",
       "status": "implemented",
       "notes": "Array.prototype.at fallback; conformance coverage required",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-array.prototype.at",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2022"
+      ],
+      "module": "src/es/array-at.cjs",
+      "test262": {
+        "directory": "built-ins/Array/prototype/at",
+        "target": "Array.prototype",
+        "key": "at"
+      },
+      "rootFeature": true
     },
     {
       "id": "es.object.hasOwn",
       "domain": "ecmascript",
       "status": "implemented",
       "notes": "Object.hasOwn fallback",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-object.hasown",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2022"
+      ],
+      "module": "src/es/object-has-own.cjs",
+      "test262": {
+        "directory": "built-ins/Object/hasOwn",
+        "target": "Object",
+        "key": "hasOwn"
+      },
+      "rootFeature": true
     },
     {
       "id": "es.string.replaceAll",
       "domain": "ecmascript",
       "status": "implemented",
       "notes": "String.prototype.replaceAll fallback",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-string.prototype.replaceall",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2021"
+      ],
+      "module": "src/es/string-replace-all.cjs",
+      "test262": {
+        "directory": "built-ins/String/prototype/replaceAll",
+        "target": "String.prototype",
+        "key": "replaceAll"
+      },
+      "rootFeature": true
     },
     {
       "id": "es.promise.withResolvers",
       "domain": "ecmascript",
       "status": "implemented",
       "notes": "Promise.withResolvers fallback",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-promise.withresolvers",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2024"
+      ],
+      "module": "src/es/promise-with-resolvers.cjs",
+      "test262": {
+        "directory": "built-ins/Promise/withResolvers",
+        "target": "Promise",
+        "key": "withResolvers"
+      },
+      "rootFeature": true
     },
     {
       "id": "node.events",
@@ -335,96 +375,171 @@
       "domain": "ecmascript",
       "status": "implemented",
       "notes": "Array.prototype.toReversed helper; targeted tests added.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-array.prototype.toreversed",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2023"
+      ],
+      "module": "src/es/array-to-reversed.cjs",
+      "test262": {
+        "directory": "built-ins/Array/prototype/toReversed",
+        "target": "Array.prototype",
+        "key": "toReversed"
+      },
+      "rootFeature": true
     },
     {
       "id": "es.array.toSorted",
       "domain": "ecmascript",
       "status": "implemented",
       "notes": "Array.prototype.toSorted helper; targeted tests added.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-array.prototype.tosorted",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2023"
+      ],
+      "module": "src/es/array-to-sorted.cjs",
+      "test262": {
+        "directory": "built-ins/Array/prototype/toSorted",
+        "target": "Array.prototype",
+        "key": "toSorted"
+      },
+      "rootFeature": true
     },
     {
       "id": "es.array.toSpliced",
       "domain": "ecmascript",
       "status": "implemented",
       "notes": "Array.prototype.toSpliced helper; targeted tests added.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-array.prototype.tospliced",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2023"
+      ],
+      "module": "src/es/array-to-spliced.cjs",
+      "test262": {
+        "directory": "built-ins/Array/prototype/toSpliced",
+        "target": "Array.prototype",
+        "key": "toSpliced"
+      },
+      "rootFeature": true
     },
     {
       "id": "es.array.with",
       "domain": "ecmascript",
       "status": "implemented",
       "notes": "Array.prototype.with helper; targeted tests added.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-array.prototype.with",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2023"
+      ],
+      "module": "src/es/array-with.cjs",
+      "test262": {
+        "directory": "built-ins/Array/prototype/with",
+        "target": "Array.prototype",
+        "key": "with"
+      },
+      "rootFeature": true
     },
     {
       "id": "es.object.groupBy",
       "domain": "ecmascript",
       "status": "implemented",
       "notes": "Object.groupBy helper; targeted tests added.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-object.groupby",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2024"
+      ],
+      "module": "src/es/object-group-by.cjs",
+      "test262": {
+        "directory": "built-ins/Object/groupBy",
+        "target": "Object",
+        "key": "groupBy"
+      },
+      "rootFeature": true
     },
     {
       "id": "es.map.groupBy",
       "domain": "ecmascript",
       "status": "implemented",
       "notes": "Map.groupBy helper; targeted tests added.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-map.groupby",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2024"
+      ],
+      "module": "src/es/map-group-by.cjs",
+      "test262": {
+        "directory": "built-ins/Map/groupBy",
+        "target": "Map",
+        "key": "groupBy"
+      },
+      "rootFeature": true
     },
     {
       "id": "es.promise.try",
       "domain": "ecmascript",
       "status": "implemented",
       "notes": "Promise.try helper; targeted tests added.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-promise.try",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2025"
+      ],
+      "module": "src/es/promise-try.cjs",
+      "test262": {
+        "directory": "built-ins/Promise/try",
+        "target": "Promise",
+        "key": "try"
+      },
+      "rootFeature": true
     },
     {
       "id": "es.iterator-helpers",
       "domain": "ecmascript",
       "status": "partial",
       "notes": "ES2025 synchronous Iterator Helpers subset: Iterator.from, map, filter, take, drop, flatMap, reduce, toArray, forEach, some, every and find. Requires native Symbol.iterator; generator syntax, async iterators and complete iterator protocol edge cases are not polyfilled.",
-      "spec": "https://tc39.es/proposal-iterator-helpers/",
+      "spec": "https://tc39.es/ecma262/#sec-iterator-helpers",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2025"
+      ],
+      "module": "src/es/iterator-helpers.cjs",
+      "rootFeature": false
     },
     {
       "id": "node.readline",
@@ -443,60 +558,89 @@
       "domain": "ecmascript",
       "status": "partial",
       "notes": "Array.from, Array.of, Array.prototype.find and findIndex.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-indexed-collections",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2015"
+      ],
+      "module": "src/es/array-classic.cjs",
+      "rootFeature": true
     },
     {
       "id": "es.object.classic",
       "domain": "ecmascript",
       "status": "partial",
       "notes": "Object.assign, Object.is, Object.values and Object.entries.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-properties-of-the-object-constructor",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES5.1",
+        "ES2015",
+        "ES2017"
+      ],
+      "module": "src/es/object-classic.cjs",
+      "rootFeature": true
     },
     {
       "id": "es.number.math",
       "domain": "ecmascript",
       "status": "partial",
       "notes": "Non-coercing Number predicates and selected ES2015 Math functions.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-number-objects",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES2015"
+      ],
+      "module": "src/es/number-math.cjs",
+      "rootFeature": true
     },
     {
       "id": "es.string.classic",
       "domain": "ecmascript",
       "status": "partial",
       "notes": "String.fromCodePoint and common Unicode-aware ES2015 string methods.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-text-processing",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES5.1",
+        "ES2015",
+        "ES2019"
+      ],
+      "module": "src/es/string-classic.cjs",
+      "rootFeature": true
     },
     {
       "id": "es.function.bind",
       "domain": "ecmascript",
       "status": "partial",
       "notes": "Function.prototype.bind with bound arguments and constructor-call support.",
-      "spec": null,
+      "spec": "https://tc39.es/ecma262/#sec-15.3.4.5",
       "support": {
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api"
+      "detection": "native-api",
+      "edition": [
+        "ES5.1"
+      ],
+      "module": "src/es/function-bind.cjs",
+      "rootFeature": true
     },
     {
       "id": "es.core-js",
@@ -508,7 +652,12 @@
         "node": {},
         "browsers": {}
       },
-      "detection": "bundle-marker"
+      "detection": "bundle-marker",
+      "edition": [
+        "multiple"
+      ],
+      "module": "src/es/core-js.cjs",
+      "rootFeature": true
     },
     {
       "id": "web.all",
