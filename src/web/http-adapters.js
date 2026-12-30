@@ -10,6 +10,10 @@ const undici = createOptionalLoader(module => ({ module, source: "vendored-undic
 
 export async function loadExternalUndici(importer = importUndici) {
   if (!isNode()) return { module: null, source: null, error: "Vendored Undici is Node-only" };
+  const [major, minor] = process.versions.node.split(".").map(Number);
+  if (major < 18 || (major === 18 && minor < 17)) {
+    return { module: null, source: null, error: "Vendored Undici 6.21.3 requires Node.js 18.17 or newer" };
+  }
   return undici.load(importer);
 }
 export async function getExternalUndiciFetch(importer = importUndici) {
