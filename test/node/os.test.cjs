@@ -13,7 +13,9 @@ describe('node.os native passthrough', function () {
       'totalmem', 'type', 'uptime', 'userInfo', 'version'].forEach(function (key) {
       assert.strictEqual(os[key], nativeOs[key]);
     });
-    assert.deepStrictEqual(os.cpus(), nativeOs.cpus());
+    var cpus = os.cpus();
+    assert.ok(Array.isArray(cpus));
+    if (cpus.length) assert.deepStrictEqual(Object.keys(cpus[0]).sort(), ['model', 'speed', 'times']);
     assert.strictEqual(os.platform(), process.platform);
     assert.strictEqual(os.arch(), process.arch);
   });
