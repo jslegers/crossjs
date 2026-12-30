@@ -1,4 +1,5 @@
 import { cached } from "./resolver-cache.js";
+import { getWebGPU, webGPUAvailable, requestGPUAdapter, requestGPUDevice, loadDawn, createDawnGPU } from "../util/webgpu.mjs";
 /**
  * WebGPU — native-first; Dawn/wgpu are NOT internalized.
  *
@@ -19,9 +20,9 @@ import { cached } from "./resolver-cache.js";
 
 export function webGpuSupport(target = globalThis) {
   const nav = target.navigator;
-  const gpu = nav && nav.gpu;
+  const gpu = getWebGPU(target);
   return {
-    navigatorGpu: !!(gpu && typeof gpu.requestAdapter === "function"),
+    navigatorGpu: webGPUAvailable(target),
     GPU: typeof target.GPU === "function" || typeof target.GPUAdapter === "function",
     dawnInternalized: false,
     wgpuInternalized: false,
@@ -126,7 +127,7 @@ export async function resolveWebGpu(target = globalThis, options = {}) {
         error: "requestAdapter returned null (no suitable GPU)"
       };
     }
-    return { source: "native", adapter, gpu: nav.gpu };
+    return { source: "native", adapter, gpu };
   }
 
   // Optional Dawn on Node
@@ -158,7 +159,7 @@ export async function requestWebGpuDevice(adapter, descriptor = {}) {
   if (!adapter || typeof adapter.requestDevice !== "function") {
     throw new Error("Invalid WebGPU adapter");
   }
-  return adapter.requestDevice(descriptor);
+  return requestGPUDevice(adapter, descriptor);
 }
 
 export function installWebGpu(target = globalThis) {
