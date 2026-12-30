@@ -10,6 +10,7 @@ const module = { exports: {} };
  * Lazily load the optional GPU.js package.
  * @publicApi
  * @function loadGPUJS
+ * @module util.gpu
  * @param {(specifier:string)=>Promise<any>} [importer]
  * @returns {Promise<object|null>}
  */
@@ -29,6 +30,7 @@ async function loadGPUJS(importer = specifier => import(specifier)) {
  * Create a GPU.js instance.
  * @publicApi
  * @function createGPU
+ * @module util.gpu
  * @param {object} [options]
  * @param {(specifier:string)=>Promise<any>} [importer]
  * @returns {Promise<GPU>}
