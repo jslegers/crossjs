@@ -6,9 +6,16 @@ const module = { exports: {} };
  * @publicApi
  * @module util.gpu
  */
-/**\n * Lazily load the optional GPU.js package.\n * @publicApi\n * @function loadGPUJS\n * @returns {Promise<object|null>}\n */\nasync function loadGPUJS() {
+/**
+ * Lazily load the optional GPU.js package.
+ * @publicApi
+ * @function loadGPUJS
+ * @returns {Promise<object|null>}
+ */
+async function loadGPUJS(importer = specifier => import(specifier)) {
   try {
-    const packageName = 'gpu.js';\n    const module = await import(packageName);
+    const packageName = 'gpu.js';
+    const module = await importer(packageName);
     const GPU = module.GPU || module.default && (module.default.GPU || module.default);
     if (typeof GPU !== 'function') throw new TypeError('gpu.js does not expose a GPU constructor');
     return { module, GPU };
@@ -17,8 +24,15 @@ const module = { exports: {} };
     throw error;
   }
 }
-/**\n * Create a GPU.js instance.\n * @publicApi\n * @function createGPU\n * @param {object} [options]\n * @returns {Promise<GPU>}\n */\nasync function createGPU(options = {}) {
-  const loaded = await loadGPUJS();
+/**
+ * Create a GPU.js instance.
+ * @publicApi
+ * @function createGPU
+ * @param {object} [options]
+ * @returns {Promise<GPU>}
+ */
+async function createGPU(options = {}, importer) {
+  const loaded = await loadGPUJS(importer);
   if (!loaded) throw new Error('GPU.js is not installed. Install it with: npm install gpu.js');
   return new loaded.GPU(options);
 }
