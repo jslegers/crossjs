@@ -102,5 +102,12 @@
   "es.array.at": [
     "test/web/ecmascript-conformance.test.mjs",
     "test/web/feature-detection.test.mjs"
+  ],
+  "node.events": [
+    "test/node/events.test.cjs",
+    "test/node/esm-parity.test.mjs"
+  ],
+  "node.timers": [
+    "test/node/esm-parity.test.mjs"
   ]
 }

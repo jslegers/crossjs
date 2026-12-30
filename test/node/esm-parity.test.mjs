@@ -76,13 +76,27 @@ for (const [kind, os] of both('os', osEsm)) describe(`os (${kind})`, () => {
 });
 
 for (const [kind, timers] of both('timers', timersEsm)) describe(`timers (${kind})`, () => {
-  it('runs, cancels and delays', async () => {
+  it('runs, cancels and delays while preserving callback arguments', async () => {
     let cancelled = false;
     timers.clearImmediate(timers.setImmediate(() => { cancelled = true; }));
     assert.equal(await new Promise(r => timers.setImmediate(r, 'arg')), 'arg');
     assert.equal(await timers.delay(1, 'v'), 'v');
     assert.equal(cancelled, false);
     assert.throws(() => timers.setImmediate(null), TypeError);
+    assert.throws(() => timers.setTimeout(null, 0), TypeError);
+    assert.throws(() => timers.setInterval(null, 0), TypeError);
+  });
+  it('supports abortable promises and async interval iteration', async () => {
+    const controller = new AbortController();
+    const pending = timers.promises.setTimeout(1000, 'late', { signal: controller.signal });
+    controller.abort();
+    await assert.rejects(pending, error => error.name === 'AbortError' || error.code === 'ABORT_ERR');
+    const iterator = timers.promises.setInterval(1, 'tick');
+    assert.deepEqual(await iterator.next(), { done: false, value: 'tick' });
+    assert.deepEqual(await iterator.next(), { done: false, value: 'tick' });
+    assert.deepEqual(await iterator.return(), { done: true, value: undefined });
+    assert.deepEqual(await iterator.next(), { done: true, value: undefined });
+    assert.equal(await timers.promises.scheduler.wait(0), undefined);
   });
 });
 

@@ -32,14 +32,27 @@ describe('EventEmitter compatibility subset', function () {
     assert.strictEqual(calls, 2);
     assert.deepStrictEqual(emitter.eventNames(), []);
   });
-  it('removes listeners when they return the configured once value', function () {
+  it('does not interpret listener return values as removal instructions', function () {
     var emitter = new EventEmitter(), calls = 0;
     emitter.on('tick', function () { calls++; return true; });
     emitter.emit('tick'); emitter.emit('tick');
-    assert.strictEqual(calls, 1);
-    emitter.setOnceReturnValue(false).on('other', function () { calls++; return false; });
-    emitter.emit('other'); emitter.emit('other');
     assert.strictEqual(calls, 2);
+    assert.strictEqual(emitter.listenerCount('tick'), 1);
+  });
+  it('emits listener lifecycle events and captures rejected promises when requested', async function () {
+    var emitter = EventEmitter.createFallback({ captureRejections: true });
+    var added = [], removed = [], errors = [];
+    emitter.on('newListener', function (name, listener) { if (name === 'work') added.push(listener); });
+    emitter.on('removeListener', function (name, listener) { if (name === 'work') removed.push(listener); });
+    function work() { return Promise.reject(new Error('async failure')); }
+    emitter.on('work', work);
+    emitter.on('error', function (error) { errors.push(error.message); });
+    emitter.emit('work');
+    emitter.removeListener('work', work);
+    await new Promise(function (resolve) { setTimeout(resolve, 0); });
+    assert.deepStrictEqual(added, [work]);
+    assert.deepStrictEqual(removed, [work]);
+    assert.deepStrictEqual(errors, ['async failure']);
   });
   it('keeps listener snapshots stable while listeners remove themselves', function () {
     var emitter = new EventEmitter(), calls = [];

@@ -110,7 +110,7 @@
       "id": "node.events",
       "domain": "node",
       "status": "partial",
-      "notes": "Expanded EventEmitter semantics; warning behavior and edge cases remain to be verified.",
+      "notes": "Node-style synchronous listener ordering, once/prepend wrappers, newListener/removeListener lifecycle events, error behavior, listener inspection, max-listener warnings and opt-in promise rejection capture; legacy bulk-listener helpers retained.",
       "spec": null,
       "support": {
         "node": {},
@@ -158,7 +158,7 @@
       "id": "node.timers",
       "domain": "node",
       "status": "partial",
-      "notes": "Timer helpers; not a full Node scheduler implementation",
+      "notes": "Host-backed timeout, interval and immediate scheduling; abortable Promise timer helpers, async interval iteration and scheduler wait/yield. Browser timer handles do not support Node event-loop ref/unref semantics.",
       "spec": null,
       "support": {
         "node": {},

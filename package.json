@@ -118,7 +118,8 @@
     },
     "./node/timers": {
       "require": "./src/node/timers.cjs",
-      "import": "./src/node/timers.mjs"
+      "import": "./src/node/timers.mjs",
+      "types": "./types/node-timers.d.ts"
     },
     "./compatibility": "./compatibility.json",
     "./es/array-at": {
@@ -139,7 +140,8 @@
     },
     "./node/events": {
       "require": "./src/node/events.cjs",
-      "import": "./src/node/events.mjs"
+      "import": "./src/node/events.mjs",
+      "types": "./types/node-events.d.ts"
     },
     "./node/buffer": {
       "require": "./src/node/buffer.cjs",
