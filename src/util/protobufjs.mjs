@@ -2,6 +2,11 @@
 import __protobufjs_index from './protobufjs/index.mjs';
 const module = { exports: {} };
 (function (module, exports) {
+/**
+ * ProtobufJS-compatible Protocol Buffers runtime exposed through CrossJS utilities.
+ * @module util.protobufjs
+ * @publicApi
+ */
 module.exports = { protobufjs: __protobufjs_index };
 })(module, module.exports);
 
