@@ -39,11 +39,11 @@ The fallback's `nextTick` uses microtasks; it cannot reproduce Node's dedicated 
 Create an fs adapter by injecting a VirtualFS instance:
 
 ```js
-import VirtualFS from 'crossjs/util/runtime/virtual-fs';
-import { createFsAdapter } from 'crossjs/node/fs';
+import { VirtualFS } from 'crossjs/util/runtime';
+import fsAdapter from 'crossjs/node/fs';
 
 const vfs = new VirtualFS();
-const fs = createFsAdapter(vfs);
+const fs = fsAdapter.createFsAdapter(vfs);
 fs.writeFileSync('/notes.txt', 'hello');
 const text = fs.readFileSync('/notes.txt', 'utf8');
 ```
