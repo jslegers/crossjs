@@ -58,6 +58,7 @@ async function requestGPUDevice(adapter, descriptor = {}) {
  * Lazily load the optional Dawn Node binding.
  * @publicApi
  * @function loadDawn
+ * @param {(specifier:string)=>Promise<any>} [importer]
  * @returns {Promise<object|null>}
  */
 async function loadDawn(importer = specifier => import(specifier)) {
@@ -77,6 +78,7 @@ async function loadDawn(importer = specifier => import(specifier)) {
  * @function createDawnGPU
  * @param {object} [target]
  * @param {string[]} [options]
+ * @param {(specifier:string)=>Promise<any>} [importer]
  * @returns {Promise<GPU|null>}
  */
 async function createDawnGPU(target = globalThis, options = [], importer) {
