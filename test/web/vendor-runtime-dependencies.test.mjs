@@ -2,9 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
+const [nodeMajor, nodeMinor] = process.versions.node.split(".").map(Number);
+const supportsUndici = nodeMajor > 18 || (nodeMajor === 18 && nodeMinor >= 17);
+
 test("the runtime peers are resolved from the local vendor tree", async () => {
-  const undici = await import("../../vendor/node_modules/undici/index.js");
-  assert.equal(typeof undici.fetch, "function");
+  if (supportsUndici) {
+    const undici = await import("../../vendor/node_modules/undici/index.js");
+    assert.equal(typeof undici.fetch, "function");
+  }
 
   const gpuModule = await import("../../vendor/node_modules/gpu.js/dist/gpu-browser.js");
   const GPU = gpuModule.GPU || gpuModule.default?.GPU || gpuModule.default;
