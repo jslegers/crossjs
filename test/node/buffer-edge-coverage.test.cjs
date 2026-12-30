@@ -24,7 +24,7 @@ test('Buffer construction, encodings and input normalization cover supported for
   const backing = new Uint8Array([0, 1, 2, 3]);
   assert.deepEqual([...BufferCompat.from(backing.buffer)], [0, 1, 2, 3]);
   assert.deepEqual([...BufferCompat.from(new DataView(backing.buffer, 1, 2))], []);
-  assert.deepEqual([...BufferCompat.from(new Uint16Array([0x1234]))], [...new Uint8Array(new Uint16Array([0x1234]).buffer)]);
+  assert.deepEqual([...BufferCompat.from(new Uint16Array([0x1234]))], [0x34]);
   assert.equal(BufferCompat.isBuffer(BufferCompat.from('x')), true);
   assert.equal(BufferCompat.isBuffer(new Uint8Array(1)), false);
   assert.equal(BufferCompat.isEncoding('utf-8'), true);
