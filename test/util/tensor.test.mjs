@@ -37,7 +37,7 @@ const sourceBuild = await build({
   plugins: [{
     name: 'transformer-util-base',
     setup(buildApi) {
-      buildApi.onResolve({ filter: /^\\.\\.\\/util$/ }, () => ({
+      buildApi.onResolve({ filter: /^\.\.\/util$/ }, () => ({
         path: path.join(transformerDir, 'util_base.ts')
       }));
     }
