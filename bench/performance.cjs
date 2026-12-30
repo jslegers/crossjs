@@ -23,7 +23,7 @@ function measure(name, fn, iterations) {
 function measureColdImport(name, expression) {
   const samples = [];
   for (let i = 0; i < 7; i++) {
-    const source = `const { performance } = require('node:perf_hooks'); const start = performance.now(); ${expression}; process.stdout.write(String(performance.now() - start));`;
+    const source = `const { performance } = require('node:perf_hooks'); (async () => { const start = performance.now(); await (${expression}); process.stdout.write(String(performance.now() - start)); })().catch((error) => { process.stderr.write(error.stack || String(error)); process.exitCode = 1; });`;
     const result = spawnSync(process.execPath, ['-e', source], {
       cwd: path.join(__dirname, '..'),
       encoding: 'utf8'
