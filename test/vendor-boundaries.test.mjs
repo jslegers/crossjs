@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const linkedQlSource = fileURLToPath(new URL('../vendor/node_modules/@linked-db/linked-ql/src/', import.meta.url));
-const postgresDependencies = new Set(['pg', 'pg-cursor', 'pg-logical-replication']);
+const postgresDependencies = new Set(["pg","pg-cursor","pg-logical-replication","pg-cloudflare","pg-connection-string","pg-pool","pg-protocol","pg-types","pgpass","eventemitter2","pg-int8","postgres-array","postgres-bytea","postgres-date","postgres-interval","split2","xtend"]);
 
 function collectJavaScriptFiles(directory) {
     return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -46,8 +46,6 @@ test('LinkedQL PostgreSQL driver dependencies stay inside the PostgreSQL impleme
     }
 
     assert.deepEqual(
-        [...found].sort(),
-        [...postgresDependencies].sort(),
-        'The PostgreSQL boundary must account for pg, pg-cursor, and pg-logical-replication.'
+        [...found].sort(), [], 'LinkedQL must use the CrossJS PostgreSQL runtime adapter.'
     );
 });

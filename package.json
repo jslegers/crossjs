@@ -94,7 +94,7 @@
     "test:util": "node scripts/run-util-tests.cjs",
     "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
     "test:io": "node --test test/io/*.test.mjs",
-    "test:vendor": "node --test test/vendor-boundaries.test.mjs",
+    "test:vendor": "npm run build:postgres-runtime && node --test test/vendor-boundaries.test.mjs test/postgres-isolation.test.mjs",
     "build:canvas": "node src/node/canvas/build.cjs",
     "test:canvas-native": "node --test test/native/canvas-cairo.mjs",
     "docs:components": "node scripts/generate-component-docs.cjs",
@@ -102,7 +102,8 @@
     "examples:node": "node src/node/examples/02-node-apis.mjs",
     "examples:bigeasy": "node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
     "test:crypto": "node --test test/node-crypto.test.mjs",
-    "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs"
+    "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs",
+    "build:postgres-runtime": "node scripts/build-postgres-runtime.mjs"
   },
   "engines": {
     "node": ">=18"
