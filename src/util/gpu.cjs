@@ -308,13 +308,15 @@ const upstreamGpuMock = mockModule.exports.gpuMock;
  */
 async function loadGPUJS(importer) {
   try {
-    const imported = typeof importer === 'function'
-      ? await importer('crossjs:util/gpu')
-      : await import('./gpu/vendor.cjs');
+    const bundled = typeof importer !== 'function';
+    const imported = bundled
+      ? await import('./gpu/vendor.js')
+      : await importer('crossjs:util/gpu');
     const module = imported && imported.default ? imported.default : imported;
     const GPU = typeof module === 'function'
       ? module
-      : module && (module.GPU || module.default && (module.default.GPU || module.default));
+      : module && (module.GPU || module.default && (module.default.GPU || module.default))
+        || (bundled && typeof globalThis !== 'undefined' ? globalThis.GPU : undefined);
     if (typeof GPU !== 'function') throw new TypeError('CrossJS GPU.js bundle does not expose a GPU constructor');
     return { module, GPU };
   } catch (error) {
