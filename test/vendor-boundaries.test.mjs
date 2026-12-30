@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
@@ -12,13 +12,13 @@ function collectJavaScriptFiles(directory) {
         const path = join(directory, entry.name);
         return entry.isDirectory()
             ? collectJavaScriptFiles(path)
-            : entry.isFile() && /\\.m?js$/.test(entry.name) ? [path] : [];
+            : entry.isFile() && /\.m?js$/.test(entry.name) ? [path] : [];
     });
 }
 
 function collectBareImports(source) {
     const imports = [];
-    const pattern = /(?:\\bfrom\\s*|\\bimport\\s*(?:\\(\\s*)?)['"]([^'"]+)['"]/g;
+    const pattern = /(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)['"]([^'"]+)['"]/g;
     for (const match of source.matchAll(pattern)) {
         const specifier = match[1];
         const packageName = specifier.startsWith('@')
@@ -37,10 +37,10 @@ test('LinkedQL PostgreSQL driver dependencies stay inside the PostgreSQL impleme
         const imports = collectBareImports(readFileSync(file, 'utf8'));
         if (!imports.length) continue;
 
-        const relativePath = relative(linkedQlSource, file).replaceAll('\\\\', '/');
+        const relativePath = relative(linkedQlSource, file).split(sep).join('/');
         assert.ok(
             relativePath.startsWith('clients/postgres/'),
-            `PostgreSQL dependency imported outside the PostgreSQL boundary: ${relativePath} (${imports.join(', ')})`
+            \`PostgreSQL dependency imported outside the PostgreSQL boundary: \${relativePath} (\${imports.join(', ')})\`
         );
         for (const dependency of imports) found.add(dependency);
     }
