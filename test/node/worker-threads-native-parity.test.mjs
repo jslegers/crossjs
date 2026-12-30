@@ -7,6 +7,7 @@ import esm, * as esmNamespace from '../../src/node/worker_threads.mjs';
 
 const require = createRequire(import.meta.url);
 const cjs = require('../../src/node/worker_threads.cjs');
+const browserCjs = require('../../src/node/worker_threads-browser.cjs');
 
 test('Node worker_threads entry points preserve the complete native module', () => {
   assert.strictEqual(cjs, native);
@@ -20,6 +21,11 @@ test('Node worker_threads entry points preserve the complete native module', () 
 
 test('browser worker_threads facade exposes explicit Web Worker capabilities', async () => {
   const fallback = await import('../../src/node/worker_threads-browser.mjs');
+  assert.equal(browserCjs.isMainThread, true);
+  assert.equal(browserCjs.parentPort, null);
+  browserCjs.setEnvironmentData('cjs-key', 11);
+  assert.equal(browserCjs.getEnvironmentData('cjs-key'), 11);
+  assert.throws(() => browserCjs.receiveMessageOnPort(), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
   assert.equal(fallback.isMainThread, true);
   assert.equal(fallback.parentPort, null);
   assert.equal(fallback.threadId, 0);
