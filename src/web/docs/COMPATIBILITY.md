@@ -24,3 +24,5 @@ This table describes the source included in the v1.1.1 archive.
 
 Streams utilities are portable; a full Streams engine is not embedded (see Deno's 06_streams.js for the scale of a complete implementation).
 Wasm helpers require native WebAssembly; `createWasiContext` is a minimal WASI import object only.
+
+Reactive DOM is optional; see [DOM.md](./DOM.md) for installation, observation and lifecycle examples.
