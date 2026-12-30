@@ -42,3 +42,5 @@ export function createDOMParser(...args: any[]): any;
 export function installDOMParser(...args: any[]): any;
 export const PUBLIC_API_SYMBOLS: string[];
 export const MISSING_FEATURES: string[];
+
+export * from './web-array';

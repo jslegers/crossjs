@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import array from '../../src/util/array.mjs';
+import * as webArray from '../../src/web/array.js';
+import atCjs from '../../src/es/array-at.cjs';
+import classicCjs from '../../src/es/array-classic.cjs';
+import reversedCjs from '../../src/es/array-to-reversed.cjs';
+import sortedCjs from '../../src/es/array-to-sorted.cjs';
+import splicedCjs from '../../src/es/array-to-spliced.cjs';
+import withCjs from '../../src/es/array-with.cjs';
+import atEsm from '../../src/es/array-at.mjs';
+import classicEsm from '../../src/es/array-classic.mjs';
+import reversedEsm from '../../src/es/array-to-reversed.mjs';
+import sortedEsm from '../../src/es/array-to-sorted.mjs';
+import splicedEsm from '../../src/es/array-to-spliced.mjs';
+import withEsm from '../../src/es/array-with.mjs';
+
+test('shared Array algorithms implement non-mutating proposal methods',()=>{assert.equal(array.arrayAt([1,2,3],-1),3);assert.deepEqual(array.arrayToReversed([1,2,3]),[3,2,1]);assert.deepEqual(array.arrayToSorted([3,1,2]),[1,2,3]);assert.deepEqual(array.arrayToSpliced([1,2,3],1,1,'x'),[1,'x',3]);assert.deepEqual(array.arrayWithIndex([1,2,3],-1,9),[1,2,9]);assert.throws(()=>array.arrayWithIndex([1],2,0),RangeError);assert.throws(()=>array.arrayToSorted([1],1),TypeError);});
+test('classic Array methods preserve sparse-array and receiver semantics',()=>{const sparse=[,2,,4];assert.equal(array.arrayClassicMethods.indexOf.call(sparse,2),1);assert.equal(array.arrayClassicMethods.findIndex.call(sparse,v=>v===undefined),0);assert.deepEqual(array.arrayClassicMethods.map.call(sparse,v=>v*2),[,4,,8]);assert.equal(array.arrayClassicMethods.reduce.call([1,2,3],(a,b)=>a+b),6);assert.deepEqual(array.arrayClassicStaticMethods.from.call(Array,new Set([1,2])),[1,2]);assert.deepEqual(array.arrayClassicStaticMethods.of.call(Array,1,2),[1,2]);});
+test('ES installers and Web facade reuse the same utility algorithms',()=>{assert.equal(atCjs.at,atEsm.at);assert.equal(classicCjs.methods.map,classicEsm.methods.map);assert.deepEqual(reversedCjs.toReversed([1,2]),[2,1]);assert.deepEqual(sortedCjs.toSorted([2,1]),[1,2]);assert.deepEqual(splicedCjs.toSpliced([1,2,3],1,1),[1,3]);assert.deepEqual(withCjs.withIndex([1,2],0,8),[8,2]);assert.equal(webArray.arrayAt,array.arrayAt);assert.equal(webArray.arrayClassicMethods,array.arrayClassicMethods);assert.equal(reversedCjs.toReversed,reversedEsm.toReversed);assert.equal(sortedCjs.toSorted,sortedEsm.toSorted);assert.equal(splicedCjs.toSpliced,splicedEsm.toSpliced);assert.equal(withCjs.withIndex,withEsm.withIndex);});
