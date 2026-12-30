@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {createFeatureRuntime,NotImplementedError,OutOfScopeError}=require('../src/runtime/feature-loader.cjs');
+const {createFeatureRuntime,NotImplementedError,OutOfScopeError}=require('../src/util/runtime/feature-loader.cjs');
 test('CommonJS lazy globals load on first access and preserve native implementations',()=>{
  const target={TextEncoder:function NativeTextEncoder(){}},runtime=createFeatureRuntime({global:target});
  const result=runtime.installLazyGlobals(['web.text-encoding','web.url']);
