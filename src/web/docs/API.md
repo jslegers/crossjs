@@ -57,6 +57,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createMutationObserver` | observers | `observers.js` |
 | `createNodeCompatGlobal` | node-adapters | `node-adapters.js` |
 | `createNodeWorker` | worker-node | `worker-node.js` |
+| `createPeerConnection` | web.webrtc | `webrtc.js` |
 | `createPerformance` | performance-api | `performance-api.js` |
 | `createPerformanceObserver` | observers | `observers.js` |
 | `createPermissions` | permissions-stub | `permissions-stub.js` |
@@ -94,6 +95,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `getTransformStream` | streams | `streams.js` |
 | `getURLPattern` | url | `url.js` |
 | `getWebAssembly` | wasm | `wasm.js` |
+| `getWebRTC` | web.webrtc | `webrtc.js` |
 | `getWebSocket` | websocket | `websocket.js` |
 | `getWritableStream` | streams | `streams.js` |
 | `headersSupport` | headers | `headers.js` |
@@ -127,6 +129,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `installStructuredClone` | structured-clone | `structured-clone.js` |
 | `installURLPattern` | urlpattern-full | `urlpattern-full.js` |
 | `installWebGpu` | web.webgpu | `webgpu.js` |
+| `installWebRTC` | web.webrtc | `webrtc.js` |
 | `installWebSocket` | websocket | `websocket.js` |
 | `installWorker` | worker-node | `worker-node.js` |
 | `installXHR` | xhr | `xhr.js` |
@@ -157,6 +160,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `resolveHttpFetch` | fetch-http | `fetch-http.js` |
 | `resolveWasmEngine` | platform | `platform.js` |
 | `resolveWebGpu` | web.webgpu | `webgpu.js` |
+| `resolveWebRTC` | web.webrtc | `webrtc.js` |
 | `resolveWebSocket` | websocket | `websocket.js` |
 | `runtimeReport` | node-adapters | `node-adapters.js` |
 | `runWasiModule` | wasmtime-bridge | `wasmtime-bridge.js` |
@@ -177,10 +181,10 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `wasmtimeSupport` | wasmtime-bridge | `wasmtime-bridge.js` |
 | `webCryptoSupport` | webcrypto | `webcrypto.js` |
 | `webGpuSupport` | web.webgpu | `webgpu.js` |
+| `webRTCAvailable` | web.webrtc | `webrtc.js` |
 | `webRtcSupport` | permissions-stub | `permissions-stub.js` |
 | `webSocketSupport` | websocket | `websocket.js` |
 | `WritableStream` | streams-min | `streams-min.js` |
-
 ## Modules
 
 ### `abort.js` (abort)
@@ -1128,6 +1132,58 @@ Request a device from a validated WebGPU adapter. */
 
 ```
 Native-first installer; it never replaces an existing WebGPU implementation. */
+```
+
+### `webrtc.js` (web.webrtc)
+
+Browser-native WebRTC with a bundled Node data-channel backend.
+
+**Functions:** `getWebRTC`, `webRTCAvailable`, `resolveWebRTC`, `installWebRTC`, `createPeerConnection`
+
+#### getWebRTC
+
+```
+Return the host's native WebRTC constructors, or null when unavailable.
+@publicApi
+@module web.webrtc
+```
+
+#### webRTCAvailable
+
+```
+Whether the target exposes a usable RTCPeerConnection constructor.
+@publicApi
+@module web.webrtc
+```
+
+#### resolveWebRTC
+
+```
+Resolve host WebRTC first, then the bundled Node backend on Node 20+.
+The upstream implementation supports peer connections and data channels,
+not media tracks, transceivers, or audio/video codecs.
+@param {object} [target]
+@param {{ importer?:(specifier:string)=>Promise<object> }} [options]
+@returns {Promise<object|null>}
+@publicApi
+@module web.webrtc
+```
+
+#### installWebRTC
+
+```
+Install Node WebRTC constructors without overwriting host implementations.
+Browser-native WebRTC is returned unchanged.
+@publicApi
+@module web.webrtc
+```
+
+#### createPeerConnection
+
+```
+Create a peer connection using the host or bundled Node provider.
+@publicApi
+@module web.webrtc
 ```
 
 ### `websocket.js` (websocket)
