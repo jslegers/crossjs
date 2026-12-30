@@ -1,6 +1,6 @@
 /**
  * @deprecated Compatibility aliases for the former bundled Undici adapter.
- * Install "undici" as an optional dependency to use the Node fallback.
+ * Uses the locally vendored Undici package for the Node fallback; no consumer install is required.
  */
 export {
   loadExternalUndici as loadVendoredUndici,
