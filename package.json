@@ -767,6 +767,26 @@
       "types": "./types/node-child_process.d.ts",
       "require": "./src/node/child_process.cjs",
       "import": "./src/node/child_process.mjs"
+    },
+    "./node/net": {
+      "browser": {
+        "types": "./types/node-net-browser.d.ts",
+        "require": "./src/node/net-browser.cjs",
+        "import": "./src/node/net-browser.mjs"
+      },
+      "types": "./types/node-net.d.ts",
+      "require": "./src/node/net.cjs",
+      "import": "./src/node/net.mjs"
+    },
+    "./node/tls": {
+      "browser": {
+        "types": "./types/node-tls-browser.d.ts",
+        "require": "./src/node/tls-browser.cjs",
+        "import": "./src/node/tls-browser.mjs"
+      },
+      "types": "./types/node-tls.d.ts",
+      "require": "./src/node/tls.cjs",
+      "import": "./src/node/tls.mjs"
     }
   },
   "sideEffects": false,
