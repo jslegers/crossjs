@@ -47,7 +47,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createFileStorage` | storage-persist | `storage-persist.js` |
 | `createFormData` | formdata | `formdata.js` |
 | `createHeaders` | headers | `headers.js` |
-| `createIdentityTransform` | streams | `streams.js` |
+| `createIdentityTransform` | streams | `streams.js` |\n| `createIndexedDB` | indexeddb | `indexeddb.js` |
 | `createIntersectionObserver` | observers | `observers.js` |
 | `createLocks` | locks | `locks.js` |
 | `createMemoryStorage` | storage | `storage.js` |
@@ -563,7 +563,7 @@ Optional Node HTTP adapters. CrossJS owns its Web API behavior. Network transpor
 
 Minimal IndexedDB promise wrappers with explicit transaction completion.
 
-**Functions:** `requestToPromise`, `transactionToPromise`, `openDatabase`, `getRecord`, `putRecord`, `deleteRecord`
+**Functions:** `requestToPromise`, `transactionToPromise`, `openDatabase`, `getRecord`, `putRecord`, `deleteRecord`, `createIndexedDB`
 
 #### requestToPromise
 
@@ -1071,45 +1071,28 @@ No pure-JS SubtleCrypto suite.
 
 ### `webgpu.js` (webgpu)
 
+Native-first WebGPU integration using shared capability and device helpers from `util/webgpu`. Browser implementations are preserved; Node can opt into Dawn through the optional `webgpu` package.
+
 **Functions:** `webGpuSupport`, `tryLoadDawn`, `installDawnGpu`, `resolveWebGpu`, `requestWebGpuDevice`, `installWebGpu`
 
 #### webGpuSupport
 
 ```
-WebGPU — native-first; Dawn/wgpu are NOT internalized.
-
-Dawn (Google, C++) and wgpu (Rust) are native GPU stacks. They ship as
-platform binaries / Node native addons (e.g. npm `webgpu` = dawn.node).
-CrossJS cannot embed those binaries while keeping zero required deps and
-browser portability — same policy as Wasmtime.
-
-Resolution order:
-1. navigator.gpu (browsers, or already installed globals)
-2. Optional dynamic import of known Node Dawn bindings (`webgpu`, etc.)
-3. Explicit error + guidance to install `webgpu` or use Playwright+Chromium
-
-@see https://github.com/google/dawn
-@see https://github.com/gfx-rs/wgpu
-@see https://github.com/dawn-gpu/node-webgpu  (npm: webgpu)
+Report native WebGPU capability without loading a native backend.
 /
 ```
 
 #### tryLoadDawn
 
 ```
-Try to load a Dawn-backed Node binding (npm package `webgpu` from dawn-gpu/node-webgpu).
-Does not download or vendor native binaries.
+Load the optional Dawn Node binding without making it a package dependency.
 /
 ```
 
 #### installDawnGpu
 
 ```
-Install Dawn globals onto a target (Node) when the optional `webgpu` package is present.
-Mirrors the upstream snippet:
-  import { create, globals } from 'webgpu';
-  Object.assign(globalThis, globals);
-  navigator.gpu = create([]);
+Install Dawn on a Node target without overwriting existing WebGPU globals.
 /
 ```
 
