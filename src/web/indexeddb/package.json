@@ -1,0 +1,6 @@
+{
+  "name": "crossjs-web-indexeddb-internal",
+  "private": true,
+  "type": "commonjs",
+  "main": "indexeddb.js"
+}
