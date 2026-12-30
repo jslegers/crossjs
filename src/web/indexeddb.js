@@ -68,14 +68,14 @@ export async function createIndexedDB({ target = globalThis, directory, backend 
     const indexedDBPackage = "indexeddb";
     indexedDBModule = await importer(indexedDBPackage);
     if (!lifecycle) {
-      const destructiblePackage = "destructible";
+      const destructiblePackage = "../util/destructible.mjs";
       const destructibleModule = await importer(destructiblePackage);
       const Destructible = destructibleModule.default || destructibleModule.Destructible || destructibleModule;
       lifecycle = new Destructible("crossjs-indexeddb");
     }
   } catch (error) {
     if (error && error.code === "ERR_MODULE_NOT_FOUND") {
-      throw new Error("The Node IndexedDB backend requires optional packages: npm install indexeddb destructible", { cause: error });
+      throw new Error("The Node IndexedDB backend requires the optional indexeddb package; its lifecycle manager is bundled with CrossJS.", { cause: error });
     }
     throw error;
   }
