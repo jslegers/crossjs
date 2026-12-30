@@ -46,3 +46,39 @@ export async function deleteRecord(db, storeName, key) {
   await requestToPromise(tx.objectStore(storeName).delete(key));
   await transactionToPromise(tx);
 }
+
+/**
+ * Resolve native IndexedDB or optionally create the persistent Node implementation.
+ * The Node backend is opt-in and requires a storage directory.
+ * @publicApi
+ * @module web.indexeddb
+ */
+export async function createIndexedDB({ target = globalThis, directory, destructible } = {}) {
+  if (target && target.indexedDB && typeof target.indexedDB.open === "function") {
+    return { indexedDB: target.indexedDB, close: async () => {} };
+  }
+  if (!directory) throw new TypeError("A directory is required for the persistent Node IndexedDB backend");
+  let indexedDBModule, lifecycle = destructible;
+  try {
+    [indexedDBModule] = await Promise.all([import("indexeddb")]);
+    if (!lifecycle) {
+      const destructibleModule = await import("destructible");
+      const Destructible = destructibleModule.default || destructibleModule.Destructible || destructibleModule;
+      lifecycle = new Destructible("crossjs-indexeddb");
+    }
+  } catch (error) {
+    if (error && error.code === "ERR_MODULE_NOT_FOUND") {
+      throw new Error("The Node IndexedDB backend requires optional packages: npm install indexeddb destructible", { cause: error });
+    }
+    throw error;
+  }
+  const IndexedDB = indexedDBModule.default || indexedDBModule;
+  if (!IndexedDB || typeof IndexedDB.create !== "function") throw new TypeError("The indexeddb package does not expose create()");
+  const instance = IndexedDB.create(lifecycle, directory);
+  return {
+    indexedDB: instance,
+    close: async () => {
+      if (lifecycle && typeof lifecycle.destroy === "function") await lifecycle.destroy();
+    }
+  };
+}
