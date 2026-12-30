@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 150.
+Public API entries: 151.
 
 ### Function: `decompressBzip2`
 
@@ -1701,3 +1701,10 @@ Interoperate with values and promises using native Promise assimilation.
 - `{Function} [rejected] Rejection handler.`
 
 **Returns:** {Promise<unknown>} A native promise for the assimilated value or handler result.
+
+### Module: `util.bigeasy`
+
+**Module:** `util.bigeasy`
+**Source:** `src/util/bigeasy/index.cjs`
+
+Node-only public namespace for the 35 vendored Alan Gutierrez packages and Destructible's formerly private helper components. See `src/util/bigeasy/README.md` for usage and the license inventory.

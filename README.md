@@ -74,6 +74,7 @@ The `util` component groups general-purpose APIs by responsibility:
 | `crossjs/util/io` | Text/JSON/CSV and byte I/O, ZIP archives, CRC-32 and BZIP2 decompression |
 | `crossjs/util/ml` | Unified machine-learning math, vector distances and regression metrics, plus tensor primitives: softmax, FFT, similarity, DTW, tensor shape/stride, broadcasting, axis and dtype helpers |
 | `crossjs/util/runtime` | Virtual filesystem, package installer, sandbox/worker adapters, crypto and compression |
+| `crossjs/util/bigeasy` | Node-only namespace for 35 vendored Alan Gutierrez modules, Destructible and its licensed helper components |
 
 Tensor helpers and numerical ML primitives are one public API at `crossjs/util/ml`; there is no separate tensor component. The former `crossjs/util/tensor` path remains a compatibility alias to the same combined module. General-purpose descriptive statistics, normalization, rescaling and aligned x/y series operations live in `crossjs/util/array`.
 

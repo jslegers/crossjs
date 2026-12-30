@@ -44,3 +44,5 @@ The snippets use the repository's ESM entry points. When consuming the published
 - A CLI runner is application-supplied and must enforce its own isolation policy. Never pass untrusted package code to `eval` or `Function`.
 - Compression requires host `CompressionStream` / `DecompressionStream` support.
 - The package installer enforces compressed, per-package unpacked, aggregate unpacked and package-count limits. Tune these limits to the application threat model.
+
+- [Bigeasy namespace](./bigeasy.mjs) — use the public Node-only Alan Gutierrez components, canonical `keyify`, and Destructible lifecycle API.
