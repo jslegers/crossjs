@@ -102,7 +102,8 @@ for (const [kind, ml] of [['cjs', cjs], ['esm', esm]]) {
 
 test('the CommonJS build runs without any host globals', () => {
   const module = { exports: {} };
-  vm.runInNewContext(fs.readFileSync(new URL('../../src/util/ml/index.cjs', import.meta.url), 'utf8'), { module, exports: module.exports });
+  const localRequire = createRequire(new URL('../../src/util/ml/index.cjs', import.meta.url));
+  vm.runInNewContext(fs.readFileSync(new URL('../../src/util/ml/index.cjs', import.meta.url), 'utf8'), { module, exports: module.exports, require: localRequire });
   assert.equal(module.exports.dot([2], [3]), 6);
   assert.equal(typeof new module.exports.Random().random(), 'number');
 });
