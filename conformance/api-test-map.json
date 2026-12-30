@@ -109,5 +109,15 @@
   ],
   "node.timers": [
     "test/node/esm-parity.test.mjs"
+  ],
+  "node.buffer": [
+    "test/node/buffer-edge-coverage.test.cjs",
+    "test/node/buffer-core.test.cjs",
+    "test/node/buffer-util-compat.test.cjs",
+    "test/node/esm-parity.test.mjs"
+  ],
+  "node.util": [
+    "test/node/buffer-util-compat.test.cjs",
+    "test/node/esm-parity.test.mjs"
   ]
 }

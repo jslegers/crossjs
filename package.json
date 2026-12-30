@@ -144,6 +144,7 @@
       "import": "./src/node/events.mjs"
     },
     "./node/buffer": {
+      "types": "./types/node-buffer.d.ts",
       "require": "./src/node/buffer.cjs",
       "import": "./src/node/buffer.mjs"
     },
@@ -160,6 +161,7 @@
       "import": "./src/node/process.mjs"
     },
     "./node/util": {
+      "types": "./types/node-util.d.ts",
       "require": "./src/node/util.cjs",
       "import": "./src/node/util.mjs"
     },
