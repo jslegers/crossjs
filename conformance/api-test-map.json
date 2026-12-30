@@ -114,10 +114,12 @@
     "test/node/buffer-edge-coverage.test.cjs",
     "test/node/buffer-core.test.cjs",
     "test/node/buffer-util-compat.test.cjs",
-    "test/node/esm-parity.test.mjs"
+    "test/node/esm-parity.test.mjs",
+    "test/node/buffer-util-depth-coverage.test.cjs"
   ],
   "node.util": [
     "test/node/buffer-util-compat.test.cjs",
-    "test/node/esm-parity.test.mjs"
+    "test/node/esm-parity.test.mjs",
+    "test/node/buffer-util-depth-coverage.test.cjs"
   ]
 }
