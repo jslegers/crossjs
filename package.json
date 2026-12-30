@@ -80,7 +80,7 @@
     "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
     "generate": "node scripts/build-util-vendor.cjs && node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-esm.cjs",
-    "test:generated": "node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-esm.cjs --check",
+    "test:generated": "node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-esm.cjs --check && node scripts/generate-component-docs.cjs --check",
     "bench": "node bench/suite.mjs",
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
