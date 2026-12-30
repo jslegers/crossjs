@@ -1,9 +1,10 @@
 /**
  * URL and URLPattern compatibility helpers.
- * Prefers platform URL / URLSearchParams / URLPattern. Provides construction
- * helpers and a minimal pattern matcher fallback only when URLPattern is absent
- * (very limited; not a full WHATWG URLPattern polyfill).
+ * Prefer native constructors and fall back to CrossJS's vendored
+ * standards-oriented URLPattern implementation.
  */
+import { URLPattern as PolyfillURLPattern } from "./urlpattern-full.js";
+
 export function createURL(input, base, target = globalThis) {
   if (typeof target.URL !== "function") {
     throw new Error("URL constructor is unavailable");
@@ -19,47 +20,31 @@ export function createURLSearchParams(init, target = globalThis) {
 }
 
 /**
- * Resolve a URLPattern constructor when available.
+ * Resolve the native URLPattern constructor when present, otherwise the
+ * bundled CrossJS polyfill. This does not mutate the supplied target.
  */
 export function getURLPattern(target = globalThis) {
-  if (typeof target.URLPattern === "function") return target.URLPattern;
-  throw new Error("URLPattern is unavailable");
+  return typeof target.URLPattern === "function"
+    ? target.URLPattern
+    : PolyfillURLPattern;
 }
 
 /**
- * Create a URLPattern or fall back to a minimal pathname-only matcher.
- * The fallback only supports simple path strings (no groups, no wildcards beyond *).
- * Prefer the native implementation.
+ * Create a URLPattern using the native implementation when available and
+ * the vendored polyfill otherwise. Constructor errors are deliberately
+ * propagated instead of silently degrading to a weaker matcher.
  */
 export function createURLPattern(init, target = globalThis) {
-  try {
-    const URLPattern = getURLPattern(target);
-    return new URLPattern(init);
-  } catch {
-    // Minimal fallback for basic path matching (not production-grade)
-    const pathname = typeof init === "string" ? init : (init && init.pathname) || "/*";
-    return {
-      test(input) {
-        const path = typeof input === "string" ? input : (input && input.pathname) || "";
-        if (pathname === "/*" || pathname === "*") return true;
-        if (pathname.endsWith("/*")) {
-          const prefix = pathname.slice(0, -1);
-          return path.startsWith(prefix) || path === prefix.slice(0, -1);
-        }
-        return path === pathname;
-      },
-      exec(input) {
-        return this.test(input) ? { pathname: { input: typeof input === "string" ? input : input?.pathname } } : null;
-      },
-      isFallback: true
-    };
-  }
+  const URLPattern = getURLPattern(target);
+  return new URLPattern(init);
 }
 
 export function urlSupport(target = globalThis) {
   return {
     URL: typeof target.URL === "function",
     URLSearchParams: typeof target.URLSearchParams === "function",
-    URLPattern: typeof target.URLPattern === "function"
+    URLPattern:
+      typeof target.URLPattern === "function" ||
+      typeof PolyfillURLPattern === "function"
   };
 }
