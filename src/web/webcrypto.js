@@ -1,56 +1,65 @@
 /**
- * WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto.
- * No pure-JS SubtleCrypto suite.
+ * Browser/runtime Web Crypto facade over the shared provider contract.
+ * No Node built-in imports and no pure-JavaScript cryptographic primitives.
  */
-import { getCryptoProvider, createCryptoAdapter } from '../util/crypto.mjs';
-export function webCryptoSupport(target = globalThis) {
-  const c = target.crypto;
+import {
+  resolveCryptoProvider,
+  getCryptoProvider,
+  getCryptoCapabilities,
+  createCryptoAdapter
+} from '../util/crypto.mjs';
+
+export function webCryptoSupport(target = globalThis, provider) {
+  const crypto = resolveCryptoProvider(target, provider);
+  const capabilities = getCryptoCapabilities(crypto);
   return {
-    crypto: typeof c === "object",
-    random: !!(c && typeof c.getRandomValues === "function"),
-    subtle: !!(c && c.subtle),
-    getRandomValues: !!(c && typeof c.getRandomValues === "function"),
+    crypto: capabilities.available,
+    random: capabilities.random,
+    subtle: capabilities.subtle,
+    getRandomValues: capabilities.random,
+    randomUUID: capabilities.randomUUID,
+    digest: capabilities.digest,
+    encrypt: capabilities.encrypt,
+    decrypt: capabilities.decrypt,
+    sign: capabilities.sign,
+    verify: capabilities.verify,
     pureJsSubtle: false
   };
 }
 
-export function getCrypto(target = globalThis) {
-  if (!target.crypto) throw new Error("WebCrypto unavailable");
-  return getCryptoProvider(target.crypto);
+export function getCrypto(target = globalThis, provider) {
+  return getCryptoProvider(provider, target);
 }
 
-export function createWebCryptoAdapter(target = globalThis) {
-  const support = webCryptoSupport(target);
-  const adapter = support.random ? createCryptoAdapter(getCrypto(target)) : null;
+export function createWebCryptoAdapter(target = globalThis, provider) {
+  const crypto = resolveCryptoProvider(target, provider);
+  const support = webCryptoSupport(target, crypto);
+  const adapter = crypto ? createCryptoAdapter(crypto) : null;
   return {
-    isSupported: !!(support.subtle || support.random),
+    isSupported: !!(support.random && support.subtle),
     support,
+    provider: crypto,
     getRandomValues: (array) => {
-      if (!adapter) throw new Error("WebCrypto unavailable");
+      if (!adapter) throw new Error('WebCrypto unavailable');
       return adapter.getRandomValues(array);
     },
     randomUUID: () => {
-      if (!adapter) throw new Error("WebCrypto unavailable");
+      if (!adapter) throw new Error('WebCrypto unavailable');
       return adapter.randomUUID();
     },
     get subtle() { return adapter?.subtle || null; },
-    ensure: () => ensureWebCrypto(target)
+    ensure: () => ensureWebCrypto(target, crypto)
   };
 }
 
-export async function ensureWebCrypto(target = globalThis) {
-  if (target.crypto?.subtle) return { source: "native", crypto: target.crypto };
-  try {
-    const { webcrypto } = await import("node:crypto");
-    if (webcrypto?.subtle) {
-      if (!target.crypto) target.crypto = webcrypto;
-      return { source: "node:crypto.webcrypto", crypto: webcrypto };
-    }
-  } catch {
-    /* */
+export async function ensureWebCrypto(target = globalThis, provider) {
+  const crypto = resolveCryptoProvider(target, provider);
+  if (crypto?.subtle) {
+    return { source: provider ? 'injected' : 'native', crypto };
   }
   throw new Error(
-    "No WebCrypto SubtleCrypto. Browsers/Node provide it natively. " +
-      "CrossJS does not ship a pure-JS crypto suite."
+    'No usable Web Crypto provider. Supply a native Crypto implementation ' +
+    'or explicitly inject a compatible provider; CrossJS does not silently ' +
+    'install a cryptographic polyfill.'
   );
 }
