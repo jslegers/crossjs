@@ -90,11 +90,11 @@ var polyfills = {
 // global core-js bundle remains separately selectable because it is not
 // realm-aware; ordinary groups contain only native-preserving installers.
 var featureGroups = {
-  es: Object.keys(polyfills).filter(function (key) { return key.indexOf('es.') === 0 && key !== 'es.core-js'; }),
-  node: Object.keys(polyfills).filter(function (key) { return key.indexOf('node.') === 0; }),
-  web: Object.keys(polyfills).filter(function (key) { return key.indexOf('web.') === 0; })
+  es: Object.keys(polyfills).filter(function (key) { return key.indexOf('es.') === 0 && key !== 'es.core-js'; }).sort(),
+  node: Object.keys(polyfills).filter(function (key) { return key.indexOf('node.') === 0; }).sort(),
+  web: Object.keys(polyfills).filter(function (key) { return key.indexOf('web.') === 0; }).sort()
 };
-featureGroups.all = featureGroups.es.concat(featureGroups.node, featureGroups.web);
+featureGroups.all = featureGroups.es.concat(featureGroups.node, featureGroups.web).sort();
 
 function resolveFeatures(options, fallback) {
   var selected = [];
