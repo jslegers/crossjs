@@ -6,7 +6,7 @@
 | Web Storage | Promise adapter | Wraps native Storage; memory implementation for testing/fallback |
 | IndexedDB | Native browser API + promise wrappers | Node can opt into the vendored persistent backend; it is not a browser polyfill |
 | Cache Storage | Adapter | Requires native Cache Storage |
-| Fetch | Resolver / adapter | Prefers global `fetch`; vendored Undici is the local Node fallback |
+| Fetch | Resolver / adapter | Prefers global `fetch`; vendored Undici 6.21.3 is the local Node fallback (Node 18.17+). |
 | Streams | Probes + helpers | Identity TransformStream; full polyfill not included |
 | Web Crypto | Adapter | Requires `crypto.subtle` |
 | URL / URLPattern | Helpers | Native preferred; minimal pathname fallback for URLPattern |
