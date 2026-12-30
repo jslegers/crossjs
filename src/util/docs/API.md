@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 149.
+Public API entries: 150.
 
 ### Function: `decompressBzip2`
 
@@ -1015,7 +1015,7 @@ Create a deterministic CPU-backed GPU.js-compatible mock kernel.
 **Module:** `util.gpu`
 **Source:** `src/util/gpu.cjs`
 
-Create a deterministic CPU-backed GPU.js-compatible mock kernel using the upstream gpu-mock.js API.
+Upstream-compatible alias for createGPUMock.
 
 **Parameters**
 
