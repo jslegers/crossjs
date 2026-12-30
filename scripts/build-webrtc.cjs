@@ -10,7 +10,9 @@ const outputRoot = path.join(root, 'src', 'web', 'webrtc', 'vendor', 'dist');
 
 function compile() {
   const binDirectory = process.env.PATH.split(path.delimiter).find(entry =>
-    path.basename(entry) === '.bin' && path.basename(path.dirname(entry)) === 'node_modules'
+    path.basename(entry) === '.bin' &&
+    path.basename(path.dirname(entry)) === 'node_modules' &&
+    fs.existsSync(path.join(path.dirname(entry), 'typescript', 'bin', 'tsc'))
   );
   if (!binDirectory) throw new Error('Unable to locate the pinned TypeScript build tools in PATH');
   const nodeModules = path.dirname(binDirectory);
