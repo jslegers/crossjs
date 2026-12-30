@@ -1,4 +1,3 @@
-/* c8 ignore file */
 /**
  * Let there be order amidst the chaos.
  *

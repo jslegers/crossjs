@@ -1,4 +1,3 @@
-/* c8 ignore file */
 /**
  * @file Numerical helpers — softmax, dot product, cosine similarity, and the
  * typed-array utilities shared across the library.
