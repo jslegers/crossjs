@@ -58,3 +58,9 @@ test("createIndexedDB closes a lifecycle it creates itself", async () => {
   await result.close();
   assert.equal(destroyed, true);
 });
+
+test("the relocated IndexedDB implementation loads from the web source tree", async () => {
+  const bundled = await import("../../src/web/indexeddb/indexeddb.js");
+  const factory = bundled.default || bundled;
+  assert.equal(typeof factory.create, "function");
+});
