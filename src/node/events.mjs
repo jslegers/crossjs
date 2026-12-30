@@ -52,13 +52,13 @@ EventEmitter.prototype.once = function (name, fn) { return this._once(name, fn, 
 EventEmitter.prototype.prependOnceListener = function (name, fn) { return this._once(name, fn, true); };
 EventEmitter.prototype.emit = function (name) {
   var list = this._list(name, false), args = Array.prototype.slice.call(arguments, 1);
-  if (!list || !list.length) {
-    if (name === 'error') throw (args[0] instanceof Error ? args[0] : new Error('Unhandled error event'));
-    return false;
-  }
   if (name === 'error' && EventEmitter.errorMonitor) {
     var monitors = this._list(EventEmitter.errorMonitor, false);
     if (monitors) monitors.slice().forEach(function (listener) { listener.apply(this, args); }, this);
+  }
+  if (!list || !list.length) {
+    if (name === 'error') throw (args[0] instanceof Error ? args[0] : new Error('Unhandled error event'));
+    return false;
   }
   var snapshot = list.slice();
   for (var i = 0; i < snapshot.length; i++) {

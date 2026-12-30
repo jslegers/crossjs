@@ -9,6 +9,7 @@ export declare class EventEmitter {
   static getEventListeners(emitter: EventEmitter, eventName: EventName): Listener[];
   static getMaxListeners(emitter: EventEmitter): number;
   static setMaxListeners(count: number): void;
+  static createFallback(options?: EventEmitterOptions): EventEmitter;
   constructor(options?: EventEmitterOptions);
   addListener(eventName: EventName, listener: Listener): this;
   on(eventName: EventName, listener: Listener): this;

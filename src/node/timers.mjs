@@ -26,7 +26,7 @@ function abortError(signal) {
 function setTimeoutCompat(fn, ms) {
   if (typeof fn !== 'function') throw new TypeError('The "callback" argument must be of type function.');
   var args = Array.prototype.slice.call(arguments, 2);
-  return hostSetTimeout(function () { fn.apply(undefined, args); }, Math.max(0, Number(ms) || 0));
+  return hostSetTimeout(function () { fn.apply(this, args); }, Math.max(0, Number(ms) || 0));
 }
 function setIntervalCompat(fn, ms) {
   if (typeof fn !== 'function') throw new TypeError('The "callback" argument must be of type function.');
