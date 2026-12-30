@@ -5,7 +5,8 @@
  */
 import { isNode } from "./node-adapters.js";
 import { createOptionalLoader } from "../util/optional-import.mjs";
-const importUndici = () => import("../../vendor/node_modules/undici/index.js");
+const undiciSpecifier = "../../vendor/node_modules/undici/index.js";
+const importUndici = () => import(undiciSpecifier);
 const undici = createOptionalLoader(module => ({ module, source: "vendored-undici" }));
 
 export async function loadExternalUndici(importer = importUndici) {
