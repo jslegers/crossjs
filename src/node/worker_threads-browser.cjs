@@ -79,6 +79,7 @@ const api = {
   setEnvironmentData(key, value) { env.set(key, value); },
   isMarkedAsUntransferable() { return false; },
   markAsUntransferable() { throw unavailable('markAsUntransferable'); },
+  markAsUncloneable() { throw unavailable('markAsUncloneable'); },
   moveMessagePortToContext() { throw unavailable('moveMessagePortToContext'); },
   receiveMessageOnPort() { throw unavailable('receiveMessageOnPort'); },
   postMessageToThread() { throw unavailable('postMessageToThread'); }
