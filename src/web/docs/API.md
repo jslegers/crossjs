@@ -1094,6 +1094,7 @@ Report native WebGPU capability without loading a native backend.
 Report native WebGPU capability without loading a native backend.
 @publicApi
 @module web.webgpu
+@see https://github.com/dawn-gpu/node-webgpu
 /
 ```
 
