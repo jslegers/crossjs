@@ -70,12 +70,12 @@ Each entry links its edition, normative specification clause, maintained CommonJ
 | `es.iterator-helpers` | ES2025 | [specification](https://tc39.es/ecma262/#sec-iterator-helpers) | `src/es/iterator-helpers.cjs` | — |
 | `es.map.groupBy` | ES2024 | [specification](https://tc39.es/ecma262/#sec-map.groupby) | `src/es/map-group-by.cjs` | [`built-ins/Map/groupBy`](https://github.com/tc39/test262/tree/3bdf15a6e251c469fea90cc613486b84272785a7/built-ins/Map/groupBy) |
 | `es.number.math` | ES2015 | [specification](https://tc39.es/ecma262/#sec-number-objects) | `src/es/number-math.cjs` | — |
-| `es.object.classic` | ES2015, ES2017 | [specification](https://tc39.es/ecma262/#sec-properties-of-the-object-constructor) | `src/es/object-classic.cjs` | — |
+| `es.object.classic` | ES5.1, ES2015, ES2017 | [specification](https://tc39.es/ecma262/#sec-properties-of-the-object-constructor) | `src/es/object-classic.cjs` | — |
 | `es.object.groupBy` | ES2024 | [specification](https://tc39.es/ecma262/#sec-object.groupby) | `src/es/object-group-by.cjs` | [`built-ins/Object/groupBy`](https://github.com/tc39/test262/tree/3bdf15a6e251c469fea90cc613486b84272785a7/built-ins/Object/groupBy) |
 | `es.object.hasOwn` | ES2022 | [specification](https://tc39.es/ecma262/#sec-object.hasown) | `src/es/object-has-own.cjs` | [`built-ins/Object/hasOwn`](https://github.com/tc39/test262/tree/3bdf15a6e251c469fea90cc613486b84272785a7/built-ins/Object/hasOwn) |
 | `es.promise.try` | ES2025 | [specification](https://tc39.es/ecma262/#sec-promise.try) | `src/es/promise-try.cjs` | [`built-ins/Promise/try`](https://github.com/tc39/test262/tree/3bdf15a6e251c469fea90cc613486b84272785a7/built-ins/Promise/try) |
 | `es.promise.withResolvers` | ES2024 | [specification](https://tc39.es/ecma262/#sec-promise.withresolvers) | `src/es/promise-with-resolvers.cjs` | [`built-ins/Promise/withResolvers`](https://github.com/tc39/test262/tree/3bdf15a6e251c469fea90cc613486b84272785a7/built-ins/Promise/withResolvers) |
-| `es.string.classic` | ES2015, ES2019 | [specification](https://tc39.es/ecma262/#sec-text-processing) | `src/es/string-classic.cjs` | — |
+| `es.string.classic` | ES5.1, ES2015, ES2019 | [specification](https://tc39.es/ecma262/#sec-text-processing) | `src/es/string-classic.cjs` | — |
 | `es.string.replaceAll` | ES2021 | [specification](https://tc39.es/ecma262/#sec-string.prototype.replaceall) | `src/es/string-replace-all.cjs` | [`built-ins/String/prototype/replaceAll`](https://github.com/tc39/test262/tree/3bdf15a6e251c469fea90cc613486b84272785a7/built-ins/String/prototype/replaceAll) |
 
 ## Integrated Web API surface
