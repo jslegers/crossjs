@@ -1,11 +1,34 @@
-# Vendored upstream code
+# Vendored runtime dependencies
 
-Third-party source code that CrossJS adopts or internalizes belongs here, grouped by upstream project. Preserve the upstream license and notices in each project directory, record the exact upstream version/commit, and keep local patches reproducible.
+CrossJS ships its third-party JavaScript runtime code under `vendor/node_modules/`.
+Runtime adapters import these local files; they do not resolve the five former peer
+packages from the consumer's `node_modules`.
 
-This directory is being established as the destination for the remaining optional integrations. It is not yet a claim that every optional peer has been copied: several current adapters still dynamically load external packages, and the Dawn/WebGPU and Canvas integrations also rely on native binaries or system libraries that cannot be replaced by copying JavaScript source alone.
+## Direct runtime integrations
 
-## Current inventory
+- **Undici 6.21.3** — local Node HTTP/WebSocket fallback.
+- **WebGPU 0.6.2** — vendored Dawn JavaScript wrapper. The platform-specific
+  `dawn.node` binaries and Windows DLLs are intentionally not included; Node
+  WebGPU still requires a matching native Dawn build and GPU driver.
+- **GPU.js 2.24.2** — vendored self-contained UMD distribution. Its bundled
+  JavaScript implementation dependencies, including Acorn, are embedded in the
+  bundle. CPU kernels do not require a native graphics runtime.
+- **IndexedDB 0.0.1** — opt-in persistent Node backend. Its complete JavaScript
+  dependency tree is vendored locally.
+- **Destructible 7.0.0-alpha.72** — vendored lifecycle dependency used by the
+  persistent IndexedDB backend.
 
-See [manifest.json](manifest.json) for the exact package list, current usage, and remaining internalization work.
+## Dependency and licensing inventory
 
-Do not add a package to production dependencies as a shortcut. The target architecture is self-contained JavaScript source under vendor/ or CrossJS-owned implementations under src/, with native host requirements documented separately.
+See [manifest.json](manifest.json) for exact versions, upstream repositories,
+transitive packages, embedded/type-only dependencies, and native artifacts that
+are not shipped. Upstream license files are retained alongside the vendored
+packages wherever provided.
+
+The IndexedDB factory has a small local compatibility patch: it accepts an
+options object with an optional lifecycle and exposes `close()` for an
+internally owned lifecycle. Its underlying persistent backend remains an
+upstream legacy implementation, not a browser IndexedDB polyfill.
+
+No vendored package is installed or fetched at runtime. All module resolution is
+local to this repository/package.
