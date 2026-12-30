@@ -174,5 +174,44 @@
   ],
   "node.zlib": [
     "test/node/runtime-misc-native-parity.test.mjs"
+  ],
+  "node.http2": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.async_hooks": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.perf_hooks": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.inspector": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.trace_events": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.v8": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.vm": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.module": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.wasi": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.domain": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.constants": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.stream.promises": [
+    "test/node/runtime-internals-native-parity.test.mjs"
+  ],
+  "node.stream.consumers": [
+    "test/node/runtime-internals-native-parity.test.mjs"
   ]
 }
