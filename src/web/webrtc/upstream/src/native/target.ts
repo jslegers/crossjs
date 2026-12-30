@@ -1,4 +1,4 @@
-import libc = require("detect-libc");
+import fs = require("node:fs");
 
 export type LinuxLibc = "glibc" | "musl";
 
@@ -9,9 +9,6 @@ export interface PrebuiltTarget {
   libc?: LinuxLibc;
 }
 
-// Every target with a prebuilt binary. Each one is published as its own npm
-// package that declares os, cpu, and libc, so package managers install only
-// the matching binary and no install script is needed.
 export const PREBUILT_TARGETS: readonly PrebuiltTarget[] = [
   { target: "linux-x64-glibc", os: "linux", cpu: "x64", libc: "glibc" },
   { target: "linux-x64-musl", os: "linux", cpu: "x64", libc: "musl" },
@@ -25,10 +22,14 @@ export const PREBUILT_TARGETS: readonly PrebuiltTarget[] = [
 
 export function linuxLibc(): LinuxLibc | null {
   if (process.platform !== "linux") return null;
-  const family = libc.familySync();
-  if (family === libc.MUSL) return "musl";
-  if (family === libc.GLIBC) return "glibc";
-  return null;
+  if (process.report?.getReport?.().header?.glibcVersionRuntime) return "glibc";
+  const arch = process.arch === "arm64" ? "aarch64" : process.arch === "x64" ? "x86_64" : process.arch;
+  const muslLoaders = [
+    `/lib/ld-musl-${arch}.so.1`,
+    `/usr/lib/ld-musl-${arch}.so.1`,
+    "/etc/alpine-release",
+  ];
+  return muslLoaders.some(file => fs.existsSync(file)) ? "musl" : null;
 }
 
 export function currentTarget(): string {
