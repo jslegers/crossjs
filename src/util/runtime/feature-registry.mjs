@@ -457,5 +457,6 @@ const registry = {
   }
 };
 for (const entry of Object.values(registry)) { if (entry.globals) Object.freeze(entry.globals); if (Array.isArray(entry.native)) Object.freeze(entry.native); Object.freeze(entry); }
+Object.freeze(registry);
 export { registry };
 export default registry;
