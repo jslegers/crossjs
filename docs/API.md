@@ -275,7 +275,7 @@ Native Node.js http API passthrough. Browser and worker consumers receive explic
 **Module:** `node.http2`
 **Source:** `src/node/http2.cjs`
 
-Native Node.js http2 API passthrough.
+Native Node.js http2 API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 
 ### Module: `node.https`
 
