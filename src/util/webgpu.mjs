@@ -12,6 +12,7 @@ const module = { exports: {} };
  * Resolve a target's WebGPU provider.
  * @publicApi
  * @function getWebGPU
+ * @module util.webgpu
  * @param {object} [target]
  * @returns {GPU|null}
  */
@@ -23,6 +24,7 @@ function getWebGPU(target = globalThis) {
  * Check whether a target exposes navigator.gpu.
  * @publicApi
  * @function webGPUAvailable
+ * @module util.webgpu
  * @param {object} [target]
  * @returns {boolean}
  */
@@ -35,6 +37,7 @@ function webGPUAvailable(target = globalThis) {
  * Request a compatible GPU adapter.
  * @publicApi
  * @function requestGPUAdapter
+ * @module util.webgpu
  * @param {GPU|object} [gpuOrTarget]
  * @param {GPURequestAdapterOptions} [options]
  * @returns {Promise<GPUAdapter>}
@@ -52,6 +55,7 @@ async function requestGPUAdapter(gpuOrTarget = globalThis, options = {}) {
  * Request a device from a GPU adapter.
  * @publicApi
  * @function requestGPUDevice
+ * @module util.webgpu
  * @param {GPUAdapter} adapter
  * @param {GPUDeviceDescriptor} [descriptor]
  * @returns {Promise<GPUDevice>}
@@ -65,6 +69,7 @@ async function requestGPUDevice(adapter, descriptor = {}) {
  * Lazily load a Dawn/WebGPU Node binding.
  * @publicApi
  * @function loadDawn
+ * @module util.webgpu
  * @param {(specifier:string)=>Promise<any>} [importer]
  * @returns {Promise<object|null>}
  */
@@ -109,6 +114,7 @@ function setNavigatorGPU(target, gpu) {
  * Install and return a Dawn-backed GPU provider on a target.
  * @publicApi
  * @function createDawnGPU
+ * @module util.webgpu
  * @param {object} [target]
  * @param {string[]} [options]
  * @param {(specifier:string)=>Promise<any>} [importer]
