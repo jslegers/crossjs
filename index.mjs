@@ -1,5 +1,6 @@
 // CrossJS unified ESM root — polyfill modules + native-first web adapters.
 // Graph intentionally avoids CommonJS imports.
+import { registry } from './src/util/runtime/feature-registry.mjs';
 import arrayAt from './src/es/array-at.mjs';
 import objectHasOwn from './src/es/object-has-own.mjs';
 import stringReplaceAll from './src/es/string-replace-all.mjs';
@@ -133,10 +134,15 @@ export const featureInstallers = polyfills;
 // Feature groups are descriptive aliases over the canonical registry. The
 // global core-js bundle remains separately selectable because it is not
 // realm-aware; ordinary groups contain only native-preserving installers.
+const rootFeatureNames = Object.keys(registry).filter((key) => registry[key].root);
+if (rootFeatureNames.length !== Object.keys(polyfills).length ||
+    rootFeatureNames.some((key) => !Object.prototype.hasOwnProperty.call(polyfills, key))) {
+  throw new Error('CrossJS ESM polyfill exports do not match the canonical feature registry');
+}
 export const featureGroups = {
-  es: Object.keys(polyfills).filter((key) => key.startsWith('es.') && key !== 'es.core-js').sort(),
-  node: Object.keys(polyfills).filter((key) => key.startsWith('node.')).sort(),
-  web: Object.keys(polyfills).filter((key) => key.startsWith('web.') && !['web.all', 'web.core', 'web.dom'].includes(key)).sort()
+  es: rootFeatureNames.filter((key) => registry[key].domain === 'es' && key !== 'es.core-js').sort(),
+  node: rootFeatureNames.filter((key) => registry[key].domain === 'node').sort(),
+  web: rootFeatureNames.filter((key) => registry[key].domain === 'web' && !['web.all', 'web.core', 'web.dom'].includes(key)).sort()
 };
 featureGroups.all = [...featureGroups.es, ...featureGroups.node, ...featureGroups.web].sort();
 
@@ -181,16 +187,34 @@ function hasWebAll(g) {
     typeof g.File === 'function' && typeof g.FormData === 'function';
 }
 
-function detectFeature(name, feature, g) {
+function valueAtPath(root, path) {
+  return path.split('.').reduce((value, key) => value == null ? undefined : value[key], root);
+}
+function nativeGlobal(name, g) {
+  return name === 'path' || name === 'process' ? !!g[name] : typeof g[name] === 'function';
+}
+function nativeAvailable(entry, g) {
+  if (entry.native) {
+    const paths = Array.isArray(entry.native) ? entry.native : [entry.native];
+    return paths.every((path) => {
+      const value = valueAtPath(g, path);
+      return path === '__core-js_shared__' ? !!value : typeof value === 'function';
+    });
+  }
+  return !!(entry.globals && entry.globals.length) && entry.globals.every((name) => nativeGlobal(name, g));
+}
+function detectFeature(name, entry, g) {
   if (name === 'web.all') return hasWebAll(g);
   if (name === 'web.core') return hasWebCore(g);
-  if (name === 'web.dom') return !!(g && g.document &&
-    typeof g.document.createElement === 'function');
-  if (name.indexOf('node.') === 0) return isNodeRuntime(g);
-  if (typeof feature.detect === 'function') {
-    try { return !!feature.detect(g); } catch (_) { return false; }
-  }
-  return false;
+  if (name === 'web.dom') return !!(g && g.document && typeof g.document.createElement === 'function');
+  if (entry.domain === 'node') return isNodeRuntime(g);
+  return nativeAvailable(entry, g);
+}
+function nativeReady(name, entry, g) {
+  if (entry.installer === 'core-js') return false;
+  if (name === 'web.all' || name === 'web.core' || name === 'web.dom') return detectFeature(name, entry, g);
+  if (entry.domain === 'node') return !!(entry.globals && entry.globals.length) && entry.globals.every((key) => nativeGlobal(key, g));
+  return nativeAvailable(entry, g);
 }
 
 /**
@@ -200,9 +224,7 @@ function detectFeature(name, feature, g) {
  */
 export function detect(g = typeof globalThis !== 'undefined' ? globalThis : {}) {
   const result = {};
-  for (const [name, feature] of Object.entries(polyfills)) {
-    result[name] = detectFeature(name, feature, g);
-  }
+  for (const name of rootFeatureNames) result[name] = detectFeature(name, registry[name], g);
   result['web.headers'] = typeof g.Headers === 'function';
   result['web.broadcastChannel'] = typeof g.BroadcastChannel === 'function';
   return result;
@@ -253,6 +275,9 @@ export function install(options = {}) {
 
   const runFeatures = (names) => {
     for (const name of names) {
+      const entry = registry[name];
+      if (!entry || !entry.root) throw new Error(`Unknown CrossJS feature: ${name}`);
+      if (nativeReady(name, entry, g)) { installed.push(name); continue; }
       const feature = polyfills[name];
       if (!feature) throw new Error(`Unknown CrossJS feature: ${name}`);
       if (typeof feature.installAsync === 'function') {
@@ -294,6 +319,9 @@ export async function installAsync(options = {}) {
   const names = resolveFeatures(options, Object.keys(polyfills).filter((k) => !k.startsWith('web.') && k !== 'es.core-js'));
   const installed = [];
   for (const name of names) {
+    const entry = registry[name];
+    if (!entry || !entry.root) throw new Error(`Unknown CrossJS feature: ${name}`);
+    if (nativeReady(name, entry, g)) { installed.push(name); continue; }
     const feature = polyfills[name];
     if (!feature) throw new Error(`Unknown CrossJS feature: ${name}`);
     if (typeof feature.installAsync === 'function') await feature.installAsync(g, options.web || options);

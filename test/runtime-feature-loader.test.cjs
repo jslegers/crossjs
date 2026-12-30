@@ -16,3 +16,13 @@ test('registry distinguishes implemented, planned and out-of-scope features',()=
  assert.throws(()=>runtime.ensureFeature('node.native-addon'),OutOfScopeError);
  assert.throws(()=>runtime.ensureFeature('node.unknown-feature'),OutOfScopeError);
 });
+
+test('CommonJS feature installer avoids resolving an already-satisfied native API', () => {
+ const nativeURL = function NativeURL() {};
+ const nativeParams = function NativeURLSearchParams() {};
+ const target = { URL: nativeURL, URLSearchParams: nativeParams };
+ const runtime = createFeatureRuntime({ global: target });
+ assert.equal(runtime.installFeature('web.url'), undefined);
+ assert.equal(target.URL, nativeURL);
+ assert.equal(target.URLSearchParams, nativeParams);
+});

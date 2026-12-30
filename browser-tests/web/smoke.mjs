@@ -28,6 +28,13 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
   const report = await page.evaluate(async () => {
     const apis = await import("/web/browser-apis.js");
+    const lazyUtils = await import("/util/lazy.mjs");
+    const lazyArray = await lazyUtils.loadUtilModule("array");
+    const lazyFeatureApi = await import("/util/runtime/feature-loader.mjs");
+    const lazyFeatureRuntime = lazyFeatureApi.createFeatureRuntime({ global: globalThis });
+    const lazyUrl = await lazyFeatureRuntime.loadFeature("web.url");
+    const nativeUrl = globalThis.URL;
+    await lazyFeatureRuntime.installFeature("web.url");
     const check = "t.assertAndGetBroadcastShape([3, 1], [1, 4]).join() + '|' + t.computeStrides([2, 3, 4]).join()";
     const tensor = await import("/util/tensor.mjs");
     const mlCheck = "[m.dot([1, 2], [3, 4]), new m.Random(42).random()].join()";
@@ -49,11 +56,14 @@ try {
       wasm: apis.wasmSupport(),
       crypto: apis.webCryptoSupport(),
       url: apis.urlSupport(),
-      fetch: apis.resolveFetch().isSupported
+      fetch: apis.resolveFetch().isSupported,
+      lazyUtility: [...lazyArray.range(1, 3)].join(','),
+      lazyFeature: typeof lazyUrl.URL === 'function',
+      nativeUrlPreserved: globalThis.URL === nativeUrl
     };
   });
   console.log(JSON.stringify({ browser: engine, report }, null, 2));
-  if (report.ml !== "11,0.6394267984578837" || report.mlInWorker !== report.ml || report.tensor !== "3,4|12,4" || report.tensorInWorker !== "3,4|12,4" || !report.streams.readable || !report.wasm.present || !report.fetch) throw new Error("Smoke assertions failed");
+  if (report.ml !== "11,0.6394267984578837" || report.mlInWorker !== report.ml || report.tensor !== "3,4|12,4" || report.tensorInWorker !== "3,4|12,4" || !report.streams.readable || !report.wasm.present || !report.fetch || report.lazyUtility !== '1,2,3' || !report.lazyFeature || !report.nativeUrlPreserved) throw new Error("Smoke assertions failed");
   console.log(engine + " smoke OK");
 } finally {
   await browser?.close();
