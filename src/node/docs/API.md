@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 15.
+Public API entries: 16.
 
 ### Module: `node.assert`
 
@@ -94,3 +94,9 @@ Node util compatibility layer. Provides Node-style object inspection and printf 
 **Source:** `src/node/worker_threads.cjs`
 
 Native Node.js worker_threads API passthrough. Browser and worker consumers receive the explicitly scoped Web Worker facade.
+### Module: `node.child_process`
+
+**Module:** `node.child_process`
+**Source:** `src/node/child_process.cjs`
+
+Native Node.js child_process API passthrough. Browser and worker consumers receive explicit unavailable-operation errors; CrossJS does not emulate shells or spawn processes outside Node.
