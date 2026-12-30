@@ -118,7 +118,7 @@ for (const [kind, t] of [['cjs', cjs], ['esm', esm]]) {
 
     assert.equal(t.toNestedArray([], new Float32Array([9])), 9);
     assert.deepEqual(t.toNestedArray([0, 2], new Float32Array()), []);
-    assert.deepEqual(t.toNestedArray([1], new Float32Array([2, 3]), true), [[2, 3]]);
+    assert.deepEqual(t.toNestedArray([1], new Float32Array([2, 3]), true), [2, 3]);
     assert.throws(() => t.toNestedArray([2], new Float32Array([1])), /does not match/);
 
     assert.equal(t.axesAreInnerMostDims([1, 2], 3), true);
