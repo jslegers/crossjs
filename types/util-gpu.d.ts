@@ -6,7 +6,7 @@ export interface GPUMockSettings {
   constants?: Record<string, unknown>;
   graphical?: boolean;
   canvas?: unknown;
-  context?: { createImageData?(width: number, height: number): ImageData | { data: Uint8ClampedArray } };
+  context?: { createImageData?(width: number, height: number): { data: Uint8ClampedArray } };
 }
 export interface GPUMockKernel extends Function {
   output: { x: number; y?: number; z?: number };
