@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 16.
+Public API entries: 18.
 
 ### Module: `node.assert`
 
@@ -40,6 +40,12 @@ Node-compatible EventEmitter adapter. Provides Node-style listener ordering, one
 **Source:** `src/node/fs.cjs`
 
 Node-style filesystem adapter for a VirtualFS instance. The adapter deliberately exposes only operations supported by its backend. Async methods accept callbacks or return promises; descriptor-capable backends support bounded, incremental read/write streams with byte accounting and auto-close. Minimal backends retain a chunked snapshot-read and buffered-write fallback.
+### Module: `node.net`
+
+**Module:** `node.net`
+**Source:** `src/node/net.cjs`
+
+Native Node.js net API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.os`
 
 **Module:** `node.os`
@@ -88,6 +94,12 @@ StringDecoder compatibility subset. Exports incremental decoding helpers for sup
 **Source:** `src/node/timers.cjs`
 
 Node-compatible timers with browser fallbacks. Exposes timeout, interval and immediate scheduling plus abortable Promise helpers and async interval iteration. Uses the host's native scheduling primitives. Browser handles cannot keep a process alive or expose ref/unref.
+### Module: `node.tls`
+
+**Module:** `node.tls`
+**Source:** `src/node/tls.cjs`
+
+Native Node.js tls API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
 ### Module: `node.util`
 
 **Module:** `node.util`
