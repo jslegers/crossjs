@@ -224,7 +224,7 @@ components when CrossJS has the corresponding data structures.
 
 ## Unified machine-learning and tensor utilities
 
-`crossjs/util/ml` is the canonical combined entry point for both numerical ML helpers and tensor shape/layout utilities. The old `crossjs/util/tensor` subpath remains a compatibility alias to the same merged surface. `types/util-ml.d.ts`
-lists every signature. Give `softmax`, `log_softmax` and `medianFilter` floating-point or typed
+`crossjs/util/ml` is the canonical combined entry point for numerical ML helpers, vector distances and regression metrics, and tensor shape/layout utilities. The old `crossjs/util/tensor` subpath remains a compatibility alias to the same merged surface. `types/util-ml.d.ts`
+lists every signature. It includes Euclidean, Manhattan, Chebyshev, Minkowski and Hamming distances, cosine similarity, Pearson correlation, regression errors, R-squared and pairwise distance matrices. Give `softmax`, `log_softmax` and `medianFilter` floating-point or typed
 input as declared. `Random` is reproducible and must not be used for secrets. See
 [`vendor/transformers/README.md`](vendor/transformers/README.md) for the source and licence.
