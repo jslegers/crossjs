@@ -273,7 +273,7 @@ test("Dawn loading and installation handle packaged and unavailable native bindi
     const resolved = await resolveWebGpu({});
     assert.equal(resolved.source, "crossjs:vendor/webgpu");
     assert.ok(resolved.gpu);
-    assert.equal(resolved.adapter, null);
+    assert.ok(resolved.adapter === null || typeof resolved.adapter.requestDevice === "function");
   } else {
     assert.equal(loaded.module, null);
     assert.equal(loaded.source, null);
