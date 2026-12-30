@@ -22,7 +22,8 @@ export const PREBUILT_TARGETS: readonly PrebuiltTarget[] = [
 
 export function linuxLibc(): LinuxLibc | null {
   if (process.platform !== "linux") return null;
-  if (process.report?.getReport?.().header?.glibcVersionRuntime) return "glibc";
+  const report = process.report?.getReport?.() as { header?: { glibcVersionRuntime?: string } } | undefined;
+  if (report?.header?.glibcVersionRuntime) return "glibc";
   const arch = process.arch === "arm64" ? "aarch64" : process.arch === "x64" ? "x86_64" : process.arch;
   const muslLoaders = [
     `/lib/ld-musl-${arch}.so.1`,
