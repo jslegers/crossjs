@@ -1,5 +1,5 @@
 // GENERATED from src/util/vendor/tfjs by scripts/build-util-vendor.cjs. Do not edit.
-// Copyright Google LLC. Apache License 2.0: see src/util/vendor/tfjs/LICENSE.
+// Copyright Google LLC. Apache License 2.0: see src/util/licenses/tfjs-apache-2.0.txt.
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -66,7 +66,7 @@ __export(stdin_exports, {
 });
 module.exports = __toCommonJS(stdin_exports);
 
-// src/util/vendor/tfjs/src/util_base.ts
+// src/util/ml/transformers/util_base.ts
 function assert(expr, msg) {
   if (!expr) {
     throw new Error(typeof msg === "string" ? msg : msg());
@@ -377,7 +377,7 @@ function indexToLoc(index, rank, strides) {
   return locs;
 }
 
-// src/util/vendor/tfjs/src/ops/broadcast_util.ts
+// src/util/ml/transformers/ops/broadcast_util.ts
 function getBroadcastDims(inShape, outShape) {
   const inRank = inShape.length;
   const dims = [];
@@ -429,7 +429,7 @@ function assertAndGetBroadcastShape(shapeA, shapeB) {
   return result;
 }
 
-// src/util/vendor/tfjs/src/ops/axis_util.ts
+// src/util/ml/transformers/ops/axis_util.ts
 function axesAreInnerMostDims(axes, rank) {
   for (let i = 0; i < axes.length; ++i) {
     if (axes[axes.length - i - 1] !== rank - 1 - i) {
@@ -497,7 +497,7 @@ function getInnerMostAxes(numAxes, rank) {
   return res;
 }
 
-// src/util/vendor/tfjs/src/ops/concat_util.ts
+// src/util/ml/transformers/ops/concat_util.ts
 function assertParamsConsistent(shapes, axis) {
   const rank = shapes[0].length;
   shapes.forEach((shape, i) => {
@@ -528,11 +528,11 @@ function computeOutShape(shapes, axis) {
   return outputShape;
 }
 
-// src/util/vendor/tfjs/src/ops/selu_util.ts
+// src/util/ml/transformers/ops/selu_util.ts
 var SELU_SCALEALPHA = 1.7580993408473768;
 var SELU_SCALE = 1.0507009873554805;
 
-// src/util/vendor/tfjs/src/ops/array_ops_util.ts
+// src/util/ml/transformers/ops/array_ops_util.ts
 function getReshaped(inputShape, blockShape, prod, batchToSpace = true) {
   let reshaped = [];
   if (batchToSpace) {
