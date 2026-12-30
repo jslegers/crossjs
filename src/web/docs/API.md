@@ -1093,54 +1093,6 @@ No pure-JS SubtleCrypto suite.
 /
 ```
 
-### `webgpu.js` (web.webgpu)
-
-**Functions:** `webGpuSupport`, `tryLoadDawn`, `installDawnGpu`, `resolveWebGpu`, `requestWebGpuDevice`, `installWebGpu`
-
-#### webGpuSupport
-
-```
-Report native WebGPU capability without loading a native backend.
-@publicApi
-@module web.webgpu
-@see https://github.com/dawn-gpu/node-webgpu
-/
-```
-
-#### tryLoadDawn
-
-```
-Try to load the vendored Dawn JavaScript wrapper and its host-native binary.
-Does not download or vendor native binaries.
-/
-```
-
-#### installDawnGpu
-
-```
-Install Dawn globals onto a target (Node) when the native binary is available.
-Existing native navigator.gpu providers are never overwritten.
-/
-```
-
-#### resolveWebGpu
-
-```
-Resolve a native browser or vendored Node Dawn WebGPU provider. */
-```
-
-#### requestWebGpuDevice
-
-```
-Request a device from a validated WebGPU adapter. */
-```
-
-#### installWebGpu
-
-```
-Native-first installer; it never replaces an existing WebGPU implementation. */
-```
-
 ### `webgl.js` (web.webgl)
 
 Native-first WebGL context resolution for browsers and Node.js. Browser contexts use the supplied canvas, OffscreenCanvas or DOM canvas. Node.js can opt into the separately installed BSD-2-Clause `gl` (headless-gl) package. No backend is loaded or initialized at import time.
@@ -1210,6 +1162,54 @@ STACKGL_destroy_context.
 
 ```
 Probe a real context and release it immediately afterwards. */
+```
+
+### `webgpu.js` (web.webgpu)
+
+**Functions:** `webGpuSupport`, `tryLoadDawn`, `installDawnGpu`, `resolveWebGpu`, `requestWebGpuDevice`, `installWebGpu`
+
+#### webGpuSupport
+
+```
+Report native WebGPU capability without loading a native backend.
+@publicApi
+@module web.webgpu
+@see https://github.com/dawn-gpu/node-webgpu
+/
+```
+
+#### tryLoadDawn
+
+```
+Try to load the vendored Dawn JavaScript wrapper and its host-native binary.
+Does not download or vendor native binaries.
+/
+```
+
+#### installDawnGpu
+
+```
+Install Dawn globals onto a target (Node) when the native binary is available.
+Existing native navigator.gpu providers are never overwritten.
+/
+```
+
+#### resolveWebGpu
+
+```
+Resolve a native browser or vendored Node Dawn WebGPU provider. */
+```
+
+#### requestWebGpuDevice
+
+```
+Request a device from a validated WebGPU adapter. */
+```
+
+#### installWebGpu
+
+```
+Native-first installer; it never replaces an existing WebGPU implementation. */
 ```
 
 ### `webrtc.js` (web.webrtc)
