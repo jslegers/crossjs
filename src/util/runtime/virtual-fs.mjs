@@ -1,5 +1,5 @@
 'use strict';
-import path from '../node/path.mjs';
+import path from '../../node/path.mjs';
 const posix=path;
 function normalize(p,cwd='/'){if(typeof p!=='string'||!p)throw new TypeError('path must be a non-empty string');return posix.resolve(cwd,p);}
 export class VirtualFS {

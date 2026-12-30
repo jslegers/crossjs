@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { decompressBzip2 } from '../../src/io/bzip2.mjs';
+import { decompressBzip2 } from '../../src/util/io/bzip2.mjs';
 
 const fixture = Uint8Array.from(Buffer.from('QlpoMTFBWSZTWR24RzMAAALfgAAQQAAQAAgQCAAfI95QIAAimhoyGhkaFGjIGjTI0OtE2KmRAqBIX20OLYG9prwJHc3+LuSKcKEgO3COZg==', 'base64'));
 

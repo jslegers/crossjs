@@ -1,7 +1,7 @@
 {
   "name": "crossjs",
   "version": "1.0.0-rc.21",
-  "description": "Unified CrossJS: modular pure-JS ES/Node/Web polyfills with native-first Web adapters and reusable utilities.",
+  "description": "CrossJS: four-component JavaScript compatibility library (ES, Node, Web) with cross-platform utilities.",
   "license": "MIT",
   "main": "./index.cjs",
   "module": "./index.mjs",
@@ -15,7 +15,7 @@
     "runtime.cjs",
     "runtime.mjs",
     "src/",
-    "!src/runtime/docs/",
+    "!src/util/runtime/docs/",
     "!src/web/docs/releases/",
     "!src/web/docs/CHANGELOG-upstream.md",
     "!src/web/docs/CI.md",
@@ -73,7 +73,7 @@
     "test:web:browser:matrix": "node browser-tests/web/run-matrix.mjs --project=chromium",
     "bench:web:summarize": "node bench/web/summarize-ci.mjs",
     "examples:web": "node src/web/examples/01-install-all.mjs && node src/web/examples/03-dom-min.mjs && node src/web/examples/04-streams-formdata.mjs && node src/web/examples/05-wasm-wasi.mjs && node src/web/examples/06-broadcast-locks.mjs",
-    "examples:runtime": "node src/runtime/examples/01-selective-install.mjs && node src/runtime/examples/02-virtual-fs.mjs && node src/runtime/examples/03-persistent-snapshot.mjs && node src/runtime/examples/05-cli-runner.mjs && node src/runtime/examples/06-crypto-and-compression.mjs && node src/runtime/examples/07-version-ranges.mjs && node src/runtime/examples/08-virtual-fs-links-and-metadata.mjs && node src/runtime/examples/09-virtual-fs-descriptors-and-watchers.mjs",
+    "examples:runtime": "node src/util/runtime/examples/01-selective-install.mjs && node src/util/runtime/examples/02-virtual-fs.mjs && node src/util/runtime/examples/03-persistent-snapshot.mjs && node src/util/runtime/examples/05-cli-runner.mjs && node src/util/runtime/examples/06-crypto-and-compression.mjs && node src/util/runtime/examples/07-version-ranges.mjs && node src/util/runtime/examples/08-virtual-fs-links-and-metadata.mjs && node src/util/runtime/examples/09-virtual-fs-descriptors-and-watchers.mjs",
     "test:examples": "npm run examples:runtime && npm run examples:util",
     "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
     "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
@@ -204,8 +204,8 @@
       "import": "./src/node/fs.mjs"
     },
     "./runtime/persistent-fs": {
-      "require": "./src/runtime/persistent-fs.cjs",
-      "import": "./src/runtime/persistent-fs.mjs"
+      "require": "./src/util/runtime/persistent-fs.cjs",
+      "import": "./src/util/runtime/persistent-fs.mjs"
     },
     "./es/array-to-reversed": {
       "require": "./src/es/array-to-reversed.cjs",
@@ -541,9 +541,9 @@
       "import": "./src/util/timing.mjs"
     },
     "./util/io": {
-      "types": "./types/util.d.ts",
-      "require": "./src/util/io.cjs",
-      "import": "./src/util/io.mjs"
+      "types": "./types/io.d.ts",
+      "require": "./src/util/io/index.cjs",
+      "import": "./src/util/io/index.mjs"
     },
     "./util/when": {
       "types": "./types/util.d.ts",
@@ -586,28 +586,28 @@
     },
     "./io": {
       "types": "./types/io.d.ts",
-      "require": "./src/io/index.cjs",
-      "import": "./src/io/index.mjs"
+      "require": "./src/util/io/index.cjs",
+      "import": "./src/util/io/index.mjs"
     },
     "./io/zip": {
       "types": "./types/io.d.ts",
-      "require": "./src/io/zip.cjs",
-      "import": "./src/io/zip.mjs"
+      "require": "./src/util/io/zip.cjs",
+      "import": "./src/util/io/zip.mjs"
     },
     "./io/bzip2": {
       "types": "./types/io.d.ts",
-      "require": "./src/io/bzip2.cjs",
-      "import": "./src/io/bzip2.mjs"
+      "require": "./src/util/io/bzip2.cjs",
+      "import": "./src/util/io/bzip2.mjs"
     },
     "./util/tensor": {
-      "types": "./types/util-tensor.d.ts",
-      "require": "./src/util/tensor.cjs",
-      "import": "./src/util/tensor.mjs"
+      "types": "./types/util-ml.d.ts",
+      "require": "./src/util/ml/index.cjs",
+      "import": "./src/util/ml/index.mjs"
     },
     "./util/ml": {
       "types": "./types/util-ml.d.ts",
-      "require": "./src/util/ml.cjs",
-      "import": "./src/util/ml.mjs"
+      "require": "./src/util/ml/index.cjs",
+      "import": "./src/util/ml/index.mjs"
     },
     "./es/*": {
       "require": "./src/es/*.cjs",
@@ -620,6 +620,29 @@
     "./web/polyfills/*": {
       "require": "./src/web/polyfills/*.cjs",
       "import": "./src/web/polyfills/*.mjs"
+    },
+    "./util/runtime": {
+      "types": "./types/runtime.d.ts",
+      "require": "./src/util/runtime/index.cjs",
+      "import": "./src/util/runtime/index.mjs"
+    },
+    "./util/runtime/persistent-fs": {
+      "require": "./src/util/runtime/persistent-fs.cjs",
+      "import": "./src/util/runtime/persistent-fs.mjs"
+    },
+    "./util/io/zip": {
+      "types": "./types/io.d.ts",
+      "require": "./src/util/io/zip.cjs",
+      "import": "./src/util/io/zip.mjs"
+    },
+    "./util/io/bzip2": {
+      "types": "./types/io.d.ts",
+      "require": "./src/util/io/bzip2.cjs",
+      "import": "./src/util/io/bzip2.mjs"
+    },
+    "./util/runtime/*": {
+      "require": "./src/util/runtime/*.cjs",
+      "import": "./src/util/runtime/*.mjs"
     }
   },
   "sideEffects": false,

@@ -1,0 +1,16 @@
+export {PersistentVirtualFS} from './persistent-fs.mjs';
+export {VirtualFS} from './virtual-fs.mjs';
+export {createWorkerClient,transfer} from './worker.mjs';
+export {createCrypto} from './crypto.mjs';
+export {compress,decompress} from './compression.mjs';
+export {createSandbox} from './sandbox.mjs';
+export {PackageInstaller} from './package-installer.mjs';
+export {createFeatureRuntime,registry,FeatureResolutionError,NotImplementedError,OutOfScopeError} from './feature-loader.mjs';
+import {VirtualFS} from './virtual-fs.mjs';
+import {createWorkerClient,transfer} from './worker.mjs';
+import {createCrypto} from './crypto.mjs';
+import {compress,decompress} from './compression.mjs';
+import {createSandbox} from './sandbox.mjs';
+import {PackageInstaller} from './package-installer.mjs';
+import {createFeatureRuntime,registry,NotImplementedError,OutOfScopeError} from './feature-loader.mjs';
+export default {VirtualFS,createWorkerClient,transfer,createCrypto,compress,decompress,createSandbox,PackageInstaller,createFeatureRuntime,registry,NotImplementedError,OutOfScopeError};

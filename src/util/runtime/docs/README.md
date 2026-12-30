@@ -1,11 +1,11 @@
 # CrossJS Runtime (optional and experimental)
 
-Import runtime APIs from `crossjs/runtime`. The runtime remains separate from
+Import runtime APIs from `crossjs/util/runtime`. The runtime remains separate from
 the core polyfill entry point. The generated [API reference](../../../docs/API.md) documents
 the public classes and functions; this page records behavior and limitations
 specific to the optional runtime.
 
-Runnable examples are indexed in [src/runtime/examples/README.md](../examples/README.md).
+Runnable examples are indexed in [src/util/runtime/examples/README.md](../examples/README.md).
 
 ## VirtualFS
 
@@ -44,4 +44,4 @@ Example: [crypto and compression](../examples/06-crypto-and-compression.mjs).
 
 ## Still missing
 
-Persistent IndexedDB/OPFS storage, complete Node `fs` behavior, all descriptor overloads and streams, comprehensive mount forwarding, npm Arborist parity, complete CLI execution, sandbox resource quotas, robust cross-browser security verification and full WPT/Test262 coverage are not included. See the root [README support matrix](../../../README.md#api-and-support-matrix) and [limitations inventory](../../../docs/LIMITATIONS.md) for the full list.
+Persistent IndexedDB/OPFS storage, complete Node `fs` behavior, all descriptor overloads and streams, comprehensive mount forwarding, npm Arborist parity, complete CLI execution, sandbox resource quotas, robust cross-browser security verification and full WPT/Test262 coverage are not included. See the root [README support matrix](../../../../../README.md#api-and-support-matrix) and [limitations inventory](../../../../../docs/LIMITATIONS.md) for the full list.

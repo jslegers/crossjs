@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Four-component source architecture
+- Consolidate the source and package architecture into four components: `es`, `node`, `web`, and `util`.
+- Move archive codecs into `crossjs/util/io` and combine them with the portable serialization, CSV and byte-oriented I/O helpers.
+- Merge tensor shape/layout exports into `crossjs/util/ml`; retain the former tensor import as a compatibility alias.
+- Move runtime helpers under `crossjs/util/runtime`, including VirtualFS, package installation, sandbox/worker adapters, crypto and compression.
+- Keep `crossjs/io` and `crossjs/runtime` as compatibility aliases while directing new consumers to the canonical utility paths.
+- Refresh the README, source-layout guide, examples, TypeScript declarations, generated ESM mappings and tests to reflect the new boundaries.
+
 ## Unreleased — Modular feature installers
 - Expose the canonical feature installer registry and named feature groups (`es`, `node`, `web`, `all`) through both CommonJS and ESM root APIs.
 - Add `installGroup()` and `groups` selection to synchronous/asynchronous installation while keeping the global-only core-js bundle outside the standard groups.

@@ -1,4 +1,4 @@
-import { VirtualFS } from '../../../runtime.mjs';
+import { VirtualFS } from '../index.mjs';
 
 const original = new VirtualFS();
 original.mkdirSync('/workspace', { recursive: true });

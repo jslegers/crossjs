@@ -4,7 +4,7 @@
  * @publicApi
  */
 'use strict';
-const io = require('../util/io.cjs');
+const io = require('../io.cjs');
 module.exports = {
   compress: (input, format = 'gzip', options = {}) => io.compressBytes(input, format, options),
   decompress: (input, format = 'gzip', options = {}) => io.decompressBytes(input, format, options)

@@ -1,16 +1,12 @@
-// GENERATED from src/io/zip.cjs by scripts/generate-esm.cjs. Do not edit.
-import _____util_bytes from '../util/bytes.mjs';
-import _____util_io from '../util/io.mjs';
-const module = { exports: {} };
-(function (module, exports) {
+'use strict';
 
 /**
  * ZIP container support. The record layout and streaming/CRC validation
  * approach are informed by JSZip; DEFLATE interoperability follows pako's
  * zlib-compatible raw-DEFLATE contract. No JSZip or pako runtime code is used.
  */
-const { toUint8Array, concatUint8Arrays } = _____util_bytes;
-const { compressBytes, decompressBytes } = _____util_io;
+const { toUint8Array, concatUint8Arrays } = require('../bytes.cjs');
+const { compressBytes, decompressBytes } = require('../io.cjs');
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder('utf-8', { fatal: true });
 const LOCAL = 0x04034b50, CENTRAL = 0x02014b50, END = 0x06054b50;
@@ -187,7 +183,3 @@ function readZip(input, options = {}) {
 }
 
 module.exports = { crc32, createZip, readZip };
-})(module, module.exports);
-
-export default module.exports;
-export const { crc32, createZip, readZip } = module.exports;

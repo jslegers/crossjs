@@ -31,7 +31,7 @@ const shared = {
   'node/buffer': [[], 'BufferCompat'], 'node/events': [[], 'EventEmitter'],
   'node/os': [[]], 'node/path': [[]], 'node/process': [[]], 'node/string-decoder': [[]],
   'node/timers': [[]], 'node/util': [[]], 'util/bytes': [['toUint8Array', 'concatUint8Arrays']],
-  'io/index': [['crc32', 'createZip', 'readZip', 'decompressBzip2']], 'io/zip': [['crc32', 'createZip', 'readZip']], 'io/bzip2': [['decompressBzip2']],
+  'util/io/index': [['encodeText', 'decodeText', 'encodeJSON', 'decodeJSON', 'encodeJSONBytes', 'decodeJSONBytes', 'detectDelimiter', 'parseCSV', 'stringifyCSV', 'streamBytes', 'collectBytes', 'readBytes', 'readText', 'loadJSON', 'loadCSV', 'saveJSON', 'saveCSV', 'writeText', 'writeBytes', 'compressBytes', 'decompressBytes', 'detectCompression', 'createFileAdapter', 'crc32', 'createZip', 'readZip', 'decompressBzip2']], 'util/io/zip': [['crc32', 'createZip', 'readZip']], 'util/io/bzip2': [['decompressBzip2']],
   'util/io': [['encodeText', 'decodeText', 'encodeJSON', 'decodeJSON', 'encodeJSONBytes', 'decodeJSONBytes', 'detectDelimiter', 'parseCSV', 'stringifyCSV', 'streamBytes', 'collectBytes', 'readBytes', 'readText', 'loadJSON', 'loadCSV', 'saveJSON', 'saveCSV', 'writeText', 'writeBytes', 'compressBytes', 'decompressBytes', 'detectCompression', 'createFileAdapter']],
   'util/errors': [['CrossJSError', 'InvalidArgumentError', 'OutOfBoundsError', 'NotFoundError', 'NotImplementedError', 'ParseError', 'TimeoutError', 'CancelError', 'RequestError', 'isCrossJSError', 'ensure']],
   'util/cache': [['LRUCache']], 'util/optional-import': [['createOptionalLoader']],

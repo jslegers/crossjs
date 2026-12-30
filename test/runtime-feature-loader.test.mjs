@@ -7,10 +7,10 @@ import {
   FeatureResolutionError,
   NotImplementedError,
   OutOfScopeError
-} from '../src/runtime/feature-loader.mjs';
+} from '../src/util/runtime/feature-loader.mjs';
 
 const require = createRequire(import.meta.url);
-const commonjs = require('../src/runtime/feature-loader.cjs');
+const commonjs = require('../src/util/runtime/feature-loader.cjs');
 
 test('ESM and CommonJS feature registries remain in sync', () => {
   assert.deepEqual(Object.keys(registry), Object.keys(commonjs.registry));
