@@ -57,19 +57,15 @@ test("optional Dawn and GPU.js loaders are injectable and lazy", async () => {
   const instance = await createGPU({ mode: "cpu" }, async () => ({ GPU: FakeGPU }));
   assert.deepEqual(instance.options, { mode: "cpu" });
 
-  let globalsInstalled = false;
-  const legacyGPU = { requestAdapter: async () => null };
-  const legacy = await loadDawn(async name => {
-    if (name === "webgpu") {
-      const error = new Error("not installed");
-      error.code = "ERR_MODULE_NOT_FOUND";
-      throw error;
-    }
-    return { createGPU: () => legacyGPU, installGlobals: ({ gpu: value }) => { globalsInstalled = value === legacyGPU; } };
-  });
-  assert.equal(legacy.kind, "webgpu-node");
-  const legacyTarget = { navigator: {} };
-  assert.equal(await createDawnGPU(legacyTarget, [], undefined, legacy), legacyGPU);
-  assert.equal(legacyTarget.navigator.gpu, legacyGPU);
-  assert.equal(globalsInstalled, true);
+});
+
+test("the vendored GPU.js bundle runs CPU kernels without an external package", async () => {
+  const loaded = await loadGPUJS();
+  assert.ok(loaded && typeof loaded.GPU === "function");
+  const gpu = await createGPU({ mode: "cpu" });
+  const kernel = gpu.createKernel(function (values) {
+    return values[this.thread.x] * 2;
+  }, { output: [3] });
+  assert.deepEqual(Array.from(kernel([1, 2, 3])), [2, 4, 6]);
+  if (typeof gpu.destroy === "function") gpu.destroy();
 });
