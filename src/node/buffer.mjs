@@ -329,7 +329,9 @@ BufferCompat.prototype.write = function(string, offset, length, encoding) {
 BufferCompat.prototype.fill = function(value, start, end, encoding) {
   if (typeof start === 'string') { encoding = start; start = 0; end = this.length; }
   else if (typeof end === 'string') { encoding = end; end = this.length; }
-  var from = clampIndex(start, this.length, 0), to = clampIndex(end, this.length, this.length);
+  var rawStart = toInteger(start, 0), rawEnd = toInteger(end, this.length);
+  if (rawStart < 0 || rawStart > this.length || rawEnd < 0) throw new RangeError('"start" or "end" is out of range');
+  var from = Math.min(rawStart, this.length), to = Math.min(rawEnd, this.length);
   if (to < from) throw new RangeError('"end" is out of range');
   if (typeof value === 'number') { Uint8Array.prototype.fill.call(this, value, from, to); return this; }
   var pattern;
@@ -343,21 +345,27 @@ BufferCompat.prototype.fill = function(value, start, end, encoding) {
 };
 BufferCompat.prototype.copy = function(target, targetStart, sourceStart, sourceEnd) {
   if (!(target instanceof Uint8Array)) throw new TypeError('"target" must be a Buffer or Uint8Array');
-  var ts = clampIndex(targetStart, target.length, 0);
-  var ss = clampIndex(sourceStart, this.length, 0);
-  var se = clampIndex(sourceEnd, this.length, this.length);
+  var rawTs = toInteger(targetStart, 0), rawSs = toInteger(sourceStart, 0), rawSe = toInteger(sourceEnd, this.length);
+  if (rawTs < 0 || rawSs < 0 || rawSe < 0) throw new RangeError('source and target offsets must be non-negative');
+  var ts = Math.min(rawTs, target.length);
+  var ss = Math.min(rawSs, this.length);
+  var se = Math.min(rawSe, this.length);
   var count = Math.max(0, Math.min(se - ss, target.length - ts));
   if (count) target.set(Uint8Array.prototype.subarray.call(this, ss, ss + count), ts);
   return count;
 };
 BufferCompat.prototype.compare = function(target, targetStart, targetEnd, sourceStart, sourceEnd) {
   if (!(target instanceof Uint8Array)) throw new TypeError('"target" must be a Buffer or Uint8Array');
-  var ts = clampIndex(targetStart, target.length, 0), te = clampIndex(targetEnd, target.length, target.length);
-  var ss = clampIndex(sourceStart, this.length, 0), se = clampIndex(sourceEnd, this.length, this.length);
+  var rawTs = toInteger(targetStart, 0), rawTe = toInteger(targetEnd, target.length);
+  var rawSs = toInteger(sourceStart, 0), rawSe = toInteger(sourceEnd, this.length);
+  if (rawTs < 0 || rawTe < 0 || rawSs < 0 || rawSe < 0) throw new RangeError('comparison offsets must be non-negative');
+  var ts = Math.min(rawTs, target.length), te = Math.min(rawTe, target.length);
+  var ss = Math.min(rawSs, this.length), se = Math.min(rawSe, this.length);
   return BufferCompat.compare(Uint8Array.prototype.subarray.call(this, ss, se), target.subarray(ts, te));
 };
 BufferCompat.prototype.indexOf = function(value, byteOffset, encoding) {
   if (typeof byteOffset === 'string') { encoding = byteOffset; byteOffset = 0; }
+  if (typeof value === 'number' && !Number.isInteger(value)) return -1;
   var needle = typeof value === 'number' ? BufferCompat.from([value]) : BufferCompat.from(value, encoding);
   var start = toInteger(byteOffset, 0);
   if (start < 0) start = Math.max(this.length + start, 0);
@@ -371,6 +379,7 @@ BufferCompat.prototype.indexOf = function(value, byteOffset, encoding) {
 BufferCompat.prototype.includes = function(value, offset, encoding) { return this.indexOf(value, offset, encoding) !== -1; };
 BufferCompat.prototype.lastIndexOf = function(value, byteOffset, encoding) {
   if (typeof byteOffset === 'string') { encoding = byteOffset; byteOffset = undefined; }
+  if (typeof value === 'number' && !Number.isInteger(value)) return -1;
   var needle = typeof value === 'number' ? BufferCompat.from([value]) : BufferCompat.from(value, encoding);
   var start = byteOffset === undefined ? this.length - needle.length : toInteger(byteOffset, 0);
   if (start < 0) start = this.length + start;
@@ -397,6 +406,7 @@ BufferCompat.isBuffer = function(value) { return value instanceof Uint8Array && 
 BufferCompat.Buffer = BufferCompat;
 BufferCompat.SlowBuffer = function(size) { return BufferCompat.alloc(size); };
 BufferCompat.INSPECT_MAX_BYTES = 50;
+BufferCompat.kStringMaxLength = BufferCompat.constants.MAX_STRING_LENGTH;
 BufferCompat.transcode = BufferCompat.transcode;
 BufferCompat.isUtf8 = BufferCompat.isUtf8;
 BufferCompat.isAscii = BufferCompat.isAscii;
@@ -404,4 +414,4 @@ BufferCompat.isAscii = BufferCompat.isAscii;
 
 export default module.exports;
 export const BufferCompat = module.exports;
-export const { Buffer, SlowBuffer, constants, INSPECT_MAX_BYTES, kMaxLength, transcode, isUtf8, isAscii } = module.exports;
+export const { Buffer, SlowBuffer, constants, INSPECT_MAX_BYTES, kMaxLength, kStringMaxLength, transcode, isUtf8, isAscii } = module.exports;
