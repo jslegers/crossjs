@@ -95,8 +95,7 @@
     "test:canvas-native": "node --test test/native/canvas-cairo.mjs",
     "docs:components": "node scripts/generate-component-docs.cjs",
     "examples:es": "node src/es/examples/01-polyfills.mjs",
-    "examples:node": "node src/node/examples/02-node-apis.mjs",
-    "pretest": "node scripts/build-webrtc.cjs"
+    "examples:node": "node src/node/examples/02-node-apis.mjs"
   },
   "engines": {
     "node": ">=18"
