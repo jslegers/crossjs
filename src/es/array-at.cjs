@@ -1,4 +1,8 @@
-/** @module es.array.at @publicApi */
+/**
+ * Array.prototype.at fallback. Installs a negative-index-aware at(index) fallback for array-like receivers.
+ * @module es.array.at
+ * @publicApi
+ */
 'use strict';
 var array=require('../util/array.cjs'),original,at=array.__polyfillMethods.at;
 exports.detect=function(g){return !!(g.Array&&g.Array.prototype&&g.Array.prototype.at);};
