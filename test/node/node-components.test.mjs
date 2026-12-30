@@ -110,3 +110,66 @@ test('tracing channels handle callbacks, bound stores and rejections', async () 
   assert.throws(() => dc.channel(1), { code: 'ERR_INVALID_ARG_TYPE' });
   assert.throws(() => dc.subscribe('stored', 1), { code: 'ERR_INVALID_ARG_TYPE' });
 });
+
+
+test('diagnostics_channel covers inactive channels, store lifecycle and tracing variants', async () => {
+  for (const [kind, dc] of [['cjs', require('crossjs/node/diagnostics-channel')], ['esm', esmChannels.default]]) {
+    const name = `coverage.extra.${kind}`;
+    assert.equal(dc.hasSubscribers(name), false);
+    const ch = dc.channel(name);
+    assert.strictEqual(dc.channel(name), ch);
+    assert.ok(ch instanceof dc.Channel);
+    assert.equal(ch.hasSubscribers, false);
+    assert.equal(ch.unsubscribe(() => {}), false);
+    assert.equal(ch.unbindStore({}), false);
+    assert.equal(ch.runStores(2, value => value + 2, null, 3), 5);
+    ch.publish('inactive');
+
+    const store = { value: null, run(value, fn) { this.value = value; try { return fn(); } finally { this.value = null; } } };
+    const transformA = value => value + 1;
+    const transformB = value => value + 2;
+    ch.bindStore(store, transformA);
+    ch.bindStore(store, transformB);
+    assert.equal(ch.runStores(3, () => store.value), 5);
+    assert.equal(ch.unbindStore(store), true);
+    assert.equal(ch.unbindStore(store), false);
+    assert.equal(ch.hasSubscribers, false);
+
+    const events = [];
+    const tracing = dc.tracingChannel(name);
+    const handlers = {
+      start: () => events.push('start'),
+      end: () => events.push('end'),
+      error: () => events.push('error'),
+      asyncStart: () => events.push('asyncStart'),
+      asyncEnd: () => events.push('asyncEnd'),
+    };
+    tracing.subscribe({});
+    assert.equal(tracing.hasSubscribers, false);
+    assert.equal(tracing.unsubscribe({}), true);
+    const partialStart = () => events.push('partialStart');
+    tracing.subscribe({ start: partialStart });
+    assert.equal(tracing.unsubscribe({ end: handlers.end }), false);
+    tracing.subscribe(handlers);
+
+    const receiver = { base: 4, add(value) { return this.base + value; } };
+    assert.equal(tracing.traceSync(receiver.add, { marker: true }, receiver, 3), 7);
+    assert.equal(await tracing.tracePromise(() => ({ then(resolve) { resolve(8); } })), 8);
+    assert.throws(() => tracing.tracePromise(() => { throw new Error('sync failure'); }), /sync failure/);
+
+    const callbackResult = await new Promise((resolve, reject) => {
+      tracing.traceCallback((callback, value) => callback(null, value + 1), 0, {}, null,
+        (error, value) => error ? reject(error) : resolve(value), 6);
+    }).catch(error => { throw error; });
+    assert.equal(callbackResult, 7);
+
+    assert.throws(() => dc.tracingChannel(42), { code: 'ERR_INVALID_ARG_TYPE' });
+    assert.throws(() => dc.tracingChannel({ start: {} }), { code: 'ERR_INVALID_ARG_TYPE' });
+    tracing.unsubscribe(handlers);
+    tracing.unsubscribe({ start: partialStart });
+    assert.equal(tracing.hasSubscribers, false);
+    assert.ok(events.includes('start'));
+    assert.ok(events.includes('end'));
+    assert.ok(events.includes('error'));
+  }
+});

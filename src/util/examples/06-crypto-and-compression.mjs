@@ -1,4 +1,4 @@
-import { createCrypto, compress, decompress } from '../index.mjs';
+import { createCrypto, compress, decompress } from '../runtime/index.mjs';
 
 let provider = globalThis.crypto;
 if (!provider && typeof process !== 'undefined' && process.versions?.node) {

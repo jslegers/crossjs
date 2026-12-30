@@ -3,7 +3,7 @@
 // `--check` fails instead of writing when a generated file is stale.
 const fs = require('fs'), path = require('path'), esbuild = require('esbuild');
 const root = path.join(__dirname, '..');
-const vendor = path.join(root, 'src/util/vendor/tfjs/src');
+const vendor = path.join(root, 'src/util/ml/transformers');
 const transformers = path.join(root, 'src/util');
 
 // Only tensor-specific helpers. Generic ones (clamp, shuffle, ...) live elsewhere in src/util.
@@ -52,7 +52,7 @@ const stubImports = {
 
 const modules = [
   { name: 'tensor', entry: tensorEntry, resolveDir: vendor, loader: 'ts', plugin: useUtilBase,
-    origin: 'src/util/vendor/tfjs', owner: 'Google LLC', license: 'src/util/vendor/tfjs/LICENSE', targetDir: 'src/util/ml/transformers' },
+    origin: 'src/util/ml/transformers', owner: 'Google LLC', license: 'src/util/licenses/tfjs-apache-2.0.txt', targetDir: 'src/util/ml/transformers' },
   { name: 'ml', entry: mlEntry, resolveDir: transformers, loader: 'js', plugin: stubImports,
     origin: 'src/util', owner: 'Hugging Face', license: 'src/util/licenses/transformers-apache-2.0.txt' }
 ];

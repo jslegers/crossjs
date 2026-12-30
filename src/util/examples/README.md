@@ -3,18 +3,20 @@
 These examples run from the repository root with Node.js 18 or newer:
 
 ```sh
-node src/util/runtime/examples/01-selective-install.mjs
-node src/util/runtime/examples/02-virtual-fs.mjs
-node src/util/runtime/examples/03-persistent-snapshot.mjs
-node src/util/runtime/examples/04-package-install.mjs
-node src/util/runtime/examples/05-cli-runner.mjs
-node src/util/runtime/examples/06-crypto-and-compression.mjs
-node src/util/runtime/examples/07-version-ranges.mjs
-node src/util/runtime/examples/08-virtual-fs-links-and-metadata.mjs
-node src/util/runtime/examples/09-virtual-fs-descriptors-and-watchers.mjs
+node src/util/examples/01-selective-install.mjs
+node src/util/examples/02-virtual-fs.mjs
+node src/util/examples/03-persistent-snapshot.mjs
+node src/util/examples/04-package-install.mjs
+node src/util/examples/05-cli-runner.mjs
+node src/util/examples/06-crypto-and-compression.mjs
+node src/util/examples/07-version-ranges.mjs
+node src/util/examples/08-virtual-fs-links-and-metadata.mjs
+node src/util/examples/09-virtual-fs-descriptors-and-watchers.mjs
+node src/util/examples/10-fs-adapter.mjs
+node src/util/examples/11-runtime-helpers.mjs
 ```
 
-The snippets use the repository's ESM entry points. When consuming the published package, replace relative imports such as `../../runtime.mjs` with `crossjs/util/runtime` and `../../index.mjs` with `crossjs`.
+The snippets use the repository's ESM entry points. When consuming the published package, replace relative imports with `crossjs/util/runtime` and `crossjs`; the filesystem adapter example also imports `crossjs/node/fs`.
 
 ## Example index
 
@@ -29,11 +31,13 @@ The snippets use the repository's ESM entry points. When consuming the published
 | `07-version-ranges.mjs` | npm-style version comparison and range checks |
 | `08-virtual-fs-links-and-metadata.mjs` | Symbolic/hard links, permissions and snapshot metadata |
 | `09-virtual-fs-descriptors-and-watchers.mjs` | Descriptor offsets, writes, watchers and async APIs |
+| `10-fs-adapter.mjs` | Node-like filesystem adapter backed by VirtualFS |
+| `11-runtime-helpers.mjs` | Compression and Web Crypto helpers |
 
 ## Security and portability notes
 
 - Importing CrossJS does not patch globals. Call an installer explicitly.
-- VirtualFS is an in-memory, POSIX-path-oriented filesystem abstraction, not a complete operating-system filesystem. Review [the VirtualFS contract](../docs/VIRTUAL-FS.md) for supported operations and semantic differences.
+- VirtualFS is an in-memory, POSIX-path-oriented filesystem abstraction, not a complete operating-system filesystem. Review [the VirtualFS contract](../../docs/VIRTUAL-FS.md) for supported operations and semantic differences.
 - Permission and ownership fields are simulated metadata, not host operating-system security boundaries. File watchers are synchronous notifications, not OS-level filesystem watchers.
 - File descriptors and snapshots are in-memory abstractions; snapshots are versioned serialized state, not crash-safe transactions.
 - Package installation downloads and extracts files; it does not execute downloaded package code.

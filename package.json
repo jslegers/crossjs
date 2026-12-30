@@ -73,7 +73,7 @@
     "test:web:browser:matrix": "node browser-tests/web/run-matrix.mjs --project=chromium",
     "bench:web:summarize": "node bench/web/summarize-ci.mjs",
     "examples:web": "node src/web/examples/01-install-all.mjs && node src/web/examples/03-dom-min.mjs && node src/web/examples/04-streams-formdata.mjs && node src/web/examples/05-wasm-wasi.mjs && node src/web/examples/06-broadcast-locks.mjs",
-    "examples:runtime": "node src/util/runtime/examples/01-selective-install.mjs && node src/util/runtime/examples/02-virtual-fs.mjs && node src/util/runtime/examples/03-persistent-snapshot.mjs && node src/util/runtime/examples/05-cli-runner.mjs && node src/util/runtime/examples/06-crypto-and-compression.mjs && node src/util/runtime/examples/07-version-ranges.mjs && node src/util/runtime/examples/08-virtual-fs-links-and-metadata.mjs && node src/util/runtime/examples/09-virtual-fs-descriptors-and-watchers.mjs",
+    "examples:runtime": "node src/util/examples/01-selective-install.mjs && node src/util/examples/02-virtual-fs.mjs && node src/util/examples/03-persistent-snapshot.mjs && node src/util/examples/05-cli-runner.mjs && node src/util/examples/06-crypto-and-compression.mjs && node src/util/examples/07-version-ranges.mjs && node src/util/examples/08-virtual-fs-links-and-metadata.mjs && node src/util/examples/09-virtual-fs-descriptors-and-watchers.mjs && node src/util/examples/10-fs-adapter.mjs && node src/util/examples/11-runtime-helpers.mjs",
     "test:examples": "npm run examples:runtime && npm run examples:util",
     "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
     "test:runtimes": "node scripts/runtimes/run-matrix.mjs",

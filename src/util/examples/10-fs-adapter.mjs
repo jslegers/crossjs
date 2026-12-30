@@ -1,7 +1,7 @@
 // In-memory filesystem with a Node-like fs adapter. Nothing touches your disk.
 import assert from 'node:assert/strict';
-import { VirtualFS } from '../index.mjs';                       // crossjs/util/runtime
-import { createFsAdapter } from '../../../node/fs.mjs';          // crossjs/node/fs
+import { VirtualFS } from '../runtime/index.mjs';                       // crossjs/util/runtime
+import { createFsAdapter } from '../../node/fs.mjs';          // crossjs/node/fs
 
 const fs = createFsAdapter(new VirtualFS());
 fs.mkdirSync('/app');
