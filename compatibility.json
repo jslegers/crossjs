@@ -545,6 +545,30 @@
         "browsers": {}
       },
       "detection": "native-api"
+    },
+    {
+      "id": "web.indexeddb",
+      "domain": "web",
+      "status": "partial",
+      "notes": "Native browser IndexedDB is preferred. An opt-in persistent Node adapter is available through bigeasy/indexeddb; complete cross-runtime WPT conformance is not claimed.",
+      "spec": "https://w3c.github.io/IndexedDB/",
+      "support": {
+        "node": {},
+        "browsers": {}
+      },
+      "detection": "native-api"
+    },
+    {
+      "id": "web.webgpu",
+      "domain": "web",
+      "status": "partial",
+      "notes": "Uses native navigator.gpu in browsers and an optional Dawn Node binding (npm webgpu). Dawn is not vendored; GPU availability and driver support are host-dependent.",
+      "spec": "https://www.w3.org/TR/webgpu/",
+      "support": {
+        "node": {},
+        "browsers": {}
+      },
+      "detection": "native-api"
     }
   ]
 }
