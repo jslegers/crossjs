@@ -2287,4 +2287,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/io/bzip2` | types: `./types/io.d.ts`<br>require: `./src/util/io/bzip2.cjs`<br>import: `./src/util/io/bzip2.mjs` |
 | `./util/runtime/*` | require: `./src/util/runtime/*.cjs`<br>import: `./src/util/runtime/*.mjs` |
 | `./web/array` | types: `./types/web-array.d.ts`<br>import: `./src/web/array.js`<br>require: `./src/web/cjs/array.cjs` |
-| `./util/crypto` | types: `./types/util-crypto.d.ts`<br>require: `./src/util/crypto.cjs`<br>import: `./src/util/crypto.mjs` |
+| `./util/crypto` | types: `./types/util-crypto.d.ts`<br>require: `./src/util/crypto.cjs`<br>import: `./src/util/crypto.mjs` |\n| `./util/gpu` | types: `./types/util-gpu.d.ts`<br>require: `./src/util/gpu.cjs`<br>import: `./src/util/gpu.mjs` |\n| `./util/webgpu` | types: `./types/util-webgpu.d.ts`<br>require: `./src/util/webgpu.cjs`<br>import: `./src/util/webgpu.mjs` |
