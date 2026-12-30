@@ -562,7 +562,7 @@ Optional Node HTTP adapters. CrossJS owns its Web API behavior. Network transpor
 
 ### `indexeddb.js` (indexeddb)
 
-Minimal IndexedDB promise wrappers with explicit transaction completion.
+Native-first IndexedDB helpers with transaction completion promises and an opt-in persistent Node backend.
 
 **Functions:** `requestToPromise`, `transactionToPromise`, `openDatabase`, `getRecord`, `putRecord`, `deleteRecord`, `createIndexedDB`
 
