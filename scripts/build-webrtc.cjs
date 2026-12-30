@@ -14,7 +14,11 @@ function compile() {
   );
   if (!binDirectory) throw new Error('Unable to locate the pinned TypeScript build tools in PATH');
   const nodeModules = path.dirname(binDirectory);
-  const ts = require(require.resolve('typescript', { paths: [nodeModules] }));
+  const loadedTypeScript = require(require.resolve('typescript', { paths: [nodeModules] }));
+  const ts = loadedTypeScript.default || loadedTypeScript;
+  if (!ts.ScriptTarget || !ts.ModuleKind || !ts.ModuleResolutionKind) {
+    throw new Error('The pinned TypeScript package does not expose the compiler API');
+  }
   const files = [];
   function visit(directory) {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
