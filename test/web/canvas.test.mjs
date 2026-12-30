@@ -170,7 +170,7 @@ test('Canvas DOMMatrix CommonJS source covers its transform and conversion API',
   const path = require('node:path');
   const { fileURLToPath } = require('node:url');
   const sourcePath = fileURLToPath(new URL('../../src/web/canvas/DOMMatrix.js', import.meta.url));
-  const filename = sourcePath + '.cjs';
+  const filename = sourcePath;
   const loaded = new Module(filename);
   loaded.filename = filename;
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
