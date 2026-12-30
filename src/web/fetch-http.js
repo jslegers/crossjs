@@ -1,6 +1,6 @@
 /**
  * @module fetch-http
- * HTTP resolution: host-native Fetch first, optional external Undici second.
+ * HTTP resolution: host-native Fetch first, vendored Undici second.
  */
 import { resolveFetch, createFetchAdapter, getFetch } from "./fetch.js";
 import { installHeaders, createHeaders } from "./headers.js";
@@ -33,7 +33,7 @@ export async function resolveHttpFetch(target = globalThis) {
     }
     throw new Error(
       "No Fetch implementation available. Use a runtime with native Fetch " +
-      "or install 'undici' as an optional dependency in Node."
+      "or use the vendored Undici fallback (Node.js 18.17 or newer)."
     );
   });
 }
