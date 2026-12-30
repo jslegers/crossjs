@@ -46,18 +46,23 @@ test("URL helpers cover native constructors, missing APIs and fallback patterns"
   assert.throws(() => createURL("/", undefined, {}), /URL constructor is unavailable/);
   assert.deepEqual([...createURLSearchParams("a=1&b=2", target)], [["a", "1"], ["b", "2"]]);
   assert.throws(() => createURLSearchParams("", {}), /URLSearchParams is unavailable/);
-  assert.throws(() => getURLPattern({}), /URLPattern is unavailable/);
+  assert.equal(typeof getURLPattern({}), "function");
   const nativePattern = class { constructor(init) { this.init = init; } };
   assert.equal(getURLPattern({ URLPattern: nativePattern }), nativePattern);
-  const fallback = createURLPattern({ pathname: "/docs/*" }, {});
-  assert.equal(fallback.isFallback, true);
-  assert.equal(fallback.test("/docs"), true);
-  assert.equal(fallback.test("/docs/api"), true);
-  assert.equal(fallback.test("/other"), false);
-  assert.deepEqual(fallback.exec("/docs/api"), { pathname: { input: "/docs/api" } });
-  assert.equal(fallback.exec("/other"), null);
-  assert.equal(createURLPattern("*", {}).test("/anything"), true);
-  assert.deepEqual(urlSupport(target), { URL: true, URLSearchParams: true, URLPattern: false });
+  const fallback = createURLPattern({ pathname: "/docs/:rest*" }, {});
+  assert.equal(fallback.test("https://example.test/docs"), true);
+  assert.equal(fallback.test("https://example.test/docs/api"), true);
+  assert.equal(fallback.test("https://example.test/other"), false);
+  assert.equal(
+    fallback.exec("https://example.test/docs/api").pathname.groups.rest,
+    "api"
+  );
+  assert.equal(fallback.exec("https://example.test/other"), null);
+  assert.equal(
+    createURLPattern({ pathname: "*" }, {}).test("https://example.test/anything"),
+    true
+  );
+  assert.deepEqual(urlSupport(target), { URL: true, URLSearchParams: true, URLPattern: true });
 });
 
 test("Streams helpers validate capabilities and collect mixed byte chunks", async () => {
