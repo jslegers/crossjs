@@ -26,7 +26,9 @@
     "src/util/destructible/list.cjs",
     "src/util/destructible/destructible.cjs",
     "src/web/webrtc/upstream/**",
-    "src/web/webrtc/vendor/dist/**"
+    "src/web/webrtc/vendor/dist/**",
+    "src/web/polyfills/urlpattern/**/*.ts",
+    "src/web/polyfills/urlpattern/dist/**"
   ],
   "reporter": [
     "text-summary",
