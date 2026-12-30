@@ -16,3 +16,5 @@ export declare function crc32(input: ArrayBuffer | ArrayBufferView): number;
 export declare function createZip(entries: Record<string, ArrayBuffer | ArrayBufferView | string> | Array<{ name: string; data: ArrayBuffer | ArrayBufferView | string; compression?: 'STORE' | 'DEFLATE'; directory?: boolean }>, options?: { compression?: 'STORE' | 'DEFLATE'; comment?: string; zlib?: Record<string, unknown> }): Promise<Uint8Array>;
 export declare function readZip(input: ArrayBuffer | ArrayBufferView, options?: { maxEntries?: number; maxEntryBytes?: number; checkCRC?: boolean }): ZipArchive;
 export declare function decompressBzip2(input: ArrayBuffer | ArrayBufferView, options?: { checkCRC?: boolean; maxBytes?: number }): Uint8Array;
+
+export * from './util.d.ts';
