@@ -10,7 +10,7 @@ export function webGpuSupport(target = globalThis) {
   return {
     navigatorGpu: webGPUAvailable(target),
     GPU: typeof target.GPU === "function" || typeof target.GPUAdapter === "function",
-    dawnAvailable: !!(target.process && target.process.versions && target.process.versions.node),
+    nodeRuntime: !!(target.process && target.process.versions && target.process.versions.node),
     native: !!gpu,
     note: "WebGPU uses the host API; Node can opt into Dawn through the optional webgpu package."
   };
