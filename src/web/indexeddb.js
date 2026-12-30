@@ -60,9 +60,11 @@ export async function createIndexedDB({ target = globalThis, directory, destruct
   if (!directory) throw new TypeError("A directory is required for the persistent Node IndexedDB backend");
   let indexedDBModule, lifecycle = destructible;
   try {
-    [indexedDBModule] = await Promise.all([import("indexeddb")]);
+    const indexedDBPackage = "indexeddb";
+    indexedDBModule = await import(indexedDBPackage);
     if (!lifecycle) {
-      const destructibleModule = await import("destructible");
+      const destructiblePackage = "destructible";
+      const destructibleModule = await import(destructiblePackage);
       const Destructible = destructibleModule.default || destructibleModule.Destructible || destructibleModule;
       lifecycle = new Destructible("crossjs-indexeddb");
     }
