@@ -86,12 +86,3 @@
 - `installDOMParser`
 
 The Web symbols above are public API entry points, not a claim of full standards conformance. See src/web/docs/COMPATIBILITY.md and the README for limits.
-
-## Feature groups
-
-- `es`: realm-aware ECMAScript installers (excludes the global-only `es.core-js` bundle).
-- `node`: Node compatibility installers.
-- `web`: Web API compatibility installers.
-- `all`: the three groups above; does not implicitly include `es.core-js`.
-
-Groups are opt-in through `install({ groups })` or `installGroup(name)`. Individual installers are exposed through `featureInstallers` / `polyfills` and package subpaths.
