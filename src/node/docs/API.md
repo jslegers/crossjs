@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 14.
+Public API entries: 15.
 
 ### Module: `node.assert`
 
