@@ -40,7 +40,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "npm run test:generated && npm run test:util && npm run test:io && npm run test:runtime-features && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
+    "test": "npm run test:generated && npm run test:util && npm run test:io && npm run test:runtime-features && npm run test:node && npm run test:crypto && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
     "test:node": "node scripts/run-node-tests.cjs regression",
     "test:node-parity": "node scripts/run-node-tests.cjs parity",
     "test:esm": "node scripts/test-esm-graph.cjs",
@@ -98,7 +98,8 @@
     "docs:components": "node scripts/generate-component-docs.cjs",
     "examples:es": "node src/es/examples/01-polyfills.mjs",
     "examples:node": "node src/node/examples/02-node-apis.mjs",
-    "examples:bigeasy": "node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs"
+    "examples:bigeasy": "node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
+    "test:crypto": "node --test test/node-crypto.test.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -706,6 +707,11 @@
       "types": "./types/webgl.d.ts",
       "import": "./src/web/webgl.js",
       "require": "./src/web/cjs/webgl.cjs"
+    },
+    "./node/crypto": {
+      "types": "./types/node-crypto.d.ts",
+      "require": "./src/node/crypto.cjs",
+      "import": "./src/node/crypto.mjs"
     }
   },
   "sideEffects": false,

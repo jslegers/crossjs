@@ -38,5 +38,6 @@ export const loaders = Object.freeze({
   "runtime.crypto": () => import("./crypto.mjs"),
   "runtime.compression": () => import("./compression.mjs"),
   "runtime.virtual-fs": () => import("./virtual-fs.mjs"),
-  "runtime.worker": () => import("./worker.mjs")
+  "runtime.worker": () => import("./worker.mjs"),
+  "node.crypto": () => import("../../node/crypto.mjs")
 });

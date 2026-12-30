@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 13.
+Public API entries: 14.
 
 ### Module: `node.assert`
 
@@ -16,6 +16,12 @@ Node assert subset with strict and deep equality helpers.
 **Source:** `src/node/buffer.cjs`
 
 Buffer compatibility subset. Exports a Uint8Array-backed Buffer-like class with encodings, concatenation, comparison, numeric reads/writes and JSON support.
+### Module: `node.crypto`
+
+**Module:** `node.crypto`
+**Source:** `src/node/crypto.cjs`
+
+Native-first Node.js crypto compatibility adapter. Uses the host's node:crypto implementation when available and exposes a small Web Crypto fallback for secure random values and UUIDs. Operations without a secure equivalent are reported as unavailable.
 ### Module: `node.events`
 
 **Module:** `node.events`

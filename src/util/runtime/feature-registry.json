@@ -454,5 +454,13 @@
     "domain": "runtime",
     "status": "out-of-scope",
     "globals": []
+  },
+  "node.crypto": {
+    "domain": "node",
+    "status": "implemented",
+    "cjs": "./node/crypto.cjs",
+    "esm": "../../node/crypto.mjs",
+    "globals": [],
+    "root": false
   }
 }
