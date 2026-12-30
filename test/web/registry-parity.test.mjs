@@ -77,3 +77,12 @@ test('CJS and ESM imports do not modify globals', () => {
   const result = spawnSync(process.execPath, ['--input-type=commonjs', '-e', source], { cwd: process.cwd(), encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
+
+test('individual installers are exposed as side-effect-free package subpaths', async () => {
+  const require = createRequire(import.meta.url);
+  const cjsAt = require('crossjs/es/array-at');
+  const esmAt = await import('crossjs/es/array-at');
+  assert.equal(typeof cjsAt.install, 'function');
+  assert.equal(typeof esmAt.default.install, 'function');
+  assert.equal(cjsAt.at, esmAt.at);
+});
