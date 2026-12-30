@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 15.
+Public API entries: 16.
 
 ### Module: `node.assert`
 
@@ -16,6 +16,12 @@ Node assert subset with strict and deep equality helpers.
 **Source:** `src/node/buffer.cjs`
 
 Node Buffer compatibility implementation. Provides Node-style typed-array-backed construction, shared ArrayBuffer views, typed-array element copies, common encodings, numeric and BigInt accessors, searching, copying, transcode and custom inspection.
+### Module: `node.child_process`
+
+**Module:** `node.child_process`
+**Source:** `src/node/child_process.cjs`
+
+Native Node.js child_process API passthrough. Browser and worker consumers receive explicit unsupported-operation errors.
 ### Module: `node.crypto`
 
 **Module:** `node.crypto`
