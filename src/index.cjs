@@ -31,6 +31,7 @@ var objectClassic = require('./es/object-classic.cjs');
 var numberMath = require('./es/number-math.cjs');
 var stringClassic = require('./es/string-classic.cjs');
 var functionBind = require('./es/function-bind.cjs');
+var coreJS = require('./es/core-js.cjs');
 var EventEmitter = require('./node/events.cjs');
 var BufferCompat = require('./node/buffer.cjs');
 var textEncoder = require('./web/polyfills/text-encoding.cjs');
@@ -66,6 +67,7 @@ var polyfills = {
   'es.number.math': numberMath,
   'es.string.classic': stringClassic,
   'es.function.bind': functionBind,
+  'es.core-js': coreJS,
   'node.stream': { install: function (root) { Object.keys(streamNode).forEach(function (k) { if (!root[k]) root[k] = streamNode[k]; }); } },
   'node.process': { install: function (root) { if (!root.process) root.process = processNode; } },
   'node.util': utilNode,
@@ -98,8 +100,8 @@ function getGlobal() {
  * @function detect
  * @returns {Object<string,boolean>} Feature detection map.
  */
-function detect() {
-  var g = getGlobal();
+function detect(target) {
+  var g = target || getGlobal();
   var result = {};
   Object.keys(polyfills).forEach(function (key) {
     var p = polyfills[key];
@@ -118,7 +120,7 @@ function detect() {
 function install(options) {
   options = options || {};
   var g = options.global || getGlobal();
-  var selected = options.features || Object.keys(polyfills);
+  var selected = options.features || Object.keys(polyfills).filter(function (key) { return key !== 'es.core-js'; });
   var installed = [];
   selected.forEach(function (key) {
     var p = polyfills[key];
@@ -180,6 +182,7 @@ module.exports = {
   uninstall: uninstall,
   detect: detect,
   capabilities: capabilities,
+  coreJS: coreJS,
   polyfills: polyfills,
   URL: webURL.URL, URLSearchParams: webURL.URLSearchParams,
   ReadableStream: webStreams.ReadableStream, WritableStream: webStreams.WritableStream, TransformStream: webStreams.TransformStream,

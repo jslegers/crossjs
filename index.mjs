@@ -16,6 +16,8 @@ import objectClassic from './src/es/object-classic.mjs';
 import numberMath from './src/es/number-math.mjs';
 import stringClassic from './src/es/string-classic.mjs';
 import functionBind from './src/es/function-bind.mjs';
+import coreJS from './src/es/core-js.mjs';
+export { coreJS };
 import BufferCompat from './src/node/buffer.mjs';
 import EventEmitter from './src/node/events.mjs';
 import Streams from './src/node/stream.mjs';
@@ -80,6 +82,7 @@ export const polyfills = {
   'es.number.math': numberMath,
   'es.string.classic': stringClassic,
   'es.function.bind': functionBind,
+  'es.core-js': coreJS,
   'node.buffer': { Buffer: BufferCompat, install: (g) => { if (!g.Buffer) g.Buffer = BufferCompat; } },
   'node.events': { EventEmitter, install: (g) => { if (!g.EventEmitter) g.EventEmitter = EventEmitter; } },
   'node.stream': {
@@ -204,13 +207,13 @@ export function install(options = {}) {
     web.installAll(g, options.web || {});
     installed.push('web.all');
   } else if (mode === 'both') {
-    const pure = Object.keys(polyfills).filter((k) => !k.startsWith('web.'));
+    const pure = Object.keys(polyfills).filter((k) => !k.startsWith('web.') && k !== 'es.core-js');
     runFeatures(options.features || pure);
     web.installAll(g, options.web || {});
     if (!installed.includes('web.all')) installed.push('web.all');
   } else {
     // polyfill mode
-    const defaultFeatures = Object.keys(polyfills).filter((k) => !k.startsWith('web.'));
+    const defaultFeatures = Object.keys(polyfills).filter((k) => !k.startsWith('web.') && k !== 'es.core-js');
     runFeatures(options.features || defaultFeatures);
   }
 
@@ -228,6 +231,7 @@ export default {
   detect,
   capabilities,
   polyfills,
+  coreJS,
   web,
   installAll,
   featureReport,
