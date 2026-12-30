@@ -146,7 +146,8 @@ const registry = {
     "esm": "../../es/core-js.mjs",
     "globals": [],
     "installer": "core-js",
-    "root": true
+    "root": true,
+    "native": "__core-js_shared__"
   },
   "node.stream": {
     "domain": "node",
