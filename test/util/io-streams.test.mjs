@@ -137,7 +137,7 @@ test('compression codecs enforce output limits and support zlib aliases', async 
   }
   const gzip = await compressBytes(input, 'gzip');
   await assert.rejects(decompressBytes(gzip, 'gzip', { maxBytes: 2 }), /maxOutputLength|larger than/);
-  await assert.rejects(decompressBytes(input, 'snappy', { outputLength: 100, maxBytes: 2 }), /maxBytes/);
+  await assert.rejects(decompressBytes(new Uint8Array([3, 8, 97, 98, 99]), 'snappy', { maxBytes: 2 }), /maxBytes/);
   if (typeof (await import('node:zlib')).zstdCompressSync === 'function') {
     const zstd = await compressBytes(input, 'zstd');
     assert.deepEqual(await decompressBytes(zstd, 'zstd'), input);
