@@ -653,6 +653,14 @@
       "types": "./types/util-crypto.d.ts",
       "require": "./src/util/crypto.cjs",
       "import": "./src/util/crypto.mjs"
+    },
+    "./util/webgpu": {
+      "require": "./src/util/webgpu.cjs",
+      "import": "./src/util/webgpu.mjs"
+    },
+    "./util/gpu": {
+      "require": "./src/util/gpu.cjs",
+      "import": "./src/util/gpu.mjs"
     }
   },
   "sideEffects": false,
