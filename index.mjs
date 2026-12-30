@@ -128,6 +128,8 @@ export const polyfills = {
   }
 };
 
+export const featureInstallers = polyfills;
+
 // Feature groups are descriptive aliases over the canonical registry. The
 // global core-js bundle remains separately selectable because it is not
 // realm-aware; ordinary groups contain only native-preserving installers.
