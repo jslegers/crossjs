@@ -1,8 +1,8 @@
 # Changelog
 
 ## Unreleased — Canvas architecture internalization
-- Move the node-canvas JavaScript and native source tree from `src/node/vendor/node-canvas` to the owned `src/node/canvas` component; the old vendor path is removed.
-- Keep browser-facing Canvas selection, software rendering and geometry under `src/web`; isolate Cairo bindings, image loading and Node streams in `src/node/canvas`.
+- Move the node-canvas JavaScript polyfill layer into `src/web/canvas/node` and retain only the native addon/build sources in `src/node/canvas`; the old vendor path is removed.
+- Keep browser-facing Canvas selection, software rendering and geometry under `src/web`; keep the Node-facing JavaScript adapters alongside the Canvas polyfill under `src/web/canvas/node`, with Cairo bindings and C++ sources under `src/node/canvas`.
 - Preserve the upstream node-canvas MIT license and attribution at `src/node/canvas/LICENSE`.
 - Expand Canvas feature detection to report host Canvas interfaces, software fallback and optional Cairo availability without requiring native dependencies in browsers.
 - Build and run native Cairo conformance tests across Node 18, 20, 22 and 24.

@@ -11,7 +11,7 @@ export { DOMMatrix, DOMPoint, SoftwareCanvas, ImageData as SoftwareImageData };
 
 // A variable specifier keeps bundlers from following the Node-only native addon.
 const nativeCanvas = createOptionalLoader();
-const nodeCanvasPath = "../node/canvas/index.js";
+const nodeCanvasPath = "./canvas/node/index.js";
 const importCanvas = () => import(/* @vite-ignore */ /* webpackIgnore: true */ nodeCanvasPath);
 
 export function canvasSupport(target = globalThis) {
