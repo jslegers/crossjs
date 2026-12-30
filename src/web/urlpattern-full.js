@@ -1,12 +1,11 @@
 /**
- * Full WHATWG URLPattern implementation backed by the vendored
- * urlpattern-polyfill package (MIT).
+ * Full WHATWG URLPattern implementation backed by CrossJS's Web polyfill source.
  *
  * @module urlpattern-full
  */
-import { URLPattern as VendoredURLPattern } from "../../vendor/node_modules/urlpattern-polyfill/dist/urlpattern.js";
+import { URLPattern as PolyfillURLPattern } from "./polyfills/urlpattern/dist/urlpattern.js";
 
-export { VendoredURLPattern as URLPattern };
+export { PolyfillURLPattern as URLPattern };
 
 /**
  * Construct a standards-oriented URLPattern instance.
@@ -14,10 +13,10 @@ export { VendoredURLPattern as URLPattern };
  *
  * @param {string|object} input
  * @param {string} [baseURL]
- * @returns {InstanceType<typeof VendoredURLPattern>}
+ * @returns {InstanceType<typeof PolyfillURLPattern>}
  */
 export function createURLPatternFull(input = {}, baseURL) {
-  return new VendoredURLPattern(input, baseURL);
+  return new PolyfillURLPattern(input, baseURL);
 }
 
 /**
@@ -29,6 +28,6 @@ export function createURLPatternFull(input = {}, baseURL) {
  */
 export function installURLPattern(target = globalThis) {
   if (typeof target.URLPattern === "function") return { installed: [] };
-  target.URLPattern = VendoredURLPattern;
+  target.URLPattern = PolyfillURLPattern;
   return { installed: ["URLPattern"] };
 }

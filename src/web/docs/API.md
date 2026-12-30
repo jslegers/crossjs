@@ -1059,7 +1059,7 @@ Install "undici" as an optional dependency to use the Node fallback.
 
 ### `url.js` (url)
 
-URL and URLPattern compatibility helpers. Prefer native constructors and fall back to CrossJS's vendored standards-oriented URLPattern implementation.
+URL and URLPattern compatibility helpers. Prefer native constructors and fall back to CrossJS's library-owned standards-oriented URLPattern implementation.
 
 **Functions:** `createURL`, `createURLSearchParams`, `getURLPattern`, `createURLPattern`, `urlSupport`
 
@@ -1067,7 +1067,7 @@ URL and URLPattern compatibility helpers. Prefer native constructors and fall ba
 
 ```
 URL and URLPattern compatibility helpers.
-Prefer native constructors and fall back to CrossJS's vendored
+Prefer native constructors and fall back to CrossJS's library-owned
 standards-oriented URLPattern implementation.
 /
 ```
@@ -1076,7 +1076,7 @@ standards-oriented URLPattern implementation.
 
 ```
 Resolve the native URLPattern constructor when present, otherwise the
-bundled CrossJS polyfill. This does not mutate the supplied target.
+library-owned CrossJS polyfill. This does not mutate the supplied target.
 /
 ```
 
@@ -1084,22 +1084,22 @@ bundled CrossJS polyfill. This does not mutate the supplied target.
 
 ```
 Create a URLPattern using the native implementation when available and
-the vendored polyfill otherwise. Constructor errors are deliberately
+the library-owned polyfill otherwise. Constructor errors are deliberately
 propagated instead of silently degrading to a weaker matcher.
 /
 ```
 
 ### `urlpattern-full.js` (urlpattern-full)
 
-Full WHATWG URLPattern implementation backed by the vendored urlpattern-polyfill package (MIT).
+Full WHATWG URLPattern implementation backed by CrossJS's Web polyfill source (MIT).
 
 **Functions:** `createURLPatternFull`, `installURLPattern`
 
 #### URLPattern
 
 ```
-Full WHATWG URLPattern implementation backed by the vendored
-urlpattern-polyfill package (MIT).
+Full WHATWG URLPattern implementation maintained in
+src/web/polyfills/urlpattern/ and compiled as part of the Web module graph.
 
 @module urlpattern-full
 /
@@ -1113,7 +1113,7 @@ Kept under the historical CrossJS helper name for API compatibility.
 
 @param {string|object} input
 @param {string} [baseURL]
-@returns {InstanceType<typeof VendoredURLPattern>}
+@returns {InstanceType<typeof PolyfillURLPattern>}
 /
 ```
 
