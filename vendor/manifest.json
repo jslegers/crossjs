@@ -32,7 +32,7 @@
       "upstream": "https://github.com/gpujs/gpu.js",
       "usedBy": [
         "src/util/gpu.cjs",
-        "src/util/gpu/vendor.cjs"
+        "src/util/gpu/vendor.js"
       ],
       "status": "internalized",
       "notes": "GPU.js 2.24.2 is bundled under src/util/gpu and loaded lazily from the local source; no consumer-installed package is required."
