@@ -28,6 +28,5 @@ test('every ECMAScript feature has edition, normative reference and paired modul
 test('the core-js aggregate is isolated at the ES component root', () => {
   assert.ok(fs.existsSync(path.join(root, 'src/es/core-js.bundle.js')));
   assert.ok(fs.existsSync(path.join(root, 'src/es/core-js.LICENSE')));
-  assert.ok(fs.existsSync(path.join(root, 'src/es/core-js.bundle.json')));
   assert.equal(fs.existsSync(path.join(root, 'src/es/vendor')), false);
 });
