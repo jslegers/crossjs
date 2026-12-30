@@ -62,14 +62,14 @@ test('supported target with absent artifact reports a packaging error', () => {
   );
 });
 
-test('Node Dawn loader imports only the local vendored wrapper', async () => {
+test('Node Dawn loader imports only the internalized WebGPU wrapper', async () => {
   let requested;
   const loaded = await loadDawn(async specifier => {
     requested = specifier;
     return { create() {}, globals: { GPU: function GPU() {} } };
   });
-  assert.equal(requested, '../../vendor/node_modules/webgpu/index.js');
-  assert.equal(loaded.source, 'crossjs:vendor/webgpu');
+  assert.equal(requested, '../web/webgpu/node.mjs');
+  assert.equal(loaded.source, 'crossjs:web/webgpu/node');
   assert.equal(loaded.kind, 'dawn-node');
   assert.equal(typeof loaded.create, 'function');
 });
