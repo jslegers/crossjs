@@ -10,7 +10,6 @@ const module = { exports: {} };
  * @module node.events
  * @publicApi
  */
-'use strict';
 function EventEmitter(options) {
   if (!(this instanceof EventEmitter)) return new EventEmitter(options);
   options = options || {};

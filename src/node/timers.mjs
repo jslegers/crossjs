@@ -10,7 +10,6 @@ const module = { exports: {} };
  * @module node.timers
  * @publicApi
  */
-'use strict';
 var root = typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : {};
 var hostSetTimeout = root.setTimeout.bind(root);
 var hostClearTimeout = root.clearTimeout.bind(root);
