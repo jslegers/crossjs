@@ -146,3 +146,32 @@ export declare function createFileAdapter(fs: {
   readFile(path: string, options?: unknown): unknown | Promise<unknown>;
   writeFile(path: string, data: Uint8Array, options?: unknown): unknown | Promise<unknown>;
 }): FileAdapter;
+
+
+export declare function min(values: Iterable<number>): number | null;
+export declare function max(values: Iterable<number>): number | null;
+export declare function median(values: Iterable<number>): number | null;
+export declare function mode<T>(values: Iterable<T>): T | null;
+export declare function variance(values: Iterable<number>, options?: { sample?: boolean }): number | null;
+export declare function standardDeviation(values: Iterable<number>, options?: { sample?: boolean }): number | null;
+export declare function normed(values: Iterable<number>, p?: number): number[];
+export declare function rescale(values: Iterable<number>, lower?: number, upper?: number): number[];
+export declare function sequentialFill(length: number, start?: number, step?: number): number[];
+export declare function toArray<T>(value: Iterable<T> | ArrayLike<T>, offset?: number): T[];
+export declare function isArrayLike(value: unknown): value is ArrayLike<unknown>;
+export declare function forEach<T>(values: Iterable<T> | ArrayLike<T>, callback: (value:T,index:number,source:unknown)=>void, thisArg?: unknown): unknown;
+export declare function map<T,U>(values: Iterable<T> | ArrayLike<T>, callback: (value:T,index:number,source:unknown)=>U, thisArg?: unknown): U[];
+export declare function filter<T>(values: Iterable<T> | ArrayLike<T>, callback: (value:T,index:number,source:unknown)=>unknown, thisArg?: unknown): T[];
+export declare function every<T>(values: Iterable<T> | ArrayLike<T>, callback: (value:T,index:number,source:unknown)=>unknown, thisArg?: unknown): boolean;
+export declare function some<T>(values: Iterable<T> | ArrayLike<T>, callback: (value:T,index:number,source:unknown)=>unknown, thisArg?: unknown): boolean;
+export declare function indexOf<T>(values: Iterable<T>, value:T, fromIndex?:number):number;
+export declare function lastIndexOf<T>(values: Iterable<T>, value:T, fromIndex?:number):number;
+export declare function contains<T>(values: Iterable<T>, value:T):boolean;
+export interface XYSeries<X = number, Y = number> { x: X[] | ArrayLike<X>; y: Y[] | ArrayLike<Y>; }
+export declare function sortXY<X,Y>(series:XYSeries<X,Y>):XYSeries<X,Y>;
+export declare function uniqueXY<X,Y>(series:XYSeries<X,Y>, options?:{keep?:'first'|'last'}):XYSeries<X,Y>;
+export declare function closestXY<X extends number,Y>(series:XYSeries<X,Y>, target:number):{x:X;y:Y;index:number}|null;
+export declare function filterXY<X,Y>(series:XYSeries<X,Y>, predicate:(x:X,y:Y,index:number)=>unknown):XYSeries<X,Y>;
+export declare function maxXY<X,Y extends number>(series:XYSeries<X,Y>):{x:X;y:Y;index:number}|null;
+export declare function covarianceXY(series:XYSeries<number,number>, options?:{sample?:boolean}):number|null;
+export declare function numSort(a:number,b:number):number;

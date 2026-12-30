@@ -58,4 +58,41 @@ function tail(xs){return Array.from(xs).slice(1);}
  * @returns {unknown[]}
  */
 function sortBy(xs,selector){const get=typeof selector==='function'?selector:x=>x==null?undefined:x[selector];return Array.from(xs,(value,index)=>({value,index,key:get(value)})).sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:a.index-b.index).map(x=>x.value);}
-module.exports={groupBy,zip,zipToObject,sum,mean,first,last,unique,compact,cluster,chunkBy,range,select,move,toggle,flatten,flatMap,tail,sortBy};
+
+/** Statistical helpers inspired by mljs/array; inputs may be arrays or typed arrays. */
+function numericValues(xs){const values=Array.from(xs);for(let i=0;i<values.length;i++)if(typeof values[i]!=='number'||!Number.isFinite(values[i]))throw new TypeError('values must contain only finite numbers');return values;}
+function min(xs){const a=numericValues(xs);return a.length?Math.min(...a):null;}
+function max(xs){const a=numericValues(xs);return a.length?Math.max(...a):null;}
+function median(xs){const a=numericValues(xs).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;}
+function mode(xs){const counts=new Map();let best=null,bestCount=0;for(const value of xs){const count=(counts.get(value)||0)+1;counts.set(value,count);if(count>bestCount){best=value;bestCount=count;}}return bestCount?best:null;}
+function variance(xs,{sample=false}={}){const a=numericValues(xs);if(!a.length||(sample&&a.length<2))return null;let count=0,mean=0,m2=0;for(const value of a){count++;const delta=value-mean;mean+=delta/count;m2+=delta*(value-mean);}return m2/(sample?count-1:count);}
+function standardDeviation(xs,options){const value=variance(xs,options);return value===null?null:Math.sqrt(value);}
+function normed(xs,p=2){const a=numericValues(xs);if(!(p>0)||(!Number.isFinite(p)&&p!==Infinity))throw new RangeError('p must be positive');const norm=p===Infinity?Math.max(0,...a.map(Math.abs)):Math.pow(a.reduce((s,x)=>s+Math.pow(Math.abs(x),p),0),1/p);return norm===0?a.map(()=>0):a.map(x=>x/norm);}
+function rescale(xs,lower=0,upper=1){const a=numericValues(xs);if(!Number.isFinite(lower)||!Number.isFinite(upper)||lower>upper)throw new RangeError('invalid output range');if(!a.length)return[];const lo=Math.min(...a),hi=Math.max(...a);if(lo===hi)return a.map(()=> (lower+upper)/2);const scale=(upper-lower)/(hi-lo);return a.map(x=>lower+(x-lo)*scale);}
+function sequentialFill(length,start=0,step=1){if(!Number.isSafeInteger(length)||length<0||!Number.isFinite(start)||!Number.isFinite(step))throw new RangeError('invalid sequence parameters');return Array.from({length},(_,i)=>start+i*step);}
+
+/** Dojo-inspired array-like adapters. They do not patch Array.prototype. */
+function toArray(value,offset=0){if(value==null)throw new TypeError('value must be array-like or iterable');if(!Number.isSafeInteger(offset)||offset<0)throw new RangeError('offset must be a non-negative integer');const result=Array.from(value);return result.slice(offset);}
+function isArrayLike(value){return value!=null&&typeof value!=='function'&&typeof value!=='string'&&Number.isSafeInteger(value.length)&&value.length>=0;}
+function forEach(xs,callback,thisArg){if(typeof callback!=='function')throw new TypeError('callback must be a function');const a=typeof xs==='string'?Array.from(xs):Array.from(xs);for(let i=0;i<a.length;i++)callback.call(thisArg,a[i],i,xs);return xs;}
+function map(xs,callback,thisArg){if(typeof callback!=='function')throw new TypeError('callback must be a function');const a=Array.from(xs);return a.map((v,i)=>callback.call(thisArg,v,i,xs));}
+function filter(xs,callback,thisArg){if(typeof callback!=='function')throw new TypeError('callback must be a function');const a=Array.from(xs);return a.filter((v,i)=>callback.call(thisArg,v,i,xs));}
+function every(xs,callback,thisArg){if(typeof callback!=='function')throw new TypeError('callback must be a function');const a=Array.from(xs);return a.every((v,i)=>callback.call(thisArg,v,i,xs));}
+function some(xs,callback,thisArg){if(typeof callback!=='function')throw new TypeError('callback must be a function');const a=Array.from(xs);return a.some((v,i)=>callback.call(thisArg,v,i,xs));}
+function indexOf(xs,value,fromIndex=0){return Array.from(xs).indexOf(value,fromIndex);}
+function lastIndexOf(xs,value,fromIndex){const a=Array.from(xs);return fromIndex===undefined?a.lastIndexOf(value):a.lastIndexOf(value,fromIndex);}
+function contains(xs,value){return indexOf(xs,value)!==-1;}
+
+/** Aligned x/y-series helpers inspired by mljs ArrayXY. */
+function validateXY(series){if(!series||series.x==null||series.y==null)throw new TypeError('series must contain x and y arrays');const x=Array.from(series.x),y=Array.from(series.y);if(x.length!==y.length)throw new RangeError('x and y lengths must match');return{x,y};}
+function sortXY(series){const {x,y}=validateXY(series);const order=x.map((value,index)=>({value,index})).sort((a,b)=>a.value<b.value?-1:a.value>b.value?1:a.index-b.index);return{x:order.map(v=>v.value),y:order.map(v=>y[v.index])};}
+function uniqueXY(series,{keep='first'}={}){if(keep!=='first'&&keep!=='last')throw new TypeError("keep must be 'first' or 'last'");const {x,y}=validateXY(series),seen=new Set(),outX=[],outY=[];const indices=Array.from({length:x.length},(_,i)=>i);if(keep==='last')indices.reverse();for(const i of indices){if(!seen.has(x[i])){seen.add(x[i]);outX.push(x[i]);outY.push(y[i]);}}if(keep==='last'){outX.reverse();outY.reverse();}return{x:outX,y:outY};}
+function closestXY(series,target){const {x,y}=validateXY(series);if(!Number.isFinite(target))throw new TypeError('target must be finite');if(!x.length)return null;let best=0;for(let i=1;i<x.length;i++)if(Math.abs(x[i]-target)<Math.abs(x[best]-target))best=i;return{x:x[best],y:y[best],index:best};}
+function filterXY(series,predicate){if(typeof predicate!=='function')throw new TypeError('predicate must be a function');const {x,y}=validateXY(series),outX=[],outY=[];for(let i=0;i<x.length;i++)if(predicate(x[i],y[i],i)){outX.push(x[i]);outY.push(y[i]);}return{x:outX,y:outY};}
+function maxXY(series){const {x,y}=validateXY(series);if(!y.length)return null;let index=0;for(let i=1;i<y.length;i++)if(y[i]>y[index])index=i;return{x:x[index],y:y[index],index};}
+function covarianceXY(series,{sample=false}={}){const {x,y}=validateXY(series);if(!x.length||(sample&&x.length<2))return null;const mx=x.reduce((s,v)=>s+v,0)/x.length,my=y.reduce((s,v)=>s+v,0)/y.length;let total=0;for(let i=0;i<x.length;i++)total+=(x[i]-mx)*(y[i]-my);return total/(sample?x.length-1:x.length);}
+
+/** Numeric comparator suitable for Array#sort. */
+function numSort(a,b){return a-b;}
+
+module.exports={groupBy,zip,zipToObject,sum,mean,first,last,unique,compact,cluster,chunkBy,range,select,move,toggle,flatten,flatMap,tail,sortBy,min,max,median,mode,variance,standardDeviation,normed,rescale,sequentialFill,toArray,isArrayLike,forEach,map,filter,every,some,indexOf,lastIndexOf,contains,sortXY,uniqueXY,closestXY,filterXY,maxXY,covarianceXY,numSort};
