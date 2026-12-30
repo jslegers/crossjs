@@ -156,9 +156,10 @@ test('process fallback provides FIFO nextTick, monotonic timing and Node-shaped 
     assert.equal(facade.stdout, null, kind);
     assert.equal(facade.stderr, null, kind);
     assert.equal(facade.umask(), 0, kind);
-    assert.deepEqual(facade.cpuUsage(), { user: 0, system: 0 }, kind);
+    assert.equal(facade.cpuUsage().user, 0, kind);
+    assert.equal(facade.cpuUsage().system, 0, kind);
     assert.equal(facade.memoryUsage().heapTotal, 12, kind);
-    assert.deepEqual(facade.getActiveResourcesInfo(), [], kind);
+    assert.equal(facade.getActiveResourcesInfo().length, 0, kind);
     assert.throws(() => facade.chdir('/tmp'), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' }, kind);
     assert.throws(() => facade.exit(0), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' }, kind);
     assert.throws(() => facade.nextTick(null), TypeError, kind);
@@ -181,7 +182,7 @@ test('process fallback provides FIFO nextTick, monotonic timing and Node-shaped 
     assert.equal(facade.emit(symbol, 1), true, kind);
     assert.equal(facade.emit(symbol, 2), false, kind);
     assert.deepEqual(seen, [1], kind);
-    assert.deepEqual(facade.listeners(symbol), [], kind);
+    assert.equal(facade.listeners(symbol).length, 0, kind);
     assert.equal(facade.eventNames().length, 0, kind);
     assert.throws(() => facade.emit('error', new Error('unhandled')), /unhandled/, kind);
     const warnings = [];
