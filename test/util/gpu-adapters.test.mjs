@@ -75,6 +75,8 @@ test("optional Dawn and GPU.js loaders are injectable and lazy", async () => {
 test("GPU.js is bundled and executes CPU kernels without an external package", async () => {
   const loaded = await loadGPUJS();
   assert.equal(typeof loaded.GPU, "function");
+  const cjsLoaded = await gpuCjs.loadGPUJS();
+  assert.equal(typeof cjsLoaded.GPU, "function");
   const gpu = await createGPU({ mode: "cpu" });
   try {
     const kernel = gpu.createKernel(function (values) {
