@@ -1057,6 +1057,8 @@ soft if not installed — CrossJS never ships the native binary.
 
 ### `webcrypto.js` (webcrypto)
 
+WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto. No pure-JS SubtleCrypto suite.
+
 **Functions:** `webCryptoSupport`, `getCrypto`, `createWebCryptoAdapter`, `ensureWebCrypto`
 
 #### webCryptoSupport
