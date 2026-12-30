@@ -997,6 +997,66 @@
       "types": "./types/node-stream-consumers.d.ts",
       "require": "./src/node/stream-consumers.cjs",
       "import": "./src/node/stream-consumers.mjs"
+    },
+    "./node/test": {
+      "browser": {
+        "types": "./types/node-test-browser.d.ts",
+        "require": "./src/node/test-browser.cjs",
+        "import": "./src/node/test-browser.mjs"
+      },
+      "types": "./types/node-test.d.ts",
+      "require": "./src/node/test.cjs",
+      "import": "./src/node/test.mjs"
+    },
+    "./node/test/reporters": {
+      "browser": {
+        "types": "./types/node-test-reporters-browser.d.ts",
+        "require": "./src/node/test-reporters-browser.cjs",
+        "import": "./src/node/test-reporters-browser.mjs"
+      },
+      "types": "./types/node-test-reporters.d.ts",
+      "require": "./src/node/test-reporters.cjs",
+      "import": "./src/node/test-reporters.mjs"
+    },
+    "./node/inspector/promises": {
+      "browser": {
+        "types": "./types/node-inspector-promises-browser.d.ts",
+        "require": "./src/node/inspector-promises-browser.cjs",
+        "import": "./src/node/inspector-promises-browser.mjs"
+      },
+      "types": "./types/node-inspector-promises.d.ts",
+      "require": "./src/node/inspector-promises.cjs",
+      "import": "./src/node/inspector-promises.mjs"
+    },
+    "./node/sqlite": {
+      "browser": {
+        "types": "./types/node-sqlite-browser.d.ts",
+        "require": "./src/node/sqlite-browser.cjs",
+        "import": "./src/node/sqlite-browser.mjs"
+      },
+      "types": "./types/node-sqlite.d.ts",
+      "require": "./src/node/sqlite.cjs",
+      "import": "./src/node/sqlite.mjs"
+    },
+    "./node/sea": {
+      "browser": {
+        "types": "./types/node-sea-browser.d.ts",
+        "require": "./src/node/sea-browser.cjs",
+        "import": "./src/node/sea-browser.mjs"
+      },
+      "types": "./types/node-sea.d.ts",
+      "require": "./src/node/sea.cjs",
+      "import": "./src/node/sea.mjs"
+    },
+    "./node/stream/web": {
+      "browser": {
+        "types": "./types/node-stream-web-browser.d.ts",
+        "require": "./src/node/stream-web-browser.cjs",
+        "import": "./src/node/stream-web-browser.mjs"
+      },
+      "types": "./types/node-stream-web.d.ts",
+      "require": "./src/node/stream-web.cjs",
+      "import": "./src/node/stream-web.mjs"
     }
   },
   "sideEffects": false,
