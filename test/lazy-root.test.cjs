@@ -40,3 +40,12 @@ test('CommonJS installer skips a native ECMAScript feature without loading its f
   const result = spawnSync(process.execPath, ['-e', source], { cwd: root, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
+
+test('lightweight CommonJS lazy entry exposes the same asynchronous resolver contract', async () => {
+  const lazy = require('../lazy.cjs');
+  const first = await lazy.loadFeature('web.url');
+  const [second] = await lazy.loadFeatures(['web.url']);
+  assert.equal(first, second);
+  assert.equal(typeof first.URL, 'function');
+  assert.equal(lazy.featureStatus('web.url').status, 'implemented');
+});
