@@ -114,6 +114,10 @@
     "./browser": "./browser.mjs",
     "./node/path": {
       "types": "./types/node-path.d.ts",
+      "browser": {
+        "import": "./src/node/path-browser.mjs",
+        "require": "./src/node/path-browser.cjs"
+      },
       "require": "./src/node/path.cjs",
       "import": "./src/node/path.mjs"
     },
@@ -168,6 +172,10 @@
     },
     "./node/os": {
       "types": "./types/node-os.d.ts",
+      "browser": {
+        "import": "./src/node/os-browser.mjs",
+        "require": "./src/node/os-browser.cjs"
+      },
       "require": "./src/node/os.cjs",
       "import": "./src/node/os.mjs"
     },
