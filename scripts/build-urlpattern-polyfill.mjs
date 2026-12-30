@@ -3,11 +3,11 @@ import { copyFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-const packageRoot = fileURLToPath(
-  new URL("../vendor/node_modules/urlpattern-polyfill/", import.meta.url)
+const sourceRoot = fileURLToPath(
+  new URL("../src/web/polyfills/urlpattern/", import.meta.url)
 );
-const source = path.join(packageRoot, "src", "url-pattern.ts");
-const dist = path.join(packageRoot, "dist");
+const source = path.join(sourceRoot, "url-pattern.ts");
+const dist = path.join(sourceRoot, "dist");
 
 await mkdir(dist, { recursive: true });
 
@@ -31,7 +31,7 @@ await build({
   target: "es2022"
 });
 
-await copyFile(path.join(packageRoot, "src", "index.d.ts"), path.join(dist, "index.d.ts"));
-await copyFile(path.join(packageRoot, "src", "types.d.ts"), path.join(dist, "types.d.ts"));
+await copyFile(path.join(sourceRoot, "index.d.ts"), path.join(dist, "index.d.ts"));
+await copyFile(path.join(sourceRoot, "types.d.ts"), path.join(dist, "types.d.ts"));
 
-console.log("Built vendored urlpattern-polyfill ESM, CJS, and type entry points.");
+console.log("Built CrossJS Web URLPattern ESM, CJS, and type entry points.");

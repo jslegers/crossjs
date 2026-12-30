@@ -50,6 +50,12 @@
 - **Used for:** Structured asynchronous lifecycle, cancellation and cleanup coordination.
 - Its runtime helper closure (Interrupt, Perhaps, Extant, Nop, Keyify, sprintf-js and stacktrace-parser) is internalized under `src/util/bigeasy/packages/` with imports rewritten to local package paths and license notices consolidated. It is exposed through the Node-only `crossjs/util/destructible` subpath and is not loaded by the browser-safe util aggregate.
 
+### URLPattern polyfill 10.1.0 — https://github.com/kenchris/urlpattern-polyfill
+- **License:** MIT; includes the MIT-licensed path-to-regexp-derived parser component.
+- **Location:** `src/web/polyfills/urlpattern/`
+- **Used for:** The standards-oriented URLPattern implementation used when a host does not provide a native URLPattern constructor.
+- The upstream TypeScript implementation is maintained as part of the Web polyfill source tree and compiled into the Web module graph. It is not a package dependency and is not stored under `vendor/`.
+
 ## Not yet internalized
 
 ### IndexedDB — https://github.com/bigeasy/indexeddb
