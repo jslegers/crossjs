@@ -26,8 +26,8 @@ function compile() {
   visit(sourceRoot);
   const options = {
     target: ts.ScriptTarget.ES2022,
-    module: ts.ModuleKind.CommonJS,
-    moduleResolution: ts.ModuleResolutionKind.Node10,
+    module: ts.ModuleKind.Node16,
+    moduleResolution: ts.ModuleResolutionKind.Node16,
     rootDir: sourceRoot,
     outDir: outputRoot,
     typeRoots: [path.join(nodeModules, '@types')],
