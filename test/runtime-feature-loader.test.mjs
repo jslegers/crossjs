@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { loadFeature as loadLazyFeature, loadFeatures as loadLazyFeatures, featureStatus as lazyFeatureStatus } from '../lazy.mjs';
 import {
   createFeatureRuntime,
   registry,
@@ -63,4 +64,12 @@ test('ESM resolver reports feature status and distinguishes planned from out-of-
   await assert.rejects(runtime.ensureFeature('web.webgpu'), NotImplementedError);
   await assert.rejects(runtime.ensureFeature('runtime.untrusted-eval'), OutOfScopeError);
   await assert.rejects(runtime.ensureFeature('runtime.missing'), OutOfScopeError);
+});
+
+test('lightweight ESM entry loads selected features asynchronously and caches imports', async () => {
+  const first = await loadLazyFeature('web.url');
+  const [second] = await loadLazyFeatures(['web.url']);
+  assert.equal(first, second);
+  assert.equal(typeof first.URL, 'function');
+  assert.equal(lazyFeatureStatus('web.url').status, 'implemented');
 });
