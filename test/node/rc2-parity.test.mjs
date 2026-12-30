@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { Buffer as NativeBuffer } from 'node:buffer';
 import BufferCompat from '../../src/node/buffer.mjs';
 import { EventEmitter } from '../../src/node/events.mjs';
-import { Readable, Writable, Transform, PassThrough } from '../../src/node/stream.mjs';
+import { Readable, Writable, Transform, PassThrough } from '../../src/node/stream-browser.mjs';
 const require = createRequire(import.meta.url);
 const CJSBuffer = require('../../src/node/buffer.cjs');
 
