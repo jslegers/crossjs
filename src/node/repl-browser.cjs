@@ -11,4 +11,5 @@ function unavailable(name) {
 function unsupported(name) { return function replUnavailable() { throw unavailable(name); }; }
 class REPLServer { constructor() { throw unavailable('REPLServer'); } }
 class Recoverable { constructor() { throw unavailable('Recoverable'); } }
-module.exports = { REPLServer, Recoverable, start: unsupported('start'), writer: unsupported('writer') };
+module.exports = { REPLServer, Recoverable, start: unsupported('start'), writer: unsupported('writer'),
+  builtinModules: Object.freeze([]) };
