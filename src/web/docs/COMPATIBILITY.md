@@ -12,7 +12,7 @@
 | Web Crypto | Adapter | Requires `crypto.subtle` |
 | URL / URLPattern | Helpers | Native preferred; minimal pathname fallback for URLPattern |
 | WebAssembly | Helpers | compile / instantiate wrappers; no software interpreter |
-| WebGPU | Native API + shared util helpers | Node Dawn backend uses locally packaged native binaries; GPU hardware/driver required |
+| WebGL | Native browser context + optional Node headless adapter | Browser canvas first; Node requires the separately installed optional `gl` package; WebGL 1/2 context access only, not a full browser graphics engine |\n| WebGPU | Native API + shared util helpers | Node Dawn backend uses locally packaged native binaries; GPU hardware/driver required |
 | GPU.js | Internalized adapter in util | Bundled GPU.js backend availability depends on host (WebGPU/WebGL/WebAssembly/CPU) |
 | WebRTC | Browser-native + bundled Node data-channel backend | Node backend requires Node 20+; peer connections and data channels only, no media tracks/audio/video |\n| Node.js tooling | Node 18+ | Tests, lint, verify, compat report, smoke benchmarks |
 | Legacy browsers | Not certified | Requires external transpilation and real-browser verification |
