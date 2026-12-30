@@ -1564,7 +1564,7 @@ const RE = {
     nycArrowTrace: new RegExp(`^(${identifier})=>{${identifier}\\(\\)\\.f\\[\\d+]\\+\\+;${identifier}\\(\\).s\\[\\d+]\\+\\+;return(${identifier})\\(\\);}$`)
 }
 
-const unstacker = require('../stacktrace-parser/dist/stack-trace-parser.cjs.js')
+const unstacker = require('../stacktrace-parser')
 
 const Dedents = new Map
 
