@@ -2,12 +2,12 @@
 const module = { exports: {} };
 (function (module, exports) {
 /**
- * Optional GPU.js integration. GPU.js is loaded only when requested.
+ * Vendored GPU.js integration. The local UMD runtime is loaded only when requested.
  * @publicApi
  * @module util.gpu
  */
 /**
- * Lazily load the optional GPU.js package.
+ * Lazily load the vendored GPU.js runtime.
  * @publicApi
  * @function loadGPUJS
  * @module util.gpu
