@@ -36,9 +36,8 @@ test("bundled WebRTC establishes a local data channel", {
           }
         });
       });
-      left.createDataChannel("crossjs-test").addEventListener("open", event => {
-        event.currentTarget.send(message);
-      });
+      const channel = left.createDataChannel("crossjs-test");
+      channel.addEventListener("open", () => channel.send(message));
       (async () => {
         const offer = await left.createOffer();
         await left.setLocalDescription(offer);
