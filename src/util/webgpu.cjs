@@ -40,8 +40,22 @@ async function createDawnGPU(target = globalThis, options = []) {
   for (const [name, value] of Object.entries(dawn.globals)) {
     if (!(name in target)) Object.defineProperty(target, name, { configurable: true, writable: true, value });
   }
-  if (!target.navigator) target.navigator = {};
-  if (!target.navigator.gpu) target.navigator.gpu = dawn.create(Array.isArray(options) ? options : []);
-  return target.navigator.gpu;
+  let navigator = target.navigator;
+  if (!navigator) {
+    navigator = {};
+    Object.defineProperty(target, 'navigator', { configurable: true, writable: true, value: navigator });
+  }
+  if (!navigator.gpu) {
+    const gpu = dawn.create(Array.isArray(options) ? options : []);
+    try {
+      navigator.gpu = gpu;
+    } catch {
+      const replacement = Object.create(navigator);
+      Object.defineProperty(replacement, 'gpu', { configurable: true, enumerable: true, value: gpu });
+      Object.defineProperty(target, 'navigator', { configurable: true, writable: true, value: replacement });
+      navigator = replacement;
+    }
+  }
+  return navigator.gpu;
 }
 module.exports = { getWebGPU, webGPUAvailable, requestGPUAdapter, requestGPUDevice, loadDawn, createDawnGPU };
