@@ -40,3 +40,30 @@ optional('Transformers.js runtime: CrossJS export round-trips through the real c
   borrowed.data[0] = 7;
   assert.equal(source.get(0, 0), 7);
 });
+
+optional('Transformers.js runtime: import copy and borrow policies preserve observable ownership', () => {
+  const source = new Float32Array([1, 2, 3, 4]);
+  const external = new TransformersTensor('float32', source, [2, 2]);
+
+  const copied = CrossTensor.fromTransformersJS(external);
+  assert.notEqual(copied.data.buffer, source.buffer);
+  source[0] = 9;
+  assert.equal(copied.get(0, 0), 1);
+
+  const borrowed = CrossTensor.fromTransformersJS(external, { copy: false });
+  assert.equal(borrowed.data.buffer, source.buffer);
+  source[1] = 8;
+  assert.equal(borrowed.get(0, 1), 8);
+});
+
+optional('Transformers.js runtime: strided exports materialize by default and reject unsafe borrowing', () => {
+  const source = CrossTensor.from(new Float32Array([1, 2, 3, 4, 5, 6]), [2, 3]);
+  const transposed = source.transpose();
+  const external = transposed.toTransformersJS(TransformersTensor);
+
+  assert.deepEqual(external.dims, [3, 2]);
+  assert.deepEqual(external.tolist(), [[1, 4], [2, 5], [3, 6]]);
+  assert.notEqual(external.data.buffer, source.data.buffer);
+  assert.throws(() => transposed.toTransformersJS(TransformersTensor, { copy: false }), /contiguous/);
+});
+
