@@ -24,7 +24,7 @@ The following capabilities already exist in the repository and should be evolved
 | `util/ml` | ML math, tensor layout helpers, metrics, FFT, `Tensor` facade and `ComputeRegistry` | Numerical/ML operations built on shared dtypes and storage; Tensor is CPU-backed and the registry provides explicit capability matching |
 | `util/webgpu` | WebGPU discovery, adapter/device creation and optional Dawn loading | Host integration for the WebGPU compute/render backend |
 | `util/gpu` | GPU.js runtime and deterministic CPU mock | Compatibility adapter; not the canonical execution planner |
-| Geometry, geodesy and spatial indexes | Geometry and planar/geospatial operations | Domain APIs consuming shared buffers and compute contracts |
+| Geometry, geodesy and spatial indexes | Ellipsoid metadata, built-in geographic/geocentric CRS definitions, WKT1/WKT2 syntax-tree parsing/serialization, geodetic/geocentric conversion, Mercator and Transverse Mercator, equirectangular projection, UTM helpers, reversible transform pipelines, and planar Quadtree/RTree/PackedRTree indexes | Domain APIs consuming shared buffers and compute contracts; broaden CRS operations, geometry/topology and geodesic algorithms incrementally |
 | glTF and graphics integrations | Asset and rendering-related data handling | Interoperability consumers of shared geometry and image buffers |
 
 Do not break existing imports or silently change the current numeric storage layout while introducing these contracts.
