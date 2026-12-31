@@ -1,5 +1,6 @@
 export declare const URL: typeof globalThis.URL;
 export declare const URLSearchParams: typeof globalThis.URLSearchParams;
+export declare function Url(...args: unknown[]): never;
 export declare function parse(...args: unknown[]): never;
 export declare function resolve(...args: unknown[]): never;
 export declare function resolveObject(...args: unknown[]): never;
