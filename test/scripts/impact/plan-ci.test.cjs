@@ -8,6 +8,7 @@ const {
   collectExportTargets,
   matchExportTargets,
   generatedRelationsFor,
+  resolveTestImpact,
   classifyPath,
   buildPlan
 } = require('../../../scripts/impact/plan-ci.cjs');
@@ -122,4 +123,74 @@ test('package export targets are collected across conditional branches and wildc
 test('generated GLTF inputs and outputs resolve to the same impact relationship', () => {
   assert.deepEqual(generatedRelationsFor('src/util/io/gltf/upstream/index.js').map(item => item.id), ['gltf-generated-runtime-entries']);
   assert.deepEqual(generatedRelationsFor('src/util/io/gltf/index.mjs').map(item => item.id), ['gltf-generated-runtime-entries']);
+});
+
+const impactMetadata = {
+  apiTestMap: {
+    'util.storage': ['test/util/storage-column.test.mjs', 'test/util/foundation.test.mjs'],
+    'util.nd-array': ['test/util/nd-array.test.mjs'],
+    'util.column': ['test/util/storage-column.test.mjs'],
+    'util.table': ['test/util/foundation.test.mjs', 'test/util/storage-column.test.mjs'],
+    'util.tensor': ['test/util/tensor.test.mjs', 'test/util/ml-tensor.test.mjs'],
+    'util.ml': ['test/util/ml.test.mjs', 'test/util/ml-compute.test.mjs', 'test/util/ml-tensor.test.mjs'],
+    'util.series': ['test/util/series.test.mjs', 'conformance/typescript-contracts/util.mts'],
+    'es.array.at': ['test/web/ecmascript-conformance.test.mjs'],
+    'util.io.gltf': ['test/io/gltf-core.test.mjs', 'test/io/gltf-compat.test.mjs']
+  },
+  publicApiOverrides: {
+    exportTestAreas: {
+      './util/storage': ['util.storage'],
+      './util/column': ['util.column']
+    }
+  },
+  compatibility: {
+    features: [{ id: 'es.array.at', module: 'src/es/array-at.cjs' }]
+  },
+  packageJson: {
+    exports: {
+      './util/storage': {
+        types: './types/util.d.ts',
+        require: './src/util/storage.cjs',
+        import: './src/util/storage.mjs'
+      }
+    }
+  }
+};
+
+test('source changes resolve focused tests and transitive foundation dependants', () => {
+  const plan = buildPlan(['src/util/storage.cjs'], {
+    catalog,
+    ...impactMetadata
+  });
+  assert.ok(plan.affectedAreas.includes('util.storage'));
+  assert.ok(plan.affectedAreas.includes('util.nd-array'));
+  assert.ok(plan.affectedAreas.includes('util.table'));
+  assert.ok(plan.affectedAreas.includes('util.tensor'));
+  assert.ok(plan.focusedTests.includes('test/util/storage-column.test.mjs'));
+  assert.ok(plan.focusedTests.includes('test/util/nd-array.test.mjs'));
+  assert.ok(plan.focusedTests.includes('test/util/series.test.mjs'));
+  assert.ok(plan.focusedTests.includes('test/util/ml-compute.test.mjs'));
+  assert.ok(plan.contractFixtures.includes('conformance/typescript-contracts/util.mts'));
+  assert.ok(plan.dependencyRules.includes('numeric-storage-dependants'));
+});
+
+test('compatibility feature modules resolve their API test-map associations across CJS and ESM', () => {
+  const esm = resolveTestImpact('src/es/array-at.mjs', [], impactMetadata);
+  assert.ok(esm.affectedAreas.includes('es.array.at'));
+  assert.ok(esm.focusedTests.includes('test/web/ecmascript-conformance.test.mjs'));
+});
+
+test('generated artifact inputs resolve the generated public API area and focused tests', () => {
+  const plan = buildPlan(['src/util/io/gltf/upstream/index.js'], {
+    catalog,
+    ...impactMetadata
+  });
+  assert.ok(plan.affectedAreas.includes('util.io.gltf'));
+  assert.ok(plan.focusedTests.includes('test/io/gltf-core.test.mjs'));
+  assert.ok(plan.focusedTests.includes('test/io/gltf-compat.test.mjs'));
+});
+
+test('a directly changed test file is included in the focused test list', () => {
+  const impact = resolveTestImpact('test/util/series.test.mjs', [], impactMetadata);
+  assert.deepEqual(impact.focusedTests, ['test/util/series.test.mjs']);
 });
