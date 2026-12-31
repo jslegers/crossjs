@@ -703,6 +703,13 @@ Create a loader that imports once per importer and remembers success. Failures a
 
 **Returns:** {{load: (importer: () => Promise<object>) => Promise<object>, forget: (importer: () => Promise<object>) => void}}
 
+### Module: `util.column`
+
+**Module:** `util.column`
+**Source:** `src/util/column.cjs`
+
+Nullable typed column with a separate null mask and zero-copy NDArray interop.
+
 ### Function: `createCrypto`
 
 **Module:** `src/util/runtime/crypto`
@@ -2269,6 +2276,13 @@ ProtobufJS-compatible Protocol Buffers runtime exposed through CrossJS utilities
 
 Standalone random utilities.
 
+### Module: `util.storage`
+
+**Module:** `util.storage`
+**Source:** `src/util/storage.cjs`
+
+Shared typed numerical memory with explicit copy, ownership and transfer semantics.
+
 ### Module: `util.string`
 
 **Module:** `util.string`
@@ -2572,20 +2586,6 @@ Interoperate with values and promises using native Promise assimilation.
 - `{Function} [rejected] Rejection handler.`
 
 **Returns:** {Promise<unknown>} A native promise for the assimilated value or handler result.
-
-### Module: `util.column`
-
-**Module:** `util.column`
-**Source:** `src/util/column.cjs`
-
-Nullable typed column with a separate null mask and zero-copy NDArray interop.
-
-### Module: `util.storage`
-
-**Module:** `util.storage`
-**Source:** `src/util/storage.cjs`
-
-Shared typed numerical memory with explicit copy, ownership and transfer semantics.
 
 ### Module: `web.abort-controller`
 
