@@ -103,6 +103,12 @@ Implementation order should be dependency-driven:
 
 This order makes the foundational geometry useful to all targets before framework-specific rendering APIs expand. It also avoids making D3-geo's spherical model or either primary framework's object model the canonical CrossJS representation.
 
+## Symbol inventory expansion
+
+The existing LuciadRIA 2026.1.05 seed is the first vendor-specific inventory, not the whole GIS roadmap. The next audit pass should add a CesiumJS symbol inventory at the same level of detail, then ArcGIS Maps SDK for JavaScript, and a focused D3-geo inventory. For each target, capture exact exported names, signatures/overloads, lifecycle and inheritance, runtime requirements, CrossJS facade mappings, behavioral differences and focused tests. Keep each inventory independently versioned; do not compare raw symbol counts as a measure of equivalent capability.
+
+For the implementation sequence, build shared CRS/geodesy/geometry first, then D3-compatible projection and stream primitives, while developing the CesiumJS and LuciadRIA facades in parallel wherever they consume the same core. Add ArcGIS service and view semantics as a separate facade rather than forcing them into either primary framework's model.
+
 ## Test and conformance strategy
 
 Use shared numeric/property tests plus ecosystem-specific golden fixtures and facade tests. The fixture corpus must include RFC 7946, D3 spherical polygons and streams, ESRI JSON/WKID/WKT, Cesium Cartographic/Cartesian3/Ellipsoid, and Luciad CoordinateReference/Shape/Feature cases.
