@@ -106,6 +106,10 @@ class RTree {
     }
     return false;
   }
+  /** Return up to k entries ordered by point-to-bounds distance. */
+  kNearest(x, y, k, maxDistance) {
+    return kNearestEntries(this._root, x, y, k, maxDistance);
+  }
   /** Return the entry whose bounding box is nearest to a point. */
   nearest(x, y, maxDistance) {
     return nearestEntry(this._root, x, y, maxDistance);
@@ -124,6 +128,42 @@ function distanceToBoundsSquared(x, y, bounds) {
   const dx = x < bounds[0] ? bounds[0] - x : x > bounds[2] ? x - bounds[2] : 0;
   const dy = y < bounds[1] ? bounds[1] - y : y > bounds[3] ? y - bounds[3] : 0;
   return dx * dx + dy * dy;
+}
+function kNearestEntries(root, x, y, k, maxDistance) {
+  if (!Number.isFinite(x) || !Number.isFinite(y)) throw new TypeError('x and y must be finite numbers');
+  if (!Number.isInteger(k) || k < 0) throw new TypeError('k must be a non-negative integer');
+  if (maxDistance === undefined) maxDistance = Infinity;
+  if (typeof maxDistance !== 'number' || maxDistance < 0 || Number.isNaN(maxDistance)) {
+    throw new TypeError('maxDistance must be a non-negative number');
+  }
+  if (k === 0 || !root || !root.bounds) return [];
+  const limit = maxDistance * maxDistance;
+  const queue = [{ node: root, distance: distanceToBoundsSquared(x, y, root.bounds), order: 0 }];
+  let sequence = 1;
+  const candidates = [];
+  while (queue.length) {
+    queue.sort((a, b) => a.distance - b.distance || a.order - b.order);
+    const current = queue.shift();
+    const cutoff = candidates.length === k ? Math.min(limit, candidates[k - 1].distance) : limit;
+    if (current.distance > cutoff) break;
+    const node = current.node;
+    if (node.leaf) {
+      for (const entry of node.children) {
+        const distance = distanceToBoundsSquared(x, y, entry.bounds);
+        if (distance > limit) continue;
+        candidates.push({ entry, distance, order: sequence++ });
+        candidates.sort((a, b) => a.distance - b.distance || a.order - b.order);
+        if (candidates.length > k) candidates.pop();
+      }
+    } else {
+      for (const child of node.children) {
+        const distance = distanceToBoundsSquared(x, y, child.bounds);
+        const bound = candidates.length === k ? Math.min(limit, candidates[k - 1].distance) : limit;
+        if (distance <= bound) queue.push({ node: child, distance, order: sequence++ });
+      }
+    }
+  }
+  return candidates.map(candidate => candidate.entry);
 }
 function nearestEntry(root, x, y, maxDistance) {
   if (!Number.isFinite(x) || !Number.isFinite(y)) throw new TypeError('x and y must be finite numbers');
