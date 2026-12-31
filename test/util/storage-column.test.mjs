@@ -5,10 +5,45 @@ import { NumericStorage } from '../../src/util/storage.mjs';
 import { Column } from '../../src/util/column.mjs';
 import { NDArray } from '../../src/util/nd-array.mjs';
 import { Table } from '../../src/util/table.mjs';
+import { NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType } from '../../src/util/dtype.mjs';
 const require = createRequire(import.meta.url);
 const { Table: commonjsTable } = require('../../src/util/table.cjs');
 const { Column: commonjsColumn } = require('../../src/util/column.cjs');
 const { NDArray: commonjsNDArray } = require('../../src/util/nd-array.cjs');
+
+test('canonical dtype registry is shared by storage and NDArray', () => {
+  assert.equal(NumericStorage.from(new Uint16Array([1])).dtype, 'uint16');
+  assert.equal(NDArray.from(new Int16Array([1]), [1]).dtype, 'int16');
+  assert.equal(dtypeForTypedArray(new Uint8ClampedArray(1)), 'uint8clamped');
+  assert.equal(inferNumericDType(new Float32Array(1)), 'float32');
+  assert.equal(isNumericDType('float64'), true);
+  assert.equal(isNumericDType('string'), false);
+  assert.equal(getDTypeInfo('uint16').bytesPerElement, 2);
+  assert.equal(DTYPE_INFO.boolean.kind, 'boolean');
+  assert.throws(() => getDTypeInfo('not-a-dtype'), /unsupported dtype/);
+  assert.equal(Object.isFrozen(NUMERIC_DTYPES), true);
+  assert.equal(Object.isFrozen(DTYPE_INFO), true);
+});
+
+test('storage, NDArray and columns expose consistent memory-domain and ownership metadata', () => {
+  const buffer = new SharedArrayBuffer(16);
+  const storage = new NumericStorage(buffer, { dtype: 'float32' });
+  const array = new NDArray(storage, [4]);
+  const column = Column.fromNDArray(array);
+  assert.equal(storage.memoryDomain, 'shared');
+  assert.equal(array.memoryDomain, 'shared');
+  assert.equal(column.memoryDomain, 'shared');
+  assert.equal(storage.ownership, 'shared');
+  assert.equal(array.ownership, 'shared');
+  assert.equal(column.ownership, 'shared');
+  assert.equal(storage.contiguous, true);
+  assert.equal(storage.alignment, true);
+  assert.equal(array.alignment, true);
+  assert.equal(array.isContiguous(), true);
+  const ordinary = new NumericStorage(new Float64Array([1]));
+  assert.equal(ordinary.memoryDomain, 'host');
+  assert.equal(ordinary.ownership, 'borrowed');
+});
 
 test('NumericStorage wraps typed arrays without copying and clones explicitly',()=>{
  const source=new Float32Array([1,2,3]),storage=new NumericStorage(source);
