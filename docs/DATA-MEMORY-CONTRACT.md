@@ -32,7 +32,7 @@ The shared contract distinguishes:
 - Views preserve dtype and share storage unless an operation explicitly requests a copy.
 - Dtype changes require an explicit conversion or newly allocated storage; a dtype label never reinterprets an existing buffer.
 - Nullable numeric columns keep null validity separate from numeric payloads. A payload value such as `NaN` remains distinct from `null`.
-- Shared memory is reported as `shared`; it is not automatically thread-safe. Synchronization remains the caller's responsibility.
+- Shared memory is reported as `shared`; it is not automatically thread-safe. Synchronization remains the caller's responsibility. NumericStorage version-1 transferable descriptors include an optional `readonly` boolean; older descriptors without it remain readable and default to writable. Tensor descriptors also carry the array-level read-only flag.
 - Device memory (WebGPU, CUDA, etc.) is not represented as host storage. Future device adapters must expose transfers and synchronization explicitly rather than mislabeling device buffers as zero-copy host views.
 
 ## Compatibility and scope
