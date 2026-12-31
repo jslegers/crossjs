@@ -106,7 +106,11 @@
         "tokenizer input/output conventions",
         "model input/output names and shapes",
         "browser and Node capability differences",
-        "Tensor public surface exposes type, dims, data and location; the current conformance suite does not yet execute the optional Transformers.js runtime"
+        "the optional runtime integration test skips unless @huggingface/transformers is installed; GPU locations are rejected by the CPU adapter"
+      ],
+      "validation": "test/util/ml-tensor.test.mjs; test/util/ml-transformers-js-optional.test.mjs",
+      "testedSurface": [
+        "optional CPU adapter for documented type/dims/data tensor shape; contiguous exports and explicit materialization of strided views"
       ]
     },
     {
