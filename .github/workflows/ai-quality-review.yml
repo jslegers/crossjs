@@ -34,15 +34,15 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -Eeuo pipefail
-          mkdir -p reports
-          git diff --no-ext-diff --unified=40 "${BASE_SHA}...${HEAD_SHA}" > reports/pr.diff
-          bytes=$(wc -c < reports/pr.diff)
+          mkdir -p artifacts/ai-review
+          git diff --no-ext-diff --unified=40 "${BASE_SHA}...${HEAD_SHA}" > artifacts/ai-review/pr.diff
+          bytes=$(wc -c < artifacts/ai-review/pr.diff)
           if [ "$bytes" -gt 120000 ]; then
-            head -c 120000 reports/pr.diff > reports/pr.diff.truncated
-            printf '\n\n[DIFF TRUNCATED: original diff was %s bytes; only first 120000 bytes are included.]\n' "$bytes" >> reports/pr.diff.truncated
-            mv reports/pr.diff.truncated reports/pr.diff
+            head -c 120000 artifacts/ai-review/pr.diff > artifacts/ai-review/pr.diff.truncated
+            printf '\n\n[DIFF TRUNCATED: original diff was %s bytes; only first 120000 bytes are included.]\n' "$bytes" >> artifacts/ai-review/pr.diff.truncated
+            mv artifacts/ai-review/pr.diff.truncated artifacts/ai-review/pr.diff
           fi
-          test -s reports/pr.diff
+          test -s artifacts/ai-review/pr.diff
 
       - name: Set up Node.js for Copilot CLI
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -58,7 +58,7 @@ jobs:
         with:
           prompt-file: .github/prompts/pr-review.prompt.yml
           file_input: |
-            diff: reports/pr.diff
+            diff: artifacts/ai-review/pr.diff
           model: claude-sonnet-4.5
           token: ${{ github.token }}
         env:
@@ -70,13 +70,13 @@ jobs:
       - name: Validate review and enforce critical/high findings
         env:
           AI_REVIEW_RESPONSE: ${{ steps.review.outputs.response }}
-        run: node scripts/ci/validate-ai-review.cjs reports/ai-review.md
+        run: node scripts/ci/validate-ai-review.cjs artifacts/ai-review/ai-review.md
 
       - name: Upload review evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ai-review-${{ github.event.pull_request.number }}
-          path: reports/
+          path: artifacts/ai-review/
           if-no-files-found: warn
           retention-days: 14
