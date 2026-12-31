@@ -17,18 +17,23 @@ function dtypeOf(value, dtype) {
 class NumericStorage {
   constructor(source, options={}) {
     const dtype=dtypeOf(source,options.dtype), Type=TYPES[dtype]; let data;
+    const sourceBuffer = source instanceof NumericStorage ? source.data.buffer
+      : ArrayBuffer.isView(source) && dtypeForTypedArray(source) !== undefined ? source.buffer
+      : source instanceof ArrayBuffer || isShared(source) ? source : null;
     if (source instanceof NumericStorage) {
       if (options.dtype && options.dtype!==source.dtype) throw new TypeError('cannot reinterpret storage with another dtype');
       data=options.copy ? new Type(source.data) : source.data;
     } else if (source instanceof ArrayBuffer || isShared(source)) {
       const offset=options.byteOffset||0, length=options.length===undefined?(source.byteLength-offset)/Type.BYTES_PER_ELEMENT:options.length;
       if (!Number.isSafeInteger(offset)||offset<0||offset%Type.BYTES_PER_ELEMENT||!Number.isSafeInteger(length)||length<0||offset+length*Type.BYTES_PER_ELEMENT>source.byteLength) throw new RangeError('invalid buffer view');
-      data=new Type(source,offset,length);
-    } else if (ArrayBuffer.isView(source) && !(source instanceof DataView)) data=source.constructor===Type&&!options.copy?source:new Type(source);
+      const view = new Type(source,offset,length);
+      data=options.copy ? new Type(view) : view;
+    } else if (ArrayBuffer.isView(source) && dtypeForTypedArray(source) !== undefined) data=source.constructor===Type&&!options.copy?source:new Type(source);
     else if (Array.isArray(source)) data=new Type(source);
     else if (source==null) { const n=options.length||0; if(!Number.isSafeInteger(n)||n<0) throw new RangeError('invalid storage length'); data=new Type(n); }
     else throw new TypeError('unsupported numeric storage source');
-    const shared=isShared(data.buffer), ownership=options.ownership||(source==null||Array.isArray(source)||options.copy?'owned':shared?'shared':'borrowed');
+    const shared=isShared(data.buffer), aliasesSource=sourceBuffer!==null&&data.buffer===sourceBuffer;
+    const ownership=options.ownership||(aliasesSource?(shared?'shared':'borrowed'):'owned');
     if(!['owned','borrowed','shared'].includes(ownership)||(ownership==='shared'&&!shared)) throw new TypeError('invalid storage ownership');
     this.data=data; this.dtype=dtype; this.ownership=ownership; this.readonly=options.readonly===true||(source instanceof NumericStorage&&source.readonly); this.memoryDomain=shared?'shared':'host';
   }

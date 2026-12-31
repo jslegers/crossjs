@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { runInNewContext } from 'node:vm';
 import { NumericStorage, NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType } from '../../src/util/storage.mjs';
 import { Column } from '../../src/util/column.mjs';
 import { NDArray } from '../../src/util/nd-array.mjs';
@@ -32,6 +33,16 @@ test('canonical dtype registry is shared by storage and NDArray', () => {
   assert.equal(commonjsStorage.getDTypeInfo, commonjsDType.getDTypeInfo);
   assert.equal(commonjsStorage.NUMERIC_DTYPES, commonjsDType.NUMERIC_DTYPES);
   assert.equal(commonjsDType.dtypeForTypedArray(new BigInt64Array(1)), undefined);
+  const foreign = runInNewContext('new Int16Array([7, 8])');
+  assert.equal(dtypeForTypedArray(foreign), 'int16');
+  assert.equal(inferNumericDType(foreign), 'int16');
+  assert.equal(commonjsDType.dtypeForTypedArray(foreign), 'int16');
+  assert.equal(NDArray.from(foreign, [2]).dtype, 'int16');
+  assert.deepEqual(NDArray.from(foreign, [2]).toArray(), [7, 8]);
+  const foreignStorage = new NumericStorage(foreign);
+  assert.equal(foreignStorage.dtype, 'int16');
+  assert.equal(foreignStorage.ownership, 'owned');
+  assert.deepEqual(Array.from(foreignStorage.data), [7, 8]);
 });
 
 test('storage, NDArray and columns expose consistent memory-domain and ownership metadata', () => {
@@ -52,6 +63,18 @@ test('storage, NDArray and columns expose consistent memory-domain and ownership
   const ordinary = new NumericStorage(new Float64Array([1]));
   assert.equal(ordinary.memoryDomain, 'host');
   assert.equal(ordinary.ownership, 'borrowed');
+});
+
+test('NumericStorage honors copy for raw buffers and reports ownership accurately', () => {
+  const source = new ArrayBuffer(8);
+  new Float64Array(source)[0] = 4;
+  const borrowed = new NumericStorage(source, { dtype: 'float64' });
+  const copied = new NumericStorage(source, { dtype: 'float64', copy: true });
+  assert.equal(borrowed.buffer, source);
+  assert.notEqual(copied.buffer, source);
+  assert.equal(borrowed.ownership, 'borrowed');
+  assert.equal(copied.ownership, 'owned');
+  assert.equal(copied.data[0], 4);
 });
 
 test('NumericStorage wraps typed arrays without copying and clones explicitly',()=>{

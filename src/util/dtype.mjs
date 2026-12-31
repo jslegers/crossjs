@@ -14,7 +14,21 @@ const NUMERIC_DTYPES = Object.freeze({
   uint8: Uint8Array,
   uint8clamped: Uint8ClampedArray
 });
-const ARRAY_DTYPES = new Map(Object.entries(NUMERIC_DTYPES).map(([name, Type]) => [Type, name]));
+const ARRAY_DTYPES = new Map(Object.entries(NUMERIC_DTYPES).map(([name, Type]) => [Type.name, name]));
+const TYPED_ARRAY_TAG = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Int8Array.prototype), Symbol.toStringTag).get;
+const DTYPE_INFO = Object.freeze(Object.fromEntries([
+  ...Object.entries(NUMERIC_DTYPES).map(([name, Type]) => [name, Object.freeze({
+    name, kind: name.startsWith('float') ? 'float' : 'integer',
+    bits: Type.BYTES_PER_ELEMENT * 8, bytesPerElement: Type.BYTES_PER_ELEMENT,
+    signed: name.startsWith('int'),
+    clamped: name === 'uint8clamped', numeric: true, typedArray: Type
+  })]),
+  ['bigint', Object.freeze({ name: 'bigint', kind: 'integer', bits: 64, bytesPerElement: 8, signed: null, numeric: false, typedArray: null })],
+  ['string', Object.freeze({ name: 'string', kind: 'string', bits: null, bytesPerElement: null, signed: null, numeric: false, typedArray: null })],
+  ['boolean', Object.freeze({ name: 'boolean', kind: 'boolean', bits: 1, bytesPerElement: null, signed: null, numeric: false, typedArray: null })],
+  ['date', Object.freeze({ name: 'date', kind: 'timestamp', bits: 64, bytesPerElement: 8, signed: true, numeric: false, typedArray: null })],
+  ['mixed', Object.freeze({ name: 'mixed', kind: 'mixed', bits: null, bytesPerElement: null, signed: null, numeric: false, typedArray: null })]
+]));
 const DTYPE_INFO = Object.freeze(Object.fromEntries([
   ...Object.entries(NUMERIC_DTYPES).map(([name, Type]) => [name, Object.freeze({
     name, kind: name.startsWith('float') ? 'float' : 'integer',
@@ -35,8 +49,9 @@ function getDTypeInfo(dtype) {
 }
 function isNumericDType(dtype) { return Object.prototype.hasOwnProperty.call(NUMERIC_DTYPES, dtype); }
 function dtypeForTypedArray(value) {
-  if (!ArrayBuffer.isView(value) || value instanceof DataView) return undefined;
-  return ARRAY_DTYPES.get(value.constructor);
+  if (!ArrayBuffer.isView(value)) return undefined;
+  try { return ARRAY_DTYPES.get(TYPED_ARRAY_TAG.call(value)); }
+  catch { return undefined; }
 }
 function inferNumericDType(value, fallback = 'float64') {
   if (value && typeof value.dtype === 'string') {
