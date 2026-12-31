@@ -9,19 +9,19 @@ const modules = [
     name: 'net',
     native: 'node:net',
     methods: ['connect', 'createConnection', 'createServer', 'isIP', 'isIPv4', 'isIPv6'],
-    classes: ['Socket', 'Server', 'BlockList', 'SocketAddress']
+    classes: ['Socket', 'Stream', 'Server', 'BlockList', 'SocketAddress', 'BoundSocket']
   },
   {
     name: 'tls',
     native: 'node:tls',
-    methods: ['connect', 'createServer', 'createSecureContext', 'checkServerIdentity', 'getCiphers'],
-    classes: ['TLSSocket', 'Server']
+    methods: ['connect', 'createServer', 'createSecureContext', 'checkServerIdentity', 'convertALPNProtocols', 'getCiphers'],
+    classes: ['TLSSocket', 'Server', 'SecureContext']
   },
   {
     name: 'http',
     native: 'node:http',
     methods: ['createServer', 'get', 'request', 'validateHeaderName', 'validateHeaderValue'],
-    classes: ['Agent', 'ClientRequest', 'IncomingMessage', 'OutgoingMessage', 'Server', 'ServerResponse']
+    classes: ['Agent', 'ClientRequest', 'IncomingMessage', 'OutgoingMessage', 'Server', 'ServerResponse', 'WebSocket', 'CloseEvent', 'MessageEvent']
   },
   {
     name: 'https',
@@ -54,7 +54,7 @@ for (const item of modules) {
     const esm = await import(`../../src/node/${item.name}-browser.mjs`);
     const esmApi = esm.default;
 
-    for (const key of Object.keys(require(item.native))) {
+    // Underscore-prefixed exports are private Node internals, not part of the public API contract.\n    for (const key of Object.keys(require(item.native)).filter(key => !key.startsWith('_'))) {
       assert.ok(key in cjs, `CommonJS browser facade is missing native export ${item.name}.${key}`);
       assert.ok(key in esmApi, `ESM browser facade is missing native export ${item.name}.${key}`);
     }
