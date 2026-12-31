@@ -40,7 +40,7 @@ The current root registries are not fully lazy. `src/index.cjs` requires the reg
 
 The aggregate `src/util/index.cjs` similarly spreads exports from every utility module, including I/O and GPU helpers. Focused subpath imports (for example `crossjs/util/array`) avoid that aggregate cost and should be preferred when only a small surface is needed.
 
-CrossJS already has a cached feature loader in `src/util/runtime/feature-loader.cjs`. The next architectural step should converge the root installer and feature loader on one metadata registry and make feature selection drive module resolution. Preserve synchronous CommonJS behavior, and do not promise synchronous lazy ESM named exports: static ESM exports must be linked before module evaluation. An additive asynchronous resolver or generated lazy namespace is safer than silently changing the existing contract.
+CrossJS now uses one registry source at `src/util/runtime/feature-registry.json` for feature metadata and generated CommonJS/ESM resolver artifacts. The root installer and lazy feature loader consume those generated artifacts. Preserve synchronous CommonJS behavior, and do not promise synchronous lazy ESM named exports: static ESM exports must be linked before module evaluation. The additive asynchronous resolver and generated lazy namespaces preserve the established synchronous entry points.
 
 ### Cold import benchmark
 
@@ -48,7 +48,7 @@ The performance benchmark now measures cold import time in fresh Node.js child p
 
 ## Lazy resolution implementation (next phase)
 
-The implementation now follows a single registry source at `src/util/runtime/feature-registry.json`. The generator emits the CommonJS registry, ESM registry and static dynamic-import loader map. Both runtime resolvers consume those generated artifacts, so feature status, domains, module targets, global names and installer adapters no longer live in separate hand-maintained feature tables.
+The feature-loading implementation follows a single registry source at `src/util/runtime/feature-registry.json`. The generator emits the CommonJS registry, ESM registry and static dynamic-import loader map. Both runtime resolvers consume those generated artifacts, so feature status, domains, module targets, global names and installer adapters no longer live in separate hand-maintained feature tables. This feature registry is distinct from the numerical `ComputeRegistry` described in the compute architecture: one resolves compatibility modules; the other matches explicitly registered compute handlers.
 
 ### CommonJS root
 
