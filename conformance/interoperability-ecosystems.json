@@ -278,23 +278,15 @@
       "interoperability": [
         "data-format-memory-interoperability"
       ],
-      "maturity": "partial",
-      "runtimePolicy": "Partial implementation: CrossJS provides its own Arrow-compatible primitive buffer-table contract without a mandatory Arrow dependency. It is not Arrow IPC, Flight, C Data Interface, chunked arrays, dictionary encoding or nested-type support; validate external interoperability against Apache Arrow libraries before claiming broader compatibility.",
+      "maturity": "planned",
+      "runtimePolicy": "Implement actual Arrow layout/metadata/interchange contracts; internal descriptors alone do not constitute Arrow compatibility.",
       "criticalBoundaries": [
-        "validity bitmap bit order and nullCount validation",
-        "buffer alignment, array offsets and UTF-8 offset bounds",
-        "borrowed view lifetime and buffer detachment",
-        "materialization for strided, nullable-mask and non-numeric layouts",
-        "dictionary encoding, nested/list/struct types and chunking not yet supported",
-        "IPC framing, Flight and C Data Interface not implemented"
-      ],
-      "implementedSurface": [
-        "CrossJS Arrow-compatible primitive buffer-table descriptor (version 1)",
-        "Arrow-style validity bitmaps, fixed-width numeric buffers, boolean bitmaps and UTF-8 offsets/data buffers",
-        "Import/export for signed/unsigned 8-, 16- and 32-bit integers, float32/float64, booleans, UTF-8, millisecond timezone-naive timestamps and BigInt64/BigUint64",
-        "Sliced numeric/boolean array offsets on import and explicit borrowed-view versus materialized copy behavior"
-      ],
-      "validation": "test/util/storage-column.test.mjs"
+        "validity bitmaps and offsets",
+        "buffers and alignment",
+        "dictionary encoding",
+        "nested/list/struct types",
+        "IPC framing and ownership/lifetime"
+      ]
     },
     {
       "id": "onnx-runtime",
@@ -413,7 +405,7 @@
   "implementationOrder": [
     "Stabilize canonical dtypes, NumericStorage ownership/lifetime and NDArray shape/stride/view contracts.",
     "Unify Table/Column and Tensor composition over shared storage; define nullable and schema semantics.",
-    "Extend Arrow-compatible primitive columnar interchange to chunked arrays, dictionaries and nested types; keep IPC/C Data Interface behind separately validated adapters.",
+    "Implement Arrow-compatible columnar interchange and explicit buffer ownership before framework-specific bridges.",
     "Add NumPy and pandas boundary profiles, then Polars and SciPy data/algorithm adapters.",
     "Add PyTorch and Transformers.js tensor/model input-output bridges with device-aware semantics.",
     "Add ONNX Runtime and WebGPU optional providers and capability negotiation.",
