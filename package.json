@@ -80,7 +80,7 @@
     "test:coverage": "c8 npm test",
     "test:quality": "npm run lint && npm run test:api && npm run test:traceability && npm run test:coverage",
     "setup:hooks": "node scripts/setup-hooks.cjs",
-    "test:traceability": "node scripts/check-traceability.cjs && node scripts/audit-public-api.cjs && node --test test/scripts/audit-public-api.test.cjs && node --test test/scripts/audit-runtime-export-parity.test.cjs && node scripts/audit-runtime-export-parity.cjs",
+    "test:traceability": "node scripts/check-traceability.cjs && node scripts/audit-public-api.cjs && node --test test/scripts/audit-public-api.test.cjs && node --test test/scripts/audit-runtime-export-parity.test.cjs && node --test test/scripts/audit-declaration-runtime-parity.test.cjs && node scripts/audit-runtime-export-parity.cjs && node scripts/audit-declaration-runtime-parity.cjs",
     "docs:web": "node scripts/web/generate-api-docs.mjs",
     "verify:web": "npm run docs:web && npm run test:web",
     "report:web:compat": "npm run build:urlpattern-polyfill && node scripts/web/compat-report.mjs",
@@ -127,7 +127,8 @@
     "docs:links": "node scripts/check-doc-links.cjs",
     "bench:util:spatial": "node bench/util/spatial-indexes.mjs",
     "audit:api": "node scripts/audit-public-api.cjs",
-    "audit:exports": "node scripts/audit-runtime-export-parity.cjs"
+    "audit:exports": "node scripts/audit-runtime-export-parity.cjs",
+    "audit:declarations": "node scripts/audit-declaration-runtime-parity.cjs"
   },
   "engines": {
     "node": ">=18"
