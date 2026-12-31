@@ -1,4 +1,5 @@
-export { ReadableStream, WritableStream, TransformStream } from '../index';
+import { ReadableStream, WritableStream, TransformStream } from '../index';
+export { ReadableStream, WritableStream, TransformStream };
 export declare function transferArrayBuffer(buffer: ArrayBuffer): ArrayBuffer;
 export declare const available: true;
 export declare function detect(): false;
