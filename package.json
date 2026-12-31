@@ -55,7 +55,8 @@
     "conformance/luciad-api-symbol-inventory.json",
     "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
     "conformance/geospatial-compatibility-targets.json",
-    "conformance/interoperability-ecosystems.json"
+    "conformance/interoperability-ecosystems.json",
+    "conformance/tensor-interchange/"
   ],
   "scripts": {
     "build": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/build.cjs",
