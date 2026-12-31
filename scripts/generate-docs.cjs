@@ -4,12 +4,10 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const db = require(path.join(root, 'compatibility.json'));
 const sourceRoot = path.join(root, 'src');
-// Generated glTF bundles repeat upstream JSDoc and must not inflate authored API counts.
-const generatedBundles = new Set([path.join(sourceRoot, 'util', 'io', 'gltf', 'index.cjs')]);
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const p = path.join(dir, entry.name);
-    return entry.isDirectory() ? walk(p) : entry.isFile() && /\.cjs$/.test(entry.name) && !generatedBundles.has(p) ? [p] : [];
+    return entry.isDirectory() ? walk(p) : entry.isFile() && /\.cjs$/.test(entry.name) ? [p] : [];
   });
 }
 function clean(block) {

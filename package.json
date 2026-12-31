@@ -52,7 +52,7 @@
     "report:compatibility": "node conformance/report.cjs",
     "test:compat": "node scripts/validate-compatibility.cjs",
     "lint": "node scripts/check-syntax.cjs",
-    "docs": "node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs && node scripts/generate-example-docs.cjs",
+    "docs": "npm run build:gltf && node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs && node scripts/generate-example-docs.cjs",
     "prepack": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && npm run docs && npm run test:api && node scripts/build-webrtc.cjs && node scripts/fetch-webrtc-binaries.cjs --target=all && node scripts/fetch-dawn-binaries.cjs",
     "suites:fetch": "node conformance/fetch-suites.cjs",
     "verify:release": "node conformance/report.cjs --gate",
