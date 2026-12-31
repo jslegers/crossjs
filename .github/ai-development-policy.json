@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "policyVersion": 1,
+  "name": "CrossJS AI-first development Definition of Done",
+  "status": "adopted_as_project_policy",
+  "enforcement": {
+    "current": "agent_instructions_and_pull_request_process",
+    "automated": "not_yet_implemented",
+    "note": "This file defines the task contract and completion gates. It does not itself execute checks or create GitHub status checks."
+  },
+  "workflow": {
+    "productionBranch": "main",
+    "sharedDevelopmentBranch": "dev/architecture-audit-quality",
+    "maximumOpenDevelopmentPullRequests": 1,
+    "developmentPullRequestNumber": 195,
+    "prohibitFeatureBranches": true,
+    "prohibitParallelDevelopmentPullRequests": true,
+    "commitStyle": "small_focused_descriptive_commits",
+    "preserveUnrelatedWork": true,
+    "forcePushSharedBranch": false,
+    "directPushToProduction": false
+  },
+  "taskSpecification": {
+    "required": [
+      "problem",
+      "intendedOutcome",
+      "scope",
+      "nonGoals",
+      "acceptanceCriteria",
+      "affectedPlatforms",
+      "compatibilityConstraints",
+      "testPlan",
+      "riskLevel"
+    ],
+    "optional": [
+      "publicApiImpact",
+      "migrationAndReleaseImpact",
+      "referenceImplementations",
+      "performanceExpectations",
+      "assumptions",
+      "dependencies"
+    ],
+    "riskLevels": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+    ],
+    "acceptanceCriteriaMustBeObservable": true,
+    "unresolvedConsequentialAmbiguityRequiresMaintainerInput": true
+  },
+  "definitionOfDone": {
+    "requiredGates": [
+      "scope_and_acceptance_criteria_satisfied",
+      "implementation_matches_existing_architecture",
+      "regression_tests_added_or_updated",
+      "relevant_validation_commands_pass",
+      "commonjs_esm_and_platform_parity_checked_when_applicable",
+      "public_api_types_exports_and_traceability_updated_when_applicable",
+      "generated_artifacts_are_reproducible_and_intentional",
+      "security_and_dependency_impact_assessed",
+      "independent_review_completed",
+      "no_unresolved_critical_or_high_findings",
+      "pr_description_contains_validation_evidence",
+      "change_integrated_on_shared_development_branch"
+    ],
+    "validationCommands": [
+      {
+        "id": "lint",
+        "command": "npm run lint",
+        "appliesTo": "all_code_changes"
+      },
+      {
+        "id": "generated",
+        "command": "npm run test:generated",
+        "appliesTo": "generated_files_build_pipeline_or_documentation_generation_changes"
+      },
+      {
+        "id": "api",
+        "command": "npm run test:api",
+        "appliesTo": "public_api_exports_or_declaration_changes"
+      },
+      {
+        "id": "traceability",
+        "command": "npm run test:traceability",
+        "appliesTo": "public_api_audit_test_mapping_or_typescript_contract_changes"
+      },
+      {
+        "id": "types",
+        "command": "npm run test:types",
+        "appliesTo": "typescript_declaration_or_type_contract_changes"
+      },
+      {
+        "id": "web",
+        "command": "npm run test:web",
+        "appliesTo": "web_platform_changes"
+      },
+      {
+        "id": "compatibility",
+        "command": "npm run test:compat",
+        "appliesTo": "compatibility_registry_or_support_matrix_changes"
+      },
+      {
+        "id": "full",
+        "command": "npm test",
+        "appliesTo": "cross_cutting_changes_and_pre_release_validation"
+      }
+    ],
+    "checkResultStates": [
+      "passed",
+      "failed",
+      "skipped",
+      "not_run",
+      "unavailable",
+      "flaky"
+    ],
+    "onlyPassedCountsAsPassing": true,
+    "neverClaimUnexecutedChecksPassed": true,
+    "neverDeleteOrWeakenTestsOnlyToObtainGreenBuild": true
+  },
+  "independentReview": {
+    "required": true,
+    "reviewDimensions": [
+      "requirements_and_acceptance_criteria",
+      "correctness_and_edge_cases",
+      "regression_risk",
+      "commonjs_esm_and_platform_parity",
+      "public_api_and_types",
+      "security_and_dependency_changes",
+      "test_quality_and_coverage_gaps",
+      "documentation_and_compatibility_claims"
+    ],
+    "findingSeverity": [
+      "critical",
+      "high",
+      "medium",
+      "low",
+      "informational"
+    ],
+    "blockCompletionOn": [
+      "critical",
+      "high"
+    ],
+    "reviewMustBeIndependentOfImplementation": true,
+    "aiConfidenceIsNotEvidence": true,
+    "reviewStatusMustNotBeMisrepresentedAsGitHubApproval": true
+  },
+  "repairLoop": {
+    "enabledAsOperatingProcedure": true,
+    "maximumAutomaticRepairIterations": 3,
+    "afterEachRepair": [
+      "rerun_failed_checks",
+      "rerun_affected_regression_tests",
+      "request_independent_re_review"
+    ],
+    "stopAndEscalateWhen": [
+      "acceptance_criteria_are_ambiguous",
+      "required_permissions_or_secrets_are_unavailable",
+      "critical_or_high_findings_remain_after_repair_limit",
+      "tests_are_unreliable_or_environment_is_unavailable",
+      "change_requires_unapproved_public_api_or_architecture_break",
+      "production_data_or_external_side_effects_are_at_risk"
+    ]
+  },
+  "security": {
+    "leastPrivilege": true,
+    "neverCommitSecrets": true,
+    "noUnapprovedProductionActions": true,
+    "noUnreviewedDependencyAddition": true,
+    "untrustedPullRequestCodeMustNotReceiveWriteSecrets": true
+  },
+  "humanEscalation": {
+    "requiredFor": [
+      "consequential_requirement_ambiguity",
+      "breaking_public_api_or_architecture_decisions",
+      "critical_or_high_residual_risk",
+      "repository_administration_or_permission_changes",
+      "production_release_or_deployment_authorization",
+      "unrecoverable_validation_failure"
+    ],
+    "routineImplementationAndBugFixingShouldRemainAgentOwned": true
+  }
+}
