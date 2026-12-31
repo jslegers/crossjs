@@ -34,7 +34,7 @@ A green result at one layer does not imply the layers above it. For example, an 
 | Audit | Command | What it checks | Main limitation |
 |---|---|---|---|
 | Public API surface | `npm run audit:api` | All concrete package exports, conditional targets, declaration targets, documented symbols, test associations, classifications and source placeholder signals | Static evidence; does not execute every export or prove semantic completeness |
-| Runtime export-symbol parity | `npm run audit:exports` | Loads package targets in Node and compares Node CJS/ESM named export sets; probes browser-conditioned targets with Node's browser condition | Browser-conditioned targets are still executed in Node; name parity is not behavioral parity |
+| Runtime export-symbol parity | `npm run audit:exports` | Compares CJS/ESM named exports, ESM default-object keys and resolved Promise-returning CJS bridges; skips JSON/data targets | Promise-returning CJS bridges are still asynchronous; browser-conditioned targets are still executed in Node; name parity is not behavioral parity |
 | Declaration/runtime parity | `npm run audit:declarations` | Named export inventory for the browser-conditioned `crossjs/util` root | Current implementation is scoped to one declaration/runtime pair; no signature, overload or generic type checking |
 | API-to-test traceability | `npm run test:traceability` | API-area mappings point to package exports and existing test files | File existence is not assertion-level coverage or proof of mapping completeness |
 | Generated artifact/doc drift | `npm run test:generated` | Generated source, API references, feature inventories and documentation links | Generated-doc consistency does not validate manually maintained architecture prose or runtime semantics |
@@ -91,6 +91,20 @@ The existing audits provide useful complementary checks, but they have several s
 7. **Non-blocking browser steps must remain visibly non-blocking.** A successful workflow can still contain `continue-on-error` checks whose failures are not release blockers.
 
 The meta-audit validates catalog wiring and file/CI references. It does not automatically solve these semantic limitations; future improvements should add assertion-level evidence and expand declaration/runtime coverage deliberately.
+
+## Measured export-audit baseline
+
+The runtime export audit on commit `b397a5ad787594524bfbf607783fc249ca3f4156` reported:
+
+- 256 concrete package exports; 254 JavaScript CJS/ESM comparisons.
+- 52 Promise-returning CommonJS bridges, inspected after awaiting their namespace.
+- 4 non-JavaScript package targets skipped.
+- 0 environment-dependent probes and 0 unexpected load failures.
+- 7 remaining CJS/ESM export-name differences, reported as **REVIEW**, not parity success.
+
+The remaining differences are concentrated in the package root, the browser entry, the Web root, and named aliases for the protobuf descriptor/protojson/textformat and feature-registry modules. They are intentionally left visible pending owner review; this document does not assert that they are harmless. In particular, awaiting a CommonJS Promise bridge only permits inspection of the resolved namespace—it does not make `require()` synchronous or equivalent to ESM import.
+
+The audit is currently report-only for export-name differences. Do not describe the CJS/ESM surface as fully parity-verified until each remaining difference is either fixed or individually documented with a reviewed, exact allowlist entry.
 
 ## Required evidence for a new capability
 
