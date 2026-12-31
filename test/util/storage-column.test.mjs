@@ -232,6 +232,39 @@ test(label + ': Table grouping, null-aware aggregation, sorting and distinct pre
  assert.deepEqual(table.distinct('team').column('team').toArray(),[1,2]);
 });
 
+test(label + ': Table aggregation treats missing values as absent and supports BigInt sums/min/max', () => {
+ const table = Table.fromRows([
+  { group: 'a', value: 10 },
+  { group: 'a', value: undefined },
+  { group: 'a', value: null },
+  { group: 'a', value: 30 },
+  { group: 'b', value: undefined }
+ ], { dtypes: { value: 'float64' } });
+ const result = table.aggregate({
+  total: { column: 'value', op: 'sum' },
+  count: { column: 'value', op: 'count' },
+  mean: { column: 'value', op: 'mean' },
+  min: { column: 'value', op: 'min' },
+  max: { column: 'value', op: 'max' }
+ }, { by: 'group' }).toRows();
+ assert.deepEqual(result, [
+  { group: 'a', total: 40, count: 2, mean: 20, min: 10, max: 30 },
+  { group: 'b', total: 0, count: 0, mean: null, min: null, max: null }
+ ]);
+ const bigints = Table.fromRows([{ value: 9007199254740993n }, { value: 7n }, { value: null }]);
+ const big = bigints.aggregate({
+  total: { column: 'value', op: 'sum' },
+  min: { column: 'value', op: 'min' },
+  max: { column: 'value', op: 'max' },
+  count: { column: 'value', op: 'count' }
+ }).toRows()[0];
+ assert.equal(big.total, 9007199254741000n);
+ assert.equal(big.min, 7n);
+ assert.equal(big.max, 9007199254740993n);
+ assert.equal(big.count, 2);
+ assert.throws(() => bigints.aggregate({ mean: { column: 'value', op: 'mean' } }), /does not support bigint/);
+});
+ 
 test(label + ': Table joins support inner, left and full outer matching with duplicate keys',()=>{
  const left=Table.fromRows([{id:1,a:10},{id:2,a:20},{id:2,a:21}]);
  const right=Table.fromRows([{id:2,b:200},{id:3,b:300}]);
