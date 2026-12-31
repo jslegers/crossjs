@@ -157,11 +157,12 @@ Acceptance:
 ### QA-001 implementation status — report-only planner
 
 - Added `scripts/impact/plan-ci.cjs` and `test/scripts/impact/plan-ci.test.cjs`.
-- The planner resolves conditional and wildcard targets from `package.json`, consumes `conformance/audit-catalog.json` mappings, and tracks the known generated GLTF input/output relationship.
-- Unknown or unmapped paths, invalid paths, unavailable package/audit metadata and missing diff evidence select the full CI job set.
-- Added the `Impact-aware test plan (report only)` CI job. It tests the planner, emits an explainable JSON artifact and records selected versus omitted jobs in the Actions summary. Existing jobs are not gated or skipped.
-- Planner regression tests: **13/13 PASS**. Exact-head full CI: **PASS** on `b02c6e39dc7aaeb1ea0005abceeb43024f505002` ([run 53043003113](https://github.com/jslegers/crossjs/actions/runs/53043003113)).
-- QA-001 remains in progress: connect source changes to focused test files using the API-to-test map and verified dependency edges; replay historical diffs against known full-CI runs; only then propose conservative conditional job selection.
+- The planner resolves conditional/wildcard package export targets, audit-catalog script/test mappings, API-to-test areas from `conformance/api-test-map.json`, override mappings from `conformance/public-api-overrides.json`, and compatibility feature modules from `compatibility.json`.
+- It emits affected API areas, focused test files, TypeScript/conformance fixtures, explicit source-dependency rules and selected CI jobs. Known generated GLTF source/output relationships are included.
+- The initial dependency rules cover source-verified NumericStorage, dtype, NDArray, Column, Table, Series, Tensor and compute relationships. They are intentionally bounded; `GRAPH-001` remains responsible for a complete graph. Unknown paths and missing/malformed metadata still select the full CI job set.
+- CI's `Impact-aware test plan (report only)` job tests the planner and uploads an explainable JSON artifact. Existing CI jobs are not gated or skipped.
+- Planner regression tests: **17/17 PASS**. Exact-head full CI: **PASS** on `982d353bfdf4c5c8a3e747e487d6504fb26bdbbc` ([run 53043579969](https://github.com/jslegers/crossjs/actions/runs/53043579969)). API accuracy passed ([run 53043579962](https://github.com/jslegers/crossjs/actions/runs/53043579962)). Independent AI review failed separately due Copilot policy access denial; no successful AI review is claimed.
+- QA-001 remains in progress for historical diff replay, broader graph coverage, and a conservative conditional-CI rollout only after the plan is validated against full-suite evidence.
 
 ## Explicit multi-session TODO backlog
 

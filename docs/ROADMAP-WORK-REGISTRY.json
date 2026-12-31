@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:55:00.000Z",
+  "updated_at": "2026-12-31T21:58:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -438,33 +438,32 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-ts022-20261231-2128",
         "claimed_at": "2026-12-31T21:45:00.000Z",
-        "heartbeat_at": "2026-12-31T21:55:00.000Z",
-        "expires_at": "2026-12-31T23:25:00.000Z",
+        "heartbeat_at": "2026-12-31T21:58:00.000Z",
+        "expires_at": "2026-12-31T23:28:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
       "completion": null,
       "progress": {
-        "summary": "Report-only impact planner implemented and verified. It computes a conservative CI job plan from changed paths, package exports, audit catalog mappings and explicit generated-artifact relationships; the current full CI matrix remains enabled.",
+        "summary": "Report-only impact planner v2 now resolves focused tests and contract fixtures from package exports, API test map, public API overrides and compatibility feature modules, and applies a bounded set of verified foundation dependency rules. Existing CI jobs remain ungated.",
         "findings": [
-          "Planner regression suite passed 13/13 tests on exact head b02c6e39dc7aaeb1ea0005abceeb43024f505002.",
-          "Conditional and wildcard package export targets are collected and matched against changed files for explainability.",
-          "Audit catalog script and test-file mappings contribute their declared CI job set.",
-          "Known generated GLTF source/output relationships are represented explicitly.",
-          "Unknown/unmapped paths, malformed metadata and unavailable diff evidence select the full CI job set.",
-          "CI runs the planner in report-only mode and uploads a 14-day JSON artifact; no jobs are skipped."
+          "Planner regression suite passed 17/17 tests on exact head 982d353bfdf4c5c8a3e747e487d6504fb26bdbbc.",
+          "Changed implementation files resolve affected API areas and focused test files through package export conditions, conformance/api-test-map.json, conformance/public-api-overrides.json and compatibility.json.",
+          "Source-verified dependency rules cover NumericStorage, dtype, NDArray, Column, Table, Series, Tensor and compute contracts.",
+          "Generated GLTF input/output relationships contribute affected API area and focused test mappings.",
+          "Unknown/unmapped paths and missing/malformed metadata still fail closed to the full CI job set.",
+          "Exact-head full CI PASS, run 53043579969; API accuracy PASS, run 53043579962. AI review separately failed due Copilot policy access denial."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
-          "test/scripts/impact/plan-ci.test.cjs",
-          ".github/workflows/ci.yml"
+          "test/scripts/impact/plan-ci.test.cjs"
         ],
-        "verification": "13/13 planner tests PASS. Full exact-head CI PASS on b02c6e39dc7aaeb1ea0005abceeb43024f505002, run 53043003113. API accuracy PASS, run 53043003061. AI review failed separately due Copilot policy access denial.",
+        "verification": "17/17 planner tests PASS. Full exact-head CI PASS on 982d353bfdf4c5c8a3e747e487d6504fb26bdbbc, run 53043579969. API accuracy PASS, run 53043579962. No CI jobs were skipped.",
         "remaining": [
-          "Use conformance/api-test-map.json and public-api-overrides.json to map changed implementation files to focused test files and contract fixtures.",
-          "Extend the impact model with verified transitive dependency edges; keep unresolved graph edges on broad fallback.",
-          "Replay historical changed-file sets and compare planner choices with full CI evidence.",
-          "Only after these checks, introduce conditional CI job selection; retain full integration and release gates."
+          "Replay historical changed-file sets and compare predicted selected jobs/focused tests with known full-CI evidence.",
+          "Expand dependency rules only from verified dependency-graph edges; keep unresolved edges on broad fallback.",
+          "Review focused-test runner prerequisites and test execution semantics, including optional interoperability fixtures.",
+          "Only after historical validation, introduce conservative conditional job selection and preserve full integration/release checkpoints."
         ]
       }
     }
