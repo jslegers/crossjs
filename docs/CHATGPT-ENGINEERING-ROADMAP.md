@@ -154,6 +154,15 @@ Acceptance:
 - Selected jobs match the plan; skipped jobs and reasons are recorded in the ledger.
 - No focused run is labelled as full-suite validation.
 
+### QA-001 implementation status — report-only planner
+
+- Added `scripts/impact/plan-ci.cjs` and `test/scripts/impact/plan-ci.test.cjs`.
+- The planner resolves conditional and wildcard targets from `package.json`, consumes `conformance/audit-catalog.json` mappings, and tracks the known generated GLTF input/output relationship.
+- Unknown or unmapped paths, invalid paths, unavailable package/audit metadata and missing diff evidence select the full CI job set.
+- Added the `Impact-aware test plan (report only)` CI job. It tests the planner, emits an explainable JSON artifact and records selected versus omitted jobs in the Actions summary. Existing jobs are not gated or skipped.
+- Planner regression tests: **13/13 PASS**. Exact-head full CI: **PASS** on `b02c6e39dc7aaeb1ea0005abceeb43024f505002` ([run 53043003113](https://github.com/jslegers/crossjs/actions/runs/53043003113)).
+- QA-001 remains in progress: connect source changes to focused test files using the API-to-test map and verified dependency edges; replay historical diffs against known full-CI runs; only then propose conservative conditional job selection.
+
 ## Explicit multi-session TODO backlog
 
 The machine-readable registry at `docs/ROADMAP-WORK-REGISTRY.json` is the canonical task list and claim state. Each item below has a stable ID, scope, dependencies and acceptance criteria in that registry. Agents must claim an item there before implementation.

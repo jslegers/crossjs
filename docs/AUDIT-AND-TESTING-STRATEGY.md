@@ -81,7 +81,7 @@ A change may require multiple tiers. A documentation-only edit that changes a no
 
 ### Planned implementation
 
-The current `.github/workflows/ci.yml` runs the full matrix for every pull-request update. It has not yet been changed to skip jobs. Work item **QA-001** will introduce a deterministic, auditable impact planner first, validate it against historical changed-file sets and full-suite outcomes, and only then wire conservative job selection into CI. The initial rollout should retain a full-matrix fallback for ambiguous or high-risk changes.
+**Current rollout:** `.github/workflows/ci.yml` now has an `impact-plan` job in report-only mode. It runs the planner's regression tests, computes a plan from the PR base/head diff, publishes a JSON artifact and summarizes selected/omitted jobs. The existing CI matrix still runs in full; no job is skipped yet. The planner currently uses conditional/wildcard package export targets, the audit catalog's script/test-to-job mappings, explicit generated GLTF input/output relationships and conservative source/platform path rules. It fails closed for unknown paths, missing metadata or unavailable diff evidence. Work item **QA-001** remains open for richer source-to-test mapping, dependency-graph coverage and historical diff replay before any conditional job selection is enabled.
 
 ## Test layers
 
