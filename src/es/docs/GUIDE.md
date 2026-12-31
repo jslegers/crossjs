@@ -31,6 +31,10 @@ console.log(result);
 
 Installation is explicit. Importing a fallback function alone does not modify built-ins; installers only fill missing capabilities unless their options request otherwise.
 
+## Relationship to shared utilities
+
+The ES component implements ECMAScript language and built-in compatibility features. It should not become a home for general numerical arrays, tensor abstractions, dataframes or host-specific acceleration. Feature-neutral algorithms and data structures belong in `crossjs/util`; runtime-specific bindings belong in `crossjs/node` or `crossjs/web`. Keep ES fallbacks independently importable and free of accidental dependencies on optional compute providers.
+
 ## Feature selection
 
 1. Check the [generated API reference](./API.md) for the module and its exports.
