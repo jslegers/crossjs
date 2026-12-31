@@ -1,6 +1,7 @@
 'use strict';
 const {NumericStorage}=require('./storage.cjs');
 const {NDArray}=require('./nd-array.cjs');
+const {castNumericArray}=require('./dtype.cjs');
 function indexOf(i,n){if(!Number.isInteger(i))throw new TypeError('index must be an integer');i=i<0?i+n:i;if(i<0||i>=n)throw new RangeError('index out of range');return i;}
 /**
  * Nullable typed column with a separate null mask and zero-copy NDArray interop.
@@ -24,6 +25,13 @@ class Column {
   set(i,v){if(this.readonly)throw new TypeError('column is read-only');i=indexOf(i,this.length);const m=this.maskOffset+i*this.maskStride;if(v==null)this.nullMask[m]=1;else{this.data[this.offset+i*this.stride]=v;this.nullMask[m]=0;}return this;}
   get nullCount(){let n=0;for(let i=0;i<this.length;i++)n+=this.nullMask[this.maskOffset+i*this.maskStride]?1:0;return n;}
   slice(start=0,end=this.length,step=1){if(![start,end,step].every(Number.isInteger)||step<=0)throw new RangeError('invalid slice');start=start<0?Math.max(this.length+start,0):Math.min(start,this.length);end=end<0?Math.max(this.length+end,0):Math.min(end,this.length);const length=Math.max(0,Math.ceil((end-start)/step));return new Column(this.storage,{name:this.name,offset:this.offset+start*this.stride,stride:this.stride*step,length,nullMask:this.nullMask,maskOffset:this.maskOffset+start*this.maskStride,maskStride:this.maskStride*step,readonly:this.readonly});}
+  astype(dtype,options={}) {
+    if(!options||typeof options!=='object'||Array.isArray(options))throw new TypeError('options must be an object');
+    const values=new this.data.constructor(this.length),mask=new Uint8Array(this.length);
+    for(let i=0;i<this.length;i++){const value=this.get(i);if(value===null)mask[i]=1;else values[i]=value;}
+    const converted=castNumericArray(values,dtype,{sourceDType:this.dtype,casting:options.casting===undefined?'unsafe':options.casting});
+    return new Column(converted,{name:this.name,nullMask:mask});
+  }
   toNDArray(options={}){if(this.nullCount&&options.nulls!=='zero')throw new TypeError('column contains nulls; use { nulls: "zero" }');if(!this.nullCount&&!options.copy)return new NDArray(this.storage,[this.length],{offset:this.offset,strides:[this.stride],readonly:this.readonly});const out=NumericStorage.allocate(this.length,{dtype:this.dtype});for(let i=0;i<this.length;i++)out.data[i]=this.get(i)??(options.fillValue??0);return new NDArray(out,[this.length]);}
   toArray(){return Array.from({length:this.length},(_,i)=>this.get(i));}
   toJSON(){return {name:this.name,dtype:this.dtype,values:this.toArray()};}
