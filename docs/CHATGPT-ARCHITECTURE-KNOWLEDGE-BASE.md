@@ -330,6 +330,18 @@ The following edges were re-read directly from current source files; this is a f
 
 **Verification:** Both implementations and test were fetched back from the branch. Runtime tests and generated-artifact checks have not run; status remains NOT RUN.
 
+
+### F-ARCH-012 — Table joins matched missing (`undefined`) keys
+
+**Status:** Fixed in source; runtime verification pending  
+**Severity:** Medium (data semantics).
+
+**Evidence:** The table join implementation excluded explicit `null` keys from matching but allowed `undefined` keys into the right-side hash buckets and left-side lookup. Since `undefined` is CrossJS's distinct missing state, two missing keys could match each other in an inner join, contrary to the established missing-value semantics and unlike the deliberate null-key handling.
+
+**Change:** Both left and right join-key guards now treat null and undefined as non-matchable. Full/right outer joins still preserve unmatched source rows and their missing key values. Updated CJS and generated ESM implementations. Added regression coverage for inner and full joins in the existing ESM/CommonJS test matrix.
+
+**Verification:** Source and test files fetched back from the branch. Runtime tests and generated-artifact checks have not run; status remains NOT RUN.
+
 ## 14. Prioritized architecture-audit sequence
 
 1. **P0 — Validate public package target resolution.** Run the existing target audit after build:gltf, inspect its generated report and distinguish tracked source files from generated outputs. Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
