@@ -104,3 +104,16 @@ test('CJS tensor interchange crosses worker boundary into an independent ESM ins
   assert.deepEqual(result.shape, [3]);
   assert.equal(source.data.buffer.byteLength, 0);
 });
+
+test('worker interchange preserves non-zero typed-array byte offsets for borrowed subarray storage', async () => {
+  const backing = new Float32Array([90, 91, 12, 13, 14, 92]);
+  const source = Tensor.from(backing.subarray(2, 5), [3]);
+  const exported = source.toInterchange({ copy: false });
+  assert.equal(exported.descriptor.storage.byteOffset, 2 * Float32Array.BYTES_PER_ELEMENT);
+  assert.equal(exported.descriptor.layout.byteOffset, 2 * Float32Array.BYTES_PER_ELEMENT);
+  const result = await runWorker({ descriptor: exported.descriptor, mutate: false }, exported.transferList);
+  assert.deepEqual(result.before, [12, 13, 14]);
+  assert.deepEqual(result.after, [12, 13, 14]);
+  assert.equal(result.layout.byteOffset, 0);
+  assert.equal(source.data.buffer.byteLength, 0);
+});
