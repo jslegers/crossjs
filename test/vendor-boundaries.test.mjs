@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const root = new URL('../', import.meta.url);
 const vendorManifest = JSON.parse(readFileSync(new URL('../vendor/package.json', import.meta.url), 'utf8'));
 const forbiddenPackages = [
     '@linked-db/linked-ql',
