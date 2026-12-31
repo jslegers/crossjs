@@ -105,7 +105,8 @@
         "CPU versus WebGPU device residency",
         "tokenizer input/output conventions",
         "model input/output names and shapes",
-        "browser and Node capability differences"
+        "browser and Node capability differences",
+        "Tensor public surface exposes type, dims, data and location; the current conformance suite does not yet execute the optional Transformers.js runtime"
       ]
     },
     {
@@ -132,6 +133,10 @@
         "dtype support and promotion",
         "ownership and lifetime",
         "explicit host/device transfers"
+      ],
+      "validation": "conformance/tensor-interchange/reference-fixtures.json; test/util/tensor-interoperability-conformance.test.mjs",
+      "testedSurface": [
+        "float32 CPU shape, element strides, storage_offset, logical values, contiguous and non-contiguous views, zero-stride expanded views, scalars and empty tensors"
       ]
     },
     {
@@ -158,6 +163,13 @@
         "broadcasting semantics",
         "view versus copy behavior",
         "Python bridge and buffer protocol boundaries"
+      ],
+      "validation": "conformance/tensor-interchange/reference-fixtures.json; test/util/tensor-interoperability-conformance.test.mjs",
+      "testedSurface": [
+        "float32 CPU shape, element strides, storage offset, logical values, contiguous and non-contiguous views, zero-stride broadcasts, scalars and empty arrays"
+      ],
+      "knownDifferences": [
+        "negative-stride views are not currently representable by CrossJS NDArray"
       ]
     },
     {
