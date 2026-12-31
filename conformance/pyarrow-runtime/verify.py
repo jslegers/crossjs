@@ -25,29 +25,47 @@ const input = JSON.parse(await new Promise((resolve, reject) => {
 }));
 const encode = value => ({
   ...value,
-  buffers: value.buffers.map(buffer => buffer ? Buffer.from(buffer.buffer, buffer.byteOffset, buffer.byteLength).toString('base64') : null)
+  buffers: value.buffers.map(buffer => buffer
+    ? Buffer.from(buffer.buffer, buffer.byteOffset, buffer.byteLength).toString('base64')
+    : null)
 });
 const decode = entry => ({
   ...entry,
-  buffers: entry.buffers.map(value => value === null ? null : Uint8Array.from(Buffer.from(value, 'base64')))
+  buffers: entry.buffers.map(value => value === null
+    ? null
+    : Uint8Array.from(Buffer.from(value, 'base64')))
 });
 if (input.mode === 'export') {
   const output = {};
   for (const [name, T] of [['esm', Table], ['cjs', CjsTable]]) {
-    const table = T.fromRows([{ value: 1 }, { value: null }, { value: NaN }, { value: 4 }], { dtypes: { value: 'float32' } });
+    const table = T.fromRows([
+      { value: 1, label: 'alpha' },
+      { value: null, label: null },
+      { value: NaN, label: 'λ/geo' },
+      { value: 4, label: 'omega' }
+    ], { dtypes: { value: 'float32' } });
     const descriptor = table.toArrowBuffers();
-    output[name] = { field: descriptor.schema.fields[0], entry: encode(descriptor.columns[0]) };
+    output[name] = {
+      fields: descriptor.schema.fields,
+      columns: descriptor.columns.map(encode)
+    };
   }
   process.stdout.write(JSON.stringify(output));
 } else if (input.mode === 'import') {
   const descriptor = {
-    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: input.entry.length,
-    schema: { fields: [input.field] }, columns: [decode(input.entry)]
+    format: 'crossjs.arrow-buffer-table', version: 1,
+    rowCount: input.rowCount,
+    schema: { fields: input.fields },
+    columns: input.columns.map(decode)
   };
   const output = {};
   for (const [name, T] of [['esm', Table], ['cjs', CjsTable]]) {
-    const values = T.fromArrowBuffers(descriptor).column('value').toArray();
-    output[name] = values.map(value => Number.isNaN(value) ? 'NaN' : value);
+    const table = T.fromArrowBuffers(descriptor);
+    output[name] = {};
+    for (const column of table.names) {
+      output[name][column] = table.column(column).toArray()
+        .map(value => Number.isNaN(value) ? 'NaN' : value);
+    }
   }
   process.stdout.write(JSON.stringify(output));
 } else throw new Error('unknown mode');
@@ -64,49 +82,87 @@ def node(payload: dict) -> dict:
     )
     return json.loads(completed.stdout)
 
-def b64(buffer) -> str | None:
+
+def decode_buffers(entry: dict):
+    import pyarrow as pa
+    return [
+        None if value is None else pa.py_buffer(base64.b64decode(value))
+        for value in entry["buffers"]
+    ]
+
+
+def encode_buffer(buffer) -> str | None:
     return None if buffer is None else base64.b64encode(buffer).decode("ascii")
 
-def main() -> None:
-    import pyarrow as pa
 
-    # CrossJS -> PyArrow: validity and valid NaN must remain distinct.
+def check_crossjs_exports(pa) -> None:
     exported = node({"mode": "export"})
     for runtime in ("esm", "cjs"):
-        field = exported[runtime]["field"]
-        entry = exported[runtime]["entry"]
-        assert field["type"] == {"name": "floatingpoint", "precision": "SINGLE"}
-        validity, values = [None if item is None else base64.b64decode(item) for item in entry["buffers"]]
+        fields = {field["name"]: field for field in exported[runtime]["fields"]}
+        columns = {column["name"]: column for column in exported[runtime]["columns"]}
+
+        numeric = columns["value"]
+        assert fields["value"]["type"] == {
+            "name": "floatingpoint", "precision": "SINGLE"
+        }
         array = pa.Array.from_buffers(
-            pa.float32(), entry["length"],
-            [pa.py_buffer(validity) if validity is not None else None, pa.py_buffer(values)],
-            null_count=entry["nullCount"], offset=entry.get("offset", 0),
+            pa.float32(), numeric["length"], decode_buffers(numeric),
+            null_count=numeric["nullCount"], offset=numeric.get("offset", 0),
         )
         assert array[0].as_py() == 1.0
         assert not array[1].is_valid
         assert array[2].is_valid and math.isnan(array[2].as_py())
         assert array[3].as_py() == 4.0
 
-    # PyArrow -> CrossJS: use a sliced vector with a non-zero logical offset.
-    source = pa.array([99.0, 1.0, None, float("nan"), 99.0], type=pa.float32()).slice(1, 3)
-    buffers = source.buffers()
-    payload = {
-        "mode": "import",
-        "field": {
-            "name": "value", "nullable": True,
-            "type": {"name": "floatingpoint", "precision": "SINGLE"},
-        },
-        "entry": {
-            "name": "value", "length": len(source), "offset": source.offset,
-            "nullCount": source.null_count,
-            "buffers": [b64(buffers[0]), b64(buffers[1])],
-        },
-    }
-    imported = node(payload)
-    expected = [1.0, None, "NaN"]
+        text = columns["label"]
+        assert fields["label"]["type"] == {"name": "utf8"}
+        labels = pa.Array.from_buffers(
+            pa.string(), text["length"], decode_buffers(text),
+            null_count=text["nullCount"], offset=text.get("offset", 0),
+        )
+        assert labels.to_pylist() == ["alpha", None, "λ/geo", "omega"]
+
+
+def check_pyarrow_imports(pa) -> None:
+    numeric = pa.array(
+        [99.0, 1.0, None, float("nan"), 4.0, 99.0], type=pa.float32()
+    ).slice(1, 4)
+    strings = pa.array(
+        ["skip", "alpha", None, "λ/geo", "omega", "skip"], type=pa.string()
+    ).slice(1, 4)
+    assert numeric.offset == strings.offset == 1
+
+    fields = [
+        {"name": "value", "nullable": True,
+         "type": {"name": "floatingpoint", "precision": "SINGLE"}},
+        {"name": "label", "nullable": True, "type": {"name": "utf8"}},
+    ]
+    columns = []
+    for name, array in (("value", numeric), ("label", strings)):
+        columns.append({
+            "name": name, "length": len(array), "offset": array.offset,
+            "nullCount": array.null_count,
+            "buffers": [encode_buffer(buffer) for buffer in array.buffers()],
+        })
+
+    imported = node({
+        "mode": "import", "rowCount": 4, "fields": fields, "columns": columns
+    })
+    expected = {"value": [1.0, None, "NaN", 4.0],
+                "label": ["alpha", None, "λ/geo", "omega"]}
     assert imported["esm"] == expected, imported["esm"]
     assert imported["cjs"] == expected, imported["cjs"]
-    print("PyArrow runtime conformance: PASS (ESM/CJS, null vs NaN, sliced offset)")
+
+
+def main() -> None:
+    import pyarrow as pa
+
+    print(f"PyArrow {pa.__version__}: validating CrossJS ESM/CommonJS exports")
+    check_crossjs_exports(pa)
+    print("PyArrow: validating sliced numeric and UTF-8 imports")
+    check_pyarrow_imports(pa)
+    print("PyArrow runtime conformance: PASS")
+
 
 if __name__ == "__main__":
     main()

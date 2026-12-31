@@ -327,8 +327,8 @@
         "CrossJS exports and Apache Arrow JS 21.2.0 Vector consumption for float32 values, validity bitmaps, null versus valid NaN, UTF-8 values and validity",
         "CrossJS imports Apache Arrow JS sliced float32 vectors with non-zero offsets",
         "CrossJS chunked-column and record-batch descriptors are independently consumable as Arrow JS primitive vectors",
-        "Existing ESM/CommonJS tests cover the CrossJS implementation; Apache Arrow JS is installed only in CI as an ephemeral test dependency",
-        "PyArrow runtime round-trip for float32 validity and valid NaN, including ESM/CommonJS export and sliced non-zero-offset import; PyArrow is installed only in CI as an ephemeral dependency"
+        "Bidirectional primitive float32 and UTF-8 buffer exchange against PyArrow 23.0.1, including null versus valid NaN and sliced arrays with non-zero offsets; exercised through both ESM and CommonJS Table implementations",
+        "Apache Arrow JS and PyArrow are installed only in dedicated CI jobs as ephemeral conformance dependencies; no external runtime dependencies are introduced"
       ]
     },
     {
