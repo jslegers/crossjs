@@ -405,12 +405,12 @@ function createProjection(options) {
       lat = phi0 + dy;
       lon = lambda0 + dx / Math.max(Math.cos(lat), 1e-6);
       for (let i = 0; i < 15; i++) {
-        const projected = forward([toDegrees(lon, 'degree'), toDegrees(lat, 'degree')]);
+        const projected = forward([toDegrees(lon, options.angularUnit || 'degree'), toDegrees(lat, options.angularUnit || 'degree')]);
         const rx = projected[0] - x, ry = projected[1] - y;
         if (Math.max(Math.abs(rx), Math.abs(ry)) < 1e-7) break;
         const h = 1e-7;
-        const px = forward([toDegrees(lon + h, 'degree'), toDegrees(lat, 'degree')]);
-        const py = forward([toDegrees(lon, 'degree'), toDegrees(lat + h, 'degree')]);
+        const px = forward([toDegrees(lon + h, options.angularUnit || 'degree'), toDegrees(lat, options.angularUnit || 'degree')]);
+        const py = forward([toDegrees(lon, options.angularUnit || 'degree'), toDegrees(lat + h, options.angularUnit || 'degree')]);
         const j11 = (px[0] - projected[0]) / h, j21 = (px[1] - projected[1]) / h;
         const j12 = (py[0] - projected[0]) / h, j22 = (py[1] - projected[1]) / h;
         const det = j11 * j22 - j12 * j21;
