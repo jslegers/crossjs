@@ -279,6 +279,19 @@ export declare class Column {
 }
 
 export type TableAggregateOperation = 'count' | 'sum' | 'mean' | 'min' | 'max';
+/** Structural contract shared by numeric Column and primitive-value Table columns. */
+export interface TableColumn<T = unknown> {
+  readonly name: string | null;
+  readonly length: number;
+  readonly dtype: string;
+  readonly readonly: boolean;
+  readonly nullCount: number;
+  readonly missingCount: number;
+  get(index: number): T | null | undefined;
+  set(index: number, value: T | null | undefined): this;
+  slice(start?: number, end?: number, step?: number): TableColumn<T>;
+  toArray(): Array<T | null | undefined>;
+}
 export interface TableAggregateSpec { column: string; op?: TableAggregateOperation; }
 export interface TableSortSpec { column: string; direction?: 'asc' | 'desc'; nulls?: 'first' | 'last'; }
 export interface TableGroup { key: unknown; table: Table; }
@@ -360,18 +373,18 @@ export declare class TableIndex {
 }
 
 export declare class Table {
-  constructor(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> });
+  constructor(columns: Record<string, Column | Iterable<unknown>> | Map<string, Column | Iterable<unknown>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> });
   static fromColumns(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
-  static fromRows(rows: Array<Record<string, number | null | undefined>>, options?: { dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
+  static fromRows(rows: Array<Record<string, unknown>>, options?: { dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
   static fromJSON(value: unknown, options?: unknown): Table;
   static fromCSV(text: string, options?: { delimiter?: string }): Table;
   readonly rowCount: number; readonly columnCount: number; readonly names: readonly string[]; readonly readonly: boolean; readonly index: TableIndex;
   positionOf(label: TableIndexLabel): number; positionsOf(label: TableIndexLabel): number[]; loc(label: TableIndexLabel): Table;
-  has(name: string): boolean; column(name: string): Column; get(rowIndex: number, name: string): number | null | undefined;
-  row(rowIndex: number): Record<string, number | null | undefined>; toRows(): Array<Record<string, number | null | undefined>>;
+  has(name: string): boolean; column(name: string): TableColumn; get(rowIndex: number, name: string): unknown;
+  row(rowIndex: number): Record<string, unknown>; toRows(): Array<Record<string, unknown>>;
   select(names: string[]): Table; drop(names: string | string[]): Table; slice(start?: number, end?: number, step?: number): Table;
-  filter(predicate: (row: Record<string, number | null | undefined>, index: number) => unknown): Table;
-  withColumn(name: string, values: Column | Iterable<number | null | undefined>, options?: { dtype?: NDArrayDType }): Table;
+  filter(predicate: (row: Record<string, unknown>, index: number) => unknown): Table;
+  withColumn(name: string, values: Column | Iterable<unknown>, options?: { dtype?: NDArrayDType }): Table;
   rename(mapping: Record<string, string>): Table; groupBy(keys: string | string[]): TableGroup[];
   aggregate(specs: Record<string, TableAggregateSpec>, options?: { by?: string | string[] }): Table;
   sortBy(specs: string | TableSortSpec | Array<string | TableSortSpec>, options?: { nulls?: 'first' | 'last' }): Table;
