@@ -8,15 +8,17 @@
     "repo": "https://github.com/web-platform-tests/wpt.git",
     "commit": "4378c3e713109490b461bad9999854726685d015",
     "sparse": [
-      "url",
-      "streams",
-      "fetch",
       "FileAPI",
-      "encoding",
-      "dom/abort",
-      "resources",
       "common",
-      "interfaces"
+      "dom/abort",
+      "encoding",
+      "fetch",
+      "html/webappapis/structured-clone",
+      "interfaces",
+      "resources",
+      "streams",
+      "url",
+      "xhr"
     ]
   }
 }
