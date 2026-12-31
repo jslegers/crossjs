@@ -23,7 +23,7 @@ class Column {
   }
   static from(values,options={}) { const a=Array.from(values),s=NumericStorage.allocate(a.length,{dtype:options.dtype||'float64'}),mask=new Uint8Array(a.length); for(let i=0;i<a.length;i++){if(a[i]==null)mask[i]=1;else s.data[i]=a[i];} return new Column(s,{name:options.name,nullMask:mask}); }
   static fromNDArray(a,options={}) { if(!(a instanceof NDArray)||a.rank!==1)throw new TypeError('expected a one-dimensional NDArray'); return new Column(a.storage,{name:options.name,offset:a.offset,stride:a.strides[0],length:a.shape[0],readonly:a.readonly}); }
-  get dtype(){return this.storage.dtype;} get data(){return this.storage.data;}
+  get dtype(){return this.storage.dtype;} get data(){return this.storage.data;} get memoryDomain(){return this.storage.memoryDomain;} get ownership(){return this.storage.ownership;}
   get(i){i=indexOf(i,this.length);return this.nullMask[this.maskOffset+i*this.maskStride]?null:this.data[this.offset+i*this.stride];}
   set(i,v){if(this.readonly)throw new TypeError('column is read-only');i=indexOf(i,this.length);const m=this.maskOffset+i*this.maskStride;if(v==null)this.nullMask[m]=1;else{this.data[this.offset+i*this.stride]=v;this.nullMask[m]=0;}return this;}
   get nullCount(){let n=0;for(let i=0;i<this.length;i++)n+=this.nullMask[this.maskOffset+i*this.maskStride]?1:0;return n;}
