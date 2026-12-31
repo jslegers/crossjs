@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
       - name: Test impact planner
-        run: node --test test/scripts/impact/plan-ci.test.cjs
+        run: node --test test/scripts/impact/*.test.cjs
       - name: Generate explainable CI impact plan
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -55,10 +55,28 @@ jobs:
           ];
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n'));
           NODE
+      - name: Replay historical impact plans against full CI evidence
+        run: node scripts/impact/replay-history.cjs > reports/ci-impact-history-replay.json
+      - name: Summarize historical impact replay
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const report = JSON.parse(fs.readFileSync('reports/ci-impact-history-replay.json', 'utf8'));
+          const lines = [
+            '## Historical impact replay',
+            '',
+            '- Entries: **' + report.entries.length + '**',
+            '- Result: **' + (report.passed ? 'PASS' : 'FAIL') + '**',
+            ...report.entries.map(entry => '- ' + entry.id + ': ' + (entry.passed ? 'PASS' : 'FAIL') + ' (' + entry.changedFileCount + ' changed files; ' + entry.selectedJobs.length + ' selected jobs; ' + entry.focusedTests.length + ' focused tests)')
+          ];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\\n') + '\\n');
+          NODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ci-impact-plan-${{ github.run_id }}
-          path: reports/ci-impact-plan.json
+          path: |
+            reports/ci-impact-plan.json
+            reports/ci-impact-history-replay.json
           if-no-files-found: error
           retention-days: 14
   documentation:
