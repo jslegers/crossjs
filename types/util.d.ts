@@ -280,6 +280,7 @@ export declare class Column {
 
 export type TableAggregateOperation = 'count' | 'sum' | 'mean' | 'min' | 'max';
 /** Structural contract shared by numeric Column and primitive-value Table columns. */
+export type TableDType = NDArrayDType | 'string' | 'boolean' | 'date' | 'bigint' | 'mixed';
 export interface TableColumn<T = unknown> {
   readonly name: string | null;
   readonly length: number;
@@ -373,7 +374,7 @@ export declare class TableIndex {
 }
 
 export declare class Table {
-  constructor(columns: Record<string, Column | Iterable<unknown>> | Map<string, Column | Iterable<unknown>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> });
+  constructor(columns: Record<string, Column | Iterable<unknown>> | Map<string, Column | Iterable<unknown>>, options?: { rowCount?: number; dtypes?: Record<string, TableDType>; index?: TableIndex | Iterable<TableIndexLabel> });
   static fromColumns(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
   static fromRows(rows: Array<Record<string, unknown>>, options?: { dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
   static fromJSON(value: unknown, options?: unknown): Table;
@@ -384,7 +385,7 @@ export declare class Table {
   row(rowIndex: number): Record<string, unknown>; toRows(): Array<Record<string, unknown>>;
   select(names: string[]): Table; drop(names: string | string[]): Table; slice(start?: number, end?: number, step?: number): Table;
   filter(predicate: (row: Record<string, unknown>, index: number) => unknown): Table;
-  withColumn(name: string, values: Column | Iterable<unknown>, options?: { dtype?: NDArrayDType }): Table;
+  withColumn(name: string, values: Column | Iterable<unknown>, options?: { dtype?: TableDType }): Table;
   rename(mapping: Record<string, string>): Table; groupBy(keys: string | string[]): TableGroup[];
   aggregate(specs: Record<string, TableAggregateSpec>, options?: { by?: string | string[] }): Table;
   sortBy(specs: string | TableSortSpec | Array<string | TableSortSpec>, options?: { nulls?: 'first' | 'last' }): Table;
