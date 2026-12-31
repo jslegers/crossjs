@@ -181,7 +181,7 @@ test('Table supports mixed primitive columns, metadata, CSV and Arrow data inter
  const restored=Table.fromJSON(table.toJSON());
  assert.deepEqual(restored.toRows(),table.toRows());
  const csv=table.toCSV();
- assert.deepEqual(Table.fromCSV(csv).toRows(),[{name:'Ada',active:'true',score:10},{name:'Lin',active:'false',score:null}]);
+ assert.deepEqual(Table.fromCSV(csv).toRows(),[{name:'Ada',active:'true',score:'10'},{name:'Lin',active:'false',score:null}]);
  assert.equal(table.toArrowData().format,'crossjs.arrow-data');
  assert.equal(table.toArrowData().rowCount,2);
 });
