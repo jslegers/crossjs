@@ -2893,4 +2893,5 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/geodesy` | types: `./types/util-geodesy.d.ts`<br>require: `./src/util/geodesy.cjs`<br>import: `./src/util/geodesy.mjs` |
 | `./util/quadtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/quadtree.cjs`<br>import: `./src/util/quadtree.mjs` |
 | `./util/rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/rtree.cjs`<br>import: `./src/util/rtree.mjs` |
+| `./util/rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/rtree.cjs`<br>import: `./src/util/rtree.mjs` |
 | `./util/packed-rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/packed-rtree.cjs`<br>import: `./src/util/packed-rtree.mjs` |
