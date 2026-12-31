@@ -16,6 +16,7 @@ Use each source for the question it can actually answer:
 | Inline `@publicApi` JSDoc and generated `docs/API.md` | Documented API names, signatures, source paths and package export inventory | Runtime availability in every host or behavioral completeness |
 | `compatibility.json` and generated `FEATURES.md` | Registry status and detection metadata for ECMAScript/Node/Web compatibility feature IDs | Test coverage or complete specification conformance; external ecosystem adapters use separate inventories |
 | `reports/public-api-audit.json` and generated Markdown | Per-package-export targets, runtime conditions, declaration targets, test-map associations and review signals | Assertion-level coverage or semantic completeness |
+| `conformance/audit-catalog.json` and `reports/audit-integrity.*` | Audit scope, command wiring, evidence paths, test files and CI-job references | Correctness of the audit algorithms or sufficiency of their assertions |
 | `conformance/luciad-api-inventory.json` | LuciadRIA API compatibility scope, domain inventory and planned status | Existing Luciad implementation or symbol-complete inventory until explicitly populated |
 | `conformance/api-test-map.json` | Current API-area-to-test-file associations | That each symbol or branch is asserted by those tests |
 | Tests under `test/` | Behaviors actually exercised by those test cases | Untested behavior, other runtime versions, or universal compatibility |
@@ -56,11 +57,11 @@ are covered.
 
 Run `npm run audit:api` to generate `reports/public-api-audit.md` and its JSON counterpart. The report resolves package export conditions and wildcard targets, maps implementation and declaration files, links generated JSDoc symbols where source paths match, records runtime requirements and test-file associations, and scans public targets for TODO/FIXME, explicit not-implemented errors and stub markers.
 
-A test-file association does not establish assertion-level coverage; a TODO/stub match is a review signal rather than proof of a defect; and runtime requirements inferred from package conditions are not a complete device/permission matrix. This first pass is an entrypoint-to-source audit, not yet a dynamic comparison of every runtime CJS/ESM exported symbol. Runtime export-symbol probing and browser-condition runtime probing remain follow-on audit work.
+A test-file association does not establish assertion-level coverage; a TODO/stub match is a review signal rather than proof of a defect; and runtime requirements inferred from package conditions are not a complete device/permission matrix. Runtime export-symbol probing now exists as a separate audit, and real-browser export importability is checked by the Playwright API accuracy workflow. These remain separate evidence layers: the Node browser-condition probe is not a real browser test, and export-name equality is not behavioral equivalence.
 
 ## Package surface map
 
-The package currently declares 190 package export keys. The generated
+The package currently declares 193 package export keys. The generated
 [API reference](./API.md) is the authoritative exhaustive list of export names
 and their CJS, ESM, browser, and type targets. The table below groups the
 important entry points by implementation boundary.
@@ -230,6 +231,7 @@ Remaining work:
 | `npm run test:api:browser -- <engine>` | Imports every explicit browser-conditioned package target in Chromium, Firefox or WebKit and compares named exports for fully resolved browser declaration graphs | Behavioral equivalence, complete external Node.js declaration resolution, host permission behavior or standards conformance |
 | `npm run audit:api` | Every declared package export has resolvable conditional targets; source/type/runtime/test/JSDoc associations and placeholder review signals are reported | Runtime symbol parity, assertion-level coverage or semantic completeness |
 | `npm run audit:exports` | Isolated Node probes for eligible CJS/ESM targets, explicit browser-condition resolution under Node, runtime export-name comparisons and classified load failures | Real browser execution, declaration parity, behavioral equivalence or semantic completeness |\n| `npm run audit:declarations` | Named-export inventory parity for the browser-conditioned `crossjs/util` root declaration and ESM runtime entry point | All package subpaths, recursive declaration graphs, signatures, overloads, type relationships or behavior |
+| `npm run audit:integrity` | Verifies the audit catalog's unique IDs, npm command wiring, evidence-file references, test declarations and CI-job names | Audit algorithm correctness, assertion adequacy or semantic completeness |
 | `npm run docs:verify` | Regenerated documentation matches tracked generated docs and links are valid | That prose accurately describes every runtime edge case |
 | `npm run test:util` | Utility test suite | Untested numerical/data combinations or production performance |
 | `npm run test:web` | Web test suite | Every browser/version/provider combination |
