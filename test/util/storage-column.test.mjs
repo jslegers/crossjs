@@ -980,3 +980,22 @@ test('TableIndex is exported from Node, browser and CommonJS utility namespaces'
   assert.equal(browserUtilNamespace.TableIndex, TableIndex);
   assert.equal(commonjsUtilNamespace.TableIndex, commonjsTableIndex);
 });
+
+test('Arrow-imported read-only value columns remain read-only after table slicing in ESM and CJS', () => {
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const source = T.fromRows([
+      { name: 'Ada', active: true },
+      { name: 'Grace', active: false }
+    ]);
+    const readonly = T.fromArrowBuffers(source.toArrowBuffers(), { readonly: true });
+    assert.equal(readonly.column('name').readonly, true, label);
+    assert.throws(() => readonly.column('name').set(0, 'changed'), /read-only/, label);
+
+    const sliced = readonly.slice(0, 1);
+    assert.equal(sliced.column('name').readonly, true, label);
+    assert.equal(sliced.column('active').readonly, true, label);
+    assert.equal(sliced.readonly, true, label);
+    assert.throws(() => sliced.column('name').set(0, 'changed'), /read-only/, label);
+    assert.throws(() => sliced.column('active').set(0, false), /read-only/, label);
+  }
+});
