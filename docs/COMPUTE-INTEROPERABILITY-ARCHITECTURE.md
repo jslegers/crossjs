@@ -255,3 +255,8 @@ Rendering APIs own graphics resources and synchronization; numerical APIs own lo
 Every public addition requires CJS/ESM parity, TypeScript declarations, API documentation, focused tests and an executable example where appropriate. Performance claims require reproducible benchmarks that report runtime, hardware/backend, data size, warm-up, transfers and allocation behavior. Correctness tests must compare accelerated results with the JavaScript reference implementation within documented dtype-specific tolerances.
 
 Coverage thresholds remain enforced. Do not exclude new core code from coverage to make a milestone pass.
+
+
+## Canonical dtype and memory contract
+
+The shared data layer uses one dtype registry across numerical storage, multidimensional arrays and numeric columns. Host and shared memory domains, ownership, read-only state, contiguity and alignment are explicit metadata rather than assumptions. See [DATA-MEMORY-CONTRACT.md](DATA-MEMORY-CONTRACT.md) for the contract and its current limitations.
