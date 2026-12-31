@@ -1,6 +1,7 @@
 'use strict';
 const { NDArray } = require('../nd-array.cjs');
 const { NumericStorage } = require('../storage.cjs');
+const { dtypeForTypedArray } = require('../dtype.cjs');
 
 function unwrap(value) {
   return value instanceof Tensor ? value.array : value;
@@ -42,6 +43,10 @@ class Tensor {
     const data = value.data;
     if (!Array.isArray(data) && !(ArrayBuffer.isView(data) && !(data instanceof DataView))) {
       throw new TypeError('Transformers.js tensor data must be an array or typed array');
+    }
+    const actualDType = ArrayBuffer.isView(data) ? dtypeForTypedArray(data) : undefined;
+    if (actualDType && actualDType !== value.type) {
+      throw new TypeError('Transformers.js tensor type does not match its typed-array data');
     }
     let size = 1;
     for (const dimension of value.dims) {
