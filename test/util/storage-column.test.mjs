@@ -222,6 +222,22 @@ test(label + ': Table preserves row counts for empty schemas',()=>{
 });
 
 
+test(label + ': Table sorting treats null and missing as stable nullish values and orders NaN consistently', () => {
+ const table = Table.fromRows([
+  { key: undefined, id: 'missing-a' },
+  { key: 2, id: 'two' },
+  { key: NaN, id: 'nan-a' },
+  { key: null, id: 'null' },
+  { key: 1, id: 'one' },
+  { key: NaN, id: 'nan-b' },
+  { key: undefined, id: 'missing-b' }
+ ], { dtypes: { key: 'float64' } });
+ const sorted = table.sortBy('key');
+ assert.deepEqual(sorted.column('id').toArray(), ['one', 'two', 'nan-a', 'nan-b', 'missing-a', 'null', 'missing-b']);
+ const nullFirst = table.sortBy({ column: 'key', nulls: 'first' });
+ assert.deepEqual(nullFirst.column('id').toArray(), ['missing-a', 'null', 'missing-b', 'one', 'two', 'nan-a', 'nan-b']);
+});
+ 
 test(label + ': Table grouping, null-aware aggregation, sorting and distinct preserve order',()=>{
  const table=Table.fromRows([{team:1,score:10},{team:2,score:null},{team:1,score:30},{team:2,score:20}]);
  assert.deepEqual(table.groupBy('team').map(group=>group.key),[1,2]);
