@@ -1582,6 +1582,14 @@ Create a unary accessor for a property path.
 **Source:** `src/util/object.cjs`
 
 Standalone object utilities.
+
+### Class: `PackedRTree`
+
+**Module:** `util.packed-rtree`
+**Source:** `src/util/packed-rtree.cjs`
+
+Immutable Hilbert-packed R-tree for static two-dimensional bounding boxes. Bounds use [minX, minY, maxX, maxY].
+
 ### Module: `util.protobufjs`
 
 **Module:** `util.protobufjs`
@@ -1609,13 +1617,6 @@ Standalone random utilities.
 **Source:** `src/util/packed-rtree.cjs`
 
 Immutable Hilbert-packed R-tree for static two-dimensional bounding boxes. Bounds use [minX, minY, maxX, maxY].
-
-### Class: `RTree`
-
-**Module:** `util.rtree`
-**Source:** `src/util/rtree.cjs`
-
-Dynamic two-dimensional R-tree for axis-aligned bounding boxes. Bounds are [minX, minY, maxX, maxY].
 
 ### Module: `util.storage`
 
