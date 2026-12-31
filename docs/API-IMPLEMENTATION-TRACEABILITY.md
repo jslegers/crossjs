@@ -108,7 +108,7 @@ root export is available from the browser root.
 
 The machine-readable
 [`conformance/api-test-map.json`](../conformance/api-test-map.json) currently
-maps 109 API areas to one or more test files. The generated
+maps 112 API areas to one or more test files. The generated
 [`reports/api-test-traceability.md`](../reports/api-test-traceability.md)
 is produced by `npm run test:traceability` when the report is generated.
 Treat the map as a set of test associations, not a coverage percentage.
