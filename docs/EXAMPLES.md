@@ -2,12 +2,12 @@
 
 Each maintained component has its own runnable examples directory and a companion documentation directory:
 
-| Component | API documentation | Examples | Example command |
-|---|---|---|---|
-| ECMAScript | [src/es/docs](../src/es/docs/) | [src/es/examples](../src/es/examples/) | `npm run examples:es` |
-| Node.js | [src/node/docs](../src/node/docs/) | [src/node/examples](../src/node/examples/) | `npm run examples:node` |
-| Web | [src/web/docs](../src/web/docs/) | [src/web/examples](../src/web/examples/) | `npm run examples:web` |
-| Utilities | [src/util/docs](../src/util/docs/) | [src/util/examples](../src/util/examples/) | `npm run examples:util` |
+| Component | Guide | API reference | Examples | Example command |
+|---|---|---|---|---|
+| ECMAScript | [Guide](../src/es/docs/GUIDE.md) | [API](../src/es/docs/API.md) | [Examples](../src/es/examples/README.md) | `npm run examples:es` |
+| Node.js | [Guide](../src/node/docs/GUIDE.md) | [API](../src/node/docs/API.md) | [Examples](../src/node/examples/README.md) | `npm run examples:node` |
+| Web | [Guide](../src/web/docs/GUIDE.md) | [API](../src/web/docs/API.md) | [Examples](../src/web/examples/README.md) | `npm run examples:web` |
+| Utilities | [Guide](../src/util/docs/GUIDE.md) | [API](../src/util/docs/API.md) | [Examples](../src/util/examples/README.md) | `npm run examples:util` |
 
 Run all examples with:
 
