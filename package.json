@@ -185,6 +185,16 @@
       "require": "./src/node/util.cjs",
       "import": "./src/node/util.mjs"
     },
+    "./node/util/types": {
+      "browser": {
+        "types": "./types/node-util-types-browser.d.ts",
+        "require": "./src/node/util-types-browser.cjs",
+        "import": "./src/node/util-types-browser.mjs"
+      },
+      "types": "./types/node-util-types.d.ts",
+      "require": "./src/node/util-types.cjs",
+      "import": "./src/node/util-types.mjs"
+    },
     "./node/os": {
       "browser": {
         "types": "./types/node-os-browser.d.ts",
@@ -242,6 +252,16 @@
       "types": "./types/node-fs.d.ts",
       "require": "./src/node/fs.cjs",
       "import": "./src/node/fs.mjs"
+    },
+    "./node/fs/promises": {
+      "browser": {
+        "types": "./types/node-fs-promises-browser.d.ts",
+        "require": "./src/node/fs-promises-browser.cjs",
+        "import": "./src/node/fs-promises-browser.mjs"
+      },
+      "types": "./types/node-fs-promises.d.ts",
+      "require": "./src/node/fs-promises.cjs",
+      "import": "./src/node/fs-promises.mjs"
     },
     "./runtime/persistent-fs": {
       "require": "./src/util/runtime/persistent-fs.cjs",
@@ -819,6 +839,16 @@
       "types": "./types/node-dns.d.ts",
       "require": "./src/node/dns.cjs",
       "import": "./src/node/dns.mjs"
+    },
+    "./node/dns/promises": {
+      "browser": {
+        "types": "./types/node-dns-promises-browser.d.ts",
+        "require": "./src/node/dns-promises-browser.cjs",
+        "import": "./src/node/dns-promises-browser.mjs"
+      },
+      "types": "./types/node-dns-promises.d.ts",
+      "require": "./src/node/dns-promises.cjs",
+      "import": "./src/node/dns-promises.mjs"
     },
     "./node/dgram": {
       "browser": {
