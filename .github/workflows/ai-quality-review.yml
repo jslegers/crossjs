@@ -63,6 +63,7 @@ jobs:
           token: ${{ github.token }}
         env:
           COPILOT_GITHUB_TOKEN: ${{ github.token }}
+          COPILOT_AUTO_UPDATE: 'false'
 
       - name: Validate review and enforce critical/high findings
         env:
