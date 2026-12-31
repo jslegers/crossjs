@@ -134,3 +134,33 @@ Acceptance:
 - Run tests where an execution environment is available; otherwise report NOT RUN.
 - Update this roadmap when findings are resolved, reprioritized or superseded by evidence.
 
+
+
+## Explicit multi-session TODO backlog
+
+The machine-readable registry at `docs/ROADMAP-WORK-REGISTRY.json` is the canonical task list and claim state. Each item below has a stable ID, scope, dependencies and acceptance criteria in that registry. Agents must claim an item there before implementation.
+
+| TODO ID | Priority | Work item | Dependencies |
+|---|---|---|---|
+| TS-022 | P1 | Complete declaration-to-runtime signature, overload, callback and return-value audit | TS-021 |
+| TS-023 | P1 | Define and apply the `unknown` / generics / structural types / bounded `any` policy | TS-022 |
+| DATA-001 | P1 | Audit dtype taxonomy, promotion, casting, precision and overflow | — |
+| DATA-002 | P1 | Audit shape, strides, views, broadcasting and indexing | — |
+| DATA-003 | P1 | Audit ownership, readonly, memory domains, transfer and lifetime | — |
+| DATA-004 | P1 | Audit null, missing, NaN and nullable semantics across operations | — |
+| DATA-005 | P2 | Audit temporal precision, timezone and high-precision timestamp requirements | — |
+| GRAPH-001 | P1 | Generate the complete static/dynamic dependency graph | — |
+| GIS-001 | P2 | Inventory geometry and CRS contracts against GIS requirements | — |
+| DF-001 | P2 | Inventory DataFrame, Series and index semantics against pandas/Polars concepts | DATA-004 |
+| SCI-001 | P2 | Inventory scientific-computing foundations against NumPy/SciPy concepts | DATA-001, DATA-002 |
+| ML-001 | P2 | Audit tensor and compute execution contracts | DATA-001, DATA-002, DATA-003 |
+
+This is a research and contract-audit backlog, not a declaration of ecosystem parity or a commitment to implement every upstream feature.
+
+## TypeScript compatibility rule
+
+TypeScript is a description layer over the JavaScript contract. Use custom structural types, generics, overloads, unions and `unknown` where they accurately model runtime behavior. A narrowly scoped `any` is permitted when the runtime is intentionally dynamic or the contract cannot honestly be represented more precisely; document why and avoid allowing it to spread. Never distort or change a valid JavaScript contract merely to make declarations easier to author or compile.
+
+## Agent coordination
+
+See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and [ROADMAP-WORK-REGISTRY.json](ROADMAP-WORK-REGISTRY.json) for live task status. A task is not owned until its registry claim succeeds. Expired claims are stale candidates and must be checked against recent commits and the live PR before reassignment.
