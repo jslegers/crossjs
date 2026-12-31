@@ -603,3 +603,16 @@ test('Arrow record-batch schema nullability is derived from the entire table', (
     assert.deepEqual(T.fromArrowRecordBatches(descriptor).column('value').toArray(), [1, 2, null, 4]);
   }
 });
+
+
+test('Arrow chunked import accepts a valid zero-chunk empty column', () => {
+  const descriptor = {
+    format: 'crossjs.arrow-chunked-table', version: 1, rowCount: 0,
+    schema: { fields: [{ name: 'value', nullable: false, type: { name: 'floatingpoint', precision: 'SINGLE' } }] },
+    columns: [{ name: 'value', length: 0, nullCount: 0, chunks: [] }]
+  };
+  const restored = Table.fromArrowChunkedBuffers(descriptor);
+  assert.equal(restored.rowCount, 0);
+  assert.equal(restored.column('value').dtype, 'float32');
+  assert.deepEqual(restored.column('value').toArray(), []);
+});
