@@ -95,7 +95,7 @@
     "test:util": "npm run build:gltf && node scripts/run-util-tests.cjs",
     "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
     "test:io": "npm run build:gltf && node --test test/io/*.test.mjs",
-    "test:vendor": "npm run build:gltf && npm run build:postgres-runtime && node --test test/vendor-boundaries.test.mjs test/postgres-isolation.test.mjs",
+    "test:vendor": "npm run build:gltf && npm run build:postgres-runtime && node --test test/vendor-boundaries.test.mjs test/postgres-isolation.test.mjs test/vendor-staging.test.mjs",
     "build:canvas": "node src/node/canvas/build.cjs",
     "test:canvas-native": "node --test test/native/canvas-cairo.mjs",
     "docs:components": "node scripts/generate-component-docs.cjs",
