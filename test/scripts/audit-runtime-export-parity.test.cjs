@@ -7,6 +7,7 @@ const {
  classifyFailure,
  normalizeRuntimeNames,
  isJavaScriptTarget,
+ mergeDefaultObjectNames,
  compareNames
 }=require('../../scripts/audit-runtime-export-parity.cjs');
 
@@ -33,6 +34,11 @@ test('export-name comparison reports symmetric differences deterministically',()
   equal:false,onlyLeft:['a','z'],onlyRight:['b']
  });
  assert.equal(compareNames(['a','b'],['b','a']).equal,true);
+});
+
+test('ESM default-object keys participate in CJS/ESM parity comparisons',()=>{
+ assert.deepEqual(mergeDefaultObjectNames(['default','named'],['named','extra']),['default','extra','named']);
+ assert.deepEqual(mergeDefaultObjectNames(['default'],[]),['default']);
 });
 
 test('only JavaScript package targets are sent to the runtime loader',()=>{
