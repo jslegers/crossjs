@@ -108,3 +108,12 @@ For every task, report:
 - The shared branch and existing PR receiving the commits.
 
 Keep the report concise and evidence-based.
+
+## Multi-agent roadmap coordination
+
+- Before starting roadmap implementation, read `docs/ROADMAP-WORKFLOW.md` and `docs/ROADMAP-WORK-REGISTRY.json`.
+- Claim exactly one available work item in the registry before editing. The registry claim is valid only after the GitHub update succeeds using the latest fetched blob SHA.
+- Respect dependencies, file scopes, lease expiry and heartbeat rules. A stale claim must be checked against recent commits and the current PR diff before being reclaimed.
+- Keep parallel implementation scopes disjoint. If a scope expands or overlaps another claim, stop and coordinate before editing.
+- Record completion evidence and the exact commit SHA in the registry and test-run ledger. Never leave abandoned claims marked active.
+- TypeScript declarations must accurately model the JavaScript runtime contract. Prefer generics, overloads, structural types and `unknown`; permit narrowly scoped, documented `any` where a more precise type would misrepresent intentionally dynamic runtime behavior. Do not distort runtime semantics to satisfy TypeScript.
