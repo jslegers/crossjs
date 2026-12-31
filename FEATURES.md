@@ -11,6 +11,10 @@
 | `es.core-js` | ecmascript | implemented | bundle-marker |
 | `es.function.bind` | ecmascript | partial | native-api |
 | `es.iterator-helpers` | ecmascript | partial | native-api |
+| `es.iterator.chunks` | ecmascript | planned | native-api |
+| `es.iterator.includes` | ecmascript | planned | native-api |
+| `es.iterator.join` | ecmascript | planned | native-api |
+| `es.iterator.windows` | ecmascript | planned | native-api |
 | `es.map.groupBy` | ecmascript | implemented | native-api |
 | `es.number.math` | ecmascript | partial | native-api |
 | `es.object.classic` | ecmascript | partial | native-api |
@@ -69,6 +73,10 @@ Each entry links its edition, normative specification clause, maintained CommonJ
 | `es.core-js` | multiple | [specification](https://github.com/zloirock/core-js) | `src/es/core-js.cjs` | — |
 | `es.function.bind` | ES5.1 | [specification](https://tc39.es/ecma262/#sec-15.3.4.5) | `src/es/function-bind.cjs` | — |
 | `es.iterator-helpers` | ES2025 | [specification](https://tc39.es/ecma262/#sec-iterator-helpers) | `src/es/iterator-helpers.cjs` | — |
+| `es.iterator.chunks` | ES2027 | [specification](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-iterator.prototype.chunks) | `undefined` | [`built-ins/Iterator/prototype/chunks`](https://github.com/tc39/test262/tree/3bdf15a6e251c469fea90cc613486b84272785a7/built-ins/Iterator/prototype/chunks) |
+| `es.iterator.includes` | ES2027 | [specification](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-iterator.prototype.includes) | `undefined` | [`built-ins/Iterator/prototype/includes`](https://github.com/tc39/test262/tree/3bdf15a6e251c469fea90cc613486b84272785a7/built-ins/Iterator/prototype/includes) |
+| `es.iterator.join` | ES2027 | [specification](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-iterator.prototype.join) | `undefined` | [`built-ins/Iterator/prototype/join`](https://github.com/tc39/test262/tree/3bdf15a6e251c469fea90cc613486b84272785a7/built-ins/Iterator/prototype/join) |
+| `es.iterator.windows` | ES2027 | [specification](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-iterator.prototype.windows) | `undefined` | [`built-ins/Iterator/prototype/windows`](https://github.com/tc39/test262/tree/3bdf15a6e251c469fea90cc613486b84272785a7/built-ins/Iterator/prototype/windows) |
 | `es.map.groupBy` | ES2024 | [specification](https://tc39.es/ecma262/#sec-map.groupby) | `src/es/map-group-by.cjs` | [`built-ins/Map/groupBy`](https://github.com/tc39/test262/tree/3bdf15a6e251c469fea90cc613486b84272785a7/built-ins/Map/groupBy) |
 | `es.number.math` | ES2015 | [specification](https://tc39.es/ecma262/#sec-number-objects) | `src/es/number-math.cjs` | — |
 | `es.object.classic` | ES5.1, ES2015, ES2017 | [specification](https://tc39.es/ecma262/#sec-properties-of-the-object-constructor) | `src/es/object-classic.cjs` | — |
