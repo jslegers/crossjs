@@ -233,3 +233,16 @@ console.log(index.collides([9, 9, 10, 10])); // false
 ```
 
 The packed index is built by sorting entry centers along a 16-bit Hilbert curve and grouping adjacent entries into a hierarchy. It is optimized for static data, not incremental updates. Search results are returned in tree traversal order, not guaranteed input order.
+
+### Spatial-index validation and benchmarks
+
+The spatial-index parity tests compare R-tree search results with a brute-force inclusive-intersection reference over deterministic generated datasets, exercise dynamic removal after splits, and compare Quadtree point queries with a brute-force filter. Run them with `npm run test:util`.
+
+A standalone build/query benchmark is available at `bench/util/spatial-indexes.mjs`:
+
+```sh
+node bench/util/spatial-indexes.mjs
+SPATIAL_BENCH_SIZE=50000 SPATIAL_BENCH_QUERIES=5000 node bench/util/spatial-indexes.mjs
+```
+
+The benchmark reports build and repeated-query wall-clock times for all three indexes. Results are environment-dependent; use identical Node.js versions, hardware and dataset sizes when comparing runs. The benchmark is diagnostic and does not impose brittle timing thresholds in CI.
