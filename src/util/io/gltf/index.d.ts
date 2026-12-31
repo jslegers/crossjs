@@ -19,4 +19,4 @@ export declare function updateVersion(gltf: Gltf1 | Gltf2): Gltf2;
 export declare function usesExtension(gltf: Gltf1 | Gltf2, extension: string): boolean;
 
 export type { ComponentReader, ForEachElementHandler };
-export type * from './upstream/SchemaTypes/index.js';
+export * from './upstream/SchemaTypes/index.js';
