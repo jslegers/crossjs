@@ -11,13 +11,15 @@ function unavailable(name) {
 function unsupported(name) { return function tlsUnavailable() { throw unavailable(name); }; }
 class TLSSocket { constructor() { throw unavailable('TLSSocket'); } }
 class Server { constructor() { throw unavailable('Server'); } }
+class SecureContext { constructor() { throw unavailable('SecureContext'); } }
 const api = {
-  TLSSocket, Server,
+  TLSSocket, Server, SecureContext,
   connect: unsupported('connect'),
   createServer: unsupported('createServer'),
   createSecureContext: unsupported('createSecureContext'),
   createSecurePair: unsupported('createSecurePair'),
   checkServerIdentity: unsupported('checkServerIdentity'),
+  convertALPNProtocols: unsupported('convertALPNProtocols'),
   getCiphers: unsupported('getCiphers'),
   getCACertificates: unsupported('getCACertificates'),
   setDefaultCACertificates: unsupported('setDefaultCACertificates'),

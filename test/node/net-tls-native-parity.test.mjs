@@ -36,19 +36,27 @@ test('Node tls entry points preserve the complete native module', () => {
 test('browser net and tls facades fail explicitly without opening sockets', async () => {
   const netFallback = await import('../../src/node/net-browser.mjs');
   const tlsFallback = await import('../../src/node/tls-browser.mjs');
-  for (const api of [netBrowser, netFallback]) {
+  for (const key of Object.keys(nativeNet).filter(key => !key.startsWith('_'))) {
+    assert.ok(key in netBrowser, `CommonJS net browser facade is missing ${key}`);
+    assert.ok(key in netFallback.default, `ESM net browser facade is missing ${key}`);
+  }
+  for (const key of Object.keys(nativeTls).filter(key => !key.startsWith('_'))) {
+    assert.ok(key in tlsBrowser, `CommonJS tls browser facade is missing ${key}`);
+    assert.ok(key in tlsFallback.default, `ESM tls browser facade is missing ${key}`);
+  }
+  for (const api of [netBrowser, netFallback.default]) {
     for (const name of ['connect', 'createConnection', 'createServer', 'isIP', 'isIPv4', 'isIPv6']) {
       assert.throws(() => api[name](), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
     }
-    for (const name of ['Socket', 'Server', 'BlockList', 'SocketAddress']) {
+    for (const name of ['Socket', 'Stream', 'Server', 'BlockList', 'SocketAddress', 'BoundSocket']) {
       assert.throws(() => new api[name](), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
     }
   }
-  for (const api of [tlsBrowser, tlsFallback]) {
-    for (const name of ['connect', 'createServer', 'createSecureContext', 'checkServerIdentity', 'getCiphers']) {
+  for (const api of [tlsBrowser, tlsFallback.default]) {
+    for (const name of ['connect', 'createServer', 'createSecureContext', 'createSecurePair', 'checkServerIdentity', 'convertALPNProtocols', 'getCiphers', 'getCACertificates', 'setDefaultCACertificates']) {
       assert.throws(() => api[name](), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
     }
-    for (const name of ['TLSSocket', 'Server']) {
+    for (const name of ['TLSSocket', 'Server', 'SecureContext']) {
       assert.throws(() => new api[name](), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
     }
     assert.deepEqual([...api.rootCertificates], []);
