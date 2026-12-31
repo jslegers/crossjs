@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 157.
+Public API entries: 158.
 
 ### Function: `decompressBzip2`
 
@@ -1527,6 +1527,12 @@ Cesium-compatible glTF parsing and transformation utilities.
 **Source:** `src/util/ml/index.cjs`
 
 Machine-learning math and tensor-layout utilities.
+### Module: `util.nd-array`
+
+**Module:** `util.nd-array`
+**Source:** `src/util/nd-array.cjs`
+
+Shared typed-array-backed N-dimensional numerical storage. Views share their backing buffer; copy() creates independent storage.
 ### Module: `util.number`
 
 **Module:** `util.number`

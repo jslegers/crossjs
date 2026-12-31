@@ -190,3 +190,22 @@ export declare const protobufjs: typeof import('../src/util/protobufjs/upstream'
 
 /** Cesium-compatible glTF utilities exposed through the utility aggregate. */
 export declare const gltf: typeof import('../src/util/io/gltf/index');
+
+
+export type NDArrayDType = 'float64' | 'float32' | 'int32' | 'uint32' | 'int16' | 'uint16' | 'int8' | 'uint8' | 'uint8clamped';
+export type NumericTypedArray = Float64Array | Float32Array | Int32Array | Uint32Array | Int16Array | Uint16Array | Int8Array | Uint8Array | Uint8ClampedArray;
+export declare const NDARRAY_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
+export declare class NDArray {
+  constructor(data: NumericTypedArray | number[] | null, shape: number[], options?: { dtype?: NDArrayDType; offset?: number; strides?: number[]; readonly?: boolean });
+  readonly data: NumericTypedArray; readonly shape: readonly number[]; readonly strides: readonly number[];
+  readonly offset: number; readonly dtype: NDArrayDType; readonly size: number; readonly rank: number; readonly readonly: boolean;
+  static from(data: unknown, shape: number[], options?: { dtype?: NDArrayDType }): NDArray;
+  static zeros(shape: number[], options?: { dtype?: NDArrayDType }): NDArray;
+  static ones(shape: number[], options?: { dtype?: NDArrayDType }): NDArray;
+  get(...indices: number[]): number; set(value: number, ...indices: number[]): this;
+  view(shape: number[], options?: { offset?: number; strides?: number[] }): NDArray;
+  reshape(shape: number[]): NDArray; transpose(axes?: number[]): NDArray;
+  slice(axis: number, start?: number, end?: number, step?: number): NDArray;
+  broadcastTo(shape: number[]): NDArray; isContiguous(): boolean; copy(): NDArray;
+  toArray(): number | number[];
+}
