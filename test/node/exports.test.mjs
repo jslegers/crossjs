@@ -34,7 +34,7 @@ test('CommonJS root reports the same package version as ESM', () => {
 
 test('browser util declarations match browser root named exports', async () => {
   const declaration = readFileSync(new URL('../../types/util-browser.d.ts', import.meta.url), 'utf8');
-  const match = declaration.match(/export\\s*\\{([\\s\\S]*?)\\}\\s*from\\s*['"]\\.\\/util['"]/);
+  const match = declaration.match(/export\s*\{([\s\S]*?)\}\s*from\s*['"]\.\/util['"]/);
   assert.ok(match, 'browser utility declaration must re-export an explicit symbol list');
   const declared = match[1].split(',').map(name => name.trim()).filter(Boolean).sort();
   const browser = await import(url('./src/util/index-browser.mjs'));
