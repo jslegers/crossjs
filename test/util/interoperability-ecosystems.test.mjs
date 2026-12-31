@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const inventoryPath = fileURLToPath(new URL('../../conformance/interoperability-ecosystems.json', import.meta.url));
+const inventory = JSON.parse(readFileSync(inventoryPath, 'utf8'));
+
+test('interoperability architecture defines the four shared layers', () => {
+  assert.deepEqual(inventory.architecture.layers.map(layer => layer.id), [
+    'data', 'numerical-compute', 'ml-interoperability', 'domain-adapters'
+  ]);
+  for (const layer of inventory.architecture.layers) {
+    assert.ok(layer.responsibilities.length > 0, layer.id);
+  }
+  assert.equal(inventory.architecture.cleanRoom, true);
+  assert.deepEqual(inventory.architecture.mandatoryExternalRuntimeDependencies, []);
+});
+
+test('requested numerical, dataframe and ML ecosystems are first-class matrix entries', () => {
+  const targets = new Map(inventory.ecosystems.map(target => [target.id, target]));
+  for (const id of [
+    'transformers-js', 'pytorch', 'numpy', 'pandas', 'scipy',
+    'scikit-learn', 'polars', 'apache-arrow', 'onnx-runtime', 'webgpu'
+  ]) {
+    assert.ok(targets.has(id), 'missing interoperability target: ' + id);
+  }
+  assert.ok(targets.has('tensorflow-js'));
+  assert.ok(targets.has('geospatial-ecosystems'));
+});
+
+test('interoperability matrix distinguishes adapter kinds from maturity', () => {
+  const validKinds = new Set([
+    'native-crossjs', 'api-compatible-subset', 'data-format-memory-interoperability',
+    'optional-external-runtime-adapter'
+  ]);
+  const validMaturity = new Set(['implemented', 'partial', 'experimental', 'planned']);
+  for (const target of inventory.ecosystems) {
+    assert.ok(target.reference.startsWith('http') || target.reference.startsWith('../'));
+    assert.ok(validMaturity.has(target.maturity), target.id);
+    assert.ok(target.interoperability.length > 0, target.id);
+    for (const kind of target.interoperability) assert.ok(validKinds.has(kind), target.id + ':' + kind);
+    assert.ok(target.criticalBoundaries.length > 0, target.id);
+    assert.ok(target.runtimePolicy.length > 0, target.id);
+  }
+});
+
+test('external frameworks are adapters, not mandatory reimplementations or dependencies', () => {
+  for (const id of ['transformers-js', 'pytorch', 'onnx-runtime', 'tensorflow-js']) {
+    const target = inventory.ecosystems.find(item => item.id === id);
+    assert.equal(target.maturity, 'planned');
+    assert.match(target.runtimePolicy, /optional|Optional|do not reimplement|do not make/i);
+  }
+  assert.match(inventory.architecture.principle, /not wholesale reimplementations/);
+  assert.match(inventory.architecture.zeroCopyPolicy, /ownership and lifetime/);
+});
+
+test('shared contracts preserve dataframe and numerical semantics', () => {
+  assert.ok(inventory.crossEcosystemContracts.some(rule => /null, NaN, missing, masked/.test(rule)));
+  assert.ok(inventory.crossEcosystemContracts.some(rule => /schema, labels\/indexes/.test(rule)));
+  assert.ok(inventory.crossEcosystemContracts.some(rule => /Device memory is opaque/.test(rule)));
+  assert.ok(inventory.implementationOrder.some(step => /Arrow-compatible/.test(step)));
+  assert.ok(inventory.implementationOrder.some(step => /PyTorch and Transformers\.js/.test(step)));
+});
