@@ -85,8 +85,8 @@ if (!response) {
       fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, markdown + '\n');
     }
     console.log(markdown);
-    if (blocking.length || review.overall === 'needs_changes') {
-      fail('AI review identified critical/high findings or requested changes.');
+    if (blocking.length || review.overall === 'insufficient_context') {
+      fail('AI review identified critical/high findings or insufficient context.');
     }
   } catch (error) {
     fail(`Could not validate AI review: ${error.message}`);
