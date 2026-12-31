@@ -21,7 +21,19 @@ Node.js 18 or newer is supported. Optional transports are loaded only when neede
 ## Architecture
 
 The shared data, memory, compute-backend and ML interoperability direction is documented in the [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). It builds on the existing utility data and GPU APIs; the roadmap clearly distinguishes implemented capabilities from planned work. Its four shared layers cover data/memory, numerical compute, ML interoperability and domain adapters. The [machine-readable ecosystem matrix](conformance/interoperability-ecosystems.json) tracks Transformers.js, PyTorch, NumPy, pandas, SciPy, scikit-learn, Polars, Apache Arrow, ONNX Runtime and WebGPU, with explicit maturity and adapter boundaries. Geospatial foundations and compatibility targets are governed by the [multi-engine geospatial architecture](docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md): CesiumJS and D3-geo are primary targets.
-CrossJS is evolving toward a vendor-neutral foundation for geospatial computing, scientific computing, data analysis, visualization and machine learning. Its architecture is organized into four interoperable layers. The [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) describes the design, implementation boundaries and roadmap.
+
+The [machine-readable ecosystem matrix](conformance/interoperability-ecosystems.json) tracks compatibility targets and maturity. Geospatial foundations and compatibility boundaries are documented in the [multi-engine geospatial architecture](docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md).
+
+### Four interoperable architectural layers
+
+| Layer | Scope |
+|---|---|
+| **1. Data and memory** | Typed arrays, NDArray, tensors, tables, columnar storage, memory views, ownership and lifetime contracts, and zero-copy exchange where runtimes permit it. |
+| **2. Numerical compute** | Linear algebra, statistics, broadcasting, automatic differentiation, operation planning and CPU/GPU backends. |
+| **3. ML interoperability** | Tensor conventions, model inputs and outputs, embeddings, tokenization, inference pipelines and model formats. |
+| **4. Domain adapters** | Geospatial, scientific computing, visualization, tabular analytics and machine-learning integrations. |
+
+These layers share logical datasets, storage and execution contracts wherever possible. Adapters translate ecosystem-specific APIs and semantics onto the shared foundations; they do not make the core depend on a particular vendor or framework. Interoperability may use shared views, borrowed memory, explicit copies or device transfers depending on runtime and memory-domain constraints. The architecture is a target and roadmap, not a claim that every listed capability is already implemented.
 
 ### Shared compute, data and interoperability architecture
 

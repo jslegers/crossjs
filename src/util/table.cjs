@@ -1,12 +1,182 @@
 'use strict';
 
 const { Column } = require('./column.cjs');
+const { NumericStorage } = require('./storage.cjs');
 
 function entriesOf(columns) {
   if (columns instanceof Map) return Array.from(columns.entries());
   if (!columns || typeof columns !== 'object' || Array.isArray(columns)) throw new TypeError('columns must be an object or Map');
   return Object.keys(columns).map((name) => [name, columns[name]]);
 }
+
+const ARROW_NUMERIC_DTYPES = Object.freeze({
+  float64: Float64Array, float32: Float32Array,
+  int32: Int32Array, uint32: Uint32Array,
+  int16: Int16Array, uint16: Uint16Array,
+  int8: Int8Array, uint8: Uint8Array, uint8clamped: Uint8ClampedArray
+});
+function arrowFieldType(column) {
+  const dtype = column.dtype;
+  if (Object.prototype.hasOwnProperty.call(ARROW_NUMERIC_DTYPES, dtype)) {
+    if (dtype.startsWith('float')) return { name: 'floatingpoint', precision: dtype === 'float32' ? 'SINGLE' : 'DOUBLE' };
+    const Type = ARROW_NUMERIC_DTYPES[dtype];
+    return { name: 'int', bitWidth: Type.BYTES_PER_ELEMENT * 8, signed: dtype.startsWith('int') };
+  }
+  if (dtype === 'string') return { name: 'utf8' };
+  if (dtype === 'boolean') return { name: 'bool' };
+  if (dtype === 'date') return { name: 'timestamp', unit: 'MILLISECOND', timezone: null };
+  if (dtype === 'bigint') {
+    const values = column.toArray().filter(value => value !== null);
+    return { name: 'int', bitWidth: 64, signed: values.some(value => value < 0n) };
+  }
+  throw new TypeError('Arrow buffer interchange does not support column dtype: ' + dtype);
+}
+function arrowBytes(value) {
+  if (value instanceof ArrayBuffer || (typeof SharedArrayBuffer !== 'undefined' && value instanceof SharedArrayBuffer)) return new Uint8Array(value);
+  if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  throw new TypeError('Arrow buffers must be ArrayBuffers or typed-array views');
+}
+function arrowValidity(column, offset = 0) {
+  if (!column.nullCount) return null;
+  const bitmap = new Uint8Array(Math.ceil(column.length / 8));
+  for (let i = 0; i < column.length; i++) {
+    if (column.get(i) !== null) bitmap[i >> 3] |= 1 << (i & 7);
+  }
+  return bitmap;
+}
+function arrowPackValues(column, Type, copy) {
+  if (column instanceof Column && column.stride === 1 && !copy && !column.readonly) {
+    return { values: new Uint8Array(column.data.buffer, column.data.byteOffset + column.offset * Type.BYTES_PER_ELEMENT, column.length * Type.BYTES_PER_ELEMENT), copyBehavior: 'borrowed-view' };
+  }
+  const packed = new Type(column.length);
+  for (let i = 0; i < column.length; i++) packed[i] = column.get(i) ?? 0;
+  return { values: new Uint8Array(packed.buffer), copyBehavior: 'materialized' };
+}
+function arrowEncodeColumn(column, options = {}) {
+  const type = arrowFieldType(column);
+  const validity = arrowValidity(column);
+  const buffers = [];
+  let copyBehavior = 'materialized';
+  if (type.name === 'int' && type.bitWidth === 64) {
+    const Type = type.signed ? BigInt64Array : BigUint64Array;
+    const values = new Type(column.length);
+    for (let i = 0; i < column.length; i++) values[i] = column.get(i) ?? 0n;
+    buffers.push(validity, new Uint8Array(values.buffer));
+  } else if (type.name === 'int' || type.name === 'floatingpoint') {
+    const dtype = column.dtype;
+    const Type = dtype === 'uint8clamped' ? Uint8Array : ARROW_NUMERIC_DTYPES[dtype];
+    const packed = arrowPackValues(column, Type, options.copy === true);
+    buffers.push(validity, packed.values);
+    copyBehavior = packed.copyBehavior;
+  } else if (type.name === 'bool') {
+    const values = new Uint8Array(Math.ceil(column.length / 8));
+    for (let i = 0; i < column.length; i++) if (column.get(i) === true) values[i >> 3] |= 1 << (i & 7);
+    buffers.push(validity, values);
+  } else if (type.name === 'utf8') {
+    const encoder = new TextEncoder();
+    const offsets = new Int32Array(column.length + 1);
+    const chunks = [];
+    let byteLength = 0;
+    for (let i = 0; i < column.length; i++) {
+      const value = column.get(i);
+      const bytes = value === null ? new Uint8Array(0) : encoder.encode(String(value));
+      chunks.push(bytes);
+      byteLength += bytes.byteLength;
+      if (byteLength > 0x7fffffff) throw new RangeError('Arrow UTF-8 column exceeds the 32-bit offset limit');
+      offsets[i + 1] = byteLength;
+    }
+    const values = new Uint8Array(byteLength);
+    let cursor = 0;
+    for (const chunk of chunks) { values.set(chunk, cursor); cursor += chunk.byteLength; }
+    buffers.push(validity, new Uint8Array(offsets.buffer), values);
+  } else if (type.name === 'timestamp') {
+    const values = new BigInt64Array(column.length);
+    for (let i = 0; i < column.length; i++) {
+      const value = column.get(i);
+      values[i] = value === null ? 0n : BigInt(value instanceof Date ? value.getTime() : Number(value));
+    }
+    buffers.push(validity, new Uint8Array(values.buffer));
+  }
+  const metadata = column.dtype === 'uint8clamped' ? { 'crossjs.dtype': 'uint8clamped' } : undefined;
+  return {
+    field: { name: column.name, nullable: column.nullCount > 0, type, ...(metadata ? { metadata } : {}) },
+    column: { name: column.name, length: column.length, offset: 0, nullCount: column.nullCount, buffers, copyBehavior }
+  };
+}
+function arrowDecodeColumn(field, entry, options = {}) {
+  if (!field || typeof field.name !== 'string' || !entry || entry.name !== field.name || !Array.isArray(entry.buffers)) throw new TypeError('invalid Arrow field/column entry');
+  const length = entry.length, offset = entry.offset ?? 0;
+  if (!Number.isSafeInteger(length) || length < 0 || !Number.isSafeInteger(offset) || offset < 0) throw new RangeError('invalid Arrow array length or offset');
+  const type = field.type;
+  if (!type || typeof type.name !== 'string') throw new TypeError('invalid Arrow field type');
+  const validity = entry.buffers[0] == null ? null : arrowBytes(entry.buffers[0]);
+  if (validity && validity.byteLength < Math.ceil((offset + length) / 8)) throw new RangeError('Arrow validity bitmap is too short');
+  const nullMask = new Uint8Array(length);
+  let nullCount = 0;
+  for (let i = 0; i < length; i++) {
+    const valid = !validity || ((validity[(offset + i) >> 3] >> ((offset + i) & 7)) & 1) === 1;
+    if (!valid) { nullMask[i] = 1; nullCount++; }
+  }
+  if (entry.nullCount !== undefined && entry.nullCount !== nullCount) throw new RangeError('Arrow nullCount does not match validity bitmap');
+  const copy = options.copy === true;
+  if (type.name === 'int' || type.name === 'floatingpoint' || type.name === 'timestamp') {
+    let dtype, Type;
+    if (type.name === 'floatingpoint') {
+      dtype = type.precision === 'SINGLE' ? 'float32' : type.precision === 'DOUBLE' ? 'float64' : null;
+      Type = dtype && ARROW_NUMERIC_DTYPES[dtype];
+    } else if (type.name === 'timestamp') {
+      if (type.unit !== 'MILLISECOND' || (type.timezone != null && type.timezone !== null)) throw new TypeError('only timezone-naive millisecond Arrow timestamps are supported');
+      dtype = 'date'; Type = BigInt64Array;
+    } else if (type.bitWidth === 64) {
+      dtype = type.signed ? 'bigint' : 'bigint'; Type = type.signed ? BigInt64Array : BigUint64Array;
+    } else {
+      const bits = type.bitWidth, signed = type.signed === true;
+      dtype = (signed ? 'int' : 'uint') + bits;
+      if (field.metadata?.['crossjs.dtype'] === 'uint8clamped') dtype = 'uint8clamped';
+      Type = ARROW_NUMERIC_DTYPES[dtype];
+    }
+    if (!Type || !dtype) throw new TypeError('unsupported Arrow numeric type');
+    const data = arrowBytes(entry.buffers[1]);
+    const start = (offset * Type.BYTES_PER_ELEMENT);
+    if (data.byteLength < start + length * Type.BYTES_PER_ELEMENT || (data.byteOffset + start) % Type.BYTES_PER_ELEMENT) throw new RangeError('Arrow values buffer is too short or misaligned');
+    let values = new Type(data.buffer, data.byteOffset + start, length);
+    if (copy) values = new Type(values);
+    if (type.name === 'timestamp') {
+      const decoded = Array.from(values, (value, i) => nullMask[i] ? null : new Date(Number(value)));
+      return new ValueColumn(decoded, { name: field.name, dtype: 'date' });
+    }
+    if (dtype === 'bigint') {
+      const decoded = Array.from(values, (value, i) => nullMask[i] ? null : value);
+      return new ValueColumn(decoded, { name: field.name, dtype: 'bigint' });
+    }
+    const storage = new NumericStorage(dtype === 'uint8clamped' ? new Uint8ClampedArray(values.buffer, values.byteOffset, values.length) : values, { dtype, copy: false, ownership: copy ? 'owned' : 'borrowed', readonly: options.readonly === true });
+    return new Column(storage, { name: field.name, nullMask, readonly: options.readonly === true });
+  }
+  if (type.name === 'bool') {
+    const data = arrowBytes(entry.buffers[1]);
+    if (data.byteLength < Math.ceil((offset + length) / 8)) throw new RangeError('Arrow boolean values bitmap is too short');
+    const values = [];
+    for (let i = 0; i < length; i++) values.push(nullMask[i] ? null : (((data[(offset + i) >> 3] >> ((offset + i) & 7)) & 1) === 1));
+    return new ValueColumn(values, { name: field.name, dtype: 'boolean', readonly: options.readonly === true });
+  }
+  if (type.name === 'utf8') {
+    const offsetsBytes = arrowBytes(entry.buffers[1]);
+    const values = arrowBytes(entry.buffers[2]);
+    if ((offsetsBytes.byteOffset % 4) !== 0 || offsetsBytes.byteLength < (offset + length + 1) * 4) throw new RangeError('Arrow UTF-8 offsets buffer is invalid');
+    const offsets = new Int32Array(offsetsBytes.buffer, offsetsBytes.byteOffset, offsetsBytes.byteLength / 4);
+    const base = offsets[offset], end = offsets[offset + length];
+    if (base < 0 || end < base || end > values.byteLength) throw new RangeError('Arrow UTF-8 values offsets are out of bounds');
+    const decoder = new TextDecoder('utf-8', { fatal: true }), decoded = [];
+    for (let i = 0; i < length; i++) {
+      const start = offsets[offset + i], stop = offsets[offset + i + 1];
+      if (start < base || stop < start || stop > end) throw new RangeError('Arrow UTF-8 offsets are not monotonic');
+      decoded.push(nullMask[i] ? null : decoder.decode(values.subarray(start, stop)));
+    }
+    return new ValueColumn(decoded, { name: field.name, dtype: 'string', readonly: options.readonly === true });
+  }
+  throw new TypeError('unsupported Arrow type: ' + type.name);
+}
+
 function valueToken(value) {
   if (value === null) return ['null'];
   if (Number.isNaN(value)) return ['nan'];
@@ -382,6 +552,49 @@ class Table {
     return Table.fromRows(data.map(r => Object.fromEntries(names.map((name, i) => [name, r[i] === '' ? null : r[i]]))));
   }
 
+  /**
+   * Export Arrow-compatible primitive array buffers. This is not Arrow IPC or the C Data Interface.
+   * Numeric contiguous columns can be exposed as borrowed views; other layouts are materialized.
+   * @publicApi
+   * @module util.table
+   */
+  toArrowBuffers(options = {}) {
+    const encoded = this.names.map(name => arrowEncodeColumn(this.column(name), options));
+    return {
+      format: 'crossjs.arrow-buffer-table',
+      version: 1,
+      schema: { fields: encoded.map(item => item.field) },
+      rowCount: this.rowCount,
+      columns: encoded.map(item => item.column)
+    };
+  }
+
+  /**
+   * Import the supported primitive subset of the CrossJS Arrow buffer-table representation.
+   * @publicApi
+   * @module util.table
+   */
+  static fromArrowBuffers(value, options = {}) {
+    if (!value || value.format !== 'crossjs.arrow-buffer-table' || value.version !== 1 ||
+        !value.schema || !Array.isArray(value.schema.fields) || !Array.isArray(value.columns) ||
+        value.schema.fields.length !== value.columns.length ||
+        !Number.isSafeInteger(value.rowCount) || value.rowCount < 0) {
+      throw new TypeError('invalid Arrow buffer-table descriptor');
+    }
+    const columns = new Map();
+    for (let i = 0; i < value.columns.length; i++) {
+      const field = value.schema.fields[i], entry = value.columns[i];
+      if (entry.length !== value.rowCount) throw new RangeError('Arrow column length does not match rowCount');
+      if (columns.has(field.name)) throw new TypeError('duplicate Arrow field: ' + field.name);
+      columns.set(field.name, arrowDecodeColumn(field, entry, options));
+    }
+    return new Table(columns, { rowCount: value.rowCount });
+  }
+
+  /**
+   * Legacy logical-value projection. Prefer toArrowBuffers() for typed Arrow layouts.
+   * @deprecated Use toArrowBuffers(); this method is not an Arrow physical buffer representation.
+   */
   toArrowData() {
     return { format: 'crossjs.arrow-data', version: 1, schema: this.names.map(name => ({ name, type: this.column(name).dtype, nullable: this.column(name).nullCount > 0 })), rowCount: this.rowCount, columns: this.names.map(name => ({ name, values: this.column(name).toArray() })) };
   }
