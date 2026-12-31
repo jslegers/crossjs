@@ -32,7 +32,7 @@ The package has conditional package exports for CommonJS, ESM, browser and type 
 TypeScript declarations are part of the supported public contract, not optional documentation. The package's conditional exports must resolve to declarations that compile for each supported entry point and runtime condition.
 
 - `conformance/typescript-contracts/` contains explicit positive and negative compile-time contracts for the data/memory and numerical foundations, indexed tabular APIs, geospatial and spatial APIs, runtime filesystem helpers, ECMAScript shims and Web polyfills.
-- `npm run test:types` inventories every concrete `crossjs/es/*`, `crossjs/web/polyfills/*` and `crossjs/util/*` package export, resolves direct, conditional and wildcard declaration targets, verifies target files exist, and compiles the declaration targets with pinned TypeScript 5.9.3.
+- `npm run test:types` inventories every concrete `crossjs/es/*`, `crossjs/node/*`, `crossjs/web/polyfills/*` and `crossjs/util/*` package export, resolves direct, conditional and wildcard declaration targets, verifies target files exist, and compiles the declaration targets with pinned TypeScript 5.9.3.
 - The explicit fixtures verify selected generic, overload, value, null/missing, ownership, dtype and invalid-input contracts. A successful compile is type-contract evidence; it is not behavioral runtime conformance.
 - Node package subpaths and the broad Web API surface remain separate declaration work and must not be inferred as covered by this scoped audit.
 
