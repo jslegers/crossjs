@@ -9,7 +9,7 @@ module.exports = Object.freeze([
   "number",
   "string",
   "array",
-  "nd-array",
+  "nd-array",\n  "geodesy",
   "async",
   "when",
   "date",
