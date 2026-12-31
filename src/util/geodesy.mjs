@@ -279,6 +279,19 @@ function transformCoordinates(coordinate, source, target, options) {
     ? [lonLatHeight[1], lonLatHeight[0], lonLatHeight[2]]
     : lonLatHeight;
 }
+
+module.exports = {
+  ELLIPSOIDS,
+  CRS,
+  createEllipsoid,
+  createGeographicCRS,
+  createGeocentricCRS,
+  geodeticToGeocentric,
+  geocentricToGeodetic,
+  parseWKT,
+  serializeWKT,
+  transformCoordinates
+};
 })(module, module.exports);
 
 export default module.exports;
