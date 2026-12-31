@@ -71,10 +71,24 @@ important entry points by implementation boundary.
 
 The package's conditional exports are meaningful. In particular,
 `src/util/index-browser.mjs` is not identical to the Node-oriented
-`src/util/index.mjs`: it omits several heavier or host-oriented root exports.
-Where a capability is needed in a browser, use its explicit documented
-subpath only after checking that subpath's browser/runtime requirements. Do
-not infer that every Node root export is available from the browser root.
+`src/util/index.mjs`: it omits `NDArray`, `NDARRAY_DTYPES`, `Quadtree`,
+`RTree`, and `PackedRTree`, as well as other storage and provider-oriented
+exports. The current `./util` export maps both runtime branches to the shared
+`types/util.d.ts`; that declaration file includes APIs absent from the
+browser root. Consequently, the browser root's TypeScript declarations are
+currently broader than its runtime named-export surface. Treat this as a
+declaration-parity gap, not as evidence that those APIs are available in a
+browser through `crossjs/util`.
+
+The individual `./util/nd-array`, `./util/geodesy`,
+`./util/quadtree`, `./util/rtree`, and `./util/packed-rtree` package
+subpaths have their own runtime and declaration targets, but they currently
+do not define browser-specific conditions. Do not assume that a root export
+omission means the corresponding package subpath is browser-safe: verify its
+implementation and host dependencies separately. Where a capability is
+needed in a browser, use its explicit documented subpath only after checking
+that subpath's browser/runtime requirements. Do not infer that every Node
+root export is available from the browser root.
 
 ## Capability-to-test map
 
@@ -139,6 +153,13 @@ test results.
 - GPU capability detection or backend selection does not mean all operations
   have GPU kernels. Provider presence, device creation, transfers, dispatch
   and readback are separate capabilities.
+- The `crossjs/util` browser root has a narrower runtime export set than
+  its shared `types/util.d.ts` declaration: some declared storage, NDArray
+  and spatial-index symbols are not named exports of
+  `src/util/index-browser.mjs`. Browser TypeScript consumers can therefore
+  receive declarations for symbols that the root runtime import does not
+  provide. A browser-specific declaration target and parity check remain
+  follow-up work.
 - Table/column, spatial, geodesy, I/O and runtime modules have domain-specific
   limitations. Consult [LIMITATIONS.md](./LIMITATIONS.md) before making
   broader compatibility claims.
@@ -151,18 +172,21 @@ For every public API change:
 
 1. Confirm the intended public entry point and conditional export target in
    `package.json`.
-2. Confirm the symbol is exported by the correct CJS and ESM entry points.
-3. Add or update `@publicApi` JSDoc and regenerate API docs.
-4. Update `compatibility.json` only when the change represents a registry
+2. Confirm the symbol is exported by the correct CJS, ESM and conditional
+   browser entry points; do not infer parity from the package root alone.
+3. Confirm each conditional runtime target has a matching declaration target
+   whose named exports match that runtime surface.
+4. Add or update `@publicApi` JSDoc and regenerate API docs.
+5. Update `compatibility.json` only when the change represents a registry
    feature; use the narrowest accurate status.
-5. Add focused tests and map the API area in
+6. Add focused tests and map the API area in
    `conformance/api-test-map.json`.
-6. Record host/provider requirements and unsupported cases in the component
+7. Record host/provider requirements and unsupported cases in the component
    compatibility guide and `docs/LIMITATIONS.md`.
-7. Run `npm run test:api`, `npm run test:traceability`, and the focused
+8. Run `npm run test:api`, `npm run test:traceability`, and the focused
    component tests. Run `npm run docs:verify` when generated documentation
    changes.
-8. Update this matrix if module ownership, public entry points, test locations
+9. Update this matrix if module ownership, public entry points, test locations
    or status changes.
 
 For new roadmap capabilities, add a **Planned** row with no implementation
