@@ -262,7 +262,7 @@ export declare class NumericStorage {
   readonly memoryDomain: 'host' | 'shared'; readonly contiguous: true; readonly alignment: boolean;
   readonly length: number; readonly byteLength: number; readonly byteOffset: number; readonly buffer: ArrayBufferLike; readonly shared: boolean;
   view(offset?: number, length?: number): NumericStorage; toTypedArray(options?: { copy?: boolean }): NumericTypedArray; clone(): NumericStorage;
-  toTransferable(options?: { copy?: boolean }): { descriptor: { type: 'crossjs.numeric-storage'; version: 1; dtype: NDArrayDType; buffer: ArrayBufferLike; byteOffset: number; length: number; readonly?: boolean }; transferList: ArrayBuffer[] };
+  toTransferable(options?: { copy?: boolean }): { descriptor: { type: 'crossjs.numeric-storage'; version: 1; dtype: NDArrayDType; buffer: ArrayBufferLike; byteOffset: number; length: number; readonly: boolean }; transferList: ArrayBuffer[] };
 }
 export declare const NUMERIC_STORAGE_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
 export declare class Column {
