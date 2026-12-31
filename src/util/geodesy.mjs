@@ -1,6 +1,5 @@
 // GENERATED from src/util/geodesy.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
-// Wrapped so the CommonJS declarations cannot collide with the export names below.
 (function (module, exports) {
 
 /**
