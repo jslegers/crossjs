@@ -32,7 +32,7 @@ class Tensor {
   static fromTransferable(value) {
     if (!value || value.type !== 'crossjs.tensor' || value.version !== 1 || !value.storage) throw new TypeError('invalid tensor descriptor');
     const storage = NumericStorage.fromTransferable(value.storage);
-    return new Tensor(NDArray.from(storage, value.shape, { dtype: value.dtype, offset: value.offset, strides: value.strides }));
+    return new Tensor(NDArray.from(storage, value.shape, { dtype: value.dtype, offset: value.offset, strides: value.strides, readonly: value.readonly === true }));
   }
   get shape() { return this.array.shape; }
   get strides() { return this.array.strides; }
