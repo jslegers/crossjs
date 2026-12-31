@@ -45,5 +45,6 @@ test('broadcast views validate their reachable storage rather than logical eleme
   const broadcast = values.broadcastTo([2, 3]);
   assert.deepEqual(broadcast.strides, [0, 1]);
   assert.equal(broadcast.get(1, 2), 4);
-  assert.throws(() => new NDArray(new Float32Array([1, 2]), [2, 2], { strides: [0, 1] }), RangeError);
+  // A zero stride repeats valid storage; stride 2 makes the last element unreachable.
+  assert.throws(() => new NDArray(new Float32Array([1, 2]), [2, 2], { strides: [0, 2] }), RangeError);
 });
