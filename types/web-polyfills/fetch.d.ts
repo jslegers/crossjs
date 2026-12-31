@@ -1,5 +1,6 @@
-export { Headers, Request, Response } from '../index';
-export declare function fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
+import { Headers, Request, Response, URL } from '../index';
+export { Headers, Request, Response };
+export declare function fetch(input: string | Request | URL, init?: any): Promise<Response>;
 export declare const available: true;
 export declare function detect(): false;
 export declare function install(target?: any): any;
