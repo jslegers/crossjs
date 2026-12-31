@@ -1,0 +1,82 @@
+# Utility component guide
+
+The `util` component contains reusable algorithms, data structures and adapters that are not inherently tied to a browser or Node.js host. Prefer it for shared behavior; keep platform integration in `web` or `node`.
+
+## Install and import
+
+```sh
+npm install crossjs
+```
+
+Import only the utility group you need:
+
+```js
+import { groupBy, flatten } from 'crossjs/util/array';
+import { ArrayList, HashMap, HashSet, Stack } from 'crossjs/util/collections';
+import { crc32, createZip, readZip } from 'crossjs/util/io';
+
+const grouped = groupBy(
+  [{ team: 'core', name: 'Ada' }, { team: 'systems', name: 'Linus' }],
+  item => item.team
+);
+
+const unique = new HashSet(['red', 'blue', 'red']);
+const list = new ArrayList([...unique]);
+
+console.log([...grouped.keys()], list.toArray(), crc32(new Uint8Array([1, 2, 3])));
+```
+
+The package also provides aggregate and lazy utility entry points. Prefer focused subpaths for bundle size and clear dependency boundaries; see the package export map and generated API reference for exact names.
+
+## Capability areas
+
+| Area | Current entry points | Typical use |
+|---|---|---|
+| Arrays and functional helpers | `crossjs/util/array`, `crossjs/util/function` | Transform, group, flatten and compose values |
+| Collections | `crossjs/util/collections` | Lists, maps, sets, stacks and ordered collections |
+| Bytes and encoding | `crossjs/util/bytes` | Work with byte buffers and binary data |
+| I/O | `crossjs/util/io` | CSV, ZIP, checksums and supported compression operations |
+| Cryptography adapters | `crossjs/util/crypto` | Adapt a host Web Crypto provider without reimplementing primitives |
+| Runtime helpers | `crossjs/util/runtime` | VirtualFS, package metadata and selected runtime services |
+
+This table describes the maintained current API surface, not a promise that every capability in a wider scientific-computing roadmap is already implemented.
+
+## Data and numerical computing direction
+
+The intended expansion includes richer data types and array operations, numerical mathematics, geometry, geospatial primitives and charting-oriented helpers. Treat those as roadmap areas until the corresponding exports, declarations, tests and compatibility guarantees appear in the [API reference](./API.md). In particular, do not infer GIS coordinate-system support, advanced matrix algorithms, GPU acceleration or distributed execution from vendor research packages or roadmap documents.
+
+## Runnable examples
+
+Start with the platform-independent collection and utility examples:
+
+```sh
+node src/util/examples/collections.mjs
+node src/util/examples/foundation.mjs
+npm run examples:util
+```
+
+Runtime-oriented examples cover VirtualFS, snapshots, package installation, crypto/compression and runtime helpers. They have additional constraints documented in the [example index](../examples/README.md).
+
+## Portability and security
+
+- Keep shared algorithms free of Node-only and browser-only globals.
+- Inject host capabilities such as Web Crypto or Fetch where the API supports provider injection.
+- Importing utilities does not patch global objects.
+- Package installation downloads and extracts files; it does not execute downloaded package code.
+- A caller-supplied CLI runner is a trust boundary and must enforce its own isolation.
+- VirtualFS permission and ownership fields are simulated metadata, not an operating-system security boundary.
+
+## Contribution workflow
+
+- Add shared behavior to the narrowest utility module and preserve the canonical module/export order.
+- Keep CommonJS and generated ESM surfaces aligned.
+- Update TypeScript declarations and focused tests with public exports.
+- Add an executable example for non-trivial public APIs.
+- Regenerate API documentation from source JSDoc; never hand-edit generated `API.md`.
+
+## Reference
+
+- [API reference](./API.md)
+- [Examples](../examples/README.md)
+- [Utility expansion roadmap](../../../docs/UTIL-EXPANSION-ROADMAP.md)
+- [Data, math and geometry roadmap](../../../docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md)
