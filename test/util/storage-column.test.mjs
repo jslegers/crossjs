@@ -634,6 +634,27 @@ test('Arrow import rejects invalid nullability, boolean buffers, UTF-8 offsets a
   )), /unsupported Arrow type/);
 });
 
+test('Arrow import rejects malformed integer signedness and incompatible uint8clamped metadata in ESM and CJS', () => {
+  const make = (T, field, values = new Uint8Array([7, 0])) => T.fromArrowBuffers({
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 1,
+    schema: { fields: [field] },
+    columns: [{ name: 'value', length: 1, offset: 0, nullCount: 0, buffers: [null, values] }]
+  });
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    assert.throws(() => make(T, {
+      name: 'value', nullable: false, type: { name: 'int', bitWidth: 64 }
+    }), /integer signedness must be boolean/, label);
+    assert.throws(() => make(T, {
+      name: 'value', nullable: false, type: { name: 'int', bitWidth: 16, signed: true },
+      metadata: { 'crossjs.dtype': 'uint8clamped' }
+    }, new Uint8Array(new Int16Array([257]).buffer)), /uint8clamped metadata requires an unsigned 8-bit Arrow integer/, label);
+    assert.throws(() => make(T, {
+      name: 'value', nullable: false, type: { name: 'int', bitWidth: 8, signed: false },
+      metadata: { 'crossjs.dtype': 'uint8clamped' }
+    }, new Uint8Array([7])), /uint8clamped metadata requires an unsigned 8-bit Arrow integer/, label);
+  }
+});
+
 test('legacy logical Arrow projection remains available but is explicitly distinct from buffers', () => {
   const table = Table.fromRows([{ x: 1 }, { x: 2 }]);
   assert.equal(table.toArrowData().format, 'crossjs.arrow-data');
