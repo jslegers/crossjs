@@ -773,7 +773,8 @@
         "directory": "built-ins/Iterator/prototype/chunks",
         "target": "Iterator.prototype",
         "key": "chunks"
-      }
+      },
+      "rootFeature": false
     },
     {
       "id": "es.iterator.windows",
@@ -793,7 +794,8 @@
         "directory": "built-ins/Iterator/prototype/windows",
         "target": "Iterator.prototype",
         "key": "windows"
-      }
+      },
+      "rootFeature": false
     },
     {
       "id": "es.iterator.includes",
@@ -813,7 +815,8 @@
         "directory": "built-ins/Iterator/prototype/includes",
         "target": "Iterator.prototype",
         "key": "includes"
-      }
+      },
+      "rootFeature": false
     },
     {
       "id": "es.iterator.join",
@@ -836,4 +839,5 @@
       }
     }
   ]
-}
+},
+      "rootFeature": false
