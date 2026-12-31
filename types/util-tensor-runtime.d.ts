@@ -1,6 +1,6 @@
 import type { NDArray } from './util.d.ts';
 
-export type TensorInput = number[] | ArrayLike<number> | NDArray | Tensor;
+export type TensorInput = number | number[] | number[][] | ArrayLike<number> | NDArray | Tensor;
 export interface TensorTransferDescriptor {
   readonly type: 'crossjs.tensor';
   readonly version: 1;
