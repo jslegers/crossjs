@@ -96,7 +96,7 @@ The existing audits provide useful complementary checks, but they have several s
 6. **Coverage and compatibility matrices are not interchangeable.** Coverage shows execution; feature inventories show declared status; neither alone proves full standards conformance.
 7. **Non-blocking browser steps must remain visibly non-blocking.** A successful workflow can still contain `continue-on-error` checks whose failures are not release blockers.
 
-The meta-audit validates catalog wiring and file/CI references. It does not automatically solve these semantic limitations; future improvements should add assertion-level evidence and expand declaration/runtime coverage deliberately.
+The meta-audit validates catalog wiring, executable test declarations, separate TypeScript contract-fixture references and CI-job references. It does not automatically solve these semantic limitations; future improvements should add assertion-level evidence and expand declaration/runtime coverage deliberately.
 
 ## Measured export-audit baseline
 
