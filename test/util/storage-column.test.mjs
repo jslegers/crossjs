@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { NumericStorage } from '../../src/util/storage.mjs';
+import { NumericStorage, NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType } from '../../src/util/storage.mjs';
 import { Column } from '../../src/util/column.mjs';
 import { NDArray } from '../../src/util/nd-array.mjs';
 import { Table } from '../../src/util/table.mjs';
-import { NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType } from '../../src/util/dtype.mjs';
+
 const require = createRequire(import.meta.url);
 const { Table: commonjsTable } = require('../../src/util/table.cjs');
 const commonjsDType = require('../../src/util/dtype.cjs');
