@@ -394,12 +394,16 @@ export * from './util-geodesy';
 export * from './util-spatial';
 
 /** Labelled one-dimensional data with explicit positional and label-based access. */
+export interface SeriesColumn<T = unknown> {
+  readonly length: number; readonly dtype: string; readonly nullCount: number; readonly missingCount: number;
+  get(position: number): T | null | undefined; toArray(): Array<T | null | undefined>;
+}
 export declare class Series<T = unknown> {
   constructor(values: Iterable<T | null | undefined> | Column, options?: { index?: TableIndex | Iterable<TableIndexLabel>; name?: string | null; dtype?: NDArrayDType });
   static from<T = unknown>(values: Iterable<T | null | undefined> | Column, options?: { index?: TableIndex | Iterable<TableIndexLabel>; name?: string | null; dtype?: NDArrayDType }): Series<T>;
   static fromJSON(value: unknown): Series;
   readonly length: number; readonly size: number; readonly dtype: string; readonly name: string | null;
-  readonly nullCount: number; readonly missingCount: number; readonly index: TableIndex; readonly values: Column;
+  readonly nullCount: number; readonly missingCount: number; readonly index: TableIndex; readonly values: SeriesColumn<T>;
   getAt(position: number): T | null | undefined; iloc(position: number): T | null | undefined;
   positionOf(label: TableIndexLabel): number; positionsOf(label: TableIndexLabel): number[];
   loc(label: TableIndexLabel): T | null | undefined | Series<T>; at(label: TableIndexLabel): T | null | undefined | Series<T>;
