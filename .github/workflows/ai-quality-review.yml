@@ -52,6 +52,17 @@ jobs:
       - name: Install pinned GitHub Copilot CLI
         run: npm install --global @github/copilot@1.0.129
 
+      - name: Diagnose Copilot CLI entitlement and model access
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          COPILOT_GITHUB_TOKEN: ${{ github.token }}
+          COPILOT_AUTO_UPDATE: 'false'
+        run: |
+          set -Eeuo pipefail
+          copilot --version
+          copilot -p "Reply with exactly READY and nothing else." -s --no-ask-user --model claude-sonnet-4.5
+
       - name: Run independent AI review (inference only; no agent tools enabled)
         id: review
         uses: actions/ai-inference@2c43c91ae16266ca159d311430343c67a5ffa222 # v3
