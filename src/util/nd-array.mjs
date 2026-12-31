@@ -88,20 +88,24 @@ function normalizeIndexInput(indices) {
     return { shape: [values.length], values };
   }
   if (!Array.isArray(indices)) throw new TypeError('indices must be an integer, array, typed array, or NDArray');
-  const shape = [];
   const values = [];
-  function visit(value, depth) {
-    if (Array.isArray(value)) {
-      if (shape[depth] === undefined) shape[depth] = value.length;
-      else if (shape[depth] !== value.length) throw new RangeError('indices must be rectangular');
-      for (const item of value) visit(item, depth + 1);
-    } else {
-      if (shape.length > depth) throw new RangeError('indices must be rectangular');
+  function visit(value) {
+    if (!Array.isArray(value)) {
       if (!Number.isSafeInteger(value)) throw new TypeError('indices must contain safe integers');
       values.push(value);
+      return [];
     }
+    let childShape = null;
+    for (const item of value) {
+      const currentShape = visit(item);
+      if (childShape === null) childShape = currentShape;
+      else if (childShape.length !== currentShape.length || childShape.some((dimension, index) => dimension !== currentShape[index])) {
+        throw new RangeError('indices must be rectangular');
+      }
+    }
+    return [value.length, ...(childShape || [])];
   }
-  visit(indices, 0);
+  const shape = visit(indices);
   return { shape, values };
 }
 
