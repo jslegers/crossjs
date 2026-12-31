@@ -2718,10 +2718,10 @@ The following public utility classes are generated from JSDoc in `src/util/`. Th
 - **TimeoutError** — `util.errors` (`src/util/errors.cjs`)
 - **ComputeRegistry** — `util.ml` (`src/util/ml/compute.cjs`)
 - **Tensor** — `util.ml` (`src/util/ml/tensor.cjs`)
-- **TableIndex** — `util.table` (`src/util/table.cjs`)
 - **PackedRTree** — `util.packed-rtree` (`src/util/packed-rtree.cjs`)
 - **Quadtree** — `util.quadtree` (`src/util/quadtree.cjs`)
 - **RTree** — `util.rtree` (`src/util/rtree.cjs`)
+- **TableIndex** — `util.table` (`src/util/table.cjs`)
 
 ## Runtime VirtualFS API inventory
 
