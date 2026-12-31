@@ -318,6 +318,18 @@ The following edges were re-read directly from current source files; this is a f
 
 **Verification:** Both implementations and the test were fetched back from the branch. Runtime execution and generated-artifact consistency checks have not been run; status remains NOT RUN.
 
+
+### F-ARCH-011 — NumericStorage transfer round-trip discarded readonly metadata
+
+**Status:** Fixed in source; runtime verification pending  
+**Severity:** Medium (memory-contract consistency).
+
+**Evidence:** NumericStorage.toTransferable() previously emitted dtype, buffer, byteOffset and length, but not readonly. NumericStorage.fromTransferable() therefore always reconstructed writable storage. Tensor's higher-level descriptor separately carried readonly, so Tensor round-trips retained it; direct NumericStorage round-trips did not.
+
+**Change:** The version-1 NumericStorage descriptor now includes an optional boolean readonly field. The importer restores it when true and treats older descriptors without the field as writable, preserving backward compatibility. Updated CJS and generated ESM implementations. Added ESM/CJS regression coverage that round-trips read-only storage, wraps it in NDArray and confirms high-level set() remains rejected.
+
+**Verification:** Both implementations and test were fetched back from the branch. Runtime tests and generated-artifact checks have not run; status remains NOT RUN.
+
 ## 14. Prioritized architecture-audit sequence
 
 1. **P0 — Validate public package target resolution.** Run the existing target audit after build:gltf, inspect its generated report and distinguish tracked source files from generated outputs. Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
