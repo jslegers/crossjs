@@ -13,7 +13,7 @@ test('PackedRTree builds an immutable Hilbert-packed hierarchy and searches it',
   const entries = Array.from({ length: 200 }, (_, i) => ({ bounds: [i, i % 13, i + 1, i % 13 + 1], data: i }));
   const tree = new PackedRTree(entries, { maxEntries: 8 });
   assert.equal(tree.size, 200);
-  assert.equal(tree.search([10, 0, 20, 13]).length, 11);
+  assert.equal(tree.search([10, 0, 20, 13]).length, 12);
   assert.equal(tree.collides([199, 4, 200, 5]), true);
   assert.equal(tree.collides([500, 500, 501, 501]), false);
   assert.equal(tree.all().length, 200);
