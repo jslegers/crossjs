@@ -31,4 +31,3 @@ messages:
 
       Diff (may be truncated; explicitly say so if the truncation marker is present):
       {{diff}}
-model: gpt-4.1
