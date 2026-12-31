@@ -28,7 +28,12 @@
     "src/web/webrtc/upstream/**",
     "src/web/webrtc/vendor/dist/**",
     "src/web/polyfills/urlpattern/**/*.ts",
-    "src/web/polyfills/urlpattern/dist/**"
+    "src/web/polyfills/urlpattern/dist/**",
+    "src/util/protobufjs/upstream/**",
+    "src/util/protobufjs/browser/**",
+    "src/util/io/gltf/upstream/**",
+    "src/util/io/gltf/index.cjs",
+    "src/util/io/gltf/index.mjs"
   ],
   "reporter": [
     "text-summary",
