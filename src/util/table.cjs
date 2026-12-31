@@ -57,7 +57,12 @@ function arrowEncodeColumn(column, options = {}) {
   const validity = arrowValidity(column);
   const buffers = [];
   let copyBehavior = 'materialized';
-  if (type.name === 'int' || type.name === 'floatingpoint') {
+  if (type.name === 'int' && type.bitWidth === 64) {
+    const Type = type.signed ? BigInt64Array : BigUint64Array;
+    const values = new Type(column.length);
+    for (let i = 0; i < column.length; i++) values[i] = column.get(i) ?? 0n;
+    buffers.push(validity, new Uint8Array(values.buffer));
+  } else if (type.name === 'int' || type.name === 'floatingpoint') {
     const dtype = column.dtype;
     const Type = dtype === 'uint8clamped' ? Uint8Array : ARROW_NUMERIC_DTYPES[dtype];
     const packed = arrowPackValues(column, Type, options.copy === true);
@@ -90,11 +95,6 @@ function arrowEncodeColumn(column, options = {}) {
       const value = column.get(i);
       values[i] = value === null ? 0n : BigInt(value instanceof Date ? value.getTime() : Number(value));
     }
-    buffers.push(validity, new Uint8Array(values.buffer));
-  } else if (type.name === 'int' && type.bitWidth === 64) {
-    const Type = type.signed ? BigInt64Array : BigUint64Array;
-    const values = new Type(column.length);
-    for (let i = 0; i < column.length; i++) values[i] = column.get(i) ?? 0n;
     buffers.push(validity, new Uint8Array(values.buffer));
   }
   const metadata = column.dtype === 'uint8clamped' ? { 'crossjs.dtype': 'uint8clamped' } : undefined;
