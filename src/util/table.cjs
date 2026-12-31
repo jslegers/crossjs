@@ -1,6 +1,7 @@
 'use strict';
 
 const { Column } = require('./column.cjs');
+const { NumericStorage } = require('./storage.cjs');
 
 function entriesOf(columns) {
   if (columns instanceof Map) return Array.from(columns.entries());
@@ -140,14 +141,14 @@ function arrowDecodeColumn(field, entry, options = {}) {
     let values = new Type(data.buffer, data.byteOffset + start, length);
     if (copy) values = new Type(values);
     if (type.name === 'timestamp') {
-      const decoded = Array.from(values, value => nullMask[Array.from(values).indexOf(value)] ? null : new Date(Number(value)));
+      const decoded = Array.from(values, (value, i) => nullMask[i] ? null : new Date(Number(value)));
       return new ValueColumn(decoded, { name: field.name, dtype: 'date' });
     }
     if (dtype === 'bigint') {
       const decoded = Array.from(values, (value, i) => nullMask[i] ? null : value);
       return new ValueColumn(decoded, { name: field.name, dtype: 'bigint' });
     }
-    const storage = new (require('./storage.cjs').NumericStorage)(values, { dtype: dtype === 'uint8clamped' ? 'uint8clamped' : dtype, copy: false, ownership: copy ? 'owned' : 'borrowed', readonly: options.readonly === true });
+    const storage = new NumericStorage(dtype === 'uint8clamped' ? new Uint8ClampedArray(values.buffer, values.byteOffset, values.length) : values, { dtype, copy: false, ownership: copy ? 'owned' : 'borrowed', readonly: options.readonly === true });
     return new Column(storage, { name: field.name, nullMask, readonly: options.readonly === true });
   }
   if (type.name === 'bool') {
