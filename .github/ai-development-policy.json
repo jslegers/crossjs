@@ -1,6 +1,5 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "policyVersion": 1,
+  "formatVersion": 1,
   "name": "CrossJS AI-first development Definition of Done",
   "status": "adopted_as_project_policy",
   "enforcement": {
