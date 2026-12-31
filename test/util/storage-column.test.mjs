@@ -263,6 +263,9 @@ test(label + ': Table aggregation treats missing values as absent and supports B
  assert.equal(big.max, 9007199254740993n);
  assert.equal(big.count, 2);
  assert.throws(() => bigints.aggregate({ mean: { column: 'value', op: 'mean' } }), /does not support bigint/);
+ const nanTable = Table.fromRows([{ value: 1 }, { value: NaN }]);
+ assert.ok(Number.isNaN(nanTable.aggregate({ min: { column: 'value', op: 'min' } }).toRows()[0].min));
+ assert.ok(Number.isNaN(nanTable.aggregate({ max: { column: 'value', op: 'max' } }).toRows()[0].max));
 });
  
 test(label + ': Table joins support inner, left and full outer matching with duplicate keys',()=>{
