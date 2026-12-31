@@ -168,3 +168,18 @@ const nearby = index.find(10, 20, 10);
 const visible = index.query([0, 0, 50, 50]);
 index.remove(marker);
 ```
+
+## Map projections and coordinate pipelines
+
+The geodesy module also provides ellipsoidal Mercator and Transverse Mercator projections, equirectangular projection, UTM zone helpers, and reversible coordinate pipelines. Geographic inputs use longitude/latitude order in degrees by default; projected outputs are easting/northing in metres. Projection parameters such as central meridian, latitude of origin, scale factor and false offsets are explicit.
+
+```js
+import { createUTMProjection, createTransformPipeline } from 'crossjs/util/geodesy';
+
+const utm31 = createUTMProjection(31, { hemisphere: 'north' });
+const pipeline = createTransformPipeline([utm31]);
+const xy = pipeline.forward([4.3517, 50.8503]);
+const lonLat = pipeline.inverse(xy);
+```
+
+The supported projection methods are `mercator`, `transverse-mercator` and `equirectangular`. This is a focused projection engine, not a complete EPSG registry or a PROJ replacement; datum-grid shifts, arbitrary WKT operation resolution and other projection families remain outside this stage.
