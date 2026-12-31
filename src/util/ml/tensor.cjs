@@ -30,6 +30,28 @@ class Tensor {
   }
 
   static from(data, shape, options) { return new Tensor(data, shape, options); }
+
+  /** Import the documented CPU tensor surface exposed by Transformers.js. */
+  static fromTransformersJS(value, options = {}) {
+    if (!value || !Array.isArray(value.dims) || typeof value.type !== 'string') {
+      throw new TypeError('invalid Transformers.js tensor');
+    }
+    if (value.location !== undefined && value.location !== 'cpu') {
+      throw new TypeError('only CPU Transformers.js tensors can be imported');
+    }
+    const data = value.data;
+    if (!Array.isArray(data) && !(ArrayBuffer.isView(data) && !(data instanceof DataView))) {
+      throw new TypeError('Transformers.js tensor data must be an array or typed array');
+    }
+    let size = 1;
+    for (const dimension of value.dims) {
+      if (!Number.isSafeInteger(dimension) || dimension < 0) throw new RangeError('invalid Transformers.js tensor dimensions');
+      size *= dimension;
+      if (!Number.isSafeInteger(size)) throw new RangeError('Transformers.js tensor size exceeds the safe integer range');
+    }
+    if (data.length !== size) throw new RangeError('Transformers.js tensor data length does not match dimensions');
+    return Tensor.from(data, value.dims, { dtype: value.type, copy: options.copy !== false });
+  }
   static zeros(shape, options) { return new Tensor(NDArray.zeros(shape, options)); }
   static ones(shape, options) { return new Tensor(NDArray.ones(shape, options)); }
 
@@ -90,6 +112,19 @@ class Tensor {
   multiply(other) { return new Tensor(this.array.multiply(unwrap(other))); }
   divide(other) { return new Tensor(this.array.divide(unwrap(other))); }
   matmul(other) { return new Tensor(this.array.matmul(unwrap(other))); }
+
+
+  /** Export to the documented Transformers.js constructor without adding a runtime dependency. */
+  toTransformersJS(TensorConstructor, options = {}) {
+    if (typeof TensorConstructor !== 'function') throw new TypeError('Transformers.js Tensor constructor is required');
+    if (options.copy === false && !this.array.isContiguous()) {
+      throw new TypeError('copy:false requires a contiguous CrossJS tensor');
+    }
+    const data = options.copy === false
+      ? this.data.subarray(this.offset, this.offset + this.size)
+      : this.array.copy().data;
+    return new TensorConstructor(this.dtype, data, Array.from(this.shape));
+  }
 
   /** Export a versioned, provider-neutral CPU tensor interchange descriptor. */
   toInterchange(options = {}) { return this.toTransferable(options); }
