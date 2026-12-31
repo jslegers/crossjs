@@ -19,9 +19,7 @@ The package-install example uses the public npm registry and global `fetch`; run
 
 ```sh
 node src/util/examples/04-package-install.mjs
-```
 
-```sh
 node src/util/examples/nd-array.mjs
 node src/util/examples/table.mjs
 ```
