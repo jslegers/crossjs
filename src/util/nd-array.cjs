@@ -71,7 +71,11 @@ function linearOffset(index, shape, strides, offset) {
 function normalizeIndexInput(indices) {
   if (indices instanceof NDArray) {
     const values = new Array(indices.size);
-    for (let i = 0; i < indices.size; i++) values[i] = indices.data[linearOffset(i, indices.shape, indices.strides, indices.offset)];
+    for (let i = 0; i < indices.size; i++) {
+      const value = indices.data[linearOffset(i, indices.shape, indices.strides, indices.offset)];
+      if (!Number.isSafeInteger(value)) throw new TypeError('indices must contain safe integers');
+      values[i] = value;
+    }
     return { shape: Array.from(indices.shape), values };
   }
   if (typeof indices === 'number') {
