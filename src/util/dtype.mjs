@@ -80,7 +80,7 @@ function numericDomain(dtype) {
   const info = getDTypeInfo(dtype);
   if (info.kind === 'float') return { kind: 'float', precision: info.bits === 32 ? 24 : 53 };
   const bits = info.bits, signed = info.signed === true;
-  return { kind: 'integer', min: signed ? -(2 ** (bits - 1)) : 0, max: signed ? (2 ** (bits - 1)) - 1 : (2 ** bits) - 1 };
+  return { kind: 'integer', signed, min: signed ? -(2 ** (bits - 1)) : 0, max: signed ? (2 ** (bits - 1)) - 1 : (2 ** bits) - 1 };
 }
 /** Return whether a dtype-level conversion is permitted by a named casting policy. */
 function canCastNumericDType(sourceDType, targetDType, casting = 'safe') {
@@ -90,7 +90,7 @@ function canCastNumericDType(sourceDType, targetDType, casting = 'safe') {
   if (casting === 'unsafe') return true;
   if (casting === 'no') return sourceDType === targetDType;
   const source = numericDomain(sourceDType), target = numericDomain(targetDType);
-  if (casting === 'same-kind') return source.kind === target.kind || (source.kind === 'integer' && target.kind === 'float');
+  if (casting === 'same-kind') return (source.kind === target.kind && (source.kind !== 'integer' || !source.signed || target.signed)) || (source.kind === 'integer' && target.kind === 'float');
   if (source.kind === 'float') return target.kind === 'float' && target.precision >= source.precision;
   if (target.kind === 'float') return target.precision >= Math.ceil(Math.log2(Math.max(Math.abs(source.min), Math.abs(source.max)) + 1));
   return target.min <= source.min && target.max >= source.max;

@@ -60,7 +60,7 @@ This milestone centralizes the current CrossJS dtype vocabulary and host/shared 
 
 - `no`: only identical dtypes.
 - `safe`: destination represents the complete source dtype domain without loss. Integer-to-float conversions are safe only when the destination mantissa can represent every source integer exactly.
-- `same-kind`: integer-to-integer, integer-to-float, and float-to-float conversions; float-to-integer is rejected.
+- `same-kind`: integer-to-integer conversions except signed-to-unsigned, integer-to-float, and float-to-float conversions; float-to-integer and signed-to-unsigned are rejected. This follows NumPy's dtype-level `same_kind` directionality: unsigned-to-signed is permitted, while signed-to-unsigned is not.
 - `unsafe`: any supported numeric dtype pair; conversion follows JavaScript typed-array assignment semantics, including truncation, wraparound and Uint8ClampedArray clamping.
 
 `castNumericArray(values, target, { sourceDType, casting })` materializes the requested destination typed array after applying the dtype-level policy. `NDArray.astype()` applies the same rules while reading strided views in logical order. `Column.astype()` carries the null validity mask independently of its numeric payload, so a `null` remains null and a numeric `NaN` remains a valid NaN. These policies are dtype-level: `safe` guarantees that every value in the source dtype's representable domain fits, rather than inspecting a particular data sample.
