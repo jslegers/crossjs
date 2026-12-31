@@ -287,6 +287,14 @@ test(label + ': Table joins never match missing keys and preserve them in outer 
  ]);
 });
  
+test(label + ': Table joins support bigint keys without JSON serialization errors', () => {
+ const left = Table.fromRows([{ id: 9007199254740993n, left: 'L' }]);
+ const right = Table.fromRows([{ id: 9007199254740993n, right: 'R' }]);
+ const joined = left.join(right, { on: 'id' });
+ assert.equal(joined.rowCount, 1);
+ assert.deepEqual(joined.toRows(), [{ id: 9007199254740993n, left: 'L', right: 'R' }]);
+});
+ 
 test(label + ': Table supports composite groups, null keys and right joins',()=>{
  const table=Table.fromRows([{a:1,b:2,v:10},{a:1,b:3,v:20},{a:null,b:2,v:30},{a:1,b:2,v:40}]);
  const groups=table.groupBy(['a','b']);
