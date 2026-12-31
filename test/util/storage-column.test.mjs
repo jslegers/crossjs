@@ -804,7 +804,7 @@ test('Column distinguishes null, missing and NaN through views, mutation and cas
 });
 
 test('Arrow sliced numeric buffers preserve null validity separately from NaN in ESM and CJS', () => {
-  const values = new Float32Array([99, 1, NaN, 4, 99]);
+  const values = new Float32Array([99, 1, 0, NaN, 99]);
   const descriptor = {
     format: 'crossjs.arrow-buffer-table',
     version: 1,
