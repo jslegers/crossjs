@@ -52,7 +52,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     target = Path(__file__).with_name("reference-fixtures.json")
-    rendered = json.dumps(build_fixture(), indent=2, ensure_ascii=False) + "\\n"
+    rendered = json.dumps(build_fixture(), indent=2, ensure_ascii=False) + "\n"
     if args.check:
         if not target.exists() or target.read_text(encoding="utf-8") != rendered:
             raise SystemExit("pandas Series alignment fixtures are stale; regenerate them")
