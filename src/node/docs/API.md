@@ -198,14 +198,12 @@ Native Node.js stream promise utilities passthrough.
 **Source:** `src/node/stream-web.cjs`
 
 Native Node.js Web Streams API passthrough.
-
 ### Module: `node.stream.promises`
 
 **Module:** `node.stream.promises`
 **Source:** `src/node/stream-promises.cjs`
 
 Native Node.js stream/promises API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 ### Module: `node.string_decoder`
 
 **Module:** `node.string_decoder`
