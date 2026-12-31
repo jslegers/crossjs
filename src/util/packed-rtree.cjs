@@ -100,7 +100,7 @@ function nearestEntry(root, x, y, maxDistance) {
     if (node.leaf) {
       for (const entry of node.children) {
         const distance = distanceToBoundsSquared(x, y, entry.bounds);
-        if (distance < bestDistance) { best = entry; bestDistance = distance; }
+        if (distance < bestDistance || (best === null && distance === bestDistance)) { best = entry; bestDistance = distance; }
       }
     } else {
       for (const child of node.children) {
