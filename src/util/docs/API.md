@@ -1603,13 +1603,6 @@ A bounded two-dimensional point quadtree. Coordinates are finite numbers; bounds
 
 Standalone random utilities.
 
-### Class: `RTree`
-
-**Module:** `util.rtree`
-**Source:** `src/util/rtree.cjs`
-
-Dynamic two-dimensional R-tree for axis-aligned bounding boxes. Bounds are [minX, minY, maxX, maxY].
-
 ### Class: `PackedRTree`
 
 **Module:** `util.packed-rtree`
