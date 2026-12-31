@@ -163,10 +163,11 @@ test('take supports scalar, multidimensional and negative indices', () => {
   assert.throws(() => values.take([3], 1), RangeError);
   assert.throws(() => values.take([1.5], 1), TypeError);
   assert.throws(() => values.take([[0], [1, 2]], 0), RangeError);
+  assert.throws(() => values.take([0, [1]], 0), RangeError);
 });
 
 test('take reads logical values from transposed and reversed views', () => {
   const values = NDArray.from([[1, 2, 3], [4, 5, 6]], [2, 3]).transpose().reverse(0);
   assert.deepEqual(values.take([0, 2], 0).toArray(), [[3, 6], [1, 4]]);
-  assert.deepEqual(values.take([5, 0, 2]).toArray(), [1, 6, 4]);
+  assert.deepEqual(values.take([5, 0, 2]).toArray(), [4, 3, 2]);
 });
