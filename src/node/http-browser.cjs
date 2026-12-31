@@ -15,8 +15,12 @@ class IncomingMessage { constructor() { throw unavailable('IncomingMessage'); } 
 class OutgoingMessage { constructor() { throw unavailable('OutgoingMessage'); } }
 class Server { constructor() { throw unavailable('Server'); } }
 class ServerResponse { constructor() { throw unavailable('ServerResponse'); } }
+class WebSocket { constructor() { throw unavailable('WebSocket'); } }
+class CloseEvent { constructor() { throw unavailable('CloseEvent'); } }
+class MessageEvent { constructor() { throw unavailable('MessageEvent'); } }
 const api = {
   Agent, ClientRequest, IncomingMessage, OutgoingMessage, Server, ServerResponse,
+  WebSocket, CloseEvent, MessageEvent,
   createServer: unsupported('createServer'),
   get: unsupported('get'),
   request: unsupported('request'),

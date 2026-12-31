@@ -15,8 +15,9 @@ class Socket { constructor() { throw unavailable('Socket'); } }
 class Server { constructor() { throw unavailable('Server'); } }
 class BlockList { constructor() { throw unavailable('BlockList'); } }
 class SocketAddress { constructor() { throw unavailable('SocketAddress'); } }
+class BoundSocket { constructor() { throw unavailable('BoundSocket'); } }
 const api = {
-  Socket, Server, BlockList, SocketAddress,
+  Socket, Stream: Socket, Server, BlockList, SocketAddress, BoundSocket,
   connect: unsupported('connect'),
   createConnection: unsupported('createConnection'),
   createServer: unsupported('createServer'),
