@@ -353,6 +353,7 @@ export declare class TableIndex {
   slice(start?: number, end?: number, step?: number): TableIndex;
   take(indices: number[]): TableIndex;
   toArray(): TableIndexLabel[];
+  [Symbol.iterator](): IterableIterator<TableIndexLabel>;
   equals(other: TableIndex): boolean;
   toJSON(): TableIndexJSON;
   static fromJSON(value: TableIndexJSON): TableIndex;
