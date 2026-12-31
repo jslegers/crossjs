@@ -104,6 +104,10 @@ class RTree {
     }
     return false;
   }
+  /** Return the entry whose bounding box is nearest to a point. */
+  nearest(x, y, maxDistance) {
+    return nearestEntry(this._root, x, y, maxDistance);
+  }
   all() {
     const result = [], stack = [this._root];
     while (stack.length) {
@@ -113,6 +117,41 @@ class RTree {
     }
     return result;
   }
+}
+function distanceToBoundsSquared(x, y, bounds) {
+  const dx = x < bounds[0] ? bounds[0] - x : x > bounds[2] ? x - bounds[2] : 0;
+  const dy = y < bounds[1] ? bounds[1] - y : y > bounds[3] ? y - bounds[3] : 0;
+  return dx * dx + dy * dy;
+}
+function nearestEntry(root, x, y, maxDistance) {
+  if (!Number.isFinite(x) || !Number.isFinite(y)) throw new TypeError('x and y must be finite numbers');
+  if (maxDistance === undefined) maxDistance = Infinity;
+  if (typeof maxDistance !== 'number' || maxDistance < 0 || Number.isNaN(maxDistance)) {
+    throw new TypeError('maxDistance must be a non-negative number');
+  }
+  if (!root) return null;
+  const limit = maxDistance * maxDistance;
+  const queue = [{ node: root, distance: distanceToBoundsSquared(x, y, root.bounds) }];
+  let best = null, bestDistance = limit;
+  while (queue.length) {
+    let next = 0;
+    for (let i = 1; i < queue.length; i++) if (queue[i].distance < queue[next].distance) next = i;
+    const current = queue.splice(next, 1)[0];
+    if (current.distance > bestDistance) break;
+    const node = current.node;
+    if (node.leaf) {
+      for (const entry of node.children) {
+        const distance = distanceToBoundsSquared(x, y, entry.bounds);
+        if (distance < bestDistance) { best = entry; bestDistance = distance; }
+      }
+    } else {
+      for (const child of node.children) {
+        const distance = distanceToBoundsSquared(x, y, child.bounds);
+        if (distance <= bestDistance) queue.push({ node: child, distance });
+      }
+    }
+  }
+  return best;
 }
 function normalizeBounds(value) {
   if (!Array.isArray(value) || value.length !== 4 || !value.every(Number.isFinite) ||
