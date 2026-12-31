@@ -1,6 +1,6 @@
 # Tensor interoperability conformance fixtures
 
-The checked-in `reference-fixtures.json` captures CPU tensor metadata and logical values produced independently by NumPy and PyTorch. It covers contiguous arrays, transposes, stepped slices, non-zero storage offsets, zero-stride broadcasts, scalars and empty tensors. NumPy's negative-stride view is retained as an explicit unsupported case because CrossJS currently rejects negative strides.
+The checked-in `reference-fixtures.json` captures CPU tensor metadata and logical values produced independently by NumPy and PyTorch. It covers contiguous arrays, transposes, stepped slices, non-zero storage offsets, zero-stride broadcasts, scalars and empty tensors. NumPy negative-stride views are supported by `NDArray` and covered by the conformance suite.
 
 The fixture was generated with NumPy `2.3.5` and PyTorch `2.10.0+cpu`. Regenerate it with:
 
