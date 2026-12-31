@@ -649,7 +649,7 @@ test('Arrow import rejects malformed integer signedness and incompatible uint8cl
       metadata: { 'crossjs.dtype': 'uint8clamped' }
     }, new Uint8Array(new Int16Array([257]).buffer)), /uint8clamped metadata requires an unsigned 8-bit Arrow integer/, label);
     assert.throws(() => make(T, {
-      name: 'value', nullable: false, type: { name: 'int', bitWidth: 8, signed: false },
+      name: 'value', nullable: false, type: { name: 'int', bitWidth: 8, signed: true },
       metadata: { 'crossjs.dtype': 'uint8clamped' }
     }, new Uint8Array([7])), /uint8clamped metadata requires an unsigned 8-bit Arrow integer/, label);
   }
