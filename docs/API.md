@@ -2916,3 +2916,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/quadtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/quadtree.cjs`<br>import: `./src/util/quadtree.mjs` |
 | `./util/rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/rtree.cjs`<br>import: `./src/util/rtree.mjs` |
 | `./util/packed-rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/packed-rtree.cjs`<br>import: `./src/util/packed-rtree.mjs` |
+
+## External compatibility inventories
+
+- **LuciadRIA:** complete public JavaScript/TypeScript API compatibility is a planned target; no Luciad-specific package export or implementation is currently shipped. See [LuciadRIA compatibility inventory](./LUCIAD-API-COMPATIBILITY.md).
