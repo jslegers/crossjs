@@ -47,7 +47,11 @@ function extractDeclarationExports(source) {
     if (/^(declare\s+)?(abstract\s+)?(function|class|const|let|var|enum|namespace)\b/.test(statement)) {
       const identifier = /^(?:declare\s+)?(?:abstract\s+)?(?:function|class|const|let|var|enum|namespace)\s+([A-Za-z_$][\w$]*)/.exec(statement);
       if (identifier) names.add(identifier[1]);
-    } else if (/^\*/.test(statement)) unsupported.push('star export: ' + statement.slice(0, 100));
+    } else if (/^\*/.test(statement)) {
+      const namespace = /^\*\s+as\s+([A-Za-z_$][\w$]*)/.exec(statement);
+      if (namespace) names.add(namespace[1]);
+      else unsupported.push('star export: ' + statement.slice(0, 100));
+    }
     else if (/^=/.test(statement)) names.add('default');
     else if (!/^(?:interface|type)\b/.test(statement) && !/^as\s+namespace\b/.test(statement)) unsupported.push('unclassified export: ' + statement.slice(0, 100));
   }
