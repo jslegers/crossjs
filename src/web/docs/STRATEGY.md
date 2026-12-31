@@ -19,7 +19,7 @@
 | URL / encoding / Blob | Native or CrossJS polyfill | Native or CrossJS polyfill | CrossJS implementation where supported |
 | WebAssembly | Native | Host WebAssembly | Host-specific runtime/CLI optional |
 | WebGPU | Native where available | Optional packaged Dawn adapter where supported | No pure-JS WebGPU implementation; GPU drivers remain host requirements |
-| GPU.js | WebGPU/WebGL/CPU backends where supported | CrossJS-bundled GPU.js | Shared lazy adapter in `util/gpu`; CPU mock API available without GPU hardware |
+| GPU.js | WebGL/CPU backends where supported | CrossJS-bundled GPU.js | Shared lazy adapter in `util/gpu`; CPU mock API available without GPU hardware |
 | IndexedDB | Native browser IndexedDB | Optional `bigeasy/indexeddb` package | Node adapter is opt-in and requires a storage directory; bundled Destructible manages lifecycle; browser always prefers native IndexedDB |
 | DOM / HTML / CSS | Browser engine | Minimal DOM only | External browser engine |
 
