@@ -46,4 +46,33 @@ function inferNumericDType(value, fallback = 'float64') {
   if (!isNumericDType(fallback)) throw new TypeError('unsupported fallback dtype: ' + fallback);
   return dtypeForTypedArray(value) || fallback;
 }
-module.exports = { NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType };
+
+/**
+ * Deterministic promotion for CrossJS numeric storage types.
+ * This is an explicit CrossJS policy, not a claim of full NumPy promotion parity.
+ */
+const SIGNED_INTEGER_DTYPES = ['int8', 'int16', 'int32'];
+const UNSIGNED_INTEGER_DTYPES = ['uint8', 'uint8clamped', 'uint16', 'uint32'];
+function promoteNumericDTypes(...dtypes) {
+  if (dtypes.length === 1 && Array.isArray(dtypes[0])) dtypes = dtypes[0];
+  if (!dtypes.length) throw new TypeError('at least one dtype is required');
+  for (const dtype of dtypes) if (!isNumericDType(dtype)) throw new TypeError('unsupported numeric dtype: ' + dtype);
+  const floats = dtypes.filter(dtype => dtype.startsWith('float'));
+  if (floats.length) {
+    if (floats.includes('float64')) return 'float64';
+    const integers = dtypes.filter(dtype => !dtype.startsWith('float'));
+    // float32 exactly represents every value in <=16-bit integer domains.
+    return integers.some(dtype => DTYPE_INFO[dtype].bits > 16) ? 'float64' : 'float32';
+  }
+  const signed = dtypes.filter(dtype => dtype.startsWith('int'));
+  const unsigned = dtypes.filter(dtype => dtype.startsWith('uint'));
+  const signedBits = signed.length ? Math.max(...signed.map(dtype => DTYPE_INFO[dtype].bits)) : 0;
+  const unsignedBits = unsigned.length ? Math.max(...unsigned.map(dtype => DTYPE_INFO[dtype].bits)) : 0;
+  if (!signed.length) return unsignedBits > 16 ? 'uint32' : unsignedBits > 8 ? 'uint16' : 'uint8';
+  if (!unsigned.length) return signedBits > 16 ? 'int32' : signedBits > 8 ? 'int16' : 'int8';
+  if (signedBits > unsignedBits) return signedBits > 16 ? 'int32' : signedBits > 8 ? 'int16' : 'int8';
+  if (unsignedBits < 32) return unsignedBits === 8 ? 'int16' : 'int32';
+  return 'float64';
+}
+
+module.exports = { NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType, promoteNumericDTypes };
