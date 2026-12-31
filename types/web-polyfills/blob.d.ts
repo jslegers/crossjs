@@ -1,4 +1,5 @@
-export { Blob, File } from '../index';
+import { Blob, File } from '../index';
+export { Blob, File };
 export declare const available: true;
 export declare function detect(): false;
 export declare function install(target?: any): any;
