@@ -241,6 +241,39 @@ test(label + ': Table joins support inner, left and full outer matching with dup
 });
 
 
+test(label + ': Table joins preserve source indexes across duplicate matches and outer rows',()=>{
+ const left=Table.fromRows([
+  {id:1,a:10},{id:2,a:20},{id:2,a:21},{id:4,a:40}
+ ],{index:['left-1','left-2','left-2','left-4'].map(String)});
+ const right=Table.fromRows([
+  {id:2,b:200},{id:2,b:201},{id:3,b:300}
+ ],{index:['right-2a','right-2b','right-3'],});
+ const inner=left.join(right,{on:'id'});
+ assert.deepEqual(inner.index.toArray(),['left-2','left-2','left-2','left-2']);
+ assert.deepEqual(inner.index.name,null);
+ const full=left.join(right,{on:'id',how:'full'});
+ assert.deepEqual(full.index.toArray(),['left-1','left-2','left-2','left-2','left-2','left-4','right-3']);
+ assert.deepEqual(full.toRows(),[
+  {id:1,a:10,b:null},
+  {id:2,a:20,b:200},{id:2,a:20,b:201},
+  {id:2,a:21,b:200},{id:2,a:21,b:201},
+  {id:4,a:40,b:null},
+  {id:3,a:null,b:300}
+ ]);
+ const rightJoin=left.join(right,{on:'id',how:'right'});
+ assert.deepEqual(rightJoin.index.toArray(),['left-2','left-2','left-2','left-2','right-3']);
+ assert.equal(rightJoin.rowCount,5);
+ const namedLeft=Table.fromRows([{id:1,a:1}],{index:new TableIndex(['L'],{name:'left-key'})});
+ const namedRight=Table.fromRows([{id:2,b:2}],{index:new TableIndex(['R'],{name:'right-key'})});
+ const fallback=Table.fromRows([{id:2,b:2}],{index:new TableIndex(['R'],{name:'right-key'})});
+ assert.equal(namedLeft.join(fallback,{on:'id',how:'full'}).index.name,'left-key');
+ assert.deepEqual(namedLeft.join(fallback,{on:'id',how:'full'}).index.toArray(),['L','R']);
+ const unnamedLeft=Table.fromRows([{id:1,a:1}]);
+ assert.equal(unnamedLeft.join(namedRight,{on:'id',how:'full'}).index.name,'right-key');
+ const empty=left.join(right,{on:'id',how:'inner'}).filter(()=>false);
+ assert.deepEqual(empty.index.toArray(),[]);
+});
+ 
 test(label + ': Table supports composite groups, null keys and right joins',()=>{
  const table=Table.fromRows([{a:1,b:2,v:10},{a:1,b:3,v:20},{a:null,b:2,v:30},{a:1,b:2,v:40}]);
  const groups=table.groupBy(['a','b']);
