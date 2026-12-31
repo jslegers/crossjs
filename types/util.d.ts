@@ -269,13 +269,13 @@ export declare class Column {
   constructor(storage: NumericStorage | NumericTypedArray | number[], options?: { name?: string; offset?: number; stride?: number; length?: number; nullMask?: Uint8Array; maskOffset?: number; maskStride?: number; missingMask?: Uint8Array; missingOffset?: number; missingStride?: number; readonly?: boolean; dtype?: NDArrayDType });
   static from(values: Iterable<number | null | undefined>, options?: { dtype?: NDArrayDType; name?: string }): Column;
   static fromNDArray(array: NDArray, options?: { name?: string }): Column;
-  static fromJSON(value: { name?: string | null; dtype?: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true }> }, options?: { dtype?: NDArrayDType; name?: string }): Column;
+  static fromJSON(value: { name?: string | null; dtype?: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true } | { __crossjsNumber: string }> }, options?: { dtype?: NDArrayDType; name?: string }): Column;
   readonly storage: NumericStorage; readonly name: string | null; readonly offset: number; readonly stride: number; readonly length: number;
   readonly dtype: NDArrayDType; readonly data: NumericTypedArray; readonly nullMask: Uint8Array; readonly nullCount: number; readonly missingMask: Uint8Array; readonly missingCount: number; readonly readonly: boolean;
   readonly memoryDomain: 'host' | 'shared'; readonly ownership: 'owned' | 'borrowed' | 'shared';
   get(index: number): number | null | undefined; set(index: number, value: number | null | undefined): this;
   slice(start?: number, end?: number, step?: number): Column; astype(dtype: NDArrayDType, options?: { casting?: NumericCastingRule }): Column; toNDArray(options?: { copy?: boolean; nulls?: 'zero'; fillValue?: number }): NDArray;
-  toArray(): Array<number | null | undefined>; toJSON(): { name: string | null; dtype: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true }> };
+  toArray(): Array<number | null | undefined>; toJSON(): { name: string | null; dtype: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true } | { __crossjsNumber: string }> };
 }
 
 export type TableAggregateOperation = 'count' | 'sum' | 'mean' | 'min' | 'max';
