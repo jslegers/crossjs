@@ -41,8 +41,10 @@ test('failure classification keeps missing providers distinct from unexpected fa
 
 test('normalizes CommonJS default exports and removes the interop marker',()=>{
  assert.deepEqual(normalizeRuntimeNames([], 'function', 'require'),['default']);
- assert.deepEqual(normalizeRuntimeNames(['__esModule'], 'object', 'require'),[]);
- assert.deepEqual(normalizeRuntimeNames(['__esModule','run'], 'object', 'require'),['run']);
+ assert.deepEqual(normalizeRuntimeNames([], 'object', 'require'),['default']);
+ assert.deepEqual(normalizeRuntimeNames(['__esModule'], 'object', 'require'),['default']);
+ assert.deepEqual(normalizeRuntimeNames(['__esModule','run'], 'object', 'require'),['default','run']);
+ assert.deepEqual(normalizeRuntimeNames(['run'], 'object', 'require'),['default','run']);
  assert.deepEqual(normalizeRuntimeNames(['default','run'], 'object', 'require'),['default','run']);
  assert.deepEqual(normalizeRuntimeNames(['default'], 'object', 'import'),['default']);
 });
