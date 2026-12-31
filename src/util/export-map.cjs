@@ -140,6 +140,7 @@ module.exports = Object.freeze({
   "transformWithPipeline": "geodesy",
   "Quadtree": "quadtree",
   "RTree": "rtree",
+  "PackedRTree": "packed-rtree",
   "promiseProps": "async",
   "sleep": "async",
   "retry": "async",
