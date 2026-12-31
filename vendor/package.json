@@ -3,7 +3,6 @@
   "name": "crossjs-vendor",
   "version": "1.0.0",
   "dependencies": {
-    "@linked-db/linked-ql": "1.1.19",
     "@webqit/fetch-plus": "0.1.39",
     "@webqit/observer": "3.8.22",
     "@webqit/oohtml": "5.0.17",
