@@ -1142,7 +1142,6 @@ Standalone function utilities.
 **Source:** `src/util/geodesy.cjs`
 
 Dependency-free geodesy, coordinate reference metadata and WKT utilities.
-
 ### Function: `createGPU`
 
 **Module:** `util.gpu`
