@@ -50,3 +50,14 @@ The current GitHub integration cannot administer rulesets or classic branch prot
 - [ ] Verify a second simultaneous PR targeting `main` fails the policy check.
 - [ ] Verify the active shared-branch PR passes the policy check.
 - [ ] Revisit the settings whenever CI job names or the shared branch name change.
+
+
+## AI quality check
+
+After the AI review workflow has produced a successful run on the default branch and the exact check name is visible in GitHub, add **Independent AI review** as a required status check for `main`. Do not guess the check context before GitHub has registered it.
+
+The AI review is limited to the canonical in-repository shared development branch. It uses Copilot inference with `copilot-requests: write`, read-only repository/pull-request permissions, no enabled agent tools, and no repository-code execution in the review job. Critical/high findings and insufficient review context fail the check. Review reports are retained as 14-day artifacts.
+
+The failed-CI diagnosis workflow uses the `workflow_run` event and therefore must exist on the default branch before it can react to CI completions. It is advisory: it generates a diagnosis artifact and does not replace the original failing CI status or make repository changes.
+
+Do not configure the AI diagnosis workflow as a required check. Do not treat an AI pass as proof of correctness or as a substitute for deterministic CI. Keep the existing CI and development-lane policy checks required as appropriate.
