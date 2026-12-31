@@ -67,3 +67,16 @@ test('shared contracts preserve dataframe and numerical semantics', () => {
   assert.ok(inventory.implementationOrder.some(step => /Arrow-compatible/.test(step)));
   assert.ok(inventory.implementationOrder.some(step => /PyTorch and Transformers\.js/.test(step)));
 });
+
+test('NumPy and PyTorch tensor layout claims are backed by independent reference fixtures', () => {
+  for (const id of ['numpy', 'pytorch']) {
+    const target = inventory.ecosystems.find(item => item.id === id);
+    assert.equal(target.maturity, 'planned');
+    assert.match(target.validation, /reference-fixtures\.json/);
+    assert.ok(target.testedSurface.some(item => /strides/.test(item)));
+  }
+  const numpy = inventory.ecosystems.find(item => item.id === 'numpy');
+  assert.ok(numpy.knownDifferences.some(item => /negative-stride/.test(item)));
+  const transformers = inventory.ecosystems.find(item => item.id === 'transformers-js');
+  assert.ok(transformers.criticalBoundaries.some(item => /does not yet execute/.test(item)));
+});
