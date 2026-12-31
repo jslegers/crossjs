@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "reference": {
+    "ecosystem": "pandas",
+    "version": "2.2.3",
+    "api": "Series.__add__ / Series.align",
+    "note": "Results are captured from actual pandas Series arithmetic. NaN produced for unmatched labels is normalized to {missing:true}; CrossJS represents unmatched labels as undefined."
+  },
+  "cases": [
+    {
+      "name": "identical-duplicate-index",
+      "left": {
+        "values": [
+          1,
+          2
+        ],
+        "index": [
+          "a",
+          "a"
+        ]
+      },
+      "right": {
+        "values": [
+          10,
+          20
+        ],
+        "index": [
+          "a",
+          "a"
+        ]
+      },
+      "expected": {
+        "index": [
+          "a",
+          "a"
+        ],
+        "values": [
+          11,
+          22
+        ]
+      }
+    },
+    {
+      "name": "duplicate-left-unique-right",
+      "left": {
+        "values": [
+          1,
+          2
+        ],
+        "index": [
+          "a",
+          "a"
+        ]
+      },
+      "right": {
+        "values": [
+          10
+        ],
+        "index": [
+          "a"
+        ]
+      },
+      "expected": {
+        "index": [
+          "a",
+          "a"
+        ],
+        "values": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "name": "unique-left-duplicate-right",
+      "left": {
+        "values": [
+          1
+        ],
+        "index": [
+          "a"
+        ]
+      },
+      "right": {
+        "values": [
+          10,
+          20
+        ],
+        "index": [
+          "a",
+          "a"
+        ]
+      },
+      "expected": {
+        "index": [
+          "a",
+          "a"
+        ],
+        "values": [
+          11,
+          21
+        ]
+      }
+    },
+    {
+      "name": "unequal-duplicate-counts",
+      "left": {
+        "values": [
+          1,
+          2
+        ],
+        "index": [
+          "a",
+          "a"
+        ]
+      },
+      "right": {
+        "values": [
+          10,
+          20,
+          30
+        ],
+        "index": [
+          "a",
+          "a",
+          "a"
+        ]
+      },
+      "expected": {
+        "index": [
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a"
+        ],
+        "values": [
+          11,
+          21,
+          31,
+          12,
+          22,
+          32
+        ]
+      }
+    },
+    {
+      "name": "mixed-duplicate-cartesian",
+      "left": {
+        "values": [
+          1,
+          2,
+          3
+        ],
+        "index": [
+          "a",
+          "a",
+          "b"
+        ]
+      },
+      "right": {
+        "values": [
+          10,
+          20,
+          30
+        ],
+        "index": [
+          "a",
+          "b",
+          "b"
+        ]
+      },
+      "expected": {
+        "index": [
+          "a",
+          "a",
+          "b",
+          "b"
+        ],
+        "values": [
+          11,
+          12,
+          23,
+          33
+        ]
+      }
+    },
+    {
+      "name": "reordered-duplicate-index",
+      "left": {
+        "values": [
+          1,
+          2,
+          3
+        ],
+        "index": [
+          "a",
+          "b",
+          "a"
+        ]
+      },
+      "right": {
+        "values": [
+          10,
+          20,
+          30
+        ],
+        "index": [
+          "a",
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "index": [
+          "a",
+          "a",
+          "a",
+          "a",
+          "b"
+        ],
+        "values": [
+          11,
+          21,
+          13,
+          23,
+          32
+        ]
+      }
+    },
+    {
+      "name": "outer-unmatched-labels",
+      "left": {
+        "values": [
+          1,
+          2,
+          3
+        ],
+        "index": [
+          "a",
+          "a",
+          "b"
+        ]
+      },
+      "right": {
+        "values": [
+          10,
+          20
+        ],
+        "index": [
+          "a",
+          "c"
+        ]
+      },
+      "expected": {
+        "index": [
+          "a",
+          "a",
+          "b",
+          "c"
+        ],
+        "values": [
+          11,
+          12,
+          {
+            "missing": true
+          },
+          {
+            "missing": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "duplicate-plus-right-only",
+      "left": {
+        "values": [
+          1,
+          2
+        ],
+        "index": [
+          "a",
+          "a"
+        ]
+      },
+      "right": {
+        "values": [
+          10,
+          20
+        ],
+        "index": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "index": [
+          "a",
+          "a",
+          "b"
+        ],
+        "values": [
+          11,
+          12,
+          {
+            "missing": true
+          }
+        ]
+      }
+    }
+  ]
+}
