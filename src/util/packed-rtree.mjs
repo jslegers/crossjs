@@ -23,7 +23,7 @@ class PackedRTree {
       return { bounds: handle.bounds, entry: handle, index };
     });
     this._size = normalized.length;
-    this._root = buildTree(normalized, this._maxEntries);
+    this._root = freezeNode(buildTree(normalized, this._maxEntries));
     Object.freeze(this);
   }
   static from(entries, options) { return new PackedRTree(entries, options); }
@@ -66,6 +66,13 @@ class PackedRTree {
     }
     return result;
   }
+}
+function freezeNode(node) {
+  if (!node) return null;
+  if (!node.leaf) for (const child of node.children) freezeNode(child);
+  Object.freeze(node.bounds);
+  Object.freeze(node.children);
+  return Object.freeze(node);
 }
 function normalizeBounds(value) {
   if (!Array.isArray(value) || value.length !== 4 || !value.every(Number.isFinite) ||
