@@ -210,3 +210,26 @@ const index = new PackedRTree([
 ]);
 console.log(index.search([0, 0, 25, 25]));
 ```
+
+## Spatial indexes
+
+Use the spatial indexes for planar two-dimensional coordinates and axis-aligned bounding boxes. Bounds are inclusive and use the order `[minX, minY, maxX, maxY]`. They do not perform longitude wrapping, coordinate reference-system transforms or geodesic distance calculations; use the geodesy utilities to transform coordinates before indexing when appropriate.
+
+- `Quadtree` indexes points inside a fixed extent and supports rectangular queries and nearest-point lookup.
+- `RTree` supports dynamic bounding-box insertion, removal and intersection queries.
+- `PackedRTree` builds an immutable, Hilbert-ordered hierarchy from a static batch of bounding boxes. Construct it once and reuse it for repeated queries; rebuild it when the indexed data changes.
+
+```js
+import { PackedRTree } from 'crossjs/util/packed-rtree';
+
+const index = new PackedRTree([
+  { bounds: [0, 0, 2, 2], data: 'park' },
+  { bounds: [5, 5, 8, 8], data: 'station' }
+], { maxEntries: 8 });
+
+console.log(index.search([1, 1, 6, 6]).map(entry => entry.data));
+// ['park', 'station']
+console.log(index.collides([9, 9, 10, 10])); // false
+```
+
+The packed index is built by sorting entry centers along a 16-bit Hilbert curve and grouping adjacent entries into a hierarchy. It is optimized for static data, not incremental updates. Search results are returned in tree traversal order, not guaranteed input order.
