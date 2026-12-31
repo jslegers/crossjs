@@ -110,7 +110,7 @@
       ],
       "validation": "test/util/ml-tensor.test.mjs; test/util/ml-transformersjs-runtime.test.mjs; CI transformersjs-runtime job",
       "testedSurface": [
-        "CPU Tensor import/export against the documented Transformers.js Tensor constructor, including float32 dtype, dimensions, logical values, round-trip conversion, borrowed typed-array storage, byte offsets and mutation visibility",
+        "CPU Tensor import/export against the documented Transformers.js Tensor constructor, including float32 dtype, dimensions, logical values, round-trip conversion, default-copy and explicit-borrow ownership semantics, byte offsets, mutation visibility, and materialization/rejection behavior for strided exports",
         "The real-runtime integration suite skips in ordinary environments without @huggingface/transformers; CI installs it ephemerally and runs the integration suite"
       ]
     },
