@@ -30,19 +30,23 @@ for (const [kind, EventEmitter] of modules('events')) {
     assert.equal(emitter.eventNames().includes('empty'), true);
   });
 
-  test(`events ${kind}: symbols, once sentinels and listener notifications`, () => {
+  test(`events ${kind}: symbols, listener return values and removal notifications`, () => {
     const emitter = new EventEmitter();
     const key = Symbol('same');
     const other = Symbol('same');
-    let removed = 0;
+    let removed = 0, calls = 0;
     emitter.on('removeListener', () => removed++);
-    const listener = () => false;
-    emitter.setOnceReturnValue(false).on(key, listener).on(other, listener);
+    const listener = () => { calls++; return false; };
+    emitter.on(key, listener).on(other, listener);
     assert.equal(emitter.emit(key), true);
-    assert.equal(emitter.listenerCount(key), 0);
+    assert.equal(emitter.emit(key), true);
+    assert.equal(calls, 2);
+    assert.equal(emitter.listenerCount(key), 1);
     assert.equal(emitter.listenerCount(other), 1);
+    assert.equal(removed, 0);
+    emitter.removeListener(key, listener);
+    assert.equal(emitter.listenerCount(key), 0);
     assert.equal(removed, 1);
-    assert.equal(emitter._getOnceReturnValue(), false);
     assert.throws(() => emitter.setMaxListeners(Infinity), RangeError);
     assert.throws(() => emitter.prependListener('bad', null), TypeError);
     emitter.removeAllListeners();

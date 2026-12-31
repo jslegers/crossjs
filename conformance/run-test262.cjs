@@ -2,19 +2,19 @@
 // Runs pinned Test262 directories against CrossJS implementations, not the engine's natives.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { root, lock, suiteDir, walk, tally, write } = require('./common.cjs');
-const FEATURES = [
-  { id: 'es.array.at', file: 'array-at', dir: 'built-ins/Array/prototype/at', target: 'Array.prototype', key: 'at' },
-  { id: 'es.object.hasOwn', file: 'object-has-own', dir: 'built-ins/Object/hasOwn', target: 'Object', key: 'hasOwn' },
-  { id: 'es.string.replaceAll', file: 'string-replace-all', dir: 'built-ins/String/prototype/replaceAll', target: 'String.prototype', key: 'replaceAll' },
-  { id: 'es.promise.withResolvers', file: 'promise-with-resolvers', dir: 'built-ins/Promise/withResolvers', target: 'Promise', key: 'withResolvers' },
-  { id: 'es.array.toReversed', file: 'array-to-reversed', dir: 'built-ins/Array/prototype/toReversed', target: 'Array.prototype', key: 'toReversed' },
-  { id: 'es.array.toSorted', file: 'array-to-sorted', dir: 'built-ins/Array/prototype/toSorted', target: 'Array.prototype', key: 'toSorted' },
-  { id: 'es.array.toSpliced', file: 'array-to-spliced', dir: 'built-ins/Array/prototype/toSpliced', target: 'Array.prototype', key: 'toSpliced' },
-  { id: 'es.array.with', file: 'array-with', dir: 'built-ins/Array/prototype/with', target: 'Array.prototype', key: 'with' },
-  { id: 'es.object.groupBy', file: 'object-group-by', dir: 'built-ins/Object/groupBy', target: 'Object', key: 'groupBy' },
-  { id: 'es.map.groupBy', file: 'map-group-by', dir: 'built-ins/Map/groupBy', target: 'Map', key: 'groupBy' },
-  { id: 'es.promise.try', file: 'promise-try', dir: 'built-ins/Promise/try', target: 'Promise', key: 'try' }
-];
+// compatibility.json is the single source of truth for ECMAScript edition,
+// normative clause, implementation module and Test262 directory/installation target.
+const compatibility = require(path.join(root, 'compatibility.json'));
+const FEATURES = compatibility.features
+  .filter(feature => feature.domain === 'ecmascript' && feature.test262 && feature.module)
+  .map(feature => ({
+    id: feature.id,
+    module: feature.module,
+    file: path.basename(feature.module, '.cjs'),
+    dir: feature.test262.directory,
+    target: feature.test262.target,
+    key: feature.test262.key
+  }));
 const suite = suiteDir('test262');
 if (!suite) { write('test262', { status: 'not-run', reason: 'Pinned checkout missing: run npm run suites:fetch' }); console.error('test262: not run'); process.exit(1); }
 const harness = new Map();
@@ -22,7 +22,7 @@ const include = n => { if (!harness.has(n)) harness.set(n, fs.readFileSync(path.
 
 function implementation(feature, variant) {
   if (variant === 'native') return '';
-  const file = variant === 'esm' ? `src/es/${feature.file}.mjs` : `src/es/${feature.file}.cjs`;
+  const file = variant === 'esm' ? feature.module.replace(/\.cjs$/, '.mjs') : feature.module;
   let src = fs.readFileSync(path.join(root, file), 'utf8');
   let dependencies = '';
 

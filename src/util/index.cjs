@@ -1,2 +1,28 @@
 'use strict';
-module.exports={...require('./errors.cjs'),...require('./cache.cjs'),...require('./timing.cjs'),...require('./function.cjs'),...require('./object.cjs'),...require('./number.cjs'),...require('./string.cjs'),...require('./array.cjs'),...require('./async.cjs'),...require('./when.cjs'),...require('./date.cjs'),...require('./random.cjs'),...require('./crypto.cjs'),...require('./bytes.cjs'),...require('./io/index.cjs'),...require('./collections.cjs'),...require('./traits.cjs'),...require('./webgpu.cjs'),...require('./gpu.cjs')};
+const exportMap = require('./export-map.cjs');
+const cache = Object.create(null);
+const namespace = {};
+
+Object.keys(exportMap).forEach(function (name) {
+  Object.defineProperty(namespace, name, {
+    configurable: true,
+    enumerable: true,
+    get: function () {
+      const moduleId = exportMap[name];
+      if (!Object.prototype.hasOwnProperty.call(cache, moduleId)) {
+        cache[moduleId] = require('./' + moduleId + '.cjs');
+      }
+      return cache[moduleId][name];
+    },
+    set: function (value) {
+      Object.defineProperty(namespace, name, {
+        configurable: true,
+        enumerable: true,
+        writable: true,
+        value: value
+      });
+    }
+  });
+});
+
+module.exports = namespace;

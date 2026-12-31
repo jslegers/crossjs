@@ -1,5 +1,6 @@
 'use strict';
 const { performance } = require('node:perf_hooks');
+const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const BufferCompat = require('../src/node/buffer.cjs');
@@ -17,6 +18,25 @@ function measure(name, fn, iterations) {
   }
   samples.sort((a, b) => a - b);
   return { name, medianMs: Number(samples[3].toFixed(4)), iterations };
+}
+
+function measureColdImport(name, expression) {
+  const samples = [];
+  for (let i = 0; i < 7; i++) {
+    const source = `const { performance } = require('node:perf_hooks'); (async () => { const start = performance.now(); await (${expression}); process.stdout.write(String(performance.now() - start)); })().catch((error) => { process.stderr.write(error.stack || String(error)); process.exitCode = 1; });`;
+    const result = spawnSync(process.execPath, ['-e', source], {
+      cwd: path.join(__dirname, '..'),
+      encoding: 'utf8'
+    });
+    if (result.status !== 0) {
+      throw new Error(name + ' cold import failed: ' + (result.stderr || result.error || 'unknown error'));
+    }
+    const value = Number(result.stdout);
+    if (!Number.isFinite(value)) throw new Error(name + ' returned an invalid timing');
+    samples.push(value);
+  }
+  samples.sort((a, b) => a - b);
+  return { name, medianMs: Number(samples[3].toFixed(4)), samples: samples.length, process: 'fresh Node.js process' };
 }
 
 const text = ('CrossJS performance: café, Ελληνικά, 日本語, 🙂🚀\n').repeat(12000);
@@ -44,8 +64,18 @@ const cases = [
   measure('Buffer.from hex · 1 MB', () => BufferCompat.from('ab'.repeat(512 * 1024), 'hex'), 8),
   measure('Blob construction · 1 MB view', () => new CompatBlob([payload]), 30)
 ];
-const report = { node: process.version, generatedAt: new Date().toISOString(), results: cases };
+const coldImports = [
+  measureColdImport('root CommonJS entry', "require('./index.cjs')"),
+  measureColdImport('root ESM entry (synchronous named exports)', "import('./index.mjs')"),
+  measureColdImport('lazy ESM resolver entry', "import('./lazy.mjs')"),
+  measureColdImport('lazy ESM feature resolution · web.url', "import('./lazy.mjs').then(m => m.loadFeature('web.url'))"),
+  measureColdImport('aggregate utility entry', "require('./src/util/index.cjs')"),
+  measureColdImport('lazy ESM utility resolver entry', "import('./src/util/lazy.mjs')"),
+  measureColdImport('lazy ESM utility resolution · array', "import('./src/util/lazy.mjs').then(m => m.loadUtilModule('array'))"),
+  measureColdImport('focused array utility', "require('./src/util/array.cjs')")
+];
+const report = { node: process.version, generatedAt: new Date().toISOString(), coldImports, results: cases };
 const json = JSON.stringify(report, null, 2);
 fs.mkdirSync(path.join(__dirname, '..', 'reports'), { recursive: true });
-fs.writeFileSync(path.join(__dirname, '..', 'reports', 'rc10-performance.json'), json + '\n');
+fs.writeFileSync(path.join(__dirname, '..', 'reports', 'performance.json'), json + '\n');
 console.log(json);

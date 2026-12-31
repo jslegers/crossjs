@@ -9,7 +9,10 @@
   "types": "./types/index.d.ts",
   "files": [
     "index.cjs",
+    "lazy.cjs",
+    "lazy.mjs",
     "index.mjs",
+    "index.browser.mjs",
     "browser.mjs",
     "browser.js",
     "runtime.cjs",
@@ -34,39 +37,40 @@
     "docs/LIMITATIONS.md",
     "docs/API.md",
     "docs/EXAMPLES.md",
-    "!src/node/canvas/build/"
+    "!src/node/canvas/build/",
+    "docs/WEB-PLATFORM-COMPATIBILITY.md"
   ],
   "scripts": {
-    "build": "node scripts/build.cjs",
-    "test": "npm run test:generated && npm run test:util && npm run test:io && npm run test:runtime-features && npm run test:node && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
-    "test:node": "node scripts/run-node-tests.cjs regression",
-    "test:node-parity": "node scripts/run-node-tests.cjs parity",
-    "test:esm": "node scripts/test-esm-graph.cjs",
+    "build": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/build.cjs",
+    "test": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && npm run test:generated && npm run test:vendor && npm run test:util && npm run test:io && npm run test:runtime-features && npm run test:node && npm run test:crypto && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
+    "test:node": "npm run build:urlpattern-polyfill && npm run build:gltf && node scripts/run-node-tests.cjs regression",
+    "test:node-parity": "npm run build:urlpattern-polyfill && npm run build:gltf && node scripts/run-node-tests.cjs parity",
+    "test:esm": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/test-esm-graph.cjs",
     "test:test262": "node conformance/run-test262.cjs",
     "test:wpt": "node conformance/run-wpt.cjs",
-    "test:browser": "node conformance/run-browser.cjs",
+    "test:browser": "npm run build:protobufjs && npm run build:gltf && node conformance/run-browser.cjs",
     "test:bundle": "npm run build && node scripts/test-bundle.cjs",
     "report:compatibility": "node conformance/report.cjs",
     "test:compat": "node scripts/validate-compatibility.cjs",
     "lint": "node scripts/check-syntax.cjs",
-    "docs": "node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs && node scripts/generate-example-docs.cjs",
-    "prepack": "npm run docs && npm run test:api && node scripts/build-webrtc.cjs && node scripts/fetch-webrtc-binaries.cjs --target=all && node scripts/fetch-dawn-binaries.cjs",
+    "docs": "npm run build:gltf && npm run build:protobufjs && node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs && node scripts/generate-example-docs.cjs && node conformance/generate-ecmascript-inventory.cjs && node conformance/generate-web-platform-inventory.cjs",
+    "prepack": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && npm run docs && npm run test:api && node scripts/build-webrtc.cjs && node scripts/fetch-webrtc-binaries.cjs --target=all && node scripts/fetch-dawn-binaries.cjs",
     "suites:fetch": "node conformance/fetch-suites.cjs",
     "verify:release": "node conformance/report.cjs --gate",
-    "test:web": "node --test test/web/*.test.cjs test/web/*.test.mjs",
+    "test:web": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node --test test/web/*.test.cjs test/web/*.test.mjs",
     "bench:performance": "node bench/performance.cjs",
-    "docs:check": "npm run docs && npm run docs:web && npm run test:api && npm run test:traceability",
-    "test:api": "node scripts/check-api.cjs",
+    "docs:check": "npm run docs:verify && npm run test:api && npm run test:traceability",
+    "test:api": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/check-api.cjs",
     "test:coverage": "c8 npm test",
     "test:quality": "npm run lint && npm run test:api && npm run test:traceability && npm run test:coverage",
     "setup:hooks": "node scripts/setup-hooks.cjs",
     "test:traceability": "node scripts/check-traceability.cjs",
     "docs:web": "node scripts/web/generate-api-docs.mjs",
     "verify:web": "npm run docs:web && npm run test:web",
-    "report:web:compat": "node scripts/web/compat-report.mjs",
+    "report:web:compat": "npm run build:urlpattern-polyfill && node scripts/web/compat-report.mjs",
     "lint:web": "node scripts/web/lint.mjs",
     "verify:web:release": "node scripts/web/verify-release.mjs",
-    "bench:web": "node bench/web/smoke.mjs",
+    "bench:web": "npm run build:urlpattern-polyfill && node bench/web/smoke.mjs",
     "bench:web:arch": "node bench/web/perf-arch.mjs",
     "bench:web:compare": "node bench/web/compare.mjs",
     "test:web:browser:chromium": "node browser-tests/web/smoke.mjs chromium",
@@ -74,45 +78,63 @@
     "test:web:browser:webkit": "node browser-tests/web/smoke.mjs webkit",
     "test:web:browser:matrix": "node browser-tests/web/run-matrix.mjs --project=chromium",
     "bench:web:summarize": "node bench/web/summarize-ci.mjs",
-    "examples:web": "node src/web/examples/01-install-all.mjs && node src/web/examples/03-dom-min.mjs && node src/web/examples/04-streams-formdata.mjs && node src/web/examples/05-wasm-wasi.mjs && node src/web/examples/06-broadcast-locks.mjs",
+    "examples:web": "npm run build:urlpattern-polyfill && node src/web/examples/01-install-all.mjs && node src/web/examples/03-dom-min.mjs && node src/web/examples/04-streams-formdata.mjs && node src/web/examples/05-wasm-wasi.mjs && node src/web/examples/06-broadcast-locks.mjs",
     "examples:runtime": "node src/util/examples/01-selective-install.mjs && node src/util/examples/02-virtual-fs.mjs && node src/util/examples/03-persistent-snapshot.mjs && node src/util/examples/05-cli-runner.mjs && node src/util/examples/06-crypto-and-compression.mjs && node src/util/examples/07-version-ranges.mjs && node src/util/examples/08-virtual-fs-links-and-metadata.mjs && node src/util/examples/09-virtual-fs-descriptors-and-watchers.mjs && node src/util/examples/10-fs-adapter.mjs && node src/util/examples/11-runtime-helpers.mjs",
-    "test:examples": "npm run examples:es && npm run examples:node && npm run examples:web && npm run examples:runtime && npm run examples:util",
-    "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
-    "test:runtimes": "node scripts/runtimes/run-matrix.mjs",
+    "test:examples": "npm run build:gltf && npm run examples:es && npm run examples:node && npm run examples:web && npm run examples:runtime && npm run examples:util",
+    "test:coverage-unit": "npm run build:gltf && node scripts/run-coverage-tests.cjs",
+    "test:runtimes": "npm run build:urlpattern-polyfill && npm run build:gltf && node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
-    "generate": "node scripts/build-util-vendor.cjs && node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-esm.cjs",
-    "test:generated": "node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-esm.cjs --check && node scripts/generate-component-docs.cjs --check && node scripts/generate-example-docs.cjs --check",
+    "generate": "node scripts/build-util-vendor.cjs && node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-feature-registry.cjs && node scripts/build-gltf.mjs && node scripts/generate-util-export-map.cjs && node scripts/generate-esm.cjs && node scripts/build-protobufjs.mjs",
+    "test:generated": "node scripts/build-gltf.mjs && npm run build:protobufjs && node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-feature-registry.cjs --check && node scripts/generate-util-export-map.cjs --check && node scripts/generate-esm.cjs --check && node --test test/scripts/verify-generated-docs.test.cjs && npm run docs:verify && node scripts/build-protobufjs.mjs --check && node scripts/build-gltf.mjs --check && node conformance/generate-ecmascript-inventory.cjs --check && node conformance/generate-web-platform-inventory.cjs --check",
     "bench": "node bench/suite.mjs",
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
     "bench:web:compare:node": "node bench/web/compare.mjs",
     "report:quality": "node scripts/generate-quality-report.cjs",
-    "test:runtime-features": "node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs",
-    "test:util": "node scripts/run-util-tests.cjs",
+    "test:runtime-features": "npm run build:urlpattern-polyfill && npm run build:gltf && node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs test/lazy-root.test.cjs",
+    "test:util": "npm run build:gltf && node scripts/run-util-tests.cjs",
     "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
-    "test:io": "node --test test/io/*.test.mjs",
+    "test:io": "npm run build:gltf && node --test test/io/*.test.mjs",
+    "test:vendor": "npm run build:gltf && npm run build:postgres-runtime && node --test test/vendor-boundaries.test.mjs test/postgres-isolation.test.mjs",
     "build:canvas": "node src/node/canvas/build.cjs",
     "test:canvas-native": "node --test test/native/canvas-cairo.mjs",
     "docs:components": "node scripts/generate-component-docs.cjs",
     "examples:es": "node src/es/examples/01-polyfills.mjs",
     "examples:node": "node src/node/examples/02-node-apis.mjs",
-    "examples:bigeasy": "node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs"
+    "examples:bigeasy": "node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
+    "test:crypto": "npm run build:gltf && node --test test/node-crypto.test.mjs",
+    "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs",
+    "build:postgres-runtime": "node scripts/build-postgres-runtime.mjs",
+    "build:urlpattern-polyfill": "node scripts/build-urlpattern-polyfill.mjs",
+    "build:protobufjs": "node scripts/build-protobufjs.mjs",
+    "build:gltf": "node scripts/build-gltf.mjs"
   },
   "engines": {
     "node": ">=18"
   },
   "exports": {
     ".": {
+      "browser": {
+        "import": "./index.browser.mjs",
+        "require": "./index.cjs"
+      },
       "types": "./types/index.d.ts",
       "require": "./index.cjs",
       "import": "./index.mjs"
     },
     "./browser": "./browser.mjs",
     "./node/path": {
+      "browser": {
+        "types": "./types/node-path-browser.d.ts",
+        "import": "./src/node/path-browser.mjs",
+        "require": "./src/node/path-browser.cjs"
+      },
+      "types": "./types/node-path.d.ts",
       "require": "./src/node/path.cjs",
       "import": "./src/node/path.mjs"
     },
     "./node/timers": {
+      "types": "./types/node-timers.d.ts",
       "require": "./src/node/timers.cjs",
       "import": "./src/node/timers.mjs"
     },
@@ -134,10 +156,12 @@
       "import": "./src/es/promise-with-resolvers.mjs"
     },
     "./node/events": {
+      "types": "./types/node-events.d.ts",
       "require": "./src/node/events.cjs",
       "import": "./src/node/events.mjs"
     },
     "./node/buffer": {
+      "types": "./types/node-buffer.d.ts",
       "require": "./src/node/buffer.cjs",
       "import": "./src/node/buffer.mjs"
     },
@@ -146,6 +170,12 @@
       "import": "./src/web/polyfills/text-encoding.mjs"
     },
     "./node/stream": {
+      "browser": {
+        "types": "./types/node-stream-browser.d.ts",
+        "require": "./src/node/stream-browser.cjs",
+        "import": "./src/node/stream-browser.mjs"
+      },
+      "types": "./types/node-stream.d.ts",
       "require": "./src/node/stream.cjs",
       "import": "./src/node/stream.mjs"
     },
@@ -154,10 +184,17 @@
       "import": "./src/node/process.mjs"
     },
     "./node/util": {
+      "types": "./types/node-util.d.ts",
       "require": "./src/node/util.cjs",
       "import": "./src/node/util.mjs"
     },
     "./node/os": {
+      "browser": {
+        "types": "./types/node-os-browser.d.ts",
+        "import": "./src/node/os-browser.mjs",
+        "require": "./src/node/os-browser.cjs"
+      },
+      "types": "./types/node-os.d.ts",
       "require": "./src/node/os.cjs",
       "import": "./src/node/os.mjs"
     },
@@ -413,6 +450,7 @@
       "require": "./src/web/cjs/wasmtime-bridge.cjs"
     },
     "./web/webcrypto": {
+      "types": "./types/webcrypto.d.ts",
       "import": "./src/web/webcrypto.js",
       "require": "./src/web/cjs/webcrypto.cjs"
     },
@@ -687,6 +725,441 @@
       "types": "./types/util-bigeasy.d.ts",
       "require": "./src/util/bigeasy/index.cjs",
       "import": "./src/util/bigeasy/index.mjs"
+    },
+    "./lazy": {
+      "types": "./types/lazy.d.ts",
+      "browser": "./lazy.mjs",
+      "require": "./lazy.cjs",
+      "import": "./lazy.mjs"
+    },
+    "./util/lazy": {
+      "types": "./types/util-lazy.d.ts",
+      "browser": "./src/util/lazy.mjs",
+      "require": "./src/util/lazy.cjs",
+      "import": "./src/util/lazy.mjs"
+    },
+    "./web/webgl": {
+      "types": "./types/webgl.d.ts",
+      "import": "./src/web/webgl.js",
+      "require": "./src/web/cjs/webgl.cjs"
+    },
+    "./node/crypto": {
+      "types": "./types/node-crypto.d.ts",
+      "require": "./src/node/crypto.cjs",
+      "import": "./src/node/crypto.mjs"
+    },
+    "./web/dom-realtime": {
+      "types": "./types/web.d.ts",
+      "import": "./src/web/dom-realtime.js",
+      "require": "./src/web/cjs/dom-realtime.cjs"
+    },
+    "./node/worker_threads": {
+      "browser": {
+        "types": "./types/node-worker_threads-browser.d.ts",
+        "require": "./src/node/worker_threads-browser.cjs",
+        "import": "./src/node/worker_threads-browser.mjs"
+      },
+      "types": "./types/node-worker_threads.d.ts",
+      "require": "./src/node/worker_threads.cjs",
+      "import": "./src/node/worker_threads.mjs"
+    },
+    "./node/child_process": {
+      "browser": {
+        "types": "./types/node-child_process-browser.d.ts",
+        "require": "./src/node/child_process-browser.cjs",
+        "import": "./src/node/child_process-browser.mjs"
+      },
+      "types": "./types/node-child_process.d.ts",
+      "require": "./src/node/child_process.cjs",
+      "import": "./src/node/child_process.mjs"
+    },
+    "./node/net": {
+      "browser": {
+        "types": "./types/node-net-browser.d.ts",
+        "require": "./src/node/net-browser.cjs",
+        "import": "./src/node/net-browser.mjs"
+      },
+      "types": "./types/node-net.d.ts",
+      "require": "./src/node/net.cjs",
+      "import": "./src/node/net.mjs"
+    },
+    "./node/tls": {
+      "browser": {
+        "types": "./types/node-tls-browser.d.ts",
+        "require": "./src/node/tls-browser.cjs",
+        "import": "./src/node/tls-browser.mjs"
+      },
+      "types": "./types/node-tls.d.ts",
+      "require": "./src/node/tls.cjs",
+      "import": "./src/node/tls.mjs"
+    },
+    "./node/http": {
+      "browser": {
+        "types": "./types/node-http-browser.d.ts",
+        "require": "./src/node/http-browser.cjs",
+        "import": "./src/node/http-browser.mjs"
+      },
+      "types": "./types/node-http.d.ts",
+      "require": "./src/node/http.cjs",
+      "import": "./src/node/http.mjs"
+    },
+    "./node/https": {
+      "browser": {
+        "types": "./types/node-https-browser.d.ts",
+        "require": "./src/node/https-browser.cjs",
+        "import": "./src/node/https-browser.mjs"
+      },
+      "types": "./types/node-https.d.ts",
+      "require": "./src/node/https.cjs",
+      "import": "./src/node/https.mjs"
+    },
+    "./node/dns": {
+      "browser": {
+        "types": "./types/node-dns-browser.d.ts",
+        "require": "./src/node/dns-browser.cjs",
+        "import": "./src/node/dns-browser.mjs"
+      },
+      "types": "./types/node-dns.d.ts",
+      "require": "./src/node/dns.cjs",
+      "import": "./src/node/dns.mjs"
+    },
+    "./node/dgram": {
+      "browser": {
+        "types": "./types/node-dgram-browser.d.ts",
+        "require": "./src/node/dgram-browser.cjs",
+        "import": "./src/node/dgram-browser.mjs"
+      },
+      "types": "./types/node-dgram.d.ts",
+      "require": "./src/node/dgram.cjs",
+      "import": "./src/node/dgram.mjs"
+    },
+    "./node/cluster": {
+      "browser": {
+        "types": "./types/node-cluster-browser.d.ts",
+        "require": "./src/node/cluster-browser.cjs",
+        "import": "./src/node/cluster-browser.mjs"
+      },
+      "types": "./types/node-cluster.d.ts",
+      "require": "./src/node/cluster.cjs",
+      "import": "./src/node/cluster.mjs"
+    },
+    "./node/repl": {
+      "browser": {
+        "types": "./types/node-repl-browser.d.ts",
+        "require": "./src/node/repl-browser.cjs",
+        "import": "./src/node/repl-browser.mjs"
+      },
+      "types": "./types/node-repl.d.ts",
+      "require": "./src/node/repl.cjs",
+      "import": "./src/node/repl.mjs"
+    },
+    "./node/tty": {
+      "browser": {
+        "types": "./types/node-tty-browser.d.ts",
+        "require": "./src/node/tty-browser.cjs",
+        "import": "./src/node/tty-browser.mjs"
+      },
+      "types": "./types/node-tty.d.ts",
+      "require": "./src/node/tty.cjs",
+      "import": "./src/node/tty.mjs"
+    },
+    "./node/zlib": {
+      "browser": {
+        "types": "./types/node-zlib-browser.d.ts",
+        "require": "./src/node/zlib-browser.cjs",
+        "import": "./src/node/zlib-browser.mjs"
+      },
+      "types": "./types/node-zlib.d.ts",
+      "require": "./src/node/zlib.cjs",
+      "import": "./src/node/zlib.mjs"
+    },
+    "./node/async_hooks": {
+      "browser": {
+        "types": "./types/node-async_hooks-browser.d.ts",
+        "require": "./src/node/async_hooks-browser.cjs",
+        "import": "./src/node/async_hooks-browser.mjs"
+      },
+      "types": "./types/node-async_hooks.d.ts",
+      "require": "./src/node/async_hooks.cjs",
+      "import": "./src/node/async_hooks.mjs"
+    },
+    "./node/inspector": {
+      "browser": {
+        "types": "./types/node-inspector-browser.d.ts",
+        "require": "./src/node/inspector-browser.cjs",
+        "import": "./src/node/inspector-browser.mjs"
+      },
+      "types": "./types/node-inspector.d.ts",
+      "require": "./src/node/inspector.cjs",
+      "import": "./src/node/inspector.mjs"
+    },
+    "./node/module": {
+      "browser": {
+        "types": "./types/node-module-browser.d.ts",
+        "require": "./src/node/module-browser.cjs",
+        "import": "./src/node/module-browser.mjs"
+      },
+      "types": "./types/node-module.d.ts",
+      "require": "./src/node/module.cjs",
+      "import": "./src/node/module.mjs"
+    },
+    "./node/perf_hooks": {
+      "browser": {
+        "types": "./types/node-perf_hooks-browser.d.ts",
+        "require": "./src/node/perf_hooks-browser.cjs",
+        "import": "./src/node/perf_hooks-browser.mjs"
+      },
+      "types": "./types/node-perf_hooks.d.ts",
+      "require": "./src/node/perf_hooks.cjs",
+      "import": "./src/node/perf_hooks.mjs"
+    },
+    "./node/v8": {
+      "browser": {
+        "types": "./types/node-v8-browser.d.ts",
+        "require": "./src/node/v8-browser.cjs",
+        "import": "./src/node/v8-browser.mjs"
+      },
+      "types": "./types/node-v8.d.ts",
+      "require": "./src/node/v8.cjs",
+      "import": "./src/node/v8.mjs"
+    },
+    "./node/vm": {
+      "browser": {
+        "types": "./types/node-vm-browser.d.ts",
+        "require": "./src/node/vm-browser.cjs",
+        "import": "./src/node/vm-browser.mjs"
+      },
+      "types": "./types/node-vm.d.ts",
+      "require": "./src/node/vm.cjs",
+      "import": "./src/node/vm.mjs"
+    },
+    "./node/http2": {
+      "browser": {
+        "types": "./types/node-http2-browser.d.ts",
+        "require": "./src/node/http2-browser.cjs",
+        "import": "./src/node/http2-browser.mjs"
+      },
+      "types": "./types/node-http2.d.ts",
+      "require": "./src/node/http2.cjs",
+      "import": "./src/node/http2.mjs"
+    },
+    "./node/trace_events": {
+      "browser": {
+        "types": "./types/node-trace_events-browser.d.ts",
+        "require": "./src/node/trace_events-browser.cjs",
+        "import": "./src/node/trace_events-browser.mjs"
+      },
+      "types": "./types/node-trace_events.d.ts",
+      "require": "./src/node/trace_events.cjs",
+      "import": "./src/node/trace_events.mjs"
+    },
+    "./node/wasi": {
+      "browser": {
+        "types": "./types/node-wasi-browser.d.ts",
+        "require": "./src/node/wasi-browser.cjs",
+        "import": "./src/node/wasi-browser.mjs"
+      },
+      "types": "./types/node-wasi.d.ts",
+      "require": "./src/node/wasi.cjs",
+      "import": "./src/node/wasi.mjs"
+    },
+    "./node/domain": {
+      "browser": {
+        "types": "./types/node-domain-browser.d.ts",
+        "require": "./src/node/domain-browser.cjs",
+        "import": "./src/node/domain-browser.mjs"
+      },
+      "types": "./types/node-domain.d.ts",
+      "require": "./src/node/domain.cjs",
+      "import": "./src/node/domain.mjs"
+    },
+    "./node/constants": {
+      "browser": {
+        "types": "./types/node-constants-browser.d.ts",
+        "require": "./src/node/constants-browser.cjs",
+        "import": "./src/node/constants-browser.mjs"
+      },
+      "types": "./types/node-constants.d.ts",
+      "require": "./src/node/constants.cjs",
+      "import": "./src/node/constants.mjs"
+    },
+    "./node/stream/promises": {
+      "browser": {
+        "types": "./types/node-stream-promises-browser.d.ts",
+        "require": "./src/node/stream-promises-browser.cjs",
+        "import": "./src/node/stream-promises-browser.mjs"
+      },
+      "types": "./types/node-stream-promises.d.ts",
+      "require": "./src/node/stream-promises.cjs",
+      "import": "./src/node/stream-promises.mjs"
+    },
+    "./node/timers/promises": {
+      "browser": {
+        "types": "./types/node-timers-promises-browser.d.ts",
+        "require": "./src/node/timers-promises-browser.cjs",
+        "import": "./src/node/timers-promises-browser.mjs"
+      },
+      "types": "./types/node-timers-promises.d.ts",
+      "require": "./src/node/timers-promises.cjs",
+      "import": "./src/node/timers-promises.mjs"
+    },
+    "./node/stream/consumers": {
+      "browser": {
+        "types": "./types/node-stream-consumers-browser.d.ts",
+        "require": "./src/node/stream-consumers-browser.cjs",
+        "import": "./src/node/stream-consumers-browser.mjs"
+      },
+      "types": "./types/node-stream-consumers.d.ts",
+      "require": "./src/node/stream-consumers.cjs",
+      "import": "./src/node/stream-consumers.mjs"
+    },
+    "./node/test": {
+      "browser": {
+        "types": "./types/node-test-browser.d.ts",
+        "require": "./src/node/test-browser.cjs",
+        "import": "./src/node/test-browser.mjs"
+      },
+      "types": "./types/node-test.d.ts",
+      "require": "./src/node/test.cjs",
+      "import": "./src/node/test.mjs"
+    },
+    "./node/test/reporters": {
+      "browser": {
+        "types": "./types/node-test-reporters-browser.d.ts",
+        "require": "./src/node/test-reporters-browser.cjs",
+        "import": "./src/node/test-reporters-browser.mjs"
+      },
+      "types": "./types/node-test-reporters.d.ts",
+      "require": "./src/node/test-reporters.cjs",
+      "import": "./src/node/test-reporters.mjs"
+    },
+    "./node/inspector/promises": {
+      "browser": {
+        "types": "./types/node-inspector-promises-browser.d.ts",
+        "require": "./src/node/inspector-promises-browser.cjs",
+        "import": "./src/node/inspector-promises-browser.mjs"
+      },
+      "types": "./types/node-inspector-promises.d.ts",
+      "require": "./src/node/inspector-promises.cjs",
+      "import": "./src/node/inspector-promises.mjs"
+    },
+    "./node/sqlite": {
+      "browser": {
+        "types": "./types/node-sqlite-browser.d.ts",
+        "require": "./src/node/sqlite-browser.cjs",
+        "import": "./src/node/sqlite-browser.mjs"
+      },
+      "types": "./types/node-sqlite.d.ts",
+      "require": "./src/node/sqlite.cjs",
+      "import": "./src/node/sqlite.mjs"
+    },
+    "./node/sea": {
+      "browser": {
+        "types": "./types/node-sea-browser.d.ts",
+        "require": "./src/node/sea-browser.cjs",
+        "import": "./src/node/sea-browser.mjs"
+      },
+      "types": "./types/node-sea.d.ts",
+      "require": "./src/node/sea.cjs",
+      "import": "./src/node/sea.mjs"
+    },
+    "./node/stream/web": {
+      "browser": {
+        "types": "./types/node-stream-web-browser.d.ts",
+        "require": "./src/node/stream-web-browser.cjs",
+        "import": "./src/node/stream-web-browser.mjs"
+      },
+      "types": "./types/node-stream-web.d.ts",
+      "require": "./src/node/stream-web.cjs",
+      "import": "./src/node/stream-web.mjs"
+    },
+    "./util/protobufjs": {
+      "types": "./src/util/protobufjs/upstream/index.d.ts",
+      "browser": "./src/util/protobufjs/index.browser.mjs",
+      "require": "./src/util/protobufjs/index.cjs",
+      "import": "./src/util/protobufjs/index.mjs"
+    },
+    "./util/protobufjs/light": {
+      "types": "./src/util/protobufjs/upstream/light.d.ts",
+      "browser": "./src/util/protobufjs/light.browser.mjs",
+      "require": "./src/util/protobufjs/light.cjs",
+      "import": "./src/util/protobufjs/light.mjs"
+    },
+    "./util/protobufjs/minimal": {
+      "types": "./src/util/protobufjs/upstream/minimal.d.ts",
+      "browser": "./src/util/protobufjs/minimal.browser.mjs",
+      "require": "./src/util/protobufjs/minimal.cjs",
+      "import": "./src/util/protobufjs/minimal.mjs"
+    },
+    "./util/protobufjs/ext/descriptor": {
+      "types": "./src/util/protobufjs/upstream/ext/descriptor.d.ts",
+      "browser": "./src/util/protobufjs/descriptor.browser.mjs",
+      "require": "./src/util/protobufjs/descriptor.cjs",
+      "import": "./src/util/protobufjs/descriptor.mjs"
+    },
+    "./util/protobufjs/ext/protojson": {
+      "types": "./src/util/protobufjs/upstream/ext/protojson.d.ts",
+      "browser": "./src/util/protobufjs/protojson.browser.mjs",
+      "require": "./src/util/protobufjs/protojson.cjs",
+      "import": "./src/util/protobufjs/protojson.mjs"
+    },
+    "./util/protobufjs/ext/textformat": {
+      "types": "./src/util/protobufjs/upstream/ext/textformat.d.ts",
+      "browser": "./src/util/protobufjs/textformat.browser.mjs",
+      "require": "./src/util/protobufjs/textformat.cjs",
+      "import": "./src/util/protobufjs/textformat.mjs"
+    },
+    "./util/protobufjs/ext/debug": {
+      "types": "./src/util/protobufjs/debug.d.ts",
+      "browser": "./src/util/protobufjs/debug.browser.mjs",
+      "require": "./src/util/protobufjs/debug.cjs",
+      "import": "./src/util/protobufjs/debug.mjs"
+    },
+    "./util/io/gltf": {
+      "types": "./src/util/io/gltf/index.d.ts",
+      "browser": "./src/util/io/gltf/index.browser.mjs",
+      "require": "./src/util/io/gltf/index.cjs",
+      "import": "./src/util/io/gltf/index.mjs"
+    },
+    "./node/url": {
+      "browser": {
+        "types": "./types/node-url-browser.d.ts",
+        "require": "./src/node/url-browser.cjs",
+        "import": "./src/node/url-browser.mjs"
+      },
+      "types": "./types/node-url.d.ts",
+      "require": "./src/node/url.cjs",
+      "import": "./src/node/url.mjs"
+    },
+    "./node/console": {
+      "browser": {
+        "types": "./types/node-console-browser.d.ts",
+        "require": "./src/node/console-browser.cjs",
+        "import": "./src/node/console-browser.mjs"
+      },
+      "types": "./types/node-console.d.ts",
+      "require": "./src/node/console.cjs",
+      "import": "./src/node/console.mjs"
+    },
+    "./node/punycode": {
+      "browser": {
+        "types": "./types/node-punycode-browser.d.ts",
+        "require": "./src/node/punycode-browser.cjs",
+        "import": "./src/node/punycode-browser.mjs"
+      },
+      "types": "./types/node-punycode.d.ts",
+      "require": "./src/node/punycode.cjs",
+      "import": "./src/node/punycode.mjs"
+    },
+    "./node/sys": {
+      "browser": {
+        "types": "./types/node-sys-browser.d.ts",
+        "require": "./src/node/sys-browser.cjs",
+        "import": "./src/node/sys-browser.mjs"
+      },
+      "types": "./types/node-sys.d.ts",
+      "require": "./src/node/sys.cjs",
+      "import": "./src/node/sys.mjs"
     }
   },
   "sideEffects": false,

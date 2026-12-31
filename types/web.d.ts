@@ -31,7 +31,32 @@ export function installDomMin(...args: any[]): any;
 export function loadVendoredUndici(...args: any[]): Promise<any>;
 export function webGpuSupport(...args: any[]): any;
 export function wasmtimeSupport(...args: any[]): any;
-export function webCryptoSupport(...args: any[]): any;
+export interface WebCryptoSupport {
+  crypto: boolean;
+  random: boolean;
+  subtle: boolean;
+  getRandomValues: boolean;
+  randomUUID: boolean;
+  digest: boolean;
+  encrypt: boolean;
+  decrypt: boolean;
+  sign: boolean;
+  verify: boolean;
+  pureJsSubtle: false;
+}
+export interface WebCryptoFacade {
+  readonly isSupported: boolean;
+  readonly support: WebCryptoSupport;
+  readonly provider: Crypto | null;
+  readonly subtle: SubtleCrypto | null;
+  getRandomValues<T extends ArrayBufferView>(array: T): T;
+  randomUUID(): string;
+  ensure(): Promise<{ source: 'native' | 'injected' | 'node:crypto.webcrypto'; crypto: Crypto }>;
+}
+export function webCryptoSupport(target?: typeof globalThis, provider?: Crypto): WebCryptoSupport;
+export function getCrypto(target?: typeof globalThis, provider?: Crypto): Crypto;
+export function createWebCryptoAdapter(target?: typeof globalThis, provider?: Crypto): WebCryptoFacade;
+export function ensureWebCrypto(target?: typeof globalThis, provider?: Crypto): Promise<{ source: 'native' | 'injected'; crypto: Crypto }>;
 export function tryLoadDawn(...args: any[]): Promise<any>;
 export function createNodeWorker(...args: any[]): Promise<any>;
 export function createFileStorage(...args: any[]): any;
@@ -48,6 +73,7 @@ export const PUBLIC_API_SYMBOLS: string[];
 export const MISSING_FEATURES: string[];
 
 export * from './web-array';
+export * from './webgl';
 
 /** WebRTC constructors supplied by the host or bundled Node data-channel backend. */
 export function getWebRTC(target?: typeof globalThis): Record<string, any> | null;
@@ -58,3 +84,38 @@ export function createPeerConnection(configuration?: Record<string, unknown>, op
 
 /** WHATWG Event and EventTarget support. */
 export * from './web-events';
+
+/** Optional, opt-in reactive DOM support from the internalized RealDOM package. */
+export interface RealDOMSupport {
+  available: boolean;
+  document: boolean;
+  querySelector: boolean;
+  mutationObserver: boolean;
+  requestAnimationFrame: boolean;
+  version: '2.1.40';
+}
+export interface RealDOMInstallResult {
+  installed: string[];
+  reused: boolean;
+  realdom: {
+    ready(...args: any[]): any;
+    meta(...args: any[]): any;
+    realtime(context: any, namespace?: 'dom' | 'attr'): any;
+    querySelector(selector: string, options?: Record<string, unknown>): any;
+    querySelectorAll(selector: string, options?: Record<string, unknown>): any;
+    schedule(type: 'read' | 'write' | 'cycle', ...args: any[]): any;
+    synthesizeWhile(callback: () => any): Promise<any>;
+    destroy(): boolean;
+  };
+  support: RealDOMSupport;
+  destroy(): boolean;
+}
+export function realDOMSupport(target?: typeof globalThis): RealDOMSupport;
+export function loadRealDOM(options?: { importer?: (specifier: string) => Promise<any> }): Promise<any>;
+export function installRealDOM(target?: typeof globalThis, options?: {
+  polyfills?: boolean;
+  polyfillQuerySelectors?: boolean;
+  importer?: (specifier: string) => Promise<any>;
+}): Promise<RealDOMInstallResult>;
+export function getRealDOM(target?: typeof globalThis): RealDOMInstallResult['realdom'] | null;
+export function destroyRealDOM(target?: typeof globalThis): boolean;

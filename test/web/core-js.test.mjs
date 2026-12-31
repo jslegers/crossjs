@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { createRequire } from 'node:module';
 const cjsRequire = createRequire(import.meta.url);
 
-const read = d => fs.readFileSync(new URL(`../../src/${d}/vendor/core-js/core-js.js`, import.meta.url), 'utf8');
+const read = d => fs.readFileSync(new URL('../../src/es/core-js.bundle.js', import.meta.url), 'utf8');
 
 test('importing the core-js entry points leaves globals untouched', async () => {
   const before = Array.prototype.at;

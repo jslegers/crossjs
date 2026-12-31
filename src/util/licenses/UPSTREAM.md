@@ -11,6 +11,9 @@ CrossJS independently implements utility APIs informed by public concepts and AP
 - [pymath2](https://github.com/jslegers/pymath2) — MIT; bounded LRU caching, structured error classes, deferred promises and timing helper API concepts.
 - [Pareto.js](https://github.com/concretesolutions/pareto.js) — MIT; small functional helpers such as currying, flattening, property accessors and predicate matching.
 
+- [protobuf.js](https://github.com/protobufjs/protobuf.js) — BSD-3-Clause; the public runtime, reflection, parser, generated-code helpers and extension sources are internalized under `src/util/protobufjs/upstream/`. The upstream license is retained at `src/util/protobufjs/upstream/LICENSE`.
+- [long.js](https://github.com/dcodeIO/long.js) — Apache-2.0; the compatible 64-bit integer runtime required by protobuf.js is internalized as `src/util/protobufjs/upstream/long.cjs`. Its license is retained alongside the source.
+
 These references do not imply endorsement or affiliation.
 
 - [Hugging Face Transformers.js](https://github.com/huggingface/transformers.js) — Apache-2.0; selected math, audio and deterministic random helpers are retained as first-party build inputs under `src/util/{math,audio,random}.js`. The upstream licence is preserved at `src/util/licenses/transformers-apache-2.0.txt`.

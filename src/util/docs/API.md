@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 151.
+Public API entries: 157.
 
 ### Function: `decompressBzip2`
 
@@ -803,7 +803,7 @@ The examples below are complete, executable programs. Each one introduces a prac
 
 A first look at the namespace: serialize an object with a stable key order, restore it, select a non-null value, hash the resulting bytes, and register orderly shutdown with Destructible.
 
-**Source:** [`bigeasy.mjs`](../examples/bigeasy.mjs)  
+**Source:** [`bigeasy.mjs`](../examples/bigeasy.mjs)
 **Run:** `node src/util/examples/bigeasy.mjs`
 
 ```js
@@ -837,7 +837,7 @@ console.log({
 
 Use an async iterator to consume queued work. The example attaches its consumer before publishing entries and sends a null sentinel to close the stream cleanly.
 
-**Source:** [`bigeasy-queue.mjs`](../examples/bigeasy-queue.mjs)  
+**Source:** [`bigeasy-queue.mjs`](../examples/bigeasy-queue.mjs)
 **Run:** `node src/util/examples/bigeasy-queue.mjs`
 
 ```js
@@ -869,7 +869,7 @@ console.log(received);
 
 Define a named error family with a stable code, then create an instance that callers can classify without parsing an error message.
 
-**Source:** [`bigeasy-errors.mjs`](../examples/bigeasy-errors.mjs)  
+**Source:** [`bigeasy-errors.mjs`](../examples/bigeasy-errors.mjs)
 **Run:** `node src/util/examples/bigeasy-errors.mjs`
 
 ```js
@@ -892,7 +892,7 @@ console.log({
 
 The linked-list building block used by Destructible is also exported for direct use. This example shows insertion, snapshotting, removal and iteration.
 
-**Source:** [`bigeasy-list.mjs`](../examples/bigeasy-list.mjs)  
+**Source:** [`bigeasy-list.mjs`](../examples/bigeasy-list.mjs)
 **Run:** `node src/util/examples/bigeasy-list.mjs`
 
 ```js
@@ -946,56 +946,50 @@ Bounded least-recently-used cache. Map insertion order provides O(1) lookup, rec
 **Module:** `util.crypto`
 **Source:** `src/util/crypto.cjs`
 
-Create an adapter that requires the provider's native SubtleCrypto implementation.
-
-**Parameters**
-
-- `{Crypto} [provider]`
-
-**Returns:** {object}
+Create an adapter that requires the provider's native SubtleCrypto API.
 ### Function: `createCryptoAdapter`
 
 **Module:** `util.crypto`
 **Source:** `src/util/crypto.cjs`
 
-Create a small adapter exposing native Web Crypto random and UUID operations.
+Create a small adapter exposing a selected provider's Web Crypto operations.
+### Function: `getCryptoCapabilities`
 
-**Parameters**
+**Module:** `util.crypto`
+**Source:** `src/util/crypto.cjs`
 
-- `{Crypto} [provider]`
-
-**Returns:** {object}
+Report provider API capabilities. This reports available operations, not supported algorithms; algorithm support must be tested per provider.
 ### Function: `getCryptoProvider`
 
 **Module:** `util.crypto`
 **Source:** `src/util/crypto.cjs`
 
-Resolve a host-provided Web Crypto provider with secure random support.
+Resolve a Crypto provider with a secure random source.
+### Function: `resolveCryptoProvider`
+
+**Module:** `util.crypto`
+**Source:** `src/util/crypto.cjs`
+
+Resolve a Web Crypto provider for a runtime target, preferring an explicit provider.
 
 **Parameters**
 
-- `{Crypto} [provider]`
+- `{object} [target=globalThis] Runtime target.`
+- `{Crypto} [provider] Explicit provider.`
 
-**Returns:** {Crypto}
+**Returns:** {Crypto|null}
 ### Function: `secureRandomBytes`
 
 **Module:** `util.crypto`
 **Source:** `src/util/crypto.cjs`
 
-Fill a new byte array using the host's cryptographically secure random source.
-
-**Parameters**
-
-- `{number} length`
-- `{Crypto} [provider]`
-
-**Returns:** {Uint8Array}
+Fill a new byte array using the provider's cryptographically secure RNG. Web Crypto limits each getRandomValues call to 65,536 bytes; larger requests are safely chunked without weakening the random source.
 ### Module: `util.crypto`
 
 **Module:** `util.crypto`
 **Source:** `src/util/crypto.cjs`
 
-Shared adapters for host-provided Web Crypto; CrossJS does not implement cryptographic algorithms.
+Shared provider resolution and capability helpers for the Web Crypto API. CrossJS delegates cryptographic primitives to the selected host/provider.
 ### Module: `util.date`
 
 **Module:** `util.date`
@@ -1162,6 +1156,12 @@ Create a deterministic CPU-backed GPU.js-compatible mock kernel.
 - `{object} [settings] gpu-mock.js kernel settings.`
 
 **Returns:** {Function} Mock kernel with GPU.js-compatible helper methods.
+### Function: `getGPUCapabilities`
+
+**Module:** `util.gpu`
+**Source:** `src/util/gpu.cjs`
+
+Report GPU execution capabilities without creating a context or requesting a device.
 ### Function: `gpuMock`
 
 **Module:** `util.gpu`
@@ -1187,6 +1187,18 @@ Lazily resolve the bundled GPU.js constructor.
 - `{(specifier:string)=>Promise<any>} [importer] Optional test/custom loader.`
 
 **Returns:** {Promise<object|null>}
+### Function: `resolveComputeBackend`
+
+**Module:** `util.gpu`
+**Source:** `src/util/gpu.cjs`
+
+Acquire the best requested compute backend in priority order. WebGPU returns an adapter (request a device with requestWebGpuDevice), WebGL returns a context, and WebAssembly is selected only when a module is supplied. No backend is initialized until this function is called.
+
+**Parameters**
+
+- `{object} [options]`
+
+**Returns:** {Promise<object>} Selected backend and its acquired resources.
 ### Module: `util.gpu`
 
 **Module:** `util.gpu`
@@ -1503,6 +1515,12 @@ Encode text as UTF-8 bytes.
 - `{object} [options]`
 
 **Returns:** {Uint8Array}
+### Module: `util.io.gltf`
+
+**Module:** `util.io.gltf`
+**Source:** `src/util/io/gltf.cjs`
+
+Cesium-compatible glTF parsing and transformation utilities.
 ### Module: `util.ml`
 
 **Module:** `util.ml`
@@ -1546,6 +1564,12 @@ Create a unary accessor for a property path.
 **Source:** `src/util/object.cjs`
 
 Standalone object utilities.
+### Module: `util.protobufjs`
+
+**Module:** `util.protobufjs`
+**Source:** `src/util/protobufjs.cjs`
+
+ProtobufJS-compatible Protocol Buffers runtime exposed through CrossJS utilities.
 ### Module: `util.random`
 
 **Module:** `util.random`

@@ -8,3 +8,5 @@ Upstream projects:
 - https://github.com/Stuk/jszip
 - https://github.com/nodeca/pako
 - https://github.com/SheetJS/bz2
+
+- [CesiumJS @cesium/gltf](https://github.com/CesiumGS/cesium/tree/main/packages/gltf) — Apache-2.0; the glTF parser/transformation source and generated schema type source are internalized under `src/util/io/gltf/upstream/`. The upstream license is retained at `src/util/io/gltf/upstream/LICENSE.md`. Only the core primitives required by this package are reimplemented in CrossJS-owned code; the Cesium rendering engine is not included.

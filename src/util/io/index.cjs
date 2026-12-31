@@ -7,4 +7,5 @@
 const portable = require('./portable.cjs');
 const zip = require('./zip.cjs');
 const bzip2 = require('./bzip2.cjs');
-module.exports = { ...portable, ...zip, ...bzip2 };
+const { gltf } = require('./gltf.cjs');
+module.exports = { ...portable, ...zip, ...bzip2, gltf };

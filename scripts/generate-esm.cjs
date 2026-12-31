@@ -12,11 +12,9 @@ function emit(target, out) {
 }
 for (const file of fs.readdirSync(from).filter(f => f.endsWith('.cjs') && f !== 'core-js.cjs')) {
   const names = Object.keys(require(path.join(from, file)));
-  const needsArray = ['array-at.cjs', 'array-classic.cjs', 'array-to-reversed.cjs', 'array-to-sorted.cjs', 'array-to-spliced.cjs', 'array-with.cjs'].includes(file);
-  const dependency = needsArray ? "import ____array from '../util/array.mjs';\n" : '';
-  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';\n/m, '').replace("require('../util/array.cjs')", '____array').trimEnd();
+  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';\n/m, '').trimEnd();
   const out = `// GENERATED from src/es/${file} by scripts/generate-esm.cjs. Do not edit.
-${dependency}const module = { exports: {} };
+const module = { exports: {} };
 // Wrapped so the CommonJS declarations cannot collide with the export names below.
 (function (module, exports) {
 ${body}
@@ -30,10 +28,10 @@ export const { ${names.join(', ')} } = module.exports;
 }
 // Node and Web modules: [named exports, name under which module.exports itself is exported].
 const shared = {
-  'node/buffer': [[], 'BufferCompat'], 'node/events': [[], 'EventEmitter'],
-  'node/os': [[]], 'node/path': [[]], 'node/process': [[]], 'node/string-decoder': [[]],
-  'node/timers': [[]], 'node/util': [[]], 'util/bytes': [['toUint8Array', 'concatUint8Arrays', 'encodeBase64', 'decodeBase64']], 'util/crypto': [['getCryptoProvider', 'secureRandomBytes', 'createCryptoAdapter', 'createCrypto']], 'util/webgpu': [['getWebGPU', 'webGPUAvailable', 'requestGPUAdapter', 'requestGPUDevice', 'loadDawn', 'createDawnGPU']], 'util/gpu': [['loadGPUJS', 'createGPU', 'createGPUMock', 'gpuMock']], 'util/runtime/crypto': [['createCrypto']],
-  'util/io/index': [['encodeText', 'decodeText', 'encodeJSON', 'decodeJSON', 'encodeJSONBytes', 'decodeJSONBytes', 'detectDelimiter', 'parseCSV', 'stringifyCSV', 'streamBytes', 'collectBytes', 'readBytes', 'readText', 'loadJSON', 'loadCSV', 'saveJSON', 'saveCSV', 'writeText', 'writeBytes', 'compressBytes', 'decompressBytes', 'detectCompression', 'createFileAdapter', 'crc32', 'createZip', 'readZip', 'decompressBzip2']], 'util/io/portable': [['encodeText', 'decodeText', 'encodeJSON', 'decodeJSON', 'encodeJSONBytes', 'decodeJSONBytes', 'detectDelimiter', 'parseCSV', 'stringifyCSV', 'streamBytes', 'collectBytes', 'readBytes', 'readText', 'loadJSON', 'loadCSV', 'saveJSON', 'saveCSV', 'writeText', 'writeBytes', 'compressBytes', 'decompressBytes', 'detectCompression', 'createFileAdapter']], 'util/io/zip': [['crc32', 'createZip', 'readZip']], 'util/io/bzip2': [['decompressBzip2']],
+  'node/buffer': [['Buffer', 'SlowBuffer', 'constants', 'INSPECT_MAX_BYTES', 'kMaxLength', 'kStringMaxLength', 'transcode', 'isUtf8', 'isAscii'], 'BufferCompat'], 'node/crypto': [[]], 'node/events': [[], 'EventEmitter'],
+  'node/os': [[]], 'node/path': [[]], 'node/os-browser': [['EOL', 'constants', 'arch', 'platform', 'type', 'release', 'hostname', 'homedir', 'tmpdir', 'cpus', 'totalmem', 'freemem', 'uptime', 'loadavg', 'networkInterfaces', 'endianness']], 'node/path-browser': [['sep', 'delimiter', 'normalize', 'resolve', 'join', 'dirname', 'basename', 'extname', 'isAbsolute', 'relative', 'toNamespacedPath', 'parse', 'format', 'posix']], 'node/process': [[]], 'node/process-facade': [[]], 'node/string-decoder': [[]],
+  'node/timers': [['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'setImmediate', 'clearImmediate', 'promises', 'delay']], 'node/util': [['inherits', 'isArray', 'isBuffer', 'isDeepStrictEqual', 'format', 'formatWithOptions', 'inspect', 'deprecate', 'debuglog', 'types', 'promisify', 'callbackify', 'parseArgs', 'MIMEType', 'MIMEParams', 'isBoolean', 'isDate', 'isError', 'isFunction', 'isNull', 'isNullOrUndefined', 'isNumber', 'isObject', 'isPrimitive', 'isRegExp', 'isString', 'isUndefined', 'stripVTControlCharacters']], 'util/bytes': [['toUint8Array', 'concatUint8Arrays', 'encodeBase64', 'decodeBase64']], 'util/protobufjs': [['protobufjs']], 'util/crypto': [['resolveCryptoProvider', 'getCryptoProvider', 'getCryptoCapabilities', 'secureRandomBytes', 'createCryptoAdapter', 'createCrypto']], 'util/webgpu': [['getWebGPU', 'webGPUAvailable', 'requestGPUAdapter', 'requestGPUDevice', 'loadDawn', 'createDawnGPU']], 'util/gpu': [['loadGPUJS', 'createGPU', 'createGPUMock', 'gpuMock', 'getGPUCapabilities', 'resolveComputeBackend']], 'util/runtime/crypto': [['createCrypto']],
+  'util/io/index': [['encodeText', 'decodeText', 'encodeJSON', 'decodeJSON', 'encodeJSONBytes', 'decodeJSONBytes', 'detectDelimiter', 'parseCSV', 'stringifyCSV', 'streamBytes', 'collectBytes', 'readBytes', 'readText', 'loadJSON', 'loadCSV', 'saveJSON', 'saveCSV', 'writeText', 'writeBytes', 'compressBytes', 'decompressBytes', 'detectCompression', 'createFileAdapter', 'crc32', 'createZip', 'readZip', 'decompressBzip2', 'gltf']], 'util/io/portable': [['encodeText', 'decodeText', 'encodeJSON', 'decodeJSON', 'encodeJSONBytes', 'decodeJSONBytes', 'detectDelimiter', 'parseCSV', 'stringifyCSV', 'streamBytes', 'collectBytes', 'readBytes', 'readText', 'loadJSON', 'loadCSV', 'saveJSON', 'saveCSV', 'writeText', 'writeBytes', 'compressBytes', 'decompressBytes', 'detectCompression', 'createFileAdapter']], 'util/io/zip': [['crc32', 'createZip', 'readZip']], 'util/io/gltf': [['gltf']], 'util/io/bzip2': [['decompressBzip2']],
   'util/errors': [['CrossJSError', 'InvalidArgumentError', 'OutOfBoundsError', 'NotFoundError', 'NotImplementedError', 'ParseError', 'TimeoutError', 'CancelError', 'RequestError', 'isCrossJSError', 'ensure']],
   'util/cache': [['LRUCache']], 'util/optional-import': [['createOptionalLoader']],
   'util/timing': [['deferred', 'debounce', 'throttle', 'withTimeout']],
@@ -47,7 +45,7 @@ const shared = {
   'util/when': [['when', 'resolve', 'reject', 'all', 'join', 'map', 'reduce', 'any', 'some', 'settle', 'isPromiseLike', 'defer']],
   'util/date': [['toDate', 'compareAsc', 'isValid', 'isBefore', 'isAfter', 'isSameDay', 'startOfDay', 'endOfDay', 'startOfWeek', 'endOfWeek', 'startOfMonth', 'endOfMonth', 'startOfYear', 'endOfYear', 'addDays', 'addMonths', 'addYears', 'differenceInMilliseconds', 'differenceInSeconds', 'differenceInMinutes', 'differenceInHours', 'differenceInDays', 'differenceInCalendarDays', 'differenceInMonths', 'eachDayOfInterval', 'formatISO', 'parseISO', 'min', 'max']],
   'util/random': [['DEFAULT_ALPHABET', 'secureBytes', 'customRandom', 'customAlphabet', 'nanoid']],
-  'util/index': [['CrossJSError', 'InvalidArgumentError', 'OutOfBoundsError', 'NotFoundError', 'NotImplementedError', 'ParseError', 'TimeoutError', 'CancelError', 'RequestError', 'isCrossJSError', 'ensure', 'LRUCache', 'deferred', 'debounce', 'throttle', 'withTimeout', 'groupBy', 'zip', 'zipToObject', 'sum', 'mean', 'first', 'last', 'unique', 'compact', 'cluster', 'chunkBy', 'range', 'select', 'move', 'toggle', 'flatten', 'flatMap', 'tail', 'sortBy', 'min', 'max', 'median', 'mode', 'variance', 'standardDeviation', 'normed', 'rescale', 'sequentialFill', 'toArray', 'isArrayLike', 'forEach', 'filter', 'every', 'indexOf', 'lastIndexOf', 'contains', 'sortXY', 'uniqueXY', 'closestXY', 'filterXY', 'maxXY', 'covarianceXY', 'numSort', 'identity', 'noop', 'constant', 'once', 'memoize', 'memoizeLRU', 'curry', 'pipe', 'compose', 'converge', 'tap', 'tryCatch', 'times', 'mapArgs', 'ifElse', 'get', 'has', 'set', 'pick', 'omit', 'mapValues', 'mapKeys', 'mapEntries', 'invert', 'isPlainObject', 'shallowClone', 'prop', 'matches', 'clamp', 'inRange', 'toFloat', 'toInt', 'round', 'lerp', 'percentage', 'average', 'randomInt', 'words', 'capitalize', 'titleCase', 'camelCase', 'pascalCase', 'kebabCase', 'snakeCase', 'truncate', 'pad', 'escapeHtml', 'includes', 'slugify', 'reverse', 'repeat', 'promiseProps', 'sleep', 'retry', 'mapLimit', 'flowAsync', 'debounceAsync', 'when', 'resolve', 'reject', 'all', 'join', 'map', 'reduce', 'any', 'some', 'settle', 'isPromiseLike', 'defer', 'toDate', 'compareAsc', 'isValid', 'isBefore', 'isAfter', 'isSameDay', 'startOfDay', 'endOfDay', 'startOfWeek', 'endOfWeek', 'startOfMonth', 'endOfMonth', 'startOfYear', 'endOfYear', 'addDays', 'addMonths', 'addYears', 'differenceInMilliseconds', 'differenceInSeconds', 'differenceInMinutes', 'differenceInHours', 'differenceInDays', 'differenceInCalendarDays', 'differenceInMonths', 'eachDayOfInterval', 'formatISO', 'parseISO', 'DEFAULT_ALPHABET', 'secureBytes', 'customRandom', 'customAlphabet', 'nanoid', 'toUint8Array', 'concatUint8Arrays', 'encodeText', 'decodeText', 'encodeJSON', 'decodeJSON', 'encodeJSONBytes', 'decodeJSONBytes', 'detectDelimiter', 'parseCSV', 'stringifyCSV', 'streamBytes', 'collectBytes', 'readBytes', 'readText', 'loadJSON', 'loadCSV', 'saveJSON', 'saveCSV', 'writeText', 'writeBytes', 'compressBytes', 'decompressBytes', 'detectCompression', 'createFileAdapter', 'ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet', 'defineTrait', 'implementTrait', 'isTrait', 'assertTrait', 'Arrays', 'arrayAt', 'arrayToReversed', 'arrayToSorted', 'arrayToSpliced', 'arrayWithIndex', 'arrayClassicMethods', 'arrayClassicStaticMethods', 'getCryptoProvider', 'secureRandomBytes', 'createCryptoAdapter', 'createCrypto', 'encodeBase64', 'decodeBase64', 'getWebGPU', 'webGPUAvailable', 'requestGPUAdapter', 'requestGPUDevice', 'loadDawn', 'createDawnGPU', 'loadGPUJS', 'createGPU', 'createGPUMock', 'gpuMock']],
+  'util/index': [['CrossJSError', 'InvalidArgumentError', 'OutOfBoundsError', 'NotFoundError', 'NotImplementedError', 'ParseError', 'TimeoutError', 'CancelError', 'RequestError', 'isCrossJSError', 'ensure', 'LRUCache', 'deferred', 'debounce', 'throttle', 'withTimeout', 'groupBy', 'zip', 'zipToObject', 'sum', 'mean', 'first', 'last', 'unique', 'compact', 'cluster', 'chunkBy', 'range', 'select', 'move', 'toggle', 'flatten', 'flatMap', 'tail', 'sortBy', 'min', 'max', 'median', 'mode', 'variance', 'standardDeviation', 'normed', 'rescale', 'sequentialFill', 'toArray', 'isArrayLike', 'forEach', 'filter', 'every', 'indexOf', 'lastIndexOf', 'contains', 'sortXY', 'uniqueXY', 'closestXY', 'filterXY', 'maxXY', 'covarianceXY', 'numSort', 'identity', 'noop', 'constant', 'once', 'memoize', 'memoizeLRU', 'curry', 'pipe', 'compose', 'converge', 'tap', 'tryCatch', 'times', 'mapArgs', 'ifElse', 'get', 'has', 'set', 'pick', 'omit', 'mapValues', 'mapKeys', 'mapEntries', 'invert', 'isPlainObject', 'shallowClone', 'prop', 'matches', 'clamp', 'inRange', 'toFloat', 'toInt', 'round', 'lerp', 'percentage', 'average', 'randomInt', 'words', 'capitalize', 'titleCase', 'camelCase', 'pascalCase', 'kebabCase', 'snakeCase', 'truncate', 'pad', 'escapeHtml', 'includes', 'slugify', 'reverse', 'repeat', 'promiseProps', 'sleep', 'retry', 'mapLimit', 'flowAsync', 'debounceAsync', 'when', 'resolve', 'reject', 'all', 'join', 'map', 'reduce', 'any', 'some', 'settle', 'isPromiseLike', 'defer', 'toDate', 'compareAsc', 'isValid', 'isBefore', 'isAfter', 'isSameDay', 'startOfDay', 'endOfDay', 'startOfWeek', 'endOfWeek', 'startOfMonth', 'endOfMonth', 'startOfYear', 'endOfYear', 'addDays', 'addMonths', 'addYears', 'differenceInMilliseconds', 'differenceInSeconds', 'differenceInMinutes', 'differenceInHours', 'differenceInDays', 'differenceInCalendarDays', 'differenceInMonths', 'eachDayOfInterval', 'formatISO', 'parseISO', 'DEFAULT_ALPHABET', 'secureBytes', 'customRandom', 'customAlphabet', 'nanoid', 'toUint8Array', 'concatUint8Arrays', 'encodeText', 'decodeText', 'encodeJSON', 'decodeJSON', 'encodeJSONBytes', 'decodeJSONBytes', 'detectDelimiter', 'parseCSV', 'stringifyCSV', 'streamBytes', 'collectBytes', 'readBytes', 'readText', 'loadJSON', 'loadCSV', 'saveJSON', 'saveCSV', 'writeText', 'writeBytes', 'compressBytes', 'decompressBytes', 'detectCompression', 'createFileAdapter', 'ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet', 'defineTrait', 'implementTrait', 'isTrait', 'assertTrait', 'Arrays', 'arrayAt', 'arrayToReversed', 'arrayToSorted', 'arrayToSpliced', 'arrayWithIndex', 'arrayClassicMethods', 'arrayClassicStaticMethods', 'resolveCryptoProvider', 'getCryptoProvider', 'getCryptoCapabilities', 'secureRandomBytes', 'createCryptoAdapter', 'createCrypto', 'encodeBase64', 'decodeBase64', 'protobufjs', 'gltf', 'getWebGPU', 'webGPUAvailable', 'requestGPUAdapter', 'requestGPUDevice', 'loadDawn', 'createDawnGPU', 'loadGPUJS', 'createGPU', 'createGPUMock', 'gpuMock']],
   'node/compat/deno-bootstrap': [['register', 'load']], 'node/util-almostnode': [[]], 'node/util-mime': [[]],
   'node/util-parse-args': [[]], 'node/diagnostics-channel': [['channel', 'hasSubscribers', 'subscribe', 'tracingChannel', 'unsubscribe', 'Channel']], 'node/readline': [['Interface', 'createInterface', 'promises']],
   'web/polyfills/abort-controller': [['AbortController', 'AbortSignal', 'detect', 'install']],
@@ -58,6 +56,27 @@ const shared = {
   'web/polyfills/url': [['URL', 'URLSearchParams']]
 };
 for (const [id, [names, self]] of Object.entries(shared)) {
+  if (id === 'node/crypto') {
+    emit(path.join(root, 'src/node/crypto.mjs'), `// GENERATED from src/node/crypto.cjs by scripts/generate-esm.cjs. Do not edit.
+export * from 'node:crypto';
+import * as nativeCrypto from 'node:crypto';
+export default nativeCrypto;
+`);
+    continue;
+  }
+  if (id === 'node/path' || id === 'node/os') {
+    const builtin = id === 'node/path' ? 'node:path' : 'node:os';
+    emit(path.join(root, 'src', id + '.mjs'), `// GENERATED from src/${id}.cjs by scripts/generate-esm.cjs. Do not edit.
+export * from '${builtin}';
+import nativeModule from '${builtin}';
+export default nativeModule;
+`);
+    continue;
+  }
+  // The CommonJS utility aggregate is now a lazy Proxy. Keep the existing ESM
+  // aggregate as a generated, synchronous named-export compatibility surface;
+  // the additive src/util/lazy.mjs entry provides true asynchronous ESM loading.
+  if (id === 'util/index') continue;
   const source = `src/${id}.cjs`, imports = new Map();
   // Sibling require() calls become static imports.
   const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';\n/m, '')
@@ -69,9 +88,11 @@ for (const [id, [names, self]] of Object.entries(shared)) {
       return local;
     }).trimEnd();
   if (/\brequire\(/.test(body)) throw new Error(`${source}: only sibling require() calls can be generated`);
-  const head = [...imports].map(([dep, local]) => dep.startsWith('node:') ? `import * as ${local} from '${dep}';
-` : `import ${local} from '${dep}.mjs';
-`).join('');
+  const head = [...imports].map(([dep, local]) => {
+    const namespaceImport = dep.startsWith('node:') || (id === 'util/io/gltf' && dep === './gltf/index');
+    const specifier = dep.startsWith('node:') ? dep : `${dep}.mjs`;
+    return namespaceImport ? `import * as ${local} from '${specifier}';\n` : `import ${local} from '${specifier}';\n`;
+  }).join('');
   const alias = self ? `export const ${self} = module.exports;
 ` : '';
   const named = names.length ? `export const { ${names.join(', ')} } = module.exports;

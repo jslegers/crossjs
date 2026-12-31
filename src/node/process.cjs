@@ -1,11 +1,16 @@
 /**
  * Process compatibility adapter.
  *
- * Exports a constrained process facade for browser/runtime compatibility; host process semantics are not emulated.
+ * Uses the host process unchanged when one exists. In browser and worker
+ * realms, exposes a deliberately constrained process facade with FIFO
+ * nextTick scheduling, monotonic timing, mutable environment metadata and
+ * EventEmitter-style lifecycle events. It does not emulate an OS process.
  * @module node.process
  * @publicApi
  */
 
 'use strict';
+
 var root=typeof globalThis!=='undefined'?globalThis:typeof self!=='undefined'?self:{};
-module.exports=root.process||{env:{},argv:[],platform:'browser',version:'',versions:{},cwd:function(){return '/';},nextTick:function(fn){var a=Array.prototype.slice.call(arguments,1);Promise.resolve().then(function(){fn.apply(null,a);});}, hrtime:function(prev){var n=Date.now(),s=Math.floor(n/1000),ns=(n%1000)*1e6;if(prev){s-=prev[0];ns-=prev[1];if(ns<0){s--;ns+=1e9;}}return [s,ns];}, uptime:function(){return 0;}, browser:true};
+var createProcessFacade=require('./process-facade.cjs');
+module.exports=root.process||createProcessFacade(root);

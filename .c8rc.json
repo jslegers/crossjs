@@ -10,6 +10,7 @@
     "src/*/examples/**",
     "src/web/edge/**",
     "src/*/vendor/core-js/**",
+    "src/es/core-js.bundle.js",
     "src/node/diagnostics-channel.impl.js",
     "src/node/util/mime.ts",
     "src/node/util/parse-args/**",
@@ -25,7 +26,15 @@
     "src/util/destructible/list.cjs",
     "src/util/destructible/destructible.cjs",
     "src/web/webrtc/upstream/**",
-    "src/web/webrtc/vendor/dist/**"
+    "src/web/webrtc/vendor/dist/**",
+    "src/web/polyfills/urlpattern/**/*.ts",
+    "src/web/polyfills/urlpattern/dist/**",
+    "src/util/protobufjs/upstream/**",
+    "src/util/protobufjs/browser/**",
+    "src/util/io/gltf/upstream/**",
+    "src/util/io/gltf/index.cjs",
+    "src/util/io/gltf/index.mjs",
+    "src/util/io/gltf/index.browser.mjs"
   ],
   "reporter": [
     "text-summary",

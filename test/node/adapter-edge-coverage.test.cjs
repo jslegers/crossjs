@@ -2,11 +2,13 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const vm = require('node:vm');
 const timers = require('../../src/node/timers.cjs');
 const util = require('../../src/node/util.cjs');
 const os = require('../../src/node/os.cjs');
+const nativeOs = require('node:os');
+const browserOs = require('../../src/node/os-browser.cjs');
 const processAdapter = require('../../src/node/process.cjs');
+const createProcessFacadeCjs = require('../../src/node/process-facade.cjs');
 
 test('timer adapter validates callbacks, forwards arguments and clears handles', async () => {
   assert.throws(() => timers.setImmediate(null), TypeError);
@@ -26,55 +28,145 @@ test('process adapter exposes the host process when available', () => {
   }
 });
 
-test('process adapter fallback provides async nextTick and monotonic-shaped hrtime', async () => {
-  const source = require('node:fs').readFileSync(require.resolve('../../src/node/process.cjs'), 'utf8');
-  const sandbox = { module: { exports: {} }, Promise, Date, Array, globalThis: {} };
-  vm.runInNewContext(source, sandbox);
-  const fallback = sandbox.module.exports;
-  assert.equal(fallback.cwd(), '/');
-  const start = fallback.hrtime();
-  const elapsed = fallback.hrtime(start);
-  assert.ok(elapsed[0] >= 0);
-  assert.ok(elapsed[1] >= 0 && elapsed[1] < 1000000000);
-  let called = false;
-  fallback.nextTick(value => { called = value === 'tick'; }, 'tick');
+test('process facade factory covers timing, scheduling, events and unavailable operations in CJS and ESM', async () => {
+  const { default: createProcessFacadeEsm } = await import('../../src/node/process-facade.mjs');
+  const processAdapterEsm = await import('../../src/node/process.mjs');
+  assert.strictEqual(processAdapterEsm.default, processAdapter);
+  for (const [kind, createProcessFacade] of [['cjs', createProcessFacadeCjs], ['esm', createProcessFacadeEsm]]) {
+    const scheduledErrors = [];
+    let now = 100;
+    const facade = createProcessFacade({
+      navigator: { userAgent: 'CrossJS test runtime' },
+      performance: { now: () => ++now, memory: { totalJSHeapSize: 12, usedJSHeapSize: 5 } },
+      queueMicrotask,
+      setTimeout(fn) { scheduledErrors.push(fn); }
+    });
+    assert.equal(facade.browser, true, kind);
+    assert.equal(facade.platform, 'browser', kind);
+    assert.equal(facade.cwd(), '/', kind);
+    assert.equal(Object.getPrototypeOf(facade.env), null, kind);
+    assert.equal(facade.stdin, null, kind);
+    assert.equal(facade.stdout, null, kind);
+    assert.equal(facade.stderr, null, kind);
+    assert.equal(facade.umask(), 0, kind);
+    assert.equal(facade.cpuUsage().user, 0, kind);
+    assert.equal(facade.cpuUsage().system, 0, kind);
+    assert.equal(facade.resourceUsage().fsRead, 0, kind);
+    assert.equal(facade.memoryUsage().heapTotal, 12, kind);
+    assert.equal(facade.getActiveResourcesInfo().length, 0, kind);
+    assert.equal(facade.hasUncaughtExceptionCaptureCallback(), false, kind);
+    assert.equal(facade.setUncaughtExceptionCaptureCallback(null), undefined, kind);
+    assert.equal(facade.getMaxListeners(), 0, kind);
+    assert.strictEqual(facade.setMaxListeners(4), facade, kind);
+    assert.throws(() => facade.chdir('/tmp'), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' }, kind);
+    assert.throws(() => facade.exit(0), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' }, kind);
+    assert.throws(() => facade.abort(), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' }, kind);
+    assert.throws(() => facade.kill(1), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' }, kind);
+    assert.throws(() => facade.setUncaughtExceptionCaptureCallback(() => {}), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' }, kind);
+    assert.throws(() => facade.nextTick(null), TypeError, kind);
+    assert.throws(() => facade.hrtime([1]), TypeError, kind);
+
+    const ticks = [];
+    facade.nextTick(value => { ticks.push(value); facade.nextTick(() => ticks.push('nested')); }, 'first');
+    facade.nextTick(() => ticks.push('second'));
+    facade.nextTick(() => { throw new Error('async tick failure'); });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(ticks, ['first', 'second', 'nested'], kind);
+    assert.equal(scheduledErrors.length, 1, kind);
+    assert.throws(scheduledErrors[0], /async tick failure/, kind);
+
+    const start = facade.hrtime();
+    const elapsed = facade.hrtime(start);
+    assert.ok(elapsed[0] >= 0 && elapsed[1] >= 0 && elapsed[1] < 1e9, kind);
+    assert.equal(typeof facade.hrtime.bigint(), 'bigint', kind);
+    assert.ok(facade.uptime() > 0, kind);
+
+    const order = [];
+    const regular = value => order.push('regular:' + value);
+    facade.on('change', regular);
+    facade.prependListener('change', value => order.push('prepend:' + value));
+    facade.once('change', value => order.push('once:' + value));
+    facade.prependOnceListener('change', value => order.push('prependOnce:' + value));
+    assert.equal(facade.listenerCount('change'), 4, kind);
+    assert.equal(facade.listenerCount('change', regular), 1, kind);
+    assert.equal(facade.emit('change', 7), true, kind);
+    assert.deepEqual(order, ['prependOnce:7', 'prepend:7', 'regular:7', 'once:7'], kind);
+    assert.equal(facade.listenerCount('change'), 2, kind);
+    assert.equal(facade.listeners('change').length, 2, kind);
+    assert.equal(facade.rawListeners('change').length, 2, kind);
+    facade.off('change', regular);
+    assert.equal(facade.listenerCount('change'), 1, kind);
+    facade.removeAllListeners('change');
+    assert.equal(facade.listenerCount('change'), 0, kind);
+    assert.equal(facade.removeListener('missing', regular), facade, kind);
+    assert.equal(facade.eventNames().length, 0, kind);
+    assert.equal(facade.emit('missing'), false, kind);
+    assert.throws(() => facade.emit('error', new Error('unhandled')), /unhandled/, kind);
+
+    const symbol = Symbol('process-event');
+    const seen = [];
+    facade.once(symbol, value => seen.push(value));
+    assert.equal(facade.emit(symbol, 1), true, kind);
+    assert.equal(facade.emit(symbol, 2), false, kind);
+    assert.deepEqual(seen, [1], kind);
+    assert.equal(facade.eventNames().length, 0, kind);
+
+    const warnings = [];
+    const warning = new Error('warning object');
+    facade.on('warning', value => warnings.push(value));
+    const previousWarn = console.warn;
+    console.warn = () => {};
+    try {
+      facade.emitWarning('compat warning');
+      facade.emitWarning(warning);
+    } finally {
+      console.warn = previousWarn;
+    }
+    assert.equal(warnings.length, 2, kind);
+    assert.equal(warnings[0].message, 'compat warning', kind);
+    assert.strictEqual(warnings[1], warning, kind);
+
+    facade.on('removeListener', () => order.push('removed'));
+    facade.on('one', regular);
+    facade.on('two', regular);
+    facade.removeAllListeners();
+    assert.equal(facade.eventNames().length, 0, kind);
+  }
+
+  const promiseScheduled = [];
+  const fallback = createProcessFacadeCjs({});
+  fallback.nextTick(() => promiseScheduled.push('promise'));
   await Promise.resolve();
-  assert.equal(called, true);
-  assert.equal(fallback.uptime(), 0);
-  assert.equal(fallback.browser, true);
+  assert.deepEqual(promiseScheduled, ['promise']);
+  assert.equal(fallback.platform, 'unknown');
+  assert.equal(fallback.memoryUsage().heapTotal, 0);
 });
 
-test('OS adapter exposes stable defaults and platform details', () => {
-  assert.equal(os.EOL, '\n');
-  assert.equal(os.arch(), 'unknown');
-  assert.equal(os.release(), '');
-  assert.equal(os.homedir(), '/');
-  assert.equal(os.tmpdir(), '/tmp');
-  assert.deepEqual(os.cpus(), []);
-  assert.equal(os.totalmem(), 0);
-  assert.equal(os.freemem(), 0);
-  assert.equal(os.uptime(), 0);
-  assert.deepEqual(os.networkInterfaces(), {});
-  assert.deepEqual(os.constants, {});
-  assert.ok(['LE', 'BE'].includes(os.endianness()));
+test('OS adapter preserves native Node metadata and exports', () => {
+  assert.strictEqual(os, nativeOs);
+  for (const key of ['arch', 'cpus', 'endianness', 'EOL', 'freemem', 'homedir',
+    'hostname', 'loadavg', 'networkInterfaces', 'platform', 'release', 'tmpdir',
+    'totalmem', 'type', 'uptime', 'userInfo', 'version']) {
+    assert.strictEqual(os[key], nativeOs[key], key);
+  }
+  assert.ok(Array.isArray(os.cpus()));
   assert.equal(typeof os.platform(), 'string');
-  assert.equal(typeof os.type(), 'string');
   assert.equal(typeof os.hostname(), 'string');
 });
 
-test('OS adapter reads navigator and location when present in its realm', () => {
-  const source = require('node:fs').readFileSync(require.resolve('../../src/node/os.cjs'), 'utf8');
-  const sandbox = {
-    exports: {},
-    navigator: { userAgent: 'CoverageOS/1.0' },
-    location: { hostname: 'example.test' },
-    process: { platform: 'test-platform' },
-    ArrayBuffer, Uint32Array, Uint8Array
-  };
-  vm.runInNewContext(source, sandbox);
-  assert.equal(sandbox.exports.type(), 'CoverageOS/1.0');
-  assert.equal(sandbox.exports.hostname(), 'example.test');
-  assert.equal(sandbox.exports.platform(), 'test-platform');
+test('browser OS fallback exposes explicit sentinel metadata', () => {
+  assert.equal(browserOs.platform(), 'browser');
+  assert.equal(browserOs.arch(), 'unknown');
+  assert.equal(browserOs.hostname(), '');
+  assert.equal(browserOs.homedir(), '/');
+  assert.equal(browserOs.tmpdir(), '/tmp');
+  assert.deepEqual(browserOs.cpus(), []);
+  assert.equal(browserOs.totalmem(), 0);
+  assert.equal(browserOs.freemem(), 0);
+  assert.equal(browserOs.uptime(), 0);
+  assert.deepEqual(browserOs.networkInterfaces(), {});
+  assert.deepEqual(browserOs.constants, {});
+  assert.ok(['LE', 'BE'].includes(browserOs.endianness()));
 });
 
 test('util adapter handles inheritance, predicates and deep equality', () => {
@@ -97,17 +189,17 @@ test('util format covers placeholders, missing values, JSON and circular values'
   const circular = {};
   circular.self = circular;
   assert.equal(util.format('%s %d %i %f', 'x', '2', '3', '4.5'), 'x 2 3 4.5');
-  assert.equal(util.format('%% %j %o %O', { ok: true }, 'plain', 3), '% {"ok":true} plain 3');
+  assert.equal(util.format('%% %j %o %O', { ok: true }, 'plain', 3), '% {"ok":true} \'plain\' 3');
   assert.equal(util.format('%s %d', 'only'), 'only %d');
   assert.equal(util.format('%j', circular), '[Circular]');
-  assert.equal(util.format({ value: 1 }, 'tail'), '[object Object] tail');
+  assert.equal(util.format({ value: 1 }, 'tail'), '{ value: 1 } tail');
   assert.equal(util.format('%s', 'a', 'b', 3), 'a b 3');
 });
 
 test('util deprecate warns once and preserves receiver and arguments', () => {
-  const originalWarn = console.warn;
+  const originalEmitWarning = process.emitWarning;
   const warnings = [];
-  console.warn = message => warnings.push(message);
+  process.emitWarning = warning => warnings.push(String(warning));
   try {
     const receiver = { value: 4, add(n) { return this.value + n; } };
     const deprecated = util.deprecate(receiver.add, 'legacy API');
@@ -115,7 +207,7 @@ test('util deprecate warns once and preserves receiver and arguments', () => {
     assert.equal(deprecated.call(receiver, 5), 9);
     assert.deepEqual(warnings, ['legacy API']);
   } finally {
-    console.warn = originalWarn;
+    process.emitWarning = originalEmitWarning;
   }
 });
 

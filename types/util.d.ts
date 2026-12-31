@@ -181,3 +181,12 @@ export declare function decodeBase64(value: string, options?: { urlSafe?: boolea
 
 export * from './util-webgpu';
 export * from './util-gpu';
+
+/** Shared Web Crypto provider helpers. */
+export * from './util-crypto';
+
+/** Complete ProtobufJS-compatible runtime namespace. */
+export declare const protobufjs: typeof import('../src/util/protobufjs/upstream');
+
+/** Cesium-compatible glTF utilities exposed through the utility aggregate. */
+export declare const gltf: typeof import('../src/util/io/gltf/index');

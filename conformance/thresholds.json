@@ -13,7 +13,9 @@
     "web.url",
     "web.streams",
     "web.fetch",
-    "web.file-api"
+    "web.blob",
+    "web.form-data",
+    "web.structured-clone"
   ],
   "minimumPassRate": 0.98,
   "maximumFailedTests": 0,

@@ -72,11 +72,14 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `createURLSearchParams` | url | `url.js` |
 | `createWasiContext` | wasm | `wasm.js` |
 | `createWebCryptoAdapter` | webcrypto | `webcrypto.js` |
+| `createWebGLContext` | web.webgl | `webgl.js` |
 | `createXMLHttpRequest` | xhr | `xhr.js` |
 | `CustomEvent` | events | `events.js` |
 | `defineCustomEventTarget` | events | `events.js` |
 | `defineEventAttribute` | events | `events.js` |
 | `deleteRecord` | web.indexeddb | `indexeddb.js` |
+| `destroyRealDOM` | dom-realtime | `dom-realtime.js` |
+| `destroyWebGLContext` | web.webgl | `webgl.js` |
 | `detectCanvasFeatures` | canvas | `canvas.js` |
 | `domMinSupport` | dom-min | `dom-min.js` |
 | `encodePNG` | canvas-png | `canvas-png.js` |
@@ -96,6 +99,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `getFetch` | fetch | `fetch.js` |
 | `getQueueMicrotask` | queue-microtask | `queue-microtask.js` |
 | `getReadableStream` | streams | `streams.js` |
+| `getRealDOM` | dom-realtime | `dom-realtime.js` |
 | `getRecord` | web.indexeddb | `indexeddb.js` |
 | `getRuntimeGlobal` | node-adapters | `node-adapters.js` |
 | `getTransformStream` | streams | `streams.js` |
@@ -131,6 +135,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `installPerformance` | performance-api | `performance-api.js` |
 | `installPermissions` | permissions-stub | `permissions-stub.js` |
 | `installQueueMicrotask` | queue-microtask | `queue-microtask.js` |
+| `installRealDOM` | dom-realtime | `dom-realtime.js` |
 | `installStorage` | storage-persist | `storage-persist.js` |
 | `installStructuredClone` | structured-clone | `structured-clone.js` |
 | `installURLPattern` | urlpattern-full | `urlpattern-full.js` |
@@ -143,6 +148,8 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `instantiateWasm` | wasm | `wasm.js` |
 | `isNode` | node-adapters | `node-adapters.js` |
 | `loadExternalUndici` | http-adapters | `http-adapters.js` |
+| `loadHeadlessGL` | web.webgl | `webgl.js` |
+| `loadRealDOM` | dom-realtime | `dom-realtime.js` |
 | `matches` | dom-traversal | `dom-traversal.js` |
 | `MISSING_FEATURES` | api-manifest | `api-manifest.js` |
 | `openCache` | cache | `cache.js` |
@@ -150,6 +157,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `parseColor` | canvas-color | `canvas-color.js` |
 | `parseHTML` | dom-min | `dom-min.js` |
 | `platformMatrix` | platform | `platform.js` |
+| `probeWebGL` | web.webgl | `webgl.js` |
 | `PUBLIC_API_SYMBOLS` | api-manifest | `api-manifest.js` |
 | `putRecord` | web.indexeddb | `indexeddb.js` |
 | `querySelectorAll` | dom-traversal | `dom-traversal.js` |
@@ -157,6 +165,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `ReadableStream` | streams-min | `streams-min.js` |
 | `readableStreamFrom` | streams | `streams.js` |
 | `readStreamToUint8Array` | streams | `streams.js` |
+| `realDOMSupport` | dom-realtime | `dom-realtime.js` |
 | `requestLock` | locks | `locks.js` |
 | `requestToPromise` | web.indexeddb | `indexeddb.js` |
 | `requestWebGpuDevice` | web.webgpu | `webgpu.js` |
@@ -165,6 +174,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `resolveFetchWithHeaders` | fetch | `fetch.js` |
 | `resolveHttpFetch` | fetch-http | `fetch-http.js` |
 | `resolveWasmEngine` | platform | `platform.js` |
+| `resolveWebGL` | web.webgl | `webgl.js` |
 | `resolveWebGpu` | web.webgpu | `webgpu.js` |
 | `resolveWebRTC` | web.webrtc | `webrtc.js` |
 | `resolveWebSocket` | websocket | `websocket.js` |
@@ -189,6 +199,7 @@ _Auto-generated from JSDoc and exports in `src/web/`._
 | `wasmSupport` | wasm | `wasm.js` |
 | `wasmtimeSupport` | wasmtime-bridge | `wasmtime-bridge.js` |
 | `webCryptoSupport` | webcrypto | `webcrypto.js` |
+| `webGLSupport` | web.webgl | `webgl.js` |
 | `webGpuSupport` | web.webgpu | `webgpu.js` |
 | `webRTCAvailable` | web.webrtc | `webrtc.js` |
 | `webRtcSupport` | permissions-stub | `permissions-stub.js` |
@@ -437,6 +448,76 @@ DOMParser subset using parseHTML (text/html only).
 
 ```
 @param {typeof globalThis} [target]
+/
+```
+
+### `dom-realtime.js` (dom-realtime)
+
+Optional reactive DOM utilities powered by the vendored @webqit/realdom 2.1.40 implementation. Importing this module does not load RealDOM or patch the host. Call installRealDOM() explicitly in a real DOM environment. The adapter disables upstream prototype polyfills by default. It also uses a demand-driven requestAnimationFrame scheduler and exposes destroy().
+
+**Functions:** `realDOMSupport`, `loadRealDOM`, `installRealDOM`, `getRealDOM`, `destroyRealDOM`
+
+#### realDOMSupport
+
+```
+Reports whether the target has the real DOM primitives required by RealDOM.
+This is a capability check, not a claim of full DOM standards conformance.
+
+@function realDOMSupport
+@param {object} [target=globalThis] Window-like host.
+@returns {{available:boolean,document:boolean,querySelector:boolean,mutationObserver:boolean,requestAnimationFrame:boolean,version:string}}
+/
+```
+
+#### loadRealDOM
+
+```
+Loads the internalized RealDOM module without initializing it.
+The optional importer exists for deterministic tests and custom bundlers.
+
+@function loadRealDOM
+@param {{importer?:(specifier:string)=>Promise<object>}} [options]
+@returns {Promise<object>} The RealDOM module namespace.
+/
+```
+
+#### installRealDOM
+
+```
+Explicitly initializes RealDOM on a browser-like target.
+
+Prototype polyfills are disabled by default; set `polyfills: true` only if
+the host needs RealDOM's CSS.escape, Node.isConnected and Element.matches
+fallbacks. Query-selector prototype interception is a separate opt-in.
+
+@function installRealDOM
+@param {object} [target=globalThis] Window-like host with a real Document and MutationObserver.
+@param {{polyfills?:boolean,polyfillQuerySelectors?:boolean,importer?:(specifier:string)=>Promise<object>}} [options]
+@returns {Promise<{installed:string[],reused:boolean,realdom:object,support:object,destroy:()=>boolean}>}
+/
+```
+
+#### getRealDOM
+
+```
+Returns the initialized RealDOM API from a target, if present.
+
+@function getRealDOM
+@param {object} [target=globalThis]
+@returns {object|null}
+/
+```
+
+#### destroyRealDOM
+
+```
+Destroys the RealDOM scheduler and active live-query observers.
+Direct realtime observers created by the caller must be disconnected using
+the disconnectable returned by their observe/query call.
+
+@function destroyRealDOM
+@param {object} [target=globalThis]
+@returns {boolean} Whether an initialized RealDOM instance was destroyed.
 /
 ```
 
@@ -978,7 +1059,7 @@ Install "undici" as an optional dependency to use the Node fallback.
 
 ### `url.js` (url)
 
-URL and URLPattern compatibility helpers. Prefers platform URL / URLSearchParams / URLPattern. Provides construction helpers and a minimal pattern matcher fallback only when URLPattern is absent (very limited; not a full WHATWG URLPattern polyfill).
+URL and URLPattern compatibility helpers. Prefer native constructors and fall back to CrossJS's library-owned standards-oriented URLPattern implementation.
 
 **Functions:** `createURL`, `createURLSearchParams`, `getURLPattern`, `createURLPattern`, `urlSupport`
 
@@ -986,35 +1067,39 @@ URL and URLPattern compatibility helpers. Prefers platform URL / URLSearchParams
 
 ```
 URL and URLPattern compatibility helpers.
-Prefers platform URL / URLSearchParams / URLPattern. Provides construction
-helpers and a minimal pattern matcher fallback only when URLPattern is absent
-(very limited; not a full WHATWG URLPattern polyfill).
+Prefer native constructors and fall back to CrossJS's library-owned
+standards-oriented URLPattern implementation.
 /
 ```
 
 #### getURLPattern
 
 ```
-Resolve a URLPattern constructor when available.
+Resolve the native URLPattern constructor when present, otherwise the
+bundled CrossJS polyfill. This does not mutate the supplied target.
 /
 ```
 
 #### createURLPattern
 
 ```
-Create a URLPattern or fall back to a minimal pathname-only matcher.
-The fallback only supports simple path strings (no groups, no wildcards beyond *).
-Prefer the native implementation.
+Create a URLPattern using the native implementation when available and
+the library-owned polyfill otherwise. Constructor errors are deliberately
+propagated instead of silently degrading to a weaker matcher.
 /
 ```
 
 ### `urlpattern-full.js` (urlpattern-full)
 
+Full WHATWG URLPattern implementation backed by CrossJS's Web polyfill source.
+
 **Functions:** `createURLPatternFull`, `installURLPattern`
 
-#### createURLPatternFull
+#### URLPattern
 
 ```
+Full WHATWG URLPattern implementation backed by CrossJS's Web polyfill source.
+
 @module urlpattern-full
 /
 ```
@@ -1022,8 +1107,23 @@ Prefer the native implementation.
 #### createURLPatternFull
 
 ```
-URLPattern-like matcher — expanded pure-JS subset of the URL Pattern API.
-Groups: :name, *, optional segments, regexp groups (limited).
+Construct a standards-oriented URLPattern instance.
+Kept under the historical CrossJS helper name for API compatibility.
+
+@param {string|object} input
+@param {string} [baseURL]
+@returns {InstanceType<typeof PolyfillURLPattern>}
+/
+```
+
+#### installURLPattern
+
+```
+Install URLPattern only when the target realm does not provide a native
+implementation. Importing CrossJS never patches globalThis.
+
+@param {typeof globalThis|object} [target]
+@returns {{installed: string[]}}
 /
 ```
 
@@ -1076,16 +1176,79 @@ soft if not installed — CrossJS never ships the native binary.
 
 ### `webcrypto.js` (webcrypto)
 
-WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto. No pure-JS SubtleCrypto suite.
+Browser/runtime Web Crypto facade over the shared provider contract. Uses native browser Crypto or lazily loads node:crypto.webcrypto only in a detected Node runtime. No pure-JavaScript cryptographic primitives.
 
 **Functions:** `webCryptoSupport`, `getCrypto`, `createWebCryptoAdapter`, `ensureWebCrypto`
 
-#### webCryptoSupport
+### `webgl.js` (web.webgl)
+
+Native-first WebGL context resolution for browsers and Node.js. Browser contexts use the supplied canvas, OffscreenCanvas or DOM canvas. Node.js can opt into the separately installed BSD-2-Clause `gl` (headless-gl) package. No backend is loaded or initialized at import time.
+
+**Functions:** `webGLSupport`, `loadHeadlessGL`, `resolveWebGL`, `createWebGLContext`, `destroyWebGLContext`, `probeWebGL`
+
+#### webGLSupport
 
 ```
-WebCrypto adapter — prefer native crypto.subtle / node:crypto.webcrypto.
-No pure-JS SubtleCrypto suite.
+Native-first WebGL context resolution for browsers and Node.js.
+
+Browser contexts use the supplied canvas, OffscreenCanvas or DOM canvas.
+Node.js can opt into the separately installed BSD-2-Clause `gl`
+(headless-gl) package. No backend is loaded or initialized at import time.
+
+@publicApi
+@module web.webgl
 /
+```
+
+#### webGLSupport
+
+```
+Return non-invasive WebGL capability hints without creating a context. */
+```
+
+#### loadHeadlessGL
+
+```
+Load the optional Node headless-gl package on demand.
+An importer can be supplied for testing or custom module resolution.
+/
+```
+
+#### resolveWebGL
+
+```
+Resolve an actual WebGL context.
+
+@param {{
+  width?: number, height?: number, version?: 1|2,
+  backend?: "auto"|"native"|"headless",
+  canvas?: any, target?: any, attributes?: WebGLContextAttributes,
+  importer?: (specifier:string)=>Promise<any>,
+  fallbackToWebGL1?: boolean
+}} [options]
+@returns {Promise<{context:any, canvas:any, source:"native"|"headless-gl", version:1|2}>}
+/
+```
+
+#### createWebGLContext
+
+```
+Resolve a WebGL context and return the context directly. */
+```
+
+#### destroyWebGLContext
+
+```
+Release a context where the host exposes an explicit destruction mechanism.
+Browser contexts use WEBGL_lose_context; headless-gl may expose
+STACKGL_destroy_context.
+/
+```
+
+#### probeWebGL
+
+```
+Probe a real context and release it immediately afterwards. */
 ```
 
 ### `webgpu.js` (web.webgpu)

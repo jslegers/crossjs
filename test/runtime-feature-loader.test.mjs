@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { loadFeature as loadLazyFeature, loadFeatures as loadLazyFeatures, featureStatus as lazyFeatureStatus } from '../lazy.mjs';
+import * as rootEsm from '../index.mjs';
 import {
   createFeatureRuntime,
   registry,
@@ -15,11 +17,14 @@ const commonjs = require('../src/util/runtime/feature-loader.cjs');
 test('ESM and CommonJS feature registries remain in sync', () => {
   assert.deepEqual(Object.keys(registry), Object.keys(commonjs.registry));
   for (const [feature, descriptor] of Object.entries(registry)) {
-    const { domain, status, globals } = descriptor;
     const cjs = commonjs.registry[feature];
-    assert.equal(cjs.domain, domain, feature);
-    assert.equal(cjs.status, status, feature);
-    assert.deepEqual(cjs.globals || [], globals || [], feature);
+    assert.equal(cjs.domain, descriptor.domain, feature);
+    assert.equal(cjs.status, descriptor.status, feature);
+    assert.deepEqual(cjs.globals || [], descriptor.globals || [], feature);
+    assert.deepEqual(cjs.native || null, descriptor.native || null, feature);
+    assert.equal(cjs.installer || null, descriptor.installer || null, feature);
+    assert.equal(cjs.root || false, descriptor.root || false, feature);
+    if (Array.isArray(descriptor.native)) assert.equal(Object.isFrozen(descriptor.native), true);
   }
   assert.equal(Object.isFrozen(registry), true);
   assert.equal(FeatureResolutionError.prototype instanceof Error, true);
@@ -63,4 +68,33 @@ test('ESM resolver reports feature status and distinguishes planned from out-of-
   await assert.rejects(runtime.ensureFeature('web.webgpu'), NotImplementedError);
   await assert.rejects(runtime.ensureFeature('runtime.untrusted-eval'), OutOfScopeError);
   await assert.rejects(runtime.ensureFeature('runtime.missing'), OutOfScopeError);
+});
+
+test('lightweight ESM entry loads selected features asynchronously and caches imports', async () => {
+  const first = await loadLazyFeature('web.url');
+  const [second] = await loadLazyFeatures(['web.url']);
+  assert.equal(first, second);
+  assert.equal(typeof first.URL, 'function');
+  const common = require('../lazy.cjs');
+  const commonFeature = await common.loadFeature('web.url');
+  assert.deepEqual(Object.keys(first).sort(), Object.keys(commonFeature).sort());
+  assert.equal(lazyFeatureStatus('web.url').status, 'implemented');
+});
+
+test('root ESM and CommonJS installers derive feature groups from the shared registry', () => {
+  const rootCjs = require('../index.cjs');
+  const expected = Object.keys(registry).filter(feature => registry[feature].root).sort();
+  assert.deepEqual(Object.keys(rootEsm.polyfills).sort(), expected);
+  assert.deepEqual(Object.keys(rootCjs.polyfills).sort(), expected);
+  assert.deepEqual(rootEsm.featureGroups, rootCjs.featureGroups);
+});
+
+test('ESM feature installer avoids resolving an already-satisfied native API', async () => {
+  const nativeURL = function NativeURL() {};
+  const nativeParams = function NativeURLSearchParams() {};
+  const target = { URL: nativeURL, URLSearchParams: nativeParams };
+  const runtime = createFeatureRuntime({ global: target });
+  assert.equal(await runtime.installFeature('web.url'), undefined);
+  assert.equal(target.URL, nativeURL);
+  assert.equal(target.URLSearchParams, nativeParams);
 });

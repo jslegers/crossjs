@@ -1,20 +1,37 @@
 # Vendored upstream code
 
-Third-party source code that CrossJS adopts or internalizes belongs here, grouped by upstream project. Preserve the upstream license and notices in each project directory, record the exact upstream version/commit, and keep local patches reproducible.
+Third-party source code that CrossJS adopts or internalizes belongs here, grouped by upstream project. Preserve upstream licenses and notices, record exact versions/commits, and keep local patches reproducible.
 
-This directory contains upstream JavaScript source grouped by package. Keep platform-specific native addons outside this tree in the top-level `binaries/` directory; the WebGPU wrapper resolves those assets locally. Internalized components live under their owning source component (`src/util/`, `src/web/`, etc.) with upstream licenses preserved. Keep remaining unintegrated sources grouped here until their module boundaries, generation, licenses, and tests have been consolidated.
+The long-term target is to remove the generic `vendor/node_modules` tree. Functionality should live in the CrossJS component that owns its standards boundary:
 
-## ConvergentMachines snapshots
+- `src/es/`: ECMAScript-standard functionality.
+- `src/web/`: Web-platform functionality and browser adapters.
+- `src/node/`: Node-specific APIs, native bindings, and filesystem/process integrations.
+- `src/util/`: non-standard utilities shared by browser and Node, with host-specific implementations loaded lazily.
 
-The following upstream projects are pinned as Git submodules under `vendor/convergent-machines/`. Their exact commits, package versions, licenses, and internalization status are recorded in `manifest.json`. These are source snapshots only; they are not installed as production dependencies. Initialize them with `git submodule update --init --recursive` when inspecting or preparing the later internalization work.
+Do not put browser polyfills, Node shims, or environment-specific adapters in a shared vendor namespace. Prefer native host APIs, feature-detect them, and load a fallback only when the corresponding feature is accessed. Keep platform-specific native artifacts in the top-level `binaries/` directory.
 
-- [delta-api](https://github.com/ConvergentMachines/delta-api)
-- [reflex-js](https://github.com/ConvergentMachines/reflex-js)
-- [linked-dom](https://github.com/ConvergentMachines/linked-dom)
-- [linked-ql](https://github.com/ConvergentMachines/linked-ql)
+## Current npm vendor packages
+
+The following ConvergentMachines projects are installed as npm packages under `vendor/node_modules/`. Their upstream versions, source commits, licenses, and package mappings are recorded in `manifest.json`; the resolved dependency closure is pinned in `package-lock.json`.
+
+- [delta-api](https://github.com/ConvergentMachines/delta-api) — `@webqit/observer`
+- [reflex-js](https://github.com/ConvergentMachines/reflex-js) — `@webqit/use-live`
+- [linked-dom](https://github.com/ConvergentMachines/linked-dom) — `@webqit/oohtml`
+- [linked-ql](https://github.com/ConvergentMachines/linked-ql) — `@linked-db/linked-ql`
+
+Reproduce this dependency tree with `npm ci --prefix vendor`. These packages remain temporary compatibility dependencies while their code and dependency closures are reviewed and internalized. Do not remove a package until its implementation, required dependency closure, license/provenance metadata, and tests have been accounted for.
+
+## Refactoring workstream
+
+See [REFACTORING.md](REFACTORING.md) for the audited boundaries and staged migration criteria. In particular:
+
+- Browser polyfills and environment-specific entrypoints must not leak into shared vendor runtime paths.
+- PostgreSQL driver, cursor, and WAL dependencies must be grouped behind the PostgreSQL-only integration boundary; they must not be required by FlashQL, Edge, MySQL, or MariaDB consumers.
+- Every move must preserve upstream licensing and be covered by import/behavior tests for the affected runtime.
 
 ## Current inventory
 
 See [manifest.json](manifest.json) for the exact package list, current usage, and remaining internalization work.
 
-Do not add a package to production dependencies as a shortcut. The target architecture is self-contained JavaScript source under `src/`, with native host requirements documented separately. Remaining packages in this directory are pending internalization.
+Do not add a package to production dependencies as a shortcut. Remaining packages in this directory are pending internalization or boundary cleanup.

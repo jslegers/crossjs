@@ -25,7 +25,7 @@ The maintained implementation tree and the published package use the same four-p
 | Component | Responsibility | Examples |
 |---|---|---|
 | **`es`** | ECMAScript features that are not specific to Node.js or browsers | Array methods, iterator helpers, Promise features, opt-in core-js |
-| **`node`** | Node.js APIs and Node-specific compatibility | Buffer, streams, events, path, process, filesystem adapters |
+| **`node`** | Node.js APIs and Node-specific compatibility | Native crypto passthrough, Buffer and util compatibility, EventEmitter, streams, VirtualFS filesystem adapter, process facade, timers and path |
 | **`web`** | Browser and Web-platform standards | Fetch, Streams, URL, Blob, FormData, DOM, Canvas, Web Crypto |
 | **`util`** | Low-level, reusable, cross-platform utilities that extend standard behavior | Bytes, collections, array statistics and transforms, ML/tensor math, I/O, runtime helpers |
 
@@ -64,6 +64,42 @@ path.join('/srv', 'app', '../data.json');
 Buffer.from('hi').toString('hex');
 ```
 
+### Native-first and lazy loading
+
+CrossJS resolves compatibility implementations on demand. The CommonJS root entry loads only the feature registry and resolver; `detect()` and `capabilities()` use metadata and do not import component implementations. Accessing a compatibility export (for example `crossjs.URL`) loads only that implementation and its actual dependencies. During installation, native capabilities are checked before a fallback module is loaded.
+
+```js
+const crossjs = require('crossjs');
+
+// No ES, Node or Web implementation modules are loaded by this import.
+const native = crossjs.detect();
+
+// Only the selected feature is resolved; an existing native implementation is retained.
+crossjs.install({ features: ['web.url'] });
+```
+
+For ESM, existing root named exports remain synchronous and retain their established behavior. Static ESM named exports must be linked before evaluation, so the legacy `crossjs` root continues to load its compatibility export modules. For a lightweight, asynchronous ESM entry point, use `crossjs/lazy`:
+
+```js
+import { loadFeature, installFeature } from 'crossjs/lazy';
+
+const urlModule = await loadFeature('web.url');
+await installFeature('web.url');
+```
+
+The async resolver is backed by the same generated feature registry as CommonJS. It caches successful module loads and retries failed imports rather than retaining rejected promises. Import a focused package subpath when a synchronous ESM API is required and startup cost matters.
+
+The CommonJS `crossjs/util` aggregate is a lazy namespace: property access loads only the utility module that owns that export, while enumeration preserves the complete export-key surface. The existing ESM `crossjs/util` aggregate keeps its synchronous named exports. For lazy ESM utility loading, use `crossjs/util/lazy`:
+
+```js
+import { loadUtilModule, loadUtils } from 'crossjs/util/lazy';
+
+const { range } = await loadUtilModule('array');
+const textTools = await loadUtils(['string', 'object']);
+```
+
+The registry source is `src/util/runtime/feature-registry.json`. Generated CommonJS/ESM registry files and ESM dynamic-import loaders are checked by `npm run test:generated`. The utility export index is generated from the canonical module order in `src/util/modules.cjs`.
+
 ### Utility modules
 
 The `util` component groups general-purpose APIs by responsibility:
@@ -89,11 +125,17 @@ Runnable examples are indexed in [docs/EXAMPLES.md](docs/EXAMPLES.md). Each comp
 - [Web examples and docs](src/web/examples/README.md) · [API](src/web/docs/API.md)
 - [Utility examples and docs](src/util/examples/README.md) · [API](src/util/docs/API.md)
 
+## Node.js compatibility
+
+The `crossjs/node/*` namespace provides focused Node API adapters. In a Node.js host, `crossjs/node/process` and `crossjs/node/crypto` preserve the native host objects and behavior. In browsers and workers, the process module supplies a constrained facade with FIFO microtask-based `nextTick`, monotonic `hrtime()` / `uptime()`, process-style events and explicit unavailable-operation errors. It does not create an operating-system process, expose host environment secrets, or emulate terminal stdio.
+
+The filesystem adapter is backed by an injected VirtualFS instance rather than the host disk. It offers synchronous, callback/Promise, and basic stream entry points; the stream module provides queued `Readable`, `Writable`, `Duplex`, `Transform` and `PassThrough` primitives, async iteration, piping, backpressure and pipeline/completion helpers. These are compatibility subsets, not replacements for Node's native `node:fs` or `node:stream`. See the [Node compatibility guide](docs/NODE-COMPATIBILITY.md) for exact behavior and examples.
+
 ## Web and Canvas
 
 Web APIs are implemented or adapted by CrossJS's own `src/web` modules. Native browser APIs are preferred whenever available. `crossjs/web/webrtc` uses the browser's native WebRTC constructors or the bundled `@webrtc-node/webrtc` backend on Node.js 20+. The Node backend supports peer connections and data channels; it does not implement media tracks, transceivers, audio or video. Its native binaries are packaged locally, with no install-time or runtime downloads.
 
-`crossjs/web/canvas` selects a host canvas implementation, the optional Cairo-backed node-canvas build in Node.js, or the JavaScript renderer:
+`crossjs/web/canvas` selects a host canvas implementation, the optional Cairo-backed node-canvas build in Node.js, or the JavaScript renderer. For GPU rendering, `crossjs/web/webgl` resolves native WebGL 1/2 contexts first and can optionally use the separately installed `gl` (headless-gl) package in Node.js:
 
 ```js
 import { createCanvas, canvasToPNG } from 'crossjs/web/canvas';
@@ -134,10 +176,14 @@ See the [Web compatibility notes](src/web/docs/COMPATIBILITY.md) and [limitation
 ## Documentation
 
 - [API reference](docs/API.md) — generated from public JSDoc.
+- [Node.js compatibility](docs/NODE-COMPATIBILITY.md) — native-first Node adapters, EventEmitter and timers, process facade, VirtualFS filesystem and stream boundaries.
+- [ECMAScript shim guidance](docs/ES-SHIMS.md) — modular standalone fallbacks and opt-in core-js.
+- [Cryptography architecture](docs/CRYPTO.md) — shared Web Crypto provider model, native Node crypto, and optional provider integrations.
 - [Feature registry](FEATURES.md) — implemented, partial and planned features.
 - [Examples index](docs/EXAMPLES.md)
 - [Limitations and security boundaries](docs/LIMITATIONS.md)
 - [Source layout](docs/SOURCE-LAYOUT.md)
+- [Performance and loading strategy](docs/PERFORMANCE.md) — import-cost observations, optimisation priorities and benchmark methodology.
 - [Changelog](CHANGELOG.md)
 
 Generated documentation is maintained by the repository scripts. Update source JSDoc and metadata, then run `npm run docs`, `npm run docs:web`, and the relevant validation commands.
