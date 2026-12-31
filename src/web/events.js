@@ -2,7 +2,7 @@
  * WHATWG Event and EventTarget support.
  * Internalized from mysticatea/event-target-shim 6.0.2.
  */
-import shim from "./events/upstream.cjs";
+import shim from "./events/upstream.mjs";
 
 const ShimEvent = shim.Event;
 const ShimEventTarget = shim.EventTarget;

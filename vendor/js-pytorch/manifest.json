@@ -1,0 +1,30 @@
+{
+  "name": "js-pytorch",
+  "upstream": "https://github.com/eduardoleao052/js-pytorch",
+  "upstreamPackageName": "js-pytorch",
+  "upstreamVersion": "0.7.2",
+  "sourceRevision": "GitHub source snapshot retrieved for package version 0.7.2; immutable upstream commit not yet verified",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2024 Eduardo Leitão da Cunha Opice Leão",
+  "stagingStatus": "staged-not-integrated",
+  "dependencies": {
+    "runtime": [
+      "@eduardoleao052/gpu"
+    ],
+    "policy": "Do not install upstream dependencies. Replace GPU import with CrossJS's existing src/util/gpu.cjs loadGPUJS() adapter during internalization."
+  },
+  "files": {
+    "LICENSE": "vendor/js-pytorch/LICENSE",
+    "src/tensor.ts": "vendor/js-pytorch/src/tensor.ts",
+    "src/layers.ts": "vendor/js-pytorch/src/layers.ts",
+    "src/optim.ts": "vendor/js-pytorch/src/optim.ts",
+    "src/utils.ts": "vendor/js-pytorch/src/utils.ts",
+    "src/types/utils.types.ts": "vendor/js-pytorch/src/types/utils.types.ts"
+  },
+  "audit": {
+    "cpuTensorAndAutograd": "candidate for selective internalization after correctness and memory-layout review",
+    "gpu": "must use CrossJS's existing internalized GPU.js 2.24.2; do not vendor or install @eduardoleao052/gpu",
+    "filesystem": "layers.ts imports fs for model save/load; split serialization into Node-only adapter before exposing shared util API",
+    "compatibility": "upstream source is TypeScript and uses nested vanilla arrays; integration must preserve CrossJS CJS/ESM and browser/Node import boundaries"
+  }
+}

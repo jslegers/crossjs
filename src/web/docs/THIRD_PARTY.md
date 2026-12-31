@@ -6,7 +6,7 @@
 - **License:** MIT
 - **Location:** `vendor/node_modules/undici/`
 - **Used for:** Node.js HTTP adapters and the embedded llhttp WASM implementation.
-- The complete package source and license are retained under the vendor directory and loaded directly by CrossJS.
+- The complete package source and license are retained under the vendor directory and loaded lazily by the Node-specific HTTP/WebSocket adapter path when native host transports are unavailable. Browser entry points do not load this Node-only transport.
 
 ### Dawn Node WebGPU 0.6.2 — https://github.com/dawn-gpu/node-webgpu
 - **Wrapper license:** BSD-3-Clause (Dawn & Tint Authors)
@@ -17,7 +17,7 @@
 ### GPU.js 2.24.2 — https://github.com/gpujs/gpu.js
 - **License:** MIT
 - **Location:** `src/util/gpu/vendor.js`
-- **Used for:** Bundled GPU compute kernels with CPU, WebGL, WebGL2, WebGPU and WebAssembly backends where supported by the host.
+- **Used for:** Bundled GPU.js kernels with CPU, WebGL and WebGL2 execution paths where supported by the host. This adapter is distinct from CrossJS's WebGPU integration and does not provide a general CrossJS numerical-kernel backend.
 - The runtime is loaded from CrossJS source; no consumer-installed `gpu.js` package is required.
 
 ### gpu-mock.js 1.4.1 — https://github.com/gpujs/gpu-mock.js
@@ -49,6 +49,12 @@
 - **Location:** `src/util/bigeasy/destructible/`
 - **Used for:** Structured asynchronous lifecycle, cancellation and cleanup coordination.
 - Its runtime helper closure (Interrupt, Perhaps, Extant, Nop, Keyify, sprintf-js and stacktrace-parser) is internalized under `src/util/bigeasy/packages/` with imports rewritten to local package paths and license notices consolidated. It is exposed through the Node-only `crossjs/util/destructible` subpath and is not loaded by the browser-safe util aggregate.
+
+### URLPattern polyfill 10.1.0 — https://github.com/kenchris/urlpattern-polyfill
+- **License:** MIT; includes the MIT-licensed path-to-regexp-derived parser component.
+- **Location:** `src/web/polyfills/urlpattern/`
+- **Used for:** The standards-oriented URLPattern implementation used when a host does not provide a native URLPattern constructor.
+- The upstream TypeScript implementation is maintained as part of the Web polyfill source tree and compiled into the Web module graph. It is not a package dependency and is not stored under `vendor/`.
 
 ## Not yet internalized
 

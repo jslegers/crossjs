@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { Buffer as NativeBuffer } from 'node:buffer';
 import BufferCompat from '../../src/node/buffer.mjs';
 import { EventEmitter } from '../../src/node/events.mjs';
-import { Readable, Writable, Transform, PassThrough } from '../../src/node/stream.mjs';
+import { Readable, Writable, Transform, PassThrough } from '../../src/node/stream-browser.mjs';
 const require = createRequire(import.meta.url);
 const CJSBuffer = require('../../src/node/buffer.cjs');
 
@@ -36,15 +36,15 @@ test('ESM EventEmitter preserves once and listener removal semantics', () => {
   const e=new EventEmitter();let n=0;const fn=()=>n++;e.once('tick',fn);e.emit('tick');e.emit('tick');assert.equal(n,1);assert.equal(e.listenerCount('tick'),0);
 });
 test('Readable preserves queued ordering and emits end after EOF', async () => {
-  const r=new Readable();r.push('a');r.push('b');r.push(null);const out=[];for await(const chunk of r)out.push(chunk);assert.deepEqual(out,['a','b']);
+  const r=new Readable({objectMode:true});r.push('a');r.push('b');r.push(null);const out=[];for await(const chunk of r)out.push(chunk);assert.deepEqual(out,['a','b']);
 });
 test('Writable serializes writes and finishes after callbacks', async () => {
   const seen=[];class Sink extends Writable {_write(chunk,enc,cb){seen.push(String(chunk));setTimeout(cb,1);}}
   const w=new Sink();w.write('a');w.write('b');await new Promise(resolve=>w.end('c',resolve));assert.deepEqual(seen,['a','b','c']);
 });
 test('Transform and PassThrough deliver chunks in order', async () => {
-  const t=new Transform({transform(chunk,enc,cb){cb(null,String(chunk).toUpperCase());}});const seen=[];t.on('data',v=>seen.push(v));t.write('a');t.write('b');t.push(null);await new Promise(resolve=>t.on('end',resolve));assert.deepEqual(seen,['A','B']);
-  const p=new PassThrough();assert.equal(p.write('x'),true);assert.equal(p.read(),'x');
+  const t=new Transform({objectMode:true,transform(chunk,enc,cb){cb(null,String(chunk).toUpperCase());}});const seen=[];t.on('data',v=>seen.push(v));t.write('a');t.write('b');t.push(null);await new Promise(resolve=>t.on('end',resolve));assert.deepEqual(seen,['A','B']);
+  const p=new PassThrough({objectMode:true});assert.equal(p.write('x'),true);assert.equal(p.read(),'x');
 });
 
 
@@ -62,7 +62,7 @@ test('Native ESM package root loads without CommonJS and installs selected strea
 
 
 test('Duplex shares readable and writable lifecycle events', async () => {
-  const { Duplex } = await import('../../src/node/stream.mjs');const seen=[];
+  const { Duplex } = await import('../../src/node/stream-browser.mjs');const seen=[];
   class Echo extends Duplex {_write(chunk,enc,cb){this.push(chunk);cb();}}
   const d=new Echo();d.on('data',v=>seen.push(String(v)));const finished=new Promise(resolve=>d.once('finish',resolve));d.write('duplex');d.end();await finished;assert.deepEqual(seen,['duplex']);
 });

@@ -175,6 +175,11 @@ export declare function numSort(a:number,b:number):number;
 
 export * from './util-crypto.d.ts';
 
+/** Convert an ArrayBuffer or view to a byte view without copying. */
+export declare function toUint8Array(value: ArrayBuffer | ArrayBufferView): Uint8Array;
+/** Concatenate byte buffers and views into one newly allocated byte array. */
+export declare function concatUint8Arrays(chunks: Iterable<ArrayBuffer | ArrayBufferView>): Uint8Array;
+
 /** Encode and decode Base64 data using shared byte algorithms. */
 export declare function encodeBase64(value: ArrayBuffer | ArrayBufferView, options?: { urlSafe?: boolean; padding?: boolean }): string;
 export declare function decodeBase64(value: string, options?: { urlSafe?: boolean }): Uint8Array;
@@ -184,3 +189,206 @@ export * from './util-gpu';
 
 /** Shared Web Crypto provider helpers. */
 export * from './util-crypto';
+
+/** Complete ProtobufJS-compatible runtime namespace. */
+export declare const protobufjs: typeof import('../src/util/protobufjs/upstream');
+
+/** Cesium-compatible glTF utilities exposed through the utility aggregate. */
+export declare const gltf: typeof import('../src/util/io/gltf/index');
+
+
+export type NDArrayDType = 'float64' | 'float32' | 'int32' | 'uint32' | 'int16' | 'uint16' | 'int8' | 'uint8' | 'uint8clamped';
+export interface DTypeInfo {
+  readonly name: string;
+  readonly kind: 'float' | 'integer' | 'string' | 'boolean' | 'timestamp' | 'mixed';
+  readonly bits: number | null;
+  readonly bytesPerElement: number | null;
+  readonly signed: boolean | null;
+  readonly clamped?: boolean;
+  readonly numeric: boolean;
+  readonly typedArray: (new (length: number) => NumericTypedArray) | null;
+}
+export declare const NUMERIC_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
+export declare const DTYPE_INFO: Readonly<Record<NDArrayDType | 'bigint' | 'string' | 'boolean' | 'date' | 'mixed', DTypeInfo>>;
+export declare function getDTypeInfo(dtype: string): DTypeInfo;
+export declare function isNumericDType(dtype: string): dtype is NDArrayDType;
+export declare function dtypeForTypedArray(value: unknown): NDArrayDType | undefined;
+export declare function inferNumericDType(value: unknown, fallback?: NDArrayDType): NDArrayDType;
+/** Deterministic CrossJS promotion policy; not full NumPy dtype promotion parity. */
+export declare function promoteNumericDTypes(...dtypes: NDArrayDType[]): NDArrayDType;
+export declare function promoteNumericDTypes(dtypes: NDArrayDType[]): NDArrayDType;
+export type NumericCastingRule = 'no' | 'safe' | 'same-kind' | 'unsafe';
+export declare function canCastNumericDType(sourceDType: NDArrayDType, targetDType: NDArrayDType, casting?: NumericCastingRule): boolean;
+export declare function castNumericArray(values: ArrayLike<number>, targetDType: NDArrayDType, options?: { sourceDType?: NDArrayDType; casting?: NumericCastingRule }): NumericTypedArray;
+
+export type NumericTypedArray = Float64Array | Float32Array | Int32Array | Uint32Array | Int16Array | Uint16Array | Int8Array | Uint8Array | Uint8ClampedArray;
+export declare const NDARRAY_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
+export type NDArrayIndexInput = number | ArrayLike<number> | NDArray | NDArrayIndexInput[];
+export declare class NDArray {
+  constructor(data: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, shape: number[], options?: { dtype?: NDArrayDType; offset?: number; strides?: number[]; readonly?: boolean });
+  readonly storage: NumericStorage; readonly data: NumericTypedArray; readonly shape: readonly number[]; readonly strides: readonly number[];
+  readonly offset: number; readonly dtype: NDArrayDType; readonly size: number; readonly rank: number; readonly readonly: boolean;
+  readonly memoryDomain: 'host' | 'shared'; readonly ownership: 'owned' | 'borrowed' | 'shared'; readonly alignment: boolean;
+  static from(data: unknown, shape: number[], options?: { dtype?: NDArrayDType }): NDArray;
+  static zeros(shape: number[], options?: { dtype?: NDArrayDType }): NDArray;
+  static ones(shape: number[], options?: { dtype?: NDArrayDType }): NDArray;
+  get(...indices: number[]): number; set(value: number, ...indices: number[]): this;
+  view(shape: number[], options?: { offset?: number; strides?: number[] }): NDArray;
+  reshape(shape: number[]): NDArray; transpose(axes?: number[]): NDArray;
+  slice(axis: number, start?: number, end?: number, step?: number): NDArray;
+  /** NumPy-style indexed extraction; axis omitted means flatten first. */
+  take(indices: number | ArrayLike<number> | NDArrayIndexInput, axis?: number): NDArray;
+  /** Gather one value per output coordinate using an index array of matching rank. */
+  takeAlongAxis(indices: ArrayLike<number> | NDArrayIndexInput, axis: number): NDArray;
+  broadcastTo(shape: number[]): NDArray; isContiguous(): boolean; copy(): NDArray; astype(dtype: NDArrayDType, options?: { casting?: NumericCastingRule; copy?: boolean }): NDArray;
+  map(callback: (value: number, index: number) => number, options?: { dtype?: NDArrayDType }): NDArray;
+  reduce(callback: (accumulator: number, value: number, index: number) => number, initialValue?: number): number;
+  add(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray; subtract(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray;
+  multiply(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray; divide(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray;
+  sum(): number; sum(axis: number, options?: { keepdims?: boolean }): NDArray;
+  mean(): number; mean(axis: number, options?: { keepdims?: boolean }): NDArray;
+  min(): number; min(axis: number, options?: { keepdims?: boolean }): NDArray;
+  max(): number; max(axis: number, options?: { keepdims?: boolean }): NDArray;
+  matmul(other: NDArray): NDArray;
+  toArray(): number | number[];
+}
+
+export declare class NumericStorage {
+  constructor(source: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, options?: { dtype?: NDArrayDType; length?: number; byteOffset?: number; copy?: boolean; ownership?: 'owned' | 'borrowed' | 'shared'; readonly?: boolean });
+  static allocate(length: number, options?: { dtype?: NDArrayDType; ownership?: 'owned' | 'borrowed' | 'shared' }): NumericStorage;
+  static from(source: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, options?: { dtype?: NDArrayDType; copy?: boolean }): NumericStorage;
+  static fromTransferable(descriptor: { type: 'crossjs.numeric-storage'; version: 1; dtype: NDArrayDType; buffer: ArrayBufferLike; byteOffset: number; length: number }): NumericStorage;
+  readonly data: NumericTypedArray; readonly dtype: NDArrayDType; readonly ownership: 'owned' | 'borrowed' | 'shared'; readonly readonly: boolean;
+  readonly memoryDomain: 'host' | 'shared'; readonly contiguous: true; readonly alignment: boolean;
+  readonly length: number; readonly byteLength: number; readonly byteOffset: number; readonly buffer: ArrayBufferLike; readonly shared: boolean;
+  view(offset?: number, length?: number): NumericStorage; toTypedArray(options?: { copy?: boolean }): NumericTypedArray; clone(): NumericStorage;
+  toTransferable(options?: { copy?: boolean }): { descriptor: { type: 'crossjs.numeric-storage'; version: 1; dtype: NDArrayDType; buffer: ArrayBufferLike; byteOffset: number; length: number }; transferList: ArrayBuffer[] };
+}
+export declare const NUMERIC_STORAGE_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
+export declare class Column {
+  constructor(storage: NumericStorage | NumericTypedArray | number[], options?: { name?: string; offset?: number; stride?: number; length?: number; nullMask?: Uint8Array; maskOffset?: number; maskStride?: number; missingMask?: Uint8Array; missingOffset?: number; missingStride?: number; readonly?: boolean; dtype?: NDArrayDType });
+  static from(values: Iterable<number | null | undefined>, options?: { dtype?: NDArrayDType; name?: string }): Column;
+  static fromNDArray(array: NDArray, options?: { name?: string }): Column;
+  static fromJSON(value: { name?: string | null; dtype?: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true } | { __crossjsNumber: string }> }, options?: { dtype?: NDArrayDType; name?: string }): Column;
+  readonly storage: NumericStorage; readonly name: string | null; readonly offset: number; readonly stride: number; readonly length: number;
+  readonly dtype: NDArrayDType; readonly data: NumericTypedArray; readonly nullMask: Uint8Array; readonly nullCount: number; readonly missingMask: Uint8Array; readonly missingCount: number; readonly readonly: boolean;
+  readonly memoryDomain: 'host' | 'shared'; readonly ownership: 'owned' | 'borrowed' | 'shared';
+  get(index: number): number | null | undefined; set(index: number, value: number | null | undefined): this;
+  slice(start?: number, end?: number, step?: number): Column; astype(dtype: NDArrayDType, options?: { casting?: NumericCastingRule }): Column; toNDArray(options?: { copy?: boolean; nulls?: 'zero'; fillValue?: number }): NDArray;
+  toArray(): Array<number | null | undefined>; toJSON(): { name: string | null; dtype: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true } | { __crossjsNumber: string }> };
+}
+
+export type TableAggregateOperation = 'count' | 'sum' | 'mean' | 'min' | 'max';
+export interface TableAggregateSpec { column: string; op?: TableAggregateOperation; }
+export interface TableSortSpec { column: string; direction?: 'asc' | 'desc'; nulls?: 'first' | 'last'; }
+export interface TableGroup { key: unknown; table: Table; }
+export type ArrowPrimitiveType =
+  | { name: 'int'; bitWidth: 8 | 16 | 32 | 64; signed: boolean }
+  | { name: 'floatingpoint'; precision: 'SINGLE' | 'DOUBLE' }
+  | { name: 'bool' }
+  | { name: 'utf8' }
+  | { name: 'timestamp'; unit: 'MILLISECOND'; timezone: null };
+export interface ArrowBufferField {
+  name: string;
+  nullable: boolean;
+  type: ArrowPrimitiveType;
+  metadata?: Record<string, string>;
+}
+export interface ArrowBufferColumn {
+  name: string;
+  length: number;
+  offset: number;
+  nullCount: number;
+  /** Arrow physical buffer order: validity + values, or validity + offsets + values for UTF-8. */
+  buffers: Array<Uint8Array | null>;
+  copyBehavior: 'borrowed-view' | 'materialized';
+}
+export interface ArrowBufferTable {
+  format: 'crossjs.arrow-buffer-table';
+  version: 1;
+  schema: { fields: ArrowBufferField[] };
+  rowCount: number;
+  columns: ArrowBufferColumn[];
+}
+
+export interface ArrowChunkedColumn {
+  name: string;
+  length: number;
+  nullCount: number;
+  chunks: ArrowBufferColumn[];
+}
+export interface ArrowChunkedTable {
+  format: 'crossjs.arrow-chunked-table';
+  version: 1;
+  schema: { fields: ArrowBufferField[] };
+  rowCount: number;
+  columns: ArrowChunkedColumn[];
+}
+export interface ArrowRecordBatch {
+  rowCount: number;
+  columns: ArrowBufferColumn[];
+}
+export interface ArrowRecordBatches {
+  format: 'crossjs.arrow-record-batches';
+  version: 1;
+  schema: { fields: ArrowBufferField[] };
+  rowCount: number;
+  batches: ArrowRecordBatch[];
+}
+
+export type TableIndexLabel = string | number | bigint | boolean | Date | null | undefined;
+export interface TableIndexJSON {
+  type: 'crossjs.table-index';
+  version: 1;
+  name: string | null;
+  values: Array<TableIndexLabel | { __crossjsMissing: true } | { __crossjsNumber: string } | { __crossjsDate: string } | { __crossjsBigInt: string }>;
+}
+export declare class TableIndex {
+  constructor(labels: Iterable<TableIndexLabel>, options?: { name?: string | null });
+  readonly length: number;
+  readonly name: string | null;
+  getAt(position: number): TableIndexLabel;
+  positionOf(label: TableIndexLabel): number;
+  positionsOf(label: TableIndexLabel): number[];
+  slice(start?: number, end?: number, step?: number): TableIndex;
+  take(indices: number[]): TableIndex;
+  toArray(): TableIndexLabel[];
+  [Symbol.iterator](): IterableIterator<TableIndexLabel>;
+  equals(other: TableIndex): boolean;
+  toJSON(): TableIndexJSON;
+  static fromJSON(value: TableIndexJSON): TableIndex;
+}
+
+export declare class Table {
+  constructor(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> });
+  static fromColumns(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
+  static fromRows(rows: Array<Record<string, number | null | undefined>>, options?: { dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
+  static fromJSON(value: unknown, options?: unknown): Table;
+  static fromCSV(text: string, options?: { delimiter?: string }): Table;
+  readonly rowCount: number; readonly columnCount: number; readonly names: readonly string[]; readonly readonly: boolean; readonly index: TableIndex;
+  positionOf(label: TableIndexLabel): number; positionsOf(label: TableIndexLabel): number[]; loc(label: TableIndexLabel): Table;
+  has(name: string): boolean; column(name: string): Column; get(rowIndex: number, name: string): number | null | undefined;
+  row(rowIndex: number): Record<string, number | null | undefined>; toRows(): Array<Record<string, number | null | undefined>>;
+  select(names: string[]): Table; drop(names: string | string[]): Table; slice(start?: number, end?: number, step?: number): Table;
+  filter(predicate: (row: Record<string, number | null | undefined>, index: number) => unknown): Table;
+  withColumn(name: string, values: Column | Iterable<number | null | undefined>, options?: { dtype?: NDArrayDType }): Table;
+  rename(mapping: Record<string, string>): Table; groupBy(keys: string | string[]): TableGroup[];
+  aggregate(specs: Record<string, TableAggregateSpec>, options?: { by?: string | string[] }): Table;
+  sortBy(specs: string | TableSortSpec | Array<string | TableSortSpec>, options?: { nulls?: 'first' | 'last' }): Table;
+  distinct(keys?: string | string[]): Table; take(indices: number[]): Table;
+  join(other: Table, options?: { on?: string | string[]; how?: 'inner' | 'left' | 'right' | 'full'; suffixes?: [string, string] }): Table;
+  toJSON(): { type: 'crossjs.table'; version: 2; rowCount: number; index: TableIndexJSON; columns: unknown[] };
+  toCSV(options?: { delimiter?: string; lineEnding?: string }): string;
+  toArrowBuffers(options?: { copy?: boolean }): ArrowBufferTable;
+  static fromArrowBuffers(value: ArrowBufferTable, options?: { copy?: boolean; readonly?: boolean }): Table;
+  toArrowChunkedBuffers(options?: { chunkSize?: number; copy?: boolean }): ArrowChunkedTable;
+  static fromArrowChunkedBuffers(value: ArrowChunkedTable, options?: { copy?: boolean; readonly?: boolean }): Table;
+  toArrowRecordBatches(options?: { batchSize?: number; copy?: boolean }): ArrowRecordBatches;
+  static fromArrowRecordBatches(value: ArrowRecordBatches, options?: { copy?: boolean; readonly?: boolean }): Table;
+  /** @deprecated Logical-value projection only; use toArrowBuffers() for physical layouts. */
+  toArrowData(): { format: 'crossjs.arrow-data'; version: 1; schema: Array<{ name: string; type: string; nullable: boolean }>; rowCount: number; columns: Array<{ name: string; values: unknown[] }> };
+}
+
+export * from './util-geodesy';
+
+export * from './util-spatial';

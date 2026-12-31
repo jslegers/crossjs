@@ -4,7 +4,7 @@ var fs=require('fs'),path=require('path'),crypto=require('crypto');
 var root=path.join(__dirname,'..'),dist=path.join(root,'dist');
 function rm(p){if(fs.existsSync(p))fs.rmSync(p,{recursive:true,force:true});}
 function isModuleFile(name){return /\.(?:cjs|mjs|js|json)$/.test(name);}
-function copyTree(src,dst){fs.mkdirSync(dst,{recursive:true});fs.readdirSync(src,{withFileTypes:true}).forEach(function(e){var a=path.join(src,e.name),b=path.join(dst,e.name);if(e.isDirectory())copyTree(a,b);else if(isModuleFile(e.name))fs.copyFileSync(a,b);});}
+function copyTree(src,dst){fs.mkdirSync(dst,{recursive:true});fs.readdirSync(src,{withFileTypes:true}).forEach(function(e){var a=path.join(src,e.name),b=path.join(dst,e.name);if(e.isDirectory())copyTree(a,b);else if(isModuleFile(e.name)||e.name.startsWith('LICENSE'))fs.copyFileSync(a,b);});}
 function copyRuntimeTree(src,dst){
   fs.mkdirSync(dst,{recursive:true});
   fs.readdirSync(src,{withFileTypes:true}).forEach(function(e){

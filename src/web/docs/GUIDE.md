@@ -1,78 +1,89 @@
-# Cross usage guide
+# Web component guide
 
-## Quick start
+The `web` component provides browser and Web-platform APIs, compatibility installers and explicit adapters for environments where a browser primitive is absent. It prefers native browser implementations and keeps Node-specific behavior out of browser entry points.
+
+## Install and import
+
+```sh
+npm install crossjs
+```
+
+Import focused Web APIs:
 
 ```js
-import {
-  ensurePlatform,
-  installAll,
-  featureReport,
-  resolveHttpFetch,
-  parseHTML
-} from "crossjs/web";
+import { installMinimalStreams, resolveHttpFetch } from 'crossjs/web';
 
-// 1) Fill pure-JS gaps (safe on browsers — skips natives)
-installAll();
+installMinimalStreams(globalThis, { force: false });
 
-// 2) Wire HTTP / streams / probes
-await ensurePlatform();
+const { fetch, source } = await resolveHttpFetch();
+const response = await fetch('/health');
+console.log(source, response.status);
+```
 
-// 3) Inspect
+The Web component also offers an explicit installation/reporting flow:
+
+```js
+import { installAll, featureReport } from 'crossjs/web';
+
+const result = installAll(globalThis);
+console.log(result.installed);
 console.log(featureReport());
 ```
 
-## Fetch (Node or browser)
+Installation is opt-in. Review the installer options before using any API that modifies a global object.
+
+## DOM and browser rendering
+
+The minimal DOM implementation is useful for parsing and basic tree operations in non-browser environments:
 
 ```js
-import { resolveHttpFetch } from "crossjs/web";
+import { parseHTML } from 'crossjs/web';
 
-const { fetch, source } = await resolveHttpFetch();
-// source: "native" | "vendored-undici"
-const res = await fetch("https://example.com");
-console.log(source, res.status);
+const document = parseHTML('<main><h1>CrossJS</h1></main>');
+console.log(document.querySelector('h1')?.textContent);
 ```
 
-## Minimal DOM on Node
+It is not a browser rendering engine: layout, CSS, visual rendering and full browser event behavior require a real browser environment.
 
-```js
-import { parseHTML } from "crossjs/web";
+## Shared data and compute integration
 
-const doc = parseHTML(`<div id="a" class="x">hi</div>`);
-doc.querySelector("#a").textContent; // "hi"
+The Web component is the browser-host integration layer for the broader CrossJS data and compute architecture. Reusable dtypes, storage, arrays, tables, numerical algorithms and backend-neutral contracts belong in `crossjs/util`; browser-specific device acquisition and graphics APIs belong here. Use the same utility data structures across runtimes where their contracts permit, but do not assume that a CPU typed-array view is automatically GPU-resident or zero-copy. WebGPU/WebGL resource creation, upload, readback, synchronization and disposal remain explicit host operations.
+
+The presence of a WebGPU or WebGL adapter does not mean every numerical operation has an accelerated implementation. Consult the [compute architecture](../../../docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) and [performance strategy](../../../docs/PERFORMANCE.md) for backend selection principles and current limitations.
+
+## Optional platform integrations
+
+Some capabilities depend on host support or optional packages/binaries. Examples include WebGPU/Dawn, WebAssembly runtimes, WebRTC and HTTP transports. Use the resolver or installer API documented for that capability, inspect its result and handle an unavailable provider explicitly. Do not assume an optional backend is installed merely because the adapter is exported.
+
+## Runnable examples
+
+```sh
+npm run examples:web
 ```
 
-Full layout/CSS still requires a real browser or Playwright.
+The maintained scripts cover installation/reporting, Fetch/XHR, minimal DOM, Streams/FormData, WebAssembly/WASI and BroadcastChannel/locks. See [the example index](../examples/README.md) and [source files](../examples/).
 
-## Streams when missing
+## Runtime and support boundaries
 
-```js
-import { installMinimalStreams } from "crossjs/web";
+- Browser-native APIs are preferred when available.
+- Node adapters are isolated and must not leak into browser entry points.
+- Minimal implementations are documented subsets, not complete browser engines.
+- Optional backends may require a package, binary, secure context or host permission.
+- Keep host-specific resources and lifecycle management in Web adapters; do not duplicate shared numerical data models.
+- Consult the [compatibility guide](./COMPATIBILITY.md) and [implementation strategy](./STRATEGY.md) before relying on a feature.
 
-installMinimalStreams(globalThis, { force: false });
-// only installs if ReadableStream etc. absent
-```
+## Contribution workflow
 
-## WebGPU / Dawn
+- Keep browser-safe modules free of static Node built-in imports.
+- Use explicit feature installers and preserve native implementations by default.
+- Test both native-present and fallback paths.
+- Document optional dependencies, permissions and runtime constraints.
+- Update the generated API reference and add runnable examples for meaningful public behavior.
 
-```js
-import { resolveWebGpu, installDawnGpu } from "crossjs/web";
+## Reference
 
-// optional: npm install webgpu
-await installDawnGpu();
-const { adapter, error } = await resolveWebGpu();
-```
-
-## Wasmtime CLI
-
-```js
-import { resolveWasmEngine } from "crossjs/web";
-
-const eng = await resolveWasmEngine();
-if (eng.runWithWasmtime) {
-  await eng.runWithWasmtime("./app.wasm");
-}
-```
-
-## Samples
-
-Runnable scripts live under [`src/web/examples/`](../examples/).
+- [API reference](./API.md)
+- [Examples](../examples/README.md)
+- [Compatibility notes](./COMPATIBILITY.md)
+- [Implementation strategy](./STRATEGY.md)
+- [Architecture](./ARCHITECTURE.md)

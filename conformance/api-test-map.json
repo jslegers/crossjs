@@ -6,10 +6,14 @@
     "test/web/rc16-api.test.mjs"
   ],
   "node.fs": [
-    "test/web/rc16-api.test.mjs"
+    "test/web/rc16-api.test.mjs",
+    "test/node/fs-adapter-coverage.test.mjs",
+    "test/node/fs-interoperability.test.mjs"
   ],
   "node.stream": [
-    "test/web/rc16-api.test.mjs"
+    "test/web/rc16-api.test.mjs",
+    "test/node/rc2-parity.test.mjs",
+    "test/node/stream-native-parity.test.mjs"
   ],
   "runtime.virtual-fs": [
     "test/web/runtime-foundations.test.cjs",
@@ -121,5 +125,244 @@
     "test/node/buffer-util-compat.test.cjs",
     "test/node/esm-parity.test.mjs",
     "test/node/buffer-util-depth-coverage.test.cjs"
+
+  ],
+  "node.path": [
+    "test/node/path.test.cjs",
+    "test/node/path-os-parity.test.mjs",
+    "test/web/node-path-os-fallback.test.mjs",
+    "test/node/esm-parity.test.mjs"
+  ],
+  "node.os": [
+    "test/node/os.test.cjs",
+    "test/node/path-os-parity.test.mjs",
+    "test/web/node-path-os-fallback.test.mjs",
+    "test/node/esm-parity.test.mjs",
+    "test/node/adapter-edge-coverage.test.cjs"
+  ],
+  "node.worker_threads": [
+    "test/node/worker-threads-native-parity.test.mjs"
+  ],
+  "node.child_process": [
+    "test/node/child-process-native-parity.test.mjs"
+  ],
+  "node.net": [
+    "test/node/net-tls-native-parity.test.mjs"
+  ],
+  "node.tls": [
+    "test/node/net-tls-native-parity.test.mjs"
+  ],
+  "node.http": [
+    "test/node/http-https-native-parity.test.mjs"
+  ],
+  "node.https": [
+    "test/node/http-https-native-parity.test.mjs"
+  ],
+  "node.dns": [
+    "test/node/dns-dgram-native-parity.test.mjs"
+  ],
+  "node.dgram": [
+    "test/node/dns-dgram-native-parity.test.mjs"
+  ],
+  "node.cluster": [
+    "test/node/runtime-misc-native-parity.test.mjs"
+  ],
+  "node.repl": [
+    "test/node/runtime-misc-native-parity.test.mjs"
+  ],
+  "node.tty": [
+    "test/node/runtime-misc-native-parity.test.mjs"
+  ],
+  "node.zlib": [
+    "test/node/runtime-misc-native-parity.test.mjs"
+  ],
+  "node.async_hooks": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.inspector": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.module": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.perf_hooks": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.v8": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.vm": [
+    "test/node/runtime-introspection-native-parity.test.mjs"
+  ],
+  "node.http2": [
+    "test/node/http2-native-parity.test.mjs"
+  ],
+  "node.stream.promises": [
+    "test/node/promises-subpaths-native-parity.test.mjs"
+  ],
+  "node.timers.promises": [
+    "test/node/promises-subpaths-native-parity.test.mjs"
+  ],
+  "node.trace_events": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.wasi": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.domain": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.constants": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.stream/promises": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.stream/consumers": [
+    "test/node/runtime-remaining-native-parity.test.mjs"
+  ],
+  "node.test": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
+  ],
+  "node.sqlite": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
+  ],
+  "node.sea": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
+  ],
+  "node.test/reporters": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
+  ],
+  "node.inspector/promises": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
+  ],
+  "node.stream/web": [
+    "test/node/runtime-versioned-native-parity.test.mjs"
+  ],
+  "node.url": [
+    "test/node/url-console-native-parity.test.mjs"
+  ],
+  "node.console": [
+    "test/node/url-console-native-parity.test.mjs"
+  ],
+  "node.punycode": [
+    "test/node/url-console-native-parity.test.mjs"
+  ],
+  "node.sys": [
+    "test/node/url-console-native-parity.test.mjs"
+  ],
+  "util": [
+    "test/util/cjs-entrypoints-coverage.test.mjs",
+    "test/util/foundation.test.mjs",
+    "test/util/lazy-aggregate.test.mjs"
+  ],
+  "util.array": [
+    "test/util/arrays.test.mjs",
+    "test/util/array-es-implementations.test.mjs"
+  ],
+  "util.arrays": [
+    "test/util/arrays.test.mjs",
+    "test/util/array-es-implementations.test.mjs"
+  ],
+  "util.collections": [
+    "test/util/collections.test.mjs"
+  ],
+  "util.errors": [
+    "test/util/cache-timing-errors.test.mjs"
+  ],
+  "util.cache": [
+    "test/util/cache-timing-errors.test.mjs"
+  ],
+  "util.timing": [
+    "test/util/timing.test.mjs",
+    "test/util/cache-timing-errors.test.mjs"
+  ],
+  "util.when": [
+    "test/util/when.test.mjs"
+  ],
+  "util.traits": [
+    "test/util/traits.test.mjs"
+  ],
+  "util.crypto": [
+    "test/util/crypto.test.mjs"
+  ],
+  "util.destructible": [
+    "test/util/destructible.test.mjs"
+  ],
+  "util.bigeasy": [
+    "test/util/bigeasy.test.mjs"
+  ],
+  "util.protobufjs": [
+    "test/util/protobufjs-compat.test.mjs"
+  ],
+  "util.storage": [
+    "test/util/storage-column.test.mjs",
+    "test/util/foundation.test.mjs"
+  ],
+  "util.column": [
+    "test/util/storage-column.test.mjs"
+  ],
+  "util.nd-array": [
+    "test/util/nd-array.test.mjs"
+  ],
+  "util.table": [
+    "test/util/foundation.test.mjs",
+    "test/util/storage-column.test.mjs"
+  ],
+  "util.ml": [
+    "test/util/ml.test.mjs",
+    "test/util/ml-tensor.test.mjs",
+    "test/util/ml-compute.test.mjs"
+  ],
+  "util.tensor": [
+    "test/util/tensor.test.mjs",
+    "test/util/ml-tensor.test.mjs"
+  ],
+  "util.geodesy": [
+    "test/util/geodesy.test.mjs"
+  ],
+  "util.quadtree": [
+    "test/util/quadtree.test.mjs",
+    "test/util/spatial-index-parity.test.mjs"
+  ],
+  "util.rtree": [
+    "test/util/rtree.test.mjs",
+    "test/util/spatial-index-parity.test.mjs"
+  ],
+  "util.packed-rtree": [
+    "test/util/packed-rtree.test.mjs",
+    "test/util/spatial-index-parity.test.mjs"
+  ],
+  "util.gpu": [
+    "test/util/gpu-adapters.test.mjs",
+    "test/util/gpu-backend.test.mjs"
+  ],
+  "util.webgpu": [
+    "test/util/gpu-backend.test.mjs",
+    "test/web/webgpu-shared.test.mjs",
+    "test/node/webgpu-binaries.test.cjs"
+  ],
+  "util.io": [
+    "test/util/io-adapter.test.mjs",
+    "test/util/io-csv.test.mjs",
+    "test/util/io-streams.test.mjs",
+    "test/util/io.test.mjs"
+  ],
+  "util.io.gltf": [
+    "test/io/gltf-compat.test.mjs",
+    "test/io/gltf-core.test.mjs"
+  ],
+  "io": [
+    "test/io/cjs-entrypoints.test.mjs",
+    "test/util/io.test.mjs"
+  ],
+  "io.zip": [
+    "test/io/zip.test.mjs"
+  ],
+  "io.bzip2": [
+    "test/io/bzip2.test.mjs"
+  ],
+  "util.lazy": [
+    "test/util/lazy-aggregate.test.mjs"
   ]
 }

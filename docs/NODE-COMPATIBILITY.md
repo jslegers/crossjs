@@ -8,13 +8,51 @@ CrossJS exposes Node-specific adapters under `crossjs/node/*`. The design is **n
 |---|---|---|
 | `node:crypto` / `crossjs/node/crypto` | Native Node crypto passthrough | No crypto reimplementation; use the shared Web Crypto provider layer for cross-runtime code. |
 | `crossjs/node/process` | Native process object in Node; constrained facade otherwise | No OS process, real environment, TTY or process control in browsers/workers. |
+| `crossjs/node/url` | Native `node:url` passthrough in Node; browser `URL` and `URLSearchParams` constructors | Filesystem URL conversion, legacy parsing/resolution and Node HTTP helpers are unavailable outside Node. |
+| `crossjs/node/console` | Native `node:console` passthrough in Node; browser facade forwards host-console methods | Node's `Console` stream-backed class and task/context helpers are unavailable outside Node. |
+| `crossjs/node/punycode` | CrossJS-owned RFC 3492 Punycode implementation in Node, browsers and workers | Independent of the deprecated Node built-in; supports Unicode domain-label conversion and UCS-2 helpers. |
+| `crossjs/node/sys` | Native deprecated `node:sys` alias passthrough in Node | Browser/worker use is explicitly unavailable; prefer `crossjs/node/util`. |
 | `crossjs/node/fs` | Adapter over an injected VirtualFS | Does not read or write the host machine's disk. |
-| `crossjs/node/stream` | Readable, Writable, Duplex, Transform and PassThrough subset | Not full Node stream conformance or a replacement for `node:stream`. |
+| `crossjs/node/stream` | Exact native `node:stream` passthrough in Node; queued stream subset in browser/worker builds | Node receives the complete host API. Browser/worker builds receive a portable fallback with documented subset semantics. |
+| `crossjs/node/child_process` | Exact native `node:child_process` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Process creation, shell execution and IPC are not emulated outside Node. |
+| `crossjs/node/http2` | Exact native `node:http2` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | HTTP/2 sessions, multiplexed streams and Node HTTP/2 servers are not emulated. |
+| `crossjs/node/test` | Exact native `node:test` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Test runner hooks, mocks and suites require Node's test runner. |
+| `crossjs/node/test/reporters` | Exact native `node:test/reporters` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Reporter implementations are Node test-runner facilities. |
+| `crossjs/node/inspector/promises` | Native `node:inspector/promises` passthrough where the host Node version provides it; explicit unavailable-operation facade elsewhere | Requires Node 19 or newer; Node 18 does not provide this subpath. |
+| `crossjs/node/sqlite` | Native `node:sqlite` passthrough where the host Node version provides it; explicit unavailable-operation facade elsewhere | Requires Node 22.5 or newer; Node 18 and 20 do not provide this module. |
+| `crossjs/node/sea` | Native `node:sea` passthrough where the host Node version provides it; explicit unavailable-operation facade elsewhere | Requires Node 20.12 or newer; Node 18 does not provide this module. |
+| `crossjs/node/stream/web` | Exact native `node:stream/web` passthrough in Node; browser/worker builds forward available Web Streams globals | The browser facade exposes host Web Streams constructors only; it does not emulate missing stream classes. |
+| `crossjs/node/http` | Exact native `node:http` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Node HTTP client/server, parser, Agent and message-stream semantics are not emulated. |
+| `crossjs/node/https` | Exact native `node:https` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | HTTPS sockets, Agents and TLS-backed request/server semantics are not emulated. |
+| `crossjs/node/net` | Exact native `node:net` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | TCP sockets, servers and address-family utilities require Node networking capabilities. |
+| `crossjs/node/tls` | Exact native `node:tls` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | TLS sockets, secure contexts and certificate stores are not emulated in browser/worker runtimes. |
+| `crossjs/node/dgram` | Exact native `node:dgram` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | UDP sockets and datagram transport are not emulated. |
+| `crossjs/node/dns` | Exact native `node:dns` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | DNS resolver and `dns.promises` operations require host resolver access. |
+| `crossjs/node/cluster` | Exact native `node:cluster` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Cluster worker lifecycle and process coordination are not emulated. |
+| `crossjs/node/repl` | Exact native `node:repl` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Interactive terminal REPL sessions are not available in browser/worker runtimes. |
+| `crossjs/node/tty` | Exact native `node:tty` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Terminal devices, TTY streams and keypress handling require a Node terminal. |
+| `crossjs/node/zlib` | Exact native `node:zlib` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Node zlib streams, sync APIs and compression constants are not emulated. |
+| `crossjs/node/async_hooks` | Exact native `node:async_hooks` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Async context tracking and Node async-resource hooks are not emulated. |
+| `crossjs/node/inspector` | Exact native `node:inspector` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Inspector sessions and debugger control require the Node inspector. |
+| `crossjs/node/module` | Exact native `node:module` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Node module loading, `createRequire` and loader hooks are not emulated. |
+| `crossjs/node/perf_hooks` | Exact native `node:perf_hooks` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Event-loop monitoring and Node performance observers are not emulated. |
+| `crossjs/node/v8` | Exact native `node:v8` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | V8 heap diagnostics, serialization and engine controls are not emulated. |
+| `crossjs/node/vm` | Exact native `node:vm` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Node VM contexts and module evaluation are not emulated. |
+| `crossjs/node/stream/promises` | Exact native `node:stream/promises` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Node stream completion and pipeline promise helpers are not emulated. |
+| `crossjs/node/timers/promises` | Exact native `node:timers/promises` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Node timer promise scheduling and scheduler semantics are not emulated. |
+| `crossjs/node/trace_events` | Exact native `node:trace_events` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Node tracing categories and tracing sessions are not emulated. |
+| `crossjs/node/wasi` | Exact native `node:wasi` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Node's WASI runtime API is not emulated by this subpath. |
+| `crossjs/node/domain` | Exact native `node:domain` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Deprecated domain error-context behavior is not emulated outside Node. |
+| `crossjs/node/constants` | Exact native `node:constants` passthrough in Node; empty constants object in browser/worker builds | Host-specific platform and system constants are not synthesized. |
+| `crossjs/node/stream/promises` | Exact native `node:stream/promises` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Uses Node's native stream completion and pipeline semantics. |
+| `crossjs/node/stream/consumers` | Exact native `node:stream/consumers` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Node stream-to-value consumers are not emulated. |
+| `crossjs/node/worker_threads` | Exact native `node:worker_threads` passthrough in Node; Web Worker facade in browser/worker builds | The fallback maps Worker/MessageChannel/MessagePort/BroadcastChannel where available and exposes a worker-scope `parentPort` facade. Environment data is local to the current realm; `threadId` is only a synthetic 0/1 marker, `workerData` is normally undefined, and `SHARE_ENV` does not share state across workers. Thread addressing, VM-context transfer, transfer-protection and synchronous port receive are unavailable. |
 | `crossjs/node/events` | Node-style EventEmitter semantics with a portable fallback | Core listener ordering, once/prepend, lifecycle events, error handling, listener limits and opt-in rejection capture; not every recent Node extension. |
 | `crossjs/node/timers` | Host-backed timeout/interval/immediate functions and Promise timer helpers | Browser handles cannot keep a process alive; `ref()` / `unref()` semantics are unavailable outside Node. |
 | `crossjs/node/buffer` | Uint8Array-backed Buffer implementation | Core construction, encoding, views, numeric accessors, searching, copying, transcode and inspection; no pooled unsafe allocator or complete module parity. |
 | `crossjs/node/util` | Node-style formatting and inspection helpers | `inspect`, `format`, `formatWithOptions`, callback adapters, type predicates and MIME/argument helpers; advanced inspector features remain partial. |
-| `crossjs/node/path`, `os` | Focused compatibility adapters | See the generated API reference and limitations inventory for exact scope. |
+| `crossjs/node/path` | Exact native `node:path` passthrough in Node; POSIX-only fallback in browser builds | Node exposes the complete API and both `posix` and `win32`; browser/worker builds expose a deliberately limited POSIX subset only. |
+| `crossjs/node/os` | Exact native `node:os` passthrough in Node; constrained facade in browser builds | Browser/worker values are explicit sentinels, not claims about the underlying machine; real host facts are available only in Node. |
 
 ## Events and timers
 
@@ -63,9 +101,9 @@ fs.writeFileSync('/notes.txt', 'hello');
 const text = fs.readFileSync('/notes.txt', 'utf8');
 ```
 
-The adapter exposes supported synchronous operations, callback/Promise wrappers, and basic `createReadStream()` / `createWriteStream()` helpers. Read streams support async iteration and byte accounting; write streams persist their buffered output to the supplied VirtualFS on completion. This is a convenience adapter for virtual files, not a complete replacement for Node's filesystem, descriptors, watchers, `FileHandle` or native disk streams.
+The adapter exposes supported synchronous operations, callback/Promise wrappers, and `createReadStream()` / `createWriteStream()` helpers. Descriptor-capable VirtualFS backends read and write incrementally, support inclusive `start`/`end` ranges, common string encodings, append flags, byte accounting and automatic descriptor cleanup. Minimal filesystem-like backends use an explicit chunked-read/buffered-write fallback. Promise methods remain limited to the backend's supported operations; `open()` returns a virtual descriptor, not Node's `FileHandle`. This is a virtual-filesystem adapter, not a replacement for host disk access or native watcher semantics.
 
-The stream compatibility module provides queued readable and writable primitives, transforms, pass-through streams, async iteration, piping with backpressure, `pipeline()` and completion helpers. Its implementation is tested in both CommonJS and ESM forms. Use native `node:stream` in Node.js applications that require full Node lifecycle semantics, advanced stream composition or complete interoperability guarantees.
+In Node.js, `crossjs/node/stream` re-exports the complete native `node:stream` module unchanged, including advanced stream classes, helpers, lifecycle semantics and the `promises` namespace. Browser/worker builds resolve a deliberately limited portable fallback with queued readable/writable primitives, transforms, pass-through streams, async iteration, piping with backpressure, `pipeline()` and completion helpers. The VirtualFS `node/fs` adapter uses that portable stream implementation internally in both module formats so its behavior remains consistent across runtimes.
 
 ## Validation
 

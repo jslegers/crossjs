@@ -1,3 +1,20 @@
+import { Buffer } from './node-buffer';
+import { EventEmitter } from './node-events';
+import { Stream, Readable, Writable, Duplex, Transform, PassThrough } from './node-stream-browser';
+
+export { Buffer, EventEmitter, Stream, Readable, Writable, Duplex, Transform, PassThrough };
+export declare const TextEncoder: typeof globalThis.TextEncoder;
+export declare const TextDecoder: typeof globalThis.TextDecoder;
+export declare const AbortController: typeof globalThis.AbortController;
+export declare const AbortSignal: typeof globalThis.AbortSignal;
+export declare const version: string;
+export declare const coreJS: {
+  version: string;
+  detect(target?: any): boolean;
+  install(target?: any): Promise<any>;
+};
+export declare const polyfills: Record<string, any>;
+
 export interface InstallOptions {
   global?: any;
   features?: string[];
@@ -39,6 +56,21 @@ export declare class File extends Blob { constructor(parts: Iterable<any>, name:
 export declare class FormData implements Iterable<[string, string | File]> { constructor(form?: any); append(name: string, value: string | Blob, filename?: string): void; delete(name: string): void; get(name: string): string | File | null; getAll(name: string): Array<string | File>; has(name: string): boolean; set(name: string, value: string | Blob, filename?: string): void; entries(): IterableIterator<[string, string | File]>; encodeMultipart(boundary?: string): Promise<Blob>; streamMultipart(boundary?: string): ReadableStream<Uint8Array>; static parseMultipart(input: BufferSource | string, contentType: string): FormData; }
 export declare function fetch(input: string | Request, init?: any): Promise<Response>;
 declare const CrossJS: {
+  version: typeof version;
+  Buffer: typeof Buffer;
+  EventEmitter: typeof EventEmitter;
+  Stream: typeof Stream;
+  Readable: typeof Readable;
+  Writable: typeof Writable;
+  Duplex: typeof Duplex;
+  Transform: typeof Transform;
+  PassThrough: typeof PassThrough;
+  TextEncoder: typeof TextEncoder;
+  TextDecoder: typeof TextDecoder;
+  AbortController: typeof AbortController;
+  AbortSignal: typeof AbortSignal;
+  coreJS: typeof coreJS;
+  web: typeof import('./web');
   install: typeof install;
   uninstall: typeof uninstall;
   detect: typeof detect;

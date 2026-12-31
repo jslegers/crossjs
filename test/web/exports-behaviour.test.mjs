@@ -4,12 +4,25 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const pkg = require('../../package.json');
 const url = (p) => new URL('../../' + p.slice(2), import.meta.url);
+const versionGatedBuiltins = new Set(['./node/inspector/promises', './node/sqlite', './node/sea']);
+function nativeBuiltinUnavailable(exportName) {
+  if (!versionGatedBuiltins.has(exportName)) return false;
+  try {
+    require('node:' + exportName.slice('./node/'.length));
+    return false;
+  } catch (error) {
+    if (error.code === 'ERR_UNKNOWN_BUILTIN_MODULE' || error.code === 'ERR_MODULE_NOT_FOUND') return true;
+    throw error;
+  }
+}
+
 
 // Every published subpath must load in both module systems.
 for (const [name, entry] of Object.entries(pkg.exports)) {
   // Export patterns are templates, not importable specifiers; test concrete subpaths separately.
   if (name.includes('*') || typeof entry === 'string') continue;
-  test(`loads ${name}`, async () => {
+  const skip = nativeBuiltinUnavailable(name) ? 'Native builtin is not available in this Node version' : false;
+  test(`loads ${name}`, { skip }, async () => {
     if (entry.import) assert.ok(await import(url(entry.import)));
     if (entry.require) assert.ok(await require('../../' + entry.require.slice(2)));
   });
