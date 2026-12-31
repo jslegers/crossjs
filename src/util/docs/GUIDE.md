@@ -65,6 +65,21 @@ console.log(values.matmul(NDArray.from([[1], [1], [1]], [3, 1])).toArray()); // 
 
 Arithmetic accepts numeric scalars or another `NDArray`; array operands follow trailing-axis broadcasting rules. Results use `float64` storage so division does not silently truncate integer inputs. `map` and `reduce` traverse logical view order, including transposed and sliced views. `sum(axis)`, `mean(axis)`, `min(axis)` and `max(axis)` reduce one axis and return an `NDArray`; pass `{ keepdims: true }` to retain the reduced dimension. `matmul()` supports rank-2 matrices, including non-contiguous transpose and slice views; batched matrix multiplication and vector promotion are not yet part of this API.
 
+### ML tensor facade
+
+`crossjs/util/ml` exposes an ML-oriented `Tensor` facade over the same `NDArray` and `NumericStorage` primitives. Wrapping an existing `NDArray` is zero-copy by default; `copy()` creates independent storage. Shape, strides, offsets and view semantics are retained, and arithmetic/reductions/matrix multiplication delegate to the shared array implementation.
+
+```js
+import { Tensor } from 'crossjs/util/ml';
+
+const input = Tensor.from([[1, 2], [3, 4]], [2, 2]);
+const weights = Tensor.from([[2], [3]], [2, 1]);
+console.log(input.matmul(weights).toArray()); // [[8], [18]]
+console.log(input.transpose().shape); // [2, 2]
+```
+
+The initial Tensor contract is CPU-backed and reports `device === 'cpu'`. Its versioned `toTransferable()` descriptor carries dtype, shape, strides, offset and the NumericStorage transfer descriptor for worker messaging. Pass the returned transfer list to the host messaging API yourself. This is not yet a GPU-resident tensor, an autodiff engine, or a PyTorch/TensorFlow/ONNX adapter; those require explicit backend, lifetime and format contracts.
+
 ## Columnar tables
 
 `Table` composes named nullable numeric `Column` instances and enforces a consistent row count. Build one from rows or columns, then project, slice, filter, rename or append columns:
