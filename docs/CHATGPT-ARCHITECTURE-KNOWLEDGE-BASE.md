@@ -306,6 +306,18 @@ The following edges were re-read directly from current source files; this is a f
 
 **Recommendation:** Test the public crossjs/web entry with the supported browser bundlers and browser matrix. If a bundler cannot handle the guarded dynamic import, move the Node worker adapter behind a Node-conditioned subpath or use an explicit platform-specific entry. Do not remove the Node worker functionality or change exports without compatibility evidence.
 
+
+### F-ARCH-010 — NDArray.reshape() dropped array-level readonly state
+
+**Status:** Fixed in source; runtime verification pending  
+**Severity:** Medium (read-only view contract).
+
+**Evidence:** NDArray can be read-only because the instance was constructed with \`{ readonly: true }\`, even when its underlying NumericStorage remains writable. transpose(), slice() and view() explicitly propagate the instance flag. reshape() previously created a new view using only the storage object, shape and offset; when the storage itself was writable, the reshaped view therefore became writable.
+
+**Change:** reshape() now passes \`readonly: this.readonly\`. Updated the CJS implementation and generated ESM mirror. Added a regression test that exercises both module systems, confirms the reshaped values, checks the readonly flag and asserts set() throws.
+
+**Verification:** Both implementations and the test were fetched back from the branch. Runtime execution and generated-artifact consistency checks have not been run; status remains NOT RUN.
+
 ## 14. Prioritized architecture-audit sequence
 
 1. **P0 — Validate public package target resolution.** Run the existing target audit after build:gltf, inspect its generated report and distinguish tracked source files from generated outputs. Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
