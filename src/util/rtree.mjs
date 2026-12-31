@@ -5,6 +5,9 @@ const module = { exports: {} };
 /**
  * Dynamic two-dimensional R-tree for axis-aligned bounding boxes.
  * Bounds are [minX, minY, maxX, maxY]. Entries are immutable handles.
+ * @publicApi
+ * @class RTree
+ * @module util.rtree
  */
 class RTree {
   constructor(options) {
