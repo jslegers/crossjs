@@ -35,6 +35,8 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
     const series = new SeriesClass([2, 4, 6, 8], { index: ['x', 'y', 'x', 'z'] });
     assert.deepEqual(series.positionsOf('x'), [0, 2]);
     assert.deepEqual(series.loc('x').toArray(), [2, 6]);
+    assert.throws(() => series.at('x'), /exactly one/);
+    assert.equal(series.at('z'), 8);
     assert.deepEqual(series.filter(value => value > 4).index.toArray(), ['x', 'z']);
     assert.deepEqual(series.slice(1, 4, 2).toArray(), [4, 8]);
     assert.deepEqual(series.take([3, 0]).index.toArray(), ['z', 'x']);
