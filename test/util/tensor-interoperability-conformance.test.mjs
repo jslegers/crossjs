@@ -28,16 +28,6 @@ for (const [provider, cases] of Object.entries(fixture.cases)) {
     ]) {
       test(`${runtime}: ${provider} reference layout — ${reference.name}`, () => {
         const storage = new StorageType(new Float32Array(reference.storage));
-        if (!reference.crossjsSupported) {
-          assert.throws(
-            () => new ArrayType(storage, reference.shape, {
-              dtype: 'float32', offset: reference.offset, strides: reference.strides, readonly: reference.readonly
-            }),
-            /strides must be non-negative/
-          );
-          return;
-        }
-
         const tensor = new T(new ArrayType(storage, reference.shape, {
           dtype: 'float32', offset: reference.offset, strides: reference.strides, readonly: reference.readonly
         }));
@@ -79,11 +69,10 @@ for (const [provider, cases] of Object.entries(fixture.cases)) {
   }
 }
 
-test('reference fixture records external framework provenance and unsupported semantics', () => {
+test('reference fixture records external framework provenance and negative-stride support', () => {
   assert.match(fixture.references.numpy, /^2\./);
   assert.match(fixture.references.pytorch, /^2\./);
   const negative = fixture.cases.numpy.find(item => item.name === 'negative-stride');
-  assert.equal(negative.crossjsSupported, false);
-  assert.match(negative.reason, /non-negative strides/);
+  assert.equal(negative.crossjsSupported, true);
   assert.ok(fixture.cases.pytorch.every(item => item.crossjsSupported));
 });
