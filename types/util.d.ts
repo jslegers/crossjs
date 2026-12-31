@@ -406,7 +406,7 @@ export declare class Series<T = unknown> {
   readonly nullCount: number; readonly missingCount: number; readonly index: TableIndex; readonly values: SeriesColumn<T>;
   getAt(position: number): T | null | undefined; iloc(position: number): T | null | undefined;
   positionOf(label: TableIndexLabel): number; positionsOf(label: TableIndexLabel): number[];
-  loc(label: TableIndexLabel): T | null | undefined | Series<T>; at(label: TableIndexLabel): T | null | undefined | Series<T>;
+  loc(label: TableIndexLabel): T | null | undefined | Series<T>; at(label: TableIndexLabel): T | null | undefined;
   toArray(): Array<T | null | undefined>; toObject(): Record<string, T | null | undefined>;
   take(indices: number[]): Series<T>; slice(start?: number, end?: number, step?: number): Series<T>;
   filter(predicate: (value: T | null | undefined, label: TableIndexLabel, position: number) => unknown): Series<T>;
