@@ -2,7 +2,7 @@
 
 ## Status and purpose
 
-This document defines a repeatable method for discovering, designing, implementing and validating contracts across CrossJS. It is a process and first-draft taxonomy; it does not declare every proposed behavior implemented.
+This document defines a repeatable method for discovering, designing, implementing and validating contracts across CrossJS. It is a process and first-draft taxonomy; it does not declare every proposed behavior implemented. The first top-down boundary specification is in [Library Boundary Contracts](LIBRARY-BOUNDARY-CONTRACTS.md).
 
 The goal is to make contracts coherent from the user-visible package boundary down to low-level storage, runtime and provider interfaces. Each higher-level contract must rely on guarantees established below it, and must not silently redefine those guarantees.
 
