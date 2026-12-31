@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:28:05.064Z",
+  "updated_at": "2026-12-31T21:31:23.509Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -59,7 +59,7 @@
       "id": "TS-022",
       "title": "Complete declaration-to-runtime signature audit",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "TS-021"
       ],
@@ -74,7 +74,15 @@
         "Positive and negative fixtures cover corrected signatures.",
         "No runtime behavior is changed solely to satisfy declarations."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-ts022-20261231-2128",
+        "claimed_at": "2026-12-31T21:31:23.509Z",
+        "heartbeat_at": "2026-12-31T21:31:23.509Z",
+        "expires_at": "2026-12-31T23:01:23.509Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 195
+      },
       "completion": null
     },
     {
