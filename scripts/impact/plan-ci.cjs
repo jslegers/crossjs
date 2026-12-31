@@ -384,8 +384,8 @@ function buildPlan(changedFiles, options = {}) {
       decision.file.startsWith('docs/') ||
       decision.file.startsWith('types/') ||
       decision.file.startsWith('conformance/typescript-contracts/') ||
-      /^(?:README|CHANGELOG|CONTRIBUTING|AGENTS)(?:\\.[^/]*)?$/.test(decision.file) ||
-      /\\.(?:md|mdx|rst|txt)$/i.test(decision.file)
+      /^(?:README|CHANGELOG|CONTRIBUTING|AGENTS)(?:\.[^/]*)?$/.test(decision.file) ||
+      /\.(?:md|mdx|rst|txt)$/i.test(decision.file)
     );
   const executionJobs = safeDocsTypesOnly ? selectedJobs : JOBS.slice();
   return {
