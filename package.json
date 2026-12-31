@@ -1192,11 +1192,6 @@
       "require": "./src/util/storage.cjs",
       "import": "./src/util/storage.mjs"
     },
-    "./util/dtype": {
-      "types": "./types/util.d.ts",
-      "require": "./src/util/dtype.cjs",
-      "import": "./src/util/dtype.mjs"
-    },
     "./util/column": {
       "types": "./types/util.d.ts",
       "require": "./src/util/column.cjs",
