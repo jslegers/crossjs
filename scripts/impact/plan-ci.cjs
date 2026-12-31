@@ -38,7 +38,7 @@ const DEPENDENCY_AREA_RULES = [
   {
     id: 'numeric-storage-dependants',
     pattern: /^src\/util\/storage\.(?:cjs|mjs)$/,
-    areas: ['util.storage', 'util.nd-array', 'util.column', 'util.table', 'util.tensor', 'util.ml']
+    areas: ['util.storage', 'util.nd-array', 'util.column', 'util.table', 'util.series', 'util.tensor', 'util.ml']
   },
   {
     id: 'dtype-dependants',
