@@ -17,7 +17,7 @@ function replaceWildcard(value,capture){
  if(value&&typeof value==='object'){const out={};for(const [key,item] of Object.entries(value))out[key]=replaceWildcard(item,capture);return out;}
  return value;
 }
-function escapeRegex(value){return value.replace(/[-/\\^$*+?.()|[\]{}]/g,'\\$&');}
+function escapeRegex(value){const special=new Set(['.','*','+','?','^','$','(',')','|','[',']','{','}','\\']);return value.split('').map(char=>special.has(char)?'\\'+char:char).join('');}
 function expandPattern(pattern){
  const segments=pattern.replace(/^\.\//,'').split('/');
  function visit(base,index){
