@@ -5,6 +5,7 @@ const {
  resolveConditionalTarget,
  replaceWildcard,
  classifyFailure,
+ normalizeRuntimeNames,
  compareNames
 }=require('../../scripts/audit-runtime-export-parity.cjs');
 
@@ -36,4 +37,12 @@ test('export-name comparison reports symmetric differences deterministically',()
 test('failure classification keeps missing providers distinct from unexpected failures',()=>{
  assert.equal(classifyFailure({code:'ERR_MODULE_NOT_FOUND',message:'Cannot find package optional-provider'}),'environment-dependent');
  assert.equal(classifyFailure({name:'TypeError',message:'Unexpected invalid export'}),'failed');
+});
+
+test('normalizes CommonJS default exports and removes the interop marker',()=>{
+ assert.deepEqual(normalizeRuntimeNames([], 'function', 'require'),['default']);
+ assert.deepEqual(normalizeRuntimeNames(['__esModule'], 'object', 'require'),[]);
+ assert.deepEqual(normalizeRuntimeNames(['__esModule','run'], 'object', 'require'),['run']);
+ assert.deepEqual(normalizeRuntimeNames(['default','run'], 'object', 'require'),['default','run']);
+ assert.deepEqual(normalizeRuntimeNames(['default'], 'object', 'import'),['default']);
 });
