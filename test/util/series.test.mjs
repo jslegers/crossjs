@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { Series } from '../../src/util/series.mjs';
 import { Series as PackageSeries } from 'crossjs/util/series';
 import { Series as RootSeries } from 'crossjs/util';
@@ -79,5 +80,26 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
     assert.deepEqual(restored.toArray(), series.toArray());
     assert.equal(restored.name, 'n');
     assert.deepEqual(restored.index.toArray(), ['i', 'j', 'k']);
+  });
+}
+
+
+const pandasAlignmentFixtures = JSON.parse(readFileSync(
+  new URL('../../conformance/pandas-series-alignment/reference-fixtures.json', import.meta.url),
+  'utf8'
+));
+
+for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
+  test(label + ': duplicate-index arithmetic matches independent pandas fixtures', () => {
+    for (const fixture of pandasAlignmentFixtures.cases) {
+      const left = new SeriesClass(fixture.left.values, { index: fixture.left.index });
+      const right = new SeriesClass(fixture.right.values, { index: fixture.right.index });
+      const result = left.add(right);
+      const expected = fixture.expected.values.map(value =>
+        value && value.missing === true ? undefined : value
+      );
+      assert.deepEqual(result.index.toArray(), fixture.expected.index, fixture.name + ': index');
+      assert.deepEqual(result.toArray(), expected, fixture.name + ': values');
+    }
   });
 }
