@@ -38,3 +38,10 @@ The shared contract distinguishes:
 ## Compatibility and scope
 
 This milestone centralizes the current CrossJS dtype vocabulary and host/shared memory metadata. It does not claim complete NumPy dtype semantics, arbitrary precision numerical storage, Arrow IPC, GPU memory ownership, or automatic lifetime management. New external adapters should map their richer type systems onto this registry only when semantics are lossless; otherwise they must retain explicit adapter-specific metadata.
+
+
+## Elementwise array operations
+
+`NDArray` binary elementwise operations support NumPy-style trailing-axis broadcasting for numeric arrays and scalar numbers. The implementation aligns operand strides with the broadcast output shape and reads directly from the original views; it does not need to materialize expanded broadcast operands.
+
+`add`, `subtract`, `multiply` and `divide` accept an optional `{ dtype }` option to choose the allocated output dtype. For compatibility, the default output dtype remains `float64`. Selecting a narrower or integer dtype is an explicit conversion and follows the destination typed-array's normal assignment semantics. Broadcast views themselves remain read-only.
