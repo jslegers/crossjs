@@ -31,20 +31,52 @@ The following capabilities already exist in the repository and should be evolved
 
 Do not break existing imports or silently change the current numeric storage layout while introducing these contracts.
 
-## Architectural layers
+## Four shared interoperability layers
 
-1. **Core runtime and memory** — allocation, ownership, lifetime, views, transfer, synchronization and capability discovery.
-2. **Dtype system** — canonical dtype identifiers, metadata, promotion/casting rules and backend support declarations.
-3. **Data model** — dense arrays, tensors, columns/Series, DataFrames, sparse/ragged/labeled arrays, image tensors and geometry buffers.
-4. **Math and kernels** — elementwise operations, reductions, linear algebra, statistics, signal processing, geometry kernels and automatic-differentiation primitives.
-5. **Compute orchestration** — `ComputeRegistry` capability matching and deterministic selection; follow-on execution planning, batching, fallback policy and profiling.
-6. **Acceleration backends** — JavaScript reference kernels, WebAssembly/SIMD, WebGPU compute, WebGL shader workloads and optional Node native providers.
-7. **Geometry and spatial** — computational geometry, meshes, CRS, projections, geodesy, spatial indexes and raster operations.
-8. **ML interoperability** — tensor/model adapters, inference runtimes, graph interchange and gradient interoperability.
-9. **Visualization** — scene, camera, layer, styling and interaction APIs consuming shared geometry and device buffers.
-10. **I/O and ecosystem adapters** — Arrow, Parquet, Zarr, GeoJSON, GeoTIFF, glTF and adapters for external numerical, ML and visualization ecosystems.
+CrossJS should organize its public architecture around four layers. The ten implementation responsibilities below are internal concerns within these layers, not ten separate product silos.
 
-These are architectural responsibilities, not a requirement to create ten top-level packages. Keep CrossJS's existing four-component source layout; place shared implementation under `src/util` and host-specific bindings under `src/web` or `src/node`.
+1. **Data layer** — typed arrays, canonical dtypes, `NumericStorage`, `NDArray`, tensors, sparse/ragged/labeled arrays, columns, DataFrames, memory views, ownership/lifetime and zero-copy interchange where memory domains genuinely permit it.
+2. **Numerical compute layer** — elementwise kernels, reductions, broadcasting, linear algebra, statistics, signal processing, geometry kernels, automatic differentiation, compute orchestration and CPU/WASM/WebGPU/optional native execution providers.
+3. **ML interoperability layer** — tensor and device-memory adapters, model inputs/outputs, embeddings, tokenization, inference pipelines, graph/model-format interchange, gradient boundaries and optional external runtimes.
+4. **Domain adapters** — geospatial and geometry, scientific computing, tabular analytics, visualization, image/raster processing, 3D graphics and other domain-specific formats/services.
+
+The implementation responsibilities map into those four layers as follows:
+
+- **Core runtime and memory:** allocation, ownership, lifetime, views, transfer, synchronization and capability discovery.
+- **Dtype and data models:** canonical dtype identifiers, promotion/casting, dense/sparse/ragged/labeled arrays, tensors, Series/DataFrames, image tensors and geometry buffers.
+- **Math and kernels:** elementwise operations, reductions, linear algebra, statistics, signal processing, geometry kernels and autodiff primitives.
+- **Compute orchestration and acceleration:** `ComputeRegistry`, deterministic selection, batching, fallback, profiling, JavaScript reference kernels, WebAssembly/SIMD, WebGPU and optional Node native providers.
+- **Domain and I/O adapters:** CRS/projections/geodesy, geometry/topology, raster/terrain, scenes/rendering, Arrow/Parquet/Zarr, GeoJSON/GeoTIFF/glTF and ecosystem-specific facades.
+
+These are architectural responsibilities, not a requirement to create top-level packages for every ecosystem. Keep CrossJS's existing four-component source layout; place shared implementation under `src/util` and host-specific bindings under `src/web` or `src/node`.
+
+## Ecosystem compatibility targets and maturity
+
+The machine-readable target matrix is [`conformance/interoperability-ecosystems.json`](../conformance/interoperability-ecosystems.json). It records what kind of interoperability is intended and whether it is implemented, partial, experimental, optional or planned. Being listed as a target does not imply API parity.
+
+| Ecosystem | Primary interoperability surface | Boundary and intent |
+| --- | --- | --- |
+| Transformers.js | Tensor inputs/outputs, embeddings, tokenization, inference pipelines, browser/Node execution | Exchange compatible tensors and model inputs/outputs; use Transformers.js as an optional inference runtime rather than reimplementing its model zoo or tokenizer ecosystem. |
+| PyTorch | Tensor import/export, dtype/shape/stride, device-aware exchange, model input/output conventions | Interchange with CPU and accelerator tensors through explicit bridges; do not claim PyTorch operator, autograd or module parity. |
+| NumPy | ndarray shape, dtype, strides, views, broadcasting and numerical operations | Match selected array semantics and provide explicit Python/host-bridge interchange; preserve copy/borrow/share guarantees. |
+| pandas | Series/DataFrame, indexes, nullable values, extension dtypes and columnar interchange | Preserve index, missing-value, categorical, timezone and schema semantics across conversions; do not reduce pandas to an unindexed table. |
+| SciPy | Sparse matrices, scientific algorithms, optimization, signal processing and spatial structures | Reuse shared arrays and interchange formats; selected API-compatible numerical subsets may be added where justified. |
+| scikit-learn | Estimator input/output conventions, feature matrices, preprocessing and model interchange | Focus on array/dataframe inputs and interoperable inference artifacts; no wholesale estimator reimplementation. |
+| Polars | DataFrame/Series, lazy plans, expressions and Arrow-backed interchange | Prefer Arrow/columnar interchange and explicit eager/lazy boundaries; avoid unnecessary row-wise materialization. |
+| Apache Arrow | Arrays, chunked arrays, record batches, schemas, IPC and C Data Interface | Prioritize real format and memory interoperability, including ownership and zero-copy where layout and lifetime allow. |
+| ONNX Runtime | Model metadata, tensors, sessions, execution providers and inference | Optional runtime adapter; CrossJS should map inputs/outputs and capabilities, not recreate ONNX Runtime. |
+| WebGPU compute | GPU buffers, tensor layouts, compute pipelines and synchronization | Optional host/backend provider; expose device residency and readback costs, and retain CPU correctness fallback. |
+| D3-geo / GIS targets | Spherical geometry, projections, CRS, features, spatial data and renderer adapters | Domain adapters over shared data and compute layers; see the [geospatial compatibility architecture](GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md). |
+
+### Compatibility maturity vocabulary
+
+- **Native CrossJS:** functionality implemented and maintained directly in CrossJS.
+- **API-compatible subset:** selected public API behavior is intentionally matched and covered by compatibility tests; this is not full upstream parity.
+- **Data-format/memory interoperability:** data can be exchanged with documented schema, dtype, layout, ownership and copy semantics, without claiming API compatibility.
+- **Optional external-runtime adapter:** integration delegates selected work to an independently installed or host-provided runtime; it is not a mandatory dependency.
+- **Planned:** architecture and target are recorded, but implementation and compatibility are not yet claimed.
+
+Every adapter must state its maturity per capability. A single ecosystem may have native CrossJS data structures, an API-compatible subset, format interchange and an optional runtime adapter at the same time. Do not assign one blanket compatibility badge to an entire ecosystem.
 
 ## Canonical dtype model
 
