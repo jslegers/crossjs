@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 168.
+Public API entries: 169.
 
 ### Function: `decompressBzip2`
 
@@ -1624,6 +1624,12 @@ Standalone random utilities.
 **Source:** `src/util/rtree.cjs`
 
 Dynamic two-dimensional R-tree for axis-aligned bounding boxes. Bounds are [minX, minY, maxX, maxY]. Entries are immutable handles.
+### Class: `Series`
+
+**Module:** `util.series`
+**Source:** `src/util/series.cjs`
+
+One-dimensional labelled data backed by the shared Column and TableIndex contracts. Alignment is label-based; positional access is explicit.
 ### Module: `util.storage`
 
 **Module:** `util.storage`
