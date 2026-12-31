@@ -1,0 +1,236 @@
+name: CI
+on:
+  # Run the full validation matrix at integration points, not on every branch push.
+  # Pull requests validate the latest proposed change; main is authoritative after merge.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer commit on the same branch supersedes its older queued or running CI.
+# Use the PR source branch for pull_request events and the branch ref for pushes.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  documentation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Verify generated source artifacts and all API documentation
+        run: npm run test:generated
+  node:
+    needs: documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - name: Build the pinned WebRTC JavaScript backend
+        run: node scripts/build-webrtc.cjs
+      - name: Fetch and verify the host Dawn binary
+        run: node scripts/fetch-dawn-binaries.cjs --target=linux-x64
+      - name: Fetch the bundled WebRTC binary on supported Node versions
+        if: ${{ matrix.node != '18' }}
+        run: node scripts/fetch-webrtc-binaries.cjs --target=linux-x64-glibc
+      - run: npm run test:api
+      - run: rm -rf reports/*.json reports/coverage/node-${{ matrix.node }}
+      - run: npm run test:bundle
+      - name: Full test suite and per-version code coverage
+        timeout-minutes: 20
+        run: |
+          C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
+          # Exclusion policy is maintained once in .c8rc.json; repeated CLI --exclude flags override one another.
+          npx --yes "c8@$C8_VERSION" --check-coverage=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=text --reporter=json-summary --reporter=html npm test
+      - name: Include complete unit suite in per-version coverage
+        if: ${{ !cancelled() }}
+        timeout-minutes: 20
+        run: |
+          C8_VERSION=12.0.0; if [ "${{ matrix.node }}" = "18" ]; then C8_VERSION=10.1.3; fi
+          # Exclusion policy is maintained once in .c8rc.json; repeated CLI --exclude flags override one another.
+          npx --yes "c8@$C8_VERSION" --clean=false --reports-dir reports/coverage/node-${{ matrix.node }} --reporter=json-summary --reporter=html node scripts/run-coverage-tests.cjs
+      - name: Publish per-version coverage metrics
+        if: ${{ !cancelled() }}
+        env:
+          CROSSJS_NODE_VERSION: ${{ matrix.node }}
+        run: node scripts/report-node-coverage.cjs reports/coverage/node-${{ matrix.node }}/coverage-summary.json
+      - name: Fetch pinned Test262 suite
+        if: ${{ !cancelled() }}
+        run: npm run suites:fetch -- test262
+      - name: Test262 and preserve version-specific report
+        if: ${{ !cancelled() }}
+        run: |
+          status=0
+          npm run test:test262 || status=$?
+          if [ -f reports/test262.json ]; then mv reports/test262.json reports/test262-node${{ matrix.node }}.json; fi
+          exit $status
+      - name: Runtime feature completeness
+        if: ${{ !cancelled() }}
+        run: node scripts/web/compat-report.mjs --node-version=${{ matrix.node }}
+      - name: Native/polyfill performance
+        if: ${{ !cancelled() }}
+        run: npm run bench:web:compare -- --profile=node-${{ matrix.node }}
+      - name: Stage per-version performance artifact
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p reports/performance
+          cp bench/web/out/node-node-${{ matrix.node }}-*.json reports/performance/ 2>/dev/null || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ !cancelled() }}
+        with:
+          name: node-quality-${{ matrix.node }}
+          path: reports/
+          if-no-files-found: ignore
+  browsers:
+    needs: documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit, edge]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Install browser
+        run: |
+          if [ "${{ matrix.browser }}" = "edge" ]; then
+            npx playwright install --with-deps msedge
+          else
+            npx playwright install --with-deps ${{ matrix.browser }}
+          fi
+      - run: npm run build
+      - name: Browser module and feature smoke tests
+        run: npm run test:browser -- ${{ matrix.browser }}
+        continue-on-error: true
+      - name: Web API browser smoke tests
+        run: npm run test:web:browser:${{ matrix.browser }}
+        continue-on-error: true
+      - name: Native and polyfill performance profile
+        run: node browser-tests/web/run-matrix.mjs --project=${{ matrix.browser }}
+        continue-on-error: true
+      - run: npm run suites:fetch -- wpt
+      - name: WPT feature completeness subset
+        run: npm run test:wpt -- ${{ matrix.browser }}
+        timeout-minutes: 20
+        env:
+          WPT_AREAS: web.text-encoding,web.abort-controller,web.url,web.streams,web.fetch,web.file-api
+          WPT_KINDS: any,window
+          WPT_MAX_FILES: "3"
+        continue-on-error: true
+      - name: Stage browser performance artifact
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p reports/performance
+          cp bench/web/out/${{ matrix.browser }}.json reports/performance/ 2>/dev/null || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ !cancelled() }}
+        with:
+          name: browser-quality-${{ matrix.browser }}
+          path: reports/
+          if-no-files-found: ignore
+  transformersjs-runtime:
+    needs: documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Install Transformers.js as an ephemeral test dependency
+        run: npm install --no-save --package-lock=false @huggingface/transformers
+      - name: Run real Transformers.js tensor interoperability tests
+        run: node --test test/util/ml-transformersjs-runtime.test.mjs
+  runtimes:
+    needs: documentation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.x }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - run: npm ci
+      - run: npm run test:runtimes
+  cloudflare-worker:
+    needs: documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Build URLPattern polyfill from source
+        run: npm run build:urlpattern-polyfill
+      - name: Cloudflare Workers isolate smoke test
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          npx --yes wrangler@4.173.0 dev --local --ip 127.0.0.1 --port 8787 --log-level warn > /tmp/wrangler.log 2>&1 &
+          pid=$!
+          cleanup() { kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }
+          trap cleanup EXIT
+          ready=0
+          for i in $(seq 1 30); do
+            if curl --silent --show-error --fail --connect-timeout 1 --max-time 2 http://127.0.0.1:8787/ -o /tmp/edge.json 2>/dev/null; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$pid" 2>/dev/null; then
+              echo "Wrangler exited before the worker became ready."
+              cat /tmp/wrangler.log
+              exit 1
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "Cloudflare worker did not become ready within 90 seconds."
+            cat /tmp/wrangler.log
+            exit 1
+          fi
+          node -e "const r=require('/tmp/edge.json'); if(!r.ok||r.runtime!=='worker-or-edge'||!Number.isInteger(r.installed)) { console.error(r); process.exit(1) }"
+  report:
+    needs: [node, browsers]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      # Report generators import build-time tooling (including esbuild).
+      - run: npm ci
+      - run: rm -rf reports/*.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { path: reports, merge-multiple: true }
+      - run: npm run bench:web:summarize -- reports
+      - run: npm run report:compatibility
+      - run: npm run report:web:compat
+      - name: Write human-readable quality summary
+        run: npm run report:quality
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: conformance-report
+          path: |
+            reports/*.md
+            reports/*.json
+      - name: Release gate
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+        run: npm run verify:release

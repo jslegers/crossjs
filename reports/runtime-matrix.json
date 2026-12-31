@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-28T19:22:13.938Z",
+  "results": [
+    {
+      "label": "node",
+      "ok": true,
+      "skipped": false,
+      "status": 0
+    },
+    {
+      "label": "deno",
+      "ok": false,
+      "skipped": true,
+      "reason": "not on PATH"
+    },
+    {
+      "label": "bun",
+      "ok": false,
+      "skipped": true,
+      "reason": "not on PATH"
+    },
+    {
+      "label": "edge-runtime-approx",
+      "ok": true,
+      "skipped": false,
+      "status": 0
+    }
+  ]
+}

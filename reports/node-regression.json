@@ -1,0 +1,9 @@
+{
+  "suite": "regression",
+  "status": "passed",
+  "total": 372,
+  "passed": 372,
+  "failed": 0,
+  "skipped": 0,
+  "node": "v22.24.0"
+}

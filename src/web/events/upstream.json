@@ -1,0 +1,10 @@
+{
+  "name": "event-target-shim",
+  "version": "6.0.2",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mysticatea/event-target-shim.git"
+  },
+  "license": "MIT",
+  "upstream": "https://github.com/mysticatea/event-target-shim"
+}

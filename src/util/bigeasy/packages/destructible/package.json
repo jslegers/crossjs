@@ -1,0 +1,7 @@
+{
+  "name": "destructible",
+  "version": "0.0.0-crossjs",
+  "private": true,
+  "main": "index.js",
+  "description": "Internal compatibility bridge to the CrossJS Bigeasy Destructible implementation."
+}

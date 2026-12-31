@@ -1,0 +1,50 @@
+{
+  "all": true,
+  "include": [
+    "index.mjs",
+    "src/**"
+  ],
+  "exclude": [
+    "**/*.d.ts",
+    "src/*/vendor/**",
+    "src/*/examples/**",
+    "src/web/edge/**",
+    "src/*/vendor/core-js/**",
+    "src/es/core-js.bundle.js",
+    "src/node/diagnostics-channel.impl.js",
+    "src/node/util/mime.ts",
+    "src/node/util/parse-args/**",
+    "src/node/util/compat.ts",
+    "src/util/math.js",
+    "src/util/audio.js",
+    "src/util/random.js",
+    "src/util/examples/**",
+    "src/util/ml/transformers/types.ts",
+    "src/util/gpu/vendor.js",
+    "src/util/bigeasy/**",
+    "src/util/destructible/private/**",
+    "src/util/destructible/list.cjs",
+    "src/util/destructible/destructible.cjs",
+    "src/web/webrtc/upstream/**",
+    "src/web/webrtc/vendor/dist/**",
+    "src/web/polyfills/urlpattern/**/*.ts",
+    "src/web/polyfills/urlpattern/dist/**",
+    "src/util/protobufjs/upstream/**",
+    "src/util/protobufjs/browser/**",
+    "src/util/io/gltf/upstream/**",
+    "src/util/io/gltf/index.cjs",
+    "src/util/io/gltf/index.mjs",
+    "src/util/io/gltf/index.browser.mjs"
+  ],
+  "reporter": [
+    "text-summary",
+    "json-summary",
+    "lcov"
+  ],
+  "reports-dir": "coverage",
+  "check-coverage": true,
+  "lines": 90,
+  "statements": 90,
+  "functions": 72,
+  "branches": 74
+}

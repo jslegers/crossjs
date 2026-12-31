@@ -1,0 +1,44 @@
+{
+    "name":                 "splice",
+    "version":              "3.0.0-alpha.81",
+    "description":
+
+      "Merge an ordered collection of records into a Strata b-tree.",
+
+    "keywords":
+    [
+                            "btree", "leveldb", "levelup", "binary", "mvcc",
+                            "database", "json", "b-tree", "concurrent", "persistence"
+    ],
+    "author":               "Alan Gutierrez <alan@prettyrobots.com>",
+    "homepage":             "https://github.com/bigeasy/splice",
+    "bugs":                 "https://github.com/bigeasy/splice/issues",
+    "license":              "MIT",
+    "repository":
+    {
+                            "type": "git",
+                            "url": "bigeasy/splice"
+    },
+    "dependencies":
+    {
+    },
+    "devDependencies":
+    {
+                            "advance":                      "3.0.0-alpha.11",
+                            "b-tree":                       "2.0.0-alpha.128",
+                            "destructible":                 "7.0.0-alpha.72",
+                            "fracture":                     "0.3.0-alpha.74",
+                            "magazine":                     "6.0.0-alpha.10",
+                            "operation":                    "6.0.0-alpha.13",
+                            "proof":                        "^9.0.2",
+                            "reciprocate":                  "0.0.10",
+                            "riffle":                       "2.0.0-alpha.99",
+                            "turnstile":                    "6.0.0-alpha.83",
+                            "twiddle":                      "2.0.0-alpha.10"
+    },
+    "main":                 "splice",
+    "scripts":
+    {
+                            "test": "proof test/*.t.js"
+    }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "sourceOfTruth": "compatibility.json",
+  "policy": {
+    "statusMeaning": "Compatibility status is inherited from compatibility.json; this file adds standards references, WPT suite mappings and implementation priority.",
+    "verification": "A WPT directory mapping is a test target, not proof of passing conformance. Only recorded test results may support verified claims.",
+    "priorityScale": "P0 blocks common cross-platform application behavior; P1 is a frequently used foundational API; P2 is specialized or host-dependent."
+  },
+  "features": [
+    {
+      "id": "web.abort-controller",
+      "spec": "https://dom.spec.whatwg.org/#aborting-ongoing-activities",
+      "wpt": [
+        "dom/abort"
+      ],
+      "priority": "P0",
+      "reason": "Cancellation is a foundational dependency of Fetch, streams, and application lifecycle management."
+    },
+    {
+      "id": "web.fetch",
+      "spec": "https://fetch.spec.whatwg.org/",
+      "wpt": [
+        "fetch/api",
+        "fetch/api/abort",
+        "fetch/api/redirect",
+        "fetch/api/cors"
+      ],
+      "priority": "P0",
+      "reason": "Fetch is a primary networking interface; redirect, abort, headers, body streaming and CORS behavior affect broad application compatibility."
+    },
+    {
+      "id": "web.streams",
+      "spec": "https://streams.spec.whatwg.org/",
+      "wpt": [
+        "streams"
+      ],
+      "priority": "P0",
+      "reason": "Readable, writable and transform streams underpin Fetch bodies, file APIs and modern I/O."
+    },
+    {
+      "id": "web.url",
+      "spec": "https://url.spec.whatwg.org/",
+      "wpt": [
+        "url"
+      ],
+      "priority": "P0",
+      "reason": "URL parsing and serialization are ubiquitous and have security-sensitive edge cases."
+    },
+    {
+      "id": "web.blob",
+      "spec": "https://w3c.github.io/FileAPI/",
+      "wpt": [
+        "FileAPI"
+      ],
+      "priority": "P1",
+      "reason": "Blob and File are common binary-data primitives used by Fetch, forms, workers and downloads."
+    },
+    {
+      "id": "web.form-data",
+      "spec": "https://xhr.spec.whatwg.org/#interface-formdata",
+      "wpt": [
+        "xhr/formdata"
+      ],
+      "priority": "P1",
+      "reason": "FormData entry-list construction and multipart serialization are common interoperability boundaries."
+    },
+    {
+      "id": "web.text-encoding",
+      "spec": "https://encoding.spec.whatwg.org/",
+      "wpt": [
+        "encoding"
+      ],
+      "priority": "P1",
+      "reason": "Encoding labels, streaming decode, BOM handling and error modes affect text and network interoperability."
+    },
+    {
+      "id": "web.structured-clone",
+      "spec": "https://html.spec.whatwg.org/multipage/structured-data.html#structured-cloning",
+      "wpt": [
+        "html/webappapis/structured-clone"
+      ],
+      "priority": "P1",
+      "reason": "Structured cloning is central to workers, messaging, storage and transfer of binary data."
+    }
+  ]
+}

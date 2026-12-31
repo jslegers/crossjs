@@ -1,0 +1,35 @@
+{
+    "name":                 "rescue",
+    "version":              "7.0.0-alpha.19",
+    "description":
+
+      "Conditionally catch a JavaScript exception based on type and properties.",
+
+    "keywords":
+    [
+                            "cadence", "error", "exception", "try", "catch"
+    ],
+    "author":               "Alan Gutierrez <alan@prettyrobots.com>",
+    "homepage":             "https://github.com/bigeasy/rescue",
+    "bugs":                 "https://github.com/bigeasy/rescue/issues",
+    "license":              "MIT",
+    "repository":
+    {
+                            "type": "git",
+                            "url": "bigeasy/rescue"
+    },
+    "dependencies":
+    {
+                            "interrupt":                    "11.0.0-alpha.26",
+                            "semblance":                    "^3.0.0"
+    },
+    "devDependencies":
+    {
+                            "proof":                        "^9.0.2"
+    },
+    "main":                 "rescue",
+    "scripts":
+    {
+                            "test": "proof test/*.t.js"
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "name":                 "designate",
+    "version":              "2.0.0-alpha.24",
+    "description":
+
+      "Iterate an MVCC b-tree cursor selecting the most recent version of a record.",
+
+    "keywords":
+    [
+                            "btree", "leveldb", "levelup", "binary", "mvcc",
+                            "database", "json", "b-tree", "concurrent", "persistence"
+    ],
+    "author":               "Alan Gutierrez <alan@prettyrobots.com>",
+    "homepage":             "https://github.com/bigeasy/designate",
+    "bugs":                 "https://github.com/bigeasy/designate/issues",
+    "license":              "MIT",
+    "repository":
+    {
+                            "type": "git",
+                            "url": "bigeasy/designate"
+    },
+    "dependencies":
+    {
+                            "mvcc":                         "2.0.0-alpha.5"
+    },
+    "devDependencies":
+    {
+                            "advance":                      "3.0.0-alpha.11",
+                            "ascension":                    "3.0.0-alpha.13",
+                            "proof":                        "^9.0.2",
+                            "whittle":                      "0.0.6"
+    },
+    "main":                 "designate",
+    "scripts":
+    {
+                            "test": "proof test/*.t.js"
+    }
+}

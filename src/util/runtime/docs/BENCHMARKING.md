@@ -1,0 +1,3 @@
+# Cross-browser benchmark procedure
+
+Serve the repository over HTTP (for example `npx http-server .`) and open `bench/browser.html` in current Chromium, Firefox and Safari/WebKit. Run at least five independent sessions per browser, with extensions disabled and the machine idle. Save each JSON result with browser version, OS, CPU and date. Compare medians within the same machine/browser; do not compare absolute timings across unrelated devices. Keep native-vs-fallback comparisons paired in the same run. The harness covers UTF-8 encoding, VirtualFS read/write and native compression. It is a microbenchmark, not a standards conformance suite or a substitute for application profiling.

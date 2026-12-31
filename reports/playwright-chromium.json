@@ -1,0 +1,188 @@
+{
+  "suite": "playwright-chromium",
+  "generatedAt": "2026-12-28T19:29:30.573Z",
+  "node": "v22.24.0",
+  "status": "passed",
+  "browser": "chromium",
+  "browserVersion": "159.0.8154.112",
+  "summary": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "test": "import /browser.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /index.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/es/array-at.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/es/array-to-reversed.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/es/array-to-sorted.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/es/array-to-spliced.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/es/array-with.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/es/map-group-by.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/es/object-group-by.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/es/object-has-own.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/es/promise-try.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/es/promise-with-resolvers.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/es/string-replace-all.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/assert.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/buffer.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/events.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/fs.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/os.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/path.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/process.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/querystring.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/stream.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/string-decoder.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/timers.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/node/util.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/runtime/compression.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/runtime/crypto.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/runtime/package-installer.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/runtime/persistent-fs.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/runtime/sandbox.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/runtime/virtual-fs.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/runtime/worker.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/web-platform/index.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/web/abort-controller.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/web/blob.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/web/fetch.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/web/form-data.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/web/streams.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/web/text-encoding.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "import /modules/web/url.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "es polyfills behave when natives are removed",
+      "status": "passed"
+    },
+    {
+      "test": "Buffer base64 round trip",
+      "status": "passed"
+    },
+    {
+      "test": "EventEmitter delivers once",
+      "status": "passed"
+    }
+  ]
+}

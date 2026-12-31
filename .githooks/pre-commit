@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+# Regenerate generated ESM adapters and public API references before consistency checks.
+npm run generate
+git add src/node/deno-bootstrap.mjs src/node/util-*.cjs src/node/util-*.mjs src/node/diagnostics-channel.cjs src/node/diagnostics-channel.mjs src/es/*.mjs src/node/buffer.mjs src/node/events.mjs src/node/os.mjs src/node/path.mjs src/node/process.mjs src/node/string-decoder.mjs src/node/readline.mjs src/node/timers.mjs src/node/util.mjs src/web/polyfills/abort-controller.mjs src/web/polyfills/blob.mjs src/web/polyfills/form-data.mjs src/web/polyfills/streams.mjs src/web/polyfills/text-encoding.mjs src/web/polyfills/url.mjs
+npm run docs
+npm run docs:web
+npm run test:api
+npm run test:traceability
+npm run lint
+# Keep generated references and their readable reports in the commit.
+git add docs/API.md FEATURES.md src/es/docs/API.md src/node/docs/API.md src/util/docs/API.md src/web/docs/API.md reports/api-accuracy.json reports/api-accuracy.md reports/api-test-traceability.json reports/api-test-traceability.md
