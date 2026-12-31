@@ -25,6 +25,7 @@ test('resolves wildcard declaration targets for concrete package subpaths', () =
 test('requires declaration contracts for every ES, Web-polyfill and util export', () => {
   assert.equal(isRequiredScope('./es/array-at'), true);
   assert.equal(isRequiredScope('./web/polyfills/fetch'), true);
+  assert.equal(isRequiredScope('./node/process'), true);
   assert.equal(isRequiredScope('./util'), true);
   assert.equal(isRequiredScope('./util/series'), true);
   assert.equal(isRequiredScope('./node/http'), false);
@@ -33,15 +34,18 @@ test('requires declaration contracts for every ES, Web-polyfill and util export'
       './es/array-at': { import: './src/es/array-at.mjs' },
       './es/*': { types: './types/es/*.d.ts' },
       './util/series': { types: './types/util.d.ts' },
-      './web/polyfills/fetch': { types: './types/web-polyfills/fetch.d.ts' }
+      './web/polyfills/fetch': { types: './types/web-polyfills/fetch.d.ts' },
+      './node/process': { import: './src/node/process.mjs' },
+      './node/*': { types: './types/node/*.d.ts' }
     }
   }, () => true);
   assert.deepEqual(inventory.failures, []);
-  assert.equal(inventory.rows.length, 3);
+  assert.equal(inventory.rows.length, 4);
   assert.deepEqual(inventory.declarations, [
     './types/es/array-at.d.ts',
     './types/util.d.ts',
-    './types/web-polyfills/fetch.d.ts'
+    './types/web-polyfills/fetch.d.ts',
+    './types/node/process.d.ts'
   ]);
 });
 
@@ -69,9 +73,11 @@ test('reports declaration files that do not exist', () => {
 test('generates package self-reference imports as well as declaration-file imports', () => {
   const output = generatedEntrypoints([
     { key: './util', declarations: ['./types/util.d.ts'] },
-    { key: './es/array-at', declarations: ['./types/es/array-at.d.ts'] }
+    { key: './es/array-at', declarations: ['./types/es/array-at.d.ts'] },
+    { key: './node/process', declarations: ['./types/node/process.d.ts'] }
   ], ['./types/util.d.ts', './types/es/array-at.d.ts']);
   assert.match(output, /from "crossjs\/util"/);
   assert.match(output, /from "crossjs\/es\/array-at"/);
+  assert.match(output, /from "crossjs\/node\/process"/);
   assert.match(output, /from "..\/types\/util"/);
 });
