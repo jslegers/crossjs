@@ -75,9 +75,10 @@ function flattenExportTargets(target, conditions = []) {
 }
 for (const [name, target] of Object.entries(pkg.exports || {})) {
   const values = flattenExportTargets(target);
-  api += `| \`${name}\` | ${values.join('<br>')} |\\n`;
+  api += `| \`${name}\` | ${values.join('<br>')} |\n`;
 }
-api += '\\n## External compatibility inventories\\n\\n- **LuciadRIA:** complete public JavaScript/TypeScript API compatibility is a planned target; no Luciad-specific package export or implementation is currently shipped. See [LuciadRIA compatibility inventory](./LUCIAD-API-COMPATIBILITY.md).\\n';\nfs.writeFileSync(path.join(root, 'docs', 'API.md'), api);
+api += '\n## External compatibility inventories\n\n- **LuciadRIA:** complete public JavaScript/TypeScript API compatibility is a planned target; no Luciad-specific package export or implementation is currently shipped. See [LuciadRIA compatibility inventory](./LUCIAD-API-COMPATIBILITY.md).\n';
+fs.writeFileSync(path.join(root, 'docs', 'API.md'), api);
 const rows = db.features.slice().sort((a,b) => a.id.localeCompare(b.id)).map(f => `| \`${f.id}\` | ${f.domain} | ${f.status} | ${f.detection || 'unspecified'} |`);
 const webManifest = fs.readFileSync(path.join(root, 'src/web/api-manifest.js'), 'utf8');
 const webBlock = (webManifest.match(/PUBLIC_API_SYMBOLS\s*=\s*\[([\s\S]*?)\]/) || [null, ''])[1];
