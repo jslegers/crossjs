@@ -1007,9 +1007,9 @@ test('NumericStorage transferable descriptors preserve read-only state in ESM an
     assert.equal(descriptor.readonly, true, label);
     const restored = Storage.fromTransferable(descriptor);
     assert.equal(restored.readonly, true, label);
-    assert.throws(() => {
-      if (restored.readonly) throw new TypeError('storage is read-only');
-    }, /read-only/, label);
+    const ArrayType = label === 'ESM' ? NDArray : commonjsNDArray;
+    const array = new ArrayType(restored, [3]);
+    assert.throws(() => array.set(9, 0), /read-only/, label);
     assert.deepEqual(Array.from(restored.data), [5, 6, 7], label);
   }
 });
