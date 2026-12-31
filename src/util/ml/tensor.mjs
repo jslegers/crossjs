@@ -33,7 +33,14 @@ class Tensor {
   static fromTransferable(value) {
     if (!value || value.type !== 'crossjs.tensor' || value.version !== 1 || !value.storage) throw new TypeError('invalid tensor descriptor');
     const storage = NumericStorage.fromTransferable(value.storage);
-    return new Tensor(NDArray.from(storage, value.shape, { dtype: value.dtype, offset: value.offset, strides: value.strides, readonly: value.readonly === true }));
+    const tensor = new Tensor(NDArray.from(storage, value.shape, { dtype: value.dtype, offset: value.offset, strides: value.strides, readonly: value.readonly === true }));
+    if (value.layout !== undefined) {
+      const layout = value.layout;
+      const expectedByteOffset = tensor.data.byteOffset + tensor.offset * tensor.data.BYTES_PER_ELEMENT;
+      const expectedByteStrides = tensor.strides.map(stride => stride * tensor.data.BYTES_PER_ELEMENT);
+      if (!layout || !['host', 'shared'].includes(layout.memoryDomain) || layout.memoryDomain !== tensor.storage.memoryDomain || !['owned', 'borrowed', 'shared'].includes(layout.ownership) || typeof layout.contiguous !== 'boolean' || layout.contiguous !== tensor.array.isContiguous() || layout.byteOffset !== expectedByteOffset || !Array.isArray(layout.byteStrides) || layout.byteStrides.length !== expectedByteStrides.length || layout.byteStrides.some((stride, index) => stride !== expectedByteStrides[index])) throw new TypeError('tensor interchange layout does not match storage and view metadata');
+    }
+    return tensor;
   }
   get shape() { return this.array.shape; }
   get strides() { return this.array.strides; }
