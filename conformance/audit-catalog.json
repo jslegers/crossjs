@@ -38,7 +38,8 @@
         "docs/AUDIT-AND-TESTING-STRATEGY.md"
       ],
       "ciJobs": [
-        "node"
+        "node",
+        "documentation"
       ],
       "scope": "Loads concrete package targets in Node, compares Node CJS/ESM export names and probes browser-conditioned targets under Node's browser condition.",
       "doesNotProve": [
@@ -60,7 +61,8 @@
         "docs/AUDIT-AND-TESTING-STRATEGY.md"
       ],
       "ciJobs": [
-        "node"
+        "node",
+        "documentation"
       ],
       "scope": "Named export inventory parity for the browser-conditioned crossjs/util root declaration and ESM runtime entry.",
       "doesNotProve": [
@@ -82,7 +84,8 @@
         "docs/AUDIT-AND-TESTING-STRATEGY.md"
       ],
       "ciJobs": [
-        "node"
+        "node",
+        "documentation"
       ],
       "scope": "Checks that mapped API areas point to existing test files and have a package export or recognized runtime mapping.",
       "doesNotProve": [
@@ -200,7 +203,8 @@
         "docs/IMPLEMENTATION-INVENTORY.md"
       ],
       "ciJobs": [
-        "node"
+        "node",
+        "documentation"
       ],
       "scope": "Checks catalog uniqueness, command wiring, evidence-file existence, test-file structure and CI job references.",
       "doesNotProve": [
