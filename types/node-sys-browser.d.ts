@@ -1,2 +1,10 @@
+export declare function inspect(...args: unknown[]): never;
+export declare function format(...args: unknown[]): never;
+export declare function debug(...args: unknown[]): never;
+export declare function error(...args: unknown[]): never;
+export declare function puts(...args: unknown[]): never;
+export declare function print(...args: unknown[]): never;
+export declare function log(...args: unknown[]): never;
+export declare function inherits(...args: unknown[]): never;
 declare const api: Record<string, (...args: unknown[]) => never>;
 export default api;
