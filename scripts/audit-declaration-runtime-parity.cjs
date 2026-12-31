@@ -11,7 +11,7 @@ function matchingBrace(source, start) {
     const char = source[index];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === '\\\\') escaped = true;
+      else if (char === '\\') escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
@@ -23,16 +23,16 @@ function matchingBrace(source, start) {
 }
 function splitSpecifiers(body) {
   return body.split(',').map(value => value.trim()).filter(Boolean).map(specifier => {
-    const typeOnly = /^type\\s+/.test(specifier);
-    const value = specifier.replace(/^type\\s+/, '').trim();
-    const parts = value.split(/\\s+as\\s+/);
+    const typeOnly = /^type\s+/.test(specifier);
+    const value = specifier.replace(/^type\s+/, '').trim();
+    const parts = value.split(/\s+as\s+/);
     return { name: parts[parts.length - 1], typeOnly };
   });
 }
 function extractDeclarationExports(source) {
   const names = new Set();
   const unsupported = [];
-  const pattern = /\\bexport\\s+(type\\s+)?\\{/g;
+  const pattern = /\bexport\s+(type\s+)?\{/g;
   let match;
   while ((match = pattern.exec(source))) {
     const open = source.indexOf('{', match.index);
@@ -41,22 +41,22 @@ function extractDeclarationExports(source) {
     if (!match[1]) for (const item of splitSpecifiers(block)) if (!item.typeOnly) names.add(item.name);
     pattern.lastIndex = close + 1;
   }
-  const otherExports = /\\bexport\\s+(?!type\\b|\\{|default\\b)([^;\\n]+)/g;
+  const otherExports = /\bexport\s+(?!type\b|\{|default\b)([^;\n]+)/g;
   while ((match = otherExports.exec(source))) {
     const statement = match[1].trim();
-    if (/^(declare\\s+)?(function|class|const|let|var|enum|namespace)\\b/.test(statement)) {
-      const identifier = /^(?:declare\\s+)?(?:function|class|const|let|var|enum|namespace)\\s+([A-Za-z_$][\\w$]*)/.exec(statement);
+    if (/^(declare\s+)?(function|class|const|let|var|enum|namespace)\b/.test(statement)) {
+      const identifier = /^(?:declare\s+)?(?:function|class|const|let|var|enum|namespace)\s+([A-Za-z_$][\w$]*)/.exec(statement);
       if (identifier) names.add(identifier[1]);
-    } else if (/^\\*/.test(statement)) unsupported.push('star export: ' + statement.slice(0, 100));
-    else if (!/^(?:interface|type)\\b/.test(statement)) unsupported.push('unclassified export: ' + statement.slice(0, 100));
+    } else if (/^\*/.test(statement)) unsupported.push('star export: ' + statement.slice(0, 100));
+    else if (!/^(?:interface|type)\b/.test(statement)) unsupported.push('unclassified export: ' + statement.slice(0, 100));
   }
-  if (/\\bexport\\s+default\\b/.test(source)) names.add('default');
-  if (/\\bexport\\s*=/.test(source)) unsupported.push('export assignment');
+  if (/\bexport\s+default\b/.test(source)) names.add('default');
+  if (/\bexport\s*=/.test(source)) unsupported.push('export assignment');
   return { names: Array.from(names).sort(), unsupported };
 }
 function extractRuntimeExports(source) {
   const names = new Set();
-  const pattern = /\\bexport\\s+const\\s*\\{/g;
+  const pattern = /\bexport\s+const\s*\{/g;
   let match;
   while ((match = pattern.exec(source))) {
     const open = source.indexOf('{', match.index);
@@ -64,7 +64,7 @@ function extractRuntimeExports(source) {
     for (const item of splitSpecifiers(source.slice(open + 1, close))) names.add(item.name);
     pattern.lastIndex = close + 1;
   }
-  if (!names.size && /\\bexport\\s+default\\b/.test(source)) names.add('default');
+  if (!names.size && /\bexport\s+default\b/.test(source)) names.add('default');
   return Array.from(names).sort();
 }
 function compareDeclarationRuntime(declarationSource, runtimeSource) {
@@ -92,7 +92,7 @@ function run() {
   result.status = result.missingInDeclaration.length || result.missingInRuntime.length || result.unsupportedDeclarationForms.length ? 'review' : 'matched';
   const reports = path.join(root, 'reports');
   fs.mkdirSync(reports, { recursive: true });
-  fs.writeFileSync(path.join(reports, 'declaration-runtime-parity.json'), JSON.stringify(result, null, 2) + '\\n');
+  fs.writeFileSync(path.join(reports, 'declaration-runtime-parity.json'), JSON.stringify(result, null, 2) + '\n');
   const markdown = [
     '# Declaration-to-runtime export parity',
     '',
@@ -111,7 +111,7 @@ function run() {
     '',
     'This is a named-export inventory check, not a TypeScript signature, overload, generic, type-compatibility or behavioral check. It currently covers only the browser-conditioned `crossjs/util` root.',
     ''
-  ].join('\\n');
+  ].join('\n');
   fs.writeFileSync(path.join(reports, 'declaration-runtime-parity.md'), markdown);
   console.log('Declaration/runtime parity (' + result.scope + '): ' + result.status);
   console.log('  declarations: ' + result.declarationNames.length + '; runtime: ' + result.runtimeNames.length +
