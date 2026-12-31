@@ -69,7 +69,7 @@ jobs:
             '- Result: **' + (report.passed ? 'PASS' : 'FAIL') + '**',
             ...report.entries.map(entry => '- ' + entry.id + ': ' + (entry.passed ? 'PASS' : 'FAIL') + ' (' + entry.changedFileCount + ' changed files; ' + entry.selectedJobs.length + ' selected jobs; ' + entry.focusedTests.length + ' focused tests)')
           ];
-          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\\n') + '\\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
           NODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
