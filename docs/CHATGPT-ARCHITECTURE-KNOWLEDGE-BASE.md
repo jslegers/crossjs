@@ -111,11 +111,9 @@ Key commands declared in `package.json` and `AGENTS.md` include:
 
 No test command was executed as part of this initial remote file inspection. The existence of a script is not evidence that it currently passes.
 
-## 7. Initial documentation consistency finding
+## 7. Documentation consistency status
 
-The inspected `docs/AUDIT-AND-TESTING-STRATEGY.md` still names PR #193 as the active development PR in its “Single development lane” section. The current repository-wide `AGENTS.md` and the open PR state identify PR #195 as the sole active development PR; the PR #195 description says PR #193 was merged into `main`.
-
-This is a documentation drift item. Update the stale reference when next editing that strategy document, after confirming the active PR/branch state at that time. Do not treat the stale line as evidence of a second active development lane.
+The earlier PR #193 reference in the audit strategy was corrected. The current strategy identifies PR #195 and the shared branch dev/architecture-audit-quality as the sole active development lane. This knowledge base is a living record and must be refreshed when branch state or evidence changes.
 
 ## 8. Evidence index
 
@@ -186,11 +184,69 @@ This is a verified subset of dependency edges, not a complete generated import g
 
 **Resolution:** Updated the audit strategy to reference PR #195. This is documentation consistency only; it does not change branch protections or PR state.
 
-## 11. Next architecture-audit tasks
+## 11. Expanded package and audit-surface observations
 
-1. Reconstruct actual module dependency edges from source imports, distinguishing static imports, dynamic imports, generated bridges and optional runtime loading.
-2. Compare package export map, declarations, runtime targets, feature registry, API documentation and tests for drift.
-3. Trace the `NumericStorage` → `NDArray` → `Tensor` and `Column`/`Series`/`Table` contracts through implementations and tests.
-4. Inspect CJS/ESM parity and browser/Node conditional boundaries.
-5. Audit backend and ecosystem adapters for truthful capability declarations, ownership/lifetime semantics and explicit fallback behavior.
-6. Turn evidence-backed findings into a prioritized quality backlog with file/test references and bounded remediation proposals.
+A direct parse of package.json on the reviewed branch found:
+- 194 package export-map entries.
+- 619 unique literal target strings across the export definitions.
+- 464 source-target strings and 146 declaration-target strings (target references, not verified unique existing files).
+- 11 wildcard target patterns spanning ECMAScript, Node, Web polyfills and utility runtime modules.
+- Node.js baseline >=18.
+
+These counts are inventory signals, not proof that every target resolves. The public API audit is the owning static check for concrete export targets and classifications; a future independent audit should compare the expanded concrete export map against actual files and declaration resolution in both runtime conditions.
+
+### Existing audit scope is intentionally bounded
+
+- audit:api checks concrete package exports, conditional targets, declaration targets, documented symbols, mapped tests, classifications and placeholder signals. It does not execute every API or prove behavior.
+- audit:exports loads concrete JavaScript targets in Node and compares export names. It does not prove real browser execution or semantic equivalence.
+- audit:declarations compares named exports only for the browser-conditioned crossjs/util root pair (types/util-browser.d.ts and src/util/index-browser.mjs). It is not a package-wide signature/overload/generic parity check.
+- test:types compiles TypeScript fixtures and declaration targets, but type compilation is not behavioral conformance.
+- API-to-test traceability proves mapped test-file existence and recognized mapping, not assertion-level coverage of every symbol.
+
+### F-ARCH-004 — Read-only data access can be bypassed through exposed backing memory
+
+**Status:** Open contract clarification / API design question  
+**Severity:** Medium (mutability-contract clarity; not yet demonstrated as a regression).
+
+**Evidence:**
+- NumericStorage exposes its typed array as data; toTypedArray() returns that same array unless { copy: true } is requested; buffer exposes the backing buffer.
+- NDArray exposes data and guards its high-level set() method when readonly is true.
+- Column exposes data, nullMask and missingMask; Column.set() checks readonly.
+- docs/DATA-MEMORY-CONTRACT.md describes read-only state as a CrossJS access contract and notes that external mutation of borrowed buffers remains possible.
+
+**Impact:** A caller can mutate values through a raw typed-array or buffer alias even when a storage/array/column wrapper is marked read-only. This may be an intentional low-level escape hatch, but the boundary between guarded high-level methods and unrestricted raw memory access needs to be explicit. Mask mutation can also alter null/missing semantics without calling Column.set().
+
+**Recommendation:** Add explicit tests for the intended readonly boundary and document raw-memory escape hatches on data, buffer, toTypedArray(), and mask properties. If readonly is intended to mean strong immutability for all public access paths, redesign exposure (e.g. defensive copies or a constrained read API) rather than relying on a boolean flag. Preserve the current low-level API unless compatibility implications are reviewed.
+
+### F-ARCH-005 — Declaration/runtime parity audit is root-only
+
+**Status:** Open audit-coverage limitation  
+**Severity:** Low (known scope limitation, not a defect).
+
+**Evidence:** scripts/audit-declaration-runtime-parity.cjs compares types/util-browser.d.ts with src/util/index-browser.mjs. The audit catalog correctly declares this narrow scope and explicitly disclaims parity for every package subpath or runtime.
+
+**Impact:** The audit name can be read more broadly than its actual coverage. TypeScript compilation provides complementary evidence but does not compare every runtime export with the corresponding declaration surface.
+
+**Recommendation:** Keep the existing audit's scope explicit. Consider a later export-driven declaration-target audit that checks each concrete package export and each conditional target, with signature correctness remaining the responsibility of TypeScript contract fixtures and behavior tests.
+
+### F-ARCH-006 — Utility-root CJS and ESM loading strategies differ
+
+**Status:** Open performance/packaging question  
+**Severity:** Low pending measurement.
+
+**Evidence:** src/util/index.cjs uses getters and loads each mapped module on first property access. Generated src/util/index.mjs statically imports a broad set of modules and assembles the namespace during module evaluation.
+
+**Impact:** Root import evaluation and startup costs may differ by module system. This is not a correctness defect; actual impact has not been measured.
+
+**Recommendation:** Benchmark cold import and module evaluation for CJS and ESM, then decide whether the difference is intentional. Prefer explicit subpath imports for consumers that need narrow loading until measurements justify a packaging change.
+
+## 12. Prioritized architecture-audit sequence
+
+1. **P0 — Validate public package target resolution.** Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
+2. **P1 — Complete the data-contract trace.** Follow storage, NDArray, Tensor, Column, ValueColumn, TableIndex, Series and Table through constructors, views, mutation, copy, serialization and interchange. Add focused tests for readonly/raw-memory boundaries, ownership and missing/null/NaN distinctions.
+3. **P1 — Extract the complete dependency graph.** Parse static CJS/ESM imports, dynamic imports, generated bridges, optional and platform-conditioned edges; detect cycles and cross-platform leakage. Treat the graph as generated evidence and review parser blind spots.
+4. **P2 — Extend declaration-target parity.** Resolve declaration and runtime targets for all concrete exports and conditions; keep named-export parity separate from signature and semantic testing.
+5. **P2 — Measure module-system and backend behavior.** Benchmark CJS/ESM cold import and module evaluation; inspect compute selection, backend failure semantics, transfer/materialization and lifetime contracts.
+6. **P3 — Build the remediation backlog.** Convert confirmed defects into small, testable changes; retain open questions as questions rather than prematurely changing public contracts.
+
+No runtime tests, benchmarks or full dependency-graph extraction were performed during this remote source inspection.
