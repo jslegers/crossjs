@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:40:00.000Z",
+  "updated_at": "2026-12-31T21:45:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -417,19 +417,13 @@
       "id": "QA-001",
       "title": "Build impact-aware test planning and conservative CI job selection",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
       "scope": "Create a deterministic, explainable test-impact planner using changed paths, package exports, generated-artifact relationships, static/dynamic dependency edges, API-to-test traceability and audit metadata. Classify validation tiers, validate plans against historical changes and full-suite evidence, then wire conservative job selection into CI.",
       "file_scope": [
-        "scripts/ci/**",
-        "scripts/**impact**",
-        ".github/workflows/ci.yml",
-        "conformance/audit-catalog.json",
-        "docs/AUDIT-AND-TESTING-STRATEGY.md",
-        "docs/TEST-RUN-LEDGER.md",
-        "test/scripts/**impact**",
-        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "scripts/impact/**",
+        "test/scripts/impact/**",
+        ".github/workflows/ci.yml"
       ],
       "acceptance": [
         "A deterministic planner classifies every changed path or selects a fail-closed broad fallback.",
@@ -440,8 +434,22 @@
         "CI only skips a job when the planner proves it is outside the impact set; broad integration and release checkpoints retain full-matrix validation.",
         "The ledger records exact SHA, selected tier, plan, executed/skipped jobs and reasons."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-ts022-20261231-2128",
+        "claimed_at": "2026-12-31T21:45:00.000Z",
+        "heartbeat_at": "2026-12-31T21:45:00.000Z",
+        "expires_at": "2026-12-31T23:15:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 195
+      },
+      "completion": null,
+      "progress": {
+        "summary": "Implementing deterministic impact planner and regression tests in report-only mode before any CI jobs are skipped.",
+        "findings": [],
+        "changed_paths": [],
+        "verification": "Implementation and planner tests pending."
+      }
     }
   ]
 }
