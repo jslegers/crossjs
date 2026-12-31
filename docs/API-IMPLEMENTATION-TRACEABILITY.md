@@ -136,6 +136,27 @@ The target is the complete public LuciadRIA JavaScript/TypeScript API, tracked i
 
 Run `npm run audit:api` to generate `reports/public-api-audit.md` and its JSON counterpart. The report records every package export key, conditional implementation/type targets, runtime conditions, mapped test files, status classification and TODO/stub review signals. A test-map association is not a coverage claim. Statuses inherited from `compatibility.json` are feature-scoped; broad package exports remain conservative until individually reviewed.
 
+## Status vocabulary and audit evidence
+
+The generated export matrix uses these conservative classifications:
+
+- **implemented** — an implementation or generated registry data exists and is explicitly classified as implemented; this is scoped to the listed feature/module, not the whole upstream standard.
+- **partial** — a CrossJS implementation or adapter exists, but parity, runtime coverage or the complete upstream surface is not established.
+- **experimental** — optional, provider-dependent or unstable integration; not part of the guaranteed baseline.
+- **host-adapter** — delegates to a host capability or internalized transport. It does not imply a standalone implementation of that host subsystem.
+- **planned** — a declared target with no current implementation claim.
+- **review-required** — no reviewed classification exists.
+
+The separate `reviewRequired` flag remains true for broad domain defaults, even when their conservative status is `partial`. This prevents a broad package export from being mistaken for a fully audited API.
+
+The audit currently:
+- resolves every package export condition and wildcard to concrete implementation, type or data targets after required generated builds;
+- associates source files with generated JSDoc symbols where source paths match;
+- maps package exports to focused test files and records runtime conditions and explicit host requirements;
+- scans public target files for TODO/FIXME, explicit not-implemented errors and stub markers.
+
+Important limits: a test-file association does not establish assertion-level coverage; a TODO/stub match is a review signal rather than proof of a defect; and runtime requirements inferred from package conditions are not a complete device/permission matrix. The current pass is an entrypoint-to-source audit, not yet a dynamic comparison of every runtime CJS/ESM exported symbol. That symbol-level probe and browser-condition runtime probing remain follow-on audit work.
+
 ## Known implementation boundaries
 
 - The compatibility registry currently contains 53 records: implemented and
