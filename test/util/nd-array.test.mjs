@@ -149,3 +149,24 @@ test('negative strides validate the complete reachable storage range', () => {
   assert.throws(() => new NDArray(storage, [2, 3], { offset: 1, strides: [3, -1] }), RangeError);
   assert.throws(() => new NDArray(storage, [2, 3], { offset: 5, strides: [3, -1] }), RangeError);
 });
+
+
+test('take supports scalar, multidimensional and negative indices', () => {
+  const values = NDArray.from([[10, 11, 12], [20, 21, 22]], [2, 3]);
+  assert.equal(values.take(4).toArray(), 21);
+  assert.deepEqual(values.take([5, 0, -2]).toArray(), [22, 10, 21]);
+  assert.deepEqual(values.take([[2, 0], [1, 2]], 1).toArray(), [
+    [[12, 10], [11, 12]],
+    [[22, 20], [21, 22]]
+  ]);
+  assert.deepEqual(values.take([1, 0], 0).toArray(), [[20, 21, 22], [10, 11, 12]]);
+  assert.throws(() => values.take([3], 1), RangeError);
+  assert.throws(() => values.take([1.5], 1), TypeError);
+  assert.throws(() => values.take([[0], [1, 2]], 0), RangeError);
+});
+
+test('take reads logical values from transposed and reversed views', () => {
+  const values = NDArray.from([[1, 2, 3], [4, 5, 6]], [2, 3]).transpose().reverse(0);
+  assert.deepEqual(values.take([0, 2], 0).toArray(), [[3, 6], [1, 4]]);
+  assert.deepEqual(values.take([5, 0, 2]).toArray(), [1, 6, 4]);
+});
