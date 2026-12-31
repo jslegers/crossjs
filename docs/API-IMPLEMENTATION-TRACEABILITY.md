@@ -163,28 +163,46 @@ normalizes those conventions before comparison. Treat the initial counts as
 superseded diagnostics; rerun the updated probe and inspect its remaining
 mismatches before declaring a parity baseline.
 
-## Next milestone: declaration and real-browser parity
+## Implemented milestone: initial declaration/runtime named-export parity
 
-1. Compare runtime export names against the declaration file selected by the
-   same package-export condition, including root and wildcard subpaths.
-2. Parse declarations and report missing, extra and intentionally type-only
-   names; require explicit, reasoned exceptions rather than silently ignoring
-   mismatches.
-3. Execute browser-conditioned entry points in actual Chromium, Firefox and
+The first declaration parity increment is implemented in
+`scripts/audit-declaration-runtime-parity.cjs`. Run it with
+`npm run audit:declarations`. It compares the explicit named exports in
+`types/util-browser.d.ts` with the generated named exports in
+`src/util/index-browser.mjs`, reporting declaration-only and runtime-only
+names separately. Type-only specifiers are excluded from the runtime symbol
+set; unsupported declaration forms are surfaced for review rather than
+silently treated as matching. The audit and focused parser tests are part of
+`npm run test:traceability`.
+
+This first increment intentionally covers one important conditional surface,
+not every package export. It checks named-export inventories only; it does not
+compare signatures, overloads, generic constraints, type relationships,
+namespace members or behavior. The generated report is written to
+`reports/declaration-runtime-parity.json` and
+`reports/declaration-runtime-parity.md`.
+
+## Next milestone: complete declaration and real-browser parity
+
+1. Extend condition-aware declaration target resolution across all concrete
+   package exports, including wildcard subpaths and browser-specific types.
+2. Add recursive handling for declaration re-exports and namespace exports,
+   with explicit classification of type-only and runtime names.
+3. Compare declaration inventories with the matching CJS, ESM and browser
+   runtime targets; require explicit exceptions for intentional differences.
+4. Execute browser-conditioned entry points in actual Chromium, Firefox and
    WebKit contexts using the existing browser test infrastructure.
-4. Distinguish browser host failures, unsupported APIs, optional providers and
+5. Distinguish browser host failures, unsupported APIs, optional providers and
    genuine module defects in machine-readable output.
-5. Add stable fixtures for representative conditional exports and wire report
-   freshness checks into CI once the report can be regenerated reproducibly.
 
 ## What the automated checks establish
 
 | Command | Checks | Does not prove |
 |---|---|---|
 | `npm run test:api` | Package export targets exist; compatibility records have implementation paths; public JSDoc inventory is present in generated API docs | Behavioral correctness, complete symbol parity, full standards conformance |
-| `npm run test:traceability` | Validates API/test-map associations, runs the public export audit and focused runtime-probe helper tests, then executes the runtime export-symbol probe | That tests assert every mapped API, that CJS/ESM names imply behavioral equivalence, or that browser-conditioned Node probes prove real-browser behavior |
+| `npm run test:traceability` | Validates API/test-map associations, runs the public export audit and focused runtime-probe helper tests, then executes the runtime export-symbol probe and the scoped declaration/runtime named-export audit | That tests assert every mapped API, that CJS/ESM names imply behavioral equivalence, that declaration inventories cover every package condition, or that browser-conditioned Node probes prove real-browser behavior |
 | `npm run audit:api` | Every declared package export has resolvable conditional targets; source/type/runtime/test/JSDoc associations and placeholder review signals are reported | Runtime symbol parity, assertion-level coverage or semantic completeness |
-| `npm run audit:exports` | Isolated Node probes for eligible CJS/ESM targets, explicit browser-condition resolution under Node, runtime export-name comparisons and classified load failures | Real browser execution, declaration parity, behavioral equivalence or semantic completeness |
+| `npm run audit:exports` | Isolated Node probes for eligible CJS/ESM targets, explicit browser-condition resolution under Node, runtime export-name comparisons and classified load failures | Real browser execution, declaration parity, behavioral equivalence or semantic completeness |\n| `npm run audit:declarations` | Named-export inventory parity for the browser-conditioned `crossjs/util` root declaration and ESM runtime entry point | All package subpaths, recursive declaration graphs, signatures, overloads, type relationships or behavior |
 | `npm run docs:verify` | Regenerated documentation matches tracked generated docs and links are valid | That prose accurately describes every runtime edge case |
 | `npm run test:util` | Utility test suite | Untested numerical/data combinations or production performance |
 | `npm run test:web` | Web test suite | Every browser/version/provider combination |
