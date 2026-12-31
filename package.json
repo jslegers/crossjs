@@ -43,6 +43,7 @@
     "docs/PERFORMANCE.md",
     "docs/SOURCE-LAYOUT.md",
     "docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md",
+    "docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md",
     "docs/UTIL-EXPANSION-ROADMAP.md"
   ],
   "scripts": {
