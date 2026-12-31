@@ -262,3 +262,13 @@ index.insert([30, 10, 40, 20], { id: 'parcel-b' });
 console.log(index.nearest(25, 15)?.data); // closest rectangle
 console.log(index.nearest(25, 15, 2)); // null when beyond two coordinate units
 ```
+
+
+### K-nearest bounding-box lookup
+
+`RTree` and `PackedRTree` also expose `kNearest(x, y, k, maxDistance?)`. It returns up to `k` entries ordered by Euclidean point-to-bounds distance. `k` must be a non-negative integer; zero returns an empty array. An optional maximum distance filters candidates before ranking. Equal-distance entries are kept in deterministic tree-traversal order; callers should not rely on insertion order for ties. The search visits the closest node bounds first and prunes branches that cannot improve the current result set.
+
+```js
+const closest = index.kNearest(25, 15, 5, 100);
+console.log(closest.map(entry => entry.data));
+```
