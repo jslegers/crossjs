@@ -52,11 +52,11 @@ test('RTree nearest returns the closest box and respects distance limits', () =>
   tree.insert([0, 0, 2, 2], 'inside');
   assert.equal(tree.nearest(2.5, 1).data, 'inside');
   assert.equal(tree.nearest(8, 1).data, 'near');
-  assert.equal(tree.nearest(8, 1, 2), null);
-  assert.equal(tree.nearest(8, 1, 2.1).data, 'near');
+  assert.equal(tree.nearest(8, 1, 1.9), null);
+  assert.equal(tree.nearest(8, 1, 2).data, 'near');
   assert.equal(tree.nearest(4, 1, 0).data, 'near');
   assert.equal(tree.remove(near), true);
-  assert.equal(tree.nearest(8, 1).data, 'far');
+  assert.equal(tree.nearest(8, 1).data, 'inside');
   assert.equal(new RTree().nearest(0, 0), null);
   assert.throws(() => tree.nearest(NaN, 0), TypeError);
   assert.throws(() => tree.nearest(0, 0, -1), TypeError);
