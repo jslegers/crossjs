@@ -85,3 +85,17 @@ Humans should not be asked to perform routine implementation, test authoring, li
 - Production release/deployment authorization.
 
 The intent is minimal human intervention, not removal of accountable ownership.
+## Automated AI quality assurance
+
+Two GitHub Actions workflows add independent AI assistance to the existing deterministic CI:
+
+- `.github/workflows/ai-quality-review.yml` runs on pull-request updates. It sends a bounded diff to GitHub Copilot inference, with no agent tools enabled, validates a structured review response, and fails the check when the model reports critical/high findings or requests changes. The report is uploaded as a short-lived artifact and included in the Actions job summary.
+- `.github/workflows/ai-ci-diagnosis.yml` listens for failed runs of the existing `CI` workflow on the shared development branch. It retrieves failed-step logs and asks Copilot for an evidence-based diagnosis and minimal repair plan. It does not check out or execute pull-request code, does not consume artifacts from the test workflow, and does not modify the repository.
+
+Both workflows use the GitHub Actions token with the narrow `copilot-requests: write` permission. The review workflow checks out the exact proposed commit for diff inspection only; it does not install project dependencies or execute repository scripts. The diagnosis workflow treats CI logs as untrusted text. The Copilot inference action is pinned to a full commit SHA and the CLI package is version-pinned. No shell, filesystem, network, or GitHub write tools are granted to the model.
+
+### Current automation boundary
+
+AI review and CI failure diagnosis are automated. Automated code repair and pushing commits are deliberately not enabled yet. A safe repair worker needs a separately designed sandbox and a controlled way to integrate a patch onto the one shared development branch without granting untrusted pull-request code repository-write credentials. Until that is implemented, the AI diagnosis recommends a repair and the normal shared-branch development agent applies it, reruns the affected tests, and obtains a fresh independent review.
+
+The AI reviewer is an additional signal, not proof of correctness. Verify reported findings against source and test evidence. A clean AI review does not override failing deterministic CI, and a model finding is not automatically a human GitHub approval.
