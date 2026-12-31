@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-31T00:00:00Z",
+  "repository": "jslegers/crossjs",
+  "integration": {
+    "branch": "dev/architecture-audit-quality",
+    "pull_request": 195,
+    "base": "main",
+    "policy": "one shared development branch and one open development PR"
+  },
+  "lease_policy": {
+    "ttl_minutes": 90,
+    "heartbeat_minutes": 30,
+    "stale_rule": "A claimed item is stale when now is later than lease.expires_at. A stale claim may be reclaimed after checking the latest registry blob and confirming no owner has renewed it.",
+    "claim_protocol": [
+      "Fetch this registry and retain its blob SHA.",
+      "Choose one available item whose dependencies are done and whose file_scope does not overlap an active claim.",
+      "Set status=claimed and populate owner, session_id, claimed_at, heartbeat_at, expires_at, branch and pr; update the registry using the fetched blob SHA.",
+      "If the update conflicts, refetch and choose again. Never assume a claim succeeded until the write succeeds.",
+      "Renew heartbeat and expires_at at least every 30 minutes using a freshly fetched blob SHA.",
+      "Before coding, inspect recent commits and the current PR head; avoid duplicating work already completed by another session.",
+      "Commit only within the shared branch. Coordinate overlapping file changes and serialize branch writes; do not create another branch or PR.",
+      "On completion set status=done, record commit_sha and evidence. On pause set available or blocked and clear the lease. Do not leave an abandoned claim active."
+    ],
+    "concurrent_write_rule": "The registry blob SHA is an optimistic concurrency token for claim updates. GitHub contents updates using a stale blob SHA should conflict rather than silently overwrite another claim. Agents must refetch and retry; never force-update the registry."
+  },
+  "status_values": [
+    "available",
+    "claimed",
+    "blocked",
+    "done"
+  ],
+  "work_items": [
+    {
+      "id": "TS-022",
+      "title": "Complete declaration-to-runtime signature audit",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "TS-021"
+      ],
+      "scope": "Compare runtime exports, overloads, generics, callback shapes, option objects, return values and thrown errors with declarations. Classify each gap as fix, intentional any/unknown, or unsupported.",
+      "file_scope": [
+        "types/**",
+        "conformance/typescript-contracts/**",
+        "scripts/ci/**"
+      ],
+      "acceptance": [
+        "Every audited declaration has source evidence and a runtime behavior reference.",
+        "Positive and negative fixtures cover corrected signatures.",
+        "No runtime behavior is changed solely to satisfy declarations."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "TS-023",
+      "title": "Define TypeScript escape-hatch and unknown/any policy",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "TS-022"
+      ],
+      "scope": "Define when to use unknown, generics, structural interfaces, conditional types and any; audit current public any usage; distinguish deliberate interoperability escape hatches from accidental loss of type safety.",
+      "file_scope": [
+        "types/**",
+        "conformance/typescript-contracts/**",
+        "docs/TYPE-SAFETY-POLICY.md"
+      ],
+      "acceptance": [
+        "Policy includes examples and review rules.",
+        "Public any occurrences are inventoried and justified or replaced where safe.",
+        "Fixtures prove intended inference and escape-hatch behavior."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "DATA-001",
+      "title": "Audit dtype taxonomy and numeric promotion",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Trace dtype definitions, casting, promotion, overflow, integer precision, BigInt, float, complex-number support and mixed logical dtypes across storage, arrays, columns, tables and declarations.",
+      "file_scope": [
+        "src/util/dtype.cjs",
+        "src/util/dtype.mjs",
+        "src/util/storage.*",
+        "src/util/nd-array.*",
+        "src/util/column.*",
+        "types/util*.d.ts",
+        "test/util/**"
+      ],
+      "acceptance": [
+        "Promotion/casting matrix is evidence-backed.",
+        "Runtime and declarations agree on supported dtypes and failure modes.",
+        "Boundary tests cover precision and overflow."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "DATA-002",
+      "title": "Audit shape, strides, views and indexing semantics",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Trace shape validation, zero-size dimensions, strides, transpose, reshape, slicing, views, broadcasting, advanced indexing and aliasing.",
+      "file_scope": [
+        "src/util/nd-array.*",
+        "src/util/storage.*",
+        "types/util*.d.ts",
+        "test/util/nd-array.test.mjs"
+      ],
+      "acceptance": [
+        "Shape/indexing contract is documented from runtime evidence.",
+        "View/copy and aliasing behavior is tested.",
+        "Declarations match accepted index forms and return semantics."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "DATA-003",
+      "title": "Audit ownership, mutability, memory domains and transfer",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Trace owned/borrowed/shared memory, readonly enforcement, exposed backing buffers, detachment, transfer descriptors, lifetime and compute-device boundaries.",
+      "file_scope": [
+        "src/util/storage.*",
+        "src/util/nd-array.*",
+        "src/util/column.*",
+        "src/util/ml/**",
+        "types/util*.d.ts",
+        "test/util/**"
+      ],
+      "acceptance": [
+        "Ownership and mutation state transitions are explicit.",
+        "Raw-memory escape hatches and transfer lifetime are tested/documented.",
+        "Storage and compute memory-domain vocabularies are reconciled or intentionally distinguished."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "DATA-004",
+      "title": "Audit null, missing, NaN and nullable-value semantics",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Trace null, undefined, NaN, masks, nullCount/missingCount, arithmetic, joins, sorting, aggregation, JSON and Arrow conversion.",
+      "file_scope": [
+        "src/util/column.*",
+        "src/util/table.*",
+        "src/util/series.*",
+        "src/util/io/**",
+        "types/util*.d.ts",
+        "test/util/**"
+      ],
+      "acceptance": [
+        "A behavior matrix defines each missing-value category by operation.",
+        "Round-trip and negative tests cover supported interchange paths.",
+        "Declarations expose nullable values without collapsing distinct states."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "DATA-005",
+      "title": "Audit temporal and high-precision timestamp contracts",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Inventory Date, Arrow timestamps, timezone handling, units, precision, duration and future high-precision semantic type requirements without prematurely adding a public API.",
+      "file_scope": [
+        "src/util/**",
+        "types/**",
+        "test/util/**",
+        "docs/ARROW-INTEROPERABILITY.md"
+      ],
+      "acceptance": [
+        "Existing temporal behavior and unsupported cases are explicit.",
+        "No silent precision or timezone loss is permitted.",
+        "Any future Timestamp proposal remains separate from JavaScript Date until independently designed."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "GRAPH-001",
+      "title": "Generate complete static and dynamic dependency graph",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Extract CJS/ESM imports, re-exports, dynamic imports and computed require sites; label platform, generated, optional and vendor boundaries.",
+      "file_scope": [
+        "scripts/ci/**",
+        "docs/SOURCE-LAYOUT.md",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+      ],
+      "acceptance": [
+        "Graph generation is reproducible.",
+        "Unresolved/dynamic edges are represented separately.",
+        "Cycles and platform leaks are source-verified before remediation."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "GIS-001",
+      "title": "Inventory GIS geometry and CRS capabilities against contracts",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Inspect geodesy, projections, spatial indexes, glTF and tests for geometry/CRS primitives; map capabilities to GIS requirements without claiming LuciadRIA/Cesium parity.",
+      "file_scope": [
+        "src/util/geodesy.*",
+        "src/util/*tree*",
+        "src/util/io/gltf/**",
+        "types/util-geodesy.d.ts",
+        "types/util-spatial.d.ts",
+        "test/**"
+      ],
+      "acceptance": [
+        "Inventory is source/test-backed.",
+        "Missing first-class geometry/CRS semantics are distinguished from absent implementation.",
+        "No speculative public API is introduced."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "DF-001",
+      "title": "Inventory DataFrame/Series/index semantics",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "DATA-004"
+      ],
+      "scope": "Map Table, Series and TableIndex behavior to pandas/Polars concepts; audit alignment, duplicate labels, categorical and hierarchical index gaps.",
+      "file_scope": [
+        "src/util/table.*",
+        "src/util/series.*",
+        "types/util*.d.ts",
+        "test/util/**"
+      ],
+      "acceptance": [
+        "Existing behavior and tested non-parity boundaries are listed.",
+        "Candidate contract gaps have concrete source/test evidence.",
+        "No broad pandas/Polars parity claim."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "SCI-001",
+      "title": "Inventory scientific computing foundations",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "DATA-001",
+        "DATA-002"
+      ],
+      "scope": "Inventory numerical algorithms, linear algebra, FFT, sparse structures, optimization, integration and statistics against SciPy/NumPy concepts.",
+      "file_scope": [
+        "src/util/**",
+        "types/**",
+        "test/**"
+      ],
+      "acceptance": [
+        "Existing capability inventory cites implementation and tests.",
+        "Missing capabilities are prioritized by dependencies.",
+        "No SciPy parity claim without conformance evidence."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "ML-001",
+      "title": "Audit tensor and compute execution contracts",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "DATA-001",
+        "DATA-002",
+        "DATA-003"
+      ],
+      "scope": "Trace Tensor, adapters, compute registry, device execution, synchronization, copies, dtypes and backend errors against ML interoperability needs.",
+      "file_scope": [
+        "src/util/ml/**",
+        "types/**",
+        "test/util/ml-*.test.mjs"
+      ],
+      "acceptance": [
+        "Execution vs storage domain semantics are clear.",
+        "Copy/sync/lifetime behavior is tested.",
+        "Backend capabilities and limitations are accurately typed and documented."
+      ],
+      "lease": null,
+      "completion": null
+    }
+  ]
+}
