@@ -65,12 +65,8 @@ function classifyPath(input, catalog) {
     return { ...result, tier: 'T2', jobs: ALWAYS, reason: 'Declaration or type-fixture change; the documentation job runs the TypeScript contract gate.' };
   }
 
-  if (
-    file === 'conformance/audit-catalog.json' ||
-    file.startsWith('scripts/audit-') ||
-    file === 'scripts/check-traceability.cjs' ||
-  ) {
-    return { ...result, tier: 'T2', jobs: ALWAYS, reason: 'Audit, traceability or audit-test change; the documentation job runs audit integrity and traceability checks.' };
+  if (file === 'conformance/audit-catalog.json') {
+    return { ...result, tier: 'T3', jobs: JOBS, reason: 'Audit catalog schema or mappings changed; full validation required.' };
   }
 
   const catalogJobs = new Set();
