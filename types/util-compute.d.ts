@@ -9,7 +9,7 @@ export interface ComputeBackendRegistration {
   name: string;
   kind?: ComputeBackendKind;
   priority?: number;
-  capabilities?: ComputeBackendCapabilities;
+  capabilities: ComputeBackendCapabilities;
   operations?: Record<string, (inputs: unknown, context: ComputeExecutionContext) => unknown | Promise<unknown>>;
   execute?: (inputs: unknown, context: ComputeExecutionContext) => unknown | Promise<unknown>;
 }
