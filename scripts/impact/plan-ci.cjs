@@ -67,7 +67,8 @@ function targetMatches(pattern, file) {
     if (found < 0) return false;
     cursor = found + parts[index].length;
   }
-  return file.endsWith(parts[parts.length - 1]) && file.length >= cursor + parts[parts.length - 1].length;
+  return file.endsWith(parts[parts.length - 1]) &&
+    file.length >= cursor + parts[parts.length - 1].length;
 }
 
 function matchExportTargets(file, exportsMap) {
@@ -86,9 +87,16 @@ function addJobs(target, values) {
   }
 }
 
-function classifyPath(input, catalog) {
+function classifyPath(input, catalog, packageJson) {
   const file = normalizePath(input);
-  const result = { file, tier: 'T0', jobs: [], reason: '' };
+  const result = {
+    file,
+    tier: 'T0',
+    jobs: [],
+    reason: '',
+    exportTargets: matchExportTargets(file, packageJson && packageJson.exports)
+  };
+
   if (!file || file.startsWith('/') || file.split('/').includes('..')) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Invalid or unsafe changed path; fail closed.' };
   }
@@ -143,24 +151,31 @@ function classifyPath(input, catalog) {
     return { ...result, tier: 'T2', jobs: ALWAYS, reason: 'TypeScript contract harness change; the documentation job runs the type gate.' };
   }
 
-  if (/^test\\/scripts\\//.test(file)) {
+  if (/^test\/scripts\//.test(file)) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unmapped test harness change; full validation required.' };
   }
 
   if (/^src\/(?:es|node|web)\//.test(file)) {
-    const jobs = ['node', 'browsers', 'runtimes', 'cloudflare-worker'];
-    return { ...result, tier: 'T3', jobs, reason: 'Platform source change; validate Node, browser, alternate-runtime and worker boundaries.' };
+    return {
+      ...result,
+      tier: 'T3',
+      jobs: ['node', 'browsers', 'runtimes', 'cloudflare-worker'],
+      reason: 'Platform source change; validate Node, browser, alternate-runtime and worker boundaries.'
+    };
   }
 
   if (/^src\/util\//.test(file)) {
     const jobs = ['node', 'browsers', 'runtimes', 'cloudflare-worker'];
-    if (/\/(?:storage|dtype|nd-array|column|table|series)(?:\.|\/)/.test(file) || /\/io\//.test(file)) {
+    if (/\/(?:storage|dtype|nd-array|column|table|series)(?:\.|\/)/.test(file) || /arrow/i.test(file)) {
       jobs.push('apache-arrow-runtime', 'pyarrow-runtime');
     }
-    if (/\/ml\//.test(file) || /\/tensor/.test(file)) {
-      jobs.push('transformersjs-runtime');
-    }
-    return { ...result, tier: 'T3', jobs, reason: 'Shared utility source can affect multiple platforms; include relevant data-interchange or ML interoperability jobs.' };
+    if (/\/ml\//.test(file) || /\/tensor/.test(file)) jobs.push('transformersjs-runtime');
+    return {
+      ...result,
+      tier: 'T3',
+      jobs,
+      reason: 'Shared utility source can affect multiple platforms; include relevant data-interchange or ML interoperability jobs.'
+    };
   }
 
   if (/^test\/(?:node|util|io|runtime|crypto|compat|vendor)\//.test(file)) {
@@ -185,19 +200,15 @@ function classifyPath(input, catalog) {
   if (/^conformance\//.test(file)) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unclassified conformance change; full validation required.' };
   }
-
   if (/^test\//.test(file)) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unclassified test path; test impact cannot be bounded safely.' };
   }
-
   if (/^scripts\//.test(file)) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unclassified build, tooling or script change; full validation required.' };
   }
-
   if (/^src\//.test(file)) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unclassified source path; full validation required.' };
   }
-
   return { ...result, tier: 'T3', jobs: JOBS, reason: 'No impact rule matched; fail closed to the full CI matrix.' };
 }
 
@@ -210,7 +221,16 @@ function buildPlan(changedFiles, options = {}) {
   const rank = { T0: 0, T1: 1, T2: 2, T3: 3 };
 
   for (const raw of changedFiles || []) {
-    const decision = classifyPath(raw, catalog);
+    const decision = classifyPath(raw, catalog, options.packageJson);
+    const generated = generatedRelationsFor(decision.file);
+    if (generated.length) {
+      decision.generatedRelations = generated.map(relation => relation.id);
+      decision.jobs = Array.from(new Set([
+        ...decision.jobs,
+        ...generated.flatMap(relation => relation.jobs)
+      ]));
+      decision.reason += ' Generated-artifact relationship: ' + decision.generatedRelations.join(', ') + '.';
+    }
     decisions.push(decision);
     if (rank[decision.tier] > rank[tier]) tier = decision.tier;
     addJobs(jobs, decision.jobs);
@@ -224,16 +244,14 @@ function buildPlan(changedFiles, options = {}) {
   }
 
   if (jobs.has('node') && jobs.has('browsers')) jobs.add('report');
-  const selectedJobs = JOBS.filter(job => jobs.has(job));
-  const omittedJobs = JOBS.filter(job => !jobs.has(job));
   return {
     schemaVersion: 1,
     planner: 'crossjs-impact-planner',
     tier,
     mode: 'report-only',
     changedFiles: decisions.map(item => item.file).sort(),
-    selectedJobs,
-    omittedJobs,
+    selectedJobs: JOBS.filter(job => jobs.has(job)),
+    omittedJobs: JOBS.filter(job => !jobs.has(job)),
     decisions,
     fallback: fallbackReasons.length > 0,
     fallbackReasons,
@@ -268,17 +286,19 @@ function main(argv) {
   try {
     catalog = JSON.parse(fs.readFileSync(args.catalogPath || path.join(__dirname, '../../conformance/audit-catalog.json'), 'utf8'));
     if (!catalog || !Array.isArray(catalog.audits)) throw new Error('audit catalog must contain an audits array');
+    args.packageJson = JSON.parse(fs.readFileSync(path.join(__dirname, '../../package.json'), 'utf8'));
+    if (!args.packageJson || !args.packageJson.exports) throw new Error('package exports map is unavailable');
   } catch (error) {
     const plan = buildPlan([], { base: args.base, head: args.head });
     plan.fallback = true;
-    plan.fallbackReasons.unshift('Audit catalog unavailable or malformed: ' + error.message);
+    plan.fallbackReasons.unshift('Audit catalog or package export metadata unavailable or malformed: ' + error.message);
     process.stdout.write(JSON.stringify(plan, null, 2) + '\n');
     return 0;
   }
 
   const changed = readChangedFiles(args);
   const files = Array.isArray(changed) ? changed : changed.files;
-  const plan = buildPlan(files, { catalog, base: args.base, head: args.head });
+  const plan = buildPlan(files, { catalog, packageJson: args.packageJson, base: args.base, head: args.head });
   if (!Array.isArray(changed)) {
     plan.fallback = true;
     plan.fallbackReasons.unshift('Unable to determine changed files: ' + changed.error);
@@ -290,4 +310,14 @@ function main(argv) {
 }
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
-module.exports = { JOBS, normalizePath, classifyPath, buildPlan, readChangedFiles };
+module.exports = {
+  JOBS,
+  normalizePath,
+  collectExportTargets,
+  targetMatches,
+  matchExportTargets,
+  generatedRelationsFor,
+  classifyPath,
+  buildPlan,
+  readChangedFiles
+};
