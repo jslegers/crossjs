@@ -302,7 +302,7 @@
         "data-format-memory-interoperability"
       ],
       "maturity": "partial",
-      "runtimePolicy": "CrossJS provides a dependency-free Arrow-compatible primitive buffer-table contract and Arrow-style chunked-column/record-batch descriptors. An ephemeral Apache Arrow JS runtime suite validates a bounded primitive subset; this does not imply Arrow IPC, Flight, C Data Interface, dictionary encoding or nested-type support.",
+      "runtimePolicy": "CrossJS provides a dependency-free Arrow-compatible primitive buffer-table contract and Arrow-style chunked-column/record-batch descriptors; it is not Arrow IPC, Flight, C Data Interface, dictionary encoding or nested-type support. An ephemeral Apache Arrow JS runtime suite validates a bounded primitive subset.",
       "criticalBoundaries": [
         "validity bitmap bit order and nullCount validation",
         "buffer alignment, array offsets and UTF-8 offset bounds",
