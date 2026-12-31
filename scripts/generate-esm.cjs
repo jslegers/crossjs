@@ -38,7 +38,7 @@ const shared = {
   'util/collections': [['ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet']], 'util/traits': [['defineTrait', 'implementTrait', 'isTrait', 'assertTrait']],
   'util/storage': [['NumericStorage', 'NUMERIC_STORAGE_DTYPES']],
   'util/column': [['Column']],
-  'util/nd-array': [['NDArray', 'NDARRAY_DTYPES', 'Table']],
+  'util/nd-array': [['NDArray', 'NDARRAY_DTYPES']],
   'util/table': [['Table']],
   'util/array': [['Arrays', 'groupBy', 'zip', 'zipToObject', 'sum', 'mean', 'first', 'last', 'unique', 'compact', 'cluster', 'chunkBy', 'range', 'select', 'move', 'toggle', 'flatten', 'flatMap', 'tail', 'sortBy', 'min', 'max', 'median', 'mode', 'variance', 'standardDeviation', 'normed', 'rescale', 'sequentialFill', 'toArray', 'isArrayLike', 'forEach', 'map', 'filter', 'every', 'some', 'indexOf', 'lastIndexOf', 'contains', 'sortXY', 'uniqueXY', 'closestXY', 'filterXY', 'maxXY', 'covarianceXY', 'numSort', 'arrayAt', 'arrayToReversed', 'arrayToSorted', 'arrayToSpliced', 'arrayWithIndex', 'arrayClassicMethods', 'arrayClassicStaticMethods']],
   'util/function': [['identity', 'noop', 'constant', 'once', 'memoize', 'memoizeLRU', 'curry', 'pipe', 'compose', 'converge', 'tap', 'tryCatch', 'times', 'mapArgs', 'ifElse']],
