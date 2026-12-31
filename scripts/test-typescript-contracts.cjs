@@ -77,7 +77,8 @@ function run() {
     '--lib', 'ES2022,DOM,DOM.Iterable',
     generated,
     path.join(root, 'conformance/typescript-contracts/util.mts'),
-    path.join(root, 'conformance/typescript-contracts/polyfills.mts'),\n    path.join(root, 'conformance/typescript-contracts/node.mts')];
+    path.join(root, 'conformance/typescript-contracts/polyfills.mts'),
+    path.join(root, 'conformance/typescript-contracts/node.mts')];
   const result = spawnSync(command, args, { cwd: root, encoding: 'utf8', shell: process.platform === 'win32' });
   if (result.stdout) process.stdout.write(result.stdout);
   if (result.stderr) process.stderr.write(result.stderr);
