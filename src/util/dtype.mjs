@@ -61,6 +61,7 @@ function promoteNumericDTypes(...dtypes) {
   if (floats.length) {
     if (floats.includes('float64')) return 'float64';
     const integers = dtypes.filter(dtype => !dtype.startsWith('float'));
+    // float32 exactly represents every value in <=16-bit integer domains.
     return integers.some(dtype => DTYPE_INFO[dtype].bits > 16) ? 'float64' : 'float32';
   }
   const signed = dtypes.filter(dtype => dtype.startsWith('int'));
