@@ -190,7 +190,7 @@ function parseWKT(input) {
   function parseValue() {
     const token = tokens[index];
     if (!token) throw new SyntaxError('unexpected end of WKT');
-    if (token === '[' || token === '(') return parseNode();
+    if (token.type === 'word' && (tokens[index + 1] === '[' || tokens[index + 1] === '(')) return parseNode();
     index++;
     if (token.type === 'string' || token.type === 'number') return token.value;
     if (token.type === 'word') return token.value;
