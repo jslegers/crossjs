@@ -62,3 +62,29 @@ test('RTree nearest returns the closest box and respects distance limits', () =>
   assert.throws(() => tree.nearest(0, 0, -1), TypeError);
   assert.ok(far);
 });
+
+test('RTree kNearest orders entries by distance and matches brute force', () => {
+  const tree = new RTree({ maxEntries: 4 });
+  const boxes = [];
+  for (let i = 0; i < 60; i++) {
+    const x = (i * 17) % 97, y = (i * 29) % 89;
+    const bounds = [x, y, x + (i % 3), y + (i % 5)];
+    boxes.push(tree.insert(bounds, i));
+  }
+  const point = [43.25, 37.5];
+  const distance = entry => {
+    const b = entry.bounds;
+    const dx = point[0] < b[0] ? b[0] - point[0] : point[0] > b[2] ? point[0] - b[2] : 0;
+    const dy = point[1] < b[1] ? b[1] - point[1] : point[1] > b[3] ? point[1] - b[3] : 0;
+    return dx * dx + dy * dy;
+  };
+  const expected = boxes.slice().sort((a, b) => distance(a) - distance(b)).slice(0, 7);
+  assert.deepEqual(tree.kNearest(...point, 7), expected);
+  assert.deepEqual(tree.kNearest(...point, 0), []);
+  assert.equal(tree.kNearest(...point, 100).length, boxes.length);
+  assert.equal(tree.kNearest(...point, 5, 0).every(entry => distance(entry) === 0), true);
+  assert.deepEqual(tree.kNearest(...point, 5, 0), boxes.filter(entry => distance(entry) === 0).slice(0, 5));
+  assert.throws(() => tree.kNearest(...point, -1), TypeError);
+  assert.throws(() => tree.kNearest(...point, 1.5), TypeError);
+  assert.throws(() => tree.kNearest(...point, 2, -1), TypeError);
+});
