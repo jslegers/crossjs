@@ -7,7 +7,7 @@ function entriesOf(columns) {
   if (!columns || typeof columns !== 'object' || Array.isArray(columns)) throw new TypeError('columns must be an object or Map');
   return Object.keys(columns).map((name) => [name, columns[name]]);
 }
-function normalizeName(name) {
+function valueToken(value) {\n  if (value === null) return ['null'];\n  if (Number.isNaN(value)) return ['nan'];\n  if (value === Infinity) return ['infinity'];\n  if (value === -Infinity) return ['-infinity'];\n  return ['number', value];\n}\nfunction normalizeName(name) {
   if (typeof name !== 'string' || name.length === 0) throw new TypeError('column names must be non-empty strings');
   return name;
 }
@@ -177,7 +177,7 @@ class Table {
     const groups = new Map();
     for (let i = 0; i < this.rowCount; i++) {
       const values = names.map((name) => this.get(i, name));
-      const token = JSON.stringify(values.map((value) => value === null ? ['null'] : Number.isNaN(value) ? ['nan'] : ['number', value]));
+      const token = JSON.stringify(values.map(valueToken));
       if (!groups.has(token)) groups.set(token, { key: names.length === 1 ? values[0] : values, indices: [] });
       groups.get(token).indices.push(i);
     }
@@ -243,7 +243,7 @@ class Table {
     for (let i = 0; i < this.rowCount; i++) {
       const token = JSON.stringify(names.map((name) => {
         const value = this.get(i, name);
-        return value === null ? ['null'] : Number.isNaN(value) ? ['nan'] : ['number', value];
+        return valueToken(value);
       }));
       if (!seen.has(token)) { seen.add(token); indices.push(i); }
     }
@@ -278,7 +278,7 @@ class Table {
     const rightNames = other.names.filter((name) => !keys.includes(name));
     const outputNames = this.names.concat(rightNames.map((name) => this.has(name) ? name + suffixes[1] : name));
     const leftRows = this.toRows(), rightRows = other.toRows(), buckets = new Map();
-    const keyOf = (row) => JSON.stringify(keys.map((name) => row[name] === null ? ['null'] : ['number', row[name]]));
+    const keyOf = (row) => JSON.stringify(keys.map((name) => valueToken(row[name])));
     rightRows.forEach((row, index) => {
       if (keys.some((name) => row[name] === null)) return;
       const token = keyOf(row);

@@ -158,3 +158,16 @@ test('Table joins support inner, left and full outer matching with duplicate key
  assert.deepEqual(left.join(right,{on:'id',how:'left'}).toRows(),[{id:1,a:10,b:null},{id:2,a:20,b:200},{id:2,a:21,b:200}]);
  assert.deepEqual(left.join(right,{on:'id',how:'full'}).toRows(),[{id:1,a:10,b:null},{id:2,a:20,b:200},{id:2,a:21,b:200},{id:3,a:null,b:300}]);
 });
+
+
+test('Table supports composite groups, null keys and right joins',()=>{
+ const table=Table.fromRows([{a:1,b:2,v:10},{a:1,b:3,v:20},{a:null,b:2,v:30},{a:1,b:2,v:40}]);
+ const groups=table.groupBy(['a','b']);
+ assert.equal(groups.length,3);
+ assert.deepEqual(groups[0].key,[1,2]);
+ assert.deepEqual(groups[0].table.column('v').toArray(),[10,40]);
+ const right=Table.fromRows([{a:1,b:2,w:5},{a:4,b:5,w:6}]);
+ assert.deepEqual(table.join(right,{on:['a','b'],how:'right'}).toRows(),[
+  {a:1,b:2,v:10,w:5},{a:1,b:2,v:40,w:5},{a:4,b:5,v:null,w:6}
+ ]);
+});
