@@ -1,4 +1,6 @@
-// GENERATED from src/util/geodesy.cjs by scripts/generate-esm.cjs. Do not edit.\nconst module = { exports: {} };\n(function (module, exports) {\n'use strict';
+// GENERATED from src/util/geodesy.cjs by scripts/generate-esm.cjs. Do not edit.
+const module = { exports: {} };
+(function (module, exports) {
 
 /**
  * @module util.geodesy
@@ -261,16 +263,7 @@ function transformCoordinates(coordinate, source, target, options) {
   return result;
 }
 
-module.exports = {
-  ELLIPSOIDS,
-  CRS,
-  createEllipsoid,
-  createGeographicCRS,
-  createGeocentricCRS,
-  geodeticToGeocentric,
-  geocentricToGeodetic,
-  parseWKT,
-  serializeWKT,
-  transformCoordinates
-};
-\n})(module, module.exports);\n\nexport default module.exports;\nexport const { ELLIPSOIDS, CRS, createEllipsoid, createGeographicCRS, createGeocentricCRS, geodeticToGeocentric, geocentricToGeodetic, parseWKT, serializeWKT, transformCoordinates } = module.exports;\n
+})(module, module.exports);
+
+export default module.exports;
+export const { ELLIPSOIDS, CRS, createEllipsoid, createGeographicCRS, createGeocentricCRS, geodeticToGeocentric, geocentricToGeodetic, parseWKT, serializeWKT, transformCoordinates } = module.exports;
