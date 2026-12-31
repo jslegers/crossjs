@@ -8,7 +8,8 @@ export interface TensorTransferDescriptor {
   readonly shape: readonly number[];
   readonly strides: readonly number[];
   readonly offset: number;
-  readonly storage: {
+    readonly readonly: boolean;
+    readonly storage: {
     readonly type: 'crossjs.numeric-storage';
     readonly version: 1;
     readonly dtype: string;
@@ -27,6 +28,7 @@ export declare class Tensor {
   readonly shape: readonly number[];
   readonly strides: readonly number[];
   readonly offset: number;
+  readonly readonly: boolean;
   readonly dtype: string;
   readonly size: number;
   readonly rank: number;
