@@ -47,7 +47,7 @@
         "Synchronous require compatibility for Promise-returning CJS bridges",
         "Real browser execution of browser-conditioned targets",
         "DOM, worker, graphics or security-context compatibility",
-        "The seven currently reported package-surface differences are intentional or harmless"
+        "Whether the currently reported CJS/ESM export-name differences are intentional; they require explicit review."
       ]
     },
     {
