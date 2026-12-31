@@ -1,8 +1,10 @@
 # Utility data, mathematics and geometry roadmap
 
-## Goal
+## Goal and relationship to the compute architecture
 
-Grow `crossjs/util` into a dependency-free, tree-shakeable foundation for charting and plotting, numerical/data-science workloads, spatial analysis and GIS. The target is a coherent set of data structures and numerical primitives, not a collection of unrelated convenience functions.
+Grow `crossjs/util` into the shared data, numerical and interoperability foundation for scientific computing, machine learning, geospatial processing, data visualization and 3D graphics. This roadmap is subordinate to the [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md), which is the canonical source for dtype, memory ownership, backend and execution-planner contracts.
+
+The target is a coherent set of CrossJS-owned data structures and numerical primitives. Staged upstream projects are research references only; they are not required runtime dependencies or architectural authorities. Keep the existing four-component source layout and evolve the current storage/NDArray/Table foundations rather than creating parallel systems.
 
 ## Existing foundations to extend
 
