@@ -171,3 +171,17 @@ test('Table supports composite groups, null keys and right joins',()=>{
   {a:1,b:2,v:10,w:5},{a:1,b:2,v:40,w:5},{a:4,b:5,v:null,w:6}
  ]);
 });
+
+
+test('Table supports mixed primitive columns, metadata, CSV and Arrow data interchange',()=>{
+ const table=Table.fromRows([{name:'Ada',active:true,score:10},{name:'Lin',active:false,score:null}]);
+ assert.deepEqual(table.toRows(),[{name:'Ada',active:true,score:10},{name:'Lin',active:false,score:null}]);
+ assert.equal(table.column('name').dtype,'string');
+ assert.equal(table.column('active').dtype,'boolean');
+ const restored=Table.fromJSON(table.toJSON());
+ assert.deepEqual(restored.toRows(),table.toRows());
+ const csv=table.toCSV();
+ assert.deepEqual(Table.fromCSV(csv).toRows(),[{name:'Ada',active:'true',score:10},{name:'Lin',active:'false',score:null}]);
+ assert.equal(table.toArrowData().format,'crossjs.arrow-data');
+ assert.equal(table.toArrowData().rowCount,2);
+});

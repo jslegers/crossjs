@@ -7,7 +7,43 @@ function entriesOf(columns) {
   if (!columns || typeof columns !== 'object' || Array.isArray(columns)) throw new TypeError('columns must be an object or Map');
   return Object.keys(columns).map((name) => [name, columns[name]]);
 }
-function valueToken(value) {\n  if (value === null) return ['null'];\n  if (Number.isNaN(value)) return ['nan'];\n  if (value === Infinity) return ['infinity'];\n  if (value === -Infinity) return ['-infinity'];\n  return ['number', value];\n}\nfunction normalizeName(name) {
+function valueToken(value) {
+  if (value === null) return ['null'];
+  if (Number.isNaN(value)) return ['nan'];
+  if (value === Infinity) return ['infinity'];
+  if (value === -Infinity) return ['-infinity'];
+  return ['number', value];
+}
+
+class ValueColumn {
+  constructor(values, options = {}) {
+    this.values = Array.from(values);
+    this.name = options.name || null;
+    this.length = this.values.length;
+    this.dtype = options.dtype || inferValueType(this.values);
+    this.readonly = options.readonly === true;
+  }
+  get(i) { if (!Number.isInteger(i)) throw new TypeError('index must be an integer'); const n=i<0?i+this.length:i; if(n<0||n>=this.length) throw new RangeError('index out of range'); return this.values[n]; }
+  set(i,v) { if(this.readonly) throw new TypeError('column is read-only'); const n=i<0?i+this.length:i; if(n<0||n>=this.length) throw new RangeError('index out of range'); this.values[n]=v; return this; }
+  toArray() { return this.values.slice(); }
+  slice(start=0,end=this.length,step=1) { if(![start,end,step].every(Number.isInteger)||step<=0) throw new RangeError('invalid slice'); start=start<0?Math.max(this.length+start,0):Math.min(start,this.length); end=end<0?Math.max(this.length+end,0):Math.min(end,this.length); const out=[]; for(let i=start;i<end;i+=step) out.push(this.values[i]); return new ValueColumn(out,{name:this.name,dtype:this.dtype}); }
+  get nullCount() { return this.values.reduce((n,v)=>n+(v===null?1:0),0); }
+  toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>v instanceof Date?{__crossjsDate:v.toISOString()}:v) }; }
+}
+function inferValueType(values) {
+  const types = new Set(values.filter(v=>v!==null).map(v=>v instanceof Date?'date':typeof v));
+  if (!types.size) return 'float64';
+  if (types.size===1 && types.has('number')) return 'float64';
+  if (types.size===1 && ['string','boolean','bigint','date'].includes([...types][0])) return [...types][0];
+  return 'mixed';
+}
+function makeColumn(values, name, dtype) {
+  const list=Array.from(values);
+  const numeric=list.every(v=>v===null||typeof v==='number');
+  return numeric ? Column.from(list,{name,dtype:dtype||'float64'}) : new ValueColumn(list,{name,dtype});
+}
+
+function normalizeName(name) {
   if (typeof name !== 'string' || name.length === 0) throw new TypeError('column names must be non-empty strings');
   return name;
 }
@@ -21,11 +57,11 @@ function asColumn(value, name, dtype) {
     });
   }
   if (value == null || typeof value[Symbol.iterator] !== 'function') throw new TypeError('column ' + name + ' must be a Column or iterable');
-  return Column.from(value, { name, dtype });
+  const values = Array.from(value);\n  return values.every((item) => item === null || typeof item === 'number') ? Column.from(values, { name, dtype }) : new ValueColumn(values, { name, dtype });
 }
 
 /**
- * Column-oriented table composed of nullable typed numeric Columns.
+ * Column-oriented table composed of nullable numeric and primitive-value columns.
  * Operations preserve column storage where a view is possible.
  * @publicApi
  * @module util.table
@@ -70,17 +106,17 @@ class Table {
       }
       for (const name of names) values[name].push(row[name]);
     }
-    return Table.fromColumns(values, { ...options, rowCount: rows.length });
+    const columns = new Map(names.map((name) => [name, makeColumn(values[name], name, options.dtypes && options.dtypes[name])]));\n    return new Table(columns, { ...options, rowCount: rows.length });
   }
 
   static fromJSON(value, options = {}) {
-    if (!value || value.type !== 'crossjs.table' || value.version !== 1 || !Array.isArray(value.columns)) {
+    if (!value || value.type !== 'crossjs.table' || ![1, 2].includes(value.version) || !Array.isArray(value.columns)) {
       throw new TypeError('invalid table JSON');
     }
     const columns = new Map();
     for (const entry of value.columns) {
       if (!entry || typeof entry.name !== 'string' || columns.has(entry.name)) throw new TypeError('invalid table column entry');
-      columns.set(entry.name, Column.fromJSON(entry, options));
+      if (entry.values) columns.set(entry.name, new ValueColumn(entry.values.map(v=>v && v.__crossjsDate ? new Date(v.__crossjsDate) : v), { name: entry.name, dtype: entry.dtype }));\n      else columns.set(entry.name, Column.fromJSON(entry, options));
     }
     return new Table(columns, { rowCount: value.rowCount });
   }
@@ -143,7 +179,7 @@ class Table {
     const columns = new Map();
     for (const name of this.names) {
       const source = this.column(name);
-      columns.set(name, Column.from(indices.map((index) => source.get(index)), { name, dtype: source.dtype }));
+      columns.set(name, makeColumn(indices.map((index) => source.get(index)), name, source.dtype));
     }
     return new Table(columns, { rowCount: indices.length });
   }
@@ -261,7 +297,7 @@ class Table {
     const columns = new Map();
     for (const name of this.names) {
       const source = this.column(name);
-      columns.set(name, Column.from(normalized.map((index) => source.get(index)), { name, dtype: source.dtype }));
+      columns.set(name, makeColumn(normalized.map((index) => source.get(index)), name, source.dtype));
     }
     return new Table(columns, { rowCount: normalized.length });
   }
