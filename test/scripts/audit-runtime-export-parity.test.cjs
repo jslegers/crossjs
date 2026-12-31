@@ -62,4 +62,5 @@ test('normalizes CommonJS default exports and removes the interop marker',()=>{
  assert.deepEqual(normalizeRuntimeNames(['run'], 'object', 'require'),['default','run']);
  assert.deepEqual(normalizeRuntimeNames(['default','run'], 'object', 'require'),['default','run']);
  assert.deepEqual(normalizeRuntimeNames(['default'], 'object', 'import'),['default']);
+ assert.deepEqual(normalizeRuntimeNames(['named'], 'object', 'import'),['named']);
 });
