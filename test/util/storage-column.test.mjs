@@ -15,7 +15,10 @@ const { NDArray: commonjsNDArray } = require('../../src/util/nd-array.cjs');
 
 test('canonical dtype registry is shared by storage and NDArray', () => {
   assert.equal(NumericStorage.from(new Uint16Array([1])).dtype, 'uint16');
-  assert.equal(NDArray.from(new Int16Array([1]), [1]).dtype, 'int16');
+  const typed = new Int16Array([1]);
+  const inferred = NDArray.from(typed, [1]);
+  assert.equal(inferred.dtype, 'int16');
+  assert.equal(inferred.data, typed);
   assert.equal(dtypeForTypedArray(new Uint8ClampedArray(1)), 'uint8clamped');
   assert.equal(inferNumericDType(new Float32Array(1)), 'float32');
   assert.equal(isNumericDType('float64'), true);
