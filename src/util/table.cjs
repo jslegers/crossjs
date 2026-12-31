@@ -110,6 +110,7 @@ function arrowDecodeColumn(field, entry, options = {}) {
   const type = field.type;
   if (!type || typeof type.name !== 'string') throw new TypeError('invalid Arrow field type');
   const validity = entry.buffers[0] == null ? null : arrowBytes(entry.buffers[0]);
+  if (validity && validity.byteLength < Math.ceil((offset + length) / 8)) throw new RangeError('Arrow validity bitmap is too short');
   const nullMask = new Uint8Array(length);
   let nullCount = 0;
   for (let i = 0; i < length; i++) {
