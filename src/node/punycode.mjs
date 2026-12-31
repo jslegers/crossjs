@@ -4,7 +4,7 @@
  * @module node.punycode
  * @publicApi
  */
-import api from './punycode-core.cjs';
+import api from './punycode-core.mjs';
 export const version = api.version;
 export const ucs2 = api.ucs2;
 export const decode = api.decode;
