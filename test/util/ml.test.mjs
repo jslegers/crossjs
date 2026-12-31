@@ -26,7 +26,7 @@ function dft(input) {
 }
 
 test('both builds export the declared names', () => {
-  const declared = ['util-ml.d.ts', 'util-tensor.d.ts'].flatMap(file => [...fs.readFileSync(new URL('../../types/' + file, import.meta.url), 'utf8').matchAll(/declare (?:function|class|const) (\w+)/g)].map(m => m[1])).sort();
+  const declared = ['util-ml.d.ts', 'util-tensor.d.ts', 'util-tensor-runtime.d.ts'].flatMap(file => [...fs.readFileSync(new URL('../../types/' + file, import.meta.url), 'utf8').matchAll(/declare (?:function|class|const) (\w+)/g)].map(m => m[1])).sort();
   assert.deepEqual(Object.keys(esm).sort(), declared);
   assert.deepEqual(Object.keys(cjs).sort(), declared);
 });
