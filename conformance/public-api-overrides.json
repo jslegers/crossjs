@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "description": "Conservative per-export classifications and test aliases. Compatibility-registry status takes precedence for exact source modules; overrides classify host/provider integrations.",
+  "exportTestAreas": {
+    "./util": [
+      "util.root"
+    ],
+    "./util/array": [
+      "util.array"
+    ],
+    "./util/arrays": [
+      "util.array"
+    ],
+    "./util/ml": [
+      "util.ml"
+    ],
+    "./util/tensor": [
+      "util.ml",
+      "util.tensor"
+    ],
+    "./util/nd-array": [
+      "util.nd-array"
+    ],
+    "./util/table": [
+      "util.table"
+    ],
+    "./util/column": [
+      "util.table"
+    ],
+    "./util/geodesy": [
+      "util.geodesy"
+    ],
+    "./util/quadtree": [
+      "util.quadtree"
+    ],
+    "./util/rtree": [
+      "util.rtree"
+    ],
+    "./util/packed-rtree": [
+      "util.packed-rtree"
+    ],
+    "./util/gpu": [
+      "util.gpu"
+    ],
+    "./util/webgpu": [
+      "util.webgpu"
+    ],
+    "./util/io/gltf": [
+      "util.io.gltf"
+    ],
+    "./util/io": [
+      "util.io"
+    ],
+    "./io": [
+      "io"
+    ],
+    "./io/zip": [
+      "io.zip"
+    ],
+    "./io/bzip2": [
+      "io.bzip2"
+    ],
+    "./web/webgpu": [
+      "web.webgpu"
+    ],
+    "./web/webgl": [
+      "web.webgl"
+    ],
+    "./web/webrtc": [
+      "web.webrtc"
+    ]
+  },
+  "overrides": {
+    "./compatibility": {
+      "status": "implemented",
+      "integrationClass": "generated-registry-data",
+      "notes": "Generated compatibility metadata; feature behavior is classified separately by compatibility.json."
+    },
+    "./util/gpu": {
+      "status": "experimental",
+      "integrationClass": "optional-host-adapter",
+      "runtimeRequirements": [
+        "Node.js >=18 or browser",
+        "Optional gpu.js peer dependency or injected GPU provider",
+        "GPU availability and supported operations depend on the selected provider"
+      ],
+      "notes": "GPU.js compatibility/provider adapter; does not imply a general CrossJS GPU kernel catalogue."
+    },
+    "./util/webgpu": {
+      "status": "experimental",
+      "integrationClass": "host-adapter",
+      "runtimeRequirements": [
+        "WebGPU-capable browser or optional Node Dawn integration",
+        "Explicit adapter/device acquisition and compatible GPU driver/runtime"
+      ],
+      "notes": "WebGPU discovery and device integration; not evidence that arbitrary util operations have WebGPU kernels."
+    },
+    "./web/webgpu": {
+      "status": "experimental",
+      "integrationClass": "host-adapter",
+      "runtimeRequirements": [
+        "WebGPU-capable browser or optional Node Dawn integration",
+        "Explicit device acquisition; driver/runtime dependent"
+      ],
+      "notes": "Web-facing WebGPU adapter; provider presence is distinct from operation-level acceleration."
+    },
+    "./web/webgl": {
+      "status": "experimental",
+      "integrationClass": "host-adapter",
+      "runtimeRequirements": [
+        "Browser WebGL context or optional Node headless-gl integration",
+        "Platform-specific graphics driver/runtime"
+      ],
+      "notes": "Graphics context adapter, not a general-purpose numerical compute backend."
+    },
+    "./web/webrtc": {
+      "status": "experimental",
+      "integrationClass": "host-adapter",
+      "runtimeRequirements": [
+        "Browser WebRTC APIs or supported Node data-channel integration"
+      ],
+      "notes": "Host-specific WebRTC integration; not a complete media stack."
+    },
+    "./web/wasmtime-bridge": {
+      "status": "experimental",
+      "integrationClass": "optional-runtime-adapter",
+      "runtimeRequirements": [
+        "Supported Wasmtime host integration and explicit runtime setup"
+      ],
+      "notes": "Bridge to an optional Wasmtime runtime; not a complete WASI implementation."
+    },
+    "./util/io/gltf": {
+      "status": "partial",
+      "integrationClass": "internalized-upstream-adapter",
+      "runtimeRequirements": [
+        "Node.js >=18 or browser ESM target",
+        "Generated/internalized glTF modules and codec availability for optional extensions"
+      ],
+      "notes": "glTF parsing and transformation utilities; format extensions and external codecs have their own support boundaries."
+    },
+    "./util/protobufjs": {
+      "status": "partial",
+      "integrationClass": "internalized-upstream-adapter",
+      "notes": "Internalized protobufjs API surface; upstream API parity and generated-code behavior remain version-scoped."
+    },
+    "./web/undici-vendor": {
+      "status": "host-adapter",
+      "integrationClass": "internalized-transport",
+      "runtimeRequirements": [
+        "Node.js host transport fallback; not loaded by browser entry points"
+      ],
+      "notes": "Internalized Undici transport fallback, not an independent browser Fetch implementation."
+    }
+  },
+  "rules": [
+    {
+      "prefix": "./node/",
+      "values": {
+        "status": "partial",
+        "integrationClass": "native-first-adapter",
+        "runtimeRequirements": [
+          "Node.js >=18; native Node APIs are authoritative",
+          "Browser condition, when present, is a constrained fallback"
+        ],
+        "notes": "Native passthrough or compatibility subset depending on subpath and host. Review individual module parity before claiming complete Node API support."
+      }
+    },
+    {
+      "prefix": "./web/",
+      "values": {
+        "status": "partial",
+        "integrationClass": "native-first-web-adapter",
+        "runtimeRequirements": [
+          "Browser/Web Platform host APIs; some adapters have optional Node integrations",
+          "Secure-context, DOM, GPU, permission and provider requirements vary by module"
+        ],
+        "notes": "Native-first host adapters and targeted compatibility subsets; not blanket WHATWG/browser conformance."
+      }
+    },
+    {
+      "prefix": "./es/",
+      "values": {
+        "status": "partial",
+        "integrationClass": "ecmascript-shim-or-adapter",
+        "runtimeRequirements": [
+          "JavaScript runtime with syntax and built-ins required by the selected module"
+        ],
+        "notes": "Feature-level implementation status is inherited from compatibility.json where a direct source mapping exists; grouped surfaces remain partial."
+      }
+    },
+    {
+      "prefix": "./util/",
+      "values": {
+        "status": "partial",
+        "integrationClass": "cross-platform-utility",
+        "runtimeRequirements": [
+          "Node.js >=18 or browser where the selected conditional export exists",
+          "Optional providers/codecs are documented per module"
+        ],
+        "notes": "Implemented utility subset; status is conservative until module-level review."
+      }
+    },
+    {
+      "prefix": "./io/",
+      "values": {
+        "status": "partial",
+        "integrationClass": "cross-platform-io-adapter",
+        "runtimeRequirements": [
+          "Node.js or browser stream/file capabilities as applicable",
+          "Codec and format support varies by subpath"
+        ],
+        "notes": "Format/codec-specific subset; consult focused tests and limitations."
+      }
+    },
+    {
+      "prefix": "./runtime",
+      "values": {
+        "status": "partial",
+        "integrationClass": "host-runtime-adapter",
+        "runtimeRequirements": [
+          "Node.js, browser, worker or injected host capabilities depending on operation"
+        ],
+        "notes": "Runtime and VirtualFS adapters do not emulate a complete operating-system or browser runtime."
+      }
+    },
+    {
+      "prefix": "./browser",
+      "values": {
+        "status": "partial",
+        "integrationClass": "browser-entrypoint",
+        "runtimeRequirements": [
+          "Browser runtime or browser-compatible bundler conditions"
+        ],
+        "notes": "Browser root entry exposes a deliberately constrained subset of Node-oriented utility and root surfaces."
+      }
+    },
+    {
+      "prefix": "./",
+      "values": {
+        "status": "partial",
+        "integrationClass": "package-entrypoint",
+        "runtimeRequirements": [
+          "Node.js >=18; browser entry conditions where explicitly declared"
+        ],
+        "notes": "Package-level entrypoint; completeness is bounded by individually documented component APIs."
+      }
+    }
+  ]
+}
