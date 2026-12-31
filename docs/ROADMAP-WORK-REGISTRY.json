@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:15:00.000Z",
+  "updated_at": "2026-12-31T22:16:20.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -526,18 +526,26 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-contract-topdown-pkg001-20261231-2215",
         "claimed_at": "2026-12-31T22:15:00Z",
-        "heartbeat_at": "2026-12-31T22:15:00Z",
-        "expires_at": "2026-12-31T23:45:00Z",
+        "heartbeat_at": "2026-12-31T22:16:20Z",
+        "expires_at": "2026-12-31T23:46:20Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
       "completion": null,
       "progress": {
-        "summary": "Inspected package.json, root CJS/ESM and browser entries, utility root conditions, Web CJS bridge, runtime wrappers and root declarations. Identified source-backed resolution/parity questions; drafting the Level 1 contract without changing runtime behavior.",
+        "summary": "Drafted the Level 1 package/module/runtime-entry contract from the current manifest and source entry points. Recorded root export conditions, Node minimum, module extensions, browser/node utility conditions, optional peers, sideEffects metadata, root CJS/ESM differences, browser-entry split, Web CJS bridge, and tarball/resolver evidence requirements. Added the document to the contract-design procedure.",
         "changed_paths": [
-          "docs/PACKAGE-RUNTIME-CONTRACTS.md"
+          "docs/PACKAGE-RUNTIME-CONTRACTS.md",
+          "docs/CONTRACT-DESIGN-PROCEDURE.md"
         ],
-        "verification": "Source files fetched from current shared branch; no runtime resolver/tarball tests run yet."
+        "findings": [
+          "Root CJS and ESM surfaces are observably different; TS-024 is the existing audit owner and remains untouched.",
+          "exports.browser.import selects index.browser.mjs while legacy browser field points to browser.mjs, which re-exports index.mjs; bundler resolution needs direct verification.",
+          "The ./web CommonJS bridge is asynchronous and not a synchronous named-export mirror of the ESM entry.",
+          "Package sideEffects:false is metadata, not proof; fresh-process import tests are required.",
+          "The source tree is not a substitute for npm pack tarball consumer tests."
+        ],
+        "verification": "Fetched package.json, root CJS/ESM/browser entry files, Web entry files, utility root files and root declarations from the current branch. Static source inspection only. No Node resolver, TypeScript, browser bundler, npm pack or runtime tests were run."
       }
     }
   ]
