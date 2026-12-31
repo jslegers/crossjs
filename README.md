@@ -20,9 +20,7 @@ Node.js 18 or newer is supported. Optional transports are loaded only when neede
 
 ## Architecture
 
-The shared data, memory, compute-backend and ML interoperability direction is documented in the [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). It builds on the existing utility data and GPU APIs; the roadmap clearly distinguishes implemented capabilities from planned work. Its four shared layers cover data/memory, numerical compute, ML interoperability and domain adapters. The [machine-readable ecosystem matrix](conformance/interoperability-ecosystems.json) tracks Transformers.js, PyTorch, NumPy, pandas, SciPy, scikit-learn, Polars, Apache Arrow, ONNX Runtime and WebGPU, with explicit maturity and adapter boundaries. Geospatial foundations and compatibility targets are governed by the [multi-engine geospatial architecture](docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md): CesiumJS and D3-geo are primary targets.
-
-The [machine-readable ecosystem matrix](conformance/interoperability-ecosystems.json) tracks compatibility targets and maturity. Geospatial foundations and compatibility boundaries are documented in the [multi-engine geospatial architecture](docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md).
+The shared data, memory, numerical compute and ML interoperability direction is documented in the [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). Its four layers cover data/memory, numerical compute, ML interoperability and domain adapters, while explicitly separating tested foundations from planned work. The [implementation inventory](docs/IMPLEMENTATION-INVENTORY.md) summarizes current capabilities and evidence; the [audit and testing strategy](docs/AUDIT-AND-TESTING-STRATEGY.md) explains what the audits and test suites do—and do not—prove. The [machine-readable ecosystem matrix](conformance/interoperability-ecosystems.json) tracks external targets and maturity. Geospatial foundations and compatibility boundaries are documented in the [multi-engine geospatial architecture](docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md).
 
 ### Four interoperable architectural layers
 
@@ -108,21 +106,7 @@ Visualization should consume the same logical arrays and geometry buffers used b
 
 Rendering APIs remain responsible for graphics resources and synchronization; numerical APIs remain responsible for logical values and operation semantics. Their bridge must make resource lifetime, formats and transfer behavior explicit.
 
-#### Four interoperable architectural layers
-
-The architecture is defined by four shared layers. They are cross-cutting responsibilities, not independent silos: each layer builds on common data contracts, memory semantics and execution capabilities.
-
-| Layer | Scope |
-|---|---|
-| **1. Data and memory** | Typed arrays, NDArray, tensors, tables, columnar storage, memory views, ownership and lifetime contracts, and zero-copy exchange where the underlying runtimes permit it. |
-| **2. Numerical compute** | Linear algebra, statistics, broadcasting, automatic differentiation, operation planning and CPU/GPU backends. |
-| **3. ML interoperability** | Tensor conventions, model inputs and outputs, embeddings, tokenization, inference pipelines and model formats. |
-| **4. Domain adapters** | Geospatial, scientific computing, visualization, tabular analytics and machine-learning integrations. |
-
-The layers share logical datasets and storage wherever possible. Adapters translate ecosystem-specific APIs and semantics onto these foundations; they do not make the core depend on a particular vendor or framework. Interoperability may use shared views, borrowed memory, explicit copies or device transfers depending on runtime and memory-domain constraints.
-
-
-These four layers do not require four new top-level packages. Shared implementations belong primarily under `src/util`; browser- and Node-specific bindings belong in `src/web` and `src/node`.
+The four layers are cross-cutting responsibilities, not separate packages. They share logical datasets and storage wherever possible; adapters translate ecosystem-specific APIs and semantics onto provider-neutral contracts. Shared implementations belong primarily under `src/util`, with browser- and Node-specific bindings in `src/web` and `src/node`.
 
 #### Roadmap and implementation status
 

@@ -27,6 +27,7 @@ export class VirtualFS {
   snapshot(): {version: 3; cwd: string; dirs: string[]; files: Record<string, number[]>; links?:Record<string,string>; modes?:Record<string,number>; hardLinks?:string[][]; times?:Record<string,any>; owners?:Record<string,{uid:number;gid:number}>};
   static fromSnapshot(snapshot: any, options?: any): VirtualFS;
 }
+export function normalizePath(path: string, cwd?: string): string;
 export function createWorkerClient(worker: Worker): {request(type: string, payload?: any, transfer?: Transferable[]): Promise<any>; terminate(): void; readonly pending: number};
 export function transfer<T>(value: T, transferables?: Transferable[]): T;
 export function createCrypto(provider?: Crypto): {subtle: SubtleCrypto; getRandomValues<T extends ArrayBufferView>(array: T): T; randomUUID(): string};

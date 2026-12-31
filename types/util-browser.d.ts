@@ -211,6 +211,7 @@ export {
   gltf,
   Table,
   TableIndex,
+  Series,
   ELLIPSOIDS,
   CRS,
   createEllipsoid,
@@ -226,3 +227,5 @@ export {
   createTransformPipeline,
   transformWithPipeline
 } from './util';
+
+export type { SeriesColumn } from './util';

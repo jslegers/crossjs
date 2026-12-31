@@ -207,10 +207,12 @@
       "testedSurface": [
         "CrossJS numeric Column and Table preserve explicit null, undefined/missing and valid NaN as distinct states through views, filtering, casting and JSON round-trips",
         "Arrow primitive validity export rejects missing values rather than silently collapsing them into null",
-        "Immutable ordered TableIndex labels with duplicate preservation, position lookup, multi-match label selection, JSON round-trips and propagation through core Table transformations"
+        "Immutable ordered TableIndex labels with duplicate preservation, position lookup, multi-match label selection, JSON round-trips and propagation through core Table transformations",
+        "CrossJS-native indexed Series: label and positional access, duplicate-label lookup, slicing/filtering, null versus missing values, scalar arithmetic, unique-index label alignment and JSON round-trips; does not establish pandas runtime interoperability or API parity"
       ],
       "knownDifferences": [
-        "Hierarchical/MultiIndex semantics, automatic index alignment, Series alignment and index-preserving joins remain planned; current joins reset to a default integer index and CSV/Arrow primitive-buffer exports omit the index"
+        "Hierarchical/MultiIndex semantics, automatic index alignment, Series alignment and index-preserving joins remain planned; current joins reset to a default integer index and CSV/Arrow primitive-buffer exports omit the index",
+        "Series arithmetic requires unique labels on both inputs; pandas duplicate-index alignment/join behavior, categorical and timezone-aware extension dtypes, and a Python pandas bridge are not yet implemented"
       ]
     },
     {
