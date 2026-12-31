@@ -4,8 +4,12 @@
   "status": "adopted_as_project_policy",
   "enforcement": {
     "current": "agent_instructions_and_pull_request_process",
-    "automated": "not_yet_implemented",
-    "note": "This file defines the task contract and completion gates. It does not itself execute checks or create GitHub status checks."
+    "automated": "AI pull-request review and failed-CI diagnosis workflows are implemented; autonomous code repair and repository writes are not enabled.",
+    "note": "This file defines the task contract and completion gates. It does not itself execute checks or create GitHub status checks.",
+    "automatedWorkflows": [
+      ".github/workflows/ai-quality-review.yml",
+      ".github/workflows/ai-ci-diagnosis.yml"
+    ]
   },
   "workflow": {
     "productionBranch": "main",
@@ -142,7 +146,9 @@
     ],
     "reviewMustBeIndependentOfImplementation": true,
     "aiConfidenceIsNotEvidence": true,
-    "reviewStatusMustNotBeMisrepresentedAsGitHubApproval": true
+    "reviewStatusMustNotBeMisrepresentedAsGitHubApproval": true,
+    "automatedWorkflow": ".github/workflows/ai-quality-review.yml",
+    "reportArtifact": "ai-review-<pull-request-number>"
   },
   "repairLoop": {
     "enabledAsOperatingProcedure": true,
@@ -159,7 +165,9 @@
       "tests_are_unreliable_or_environment_is_unavailable",
       "change_requires_unapproved_public_api_or_architecture_break",
       "production_data_or_external_side_effects_are_at_risk"
-    ]
+    ],
+    "automated": false,
+    "automationBoundary": "AI diagnosis is automated; code edits, commits, and shared-branch pushes remain with the normal development agent until a sandboxed patch-integration design is implemented."
   },
   "security": {
     "leastPrivilege": true,
