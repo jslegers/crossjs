@@ -77,8 +77,8 @@ function createGeocentricCRS(options) {
 }
 
 const CRS = Object.freeze({
-  WGS84: createGeographicCRS({ name: 'WGS 84', authority: 'EPSG', code: '4326', datum: 'World Geodetic System 1984', ellipsoid: 'WGS84' }),
-  WGS84_3D: createGeographicCRS({ name: 'WGS 84 (3D)', authority: 'EPSG', code: '4979', datum: 'World Geodetic System 1984', ellipsoid: 'WGS84' }),
+  WGS84: createGeographicCRS({ name: 'WGS 84', authority: 'EPSG', code: '4326', datum: 'World Geodetic System 1984', ellipsoid: 'WGS84', axisOrder: 'latitude-longitude' }),
+  WGS84_3D: createGeographicCRS({ name: 'WGS 84 (3D)', authority: 'EPSG', code: '4979', datum: 'World Geodetic System 1984', ellipsoid: 'WGS84', axisOrder: 'latitude-longitude-height' }),
   WGS84_GEOCENTRIC: createGeocentricCRS({ name: 'WGS 84 geocentric', authority: 'EPSG', code: '4978', datum: 'World Geodetic System 1984', ellipsoid: 'WGS84' })
 });
 
@@ -254,12 +254,28 @@ function transformCoordinates(coordinate, source, target, options) {
   }
   const sourceDatum = source.datum, targetDatum = target.datum;
   if (sourceDatum !== targetDatum) throw new RangeError('datum transformation is not available for differing datums');
-  const ellipsoid = normalizeEllipsoid(source.ellipsoid);
-  if (sourceGeographic) {
-    return geodeticToGeocentric(coordinate, { ellipsoid, unit: source.angularUnit === 'radian' ? 'radian' : 'degree' });
+  const sourceEllipsoid = normalizeEllipsoid(source.ellipsoid);
+  const targetEllipsoid = normalizeEllipsoid(target.ellipsoid);
+  if (sourceEllipsoid.semiMajorAxis !== targetEllipsoid.semiMajorAxis ||
+      sourceEllipsoid.inverseFlattening !== targetEllipsoid.inverseFlattening) {
+    throw new RangeError('ellipsoid transformation is not available for differing ellipsoids');
   }
-  const result = geocentricToGeodetic(coordinate, { ellipsoid, unit: target.angularUnit === 'radian' ? 'radian' : 'degree' });
-  return result;
+  if ((sourceGeocentric && source.linearUnit !== 'metre') || (targetGeocentric && target.linearUnit !== 'metre')) {
+    throw new RangeError('geocentric transformations currently require metre units');
+  }
+  if (sourceGeographic) {
+    if (!Array.isArray(coordinate) || coordinate.length < 2 || coordinate.length > 3) throw new TypeError('geographic coordinate must contain two or three ordinates');
+    const order = String(source.axisOrder || 'longitude-latitude').toLowerCase();
+    const lonLatHeight = order.startsWith('latitude-longitude')
+      ? [coordinate[1], coordinate[0], coordinate.length > 2 ? coordinate[2] : 0]
+      : coordinate;
+    return geodeticToGeocentric(lonLatHeight, { ellipsoid: sourceEllipsoid, unit: source.angularUnit === 'radian' ? 'radian' : 'degree' });
+  }
+  const lonLatHeight = geocentricToGeodetic(coordinate, { ellipsoid: sourceEllipsoid, unit: target.angularUnit === 'radian' ? 'radian' : 'degree' });
+  const targetOrder = String(target.axisOrder || 'longitude-latitude').toLowerCase();
+  return targetOrder.startsWith('latitude-longitude')
+    ? [lonLatHeight[1], lonLatHeight[0], lonLatHeight[2]]
+    : lonLatHeight;
 }
 
 module.exports = {
