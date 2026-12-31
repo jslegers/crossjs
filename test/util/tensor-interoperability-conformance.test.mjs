@@ -79,7 +79,7 @@ test('reference fixture records external framework provenance and negative-strid
   assert.match(fixture.references.numpy, /^2\./);
   assert.match(fixture.references.pytorch, /^2\./);
   const negative = fixture.cases.numpy.find(item => item.name === 'negative-stride');
-  assert.equal(negative.crossjsSupported, false);
-  assert.match(negative.reason, /negative strides/);
+  assert.equal(negative.crossjsSupported, true);
+  assert.equal(negative.reason, undefined);
   assert.ok(fixture.cases.pytorch.every(item => item.crossjsSupported));
 });
