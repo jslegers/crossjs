@@ -17,4 +17,3 @@ messages:
 
       CI logs:
       {{logs}}
-model: gpt-4.1
