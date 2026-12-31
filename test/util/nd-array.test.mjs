@@ -155,6 +155,8 @@ test('take supports scalar, multidimensional and negative indices', () => {
   const values = NDArray.from([[10, 11, 12], [20, 21, 22]], [2, 3]);
   assert.equal(values.take(4).toArray(), 21);
   assert.deepEqual(values.take([5, 0, -2]).toArray(), [22, 10, 21]);
+  assert.deepEqual(values.take(NDArray.from([2, 0], [2]), 1).toArray(), [[12, 10], [22, 20]]);
+  assert.throws(() => values.take(NDArray.from([1.5], [1]), 1), TypeError);
   assert.deepEqual(values.take([[2, 0], [1, 2]], 1).toArray(), [
     [[12, 10], [11, 12]],
     [[22, 20], [21, 22]]
