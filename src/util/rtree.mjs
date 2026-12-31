@@ -131,7 +131,7 @@ function nearestEntry(root, x, y, maxDistance) {
   if (typeof maxDistance !== 'number' || maxDistance < 0 || Number.isNaN(maxDistance)) {
     throw new TypeError('maxDistance must be a non-negative number');
   }
-  if (!root) return null;
+  if (!root || !root.bounds) return null;
   const limit = maxDistance * maxDistance;
   const queue = [{ node: root, distance: distanceToBoundsSquared(x, y, root.bounds) }];
   let best = null, bestDistance = limit;
