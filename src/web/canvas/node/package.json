@@ -1,7 +1,0 @@
-{
-  "name": "crossjs-node-canvas",
-  "version": "3.2.5",
-  "private": true,
-  "type": "commonjs",
-  "license": "MIT"
-}

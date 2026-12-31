@@ -697,6 +697,16 @@ test('Column.astype preserves null validity separately from NaN in ESM and CJS',
 });
 
 
+test('same-kind casting preserves NumPy signedness direction in ESM and CommonJS', () => {
+  for (const dtype of [commonjsDType, { canCastNumericDType }]) {
+    assert.equal(dtype.canCastNumericDType('int8', 'uint8', 'same-kind'), false);
+    assert.equal(dtype.canCastNumericDType('int16', 'uint16', 'same-kind'), false);
+    assert.equal(dtype.canCastNumericDType('int32', 'uint32', 'same-kind'), false);
+    assert.equal(dtype.canCastNumericDType('uint8', 'int8', 'same-kind'), true);
+    assert.equal(dtype.canCastNumericDType('uint32', 'int32', 'same-kind'), true);
+  }
+});
+
 test('numeric casting agrees with independent NumPy dtype-level reference fixtures', () => {
   const fixture = JSON.parse(readFileSync(new URL('../../conformance/numeric-casting/reference-fixtures.json', import.meta.url), 'utf8'));
   assert.equal(fixture.reference.ecosystem, 'NumPy');

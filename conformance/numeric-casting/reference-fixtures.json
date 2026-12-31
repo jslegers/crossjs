@@ -5,7 +5,7 @@
     "ecosystem": "NumPy",
     "version": "2.3.5",
     "api": "numpy.can_cast",
-    "note": "Dtype-level casting results captured independently; these cases use primitive integer and floating dtypes supported by both runtimes."
+    "note": "Dtype-level casting results captured independently; these cases use primitive integer and floating dtypes supported by both runtimes. Additional signed-to-unsigned same-kind boundary cases were captured independently to distinguish the NumPy same-kind rule from generic integer-kind equality."
   },
   "cases": [
     {
@@ -127,6 +127,60 @@
       "target": "int8",
       "casting": "unsafe",
       "expected": true
+    },
+    {
+      "source": "int8",
+      "target": "uint8",
+      "casting": "same-kind",
+      "expected": false
+    },
+    {
+      "source": "int8",
+      "target": "uint16",
+      "casting": "same-kind",
+      "expected": false
+    },
+    {
+      "source": "int8",
+      "target": "uint32",
+      "casting": "same-kind",
+      "expected": false
+    },
+    {
+      "source": "int16",
+      "target": "uint8",
+      "casting": "same-kind",
+      "expected": false
+    },
+    {
+      "source": "int16",
+      "target": "uint16",
+      "casting": "same-kind",
+      "expected": false
+    },
+    {
+      "source": "int16",
+      "target": "uint32",
+      "casting": "same-kind",
+      "expected": false
+    },
+    {
+      "source": "int32",
+      "target": "uint8",
+      "casting": "same-kind",
+      "expected": false
+    },
+    {
+      "source": "int32",
+      "target": "uint16",
+      "casting": "same-kind",
+      "expected": false
+    },
+    {
+      "source": "int32",
+      "target": "uint32",
+      "casting": "same-kind",
+      "expected": false
     }
   ]
 }
