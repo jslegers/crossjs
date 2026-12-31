@@ -27,7 +27,48 @@ const GENERATED_RELATIONS = [
       'src/util/io/gltf/index.cjs',
       'src/util/io/gltf/index.mjs'
     ],
+    areas: ['util.io.gltf'],
     jobs: ['node', 'browsers', 'runtimes', 'cloudflare-worker']
+  }
+];
+
+// These are source-verified dependency relationships, not a complete import graph.
+// GRAPH-001 remains responsible for replacing/expanding this bounded list.
+const DEPENDENCY_AREA_RULES = [
+  {
+    id: 'numeric-storage-dependants',
+    pattern: /^src\/util\/storage\.(?:cjs|mjs)$/,
+    areas: ['util.storage', 'util.nd-array', 'util.column', 'util.table', 'util.tensor', 'util.ml']
+  },
+  {
+    id: 'dtype-dependants',
+    pattern: /^src\/util\/dtype\.(?:cjs|mjs)$/,
+    areas: ['util.storage', 'util.nd-array', 'util.column', 'util.table', 'util.series', 'util.tensor', 'util.ml']
+  },
+  {
+    id: 'ndarray-dependants',
+    pattern: /^src\/util\/nd-array\.(?:cjs|mjs)$/,
+    areas: ['util.nd-array', 'util.column', 'util.table', 'util.series', 'util.tensor', 'util.ml']
+  },
+  {
+    id: 'column-dependants',
+    pattern: /^src\/util\/column\.(?:cjs|mjs)$/,
+    areas: ['util.column', 'util.table', 'util.series']
+  },
+  {
+    id: 'table-dependants',
+    pattern: /^src\/util\/table\.(?:cjs|mjs)$/,
+    areas: ['util.table', 'util.series']
+  },
+  {
+    id: 'tensor-dependants',
+    pattern: /^src\/util\/ml\/tensor\.(?:cjs|mjs)$/,
+    areas: ['util.tensor', 'util.ml']
+  },
+  {
+    id: 'compute-dependants',
+    pattern: /^src\/util\/ml\/compute\.(?:cjs|mjs)$/,
+    areas: ['util.ml']
   }
 ];
 
@@ -85,6 +126,79 @@ function addJobs(target, values) {
   for (const value of values || []) {
     if (JOB_SET.has(value)) target.add(value);
   }
+}
+
+function normalizeExportKey(name) {
+  return name === '.' ? '' : name.replace(/^\.\//, '').replace(/\//g, '.');
+}
+
+function sourceModuleKey(file) {
+  return normalizePath(file).replace(/\.(?:cjs|mjs|js)$/, '');
+}
+
+function addArea(area, metadata, output) {
+  const map = metadata.apiTestMap || {};
+  if (!Object.prototype.hasOwnProperty.call(map, area)) return;
+  output.areas.add(area);
+  for (const mappedFile of map[area]) {
+    if (mappedFile.startsWith('test/')) output.tests.add(mappedFile);
+    else if (mappedFile.startsWith('conformance/typescript-contracts/')) output.contractFixtures.add(mappedFile);
+    else if (mappedFile.startsWith('conformance/')) output.conformanceFixtures.add(mappedFile);
+  }
+}
+
+function areasForExport(exportKey, metadata, output) {
+  const normalized = normalizeExportKey(exportKey);
+  if (normalized) addArea(normalized, metadata, output);
+  for (const area of (metadata.publicApiOverrides.exportTestAreas || {})[exportKey] || []) {
+    addArea(area, metadata, output);
+  }
+  if (exportKey.includes('*')) {
+    const prefix = normalized.replace(/\*$/, '');
+    for (const area of Object.keys(metadata.apiTestMap || {})) {
+      if (area.startsWith(prefix)) addArea(area, metadata, output);
+    }
+  }
+}
+
+function resolveTestImpact(file, exportTargets, metadata = {}) {
+  const output = {
+    areas: new Set(),
+    tests: new Set(),
+    contractFixtures: new Set(),
+    conformanceFixtures: new Set(),
+    dependencyRules: new Set()
+  };
+  if (file.startsWith('test/')) output.tests.add(file);
+  if (file.startsWith('conformance/typescript-contracts/')) output.contractFixtures.add(file);
+  else if (file.startsWith('conformance/')) output.conformanceFixtures.add(file);
+
+  for (const target of exportTargets || []) areasForExport(target.exportKey, metadata, output);
+
+  const compatibility = metadata.compatibility || {};
+  for (const feature of (compatibility.features || [])) {
+    if (feature.module && sourceModuleKey(feature.module) === sourceModuleKey(file)) {
+      addArea(feature.id, metadata, output);
+    }
+  }
+
+  for (const relation of generatedRelationsFor(file)) {
+    for (const area of relation.areas || []) addArea(area, metadata, output);
+  }
+
+  for (const rule of DEPENDENCY_AREA_RULES) {
+    if (!rule.pattern.test(file)) continue;
+    output.dependencyRules.add(rule.id);
+    for (const area of rule.areas) addArea(area, metadata, output);
+  }
+
+  return {
+    affectedAreas: Array.from(output.areas).sort(),
+    focusedTests: Array.from(output.tests).sort(),
+    contractFixtures: Array.from(output.contractFixtures).sort(),
+    conformanceFixtures: Array.from(output.conformanceFixtures).sort(),
+    dependencyRules: Array.from(output.dependencyRules).sort()
+  };
 }
 
 function classifyPath(input, catalog, packageJson) {
@@ -150,11 +264,9 @@ function classifyPath(input, catalog, packageJson) {
   if (file === 'test/scripts/typescript-contracts.test.cjs') {
     return { ...result, tier: 'T2', jobs: ALWAYS, reason: 'TypeScript contract harness change; the documentation job runs the type gate.' };
   }
-
   if (/^test\/scripts\//.test(file)) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unmapped test harness change; full validation required.' };
   }
-
   if (/^src\/(?:es|node|web)\//.test(file)) {
     return {
       ...result,
@@ -163,7 +275,6 @@ function classifyPath(input, catalog, packageJson) {
       reason: 'Platform source change; validate Node, browser, alternate-runtime and worker boundaries.'
     };
   }
-
   if (/^src\/util\//.test(file)) {
     const jobs = ['node', 'browsers', 'runtimes', 'cloudflare-worker'];
     if (/\/(?:storage|dtype|nd-array|column|table|series)(?:\.|\/)/.test(file) || /arrow/i.test(file)) {
@@ -177,26 +288,22 @@ function classifyPath(input, catalog, packageJson) {
       reason: 'Shared utility source can affect multiple platforms; include relevant data-interchange or ML interoperability jobs.'
     };
   }
-
   if (/^test\/(?:node|util|io|runtime|crypto|compat|vendor)\//.test(file)) {
     const jobs = ['node'];
-    if (/arrow|storage|dtype|column|table|series/i.test(file)) jobs.push('apache-arrow-runtime', 'pyarrow-runtime');
+    if (/arrow|storage|dtype|column|table|series|nd-array/i.test(file)) jobs.push('apache-arrow-runtime', 'pyarrow-runtime');
     if (/transformers|tensor|compute|webgpu|gpu/i.test(file)) jobs.push('transformersjs-runtime');
     if (/^test\/util\//.test(file)) jobs.push('runtimes');
     return { ...result, tier: 'T1', jobs, reason: 'Node-side regression test changed; include its runtime and recognized interoperability boundaries.' };
   }
-
   if (/^test\/web\//.test(file)) {
     return { ...result, tier: 'T1', jobs: ['node', 'browsers'], reason: 'Web-platform test change; include Node test harness and browser matrix.' };
   }
-
   if (/^conformance\/(?:pyarrow-runtime|pandas-series-alignment|tensor-interchange)\//.test(file)) {
     const jobs = ['node'];
     if (file.startsWith('conformance/pyarrow-runtime/')) jobs.push('pyarrow-runtime', 'apache-arrow-runtime');
     if (file.startsWith('conformance/tensor-interchange/')) jobs.push('transformersjs-runtime');
     return { ...result, tier: 'T2', jobs, reason: 'External conformance fixture or verifier change.' };
   }
-
   if (/^conformance\//.test(file)) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unclassified conformance change; full validation required.' };
   }
@@ -217,6 +324,11 @@ function buildPlan(changedFiles, options = {}) {
   const jobs = new Set(ALWAYS);
   const decisions = [];
   const fallbackReasons = [];
+  const focusedTests = new Set();
+  const contractFixtures = new Set();
+  const conformanceFixtures = new Set();
+  const affectedAreas = new Set();
+  const dependencyRules = new Set();
   let tier = 'T0';
   const rank = { T0: 0, T1: 1, T2: 2, T3: 3 };
 
@@ -225,12 +337,16 @@ function buildPlan(changedFiles, options = {}) {
     const generated = generatedRelationsFor(decision.file);
     if (generated.length) {
       decision.generatedRelations = generated.map(relation => relation.id);
-      decision.jobs = Array.from(new Set([
-        ...decision.jobs,
-        ...generated.flatMap(relation => relation.jobs)
-      ]));
+      decision.jobs = Array.from(new Set([...decision.jobs, ...generated.flatMap(relation => relation.jobs)]));
       decision.reason += ' Generated-artifact relationship: ' + decision.generatedRelations.join(', ') + '.';
     }
+    const testImpact = resolveTestImpact(decision.file, decision.exportTargets, options);
+    Object.assign(decision, testImpact);
+    for (const value of decision.focusedTests) focusedTests.add(value);
+    for (const value of decision.contractFixtures) contractFixtures.add(value);
+    for (const value of decision.conformanceFixtures) conformanceFixtures.add(value);
+    for (const value of decision.affectedAreas) affectedAreas.add(value);
+    for (const value of decision.dependencyRules) dependencyRules.add(value);
     decisions.push(decision);
     if (rank[decision.tier] > rank[tier]) tier = decision.tier;
     addJobs(jobs, decision.jobs);
@@ -252,6 +368,11 @@ function buildPlan(changedFiles, options = {}) {
     changedFiles: decisions.map(item => item.file).sort(),
     selectedJobs: JOBS.filter(job => jobs.has(job)),
     omittedJobs: JOBS.filter(job => !jobs.has(job)),
+    focusedTests: Array.from(focusedTests).sort(),
+    contractFixtures: Array.from(contractFixtures).sort(),
+    conformanceFixtures: Array.from(conformanceFixtures).sort(),
+    affectedAreas: Array.from(affectedAreas).sort(),
+    dependencyRules: Array.from(dependencyRules).sort(),
     decisions,
     fallback: fallbackReasons.length > 0,
     fallbackReasons,
@@ -282,23 +403,31 @@ function main(argv) {
     else if (argv[i] === '--files-from') args.filesFrom = argv[++i];
     else if (argv[i] === '--catalog') args.catalogPath = argv[++i];
   }
-  let catalog;
+  let metadata;
   try {
-    catalog = JSON.parse(fs.readFileSync(args.catalogPath || path.join(__dirname, '../../conformance/audit-catalog.json'), 'utf8'));
-    if (!catalog || !Array.isArray(catalog.audits)) throw new Error('audit catalog must contain an audits array');
-    args.packageJson = JSON.parse(fs.readFileSync(path.join(__dirname, '../../package.json'), 'utf8'));
-    if (!args.packageJson || !args.packageJson.exports) throw new Error('package exports map is unavailable');
+    const readJson = file => JSON.parse(fs.readFileSync(path.join(__dirname, '../../', file), 'utf8'));
+    metadata = {
+      packageJson: readJson('package.json'),
+      apiTestMap: readJson('conformance/api-test-map.json'),
+      publicApiOverrides: readJson('conformance/public-api-overrides.json'),
+      compatibility: readJson('compatibility.json'),
+      catalog: readJson(args.catalogPath || 'conformance/audit-catalog.json')
+    };
+    if (!metadata.packageJson.exports) throw new Error('package exports map is unavailable');
+    if (!metadata.catalog || !Array.isArray(metadata.catalog.audits)) throw new Error('audit catalog must contain an audits array');
+    if (!metadata.apiTestMap || typeof metadata.apiTestMap !== 'object') throw new Error('API-to-test map is unavailable');
+    if (!metadata.compatibility || !Array.isArray(metadata.compatibility.features)) throw new Error('compatibility feature registry is unavailable');
   } catch (error) {
     const plan = buildPlan([], { base: args.base, head: args.head });
     plan.fallback = true;
-    plan.fallbackReasons.unshift('Audit catalog or package export metadata unavailable or malformed: ' + error.message);
+    plan.fallbackReasons.unshift('Impact metadata unavailable or malformed: ' + error.message);
     process.stdout.write(JSON.stringify(plan, null, 2) + '\n');
     return 0;
   }
 
   const changed = readChangedFiles(args);
   const files = Array.isArray(changed) ? changed : changed.files;
-  const plan = buildPlan(files, { catalog, packageJson: args.packageJson, base: args.base, head: args.head });
+  const plan = buildPlan(files, { ...metadata, base: args.base, head: args.head });
   if (!Array.isArray(changed)) {
     plan.fallback = true;
     plan.fallbackReasons.unshift('Unable to determine changed files: ' + changed.error);
@@ -312,11 +441,14 @@ function main(argv) {
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 module.exports = {
   JOBS,
+  DEPENDENCY_AREA_RULES,
   normalizePath,
   collectExportTargets,
   targetMatches,
   matchExportTargets,
   generatedRelationsFor,
+  normalizeExportKey,
+  resolveTestImpact,
   classifyPath,
   buildPlan,
   readChangedFiles
