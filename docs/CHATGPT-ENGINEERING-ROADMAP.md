@@ -120,6 +120,7 @@ Acceptance:
 | F-ARCH-015 | P1 | Table sorting comparator inconsistent for missing and NaN values | Fixed in source; tests not yet run |
 | F-ARCH-016 | P1 | Table JSON did not preserve BigInt value columns | Fixed in source; tests not yet run |
 | F-ARCH-017 | P1 | Arrow BigInt export could silently wrap values outside signed/unsigned 64-bit domains | Fixed in source; tests not yet run |
+| F-ARCH-018 | P1 | Arrow integer import accepted missing signedness and incompatible uint8clamped metadata | Fixed in CJS/ESM source; runtime verification pending |
 | F-ARCH-003 | Closed | Audit strategy's stale PR #193 reference | Corrected |
 
 ## Operating constraints
@@ -130,4 +131,3 @@ Acceptance:
 - Run tests where an execution environment is available; otherwise report NOT RUN.
 - Update this roadmap when findings are resolved, reprioritized or superseded by evidence.
 
-| F-ARCH-018 | Arrow integer import accepted missing signedness and incompatible uint8clamped metadata | Fixed in CJS/ESM source; runtime verification pending | Require boolean signedness and unsigned 8-bit metadata pairing; add malformed-descriptor regression coverage. |
