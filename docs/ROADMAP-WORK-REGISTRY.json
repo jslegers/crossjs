@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:31:23.509Z",
+  "updated_at": "2026-12-31T21:32:38.114Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -67,7 +67,12 @@
       "file_scope": [
         "types/**",
         "conformance/typescript-contracts/**",
-        "scripts/ci/**"
+        "scripts/ci/**",
+        "test/lazy-root.test.cjs",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+        "docs/TEST-RUN-LEDGER.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
       ],
       "acceptance": [
         "Every audited declaration has source evidence and a runtime behavior reference.",
@@ -78,12 +83,26 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-ts022-20261231-2128",
         "claimed_at": "2026-12-31T21:31:23.509Z",
-        "heartbeat_at": "2026-12-31T21:31:23.509Z",
-        "expires_at": "2026-12-31T23:01:23.509Z",
+        "heartbeat_at": "2026-12-31T21:32:38.114Z",
+        "expires_at": "2026-12-31T23:02:38.114Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
-      "completion": null
+      "completion": null,
+      "progress": {
+        "summary": "Audited root capabilities() against CommonJS and ESM runtime implementations. Corrected the missing version field and represented ESM-only web report as optional/nullable. Added package-root TypeScript fixture and CJS/ESM runtime shape regression test.",
+        "findings": [
+          "F-ARCH-022 fixed in types and tests.",
+          "Root install options/results and CJS-only lazy Web helper exports remain module-format-specific and require a separate conditional declaration or parity decision (TS-024)."
+        ],
+        "changed_paths": [
+          "types/index.d.ts",
+          "conformance/typescript-contracts/root.mts",
+          "scripts/test-typescript-contracts.cjs",
+          "test/lazy-root.test.cjs"
+        ],
+        "verification": "Source and test files read back from GitHub. TypeScript/runtime tests NOT RUN pending exact-head CI."
+      }
     },
     {
       "id": "TS-023",
@@ -328,6 +347,36 @@
         "Execution vs storage domain semantics are clear.",
         "Copy/sync/lifetime behavior is tested.",
         "Backend capabilities and limitations are accurately typed and documented."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "TS-024",
+      "title": "Resolve CommonJS and ESM root declaration differences",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "TS-022"
+      ],
+      "scope": "Audit the package root CommonJS and ESM exports and signatures, including install option modes and return shapes, lazy Web helper exports, default export behavior and capabilities report. Decide whether to use conditional .d.cts/.d.mts declarations or align runtime exports only where compatibility-safe.",
+      "file_scope": [
+        "package.json",
+        "types/index.d.ts",
+        "types/index.d.cts",
+        "types/index.d.mts",
+        "index.cjs",
+        "index.mjs",
+        "src/index.cjs",
+        "conformance/typescript-contracts/root.mts",
+        "test/lazy-root.test.cjs"
+      ],
+      "acceptance": [
+        "Every CJS and ESM root export and signature is mapped to the correct declaration condition.",
+        "No declaration claims an export unavailable in its module format.",
+        "No valid runtime contract is changed solely for declaration convenience.",
+        "Positive and negative TypeScript fixtures cover import and require consumers.",
+        "Runtime tests prove any intentional CJS/ESM differences."
       ],
       "lease": null,
       "completion": null
