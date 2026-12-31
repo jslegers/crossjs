@@ -116,6 +116,52 @@ try {
     }
     return results;
   }, { origin, targets });
+  const behavioralChecks = await page.evaluate(async origin => {
+    const results = [];
+    const check = (name, callback) => {
+      try { results.push({ name, passed: !!callback() }); }
+      catch (error) { results.push({ name, passed: false, error: String(error?.stack || error) }); }
+    };
+    try {
+      const cross = await import(origin + "/index.browser.mjs");
+      check("root version", () => typeof cross.version === "string" && cross.version.length > 0);
+      check("Buffer round-trip", () => cross.Buffer.from("crossjs").toString("utf8") === "crossjs");
+      check("EventEmitter dispatch", () => {
+        const emitter = new cross.EventEmitter();
+        let value = 0;
+        emitter.on("probe", next => { value = next; });
+        emitter.emit("probe", 42);
+        return value === 42;
+      });
+      check("TextEncoder/TextDecoder round-trip", () => {
+        const bytes = new cross.TextEncoder().encode("crossjs");
+        return new cross.TextDecoder().decode(bytes) === "crossjs";
+      });
+      check("AbortController signal", () => {
+        const controller = new cross.AbortController();
+        controller.abort();
+        return controller.signal.aborted;
+      });
+      check("Web EventTarget dispatch", () => {
+        const target = new cross.web.EventTarget();
+        let fired = false;
+        target.addEventListener("probe", () => { fired = true; });
+        target.dispatchEvent(new cross.web.Event("probe"));
+        return fired;
+      });
+      try {
+        const values = [];
+        for await (const value of cross.Readable.from([1, 2, 3])) values.push(value);
+        results.push({ name: "Readable.from async iteration", passed: values.join(",") === "1,2,3" });
+      } catch (error) {
+        results.push({ name: "Readable.from async iteration", passed: false, error: String(error?.stack || error) });
+      }
+      check("native-first web installer surface", () => typeof cross.web.installAll === "function" && typeof cross.web.featureReport === "function");
+    } catch (error) {
+      results.push({ name: "browser root module setup", passed: false, error: String(error?.stack || error) });
+    }
+    return results;
+  }, origin);
   const byTarget = new Map(imports.map(result => [result.target, result]));
   const comparedSurfaces = surfaces.map(surface => {
     const runtime = byTarget.get(surface.target);
@@ -156,6 +202,7 @@ try {
     generatedAt: new Date().toISOString(),
     packageVersion: pkg.version,
     failedRequests,
+    behavioralChecks,
     surfaces: comparedSurfaces,
     summary: {
       exportConditions: surfaces.length,
@@ -165,7 +212,9 @@ try {
       declarationComparisons: comparedSurfaces.filter(surface => surface.comparisonComplete).length,
       declarationReviews: comparedSurfaces.filter(surface => surface.declarationIssues.length).length,
       declarationMismatches: comparedSurfaces.filter(surface => surface.comparisonComplete && (surface.runtimeOnly.length || surface.declarationOnly.length)).length,
-      failedRequests: failedRequests.length
+      failedRequests: failedRequests.length,
+      behavioralChecks: behavioralChecks.length,
+      behavioralFailures: behavioralChecks.filter(check => !check.passed).length
     }
   };
   const { mkdirSync, writeFileSync } = await import("node:fs");
@@ -195,12 +244,13 @@ try {
   writeFileSync(resolve(output, "browser-api-imports-" + engine + ".md"), markdown);
   console.log(JSON.stringify(report.summary, null, 2));
   if (failedRequests.length) console.error("Failed browser requests: " + JSON.stringify(failedRequests));
+  if (report.summary.behavioralFailures) console.error("Browser behavior failures: " + JSON.stringify(behavioralChecks.filter(check => !check.passed)));
   for (const surface of comparedSurfaces) {
     if (surface.status !== "loaded" || surface.runtimeOnly.length || surface.declarationOnly.length || surface.declarationIssues.length) {
       console.error(JSON.stringify({ key: surface.key, target: surface.target, status: surface.status, error: surface.error, runtimeOnly: surface.runtimeOnly, declarationOnly: surface.declarationOnly, declarationIssues: surface.declarationIssues }));
     }
   }
-  if (report.summary.failed || report.summary.declarationMismatches) process.exitCode = 1;
+  if (report.summary.failed || report.summary.declarationMismatches || report.summary.behavioralFailures) process.exitCode = 1;
 } finally {
   await browser?.close();
   await new Promise(done => server.close(done));
