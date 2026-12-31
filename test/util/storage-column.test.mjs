@@ -29,3 +29,12 @@ test('Column null conversion requires an explicit fill policy',()=>{
  const column=Column.from([1,null,3]); assert.throws(()=>column.toNDArray(),/contains nulls/);
  assert.deepEqual(column.toNDArray({nulls:'zero',fillValue:-1}).toArray(),[1,-1,3]);
 });
+
+test('NDArray preserves read-only storage guarantees across views',()=>{
+ const storage=new NumericStorage(new Float64Array([1,2]),{readonly:true});
+ const array=new NDArray(storage,[2]);
+ assert.equal(array.readonly,true);
+ assert.throws(()=>array.set(9,0),/read-only/);
+ assert.equal(array.transpose().readonly,true);
+ assert.throws(()=>array.transpose().set(9,0),/read-only/);
+});
