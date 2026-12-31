@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { readFileSync, globSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { resolve, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -28,20 +28,7 @@ function browserBranch(value) {
 const surfaces = [];
 for (const [key, value] of Object.entries(pkg.exports || {})) {
   const branch = browserBranch(value);
-  if (!branch || !branch.target) continue;
-  if (!branch.target.includes("*")) {
-    surfaces.push({ key, target: branch.target });
-    continue;
-  }
-  const pattern = branch.target.replace(/^\.\//, "");
-  const wildcardAt = pattern.indexOf("*");
-  const prefix = pattern.slice(0, wildcardAt);
-  const suffix = pattern.slice(wildcardAt + 1);
-  for (const match of globSync(pattern, { cwd: root })) {
-    if (!match.startsWith(prefix) || !match.endsWith(suffix)) continue;
-    const capture = match.slice(prefix.length, match.length - suffix.length);
-    surfaces.push({ key: key.replace("*", capture), target: "./" + match });
-  }
+  if (branch && branch.target && !branch.target.includes("*")) surfaces.push({ key, target: branch.target });
 }
 const targets = [...new Set(surfaces.map(surface => surface.target))];
 const mime = { ".mjs": "text/javascript", ".js": "text/javascript", ".cjs": "text/javascript", ".json": "application/json" };
