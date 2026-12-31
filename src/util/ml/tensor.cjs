@@ -101,7 +101,7 @@ class Tensor {
         strides: Array.from(this.strides),
         offset: this.offset,
         readonly: this.readonly,
-        layout: Object.freeze({ memoryDomain: this.storage.memoryDomain, ownership: this.storage.ownership, contiguous: this.array.isContiguous(), byteOffset: this.data.byteOffset + this.offset * this.data.BYTES_PER_ELEMENT, byteStrides: Object.freeze(this.strides.map(stride => stride * this.data.BYTES_PER_ELEMENT)) }),
+        layout: Object.freeze({ memoryDomain: options.copy === false ? this.storage.memoryDomain : 'host', ownership: options.copy === false ? this.storage.ownership : 'borrowed', contiguous: this.array.isContiguous(), byteOffset: descriptor.byteOffset + this.offset * this.data.BYTES_PER_ELEMENT, byteStrides: Object.freeze(this.strides.map(stride => stride * this.data.BYTES_PER_ELEMENT)) }),
         storage: descriptor
       }),
       transferList
