@@ -45,3 +45,10 @@ This milestone centralizes the current CrossJS dtype vocabulary and host/shared 
 `NDArray` binary elementwise operations support NumPy-style trailing-axis broadcasting for numeric arrays and scalar numbers. The implementation aligns operand strides with the broadcast output shape and reads directly from the original views; it does not need to materialize expanded broadcast operands.
 
 `add`, `subtract`, `multiply` and `divide` accept an optional `{ dtype }` option to choose the allocated output dtype. For compatibility, the default output dtype remains `float64`. Selecting a narrower or integer dtype is an explicit conversion and follows the destination typed-array's normal assignment semantics. Broadcast views themselves remain read-only.
+
+
+## Numeric promotion policy
+
+`promoteNumericDTypes(...dtypes)` exposes a deterministic CrossJS numeric promotion policy. It preserves integer signedness where representable, widens mixed signed/unsigned operands when a supported signed type can represent both domains, and uses `float64` when the current typed-array registry has no safe wider integer representation. Floating-point combinations remain `float32` only when the integer operand is at most 16 bits; wider integer domains promote to `float64`. `uint8clamped` participates as an unsigned 8-bit dtype.
+
+`NDArray.add`, `subtract`, `multiply` and `divide` accept `{ dtype: 'promote' }` to opt into this policy. The legacy default remains `float64`, and an explicit concrete dtype continues to request destination typed-array conversion semantics. This is intentionally a bounded CrossJS policy, not full NumPy scalar/weak-type promotion or a universal casting lattice. Nullability remains a separate Column validity-mask concern; numeric `NDArray` does not encode null values.
