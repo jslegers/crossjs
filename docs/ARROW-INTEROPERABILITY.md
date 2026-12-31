@@ -60,14 +60,14 @@ The descriptor format is `crossjs.arrow-buffer-table`, version 1. Its schema has
 
 `Table.toArrowRecordBatches({ batchSize })` emits one shared schema and bounded row batches. The default batch size is 65,536 rows. Empty tables produce one zero-row batch so the schema is retained. `Table.fromArrowRecordBatches()` validates every batch against the shared schema and total row count before concatenating it into a `Table`.
 
-These descriptors model Arrow's chunked-array and record-batch concepts, but they are not IPC messages or Apache Arrow JS `Vector` instances. Batch export can borrow contiguous numeric slices when permitted; imports currently concatenate batches into CrossJS-owned columns. Set `copy: true` on export to materialize numeric buffers.
+These descriptors model Arrow's chunked-array and record-batch concepts, but they are not IPC messages. Batch export can borrow contiguous numeric slices when permitted; imports currently concatenate batches into CrossJS-owned columns. Set `copy: true` on export to materialize numeric buffers.
 
 ## Explicitly not implemented
 
 This subset now supports Arrow-style chunked columns and record-batch grouping over the existing primitive arrays. It still does not claim support for Arrow IPC streams/files, Flight, the Arrow C Data Interface, dictionary encoding, nested list/struct/map/union types, decimal, half precision, large UTF-8/binary, timezone-aware or sub-millisecond timestamps, extension types, or zero-copy conversion of CrossJS's byte-per-row null mask into Arrow validity buffers.
 
-Use Apache Arrow's own libraries for IPC, Flight, C Data Interface and unsupported types. An optional adapter may be added later; the core CrossJS package does not depend on Apache Arrow JavaScript or Python packages.
+Use Apache Arrow's own libraries for IPC, Flight, C Data Interface and unsupported types. The core CrossJS package does not depend on Apache Arrow JavaScript or Python packages; CI installs Apache Arrow JS only as an ephemeral conformance dependency.
 
 ## Validation and evolution
 
-The utility suite covers CommonJS/ESM parity, schema and null preservation, UTF-8, booleans, numeric types, timestamps, BigInt, sliced offsets, borrowed versus copied memory, malformed validity/offsets and round trips. Future extensions should add dictionary encoding, nested types and IPC integration. Independent conformance testing against Apache Arrow JS and PyArrow remains a separate validation milestone. Every addition must preserve the explicit copy/ownership contract and be tested against an independent Apache Arrow implementation before claiming ecosystem compatibility.
+The utility suite covers CommonJS/ESM parity, schema and null preservation, UTF-8, booleans, numeric types, timestamps, BigInt, sliced offsets, borrowed versus copied memory, malformed validity/offsets and round trips. The optional runtime conformance suite validates primitive float32 and UTF-8 import/export against Apache Arrow JS 21.2.0, including sliced offsets, validity versus NaN, chunked columns and record batches. This is a tested primitive subset, not broad Arrow compatibility. PyArrow, IPC streams/files, Flight, the C Data Interface, dictionary encoding and nested types remain separate future milestones. Every addition must preserve the explicit copy/ownership contract and be tested against an independent Apache Arrow implementation before claiming ecosystem compatibility.

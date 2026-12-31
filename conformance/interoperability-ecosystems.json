@@ -302,14 +302,15 @@
         "data-format-memory-interoperability"
       ],
       "maturity": "partial",
-      "runtimePolicy": "Partial implementation: CrossJS provides its own Arrow-compatible primitive buffer-table contract without a mandatory Arrow dependency. It is not Arrow IPC, Flight, C Data Interface, chunked arrays, dictionary encoding or nested-type support; validate external interoperability against Apache Arrow libraries before claiming broader compatibility.",
+      "runtimePolicy": "CrossJS provides a dependency-free Arrow-compatible primitive buffer-table contract and Arrow-style chunked-column/record-batch descriptors. An ephemeral Apache Arrow JS runtime suite validates a bounded primitive subset; this does not imply Arrow IPC, Flight, C Data Interface, dictionary encoding or nested-type support.",
       "criticalBoundaries": [
         "validity bitmap bit order and nullCount validation",
         "buffer alignment, array offsets and UTF-8 offset bounds",
         "borrowed view lifetime and buffer detachment",
         "materialization for strided, nullable-mask and non-numeric layouts",
         "dictionary encoding, nested/list/struct types and chunking not yet supported",
-        "IPC framing, Flight and C Data Interface not implemented"
+        "IPC framing, Flight and C Data Interface not implemented",
+        "chunked columns and record batches are CrossJS descriptor forms, not Arrow JS Vector/Table or IPC objects"
       ],
       "implementedSurface": [
         "CrossJS Arrow-compatible primitive buffer-table descriptor (version 1)",
@@ -317,7 +318,13 @@
         "Import/export for signed/unsigned 8-, 16- and 32-bit integers, float32/float64, booleans, UTF-8, millisecond timezone-naive timestamps and BigInt64/BigUint64",
         "Sliced numeric/boolean array offsets on import and explicit borrowed-view versus materialized copy behavior"
       ],
-      "validation": "test/util/storage-column.test.mjs"
+      "validation": "test/util/storage-column.test.mjs; test/util/arrow-apache-arrow-runtime.test.mjs; CI apache-arrow-runtime job",
+      "testedSurface": [
+        "CrossJS exports and Apache Arrow JS 21.2.0 Vector consumption for float32 values, validity bitmaps, null versus valid NaN, UTF-8 values and validity",
+        "CrossJS imports Apache Arrow JS sliced float32 vectors with non-zero offsets",
+        "CrossJS chunked-column and record-batch descriptors are independently consumable as Arrow JS primitive vectors",
+        "Existing ESM/CommonJS tests cover the CrossJS implementation; Apache Arrow JS is installed only in CI as an ephemeral test dependency"
+      ]
     },
     {
       "id": "onnx-runtime",

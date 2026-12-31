@@ -24,6 +24,19 @@ jobs:
       - run: npm ci
       - name: Verify generated source artifacts and all API documentation
         run: npm run test:generated
+  apache-arrow-runtime:
+    needs: documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Install pinned Apache Arrow JS as an ephemeral conformance dependency
+        run: npm install --no-save --ignore-scripts apache-arrow@21.2.0
+      - name: Validate CrossJS buffers against Apache Arrow JS vectors
+        run: node --test test/util/arrow-apache-arrow-runtime.test.mjs
   node:
     needs: documentation
     runs-on: ubuntu-24.04
