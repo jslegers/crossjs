@@ -76,3 +76,6 @@ The utility suite covers CommonJS/ESM parity, schema and null preservation, UTF-
 ### Integer schema validation
 
 Arrow integer fields must declare signedness explicitly as a boolean. CrossJS rejects malformed integer schemas rather than guessing unsigned semantics. The optional `crossjs.dtype=uint8clamped` metadata is accepted only with an unsigned 8-bit Arrow integer; attaching it to another integer width or signedness is rejected to prevent reinterpretation of the wrong bytes.
+
+
+The built-in ESM/CommonJS regression suite additionally checks JavaScript Date minimum/maximum millisecond boundaries, null preservation, and rejection of unsupported microsecond and timezone-aware timestamp descriptors and values outside the JavaScript Date range. These checks establish the current Date-backed boundary; they do not imply sub-millisecond timestamp support.
