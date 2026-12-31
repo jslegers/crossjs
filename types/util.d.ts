@@ -229,6 +229,8 @@ export declare class NDArray {
   view(shape: number[], options?: { offset?: number; strides?: number[] }): NDArray;
   reshape(shape: number[]): NDArray; transpose(axes?: number[]): NDArray;
   slice(axis: number, start?: number, end?: number, step?: number): NDArray;
+  /** NumPy-style indexed extraction; axis omitted means flatten first. */
+  take(indices: number | ArrayLike<number> | number[][] | NDArray, axis?: number): NDArray;
   broadcastTo(shape: number[]): NDArray; isContiguous(): boolean; copy(): NDArray;
   map(callback: (value: number, index: number) => number, options?: { dtype?: NDArrayDType }): NDArray;
   reduce(callback: (accumulator: number, value: number, index: number) => number, initialValue?: number): number;
