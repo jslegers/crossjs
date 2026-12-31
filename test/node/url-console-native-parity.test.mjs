@@ -41,8 +41,10 @@ test('browser URL facade preserves standard URL constructors and rejects Node-on
     }
   }
   assert.throws(() => new cjs.Url(), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
-  assert.equal(cjs.domainToASCII('bücher.example'), 'xn--bcher-kva.example');
-  assert.equal(cjs.domainToUnicode('xn--bcher-kva.example'), 'bücher.example');
+  for (const api of [cjs, esm.default]) {
+    assert.equal(api.domainToASCII('bücher.example'), 'xn--bcher-kva.example');
+    assert.equal(api.domainToUnicode('xn--bcher-kva.example'), 'bücher.example');
+  }
 });
 
 test('browser console facade forwards host methods and rejects Node Console construction', async () => {
