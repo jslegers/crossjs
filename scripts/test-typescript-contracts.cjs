@@ -22,7 +22,7 @@ function wildcardTypeTargets(exportsMap, exportKey) {
   return matches;
 }
 function isRequiredScope(key) {
-  return key.startsWith('./es/') || key.startsWith('./web/polyfills/') || key === './util' || key.startsWith('./util/');
+  return key.startsWith('./es/') || key.startsWith('./node/') || key.startsWith('./web/polyfills/') || key === './util' || key.startsWith('./util/');
 }
 function buildInventory(packageJson, exists = fs.existsSync) {
   const exportsMap = packageJson.exports || {};
@@ -77,7 +77,7 @@ function run() {
     '--lib', 'ES2022,DOM,DOM.Iterable',
     generated,
     path.join(root, 'conformance/typescript-contracts/util.mts'),
-    path.join(root, 'conformance/typescript-contracts/polyfills.mts')];
+    path.join(root, 'conformance/typescript-contracts/polyfills.mts'),\n    path.join(root, 'conformance/typescript-contracts/node.mts')];
   const result = spawnSync(command, args, { cwd: root, encoding: 'utf8', shell: process.platform === 'win32' });
   if (result.stdout) process.stdout.write(result.stdout);
   if (result.stderr) process.stderr.write(result.stderr);
@@ -91,7 +91,7 @@ function run() {
     compiler: 'TypeScript 5.9.3',
     scopedPackageExports: inventory.rows.length,
     declarationTargets: inventory.declarations.length,
-    explicitContractFiles: ['conformance/typescript-contracts/util.mts', 'conformance/typescript-contracts/polyfills.mts'],
+    explicitContractFiles: ['conformance/typescript-contracts/util.mts', 'conformance/typescript-contracts/polyfills.mts', 'conformance/typescript-contracts/node.mts'],
     status: 'passed'
   };
   fs.writeFileSync(path.join(reports, 'typescript-contracts.json'), JSON.stringify(summary, null, 2) + '\n');
