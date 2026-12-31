@@ -107,7 +107,7 @@ The runtime export audit on commit `6143cf4b982a5809ad52fd60443c96305437bbcb` re
 - 4 non-JavaScript package targets skipped.
 - 0 environment-dependent probes and 0 unexpected load failures.
 - 7 remaining CJS/ESM export-name differences, reported as **REVIEW**, not parity success.
-- Audit catalog integrity passed with 10 catalogued audits, 109 mapped API areas and 78 distinct mapped API test files.
+- Audit catalog integrity passed with 10 catalogued audits, 112 mapped API areas and 79 distinct mapped API test files.
 
 The remaining differences are concentrated in the package root, the browser entry, the Web root, and named aliases for the protobuf descriptor/protojson/textformat and feature-registry modules. They are intentionally left visible pending owner review; this document does not assert that they are harmless. In particular, awaiting a CommonJS Promise bridge only permits inspection of the resolved namespace—it does not make `require()` synchronous or equivalent to ESM import.
 
