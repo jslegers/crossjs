@@ -3,9 +3,18 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { Series } from '../../src/util/series.mjs';
 import { TableIndex } from '../../src/util/table.mjs';
+import * as utilNamespace from '../../src/util/index.mjs';
+import * as browserUtilNamespace from '../../src/util/index-browser.mjs';
 
 const require = createRequire(import.meta.url);
 const { Series: CjsSeries } = require('../../src/util/series.cjs');
+const commonjsUtil = require('../../src/util/index.cjs');
+
+test('Series is exported consistently from ESM, browser and CommonJS utility namespaces', () => {
+  assert.equal(utilNamespace.Series, Series);
+  assert.equal(browserUtilNamespace.Series, Series);
+  assert.equal(commonjsUtil.Series, CjsSeries);
+});
 
 for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
   test(label + ': Series composes nullable columns and labelled indexes', () => {
@@ -45,6 +54,8 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
   test(label + ': Series scalar arithmetic and JSON round-trip retain schema', () => {
     const series = new SeriesClass([1, null, 3], { name: 'n', index: ['i', 'j', 'k'], dtype: 'int32' });
     assert.deepEqual(series.multiply(2).toArray(), [2, null, 6]);
+    assert.deepEqual(new SeriesClass([1, 2], { dtype: 'int32' }).divide(2).toArray(), [0.5, 1]);
+    assert.equal(new SeriesClass([1, 2], { dtype: 'int32' }).divide(2).dtype, 'float64');
     const restored = SeriesClass.fromJSON(series.toJSON());
     assert.deepEqual(restored.toArray(), series.toArray());
     assert.equal(restored.name, 'n');
