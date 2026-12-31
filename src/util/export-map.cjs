@@ -125,6 +125,7 @@ module.exports = Object.freeze({
   "NDARRAY_DTYPES": "nd-array",
   "Table": "table",
   "TableIndex": "table",
+  "Series": "series",
   "ELLIPSOIDS": "geodesy",
   "CRS": "geodesy",
   "createEllipsoid": "geodesy",
