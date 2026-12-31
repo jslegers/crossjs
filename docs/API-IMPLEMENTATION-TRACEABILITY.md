@@ -137,8 +137,9 @@ The first runtime export-symbol probe is implemented in
 `npm run audit:exports`. It expands wildcard package exports, resolves Node
 CJS/ESM and explicit browser-conditioned targets, and loads each eligible
 JavaScript target in a separate Node child process with a timeout. It records
-sorted runtime export names, compares CJS and ESM names where both variants
-load, and writes deterministic JSON and Markdown reports to
+sorted runtime export names, normalizes CommonJS function/default exports and
+the `__esModule` interop marker, compares CJS and ESM names where both
+variants load, and writes deterministic JSON and Markdown reports to
 `reports/runtime-export-parity.json` and
 `reports/runtime-export-parity.md`.
 
