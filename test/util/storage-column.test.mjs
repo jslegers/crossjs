@@ -38,3 +38,11 @@ test('NDArray preserves read-only storage guarantees across views',()=>{
  assert.equal(array.transpose().readonly,true);
  assert.throws(()=>array.transpose().set(9,0),/read-only/);
 });
+
+test('NumericStorage copies an existing storage without changing its dtype',()=>{
+ const source=new NumericStorage(new Float32Array([1.5,2.5]));
+ const copy=NumericStorage.from(source,{copy:true});
+ assert.equal(copy.dtype,'float32');
+ assert.notEqual(copy.data,source.data);
+ assert.deepEqual(Array.from(copy.data),[1.5,2.5]);
+});
