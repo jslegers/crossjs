@@ -231,7 +231,7 @@ class ValueColumn {
   get(i) { if (!Number.isInteger(i)) throw new TypeError('index must be an integer'); const n=i<0?i+this.length:i; if(n<0||n>=this.length) throw new RangeError('index out of range'); return this.values[n]; }
   set(i,v) { if(this.readonly) throw new TypeError('column is read-only'); const n=i<0?i+this.length:i; if(n<0||n>=this.length) throw new RangeError('index out of range'); this.values[n]=v; return this; }
   toArray() { return this.values.slice(); }
-  slice(start=0,end=this.length,step=1) { if(![start,end,step].every(Number.isInteger)||step<=0) throw new RangeError('invalid slice'); start=start<0?Math.max(this.length+start,0):Math.min(start,this.length); end=end<0?Math.max(this.length+end,0):Math.min(end,this.length); const out=[]; for(let i=start;i<end;i+=step) out.push(this.values[i]); return new ValueColumn(out,{name:this.name,dtype:this.dtype}); }
+  slice(start=0,end=this.length,step=1) { if(![start,end,step].every(Number.isInteger)||step<=0) throw new RangeError('invalid slice'); start=start<0?Math.max(this.length+start,0):Math.min(start,this.length); end=end<0?Math.max(this.length+end,0):Math.min(end,this.length); const out=[]; for(let i=start;i<end;i+=step) out.push(this.values[i]); return new ValueColumn(out,{name:this.name,dtype:this.dtype,readonly:this.readonly}); }
   get nullCount() { return this.values.reduce((n,v)=>n+(v===null?1:0),0); }
   get missingCount() { return this.values.reduce((n,v)=>n+(v===undefined?1:0),0); }
 
