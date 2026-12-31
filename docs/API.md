@@ -2338,6 +2338,7 @@ Standalone string utilities.
 **Source:** `src/util/table.cjs`
 
 Column-oriented table composed of nullable numeric and primitive-value columns. Operations preserve column storage where a view is possible.
+
 ### Module: `util.table`
 
 **Module:** `util.table`
