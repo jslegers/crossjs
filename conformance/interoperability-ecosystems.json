@@ -308,7 +308,7 @@
         "buffer alignment, array offsets and UTF-8 offset bounds",
         "borrowed view lifetime and buffer detachment",
         "materialization for strided, nullable-mask and non-numeric layouts",
-        "dictionary encoding, nested/list/struct types and chunking not yet supported",
+        "dictionary encoding and nested/list/struct types not yet supported",
         "IPC framing, Flight and C Data Interface not implemented",
         "chunked columns and record batches are CrossJS descriptor forms, not Arrow JS Vector/Table or IPC objects"
       ],
