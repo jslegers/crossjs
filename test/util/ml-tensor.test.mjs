@@ -58,3 +58,9 @@ for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
     assert.equal(restored.dtype, 'float32');
   });
 }
+
+test('tensor interchange rejects inconsistent layout metadata', () => {
+  const descriptor = Tensor.from([1, 2, 3, 4], [2, 2]).toInterchange().descriptor;
+  const malformed = { ...descriptor, layout: { ...descriptor.layout, byteOffset: descriptor.layout.byteOffset + 4 } };
+  assert.throws(() => Tensor.fromInterchange(malformed), /layout does not match/);
+});
