@@ -19,9 +19,9 @@ The following capabilities already exist in the repository and should be evolved
 | Existing capability | Current role | Architectural direction |
 | --- | --- | --- |
 | `NumericStorage` | Typed-array storage, ownership metadata, views and transferable descriptors | Canonical CPU storage provider and memory contract |
-| `NDArray` | Shape/stride/offset-aware numeric arrays | Canonical dense numerical array; future Tensor composes or specializes this contract |
+| `NDArray` | Shape/stride/offset-aware numeric arrays | Canonical dense numerical array; `Tensor` composes this contract without creating another storage engine |
 | `Column` / `Table` | Nullable numeric columns and mixed-value tabular data | Columnar data and dataframe foundation |
-| `util/ml` | ML math, tensor layout helpers, metrics and FFT utilities | Numerical/ML operations built on shared dtypes and storage |
+| `util/ml` | ML math, tensor layout helpers, metrics, FFT, `Tensor` facade and `ComputeRegistry` | Numerical/ML operations built on shared dtypes and storage; Tensor is CPU-backed and the registry provides explicit capability matching |
 | `util/webgpu` | WebGPU discovery, adapter/device creation and optional Dawn loading | Host integration for the WebGPU compute/render backend |
 | `util/gpu` | GPU.js runtime and deterministic CPU mock | Compatibility adapter; not the canonical execution planner |
 | Geometry, geodesy and spatial indexes | Geometry and planar/geospatial operations | Domain APIs consuming shared buffers and compute contracts |
@@ -35,7 +35,7 @@ Do not break existing imports or silently change the current numeric storage lay
 2. **Dtype system** — canonical dtype identifiers, metadata, promotion/casting rules and backend support declarations.
 3. **Data model** — dense arrays, tensors, columns/Series, DataFrames, sparse/ragged/labeled arrays, image tensors and geometry buffers.
 4. **Math and kernels** — elementwise operations, reductions, linear algebra, statistics, signal processing, geometry kernels and automatic-differentiation primitives.
-5. **Compute orchestration** — backend registry, capability matching, execution planning, fallback, batching and profiling.
+5. **Compute orchestration** — `ComputeRegistry` capability matching and deterministic selection; follow-on execution planning, batching, fallback policy and profiling.
 6. **Acceleration backends** — JavaScript reference kernels, WebAssembly/SIMD, WebGPU compute, WebGL shader workloads and optional Node native providers.
 7. **Geometry and spatial** — computational geometry, meshes, CRS, projections, geodesy, spatial indexes and raster operations.
 8. **ML interoperability** — tensor/model adapters, inference runtimes, graph interchange and gradient interoperability.
@@ -99,7 +99,7 @@ The execution planner should be independent of any particular backend. A backend
 
 Selection considers operation support, dtype, shape/workload size, memory location, device availability, transfer cost and caller constraints. A preferred backend is a preference, not permission to execute an unsupported kernel. A JavaScript reference implementation is the correctness fallback for operations that provide one.
 
-The first planner should be deterministic and explainable. Start with explicit capability matching and caller overrides; introduce adaptive thresholds only after repeatable benchmarks exist. Never select WebGPU solely because it is available if uploading the inputs costs more than the operation.
+The current `ComputeRegistry` implements deterministic capability matching for operation, dtype and memory domain, with caller preference, priority and registration-order tie-breaking. It starts empty and executes only explicitly registered handlers. It does not initialize providers, implement adaptive cost models or silently retry another backend after execution failure. The next planner should remain deterministic and explainable; introduce adaptive thresholds only after repeatable benchmarks exist. Never select WebGPU solely because it is available if uploading the inputs costs more than the operation.
 
 ### Backend responsibilities
 
@@ -116,7 +116,7 @@ WebGL, WebGPU and WebAssembly are providers behind shared contracts, not feature
 Build on shared storage rather than create independent buffers for every abstraction:
 
 - `NDArray`: dense N-dimensional numerical view.
-- `Tensor`: ML-oriented shape/dtype/device abstraction with operation and gradient metadata; should reuse array/storage contracts.
+- `Tensor`: initial ML-oriented shape/dtype facade over `NDArray` and `NumericStorage`, with view semantics and worker-transfer descriptors. It is CPU-backed; device-resident storage, operation graphs and gradient/autodiff metadata remain future work.
 - `Series` / `DataFrame`: typed, nullable columnar data with schema and row semantics.
 - `SparseArray` / `SparseTensor`: index/value storage and explicit sparse format (COO first; CSR/CSC as follow-ons).
 - `RaggedTensor`: values plus row-splits/offsets.
