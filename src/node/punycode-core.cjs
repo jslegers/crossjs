@@ -85,23 +85,23 @@ function encode(input) {
 function decode(input) {
   const output = [], inputString = String(input);
   const delimiter = inputString.lastIndexOf('-');
-  let i = 0, n = INITIAL_N, bias = INITIAL_BIAS;
+  let inputIndex = 0, i = 0, n = INITIAL_N, bias = INITIAL_BIAS;
   if (delimiter >= 0) {
     for (let j = 0; j < delimiter; j++) {
       const cp = inputString.charCodeAt(j);
       if (cp >= 0x80) fail('Invalid input');
       output.push(cp);
     }
-    i = delimiter + 1;
+    inputIndex = delimiter + 1;
   }
-  while (i < inputString.length) {
+  while (inputIndex < inputString.length) {
     const oldi = i;
     let weight = 1;
     for (let k = BASE; ; k += BASE) {
-      if (i >= inputString.length) fail('Invalid input');
-      const digit = basicToDigit(inputString.charCodeAt(i++));
-      if (digit >= BASE || digit > Math.floor((MAX_INT - n) / weight)) fail('Invalid input');
-      n += digit * weight;
+      if (inputIndex >= inputString.length) fail('Invalid input');
+      const digit = basicToDigit(inputString.charCodeAt(inputIndex++));
+      if (digit >= BASE || digit > Math.floor((MAX_INT - i) / weight)) fail('Invalid input');
+      i += digit * weight;
       const t = k <= bias ? TMIN : k >= bias + TMAX ? TMAX : k - bias;
       if (digit < t) break;
       const baseMinusT = BASE - t;
@@ -109,12 +109,14 @@ function decode(input) {
       weight *= baseMinusT;
     }
     const length = output.length + 1;
-    bias = adapt(n - oldi, length, oldi === 0);
-    if (Math.floor(n / length) > 0x10FFFF - INITIAL_N) fail('Invalid input');
-    n = Math.floor(n / length) + INITIAL_N;
-    const index = n % length;
+    bias = adapt(i - oldi, length, oldi === 0);
+    const increment = Math.floor(i / length);
+    if (increment > 0x10FFFF - n) fail('Invalid input');
+    n += increment;
+    i %= length;
     if (n > 0x10FFFF || (n >= 0xD800 && n <= 0xDFFF)) fail('Invalid input');
-    output.splice(index, 0, n);
+    output.splice(i, 0, n);
+    i++;
   }
   return ucs2encode(output);
 }
