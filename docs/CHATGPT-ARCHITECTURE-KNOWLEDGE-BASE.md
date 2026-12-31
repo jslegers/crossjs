@@ -434,3 +434,14 @@ The runtime supports the read-only flag in NumericStorage construction, allocati
 Updated `types/util.d.ts` to include the supported readonly options and optional descriptor field. Extended `conformance/typescript-contracts/util.mts` with positive compile-time coverage for read-only allocation, factory creation and transfer import/export. This is a declaration-parity correction; no runtime implementation change was needed.
 
 **Verification:** Both files were fetched back from the shared branch after the updates. TypeScript compilation and the full CI matrix for the resulting head are pending; no test pass is claimed.
+
+
+### F-ARCH-021 — Heterogeneous Table runtime columns were declared as numeric-only
+
+**Status:** Public declaration and positive TypeScript fixture corrected; exact-head type and CI verification pending.
+
+The runtime `Table` accepts primitive-value columns in addition to numeric `Column` instances. `makeColumn()` and `asColumn()` create an internal `ValueColumn` for string, boolean, BigInt, Date and mixed values; `Table.column()` returns that value-column object for such fields. `Table.fromRows()`, `row()`, `toRows()` and `withColumn()` also accept and return heterogeneous values. The previous public declarations restricted these operations to numeric values and declared `Table.column()` to return only numeric `Column`, so valid runtime behavior was not expressible safely in TypeScript.
+
+Added the structural `TableColumn<T>` contract for the common read/write/slice/value surface shared by numeric and primitive-value columns, and `TableDType` for numeric and logical column dtypes. Updated Table construction, row access, filtering, column access and column addition declarations to reflect heterogeneous values. The internal `ValueColumn` remains an implementation detail; no runtime class or new public runtime export was introduced. Added positive TypeScript fixture coverage for string, boolean, BigInt and Date columns, explicit logical dtypes, column access, slicing and row values.
+
+**Verification:** Declaration and fixture files were fetched back from the shared branch and inspected. TypeScript compilation and exact-head CI remain pending; no test pass is claimed.
