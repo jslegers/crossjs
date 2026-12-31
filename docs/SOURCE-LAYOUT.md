@@ -14,6 +14,8 @@ CrossJS has one maintained implementation tree: `src/`. Its architecture is inte
 
 There are no separate top-level `io` or `runtime` components. Archive codecs and portable I/O are part of `src/util/io/`; virtual filesystem, package installation, sandbox, worker, crypto and compression helpers are part of `src/util/runtime/`. The `util` component is also the architectural home for canonical data/storage contracts, numerical and geometry kernels, backend-neutral compute planning and ecosystem adapters. Host-specific bindings remain in `web` and `node`; tensor shape/layout and ML math are currently exported through `crossjs/util/ml`. The architecture's layers do not imply additional top-level source components.
 
+The shared-data strategy is incremental: evolve the existing `NumericStorage`, `NDArray`, `Column` and `Table` primitives; align tensor operations with those foundations; then introduce provider contracts and move selected kernels behind them. Do not create parallel tensor, dtype, storage or dataframe namespaces to mirror external ecosystems. Keep JavaScript as the portable correctness baseline and make WASM, WebGPU, WebGL and Node-native integrations optional. A provider's availability is not evidence that a particular operation is implemented or accelerated.
+
 ## Dependency boundaries
 
 - `es`, `node`, and `web` contain standards and platform-specific compatibility implementations. ECMAScript feature modules are independently installable; the ES2023 immutable Array helpers are standalone and do not depend on the shared utility array module.
