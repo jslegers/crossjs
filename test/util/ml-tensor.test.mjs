@@ -201,3 +201,32 @@ for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
     assert.deepEqual(arrayInput.toArray(), [1, 2]);
   });
 }
+
+
+for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
+  test(label + ': Transformers.js adapter preserves every directly mapped numeric typed-array dtype', () => {
+    const cases = [
+      ['float64', Float64Array, [-1.25, 0, 9.5]],
+      ['float32', Float32Array, [-1.25, 0, 9.5]],
+      ['int32', Int32Array, [-7, 0, 42]],
+      ['uint32', Uint32Array, [0, 42, 900]],
+      ['int16', Int16Array, [-7, 0, 42]],
+      ['uint16', Uint16Array, [0, 42, 900]],
+      ['int8', Int8Array, [-7, 0, 42]],
+      ['uint8', Uint8Array, [0, 42, 200]]
+    ];
+    class ExternalTensor {
+      constructor(type, data, dims) { this.type = type; this.data = data; this.dims = dims; this.location = 'cpu'; }
+    }
+    for (const [dtype, ArrayType, values] of cases) {
+      const external = new ExternalTensor(dtype, new ArrayType(values), [3]);
+      const imported = T.fromTransformersJS(external);
+      assert.equal(imported.dtype, dtype, dtype);
+      assert.deepEqual(imported.toArray(), values, dtype);
+      const exported = imported.toTransformersJS(ExternalTensor);
+      assert.equal(exported.type, dtype, dtype);
+      assert.ok(exported.data instanceof ArrayType, dtype);
+      assert.deepEqual(Array.from(exported.data), values, dtype);
+    }
+  });
+}
