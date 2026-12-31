@@ -50,7 +50,7 @@ Focused tests under `test/` cover local behavior and regression cases. Important
 
 - CJS/ESM and package export parity.
 - Node native passthrough and explicit browser fallback behavior.
-- Numeric storage, dtype/casting, NDArray, Tensor and column/table semantics.
+- Numeric storage, dtype/casting, NDArray, Tensor, Column/TableIndex and indexed Series semantics, including unique-index arithmetic alignment and duplicate-label selection.
 - Null, missing and valid NaN distinction.
 - Worker transfer, byte offsets, strided and broadcast views.
 - Arrow-compatible primitive buffers, validity bitmaps and sliced offsets.
