@@ -282,7 +282,7 @@ test('CommonJS NDArray validates shapes, dtypes, strides and indexes',()=>{
  assert.throws(()=>a.view([3]),/preserve/);
  assert.throws(()=>a.transpose([0,0]),/permutation/);
  assert.throws(()=>a.slice(2),/axis out of range/);
- assert.throws(()=>a.slice(0,0,2,0),/step must be positive/);
+ assert.throws(()=>a.slice(0,0,2,0),/step must be a non-zero integer/);
 });
 
 test('CommonJS NDArray views preserve offsets, strides, read-only and copy semantics',()=>{
