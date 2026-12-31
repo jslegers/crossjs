@@ -61,7 +61,7 @@ The machine-readable [interoperability ecosystem matrix](../conformance/interope
 
 ## Node and Web compatibility surface
 
-The Node component contains native-first passthroughs and CrossJS-managed adapters/fallbacks across core APIs such as Buffer, events, streams, filesystem, process, crypto, HTTP(S), net/TLS, DNS, child process, utility helpers and other Node subpaths. Recent additions include explicit promise subpaths for filesystem and DNS, and `util/types`. The browser-conditioned variants must fail explicitly for unavailable socket/network/process operations rather than silently opening connections or pretending to implement Node facilities.
+The Node component contains native-first passthroughs and CrossJS-managed adapters/fallbacks across core APIs such as Buffer, events, streams, filesystem, process, crypto, HTTP(S), net/TLS, DNS, child process, utility helpers and other Node subpaths. Recent additions include explicit promise subpaths for filesystem and DNS, `util/types`, a BufferCompat self-alias shared by CJS/ESM, and enumerable CJS `sys-browser` fallback names matching its ESM surface. The browser-conditioned variants must fail explicitly for unavailable socket/network/process operations rather than silently opening connections or pretending to implement Node facilities.
 
 The exact public package subpaths are defined by `package.json` and listed in generated `docs/API.md`. Runtime export-symbol probes and focused native-parity tests are separate evidence: a matching export name does not prove behavior.
 
@@ -70,6 +70,10 @@ The Web component covers selected Web-platform APIs and adapters including Fetch
 ## I/O, formats and runtime utilities
 
 The utility surface also includes text/JSON/CSV and byte I/O, archives/compression, protobufjs integration, glTF support, runtime helpers, virtual filesystem functionality, and vendor-boundary controls. Each format/runtime has its own support boundary; the presence of a parser, descriptor or adapter does not imply complete format support.
+
+| Capability | Current implementation | Evidence and boundary |
+|---|---|---|
+| Virtual filesystem | CJS/ESM VirtualFS with file descriptors, path normalization, symbolic/hard links, mounts, metadata, watchers and versioned snapshots; PersistentVirtualFS is declared for browser persistence | `src/util/runtime/virtual-fs.cjs`, `src/util/runtime/virtual-fs.mjs`, `types/runtime.d.ts`, `test/web/virtual-fs-contract.test.cjs`, `test/web/virtual-fs-contract-esm.test.mjs`. Persistent storage depends on the supplied IndexedDB/store provider. |
 
 ## Evidence map
 
