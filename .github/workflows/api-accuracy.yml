@@ -47,6 +47,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Build generated browser modules
+        run: npm run build:protobufjs && npm run build:gltf
       - name: Install browser engine
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Probe browser-conditioned package exports
