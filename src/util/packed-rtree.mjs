@@ -19,7 +19,8 @@ class PackedRTree {
     if (!Array.isArray(entries)) throw new TypeError('entries must be an array');
     const normalized = entries.map((entry, index) => {
       if (!entry || typeof entry !== 'object') throw new TypeError('each entry must be an object');
-      return { entry: Object.freeze({ bounds: Object.freeze(normalizeBounds(entry.bounds)), data: entry.data }), index };
+      const handle = Object.freeze({ bounds: Object.freeze(normalizeBounds(entry.bounds)), data: entry.data });
+      return { bounds: handle.bounds, entry: handle, index };
     });
     this._size = normalized.length;
     this._root = buildTree(normalized, this._maxEntries);
