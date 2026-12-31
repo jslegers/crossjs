@@ -65,6 +65,7 @@ function arrowPackValues(column, Type, copy) {
   return { values: new Uint8Array(packed.buffer), copyBehavior: 'materialized' };
 }
 function arrowEncodeColumn(column, options = {}) {
+  if (column.missingCount) throw new TypeError('Arrow validity buffers cannot preserve missing values separately from nulls');
   const type = arrowFieldType(column);
   const validity = arrowValidity(column);
   const buffers = [];
@@ -238,7 +239,7 @@ class ValueColumn {
   slice(start=0,end=this.length,step=1) { if(![start,end,step].every(Number.isInteger)||step<=0) throw new RangeError('invalid slice'); start=start<0?Math.max(this.length+start,0):Math.min(start,this.length); end=end<0?Math.max(this.length+end,0):Math.min(end,this.length); const out=[]; for(let i=start;i<end;i+=step) out.push(this.values[i]); return new ValueColumn(out,{name:this.name,dtype:this.dtype}); }
   get nullCount() { return this.values.reduce((n,v)=>n+(v===null?1:0),0); }
 
-  toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>v instanceof Date?{__crossjsDate:v.toISOString()}:v) }; }
+  toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>v instanceof Date?{__crossjsDate:v.toISOString()}:v===undefined?{__crossjsMissing:true}:v) }; }
 }
 function inferValueType(values) {
   const types = new Set(values.filter(v=>v!==null).map(v=>v instanceof Date?'date':typeof v));
@@ -249,7 +250,7 @@ function inferValueType(values) {
 }
 function makeColumn(values, name, dtype) {
   const list=Array.from(values);
-  const numeric=list.every(v=>v===null||typeof v==='number');
+  const numeric=list.every(v=>v===null||v===undefined||typeof v==='number');
   return numeric ? Column.from(list,{name,dtype:dtype||'float64'}) : new ValueColumn(list,{name,dtype});
 }
 
@@ -267,12 +268,13 @@ function asColumn(value, name, dtype) {
     return new Column(value.storage, {
       name, offset: value.offset, stride: value.stride, length: value.length,
       nullMask: value.nullMask, maskOffset: value.maskOffset, maskStride: value.maskStride,
+      missingMask: value.missingMask, missingOffset: value.missingOffset, missingStride: value.missingStride,
       readonly: value.readonly
     });
   }
   if (value == null || typeof value[Symbol.iterator] !== 'function') throw new TypeError('column ' + name + ' must be a Column or iterable');
   const values = Array.from(value);
-  return values.every((item) => item === null || typeof item === 'number') ? Column.from(values, { name, dtype }) : new ValueColumn(values, { name, dtype });
+  return values.every((item) => item === null || item === undefined || typeof item === 'number') ? Column.from(values, { name, dtype }) : new ValueColumn(values, { name, dtype });
 }
 
 /**
@@ -332,8 +334,11 @@ class Table {
     const columns = new Map();
     for (const entry of value.columns) {
       if (!entry || typeof entry.name !== 'string' || columns.has(entry.name)) throw new TypeError('invalid table column entry');
-      if (entry.values) columns.set(entry.name, new ValueColumn(entry.values.map(v=>v && v.__crossjsDate ? new Date(v.__crossjsDate) : v), { name: entry.name, dtype: entry.dtype }));
-      else columns.set(entry.name, Column.fromJSON(entry, options));
+      if (Array.isArray(entry.values)) {
+        const values = entry.values.map(v => v && v.__crossjsDate ? new Date(v.__crossjsDate) : v && v.__crossjsMissing === true ? undefined : v);
+        if (Object.prototype.hasOwnProperty.call(NUMERIC_DTYPES, entry.dtype)) columns.set(entry.name, Column.fromJSON({ ...entry, values }, options));
+        else columns.set(entry.name, new ValueColumn(values, { name: entry.name, dtype: entry.dtype }));
+      } else columns.set(entry.name, Column.fromJSON(entry, options));
     }
     return new Table(columns, { rowCount: value.rowCount });
   }
