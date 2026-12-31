@@ -14,7 +14,9 @@ Use each source for the question it can actually answer:
 | `package.json` `exports` | Supported package entry-point names and conditional CJS/ESM/browser targets | That a target implements every related standard feature correctly |
 | `src/**/index.*`, component manifests and export maps | Symbols re-exported by a component entry point | That every internal module is a supported public subpath |
 | Inline `@publicApi` JSDoc and generated `docs/API.md` | Documented API names, signatures, source paths and package export inventory | Runtime availability in every host or behavioral completeness |
-| `compatibility.json` and generated `FEATURES.md` | Registry status and detection metadata for compatibility feature IDs | Test coverage or complete specification conformance |
+| `compatibility.json` and generated `FEATURES.md` | Registry status and detection metadata for ECMAScript/Node/Web compatibility feature IDs | Test coverage or complete specification conformance; external ecosystem adapters use separate inventories |
+| `reports/public-api-audit.json` and generated Markdown | Per-package-export targets, runtime conditions, declaration targets, test-map associations and review signals | Assertion-level coverage or semantic completeness |
+| `conformance/luciad-api-inventory.json` | LuciadRIA API compatibility scope, domain inventory and planned status | Existing Luciad implementation or symbol-complete inventory until explicitly populated |
 | `conformance/api-test-map.json` | Current API-area-to-test-file associations | That each symbol or branch is asserted by those tests |
 | Tests under `test/` | Behaviors actually exercised by those test cases | Untested behavior, other runtime versions, or universal compatibility |
 | `docs/LIMITATIONS.md` and component compatibility guides | Known gaps and host constraints | A guarantee that no additional gaps exist |
@@ -126,6 +128,14 @@ static call-graph analyzer or a proof that all exported symbols are exercised.
 The generated reports must therefore be read together with source and focused
 test results.
 
+## External API compatibility targets
+
+LuciadRIA is a first-class compatibility target, but it is not currently implemented. The current repository tree has no Luciad-specific source module, package export, TypeScript facade or Luciad parity tests. Existing geodesy, geometry, spatial-index and glTF utilities are reusable foundations only. See [the LuciadRIA inventory](LUCIAD-API-COMPATIBILITY.md) and its machine-readable source at `conformance/luciad-api-inventory.json`.
+
+The target is the complete public LuciadRIA JavaScript/TypeScript API, tracked independently from `compatibility.json` because that file describes CrossJS's ES/Node/Web feature registry. The symbol-level inventory must be enumerated from a pinned LuciadRIA API reference release before implementation claims are made. LuciadRIA Toolbox and LuciadFusion server APIs remain separately scoped.
+
+The generated [public API audit](../reports/public-api-audit.md) now records every package export key, conditional implementation/type targets, runtime conditions, mapped test files, status classification and TODO/stub review signals. A test-map association is not a coverage claim. Statuses inherited from `compatibility.json` are feature-scoped; broad package exports remain conservative until individually reviewed.
+
 ## Known implementation boundaries
 
 - The compatibility registry currently contains 53 records: implemented and
@@ -159,7 +169,7 @@ For every public API change:
    `conformance/api-test-map.json`.
 6. Record host/provider requirements and unsupported cases in the component
    compatibility guide and `docs/LIMITATIONS.md`.
-7. Run `npm run test:api`, `npm run test:traceability`, and the focused
+7. Run `npm run audit:api`, `npm run test:api`, `npm run test:traceability`, and the focused
    component tests. Run `npm run docs:verify` when generated documentation
    changes.
 8. Update this matrix if module ownership, public entry points, test locations
