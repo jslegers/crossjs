@@ -50,3 +50,15 @@ test('Quadtree traversal, clear and CJS/ESM parity', () => {
   const cjsTree = new cjs.Quadtree([0, 0, 2, 2]);
   assert.equal(cjsTree.add(1, 1, 'cjs').data, 'cjs');
 });
+
+test('Quadtree collapses only when a leaf fits its configured capacity', () => {
+  const tree = new Quadtree([0, 0, 16, 16], { capacity: 1, maxDepth: 8 });
+  const a = tree.add(1, 1, 'a');
+  const b = tree.add(15, 15, 'b');
+  tree.remove(b);
+  const leaves = [];
+  tree.forEach(n => { if (n.leaf) leaves.push(n); });
+  assert.ok(leaves.every(n => n.points.length <= 1));
+  assert.equal(tree.remove(a), true);
+  assert.equal(tree.size, 0);
+});
