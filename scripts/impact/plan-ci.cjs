@@ -29,10 +29,6 @@ function addJobs(target, values) {
   }
 }
 
-function allJobs() {
-  return new Set(JOBS);
-}
-
 function classifyPath(input, catalog) {
   const file = normalizePath(input);
   const result = { file, tier: 'T0', jobs: [], reason: '' };
@@ -48,7 +44,7 @@ function classifyPath(input, catalog) {
     file === 'index.cjs' || file === 'index.mjs' || file === 'index.browser.mjs' ||
     file === 'browser.mjs' || file === 'runtime.cjs' || file === 'runtime.mjs' ||
     file.startsWith('scripts/impact/') ||
-    /^scripts\\/(?:build|generate|run|fetch)-/.test(file) ||
+    /^scripts\/(?:build|generate|run|fetch)-/.test(file) ||
     file === 'scripts/build.cjs' ||
     file.startsWith('conformance/runners/') ||
     file.startsWith('browser-tests/') ||
@@ -59,8 +55,8 @@ function classifyPath(input, catalog) {
 
   if (
     file.startsWith('docs/') ||
-    /^(?:README|CHANGELOG|CONTRIBUTING|AGENTS)(?:\\.[^/]*)?$/.test(file) ||
-    /\\.(?:md|mdx|rst|txt)$/i.test(file)
+    /^(?:README|CHANGELOG|CONTRIBUTING|AGENTS)(?:\.[^/]*)?$/.test(file) ||
+    /\.(?:md|mdx|rst|txt)$/i.test(file)
   ) {
     return { ...result, tier: 'T0', jobs: ALWAYS, reason: 'Documentation-only change; retain generated-documentation and audit checks.' };
   }
@@ -91,54 +87,54 @@ function classifyPath(input, catalog) {
     return { ...result, tier: 'T1', jobs: Array.from(catalogJobs), reason: 'Matched audit catalog entries: ' + matches.join(', ') + '.' };
   }
 
-  if (/^src\\/(?:es|node|web)\\//.test(file)) {
+  if (/^src\/(?:es|node|web)\//.test(file)) {
     const jobs = ['node', 'browsers', 'runtimes', 'cloudflare-worker'];
     return { ...result, tier: 'T3', jobs, reason: 'Platform source change; validate Node, browser, alternate-runtime and worker boundaries.' };
   }
 
-  if (/^src\\/util\\//.test(file)) {
+  if (/^src\/util\//.test(file)) {
     const jobs = ['node', 'browsers', 'runtimes', 'cloudflare-worker'];
-    if (/\\/(?:storage|dtype|nd-array|column|table|series)(?:\\.|\\/)/.test(file) || /\\/io\\//.test(file)) {
+    if (/\/(?:storage|dtype|nd-array|column|table|series)(?:\.|\/)/.test(file) || /\/io\//.test(file)) {
       jobs.push('apache-arrow-runtime', 'pyarrow-runtime');
     }
-    if (/\\/ml\\//.test(file) || /\\/tensor/.test(file)) {
+    if (/\/ml\//.test(file) || /\/tensor/.test(file)) {
       jobs.push('transformersjs-runtime');
     }
     return { ...result, tier: 'T3', jobs, reason: 'Shared utility source can affect multiple platforms; include relevant data-interchange or ML interoperability jobs.' };
   }
 
-  if (/^test\\/(?:node|util|io|runtime|crypto|compat|vendor)\\//.test(file)) {
+  if (/^test\/(?:node|util|io|runtime|crypto|compat|vendor)\//.test(file)) {
     const jobs = ['node'];
     if (/arrow|storage|dtype|column|table|series/i.test(file)) jobs.push('apache-arrow-runtime', 'pyarrow-runtime');
     if (/transformers|tensor|compute|webgpu|gpu/i.test(file)) jobs.push('transformersjs-runtime');
-    if (/^test\\/util\\//.test(file)) jobs.push('runtimes');
+    if (/^test\/util\//.test(file)) jobs.push('runtimes');
     return { ...result, tier: 'T1', jobs, reason: 'Node-side regression test changed; include its runtime and recognized interoperability boundaries.' };
   }
 
-  if (/^test\\/web\\//.test(file)) {
+  if (/^test\/web\//.test(file)) {
     return { ...result, tier: 'T1', jobs: ['node', 'browsers'], reason: 'Web-platform test change; include Node test harness and browser matrix.' };
   }
 
-  if (/^conformance\\/(?:pyarrow-runtime|pandas-series-alignment|tensor-interchange)\\//.test(file)) {
+  if (/^conformance\/(?:pyarrow-runtime|pandas-series-alignment|tensor-interchange)\//.test(file)) {
     const jobs = ['node'];
     if (file.startsWith('conformance/pyarrow-runtime/')) jobs.push('pyarrow-runtime', 'apache-arrow-runtime');
     if (file.startsWith('conformance/tensor-interchange/')) jobs.push('transformersjs-runtime');
     return { ...result, tier: 'T2', jobs, reason: 'External conformance fixture or verifier change.' };
   }
 
-  if (/^conformance\\//.test(file)) {
+  if (/^conformance\//.test(file)) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unclassified conformance change; full validation required.' };
   }
 
-  if (/^test\\//.test(file)) {
+  if (/^test\//.test(file)) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unclassified test path; test impact cannot be bounded safely.' };
   }
 
-  if (/^scripts\\//.test(file)) {
+  if (/^scripts\//.test(file)) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unclassified build, tooling or script change; full validation required.' };
   }
 
-  if (/^src\\//.test(file)) {
+  if (/^src\//.test(file)) {
     return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unclassified source path; full validation required.' };
   }
 
@@ -167,8 +163,6 @@ function buildPlan(changedFiles, options = {}) {
     addJobs(jobs, JOBS);
   }
 
-  // The report job consumes both Node and browser artifacts, so it is only
-  // selected when both producers are selected.
   if (jobs.has('node') && jobs.has('browsers')) jobs.add('report');
   const selectedJobs = JOBS.filter(job => jobs.has(job));
   const omittedJobs = JOBS.filter(job => !jobs.has(job));
@@ -190,14 +184,14 @@ function buildPlan(changedFiles, options = {}) {
 
 function readChangedFiles(args) {
   if (args.filesFrom) {
-    return fs.readFileSync(args.filesFrom, 'utf8').split(/\\r?\\n/).map(normalizePath).filter(Boolean);
+    return fs.readFileSync(args.filesFrom, 'utf8').split(/\r?\n/).map(normalizePath).filter(Boolean);
   }
   if (args.base && args.head) {
     const result = spawnSync('git', ['diff', '--name-only', '--diff-filter=ACMRTUXB', args.base + '...' + args.head], { encoding: 'utf8' });
     if (result.error || result.status !== 0) {
       return { files: [], error: result.error ? result.error.message : (result.stderr || 'git diff failed').trim() };
     }
-    return result.stdout.split(/\\r?\\n/).map(normalizePath).filter(Boolean);
+    return result.stdout.split(/\r?\n/).map(normalizePath).filter(Boolean);
   }
   return { files: [], error: 'Base/head or a changed-file list is required.' };
 }
@@ -218,7 +212,7 @@ function main(argv) {
     const plan = buildPlan([], { base: args.base, head: args.head });
     plan.fallback = true;
     plan.fallbackReasons.unshift('Audit catalog unavailable or malformed: ' + error.message);
-    process.stdout.write(JSON.stringify(plan, null, 2) + '\\n');
+    process.stdout.write(JSON.stringify(plan, null, 2) + '\n');
     return 0;
   }
 
@@ -231,7 +225,7 @@ function main(argv) {
     plan.selectedJobs = JOBS.slice();
     plan.omittedJobs = [];
   }
-  process.stdout.write(JSON.stringify(plan, null, 2) + '\\n');
+  process.stdout.write(JSON.stringify(plan, null, 2) + '\n');
   return 0;
 }
 
