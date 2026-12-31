@@ -76,3 +76,13 @@ test('detects missing generated documentation files', t => {
   assert.match(result.stderr, /files are missing/);
   assert.match(result.stderr, /src\/web\/docs\/API\.md/);
 });
+
+test('API reference preserves nested browser and Node export conditions', () => {
+  const api = fs.readFileSync(path.resolve(__dirname, '../../docs/API.md'), 'utf8');
+  const utilRow = api.split('\n').find(line => line.startsWith('| `./util` |'));
+  assert.ok(utilRow, 'missing ./util package export row');
+  assert.match(utilRow, /browser > types: `\.\/types\/util-browser\.d\.ts`/);
+  assert.match(utilRow, /browser > default: `\.\/src\/util\/index-browser\.mjs`/);
+  assert.match(utilRow, /node > import: `\.\/src\/util\/index\.mjs`/);
+  assert.match(utilRow, /node > require: `\.\/src\/util\/index\.cjs`/);
+});

@@ -1,28 +1,27 @@
 # ECMAScript component documentation
 
-- [API reference](API.md) — generated from public JSDoc in `src/es`.
-- [ECMAScript compatibility inventory](../../../docs/ECMASCRIPT-COMPATIBILITY.md) — specification mapping, implementation status, Test262 coverage and audit priorities.
-- [Examples](../examples/README.md) — runnable installation and feature examples.
+- [Component guide](GUIDE.md) — installation, focused imports, opt-in installation and conformance boundaries.
+- [API reference](API.md) — generated from public JSDoc in `src/es`; do not edit directly.
+- [Examples](../examples/README.md) — maintained runnable feature examples.
+- [ECMAScript compatibility inventory](../../../docs/ECMASCRIPT-COMPATIBILITY.md) — specification mapping, implementation status and Test262 evidence.
 
-## Implementation architecture
+## Architecture
 
-CrossJS ECMAScript support is organized around independently importable feature modules. Each feature has a CommonJS source module, a generated ESM counterpart, explicit native-capability detection, and an opt-in installer. Imports never patch globals.
+ECMAScript support is organized around independently importable feature modules. CommonJS source is canonical, ESM counterparts are generated, native-capability detection is explicit, and global installation is opt-in. Imports do not patch globals.
 
-The feature registry in `src/util/runtime/feature-registry.json` is the runtime loading contract. `compatibility.json` records standards and conformance status. The two registries serve different purposes: runtime routing versus standards evidence.
+The feature registry in `src/util/runtime/feature-registry.json` is the runtime loading contract. `compatibility.json` records standards and conformance status; the registries serve different purposes.
 
-### core-js compatibility bundle
+## Optional core-js bundle
 
-The optional core-js 3.51.0 bundle is kept as a single, isolated aggregate at `src/es/core-js.bundle.js`, with its upstream MIT license alongside it. It is not imported by individual CrossJS feature modules and is excluded from default installation. This avoids duplicating core-js algorithms, keeps feature imports tree-shakeable, and makes the upstream provenance visible within the ES component.
+The optional core-js bundle is isolated from individual CrossJS feature modules and excluded from default installation. Use `crossjs/es/core-js` only when broad, current-realm global installation is explicitly desired. Prefer focused `crossjs/es/*` modules for selective compatibility.
 
-Use `crossjs/es/core-js` only when broad, realm-global compatibility is explicitly desired. Its installer patches the current `globalThis`; it cannot install into an arbitrary realm. Prefer focused `crossjs/es/*` feature modules for selective compatibility.
+## Contribution rules
 
-### Contribution rules
+- Add or improve one specification feature at a time.
+- Keep CommonJS canonical and regenerate ESM with `npm run generate`.
+- Test native-present and fallback behavior separately.
+- Link features to normative ECMAScript clauses and relevant Test262 coverage.
+- Mark a feature partial until its tested behavior covers the intended normative surface.
+- Do not copy upstream core-js implementation fragments into CrossJS modules.
 
-- Add or improve one spec feature at a time; avoid expanding broad `classic` aggregates.
-- Keep the CJS module canonical and regenerate its ESM counterpart with `npm run generate`.
-- Add native-presence detection separately from behavioral conformance tests.
-- Link every feature to its normative ECMAScript clause and Test262 directory in `compatibility.json`.
-- Mark a feature `partial` until the tested behavior covers the intended normative surface.
-- Do not copy core-js implementation fragments into CrossJS modules. Reimplement against the specification and cite the relevant Test262 coverage instead.
-
-Cross-platform helpers belong in `src/util`; browser and Node adapters belong in their respective components.
+Shared algorithms and data structures belong in `src/util`; browser and Node adapters belong in their respective components. The wider data/compute architecture does not change the ES component's scope as a focused ECMAScript compatibility layer. See the [source layout](../../../docs/SOURCE-LAYOUT.md).

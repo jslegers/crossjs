@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "product": "LuciadRIA",
+  "targetRelease": "2026.1",
+  "language": "JavaScript and TypeScript",
+  "scope": "Complete public LuciadRIA API: documented modules, classes, interfaces, functions, enums, constructors, overloads, events, factories, model/view/controller APIs, data connectors and visualization capabilities.",
+  "inventoryStatus": "domain-inventory-only",
+  "symbolInventoryStatus": "not-yet-enumerated",
+  "implementationStatus": "planned",
+  "implementationPolicy": "Clean-room API and behavioral compatibility based on public documentation and observable contracts. Do not copy proprietary implementation code or require the commercial Luciad runtime as a CrossJS dependency.",
+  "architecturalPolicy": "Maintain a canonical CrossJS geospatial model and separate LuciadRIA compatibility facades. Do not equate Luciad Feature/Shape/Layer/RIAMap types with CrossJS geometry, scene graph or renderer internals.",
+  "officialReference": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/documentation.html",
+  "officialReferences": [
+    {
+      "area": "API reference",
+      "url": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/"
+    },
+    {
+      "area": "Documentation components",
+      "url": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/components.html"
+    },
+    {
+      "area": "MVC architecture",
+      "url": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/articles/tutorial/architecture/architecture.html"
+    },
+    {
+      "area": "Models",
+      "url": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/articles/tutorial/models/model_introduction.html"
+    },
+    {
+      "area": "Layers",
+      "url": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/articles/tutorial/view/layer_introduction.html"
+    }
+  ],
+  "separateProductScopes": [
+    {
+      "product": "LuciadRIA Toolbox",
+      "status": "separate-inventory-required",
+      "notes": "Toolbox packages and samples are not silently included in LuciadRIA core API parity."
+    },
+    {
+      "product": "LuciadFusion services and APIs",
+      "status": "separate-inventory-required",
+      "notes": "Server-side service APIs and connectors are separate from the browser-side LuciadRIA API."
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "luciad.core.mvc",
+      "area": "Core architecture",
+      "scope": "Model-view-controller contracts, lifecycle, model descriptors, view state, controllers, event and error contracts.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.model.feature",
+      "area": "Feature data models",
+      "scope": "FeatureModel, Store, Feature, properties, metadata, querying, filtering, CRUD, observation and streaming.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.model.raster",
+      "area": "Raster models",
+      "scope": "RasterImageModel, RasterTileSetModel, raster structures, tile addressing, image decoding and raster metadata.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.model.elevation",
+      "area": "Elevation and terrain",
+      "scope": "Elevation models, terrain sampling, tiled elevation, vertical references and terrain integration.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.model.tiles",
+      "area": "Vector and raster tiles",
+      "scope": "VectorTileSetModel, RasterTileSetModel, tile structures, LOD, tile caches and model lifecycle.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.geometry.shapes",
+      "area": "Geometry and shapes",
+      "scope": "Point, bounds, polyline, polygon, circles, ellipses, arcs, buffers, compound geometries and shape utilities.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.geometry.operations",
+      "area": "Geometry operations",
+      "scope": "Intersection, union, difference, containment, distance, simplification and topology operations exposed by LuciadRIA and its geometry package.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.spatial.references",
+      "area": "Coordinate references and geodesy",
+      "scope": "CoordinateReference, geodetic and Cartesian references, datums, topocentric references, transformations, projections, units and coordinate formatting.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.view.map",
+      "area": "Map and view",
+      "scope": "RIAMap, 2D/3D views, Cartesian/vertical/profile/timeline views, view state, bounds, scale and viewport behavior.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.view.navigation",
+      "area": "Navigation and camera",
+      "scope": "MapNavigator, camera configuration, fit/zoom/pan/rotate/tilt, animation and view synchronization.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.view.layers",
+      "area": "Layers and layer trees",
+      "scope": "Layer, FeatureLayer, raster/vector/tileset layers, layer groups, visibility, ordering, scale ranges and layer-tree events.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.visualization.painters",
+      "area": "Painting and styling",
+      "scope": "FeaturePainter, paint representations, styles, icons, meshes, line/fill styles, PBR materials, labels, decluttering and SLD/SE mapping.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.interaction.controllers",
+      "area": "Interaction and controllers",
+      "scope": "Navigation, selection, editing, creation, measurement, snapping, gestures, keyboard/pointer/touch interaction and custom controllers.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.visualization.analytics",
+      "area": "Visual analytics",
+      "scope": "Clustering, heat maps, filtering, track/trajectory rendering, temporal simulation, swipe/flicker comparison and dynamic styling.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.formats.vector",
+      "area": "Vector formats and services",
+      "scope": "GeoJSON, GML, KML, WFS, OGC filters, custom feature decoders, encoders and stores.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.formats.raster",
+      "area": "Raster formats and services",
+      "scope": "WMS, WMTS, georeferenced raster images, GeoTIFF integration, Azure Maps, Bing, HERE, OpenStreetMap and custom raster models.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.visualization.3d",
+      "area": "3D tiles, meshes and point clouds",
+      "scope": "3D Tiles, tiled meshes, point clouds, LAS/LAZ integrations, reality meshes, Draco/WebP/CRN/KTX2 decoding, PBR, shadows and large-scale metadata.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.visualization.panorama",
+      "area": "Panoramas and video",
+      "scope": "360-degree panoramas, panoramic video, terrain integration, measurement and multi-dataset workflows.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.visualization.gaussian-splatting",
+      "area": "Gaussian splatting",
+      "scope": "Gaussian splat data models, loading, rendering, styling and integration with map views (2026.1 documentation scope).",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.symbology",
+      "area": "Symbology and tactical graphics",
+      "scope": "SLD/SE and supported defense symbology, symbol styling, graphics stroking, MGRS grids and NVG exchange where part of the selected LuciadRIA product tier.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.integration.typescript",
+      "area": "TypeScript and module integration",
+      "scope": "Public declarations, generic types, module paths, package entry points, build integration and documented API version compatibility.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    },
+    {
+      "id": "luciad.lifecycle.events",
+      "area": "Events, errors and lifecycle",
+      "scope": "Public event names, event ordering, readiness promises, disposal, cancellation, error types and asynchronous lifecycle behavior.",
+      "status": "planned",
+      "implementation": [],
+      "tests": [],
+      "runtimeRequirements": [
+        "Browser JavaScript/TypeScript runtime",
+        "DOM and graphics capabilities required by the specific view or layer"
+      ],
+      "evidence": "Official documentation domain identified; public symbols and behavior not yet enumerated or implemented."
+    }
+  ]
+}

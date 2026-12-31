@@ -1,0 +1,81 @@
+# Canonical dtype and memory contract
+
+CrossJS uses one dtype registry for its numerical storage, multidimensional arrays and nullable numeric columns. The registry is deliberately independent of NumPy, Arrow, WebGPU and other external runtimes.
+
+## Canonical dtype registry
+
+`util/dtype` exports:
+
+- `NUMERIC_DTYPES`: immutable mapping from numeric dtype names to their typed-array constructors.
+- `DTYPE_INFO`: immutable descriptors for numeric and primitive logical types.
+- `getDTypeInfo(name)`: retrieve a validated descriptor or throw for an unknown dtype.
+- `isNumericDType(name)`: distinguish types backed by `NumericStorage`.
+- `dtypeForTypedArray(view)`: map a supported typed-array constructor to its canonical dtype.
+- `inferNumericDType(value, fallback)`: infer a supported numeric dtype, with an explicit validated fallback.
+
+Numeric dtypes currently supported by `NumericStorage` and `NDArray` are `float64`, `float32`, `int32`, `uint32`, `int16`, `uint16`, `int8`, `uint8` and `uint8clamped`. Logical table-column types include `bigint`, `string`, `boolean`, `date` and `mixed`. The latter are not silently coerced into numeric storage.
+
+## Memory metadata
+
+The shared contract distinguishes:
+
+- **Memory domain:** `host` for ordinary `ArrayBuffer` storage and `shared` for `SharedArrayBuffer` storage.
+- **Ownership:** `owned`, `borrowed` or `shared`. This describes the CrossJS storage wrapper's relationship to its backing allocation; it is not a claim that external producers have no other references.
+- **Read-only state:** a CrossJS access contract. JavaScript typed arrays do not provide general immutable memory, so external mutation of a borrowed buffer remains possible.
+- **Contiguity and alignment:** `NumericStorage` is a contiguous typed-array span; `alignment` reports whether its byte offset satisfies the element alignment. `NDArray` separately exposes shape, element strides and offset, and may be non-contiguous.
+- **Lifetime:** views retain their backing storage object, but CrossJS cannot revoke arbitrary external references or prevent a transferred `ArrayBuffer` from being detached. Callers must keep borrowed/shared buffers valid for the duration of their use.
+
+`NumericStorage`, `NDArray` and numeric `Column` expose memory-domain and ownership metadata. A `ValueColumn` stores JavaScript values and reports host/owned storage; it is not a typed numeric view.
+
+## Interchange rules
+
+- Views preserve dtype and share storage unless an operation explicitly requests a copy.
+- Dtype changes require an explicit conversion or newly allocated storage; a dtype label never reinterprets an existing buffer.
+- Nullable numeric columns keep null validity separate from numeric payloads. A payload value such as `NaN` remains distinct from `null`.
+- Shared memory is reported as `shared`; it is not automatically thread-safe. Synchronization remains the caller's responsibility.
+- Device memory (WebGPU, CUDA, etc.) is not represented as host storage. Future device adapters must expose transfers and synchronization explicitly rather than mislabeling device buffers as zero-copy host views.
+
+## Compatibility and scope
+
+This milestone centralizes the current CrossJS dtype vocabulary and host/shared memory metadata. It does not claim complete NumPy dtype semantics, arbitrary precision numerical storage, Arrow IPC, GPU memory ownership, or automatic lifetime management. New external adapters should map their richer type systems onto this registry only when semantics are lossless; otherwise they must retain explicit adapter-specific metadata.
+
+
+## Elementwise array operations
+
+`NDArray` binary elementwise operations support NumPy-style trailing-axis broadcasting for numeric arrays and scalar numbers. The implementation aligns operand strides with the broadcast output shape and reads directly from the original views; it does not need to materialize expanded broadcast operands.
+
+`add`, `subtract`, `multiply` and `divide` accept an optional `{ dtype }` option to choose the allocated output dtype. For compatibility, the default output dtype remains `float64`. Selecting a narrower or integer dtype is an explicit conversion and follows the destination typed-array's normal assignment semantics. Broadcast views themselves remain read-only.
+
+
+## Numeric promotion policy
+
+`promoteNumericDTypes(...dtypes)` exposes a deterministic CrossJS numeric promotion policy. It preserves integer signedness where representable, widens mixed signed/unsigned operands when a supported signed type can represent both domains, and uses `float64` when the current typed-array registry has no safe wider integer representation. Floating-point combinations remain `float32` only when the integer operand is at most 16 bits; wider integer domains promote to `float64`. `uint8clamped` participates as an unsigned 8-bit dtype.
+
+`NDArray.add`, `subtract`, `multiply` and `divide` accept `{ dtype: 'promote' }` to opt into this policy. The legacy default remains `float64`, and an explicit concrete dtype continues to request destination typed-array conversion semantics. This is intentionally a bounded CrossJS policy, not full NumPy scalar/weak-type promotion or a universal casting lattice. Nullability remains a separate Column validity-mask concern; numeric `NDArray` does not encode null values.
+
+
+## Numeric casting policy
+
+`canCastNumericDType(source, target, casting)` reports whether a conversion is permitted at the dtype level. Supported policies:
+
+- `no`: only identical dtypes.
+- `safe`: destination represents the complete source dtype domain without loss. Integer-to-float conversions are safe only when the destination mantissa can represent every source integer exactly.
+- `same-kind`: integer-to-integer, integer-to-float, and float-to-float conversions; float-to-integer is rejected.
+- `unsafe`: any supported numeric dtype pair; conversion follows JavaScript typed-array assignment semantics, including truncation, wraparound and Uint8ClampedArray clamping.
+
+`castNumericArray(values, target, { sourceDType, casting })` materializes the requested destination typed array after applying the dtype-level policy. `NDArray.astype()` applies the same rules while reading strided views in logical order. `Column.astype()` carries the null validity mask independently of its numeric payload, so a `null` remains null and a numeric `NaN` remains a valid NaN. These policies are dtype-level: `safe` guarantees that every value in the source dtype's representable domain fits, rather than inspecting a particular data sample.
+
+
+## Null, missing and NaN semantics
+
+Numeric `Column` values use two independent validity masks:
+
+- `null` is an explicit null and contributes to `nullCount`.
+- `undefined` is a missing value and contributes to `missingCount`.
+- `NaN` is an ordinary, valid floating-point payload; it is neither null nor missing.
+
+`Column.get()`, `toArray()`, slicing, filtering, casting and JSON round-trips preserve these three states. `Column.astype()` converts only valid numeric payloads and carries both masks unchanged. Setting a cell to `null`, `undefined` or a number updates the corresponding validity state.
+
+A numeric column containing null or missing values cannot be converted to an `NDArray` without an explicit `{ nulls: 'zero' }` policy. Arrow's primitive validity bitmap has only one invalid state, so CrossJS rejects Arrow buffer/chunked/batch export when a column contains missing values rather than silently collapsing missing into null. Consumers that need Arrow export should make that normalization explicit before export.
+
+Numeric casting policies are additionally checked against independent NumPy `can_cast` reference cases in `conformance/numeric-casting/reference-fixtures.json`. This is a targeted dtype-level conformance set, not a claim of complete NumPy casting parity.

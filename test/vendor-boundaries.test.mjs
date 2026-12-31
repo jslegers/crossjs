@@ -1,51 +1,40 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const linkedQlSource = fileURLToPath(new URL('../vendor/node_modules/@linked-db/linked-ql/src/', import.meta.url));
-const postgresDependencies = new Set(["pg","pg-cursor","pg-logical-replication","pg-cloudflare","pg-connection-string","pg-pool","pg-protocol","pg-types","pgpass","eventemitter2","pg-int8","postgres-array","postgres-bytea","postgres-date","postgres-interval","split2","xtend"]);
+const vendorManifest = JSON.parse(readFileSync(new URL('../vendor/package.json', import.meta.url), 'utf8'));
+const forbiddenPackages = [
+    '@linked-db/linked-ql',
+    'mariadb',
+    'mysql',
+    'mysql2',
+    'pg',
+    'pg-cursor',
+    'pg-logical-replication'
+];
 
-function collectJavaScriptFiles(directory) {
-    return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-        const path = join(directory, entry.name);
-        return entry.isDirectory()
-            ? collectJavaScriptFiles(path)
-            : entry.isFile() && /\.m?js$/.test(entry.name) ? [path] : [];
-    });
-}
-
-function collectBareImports(source) {
-    const imports = [];
-    const pattern = /(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)['"]([^'"]+)['"]/g;
-    for (const match of source.matchAll(pattern)) {
-        const specifier = match[1];
-        const packageName = specifier.startsWith('@')
-            ? specifier.split('/').slice(0, 2).join('/')
-            : specifier.split('/')[0];
-        if (postgresDependencies.has(packageName)) imports.push(packageName);
-    }
-    return imports;
-}
-
-test('LinkedQL PostgreSQL driver dependencies stay inside the PostgreSQL implementation', () => {
-    const files = collectJavaScriptFiles(linkedQlSource);
-    const found = new Set();
-
-    for (const file of files) {
-        const imports = collectBareImports(readFileSync(file, 'utf8'));
-        if (!imports.length) continue;
-
-        const relativePath = relative(linkedQlSource, file).split(sep).join('/');
-        assert.ok(
-            relativePath.startsWith('clients/postgres/'),
-            `PostgreSQL dependency imported outside the PostgreSQL boundary: ${relativePath} (${imports.join(', ')})`
+test('SQL clients and query libraries are excluded from staged vendor dependencies', () => {
+    for (const name of forbiddenPackages) {
+        assert.equal(
+            Object.hasOwn(vendorManifest.dependencies || {}, name),
+            false,
+            `${name} must not be a staged vendor dependency`
         );
-        for (const dependency of imports) found.add(dependency);
     }
+});
 
-    assert.deepEqual(
-        [...found].sort(), [], 'LinkedQL must use the CrossJS PostgreSQL runtime adapter.'
-    );
+test('the repository contains no PostgreSQL runtime, driver tree or build integration', () => {
+    assert.equal(existsSync(new URL('../src/web/database/postgress/', import.meta.url)), false);
+    assert.equal(existsSync(new URL('../scripts/build-postgres-runtime.mjs', import.meta.url)), false);
+    const packageJSON = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+    assert.equal(packageJSON.scripts['build:postgres-runtime'], undefined);
+    assert.doesNotMatch(packageJSON.scripts['test:vendor'], /postgres/i);
+    assert.deepEqual(packageJSON.dependencies || {}, {});
+    assert.deepEqual(packageJSON.optionalDependencies || {}, {});
+});
+
+test('native node:sqlite compatibility remains part of the Node API surface', () => {
+    assert.equal(existsSync(new URL('../src/node/sqlite.cjs', import.meta.url)), true);
+    assert.equal(existsSync(new URL('../src/node/sqlite.mjs', import.meta.url)), true);
+    assert.equal(existsSync(new URL('../types/node-sqlite.d.ts', import.meta.url)), true);
 });

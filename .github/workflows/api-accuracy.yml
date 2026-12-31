@@ -30,3 +30,26 @@ jobs:
           npm run docs:web
           node scripts/verify-generated-docs.cjs
       - run: npm run test:api
+      - name: Verify public API traceability matrix
+        run: npm run test:traceability
+
+  browser-api-parity:
+    name: Browser API parity (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build generated browser modules
+        run: npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf
+      - name: Install browser engine
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Probe browser-conditioned package exports
+        run: npm run test:api:browser -- ${{ matrix.browser }}

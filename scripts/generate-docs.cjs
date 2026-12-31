@@ -62,7 +62,23 @@ api += '`mkdir`, `mkdtemp`, `readdir`, `opendir`, `stat`, `lstat`, `statfs`, `fs
 api += 'File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `wx`, `wx+`, `ax`, `ax+`). Directory handles expose `read`, `readSync`, `close`, `closeSync`, and async iteration. Unsupported native `fs` behavior is explicitly listed in the README.\n';
 const pkg = require(path.join(root, 'package.json'));
 api += '## Package subpath exports\n\n| Import | CommonJS / ESM target |\n|---|---|\n';
-for (const [name, target] of Object.entries(pkg.exports || {})) { const values = typeof target === 'string' ? [target] : Object.entries(target).filter(([k,v]) => ['require','import','types','default','browser'].includes(k) && typeof v === 'string').map(([k,v]) => `${k}: \`${v}\``); api += `| \`${name}\` | ${values.join('<br>')} |\n`; }
+function flattenExportTargets(target, conditions = []) {
+  if (typeof target === 'string') {
+    const prefix = conditions.length ? conditions.join(' > ') + ': ' : '';
+    return [prefix + '`' + target + '`'];
+  }
+  if (Array.isArray(target)) {
+    return target.flatMap((value, index) => flattenExportTargets(value, conditions.concat('fallback ' + (index + 1))));
+  }
+  if (!target || typeof target !== 'object') return [];
+  return Object.entries(target).flatMap(([condition, value]) => flattenExportTargets(value, conditions.concat(condition)));
+}
+for (const [name, target] of Object.entries(pkg.exports || {})) {
+  const values = flattenExportTargets(target);
+  api += `| \`${name}\` | ${values.join('<br>')} |\n`;
+}
+api += '\n## External compatibility inventories\n\n- **LuciadRIA:** complete public JavaScript/TypeScript API compatibility is a planned target; no Luciad-specific package export or implementation is currently shipped. See [LuciadRIA compatibility inventory](./LUCIAD-API-COMPATIBILITY.md).\n';
+api += '- **Numerical, scientific and ML ecosystems:** Transformers.js, PyTorch, NumPy, pandas, SciPy, scikit-learn, Polars, Apache Arrow, ONNX Runtime and WebGPU are tracked as explicit interoperability targets, not wholesale reimplementations. See [the interoperability architecture](./COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) and [machine-readable ecosystem matrix](../conformance/interoperability-ecosystems.json).\n';
 fs.writeFileSync(path.join(root, 'docs', 'API.md'), api);
 const rows = db.features.slice().sort((a,b) => a.id.localeCompare(b.id)).map(f => `| \`${f.id}\` | ${f.domain} | ${f.status} | ${f.detection || 'unspecified'} |`);
 const webManifest = fs.readFileSync(path.join(root, 'src/web/api-manifest.js'), 'utf8');
@@ -74,6 +90,6 @@ const esRows = db.features.filter(feature => feature.domain === 'ecmascript').so
   const test262 = feature.test262 ? '[`' + feature.test262.directory + '`](https://github.com/tc39/test262/tree/' + test262Commit + '/' + feature.test262.directory + ')' : '—';
   return '| `' + feature.id + '` | ' + edition + ' | [specification](' + feature.spec + ') | `' + feature.module + '` | ' + test262 + ' |';
 });
-const featureDoc = '# Feature registry\n\n| Feature | Domain | Status | Detection |\n|---|---|---|---|\n' + rows.join('\n') + '\n\nDetection describes native capability probing, not standards conformance. Node entries require a detected Node runtime; `es.core-js` checks its bundle marker; planned entries have no detector.\n\n## ECMAScript standards mapping\n\nEach entry links its edition, normative specification clause, maintained CommonJS implementation and (where currently exercised) pinned Test262 directory. Grouped legacy modules intentionally remain marked partial; the mapping does not imply full edition coverage.\n\n| Feature | Edition | Normative reference | Implementation | Test262 |\n|---|---|---|---|---|\n' + esRows.join('\n') + '\n\n## Integrated Web API surface\n\n' + webSymbols.map(name => '- `' + name + '`').join('\n') + '\n\nThe Web symbols above are public API entry points, not a claim of full standards conformance. See src/web/docs/COMPATIBILITY.md and the README for limits.\n';
+const featureDoc = '# Feature registry\n\n| Feature | Domain | Status | Detection |\n|---|---|---|---|\n' + rows.join('\n') + '\n\nDetection describes native capability probing, not standards conformance. Node entries require a detected Node runtime; `es.core-js` checks its bundle marker; planned entries have no detector.\n\n## ECMAScript standards mapping\n\nEach entry links its edition, normative specification clause, maintained CommonJS implementation and (where currently exercised) pinned Test262 directory. Grouped legacy modules intentionally remain marked partial; the mapping does not imply full edition coverage.\n\n| Feature | Edition | Normative reference | Implementation | Test262 |\n|---|---|---|---|---|\n' + esRows.join('\n') + '\n\n## Integrated Web API surface\n\n' + webSymbols.map(name => '- `' + name + '`').join('\n') + '\n\nThe Web symbols above are public API entry points, not a claim of full standards conformance. See src/web/docs/COMPATIBILITY.md and the README for limits.\n\n## External ecosystem API targets\n\n- **LuciadRIA:** complete public JavaScript/TypeScript API compatibility is a planned target, tracked separately from the ES/Node/Web feature registry. No Luciad-specific implementation is currently shipped. See docs/LUCIAD-API-COMPATIBILITY.md.\n';
 fs.writeFileSync(path.join(root, 'FEATURES.md'), featureDoc);
 console.log(`Generated ${entries.length} JSDoc API entries, ${Object.keys(pkg.exports || {}).length} package exports, ${rows.length} core feature records and ${webSymbols.length} Web API symbols.`);

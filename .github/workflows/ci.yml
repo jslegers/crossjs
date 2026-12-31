@@ -143,6 +143,19 @@ jobs:
           name: browser-quality-${{ matrix.browser }}
           path: reports/
           if-no-files-found: ignore
+  transformersjs-runtime:
+    needs: documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Install Transformers.js as an ephemeral test dependency
+        run: npm install --no-save --package-lock=false @huggingface/transformers
+      - name: Run real Transformers.js tensor interoperability tests
+        run: node --test test/util/ml-transformersjs-runtime.test.mjs
   runtimes:
     needs: documentation
     runs-on: ubuntu-24.04

@@ -6,7 +6,7 @@
 - **License:** MIT
 - **Location:** `vendor/node_modules/undici/`
 - **Used for:** Node.js HTTP adapters and the embedded llhttp WASM implementation.
-- The complete package source and license are retained under the vendor directory and loaded directly by CrossJS.
+- The complete package source and license are retained under the vendor directory and loaded lazily by the Node-specific HTTP/WebSocket adapter path when native host transports are unavailable. Browser entry points do not load this Node-only transport.
 
 ### Dawn Node WebGPU 0.6.2 — https://github.com/dawn-gpu/node-webgpu
 - **Wrapper license:** BSD-3-Clause (Dawn & Tint Authors)
@@ -17,7 +17,7 @@
 ### GPU.js 2.24.2 — https://github.com/gpujs/gpu.js
 - **License:** MIT
 - **Location:** `src/util/gpu/vendor.js`
-- **Used for:** Bundled GPU compute kernels with CPU, WebGL, WebGL2, WebGPU and WebAssembly backends where supported by the host.
+- **Used for:** Bundled GPU.js kernels with CPU, WebGL and WebGL2 execution paths where supported by the host. This adapter is distinct from CrossJS's WebGPU integration and does not provide a general CrossJS numerical-kernel backend.
 - The runtime is loaded from CrossJS source; no consumer-installed `gpu.js` package is required.
 
 ### gpu-mock.js 1.4.1 — https://github.com/gpujs/gpu-mock.js

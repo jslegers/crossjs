@@ -1,0 +1,758 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { NumericStorage, NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType, promoteNumericDTypes, canCastNumericDType, castNumericArray } from '../../src/util/storage.mjs';
+import { Column } from '../../src/util/column.mjs';
+import { NDArray } from '../../src/util/nd-array.mjs';
+import { Table } from '../../src/util/table.mjs';
+
+const require = createRequire(import.meta.url);
+const { Table: commonjsTable } = require('../../src/util/table.cjs');
+const commonjsDType = require('../../src/util/dtype.cjs');
+const commonjsStorage = require('../../src/util/storage.cjs');
+const { Column: commonjsColumn } = require('../../src/util/column.cjs');
+const { NDArray: commonjsNDArray } = require('../../src/util/nd-array.cjs');
+
+test('canonical dtype registry is shared by storage and NDArray', () => {
+  assert.equal(NumericStorage.from(new Uint16Array([1])).dtype, 'uint16');
+  const typed = new Int16Array([1]);
+  const inferred = NDArray.from(typed, [1]);
+  assert.equal(inferred.dtype, 'int16');
+  assert.equal(inferred.data, typed);
+  assert.equal(dtypeForTypedArray(new Uint8ClampedArray(1)), 'uint8clamped');
+  assert.equal(inferNumericDType(new Float32Array(1)), 'float32');
+  assert.equal(isNumericDType('float64'), true);
+  assert.equal(isNumericDType('string'), false);
+  assert.equal(getDTypeInfo('uint16').bytesPerElement, 2);
+  assert.equal(DTYPE_INFO.boolean.kind, 'boolean');
+  assert.throws(() => getDTypeInfo('not-a-dtype'), /unsupported dtype/);
+  assert.equal(Object.isFrozen(NUMERIC_DTYPES), true);
+  assert.equal(Object.isFrozen(DTYPE_INFO), true);
+  assert.equal(commonjsDType.getDTypeInfo('int32').bytesPerElement, 4);
+  assert.equal(commonjsStorage.getDTypeInfo, commonjsDType.getDTypeInfo);
+  assert.equal(commonjsStorage.NUMERIC_DTYPES, commonjsDType.NUMERIC_DTYPES);
+  assert.equal(commonjsDType.dtypeForTypedArray(new BigInt64Array(1)), undefined);
+  const foreign = runInNewContext('new Int16Array([7, 8])');
+  assert.equal(dtypeForTypedArray(foreign), 'int16');
+  assert.equal(inferNumericDType(foreign), 'int16');
+  assert.equal(commonjsDType.dtypeForTypedArray(foreign), 'int16');
+  assert.equal(NDArray.from(foreign, [2]).dtype, 'int16');
+  assert.deepEqual(NDArray.from(foreign, [2]).toArray(), [7, 8]);
+  const foreignStorage = new NumericStorage(foreign);
+  assert.equal(foreignStorage.dtype, 'int16');
+  assert.equal(foreignStorage.ownership, 'owned');
+  assert.deepEqual(Array.from(foreignStorage.data), [7, 8]);
+});
+
+test('storage, NDArray and columns expose consistent memory-domain and ownership metadata', () => {
+  const buffer = new SharedArrayBuffer(16);
+  const storage = new NumericStorage(buffer, { dtype: 'float32' });
+  const array = new NDArray(storage, [4]);
+  const column = Column.fromNDArray(array);
+  assert.equal(storage.memoryDomain, 'shared');
+  assert.equal(array.memoryDomain, 'shared');
+  assert.equal(column.memoryDomain, 'shared');
+  assert.equal(storage.ownership, 'shared');
+  assert.equal(array.ownership, 'shared');
+  assert.equal(column.ownership, 'shared');
+  assert.equal(storage.contiguous, true);
+  assert.equal(storage.alignment, true);
+  assert.equal(array.alignment, true);
+  assert.equal(array.isContiguous(), true);
+  const ordinary = new NumericStorage(new Float64Array([1]));
+  assert.equal(ordinary.memoryDomain, 'host');
+  assert.equal(ordinary.ownership, 'borrowed');
+  const owned = NumericStorage.allocate(2, { dtype: 'int32' });
+  assert.equal(new NumericStorage(owned).ownership, 'owned');
+  assert.equal(new NumericStorage(owned, { copy: true }).ownership, 'owned');
+});
+
+test('NumericStorage honors copy for raw buffers and reports ownership accurately', () => {
+  const source = new ArrayBuffer(8);
+  new Float64Array(source)[0] = 4;
+  const borrowed = new NumericStorage(source, { dtype: 'float64' });
+  const copied = new NumericStorage(source, { dtype: 'float64', copy: true });
+  assert.equal(borrowed.buffer, source);
+  assert.notEqual(copied.buffer, source);
+  assert.equal(borrowed.ownership, 'borrowed');
+  assert.equal(copied.ownership, 'owned');
+  assert.equal(copied.data[0], 4);
+});
+
+test('NumericStorage wraps typed arrays without copying and clones explicitly',()=>{
+ const source=new Float32Array([1,2,3]),storage=new NumericStorage(source);
+ assert.equal(storage.data,source);
+ const copy=storage.clone(); assert.notEqual(copy.data,source); copy.data[0]=8; assert.equal(source[0],1);
+});
+test('NumericStorage transferable descriptor round-trips safely',()=>{
+ const storage=new NumericStorage(new Uint16Array([5,6,7]));
+ const {descriptor,transferList}=storage.toTransferable();
+ assert.equal(transferList.length,1); assert.notEqual(descriptor.buffer,storage.buffer);
+ assert.deepEqual(Array.from(NumericStorage.fromTransferable(descriptor).data),[5,6,7]);
+});
+test('Column distinguishes null from NaN and shares nullable mask on slices',()=>{
+ const column=Column.from([1,null,NaN,4],{dtype:'float32',name:'sample'});
+ assert.equal(column.nullCount,1); assert.equal(column.get(1),null); assert.ok(Number.isNaN(column.get(2)));
+ const slice=column.slice(1,4,2); assert.deepEqual(slice.toArray(),[null,4]); slice.set(0,2); assert.equal(column.get(1),2);
+});
+test('Column and NDArray share one backing NumericStorage',()=>{
+ const array=NDArray.from([2,3,4],[3],{dtype:'float32'}),column=Column.fromNDArray(array);
+ assert.equal(column.storage,array.storage); column.set(1,10); assert.equal(array.get(1),10);
+ assert.equal(column.toNDArray().storage,array.storage);
+});
+test('Column null conversion requires an explicit fill policy',()=>{
+ const column=Column.from([1,null,3]); assert.throws(()=>column.toNDArray(),/contains nulls/);
+ assert.deepEqual(column.toNDArray({nulls:'zero',fillValue:-1}).toArray(),[1,-1,3]);
+});
+
+test('NDArray preserves read-only storage guarantees across views',()=>{
+ const storage=new NumericStorage(new Float64Array([1,2]),{readonly:true});
+ const array=new NDArray(storage,[2]);
+ assert.equal(array.readonly,true);
+ assert.throws(()=>array.set(9,0),/read-only/);
+ assert.equal(array.transpose().readonly,true);
+ assert.throws(()=>array.transpose().set(9,0),/read-only/);
+});
+
+test('NumericStorage copies an existing storage without changing its dtype',()=>{
+ const source=new NumericStorage(new Float32Array([1.5,2.5]));
+ const copy=NumericStorage.from(source,{copy:true});
+ assert.equal(copy.dtype,'float32');
+ assert.notEqual(copy.data,source.data);
+ assert.deepEqual(Array.from(copy.data),[1.5,2.5]);
+});
+
+
+test('NDArray maps and reduces logical view elements in iteration order',()=>{
+ const source=NDArray.from([1,2,3,4,5,6],[2,3]);
+ const transposed=source.transpose();
+ assert.deepEqual(transposed.map(value=>value*2).toArray(),[[2,8],[4,10],[6,12]]);
+ assert.equal(transposed.sum(),21);
+ assert.equal(transposed.mean(),3.5);
+ assert.equal(transposed.min(),1);
+ assert.equal(transposed.max(),6);
+ assert.equal(transposed.reduce((a,b)=>a+b,10),31);
+});
+
+test('NDArray arithmetic broadcasts scalars and trailing dimensions',()=>{
+ const matrix=NDArray.from([1,2,3,4,5,6],[2,3]);
+ const row=NDArray.from([10,20,30],[3]);
+ assert.deepEqual(matrix.add(row).toArray(),[[11,22,33],[14,25,36]]);
+ assert.deepEqual(matrix.subtract(1).toArray(),[[0,1,2],[3,4,5]]);
+ assert.deepEqual(matrix.multiply(2).toArray(),[[2,4,6],[8,10,12]]);
+ assert.deepEqual(matrix.divide(2).toArray(),[[0.5,1,1.5],[2,2.5,3]]);
+ assert.throws(()=>matrix.add(NDArray.from([1,2],[2])),/broadcast-compatible/);
+});
+
+
+test('NDArray broadcasts scalar and zero-sized dimensions',()=>{
+ const scalar=NDArray.from([2],[]);
+ assert.deepEqual(scalar.add(NDArray.from([1,3],[2])).toArray(),[3,5]);
+ const empty=NDArray.zeros([0,3]);
+ assert.deepEqual(empty.add(NDArray.from([1,2,3],[3])).toArray(),[]);
+ assert.equal(empty.sum(),0);
+ assert.ok(Number.isNaN(empty.mean()));
+ assert.ok(Number.isNaN(empty.min()));
+ assert.ok(Number.isNaN(empty.max()));
+});
+
+
+function registerTableSuite(label, Table, Column) {
+test(label + ': Table builds a named columnar schema from rows and columns',()=>{
+ const table=Table.fromRows([
+  {x:1,y:10},{x:2,y:null},{x:3,y:30}
+ ],{dtypes:{x:'int32',y:'float32'}});
+ assert.deepEqual(table.names,['x','y']);
+ assert.equal(table.rowCount,3);
+ assert.equal(table.columnCount,2);
+ assert.deepEqual(table.row(1),{x:2,y:null});
+ assert.equal(table.get(-1,'x'),3);
+ assert.equal(table.column('y').dtype,'float32');
+ const fromColumns=Table.fromColumns({x:[4,5],y:[40,50]});
+ assert.deepEqual(fromColumns.toRows(),[{x:4,y:40},{x:5,y:50}]);
+});
+
+test(label + ': Table projections, slices and column additions preserve shared views',()=>{
+ const source=Column.from([1,2,3,4],{name:'x'});
+ const table=Table.fromColumns({x:source,y:[10,20,30,40]});
+ const projected=table.select(['x']);
+ assert.equal(projected.column('x').storage,source.storage);
+ const sliced=table.slice(1,4,2);
+ assert.deepEqual(sliced.toRows(),[{x:2,y:20},{x:4,y:40}]);
+ sliced.column('x').set(0,22);
+ assert.equal(source.get(1),22);
+ const extended=table.withColumn('z',[100,200,300,400]);
+ assert.deepEqual(extended.names,['x','y','z']);
+ assert.equal(extended.get(2,'z'),300);
+ assert.deepEqual(extended.drop('y').names,['x','z']);
+ assert.deepEqual(extended.rename({z:'score'}).names,['x','y','score']);
+});
+
+test(label + ': Table filters rows and preserves empty-table schema',()=>{
+ const table=Table.fromRows([{x:1,y:null},{x:2,y:20},{x:3,y:30}]);
+ const filtered=table.filter((row)=>row.x>1);
+ assert.deepEqual(filtered.toRows(),[{x:2,y:20},{x:3,y:30}]);
+ const empty=table.filter(()=>false);
+ assert.equal(empty.rowCount,0);
+ assert.deepEqual(empty.names,['x','y']);
+ assert.deepEqual(empty.column('x').toArray(),[]);
+});
+
+test(label + ': Table JSON round-trip and schema validation',()=>{
+ const table=Table.fromRows([{x:1,y:null},{x:2,y:3}]);
+ const restored=Table.fromJSON(table.toJSON());
+ assert.deepEqual(restored.toRows(),table.toRows());
+ assert.throws(()=>Table.fromRows([{x:1},{y:2}]),/same columns/);
+ assert.throws(()=>Table.fromColumns({x:[1,2],y:[3]}),/same length/);
+ assert.throws(()=>table.column('missing'),/unknown column/);
+});
+
+
+test(label + ': Table preserves row counts for empty schemas',()=>{
+ const table=Table.fromRows([{},{}]);
+ assert.equal(table.rowCount,2);
+ assert.equal(table.columnCount,0);
+ assert.deepEqual(table.toRows(),[{},{}]);
+});
+
+
+test(label + ': Table grouping, null-aware aggregation, sorting and distinct preserve order',()=>{
+ const table=Table.fromRows([{team:1,score:10},{team:2,score:null},{team:1,score:30},{team:2,score:20}]);
+ assert.deepEqual(table.groupBy('team').map(group=>group.key),[1,2]);
+ assert.deepEqual(table.aggregate({total:{column:'score',op:'sum'},count:{column:'score',op:'count'}},{by:'team'}).toRows(),[
+  {team:1,total:40,count:2},{team:2,total:20,count:1}
+ ]);
+ assert.deepEqual(table.sortBy([{column:'score',direction:'desc'}]).column('score').toArray(),[30,20,10,null]);
+ assert.deepEqual(table.distinct('team').column('team').toArray(),[1,2]);
+});
+
+test(label + ': Table joins support inner, left and full outer matching with duplicate keys',()=>{
+ const left=Table.fromRows([{id:1,a:10},{id:2,a:20},{id:2,a:21}]);
+ const right=Table.fromRows([{id:2,b:200},{id:3,b:300}]);
+ assert.deepEqual(left.join(right,{on:'id'}).toRows(),[{id:2,a:20,b:200},{id:2,a:21,b:200}]);
+ assert.deepEqual(left.join(right,{on:'id',how:'left'}).toRows(),[{id:1,a:10,b:null},{id:2,a:20,b:200},{id:2,a:21,b:200}]);
+ assert.deepEqual(left.join(right,{on:'id',how:'full'}).toRows(),[{id:1,a:10,b:null},{id:2,a:20,b:200},{id:2,a:21,b:200},{id:3,a:null,b:300}]);
+});
+
+
+test(label + ': Table supports composite groups, null keys and right joins',()=>{
+ const table=Table.fromRows([{a:1,b:2,v:10},{a:1,b:3,v:20},{a:null,b:2,v:30},{a:1,b:2,v:40}]);
+ const groups=table.groupBy(['a','b']);
+ assert.equal(groups.length,3);
+ assert.deepEqual(groups[0].key,[1,2]);
+ assert.deepEqual(groups[0].table.column('v').toArray(),[10,40]);
+ const right=Table.fromRows([{a:1,b:2,w:5},{a:4,b:5,w:6}]);
+ assert.deepEqual(table.join(right,{on:['a','b'],how:'right'}).toRows(),[
+  {a:1,b:2,v:10,w:5},{a:1,b:2,v:40,w:5},{a:4,b:5,v:null,w:6}
+ ]);
+});
+
+
+test(label + ': Table supports mixed primitive columns, metadata, CSV and Arrow data interchange',()=>{
+ const table=Table.fromRows([{name:'Ada',active:true,score:10},{name:'Lin',active:false,score:null}]);
+ assert.deepEqual(table.toRows(),[{name:'Ada',active:true,score:10},{name:'Lin',active:false,score:null}]);
+ assert.equal(table.column('name').dtype,'string');
+ assert.equal(table.column('active').dtype,'boolean');
+ const restored=Table.fromJSON(table.toJSON());
+ assert.deepEqual(restored.toRows(),table.toRows());
+ const csv=table.toCSV();
+ assert.deepEqual(Table.fromCSV(csv).toRows(),[{name:'Ada',active:'true',score:'10'},{name:'Lin',active:'false',score:null}]);
+ assert.equal(table.toArrowData().format,'crossjs.arrow-data');
+ assert.equal(table.toArrowData().rowCount,2);
+});
+
+}
+
+registerTableSuite('ESM', Table, Column);
+registerTableSuite('CJS', commonjsTable, commonjsColumn);
+
+
+test('CommonJS NDArray validates shapes, dtypes, strides and indexes',()=>{
+ const A=commonjsNDArray;
+ assert.throws(()=>A.from([1,2]),/shape is required/);
+ assert.throws(()=>A.from([1,2],[3]),/backing storage/);
+ assert.throws(()=>A.zeros([-1]),/non-negative/);
+ assert.throws(()=>A.zeros([Number.MAX_SAFE_INTEGER,2]),/safe integer/);
+ assert.throws(()=>A.from([1],[1],{dtype:'complex64'}),/unsupported dtype/);
+ const a=A.from([1,2,3,4],[2,2]);
+ assert.throws(()=>a.get(0),/expected 2 indices/);
+ assert.throws(()=>a.get(2,0),/index out of range/);
+ assert.throws(()=>a.set(5,0.5,0),/integers/);
+ assert.throws(()=>a.view([3]),/preserve/);
+ assert.throws(()=>a.transpose([0,0]),/permutation/);
+ assert.throws(()=>a.slice(2),/axis out of range/);
+ assert.throws(()=>a.slice(0,0,2,0),/step must be a non-zero integer/);
+});
+
+test('CommonJS NDArray views preserve offsets, strides, read-only and copy semantics',()=>{
+ const A=commonjsNDArray;
+ const a=A.from([0,1,2,3,4,5],[2,3]);
+ assert.deepEqual(a.transpose().toArray(),[[0,3],[1,4],[2,5]]);
+ assert.deepEqual(a.transpose([1,0]).copy().reshape([6]).toArray(),[0,3,1,4,2,5]);
+ const sliced=a.slice(1,0,3,2);
+ assert.deepEqual(sliced.toArray(),[[0,2],[3,5]]);
+ assert.equal(sliced.storage,a.storage);
+ assert.throws(()=>a.transpose().reshape([6]),/contiguous/);
+ assert.deepEqual(a.transpose().copy().toArray(),[[0,3],[1,4],[2,5]]);
+ const broadcast=A.from([7],[1]).broadcastTo([2,3]);
+ assert.deepEqual(broadcast.toArray(),[[7,7,7],[7,7,7]]);
+ assert.throws(()=>broadcast.set(8,0,0),/read-only/);
+ assert.throws(()=>a.broadcastTo([2]),/lower rank/);
+ assert.throws(()=>a.broadcastTo([2,4]),/broadcast-compatible/);
+});
+
+test('CommonJS NDArray maps, reduces and broadcasts arithmetic operands',()=>{
+ const A=commonjsNDArray;
+ const a=A.from([1,2,3,4,5,6],[2,3]);
+ assert.deepEqual(a.map((v,i)=>v+i).toArray(),[[1,3,5],[7,9,11]]);
+ assert.equal(a.reduce((x,y)=>x+y),21);
+ assert.equal(a.reduce((x,y)=>x+y,10),31);
+ assert.throws(()=>a.map(null),/callback/);
+ assert.throws(()=>a.reduce(null,0),/callback/);
+ assert.throws(()=>A.zeros([0]).reduce((x,y)=>x+y),/empty array/);
+ assert.deepEqual(a.add(2).toArray(),[[3,4,5],[6,7,8]]);
+ assert.deepEqual(a.add(A.from([10,20,30],[3])).toArray(),[[11,22,33],[14,25,36]]);
+ assert.deepEqual(a.subtract(1).toArray(),[[0,1,2],[3,4,5]]);
+ assert.deepEqual(a.multiply(2).toArray(),[[2,4,6],[8,10,12]]);
+ assert.deepEqual(a.divide(2).toArray(),[[0.5,1,1.5],[2,2.5,3]]);
+ assert.throws(()=>a.add('2'),/operand/);
+ assert.throws(()=>a.add(A.from([1,2],[2])),/broadcast-compatible/);
+});
+
+test('CommonJS NDArray performs scalar and axis reductions including empty axes',()=>{
+ const A=commonjsNDArray;
+ const a=A.from([1,2,3,4,5,6],[2,3]);
+ assert.equal(a.sum(),21);
+ assert.deepEqual(a.sum(0).toArray(),[5,7,9]);
+ assert.deepEqual(a.sum(1).toArray(),[6,15]);
+ assert.deepEqual(a.sum(1,{keepdims:true}).toArray(),[[6],[15]]);
+ assert.deepEqual(a.mean(0).toArray(),[2.5,3.5,4.5]);
+ assert.deepEqual(a.min(1).toArray(),[1,4]);
+ assert.deepEqual(a.max(1).toArray(),[3,6]);
+ assert.throws(()=>a.sum(2),/axis out of range/);
+ const empty=A.zeros([2,0]);
+ assert.deepEqual(empty.sum(1).toArray(),[0,0]);
+ assert.ok(Number.isNaN(empty.mean(1).get(0)));
+ assert.deepEqual(empty.min(1,{emptyValue:99}).toArray(),[99,99]);
+});
+
+test('CommonJS NDArray matrix multiplication validates rank and dimensions',()=>{
+ const A=commonjsNDArray;
+ const left=A.from([1,2,3,4,5,6],[2,3]);
+ const right=A.from([7,8,9,10,11,12],[3,2]);
+ assert.deepEqual(left.matmul(right).toArray(),[[58,64],[139,154]]);
+ assert.throws(()=>left.matmul(A.from([1,2],[2])),/rank-2/);
+ assert.throws(()=>left.matmul(A.from([1,2,3,4],[2,2])),/do not align/);
+ assert.deepEqual(A.from([4],[]).toArray(),4);
+});
+
+
+test('Arrow buffer tables preserve primitive schemas, nulls and UTF-8 values in ESM and CJS', () => {
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const source = T.fromRows([
+      { id: 7, name: 'Ada 🧮', active: true, score: NaN, when: new Date('2024-01-02T03:04:05.000Z'), big: -9n },
+      { id: null, name: null, active: null, score: null, when: null, big: null },
+      { id: 9, name: 'Zoë', active: false, score: 2.5, when: new Date('2025-06-07T08:09:10.000Z'), big: 12n }
+    ], { dtypes: { id: 'int32' } });
+    const arrow = source.toArrowBuffers();
+    assert.equal(arrow.format, 'crossjs.arrow-buffer-table', label);
+    assert.equal(arrow.version, 1, label);
+    assert.equal(arrow.rowCount, 3, label);
+    assert.deepEqual(arrow.schema.fields.map(field => field.name), ['id', 'name', 'active', 'score', 'when', 'big'], label);
+    assert.deepEqual(arrow.schema.fields.map(field => field.type.name), ['int', 'utf8', 'bool', 'floatingpoint', 'timestamp', 'int'], label);
+    assert.equal(arrow.columns[0].nullCount, 1, label);
+    assert.equal(arrow.columns[1].nullCount, 1, label);
+    assert.equal(arrow.columns[2].nullCount, 1, label);
+    assert.equal(arrow.columns[3].nullCount, 1, label);
+    assert.equal(arrow.columns[4].nullCount, 1, label);
+    assert.equal(arrow.columns[5].nullCount, 1, label);
+    const restored = T.fromArrowBuffers(arrow);
+    assert.deepEqual(restored.column('id').toArray(), [7, null, 9], label);
+    assert.deepEqual(restored.column('name').toArray(), ['Ada 🧮', null, 'Zoë'], label);
+    assert.deepEqual(restored.column('active').toArray(), [true, null, false], label);
+    assert.ok(Number.isNaN(restored.get(0, 'score')), label);
+    assert.equal(restored.get(1, 'score'), null, label);
+    assert.deepEqual(restored.column('when').toArray().map(value => value?.toISOString() ?? null), [
+      '2024-01-02T03:04:05.000Z', null, '2025-06-07T08:09:10.000Z'
+    ], label);
+    assert.deepEqual(restored.column('big').toArray(), [-9n, null, 12n], label);
+  }
+});
+
+test('Arrow buffer export borrows contiguous numeric storage and materializes strided or copied data', () => {
+  const source = Column.from([10, 20, 30, 40], { dtype: 'int32', name: 'value' });
+  const table = Table.fromColumns({ value: source });
+  const borrowed = table.toArrowBuffers();
+  assert.equal(borrowed.columns[0].copyBehavior, 'borrowed-view');
+  assert.equal(borrowed.columns[0].buffers[1].buffer, source.storage.buffer);
+  const copied = table.toArrowBuffers({ copy: true });
+  assert.equal(copied.columns[0].copyBehavior, 'materialized');
+  assert.notEqual(copied.columns[0].buffers[1].buffer, source.storage.buffer);
+  const strided = Table.fromColumns({ value: source.slice(0, 4, 2) }).toArrowBuffers();
+  assert.equal(strided.columns[0].copyBehavior, 'materialized');
+  assert.deepEqual(Array.from(new Int32Array(strided.columns[0].buffers[1].buffer)), [10, 30]);
+});
+
+test('Arrow buffer import supports array offsets and copies on request', () => {
+  const values = new Int32Array([90, 1, 2, 3, 80]);
+  const validity = new Uint8Array([0b00001010]);
+  const descriptor = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 3,
+    schema: { fields: [{ name: 'v', nullable: true, type: { name: 'int', bitWidth: 32, signed: true } }] },
+    columns: [{ name: 'v', length: 3, offset: 1, nullCount: 1, buffers: [validity, new Uint8Array(values.buffer)] }]
+  };
+  const borrowed = Table.fromArrowBuffers(descriptor);
+  assert.deepEqual(borrowed.column('v').toArray(), [1, null, 3]);
+  assert.equal(borrowed.column('v').storage.buffer, values.buffer);
+  const copied = Table.fromArrowBuffers(descriptor, { copy: true });
+  assert.notEqual(copied.column('v').storage.buffer, values.buffer);
+});
+
+test('Arrow buffer import rejects malformed descriptors, validity and offsets', () => {
+  assert.throws(() => Table.fromArrowBuffers({ format: 'crossjs.arrow-data', version: 1 }), /invalid Arrow buffer-table/);
+  const base = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 1,
+    schema: { fields: [{ name: 'v', nullable: true, type: { name: 'int', bitWidth: 32, signed: true } }] },
+    columns: [{ name: 'v', length: 1, offset: 0, nullCount: 0, buffers: [new Uint8Array(0), new Uint8Array(4)] }]
+  };
+  assert.throws(() => Table.fromArrowBuffers(base), /validity bitmap is too short/);
+  const badCount = structuredClone(base);
+  badCount.columns[0].buffers[0] = null;
+  badCount.columns[0].nullCount = 1;
+  assert.throws(() => Table.fromArrowBuffers(badCount), /nullCount does not match/);
+  const badLength = structuredClone(base);
+  badLength.columns[0].length = 2;
+  assert.throws(() => Table.fromArrowBuffers(badLength), /column length does not match/);
+});
+
+test('Arrow uint8clamped metadata survives the primitive buffer round trip', () => {
+  const table = Table.fromColumns({ pixel: Column.from([0, 128, 255], { dtype: 'uint8clamped', name: 'pixel' }) });
+  const descriptor = table.toArrowBuffers();
+  assert.deepEqual(descriptor.schema.fields[0].metadata, { 'crossjs.dtype': 'uint8clamped' });
+  const restored = Table.fromArrowBuffers(descriptor);
+  assert.equal(restored.column('pixel').dtype, 'uint8clamped');
+  assert.deepEqual(restored.column('pixel').toArray(), [0, 128, 255]);
+});
+
+test('Arrow export does not expose read-only numeric storage as a mutable borrowed view', () => {
+  const storage = new NumericStorage(new Float32Array([1, 2]), { readonly: true });
+  const column = new Column(storage, { name: 'locked' });
+  const descriptor = Table.fromColumns({ locked: column }).toArrowBuffers();
+  assert.equal(descriptor.columns[0].copyBehavior, 'materialized');
+  assert.notEqual(descriptor.columns[0].buffers[1].buffer, storage.buffer);
+});
+
+test('Arrow primitive integer and floating dtypes retain their widths and signedness', () => {
+  for (const [dtype, values] of [
+    ['int8', [-3, null, 7]], ['uint8', [0, null, 255]],
+    ['int16', [-300, null, 300]], ['uint16', [0, null, 65000]],
+    ['uint32', [0, null, 4000000000]], ['float32', [1.25, null, 3.5]],
+    ['float64', [1.125, null, 3.75]]
+  ]) {
+    const source = Table.fromColumns({ value: Column.from(values, { dtype, name: 'value' }) });
+    const descriptor = source.toArrowBuffers();
+    const restored = Table.fromArrowBuffers(descriptor);
+    assert.equal(restored.column('value').dtype, dtype);
+    assert.deepEqual(restored.column('value').toArray(), values);
+  }
+  const unsigned = Table.fromRows([{ value: 0n }, { value: 18446744073709551615n }]);
+  assert.deepEqual(Table.fromArrowBuffers(unsigned.toArrowBuffers()).column('value').toArray(), [0n, 18446744073709551615n]);
+});
+
+test('Arrow boolean and UTF-8 imports honor sliced array offsets', () => {
+  const boolean = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 2,
+    schema: { fields: [{ name: 'flag', nullable: false, type: { name: 'bool' } }] },
+    columns: [{ name: 'flag', length: 2, offset: 1, nullCount: 0, buffers: [null, new Uint8Array([0b00001100])] }]
+  };
+  assert.deepEqual(Table.fromArrowBuffers(boolean).column('flag').toArray(), [false, true]);
+
+  const encoder = new TextEncoder();
+  const offsets = new Int32Array([0, 1, 3, 4]);
+  const strings = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 2,
+    schema: { fields: [{ name: 'label', nullable: false, type: { name: 'utf8' } }] },
+    columns: [{ name: 'label', length: 2, offset: 1, nullCount: 0, buffers: [null, new Uint8Array(offsets.buffer), encoder.encode('aβz')] }]
+  };
+  assert.deepEqual(Table.fromArrowBuffers(strings).column('label').toArray(), ['β', 'z']);
+});
+
+test('Arrow import rejects invalid nullability, boolean buffers, UTF-8 offsets and types', () => {
+  const make = (field, entry) => ({
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: entry.length,
+    schema: { fields: [field] }, columns: [entry]
+  });
+  assert.throws(() => Table.fromArrowBuffers(make(
+    { name: 'x', nullable: false, type: { name: 'int', bitWidth: 8, signed: true } },
+    { name: 'x', length: 1, offset: 0, nullCount: 1, buffers: [new Uint8Array([0]), new Uint8Array([0])] }
+  )), /non-nullable Arrow field/);
+  assert.throws(() => Table.fromArrowBuffers(make(
+    { name: 'x', nullable: false, type: { name: 'bool' } },
+    { name: 'x', length: 9, offset: 0, nullCount: 0, buffers: [null, new Uint8Array(1)] }
+  )), /boolean values bitmap is too short/);
+  assert.throws(() => Table.fromArrowBuffers(make(
+    { name: 'x', nullable: false, type: { name: 'utf8' } },
+    { name: 'x', length: 2, offset: 0, nullCount: 0, buffers: [null, new Uint8Array(new Int32Array([0, 3, 2]).buffer), new Uint8Array([1, 2, 3])] }
+  )), /offsets are not monotonic/);
+  assert.throws(() => Table.fromArrowBuffers(make(
+    { name: 'x', nullable: false, type: { name: 'dictionary' } },
+    { name: 'x', length: 1, offset: 0, nullCount: 0, buffers: [] }
+  )), /unsupported Arrow type/);
+});
+
+test('legacy logical Arrow projection remains available but is explicitly distinct from buffers', () => {
+  const table = Table.fromRows([{ x: 1 }, { x: 2 }]);
+  assert.equal(table.toArrowData().format, 'crossjs.arrow-data');
+  assert.equal(table.toArrowBuffers().format, 'crossjs.arrow-buffer-table');
+});
+
+
+test('Arrow buffer import accepts cross-realm ArrayBuffer and SharedArrayBuffer inputs', () => {
+  const { runInNewContext } = require('node:vm');
+  const foreignArrayBuffer = runInNewContext('new ArrayBuffer(4)');
+  new Int32Array(foreignArrayBuffer)[0] = 37;
+  const descriptor = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 1,
+    schema: { fields: [{ name: 'value', nullable: false, type: { name: 'int', bitWidth: 32, signed: true } }] },
+    columns: [{ name: 'value', length: 1, offset: 0, nullCount: 0, buffers: [null, foreignArrayBuffer] }]
+  };
+  assert.deepEqual(Table.fromArrowBuffers(descriptor).column('value').toArray(), [37]);
+
+  if (typeof SharedArrayBuffer !== 'undefined') {
+    const foreignShared = runInNewContext('new SharedArrayBuffer(4)');
+    new Int32Array(foreignShared)[0] = 91;
+    descriptor.columns[0].buffers[1] = foreignShared;
+    assert.deepEqual(Table.fromArrowBuffers(descriptor).column('value').toArray(), [91]);
+    const imported = Table.fromArrowBuffers(descriptor).column('value');
+    assert.equal(imported.memoryDomain, 'shared');
+    assert.equal(imported.ownership, 'shared');
+  }
+});
+
+
+test('Arrow chunked buffers preserve chunk boundaries, nulls and numeric borrowed views in ESM and CJS', () => {
+  for (const [label, T, C] of [['ESM', Table, Column], ['CJS', commonjsTable, commonjsColumn]]) {
+    const source = C.from([10, null, 30, 40, 50], { name: 'value', dtype: 'int32' });
+    const table = T.fromColumns({ value: source, label: ['a', 'b', 'c', 'd', 'e'] });
+    const descriptor = table.toArrowChunkedBuffers({ chunkSize: 2 });
+    assert.equal(descriptor.format, 'crossjs.arrow-chunked-table', label);
+    assert.deepEqual(descriptor.columns.map(column => column.chunks.map(chunk => chunk.length)), [[2, 2, 1], [2, 2, 1]], label);
+    assert.equal(descriptor.columns[0].nullCount, 1, label);
+    assert.equal(descriptor.columns[0].chunks[0].copyBehavior, 'borrowed-view', label);
+    const restored = T.fromArrowChunkedBuffers(descriptor);
+    assert.deepEqual(restored.column('value').toArray(), [10, null, 30, 40, 50], label);
+    assert.deepEqual(restored.column('label').toArray(), ['a', 'b', 'c', 'd', 'e'], label);
+    assert.equal(restored.column('value').dtype, 'int32', label);
+  }
+});
+
+test('Arrow chunked buffers validate chunk totals, null counts and schema', () => {
+  const descriptor = Table.fromRows([{ value: 1 }, { value: 2 }]).toArrowChunkedBuffers({ chunkSize: 1 });
+  const badLength = structuredClone(descriptor);
+  badLength.columns[0].chunks.pop();
+  assert.throws(() => Table.fromArrowChunkedBuffers(badLength), /chunk lengths do not match/);
+  const badNulls = structuredClone(descriptor);
+  badNulls.columns[0].nullCount = 1;
+  assert.throws(() => Table.fromArrowChunkedBuffers(badNulls), /nullCount does not match/);
+  const badSchema = structuredClone(descriptor);
+  badSchema.schema.fields[0].nullable = false;
+  badSchema.columns[0].chunks[0].buffers[0] = new Uint8Array([0]);
+  badSchema.columns[0].chunks[0].nullCount = 1;
+  assert.throws(() => Table.fromArrowChunkedBuffers(badSchema), /non-nullable Arrow field/);
+  assert.throws(() => Table.fromArrowChunkedBuffers({ ...descriptor, format: 'crossjs.arrow-buffer-table' }), /invalid Arrow chunked-table/);
+});
+
+test('Arrow record batches split by batchSize and round-trip with a stable schema in ESM and CJS', () => {
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const source = T.fromRows([
+      { id: 1, name: 'Ada' }, { id: 2, name: null },
+      { id: 3, name: 'Lin' }, { id: 4, name: 'Zoe' }, { id: 5, name: 'Max' }
+    ], { dtypes: { id: 'int32' } });
+    const descriptor = source.toArrowRecordBatches({ batchSize: 2 });
+    assert.equal(descriptor.format, 'crossjs.arrow-record-batches', label);
+    assert.deepEqual(descriptor.batches.map(batch => batch.rowCount), [2, 2, 1], label);
+    assert.deepEqual(descriptor.schema.fields.map(field => field.name), ['id', 'name'], label);
+    const restored = T.fromArrowRecordBatches(descriptor);
+    assert.deepEqual(restored.toRows(), source.toRows(), label);
+    assert.equal(restored.column('id').dtype, 'int32', label);
+  }
+});
+
+test('Arrow record batches preserve empty schemas and validate batch boundaries', () => {
+  const empty = Table.fromColumns({ value: Column.from([], { name: 'value', dtype: 'float32' }) });
+  const descriptor = empty.toArrowRecordBatches({ batchSize: 4 });
+  assert.deepEqual(descriptor.batches.map(batch => batch.rowCount), [0]);
+  const restored = Table.fromArrowRecordBatches(descriptor);
+  assert.equal(restored.rowCount, 0);
+  assert.equal(restored.column('value').dtype, 'float32');
+  const malformed = Table.fromRows([{ value: 1 }, { value: 2 }]).toArrowRecordBatches({ batchSize: 1 });
+  malformed.batches[0].columns[0].length = 9;
+  assert.throws(() => Table.fromArrowRecordBatches(malformed), /column length or order/);
+  assert.throws(() => Table.fromArrowRecordBatches({ ...descriptor, rowCount: 2 }), /row counts do not match/);
+  assert.throws(() => empty.toArrowRecordBatches({ batchSize: 0 }), /positive safe integer/);
+});
+
+
+test('Arrow record-batch schema nullability is derived from the entire table', () => {
+  for (const T of [Table, commonjsTable]) {
+    const source = T.fromRows([{ value: 1 }, { value: 2 }, { value: null }, { value: 4 }], { dtypes: { value: 'int32' } });
+    const descriptor = source.toArrowRecordBatches({ batchSize: 2 });
+    assert.equal(descriptor.schema.fields[0].nullable, true);
+    assert.deepEqual(descriptor.batches.map(batch => batch.columns[0].nullCount), [0, 1]);
+    assert.deepEqual(T.fromArrowRecordBatches(descriptor).column('value').toArray(), [1, 2, null, 4]);
+  }
+});
+
+
+test('Arrow chunked import accepts a valid zero-chunk empty column', () => {
+  const descriptor = {
+    format: 'crossjs.arrow-chunked-table', version: 1, rowCount: 0,
+    schema: { fields: [{ name: 'value', nullable: false, type: { name: 'floatingpoint', precision: 'SINGLE' } }] },
+    columns: [{ name: 'value', length: 0, nullCount: 0, chunks: [] }]
+  };
+  const restored = Table.fromArrowChunkedBuffers(descriptor);
+  assert.equal(restored.rowCount, 0);
+  assert.equal(restored.column('value').dtype, 'float32');
+  assert.deepEqual(restored.column('value').toArray(), []);
+});
+
+
+test('numeric dtype promotion is deterministic and available in ESM and CommonJS', () => {
+  const cases = [
+    [['int8', 'uint8'], 'int16'],
+    [['int16', 'uint16'], 'int32'],
+    [['int32', 'uint32'], 'float64'],
+    [['uint8', 'uint16'], 'uint16'],
+    [['int8', 'uint8clamped'], 'int16'],
+    [['uint8clamped', 'uint16'], 'uint16'],
+    [['float32', 'int16'], 'float32'],
+    [['float32', 'int32'], 'float64'],
+    [['float64', 'uint8'], 'float64']
+  ];
+  for (const [inputs, expected] of cases) {
+    assert.equal(promoteNumericDTypes(...inputs), expected);
+    assert.equal(commonjsDType.promoteNumericDTypes(...inputs), expected);
+  }
+  assert.throws(() => promoteNumericDTypes(), /at least one dtype/);
+  assert.throws(() => promoteNumericDTypes('string', 'float32'), /unsupported numeric dtype/);
+});
+
+test('NDArray arithmetic can opt into promoted output dtype without changing legacy default', () => {
+  const left = NDArray.from([1, 2], [2], { dtype: 'int16' });
+  const right = NDArray.from([0.5, 1.5], [2], { dtype: 'float32' });
+  assert.equal(left.add(right).dtype, 'float64');
+  const promoted = left.add(right, { dtype: 'promote' });
+  assert.equal(promoted.dtype, 'float32');
+  assert.deepEqual(promoted.toArray(), [1.5, 3.5]);
+  const cjsLeft = commonjsNDArray.from([1, 2], [2], { dtype: 'int16' });
+  const cjsRight = commonjsNDArray.from([0.5, 1.5], [2], { dtype: 'float32' });
+  assert.equal(cjsLeft.add(cjsRight, { dtype: 'promote' }).dtype, 'float32');
+});
+
+test('numeric casting policies distinguish safe, same-kind, no and unsafe conversions in ESM and CommonJS', () => {
+  const cases = [
+    ['int8', 'int16', 'safe', true], ['uint8', 'int8', 'safe', false],
+    ['int32', 'float64', 'safe', true], ['int32', 'float32', 'safe', false],
+    ['float32', 'float64', 'safe', true], ['float64', 'float32', 'safe', false],
+    ['int32', 'float32', 'same-kind', true], ['float64', 'int32', 'same-kind', false],
+    ['int32', 'int8', 'same-kind', true], ['int32', 'int8', 'no', false],
+    ['int32', 'int32', 'no', true], ['float64', 'int8', 'unsafe', true]
+  ];
+  for (const [source, target, casting, expected] of cases) {
+    assert.equal(canCastNumericDType(source, target, casting), expected);
+    assert.equal(commonjsDType.canCastNumericDType(source, target, casting), expected);
+  }
+  assert.throws(() => canCastNumericDType('float32', 'float64', 'invalid'), /unsupported casting rule/);
+  assert.throws(() => canCastNumericDType('string', 'float64'), /unsupported source numeric dtype/);
+  assert.deepEqual(Array.from(castNumericArray(new Int16Array([1, -2]), 'int32', { casting: 'safe' })), [1, -2]);
+  assert.throws(() => castNumericArray(new Int32Array([1]), 'int16', { casting: 'safe' }), /cannot cast int32 to int16/);
+  assert.deepEqual(Array.from(castNumericArray(new Float32Array([1.5]), 'int32', { casting: 'unsafe' })), [1]);
+  assert.deepEqual(Array.from(castNumericArray(new Float32Array([300]), 'uint8clamped', { casting: 'unsafe' })), [255]);
+});
+
+test('NDArray.astype applies casting policy to logical strided values in ESM and CJS', () => {
+  for (const A of [NDArray, commonjsNDArray]) {
+    const source = A.from(new Int16Array([1, 90, -2, 91]), [4], { dtype: 'int16' }).slice(0, 0, 4, 2);
+    const safe = source.astype('int32', { casting: 'safe' });
+    assert.equal(safe.dtype, 'int32');
+    assert.deepEqual(safe.toArray(), [1, -2]);
+    assert.throws(() => source.astype('int8', { casting: 'safe' }), /cannot cast int16 to int8/);
+    assert.equal(source.astype('int16', { casting: 'no', copy: false }), source);
+    assert.throws(() => source.astype('float32', { casting: 'invalid' }), /unsupported casting rule/);
+  }
+});
+
+test('Column.astype preserves null validity separately from NaN in ESM and CJS', () => {
+  for (const C of [Column, commonjsColumn]) {
+    const source = C.from([1, null, NaN], { dtype: 'float32', name: 'measurement' });
+    const converted = source.astype('float64', { casting: 'safe' });
+    assert.equal(converted.name, 'measurement');
+    assert.deepEqual(converted.toArray().slice(0, 2), [1, null]);
+    assert.equal(Number.isNaN(converted.get(2)), true);
+    assert.equal(converted.nullCount, 1);
+    assert.throws(() => source.astype('int32', { casting: 'same-kind' }), /cannot cast float32 to int32/);
+  }
+});
+
+
+test('numeric casting agrees with independent NumPy dtype-level reference fixtures', () => {
+  const fixture = JSON.parse(readFileSync(new URL('../../conformance/numeric-casting/reference-fixtures.json', import.meta.url), 'utf8'));
+  assert.equal(fixture.reference.ecosystem, 'NumPy');
+  for (const { source, target, casting, expected } of fixture.cases) {
+    assert.equal(canCastNumericDType(source, target, casting), expected, source + ' -> ' + target + ' (' + casting + ')');
+    assert.equal(commonjsDType.canCastNumericDType(source, target, casting), expected, 'CommonJS: ' + source + ' -> ' + target + ' (' + casting + ')');
+  }
+});
+
+test('Column distinguishes null, missing and NaN through views, mutation and casting', () => {
+  for (const C of [Column, commonjsColumn]) {
+    const source = C.from([1, null, undefined, NaN], { dtype: 'float32', name: 'sample' });
+    assert.equal(source.get(1), null);
+    assert.equal(source.get(2), undefined);
+    assert.equal(Number.isNaN(source.get(3)), true);
+    assert.equal(source.nullCount, 1);
+    assert.equal(source.missingCount, 1);
+    assert.deepEqual(source.slice(1, 4).toArray().slice(0, 2), [null, undefined]);
+    assert.throws(() => source.toNDArray(), /null or missing values/);
+    const converted = source.astype('float64', { casting: 'safe' });
+    assert.equal(converted.dtype, 'float64');
+    assert.equal(converted.get(1), null);
+    assert.equal(converted.get(2), undefined);
+    assert.equal(Number.isNaN(converted.get(3)), true);
+    assert.equal(converted.nullCount, 1);
+    assert.equal(converted.missingCount, 1);
+    converted.set(1, undefined);
+    converted.set(2, null);
+    assert.equal(converted.get(1), undefined);
+    assert.equal(converted.get(2), null);
+    assert.equal(converted.nullCount, 1);
+    assert.equal(converted.missingCount, 1);
+    const restored = C.fromJSON(JSON.parse(JSON.stringify(source.toJSON())));
+    assert.deepEqual(restored.toArray().slice(0, 3), [1, null, undefined]);
+    assert.equal(Number.isNaN(restored.get(3)), true);
+  }
+});
+
+test('Table preserves null, missing and NaN independently and rejects lossy Arrow export', () => {
+  for (const T of [Table, commonjsTable]) {
+    const source = T.fromRows([
+      { value: 1 }, { value: null }, { value: undefined }, { value: NaN }
+    ], { dtypes: { value: 'float32' } });
+    const column = source.column('value');
+    assert.equal(column.nullCount, 1);
+    assert.equal(column.missingCount, 1);
+    assert.equal(source.get(1, 'value'), null);
+    assert.equal(source.get(2, 'value'), undefined);
+    assert.equal(Number.isNaN(source.get(3, 'value')), true);
+    assert.equal(source.slice(1, 3).column('value').missingCount, 1);
+    assert.equal(source.filter(row => row.value !== 1).column('value').missingCount, 1);
+    const roundTrip = T.fromJSON(JSON.parse(JSON.stringify(source.toJSON())));
+    assert.deepEqual(roundTrip.column('value').toArray().slice(0, 3), [1, null, undefined]);
+    assert.equal(Number.isNaN(roundTrip.get(3, 'value')), true);
+    assert.throws(() => source.toArrowBuffers(), /cannot preserve missing values/);
+    assert.throws(() => source.toArrowChunkedBuffers(), /cannot preserve missing values/);
+    assert.throws(() => source.toArrowRecordBatches(), /cannot preserve missing values/);
+  }
+});

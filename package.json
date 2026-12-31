@@ -20,13 +20,9 @@
     "src/",
     "vendor/",
     "binaries/",
-    "!src/util/runtime/docs/",
     "!src/web/docs/releases/",
     "!src/web/docs/CHANGELOG-upstream.md",
     "!src/web/docs/CI.md",
-    "!src/web/docs/COMPATIBILITY.md",
-    "!src/web/docs/GUIDE.md",
-    "!src/web/docs/THIRD_PARTY.md",
     "!src/web/edge/",
     "types/",
     "compatibility.json",
@@ -38,7 +34,29 @@
     "docs/API.md",
     "docs/EXAMPLES.md",
     "!src/node/canvas/build/",
-    "docs/WEB-PLATFORM-COMPATIBILITY.md"
+    "docs/WEB-PLATFORM-COMPATIBILITY.md",
+    "docs/COMPONENTS.md",
+    "docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md",
+    "docs/ARROW-INTEROPERABILITY.md",
+    "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+    "docs/CRYPTO.md",
+    "docs/ECMASCRIPT-COMPATIBILITY.md",
+    "docs/ES-SHIMS.md",
+    "docs/NODE-COMPATIBILITY.md",
+    "docs/PERFORMANCE.md",
+    "docs/SOURCE-LAYOUT.md",
+    "docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md",
+    "docs/UTIL-EXPANSION-ROADMAP.md",
+    "docs/LUCIAD-API-COMPATIBILITY.md",
+    "conformance/luciad-api-inventory.json",
+    "reports/public-api-audit.md",
+    "reports/public-api-audit.json",
+    "docs/LUCIAD-API-SYMBOL-INVENTORY.md",
+    "conformance/luciad-api-symbol-inventory.json",
+    "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+    "conformance/geospatial-compatibility-targets.json",
+    "conformance/interoperability-ecosystems.json",
+    "conformance/tensor-interchange/"
   ],
   "scripts": {
     "build": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/build.cjs",
@@ -53,7 +71,7 @@
     "report:compatibility": "node conformance/report.cjs",
     "test:compat": "node scripts/validate-compatibility.cjs",
     "lint": "node scripts/check-syntax.cjs",
-    "docs": "npm run build:gltf && npm run build:protobufjs && node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs && node scripts/generate-example-docs.cjs && node conformance/generate-ecmascript-inventory.cjs && node conformance/generate-web-platform-inventory.cjs",
+    "docs": "npm run build:gltf && npm run build:protobufjs && node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs && node scripts/generate-example-docs.cjs && node conformance/generate-ecmascript-inventory.cjs && node conformance/generate-web-platform-inventory.cjs && node scripts/audit-public-api.cjs",
     "prepack": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && npm run docs && npm run test:api && node scripts/build-webrtc.cjs && node scripts/fetch-webrtc-binaries.cjs --target=all && node scripts/fetch-dawn-binaries.cjs",
     "suites:fetch": "node conformance/fetch-suites.cjs",
     "verify:release": "node conformance/report.cjs --gate",
@@ -64,7 +82,7 @@
     "test:coverage": "c8 npm test",
     "test:quality": "npm run lint && npm run test:api && npm run test:traceability && npm run test:coverage",
     "setup:hooks": "node scripts/setup-hooks.cjs",
-    "test:traceability": "node scripts/check-traceability.cjs",
+    "test:traceability": "node scripts/check-traceability.cjs && node scripts/audit-public-api.cjs && node --test test/scripts/audit-public-api.test.cjs && node --test test/scripts/audit-runtime-export-parity.test.cjs && node --test test/scripts/audit-declaration-runtime-parity.test.cjs && node scripts/audit-runtime-export-parity.cjs && node scripts/audit-declaration-runtime-parity.cjs",
     "docs:web": "node scripts/web/generate-api-docs.mjs",
     "verify:web": "npm run docs:web && npm run test:web",
     "report:web:compat": "npm run build:urlpattern-polyfill && node scripts/web/compat-report.mjs",
@@ -78,7 +96,7 @@
     "test:web:browser:webkit": "node browser-tests/web/smoke.mjs webkit",
     "test:web:browser:matrix": "node browser-tests/web/run-matrix.mjs --project=chromium",
     "bench:web:summarize": "node bench/web/summarize-ci.mjs",
-    "examples:web": "npm run build:urlpattern-polyfill && node src/web/examples/01-install-all.mjs && node src/web/examples/03-dom-min.mjs && node src/web/examples/04-streams-formdata.mjs && node src/web/examples/05-wasm-wasi.mjs && node src/web/examples/06-broadcast-locks.mjs",
+    "examples:web": "npm run build:urlpattern-polyfill && node src/web/examples/01-install-all.mjs && node src/web/examples/02-fetch-and-xhr.mjs && node src/web/examples/03-dom-min.mjs && node src/web/examples/04-streams-formdata.mjs && node src/web/examples/05-wasm-wasi.mjs && node src/web/examples/06-broadcast-locks.mjs",
     "examples:runtime": "node src/util/examples/01-selective-install.mjs && node src/util/examples/02-virtual-fs.mjs && node src/util/examples/03-persistent-snapshot.mjs && node src/util/examples/05-cli-runner.mjs && node src/util/examples/06-crypto-and-compression.mjs && node src/util/examples/07-version-ranges.mjs && node src/util/examples/08-virtual-fs-links-and-metadata.mjs && node src/util/examples/09-virtual-fs-descriptors-and-watchers.mjs && node src/util/examples/10-fs-adapter.mjs && node src/util/examples/11-runtime-helpers.mjs",
     "test:examples": "npm run build:gltf && npm run examples:es && npm run examples:node && npm run examples:web && npm run examples:runtime && npm run examples:util",
     "test:coverage-unit": "npm run build:gltf && node scripts/run-coverage-tests.cjs",
@@ -93,9 +111,9 @@
     "report:quality": "node scripts/generate-quality-report.cjs",
     "test:runtime-features": "npm run build:urlpattern-polyfill && npm run build:gltf && node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs test/lazy-root.test.cjs",
     "test:util": "npm run build:gltf && node scripts/run-util-tests.cjs",
-    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
+    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/nd-array.mjs && node src/util/examples/table.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs && node src/util/examples/geodesy.mjs",
     "test:io": "npm run build:gltf && node --test test/io/*.test.mjs",
-    "test:vendor": "npm run build:gltf && npm run build:postgres-runtime && node --test test/vendor-boundaries.test.mjs test/postgres-isolation.test.mjs",
+    "test:vendor": "npm run build:gltf && node --test test/vendor-boundaries.test.mjs test/vendor-research-packages.test.mjs test/vendor-staging.test.mjs",
     "build:canvas": "node src/node/canvas/build.cjs",
     "test:canvas-native": "node --test test/native/canvas-cairo.mjs",
     "docs:components": "node scripts/generate-component-docs.cjs",
@@ -103,11 +121,19 @@
     "examples:node": "node src/node/examples/02-node-apis.mjs",
     "examples:bigeasy": "node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
     "test:crypto": "npm run build:gltf && node --test test/node-crypto.test.mjs",
-    "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs",
-    "build:postgres-runtime": "node scripts/build-postgres-runtime.mjs",
+    "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs && npm run docs:links",
     "build:urlpattern-polyfill": "node scripts/build-urlpattern-polyfill.mjs",
     "build:protobufjs": "node scripts/build-protobufjs.mjs",
-    "build:gltf": "node scripts/build-gltf.mjs"
+    "build:gltf": "node scripts/build-gltf.mjs",
+    "docs:links": "node scripts/check-doc-links.cjs",
+    "bench:util:spatial": "node bench/util/spatial-indexes.mjs",
+    "audit:api": "node scripts/audit-public-api.cjs",
+    "audit:exports": "node scripts/audit-runtime-export-parity.cjs",
+    "audit:declarations": "node scripts/audit-declaration-runtime-parity.cjs",
+    "test:api:browser": "node browser-tests/api-export-parity.mjs",
+    "test:api:browser:chromium": "node browser-tests/api-export-parity.mjs chromium",
+    "test:api:browser:firefox": "node browser-tests/api-export-parity.mjs firefox",
+    "test:api:browser:webkit": "node browser-tests/api-export-parity.mjs webkit"
   },
   "engines": {
     "node": ">=18"
@@ -563,8 +589,11 @@
       "require": "./src/util/random.cjs"
     },
     "./util": {
+      "browser": {
+        "types": "./types/util-browser.d.ts",
+        "default": "./src/util/index-browser.mjs"
+      },
       "types": "./types/util.d.ts",
-      "browser": "./src/util/index-browser.mjs",
       "node": {
         "import": "./src/util/index.mjs",
         "require": "./src/util/index.cjs"
@@ -1160,6 +1189,46 @@
       "types": "./types/node-sys.d.ts",
       "require": "./src/node/sys.cjs",
       "import": "./src/node/sys.mjs"
+    },
+    "./util/storage": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/storage.cjs",
+      "import": "./src/util/storage.mjs"
+    },
+    "./util/column": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/column.cjs",
+      "import": "./src/util/column.mjs"
+    },
+    "./util/nd-array": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/nd-array.cjs",
+      "import": "./src/util/nd-array.mjs"
+    },
+    "./util/table": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/table.cjs",
+      "import": "./src/util/table.mjs"
+    },
+    "./util/geodesy": {
+      "types": "./types/util-geodesy.d.ts",
+      "require": "./src/util/geodesy.cjs",
+      "import": "./src/util/geodesy.mjs"
+    },
+    "./util/quadtree": {
+      "types": "./types/util-spatial.d.ts",
+      "require": "./src/util/quadtree.cjs",
+      "import": "./src/util/quadtree.mjs"
+    },
+    "./util/rtree": {
+      "types": "./types/util-spatial.d.ts",
+      "require": "./src/util/rtree.cjs",
+      "import": "./src/util/rtree.mjs"
+    },
+    "./util/packed-rtree": {
+      "types": "./types/util-spatial.d.ts",
+      "require": "./src/util/packed-rtree.cjs",
+      "import": "./src/util/packed-rtree.mjs"
     }
   },
   "sideEffects": false,

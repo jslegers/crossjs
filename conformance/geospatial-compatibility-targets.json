@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "scope": "crossjs-geospatial-compatibility",
+  "status": "architecture-baseline",
+  "lastReviewed": "2026-12-31",
+  "architecture": {
+    "principle": "One vendor-neutral geospatial core with independent, explicit compatibility facades and rendering/data-provider adapters. Do not force vendor APIs into a lowest-common-denominator map abstraction.",
+    "primaryTargets": [
+      "luciad-ria",
+      "cesiumjs"
+    ],
+    "additionalTargets": [
+      "arcgis-maps-sdk-js",
+      "d3-geo"
+    ],
+    "cleanRoom": true,
+    "runtimeDependencies": []
+  },
+  "targets": [
+    {
+      "id": "luciad-ria",
+      "name": "LuciadRIA",
+      "tier": "primary",
+      "role": [
+        "GIS application model",
+        "feature/store/codec",
+        "layers and painters",
+        "map/view/controller",
+        "raster/elevation/tiles",
+        "advanced geospatial visualization"
+      ],
+      "reference": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/index.html",
+      "baseline": "2026.1.05",
+      "versionPolicy": "Pinned to 2026.1.05 for the initial symbol inventory; update deliberately by release.",
+      "facade": "planned",
+      "implementationStatus": "planned",
+      "notes": "Browser-first MVC surface. Keep Luciad model/view/controller and feature-painter semantics in its own compatibility layer."
+    },
+    {
+      "id": "cesiumjs",
+      "name": "CesiumJS",
+      "tier": "primary",
+      "role": [
+        "globe and 2D/2.5D/3D scene",
+        "ellipsoid/cartographic/cartesian math",
+        "terrain and imagery providers",
+        "entities/primitives/data sources",
+        "3D Tiles and massive geospatial streaming",
+        "camera/time-dynamic visualization"
+      ],
+      "reference": "https://cesium.com/learn/cesiumjs/ref-doc/",
+      "baseline": "rolling-official-reference",
+      "versionPolicy": "Record exact CesiumJS package version and reference snapshot when symbol extraction begins.",
+      "facade": "planned",
+      "implementationStatus": "planned",
+      "notes": "Treat globe/scene, Entity, Primitive, DataSource, terrain, imagery, 3D Tiles and time-dynamic APIs as native Cesium concepts; do not model them as Luciad layers."
+    },
+    {
+      "id": "arcgis-maps-sdk-js",
+      "name": "ArcGIS Maps SDK for JavaScript",
+      "tier": "additional",
+      "role": [
+        "GIS map and layer model",
+        "MapView/SceneView",
+        "FeatureLayer and service-backed data",
+        "geometry and spatial references",
+        "query/edit/analysis",
+        "raster/vector/OGC/3D layers"
+      ],
+      "reference": "https://developers.arcgis.com/javascript/latest/api-reference/",
+      "baseline": "rolling-latest-reference",
+      "versionPolicy": "Record SDK version and reference snapshot during symbol extraction.",
+      "facade": "planned",
+      "implementationStatus": "planned",
+      "notes": "Preserve Map as layer container and View as rendering/interaction surface; retain ArcGIS Accessor and service semantics where exposed by compatibility APIs."
+    },
+    {
+      "id": "d3-geo",
+      "name": "D3-geo",
+      "tier": "additional-focused",
+      "role": [
+        "spherical GeoJSON operations",
+        "geographic projections and inversion",
+        "adaptive resampling",
+        "antimeridian and spherical clipping",
+        "geoStream transforms",
+        "geoPath SVG/Canvas output",
+        "spherical area/bounds/centroid/containment/distance"
+      ],
+      "reference": "https://d3js.org/d3-geo",
+      "baseline": "rolling-latest-reference",
+      "versionPolicy": "Record d3-geo package version and reference snapshot during symbol extraction.",
+      "facade": "planned",
+      "implementationStatus": "planned",
+      "notes": "A projection/spherical geometry and streaming compatibility target, not a GIS map/view framework. Preserve D3's degree-based public coordinate conventions, radians in low-level projection streams where specified, spherical polygon semantics and stream ordering."
+    }
+  ],
+  "capabilityDomains": [
+    {
+      "id": "coordinate-reference-systems",
+      "core": "util.geodesy / util.reference / util.projection",
+      "capabilities": [
+        "ellipsoids and datums",
+        "geographic/geocentric/projected/local references",
+        "WKT and authority identifiers",
+        "axis order and units",
+        "vertical references and height semantics",
+        "reference-aware transformations"
+      ],
+      "targets": [
+        "luciad-ria",
+        "cesiumjs",
+        "arcgis-maps-sdk-js",
+        "d3-geo"
+      ],
+      "status": "existing-foundations-plus-planned-expansion"
+    },
+    {
+      "id": "geodesy-and-spherical-math",
+      "core": "util.geodesy / util.geo",
+      "capabilities": [
+        "geodesic distance and interpolation",
+        "ellipsoidal and spherical area",
+        "cartographic/cartesian conversion",
+        "great-circle arcs",
+        "bounds/centroid/containment",
+        "ellipsoid and local tangent frames"
+      ],
+      "targets": [
+        "luciad-ria",
+        "cesiumjs",
+        "arcgis-maps-sdk-js",
+        "d3-geo"
+      ],
+      "status": "existing-foundations-plus-planned-expansion"
+    },
+    {
+      "id": "geometry-and-topology",
+      "core": "util.geometry / util.topology",
+      "capabilities": [
+        "2D/3D primitives",
+        "multi-geometries and collections",
+        "curves and arcs",
+        "robust predicates",
+        "intersection/overlay/buffering",
+        "triangulation and extrusion",
+        "validity and repair",
+        "precision models"
+      ],
+      "targets": [
+        "luciad-ria",
+        "cesiumjs",
+        "arcgis-maps-sdk-js",
+        "d3-geo"
+      ],
+      "status": "existing-foundations-plus-planned-expansion"
+    },
+    {
+      "id": "projection-and-streams",
+      "core": "util.projection / util.geo.stream",
+      "capabilities": [
+        "forward/inverse projections",
+        "projection composition and rotation",
+        "adaptive resampling",
+        "clipping and antimeridian cutting",
+        "stream transforms",
+        "graticules and geographic path generation"
+      ],
+      "targets": [
+        "d3-geo",
+        "cesiumjs",
+        "luciad-ria",
+        "arcgis-maps-sdk-js"
+      ],
+      "status": "planned-compatibility"
+    },
+    {
+      "id": "features-and-data",
+      "core": "util.feature / util.geojson / util.store / util.codec",
+      "capabilities": [
+        "Feature and FeatureCollection",
+        "properties and stable identifiers",
+        "stores/cursors/queries",
+        "GeoJSON and vendor geometry conversion",
+        "streaming and paging",
+        "WFS/OGC and service adapters"
+      ],
+      "targets": [
+        "luciad-ria",
+        "arcgis-maps-sdk-js",
+        "cesiumjs"
+      ],
+      "status": "planned-compatibility"
+    },
+    {
+      "id": "scene-layer-rendering",
+      "core": "util.scene (contracts only); adapters in renderer-specific modules",
+      "capabilities": [
+        "layers and layer trees",
+        "scene/camera/navigation",
+        "picking and interaction",
+        "styling and symbology",
+        "2D/3D views",
+        "time-dynamic rendering"
+      ],
+      "targets": [
+        "luciad-ria",
+        "cesiumjs",
+        "arcgis-maps-sdk-js"
+      ],
+      "status": "planned-compatibility"
+    },
+    {
+      "id": "terrain-imagery-and-tiles",
+      "core": "util.geo.io / provider adapters",
+      "capabilities": [
+        "terrain and elevation",
+        "raster imagery",
+        "WMS/WMTS/XYZ",
+        "vector tiles and PMTiles",
+        "3D Tiles",
+        "point clouds and meshes",
+        "streaming/cache/LOD"
+      ],
+      "targets": [
+        "luciad-ria",
+        "cesiumjs",
+        "arcgis-maps-sdk-js"
+      ],
+      "status": "planned-compatibility"
+    },
+    {
+      "id": "geographic-path-rendering",
+      "core": "util.geo.path; adapters for SVG/Canvas",
+      "capabilities": [
+        "geoPath semantics",
+        "SVG path strings",
+        "Canvas rendering context",
+        "path area/bounds/centroid",
+        "projection-aware path output"
+      ],
+      "targets": [
+        "d3-geo"
+      ],
+      "status": "planned-compatibility"
+    }
+  ],
+  "interoperabilityRules": [
+    "Keep canonical geometry and feature data independent from renderer objects, GPU resources, map views and vendor model classes.",
+    "A geographic feature may have multiple independent render representations (for example Cesium Entity and Primitive, Luciad FeatureLayer painter output, or ArcGIS Graphic/FeatureLayer).",
+    "Do not force all target APIs into a lowest-common-denominator surface. Keep native vendor facades and capability-specific adapters, with shared contracts only where semantics genuinely align.",
+    "Do not create a universal Map/Layer/Camera abstraction that erases meaningful differences. Shared interfaces should be capability-based and optional; vendor facades retain native lifecycle, event, query and rendering semantics.",
+    "Represent CRS, datum, ellipsoid, axis order, coordinate units, vertical reference and coordinate epoch explicitly. Never infer these from coordinate magnitude.",
+    "Keep ellipsoidal geodesy, spherical geodesy and planar geometry distinct. Make the surface model and measurement semantics explicit.",
+    "Treat RFC 7946 GeoJSON, D3 spherical GeoJSON conventions, ESRI geometry JSON and vendor-native geometry as distinct interchange profiles with explicit conversions.",
+    "Normalize ring winding only in an explicit conversion step. Preserve source winding and record the selected interior/exterior convention.",
+    "Handle antimeridian splitting, spherical clipping, projection clipping and adaptive resampling in the geographic projection pipeline, not as ad hoc renderer fixes.",
+    "Rendering, picking, terrain sampling and GPU operations are host/backend capabilities; core geometry must remain usable in Node.js and browsers without a graphics context.",
+    "Use clean-room implementations and public API contracts. Never copy proprietary implementation code or require commercial SDKs as runtime dependencies."
+  ],
+  "testStrategy": {
+    "layers": [
+      "shared-core numerical/property tests",
+      "cross-library golden fixtures",
+      "vendor-facade contract tests",
+      "Node ESM/CJS tests",
+      "browser tests",
+      "renderer integration tests where a real graphics context is required"
+    ],
+    "fixtureProfiles": [
+      "RFC 7946 GeoJSON",
+      "D3 spherical polygon and stream fixtures",
+      "ESRI JSON/WKID/WKT fixtures",
+      "Cesium Cartographic/Cartesian3/Ellipsoid fixtures",
+      "Luciad CoordinateReference/Shape/Feature fixtures"
+    ],
+    "criticalCases": [
+      "antimeridian-crossing lines and polygons",
+      "polar geometries",
+      "large and small polygon winding conventions",
+      "holes and multi-polygons",
+      "degenerate and near-collinear predicates",
+      "ellipsoid-versus-sphere measurement deltas",
+      "axis order and unit conversion",
+      "vertical coordinates and local tangent frames",
+      "projection clipping and adaptive resampling",
+      "stream ordering and backpressure boundaries"
+    ]
+  },
+  "statusVocabulary": [
+    "implemented",
+    "partial",
+    "experimental",
+    "planned",
+    "unsupported",
+    "host-adapter"
+  ],
+  "nonGoals": [
+    "commercial SDK dependency",
+    "single lowest-common-denominator GIS API",
+    "coupling the geometry kernel to a map renderer",
+    "claiming API compatibility based on conceptual similarity alone"
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## Missing and incomplete features
 
-This inventory is intentionally conservative. A feature marked partial is not a drop-in replacement for the corresponding Node.js or Web implementation. A registry status of `implemented` means code is present, **not** that every specification edge case has passed conformance tests. See `compatibility.json`, `FEATURES.md`, [`API.md`](API.md), and `reports/` for the machine-readable inventory and measured results.
+This inventory is intentionally conservative. A feature marked partial is not a drop-in replacement for the corresponding Node.js or Web implementation. A registry status of `implemented` means code is present, **not** that every specification edge case has passed conformance tests. See `compatibility.json`, `FEATURES.md`, [`API.md`](API.md), the [API-to-implementation traceability matrix](API-IMPLEMENTATION-TRACEABILITY.md), and `reports/` for the feature inventory, source mappings, test associations and measured results. A mapped test file is evidence of an association, not proof that every exported symbol or edge case is covered.
 
 ### ECMAScript gaps
 - The gaps below describe the CrossJS helpers. The opt-in `crossjs/es/core-js` and `crossjs/web/core-js` entry point covers what core-js 3.51.0 provides.
@@ -21,6 +21,27 @@ This inventory is intentionally conservative. A feature marked partial is not a 
 - The integrated layer provides native-first adapters and targeted subsets for Fetch/HTTP, WebSocket, EventSource, XHR, Streams, URL/URLPattern, Blob/File/FormData, Abort, storage, IndexedDB/Cache adapters, DOM-min/DOMParser, WebCrypto, WebAssembly/WASI and WebGPU capability detection. These are not blanket standards-parity claims.
 - Full DOM/CSSOM/layout/paint, a complete HTML5 parser, Canvas/WebGL software engines, Web Audio/media codecs, WebRTC/WebTransport, Push/Service Worker runtime, full IndexedDB and Cache API semantics, a complete cookie jar, all Fetch/CORS algorithms, full WHATWG Streams edge cases, full URLPattern, pure-JS SubtleCrypto and complete platform security policies remain out of scope or partial.
 - WebGPU and WebSocket prefer native implementations; optional Node adapters are host-dependent. The package does not emulate missing browser engines.
+
+### Numerical data, compute and interoperability gaps
+
+The numerical and interoperability architecture is broader than the currently implemented surface. Existing `NumericStorage`, `NDArray`, `Column`, `Table`, ML helpers and the CPU-backed `Tensor` facade are foundations, not a complete scientific-computing or ML platform.
+
+- `Tensor` currently uses CPU-backed `NDArray` / `NumericStorage`; it is not a GPU-resident tensor and does not provide automatic differentiation, a training engine or PyTorch/TensorFlow/ONNX execution.
+- `ComputeRegistry` provides explicit deterministic capability matching for registered operation, dtype and memory-domain handlers. It does not discover or initialize providers, execute a universal kernel catalogue, estimate transfer costs, perform adaptive scheduling or automatically retry failed handlers.
+- WebGPU and WebGL modules expose host/device integration points; their presence does not mean general numerical kernels are implemented or accelerated. GPU.js remains an optional compatibility path, not a complete backend planner.
+- Current numeric storage and array APIs do not yet implement the full proposed dtype catalogue. Float16/bfloat16, complex storage, all 64-bit integer operations and consistent cross-backend casting/promotion are not universally supported.
+- Sparse, ragged, labeled and image-tensor data models, distributed DataFrames, lazy/chunked execution, copy-on-write, memory pools and general device-resident shared storage remain roadmap work unless a specific public API documents otherwise.
+- `Table.toArrowData()` returns a CrossJS columnar descriptor; it is not Apache Arrow IPC or a complete Arrow array/record-batch implementation. CSV parsing does not infer numeric or boolean types automatically.
+- Shared views and transferable descriptors have scope-specific semantics. Do not infer zero-copy across CPU, WebAssembly and GPU memory domains; device upload, readback and incompatible-format conversion require explicit boundaries.
+- NumPy/SciPy compatibility, ONNX model execution, broad ecosystem adapters, complete linear algebra/decomposition coverage and full upstream API compatibility are not claimed.
+
+Treat the current source exports, declarations, tests and generated API reference as the authority for shipped behavior. The [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) is a target design and implementation sequence, not a feature checklist.
+
+### External ecosystem API compatibility
+
+- **LuciadRIA:** no Luciad-specific package export, compatibility facade, model/view/controller implementation or Luciad parity test suite is currently shipped. Existing geodesy, CRS, spatial-index, geometry and glTF utilities are reusable foundations only; they do not establish Luciad API compatibility. The complete LuciadRIA JavaScript/TypeScript public API is a planned target, tracked separately in [LUCIAD-API-COMPATIBILITY.md](LUCIAD-API-COMPATIBILITY.md) and `conformance/luciad-api-inventory.json`.
+- LuciadRIA Toolbox and LuciadFusion server APIs are separate product surfaces and are not implicitly covered by the LuciadRIA core target.
+- Other external renderer and visualization integrations must be classified as implemented, partial, experimental or planned independently. A backend adapter or capability probe does not establish parity with the upstream library.
 
 ### Runtime and security gaps
 - The Web Worker bridge helpers do not reproduce the complete browser Worker lifecycle or Node worker_threads semantics; the `node/worker_threads` subpath uses the native Node module and a documented browser facade.

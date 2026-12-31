@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "scope": "crossjs-data-compute-ml-domain-interoperability",
+  "status": "architecture-baseline",
+  "lastReviewed": "2026-12-31",
+  "architecture": {
+    "layers": [
+      {
+        "id": "data",
+        "name": "Data and memory",
+        "responsibilities": [
+          "typed arrays",
+          "canonical dtypes",
+          "multidimensional arrays and tensors",
+          "columnar arrays and tables",
+          "indexes and nullable values",
+          "memory views and ownership",
+          "zero-copy interchange where layouts and lifetimes permit"
+        ]
+      },
+      {
+        "id": "numerical-compute",
+        "name": "Numerical compute",
+        "responsibilities": [
+          "broadcasting and elementwise kernels",
+          "linear algebra and statistics",
+          "signal processing and scientific algorithms",
+          "automatic differentiation extension points",
+          "CPU, WebAssembly/SIMD and optional GPU/native providers"
+        ]
+      },
+      {
+        "id": "ml-interoperability",
+        "name": "ML interoperability",
+        "responsibilities": [
+          "tensor and device-memory adapters",
+          "model inputs and outputs",
+          "embeddings and tokenization",
+          "inference pipelines",
+          "model and graph formats",
+          "gradient and runtime boundaries"
+        ]
+      },
+      {
+        "id": "domain-adapters",
+        "name": "Domain adapters",
+        "responsibilities": [
+          "geospatial and geometry",
+          "scientific computing",
+          "tabular analytics",
+          "visualization and 3D graphics",
+          "image and raster processing",
+          "domain-specific formats and services"
+        ]
+      }
+    ],
+    "principle": "CrossJS owns shared representations, storage and compute contracts. Ecosystem integrations are explicit adapters, not wholesale reimplementations or mandatory runtime dependencies.",
+    "zeroCopyPolicy": "Zero-copy is a per-operation guarantee only when dtype, layout, alignment, memory domain, mutability, ownership and lifetime are compatible. Otherwise the adapter must report a borrowed view, shared view, conversion or copy.",
+    "cleanRoom": true,
+    "mandatoryExternalRuntimeDependencies": []
+  },
+  "maturityVocabulary": [
+    {
+      "id": "native-crossjs",
+      "description": "Implemented and maintained directly in CrossJS."
+    },
+    {
+      "id": "api-compatible-subset",
+      "description": "Selected public API behavior is intentionally matched and covered by compatibility tests; not full upstream parity."
+    },
+    {
+      "id": "data-format-memory-interoperability",
+      "description": "Data exchange with documented schema, dtype, layout, ownership and copy semantics; no API parity implied."
+    },
+    {
+      "id": "optional-external-runtime-adapter",
+      "description": "Delegates selected work to an independently installed or host-provided runtime; not a mandatory dependency."
+    },
+    {
+      "id": "planned",
+      "description": "Target and architecture recorded; implementation and compatibility are not yet claimed."
+    }
+  ],
+  "ecosystems": [
+    {
+      "id": "transformers-js",
+      "name": "Transformers.js",
+      "category": "machine-learning-inference",
+      "reference": "https://huggingface.co/docs/transformers.js",
+      "focus": [
+        "tensor inputs and outputs",
+        "embeddings",
+        "tokenization",
+        "inference pipelines",
+        "browser and Node execution"
+      ],
+      "interoperability": [
+        "data-format-memory-interoperability",
+        "optional-external-runtime-adapter"
+      ],
+      "maturity": "partial",
+      "runtimePolicy": "Transformers.js is an optional inference runtime; CrossJS does not reimplement its model zoo or tokenizer ecosystem.",
+      "criticalBoundaries": [
+        "tensor dtype/shape/layout conversion",
+        "CPU versus WebGPU device residency",
+        "tokenizer input/output conventions",
+        "model input/output names and shapes",
+        "browser and Node capability differences",
+        "the optional runtime integration test skips locally unless @huggingface/transformers is installed; CI installs it as an ephemeral test dependency; GPU locations, dtype mappings outside the directly mapped float64, float32, int32, uint32, int16, uint16, int8 and uint8 typed-array set, plus unsupported typed-array classes such as BigInt arrays, and mismatches between declared dtype and typed-array storage are rejected"
+      ],
+      "validation": "test/util/ml-tensor.test.mjs; test/util/ml-transformersjs-runtime.test.mjs; CI transformersjs-runtime job",
+      "testedSurface": [
+        "CPU Tensor import/export against the documented Transformers.js Tensor constructor, including float64, float32, int32, uint32, int16, uint16, int8 and uint8 dtype mappings, dimensions, logical values, round-trip conversion, scalar and empty shapes, default-copy and explicit-borrow ownership semantics, byte offsets, mutation visibility, materialization/rejection behavior for strided exports, and rejection of declared-dtype/typed-array-storage mismatches; rejects BigInt typed arrays and typed-array classes without an explicit dtype mapping",
+        "The real-runtime integration suite skips in ordinary environments without @huggingface/transformers; CI installs it ephemerally and runs the integration suite"
+      ]
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "machine-learning-framework",
+      "reference": "https://pytorch.org/docs/stable/index.html",
+      "focus": [
+        "tensor import/export",
+        "dtype/shape/stride",
+        "device-aware data exchange",
+        "model input/output conventions",
+        "CPU and accelerator memory"
+      ],
+      "interoperability": [
+        "data-format-memory-interoperability",
+        "optional-external-runtime-adapter"
+      ],
+      "maturity": "planned",
+      "runtimePolicy": "Bridge to PyTorch through explicit Python, host or interchange boundaries; do not claim operator, autograd, nn.Module or training parity.",
+      "criticalBoundaries": [
+        "device and stream synchronization",
+        "strides and non-contiguous views",
+        "dtype support and promotion",
+        "ownership and lifetime",
+        "explicit host/device transfers"
+      ],
+      "validation": "conformance/tensor-interchange/reference-fixtures.json; test/util/tensor-interoperability-conformance.test.mjs",
+      "testedSurface": [
+        "float32 CPU shape, element strides, storage_offset, logical values, contiguous and non-contiguous views, zero-stride expanded views, scalars and empty tensors, expanded overlapping views"
+      ]
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "numerical-array",
+      "reference": "https://numpy.org/doc/stable/",
+      "focus": [
+        "ndarray shapes and dimensions",
+        "dtypes",
+        "strides and views",
+        "broadcasting",
+        "numerical operations"
+      ],
+      "interoperability": [
+        "api-compatible-subset",
+        "data-format-memory-interoperability"
+      ],
+      "maturity": "planned",
+      "runtimePolicy": "Build on CrossJS NDArray and NumericStorage; prioritize data interchange and selected documented ndarray semantics rather than implying full NumPy API parity.",
+      "criticalBoundaries": [
+        "shape/stride/offset equivalence",
+        "dtype and casting rules",
+        "broadcasting semantics",
+        "view versus copy behavior",
+        "Python bridge and buffer protocol boundaries"
+      ],
+      "validation": "conformance/tensor-interchange/reference-fixtures.json; test/util/tensor-interoperability-conformance.test.mjs; conformance/numeric-casting/reference-fixtures.json; test/util/storage-column.test.mjs",
+      "testedSurface": [
+        "float32 CPU shape, element strides, storage offset, logical values, contiguous and non-contiguous views, zero-stride broadcasts, scalars and empty arrays, read-only broadcast views",
+        "dtype-level safe, same-kind, no and unsafe casting decisions against independent NumPy can_cast reference fixtures"
+      ],
+      "knownDifferences": [
+        "negative-stride NumPy views are supported by CrossJS NDArray; this does not imply full NumPy view/indexing parity"
+      ]
+    },
+    {
+      "id": "pandas",
+      "name": "pandas",
+      "category": "tabular-dataframe",
+      "reference": "https://pandas.pydata.org/docs/",
+      "focus": [
+        "Series and DataFrame",
+        "indexes and alignment",
+        "nullable values and extension dtypes",
+        "categorical and timezone-aware data",
+        "columnar interchange"
+      ],
+      "interoperability": [
+        "data-format-memory-interoperability",
+        "api-compatible-subset"
+      ],
+      "maturity": "planned",
+      "runtimePolicy": "Use CrossJS Table/Column and Arrow-compatible paths; do not imply pandas API compatibility merely from DataFrame-shaped values.",
+      "criticalBoundaries": [
+        "index identity and alignment",
+        "null versus NaN versus missing",
+        "categorical and extension dtypes",
+        "timezone and datetime semantics",
+        "duplicate labels and row ordering"
+      ],
+      "validation": "test/util/storage-column.test.mjs; docs/DATA-MEMORY-CONTRACT.md",
+      "testedSurface": [
+        "CrossJS numeric Column and Table preserve explicit null, undefined/missing and valid NaN as distinct states through views, filtering, casting and JSON round-trips",
+        "Arrow primitive validity export rejects missing values rather than silently collapsing them into null"
+      ]
+    },
+    {
+      "id": "scipy",
+      "name": "SciPy",
+      "category": "scientific-computing",
+      "reference": "https://docs.scipy.org/doc/scipy/",
+      "focus": [
+        "sparse matrices",
+        "optimization",
+        "integration",
+        "interpolation",
+        "signal processing",
+        "spatial algorithms"
+      ],
+      "interoperability": [
+        "data-format-memory-interoperability",
+        "api-compatible-subset"
+      ],
+      "maturity": "planned",
+      "runtimePolicy": "Prioritize shared-array inputs and selected scientific algorithm subsets; no blanket SciPy compatibility claim.",
+      "criticalBoundaries": [
+        "sparse matrix formats",
+        "numerical tolerances",
+        "algorithm convergence and error behavior",
+        "dtype and memory layout"
+      ]
+    },
+    {
+      "id": "scikit-learn",
+      "name": "scikit-learn",
+      "category": "machine-learning",
+      "reference": "https://scikit-learn.org/stable/",
+      "focus": [
+        "feature matrices",
+        "estimator input/output conventions",
+        "preprocessing",
+        "model interchange",
+        "inference"
+      ],
+      "interoperability": [
+        "data-format-memory-interoperability",
+        "optional-external-runtime-adapter"
+      ],
+      "maturity": "planned",
+      "runtimePolicy": "Support data conventions and interoperable inference artifacts; do not wholesale reimplement estimators or training workflows.",
+      "criticalBoundaries": [
+        "feature names and column order",
+        "sparse/dense inputs",
+        "missing-value policy",
+        "categorical preprocessing",
+        "model artifact and inference compatibility"
+      ]
+    },
+    {
+      "id": "polars",
+      "name": "Polars",
+      "category": "columnar-dataframe",
+      "reference": "https://docs.pola.rs/",
+      "focus": [
+        "DataFrame and Series",
+        "lazy query plans",
+        "expressions",
+        "Arrow-backed interchange",
+        "streaming and columnar execution"
+      ],
+      "interoperability": [
+        "data-format-memory-interoperability"
+      ],
+      "maturity": "planned",
+      "runtimePolicy": "Prioritize Arrow and columnar interchange; preserve eager/lazy boundaries rather than pretending CrossJS executes Polars plans.",
+      "criticalBoundaries": [
+        "schema and dtype mapping",
+        "null semantics",
+        "chunked arrays",
+        "lazy versus materialized execution",
+        "ordering and expression semantics"
+      ]
+    },
+    {
+      "id": "apache-arrow",
+      "name": "Apache Arrow",
+      "category": "columnar-interchange",
+      "reference": "https://arrow.apache.org/docs/",
+      "focus": [
+        "Arrow arrays and chunked arrays",
+        "record batches and schemas",
+        "IPC and file formats",
+        "C Data Interface",
+        "columnar memory layouts"
+      ],
+      "interoperability": [
+        "data-format-memory-interoperability"
+      ],
+      "maturity": "partial",
+      "runtimePolicy": "Partial implementation: CrossJS provides its own Arrow-compatible primitive buffer-table contract without a mandatory Arrow dependency. It is not Arrow IPC, Flight, C Data Interface, chunked arrays, dictionary encoding or nested-type support; validate external interoperability against Apache Arrow libraries before claiming broader compatibility.",
+      "criticalBoundaries": [
+        "validity bitmap bit order and nullCount validation",
+        "buffer alignment, array offsets and UTF-8 offset bounds",
+        "borrowed view lifetime and buffer detachment",
+        "materialization for strided, nullable-mask and non-numeric layouts",
+        "dictionary encoding, nested/list/struct types and chunking not yet supported",
+        "IPC framing, Flight and C Data Interface not implemented"
+      ],
+      "implementedSurface": [
+        "CrossJS Arrow-compatible primitive buffer-table descriptor (version 1)",
+        "Arrow-style validity bitmaps, fixed-width numeric buffers, boolean bitmaps and UTF-8 offsets/data buffers",
+        "Import/export for signed/unsigned 8-, 16- and 32-bit integers, float32/float64, booleans, UTF-8, millisecond timezone-naive timestamps and BigInt64/BigUint64",
+        "Sliced numeric/boolean array offsets on import and explicit borrowed-view versus materialized copy behavior"
+      ],
+      "validation": "test/util/storage-column.test.mjs"
+    },
+    {
+      "id": "onnx-runtime",
+      "name": "ONNX Runtime",
+      "category": "model-inference-runtime",
+      "reference": "https://onnxruntime.ai/docs/",
+      "focus": [
+        "ONNX model metadata",
+        "tensor inputs and outputs",
+        "inference sessions",
+        "execution providers",
+        "device-aware inference"
+      ],
+      "interoperability": [
+        "data-format-memory-interoperability",
+        "optional-external-runtime-adapter"
+      ],
+      "maturity": "planned",
+      "runtimePolicy": "Optional adapter for ONNX Runtime; CrossJS maps tensors, metadata and provider capabilities without recreating the runtime.",
+      "criticalBoundaries": [
+        "ONNX tensor types and shapes",
+        "dynamic dimensions",
+        "provider/device assignment",
+        "session lifecycle",
+        "input/output names and synchronization"
+      ]
+    },
+    {
+      "id": "webgpu",
+      "name": "WebGPU compute",
+      "category": "compute-backend",
+      "reference": "https://www.w3.org/TR/webgpu/",
+      "focus": [
+        "GPU buffers",
+        "tensor layouts",
+        "compute pipelines",
+        "queue submission and synchronization",
+        "readback and staging"
+      ],
+      "interoperability": [
+        "optional-external-runtime-adapter"
+      ],
+      "maturity": "planned",
+      "runtimePolicy": "Optional host backend selected by capability; CPU reference behavior remains authoritative for correctness.",
+      "criticalBoundaries": [
+        "device buffer lifetime",
+        "alignment and binding limits",
+        "queue ordering",
+        "readback costs",
+        "browser support and device loss"
+      ]
+    },
+    {
+      "id": "tensorflow-js",
+      "name": "TensorFlow.js",
+      "category": "machine-learning-framework",
+      "reference": "https://www.tensorflow.org/js",
+      "focus": [
+        "tensor/buffer interchange",
+        "backend-aware storage",
+        "model inputs and outputs",
+        "inference"
+      ],
+      "interoperability": [
+        "data-format-memory-interoperability",
+        "optional-external-runtime-adapter"
+      ],
+      "maturity": "planned",
+      "runtimePolicy": "Optional adapter; do not make TensorFlow.js a required dependency or claim operation parity.",
+      "criticalBoundaries": [
+        "tensor disposal/lifetime",
+        "backend-specific storage",
+        "dtype/layout conversion",
+        "synchronous versus asynchronous reads"
+      ]
+    },
+    {
+      "id": "geospatial-ecosystems",
+      "name": "Geospatial ecosystems",
+      "category": "domain-adapters",
+      "reference": "../docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+      "focus": [
+        "LuciadRIA and CesiumJS",
+        "ArcGIS Maps SDK",
+        "D3-geo",
+        "CRS and geodesy",
+        "geometry and topology",
+        "raster/terrain and spatial data"
+      ],
+      "interoperability": [
+        "native-crossjs",
+        "api-compatible-subset",
+        "data-format-memory-interoperability",
+        "optional-external-runtime-adapter"
+      ],
+      "maturity": "planned",
+      "runtimePolicy": "Use the dedicated multi-engine geospatial matrix; each target has independent facade and renderer semantics.",
+      "criticalBoundaries": [
+        "CRS and axis order",
+        "spherical versus ellipsoidal versus planar semantics",
+        "GeoJSON versus ESRI/vendor formats",
+        "geometry buffers and device resources"
+      ]
+    }
+  ],
+  "crossEcosystemContracts": [
+    "One canonical dtype and storage registry; adapters must not create parallel incompatible storage engines.",
+    "NDArray, Tensor, Column and Table should compose shared storage and expose explicit view/copy behavior.",
+    "Preserve null, NaN, missing, masked and invalid values as distinct states where the source ecosystem distinguishes them.",
+    "Preserve schema, labels/indexes, categorical metadata, units, coordinate references and timezones instead of flattening them into untyped values.",
+    "Every interchange path documents direction, supported dtypes, layout, mutability, ownership, lifetime, synchronization and copy behavior.",
+    "Device memory is opaque and asynchronous unless the provider contract says otherwise; never disguise a GPU buffer as a synchronously indexable CPU typed array.",
+    "Optional runtimes are discovered through explicit capability adapters and are never silently downloaded or installed.",
+    "Compatibility is capability-specific and versioned; do not assign blanket parity to an entire ecosystem."
+  ],
+  "implementationOrder": [
+    "Stabilize canonical dtypes, NumericStorage ownership/lifetime and NDArray shape/stride/view contracts.",
+    "Unify Table/Column and Tensor composition over shared storage; define nullable and schema semantics.",
+    "Extend Arrow-compatible primitive columnar interchange to chunked arrays, dictionaries and nested types; keep IPC/C Data Interface behind separately validated adapters.",
+    "Add NumPy and pandas boundary profiles, then Polars and SciPy data/algorithm adapters.",
+    "Add PyTorch and Transformers.js tensor/model input-output bridges with device-aware semantics.",
+    "Add ONNX Runtime and WebGPU optional providers and capability negotiation.",
+    "Connect geospatial, scientific, visualization and ML domain adapters to the same storage and compute contracts."
+  ]
+}
