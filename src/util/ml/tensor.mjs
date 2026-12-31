@@ -43,6 +43,7 @@ class Tensor {
   get data() { return this.array.data; }
   get storage() { return this.array.storage; }
   get device() { return 'cpu'; }
+  get readonly() { return this.array.readonly; }
   get(...indices) { return this.array.get(...indices); }
   set(value, ...indices) { this.array.set(value, ...indices); return this; }
   toArray() { return this.array.toArray(); }
@@ -64,7 +65,7 @@ class Tensor {
   matmul(other) { return new Tensor(this.array.matmul(unwrap(other))); }
   toTransferable(options = {}) {
     const { descriptor, transferList } = this.storage.toTransferable({ copy: options.copy !== false });
-    return { descriptor: Object.freeze({ type: 'crossjs.tensor', version: 1, dtype: this.dtype, shape: Array.from(this.shape), strides: Array.from(this.strides), offset: this.offset, storage: descriptor }), transferList };
+    return { descriptor: Object.freeze({ type: 'crossjs.tensor', version: 1, dtype: this.dtype, shape: Array.from(this.shape), strides: Array.from(this.strides), offset: this.offset, readonly: this.readonly, storage: descriptor }), transferList };
   }
 }
 export { Tensor };
