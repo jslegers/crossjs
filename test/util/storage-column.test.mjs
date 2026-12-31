@@ -571,6 +571,28 @@ test('Arrow primitive integer and floating dtypes retain their widths and signed
   assert.deepEqual(Table.fromArrowBuffers(unsigned.toArrowBuffers()).column('value').toArray(), [0n, 18446744073709551615n]);
 });
 
+test('Arrow BigInt export rejects values outside signed and unsigned 64-bit ranges in ESM and CJS', () => {
+  const cases = [
+    [-(1n << 63n) - 1n],
+    [(1n << 64n)],
+    [-1n, (1n << 63n)]
+  ];
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    for (const values of cases) {
+      const source = T.fromRows(values.map(value => ({ value })));
+      assert.throws(
+        () => source.toArrowBuffers(),
+        /BigInt column values exceed the Arrow signed\/unsigned 64-bit range/,
+        label
+      );
+    }
+    const signed = T.fromRows([{ value: -(1n << 63n) }, { value: (1n << 63n) - 1n }]);
+    const unsigned = T.fromRows([{ value: 0n }, { value: (1n << 64n) - 1n }]);
+    assert.deepEqual(T.fromArrowBuffers(signed.toArrowBuffers()).column('value').toArray(), [-(1n << 63n), (1n << 63n) - 1n], label);
+    assert.deepEqual(T.fromArrowBuffers(unsigned.toArrowBuffers()).column('value').toArray(), [0n, (1n << 64n) - 1n], label);
+  }
+});
+
 test('Arrow boolean and UTF-8 imports honor sliced array offsets', () => {
   const boolean = {
     format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 2,
