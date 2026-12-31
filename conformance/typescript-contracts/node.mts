@@ -1,5 +1,5 @@
 import process from 'crossjs/node/process';
-import { StringDecoder } from 'crossjs/node/string-decoder';
+import stringDecoder from 'crossjs/node/string-decoder';
 import { Channel, channel, hasSubscribers, subscribe, unsubscribe, tracingChannel } from 'crossjs/node/diagnostics-channel';
 
 const processTitle: string = process.title;
@@ -9,7 +9,7 @@ process.nextTick(() => undefined);
 process.on('warning', warning => void warning);
 const memory = process.memoryUsage();
 
-const decoder = new StringDecoder('utf8');
+const decoder = new stringDecoder.StringDecoder('utf8');
 const partial: string = decoder.write(new Uint8Array([0xe2, 0x82]));
 const complete: string = decoder.end(new Uint8Array([0xac]));
 const plain: string = decoder.text(new Uint8Array([65]));
