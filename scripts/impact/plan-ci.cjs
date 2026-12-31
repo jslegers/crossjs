@@ -343,6 +343,14 @@ function buildPlan(changedFiles, options = {}) {
     }
     const testImpact = resolveTestImpact(decision.file, decision.exportTargets, options);
     Object.assign(decision, testImpact);
+    const areaDerivedJobs = new Set(decision.jobs);
+    if (decision.affectedAreas.some(area => /^util\.(?:storage|nd-array|column|table|series)$/.test(area))) {
+      addJobs(areaDerivedJobs, ['apache-arrow-runtime', 'pyarrow-runtime']);
+    }
+    if (decision.affectedAreas.some(area => /^util\.(?:tensor|ml)$/.test(area))) {
+      addJobs(areaDerivedJobs, ['transformersjs-runtime']);
+    }
+    decision.jobs = Array.from(areaDerivedJobs);
     for (const value of decision.focusedTests) focusedTests.add(value);
     for (const value of decision.contractFixtures) contractFixtures.add(value);
     for (const value of decision.conformanceFixtures) conformanceFixtures.add(value);

@@ -171,6 +171,7 @@ test('source changes resolve focused tests and transitive foundation dependants'
   assert.ok(plan.focusedTests.includes('test/util/series.test.mjs'));
   assert.ok(plan.focusedTests.includes('test/util/ml-compute.test.mjs'));
   assert.ok(plan.contractFixtures.includes('conformance/typescript-contracts/util.mts'));
+  assert.ok(plan.selectedJobs.includes('transformersjs-runtime'), 'storage reaches Tensor/ML through verified dependencies');
   assert.ok(plan.dependencyRules.includes('numeric-storage-dependants'));
 });
 
@@ -193,4 +194,11 @@ test('generated artifact inputs resolve the generated public API area and focuse
 test('a directly changed test file is included in the focused test list', () => {
   const impact = resolveTestImpact('test/util/series.test.mjs', [], impactMetadata);
   assert.deepEqual(impact.focusedTests, ['test/util/series.test.mjs']);
+});
+
+test('dtype and NDArray foundation changes select Tensor/ML interoperability through dependency areas', () => {
+  for (const file of ['src/util/dtype.cjs', 'src/util/nd-array.cjs']) {
+    const plan = buildPlan([file], { catalog, ...impactMetadata });
+    assert.ok(plan.selectedJobs.includes('transformersjs-runtime'), file + ' must select Transformers.js through Tensor/ML dependants');
+  }
 });

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:05:00.000Z",
+  "updated_at": "2026-12-31T22:10:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -439,8 +439,8 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-ts022-20261231-2128",
         "claimed_at": "2026-12-31T21:45:00.000Z",
-        "heartbeat_at": "2026-12-31T22:05:00.000Z",
-        "expires_at": "2026-12-31T23:35:00.000Z",
+        "heartbeat_at": "2026-12-31T22:10:00.000Z",
+        "expires_at": "2026-12-31T23:40:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
@@ -453,18 +453,16 @@
           "Historical replay verified all planner-selected job categories were present in the full CI runs and no recorded failed job would have been omitted.",
           "Source-to-test mapping uses package exports, conformance/api-test-map.json, conformance/public-api-overrides.json and compatibility.json.",
           "Bounded verified dependency rules cover NumericStorage, dtype, NDArray, Column, Table, Series, Tensor and compute; they are not a complete import graph.",
-          "Exact-head full CI PASS, run 53044196204; API accuracy PASS, run 53044196197. AI review separately failed due Copilot policy access denial."
+          "Exact-head full CI PASS, run 53044196204; API accuracy PASS, run 53044196197. AI review separately failed due Copilot policy access denial.",
+          "Cross-layer review identified and fixed an impact gap: storage/dtype/NDArray source changes reach Tensor/ML, so area-derived job rules now select Transformers.js in addition to Arrow/PyArrow where relevant."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
-          "scripts/impact/replay-history.cjs",
-          "test/scripts/impact/plan-ci.test.cjs",
-          "test/scripts/impact/replay-history.test.cjs",
-          "conformance/impact-history.json",
-          ".github/workflows/ci.yml"
+          "test/scripts/impact/plan-ci.test.cjs"
         ],
-        "verification": "17 planner tests + 4 replay-safety tests PASS. Four historical replays PASS. Full exact-head CI PASS on 6c1170267a0da39f0bc463e99c618c72df334136, run 53044196204. API accuracy PASS, run 53044196197. No CI jobs were skipped.",
+        "verification": "Previous planner/replay baseline: 17 planner tests + 4 replay tests PASS; four historical replays PASS; exact-head full CI PASS on 6c1170267a0da39f0bc463e99c618c72df334136. The latest area-derived job-selection refinement adds regression tests and awaits exact-head CI.",
         "remaining": [
+          "Verify area-derived job selection with exact-head CI and replay evidence before any conditional job gating.",
           "Expand historical replay cases to cover representative documentation-only, type-only, platform-specific, data-foundation and interoperability changes.",
           "Integrate the complete verified dependency graph from GRAPH-001 and retain broad fallback for unresolved/dynamic edges.",
           "Review prerequisites and semantics for actually executing focused tests, including generated artifacts and optional interoperability dependencies.",

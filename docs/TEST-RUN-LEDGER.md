@@ -52,3 +52,5 @@ It is a job-level record. For any job that tolerates step failures, inspect its 
 
 | F-ARCH-023 — Series arithmetic options declaration parity | Current claimed TS-022 work; exact commit pending | NOT RUN | Added optional dtype options to Series add/subtract/multiply/divide declarations; added positive TypeScript fixture and ESM/CommonJS runtime regression assertion. Tests not yet executed. |
 | F-ARCH-024 — Series arithmetic generic result semantics | Open follow-up TS-025 | NOT RUN | Source inspection shows BigInt and string operator behavior is not represented by unconditional Series<number> declarations. Requires semantic audit before type changes. |
+
+| QA-001 — Area-derived backend job closure | `f0673ee0f9e96ae955ae12d7c90fb77d52f15f49` | NOT RUN | Review found storage/dtype/NDArray dependency areas reach Tensor/ML, while the initial job-selection rules did not select Transformers.js for those foundation changes. Added area-derived Arrow/PyArrow and Transformers.js job selection plus regression tests. Exact-head CI for this refinement is pending; no job skipping is enabled. |
