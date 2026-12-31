@@ -133,7 +133,60 @@ The baseline above was synthesized from these files fetched from `dev/architectu
 
 The machine-readable registries and tests remain the detailed sources of truth for specific capabilities. Re-inspect them before changing implementation or making compatibility claims.
 
-## 9. Next architecture-audit tasks
+## 9. Source-level dependency observations
+
+The following edges were confirmed directly in the CommonJS implementations:
+
+| Consumer | Direct internal dependencies | Architectural interpretation |
+|---|---|---|
+| `NumericStorage` (`src/util/storage.cjs`) | `dtype.cjs` | Storage depends on canonical dtype metadata and casting helpers. |
+| `NDArray` (`src/util/nd-array.cjs`) | `storage.cjs`, `dtype.cjs` | NDArray composes the storage abstraction and dtype semantics. |
+| `Column` (`src/util/column.cjs`) | `storage.cjs`, `nd-array.cjs`, `dtype.cjs` | Column reuses numeric storage and NDArray views rather than introducing a separate numeric allocation model. |
+| `Table` (`src/util/table.cjs`) | `column.cjs`, `storage.cjs`, `dtype.cjs` | Table builds tabular behavior on the column/storage layer. |
+| `Series` (`src/util/series.cjs`) | `table.cjs`, `dtype.cjs` | Series is composed over Table/TableIndex and dtype promotion. |
+| `Tensor` (`src/util/ml/tensor.cjs`) | `nd-array.cjs`, `storage.cjs`, `dtype.cjs` | Tensor is a facade over the same dense array and storage contracts. |
+| `ComputeRegistry` (`src/util/ml/compute.cjs`) | No direct storage/backend imports | Provider selection is a separate capability registry; execution handlers are injected by registration. |
+| Root feature runtime | `feature-registry.cjs`, dynamically resolved feature module paths | Feature loading is registry-driven and cached; installation is explicit. |
+
+This is a verified subset of dependency edges, not a complete generated import graph. Dynamic imports, generated ESM bridges, vendor code and platform-specific entry points require a full graph extraction before declaring global dependency direction or cycle-freedom.
+
+## 10. Findings and questions from the first source pass
+
+### F-ARCH-001 — Compute memory-domain vocabulary differs from storage vocabulary
+
+**Status:** Open architectural consistency question  
+**Evidence:**
+- `NumericStorage.memoryDomain` reports `host` or `shared` in `src/util/storage.cjs`.
+- `ComputeRegistry.select()` defaults its `memoryDomain` argument to `cpu` in `src/util/ml/compute.cjs`.
+- The focused registry tests register CPU handlers with `memoryDomains: ['cpu']` and WebGPU handlers with `['webgpu']` in `test/util/ml-compute.test.mjs`.
+
+**Impact:** The similarly named memory-domain fields use different vocabularies across the data and compute layers. An adapter connecting a `NumericStorage` or `Tensor` to `ComputeRegistry` needs an explicit mapping (for example, host storage to CPU execution), but that mapping is not evident in these inspected contracts. This can cause integration confusion or unsupported selection if callers pass storage metadata directly.
+
+**Recommendation:** Decide and document whether compute `memoryDomains` means *execution location* (CPU/GPU) or *storage domain* (host/shared/device). If it means execution location, rename or document it accordingly and define a typed adapter mapping from storage domain to execution location. If it means storage domain, align accepted values and tests with `NumericStorage.memoryDomain`. Do not change the public contract until the intended meaning and compatibility impact are reviewed.
+
+**Severity:** Medium (integration contract clarity; no demonstrated runtime defect).
+
+### F-ARCH-002 — CJS and ESM utility-root loading strategies differ
+
+**Status:** Open performance/packaging question  
+**Evidence:**
+- `src/util/index.cjs` defines enumerable getters and loads each mapped module on first property access.
+- Generated `src/util/index.mjs` statically imports its constituent modules and assembles the export object during module evaluation.
+
+**Impact:** Importing the utility root can evaluate a broader set of modules under ESM than under CommonJS, even when a consumer accesses only a small subset. This is not necessarily a correctness defect; it is a potentially meaningful difference in startup cost and bundler tree-shaking behavior.
+
+**Recommendation:** Measure representative cold import time and module evaluation for CJS and ESM, and inspect package/bundler behavior. If eager ESM loading is intentional, document it. If not, consider explicit subpath imports or a generated lazy ESM design, subject to static named-export constraints and compatibility tests.
+
+**Severity:** Low pending measurement.
+
+### F-ARCH-003 — Audit strategy contained stale active-PR metadata
+
+**Status:** Corrected in this milestone  
+**Evidence:** The single-development-lane section named PR #193 while the active canonical development lane and open PR are branch `dev/architecture-audit-quality` and PR #195. PR #193 is described as merged in the current PR #195 description.
+
+**Resolution:** Updated the audit strategy to reference PR #195. This is documentation consistency only; it does not change branch protections or PR state.
+
+## 11. Next architecture-audit tasks
 
 1. Reconstruct actual module dependency edges from source imports, distinguishing static imports, dynamic imports, generated bridges and optional runtime loading.
 2. Compare package export map, declarations, runtime targets, feature registry, API documentation and tests for drift.
