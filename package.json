@@ -48,7 +48,9 @@
     "docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md",
     "docs/UTIL-EXPANSION-ROADMAP.md",
     "docs/LUCIAD-API-SYMBOL-INVENTORY.md",
-    "conformance/luciad-api-symbol-inventory.json"
+    "conformance/luciad-api-symbol-inventory.json",
+    "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+    "conformance/geospatial-compatibility-targets.json"
   ],
   "scripts": {
     "build": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/build.cjs",
