@@ -759,15 +759,15 @@
       "id": "es.iterator.chunks",
       "domain": "ecmascript",
       "status": "planned",
-      "notes": "ES2026 Iterator.prototype.chunks(chunkSize); fixed-size grouping with iterator-close behavior. core-js 3.51.0 tracks this as stable ES; no focused CrossJS implementation yet.",
-      "spec": "https://tc39.es/ecma262/2026/multipage/control-abstraction-objects.html#sec-iterator.prototype.chunks",
+      "notes": "post-ES2026 / ES2027 Iterator.prototype.chunks(chunkSize); fixed-size grouping with iterator-close behavior. core-js 3.51.0 tracks this as stable ES; no focused CrossJS implementation yet.",
+      "spec": "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-iterator.prototype.chunks",
       "support": {
         "node": {},
         "browsers": {}
       },
       "detection": "native-api",
       "edition": [
-        "ES2026"
+        "ES2027"
       ],
       "test262": {
         "directory": "built-ins/Iterator/prototype/chunks",
@@ -779,15 +779,15 @@
       "id": "es.iterator.windows",
       "domain": "ecmascript",
       "status": "planned",
-      "notes": "ES2026 Iterator.prototype.windows(windowSize, undersized); sliding windows with specified size validation and iterator-close behavior. core-js 3.51.0 tracks this as stable ES; no focused CrossJS implementation yet.",
-      "spec": "https://tc39.es/ecma262/2026/multipage/control-abstraction-objects.html#sec-iterator.prototype.windows",
+      "notes": "post-ES2026 / ES2027 Iterator.prototype.windows(windowSize, undersized); sliding windows with specified size validation and iterator-close behavior. core-js 3.51.0 tracks this as stable ES; no focused CrossJS implementation yet.",
+      "spec": "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-iterator.prototype.windows",
       "support": {
         "node": {},
         "browsers": {}
       },
       "detection": "native-api",
       "edition": [
-        "ES2026"
+        "ES2027"
       ],
       "test262": {
         "directory": "built-ins/Iterator/prototype/windows",
@@ -800,14 +800,14 @@
       "domain": "ecmascript",
       "status": "planned",
       "notes": "Iterator.prototype.includes(searchElement, skippedElements); stable-ES iterator method present in the current core-js reference. No focused CrossJS implementation yet.",
-      "spec": "https://tc39.es/ecma262/2026/multipage/control-abstraction-objects.html#sec-iterator.prototype.includes",
+      "spec": "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-iterator.prototype.includes",
       "support": {
         "node": {},
         "browsers": {}
       },
       "detection": "native-api",
       "edition": [
-        "ES2026"
+        "ES2027"
       ],
       "test262": {
         "directory": "built-ins/Iterator/prototype/includes",
@@ -820,14 +820,14 @@
       "domain": "ecmascript",
       "status": "planned",
       "notes": "Iterator.prototype.join(separator); stable-ES iterator method present in the current core-js reference. No focused CrossJS implementation yet.",
-      "spec": "https://tc39.es/ecma262/2026/multipage/control-abstraction-objects.html#sec-iterator.prototype.join",
+      "spec": "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-iterator.prototype.join",
       "support": {
         "node": {},
         "browsers": {}
       },
       "detection": "native-api",
       "edition": [
-        "ES2026"
+        "ES2027"
       ],
       "test262": {
         "directory": "built-ins/Iterator/prototype/join",
