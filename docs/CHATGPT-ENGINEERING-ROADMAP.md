@@ -1,0 +1,121 @@
+# CrossJS engineering roadmap — evidence-driven quality and architecture
+
+**Status:** Proposed working sequence, not a release commitment  
+**Integration lane:** dev/architecture-audit-quality → PR #195 → main
+
+## Objective
+
+Reduce architectural ambiguity and close quality gaps in a sequence that preserves current public behavior. Prioritize verifiable contracts and foundational reliability before adding new platform or ecosystem surface area.
+
+## Priority 0 — Establish the actual package surface
+
+**Goal:** Know exactly what consumers can import and which implementation/type file each condition resolves to.
+
+Work:
+- Expand all concrete package export entries, including wildcard patterns.
+- Validate types, require, import, browser and fallback targets independently.
+- Report missing, duplicate and unreachable targets and inconsistent conditional branches.
+- Compare generated export inventories with documentation and feature registries.
+
+Acceptance:
+- Every concrete export/condition resolves to an existing file or is explicitly classified as intentionally unavailable.
+- The report lists each public subpath and its runtime/type target.
+- Static resolution is not described as runtime conformance.
+
+## Priority 1 — Close foundational data-contract questions
+
+**Goal:** Make memory, shape, mutability and tabular semantics unambiguous.
+
+Work:
+- Trace NumericStorage → NDArray → Tensor.
+- Trace Column / ValueColumn → TableIndex → Series → Table.
+- Verify copy, borrowed/shared ownership, views, transfer, detachment and lifetime.
+- Test readonly behavior through high-level mutators and raw data, buffer, toTypedArray() and mask aliases.
+- Verify dtype promotion, overflow/casting, zero-sized shapes, strides, broadcasting and alignment.
+- Preserve null, missing and NaN distinctions through arithmetic, joins, serialization and interchange.
+
+Acceptance:
+- Each contract has a source reference and focused positive/negative tests.
+- Any intentional raw-memory escape hatch is documented.
+- No public behavior changes without a compatibility decision.
+
+## Priority 1 — Build the complete dependency graph
+
+**Goal:** Replace a hand-selected dependency sample with a reproducible repository graph.
+
+Work:
+- Extract static CJS require, ESM import and re-export edges.
+- Extract dynamic import and computed require sites separately; unresolved expressions must not be silently treated as static edges.
+- Label generated bridges, optional dependencies, platform conditions and vendor boundaries.
+- Detect cycles and paths from browser entry points to Node-only modules and vice versa.
+- Compare generated output with the source tree and record parser blind spots.
+
+Acceptance:
+- Graph is reproducible from a documented command.
+- Static and unresolved/dynamic edges are distinguishable.
+- Every reported cycle or platform leak is verified against source before remediation.
+
+## Priority 2 — Strengthen declaration and module-system contracts
+
+**Goal:** Ensure the public type surface tracks actual package exports.
+
+Work:
+- Expand declaration/runtime parity from the browser-conditioned util root to all concrete export targets.
+- Keep symbol-name parity distinct from signature/overload/generic validation.
+- Extend positive and negative TypeScript fixtures for high-risk public APIs.
+- Compare CJS and ESM behavior for representative utility, data, runtime and platform modules.
+- Measure cold import and evaluation costs for the CJS and ESM utility roots before changing loading strategy.
+
+Acceptance:
+- Every export has a resolved declaration target or an explicit untyped/unsupported classification.
+- Type fixtures compile and negative fixtures fail for the intended reason.
+- CJS/ESM differences are classified as intentional, fixed or unresolved with evidence.
+
+## Priority 2 — Compute and interoperability contracts
+
+**Goal:** Make backend selection and data exchange truthful and predictable.
+
+Work:
+- Define whether compute memoryDomains describe execution location or storage location.
+- Specify mapping from host/shared storage to CPU or accelerator execution.
+- Test capability matching, priority/tie behavior and failure semantics.
+- Trace copies, materialization, synchronization and resource lifetime in WebGPU/GPU.js adapters.
+- Keep Arrow, pandas, Transformers.js and other ecosystem claims bounded to independent fixtures actually exercised.
+
+Acceptance:
+- Capability vocabulary and adapter mappings are documented and typed.
+- Backend execution failures do not silently fall back unless a deliberate policy says otherwise.
+- Every zero-copy claim identifies ownership and lifetime conditions.
+
+## Priority 3 — Remediation and performance
+
+**Goal:** Fix confirmed defects and optimize only where measurements justify it.
+
+Work:
+- Convert confirmed findings into focused changes with regression tests.
+- Keep architectural questions separate from demonstrated defects.
+- Add benchmark baselines for representative cold imports, array operations and tabular workloads.
+- Track performance by runtime, host, workload and configuration.
+
+Acceptance:
+- Every optimization has before/after measurement and correctness evidence.
+- No benchmark is generalized beyond the measured workload.
+- Public API and generated artifacts remain synchronized.
+
+## Current evidence-backed backlog
+
+| ID | Priority | Finding | Current status |
+|---|---|---|---|
+| F-ARCH-001 | P2 | Compute and storage memory-domain vocabularies differ | Open contract question |
+| F-ARCH-002 / F-ARCH-006 | P2 | CJS and ESM utility-root loading strategies differ | Open; measure before changing |
+| F-ARCH-004 | P1 | Readonly guards can be bypassed through exposed backing memory | Open contract clarification |
+| F-ARCH-005 | P2 | Declaration/runtime parity audit is scoped to one browser util root | Known audit limitation |
+| F-ARCH-003 | Closed | Audit strategy's stale PR #193 reference | Corrected |
+
+## Operating constraints
+
+- Keep all work on the existing shared development branch and PR #195.
+- Do not create a feature branch or another PR.
+- Do not merge or mark the PR ready merely because documentation milestones are complete.
+- Run tests where an execution environment is available; otherwise report NOT RUN.
+- Update this roadmap when findings are resolved, reprioritized or superseded by evidence.
