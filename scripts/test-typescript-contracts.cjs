@@ -22,7 +22,7 @@ function wildcardTypeTargets(exportsMap, exportKey) {
   return matches;
 }
 function isRequiredScope(key) {
-  return key.startsWith('./es/') || key.startsWith('./web/polyfills/') || key.startsWith('./util/');
+  return key.startsWith('./es/') || key.startsWith('./web/polyfills/') || key === './util' || key.startsWith('./util/');
 }
 function buildInventory(packageJson, exists = fs.existsSync) {
   const exportsMap = packageJson.exports || {};
@@ -46,8 +46,9 @@ function buildInventory(packageJson, exists = fs.existsSync) {
   }
   return { rows, declarations: [...declarations].sort(), failures };
 }
-function generatedEntrypoints(declarations) {
-  const imports = declarations.map((declaration, index) => {
+function generatedEntrypoints(rows, declarations) {
+  const packageImports = rows.map((row, index) => 'import type * as PackageExport' + index + ' from ' + JSON.stringify('crossjs' + row.key.slice(1)) + ';');
+  const declarationImports = declarations.map((declaration, index) => {
     const absolute = path.resolve(root, declaration);
     let relative = path.relative(path.join(root, 'reports'), absolute).replace(/\\/g, '/');
     relative = relative.replace(/\.d\.ts$/, '');
@@ -68,7 +69,7 @@ function run() {
   const reports = path.join(root, 'reports');
   fs.mkdirSync(reports, { recursive: true });
   const generated = path.join(reports, 'typescript-contract-entrypoints.mts');
-  fs.writeFileSync(generated, generatedEntrypoints(inventory.declarations));
+  fs.writeFileSync(generated, generatedEntrypoints(inventory.rows, inventory.declarations));
   const command = process.platform === 'win32' ? 'npx.cmd' : 'npx';
   const args = ['--yes', '--package', 'typescript@5.9.3', '--', 'tsc',
     '--noEmit', '--strict', '--skipLibCheck', '--target', 'ES2022',
