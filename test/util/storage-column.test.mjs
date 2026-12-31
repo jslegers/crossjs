@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { NumericStorage } from '../../src/util/storage.mjs';
 import { Column } from '../../src/util/column.mjs';
 import { NDArray } from '../../src/util/nd-array.mjs';
+import { Table } from '../../src/util/table.mjs';
 
 test('NumericStorage wraps typed arrays without copying and clones explicitly',()=>{
  const source=new Float32Array([1,2,3]),storage=new NumericStorage(source);
@@ -79,4 +80,54 @@ test('NDArray broadcasts scalar and zero-sized dimensions',()=>{
  assert.ok(Number.isNaN(empty.mean()));
  assert.ok(Number.isNaN(empty.min()));
  assert.ok(Number.isNaN(empty.max()));
+});
+
+
+test('Table builds a named columnar schema from rows and columns',()=>{
+ const table=Table.fromRows([
+  {x:1,y:10},{x:2,y:null},{x:3,y:30}
+ ],{dtypes:{x:'int32',y:'float32'}});
+ assert.deepEqual(table.names,['x','y']);
+ assert.equal(table.rowCount,3);
+ assert.equal(table.columnCount,2);
+ assert.deepEqual(table.row(1),{x:2,y:null});
+ assert.equal(table.get(-1,'x'),3);
+ assert.equal(table.column('y').dtype,'float32');
+ const fromColumns=Table.fromColumns({x:[4,5],y:[40,50]});
+ assert.deepEqual(fromColumns.toRows(),[{x:4,y:40},{x:5,y:50}]);
+});
+
+test('Table projections, slices and column additions preserve shared views',()=>{
+ const source=Column.from([1,2,3,4],{name:'x'});
+ const table=Table.fromColumns({x:source,y:[10,20,30,40]});
+ const projected=table.select(['x']);
+ assert.equal(projected.column('x').storage,source.storage);
+ const sliced=table.slice(1,4,2);
+ assert.deepEqual(sliced.toRows(),[{x:2,y:20},{x:4,y:40}]);
+ sliced.column('x').set(0,22);
+ assert.equal(source.get(1),22);
+ const extended=table.withColumn('z',[100,200,300,400]);
+ assert.deepEqual(extended.names,['x','y','z']);
+ assert.equal(extended.get(2,'z'),300);
+ assert.deepEqual(extended.drop('y').names,['x','z']);
+ assert.deepEqual(extended.rename({z:'score'}).names,['x','y','score']);
+});
+
+test('Table filters rows and preserves empty-table schema',()=>{
+ const table=Table.fromRows([{x:1,y:null},{x:2,y:20},{x:3,y:30}]);
+ const filtered=table.filter((row)=>row.x>1);
+ assert.deepEqual(filtered.toRows(),[{x:2,y:20},{x:3,y:30}]);
+ const empty=table.filter(()=>false);
+ assert.equal(empty.rowCount,0);
+ assert.deepEqual(empty.names,['x','y']);
+ assert.deepEqual(empty.column('x').toArray(),[]);
+});
+
+test('Table JSON round-trip and schema validation',()=>{
+ const table=Table.fromRows([{x:1,y:null},{x:2,y:3}]);
+ const restored=Table.fromJSON(table.toJSON());
+ assert.deepEqual(restored.toRows(),table.toRows());
+ assert.throws(()=>Table.fromRows([{x:1},{y:2}]),/same columns/);
+ assert.throws(()=>Table.fromColumns({x:[1,2],y:[3]}),/same length/);
+ assert.throws(()=>table.column('missing'),/unknown column/);
 });
