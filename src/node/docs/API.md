@@ -178,7 +178,6 @@ Native Node.js SQLite database API passthrough.
 **Source:** `src/node/stream.cjs`
 
 Native Node.js stream API passthrough. In Node, expose the host module unchanged. Browser and worker consumers use the explicitly scoped portable fallback through the package browser export.
-
 ### Module: `node.stream_consumers`
 
 **Module:** `node.stream_consumers`
@@ -191,7 +190,6 @@ Native Node.js stream consumption helpers passthrough.
 **Source:** `src/node/stream-promises.cjs`
 
 Native Node.js stream promise utilities passthrough.
-
 ### Module: `node.stream_web`
 
 **Module:** `node.stream_web`
