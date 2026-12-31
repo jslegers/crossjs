@@ -309,7 +309,7 @@ class NDArray {
         const item = this.data[base + i * this.strides[axis]];
         value = reducer(value, item, count++);
       }
-      output.data[linear] = count ? value : NaN;
+      output.data[linear] = count ? value : (options.emptyValue === undefined ? NaN : options.emptyValue);
     }
     return output;
   }
@@ -317,7 +317,7 @@ class NDArray {
   sum(axis, options = {}) {
     return axis === undefined
       ? this.reduce((total, value) => total + value, 0)
-      : this._reduceAxis(axis, (total, value) => total + value, 0, options);
+      : this._reduceAxis(axis, (total, value) => total + value, 0, { ...options, emptyValue: 0 });
   }
   mean(axis, options = {}) {
     if (axis === undefined) return this.size ? this.sum() / this.size : NaN;
