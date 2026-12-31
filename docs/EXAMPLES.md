@@ -19,6 +19,8 @@ Examples are designed to run from the repository root on Node.js 18 or newer. Br
 
 The component folders own their API references and examples. This file is only the cross-component index.
 
+Examples are executable illustrations of the APIs they import, not demonstrations of every capability described in architecture or roadmap documents. In particular, do not infer general GPU acceleration, cross-device zero-copy, complete standards conformance or full ecosystem compatibility from an adapter import or a successful sample. Optional providers, hardware, runtime versions and native dependencies must be stated by the owning example. The shared compute roadmap is documented separately in [the compute and interoperability architecture](./COMPUTE-INTEROPERABILITY-ARCHITECTURE.md).
+
 ## Bigeasy utility namespace
 
 The Node-only `crossjs/util/bigeasy` package has focused runnable samples for the public components:
