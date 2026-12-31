@@ -208,3 +208,23 @@ test('unmapped utility source paths fail closed until dependency graph coverage 
   assert.equal(plan.fallback, true);
   assert.deepEqual(plan.selectedJobs, JOBS);
 });
+
+test('documentation-only changes execute only documentation and ledger jobs', () => {
+  const plan = buildPlan(['docs/quality.md'], { catalog });
+  assert.equal(plan.mode, 'selective-docs-types');
+  assert.equal(plan.safeToNarrow, true);
+  assert.deepEqual(plan.executionJobs, ['documentation', 'test-ledger']);
+});
+
+test('declaration and TypeScript fixture changes execute the documentation type gate only', () => {
+  const plan = buildPlan(['types/util.d.ts', 'conformance/typescript-contracts/util.mts'], { catalog });
+  assert.equal(plan.mode, 'selective-docs-types');
+  assert.deepEqual(plan.executionJobs, ['documentation', 'test-ledger']);
+});
+
+test('mixed or runtime source changes retain the full CI matrix', () => {
+  const plan = buildPlan(['docs/quality.md', 'src/util/geodesy.cjs'], { catalog, ...impactMetadata });
+  assert.equal(plan.mode, 'full-matrix');
+  assert.equal(plan.safeToNarrow, false);
+  assert.deepEqual(plan.executionJobs, JOBS);
+});

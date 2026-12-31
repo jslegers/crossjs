@@ -16,7 +16,9 @@ permissions:
   contents: read
 jobs:
   impact-plan:
-    name: Impact-aware test plan (report only)
+    name: Impact-aware plan and safe docs/type selection
+    outputs:
+      execution_jobs: ${{ steps.plan.outputs.execution_jobs }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -27,6 +29,7 @@ jobs:
       - name: Test impact planner
         run: node --test test/scripts/impact/*.test.cjs
       - name: Generate explainable CI impact plan
+        id: plan
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -48,12 +51,14 @@ jobs:
             '- Changed files: **' + plan.changedFiles.length + '**',
             '- Conservative fallback: **' + (plan.fallback ? 'yes' : 'no') + '**',
             '- Selected jobs: ' + plan.selectedJobs.join(', '),
-            '- Omitted jobs (not skipped in this rollout): ' + plan.omittedJobs.join(', '),
+            '- Execution jobs: ' + plan.executionJobs.join(', '),
+            '- Predicted omitted jobs: ' + plan.omittedJobs.join(', '),
             '',
-            'This planner is informational only. The existing CI matrix still runs in full.',
+            'Only documentation/type-only changes use selective execution; all other changes retain the full matrix.',
             ''
           ];
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n'));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'execution_jobs=' + JSON.stringify(plan.executionJobs) + '\n');
           NODE
       - name: Replay historical impact plans against full CI evidence
         run: node scripts/impact/replay-history.cjs > reports/ci-impact-history-replay.json
@@ -80,6 +85,8 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   documentation:
+    needs: impact-plan
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'documentation')) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -93,7 +100,8 @@ jobs:
       - name: Verify audit catalog and API-to-test traceability
         run: npm run test:traceability
   apache-arrow-runtime:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'apache-arrow-runtime')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -106,7 +114,8 @@ jobs:
       - name: Validate CrossJS buffers against Apache Arrow JS vectors
         run: node --test test/util/arrow-apache-arrow-runtime.test.mjs
   pyarrow-runtime:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'pyarrow-runtime')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -121,7 +130,8 @@ jobs:
       - name: Validate CrossJS primitive, chunked and record-batch buffers against PyArrow
         run: python conformance/pyarrow-runtime/verify.py
   node:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'node')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -190,7 +200,8 @@ jobs:
           path: reports/
           if-no-files-found: ignore
   browsers:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'browsers')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
@@ -240,7 +251,8 @@ jobs:
           path: reports/
           if-no-files-found: ignore
   transformersjs-runtime:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'transformersjs-runtime')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -253,7 +265,8 @@ jobs:
       - name: Run real Transformers.js tensor interoperability tests
         run: node --test test/util/ml-transformersjs-runtime.test.mjs
   runtimes:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'runtimes')) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -266,7 +279,8 @@ jobs:
       - run: npm ci
       - run: npm run test:runtimes
   cloudflare-worker:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'cloudflare-worker')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -304,8 +318,8 @@ jobs:
           fi
           node -e "const r=require('/tmp/edge.json'); if(!r.ok||r.runtime!=='worker-or-edge'||!Number.isInteger(r.installed)) { console.error(r); process.exit(1) }"
   report:
-    needs: [node, browsers]
-    if: ${{ !cancelled() }}
+    needs: [impact-plan, node, browsers]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'report')) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2

@@ -377,13 +377,26 @@ function buildPlan(changedFiles, options = {}) {
   }
 
   if (jobs.has('node') && jobs.has('browsers')) jobs.add('report');
+  const selectedJobs = JOBS.filter(job => jobs.has(job));
+  const safeDocsTypesOnly = decisions.length > 0 &&
+    fallbackReasons.length === 0 &&
+    decisions.every(decision =>
+      decision.file.startsWith('docs/') ||
+      decision.file.startsWith('types/') ||
+      decision.file.startsWith('conformance/typescript-contracts/') ||
+      /^(?:README|CHANGELOG|CONTRIBUTING|AGENTS)(?:\\.[^/]*)?$/.test(decision.file) ||
+      /\\.(?:md|mdx|rst|txt)$/i.test(decision.file)
+    );
+  const executionJobs = safeDocsTypesOnly ? selectedJobs : JOBS.slice();
   return {
     schemaVersion: 1,
     planner: 'crossjs-impact-planner',
     tier,
-    mode: 'report-only',
+    mode: safeDocsTypesOnly ? 'selective-docs-types' : 'full-matrix',
+    safeToNarrow: safeDocsTypesOnly,
     changedFiles: decisions.map(item => item.file).sort(),
-    selectedJobs: JOBS.filter(job => jobs.has(job)),
+    selectedJobs,
+    executionJobs,
     omittedJobs: JOBS.filter(job => !jobs.has(job)),
     focusedTests: Array.from(focusedTests).sort(),
     contractFixtures: Array.from(contractFixtures).sort(),
@@ -449,6 +462,9 @@ function main(argv) {
     plan.fallback = true;
     plan.fallbackReasons.unshift('Unable to determine changed files: ' + changed.error);
     plan.selectedJobs = JOBS.slice();
+    plan.executionJobs = JOBS.slice();
+    plan.safeToNarrow = false;
+    plan.mode = 'full-matrix';
     plan.omittedJobs = [];
   }
   process.stdout.write(JSON.stringify(plan, null, 2) + '\n');
