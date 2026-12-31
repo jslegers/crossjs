@@ -211,7 +211,7 @@ export declare class NDArray {
   reduce(callback: (accumulator: number, value: number, index: number) => number, initialValue?: number): number;
   add(other: number | NDArray): NDArray; subtract(other: number | NDArray): NDArray;
   multiply(other: number | NDArray): NDArray; divide(other: number | NDArray): NDArray;
-  sum(): number; mean(): number; min(): number; max(): number;
+  sum(): number; sum(axis: number, options?: { keepdims?: boolean }): NDArray;\n  mean(): number; mean(axis: number, options?: { keepdims?: boolean }): NDArray;\n  min(): number; min(axis: number, options?: { keepdims?: boolean }): NDArray;\n  max(): number; max(axis: number, options?: { keepdims?: boolean }): NDArray;\n  matmul(other: NDArray): NDArray;
   toArray(): number | number[];
 }
 
