@@ -71,3 +71,8 @@ Use Apache Arrow's own libraries for IPC, Flight, C Data Interface and unsupport
 ## Validation and evolution
 
 The utility suite covers CommonJS/ESM parity, schema and null preservation, UTF-8, booleans, numeric types, timestamps, BigInt, sliced offsets, borrowed versus copied memory, malformed validity/offsets and round trips. The optional Apache Arrow JS 21.2.0 suite validates primitive float32 and UTF-8 import/export, sliced offsets, validity versus NaN, chunked columns and record batches. The PyArrow 23.0.1 suite independently validates ESM and CommonJS primitive, chunked-array and record-batch exports and imports, including sliced input buffers with non-zero offsets. These checks cover only the documented primitive subset, not broad Arrow compatibility. IPC streams/files, Flight, the C Data Interface, dictionary encoding and nested types remain separate future milestones. Every addition must preserve the explicit copy/ownership contract and be tested against an independent Apache Arrow implementation before claiming ecosystem compatibility.
+
+
+### Integer schema validation
+
+Arrow integer fields must declare signedness explicitly as a boolean. CrossJS rejects malformed integer schemas rather than guessing unsigned semantics. The optional `crossjs.dtype=uint8clamped` metadata is accepted only with an unsigned 8-bit Arrow integer; attaching it to another integer width or signedness is rejected to prevent reinterpretation of the wrong bytes.
