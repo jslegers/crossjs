@@ -21,10 +21,10 @@ const rows = parseCSV<{ value: string }>('value\n1');
 const bytes: Promise<Uint8Array> = readBytes(new Uint8Array([1, 2]));
 const projected = createProjection({ method: 'equirectangular' });
 const xyz: [number, number, number] = geodeticToGeocentric([0, 0, 0]);
-const quad = new Quadtree<number>({ x: 0, y: 0, width: 10, height: 10 });
+const quad = new Quadtree<number>([0, 0, 10, 10]);
 const tree = new RTree<number>();
-const packed = new PackedRTree<number>();
-const fs = new PersistentVirtualFS();
+const packed = new PackedRTree<number>([]);
+const fs: Promise<PersistentVirtualFS> = PersistentVirtualFS.open();
 const normalized: string = normalizePath('/a/../b');
 
 // Public contracts intentionally reject invalid dtype, ownership and index types.
