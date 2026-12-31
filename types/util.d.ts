@@ -255,14 +255,14 @@ export declare class NDArray {
 
 export declare class NumericStorage {
   constructor(source: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, options?: { dtype?: NDArrayDType; length?: number; byteOffset?: number; copy?: boolean; ownership?: 'owned' | 'borrowed' | 'shared'; readonly?: boolean });
-  static allocate(length: number, options?: { dtype?: NDArrayDType; ownership?: 'owned' | 'borrowed' | 'shared' }): NumericStorage;
-  static from(source: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, options?: { dtype?: NDArrayDType; copy?: boolean }): NumericStorage;
-  static fromTransferable(descriptor: { type: 'crossjs.numeric-storage'; version: 1; dtype: NDArrayDType; buffer: ArrayBufferLike; byteOffset: number; length: number }): NumericStorage;
+  static allocate(length: number, options?: { dtype?: NDArrayDType; ownership?: 'owned' | 'borrowed' | 'shared'; readonly?: boolean }): NumericStorage;
+  static from(source: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, options?: { dtype?: NDArrayDType; copy?: boolean; ownership?: 'owned' | 'borrowed' | 'shared'; readonly?: boolean }): NumericStorage;
+  static fromTransferable(descriptor: { type: 'crossjs.numeric-storage'; version: 1; dtype: NDArrayDType; buffer: ArrayBufferLike; byteOffset: number; length: number; readonly?: boolean }): NumericStorage;
   readonly data: NumericTypedArray; readonly dtype: NDArrayDType; readonly ownership: 'owned' | 'borrowed' | 'shared'; readonly readonly: boolean;
   readonly memoryDomain: 'host' | 'shared'; readonly contiguous: true; readonly alignment: boolean;
   readonly length: number; readonly byteLength: number; readonly byteOffset: number; readonly buffer: ArrayBufferLike; readonly shared: boolean;
   view(offset?: number, length?: number): NumericStorage; toTypedArray(options?: { copy?: boolean }): NumericTypedArray; clone(): NumericStorage;
-  toTransferable(options?: { copy?: boolean }): { descriptor: { type: 'crossjs.numeric-storage'; version: 1; dtype: NDArrayDType; buffer: ArrayBufferLike; byteOffset: number; length: number }; transferList: ArrayBuffer[] };
+  toTransferable(options?: { copy?: boolean }): { descriptor: { type: 'crossjs.numeric-storage'; version: 1; dtype: NDArrayDType; buffer: ArrayBufferLike; byteOffset: number; length: number; readonly?: boolean }; transferList: ArrayBuffer[] };
 }
 export declare const NUMERIC_STORAGE_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
 export declare class Column {
