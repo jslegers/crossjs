@@ -173,7 +173,7 @@
         "float32 CPU shape, element strides, storage offset, logical values, contiguous and non-contiguous views, zero-stride broadcasts, scalars and empty arrays, read-only broadcast views"
       ],
       "knownDifferences": [
-        "negative-stride views are not currently representable by CrossJS NDArray"
+        "negative-stride NumPy views are supported by CrossJS NDArray; this does not imply full NumPy view/indexing parity"
       ]
     },
     {
