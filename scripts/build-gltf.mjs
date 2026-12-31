@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const upstream = path.join(root, 'src/util/io/gltf/upstream');
 const entry = path.join(upstream, 'index.js');
-const corePath = path.join(root, 'src/util/io/gltf/core.js');
+const corePath = path.join(root, 'src/util/io/gltf/core.mjs');
 const aliasCore = {
   name: 'crossjs-gltf-core',
   setup(build) {

@@ -14,7 +14,7 @@ import {
   defined,
   getMagic,
   getStringFromTypedArray
-} from '../../src/util/io/gltf/core.js';
+} from '../../src/util/io/gltf/core.mjs';
 
 test('Cesium core compatibility: defined values, errors and component datatypes', () => {
   assert.equal(defined(undefined), false);
