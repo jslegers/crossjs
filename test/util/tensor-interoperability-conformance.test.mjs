@@ -47,6 +47,7 @@ for (const [provider, cases] of Object.entries(fixture.cases)) {
         assert.equal(tensor.dtype, reference.dtype);
         assert.equal(tensor.array.isContiguous(), reference.contiguous);
         assert.equal(tensor.readonly, reference.readonly);
+        assert.equal(reference.overlapping, reference.shape.some((dimension, index) => dimension > 1 && reference.strides[index] === 0));
         assert.deepEqual(flatten(tensor.toArray()), reference.values);
 
         const borrowed = tensor.toInterchange({ copy: false });
