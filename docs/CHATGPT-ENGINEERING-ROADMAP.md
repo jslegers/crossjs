@@ -111,6 +111,7 @@ Acceptance:
 | F-ARCH-004 | P1 | Readonly guards can be bypassed through exposed backing memory | Open contract clarification |
 | F-ARCH-005 | P2 | Declaration/runtime parity audit is scoped to one browser util root | Known audit limitation |
 | F-ARCH-008 | P1 | ValueColumn.slice() dropped readonly on Arrow-imported value columns | Fixed in source; tests not yet run |
+| F-ARCH-009 | P2 | Browser-reachable Web entry exposes guarded node:worker_threads dynamic import | Open; verify bundler behavior |
 | F-ARCH-003 | Closed | Audit strategy's stale PR #193 reference | Corrected |
 
 ## Operating constraints
