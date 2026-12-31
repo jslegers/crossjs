@@ -1033,6 +1033,20 @@ test('TableIndex preserves duplicate labels and Table label selection across ope
   }
 });
 
+test('Table JSON round-trip preserves BigInt value columns exactly in ESM and CJS', () => {
+  for (const T of [Table, commonjsTable]) {
+    const source = T.fromRows([
+      { exact: 9007199254740993n, label: 'large' },
+      { exact: -9007199254740995n, label: 'negative' },
+      { exact: null, label: 'null' }
+    ]);
+    const json = JSON.stringify(source.toJSON());
+    const restored = T.fromJSON(JSON.parse(json));
+    assert.deepEqual(restored.column('exact').toArray(), [9007199254740993n, -9007199254740995n, null]);
+    assert.equal(restored.column('exact').dtype, 'bigint');
+  }
+});
+
 test('TableIndex JSON preserves missing, null, NaN, infinities, Date and BigInt labels', () => {
   for (const I of [TableIndex, commonjsTableIndex]) {
     const labels = new I([undefined, null, NaN, Infinity, -Infinity, new Date('2024-01-02T03:04:05.000Z'), 12n]);
