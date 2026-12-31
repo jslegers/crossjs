@@ -9,10 +9,10 @@ CrossJS has one maintained implementation tree: `src/`. Its architecture is inte
 | `src/es/` | ECMAScript standards and proposals that are not Node- or Web-specific | Array methods, iterator helpers, core-js |
 | `src/node/` | Node.js standards and Node-specific compatibility | Native crypto passthrough, Buffer, EventEmitter, filesystem/stream adapters, process facade, path and timers |
 | `src/web/` | Browser and Web-platform standards | Fetch, Streams, URL, DOM, Canvas, Web Crypto |
-| `src/util/` | Reusable cross-platform utilities extending standard behavior | Collections, bytes, ML/tensor, I/O and runtime helpers |
+| `src/util/` | Shared cross-platform data, numerical, geometry and interoperability foundation | Typed storage, NDArray, columns/tables, ML/tensor helpers, math, spatial indexes, I/O, runtime and backend contracts |
 | `src/index.cjs` | Root feature registry, installers and capability APIs | `install()`, `detect()`, `capabilities()` |
 
-There are no separate top-level `io` or `runtime` components. Archive codecs and portable I/O are part of `src/util/io/`; virtual filesystem, package installation, sandbox, worker, crypto and compression helpers are part of `src/util/runtime/`. Tensor shape/layout helpers are exported through `crossjs/util/ml` alongside machine-learning math.
+There are no separate top-level `io` or `runtime` components. Archive codecs and portable I/O are part of `src/util/io/`; virtual filesystem, package installation, sandbox, worker, crypto and compression helpers are part of `src/util/runtime/`. The `util` component is also the architectural home for canonical data/storage contracts, numerical and geometry kernels, backend-neutral compute planning and ecosystem adapters. Host-specific bindings remain in `web` and `node`; tensor shape/layout and ML math are currently exported through `crossjs/util/ml`. The architecture's layers do not imply additional top-level source components.
 
 ## Dependency boundaries
 
