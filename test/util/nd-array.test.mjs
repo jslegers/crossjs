@@ -90,3 +90,11 @@ test('zero-sized shapes do not overflow while normalizing later zero axes', () =
   assert.equal(empty.size, 0);
   assert.deepEqual(empty.shape, [Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, 0]);
 });
+
+
+test('reshape rejects shapes that do not preserve a view element count', () => {
+  const storage = new Float32Array([1, 2, 3, 4, 5, 6]);
+  const view = new NDArray(storage, [2], { offset: 1, strides: [1] });
+  assert.throws(() => view.reshape([3]), RangeError);
+  assert.deepEqual(view.reshape([2]).toArray(), [2, 3]);
+});
