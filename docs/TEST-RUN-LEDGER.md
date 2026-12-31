@@ -37,3 +37,5 @@ It is a job-level record. For any job that tolerates step failures, inspect its 
 - [ ] Inspect the relevant Node matrix jobs and any tolerated browser failures.
 - [ ] Review failed, skipped or cancelled steps and preserve links to logs.
 - [ ] Update the milestone row with exact run URL and PASS/FAIL/NOT RUN details.
+
+| F-ARCH-018 — Arrow integer descriptor validation | Pending CI for final milestone commit | NOT RUN at authoring time | CJS/ESM reject missing/non-boolean integer signedness and reject uint8clamped metadata unless the physical type is unsigned 8-bit. Regression cases added; await exact-SHA CI. |
