@@ -44,3 +44,14 @@ test('flags unsupported star re-exports instead of silently claiming full parity
   const result = extractDeclarationExports('export * from \'./other\';');
   assert.deepEqual(result.unsupported, ["star export: * from './other'"]);
 });
+
+test('recognizes abstract classes, UMD namespace directives, and CommonJS export assignments', () => {
+  const result = extractDeclarationExports(`
+    export abstract class Base {}
+    export as namespace Example;
+    declare const value: unknown;
+    export = value;
+  `);
+  assert.deepEqual(result.names, ['Base', 'default']);
+  assert.deepEqual(result.unsupported, []);
+});
