@@ -107,7 +107,7 @@ class NDArray {
       flattenValues(data, values);
       throw new TypeError('shape is required; pass the intended dimensions explicitly');
     }
-    if (data instanceof NumericStorage) return new NDArray(data, shape, options);
+    if (data instanceof NumericStorage || (ArrayBuffer.isView(data) && !(data instanceof DataView))) return new NDArray(data, shape, options);
     const values = [];
     flattenValues(data, values);
     return new NDArray(values, shape, options);
