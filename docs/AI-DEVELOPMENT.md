@@ -1,0 +1,87 @@
+# AI-first development workflow
+
+This document defines how AI coding agents and maintainers execute normal CrossJS development. The root [`AGENTS.md`](../AGENTS.md) contains operational instructions; [`.github/ai-development-policy.json`](../.github/ai-development-policy.json) is the machine-readable task contract and Definition of Done.
+
+## Goals
+
+- Make AI agents responsible for routine repository investigation, planning, implementation, testing, documentation, and repair.
+- Reduce human involvement in routine coding, review, and bug fixing.
+- Preserve correctness through independent verification and executable evidence.
+- Keep all work on the one shared development branch and one open PR required by [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+- Escalate to a human only for consequential ambiguity, architectural/public API decisions, permission boundaries, residual high risk, or release authorization.
+
+## Standard task lifecycle
+
+### 1. Specify
+
+Before editing, create or identify a task specification containing the problem, intended outcome, scope, non-goals, observable acceptance criteria, affected platforms, compatibility constraints, test plan, and risk level. Use the JSON policy as the authoritative list of required fields.
+
+The agent should first inspect the repository and existing behavior. It may resolve ordinary omissions from source, tests, documentation, and established conventions. It must not invent consequential requirements. If an ambiguity changes public behavior or risk and cannot be resolved from repository evidence, ask one focused question before proceeding.
+
+### 2. Inspect and plan
+
+Read the root `AGENTS.md`, `CONTRIBUTING.md`, relevant architecture/compatibility documents, canonical implementation, adjacent tests, package exports, and declarations as applicable. Inspect the active shared branch and PR before editing.
+
+Produce a short implementation plan internally or in the task/PR notes. Identify affected CommonJS, ESM, Node, browser, type, generated, and documentation surfaces. Keep the patch focused.
+
+### 3. Implement
+
+The implementation agent owns routine coding and bug fixes. It should:
+- Follow the existing architecture and preserve public contracts.
+- Add regression tests alongside behavior changes.
+- Update declarations, export maps, feature registries, inventories, traceability and documentation when relevant.
+- Avoid unnecessary dependencies and unrelated refactors.
+- Commit focused changes to the existing shared development branch only.
+
+### 4. Verify
+
+Run the narrowest relevant tests while iterating. Before declaring completion, run all applicable Definition of Done checks. For cross-cutting changes, run the full `npm test` suite when the environment permits.
+
+Validation evidence must identify the exact command and one of: `passed`, `failed`, `skipped`, `not_run`, `unavailable`, or `flaky`. A skipped, unavailable, flaky, or unexecuted check is not a pass. Inspect generated diffs and retain only reproducible, intended artifacts.
+
+### 5. Independently review
+
+A reviewer distinct from the implementation pass checks the task specification and diff for:
+- Acceptance criteria and scope.
+- Correctness, edge cases, and regressions.
+- Runtime/platform and CommonJS/ESM parity.
+- Public API, types, exports, and compatibility claims.
+- Test quality and missing coverage.
+- Security, dependencies, and unintended side effects.
+- Documentation accuracy.
+
+Findings include severity, affected file/line, impact, and a concrete fix. Critical and high findings block completion. Until a dedicated automated reviewer workflow is implemented, record this as an agent-assisted review—not as a GitHub approval or enforced status check.
+
+### 6. Repair and repeat
+
+Return findings and failed checks to the implementation agent. It fixes the issue, reruns the failed and affected regression checks, and requests a fresh independent review. Allow at most three automatic repair iterations. Stop and escalate if a consequential decision is needed, required permissions are unavailable, high-severity findings remain, or the validation environment cannot establish safety.
+
+### 7. Report and integrate
+
+The task completion report and PR description must state:
+- What changed and why.
+- Acceptance criteria status.
+- Exact commands and results.
+- Independent review findings and disposition.
+- Checks not run and why.
+- Remaining risks and assumptions.
+- Commit(s) added to the shared branch and existing PR.
+
+Do not merge, release, deploy, change repository settings, or grant permissions without explicit authorization.
+
+## Definition of Done
+
+A task is complete only when all applicable gates in the machine-readable policy are satisfied: scope and acceptance criteria, architecture fit, regression tests, relevant passing checks, platform/API/type/traceability updates where applicable, reproducible generated artifacts, security assessment, independent review, no unresolved critical/high findings, and recorded PR evidence.
+
+The policy defines required checks and their applicability. It is not yet a CI workflow and does not by itself enforce GitHub merge rules. Automated test gates already present in the repository remain authoritative for the checks they execute; the independent AI review and repair loop are the next automation milestone.
+
+## Human involvement
+
+Humans should not be asked to perform routine implementation, test authoring, lint repair, documentation updates, or ordinary regression fixes. Escalate only for:
+- Requirements that remain materially ambiguous after repository inspection.
+- Breaking API, compatibility, or architecture decisions.
+- Critical/high residual risk or untrustworthy verification.
+- Secrets, elevated permissions, repository administration, or external side effects.
+- Production release/deployment authorization.
+
+The intent is minimal human intervention, not removal of accountable ownership.
