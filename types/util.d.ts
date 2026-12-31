@@ -241,3 +241,5 @@ export declare class Column {
   slice(start?: number, end?: number, step?: number): Column; toNDArray(options?: { copy?: boolean; nulls?: 'zero'; fillValue?: number }): NDArray;
   toArray(): Array<number | null>; toJSON(): { name: string | null; dtype: NDArrayDType; values: Array<number | null> };
 }
+
+export * from './util-geodesy';
