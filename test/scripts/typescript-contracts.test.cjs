@@ -25,7 +25,8 @@ test('resolves wildcard declaration targets for concrete package subpaths', () =
 test('requires declaration contracts for every ES, Web-polyfill and util export', () => {
   assert.equal(isRequiredScope('./es/array-at'), true);
   assert.equal(isRequiredScope('./web/polyfills/fetch'), true);
-  assert.equal(isRequiredScope('./util'), true);\n  assert.equal(isRequiredScope('./util/series'), true);
+  assert.equal(isRequiredScope('./util'), true);
+  assert.equal(isRequiredScope('./util/series'), true);
   assert.equal(isRequiredScope('./node/http'), false);
   const inventory = buildInventory({
     exports: {
