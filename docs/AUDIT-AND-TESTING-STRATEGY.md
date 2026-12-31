@@ -120,6 +120,6 @@ Every public or architecture-significant addition should include, as applicable:
 
 ## CI interpretation
 
-The canonical workflow is `.github/workflows/ci.yml`. The current Node matrix is the blocking cross-version regression gate. Documentation generation is a prerequisite for most jobs. Dedicated external-runtime jobs are evidence for their bounded interoperability surface. Browser steps marked `continue-on-error` are explicitly non-blocking.
+The canonical workflow is `.github/workflows/ci.yml`. The documentation job runs both `npm run test:generated` and `npm run test:traceability`, so generated-artifact checks, the audit meta-check and the structural API audits gate downstream jobs. The Node matrix is the blocking cross-version regression gate. Dedicated external-runtime jobs are evidence for their bounded interoperability surface. Browser steps marked `continue-on-error` are explicitly non-blocking.
 
 A PR should not be described as fully validated until all required checks for its exact head commit have completed. Report pending, skipped, non-blocking and failed checks separately.
