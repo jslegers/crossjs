@@ -80,6 +80,36 @@ console.log(input.transpose().shape); // [2, 2]
 
 The initial Tensor contract is CPU-backed and reports `device === 'cpu'`. Its versioned `toTransferable()` descriptor carries dtype, shape, strides, offset and the NumericStorage transfer descriptor for worker messaging. Pass the returned transfer list to the host messaging API yourself. This is not yet a GPU-resident tensor, an autodiff engine, or a PyTorch/TensorFlow/ONNX adapter; those require explicit backend, lifetime and format contracts.
 
+### Capability-aware compute registry
+
+`ComputeRegistry` provides deterministic operation dispatch over explicitly registered providers. A backend declares its supported operations, dtypes and memory domains; selection filters unsupported combinations, then applies caller preference, priority and registration order. It does not initialize GPUs or silently retry another provider after a kernel fails.
+
+```js
+import { ComputeRegistry } from 'crossjs/util/ml';
+
+const compute = new ComputeRegistry();
+compute.register({
+  name: 'javascript',
+  kind: 'javascript',
+  capabilities: {
+    operations: ['scale'],
+    dtypes: ['float32'],
+    memoryDomains: ['cpu']
+  },
+  operations: {
+    scale: ([value], context) => value * context.options.factor
+  }
+});
+
+const result = await compute.execute('scale', [4], {
+  dtype: 'float32',
+  kernelOptions: { factor: 3 }
+});
+console.log(result); // { backend: 'javascript', result: 12 }
+```
+
+The registry starts empty: applications or optional backend adapters register implementations explicitly. An empty dtype capability list means the backend does not constrain dtype; an empty operation list is invalid. The registry is an execution contract, not itself a WebGPU/WASM/native kernel implementation or a cost-based optimizer.
+
 ## Columnar tables
 
 `Table` composes named nullable numeric `Column` instances and enforces a consistent row count. Build one from rows or columns, then project, slice, filter, rename or append columns:
