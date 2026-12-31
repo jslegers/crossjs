@@ -14,6 +14,14 @@ The purpose is to keep integration centralized, make the complete in-flight chan
 
 The branch name may evolve when the project enters a new milestone, but there must be only one active shared development branch and one open development PR at a time.
 
+### AI-first task execution
+
+CrossJS uses an AI-first execution model for routine development. The repository-wide agent contract is in [`AGENTS.md`](AGENTS.md), the task lifecycle and escalation policy are in [`docs/AI-DEVELOPMENT.md`](docs/AI-DEVELOPMENT.md), and the machine-readable Definition of Done is in [`.github/ai-development-policy.json`](.github/ai-development-policy.json).
+
+AI agents are expected to perform repository investigation, planning, implementation, regression-test authoring, validation, routine repair, and an independent review pass. Every task must have observable acceptance criteria and recorded validation evidence. Failed checks and review findings should be returned to the implementation agent for repair, with a bounded retry loop.
+
+Human input is reserved for consequential ambiguity, breaking API or architecture decisions, unresolved critical/high risk, repository permissions or secrets, and production release/deployment authorization. AI confidence is not evidence; tests and independent verification remain mandatory. Until a dedicated reviewer workflow is implemented, an agent-assisted review must not be represented as a GitHub approval or required status check.
+
 ### Day-to-day workflow
 
 1. **Check the integration lane first.** Before starting work, inspect the active development PR, its branch, latest commit, checks, review comments, and current relationship to `main`.
