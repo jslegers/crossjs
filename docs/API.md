@@ -2840,3 +2840,6 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/console` | types: `./types/node-console.d.ts`<br>require: `./src/node/console.cjs`<br>import: `./src/node/console.mjs` |
 | `./node/punycode` | types: `./types/node-punycode.d.ts`<br>require: `./src/node/punycode.cjs`<br>import: `./src/node/punycode.mjs` |
 | `./node/sys` | types: `./types/node-sys.d.ts`<br>require: `./src/node/sys.cjs`<br>import: `./src/node/sys.mjs` |
+| `./util/storage` | types: `./types/util.d.ts`<br>require: `./src/util/storage.cjs`<br>import: `./src/util/storage.mjs` |
+| `./util/column` | types: `./types/util.d.ts`<br>require: `./src/util/column.cjs`<br>import: `./src/util/column.mjs` |
+| `./util/nd-array` | types: `./types/util.d.ts`<br>require: `./src/util/nd-array.cjs`<br>import: `./src/util/nd-array.mjs` |
