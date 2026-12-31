@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 166.
+Public API entries: 167.
 
 ### Function: `decompressBzip2`
 
@@ -1533,6 +1533,12 @@ Encode text as UTF-8 bytes.
 **Source:** `src/util/io/gltf.cjs`
 
 Cesium-compatible glTF parsing and transformation utilities.
+### Class: `ComputeRegistry`
+
+**Module:** `util.ml`
+**Source:** `src/util/ml/compute.cjs`
+
+Deterministic capability registry for pluggable numerical and ML kernels. It selects only explicitly compatible providers and never silently falls back after a backend execution error.
 ### Class: `Tensor`
 
 **Module:** `util.ml`
