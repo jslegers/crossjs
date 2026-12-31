@@ -112,7 +112,7 @@ function findNearest(n, x, y, best) {
   if (boxDistance2(n.bounds, x, y) > best.distance2) return;
   for (const p of n.points) {
     const dx = p.x - x, dy = p.y - y, d = dx * dx + dy * dy;
-    if (d < best.distance2) { best.distance2 = d; best.point = p; }
+    if (d <= best.distance2 && (d < best.distance2 || best.point === null)) { best.distance2 = d; best.point = p; }
   }
   if (n.children) {
     const ordered = n.children.slice().sort((a, b) => boxDistance2(a.bounds, x, y) - boxDistance2(b.bounds, x, y));
