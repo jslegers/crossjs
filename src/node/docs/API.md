@@ -63,7 +63,8 @@ Native Node.js dgram API passthrough. Browser and worker consumers receive expli
 **Module:** `node.dns`
 **Source:** `src/node/dns.cjs`
 
-Native Node.js dns API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.### Module: `node.dns.promises`
+Native Node.js dns API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.dns.promises`
 
 **Module:** `node.dns.promises`
 **Source:** `src/node/dns-promises.cjs`
@@ -86,7 +87,8 @@ Node-compatible EventEmitter adapter. Provides Node-style listener ordering, one
 **Module:** `node.fs`
 **Source:** `src/node/fs.cjs`
 
-Node-style filesystem adapter for a VirtualFS instance. The adapter deliberately exposes only operations supported by its backend. Async methods accept callbacks or return promises; descriptor-capable backends support bounded, incremental read/write streams with byte accounting and auto-close. Minimal backends retain a chunked snapshot-read and buffered-write fallback.### Module: `node.fs.promises`
+Node-style filesystem adapter for a VirtualFS instance. The adapter deliberately exposes only operations supported by its backend. Async methods accept callbacks or return promises; descriptor-capable backends support bounded, incremental read/write streams with byte accounting and auto-close. Minimal backends retain a chunked snapshot-read and buffered-write fallback.
+### Module: `node.fs.promises`
 
 **Module:** `node.fs.promises`
 **Source:** `src/node/fs-promises.cjs`
@@ -289,7 +291,8 @@ Native Node.js URL API passthrough.
 **Module:** `node.util`
 **Source:** `src/node/util.cjs`
 
-Node util compatibility layer. Provides Node-style object inspection and printf formatting, circular references, custom inspection hooks, type predicates, callback adapters, deep equality, argument parsing and MIME helpers.### Module: `node.util.types`
+Node util compatibility layer. Provides Node-style object inspection and printf formatting, circular references, custom inspection hooks, type predicates, callback adapters, deep equality, argument parsing and MIME helpers.
+### Module: `node.util.types`
 
 **Module:** `node.util.types`
 **Source:** `src/node/util-types.cjs`
