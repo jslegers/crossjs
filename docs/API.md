@@ -1783,6 +1783,12 @@ Memoize synchronous results in a bounded LRU cache.
 
 Standalone function utilities.
 
+### Module: `util.geodesy`
+
+**Module:** `util.geodesy`
+**Source:** `src/util/geodesy.cjs`
+
+Dependency-free geodesy, coordinate reference metadata and WKT utilities.
 ### Function: `createGPU`
 
 **Module:** `util.gpu`
@@ -2857,3 +2863,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/storage` | types: `./types/util.d.ts`<br>require: `./src/util/storage.cjs`<br>import: `./src/util/storage.mjs` |
 | `./util/column` | types: `./types/util.d.ts`<br>require: `./src/util/column.cjs`<br>import: `./src/util/column.mjs` |
 | `./util/nd-array` | types: `./types/util.d.ts`<br>require: `./src/util/nd-array.cjs`<br>import: `./src/util/nd-array.mjs` |
+| `./util/geodesy` | types: `./types/util-geodesy.d.ts`<br>require: `./src/util/geodesy.cjs`<br>import: `./src/util/geodesy.mjs` |
