@@ -14,6 +14,7 @@ module.exports = Object.freeze([
   "geodesy",
   "quadtree",
   "rtree",
+  "packed-rtree",
   "async",
   "when",
   "date",
