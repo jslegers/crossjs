@@ -123,6 +123,7 @@ module.exports = Object.freeze({
   "arrayClassicStaticMethods": "array",
   "NDArray": "nd-array",
   "NDARRAY_DTYPES": "nd-array",
+  "Table": "table",
   "promiseProps": "async",
   "sleep": "async",
   "retry": "async",
