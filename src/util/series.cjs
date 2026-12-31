@@ -1,7 +1,6 @@
 'use strict';
 
 const { Table, TableIndex } = require('./table.cjs');
-const { Column } = require('./column.cjs');
 const { isNumericDType, promoteNumericDTypes } = require('./dtype.cjs');
 
 const SERIES_COLUMN = '__crossjs_series_value__';
@@ -24,17 +23,6 @@ function assertUnique(index) {
     seen.add(key);
   }
 }
-function makeSeries(values, options = {}) {
-  const table = Table.fromColumns({ [SERIES_COLUMN]: values }, {
-    index: options.index,
-    dtypes: options.dtype ? { [SERIES_COLUMN]: options.dtype } : undefined
-  });
-  return new Series(table.column(SERIES_COLUMN), {
-    index: table.index,
-    name: options.name
-  });
-}
-
 /**
  * One-dimensional labelled data backed by the shared Column and TableIndex
  * contracts. Alignment is label-based; positional access is explicit.
@@ -154,7 +142,10 @@ class Series {
   add(other, options) { return this._binary(other, (a, b) => a + b, options); }
   subtract(other, options) { return this._binary(other, (a, b) => a - b, options); }
   multiply(other, options) { return this._binary(other, (a, b) => a * b, options); }
-  divide(other, options) { return this._binary(other, (a, b) => a / b, options); }
+  divide(other, options = {}) {
+    const integerDivision = this.dtype !== 'float32' && this.dtype !== 'float64';
+    return this._binary(other, (a, b) => a / b, { ...options, dtype: options.dtype || (integerDivision ? 'float64' : undefined) });
+  }
 
   toJSON() {
     const values = this.toArray().map(value => value instanceof Date ? { __crossjsDate: value.toISOString() }
