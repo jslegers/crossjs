@@ -3,6 +3,9 @@
 /**
  * A bounded two-dimensional point quadtree.
  * Coordinates are finite numbers; bounds are [minX, minY, maxX, maxY].
+ * @publicApi
+ * @class Quadtree
+ * @module util.quadtree
  */
 class Quadtree {
   constructor(bounds, options) {
