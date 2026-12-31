@@ -131,3 +131,11 @@ test('Table JSON round-trip and schema validation',()=>{
  assert.throws(()=>Table.fromColumns({x:[1,2],y:[3]}),/same length/);
  assert.throws(()=>table.column('missing'),/unknown column/);
 });
+
+
+test('Table preserves row counts for empty schemas',()=>{
+ const table=Table.fromRows([{},{}]);
+ assert.equal(table.rowCount,2);
+ assert.equal(table.columnCount,0);
+ assert.deepEqual(table.toRows(),[{},{}]);
+});
