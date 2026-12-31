@@ -613,20 +613,36 @@ class Table {
       if (!buckets.has(token)) buckets.set(token, []);
       buckets.get(token).push(index);
     });
-    const matchedRight = new Set(), rows = [];
-    const append = (left, right) => {
+    const matchedRight = new Set(), rows = [], indexLabels = [];
+    const append = (left, right, leftPosition, rightPosition) => {
       const row = {};
       for (const name of this.names) row[name] = left ? left[name] : (keys.includes(name) && right ? right[name] : null);
       for (const name of rightNames) row[this.has(name) ? name + suffixes[1] : name] = right ? right[name] : null;
       rows.push(row);
+      // A joined row retains the label of its left source row. A right-only
+      // row retains its right source label. Duplicate matches may therefore
+      // intentionally repeat the same index label.
+      indexLabels.push(left ? this.index.getAt(leftPosition) : other.index.getAt(rightPosition));
     };
-    for (const left of leftRows) {
+    for (let leftPosition = 0; leftPosition < leftRows.length; leftPosition++) {
+      const left = leftRows[leftPosition];
       const matches = keys.some((name) => left[name] === null) ? [] : (buckets.get(keyOf(left)) || []);
-      if (!matches.length && (how === 'left' || how === 'full')) append(left, null);
-      for (const index of matches) { matchedRight.add(index); append(left, rightRows[index]); }
+      if (!matches.length && (how === 'left' || how === 'full')) append(left, null, leftPosition, -1);
+      for (const rightPosition of matches) {
+        matchedRight.add(rightPosition);
+        append(left, rightRows[rightPosition], leftPosition, rightPosition);
+      }
     }
-    if (how === 'right' || how === 'full') rightRows.forEach((right, index) => { if (!matchedRight.has(index)) append(null, right); });
-    return Table.fromRows(rows.map((row) => Object.fromEntries(outputNames.map((name) => [name, row[name]]))));
+    if (how === 'right' || how === 'full') {
+      rightRows.forEach((right, rightPosition) => {
+        if (!matchedRight.has(rightPosition)) append(null, right, -1, rightPosition);
+      });
+    }
+    const indexName = this.index.name == null ? other.index.name : this.index.name;
+    return Table.fromRows(
+      rows.map((row) => Object.fromEntries(outputNames.map((name) => [name, row[name]]))),
+      { index: new TableIndex(indexLabels, { name: indexName }) }
+    );
   }
 
 
