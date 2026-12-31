@@ -1,0 +1,91 @@
+# CrossJS implementation inventory
+
+## Purpose and reading rules
+
+This is a repository-level inventory of the substantial capabilities present in the current source tree. It records the implemented foundations and the bounded interoperability work built on them; it is not a claim that every API in a named ecosystem is supported.
+
+The inventory is intentionally evidence-oriented:
+
+- **Implemented** means the named CrossJS behavior exists and has focused tests. It does not imply full upstream standard or ecosystem parity.
+- **Partial** means a real, tested subset exists and the boundary is documented.
+- **Experimental** means an adapter/provider exists but depends on optional host capabilities or remains unstable.
+- **Planned** means architectural direction only.
+- **Native passthrough** means CrossJS exposes the host implementation rather than reimplementing it.
+
+Use the generated [API reference](API.md) and [feature registry](../FEATURES.md) for the current public surface. Use the [API-to-implementation traceability map](API-IMPLEMENTATION-TRACEABILITY.md), [audit and testing strategy](AUDIT-AND-TESTING-STRATEGY.md), and machine-readable [ecosystem matrix](../conformance/interoperability-ecosystems.json) for evidence and status.
+
+## Platform and package architecture
+
+CrossJS retains four source-level components:
+
+| Component | Responsibility | Main source |
+|---|---|---|
+| ECMAScript | ECMAScript compatibility and selected polyfills | `src/es` |
+| Node | Node API adapters, native-first facades and browser fallbacks | `src/node` |
+| Web | Browser and Web-platform APIs | `src/web` |
+| Util | Cross-platform data, numerical, I/O, runtime and domain foundations | `src/util` |
+
+The package has conditional package exports for CommonJS, ESM, browser and type declarations. The root installer is selective and native-first; importing the package does not automatically patch globals. The CommonJS and ESM surfaces are validated separately. See `package.json`, `src/index.cjs`, `src/index.mjs`, `compatibility.json`, and the generated API audit.
+
+## Data, memory and numerical foundations
+
+| Capability | Current implementation | Evidence and boundary |
+|---|---|---|
+| Canonical numeric dtype metadata | Shared dtype registry used by numeric storage, NDArray and columns | `src/util/dtype.cjs`, `src/util/dtype.mjs`, `test/util/dtype.test.mjs`, `test/util/storage-column.test.mjs`. Registry membership is not proof that every provider supports every dtype. |
+| Numeric storage | Typed-array storage, views, ownership metadata, transfer descriptors and explicit copy/borrow behavior | `src/util/storage.*`, `docs/DATA-MEMORY-CONTRACT.md`, `test/util/storage-column.test.mjs`. |
+| NDArray | Dense shape/stride/offset-aware arrays, views, slicing, broadcasting and indexed extraction | `src/util/nd-array.*`, `test/util/nd-array.test.mjs`, `test/util/tensor-interoperability-conformance.test.mjs`. Negative strides are supported by the current CrossJS NDArray implementation; this is not complete NumPy indexing parity. |
+| Tensor facade | ML-oriented tensor facade composed over NDArray and NumericStorage, including transferable/interchange descriptors | `src/util/ml/tensor.*`, `test/util/tensor-interoperability-conformance.test.mjs`, `conformance/tensor-interchange`. CPU-backed only; this is not DLPack or GPU tensor interchange. |
+| Column and Table | Nullable numeric columns, mixed-value tables, casting, views, transformations and JSON round-trips | `src/util/column.*`, `src/util/table.*`, `test/util/storage-column.test.mjs`. Null, missing/undefined and valid NaN are distinct states in the covered paths. |
+| TableIndex | Ordered labels with duplicate preservation and explicit label selection | `src/util/table-index.*`, `test/util/storage-column.test.mjs`. Full pandas index alignment, hierarchical indexes and index-preserving joins remain outside the current contract. |
+| Numerical utilities | ML math, vector distances, regression metrics, FFT, tensor shape/stride and broadcasting helpers | `src/util/ml`, `src/util/array` and their focused tests. The existence of numerical helpers does not imply a complete NumPy or SciPy API. |
+| Compute registry | Deterministic capability matching for registered operations, dtypes and memory domains | `src/util/ml` and compute-registry tests. It is not yet a self-initializing adaptive execution planner. |
+
+### Explicitly not yet implemented as complete foundations
+
+The architecture roadmap includes sparse/ragged/labeled arrays, complex and broad 64-bit numerical compute, a complete operation planner, automatic differentiation, distributed scheduling, and fully device-resident tensor storage. These must not be described as implemented until their storage, semantics, runtime behavior and independent tests exist.
+
+## Interoperability and domain adapters
+
+| Area | Implemented scope | Not established |
+|---|---|---|
+| Apache Arrow-compatible buffers | Primitive buffer-table descriptors, validity bitmaps, sliced offsets, UTF-8 and numeric/boolean/BigInt primitive paths; chunked-column and record-batch descriptor forms | Arrow IPC, Flight, C Data Interface, dictionary encoding, nested/extension types or blanket Arrow compatibility |
+| Apache Arrow JS | Optional real-runtime validation against pinned Apache Arrow JS, including primitive vectors and sliced buffers | Complete Arrow JS API parity |
+| PyArrow | Optional bidirectional primitive buffer conformance, including null versus valid NaN and sliced non-zero offsets | IPC/Parquet, nested types or zero-copy guarantees across Python and JavaScript |
+| Transformers.js | Optional CPU tensor import/export; explicit copy/borrow, offsets and strided materialization rules | GPU tensor interoperability or full Transformers.js API compatibility |
+| NumPy/PyTorch reference fixtures | Independently captured CPU shape, stride, offset, contiguity and value observations used for layout conformance | A complete Python bridge, full ndarray/Tensor API parity or GPU interoperability |
+| Geospatial | CRS definitions and transforms, WKT parsing/serialization, geodesy/projections and planar Quadtree/RTree/PackedRTree indexes | Full GIS engine API compatibility, complete topology or all CRS/ellipsoid edge cases |
+| glTF and graphics | glTF-related asset/data integration and optional GPU/WebGPU host integration | A universal renderer or transparent CPU/GPU memory sharing |
+| GPU.js and WebGPU | Optional provider/host integration and test doubles | Mandatory GPU availability, a complete unified backend planner or universal acceleration |
+
+The machine-readable [interoperability ecosystem matrix](../conformance/interoperability-ecosystems.json) is the authoritative target/status inventory for external ecosystems. Its `testedSurface`, `implementedSurface`, `knownDifferences`, `validation` and `criticalBoundaries` fields should remain specific and capability-scoped.
+
+## Node and Web compatibility surface
+
+The Node component contains native-first passthroughs and CrossJS-managed adapters/fallbacks across core APIs such as Buffer, events, streams, filesystem, process, crypto, HTTP(S), net/TLS, DNS, child process, utility helpers and other Node subpaths. Recent additions include explicit promise subpaths for filesystem and DNS, and `util/types`. The browser-conditioned variants must fail explicitly for unavailable socket/network/process operations rather than silently opening connections or pretending to implement Node facilities.
+
+The exact public package subpaths are defined by `package.json` and listed in generated `docs/API.md`. Runtime export-symbol probes and focused native-parity tests are separate evidence: a matching export name does not prove behavior.
+
+The Web component covers selected Web-platform APIs and adapters including Fetch, Streams, URL, Blob, FormData, DOM/Canvas, Web Crypto, WebGPU/WebGL and worker/runtime integrations. Availability and fidelity vary by host. Browser-conditioned Node facades executed under Node's `--conditions=browser` are not real-browser evidence.
+
+## I/O, formats and runtime utilities
+
+The utility surface also includes text/JSON/CSV and byte I/O, archives/compression, protobufjs integration, glTF support, runtime helpers, virtual filesystem functionality, and vendor-boundary controls. Each format/runtime has its own support boundary; the presence of a parser, descriptor or adapter does not imply complete format support.
+
+## Evidence map
+
+| Concern | Primary source of truth |
+|---|---|
+| Package subpaths and conditional targets | `package.json` `exports` |
+| Public feature status and detection metadata | `compatibility.json` and generated `FEATURES.md` |
+| Implemented ecosystem interoperability and maturity | `conformance/interoperability-ecosystems.json` |
+| API-area-to-test-file associations | `conformance/api-test-map.json` |
+| Audit scope, command wiring and limitations | `conformance/audit-catalog.json` |
+| Source/declaration/runtime mapping | `docs/API-IMPLEMENTATION-TRACEABILITY.md` |
+| Detailed data and memory semantics | `docs/DATA-MEMORY-CONTRACT.md` |
+| Arrow-specific supported layouts | `docs/ARROW-INTEROPERABILITY.md` |
+| Known compatibility and host limitations | `docs/LIMITATIONS.md` and component compatibility documents |
+| Executable behavior | Focused tests under `test/` and CI jobs in `.github/workflows/ci.yml` |
+
+## Maintenance rule
+
+When adding a capability, update the closest implementation and test, then update the ecosystem matrix or feature registry where applicable, the API traceability mapping, and this inventory if the capability materially changes the architecture. Every claim must state the exact tested subset and the remaining boundary. Do not mark an ecosystem implemented merely because one adapter or fixture exists.
