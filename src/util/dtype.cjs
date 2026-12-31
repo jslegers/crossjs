@@ -51,8 +51,6 @@ function inferNumericDType(value, fallback = 'float64') {
  * Deterministic promotion for CrossJS numeric storage types.
  * This is an explicit CrossJS policy, not a claim of full NumPy promotion parity.
  */
-const SIGNED_INTEGER_DTYPES = ['int8', 'int16', 'int32'];
-const UNSIGNED_INTEGER_DTYPES = ['uint8', 'uint8clamped', 'uint16', 'uint32'];
 function promoteNumericDTypes(...dtypes) {
   if (dtypes.length === 1 && Array.isArray(dtypes[0])) dtypes = dtypes[0];
   if (!dtypes.length) throw new TypeError('at least one dtype is required');
