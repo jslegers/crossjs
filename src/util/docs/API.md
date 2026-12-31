@@ -1642,7 +1642,6 @@ Standalone string utilities.
 **Source:** `src/util/table.cjs`
 
 Immutable row-label index. Duplicate labels are preserved and positional access remains separate from label lookup.
-
 ### Module: `util.table`
 
 **Module:** `util.table`
