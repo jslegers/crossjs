@@ -236,7 +236,7 @@ The packed index is built by sorting entry centers along a 16-bit Hilbert curve 
 
 ### Spatial-index validation and benchmarks
 
-The spatial-index parity tests compare R-tree search results with a brute-force inclusive-intersection reference over deterministic generated datasets, exercise dynamic removal after splits, and compare Quadtree point queries with a brute-force filter. Run them with `npm run test:util`.
+The spatial-index parity tests compare R-tree search results with a brute-force inclusive-intersection reference over deterministic generated datasets, exercise dynamic removal after splits, and compare Quadtree point queries with a brute-force filter. Run them with `npm run test:util`. Run the benchmark with `npm run bench:util:spatial` or invoke the script directly.
 
 A standalone build/query benchmark is available at `bench/util/spatial-indexes.mjs`:
 
