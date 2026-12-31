@@ -62,7 +62,10 @@ function probe(file,format,timeoutMs){
 }
 function normalizeRuntimeNames(names,kind,format){
  const result=(names||[]).filter(name=>format!=='require'||name!=='__esModule');
- if(format==='require'&&(kind==='function'||kind==='string'||kind==='number'||kind==='boolean'||kind==='bigint'||kind==='symbol'||kind==='null'||(kind==='object'&&(names||[]).length===0))&&!result.includes('default'))result.push('default');
+ // Node's ESM interop exposes a CommonJS module.exports value as default,
+ // while generated CrossJS ESM wrappers also explicitly export default.
+ // Add that interop name for every CJS shape before comparing name sets.
+ if(format==='require'&&!result.includes('default'))result.push('default');
  return Array.from(new Set(result)).sort();
 }
 function compareNames(left,right){
@@ -111,6 +114,16 @@ function run(){
  console.log('  Exports: '+report.exportCount+'; comparisons: '+report.summary.nodeParityCompared+'; mismatches: '+report.summary.nodeParityMismatches+'; environment-dependent: '+report.summary.environmentDependent+'; failed: '+report.summary.failed);
  const mismatches=entries.filter(entry=>entry.node.cjsEsmParity&&!entry.node.cjsEsmParity.equal).slice(0,12);
  for(const entry of mismatches)console.log('  MISMATCH '+entry.export+' | CJS-only: '+entry.node.cjsEsmParity.onlyLeft.slice(0,4).join(', ')+' | ESM-only: '+entry.node.cjsEsmParity.onlyRight.slice(0,4).join(', '));
+ for(const entry of entries){
+  for(const [format,result] of Object.entries(entry.node)){
+   if(result&&result.status==='failed')console.log('  FAILED '+entry.export+' '+format+' | '+(result.error&&result.error.code||'')+' '+(result.error&&result.error.message||''));
+   if(result&&result.status==='environment-dependent')console.log('  ENVIRONMENT-DEPENDENT '+entry.export+' '+format+' | '+(result.error&&result.error.code||'')+' '+(result.error&&result.error.message||''));
+  }
+  for(const [format,result] of Object.entries(entry.browserConditionNodeProbe)){
+   if(result&&result.status==='failed')console.log('  FAILED '+entry.export+' '+format+' | '+(result.error&&result.error.code||'')+' '+(result.error&&result.error.message||''));
+   if(result&&result.status==='environment-dependent')console.log('  ENVIRONMENT-DEPENDENT '+entry.export+' '+format+' | '+(result.error&&result.error.code||'')+' '+(result.error&&result.error.message||''));
+  }
+ }
  if(process.argv.includes('--strict')&&(report.summary.nodeParityMismatches||report.summary.failed))process.exitCode=1;
 }
 if(require.main===module)run();
