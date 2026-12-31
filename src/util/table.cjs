@@ -608,7 +608,7 @@ class Table {
     const leftRows = this.toRows(), rightRows = other.toRows(), buckets = new Map();
     const keyOf = (row) => JSON.stringify(keys.map((name) => valueToken(row[name])));
     rightRows.forEach((row, index) => {
-      if (keys.some((name) => row[name] === null)) return;
+      if (keys.some((name) => row[name] == null)) return;
       const token = keyOf(row);
       if (!buckets.has(token)) buckets.set(token, []);
       buckets.get(token).push(index);
@@ -626,7 +626,7 @@ class Table {
     };
     for (let leftPosition = 0; leftPosition < leftRows.length; leftPosition++) {
       const left = leftRows[leftPosition];
-      const matches = keys.some((name) => left[name] === null) ? [] : (buckets.get(keyOf(left)) || []);
+      const matches = keys.some((name) => left[name] == null) ? [] : (buckets.get(keyOf(left)) || []);
       if (!matches.length && (how === 'left' || how === 'full')) append(left, null, leftPosition, -1);
       for (const rightPosition of matches) {
         matchedRight.add(rightPosition);
