@@ -269,3 +269,5 @@ export declare class Table {
 }
 
 export * from './util-geodesy';
+
+export * from './util-spatial';
