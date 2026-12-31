@@ -195,6 +195,25 @@ function arrowDecodeColumn(field, entry, options = {}) {
   throw new TypeError('unsupported Arrow type: ' + type.name);
 }
 
+
+function arrowDTypeFromField(field) {
+  const type = field && field.type;
+  if (!type || typeof type.name !== 'string') throw new TypeError('invalid Arrow field type');
+  if (type.name === 'floatingpoint') {
+    if (type.precision === 'SINGLE') return 'float32';
+    if (type.precision === 'DOUBLE') return 'float64';
+  } else if (type.name === 'timestamp') {
+    if (type.unit === 'MILLISECOND' && (type.timezone === undefined || type.timezone === null)) return 'date';
+  } else if (type.name === 'int') {
+    if (type.bitWidth === 64) return 'bigint';
+    const dtype = (type.signed === true ? 'int' : 'uint') + type.bitWidth;
+    if (field.metadata && field.metadata['crossjs.dtype'] === 'uint8clamped' && type.bitWidth === 8 && type.signed !== true) return 'uint8clamped';
+    if (Object.prototype.hasOwnProperty.call(ARROW_NUMERIC_DTYPES, dtype)) return dtype;
+  } else if (type.name === 'bool') return 'boolean';
+  else if (type.name === 'utf8') return 'string';
+  throw new TypeError('unsupported Arrow field type: ' + type.name);
+}
+
 function valueToken(value) {
   if (value === null) return ['null'];
   if (Number.isNaN(value)) return ['nan'];
@@ -638,12 +657,15 @@ class Table {
         if (!chunk || chunk.name !== field.name || !Number.isSafeInteger(chunk.length) || chunk.length < 0) throw new TypeError('invalid Arrow chunk');
         const decoded = arrowDecodeColumn(field, chunk, options);
         if (dtype !== undefined && decoded.dtype !== dtype) throw new TypeError('Arrow chunk dtype does not match field schema');
-        dtype = decoded.dtype; nullCount += decoded.nullCount; values.push(...decoded.toArray());
+        dtype = decoded.dtype; nullCount += decoded.nullCount; for (const item of decoded.toArray()) values.push(item);
       }
       if (values.length !== entry.length || entry.length !== value.rowCount) throw new RangeError('Arrow chunk lengths do not match column or table rowCount');
       if (entry.nullCount !== undefined && entry.nullCount !== nullCount) throw new RangeError('Arrow chunked nullCount does not match chunks');
       if (field.nullable === false && nullCount > 0) throw new TypeError('non-nullable Arrow field contains null values');
-      if (dtype === undefined) throw new TypeError('Arrow chunked columns must contain at least one chunk, including empty columns');
+      if (dtype === undefined) {
+        if (entry.length !== 0) throw new RangeError('Arrow chunked column with no chunks must be empty');
+        dtype = arrowDTypeFromField(field);
+      }
       columns.set(field.name, makeColumn(values, field.name, dtype));
     }
     return new Table(columns, { rowCount: value.rowCount });
@@ -681,7 +703,7 @@ class Table {
         if (!entry || entry.name !== names[i] || entry.length !== batch.rowCount) throw new RangeError('Arrow record-batch column length or order does not match schema');
         const decoded = arrowDecodeColumn(field, entry, options);
         if (dtypes.has(names[i]) && dtypes.get(names[i]) !== decoded.dtype) throw new TypeError('Arrow record-batch dtype does not match shared schema');
-        dtypes.set(names[i], decoded.dtype); valuesByName.get(names[i]).push(...decoded.toArray());
+        dtypes.set(names[i], decoded.dtype); for (const item of decoded.toArray()) valuesByName.get(names[i]).push(item);
       }
       rowCount += batch.rowCount;
       if (!Number.isSafeInteger(rowCount)) throw new RangeError('Arrow record-batch row count exceeds the safe integer range');
