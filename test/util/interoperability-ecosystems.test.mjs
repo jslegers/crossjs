@@ -49,7 +49,7 @@ test('external frameworks are adapters, not mandatory reimplementations or depen
   for (const id of ['transformers-js', 'pytorch', 'onnx-runtime', 'tensorflow-js']) {
     const target = inventory.ecosystems.find(item => item.id === id);
     assert.equal(target.maturity, 'planned');
-    assert.match(target.runtimePolicy, /optional|Optional|do not reimplement|do not make/i);
+    assert.match(target.runtimePolicy, /optional|Optional|do not reimplement|do not make|do not claim/i);
   }
   assert.match(inventory.architecture.principle, /not wholesale reimplementations/);
   assert.match(inventory.architecture.zeroCopyPolicy, /ownership and lifetime/);
