@@ -286,7 +286,7 @@ See the [Web compatibility notes](src/web/docs/COMPATIBILITY.md) and [limitation
 - [Component documentation hub](docs/COMPONENTS.md) — harmonized guides, API references, examples and boundaries for `es`, `node`, `web` and `util`.
 - [API reference](docs/API.md) — generated from public JSDoc and package export metadata.
 - [API-to-implementation traceability](docs/API-IMPLEMENTATION-TRACEABILITY.md) — maps public entry points to source modules, runtime requirements, test evidence and known gaps.
-- [Generated public API audit](reports/public-api-audit.md) — per-export targets, types, runtime conditions, test associations and placeholder review signals.
+- Run `npm run audit:api` to generate the per-export audit under `reports/`, including implementation/type targets, runtime conditions, test associations and placeholder review signals.
 - [LuciadRIA API compatibility](docs/LUCIAD-API-COMPATIBILITY.md) — full JavaScript/TypeScript compatibility target and implementation inventory.
 - [Node.js compatibility](docs/NODE-COMPATIBILITY.md) — native-first Node adapters, EventEmitter and timers, process facade, VirtualFS filesystem and stream boundaries.
 - [ECMAScript shim guidance](docs/ES-SHIMS.md) — modular standalone fallbacks and opt-in core-js.
