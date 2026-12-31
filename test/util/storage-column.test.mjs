@@ -274,6 +274,19 @@ test(label + ': Table joins preserve source indexes across duplicate matches and
  assert.deepEqual(empty.index.toArray(),[]);
 });
  
+test(label + ': Table joins never match missing keys and preserve them in outer joins', () => {
+ const left = Table.fromRows([{ id: undefined, left: 'missing-left' }]);
+ const right = Table.fromRows([{ id: undefined, right: 'missing-right' }]);
+ const inner = left.join(right, { on: 'id' });
+ assert.equal(inner.rowCount, 0);
+ const full = left.join(right, { on: 'id', how: 'full' });
+ assert.equal(full.rowCount, 2);
+ assert.deepEqual(full.toRows(), [
+  { id: undefined, left: 'missing-left', right: null },
+  { id: undefined, left: null, right: 'missing-right' }
+ ]);
+});
+ 
 test(label + ': Table supports composite groups, null keys and right joins',()=>{
  const table=Table.fromRows([{a:1,b:2,v:10},{a:1,b:3,v:20},{a:null,b:2,v:30},{a:1,b:2,v:40}]);
  const groups=table.groupBy(['a','b']);
