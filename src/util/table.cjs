@@ -45,7 +45,7 @@ function arrowValidity(column, offset = 0) {
   return bitmap;
 }
 function arrowPackValues(column, Type, copy) {
-  if (column instanceof Column && column.stride === 1 && !copy) {
+  if (column instanceof Column && column.stride === 1 && !copy && !column.readonly) {
     return { values: new Uint8Array(column.data.buffer, column.data.byteOffset + column.offset * Type.BYTES_PER_ELEMENT, column.length * Type.BYTES_PER_ELEMENT), copyBehavior: 'borrowed-view' };
   }
   const packed = new Type(column.length);
@@ -125,7 +125,7 @@ function arrowDecodeColumn(field, entry, options = {}) {
       dtype = type.precision === 'SINGLE' ? 'float32' : type.precision === 'DOUBLE' ? 'float64' : null;
       Type = dtype && ARROW_NUMERIC_DTYPES[dtype];
     } else if (type.name === 'timestamp') {
-      if (type.unit !== 'MILLISECOND') throw new TypeError('only millisecond Arrow timestamps are supported');
+      if (type.unit !== 'MILLISECOND' || (type.timezone != null && type.timezone !== null)) throw new TypeError('only timezone-naive millisecond Arrow timestamps are supported');
       dtype = 'date'; Type = BigInt64Array;
     } else if (type.bitWidth === 64) {
       dtype = type.signed ? 'bigint' : 'bigint'; Type = type.signed ? BigInt64Array : BigUint64Array;
@@ -153,7 +153,9 @@ function arrowDecodeColumn(field, entry, options = {}) {
     return new Column(storage, { name: field.name, nullMask, readonly: options.readonly === true });
   }
   if (type.name === 'bool') {
-    const data = arrowBytes(entry.buffers[1]), values = [];
+    const data = arrowBytes(entry.buffers[1]);
+    if (data.byteLength < Math.ceil((offset + length) / 8)) throw new RangeError('Arrow boolean values bitmap is too short');
+    const values = [];
     for (let i = 0; i < length; i++) values.push(nullMask[i] ? null : (((data[(offset + i) >> 3] >> ((offset + i) & 7)) & 1) === 1));
     return new ValueColumn(values, { name: field.name, dtype: 'boolean', readonly: options.readonly === true });
   }
@@ -164,7 +166,7 @@ function arrowDecodeColumn(field, entry, options = {}) {
     const offsets = new Int32Array(offsetsBytes.buffer, offsetsBytes.byteOffset, offsetsBytes.byteLength / 4);
     const base = offsets[offset], end = offsets[offset + length];
     if (base < 0 || end < base || end > values.byteLength) throw new RangeError('Arrow UTF-8 values offsets are out of bounds');
-    const decoder = new TextDecoder(), decoded = [];
+    const decoder = new TextDecoder('utf-8', { fatal: true }), decoded = [];
     for (let i = 0; i < length; i++) {
       const start = offsets[offset + i], stop = offsets[offset + i + 1];
       if (start < base || stop < start || stop > end) throw new RangeError('Arrow UTF-8 offsets are not monotonic');
