@@ -1,3 +1,7 @@
+// GENERATED from src/util/quadtree.cjs by scripts/generate-esm.cjs. Do not edit.
+const module = { exports: {} };
+// Wrapped so the CommonJS declarations cannot collide with the export names below.
+(function (module, exports) {
 
 /**
  * A bounded two-dimensional point quadtree.
@@ -125,4 +129,8 @@ function visitNode(n, callback) {
   callback({ bounds: n.bounds.slice(), depth: n.depth, points: n.points.slice(), leaf: !n.children });
   if (n.children) for (const c of n.children) visitNode(c, callback);
 }
-export { Quadtree };
+module.exports = { Quadtree };
+})(module, module.exports);
+
+export default module.exports;
+export const { Quadtree } = module.exports;
