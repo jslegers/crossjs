@@ -1,6 +1,7 @@
 # ECMAScript component documentation
 
 - [API reference](API.md) — generated from public JSDoc in `src/es`.
+- [ECMAScript compatibility inventory](../../../docs/ECMASCRIPT-COMPATIBILITY.md) — specification mapping, implementation status, Test262 coverage and audit priorities.
 - [Examples](../examples/README.md) — runnable installation and feature examples.
 
 ## Implementation architecture
