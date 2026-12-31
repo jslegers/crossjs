@@ -116,6 +116,7 @@ Acceptance:
 | F-ARCH-011 | P1 | NumericStorage transfer round-trip discarded readonly metadata | Fixed in source; tests not yet run |
 | F-ARCH-012 | P1 | Table joins matched undefined keys despite missing-value semantics | Fixed in source; tests not yet run |
 | F-ARCH-013 | P1 | Table join key tokenization threw on supported BigInt values | Fixed in source; tests not yet run |
+| F-ARCH-014 | P1 | Table aggregation mishandled missing and BigInt values | Fixed in source; tests not yet run |
 | F-ARCH-003 | Closed | Audit strategy's stale PR #193 reference | Corrected |
 
 ## Operating constraints
