@@ -6,6 +6,21 @@ Grow `crossjs/util` into the shared data, numerical and interoperability foundat
 
 The target is a coherent set of CrossJS-owned data structures and numerical primitives. Staged upstream projects are research references only; they are not required runtime dependencies or architectural authorities. Keep the existing four-component source layout and evolve the current storage/NDArray/Table foundations rather than creating parallel systems.
 
+## Implementation strategy alignment
+
+This roadmap is subordinate to the [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). That architecture is the single source of truth for canonical dtype identifiers, storage and ownership semantics, memory domains, backend capability contracts, execution planning and milestone acceptance criteria. The domain-specific proposals below must fit those contracts rather than define parallel ones.
+
+The preferred sequence is shared infrastructure before specialized features:
+
+1. **Data and memory contracts:** evolve `NumericStorage`, `NDArray`, `Column` and `Table`; define dtype promotion, nullability, ownership, views, lifetime, synchronization and explicit copy/transfer behavior.
+2. **Backend contracts:** introduce provider registration and deterministic capability matching before migrating kernels. Keep JavaScript as the reference fallback; select accelerators only when supported and cost-effective.
+3. **Composable kernels and structures:** extend numerical math, statistics, signal processing, sparse/ragged data, geometry and spatial operations over the common storage model.
+4. **Adapters and interchange:** add optional ecosystem and format adapters at explicit boundaries, documenting conversion, ownership, lifetime, conformance and copy behavior.
+5. **Visualization convergence:** allow charting, GIS and 3D rendering to consume shared arrays and geometry buffers; isolate renderer resources and host synchronization.
+6. **Advanced execution:** evaluate autodiff, distributed/chunk scheduling, native providers and adaptive planning after foundational contracts and representative workloads are validated.
+
+Do not create a second tensor/NDArray/storage/dtype system to accommodate an upstream project. Existing modules and public imports remain the compatibility baseline. New architectural names are proposals until they are exported, declared, tested and documented in the generated API reference. Optional providers must not become required runtime dependencies.
+
 ## Existing foundations to extend
 
 CrossJS already has:
