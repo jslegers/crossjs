@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VirtualFS } from '../../src/util/runtime/virtual-fs.mjs';
+import { VirtualFS, normalizePath } from '../../src/util/runtime/virtual-fs.mjs';
 
 test('ESM VirtualFS preserves symbolic and hard links across snapshots', () => {
+  assert.equal(normalizePath('../item', '/workspace/data'), '/workspace/item');
   const fs = new VirtualFS();
   fs.mkdirSync('/workspace', { recursive: true });
   fs.writeFileSync('/workspace/source.txt', 'one');
