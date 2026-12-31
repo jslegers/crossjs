@@ -18,7 +18,7 @@ function runWorker(payload, transferList = []) {
       const tensor = T.fromInterchange(descriptor);
       const before = tensor.toArray();
       if (mutate) tensor.set(77, 0);
-      parentPort.postMessage({ before, after: tensor.toArray(), byteLength: tensor.data.buffer.byteLength });
+      parentPort.postMessage({ before, after: tensor.toArray(), shape: Array.from(tensor.shape), strides: Array.from(tensor.strides), offset: tensor.offset, layout: tensor.toInterchange({ copy: false }).descriptor.layout, byteLength: tensor.data.buffer.byteLength });
     });
   `;
   const worker = new Worker(source, { eval: true });
@@ -59,4 +59,22 @@ test('shared tensor interchange remains visible across worker boundary', async t
   assert.deepEqual(result.before, [8, 9, 10]);
   assert.deepEqual(result.after, [77, 9, 10]);
   assert.equal(source.get(0), 77);
+});
+
+test('worker interchange preserves non-contiguous view metadata and logical values', async () => {
+  const source = Tensor.from(new Float32Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]), [3, 4])
+    .transpose()
+    .slice(0, 1, 4)
+    .slice(1, 0, 3, 2);
+  const expected = source.toArray();
+  const exported = source.toInterchange({ copy: false });
+  const result = await runWorker({ descriptor: exported.descriptor, mutate: false }, exported.transferList);
+  assert.deepEqual(result.before, expected);
+  assert.deepEqual(result.after, expected);
+  assert.deepEqual(result.shape, Array.from(source.shape));
+  assert.deepEqual(result.strides, Array.from(source.strides));
+  assert.equal(result.offset, source.offset);
+  assert.deepEqual(result.layout.byteStrides, source.strides.map(value => value * Float32Array.BYTES_PER_ELEMENT));
+  assert.equal(result.layout.contiguous, false);
+  assert.equal(source.data.buffer.byteLength, 0);
 });
