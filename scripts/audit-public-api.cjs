@@ -160,13 +160,13 @@ for (const [name, definition] of Object.entries(pkg.exports || {})) {
   }
   const implementationFiles = Array.from(new Set(targets.filter(function (target) {
     return target.exists && !target.conditions.includes('types') && !/\.d\.(?:ts|mts|cts)$/.test(target.resolved[0]) && /\.(?:cjs|mjs|js)$/.test(target.resolved[0]);
-  }).map(function (target) { return target.resolved[0]; })).sort();
+  }).map(function (target) { return target.resolved[0]; }))).sort();
   const typeFiles = Array.from(new Set(targets.filter(function (target) {
     return target.exists && (target.conditions.includes('types') || /\.d\.(?:ts|mts|cts)$/.test(target.resolved[0]));
-  }).map(function (target) { return target.resolved[0]; })).sort();
+  }).map(function (target) { return target.resolved[0]; }))).sort();
   const dataFiles = Array.from(new Set(targets.filter(function (target) {
     return target.exists && !implementationFiles.includes(target.resolved[0]) && !typeFiles.includes(target.resolved[0]);
-  }).map(function (target) { return target.resolved[0]; })).sort();
+  }).map(function (target) { return target.resolved[0]; }))).sort();
   const isWildcard = name.includes('*');
   const areas = testAreasFor(name, implementationFiles, isWildcard);
   const tests = Array.from(new Set(areas.flatMap(function (area) { return testMap[area] || []; }))).sort();
