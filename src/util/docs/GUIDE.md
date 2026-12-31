@@ -65,6 +65,25 @@ console.log(values.matmul(NDArray.from([[1], [1], [1]], [3, 1])).toArray()); // 
 
 Arithmetic accepts numeric scalars or another `NDArray`; array operands follow trailing-axis broadcasting rules. Results use `float64` storage so division does not silently truncate integer inputs. `map` and `reduce` traverse logical view order, including transposed and sliced views. `sum(axis)`, `mean(axis)`, `min(axis)` and `max(axis)` reduce one axis and return an `NDArray`; pass `{ keepdims: true }` to retain the reduced dimension. `matmul()` supports rank-2 matrices, including non-contiguous transpose and slice views; batched matrix multiplication and vector promotion are not yet part of this API.
 
+## Columnar tables
+
+`Table` composes named nullable numeric `Column` instances and enforces a consistent row count. Build one from rows or columns, then project, slice, filter, rename or append columns:
+
+```js
+import { Table } from 'crossjs/util/table';
+
+const table = Table.fromRows([
+  { x: 1, score: 10 },
+  { x: 2, score: null },
+  { x: 3, score: 30 }
+]);
+
+const selected = table.filter(row => row.x > 1).select(['x', 'score']);
+console.log(selected.toRows());
+```
+
+Column projection and slicing retain shared typed storage when possible. Filtering materializes selected values. The current table contract is deliberately numeric and nullable-numeric; it is not yet a general mixed-type DataFrame, and its JSON representation is not Apache Arrow IPC or a CSV interchange format.
+
 ## Data and numerical computing direction
 
 The intended expansion includes richer data types and array operations, numerical mathematics, geometry, geospatial primitives and charting-oriented helpers. Treat those as roadmap areas until the corresponding exports, declarations, tests and compatibility guarantees appear in the [API reference](./API.md). In particular, do not infer GIS coordinate-system support, advanced matrix algorithms, GPU acceleration or distributed execution from vendor research packages or roadmap documents.
