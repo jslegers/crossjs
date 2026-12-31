@@ -1,9 +1,9 @@
 // GENERATED from src/util/table.cjs by scripts/generate-esm.cjs. Do not edit.
-import __column from './column.mjs';
+import ____column from './column.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 
-const { Column } = __column;
+const { Column } = ____column;
 
 function entriesOf(columns) {
   if (columns instanceof Map) return Array.from(columns.entries());
