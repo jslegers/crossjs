@@ -2,7 +2,7 @@
 import ____dtype from './dtype.mjs';
 const module = { exports: {} };
 (function (module, exports) {
-const { NUMERIC_DTYPES, inferNumericDType } = ____dtype;
+const { NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType } = ____dtype;
 const TYPES = NUMERIC_DTYPES;
 const isShared = b => typeof SharedArrayBuffer !== 'undefined' && b instanceof SharedArrayBuffer;
 function dtypeOf(value, dtype) {
