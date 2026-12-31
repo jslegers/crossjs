@@ -130,37 +130,48 @@ a compatibility feature), and test-map entry. Add focused tests for behavior,
 not just an import smoke test. Keep CJS and ESM parity tests where both entry
 forms are public.
 
-## Next milestone: runtime export-symbol parity
+## Implemented milestone: isolated runtime export-symbol probe
 
-The existing audit resolves package export targets and records source,
-declaration, test-map and review-signal associations. It does not yet execute
-every public CJS/ESM entry point and compare the actual named-export surface
-across supported conditions. The next implementation step is a runtime parity
-probe that:
+The first runtime export-symbol probe is implemented in
+`scripts/audit-runtime-export-parity.cjs`. Run it with
+`npm run audit:exports`. It expands wildcard package exports, resolves Node
+CJS/ESM and explicit browser-conditioned targets, and loads each eligible
+JavaScript target in a separate Node child process with a timeout. It records
+sorted runtime export names, compares CJS and ESM names where both variants
+load, and writes deterministic JSON and Markdown reports to
+`reports/runtime-export-parity.json` and
+`reports/runtime-export-parity.md`.
 
-1. Enumerates the 190 declared package export keys from `package.json`,
-   expanding wildcard entries into concrete importable subpaths.
-2. Loads each supported CJS and ESM target in an isolated child process so
-   import failures and side effects cannot contaminate later probes.
-3. Captures sorted runtime export names and compares CJS with ESM for entries
-   that intentionally promise parity.
-4. Resolves browser-conditioned entries using an explicit browser-condition
-   resolver or browser test runner, rather than treating Node's default
-   resolver as browser evidence.
-5. Compares runtime names with the matching declaration target, reporting
-   intentional exclusions separately from missing or extra names.
-6. Emits a deterministic JSON and Markdown report, with allowlisted exceptions
-   carrying a reason, owner and expiry/review condition.
+Probe outcomes distinguish loaded targets, missing targets, module-format
+non-applicability, environment-dependent failures and unexpected failures.
+The helper behavior is covered by
+`test/scripts/audit-runtime-export-parity.test.cjs`, which is included in
+`npm run test:traceability`.
 
-The probe must distinguish conditional APIs from parity defects: a browser
-entry may intentionally expose fewer names than the Node entry, but its own
-runtime and declaration surfaces must agree. Provider-backed modules that
-cannot initialize without a device or optional dependency should be reported
-as environment-dependent, not silently counted as passing. Import smoke tests
-must not be presented as behavioral conformance.
+**Important evidence boundary:** browser-conditioned targets are resolved
+explicitly but execute inside Node. This detects resolution and some import
+surface issues; it is not a real browser runtime test. A matching CJS/ESM
+export-name set is structural evidence only, not behavioral equivalence or
+declaration parity. JSON/data targets are not treated as JavaScript modules.
 
-Until this probe is implemented and run, the current audit remains a static
-entrypoint-to-source audit. Do not claim complete runtime symbol parity.
+The probe has not yet been executed against the complete repository in this
+change, so no runtime parity counts or pass claim are made here. Run
+`npm run audit:exports` in the repository checkout and review both reports
+before treating its results as evidence.
+
+## Next milestone: declaration and real-browser parity
+
+1. Compare runtime export names against the declaration file selected by the
+   same package-export condition, including root and wildcard subpaths.
+2. Parse declarations and report missing, extra and intentionally type-only
+   names; require explicit, reasoned exceptions rather than silently ignoring
+   mismatches.
+3. Execute browser-conditioned entry points in actual Chromium, Firefox and
+   WebKit contexts using the existing browser test infrastructure.
+4. Distinguish browser host failures, unsupported APIs, optional providers and
+   genuine module defects in machine-readable output.
+5. Add stable fixtures for representative conditional exports and wire report
+   freshness checks into CI once the report can be regenerated reproducibly.
 
 ## What the automated checks establish
 
@@ -169,6 +180,7 @@ entrypoint-to-source audit. Do not claim complete runtime symbol parity.
 | `npm run test:api` | Package export targets exist; compatibility records have implementation paths; public JSDoc inventory is present in generated API docs | Behavioral correctness, complete symbol parity, full standards conformance |
 | `npm run test:traceability` | Each mapped API area has a matching package-export heuristic, mapped test files exist, and the public export audit/test assertions pass | That tests assert every mapped API, or that coverage is sufficient |
 | `npm run audit:api` | Every declared package export has resolvable conditional targets; source/type/runtime/test/JSDoc associations and placeholder review signals are reported | Runtime symbol parity, assertion-level coverage or semantic completeness |
+| `npm run audit:exports` | Isolated Node probes for eligible CJS/ESM targets, explicit browser-condition resolution under Node, runtime export-name comparisons and classified load failures | Real browser execution, declaration parity, behavioral equivalence or semantic completeness |
 | `npm run docs:verify` | Regenerated documentation matches tracked generated docs and links are valid | That prose accurately describes every runtime edge case |
 | `npm run test:util` | Utility test suite | Untested numerical/data combinations or production performance |
 | `npm run test:web` | Web test suite | Every browser/version/provider combination |
