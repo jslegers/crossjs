@@ -129,3 +129,5 @@ Acceptance:
 - Do not merge or mark the PR ready merely because documentation milestones are complete.
 - Run tests where an execution environment is available; otherwise report NOT RUN.
 - Update this roadmap when findings are resolved, reprioritized or superseded by evidence.
+
+| F-ARCH-018 | Arrow integer import accepted missing signedness and incompatible uint8clamped metadata | Fixed in CJS/ESM source; runtime verification pending | Require boolean signedness and unsigned 8-bit metadata pairing; add malformed-descriptor regression coverage. |
