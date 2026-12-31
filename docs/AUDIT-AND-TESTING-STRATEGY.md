@@ -76,7 +76,7 @@ The browser matrix targets Chromium, Firefox, WebKit and Edge. It includes brows
 
 ### TypeScript public contracts
 
-`npm run test:types` is a separate compile-time contract gate. It resolves declaration targets from `package.json` for every concrete ECMAScript shim, Web polyfill and utility subpath, including wildcard fallbacks and browser-conditioned declarations. It fails on missing or nonexistent declaration targets and compiles the distinct declarations with pinned TypeScript 5.9.3. Explicit contract fixtures exercise positive signatures and selected negative cases with `@ts-expect-error`.
+`npm run test:types` is a separate compile-time contract gate. It resolves declaration targets from `package.json` for every concrete ECMAScript shim, Node subpath, foundational Web polyfill and utility subpath, including wildcard fallbacks and browser-conditioned declarations. It fails on missing or nonexistent declaration targets and compiles the distinct declarations with pinned TypeScript 5.9.3. Explicit contract fixtures exercise positive signatures and selected negative cases with `@ts-expect-error`.
 
 This closes a gap in the previous declaration/runtime audit: named-export parity alone did not check signatures, overloads, generic behavior or invalid-call rejection. The existing declaration/runtime export-name audit remains narrow and should not be described as a complete type audit. The new compile suite is still scoped: Node-specific subpaths and unexercised declarations require additional explicit contracts before they can be called covered.
 
