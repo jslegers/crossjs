@@ -150,6 +150,15 @@
         "Node.js host transport fallback; not loaded by browser entry points"
       ],
       "notes": "Internalized Undici transport fallback, not an independent browser Fetch implementation."
+    },
+    ".": {
+      "status": "partial",
+      "integrationClass": "package-entrypoint",
+      "runtimeRequirements": [
+        "Node.js >=18",
+        "Browser root is selected through explicit browser conditions"
+      ],
+      "notes": "Root facade and feature registry; installed compatibility features are scoped subsets, not blanket platform parity."
     }
   },
   "rules": [
