@@ -101,3 +101,6 @@ Table JSON version 2 serializes the index (including Date, BigInt, missing and n
 
 
 Table JSON value columns encode BigInt values with an explicit decimal-string marker and restore them as BigInt. This preserves values outside Number's safe-integer range across JSON.stringify/parse round-trips. Arrow primitive-buffer export is narrower: BigInt values must fit the selected signed or unsigned 64-bit domain; out-of-range values are rejected rather than wrapped.
+
+
+Arrow integer imports validate that signedness is an explicit boolean. The CrossJS `uint8clamped` metadata marker is valid only for unsigned 8-bit Arrow storage; incompatible metadata is rejected rather than reinterpreting a buffer with a different element width.
