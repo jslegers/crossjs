@@ -27,3 +27,13 @@ export declare class RTree<T = unknown> {
   all(): RTreeEntry<T>[];
   clear(): this;
 }
+
+/** Immutable Hilbert-packed R-tree for static two-dimensional bounding boxes. */
+export declare class PackedRTree<T = unknown> {
+  constructor(entries: Array<{ bounds: [number, number, number, number]; data?: T }>, options?: { maxEntries?: number });
+  static from<T = unknown>(entries: Array<{ bounds: [number, number, number, number]; data?: T }>, options?: { maxEntries?: number }): PackedRTree<T>;
+  readonly size: number;
+  search(bounds: [number, number, number, number]): RTreeEntry<T>[];
+  collides(bounds: [number, number, number, number]): boolean;
+  all(): RTreeEntry<T>[];
+}
