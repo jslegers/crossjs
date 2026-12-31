@@ -10,7 +10,7 @@ CrossJS exposes Node-specific adapters under `crossjs/node/*`. The design is **n
 | `crossjs/node/process` | Native process object in Node; constrained facade otherwise | No OS process, real environment, TTY or process control in browsers/workers. |
 | `crossjs/node/url` | Native `node:url` passthrough in Node; browser `URL` and `URLSearchParams` constructors | Filesystem URL conversion, legacy parsing/resolution and Node HTTP helpers are unavailable outside Node. |
 | `crossjs/node/console` | Native `node:console` passthrough in Node; browser facade forwards host-console methods | Node's `Console` stream-backed class and task/context helpers are unavailable outside Node. |
-| `crossjs/node/punycode` | Native deprecated `node:punycode` passthrough in Node | Browser/worker use is explicitly unavailable; prefer standards-based URL handling for domain names. |
+| `crossjs/node/punycode` | CrossJS-owned RFC 3492 Punycode implementation in Node, browsers and workers | Independent of the deprecated Node built-in; supports Unicode domain-label conversion and UCS-2 helpers. |
 | `crossjs/node/sys` | Native deprecated `node:sys` alias passthrough in Node | Browser/worker use is explicitly unavailable; prefer `crossjs/node/util`. |
 | `crossjs/node/fs` | Adapter over an injected VirtualFS | Does not read or write the host machine's disk. |
 | `crossjs/node/stream` | Exact native `node:stream` passthrough in Node; queued stream subset in browser/worker builds | Node receives the complete host API. Browser/worker builds receive a portable fallback with documented subset semantics. |
