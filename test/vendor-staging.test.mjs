@@ -40,11 +40,22 @@ test('vendor package manifest and lockfile have matching direct dependencies', (
     }
 });
 
-test('SQL database drivers remain outside the vendor staging scope', () => {
+test('SQL clients, drivers and replication packages stay outside vendor staging', () => {
     const manifest = JSON.parse(readFileSync(root + 'vendor/manifest.json', 'utf8'));
-    for (const name of ['@linked-db/linked-ql', 'mariadb', 'mysql2', 'pg', 'pg-cursor', 'pg-logical-replication']) {
+    const forbidden = [
+        '@linked-db/linked-ql', 'mariadb', 'mysql', 'mysql2',
+        'pg', 'pg-cursor', 'pg-logical-replication', 'pg-cloudflare',
+        'pg-connection-string', 'pg-pool', 'pg-protocol', 'pg-types',
+        'pgpass', 'pg-int8', 'postgres-array', 'postgres-bytea',
+        'postgres-date', 'postgres-interval'
+    ];
+    for (const name of forbidden) {
         assert.equal(vendorJSON.dependencies[name], undefined, `${name} must not be a vendor dependency`);
         assert.equal(lockJSON.packages[`node_modules/${name}`], undefined, `${name} must not be locked in vendor`);
-        assert.equal(manifest.packages.some((entry) => entry.packageName === name || entry.name === name), false, `${name} must not be listed as a staged vendor package`);
+        assert.equal(
+            manifest.packages.some((entry) => entry.packageName === name || entry.name === name),
+            false,
+            `${name} must not be listed as a staged vendor package`
+        );
     }
 });

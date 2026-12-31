@@ -33,7 +33,7 @@ The [machine-readable ecosystem matrix](conformance/interoperability-ecosystems.
 | **3. ML interoperability** | Tensor conventions, model inputs and outputs, embeddings, tokenization, inference pipelines and model formats. |
 | **4. Domain adapters** | Geospatial, scientific computing, visualization, tabular analytics and machine-learning integrations. |
 
-These layers share logical datasets, storage and execution contracts wherever possible. The canonical dtype registry and host/shared memory contract are documented in [DATA-MEMORY-CONTRACT.md](docs/DATA-MEMORY-CONTRACT.md). Adapters translate ecosystem-specific APIs and semantics onto the shared foundations; they do not make the core depend on a particular vendor or framework. Interoperability may use shared views, borrowed memory, explicit copies or device transfers depending on runtime and memory-domain constraints. The architecture is a target and roadmap, not a claim that every listed capability is already implemented. The first implemented columnar exchange milestone is a dependency-free subset of Arrow-compatible primitive buffer layouts; see the [Arrow interoperability contract](docs/ARROW-INTEROPERABILITY.md) for supported types, ownership behavior and explicit limitations.
+These layers share logical datasets, storage and execution contracts wherever possible. Adapters translate ecosystem-specific APIs and semantics onto the shared foundations; they do not make the core depend on a particular vendor or framework. Interoperability may use shared views, borrowed memory, explicit copies or device transfers depending on runtime and memory-domain constraints. The architecture is a target and roadmap, not a claim that every listed capability is already implemented. The first implemented columnar exchange milestone is a dependency-free subset of Arrow-compatible primitive buffer layouts; see the [Arrow interoperability contract](docs/ARROW-INTEROPERABILITY.md) for supported types, ownership behavior and explicit limitations.
 
 ### Shared compute, data and interoperability architecture
 
@@ -276,6 +276,7 @@ CrossJS is deliberately modular and native-first. A feature marked implemented o
 - Node.js compatibility APIs are not a complete replacement for every `node:` module.
 - Web APIs have documented subsets and browser-specific constraints.
 - Utility runtime features such as VirtualFS and the package installer are abstractions, not complete operating-system or npm implementations.
+- SQL database clients, ORMs, query builders, database-server integrations and replication protocols are outside CrossJS scope. The `crossjs/node/sqlite` entry remains solely as a compatibility adapter for Node.js's built-in `node:sqlite` API; it does not bundle a database engine or third-party driver.
 - Imports do not modify globals. Use explicit installers when global installation is desired.
 
 ## Known missing Web-platform features
