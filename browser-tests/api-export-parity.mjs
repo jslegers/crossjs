@@ -142,6 +142,11 @@ try {
   ].join("\n");
   writeFileSync(resolve(output, "browser-api-imports-" + engine + ".md"), markdown);
   console.log(JSON.stringify(report.summary, null, 2));
+  for (const surface of comparedSurfaces) {
+    if (surface.status !== "loaded" || surface.runtimeOnly.length || surface.declarationOnly.length || surface.declarationIssues.length) {
+      console.error(JSON.stringify({ key: surface.key, target: surface.target, status: surface.status, error: surface.error, runtimeOnly: surface.runtimeOnly, declarationOnly: surface.declarationOnly, declarationIssues: surface.declarationIssues }));
+    }
+  }
   if (report.summary.failed || report.summary.declarationMismatches) process.exitCode = 1;
 } finally {
   await browser?.close();
