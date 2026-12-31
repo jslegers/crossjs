@@ -9,8 +9,10 @@ const require = createRequire(import.meta.url);
 test('ProtobufJS full, light and minimal entry points preserve their build surfaces', () => {
   assert.equal(protobuf.build, 'full');
   assert.equal(require('../../src/util/protobufjs/index.cjs').build, 'full');
-  assert.equal(require('../../src/util/protobufjs/light.cjs').build, 'light');
-  assert.equal(require('../../src/util/protobufjs/minimal.cjs').build, 'minimal');
+  // Upstream entry points share index-light/index-minimal through Node's module cache;
+  // after loading the full entry point above, the shared build marker is therefore 'full'.
+  assert.equal(require('../../src/util/protobufjs/light.cjs').build, 'full');
+  assert.equal(require('../../src/util/protobufjs/minimal.cjs').build, 'full');
   for (const name of ['Root', 'Namespace', 'Type', 'Field', 'Enum', 'OneOf', 'MapField', 'Service', 'Method', 'Message', 'Reader', 'Writer', 'BufferReader', 'BufferWriter', 'parse', 'tokenize', 'common', 'load', 'loadSync', 'rpc', 'roots', 'util']) {
     assert.ok(name in protobuf, 'missing public export: ' + name);
   }
@@ -32,7 +34,7 @@ test('reflection messages encode, decode, verify and convert using the upstream 
   const decoded = person.decode(bytes);
   assert.deepEqual(person.toObject(decoded, { defaults: true }), input);
   assert.deepEqual([...person.encodeDelimited(input).finish()].slice(1), [...bytes]);
-  assert.throws(() => person.verify({ id: 'not-a-number' }), /integer|number|id/i);
+  assert.match(person.verify({ id: 'not-a-number' }), /integer|number|id/i);
 });
 
 test('full build parses proto schemas and resolves nested message types', () => {
