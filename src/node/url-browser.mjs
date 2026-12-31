@@ -1,5 +1,5 @@
 /** Browser URL primitives; standards-based domain handling uses WHATWG URL. */
-import punycode from './punycode-core.cjs';
+import punycode from './punycode-core.mjs';
 function unavailable(name) {
   return Object.assign(new Error('url.' + name + ' is unavailable in browser and worker runtimes'), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' });
 }
