@@ -919,6 +919,9 @@ test('TableIndex preserves duplicate labels and Table label selection across ope
     assert.deepEqual(restored.toRows(), rows);
     assert.throws(() => T.fromRows(rows, { index: ['only-two', 'labels'] }), /index length must match/);
     assert.deepEqual(T.fromRows(rows).index.toArray(), [0, 1, 2]);
+    const crossModule = T === Table ? commonjsTable.fromRows(rows, { index: labels }) : Table.fromRows(rows, { index: labels });
+    assert.deepEqual(crossModule.index.toArray(), labels.toArray());
+    assert.equal(crossModule.index.name, 'station');
     const legacy = T.fromJSON({ type: 'crossjs.table', version: 1, rowCount: 2, columns: [{ name: 'value', dtype: 'float64', values: [4, 5] }] });
     assert.deepEqual(legacy.index.toArray(), [0, 1]);
   }
