@@ -35,3 +35,12 @@ See [REFACTORING.md](REFACTORING.md) for the audited boundaries and staged migra
 See [manifest.json](manifest.json) for the exact package list, current usage, and remaining internalization work.
 
 Do not add a package to production dependencies as a shortcut. Remaining packages in this directory are pending internalization or boundary cleanup.
+
+
+## Staged source snapshots
+
+### js-pytorch (0.7.2)
+
+`js-pytorch/` contains the upstream TypeScript source and MIT license as a reviewable staging snapshot. It is **not installed as an npm package**, and no upstream dependencies have been installed. The upstream package declares `@eduardoleao052/gpu`; CrossJS must not install or vendor that package because GPU.js 2.24.2 is already internalized at `src/util/gpu.cjs` / `src/util/gpu/vendor.js`. When adapting the tensor backend, use the existing lazy `loadGPUJS()` integration and verify the exact GPU.js API calls used by the upstream kernels.
+
+The snapshot is not yet a supported CrossJS API. Internalization requires separating generic tensor/autograd code from Node-only model persistence (`fs` in upstream `layers.ts`), adapting the GPU dependency, and adding independent CPU, GPU-mock, browser and Node tests. Preserve the upstream source and license in this staging directory; put maintained CrossJS adaptations under `src/util/`.
