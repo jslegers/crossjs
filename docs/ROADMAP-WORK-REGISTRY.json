@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:10:00.000Z",
+  "updated_at": "2026-12-31T22:15:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -439,30 +439,29 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-ts022-20261231-2128",
         "claimed_at": "2026-12-31T21:45:00.000Z",
-        "heartbeat_at": "2026-12-31T22:10:00.000Z",
-        "expires_at": "2026-12-31T23:40:00.000Z",
+        "heartbeat_at": "2026-12-31T22:15:00.000Z",
+        "expires_at": "2026-12-31T23:45:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
       "completion": null,
       "progress": {
-        "summary": "Report-only impact planner v3 now maps implementation changes to affected API areas, focused tests and contract/conformance fixtures, and replays four historical diffs against verified full-CI evidence. No CI jobs are skipped.",
+        "summary": "Report-only impact planner v4 resolves focused tests and contract fixtures, replays four historical full-CI diffs, selects interoperability jobs through affected API areas and fails closed for unmapped utility source paths. Existing CI jobs remain ungated.",
         "findings": [
-          "17 planner regression tests and 4 historical replay safety tests passed on exact head 6c1170267a0da39f0bc463e99c618c72df334136.",
+          "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
           "Historical replay verified all planner-selected job categories were present in the full CI runs and no recorded failed job would have been omitted.",
           "Source-to-test mapping uses package exports, conformance/api-test-map.json, conformance/public-api-overrides.json and compatibility.json.",
-          "Bounded verified dependency rules cover NumericStorage, dtype, NDArray, Column, Table, Series, Tensor and compute; they are not a complete import graph.",
-          "Exact-head full CI PASS, run 53044196204; API accuracy PASS, run 53044196197. AI review separately failed due Copilot policy access denial.",
-          "Cross-layer review identified and fixed an impact gap: storage/dtype/NDArray source changes reach Tensor/ML, so area-derived job rules now select Transformers.js in addition to Arrow/PyArrow where relevant."
+          "Area-derived job rules select Transformers.js when NumericStorage/dtype/NDArray dependency areas reach Tensor/ML, and Arrow/PyArrow for relevant storage/tabular areas.",
+          "Unmapped utility source paths now fail closed to the full job set until their dependency impact is verified.",
+          "Exact-head full CI PASS, run 53045445267. AI review separately failed due Copilot policy access denial."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
           "test/scripts/impact/plan-ci.test.cjs"
         ],
-        "verification": "Previous planner/replay baseline: 17 planner tests + 4 replay tests PASS; four historical replays PASS; exact-head full CI PASS on 6c1170267a0da39f0bc463e99c618c72df334136. The latest area-derived job-selection refinement adds regression tests and awaits exact-head CI.",
+        "verification": "19 planner tests + 4 replay-safety tests PASS (23/23). Four historical replays PASS. Full exact-head CI PASS on 89e3ef62d4125cb6c5a119bd90c913d088ebb048, run 53045445267. No CI jobs were skipped.",
         "remaining": [
-          "Verify area-derived job selection with exact-head CI and replay evidence before any conditional job gating.",
           "Expand historical replay cases to cover representative documentation-only, type-only, platform-specific, data-foundation and interoperability changes.",
           "Integrate the complete verified dependency graph from GRAPH-001 and retain broad fallback for unresolved/dynamic edges.",
           "Review prerequisites and semantics for actually executing focused tests, including generated artifacts and optional interoperability dependencies.",
