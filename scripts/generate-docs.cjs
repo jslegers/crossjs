@@ -62,8 +62,21 @@ api += '`mkdir`, `mkdtemp`, `readdir`, `opendir`, `stat`, `lstat`, `statfs`, `fs
 api += 'File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `wx`, `wx+`, `ax`, `ax+`). Directory handles expose `read`, `readSync`, `close`, `closeSync`, and async iteration. Unsupported native `fs` behavior is explicitly listed in the README.\n';
 const pkg = require(path.join(root, 'package.json'));
 api += '## Package subpath exports\n\n| Import | CommonJS / ESM target |\n|---|---|\n';
-for (const [name, target] of Object.entries(pkg.exports || {})) { const values = typeof target === 'string' ? [target] : Object.entries(target).filter(([k,v]) => ['require','import','types','default','browser'].includes(k) && typeof v === 'string').map(([k,v]) => `${k}: \`${v}\``); api += `| \`${name}\` | ${values.join('<br>')} |\n`; }
-api += '\n## External compatibility inventories\n\n- **LuciadRIA:** complete public JavaScript/TypeScript API compatibility is a planned target; no Luciad-specific package export or implementation is currently shipped. See [LuciadRIA compatibility inventory](./LUCIAD-API-COMPATIBILITY.md).\n';
+function flattenExportTargets(target, conditions = []) {
+  if (typeof target === 'string') {
+    const prefix = conditions.length ? conditions.join(' > ') + ': ' : '';
+    return [prefix + '`' + target + '`'];
+  }
+  if (Array.isArray(target)) {
+    return target.flatMap((value, index) => flattenExportTargets(value, conditions.concat('fallback ' + (index + 1))));
+  }
+  if (!target || typeof target !== 'object') return [];
+  return Object.entries(target).flatMap(([condition, value]) => flattenExportTargets(value, conditions.concat(condition)));
+}
+for (const [name, target] of Object.entries(pkg.exports || {})) {
+  const values = flattenExportTargets(target);
+  api += `| \`${name}\` | ${values.join('<br>')} |\\n`;
+}
 fs.writeFileSync(path.join(root, 'docs', 'API.md'), api);
 const rows = db.features.slice().sort((a,b) => a.id.localeCompare(b.id)).map(f => `| \`${f.id}\` | ${f.domain} | ${f.status} | ${f.detection || 'unspecified'} |`);
 const webManifest = fs.readFileSync(path.join(root, 'src/web/api-manifest.js'), 'utf8');
