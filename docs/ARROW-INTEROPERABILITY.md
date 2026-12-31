@@ -13,7 +13,7 @@ The descriptor uses Arrow's primitive array buffer ordering and schema concepts:
 - explicit null counts and schema nullability;
 - borrowed contiguous numeric views by default, with materialization for strided, non-numeric and explicitly copied values.
 
-Supported field types are signed/unsigned 8-, 16- and 32-bit integers, float32/float64, boolean, UTF-8, millisecond timestamps without timezone, and signed/unsigned 64-bit integers represented by JavaScript BigInt. The CrossJS `uint8clamped` dtype is represented as Arrow uint8 with `crossjs.dtype` field metadata so its JavaScript clamping semantics are not silently lost.
+Supported field types are signed/unsigned 8-, 16- and 32-bit integers, float32/float64, boolean, UTF-8, millisecond timestamps without timezone, and signed/unsigned 64-bit integers represented by JavaScript BigInt. BigInt export validates the complete column against the selected signed or unsigned 64-bit domain and throws rather than silently wrapping out-of-range values. The CrossJS `uint8clamped` dtype is represented as Arrow uint8 with `crossjs.dtype` field metadata so its JavaScript clamping semantics are not silently lost.
 
 `copyBehavior` is reported per column:
 
