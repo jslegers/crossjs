@@ -173,3 +173,19 @@ test('take reads logical values from transposed and reversed views', () => {
   assert.deepEqual(values.take([0, 2], 0).toArray(), [[3, 6], [1, 4]]);
   assert.deepEqual(values.take([5, 0, 2]).toArray(), [4, 3, 2]);
 });
+
+
+test('takeAlongAxis gathers values with NumPy-compatible shape rules', () => {
+  const values = NDArray.from([[10, 11, 12], [20, 21, 22]], [2, 3]);
+  assert.deepEqual(values.takeAlongAxis([[2, 1, 0], [0, 2, 1]], 1).toArray(), [
+    [12, 11, 10],
+    [20, 22, 21]
+  ]);
+  assert.deepEqual(values.takeAlongAxis([[1, 0, 1], [0, 1, 0]], 0).toArray(), [
+    [20, 11, 22],
+    [10, 21, 12]
+  ]);
+  assert.throws(() => values.takeAlongAxis([[0, 1]], 1), RangeError);
+  assert.throws(() => values.takeAlongAxis([[0, 1, 3], [0, 1, 2]], 1), RangeError);
+  assert.throws(() => values.takeAlongAxis([[0, 1, 2]], 1), RangeError);
+});
