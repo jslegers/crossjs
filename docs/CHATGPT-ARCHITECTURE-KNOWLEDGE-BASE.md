@@ -294,6 +294,18 @@ The following edges were re-read directly from current source files; this is a f
 
 **Verification:** Source, generated ESM line and test were fetched back after commits. The test has not been executed in this environment; report as NOT RUN until npm run test:util is executed. The generated-file consistency command has likewise not been run.
 
+
+### F-ARCH-009 — Browser-reachable Web entry statically exports a guarded Node worker adapter
+
+**Status:** Open bundler/platform-boundary question  
+**Severity:** Low pending browser-bundler evidence.
+
+**Evidence:** src/web/index.mjs re-exports browser-apis.js, which re-exports worker-node.js. That module exposes createNodeWorker() and contains a literal dynamic import of node:worker_threads, guarded by an isNode() runtime check. It does not statically import the Node built-in, and the browser path throws before reaching the dynamic import.
+
+**Impact:** Native browser ESM can leave the dynamic import dormant, but some browser bundlers may still attempt to resolve node:worker_threads while analyzing the browser-reachable graph. This is not a demonstrated browser runtime defect.
+
+**Recommendation:** Test the public crossjs/web entry with the supported browser bundlers and browser matrix. If a bundler cannot handle the guarded dynamic import, move the Node worker adapter behind a Node-conditioned subpath or use an explicit platform-specific entry. Do not remove the Node worker functionality or change exports without compatibility evidence.
+
 ## 14. Prioritized architecture-audit sequence
 
 1. **P0 — Validate public package target resolution.** Run the existing target audit after build:gltf, inspect its generated report and distinguish tracked source files from generated outputs. Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
