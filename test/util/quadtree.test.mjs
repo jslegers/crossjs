@@ -31,6 +31,9 @@ test('Quadtree finds nearest points with an optional radius', () => {
   tree.add(-8, -8, 'far');
   assert.equal(tree.find(0, 0), near);
   assert.equal(tree.find(0, 0, 1), null);
+  const exact = new Quadtree([-1, -1, 1, 1]);
+  const origin = exact.add(0, 0, 'origin');
+  assert.equal(exact.find(0, 0, 0), origin);
   assert.equal(tree.find(0, 0, 3), near);
 });
 
