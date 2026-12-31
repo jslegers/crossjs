@@ -327,6 +327,36 @@ class NDArray {
     return output;
   }
 
+
+  takeAlongAxis(indices, axis) {
+    axis = normalizeAxis(axis, this.rank);
+    const normalized = normalizeIndexInput(indices);
+    if (normalized.shape.length !== this.rank) throw new RangeError('indices must have the same rank as the source array');
+    for (let dimension = 0; dimension < this.rank; dimension++) {
+      if (dimension !== axis && normalized.shape[dimension] !== this.shape[dimension]) {
+        throw new RangeError('indices dimensions other than the selected axis must match the source');
+      }
+    }
+    const output = NDArray.zeros(normalized.shape, { dtype: this.dtype });
+    const coordinates = new Array(this.rank);
+    for (let linear = 0; linear < output.size; linear++) {
+      let remainder = linear;
+      for (let dimension = this.rank - 1; dimension >= 0; dimension--) {
+        coordinates[dimension] = normalized.shape[dimension] ? remainder % normalized.shape[dimension] : 0;
+        remainder = normalized.shape[dimension] ? Math.floor(remainder / normalized.shape[dimension]) : 0;
+      }
+      let selected = normalized.values[linear];
+      selected = selected < 0 ? selected + this.shape[axis] : selected;
+      if (selected < 0 || selected >= this.shape[axis]) throw new RangeError('index out of range on axis ' + axis);
+      let sourceOffset = this.offset;
+      for (let dimension = 0; dimension < this.rank; dimension++) {
+        sourceOffset += (dimension === axis ? selected : coordinates[dimension]) * this.strides[dimension];
+      }
+      output.data[linear] = this.data[sourceOffset];
+    }
+    return output;
+  }
+
   broadcastTo(shape) {
     const target = normalizeShape(shape).shape;
     if (target.length < this.rank) throw new RangeError('cannot broadcast to a lower rank');
