@@ -69,7 +69,6 @@ function classifyPath(input, catalog) {
     file === 'conformance/audit-catalog.json' ||
     file.startsWith('scripts/audit-') ||
     file === 'scripts/check-traceability.cjs' ||
-    file.startsWith('test/scripts/')
   ) {
     return { ...result, tier: 'T2', jobs: ALWAYS, reason: 'Audit, traceability or audit-test change; the documentation job runs audit integrity and traceability checks.' };
   }
