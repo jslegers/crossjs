@@ -648,14 +648,18 @@ class Table {
   toArrowRecordBatches(options = {}) {
     const batchSize = options.batchSize === undefined ? 65536 : options.batchSize;
     if (!Number.isSafeInteger(batchSize) || batchSize <= 0) throw new RangeError('batchSize must be a positive safe integer');
-    const count = Math.max(1, Math.ceil(this.rowCount / batchSize)), batches = []; let schema;
+    const count = Math.max(1, Math.ceil(this.rowCount / batchSize)), batches = [];
+    const schema = { fields: this.names.map(name => {
+      const column = this.column(name), field = { name, nullable: column.nullCount > 0, type: arrowFieldType(column) };
+      if (column.dtype === 'uint8clamped') field.metadata = { 'crossjs.dtype': 'uint8clamped' };
+      return field;
+    }) };
     for (let index = 0; index < count; index++) {
       const start = index * batchSize, stop = Math.min(this.rowCount, start + batchSize);
       const batch = this.slice(start, stop).toArrowBuffers(options);
-      if (schema === undefined) schema = batch.schema;
       batches.push({ rowCount: batch.rowCount, columns: batch.columns });
     }
-    return { format: 'crossjs.arrow-record-batches', version: 1, schema: schema || { fields: [] }, rowCount: this.rowCount, batches };
+    return { format: 'crossjs.arrow-record-batches', version: 1, schema, rowCount: this.rowCount, batches };
   }
 
   /** Validate and concatenate Arrow record batches into one CrossJS Table. */
