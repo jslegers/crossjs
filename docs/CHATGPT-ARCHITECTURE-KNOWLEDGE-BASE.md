@@ -445,3 +445,16 @@ The runtime `Table` accepts primitive-value columns in addition to numeric `Colu
 Added the structural `TableColumn<T>` contract for the common read/write/slice/value surface shared by numeric and primitive-value columns, and `TableDType` for numeric and logical column dtypes. Updated Table construction, row access, filtering, column access and column addition declarations to reflect heterogeneous values. The internal `ValueColumn` remains an implementation detail; no runtime class or new public runtime export was introduced. Added positive TypeScript fixture coverage for string, boolean, BigInt and Date columns, explicit logical dtypes, column access, slicing and row values.
 
 **Verification:** Declaration and fixture files were fetched back from the shared branch and inspected. TypeScript compilation and exact-head CI remain pending; no test pass is claimed.
+
+
+### F-ARCH-022 — Root capabilities declaration omitted runtime fields
+
+**Status:** Declaration and contract coverage corrected; exact-head CI pending.
+
+Both CommonJS and ESM root implementations return a version field from capabilities(), but types/index.d.ts omitted it. The ESM root also returns a web capability report (nullable when the Web report cannot be produced), while the CommonJS root does not currently include that property. A single root declaration therefore needs to describe the common required fields and the module-specific optional field without falsely claiming it is always present.
+
+Added the exported RootCapabilities interface with required version, environment, feature and native capability fields, plus optional nullable web. Tightened the target parameter from any to object. Added a package-root TypeScript fixture with positive field assignments and a negative environment literal, and a runtime regression test that checks the CJS/ESM shape difference. This preserves current JavaScript behavior rather than forcing module formats to converge merely to simplify types.
+
+**Related open question:** Root-level signatures still have module-format differences beyond this correction (including ESM install() mode behavior and CommonJS-only lazy Web helpers). These need a deliberate conditional-declaration or runtime-parity decision; see TS-024 in the roadmap registry.
+
+**Verification:** Declaration, fixture, runner, and runtime test were fetched back from GitHub. Runtime tests and TypeScript compilation have not yet been executed for this commit; exact-head CI is pending.
