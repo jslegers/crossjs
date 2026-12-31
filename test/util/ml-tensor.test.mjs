@@ -102,3 +102,29 @@ if (typeof SharedArrayBuffer === 'function') {
     }
   });
 }
+
+for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
+  test(label + ': Transformers.js CPU tensor adapter maps type, dims and typed data', () => {
+    class ExternalTensor {
+      constructor(type, data, dims) { this.type = type; this.data = data; this.dims = dims; this.location = 'cpu'; }
+      tolist() {
+        const visit = (axis, offset) => {
+          if (axis === this.dims.length) return this.data[offset];
+          const stride = this.dims.slice(axis + 1).reduce((a, b) => a * b, 1);
+          return Array.from({ length: this.dims[axis] }, (_, i) => visit(axis + 1, offset + i * stride));
+        };
+        return this.dims.length ? visit(0, 0) : this.data[0];
+      }
+    }
+    const external = new ExternalTensor('float32', new Float32Array([0, 1, 2, 3, 4, 5]), [2, 3]);
+    const tensor = T.fromTransformersJS(external);
+    assert.deepEqual(tensor.shape, [2, 3]);
+    assert.deepEqual(tensor.toArray(), [[0, 1, 2], [3, 4, 5]]);
+    const roundTrip = tensor.transpose().toTransformersJS(ExternalTensor);
+    assert.equal(roundTrip.type, 'float32');
+    assert.deepEqual(roundTrip.dims, [3, 2]);
+    assert.deepEqual(roundTrip.tolist(), [[0, 3], [1, 4], [2, 5]]);
+    assert.throws(() => tensor.transpose().toTransformersJS(ExternalTensor, { copy: false }), /contiguous/);
+    assert.throws(() => T.fromTransformersJS({ ...external, location: 'gpu-buffer' }), /only CPU/);
+  });
+}
