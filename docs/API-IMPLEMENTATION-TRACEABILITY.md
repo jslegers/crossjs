@@ -184,42 +184,50 @@ namespace members or behavior. The generated report is written to
 
 ## Next milestone: complete declaration and real-browser parity
 
-The first real-browser importability increment is implemented in
-`browser-tests/api-export-parity.mjs`. It discovers package export entries
-with an explicit `browser` condition, resolves their browser import/default
-targets, and imports each unique target in an actual Playwright browser
-context. Results are written to engine-specific JSON and Markdown reports.
+The real-browser probe is implemented in `browser-tests/api-export-parity.mjs`.
+It discovers package export entries with an explicit `browser` condition and
+imports each unique browser target in a Playwright Chromium, Firefox or WebKit
+context. The current matrix covers 52 export conditions and 52 unique targets;
+all 52 targets imported successfully in each of the three engines.
+
+For declarations, the probe recursively follows relative `export *`
+re-exports, handles namespace exports, and compares named exports with the
+matching browser runtime. The current run compared 11 fully resolved
+declaration surfaces with zero mismatches. Thirty additional surfaces are
+reported as review items because their declarations re-export external Node.js
+built-in modules (for example, `node:net`); those external type graphs are not
+yet expanded and are not counted as verified parity.
+
+The probe also exposed and fixed two concrete issues: the unified browser root
+depended on a CommonJS-only upstream event shim, so a browser-native ESM shim
+was added; and `types/index.d.ts` was missing several named exports present in
+the browser root runtime.
+
 Run `npm run test:api:browser -- chromium`,
 `npm run test:api:browser -- firefox`, or
 `npm run test:api:browser -- webkit`. The API accuracy workflow runs all
 three engines independently.
 
-This increment establishes that the selected browser-conditioned modules
-can be resolved and imported in those engines. It records runtime export
-names for follow-on comparison, but it does not yet compare all declaration
-graphs or establish behavioral equivalence. Browser-specific host APIs,
-permissions, optional providers and runtime-dependent operations still need
-focused behavioral tests.
-
 Remaining work:
 
 1. Extend condition-aware declaration target resolution across all concrete
    package exports, including wildcard subpaths and browser-specific types.
-2. Add recursive handling for declaration re-exports and namespace exports,
-   with explicit classification of type-only and runtime names.
-3. Compare declaration inventories with the matching CJS, ESM and browser
-   runtime targets; require explicit exceptions for intentional differences.
-4. Extend real-browser execution from importability to focused runtime
+2. Resolve or explicitly map external Node.js built-in declaration re-exports
+   for browser fallbacks; retain review status where a reliable mapping is not
+   available.
+3. Compare declaration inventories with matching CJS, ESM and browser runtime
+   targets, with explicit exceptions for intentional differences.
+4. Extend real-browser execution from importability to focused behavioral
    assertions for browser-conditioned APIs in Chromium, Firefox and WebKit.
-5. Distinguish browser host failures, unsupported APIs, optional providers and
-   genuine module defects in machine-readable output.
-
+5. Continue classifying host failures, unsupported APIs, optional providers
+   and genuine module defects in machine-readable output.
 ## What the automated checks establish
 
 | Command | Checks | Does not prove |
 |---|---|---|
 | `npm run test:api` | Package export targets exist; compatibility records have implementation paths; public JSDoc inventory is present in generated API docs | Behavioral correctness, complete symbol parity, full standards conformance |
 | `npm run test:traceability` | Validates API/test-map associations, runs the public export audit and focused runtime-probe helper tests, then executes the runtime export-symbol probe and the scoped declaration/runtime named-export audit | That tests assert every mapped API, that CJS/ESM names imply behavioral equivalence, that declaration inventories cover every package condition, or that browser-conditioned Node probes prove real-browser behavior |
+| `npm run test:api:browser -- <engine>` | Imports every explicit browser-conditioned package target in Chromium, Firefox or WebKit and compares named exports for fully resolved browser declaration graphs | Behavioral equivalence, complete external Node.js declaration resolution, host permission behavior or standards conformance |
 | `npm run audit:api` | Every declared package export has resolvable conditional targets; source/type/runtime/test/JSDoc associations and placeholder review signals are reported | Runtime symbol parity, assertion-level coverage or semantic completeness |
 | `npm run audit:exports` | Isolated Node probes for eligible CJS/ESM targets, explicit browser-condition resolution under Node, runtime export-name comparisons and classified load failures | Real browser execution, declaration parity, behavioral equivalence or semantic completeness |\n| `npm run audit:declarations` | Named-export inventory parity for the browser-conditioned `crossjs/util` root declaration and ESM runtime entry point | All package subpaths, recursive declaration graphs, signatures, overloads, type relationships or behavior |
 | `npm run docs:verify` | Regenerated documentation matches tracked generated docs and links are valid | That prose accurately describes every runtime edge case |
