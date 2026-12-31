@@ -95,7 +95,6 @@
       "id": "generated-artifact-and-doc-drift",
       "name": "Generated source and documentation drift",
       "command": "test:generated",
-      "scriptFile": "scripts/verify-generated-docs.cjs",
       "testFiles": [
         "test/scripts/verify-generated-docs.test.cjs"
       ],
