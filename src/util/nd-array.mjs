@@ -13,7 +13,9 @@ function normalizeShape(shape) {
     if (!Number.isSafeInteger(dimension) || dimension < 0) throw new RangeError('shape dimensions must be non-negative safe integers');
     return dimension;
   });
-  const size = result.reduce((product, dimension) => product * dimension, 1);
+  // An array with any zero-length axis has no elements, regardless of the
+  // sizes of its other axes; avoid overflowing before reaching that axis.
+  const size = result.includes(0) ? 0 : result.reduce((product, dimension) => product * dimension, 1);
   if (!Number.isSafeInteger(size)) throw new RangeError('array size exceeds the safe integer range');
   return { shape: result, size };
 }
@@ -214,7 +216,15 @@ class NDArray {
   }
 
   isContiguous() {
-    return this.strides.every((stride, axis) => stride === makeStrides(this.shape)[axis]);
+    // Empty arrays are contiguous by definition. Singleton axes do not
+    // constrain the stride because advancing along them never changes offset.
+    if (this.size === 0) return true;
+    let expected = 1;
+    for (let axis = this.rank - 1; axis >= 0; axis--) {
+      if (this.shape[axis] > 1 && this.strides[axis] !== expected) return false;
+      expected *= this.shape[axis];
+    }
+    return true;
   }
 
   copy() {

@@ -73,3 +73,20 @@ test('matrix multiplication handles transposed and sliced storage views', () => 
   assert.throws(() => left.matmul(left), RangeError);
   assert.throws(() => left.matmul(NDArray.from([1, 2, 3], [3])), TypeError);
 });
+
+
+test('contiguity ignores singleton-axis strides and permits zero-copy reshape', () => {
+  const values = NDArray.from([1, 2, 3, 4, 5, 6], [2, 1, 3]);
+  const transposed = values.transpose([0, 2, 1]);
+  assert.deepEqual(transposed.shape, [2, 3, 1]);
+  assert.deepEqual(transposed.strides, [3, 1, 3]);
+  assert.equal(transposed.isContiguous(), true);
+  assert.deepEqual(transposed.reshape([6]).toArray(), [1, 2, 3, 4, 5, 6]);
+  assert.equal(NDArray.zeros([2, 0, Number.MAX_SAFE_INTEGER]).isContiguous(), true);
+});
+
+test('zero-sized shapes do not overflow while normalizing later zero axes', () => {
+  const empty = NDArray.zeros([Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, 0]);
+  assert.equal(empty.size, 0);
+  assert.deepEqual(empty.shape, [Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, 0]);
+});
