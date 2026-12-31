@@ -6,10 +6,14 @@ import { runInNewContext } from 'node:vm';
 import { NumericStorage, NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType, promoteNumericDTypes, canCastNumericDType, castNumericArray } from '../../src/util/storage.mjs';
 import { Column } from '../../src/util/column.mjs';
 import { NDArray } from '../../src/util/nd-array.mjs';
-import { Table } from '../../src/util/table.mjs';
+import { Table, TableIndex } from '../../src/util/table.mjs';
+import * as utilNamespace from '../../src/util/index.mjs';
+import * as browserUtilNamespace from '../../src/util/index-browser.mjs';
 
 const require = createRequire(import.meta.url);
 const { Table: commonjsTable } = require('../../src/util/table.cjs');
+const { TableIndex: commonjsTableIndex } = require('../../src/util/table.cjs');
+const commonjsUtilNamespace = require('../../src/util/index.cjs');
 const commonjsDType = require('../../src/util/dtype.cjs');
 const commonjsStorage = require('../../src/util/storage.cjs');
 const { Column: commonjsColumn } = require('../../src/util/column.cjs');
@@ -871,4 +875,72 @@ test('Table preserves null, missing and NaN independently and rejects lossy Arro
     assert.throws(() => source.toArrowChunkedBuffers(), /cannot preserve missing values/);
     assert.throws(() => source.toArrowRecordBatches(), /cannot preserve missing values/);
   }
+});
+
+
+test('TableIndex preserves duplicate labels and Table label selection across operations', () => {
+  for (const [T, I] of [[Table, TableIndex], [commonjsTable, commonjsTableIndex]]) {
+    const labels = new I(['north', 'south', 'north'], { name: 'station' });
+    assert.equal(labels.length, 3);
+    assert.equal(labels.name, 'station');
+    assert.deepEqual(labels.positionsOf('north'), [0, 2]);
+    assert.equal(labels.positionOf('south'), 1);
+    assert.equal(labels.positionOf('missing'), -1);
+    assert.equal(labels.getAt(-1), 'north');
+    assert.deepEqual(labels.slice(1).toArray(), ['south', 'north']);
+    assert.deepEqual(labels.take([2, 0]).toArray(), ['north', 'north']);
+
+    const rows = [
+      { value: 30, kind: 'c' },
+      { value: 10, kind: 'a' },
+      { value: 20, kind: 'b' }
+    ];
+    const table = T.fromRows(rows, { index: labels });
+    assert.ok(table.index.equals(labels));
+    assert.throws(() => { table.index = new I(['replacement', 'labels', 'only']); }, TypeError);
+    assert.deepEqual(table.loc('north').toRows(), [rows[0], rows[2]]);
+    assert.deepEqual(table.loc('north').index.toArray(), ['north', 'north']);
+    assert.equal(table.positionOf('south'), 1);
+    assert.deepEqual(table.positionsOf('north'), [0, 2]);
+
+    assert.deepEqual(table.select(['value']).index.toArray(), labels.toArray());
+    assert.deepEqual(table.drop('kind').index.toArray(), labels.toArray());
+    assert.deepEqual(table.rename({ value: 'score' }).index.toArray(), labels.toArray());
+    assert.deepEqual(table.withColumn('extra', [1, 2, 3]).index.toArray(), labels.toArray());
+    assert.deepEqual(table.slice(1, 3).index.toArray(), ['south', 'north']);
+    assert.deepEqual(table.filter(row => row.value !== 10).index.toArray(), ['north', 'north']);
+    assert.deepEqual(table.take([2, 0]).index.toArray(), ['north', 'north']);
+    assert.deepEqual(table.sortBy('value').index.toArray(), ['south', 'north', 'north']);
+    assert.deepEqual(table.distinct('kind').index.toArray(), labels.toArray());
+
+    const restored = T.fromJSON(JSON.parse(JSON.stringify(table.toJSON())));
+    assert.ok(restored.index.equals(labels));
+    assert.equal(restored.index.name, 'station');
+    assert.deepEqual(restored.toRows(), rows);
+    assert.throws(() => T.fromRows(rows, { index: ['only-two', 'labels'] }), /index length must match/);
+    assert.deepEqual(T.fromRows(rows).index.toArray(), [0, 1, 2]);
+    const legacy = T.fromJSON({ type: 'crossjs.table', version: 1, rowCount: 2, columns: [{ name: 'value', dtype: 'float64', values: [4, 5] }] });
+    assert.deepEqual(legacy.index.toArray(), [0, 1]);
+  }
+});
+
+test('TableIndex JSON preserves missing, null, NaN, infinities, Date and BigInt labels', () => {
+  for (const I of [TableIndex, commonjsTableIndex]) {
+    const labels = new I([undefined, null, NaN, Infinity, -Infinity, new Date('2024-01-02T03:04:05.000Z'), 12n]);
+    const restored = I.fromJSON(JSON.parse(JSON.stringify(labels.toJSON())));
+    const values = restored.toArray();
+    assert.equal(values[0], undefined);
+    assert.equal(values[1], null);
+    assert.equal(Number.isNaN(values[2]), true);
+    assert.equal(values[3], Infinity);
+    assert.equal(values[4], -Infinity);
+    assert.equal(values[5].toISOString(), '2024-01-02T03:04:05.000Z');
+    assert.equal(values[6], 12n);
+  }
+});
+
+test('TableIndex is exported from Node, browser and CommonJS utility namespaces', () => {
+  assert.equal(utilNamespace.TableIndex, TableIndex);
+  assert.equal(browserUtilNamespace.TableIndex, TableIndex);
+  assert.equal(commonjsUtilNamespace.TableIndex, commonjsTableIndex);
 });
