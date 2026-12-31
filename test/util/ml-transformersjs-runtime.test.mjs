@@ -67,3 +67,25 @@ optional('Transformers.js runtime: strided exports materialize by default and re
   assert.throws(() => transposed.toTransformersJS(TransformersTensor, { copy: false }), /contiguous/);
 });
 
+
+optional('Transformers.js runtime: int32 tensors preserve dtype, scalar shape and empty dimensions', () => {
+  const integer = new TransformersTensor('int32', new Int32Array([-7, 0, 42, 900]), [2, 2]);
+  const imported = CrossTensor.fromTransformersJS(integer);
+  assert.equal(imported.dtype, 'int32');
+  assert.deepEqual(imported.shape, [2, 2]);
+  assert.deepEqual(imported.toArray(), [[-7, 0], [42, 900]]);
+  const exported = imported.toTransformersJS(TransformersTensor);
+  assert.equal(exported.type, 'int32');
+  assert.deepEqual(exported.dims, [2, 2]);
+  assert.deepEqual(exported.tolist(), [[-7, 0], [42, 900]]);
+
+  const scalar = new TransformersTensor('float32', new Float32Array([3.5]), []);
+  const scalarRoundTrip = CrossTensor.fromTransformersJS(scalar).toTransformersJS(TransformersTensor);
+  assert.deepEqual(scalarRoundTrip.dims, []);
+  assert.equal(scalarRoundTrip.tolist(), 3.5);
+
+  const empty = new TransformersTensor('float32', new Float32Array(0), [0, 2]);
+  const emptyRoundTrip = CrossTensor.fromTransformersJS(empty).toTransformersJS(TransformersTensor);
+  assert.deepEqual(emptyRoundTrip.dims, [0, 2]);
+  assert.deepEqual(emptyRoundTrip.tolist(), []);
+});
