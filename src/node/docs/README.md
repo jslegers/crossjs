@@ -9,7 +9,7 @@
 
 This component contains Node.js APIs and Node-specific compatibility adapters. Native passthrough modules preserve host behavior; CrossJS-owned adapters provide documented compatibility subsets. Browser and worker variants are explicit and do not emulate a complete operating system.
 
-Shared, platform-independent algorithms belong in `src/util`. Browser and Web-platform APIs belong in `src/web`.
+Shared, platform-independent algorithms and backend-neutral numerical contracts belong in `src/util`. Browser device/graphics integration and Web-platform APIs belong in `src/web`; Node-native bindings remain in `src/node`. See the [compute and interoperability architecture](../../../docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) and [performance strategy](../../../docs/PERFORMANCE.md).
 
 ## Contribution rules
 
