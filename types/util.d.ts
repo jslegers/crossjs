@@ -217,6 +217,9 @@ export declare function inferNumericDType(value: unknown, fallback?: NDArrayDTyp
 /** Deterministic CrossJS promotion policy; not full NumPy dtype promotion parity. */
 export declare function promoteNumericDTypes(...dtypes: NDArrayDType[]): NDArrayDType;
 export declare function promoteNumericDTypes(dtypes: NDArrayDType[]): NDArrayDType;
+export type NumericCastingRule = 'no' | 'safe' | 'same-kind' | 'unsafe';
+export declare function canCastNumericDType(sourceDType: NDArrayDType, targetDType: NDArrayDType, casting?: NumericCastingRule): boolean;
+export declare function castNumericArray(values: ArrayLike<number>, targetDType: NDArrayDType, options?: { sourceDType?: NDArrayDType; casting?: NumericCastingRule }): NumericTypedArray;
 
 export type NumericTypedArray = Float64Array | Float32Array | Int32Array | Uint32Array | Int16Array | Uint16Array | Int8Array | Uint8Array | Uint8ClampedArray;
 export declare const NDARRAY_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
@@ -237,7 +240,7 @@ export declare class NDArray {
   take(indices: number | ArrayLike<number> | NDArrayIndexInput, axis?: number): NDArray;
   /** Gather one value per output coordinate using an index array of matching rank. */
   takeAlongAxis(indices: ArrayLike<number> | NDArrayIndexInput, axis: number): NDArray;
-  broadcastTo(shape: number[]): NDArray; isContiguous(): boolean; copy(): NDArray;
+  broadcastTo(shape: number[]): NDArray; isContiguous(): boolean; copy(): NDArray; astype(dtype: NDArrayDType, options?: { casting?: NumericCastingRule; copy?: boolean }): NDArray;
   map(callback: (value: number, index: number) => number, options?: { dtype?: NDArrayDType }): NDArray;
   reduce(callback: (accumulator: number, value: number, index: number) => number, initialValue?: number): number;
   add(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray; subtract(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray;
@@ -271,7 +274,7 @@ export declare class Column {
   readonly dtype: NDArrayDType; readonly data: NumericTypedArray; readonly nullMask: Uint8Array; readonly nullCount: number; readonly readonly: boolean;
   readonly memoryDomain: 'host' | 'shared'; readonly ownership: 'owned' | 'borrowed' | 'shared';
   get(index: number): number | null; set(index: number, value: number | null | undefined): this;
-  slice(start?: number, end?: number, step?: number): Column; toNDArray(options?: { copy?: boolean; nulls?: 'zero'; fillValue?: number }): NDArray;
+  slice(start?: number, end?: number, step?: number): Column; astype(dtype: NDArrayDType, options?: { casting?: NumericCastingRule }): Column; toNDArray(options?: { copy?: boolean; nulls?: 'zero'; fillValue?: number }): NDArray;
   toArray(): Array<number | null>; toJSON(): { name: string | null; dtype: NDArrayDType; values: Array<number | null> };
 }
 

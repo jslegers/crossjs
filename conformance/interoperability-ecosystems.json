@@ -98,7 +98,7 @@
         "data-format-memory-interoperability",
         "optional-external-runtime-adapter"
       ],
-      "maturity": "planned",
+      "maturity": "partial",
       "runtimePolicy": "Transformers.js is an optional inference runtime; CrossJS does not reimplement its model zoo or tokenizer ecosystem.",
       "criticalBoundaries": [
         "tensor dtype/shape/layout conversion",
@@ -106,11 +106,12 @@
         "tokenizer input/output conventions",
         "model input/output names and shapes",
         "browser and Node capability differences",
-        "the optional runtime integration test skips unless @huggingface/transformers is installed; GPU locations are rejected by the CPU adapter"
+        "the optional runtime integration test skips locally unless @huggingface/transformers is installed; CI installs it as an ephemeral test dependency; GPU locations are rejected by the CPU adapter"
       ],
-      "validation": "test/util/ml-tensor.test.mjs; test/util/ml-transformers-js-optional.test.mjs",
+      "validation": "test/util/ml-tensor.test.mjs; test/util/ml-transformersjs-runtime.test.mjs; CI transformersjs-runtime job",
       "testedSurface": [
-        "optional CPU adapter for documented type/dims/data tensor shape; contiguous exports and explicit materialization of strided views"
+        "CPU Tensor import/export against the documented Transformers.js Tensor constructor, including float32 dtype, dimensions, logical values, round-trip conversion, default-copy and explicit-borrow ownership semantics, byte offsets, mutation visibility, and materialization/rejection behavior for strided exports",
+        "The real-runtime integration suite skips in ordinary environments without @huggingface/transformers; CI installs it ephemerally and runs the integration suite"
       ]
     },
     {
