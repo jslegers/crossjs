@@ -6,6 +6,7 @@ const {
  replaceWildcard,
  classifyFailure,
  normalizeRuntimeNames,
+ isJavaScriptTarget,
  compareNames
 }=require('../../scripts/audit-runtime-export-parity.cjs');
 
@@ -32,6 +33,14 @@ test('export-name comparison reports symmetric differences deterministically',()
   equal:false,onlyLeft:['a','z'],onlyRight:['b']
  });
  assert.equal(compareNames(['a','b'],['b','a']).equal,true);
+});
+
+test('only JavaScript package targets are sent to the runtime loader',()=>{
+ assert.equal(isJavaScriptTarget('./src/node/http.cjs'),true);
+ assert.equal(isJavaScriptTarget('./src/node/http.mjs'),true);
+ assert.equal(isJavaScriptTarget('./src/node/http.js'),true);
+ assert.equal(isJavaScriptTarget('./compatibility.json'),false);
+ assert.equal(isJavaScriptTarget('./types/index.d.ts'),false);
 });
 
 test('failure classification keeps missing providers distinct from unexpected failures',()=>{
