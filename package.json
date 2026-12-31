@@ -1261,6 +1261,11 @@
       "types": "./types/node-dns-promises.d.ts",
       "require": "./src/node/dns-promises.cjs",
       "import": "./src/node/dns-promises.mjs"
+    },
+    "./util/series": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/series.cjs",
+      "import": "./src/util/series.mjs"
     }
   },
   "sideEffects": false,
