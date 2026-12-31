@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T00:00:00Z",
+  "updated_at": "2026-12-31T21:27:57.356Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -15,7 +15,7 @@
     "claim_protocol": [
       "Fetch this registry and retain its blob SHA.",
       "Choose one available item whose dependencies are done and whose file_scope does not overlap an active claim.",
-      "Set status=claimed and populate owner, session_id, claimed_at, heartbeat_at, expires_at, branch and pr; update the registry using the fetched blob SHA.",
+      "Set status=claimed and populate the lease object with owner, session_id, claimed_at, heartbeat_at, expires_at, branch and pr; update the registry using the exact fetched blob SHA.",
       "If the update conflicts, refetch and choose again. Never assume a claim succeeded until the write succeeds.",
       "Renew heartbeat and expires_at at least every 30 minutes using a freshly fetched blob SHA.",
       "Before coding, inspect recent commits and the current PR head; avoid duplicating work already completed by another session.",
