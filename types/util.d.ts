@@ -251,6 +251,35 @@ export type TableAggregateOperation = 'count' | 'sum' | 'mean' | 'min' | 'max';
 export interface TableAggregateSpec { column: string; op?: TableAggregateOperation; }
 export interface TableSortSpec { column: string; direction?: 'asc' | 'desc'; nulls?: 'first' | 'last'; }
 export interface TableGroup { key: unknown; table: Table; }
+export type ArrowPrimitiveType =
+  | { name: 'int'; bitWidth: 8 | 16 | 32 | 64; signed: boolean }
+  | { name: 'floatingpoint'; precision: 'SINGLE' | 'DOUBLE' }
+  | { name: 'bool' }
+  | { name: 'utf8' }
+  | { name: 'timestamp'; unit: 'MILLISECOND'; timezone: null };
+export interface ArrowBufferField {
+  name: string;
+  nullable: boolean;
+  type: ArrowPrimitiveType;
+  metadata?: Record<string, string>;
+}
+export interface ArrowBufferColumn {
+  name: string;
+  length: number;
+  offset: number;
+  nullCount: number;
+  /** Arrow physical buffer order: validity + values, or validity + offsets + values for UTF-8. */
+  buffers: Array<Uint8Array | null>;
+  copyBehavior: 'borrowed-view' | 'materialized';
+}
+export interface ArrowBufferTable {
+  format: 'crossjs.arrow-buffer-table';
+  version: 1;
+  schema: { fields: ArrowBufferField[] };
+  rowCount: number;
+  columns: ArrowBufferColumn[];
+}
+
 export declare class Table {
   constructor(columns: Record<string, Column | Iterable<number | null>> | Map<string, Column | Iterable<number | null>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> });
   static fromColumns(columns: Record<string, Column | Iterable<number | null>> | Map<string, Column | Iterable<number | null>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> }): Table;
@@ -270,6 +299,9 @@ export declare class Table {
   join(other: Table, options?: { on?: string | string[]; how?: 'inner' | 'left' | 'right' | 'full'; suffixes?: [string, string] }): Table;
   toJSON(): { type: 'crossjs.table'; version: 1; rowCount: number; columns: unknown[] };
   toCSV(options?: { delimiter?: string; lineEnding?: string }): string;
+  toArrowBuffers(options?: { copy?: boolean }): ArrowBufferTable;
+  static fromArrowBuffers(value: ArrowBufferTable, options?: { copy?: boolean; readonly?: boolean }): Table;
+  /** @deprecated Logical-value projection only; use toArrowBuffers() for physical layouts. */
   toArrowData(): { format: 'crossjs.arrow-data'; version: 1; schema: Array<{ name: string; type: string; nullable: boolean }>; rowCount: number; columns: Array<{ name: string; values: unknown[] }> };
 }
 
