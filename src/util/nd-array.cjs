@@ -1,7 +1,7 @@
 'use strict';
 
 const { NumericStorage } = require('./storage.cjs');
-const { NUMERIC_DTYPES: DTYPES, dtypeForTypedArray, promoteNumericDTypes } = require('./dtype.cjs');
+const { NUMERIC_DTYPES: DTYPES, dtypeForTypedArray, promoteNumericDTypes, castNumericArray } = require('./dtype.cjs');
 
 function normalizeShape(shape) {
   if (!Array.isArray(shape)) throw new TypeError('shape must be an array');
@@ -381,6 +381,17 @@ class NDArray {
       expected *= this.shape[axis];
     }
     return true;
+  }
+
+  astype(dtype, options = {}) {
+    if (!Object.prototype.hasOwnProperty.call(DTYPES, dtype)) throw new TypeError('unsupported dtype: ' + dtype);
+    if (!options || typeof options !== 'object' || Array.isArray(options)) throw new TypeError('options must be an object');
+    const casting = options.casting === undefined ? 'unsafe' : options.casting;
+    if (dtype === this.dtype && options.copy === false) return this;
+    const values = new this.data.constructor(this.size);
+    for (let i = 0; i < this.size; i++) values[i] = this.data[linearOffset(i, this.shape, this.strides, this.offset)];
+    const converted = castNumericArray(values, dtype, { sourceDType: this.dtype, casting });
+    return new NDArray(converted, this.shape, { dtype });
   }
 
   copy() {
