@@ -150,7 +150,8 @@ function addArea(area, metadata, output) {
 function areasForExport(exportKey, metadata, output) {
   const normalized = normalizeExportKey(exportKey);
   if (normalized) addArea(normalized, metadata, output);
-  for (const area of (metadata.publicApiOverrides.exportTestAreas || {})[exportKey] || []) {
+  const exportTestAreas = (metadata.publicApiOverrides && metadata.publicApiOverrides.exportTestAreas) || {};
+  for (const area of exportTestAreas[exportKey] || []) {
     addArea(area, metadata, output);
   }
   if (exportKey.includes('*')) {
