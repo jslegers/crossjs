@@ -10,6 +10,13 @@ export interface TensorTransferDescriptor {
   readonly strides: readonly number[];
   readonly offset: number;
   readonly 'readonly': boolean;
+  readonly layout?: {
+    readonly memoryDomain: 'host' | 'shared';
+    readonly ownership: 'owned' | 'borrowed' | 'shared';
+    readonly contiguous: boolean;
+    readonly byteOffset: number;
+    readonly byteStrides: readonly number[];
+  };
   readonly storage: {
     readonly type: 'crossjs.numeric-storage';
     readonly version: 1;
@@ -26,6 +33,7 @@ export declare class Tensor {
   static zeros(shape: number[], options?: { dtype?: string }): Tensor;
   static ones(shape: number[], options?: { dtype?: string }): Tensor;
   static fromTransferable(value: TensorTransferDescriptor): Tensor;
+  static fromInterchange(value: TensorTransferDescriptor): Tensor;
   readonly shape: readonly number[];
   readonly strides: readonly number[];
   readonly offset: number;
@@ -56,4 +64,5 @@ export declare class Tensor {
   divide(other: number | Tensor): Tensor;
   matmul(other: Tensor): Tensor;
   toTransferable(options?: { copy?: boolean }): { descriptor: TensorTransferDescriptor; transferList: ArrayBuffer[] };
+  toInterchange(options?: { copy?: boolean }): { descriptor: TensorTransferDescriptor; transferList: ArrayBuffer[] };
 }
