@@ -41,8 +41,8 @@ test('PackedRTree nearest returns closest bounding box and applies max distance'
   ], { maxEntries: 4 });
   assert.equal(tree.nearest(2.5, 1).data, 'inside');
   assert.equal(tree.nearest(8, 1).data, 'near');
-  assert.equal(tree.nearest(8, 1, 2), null);
-  assert.equal(tree.nearest(8, 1, 2.1).data, 'near');
+  assert.equal(tree.nearest(8, 1, 1.9), null);
+  assert.equal(tree.nearest(8, 1, 2).data, 'near');
   assert.equal(tree.nearest(4, 1, 0).data, 'near');
   assert.equal(new PackedRTree([]).nearest(0, 0), null);
   assert.throws(() => tree.nearest(Infinity, 0), TypeError);
