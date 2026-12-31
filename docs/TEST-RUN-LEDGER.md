@@ -42,3 +42,6 @@ It is a job-level record. For any job that tolerates step failures, inspect its 
 - [ ] Review failed, skipped or cancelled steps and preserve links to logs.
 - [ ] Update the milestone row with exact run URL and PASS/FAIL/NOT RUN details.
 
+
+
+| F-ARCH-020 / F-ARCH-021 — TypeScript declaration parity | [CI run 53040353458](https://github.com/jslegers/crossjs/actions/runs/53040353458), commit `624e079d864f9aaa7ade77a41ca444579e95bf3b` | PASS | Exact-head CI completed successfully. Documentation job passed generated-artifact, API documentation, audit catalog and API-to-test traceability checks; the TypeScript contract gate is included in traceability. Runtime matrix, Node 18/20/22/24, browser matrix, Arrow JS, PyArrow, Transformers.js and report jobs all succeeded. Independent AI review is a separate failed check due Copilot policy denial and is not represented as a successful review. API accuracy check was still in progress at the time of this ledger update. |
