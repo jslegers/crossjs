@@ -11,7 +11,7 @@ test('Punycode RFC 3492 vectors and UCS-2 behavior', () => {
   assert.equal(punycode.toUnicode('xn--maana-pta.com'), 'mañana.com');
   assert.deepEqual(punycode.ucs2.decode('A😀'), [65, 0x1F600]);
   assert.equal(punycode.ucs2.encode([65, 0x1F600]), 'A😀');
-  assert.equal(punycode.encode('☃-⌘'), ' --dqo34k');
+  assert.equal(punycode.encode('☃-⌘'), '--dqo34k');
 });
 
 test('Node and browser compatibility entry points share the internal implementation', () => {
