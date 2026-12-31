@@ -215,7 +215,7 @@ export declare function isNumericDType(dtype: string): dtype is NDArrayDType;
 export declare function dtypeForTypedArray(value: unknown): NDArrayDType | undefined;
 export declare function inferNumericDType(value: unknown, fallback?: NDArrayDType): NDArrayDType;
 /** Deterministic CrossJS promotion policy; not full NumPy dtype promotion parity. */
-export declare function promoteNumericDTypes(...dtypes: NDArrayDType[] | [NDArrayDType[]]): NDArrayDType;
+export declare function promoteNumericDTypes(...dtypes: (NDArrayDType | NDArrayDType[])[]): NDArrayDType;
 
 export type NumericTypedArray = Float64Array | Float32Array | Int32Array | Uint32Array | Int16Array | Uint16Array | Int8Array | Uint8Array | Uint8ClampedArray;
 export declare const NDARRAY_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
