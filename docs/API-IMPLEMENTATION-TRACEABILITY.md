@@ -178,7 +178,7 @@ before treating its results as evidence.
 | Command | Checks | Does not prove |
 |---|---|---|
 | `npm run test:api` | Package export targets exist; compatibility records have implementation paths; public JSDoc inventory is present in generated API docs | Behavioral correctness, complete symbol parity, full standards conformance |
-| `npm run test:traceability` | Each mapped API area has a matching package-export heuristic, mapped test files exist, and the public export audit/test assertions pass | That tests assert every mapped API, or that coverage is sufficient |
+| `npm run test:traceability` | Validates API/test-map associations, runs the public export audit and focused probe-helper tests, then executes the isolated runtime export-symbol probe | That tests assert every mapped API, that CJS/ESM names imply behavioral equivalence, or that browser-conditioned Node probes prove real-browser behavior |
 | `npm run audit:api` | Every declared package export has resolvable conditional targets; source/type/runtime/test/JSDoc associations and placeholder review signals are reported | Runtime symbol parity, assertion-level coverage or semantic completeness |
 | `npm run audit:exports` | Isolated Node probes for eligible CJS/ESM targets, explicit browser-condition resolution under Node, runtime export-name comparisons and classified load failures | Real browser execution, declaration parity, behavioral equivalence or semantic completeness |
 | `npm run docs:verify` | Regenerated documentation matches tracked generated docs and links are valid | That prose accurately describes every runtime edge case |
