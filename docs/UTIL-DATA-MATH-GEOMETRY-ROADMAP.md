@@ -38,7 +38,7 @@ The next work should consolidate these capabilities rather than introduce parall
 | Geometry/topology | [martinez-polygon-clipping](https://github.com/w8r/martinez) | **Later** | Polygon intersection/union/difference is useful but should follow robust predicates and geometry model decisions. |
 | Geodesy | [geographiclib](https://github.com/geographiclib/geographiclib-js) | **Later** | Accurate ellipsoidal distance, azimuth and geodesic calculations; keep separate from planar geometry and spherical map projections. |
 
-Candidate repositories are research targets, not dependencies or conformance claims. Before staging any additional source, verify the upstream repository, exact release/commit, license, dependency closure, maintenance and tests. Prefer source-only snapshots where feasible.
+Candidate repositories are research targets, not dependencies or conformance claims. The eight candidates above are pinned as isolated npm research packages under `vendor/` (see `vendor/package.json` and `vendor/manifest.json`). Their exact versions and licences are recorded; npm's lockfile captures the complete transitive dependency closure. Keep them out of CrossJS's production dependency graph. Prefer selective internalization of reviewed source over permanent runtime dependency on the staged packages.
 
 ## Proposed implementation sequence
 
