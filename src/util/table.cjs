@@ -527,12 +527,16 @@ class Table {
       for (const [output, spec] of entries) {
         if (!spec || typeof spec !== 'object' || typeof spec.column !== 'string') throw new TypeError('aggregate ' + output + ' requires a column');
         const op = spec.op || 'sum', column = group.table.column(spec.column);
-        const values = column.toArray().filter((value) => value !== null);
+        const values = column.toArray().filter((value) => value != null);
         if (op === 'count') row[output] = values.length;
-        else if (op === 'sum') row[output] = values.reduce((sum, value) => sum + value, 0);
-        else if (op === 'mean') row[output] = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
-        else if (op === 'min') row[output] = values.length ? Math.min(...values) : null;
-        else if (op === 'max') row[output] = values.length ? Math.max(...values) : null;
+        else if (op === 'sum') {
+          const zero = column.dtype === 'bigint' ? 0n : 0;
+          row[output] = values.reduce((sum, value) => sum + value, zero);
+        } else if (op === 'mean') {
+          if (column.dtype === 'bigint') throw new TypeError('mean aggregation does not support bigint columns');
+          row[output] = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+        } else if (op === 'min') row[output] = values.length ? values.reduce((best, value) => value < best ? value : best) : null;
+        else if (op === 'max') row[output] = values.length ? values.reduce((best, value) => value > best ? value : best) : null;
         else throw new TypeError('unsupported aggregate operation: ' + op);
       }
       return row;
