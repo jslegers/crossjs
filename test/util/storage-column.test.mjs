@@ -68,3 +68,15 @@ test('NDArray arithmetic broadcasts scalars and trailing dimensions',()=>{
  assert.deepEqual(matrix.divide(2).toArray(),[[0.5,1,1.5],[2,2.5,3]]);
  assert.throws(()=>matrix.add(NDArray.from([1,2],[2])),/broadcast-compatible/);
 });
+
+
+test('NDArray broadcasts scalar and zero-sized dimensions',()=>{
+ const scalar=NDArray.from([2],[]);
+ assert.deepEqual(scalar.add(NDArray.from([1,3],[2])).toArray(),[3,5]);
+ const empty=NDArray.zeros([0,3]);
+ assert.deepEqual(empty.add(NDArray.from([1,2,3],[3])).toArray(),[]);
+ assert.equal(empty.sum(),0);
+ assert.ok(Number.isNaN(empty.mean()));
+ assert.ok(Number.isNaN(empty.min()));
+ assert.ok(Number.isNaN(empty.max()));
+});
