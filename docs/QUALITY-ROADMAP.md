@@ -71,4 +71,4 @@ npm run test:runtimes
 
 ## TypeScript contract quality gate
 
-The `test:types` gate is part of API traceability. It inventories concrete `crossjs/es/*`, `crossjs/web/polyfills/*` and `crossjs/util/*` exports, checks direct and wildcard declaration targets, and compiles the declarations and explicit positive/negative contract fixtures using pinned TypeScript 5.9.3. Add a contract assertion when an API's public signature or overload behavior changes. Do not treat successful declaration compilation as runtime conformance evidence. Node-specific and broader Web subpaths remain explicit follow-up scope.
+The `test:types` gate is part of API traceability. It inventories concrete `crossjs/es/*`, `crossjs/node/*`, `crossjs/web/polyfills/*` and `crossjs/util/*` exports, checks direct and wildcard declaration targets, and compiles the declarations and explicit positive/negative contract fixtures using pinned TypeScript 5.9.3. Add a contract assertion when an API's public signature or overload behavior changes. Do not treat successful declaration compilation as runtime conformance evidence. Node-specific and broader Web subpaths remain explicit follow-up scope.
