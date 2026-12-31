@@ -423,3 +423,14 @@ Arrow integer import previously treated any `signed` value other than boolean `t
 **Status:** Regression coverage added; runtime verification pending. No runtime defect was established in the inspected implementation. CrossJS currently maps Arrow timestamps only when they are timezone-naive and millisecond-resolution, because its public `date` column representation is JavaScript `Date`. The decoder also rejects timestamp integers outside the JavaScript Date range. Added ESM/CommonJS tests for the minimum and maximum valid Date millisecond values, null preservation, rejection of microsecond timestamps, rejection of timezone-aware timestamps, and rejection of an out-of-range timestamp payload. Higher-precision timestamp semantics remain a separate future type-design decision; they should not be silently rounded into Date.
 
 **Verification:** Regression tests and docs are committed; runtime tests and generated-artifact checks are NOT RUN pending exact-commit CI.
+
+
+### F-ARCH-020 — NumericStorage readonly transfer declarations lagged runtime behavior
+
+**Status:** Type declarations and positive TypeScript contract fixture corrected; exact-commit CI verification pending.
+
+The runtime supports the read-only flag in NumericStorage construction, allocation and factory creation. Its version-1 transferable descriptor also carries an optional `readonly` boolean, and import restores that flag. The public declarations had not exposed readonly in the allocate/from option types or in the transfer descriptor input/output types. This prevented TypeScript consumers from expressing supported read-only allocation and transfer behavior even though the JavaScript runtime implemented it.
+
+Updated `types/util.d.ts` to include the supported readonly options and optional descriptor field. Extended `conformance/typescript-contracts/util.mts` with positive compile-time coverage for read-only allocation, factory creation and transfer import/export. This is a declaration-parity correction; no runtime implementation change was needed.
+
+**Verification:** Both files were fetched back from the shared branch after the updates. TypeScript compilation and the full CI matrix for the resulting head are pending; no test pass is claimed.
