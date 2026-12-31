@@ -16,7 +16,7 @@ for (const [label, T, ArrayType] of [['ESM', Tensor, ESMNDArray], ['CJS', CjsTen
     const view = tensor.transpose();
     view.set(9, 0, 1);
     assert.equal(tensor.get(1, 0), 9);
-    assert.deepEqual(tensor.copy().toArray(), [[1, 9], [2, 4]]);
+    assert.deepEqual(tensor.copy().toArray(), [[1, 2], [9, 4]]);
     assert.notEqual(tensor.copy().storage, tensor.storage);
   });
   test(label + ': arithmetic, reductions and matrix multiplication reuse NDArray', () => {
