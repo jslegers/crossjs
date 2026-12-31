@@ -83,3 +83,33 @@ test('reference fixture records external framework provenance and negative-strid
   assert.equal(negative.reason, undefined);
   assert.ok(fixture.cases.pytorch.every(item => item.crossjsSupported));
 });
+
+
+for (const [runtime, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
+  test(`${runtime}: NumPy/PyTorch numeric dtype interchange preserves typed storage`, () => {
+    const cases = [
+      { dtype: 'float64', data: new Float64Array([1.25, -2.5, 3.75, 4.5]), Type: Float64Array },
+      { dtype: 'int16', data: new Int16Array([-32768, -7, 0, 32767]), Type: Int16Array },
+      { dtype: 'uint8', data: new Uint8Array([0, 1, 127, 255]), Type: Uint8Array },
+      { dtype: 'uint8clamped', data: new Uint8ClampedArray([0, 1, 127, 255]), Type: Uint8ClampedArray }
+    ];
+    for (const reference of cases) {
+      const tensor = T.from(reference.data, [2, 2]);
+      assert.equal(tensor.dtype, reference.dtype);
+      assert.ok(tensor.data instanceof reference.Type);
+      const exported = tensor.toInterchange({ copy: false });
+      assert.equal(exported.descriptor.dtype, reference.dtype);
+      assert.equal(exported.descriptor.layout.byteOffset, 0);
+      assert.deepEqual(exported.descriptor.layout.byteStrides,
+        [2 * reference.Type.BYTES_PER_ELEMENT, reference.Type.BYTES_PER_ELEMENT]);
+      assert.equal(exported.descriptor.layout.contiguous, true);
+      assert.equal(exported.descriptor.layout.ownership, 'borrowed');
+      assert.equal(exported.descriptor.storage.buffer, reference.data.buffer);
+      const restored = T.fromInterchange(exported.descriptor);
+      assert.ok(restored.data instanceof reference.Type);
+      assert.equal(restored.dtype, reference.dtype);
+      assert.deepEqual(Array.from(restored.data), Array.from(reference.data));
+      assert.deepEqual(restored.toArray(), [[reference.data[0], reference.data[1]], [reference.data[2], reference.data[3]]]);
+    }
+  });
+}
