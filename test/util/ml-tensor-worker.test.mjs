@@ -78,3 +78,29 @@ test('worker interchange preserves non-contiguous view metadata and logical valu
   assert.equal(result.layout.contiguous, false);
   assert.equal(source.data.buffer.byteLength, 0);
 });
+
+test('CJS tensor interchange crosses worker boundary into an independent ESM instance', async () => {
+  const source = CjsTensor.from(new Float32Array([12, 13, 14]), [3]);
+  const exported = source.toInterchange({ copy: false });
+  const moduleSource = [
+    "import { parentPort } from 'node:worker_threads';",
+    "import { Tensor } from " + JSON.stringify(new URL('../../src/util/ml/tensor.mjs', import.meta.url).href) + ";",
+    "parentPort.once('message', ({ descriptor, mutate }) => {",
+    "  const tensor = Tensor.fromInterchange(descriptor);",
+    "  const before = tensor.toArray();",
+    "  if (mutate) tensor.set(88, 0);",
+    "  parentPort.postMessage({ before, after: tensor.toArray(), shape: Array.from(tensor.shape) });",
+    "});"
+  ].join('\n');
+  const workerUrl = new URL('data:text/javascript,' + encodeURIComponent(moduleSource));
+  const worker = new Worker(workerUrl, { type: 'module' });
+  const result = await new Promise((resolve, reject) => {
+    worker.once('message', value => { worker.terminate(); resolve(value); });
+    worker.once('error', error => { worker.terminate(); reject(error); });
+    worker.postMessage({ descriptor: exported.descriptor, mutate: false }, exported.transferList);
+  });
+  assert.deepEqual(result.before, [12, 13, 14]);
+  assert.deepEqual(result.after, [12, 13, 14]);
+  assert.deepEqual(result.shape, [3]);
+  assert.equal(source.data.buffer.byteLength, 0);
+});
