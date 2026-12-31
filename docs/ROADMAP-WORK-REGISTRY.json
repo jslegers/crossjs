@@ -512,7 +512,8 @@
       ],
       "scope": "Top-down Level 1 specification of package export resolution, CJS/ESM entry parity, Node/browser/worker conditions, import side effects, native-first/fallback entry behavior, optional providers and unsupported-host reporting. Specification-first; verify package.json and entry points before making any implementation change.",
       "file_scope": [
-        "docs/PACKAGE-RUNTIME-CONTRACTS.md"
+        "docs/PACKAGE-RUNTIME-CONTRACTS.md",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md"
       ],
       "acceptance": [
         "Every supported package entry condition and module format is described from package.json and actual entry points.",
@@ -530,7 +531,14 @@
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
-      "completion": null
+      "completion": null,
+      "progress": {
+        "summary": "Inspected package.json, root CJS/ESM and browser entries, utility root conditions, Web CJS bridge, runtime wrappers and root declarations. Identified source-backed resolution/parity questions; drafting the Level 1 contract without changing runtime behavior.",
+        "changed_paths": [
+          "docs/PACKAGE-RUNTIME-CONTRACTS.md"
+        ],
+        "verification": "Source files fetched from current shared branch; no runtime resolver/tarball tests run yet."
+      }
     }
   ]
 }
