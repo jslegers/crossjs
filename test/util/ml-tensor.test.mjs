@@ -230,3 +230,26 @@ for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
     }
   });
 }
+
+
+for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
+  test(label + ': Transformers.js adapter rejects typed-array classes without a supported numeric dtype mapping', () => {
+    const base = { type: 'float32', dims: [1], location: 'cpu' };
+    if (typeof BigInt64Array === 'function') {
+      assert.throws(
+        () => T.fromTransformersJS({ ...base, data: new BigInt64Array([1n]) }),
+        /unsupported Transformers.js typed-array storage/
+      );
+    }
+    if (typeof BigUint64Array === 'function') {
+      assert.throws(
+        () => T.fromTransformersJS({ ...base, data: new BigUint64Array([1n]) }),
+        /unsupported Transformers.js typed-array storage/
+      );
+    }
+    assert.throws(
+      () => T.fromTransformersJS({ ...base, data: new DataView(new ArrayBuffer(4)) }),
+      /must be an array or typed array/
+    );
+  });
+}
