@@ -6,7 +6,7 @@
 - **License:** MIT
 - **Location:** `vendor/node_modules/undici/`
 - **Used for:** Node.js HTTP adapters and the embedded llhttp WASM implementation.
-- The complete package source and license are retained under the vendor directory and loaded directly by CrossJS for the Node-specific HTTP adapter path; this is not a browser Fetch fallback.
+- The complete package source and license are retained under the vendor directory and loaded lazily by the Node-specific HTTP/WebSocket adapter path when native host transports are unavailable. Browser entry points do not load this Node-only transport.
 
 ### Dawn Node WebGPU 0.6.2 — https://github.com/dawn-gpu/node-webgpu
 - **Wrapper license:** BSD-3-Clause (Dawn & Tint Authors)
