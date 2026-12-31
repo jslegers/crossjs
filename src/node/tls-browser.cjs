@@ -23,6 +23,7 @@ const api = {
   getCiphers: unsupported('getCiphers'),
   getCACertificates: unsupported('getCACertificates'),
   setDefaultCACertificates: unsupported('setDefaultCACertificates'),
+  getCertificateCompressionAlgorithms: unsupported('getCertificateCompressionAlgorithms'),
   rootCertificates: Object.freeze([]),
   DEFAULT_ECDH_CURVE: undefined,
   DEFAULT_MAX_VERSION: undefined,
