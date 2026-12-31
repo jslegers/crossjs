@@ -46,8 +46,8 @@ function concreteExports(exportsMap){
  return Array.from(entries.entries()).sort((a,b)=>a[0].localeCompare(b[0]));
 }
 const worker=[
- "(async()=>{const file=process.argv[1],format=process.argv[2];try{let ns;if(format==='require'){const {createRequire}=require('node:module');ns=createRequire(process.cwd()+'/__crossjs_probe__.cjs')(file);}else{ns=await import(require('node:url').pathToFileURL(file).href);}process.stdout.write(JSON.stringify({names:ns==null?[]:Object.keys(ns).sort(),kind:ns===null?'null':typeof ns}));}catch(e){process.stdout.write(JSON.stringify({error:{name:e&&e.name,code:e&&e.code,message:String(e&&e.message||e).slice(0,500)}}));process.exitCode=2;}})().catch(e=>{process.stdout.write(JSON.stringify({error:{name:e.name,message:String(e.message).slice(0,500)}}));process.exitCode=2;});"
-].join('\n');
+ "(async()=>{const file=process.argv[1],format=process.argv[2];try{let ns;if(format==='require'){const {createRequire}=require('node:module');ns=createRequire(process.cwd()+'/__crossjs_probe__.cjs')(file);}else{ns=await import(require('node:url').pathToFileURL(file).href);}const names=ns==null?[]:Object.keys(Object(ns));const value=format==='import'&&ns!=null?ns.default:undefined;const defaultNames=value!=null&&(typeof value==='object'||typeof value==='function')?Object.keys(value):[];process.stdout.write(JSON.stringify({names,defaultNames,kind:ns===null?'null':typeof ns}));}catch(e){process.stdout.write(JSON.stringify({error:{name:e&&e.name,code:e&&e.code,message:String(e&&e.message||e).slice(0,500)}}));process.exitCode=2;}})().catch(e=>{process.stdout.write(JSON.stringify({error:{name:e.name,message:String(e.message).slice(0,500)}}));process.exitCode=2;});"
+].join('\\n');
 function classifyFailure(error){
  const message=[error&&error.code,error&&error.name,error&&error.message].filter(Boolean).join(' ');
  return /MODULE_NOT_FOUND|ERR_MODULE_NOT_FOUND|Cannot find package|window is not defined|document is not defined|navigator is not defined|GPU is not defined|No adapter|not available in this environment|WebGPU.*unavailable/i.test(message)?'environment-dependent':'failed';
@@ -61,7 +61,8 @@ function probe(file,format,timeoutMs){
  let payload;try{payload=JSON.parse(result.stdout||'{}');}catch(_){return {status:'failed',error:{message:(result.stderr||result.stdout||'No JSON returned').slice(0,500)}};}
  if(payload.error)return {status:classifyFailure(payload.error),error:payload.error};
  if(result.status!==0)return {status:'failed',error:{message:(result.stderr||'Probe exited non-zero').slice(0,500)}};
- return {status:'loaded',names:normalizeRuntimeNames(payload.names,payload.kind,format),kind:payload.kind};
+ const names=format==='import'?mergeDefaultObjectNames(payload.names,payload.defaultNames):payload.names;
+ return {status:'loaded',names:normalizeRuntimeNames(names,payload.kind,format),kind:payload.kind};
 }
 function normalizeRuntimeNames(names,kind,format){
  const result=(names||[]).filter(name=>format!=='require'||name!=='__esModule');
@@ -70,6 +71,9 @@ function normalizeRuntimeNames(names,kind,format){
  // Add that interop name for every CJS shape before comparing name sets.
  if(format==='require'&&!result.includes('default'))result.push('default');
  return Array.from(new Set(result)).sort();
+}
+function mergeDefaultObjectNames(names,defaultNames){
+ return Array.from(new Set([...(names||[]),...(defaultNames||[])])).sort();
 }
 function compareNames(left,right){
  const a=new Set(left||[]),b=new Set(right||[]);
@@ -131,4 +135,4 @@ function run(){
  if(process.argv.includes('--strict')&&(report.summary.nodeParityMismatches||report.summary.failed))process.exitCode=1;
 }
 if(require.main===module)run();
-module.exports={resolveConditionalTarget,replaceWildcard,expandPattern,concreteExports,classifyFailure,normalizeRuntimeNames,isJavaScriptTarget,compareNames};
+module.exports={resolveConditionalTarget,replaceWildcard,expandPattern,concreteExports,classifyFailure,normalizeRuntimeNames,isJavaScriptTarget,mergeDefaultObjectNames,compareNames};
