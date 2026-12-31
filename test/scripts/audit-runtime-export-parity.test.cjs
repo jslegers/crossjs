@@ -8,6 +8,7 @@ const {
  normalizeRuntimeNames,
  isJavaScriptTarget,
  mergeDefaultObjectNames,
+ compareCjsEsmNames,
  compareNames
 }=require('../../scripts/audit-runtime-export-parity.cjs');
 
@@ -54,13 +55,21 @@ test('failure classification keeps missing providers distinct from unexpected fa
  assert.equal(classifyFailure({name:'TypeError',message:'Unexpected invalid export'}),'failed');
 });
 
-test('normalizes CommonJS default exports and removes the interop marker',()=>{
- assert.deepEqual(normalizeRuntimeNames([], 'function', 'require'),['default']);
- assert.deepEqual(normalizeRuntimeNames([], 'object', 'require'),['default']);
- assert.deepEqual(normalizeRuntimeNames(['__esModule'], 'object', 'require'),['default']);
- assert.deepEqual(normalizeRuntimeNames(['__esModule','run'], 'object', 'require'),['default','run']);
- assert.deepEqual(normalizeRuntimeNames(['run'], 'object', 'require'),['default','run']);
+test('filters the CommonJS interop marker without inventing a default export',()=>{
+ assert.deepEqual(normalizeRuntimeNames([], 'function', 'require'),[]);
+ assert.deepEqual(normalizeRuntimeNames([], 'object', 'require'),[]);
+ assert.deepEqual(normalizeRuntimeNames(['__esModule'], 'object', 'require'),[]);
+ assert.deepEqual(normalizeRuntimeNames(['__esModule','run'], 'object', 'require'),['run']);
+ assert.deepEqual(normalizeRuntimeNames(['run'], 'object', 'require'),['run']);
  assert.deepEqual(normalizeRuntimeNames(['default','run'], 'object', 'require'),['default','run']);
  assert.deepEqual(normalizeRuntimeNames(['default'], 'object', 'import'),['default']);
  assert.deepEqual(normalizeRuntimeNames(['named'], 'object', 'import'),['named']);
+});
+
+test('adds CommonJS default interop only when the ESM entrypoint exports default',()=>{
+ assert.equal(compareCjsEsmNames(['run'],['default','run']).equal,true);
+ assert.equal(compareCjsEsmNames(['run'],['run']).equal,true);
+ assert.deepEqual(compareCjsEsmNames(['default','run'],['run']),{
+  equal:false,onlyLeft:['default'],onlyRight:[]
+ });
 });
