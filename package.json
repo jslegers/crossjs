@@ -20,13 +20,9 @@
     "src/",
     "vendor/",
     "binaries/",
-    "!src/util/runtime/docs/",
     "!src/web/docs/releases/",
     "!src/web/docs/CHANGELOG-upstream.md",
     "!src/web/docs/CI.md",
-    "!src/web/docs/COMPATIBILITY.md",
-    "!src/web/docs/GUIDE.md",
-    "!src/web/docs/THIRD_PARTY.md",
     "!src/web/edge/",
     "types/",
     "compatibility.json",
@@ -38,7 +34,16 @@
     "docs/API.md",
     "docs/EXAMPLES.md",
     "!src/node/canvas/build/",
-    "docs/WEB-PLATFORM-COMPATIBILITY.md"
+    "docs/WEB-PLATFORM-COMPATIBILITY.md",
+    "docs/COMPONENTS.md",
+    "docs/CRYPTO.md",
+    "docs/ECMASCRIPT-COMPATIBILITY.md",
+    "docs/ES-SHIMS.md",
+    "docs/NODE-COMPATIBILITY.md",
+    "docs/PERFORMANCE.md",
+    "docs/SOURCE-LAYOUT.md",
+    "docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md",
+    "docs/UTIL-EXPANSION-ROADMAP.md"
   ],
   "scripts": {
     "build": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/build.cjs",
@@ -78,7 +83,7 @@
     "test:web:browser:webkit": "node browser-tests/web/smoke.mjs webkit",
     "test:web:browser:matrix": "node browser-tests/web/run-matrix.mjs --project=chromium",
     "bench:web:summarize": "node bench/web/summarize-ci.mjs",
-    "examples:web": "npm run build:urlpattern-polyfill && node src/web/examples/01-install-all.mjs && node src/web/examples/03-dom-min.mjs && node src/web/examples/04-streams-formdata.mjs && node src/web/examples/05-wasm-wasi.mjs && node src/web/examples/06-broadcast-locks.mjs",
+    "examples:web": "npm run build:urlpattern-polyfill && node src/web/examples/01-install-all.mjs && node src/web/examples/02-fetch-and-xhr.mjs && node src/web/examples/03-dom-min.mjs && node src/web/examples/04-streams-formdata.mjs && node src/web/examples/05-wasm-wasi.mjs && node src/web/examples/06-broadcast-locks.mjs",
     "examples:runtime": "node src/util/examples/01-selective-install.mjs && node src/util/examples/02-virtual-fs.mjs && node src/util/examples/03-persistent-snapshot.mjs && node src/util/examples/05-cli-runner.mjs && node src/util/examples/06-crypto-and-compression.mjs && node src/util/examples/07-version-ranges.mjs && node src/util/examples/08-virtual-fs-links-and-metadata.mjs && node src/util/examples/09-virtual-fs-descriptors-and-watchers.mjs && node src/util/examples/10-fs-adapter.mjs && node src/util/examples/11-runtime-helpers.mjs",
     "test:examples": "npm run build:gltf && npm run examples:es && npm run examples:node && npm run examples:web && npm run examples:runtime && npm run examples:util",
     "test:coverage-unit": "npm run build:gltf && node scripts/run-coverage-tests.cjs",
@@ -103,11 +108,12 @@
     "examples:node": "node src/node/examples/02-node-apis.mjs",
     "examples:bigeasy": "node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
     "test:crypto": "npm run build:gltf && node --test test/node-crypto.test.mjs",
-    "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs",
+    "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs && npm run docs:links",
     "build:postgres-runtime": "node scripts/build-postgres-runtime.mjs",
     "build:urlpattern-polyfill": "node scripts/build-urlpattern-polyfill.mjs",
     "build:protobufjs": "node scripts/build-protobufjs.mjs",
-    "build:gltf": "node scripts/build-gltf.mjs"
+    "build:gltf": "node scripts/build-gltf.mjs",
+    "docs:links": "node scripts/check-doc-links.cjs"
   },
   "engines": {
     "node": ">=18"

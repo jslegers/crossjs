@@ -35,6 +35,7 @@ From the repository root:
 
 ```sh
 npm run docs:verify
+npm run docs:links
 npm run test:examples
 npm run test:api
 npm run test:traceability
