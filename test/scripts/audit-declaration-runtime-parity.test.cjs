@@ -55,3 +55,9 @@ test('recognizes abstract classes, UMD namespace directives, and CommonJS export
   assert.deepEqual(result.names, ['Base', 'default']);
   assert.deepEqual(result.unsupported, []);
 });
+
+test('collects every name from comma-separated variable declarations', () => {
+  const result = extractDeclarationExports(`export declare const log: (...args: unknown[]) => void, info: typeof log, debug: typeof log;`);
+  assert.deepEqual(result.names, ['debug', 'info', 'log']);
+  assert.deepEqual(result.unsupported, []);
+});
