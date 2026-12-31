@@ -32,7 +32,7 @@ class Quadtree {
   insert(x, y, data) { return this.add(x, y, data); }
   remove(point) {
     if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return false;
-    const removed = removePoint(this._root, point);
+    const removed = removePoint(this._root, point, this._capacity);
     if (removed) this._size--;
     return removed;
   }
@@ -87,13 +87,13 @@ function insert(n, p, capacity, maxDepth) {
   n.points.push(p);
   if (n.points.length > capacity && n.depth < maxDepth) split(n);
 }
-function removePoint(n, p) {
+function removePoint(n, p, collapseThreshold) {
   if (!contains(n.bounds, p.x, p.y)) return false;
   if (n.children) {
-    const removed = removePoint(n.children[childIndex(n.bounds, p.x, p.y)], p);
+    const removed = removePoint(n.children[childIndex(n.bounds, p.x, p.y)], p, collapseThreshold);
     if (removed && n.children.every(c => !c.children)) {
       const total = n.children.reduce((sum, c) => sum + c.points.length, 0);
-      if (total <= 8) { n.points = n.children.flatMap(c => c.points); n.children = null; }
+      if (total <= collapseThreshold) { n.points = n.children.flatMap(c => c.points); n.children = null; }
     }
     return removed;
   }
