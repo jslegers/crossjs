@@ -1,4 +1,3 @@
-// GENERATED from src/util/ml/tensor.cjs by scripts/generate-esm.cjs. Do not edit.
 import _____nd_array from '../nd-array.mjs';
 import _____storage from '../storage.mjs';
 import _____dtype from '../dtype.mjs';
@@ -50,6 +49,7 @@ class Tensor {
     if (!Array.isArray(data) && !(ArrayBuffer.isView(data) && !(data instanceof DataView))) {
       throw new TypeError('Transformers.js tensor data must be an array or typed array');
     }
+    if (!isNumericDType(value.type)) throw new TypeError('unsupported dtype: ' + value.type);
     const actualDType = ArrayBuffer.isView(data) ? dtypeForTypedArray(data) : undefined;
     if (ArrayBuffer.isView(data) && !actualDType) {
       throw new TypeError('unsupported Transformers.js typed-array storage');
