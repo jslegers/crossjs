@@ -366,6 +366,18 @@ The following edges were re-read directly from current source files; this is a f
 
 **Verification:** Source, ESM mirror and tests fetched back from GitHub. Runtime tests and generated-artifact checks remain NOT RUN.
 
+
+### F-ARCH-015 — Table sorting comparator was inconsistent for missing and NaN values
+
+**Status:** Fixed in source; runtime verification pending  
+**Severity:** Medium (deterministic ordering).
+
+**Evidence:** sortBy() handled null explicitly but not undefined. Comparing an undefined key with an ordinary value returned a positive result in either argument order, violating comparator antisymmetry and making sort order engine/arrangement dependent. NaN had the same problem because both `NaN < value` and `value < NaN` are false, while the comparator returned positive in either direction.
+
+**Change:** Sorting now treats null and undefined as one stable nullish bucket, honoring the existing `nulls: first|last` option. NaN values are consistently ordered after ordinary non-null values and remain stable relative to other NaNs. Existing stable source-position tie-breaking remains in place. Updated CJS and ESM and added regression tests for default and nulls-first ordering.
+
+**Verification:** Source, ESM mirror and tests fetched back from GitHub. Runtime tests and generated-artifact checks remain NOT RUN.
+
 ## 14. Prioritized architecture-audit sequence
 
 1. **P0 — Validate public package target resolution.** Run the existing target audit after build:gltf, inspect its generated report and distinguish tracked source files from generated outputs. Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
