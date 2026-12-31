@@ -326,14 +326,14 @@ test('Arrow buffer export borrows contiguous numeric storage and materializes st
 
 test('Arrow buffer import supports array offsets and copies on request', () => {
   const values = new Int32Array([90, 1, 2, 3, 80]);
-  const validity = new Uint8Array([0b00001110]);
+  const validity = new Uint8Array([0b00001010]);
   const descriptor = {
     format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 3,
     schema: { fields: [{ name: 'v', nullable: true, type: { name: 'int', bitWidth: 32, signed: true } }] },
     columns: [{ name: 'v', length: 3, offset: 1, nullCount: 1, buffers: [validity, new Uint8Array(values.buffer)] }]
   };
   const borrowed = Table.fromArrowBuffers(descriptor);
-  assert.deepEqual(borrowed.column('v').toArray(), [1, 2, 3]);
+  assert.deepEqual(borrowed.column('v').toArray(), [1, null, 3]);
   assert.equal(borrowed.column('v').storage.buffer, values.buffer);
   const copied = Table.fromArrowBuffers(descriptor, { copy: true });
   assert.notEqual(copied.column('v').storage.buffer, values.buffer);
