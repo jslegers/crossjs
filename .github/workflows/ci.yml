@@ -44,7 +44,7 @@ jobs:
           const fs = require('node:fs');
           const plan = JSON.parse(fs.readFileSync('reports/ci-impact-plan.json', 'utf8'));
           const lines = [
-            '## Impact-aware validation plan (report only)',
+            '## Impact-aware validation plan',
             '',
             '- Tier: **' + plan.tier + '**',
             '- Mode: **' + plan.mode + '**',
@@ -52,9 +52,9 @@ jobs:
             '- Conservative fallback: **' + (plan.fallback ? 'yes' : 'no') + '**',
             '- Selected jobs: ' + plan.selectedJobs.join(', '),
             '- Execution jobs: ' + plan.executionJobs.join(', '),
-            '- Predicted omitted jobs: ' + plan.omittedJobs.join(', '),
+            '- Jobs skipped by this plan: ' + (plan.safeToNarrow ? plan.omittedJobs.join(', ') : 'none (full matrix retained)'),
             '',
-            'Only documentation/type-only changes use selective execution; all other changes retain the full matrix.',
+            'Selective execution is currently limited to documentation/type-only changes; all other changes retain the full matrix.',
             ''
           ];
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n'));
