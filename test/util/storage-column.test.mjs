@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { runInNewContext } from 'node:vm';
-import { NumericStorage, NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType } from '../../src/util/storage.mjs';
+import { NumericStorage, NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType, promoteNumericDTypes } from '../../src/util/storage.mjs';
 import { Column } from '../../src/util/column.mjs';
 import { NDArray } from '../../src/util/nd-array.mjs';
 import { Table } from '../../src/util/table.mjs';
@@ -615,4 +615,35 @@ test('Arrow chunked import accepts a valid zero-chunk empty column', () => {
   assert.equal(restored.rowCount, 0);
   assert.equal(restored.column('value').dtype, 'float32');
   assert.deepEqual(restored.column('value').toArray(), []);
+});
+
+
+test('numeric dtype promotion is deterministic and available in ESM and CommonJS', () => {
+  const cases = [
+    [['int8', 'uint8'], 'int16'],
+    [['int16', 'uint16'], 'int32'],
+    [['int32', 'uint32'], 'float64'],
+    [['uint8', 'uint16'], 'uint16'],
+    [['float32', 'int16'], 'float32'],
+    [['float32', 'int32'], 'float64'],
+    [['float64', 'uint8'], 'float64']
+  ];
+  for (const [inputs, expected] of cases) {
+    assert.equal(promoteNumericDTypes(...inputs), expected);
+    assert.equal(commonjsDType.promoteNumericDTypes(...inputs), expected);
+  }
+  assert.throws(() => promoteNumericDTypes(), /at least one dtype/);
+  assert.throws(() => promoteNumericDTypes('string', 'float32'), /unsupported numeric dtype/);
+});
+
+test('NDArray arithmetic can opt into promoted output dtype without changing legacy default', () => {
+  const left = NDArray.from([1, 2], [2], { dtype: 'int16' });
+  const right = NDArray.from([0.5, 1.5], [2], { dtype: 'float32' });
+  assert.equal(left.add(right).dtype, 'float64');
+  const promoted = left.add(right, { dtype: 'promote' });
+  assert.equal(promoted.dtype, 'float32');
+  assert.deepEqual(promoted.toArray(), [1.5, 3.5]);
+  const cjsLeft = commonjsNDArray.from([1, 2], [2], { dtype: 'int16' });
+  const cjsRight = commonjsNDArray.from([0.5, 1.5], [2], { dtype: 'float32' });
+  assert.equal(cjsLeft.add(cjsRight, { dtype: 'promote' }).dtype, 'float32');
 });
