@@ -65,7 +65,7 @@ const lines = [
   '4. Expand Blob/File, FormData, Text Encoding and structured-clone behavior against their normative tests.',
   '5. Regenerate this document and compatibility reports whenever canonical metadata changes.', ''
 ];
-const content = lines.join('\\n');
+const content = lines.join('\n');
 if (process.argv.includes('--check')) {
   if (!fs.existsSync(output) || fs.readFileSync(output, 'utf8') !== content) {
     console.error('Web Platform inventory is stale. Run npm run docs.');
