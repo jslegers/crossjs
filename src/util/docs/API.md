@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 160.
+Public API entries: 161.
 
 ### Function: `decompressBzip2`
 
@@ -1600,6 +1600,13 @@ Shared typed numerical memory with explicit copy, ownership and transfer semanti
 **Source:** `src/util/string.cjs`
 
 Standalone string utilities.
+### Module: `util.table`
+
+**Module:** `util.table`
+**Source:** `src/util/table.cjs`
+
+Column-oriented table composed of nullable typed numeric Columns. Operations preserve column storage where a view is possible.
+
 ### Function: `debounce`
 
 **Module:** `util.timing`
