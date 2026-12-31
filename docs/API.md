@@ -262,6 +262,7 @@ Native Node.js dgram API passthrough. Browser and worker consumers receive expli
 **Source:** `src/node/dns.cjs`
 
 Native Node.js dns API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+
 ### Module: `node.dns.promises`
 
 **Module:** `node.dns.promises`
@@ -289,6 +290,7 @@ Node-compatible EventEmitter adapter. Provides Node-style listener ordering, one
 **Source:** `src/node/fs.cjs`
 
 Node-style filesystem adapter for a VirtualFS instance. The adapter deliberately exposes only operations supported by its backend. Async methods accept callbacks or return promises; descriptor-capable backends support bounded, incremental read/write streams with byte accounting and auto-close. Minimal backends retain a chunked snapshot-read and buffered-write fallback.
+
 ### Module: `node.fs.promises`
 
 **Module:** `node.fs.promises`
@@ -526,6 +528,7 @@ Native Node.js URL API passthrough.
 **Source:** `src/node/util.cjs`
 
 Node util compatibility layer. Provides Node-style object inspection and printf formatting, circular references, custom inspection hooks, type predicates, callback adapters, deep equality, argument parsing and MIME helpers.
+
 ### Module: `node.util.types`
 
 **Module:** `node.util.types`
