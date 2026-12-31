@@ -144,6 +144,7 @@ The machine-readable registry at `docs/ROADMAP-WORK-REGISTRY.json` is the canoni
 |---|---|---|---|
 | TS-022 | P1 | Complete declaration-to-runtime signature, overload, callback and return-value audit | TS-021 |
 | TS-023 | P1 | Define and apply the `unknown` / generics / structural types / bounded `any` policy | TS-022 |
+| TS-024 | P1 | Resolve CommonJS and ESM root declaration differences | TS-022 |
 | DATA-001 | P1 | Audit dtype taxonomy, promotion, casting, precision and overflow | — |
 | DATA-002 | P1 | Audit shape, strides, views, broadcasting and indexing | — |
 | DATA-003 | P1 | Audit ownership, readonly, memory domains, transfer and lifetime | — |
@@ -164,3 +165,6 @@ TypeScript is a description layer over the JavaScript contract. Use custom struc
 ## Agent coordination
 
 See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and [ROADMAP-WORK-REGISTRY.json](ROADMAP-WORK-REGISTRY.json) for live task status. A task is not owned until its registry claim succeeds. Expired claims are stale candidates and must be checked against recent commits and the live PR before reassignment.
+
+
+| F-ARCH-022 | Fixed in declarations; exact-head CI pending | Root capabilities declaration omitted the always-present version and did not express the ESM-only optional web report | Added RootCapabilities, root TypeScript fixture and CJS/ESM runtime regression test |
