@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  typeTargets, wildcardTypeTargets, isRequiredScope, buildInventory
+  typeTargets, wildcardTypeTargets, isRequiredScope, buildInventory, generatedEntrypoints
 } = require('../../scripts/test-typescript-contracts.cjs');
 
 test('collects top-level and conditional browser declaration targets', () => {
@@ -25,7 +25,7 @@ test('resolves wildcard declaration targets for concrete package subpaths', () =
 test('requires declaration contracts for every ES, Web-polyfill and util export', () => {
   assert.equal(isRequiredScope('./es/array-at'), true);
   assert.equal(isRequiredScope('./web/polyfills/fetch'), true);
-  assert.equal(isRequiredScope('./util/series'), true);
+  assert.equal(isRequiredScope('./util'), true);\n  assert.equal(isRequiredScope('./util/series'), true);
   assert.equal(isRequiredScope('./node/http'), false);
   const inventory = buildInventory({
     exports: {
@@ -63,4 +63,14 @@ test('reports declaration files that do not exist', () => {
     declaration: './types/missing.d.ts',
     reason: 'declaration target does not exist'
   }]);
+});
+
+test('generates package self-reference imports as well as declaration-file imports', () => {
+  const output = generatedEntrypoints([
+    { key: './util', declarations: ['./types/util.d.ts'] },
+    { key: './es/array-at', declarations: ['./types/es/array-at.d.ts'] }
+  ], ['./types/util.d.ts', './types/es/array-at.d.ts']);
+  assert.match(output, /from "crossjs\/util"/);
+  assert.match(output, /from "crossjs\/es\/array-at"/);
+  assert.match(output, /from "..\/types\/util"/);
 });
