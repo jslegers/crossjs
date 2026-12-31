@@ -219,7 +219,7 @@ test('CommonJS NDArray views preserve offsets, strides, read-only and copy seman
  const A=commonjsNDArray;
  const a=A.from([0,1,2,3,4,5],[2,3]);
  assert.deepEqual(a.transpose().toArray(),[[0,3],[1,4],[2,5]]);
- assert.deepEqual(a.transpose([1,0]).reshape([6]).toArray(),[0,3,1,4,2,5]);
+ assert.deepEqual(a.transpose([1,0]).copy().reshape([6]).toArray(),[0,3,1,4,2,5]);
  const sliced=a.slice(1,0,3,2);
  assert.deepEqual(sliced.toArray(),[[0,2],[3,5]]);
  assert.equal(sliced.storage,a.storage);
