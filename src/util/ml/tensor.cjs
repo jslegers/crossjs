@@ -85,7 +85,7 @@ class Tensor {
         dtype: this.dtype,
         shape: Array.from(this.shape),
         strides: Array.from(this.strides),
-        offset: options.copy === false ? this.offset : 0,
+        offset: this.offset,
         storage: descriptor
       }),
       transferList
