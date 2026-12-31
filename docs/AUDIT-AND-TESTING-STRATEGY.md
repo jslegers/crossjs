@@ -94,13 +94,14 @@ The meta-audit validates catalog wiring and file/CI references. It does not auto
 
 ## Measured export-audit baseline
 
-The runtime export audit on commit `b397a5ad787594524bfbf607783fc249ca3f4156` reported:
+The runtime export audit on commit `6143cf4b982a5809ad52fd60443c96305437bbcb` reported:
 
-- 256 concrete package exports; 254 JavaScript CJS/ESM comparisons.
+- 257 concrete package exports; 255 JavaScript CJS/ESM comparisons.
 - 52 Promise-returning CommonJS bridges, inspected after awaiting their namespace.
 - 4 non-JavaScript package targets skipped.
 - 0 environment-dependent probes and 0 unexpected load failures.
 - 7 remaining CJS/ESM export-name differences, reported as **REVIEW**, not parity success.
+- Audit catalog integrity passed with 9 catalogued audits, 109 mapped API areas and 76 distinct mapped API test files.
 
 The remaining differences are concentrated in the package root, the browser entry, the Web root, and named aliases for the protobuf descriptor/protojson/textformat and feature-registry modules. They are intentionally left visible pending owner review; this document does not assert that they are harmless. In particular, awaiting a CommonJS Promise bridge only permits inspection of the resolved namespace—it does not make `require()` synchronous or equivalent to ESM import.
 
