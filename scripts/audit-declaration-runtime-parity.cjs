@@ -44,14 +44,14 @@ function extractDeclarationExports(source) {
   const otherExports = /\bexport\s+(?!type\b|\{|default\b)([^;\n]+)/g;
   while ((match = otherExports.exec(source))) {
     const statement = match[1].trim();
-    if (/^(declare\s+)?(function|class|const|let|var|enum|namespace)\b/.test(statement)) {
-      const identifier = /^(?:declare\s+)?(?:function|class|const|let|var|enum|namespace)\s+([A-Za-z_$][\w$]*)/.exec(statement);
+    if (/^(declare\s+)?(abstract\s+)?(function|class|const|let|var|enum|namespace)\b/.test(statement)) {
+      const identifier = /^(?:declare\s+)?(?:abstract\s+)?(?:function|class|const|let|var|enum|namespace)\s+([A-Za-z_$][\w$]*)/.exec(statement);
       if (identifier) names.add(identifier[1]);
     } else if (/^\*/.test(statement)) unsupported.push('star export: ' + statement.slice(0, 100));
     else if (!/^(?:interface|type)\b/.test(statement)) unsupported.push('unclassified export: ' + statement.slice(0, 100));
   }
   if (/\bexport\s+default\b/.test(source)) names.add('default');
-  if (/\bexport\s*=/.test(source)) unsupported.push('export assignment');
+  if (/\bexport\s*=/.test(source)) names.add('default');
   return { names: Array.from(names).sort(), unsupported };
 }
 function extractRuntimeExports(source) {
