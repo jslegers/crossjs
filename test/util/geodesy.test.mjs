@@ -14,7 +14,7 @@ test('ellipsoid metadata validates dimensions and derives eccentricity', () => {
 });
 
 test('CRS constructors preserve explicit units, axes and authority identifiers', () => {
-  assert.equal(CRS.WGS84.authority, 'EPSG');
+  assert.equal(CRS.WGS84.authority, 'EPSG');\n  assert.equal(CRS.WGS84.axisOrder, 'latitude-longitude');\n  assert.equal(CRS.WGS84_3D.axisOrder, 'latitude-longitude-height');
   assert.equal(CRS.WGS84.code, '4326');
   assert.equal(CRS.WGS84_GEOCENTRIC.type, 'GeocentricCRS');
   assert.equal(createGeographicCRS({ unit: 'radian' }).angularUnit, 'radian');
