@@ -37,14 +37,19 @@ const server = createServer((req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname); }
   catch { res.writeHead(400); return res.end(); }
+  if (pathname === "/") {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    return res.end("<!doctype html><title>CrossJS browser API probe</title>");
+  }
   const file = resolve(root, "." + pathname);
   if (!file.startsWith(root + sep) || !Object.hasOwn(mime, extname(file))) {
     res.writeHead(403);
     return res.end();
   }
   try {
+    const body = readFileSync(file);
     res.writeHead(200, { "content-type": mime[extname(file)] + "; charset=utf-8", "access-control-allow-origin": "*" });
-    res.end(readFileSync(file));
+    res.end(body);
   } catch {
     res.writeHead(404);
     res.end();
