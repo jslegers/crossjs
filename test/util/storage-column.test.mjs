@@ -706,6 +706,22 @@ test('numeric casting agrees with independent NumPy dtype-level reference fixtur
   }
 });
 
+test('Column makes nullable-to-NDArray materialization explicit and preserves source values', () => {
+  for (const C of [Column, commonjsColumn]) {
+    const source = C.from([1, null, undefined, NaN], { dtype: 'float32', name: 'sample' });
+    assert.throws(() => source.toNDArray(), /nulls? or missing values/);
+    const converted = source.toNDArray({ nulls: 'zero', fillValue: -1 });
+    assert.equal(converted.dtype, 'float32');
+    assert.deepEqual(converted.shape, [4]);
+    assert.deepEqual(Array.from(converted.data), [1, -1, -1, NaN]);
+    assert.equal(source.get(1), null);
+    assert.equal(source.get(2), undefined);
+    assert.equal(Number.isNaN(source.get(3)), true);
+    assert.equal(source.nullCount, 1);
+    assert.equal(source.missingCount, 1);
+  }
+});
+
 test('Column distinguishes null, missing and NaN through views, mutation and casting', () => {
   for (const C of [Column, commonjsColumn]) {
     const source = C.from([1, null, undefined, NaN], { dtype: 'float32', name: 'sample' });
@@ -715,7 +731,7 @@ test('Column distinguishes null, missing and NaN through views, mutation and cas
     assert.equal(source.nullCount, 1);
     assert.equal(source.missingCount, 1);
     assert.deepEqual(source.slice(1, 4).toArray().slice(0, 2), [null, undefined]);
-    assert.throws(() => source.toNDArray(), /nulls or missing values/);
+    assert.throws(() => source.toNDArray(), /nulls? or missing values/);
     const converted = source.astype('float64', { casting: 'safe' });
     assert.equal(converted.dtype, 'float64');
     assert.equal(converted.get(1), null);
@@ -732,6 +748,54 @@ test('Column distinguishes null, missing and NaN through views, mutation and cas
     const restored = C.fromJSON(JSON.parse(JSON.stringify(source.toJSON())));
     assert.deepEqual(restored.toArray().slice(0, 3), [1, null, undefined]);
     assert.equal(Number.isNaN(restored.get(3)), true);
+  }
+});
+
+test('Arrow sliced numeric buffers preserve null validity separately from NaN in ESM and CJS', () => {
+  const values = new Float32Array([99, 1, NaN, 4, 99]);
+  const descriptor = {
+    format: 'crossjs.arrow-buffer-table',
+    version: 1,
+    rowCount: 3,
+    schema: {
+      fields: [{ name: 'value', nullable: true, type: { name: 'floatingpoint', precision: 'SINGLE' } }]
+    },
+    columns: [{
+      name: 'value',
+      length: 3,
+      offset: 1,
+      nullCount: 1,
+      buffers: [new Uint8Array([0b00001010]), values]
+    }]
+  };
+
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const column = T.fromArrowBuffers(descriptor).column('value');
+    assert.deepEqual(column.toArray().slice(0, 2), [1, null], label);
+    assert.equal(Number.isNaN(column.get(2)), true, label);
+    assert.equal(column.nullCount, 1, label);
+    assert.equal(column.missingCount, 0, label);
+  }
+});
+
+test('Arrow buffer, chunked and record-batch round-trips keep null distinct from NaN', () => {
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const source = T.fromRows([
+      { value: 1 }, { value: null }, { value: NaN }, { value: 4 }
+    ], { dtypes: { value: 'float32' } });
+    const roundTrips = [
+      T.fromArrowBuffers(source.toArrowBuffers()),
+      T.fromArrowChunkedBuffers(source.toArrowChunkedBuffers({ chunkSize: 2 })),
+      T.fromArrowRecordBatches(source.toArrowRecordBatches({ batchSize: 2 }))
+    ];
+    for (const restored of roundTrips) {
+      const column = restored.column('value');
+      assert.deepEqual(column.toArray().slice(0, 2), [1, null], label);
+      assert.equal(Number.isNaN(column.get(2)), true, label);
+      assert.equal(column.get(3), 4, label);
+      assert.equal(column.nullCount, 1, label);
+      assert.equal(column.missingCount, 0, label);
+    }
   }
 });
 
