@@ -18,7 +18,7 @@ const AREAS = [
     setup: 'globalThis.fetch=undefined;Object.assign(globalThis,m.default);globalThis.fetch=m.fetch;' },
   { id: 'web.blob', dir: 'FileAPI', module: '/dist/browser/src/web/polyfills/blob.mjs',
     setup: 'globalThis.Blob=undefined;globalThis.File=undefined;Object.assign(globalThis,m.default);' },
-  { id: 'web.form-data', dir: 'xhr', module: '/dist/browser/src/web/polyfills/form-data.mjs',
+  { id: 'web.form-data', dir: 'xhr/formdata', module: '/dist/browser/src/web/polyfills/form-data.mjs',
     setup: "globalThis.FormData=undefined;Object.assign(globalThis,m.default);" },
   { id: 'web.structured-clone', dir: 'html/webappapis/structured-clone', module: '/dist/browser/src/web/structured-clone.js',
     setup: 'globalThis.structuredClone=undefined;m.installStructuredClone(globalThis);' }
