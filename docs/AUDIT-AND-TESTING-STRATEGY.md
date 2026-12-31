@@ -42,6 +42,47 @@ A green result at one layer does not imply the layers above it. For example, an 
 
 The audit catalog records each audit's `scope`, `doesNotProve`, source/test files and CI jobs. Update it whenever an audit is added, renamed, moved or materially changes scope.
 
+## Impact-aware test selection
+
+The long-term CI strategy is to select the smallest **complete evidence set** for each change, using both changed paths and their known impact relationships. This is intended to shorten routine feedback cycles without reducing required coverage.
+
+The selector must not infer impact from filenames alone. It should combine:
+
+1. Changed files and their classifications (runtime source, declarations, tests, generated output, package/export metadata, build scripts, audit/catalog data, documentation, workflows).
+2. The package export and generated-artifact relationships.
+3. Static and dynamic dependency edges, including platform-conditioned and generated bridges where known.
+4. The API-to-test traceability catalog and audit catalog.
+5. Explicit high-risk boundary rules for CJS/ESM parity, browser/Node separation, storage ownership, serialization, Arrow interoperability, and public declarations.
+
+### Validation tiers
+
+| Tier | Typical trigger | Required evidence |
+|---|---|---|
+| T0 — change hygiene | Documentation-only or isolated metadata edits | Formatting/lint or documentation checks appropriate to the changed files; generated-doc verification when generated inputs or outputs are touched |
+| T1 — focused regression | A localized implementation or test change | Direct tests for the changed behavior, relevant CJS/ESM counterpart, and tests for statically identified dependants |
+| T2 — contract and boundary | Public declarations, exports, shared foundations, serialization, memory/ownership, or cross-platform boundaries | T1 plus relevant API/export/declaration/traceability audits and affected runtime or interoperability tests |
+| T3 — integration matrix | Broad dependency changes, unresolved impact, shared core/runtime/build changes, CI/tooling changes, or changes spanning multiple domains | Full relevant Node/browser/runtime and external-reference matrix |
+| T4 — release gate | Release candidates, production integration, or explicit release verification | Full release validation and all required checks on the exact candidate SHA |
+
+A change may require multiple tiers. A documentation-only edit that changes a normative contract or audit mapping is not automatically T0. A test-only change can require T2/T3 when it changes shared fixtures, harnesses, generated test inventories or CI behavior.
+
+### Safety and completeness rules
+
+- Unknown or unresolved dependency impact fails closed to a broader tier; it must never silently select fewer tests.
+- Changes to package metadata, export maps, root entry points, generated bridges, build scripts, test runners, CI workflows, audit catalogs or the selector itself trigger broad validation until narrower rules are proven.
+- Shared foundations (dtype, storage, NDArray, Column, Table, Series, serialization and compute contracts) pull in direct dependants and relevant cross-format/runtime tests.
+- CJS and ESM source changes select both module-system tests. Browser-reachable changes select browser checks; Node-specific changes select supported Node checks. Cross-platform shared code selects both.
+- Interoperability changes select the relevant independent fixtures and optional-runtime jobs; a fixture-only change does not by itself prove runtime interoperability.
+- Type declaration changes select the TypeScript contract gate and the matching runtime/API checks. Type tests cannot replace runtime tests.
+- Selected test plans must be explainable: record changed paths, matched impact rules, selected commands/jobs, omitted suites with rationale, and unresolved edges.
+- A selector's own tests must include representative path classifications, transitive impact, generated-file relationships, platform boundaries, unknown-path fallback and malformed/missing metadata.
+- Full CI remains mandatory at defined integration/release checkpoints. Focused success must never be reported as full-suite success.
+- The test-run ledger records exact SHA, selected tier, test plan, executed jobs, skipped jobs and reasons. A later commit requires new evidence where affected.
+
+### Planned implementation
+
+The current `.github/workflows/ci.yml` runs the full matrix for every pull-request update. It has not yet been changed to skip jobs. Work item **QA-001** will introduce a deterministic, auditable impact planner first, validate it against historical changed-file sets and full-suite outcomes, and only then wire conservative job selection into CI. The initial rollout should retain a full-matrix fallback for ambiguous or high-risk changes.
+
 ## Test layers
 
 ### Unit and regression tests
