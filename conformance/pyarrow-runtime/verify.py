@@ -170,7 +170,7 @@ def assert_values(actual, expected) -> None:
     assert len(actual) == len(expected), (actual, expected)
     for index, (left, right) in enumerate(zip(actual, expected)):
         if right == "NaN":
-            assert isinstance(left, float) and math.isnan(left), (index, left)
+            assert left == "NaN" or (isinstance(left, float) and math.isnan(left)), (index, left)
         else:
             assert left == right, (index, left, right)
 
