@@ -16,7 +16,7 @@ function browserBranch(value) {
   if (!value || typeof value !== "object") return null;
   if (Object.hasOwn(value, "browser")) {
     const branch = value.browser;
-    if (typeof branch === "string") return { target: branch, types: value.types || null };
+    if (typeof branch === "string") return { target: branch, types: null };
     if (branch && typeof branch === "object") return { target: branch.import || branch.default || null, types: branch.types || value.types || null };
   }
   for (const child of Object.values(value)) {
