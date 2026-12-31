@@ -41,11 +41,13 @@
         "node",
         "documentation"
       ],
-      "scope": "Loads concrete package targets in Node, compares Node CJS/ESM export names and probes browser-conditioned targets under Node's browser condition.",
+      "scope": "Loads concrete package targets in Node, compares CJS/ESM export names while accounting for conditional CommonJS default interop and keys on ESM default objects, awaits Promise-returning CJS bridges for resolved namespace inspection, skips non-JavaScript targets and reports remaining mismatches.",
       "doesNotProve": [
         "Behavioral equivalence",
+        "Synchronous require compatibility for Promise-returning CJS bridges",
         "Real browser execution of browser-conditioned targets",
-        "DOM, worker, graphics or security-context compatibility"
+        "DOM, worker, graphics or security-context compatibility",
+        "The seven currently reported package-surface differences are intentional or harmless"
       ]
     },
     {
@@ -124,7 +126,8 @@
       "testFiles": [
         "test/node/http-https-native-parity.test.mjs",
         "test/node/net-tls-native-parity.test.mjs",
-        "test/node/buffer-util-depth-coverage.test.cjs"
+        "test/node/buffer-util-depth-coverage.test.cjs",
+        "test/node/sys-browser-parity.test.mjs"
       ],
       "documentation": [
         "docs/NODE-COMPATIBILITY.md",
