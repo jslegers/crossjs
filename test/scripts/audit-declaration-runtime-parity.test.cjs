@@ -28,7 +28,7 @@ test('collects runtime declarations and named re-exports but not type aliases', 
 });
 
 test('extracts generated ESM named exports', () => {
-  assert.deepEqual(extractRuntimeExports('export default module.exports;\\nexport const { alpha, beta } = module.exports;'), ['alpha', 'beta']);
+  assert.deepEqual(extractRuntimeExports('export default module.exports;\nexport const { alpha, beta } = module.exports;'), ['alpha', 'beta']);
 });
 
 test('reports both declaration-only and runtime-only names', () => {
