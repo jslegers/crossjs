@@ -2685,9 +2685,6 @@ The following public utility classes are generated from JSDoc in `src/util/`. Th
 - **VirtualFS** — `src/util/runtime/virtual-fs` (`src/util/runtime/virtual-fs.cjs`)
 - **LRUCache** — `util.cache` (`src/util/cache.cjs`)
 - **Destructible** — `util.destructible` (`src/util/destructible.cjs`)
-- **CancelError** — `util.errors` (`src/util/errors.cjs`)
-- **CrossJSError** — `util.errors` (`src/util/errors.cjs`)
-- **InvalidArgumentError** — `util.errors` (`src/util/errors.cjs`)
 - **ParseError** — `util.errors` (`src/util/errors.cjs`)
 - **RequestError** — `util.errors` (`src/util/errors.cjs`)
 - **TimeoutError** — `util.errors` (`src/util/errors.cjs`)
@@ -2895,7 +2892,6 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/table` | types: `./types/util.d.ts`<br>require: `./src/util/table.cjs`<br>import: `./src/util/table.mjs` |
 | `./util/geodesy` | types: `./types/util-geodesy.d.ts`<br>require: `./src/util/geodesy.cjs`<br>import: `./src/util/geodesy.mjs` |
 | `./util/quadtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/quadtree.cjs`<br>import: `./src/util/quadtree.mjs` |
-| `./util/rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/rtree.cjs`<br>import: `./src/util/rtree.mjs` |
 | `./util/rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/rtree.cjs`<br>import: `./src/util/rtree.mjs` |
 | `./util/rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/rtree.cjs`<br>import: `./src/util/rtree.mjs` |
 | `./util/packed-rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/packed-rtree.cjs`<br>import: `./src/util/packed-rtree.mjs` |
