@@ -175,6 +175,11 @@ export declare function numSort(a:number,b:number):number;
 
 export * from './util-crypto.d.ts';
 
+/** Convert an ArrayBuffer or view to a byte view without copying. */
+export declare function toUint8Array(value: ArrayBuffer | ArrayBufferView): Uint8Array;
+/** Concatenate byte buffers and views into one newly allocated byte array. */
+export declare function concatUint8Arrays(chunks: Iterable<ArrayBuffer | ArrayBufferView>): Uint8Array;
+
 /** Encode and decode Base64 data using shared byte algorithms. */
 export declare function encodeBase64(value: ArrayBuffer | ArrayBufferView, options?: { urlSafe?: boolean; padding?: boolean }): string;
 export declare function decodeBase64(value: string, options?: { urlSafe?: boolean }): Uint8Array;

@@ -49,7 +49,12 @@
     "docs/LUCIAD-API-COMPATIBILITY.md",
     "conformance/luciad-api-inventory.json",
     "reports/public-api-audit.md",
-    "reports/public-api-audit.json"
+    "reports/public-api-audit.json",
+    "docs/LUCIAD-API-SYMBOL-INVENTORY.md",
+    "conformance/luciad-api-symbol-inventory.json",
+    "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+    "conformance/geospatial-compatibility-targets.json",
+    "conformance/interoperability-ecosystems.json"
   ],
   "scripts": {
     "build": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/build.cjs",
@@ -577,8 +582,11 @@
       "require": "./src/util/random.cjs"
     },
     "./util": {
+      "browser": {
+        "types": "./types/util-browser.d.ts",
+        "default": "./src/util/index-browser.mjs"
+      },
       "types": "./types/util.d.ts",
-      "browser": "./src/util/index-browser.mjs",
       "node": {
         "import": "./src/util/index.mjs",
         "require": "./src/util/index.cjs"
