@@ -506,7 +506,7 @@
       "id": "PKG-001",
       "title": "Specify package, module and runtime-entry contracts",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "LIB-001"
       ],
@@ -521,7 +521,15 @@
         "CJS/ESM differences are documented only where source evidence establishes them.",
         "The spec identifies runtime/export fixtures and exact validation needed before any compatibility claim."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-contract-topdown-pkg001-20261231-2215",
+        "claimed_at": "2026-12-31T22:15:00Z",
+        "heartbeat_at": "2026-12-31T22:15:00Z",
+        "expires_at": "2026-12-31T23:45:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 195
+      },
       "completion": null
     }
   ]
