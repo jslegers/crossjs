@@ -360,7 +360,7 @@ export declare class TableIndex {
 
 export declare class Table {
   constructor(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> });
-  static fromColumns(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> }): Table;
+  static fromColumns(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
   static fromRows(rows: Array<Record<string, number | null | undefined>>, options?: { dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
   static fromJSON(value: unknown, options?: unknown): Table;
   static fromCSV(text: string, options?: { delimiter?: string }): Table;
