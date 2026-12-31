@@ -2,7 +2,7 @@
 
 ## Status
 
-Living architecture and implementation roadmap. The implementation snapshot below records the current, tested foundations; later roadmap items remain proposals until their contracts, implementations and conformance evidence exist. See [the implementation inventory](IMPLEMENTATION-INVENTORY.md) for a broader repository-wide index and [the audit/testing strategy](AUDIT-AND-TESTING-STRATEGY.md) for evidence scope and limitations.
+Living architecture and implementation roadmap. The implementation snapshot below records the current, tested foundations; later roadmap items remain proposals until their contracts, implementations and conformance evidence exist. The shared method for designing contracts across all CrossJS components and hierarchy levels is documented in the [contract design procedure](CONTRACT-DESIGN-PROCEDURE.md). See [the implementation inventory](IMPLEMENTATION-INVENTORY.md) for a broader repository-wide index and [the audit/testing strategy](AUDIT-AND-TESTING-STRATEGY.md) for evidence scope and limitations.
 
 ## Goal
 
