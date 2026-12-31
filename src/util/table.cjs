@@ -212,6 +212,7 @@ function arrowDTypeFromField(field) {
 
 function valueToken(value) {
   if (value === null) return ['null'];
+  if (typeof value === 'bigint') return ['bigint', value.toString()];
   if (Number.isNaN(value)) return ['nan'];
   if (value === Infinity) return ['infinity'];
   if (value === -Infinity) return ['-infinity'];
