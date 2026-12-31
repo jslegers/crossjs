@@ -1,7 +1,7 @@
 // Generated counterpart of tensor.cjs.
 import { NDArray } from '../nd-array.mjs';
 import { NumericStorage } from '../storage.mjs';
-import { dtypeForTypedArray } from '../dtype.mjs';
+import { dtypeForTypedArray, isNumericDType } from '../dtype.mjs';
 
 function unwrap(value) { return value instanceof Tensor ? value.array : value; }
 
@@ -41,6 +41,7 @@ class Tensor {
     if (!Array.isArray(data) && !(ArrayBuffer.isView(data) && !(data instanceof DataView))) {
       throw new TypeError('Transformers.js tensor data must be an array or typed array');
     }
+    if (!isNumericDType(value.type)) throw new TypeError('unsupported dtype: ' + value.type);
     const actualDType = ArrayBuffer.isView(data) ? dtypeForTypedArray(data) : undefined;
     if (ArrayBuffer.isView(data) && !actualDType) {
       throw new TypeError('unsupported Transformers.js typed-array storage');
