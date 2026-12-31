@@ -336,13 +336,37 @@ export interface ArrowRecordBatches {
   batches: ArrowRecordBatch[];
 }
 
+export type TableIndexLabel = string | number | bigint | boolean | Date | null | undefined;
+export interface TableIndexJSON {
+  type: 'crossjs.table-index';
+  version: 1;
+  name: string | null;
+  values: Array<TableIndexLabel | { __crossjsMissing: true } | { __crossjsNumber: string } | { __crossjsDate: string } | { __crossjsBigInt: string }>;
+}
+export declare class TableIndex {
+  constructor(labels: Iterable<TableIndexLabel>, options?: { name?: string | null });
+  readonly length: number;
+  readonly name: string | null;
+  getAt(position: number): TableIndexLabel;
+  positionOf(label: TableIndexLabel): number;
+  positionsOf(label: TableIndexLabel): number[];
+  slice(start?: number, end?: number, step?: number): TableIndex;
+  take(indices: number[]): TableIndex;
+  toArray(): TableIndexLabel[];
+  [Symbol.iterator](): IterableIterator<TableIndexLabel>;
+  equals(other: TableIndex): boolean;
+  toJSON(): TableIndexJSON;
+  static fromJSON(value: TableIndexJSON): TableIndex;
+}
+
 export declare class Table {
-  constructor(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> });
-  static fromColumns(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> }): Table;
-  static fromRows(rows: Array<Record<string, number | null | undefined>>, options?: { dtypes?: Record<string, NDArrayDType> }): Table;
+  constructor(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> });
+  static fromColumns(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
+  static fromRows(rows: Array<Record<string, number | null | undefined>>, options?: { dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
   static fromJSON(value: unknown, options?: unknown): Table;
   static fromCSV(text: string, options?: { delimiter?: string }): Table;
-  readonly rowCount: number; readonly columnCount: number; readonly names: readonly string[]; readonly readonly: boolean;
+  readonly rowCount: number; readonly columnCount: number; readonly names: readonly string[]; readonly readonly: boolean; readonly index: TableIndex;
+  positionOf(label: TableIndexLabel): number; positionsOf(label: TableIndexLabel): number[]; loc(label: TableIndexLabel): Table;
   has(name: string): boolean; column(name: string): Column; get(rowIndex: number, name: string): number | null | undefined;
   row(rowIndex: number): Record<string, number | null | undefined>; toRows(): Array<Record<string, number | null | undefined>>;
   select(names: string[]): Table; drop(names: string | string[]): Table; slice(start?: number, end?: number, step?: number): Table;
@@ -353,7 +377,7 @@ export declare class Table {
   sortBy(specs: string | TableSortSpec | Array<string | TableSortSpec>, options?: { nulls?: 'first' | 'last' }): Table;
   distinct(keys?: string | string[]): Table; take(indices: number[]): Table;
   join(other: Table, options?: { on?: string | string[]; how?: 'inner' | 'left' | 'right' | 'full'; suffixes?: [string, string] }): Table;
-  toJSON(): { type: 'crossjs.table'; version: 1; rowCount: number; columns: unknown[] };
+  toJSON(): { type: 'crossjs.table'; version: 2; rowCount: number; index: TableIndexJSON; columns: unknown[] };
   toCSV(options?: { delimiter?: string; lineEnding?: string }): string;
   toArrowBuffers(options?: { copy?: boolean }): ArrowBufferTable;
   static fromArrowBuffers(value: ArrowBufferTable, options?: { copy?: boolean; readonly?: boolean }): Table;

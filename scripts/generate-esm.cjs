@@ -40,7 +40,7 @@ const shared = {
   'util/storage': [['NumericStorage', 'NUMERIC_STORAGE_DTYPES', 'NUMERIC_DTYPES', 'DTYPE_INFO', 'getDTypeInfo', 'isNumericDType', 'dtypeForTypedArray', 'inferNumericDType', 'promoteNumericDTypes', 'canCastNumericDType', 'castNumericArray']],
   'util/column': [['Column']],
   'util/nd-array': [['NDArray', 'NDARRAY_DTYPES']],
-  'util/table': [['Table']],
+  'util/table': [['Table', 'TableIndex']],
   'util/quadtree': [['Quadtree']], 'util/rtree': [['RTree']], 'util/packed-rtree': [['PackedRTree']],
   'util/geodesy': [['ELLIPSOIDS', 'CRS', 'createEllipsoid', 'createGeographicCRS', 'createGeocentricCRS', 'geodeticToGeocentric', 'geocentricToGeodetic', 'parseWKT', 'serializeWKT', 'transformCoordinates', 'createProjection', 'createUTMProjection', 'createTransformPipeline', 'transformWithPipeline']],
   'util/array': [['Arrays', 'groupBy', 'zip', 'zipToObject', 'sum', 'mean', 'first', 'last', 'unique', 'compact', 'cluster', 'chunkBy', 'range', 'select', 'move', 'toggle', 'flatten', 'flatMap', 'tail', 'sortBy', 'min', 'max', 'median', 'mode', 'variance', 'standardDeviation', 'normed', 'rescale', 'sequentialFill', 'toArray', 'isArrayLike', 'forEach', 'map', 'filter', 'every', 'some', 'indexOf', 'lastIndexOf', 'contains', 'sortXY', 'uniqueXY', 'closestXY', 'filterXY', 'maxXY', 'covarianceXY', 'numSort', 'arrayAt', 'arrayToReversed', 'arrayToSorted', 'arrayToSpliced', 'arrayWithIndex', 'arrayClassicMethods', 'arrayClassicStaticMethods']],

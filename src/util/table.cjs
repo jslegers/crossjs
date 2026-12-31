@@ -279,6 +279,73 @@ function asColumn(value, name, dtype) {
  * @publicApi
  * @module util.table
  */
+
+function cloneIndexLabel(value) {
+  if (value instanceof Date) { const time=value.getTime(); if(!Number.isFinite(time))throw new TypeError('index Date labels must be valid'); return new Date(time); }
+  if(value===null||value===undefined||['string','number','bigint','boolean'].includes(typeof value))return value;
+  throw new TypeError('index labels must be primitive scalars or Date objects');
+}
+function indexLabelsEqual(left,right) {
+  if(left instanceof Date||right instanceof Date)return left instanceof Date&&right instanceof Date&&left.getTime()===right.getTime();
+  return left===right||(typeof left==='number'&&typeof right==='number'&&Number.isNaN(left)&&Number.isNaN(right));
+}
+function encodeIndexLabel(value) {
+  if(value instanceof Date)return {__crossjsDate:value.toISOString()};
+  if(value===undefined)return {__crossjsMissing:true};
+  if(typeof value==='number'&&!Number.isFinite(value))return {__crossjsNumber:String(value)};
+  if(typeof value==='bigint')return {__crossjsBigInt:String(value)};
+  return value;
+}
+function decodeIndexLabel(value) {
+  if(value&&value.__crossjsDate)return new Date(value.__crossjsDate);
+  if(value&&value.__crossjsMissing===true)return undefined;
+  if(value&&value.__crossjsNumber)return Number(value.__crossjsNumber);
+  if(value&&value.__crossjsBigInt)return BigInt(value.__crossjsBigInt);
+  return value;
+}
+/**
+ * Immutable row-label index. Duplicate labels are preserved and positional
+ * access remains separate from label lookup.
+ * @publicApi
+ * @class TableIndex
+ * @module util.table
+ */
+class TableIndex {
+  #labels;
+  constructor(labels,options={}) {
+    if(!labels||typeof labels[Symbol.iterator]!=='function')throw new TypeError('index labels must be iterable');
+    if(!options||typeof options!=='object'||Array.isArray(options))throw new TypeError('index options must be an object');
+    this.#labels=Object.freeze(Array.from(labels,cloneIndexLabel));
+    this.name=options.name==null?null:String(options.name);
+    Object.freeze(this);
+  }
+  get length(){return this.#labels.length;}
+  getAt(position){
+    if(!Number.isInteger(position))throw new TypeError('index position must be an integer');
+    const normalized=position<0?position+this.length:position;
+    if(normalized<0||normalized>=this.length)throw new RangeError('index position out of range');
+    return cloneIndexLabel(this.#labels[normalized]);
+  }
+  positionsOf(label){const normalized=cloneIndexLabel(label),positions=[];for(let i=0;i<this.length;i++)if(indexLabelsEqual(this.#labels[i],normalized))positions.push(i);return positions;}
+  positionOf(label){const positions=this.positionsOf(label);return positions.length?positions[0]:-1;}
+  slice(start=0,end=this.length,step=1){
+    if(![start,end,step].every(Number.isInteger)||step<=0)throw new RangeError('invalid index slice');
+    start=start<0?Math.max(this.length+start,0):Math.min(start,this.length);
+    end=end<0?Math.max(this.length+end,0):Math.min(end,this.length);
+    const labels=[];for(let i=start;i<end;i+=step)labels.push(this.#labels[i]);
+    return new TableIndex(labels,{name:this.name});
+  }
+  take(indices){if(!Array.isArray(indices))throw new TypeError('index positions must be an array');return new TableIndex(indices.map(position=>this.getAt(position)),{name:this.name});}
+  toArray(){return this.#labels.map(cloneIndexLabel);}
+  *[Symbol.iterator](){for(const label of this.#labels)yield cloneIndexLabel(label);}
+  equals(other){return other instanceof TableIndex&&this.length===other.length&&this.#labels.every((value,i)=>indexLabelsEqual(value,other.#labels[i]));}
+  toJSON(){return {type:'crossjs.table-index',version:1,name:this.name,values:this.#labels.map(encodeIndexLabel)};}
+  static fromJSON(value){
+    if(!value||value.type!=='crossjs.table-index'||value.version!==1||!Array.isArray(value.values))throw new TypeError('invalid TableIndex JSON');
+    return new TableIndex(value.values.map(decodeIndexLabel),{name:value.name});
+  }
+}
+
 class Table {
   constructor(columns, options = {}) {
     const normalized = new Map();
@@ -293,8 +360,11 @@ class Table {
     }
     if (rowCount === undefined) rowCount = 0;
     if (!Number.isSafeInteger(rowCount) || rowCount < 0) throw new RangeError('rowCount must be a non-negative safe integer');
-    this._columns = normalized;
-    this.rowCount = rowCount;
+    const index=options.index==null?new TableIndex(Array.from({length:rowCount},(_,i)=>i)):options.index instanceof TableIndex?options.index:new TableIndex(options.index,{name:options.index&&options.index.name});
+    if(index.length!==rowCount)throw new RangeError('index length must match table rowCount');
+    this._columns=normalized;
+    Object.defineProperty(this,'index',{value:index,enumerable:true,writable:false,configurable:false});
+    this.rowCount=rowCount;
     this.columnCount = normalized.size;
     this.names = Object.freeze(Array.from(normalized.keys()));
     this.readonly = Array.from(normalized.values()).some((column) => column.readonly);
@@ -306,7 +376,7 @@ class Table {
 
   static fromRows(rows, options = {}) {
     if (!Array.isArray(rows)) throw new TypeError('rows must be an array');
-    if (rows.length === 0) return new Table({}, { rowCount: 0 });
+    if (rows.length === 0) return new Table({}, { ...options, rowCount: 0 });
     if (!rows[0] || typeof rows[0] !== 'object' || Array.isArray(rows[0])) throw new TypeError('rows must contain plain objects');
     const names = Object.keys(rows[0]);
     const values = Object.fromEntries(names.map((name) => [name, []]));
@@ -336,8 +406,12 @@ class Table {
         else columns.set(entry.name, new ValueColumn(values, { name: entry.name, dtype: entry.dtype }));
       } else columns.set(entry.name, Column.fromJSON(entry, options));
     }
-    return new Table(columns, { rowCount: value.rowCount });
+    return new Table(columns, { rowCount: value.rowCount, index: value.index ? TableIndex.fromJSON(value.index) : undefined });
   }
+
+  positionOf(label) { return this.index.positionOf(label); }
+  positionsOf(label) { return this.index.positionsOf(label); }
+  loc(label) { return this.take(this.index.positionsOf(label)); }
 
   has(name) { return this._columns.has(name); }
 
@@ -373,13 +447,13 @@ class Table {
       if (selected.has(name)) throw new TypeError('duplicate selected column: ' + name);
       selected.set(name, this.column(name));
     }
-    return new Table(selected, { rowCount: this.rowCount });
+    return new Table(selected, { rowCount: this.rowCount, index: this.index });
   }
 
   drop(names) {
     const removed = new Set(Array.isArray(names) ? names : [names]);
     for (const name of removed) if (!this.has(name)) throw new RangeError('unknown column: ' + name);
-    return new Table(new Map(this.names.filter((name) => !removed.has(name)).map((name) => [name, this.column(name)])), { rowCount: this.rowCount });
+    return new Table(new Map(this.names.filter((name) => !removed.has(name)).map((name) => [name, this.column(name)])), { rowCount: this.rowCount, index: this.index });
   }
 
   slice(start = 0, end = this.rowCount, step = 1) {
@@ -387,7 +461,7 @@ class Table {
     start = start < 0 ? Math.max(this.rowCount + start, 0) : Math.min(start, this.rowCount);
     end = end < 0 ? Math.max(this.rowCount + end, 0) : Math.min(end, this.rowCount);
     const columns = new Map(this.names.map((name) => [name, this.column(name).slice(start, end, step)]));
-    return new Table(columns, { rowCount: Math.max(0, Math.ceil((end - start) / step)) });
+    return new Table(columns, { rowCount: Math.max(0, Math.ceil((end - start) / step)), index: this.index.slice(start, end, step) });
   }
 
   filter(predicate) {
@@ -399,7 +473,7 @@ class Table {
       const source = this.column(name);
       columns.set(name, makeColumn(indices.map((index) => source.get(index)), name, source.dtype));
     }
-    return new Table(columns, { rowCount: indices.length });
+    return new Table(columns, { rowCount: indices.length, index: this.index.take(indices) });
   }
 
   withColumn(name, values, options = {}) {
@@ -409,7 +483,7 @@ class Table {
     if (column.length !== this.rowCount) throw new RangeError('new column length must match table rowCount');
     const columns = new Map(this.names.map((key) => [key, this.column(key)]));
     columns.set(name, column);
-    return new Table(columns, { rowCount: this.rowCount });
+    return new Table(columns, { rowCount: this.rowCount, index: this.index });
   }
 
   rename(mapping) {
@@ -420,7 +494,7 @@ class Table {
       if (columns.has(next)) throw new TypeError('renaming creates duplicate column: ' + next);
       columns.set(next, this.column(name));
     }
-    return new Table(columns, { rowCount: this.rowCount });
+    return new Table(columns, { rowCount: this.rowCount, index: this.index });
   }
 
 
@@ -517,7 +591,7 @@ class Table {
       const source = this.column(name);
       columns.set(name, makeColumn(normalized.map((index) => source.get(index)), name, source.dtype));
     }
-    return new Table(columns, { rowCount: normalized.length });
+    return new Table(columns, { rowCount: normalized.length, index: this.index.take(normalized) });
   }
 
   join(other, options = {}) {
@@ -724,11 +798,12 @@ class Table {
   toJSON() {
     return {
       type: 'crossjs.table',
-      version: 1,
+      version: 2,
       rowCount: this.rowCount,
+      index: this.index.toJSON(),
       columns: this.names.map((name) => this.column(name).toJSON())
     };
   }
 }
 
-module.exports = { Table };
+module.exports = { Table, TableIndex };

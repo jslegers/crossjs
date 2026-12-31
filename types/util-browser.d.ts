@@ -210,6 +210,7 @@ export {
   protobufjs,
   gltf,
   Table,
+  TableIndex,
   ELLIPSOIDS,
   CRS,
   createEllipsoid,

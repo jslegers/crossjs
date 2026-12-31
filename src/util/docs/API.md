@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 167.
+Public API entries: 168.
 
 ### Function: `decompressBzip2`
 
@@ -1636,6 +1636,12 @@ Shared typed numerical memory with explicit copy, ownership and transfer semanti
 **Source:** `src/util/string.cjs`
 
 Standalone string utilities.
+### Class: `TableIndex`
+
+**Module:** `util.table`
+**Source:** `src/util/table.cjs`
+
+Immutable row-label index. Duplicate labels are preserved and positional access remains separate from label lookup.
 ### Module: `util.table`
 
 **Module:** `util.table`
