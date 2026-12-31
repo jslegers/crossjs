@@ -506,3 +506,24 @@ test('legacy logical Arrow projection remains available but is explicitly distin
   assert.equal(table.toArrowData().format, 'crossjs.arrow-data');
   assert.equal(table.toArrowBuffers().format, 'crossjs.arrow-buffer-table');
 });
+
+
+test('Arrow buffer import accepts cross-realm ArrayBuffer and SharedArrayBuffer inputs', () => {
+  const { runInNewContext } = require('node:vm');
+  const foreignArrayBuffer = runInNewContext('new ArrayBuffer(4)');
+  new Int32Array(foreignArrayBuffer)[0] = 37;
+  const descriptor = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 1,
+    schema: { fields: [{ name: 'value', nullable: false, type: { name: 'int', bitWidth: 32, signed: true } }] },
+    columns: [{ name: 'value', length: 1, offset: 0, nullCount: 0, buffers: [null, foreignArrayBuffer] }]
+  };
+  assert.deepEqual(Table.fromArrowBuffers(descriptor).column('value').toArray(), [37]);
+
+  if (typeof SharedArrayBuffer !== 'undefined') {
+    const foreignShared = runInNewContext('new SharedArrayBuffer(4)');
+    new Int32Array(foreignShared)[0] = 91;
+    descriptor.columns[0].buffers[1] = foreignShared;
+    assert.deepEqual(Table.fromArrowBuffers(descriptor).column('value').toArray(), [91]);
+    assert.equal(Table.fromArrowBuffers(descriptor).column('value').memoryDomain, 'shared');
+  }
+});

@@ -27,8 +27,19 @@ function arrowFieldType(column) {
   }
   throw new TypeError('Arrow buffer interchange does not support column dtype: ' + dtype);
 }
+const ARRAY_BUFFER_BYTE_LENGTH = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get;
+const SHARED_ARRAY_BUFFER_BYTE_LENGTH = typeof SharedArrayBuffer === 'undefined'
+  ? null
+  : Object.getOwnPropertyDescriptor(SharedArrayBuffer.prototype, 'byteLength').get;
+function isArrayBufferLike(value) {
+  try { ARRAY_BUFFER_BYTE_LENGTH.call(value); return true; } catch {}
+  if (SHARED_ARRAY_BUFFER_BYTE_LENGTH) {
+    try { SHARED_ARRAY_BUFFER_BYTE_LENGTH.call(value); return true; } catch {}
+  }
+  return false;
+}
 function arrowBytes(value) {
-  if (value instanceof ArrayBuffer || (typeof SharedArrayBuffer !== 'undefined' && value instanceof SharedArrayBuffer)) return new Uint8Array(value);
+  if (isArrayBufferLike(value)) return new Uint8Array(value);
   if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
   throw new TypeError('Arrow buffers must be ArrayBuffers or typed-array views');
 }
