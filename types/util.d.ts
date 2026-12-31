@@ -239,8 +239,8 @@ export declare class NDArray {
   broadcastTo(shape: number[]): NDArray; isContiguous(): boolean; copy(): NDArray;
   map(callback: (value: number, index: number) => number, options?: { dtype?: NDArrayDType }): NDArray;
   reduce(callback: (accumulator: number, value: number, index: number) => number, initialValue?: number): number;
-  add(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray; subtract(other: number | NDArray, options?: { dtype?: NDArrayDType }): NDArray;
-  multiply(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray; divide(other: number | NDArray, options?: { dtype?: NDArrayDType }): NDArray;
+  add(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray; subtract(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray;
+  multiply(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray; divide(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray;
   sum(): number; sum(axis: number, options?: { keepdims?: boolean }): NDArray;
   mean(): number; mean(axis: number, options?: { keepdims?: boolean }): NDArray;
   min(): number; min(axis: number, options?: { keepdims?: boolean }): NDArray;
