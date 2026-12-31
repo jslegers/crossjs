@@ -109,7 +109,7 @@ The architecture is defined by four shared layers. They are cross-cutting respon
 The layers share logical datasets and storage wherever possible. Adapters translate ecosystem-specific APIs and semantics onto these foundations; they do not make the core depend on a particular vendor or framework. Interoperability may use shared views, borrowed memory, explicit copies or device transfers depending on runtime and memory-domain constraints.
 
 
-These are architectural layers, not a requirement to create ten new top-level packages. Shared implementations belong primarily under `src/util`; browser- and Node-specific bindings belong in `src/web` and `src/node`.
+These four layers do not require four new top-level packages. Shared implementations belong primarily under `src/util`; browser- and Node-specific bindings belong in `src/web` and `src/node`.
 
 #### Roadmap and implementation status
 
