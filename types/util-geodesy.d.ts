@@ -45,3 +45,32 @@ export declare function geocentricToGeodetic(coordinate: [x: number, y: number, 
 export declare function parseWKT(input: string): WKTNode;
 export declare function serializeWKT(ast: WKTNode, options?: { delimiter?: 'brackets' | 'parentheses' }): string;
 export declare function transformCoordinates(coordinate: number[], source: CoordinateReferenceSystem, target: CoordinateReferenceSystem, options?: object): number[];
+
+export type ProjectionMethod = 'mercator' | 'transverse-mercator' | 'equirectangular';
+export interface ProjectionParameters {
+  centralMeridian?: number; latitudeOfOrigin?: number; scaleFactor?: number;
+  falseEasting?: number; falseNorthing?: number; standardParallel?: number;
+}
+export interface Projection {
+  readonly type: 'Projection'; readonly name: string; readonly method: ProjectionMethod;
+  readonly ellipsoid: Ellipsoid; readonly parameters: Readonly<Required<ProjectionParameters>>;
+  forward(coordinate: number[]): number[]; inverse(coordinate: number[]): number[];
+  project(coordinate: number[]): number[]; unproject(coordinate: number[]): number[];
+}
+export interface TransformPipeline {
+  readonly type: 'CoordinateTransformPipeline';
+  readonly steps: ReadonlyArray<{ name: string }>;
+  forward(coordinate: number[]): number[]; inverse(coordinate: number[]): number[];
+}
+export declare function createProjection(options: {
+  name?: string; method?: ProjectionMethod; ellipsoid?: string | EllipsoidDefinition;
+  parameters?: ProjectionParameters; centralMeridian?: number; latitudeOfOrigin?: number;
+  scaleFactor?: number; falseEasting?: number; falseNorthing?: number;
+  standardParallel?: number; angularUnit?: 'degree' | 'radian';
+}): Projection;
+export declare function createUTMProjection(zone: number, options?: { hemisphere?: 'north' | 'south'; ellipsoid?: string | EllipsoidDefinition }): Projection;
+export declare function createTransformPipeline(steps: Array<Projection | {
+  name?: string; forward?: (coordinate: number[]) => number[]; inverse?: (coordinate: number[]) => number[];
+  project?: (coordinate: number[]) => number[]; unproject?: (coordinate: number[]) => number[];
+}>): TransformPipeline;
+export declare function transformWithPipeline(coordinate: number[], pipeline: TransformPipeline, options?: { direction?: 'forward' | 'inverse' }): number[];
