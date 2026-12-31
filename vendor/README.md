@@ -35,3 +35,30 @@ See [REFACTORING.md](REFACTORING.md) for the audited boundaries and staged migra
 See [manifest.json](manifest.json) for the exact package list, current usage, and remaining internalization work.
 
 Do not add a package to production dependencies as a shortcut. Remaining packages in this directory are pending internalization or boundary cleanup.
+
+
+## Staged source snapshots
+
+### js-pytorch (0.7.2)
+
+`js-pytorch/` contains the upstream TypeScript source and MIT license as a reviewable staging snapshot. It is **not installed as an npm package**, and no upstream dependencies have been installed. The upstream package declares `@eduardoleao052/gpu`; CrossJS must not install or vendor that package because GPU.js 2.24.2 is already internalized at `src/util/gpu.cjs` / `src/util/gpu/vendor.js`. When adapting the tensor backend, use the existing lazy `loadGPUJS()` integration and verify the exact GPU.js API calls used by the upstream kernels.
+
+The snapshot is not yet a supported CrossJS API. Internalization requires separating generic tensor/autograd code from Node-only model persistence (`fs` in upstream `layers.ts`), adapting the GPU dependency, and adding independent CPU, GPU-mock, browser and Node tests. Preserve the upstream source and license in this staging directory; put maintained CrossJS adaptations under `src/util/`.
+
+
+## Research packages staged for utility work
+
+The following exact npm releases are pinned in `vendor/package.json` for investigation. They are isolated from CrossJS's production dependency graph and are not exposed as public APIs.
+
+| Package | Version | Licence | Investigation focus |
+|---|---:|---|---|
+| [d3-array](https://github.com/d3/d3-array) | 3.2.4 | ISC | Aggregation, grouping, bins, quantiles and ticks |
+| [ml-matrix](https://github.com/mljs/matrix) | 6.15.1 | MIT | Matrix algebra, decompositions and solvers |
+| [robust-predicates](https://github.com/mourner/robust-predicates) | 3.0.3 | Unlicense | Robust computational-geometry predicates |
+| [d3-geo](https://github.com/d3/d3-geo) | 3.1.2 | ISC | GeoJSON spherical geometry and projections |
+| [rbush](https://github.com/mourner/rbush) | 4.0.1 | MIT | Dynamic R-tree spatial indexing |
+| [flatbush](https://github.com/mourner/flatbush) | 4.10.0 | ISC | Static packed spatial indexing |
+| [martinez-polygon-clipping](https://github.com/w8r/martinez) | 0.9.1 | MIT | Polygon boolean operations |
+| [geographiclib-geodesic](https://github.com/geographiclib/geographiclib-js) | 2.2.0 | MIT | Ellipsoidal geodesic calculations |
+
+These packages are investigation references only. Their transitive dependencies are installed exclusively inside `vendor/node_modules`; none become CrossJS runtime dependencies. The lockfile must be regenerated with `npm install --prefix vendor --ignore-scripts` whenever this set changes. No package is integrated merely by being staged.
