@@ -184,14 +184,33 @@ namespace members or behavior. The generated report is written to
 
 ## Next milestone: complete declaration and real-browser parity
 
+The first real-browser importability increment is implemented in
+`browser-tests/api-export-parity.mjs`. It discovers package export entries
+with an explicit `browser` condition, resolves their browser import/default
+targets, and imports each unique target in an actual Playwright browser
+context. Results are written to engine-specific JSON and Markdown reports.
+Run `npm run test:api:browser -- chromium`,
+`npm run test:api:browser -- firefox`, or
+`npm run test:api:browser -- webkit`. The API accuracy workflow runs all
+three engines independently.
+
+This increment establishes that the selected browser-conditioned modules
+can be resolved and imported in those engines. It records runtime export
+names for follow-on comparison, but it does not yet compare all declaration
+graphs or establish behavioral equivalence. Browser-specific host APIs,
+permissions, optional providers and runtime-dependent operations still need
+focused behavioral tests.
+
+Remaining work:
+
 1. Extend condition-aware declaration target resolution across all concrete
    package exports, including wildcard subpaths and browser-specific types.
 2. Add recursive handling for declaration re-exports and namespace exports,
    with explicit classification of type-only and runtime names.
 3. Compare declaration inventories with the matching CJS, ESM and browser
    runtime targets; require explicit exceptions for intentional differences.
-4. Execute browser-conditioned entry points in actual Chromium, Firefox and
-   WebKit contexts using the existing browser test infrastructure.
+4. Extend real-browser execution from importability to focused runtime
+   assertions for browser-conditioned APIs in Chromium, Firefox and WebKit.
 5. Distinguish browser host failures, unsupported APIs, optional providers and
    genuine module defects in machine-readable output.
 
