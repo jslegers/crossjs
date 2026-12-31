@@ -138,6 +138,8 @@ module.exports = Object.freeze({
   "createUTMProjection": "geodesy",
   "createTransformPipeline": "geodesy",
   "transformWithPipeline": "geodesy",
+  "Quadtree": "quadtree",
+  "RTree": "rtree",
   "promiseProps": "async",
   "sleep": "async",
   "retry": "async",
