@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import { PackedRTree } from '../../src/util/packed-rtree.mjs';
 import cjs from '../../src/util/packed-rtree.cjs';
 
-test('PackedRTree validates input and capacity', () => {
+function registerPackedRTreeSuite(label, PackedRTree) {
+test(label + ': PackedRTree validates input and capacity', () => {
   assert.throws(() => new PackedRTree({}), TypeError);
   assert.throws(() => new PackedRTree([], { maxEntries: 3 }), TypeError);
   assert.throws(() => new PackedRTree([{ bounds: [0, 0, 2, 1] }, { bounds: [2, 0, 1, 1] }]), TypeError);
 });
 
-test('PackedRTree builds an immutable Hilbert-packed hierarchy and searches it', () => {
+test(label + ': PackedRTree builds an immutable Hilbert-packed hierarchy and searches it', () => {
   const entries = Array.from({ length: 200 }, (_, i) => ({ bounds: [i, i % 13, i + 1, i % 13 + 1], data: i }));
   const tree = new PackedRTree(entries, { maxEntries: 8 });
   assert.equal(tree.size, 200);
@@ -23,7 +24,7 @@ test('PackedRTree builds an immutable Hilbert-packed hierarchy and searches it',
   assert.ok(tree.all().every(e => Object.isFrozen(e) && Object.isFrozen(e.bounds)));
 });
 
-test('PackedRTree handles empty, degenerate and boundary-touching boxes', () => {
+test(label + ': PackedRTree handles empty, degenerate and boundary-touching boxes', () => {
   assert.deepEqual(new PackedRTree([]).all(), []);
   const tree = PackedRTree.from([
     { bounds: [0, 0, 0, 0], data: 'point' },
@@ -33,7 +34,7 @@ test('PackedRTree handles empty, degenerate and boundary-touching boxes', () => 
   assert.equal(typeof cjs.PackedRTree, 'function');
 });
 
-test('PackedRTree nearest returns closest bounding box and applies max distance', () => {
+test(label + ': PackedRTree nearest returns closest bounding box and applies max distance', () => {
   const tree = new PackedRTree([
     { bounds: [20, 20, 22, 22], data: 'far' },
     { bounds: [4, 0, 6, 2], data: 'near' },
@@ -49,7 +50,7 @@ test('PackedRTree nearest returns closest bounding box and applies max distance'
   assert.throws(() => tree.nearest(0, 0, -1), TypeError);
 });
 
-test('PackedRTree kNearest orders entries by distance and matches brute force', () => {
+test(label + ': PackedRTree kNearest orders entries by distance and matches brute force', () => {
   const entries = Array.from({ length: 60 }, (_, i) => {
     const x = (i * 17) % 97, y = (i * 29) % 89;
     return { bounds: [x, y, x + (i % 3), y + (i % 5)], data: i };
@@ -71,3 +72,8 @@ test('PackedRTree kNearest orders entries by distance and matches brute force', 
   assert.throws(() => tree.kNearest(...point, 1.5), TypeError);
   assert.throws(() => tree.kNearest(...point, 2, -1), TypeError);
 });
+
+}
+
+registerPackedRTreeSuite('ESM', PackedRTree);
+registerPackedRTreeSuite('CJS', cjs.PackedRTree);
