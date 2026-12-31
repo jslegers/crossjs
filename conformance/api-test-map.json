@@ -384,5 +384,14 @@
   "util.series": [
     "test/util/series.test.mjs",
     "conformance/typescript-contracts/util.mts"
+  ],
+  "node.process": [
+    "conformance/typescript-contracts/node.mts"
+  ],
+  "node.string-decoder": [
+    "conformance/typescript-contracts/node.mts"
+  ],
+  "node.diagnostics-channel": [
+    "conformance/typescript-contracts/node.mts"
   ]
 }
