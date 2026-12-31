@@ -30,6 +30,7 @@ def numpy_case(name, array, storage, supported=True, reason=None):
         "values": [json_number(value) for value in array.reshape(-1)],
         "contiguous": bool(array.flags.c_contiguous),
         "readonly": not bool(array.flags.writeable),
+        "overlapping": any(dimension > 1 and stride == 0 for dimension, stride in zip(array.shape, [value // array.dtype.itemsize for value in array.strides])),
         "dtype": str(array.dtype),
         "crossjsSupported": supported,
     }
@@ -48,6 +49,7 @@ def torch_case(name, tensor, storage):
         "values": [json_number(value) for value in tensor.reshape(-1).tolist()],
         "contiguous": bool(tensor.is_contiguous()),
         "readonly": False,
+        "overlapping": any(dimension > 1 and stride == 0 for dimension, stride in zip(tensor.shape, tensor.stride())),
         "dtype": str(tensor.dtype).replace("torch.", ""),
         "crossjsSupported": True,
     }
