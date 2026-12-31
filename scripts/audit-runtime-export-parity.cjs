@@ -104,6 +104,8 @@ function run(){
  else{fs.writeFileSync(jsonPath,json);fs.writeFileSync(mdPath,markdown);}
  console.log('Runtime export-symbol probe: '+(report.summary.nodeParityMismatches||report.summary.failed?'REVIEW':'COMPLETE'));
  console.log('  Exports: '+report.exportCount+'; comparisons: '+report.summary.nodeParityCompared+'; mismatches: '+report.summary.nodeParityMismatches+'; environment-dependent: '+report.summary.environmentDependent+'; failed: '+report.summary.failed);
+ const mismatches=entries.filter(entry=>entry.node.cjsEsmParity&&!entry.node.cjsEsmParity.equal).slice(0,12);
+ for(const entry of mismatches)console.log('  MISMATCH '+entry.export+' | CJS-only: '+entry.node.cjsEsmParity.onlyLeft.slice(0,4).join(', ')+' | ESM-only: '+entry.node.cjsEsmParity.onlyRight.slice(0,4).join(', '));
  if(process.argv.includes('--strict')&&(report.summary.nodeParityMismatches||report.summary.failed))process.exitCode=1;
 }
 if(require.main===module)run();
