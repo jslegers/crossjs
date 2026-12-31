@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { Quadtree } from '../../src/util/quadtree.mjs';
 import cjs from '../../src/util/quadtree.cjs';
 
-test('Quadtree validates bounds, capacity and point coordinates', () => {
+function registerQuadtreeSuite(label, Quadtree) {
+test(label + ': Quadtree validates bounds, capacity and point coordinates', () => {
   assert.throws(() => new Quadtree([0, 0, 0, 1]), TypeError);
   assert.throws(() => new Quadtree([0, 0, 1, 1], { capacity: 0 }), TypeError);
   const tree = new Quadtree([0, 0, 10, 10]);
@@ -11,7 +12,7 @@ test('Quadtree validates bounds, capacity and point coordinates', () => {
   assert.throws(() => tree.add(11, 1), RangeError);
 });
 
-test('Quadtree supports insertion, bounded queries and duplicate coordinates', () => {
+test(label + ': Quadtree supports insertion, bounded queries and duplicate coordinates', () => {
   const tree = new Quadtree([0, 0, 10, 10], { capacity: 1 });
   const a = tree.add(1, 1, 'a'), b = tree.add(9, 9, 'b'), c = tree.add(1, 1, 'c');
   assert.equal(tree.size, 3);
@@ -25,7 +26,7 @@ test('Quadtree supports insertion, bounded queries and duplicate coordinates', (
   assert.equal(tree.size, 0);
 });
 
-test('Quadtree finds nearest points with an optional radius', () => {
+test(label + ': Quadtree finds nearest points with an optional radius', () => {
   const tree = new Quadtree([-10, -10, 10, 10], { capacity: 1 });
   const near = tree.add(2, 1, 'near');
   tree.add(-8, -8, 'far');
@@ -37,7 +38,7 @@ test('Quadtree finds nearest points with an optional radius', () => {
   assert.equal(tree.find(0, 0, 3), near);
 });
 
-test('Quadtree traversal, clear and CJS/ESM parity', () => {
+test(label + ': Quadtree traversal, clear and CJS/ESM parity', () => {
   const tree = new Quadtree([0, 0, 4, 4], { capacity: 1 });
   tree.add(1, 1, 1); tree.add(3, 3, 2);
   const nodes = [];
@@ -51,7 +52,7 @@ test('Quadtree traversal, clear and CJS/ESM parity', () => {
   assert.equal(cjsTree.add(1, 1, 'cjs').data, 'cjs');
 });
 
-test('Quadtree collapses only when a leaf fits its configured capacity', () => {
+test(label + ': Quadtree collapses only when a leaf fits its configured capacity', () => {
   const tree = new Quadtree([0, 0, 16, 16], { capacity: 1, maxDepth: 8 });
   const a = tree.add(1, 1, 'a');
   const b = tree.add(15, 15, 'b');
@@ -62,3 +63,8 @@ test('Quadtree collapses only when a leaf fits its configured capacity', () => {
   assert.equal(tree.remove(a), true);
   assert.equal(tree.size, 0);
 });
+
+}
+
+registerQuadtreeSuite('ESM', Quadtree);
+registerQuadtreeSuite('CJS', cjs.Quadtree);
