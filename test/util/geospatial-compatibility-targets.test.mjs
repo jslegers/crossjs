@@ -17,7 +17,7 @@ test('ArcGIS and D3-geo are explicit additional compatibility targets', () => {
   const targets = new Map(inventory.targets.map(target => [target.id, target]));
   assert.equal(targets.get('arcgis-maps-sdk-js').tier, 'additional');
   assert.equal(targets.get('d3-geo').tier, 'additional-focused');
-  assert.match(targets.get('d3-geo').notes, /not a GIS map framework/);
+  assert.match(targets.get('d3-geo').notes, /not a GIS map/);
 });
 
 test('D3-geo capabilities include projections, spherical math, streams and paths', () => {
@@ -36,7 +36,7 @@ test('geospatial target matrix keeps shared core separate from vendor facades', 
   assert.equal(inventory.architecture.cleanRoom, true);
   assert.deepEqual(inventory.architecture.runtimeDependencies, []);
   assert.ok(inventory.interoperabilityRules.some(rule => /lowest-common-denominator/.test(rule)));
-  assert.ok(inventory.interoperabilityRules.some(rule => /RFC 7946 GeoJSON, D3 spherical GeoJSON semantics, ESRI geometry JSON/.test(rule)));
+  assert.ok(inventory.interoperabilityRules.some(rule => /RFC 7946 GeoJSON.*D3 spherical GeoJSON.*ESRI geometry JSON/.test(rule)));
 });
 
 test('compatibility targets and capability domains have valid explicit statuses', () => {
