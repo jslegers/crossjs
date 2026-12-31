@@ -1,9 +1,13 @@
 import test from 'node:test';
+import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
-import {
+import geodesy, {
   ELLIPSOIDS, CRS, createEllipsoid, createGeographicCRS, createGeocentricCRS,
   geodeticToGeocentric, geocentricToGeodetic, parseWKT, serializeWKT, transformCoordinates
 } from '../../src/util/geodesy.mjs';
+
+const require = createRequire(import.meta.url);
+const commonjsGeodesy = require('../../src/util/geodesy.cjs');
 
 test('ellipsoid metadata validates dimensions and derives eccentricity', () => {
   assert.equal(ELLIPSOIDS.WGS84.semiMajorAxis, 6378137);
@@ -64,4 +68,9 @@ test('coordinate transformation requires compatible datum and supported CRS pair
   assert.throws(() => transformCoordinates([91, 0], CRS.WGS84, CRS.WGS84_GEOCENTRIC), RangeError);
   assert.throws(() => transformCoordinates([2, 1, 3], CRS.WGS84, createGeocentricCRS({ datum: 'other' })), RangeError);
   assert.throws(() => transformCoordinates([2, 1, 3], CRS.WGS84, createGeocentricCRS({ linearUnit: 'foot', datum: CRS.WGS84.datum })), RangeError);
+});
+
+test('CommonJS and ESM geodesy entry points expose the same API', () => {
+  assert.deepEqual(Object.keys(commonjsGeodesy).sort(), Object.keys(geodesy).sort());
+  assert.equal(commonjsGeodesy.CRS.WGS84.code, CRS.WGS84.code);
 });
