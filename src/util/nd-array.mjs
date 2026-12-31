@@ -71,6 +71,16 @@ function linearOffset(index, shape, strides, offset) {
   }
   return result;
 }
+function broadcastStrides(array, targetShape) {
+  const shift = targetShape.length - array.rank;
+  const strides = new Array(targetShape.length);
+  for (let axis = 0; axis < targetShape.length; axis++) {
+    if (axis < shift) { strides[axis] = 0; continue; }
+    const sourceAxis = axis - shift;
+    strides[axis] = array.shape[sourceAxis] === 1 && targetShape[axis] !== 1 ? 0 : array.strides[sourceAxis];
+  }
+  return strides;
+}
 
 /**
  * Shared typed-array-backed N-dimensional numerical storage.
@@ -270,24 +280,26 @@ class NDArray {
     return accumulator;
   }
 
-  _binary(other, operation) {
+  _binary(other, operation, options = {}) {
     if (typeof other !== 'number' && !(other instanceof NDArray)) throw new TypeError('operand must be a number or NDArray');
+    if (!options || typeof options !== 'object' || Array.isArray(options)) throw new TypeError('options must be an object');
     const shape = other instanceof NDArray ? broadcastShape(this.shape, other.shape) : Array.from(this.shape);
-    const left = this.broadcastTo(shape);
-    const right = other instanceof NDArray ? other.broadcastTo(shape) : null;
-    const output = NDArray.zeros(shape, { dtype: 'float64' });
+    // Align strides directly, avoiding temporary broadcast-view allocations.
+    const leftStrides = broadcastStrides(this, shape);
+    const rightStrides = other instanceof NDArray ? broadcastStrides(other, shape) : null;
+    const output = NDArray.zeros(shape, { dtype: options.dtype === undefined ? 'float64' : options.dtype });
     for (let i = 0; i < output.size; i++) {
-      const a = left.data[linearOffset(i, shape, left.strides, left.offset)];
-      const b = right ? right.data[linearOffset(i, shape, right.strides, right.offset)] : other;
+      const a = this.data[linearOffset(i, shape, leftStrides, this.offset)];
+      const b = rightStrides ? other.data[linearOffset(i, shape, rightStrides, other.offset)] : other;
       output.data[i] = operation(a, b);
     }
     return output;
   }
 
-  add(other) { return this._binary(other, (a, b) => a + b); }
-  subtract(other) { return this._binary(other, (a, b) => a - b); }
-  multiply(other) { return this._binary(other, (a, b) => a * b); }
-  divide(other) { return this._binary(other, (a, b) => a / b); }
+  add(other, options) { return this._binary(other, (a, b) => a + b, options); }
+  subtract(other, options) { return this._binary(other, (a, b) => a - b, options); }
+  multiply(other, options) { return this._binary(other, (a, b) => a * b, options); }
+  divide(other, options) { return this._binary(other, (a, b) => a / b, options); }
 
   _reduceAxis(axis, reducer, initial, options = {}) {
     axis = normalizeAxis(axis, this.rank);

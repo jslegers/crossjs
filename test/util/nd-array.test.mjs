@@ -98,3 +98,25 @@ test('reshape rejects shapes that do not preserve a view element count', () => {
   assert.throws(() => view.reshape([3]), RangeError);
   assert.deepEqual(view.reshape([2]).toArray(), [2, 3]);
 });
+
+
+test('elementwise operations broadcast strided views without materializing broadcast views', () => {
+  const left = NDArray.from([[1, 2, 3], [4, 5, 6]], [2, 3]).transpose();
+  const right = NDArray.from([10, 20], [2, 1]);
+  assert.deepEqual(left.add(right).toArray(), [[11, 24], [12, 25], [13, 26]]);
+  assert.deepEqual(left.subtract(1).toArray(), [[0, 3], [1, 4], [2, 5]]);
+  const narrowed = left.multiply(2, { dtype: 'float32' });
+  assert.deepEqual(narrowed.toArray(), [[2, 8], [4, 10], [6, 12]]);
+  assert.equal(narrowed.dtype, 'float32');
+  assert.equal(left.add(1).dtype, 'float64');
+  assert.throws(() => left.add(1, { dtype: 'complex64' }), TypeError);
+  assert.throws(() => left.add(1, null), TypeError);
+  assert.throws(() => left.add('1'), TypeError);
+});
+
+test('elementwise broadcasting handles empty dimensions', () => {
+  const empty = NDArray.zeros([0, 3]);
+  const row = NDArray.from([1, 2, 3], [1, 3]);
+  assert.deepEqual(empty.add(row).shape, [0, 3]);
+  assert.equal(empty.add(row).size, 0);
+});
