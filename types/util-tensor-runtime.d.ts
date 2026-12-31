@@ -1,6 +1,7 @@
 import type { NDArray } from './util.d.ts';
 
-export type TensorInput = number | number[] | number[][] | ArrayLike<number> | NDArray | Tensor;
+export type NestedNumberArray = number | NestedNumberArray[];
+export type TensorInput = NestedNumberArray | ArrayLike<number> | NDArray | Tensor;
 export interface TensorTransferDescriptor {
   readonly type: 'crossjs.tensor';
   readonly version: 1;
@@ -8,12 +9,12 @@ export interface TensorTransferDescriptor {
   readonly shape: readonly number[];
   readonly strides: readonly number[];
   readonly offset: number;
-    readonly readonly: boolean;
-    readonly storage: {
+  readonly 'readonly': boolean;
+  readonly storage: {
     readonly type: 'crossjs.numeric-storage';
     readonly version: 1;
     readonly dtype: string;
-    readonly buffer: ArrayBuffer | SharedArrayBuffer;
+    readonly buffer: ArrayBufferLike;
     readonly byteOffset: number;
     readonly length: number;
   };
@@ -37,7 +38,7 @@ export declare class Tensor {
   readonly device: 'cpu';
   get(...indices: number[]): number;
   set(value: number, ...indices: number[]): this;
-  toArray(): number | number[];
+  toArray(): NestedNumberArray;
   toNDArray(options?: { copy?: boolean }): NDArray;
   copy(): Tensor;
   reshape(shape: number[]): Tensor;
