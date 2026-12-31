@@ -19,6 +19,7 @@
 | Initial ledger baseline | — | NOT RUN | Earlier source-only milestones in this working session were not executed locally. Historical CI evidence must be tied to its exact run and SHA; no passing result is inferred. |
 | F-ARCH-017 — Arrow BigInt export range validation | Pending CI for final milestone commit | NOT RUN at authoring time | Added CJS/ESM validation and boundary regression tests. Await the CI run triggered by the resulting PR update. |
 | F-ARCH-018 — Arrow integer descriptor validation | Pending CI for final milestone commit | NOT RUN at authoring time | CJS/ESM reject missing/non-boolean integer signedness and reject uint8clamped metadata unless the physical type is unsigned 8-bit. Regression cases added; await exact-SHA CI. |
+| F-ARCH-019 — Arrow timestamp boundary and semantic coverage | Pending CI for final milestone commit | NOT RUN at authoring time | Added ESM/CJS cases for Date min/max, nulls, unsupported microsecond/timezone metadata and out-of-Date-range payloads. No runtime defect claimed. |
 
 ## CI artifact contents
 
