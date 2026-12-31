@@ -2276,7 +2276,6 @@ Standalone object utilities.
 
 Immutable Hilbert-packed R-tree for static two-dimensional bounding boxes. Bounds use [minX, minY, maxX, maxY].
 
-
 ### Module: `util.protobufjs`
 
 **Module:** `util.protobufjs`
@@ -2290,7 +2289,6 @@ ProtobufJS-compatible Protocol Buffers runtime exposed through CrossJS utilities
 **Source:** `src/util/quadtree.cjs`
 
 A bounded two-dimensional point quadtree. Coordinates are finite numbers; bounds are [minX, minY, maxX, maxY].
-
 
 ### Module: `util.random`
 
@@ -2688,6 +2686,9 @@ The following public utility classes are generated from JSDoc in `src/util/`. Th
 - **NotFoundError** — `util.errors` (`src/util/errors.cjs`)
 - **NotImplementedError** — `util.errors` (`src/util/errors.cjs`)
 - **OutOfBoundsError** — `util.errors` (`src/util/errors.cjs`)
+- **ParseError** — `util.errors` (`src/util/errors.cjs`)
+- **RequestError** — `util.errors` (`src/util/errors.cjs`)
+- **TimeoutError** — `util.errors` (`src/util/errors.cjs`)
 - **PackedRTree** — `util.packed-rtree` (`src/util/packed-rtree.cjs`)
 - **Quadtree** — `util.quadtree` (`src/util/quadtree.cjs`)
 - **RTree** — `util.rtree` (`src/util/rtree.cjs`)
@@ -2891,4 +2892,5 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/table` | types: `./types/util.d.ts`<br>require: `./src/util/table.cjs`<br>import: `./src/util/table.mjs` |
 | `./util/geodesy` | types: `./types/util-geodesy.d.ts`<br>require: `./src/util/geodesy.cjs`<br>import: `./src/util/geodesy.mjs` |
 | `./util/quadtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/quadtree.cjs`<br>import: `./src/util/quadtree.mjs` |
+| `./util/rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/rtree.cjs`<br>import: `./src/util/rtree.mjs` |
 | `./util/packed-rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/packed-rtree.cjs`<br>import: `./src/util/packed-rtree.mjs` |
