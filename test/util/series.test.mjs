@@ -53,9 +53,12 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
     const right = new SeriesClass([10, 30, 40], { index: ['a', 'c', 'd'], dtype: 'float32' });
     const result = left.add(right);
     assert.deepEqual(result.index.toArray(), ['a', 'b', 'c', 'd']);
-    assert.deepEqual(result.toArray().map(value => value === undefined ? 'missing' : value), [11, null, 33, 'missing']);
-    assert.equal(result.nullCount, 1);
-    assert.equal(result.missingCount, 1);
+    assert.deepEqual(result.toArray().map(value => value === undefined ? 'missing' : value), [11, 'missing', 33, 'missing']);
+    assert.equal(result.nullCount, 0);
+    assert.equal(result.missingCount, 2);
+    const alignedNull = left.add(new SeriesClass([5, 6, 7], { index: ['a', 'b', 'c'], dtype: 'float32' }));
+    assert.deepEqual(alignedNull.toArray(), [6, null, 10]);
+    assert.equal(alignedNull.nullCount, 1);
     assert.throws(() => new SeriesClass([1, 2], { index: ['x', 'x'] }).add(new SeriesClass([3], { index: ['x'] })), /unique labels/);
   });
 
@@ -75,6 +78,6 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
     const restored = SeriesClass.fromJSON(series.toJSON());
     assert.deepEqual(restored.toArray(), series.toArray());
     assert.equal(restored.name, 'n');
-    assert.ok(restored.index.equals(new TableIndex(['i', 'j', 'k'])));
+    assert.deepEqual(restored.index.toArray(), ['i', 'j', 'k']);
   });
 }
