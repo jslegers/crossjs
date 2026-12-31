@@ -154,3 +154,17 @@ console.log(geographic, definition.type, CRS.WGS84.code);
 Direct geodetic conversion uses `[longitude, latitude, ellipsoidalHeight]` in degrees by default; pass `{ unit: 'radian' }` for angular radians. `transformCoordinates` instead honors the axis order declared by each CRS: the built-in EPSG:4326 and EPSG:4979 definitions use authority order (latitude, longitude[, height]). Geocentric coordinates are `[x, y, z]` in metres for the built-in definitions. The initial transformation engine supports geographic ↔ geocentric conversions only when datum and ellipsoid definitions match. It does not silently apply datum shifts, projected coordinate operations or grid corrections.
 
 The WKT parser accepts WKT1 and WKT2 CRS root keywords and returns a loss-preserving nested syntax tree. It does not yet resolve arbitrary WKT into executable CRS operations or validate every standard-specific clause. Projection implementations, broad EPSG registry coverage and full PROJ pipeline semantics are follow-on work.
+
+
+## Spatial indexing
+
+The focused `crossjs/util/quadtree` entry provides a fixed-extent 2D point quadtree for chart hit-testing, viewport filtering and planar GIS workloads. Bounds are `[minX, minY, maxX, maxY]`; coordinates must be finite and lie within the initial extent. Insertions return stable point handles, which can be passed to `remove()`. `query()` returns points within an inclusive rectangle, and `find()` returns the nearest point within an optional radius. The index is planar and does not perform longitude wrapping or geodesic distance calculations.
+
+```js
+import { Quadtree } from 'crossjs/util/quadtree';
+const index = new Quadtree([0, 0, 100, 100], { capacity: 8 });
+const marker = index.add(12, 24, { id: 'marker-1' });
+const nearby = index.find(10, 20, 10);
+const visible = index.query([0, 0, 50, 50]);
+index.remove(marker);
+```

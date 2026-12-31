@@ -1191,6 +1191,11 @@
       "types": "./types/util-geodesy.d.ts",
       "require": "./src/util/geodesy.cjs",
       "import": "./src/util/geodesy.mjs"
+    },
+    "./util/quadtree": {
+      "types": "./types/util-spatial.d.ts",
+      "require": "./src/util/quadtree.cjs",
+      "import": "./src/util/quadtree.mjs"
     }
   },
   "sideEffects": false,
