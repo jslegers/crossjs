@@ -56,9 +56,11 @@ jobs:
           prompt-file: .github/prompts/ci-failure-diagnosis.prompt.yml
           file_input: |
             logs: reports/ci-failure.log
-          model: gpt-4.1
+          model: claude-sonnet-4.5
           token: ${{ github.token }}
         env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           COPILOT_GITHUB_TOKEN: ${{ github.token }}
           COPILOT_AUTO_UPDATE: 'false'
 
