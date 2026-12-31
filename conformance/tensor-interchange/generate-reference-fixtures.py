@@ -73,8 +73,7 @@ def build_fixture():
         numpy_case("broadcast", np.broadcast_to(np_vector, (2, 3)), np_vector),
         numpy_case("scalar", np_scalar, np_scalar),
         numpy_case("empty", np_empty, np_empty),
-        numpy_case("negative-stride", np_base[:, ::-1], np_base, supported=False,
-                   reason="CrossJS NDArray does not support negative strides"),
+        numpy_case("negative-stride", np_base[:, ::-1], np_base),
     ]
     torch_cases = [
         torch_case("contiguous", torch_base, torch_base),
