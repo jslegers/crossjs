@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 164.
+Public API entries: 166.
 
 ### Function: `decompressBzip2`
 
@@ -1602,6 +1602,20 @@ A bounded two-dimensional point quadtree. Coordinates are finite numbers; bounds
 **Source:** `src/util/random.cjs`
 
 Standalone random utilities.
+
+### Class: `RTree`
+
+**Module:** `util.rtree`
+**Source:** `src/util/rtree.cjs`
+
+Dynamic two-dimensional R-tree for axis-aligned bounding boxes. Bounds are [minX, minY, maxX, maxY].
+
+### Class: `PackedRTree`
+
+**Module:** `util.packed-rtree`
+**Source:** `src/util/packed-rtree.cjs`
+
+Immutable Hilbert-packed R-tree for static two-dimensional bounding boxes. Bounds use [minX, minY, maxX, maxY].
 
 ### Class: `RTree`
 
