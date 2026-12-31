@@ -58,6 +58,8 @@ test('coordinate transformation requires compatible datum and supported CRS pair
   const back = transformCoordinates(xyz, CRS.WGS84_GEOCENTRIC, CRS.WGS84_3D);
   assert.ok(Math.abs(back[0] - 50.8503) < 1e-9);
   assert.ok(Math.abs(back[1] - 4.3517) < 1e-9);
-  assert.equal(transformCoordinates([50.8503, 4.3517], CRS.WGS84, CRS.WGS84_GEOCENTRIC).length, 3);\n  assert.throws(() => transformCoordinates([91, 0], CRS.WGS84, CRS.WGS84_GEOCENTRIC), RangeError);
-  assert.throws(() => transformCoordinates([2, 1, 3], CRS.WGS84, createGeocentricCRS({ datum: 'other' })), RangeError);\n  assert.throws(() => transformCoordinates([2, 1, 3], CRS.WGS84, createGeocentricCRS({ linearUnit: 'foot', datum: CRS.WGS84.datum })), RangeError);
+  assert.equal(transformCoordinates([50.8503, 4.3517], CRS.WGS84, CRS.WGS84_GEOCENTRIC).length, 3);
+  assert.throws(() => transformCoordinates([91, 0], CRS.WGS84, CRS.WGS84_GEOCENTRIC), RangeError);
+  assert.throws(() => transformCoordinates([2, 1, 3], CRS.WGS84, createGeocentricCRS({ datum: 'other' })), RangeError);
+  assert.throws(() => transformCoordinates([2, 1, 3], CRS.WGS84, createGeocentricCRS({ linearUnit: 'foot', datum: CRS.WGS84.datum })), RangeError);
 });
