@@ -47,7 +47,8 @@ class Tensor {
       if (!Number.isSafeInteger(size)) throw new RangeError('Transformers.js tensor size exceeds the safe integer range');
     }
     if (data.length !== size) throw new RangeError('Transformers.js tensor data length does not match dimensions');
-    return Tensor.from(data, value.dims, { dtype: value.type, copy: options.copy !== false });
+    const input = options.copy === false || !ArrayBuffer.isView(data) ? data : new data.constructor(data);
+    return Tensor.from(input, value.dims, { dtype: value.type, copy: false });
   }
   static zeros(shape, options) { return new Tensor(NDArray.zeros(shape, options)); }
   static ones(shape, options) { return new Tensor(NDArray.ones(shape, options)); }
