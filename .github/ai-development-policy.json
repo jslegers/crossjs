@@ -9,7 +9,9 @@
     "automatedWorkflows": [
       ".github/workflows/ai-quality-review.yml",
       ".github/workflows/ai-ci-diagnosis.yml"
-    ]
+    ],
+    "copilotAccessStatus": "blocked_on_first_live_run_by_github_policy_access_denied",
+    "copilotAccessResolution": "Enable GitHub Copilot CLI in https://github.com/settings/copilot or have the organization administrator enable the required policy; confirm active Copilot entitlement."
   },
   "workflow": {
     "productionBranch": "main",
