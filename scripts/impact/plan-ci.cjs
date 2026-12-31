@@ -277,16 +277,24 @@ function classifyPath(input, catalog, packageJson) {
     };
   }
   if (/^src\/util\//.test(file)) {
+    const knownUtilityPath =
+      /\/(?:storage|dtype|nd-array|column|table|series)\.(?:cjs|mjs)$/.test(file) ||
+      /^src\/util\/ml\//.test(file) ||
+      /\/(?:arrow|parquet)(?:\.|\/)/i.test(file) ||
+      generatedRelationsFor(file).length > 0;
+    if (!knownUtilityPath) {
+      return { ...result, tier: 'T3', jobs: JOBS, reason: 'Utility source has no verified dependency-impact rule yet; full validation required.' };
+    }
     const jobs = ['node', 'browsers', 'runtimes', 'cloudflare-worker'];
-    if (/\/(?:storage|dtype|nd-array|column|table|series)(?:\.|\/)/.test(file) || /arrow/i.test(file)) {
+    if (/\/(?:storage|dtype|nd-array|column|table|series)\.(?:cjs|mjs)$/.test(file) || /\/(?:arrow|parquet)(?:\.|\/)/i.test(file)) {
       jobs.push('apache-arrow-runtime', 'pyarrow-runtime');
     }
-    if (/\/ml\//.test(file) || /\/tensor/.test(file)) jobs.push('transformersjs-runtime');
+    if (/^src\/util\/ml\//.test(file) || /\/tensor\.(?:cjs|mjs)$/.test(file)) jobs.push('transformersjs-runtime');
     return {
       ...result,
       tier: 'T3',
       jobs,
-      reason: 'Shared utility source can affect multiple platforms; include relevant data-interchange or ML interoperability jobs.'
+      reason: 'Verified utility dependency rule matched; validate affected platforms and relevant interoperability boundaries.'
     };
   }
   if (/^test\/(?:node|util|io|runtime|crypto|compat|vendor)\//.test(file)) {

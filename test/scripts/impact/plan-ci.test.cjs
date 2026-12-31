@@ -202,3 +202,9 @@ test('dtype and NDArray foundation changes select Tensor/ML interoperability thr
     assert.ok(plan.selectedJobs.includes('transformersjs-runtime'), file + ' must select Transformers.js through Tensor/ML dependants');
   }
 });
+
+test('unmapped utility source paths fail closed until dependency graph coverage exists', () => {
+  const plan = buildPlan(['src/util/geodesy.cjs'], { catalog, ...impactMetadata });
+  assert.equal(plan.fallback, true);
+  assert.deepEqual(plan.selectedJobs, JOBS);
+});
