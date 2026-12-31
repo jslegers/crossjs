@@ -110,6 +110,7 @@ Acceptance:
 | F-ARCH-002 / F-ARCH-006 | P2 | CJS and ESM utility-root loading strategies differ | Open; measure before changing |
 | F-ARCH-004 | P1 | Readonly guards can be bypassed through exposed backing memory | Open contract clarification |
 | F-ARCH-005 | P2 | Declaration/runtime parity audit is scoped to one browser util root | Known audit limitation |
+| F-ARCH-008 | P1 | ValueColumn.slice() dropped readonly on Arrow-imported value columns | Fixed in source; tests not yet run |
 | F-ARCH-003 | Closed | Audit strategy's stale PR #193 reference | Corrected |
 
 ## Operating constraints
