@@ -89,3 +89,33 @@ optional('Transformers.js runtime: int32 tensors preserve dtype, scalar shape an
   assert.deepEqual(emptyRoundTrip.dims, [0, 2]);
   assert.deepEqual(emptyRoundTrip.tolist(), []);
 });
+
+
+optional('Transformers.js runtime: declared dtype must match typed-array storage', () => {
+  assert.throws(
+    () => CrossTensor.fromTransformersJS({
+      type: 'int32',
+      data: new Float32Array([1, 2]),
+      dims: [2],
+      location: 'cpu'
+    }),
+    /type does not match/
+  );
+  assert.throws(
+    () => CrossTensor.fromTransformersJS({
+      type: 'float32',
+      data: new Int32Array([1, 2]),
+      dims: [2],
+      location: 'cpu'
+    }),
+    /type does not match/
+  );
+  const converted = CrossTensor.fromTransformersJS({
+    type: 'int32',
+    data: [1, 2],
+    dims: [2],
+    location: 'cpu'
+  });
+  assert.equal(converted.dtype, 'int32');
+  assert.deepEqual(converted.toArray(), [1, 2]);
+});
