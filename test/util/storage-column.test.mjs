@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { NumericStorage, NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType, promoteNumericDTypes, canCastNumericDType, castNumericArray } from '../../src/util/storage.mjs';
 import { Column } from '../../src/util/column.mjs';
@@ -692,5 +693,66 @@ test('Column.astype preserves null validity separately from NaN in ESM and CJS',
     assert.equal(Number.isNaN(converted.get(2)), true);
     assert.equal(converted.nullCount, 1);
     assert.throws(() => source.astype('int32', { casting: 'same-kind' }), /cannot cast float32 to int32/);
+  }
+});
+
+
+test('numeric casting agrees with independent NumPy dtype-level reference fixtures', () => {
+  const fixture = JSON.parse(readFileSync(new URL('../../conformance/numeric-casting/reference-fixtures.json', import.meta.url), 'utf8'));
+  assert.equal(fixture.reference.ecosystem, 'NumPy');
+  for (const { source, target, casting, expected } of fixture.cases) {
+    assert.equal(canCastNumericDType(source, target, casting), expected, source + ' -> ' + target + ' (' + casting + ')');
+    assert.equal(commonjsDType.canCastNumericDType(source, target, casting), expected, 'CommonJS: ' + source + ' -> ' + target + ' (' + casting + ')');
+  }
+});
+
+test('Column distinguishes null, missing and NaN through views, mutation and casting', () => {
+  for (const C of [Column, commonjsColumn]) {
+    const source = C.from([1, null, undefined, NaN], { dtype: 'float32', name: 'sample' });
+    assert.equal(source.get(1), null);
+    assert.equal(source.get(2), undefined);
+    assert.equal(Number.isNaN(source.get(3)), true);
+    assert.equal(source.nullCount, 1);
+    assert.equal(source.missingCount, 1);
+    assert.deepEqual(source.slice(1, 4).toArray().slice(0, 2), [null, undefined]);
+    assert.throws(() => source.toNDArray(), /null or missing values/);
+    const converted = source.astype('float64', { casting: 'safe' });
+    assert.equal(converted.dtype, 'float64');
+    assert.equal(converted.get(1), null);
+    assert.equal(converted.get(2), undefined);
+    assert.equal(Number.isNaN(converted.get(3)), true);
+    assert.equal(converted.nullCount, 1);
+    assert.equal(converted.missingCount, 1);
+    converted.set(1, undefined);
+    converted.set(2, null);
+    assert.equal(converted.get(1), undefined);
+    assert.equal(converted.get(2), null);
+    assert.equal(converted.nullCount, 1);
+    assert.equal(converted.missingCount, 1);
+    const restored = C.fromJSON(JSON.parse(JSON.stringify(source.toJSON())));
+    assert.deepEqual(restored.toArray().slice(0, 3), [1, null, undefined]);
+    assert.equal(Number.isNaN(restored.get(3)), true);
+  }
+});
+
+test('Table preserves null, missing and NaN independently and rejects lossy Arrow export', () => {
+  for (const T of [Table, commonjsTable]) {
+    const source = T.fromRows([
+      { value: 1 }, { value: null }, { value: undefined }, { value: NaN }
+    ], { dtypes: { value: 'float32' } });
+    const column = source.column('value');
+    assert.equal(column.nullCount, 1);
+    assert.equal(column.missingCount, 1);
+    assert.equal(source.get(1, 'value'), null);
+    assert.equal(source.get(2, 'value'), undefined);
+    assert.equal(Number.isNaN(source.get(3, 'value')), true);
+    assert.equal(source.slice(1, 3).column('value').missingCount, 1);
+    assert.equal(source.filter(row => row.value !== 1).column('value').missingCount, 1);
+    const roundTrip = T.fromJSON(JSON.parse(JSON.stringify(source.toJSON())));
+    assert.deepEqual(roundTrip.column('value').toArray().slice(0, 3), [1, null, undefined]);
+    assert.equal(Number.isNaN(roundTrip.get(3, 'value')), true);
+    assert.throws(() => source.toArrowBuffers(), /cannot preserve missing values/);
+    assert.throws(() => source.toArrowChunkedBuffers(), /cannot preserve missing values/);
+    assert.throws(() => source.toArrowRecordBatches(), /cannot preserve missing values/);
   }
 });
