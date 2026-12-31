@@ -1,13 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import {
-  Float32,
-  Utf8,
-  Vector,
-  makeData,
-  vectorFromArray
-} from 'apache-arrow';
+let Arrow;
+try {
+  Arrow = await import('apache-arrow');
+} catch (error) {
+  if (error?.code !== 'ERR_MODULE_NOT_FOUND' && error?.code !== 'MODULE_NOT_FOUND') throw error;
+}
+
+const { Float32, Utf8, Vector, makeData, vectorFromArray } = Arrow || {};
+const optional = Arrow ? test : test.skip;
 import { Table } from '../../src/util/table.mjs';
 
 const require = createRequire(import.meta.url);
@@ -66,7 +68,7 @@ function descriptorFromArrowFloat32(vector, name = 'value') {
   };
 }
 
-test('Apache Arrow JS consumes CrossJS float32 buffers and validity without changing NaN', () => {
+optional('Apache Arrow JS consumes CrossJS float32 buffers and validity without changing NaN', () => {
   for (const T of [Table, commonjsTable]) {
     const source = T.fromRows([
       { value: 1 },
@@ -86,7 +88,7 @@ test('Apache Arrow JS consumes CrossJS float32 buffers and validity without chan
   }
 });
 
-test('CrossJS imports a sliced Apache Arrow JS vector with a non-zero offset', () => {
+optional('CrossJS imports a sliced Apache Arrow JS vector with a non-zero offset', () => {
   const external = new Vector([makeData({
     type: new Float32(),
     data: new Float32Array([99, 1, 0, NaN, 99]),
@@ -105,7 +107,7 @@ test('CrossJS imports a sliced Apache Arrow JS vector with a non-zero offset', (
   assert.equal(column.nullCount, 1);
 });
 
-test('CrossJS and Apache Arrow JS agree on UTF-8 values and validity buffers', () => {
+optional('CrossJS and Apache Arrow JS agree on UTF-8 values and validity buffers', () => {
   const external = vectorFromArray(['alpha', null, 'λ/geo'], new Utf8());
   const data = external.data[0];
   const descriptor = {
@@ -152,7 +154,7 @@ test('CrossJS and Apache Arrow JS agree on UTF-8 values and validity buffers', (
   assert.deepEqual(Array.from({ length: vector.length }, (_, i) => vector.get(i)), ['alpha', null, 'λ/geo']);
 });
 
-test('CrossJS chunked columns and record batches are consumable as independent Arrow JS vectors', () => {
+optional('CrossJS chunked columns and record batches are consumable as independent Arrow JS vectors', () => {
   const source = Table.fromRows([
     { value: 1 },
     { value: null },
