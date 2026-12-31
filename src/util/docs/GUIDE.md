@@ -36,6 +36,7 @@ The package also provides aggregate and lazy utility entry points. Prefer focuse
 | Collections | `crossjs/util/collections` | Lists, maps, sets, stacks and ordered collections |
 | Bytes and encoding | `crossjs/util/bytes` | Work with byte buffers and binary data |
 | Numerical storage and columns | `crossjs/util/storage`, `crossjs/util/column`, `crossjs/util/nd-array` | Share typed backing memory between arrays and nullable columns |
+| Geodesy and coordinate references | `crossjs/util/geodesy` | Ellipsoids, CRS metadata, WKT and geodetic/geocentric conversions |
 | I/O | `crossjs/util/io` | CSV, ZIP, checksums and supported compression operations |
 | Cryptography adapters | `crossjs/util/crypto` | Adapt a host Web Crypto provider without reimplementing primitives |
 | Runtime helpers | `crossjs/util/runtime` | VirtualFS, package metadata and selected runtime services |
