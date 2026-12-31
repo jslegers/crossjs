@@ -216,6 +216,7 @@
       "import": "./src/node/stream.mjs"
     },
     "./node/process": {
+      "types": "./types/node/process.d.ts",
       "require": "./src/node/process.cjs",
       "import": "./src/node/process.mjs"
     },
@@ -235,6 +236,7 @@
       "import": "./src/node/os.mjs"
     },
     "./node/string-decoder": {
+      "types": "./types/node/string-decoder.d.ts",
       "require": "./src/node/string-decoder.cjs",
       "import": "./src/node/string-decoder.mjs"
     },
@@ -549,6 +551,7 @@
       "import": "./src/web/core-js.mjs"
     },
     "./node/diagnostics-channel": {
+      "types": "./types/node/diagnostics-channel.d.ts",
       "require": "./src/node/diagnostics-channel.cjs",
       "import": "./src/node/diagnostics-channel.mjs"
     },
@@ -715,6 +718,7 @@
       "import": "./src/es/*.mjs"
     },
     "./node/*": {
+      "types": "./types/node/*.d.ts",
       "require": "./src/node/*.cjs",
       "import": "./src/node/*.mjs"
     },
