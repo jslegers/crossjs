@@ -37,7 +37,7 @@ const shared = {
   'util/timing': [['deferred', 'debounce', 'throttle', 'withTimeout']],
   'util/collections': [['ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet']], 'util/traits': [['defineTrait', 'implementTrait', 'isTrait', 'assertTrait']],
   'util/dtype': [['NUMERIC_DTYPES', 'DTYPE_INFO', 'getDTypeInfo', 'isNumericDType', 'dtypeForTypedArray', 'inferNumericDType']],
-  'util/storage': [['NumericStorage', 'NUMERIC_STORAGE_DTYPES']],
+  'util/storage': [['NumericStorage', 'NUMERIC_STORAGE_DTYPES', 'NUMERIC_DTYPES', 'DTYPE_INFO', 'getDTypeInfo', 'isNumericDType', 'dtypeForTypedArray', 'inferNumericDType']],
   'util/column': [['Column']],
   'util/nd-array': [['NDArray', 'NDARRAY_DTYPES']],
   'util/table': [['Table']],
