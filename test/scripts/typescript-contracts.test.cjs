@@ -22,13 +22,13 @@ test('resolves wildcard declaration targets for concrete package subpaths', () =
   assert.deepEqual(wildcardTypeTargets(exportsMap, './util/runtime/worker'), ['./types/runtime.d.ts']);
 });
 
-test('requires declaration contracts for every ES, Web-polyfill and util export', () => {
+test('requires declaration contracts for every ES, Node, Web-polyfill and util export', () => {
   assert.equal(isRequiredScope('./es/array-at'), true);
   assert.equal(isRequiredScope('./web/polyfills/fetch'), true);
   assert.equal(isRequiredScope('./node/process'), true);
   assert.equal(isRequiredScope('./util'), true);
   assert.equal(isRequiredScope('./util/series'), true);
-  assert.equal(isRequiredScope('./node/http'), false);
+  assert.equal(isRequiredScope('./node/http'), true);
   const inventory = buildInventory({
     exports: {
       './es/array-at': { import: './src/es/array-at.mjs' },
@@ -43,9 +43,9 @@ test('requires declaration contracts for every ES, Web-polyfill and util export'
   assert.equal(inventory.rows.length, 4);
   assert.deepEqual(inventory.declarations, [
     './types/es/array-at.d.ts',
+    './types/node/process.d.ts',
     './types/util.d.ts',
-    './types/web-polyfills/fetch.d.ts',
-    './types/node/process.d.ts'
+    './types/web-polyfills/fetch.d.ts'
   ]);
 });
 
