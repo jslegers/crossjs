@@ -12,6 +12,11 @@ import numpy as np
 import torch
 
 
+def json_number(value):
+    value = float(value)
+    return int(value) if value.is_integer() else value
+
+
 def numpy_case(name, array, storage, supported=True, reason=None):
     base_pointer = storage.__array_interface__["data"][0]
     offset = ((array.__array_interface__["data"][0] - base_pointer) // array.dtype.itemsize
@@ -21,8 +26,8 @@ def numpy_case(name, array, storage, supported=True, reason=None):
         "shape": list(array.shape),
         "strides": [int(value // array.dtype.itemsize) for value in array.strides],
         "offset": int(offset),
-        "storage": [float(value) for value in storage.reshape(-1)],
-        "values": [float(value) for value in array.reshape(-1)],
+        "storage": [json_number(value) for value in storage.reshape(-1)],
+        "values": [json_number(value) for value in array.reshape(-1)],
         "contiguous": bool(array.flags.c_contiguous),
         "dtype": str(array.dtype),
         "crossjsSupported": supported,
@@ -38,8 +43,8 @@ def torch_case(name, tensor, storage):
         "shape": list(tensor.shape),
         "strides": list(tensor.stride()),
         "offset": int(tensor.storage_offset()),
-        "storage": [float(value) for value in storage.reshape(-1).tolist()],
-        "values": [float(value) for value in tensor.reshape(-1).tolist()],
+        "storage": [json_number(value) for value in storage.reshape(-1).tolist()],
+        "values": [json_number(value) for value in tensor.reshape(-1).tolist()],
         "contiguous": bool(tensor.is_contiguous()),
         "dtype": str(tensor.dtype).replace("torch.", ""),
         "crossjsSupported": True,
