@@ -836,8 +836,8 @@
         "directory": "built-ins/Iterator/prototype/join",
         "target": "Iterator.prototype",
         "key": "join"
-      }
+      },
+      "rootFeature": false
     }
   ]
-},
-      "rootFeature": false
+}
