@@ -55,6 +55,7 @@ class Tensor {
   get data() { return this.array.data; }
   get storage() { return this.array.storage; }
   get device() { return 'cpu'; }
+  get readonly() { return this.array.readonly; }
 
   get(...indices) { return this.array.get(...indices); }
   set(value, ...indices) { this.array.set(value, ...indices); return this; }
@@ -86,6 +87,7 @@ class Tensor {
         shape: Array.from(this.shape),
         strides: Array.from(this.strides),
         offset: this.offset,
+        readonly: this.readonly,
         storage: descriptor
       }),
       transferList
