@@ -48,3 +48,24 @@ test('broadcast views validate their reachable storage rather than logical eleme
   // A zero stride repeats valid storage; stride 2 makes the last element unreachable.
   assert.throws(() => new NDArray(new Float32Array([1, 2]), [2, 2], { strides: [0, 2] }), RangeError);
 });
+
+test('axis reductions support strided views and keepdims', () => {
+  const values = NDArray.from([[1, 2, 3], [4, 5, 6]], [2, 3]);
+  assert.deepEqual(values.sum(0).toArray(), [5, 7, 9]);
+  assert.deepEqual(values.sum(1).toArray(), [6, 15]);
+  assert.deepEqual(values.mean(0).toArray(), [2.5, 3.5, 4.5]);
+  assert.deepEqual(values.min(1, { keepdims: true }).toArray(), [[1], [4]]);
+  assert.deepEqual(values.max(0, { keepdims: true }).toArray(), [[4, 5, 6]]);
+  assert.deepEqual(values.transpose().sum(1).toArray(), [5, 7, 9]);
+  assert.equal(values.sum(), 21);
+  assert.throws(() => values.sum(2), RangeError);
+});
+
+test('matrix multiplication handles transposed and sliced storage views', () => {
+  const left = NDArray.from([[1, 2, 3], [4, 5, 6]], [2, 3]);
+  const right = NDArray.from([[7, 8], [9, 10], [11, 12]], [3, 2]);
+  assert.deepEqual(left.matmul(right).toArray(), [[58, 64], [139, 154]]);
+  assert.deepEqual(left.matmul(right.transpose().transpose()).toArray(), [[58, 64], [139, 154]]);
+  assert.throws(() => left.matmul(left), RangeError);
+  assert.throws(() => left.matmul(NDArray.from([1, 2, 3], [3])), TypeError);
+});
