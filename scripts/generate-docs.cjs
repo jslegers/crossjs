@@ -4,10 +4,12 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const db = require(path.join(root, 'compatibility.json'));
 const sourceRoot = path.join(root, 'src');
+const generatedBundles = new Set(['util/io/gltf/index.cjs']);
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const p = path.join(dir, entry.name);
-    return entry.isDirectory() ? walk(p) : /\.cjs$/.test(entry.name) ? [p] : [];
+    const relative = path.relative(sourceRoot, p).split(path.sep).join('/');
+    return entry.isDirectory() ? walk(p) : entry.isFile() && /\.cjs$/.test(entry.name) && !generatedBundles.has(relative) ? [p] : [];
   });
 }
 function clean(block) {
@@ -15,7 +17,8 @@ function clean(block) {
 }
 function parseBlock(block, file) {
   const lines = clean(block).split('\n');
-  const tags = {};
+  // JSDoc tag names such as `constructor` collide with Object.prototype on plain objects.
+  const tags = Object.create(null);
   const body = [];
   let current = null;
   for (const line of lines) {

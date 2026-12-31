@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 155.
+Public API entries: 157.
 
 ### Function: `decompressBzip2`
 
@@ -1515,6 +1515,12 @@ Encode text as UTF-8 bytes.
 - `{object} [options]`
 
 **Returns:** {Uint8Array}
+### Module: `util.io.gltf`
+
+**Module:** `util.io.gltf`
+**Source:** `src/util/io/gltf.cjs`
+
+Cesium-compatible glTF parsing and transformation utilities.
 ### Module: `util.ml`
 
 **Module:** `util.ml`
@@ -1558,6 +1564,12 @@ Create a unary accessor for a property path.
 **Source:** `src/util/object.cjs`
 
 Standalone object utilities.
+### Module: `util.protobufjs`
+
+**Module:** `util.protobufjs`
+**Source:** `src/util/protobufjs.cjs`
+
+ProtobufJS-compatible Protocol Buffers runtime exposed through CrossJS utilities.
 ### Module: `util.random`
 
 **Module:** `util.random`

@@ -40,26 +40,26 @@
     "!src/node/canvas/build/"
   ],
   "scripts": {
-    "build": "npm run build:urlpattern-polyfill && node scripts/build.cjs",
-    "test": "npm run build:urlpattern-polyfill && npm run test:generated && npm run test:vendor && npm run test:util && npm run test:io && npm run test:runtime-features && npm run test:node && npm run test:crypto && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
-    "test:node": "npm run build:urlpattern-polyfill && node scripts/run-node-tests.cjs regression",
-    "test:node-parity": "npm run build:urlpattern-polyfill && node scripts/run-node-tests.cjs parity",
-    "test:esm": "npm run build:urlpattern-polyfill && node scripts/test-esm-graph.cjs",
+    "build": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/build.cjs",
+    "test": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && npm run test:generated && npm run test:vendor && npm run test:util && npm run test:io && npm run test:runtime-features && npm run test:node && npm run test:crypto && npm run test:node-parity && npm run test:esm && npm run test:web && npm run test:compat && npm run test:api && npm run test:traceability && npm run test:examples",
+    "test:node": "npm run build:urlpattern-polyfill && npm run build:gltf && node scripts/run-node-tests.cjs regression",
+    "test:node-parity": "npm run build:urlpattern-polyfill && npm run build:gltf && node scripts/run-node-tests.cjs parity",
+    "test:esm": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/test-esm-graph.cjs",
     "test:test262": "node conformance/run-test262.cjs",
     "test:wpt": "node conformance/run-wpt.cjs",
-    "test:browser": "node conformance/run-browser.cjs",
+    "test:browser": "npm run build:protobufjs && npm run build:gltf && node conformance/run-browser.cjs",
     "test:bundle": "npm run build && node scripts/test-bundle.cjs",
     "report:compatibility": "node conformance/report.cjs",
     "test:compat": "node scripts/validate-compatibility.cjs",
     "lint": "node scripts/check-syntax.cjs",
-    "docs": "node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs && node scripts/generate-example-docs.cjs",
-    "prepack": "npm run build:urlpattern-polyfill && npm run docs && npm run test:api && node scripts/build-webrtc.cjs && node scripts/fetch-webrtc-binaries.cjs --target=all && node scripts/fetch-dawn-binaries.cjs",
+    "docs": "npm run build:gltf && npm run build:protobufjs && node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs && node scripts/generate-example-docs.cjs",
+    "prepack": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && npm run docs && npm run test:api && node scripts/build-webrtc.cjs && node scripts/fetch-webrtc-binaries.cjs --target=all && node scripts/fetch-dawn-binaries.cjs",
     "suites:fetch": "node conformance/fetch-suites.cjs",
     "verify:release": "node conformance/report.cjs --gate",
-    "test:web": "npm run build:urlpattern-polyfill && node --test test/web/*.test.cjs test/web/*.test.mjs",
+    "test:web": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node --test test/web/*.test.cjs test/web/*.test.mjs",
     "bench:performance": "node bench/performance.cjs",
     "docs:check": "npm run docs:verify && npm run test:api && npm run test:traceability",
-    "test:api": "npm run build:urlpattern-polyfill && node scripts/check-api.cjs",
+    "test:api": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/check-api.cjs",
     "test:coverage": "c8 npm test",
     "test:quality": "npm run lint && npm run test:api && npm run test:traceability && npm run test:coverage",
     "setup:hooks": "node scripts/setup-hooks.cjs",
@@ -79,32 +79,34 @@
     "bench:web:summarize": "node bench/web/summarize-ci.mjs",
     "examples:web": "npm run build:urlpattern-polyfill && node src/web/examples/01-install-all.mjs && node src/web/examples/03-dom-min.mjs && node src/web/examples/04-streams-formdata.mjs && node src/web/examples/05-wasm-wasi.mjs && node src/web/examples/06-broadcast-locks.mjs",
     "examples:runtime": "node src/util/examples/01-selective-install.mjs && node src/util/examples/02-virtual-fs.mjs && node src/util/examples/03-persistent-snapshot.mjs && node src/util/examples/05-cli-runner.mjs && node src/util/examples/06-crypto-and-compression.mjs && node src/util/examples/07-version-ranges.mjs && node src/util/examples/08-virtual-fs-links-and-metadata.mjs && node src/util/examples/09-virtual-fs-descriptors-and-watchers.mjs && node src/util/examples/10-fs-adapter.mjs && node src/util/examples/11-runtime-helpers.mjs",
-    "test:examples": "npm run examples:es && npm run examples:node && npm run examples:web && npm run examples:runtime && npm run examples:util",
-    "test:coverage-unit": "node scripts/run-coverage-tests.cjs",
-    "test:runtimes": "npm run build:urlpattern-polyfill && node scripts/runtimes/run-matrix.mjs",
+    "test:examples": "npm run build:gltf && npm run examples:es && npm run examples:node && npm run examples:web && npm run examples:runtime && npm run examples:util",
+    "test:coverage-unit": "npm run build:gltf && node scripts/run-coverage-tests.cjs",
+    "test:runtimes": "npm run build:urlpattern-polyfill && npm run build:gltf && node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
-    "generate": "node scripts/build-util-vendor.cjs && node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-feature-registry.cjs && node scripts/generate-util-export-map.cjs && node scripts/generate-esm.cjs",
-    "test:generated": "node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-feature-registry.cjs --check && node scripts/generate-util-export-map.cjs --check && node scripts/generate-esm.cjs --check && node --test test/scripts/verify-generated-docs.test.cjs && npm run docs:verify",
+    "generate": "node scripts/build-util-vendor.cjs && node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-feature-registry.cjs && node scripts/build-gltf.mjs && node scripts/generate-util-export-map.cjs && node scripts/generate-esm.cjs && node scripts/build-protobufjs.mjs",
+    "test:generated": "node scripts/build-gltf.mjs && npm run build:protobufjs && node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-feature-registry.cjs --check && node scripts/generate-util-export-map.cjs --check && node scripts/generate-esm.cjs --check && node --test test/scripts/verify-generated-docs.test.cjs && npm run docs:verify && node scripts/build-protobufjs.mjs --check && node scripts/build-gltf.mjs --check",
     "bench": "node bench/suite.mjs",
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
     "bench:web:compare:node": "node bench/web/compare.mjs",
     "report:quality": "node scripts/generate-quality-report.cjs",
-    "test:runtime-features": "npm run build:urlpattern-polyfill && node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs test/lazy-root.test.cjs",
-    "test:util": "node scripts/run-util-tests.cjs",
+    "test:runtime-features": "npm run build:urlpattern-polyfill && npm run build:gltf && node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs test/lazy-root.test.cjs",
+    "test:util": "npm run build:gltf && node scripts/run-util-tests.cjs",
     "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
-    "test:io": "node --test test/io/*.test.mjs",
-    "test:vendor": "npm run build:postgres-runtime && node --test test/vendor-boundaries.test.mjs test/postgres-isolation.test.mjs",
+    "test:io": "npm run build:gltf && node --test test/io/*.test.mjs",
+    "test:vendor": "npm run build:gltf && npm run build:postgres-runtime && node --test test/vendor-boundaries.test.mjs test/postgres-isolation.test.mjs",
     "build:canvas": "node src/node/canvas/build.cjs",
     "test:canvas-native": "node --test test/native/canvas-cairo.mjs",
     "docs:components": "node scripts/generate-component-docs.cjs",
     "examples:es": "node src/es/examples/01-polyfills.mjs",
     "examples:node": "node src/node/examples/02-node-apis.mjs",
     "examples:bigeasy": "node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
-    "test:crypto": "node --test test/node-crypto.test.mjs",
+    "test:crypto": "npm run build:gltf && node --test test/node-crypto.test.mjs",
     "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs",
     "build:postgres-runtime": "node scripts/build-postgres-runtime.mjs",
-    "build:urlpattern-polyfill": "node scripts/build-urlpattern-polyfill.mjs"
+    "build:urlpattern-polyfill": "node scripts/build-urlpattern-polyfill.mjs",
+    "build:protobufjs": "node scripts/build-protobufjs.mjs",
+    "build:gltf": "node scripts/build-gltf.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -1069,6 +1071,54 @@
       "types": "./types/node-stream-web.d.ts",
       "require": "./src/node/stream-web.cjs",
       "import": "./src/node/stream-web.mjs"
+    },
+    "./util/protobufjs": {
+      "types": "./src/util/protobufjs/upstream/index.d.ts",
+      "browser": "./src/util/protobufjs/index.browser.mjs",
+      "require": "./src/util/protobufjs/index.cjs",
+      "import": "./src/util/protobufjs/index.mjs"
+    },
+    "./util/protobufjs/light": {
+      "types": "./src/util/protobufjs/upstream/light.d.ts",
+      "browser": "./src/util/protobufjs/light.browser.mjs",
+      "require": "./src/util/protobufjs/light.cjs",
+      "import": "./src/util/protobufjs/light.mjs"
+    },
+    "./util/protobufjs/minimal": {
+      "types": "./src/util/protobufjs/upstream/minimal.d.ts",
+      "browser": "./src/util/protobufjs/minimal.browser.mjs",
+      "require": "./src/util/protobufjs/minimal.cjs",
+      "import": "./src/util/protobufjs/minimal.mjs"
+    },
+    "./util/protobufjs/ext/descriptor": {
+      "types": "./src/util/protobufjs/upstream/ext/descriptor.d.ts",
+      "browser": "./src/util/protobufjs/descriptor.browser.mjs",
+      "require": "./src/util/protobufjs/descriptor.cjs",
+      "import": "./src/util/protobufjs/descriptor.mjs"
+    },
+    "./util/protobufjs/ext/protojson": {
+      "types": "./src/util/protobufjs/upstream/ext/protojson.d.ts",
+      "browser": "./src/util/protobufjs/protojson.browser.mjs",
+      "require": "./src/util/protobufjs/protojson.cjs",
+      "import": "./src/util/protobufjs/protojson.mjs"
+    },
+    "./util/protobufjs/ext/textformat": {
+      "types": "./src/util/protobufjs/upstream/ext/textformat.d.ts",
+      "browser": "./src/util/protobufjs/textformat.browser.mjs",
+      "require": "./src/util/protobufjs/textformat.cjs",
+      "import": "./src/util/protobufjs/textformat.mjs"
+    },
+    "./util/protobufjs/ext/debug": {
+      "types": "./src/util/protobufjs/debug.d.ts",
+      "browser": "./src/util/protobufjs/debug.browser.mjs",
+      "require": "./src/util/protobufjs/debug.cjs",
+      "import": "./src/util/protobufjs/debug.mjs"
+    },
+    "./util/io/gltf": {
+      "types": "./src/util/io/gltf/index.d.ts",
+      "browser": "./src/util/io/gltf/index.browser.mjs",
+      "require": "./src/util/io/gltf/index.cjs",
+      "import": "./src/util/io/gltf/index.mjs"
     }
   },
   "sideEffects": false,

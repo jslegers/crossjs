@@ -243,3 +243,11 @@ CrossJS does not implement cryptographic algorithms in JavaScript. util/crypto c
 Base64 byte encoding and decoding are shared in util/bytes and reused by the Web atob/btoa polyfills and Node Buffer compatibility layer. Their adapters retain their own input validation rules while delegating the byte codec.
 
 The Web TextDecoder and Node StringDecoder UTF-8 paths remain separate for now: their malformed-sequence replacement, fatal-mode, BOM and streaming contracts are not identical. They should only be unified behind a shared decoder after conformance tests prove that the observable behavior remains equivalent.
+
+## Protocol Buffers compatibility
+
+The `crossjs/util` aggregate exposes the complete ProtobufJS-compatible runtime as the `protobufjs` namespace. The dedicated `crossjs/util/protobufjs` subpath preserves the upstream package's full-build API; `/light` and `/minimal` retain the corresponding reduced entry points, and the descriptor, ProtoJSON and text-format extensions have matching `/ext/*` subpaths. The upstream implementation and declaration surfaces are retained under `src/util/protobufjs/upstream`, with the `long` integer runtime internalized as well. This keeps the release independent of external JavaScript runtime packages while retaining familiar ProtobufJS behavior. See [the internalization baseline](../../docs/internalization/protobufjs-gltf.md) and [upstream attribution](licenses/UPSTREAM.md).
+
+### glTF support
+
+The `crossjs/util/io` namespace exposes Cesium-compatible glTF parsing and transformation helpers through `io.gltf`. The dedicated `crossjs/util/io/gltf` subpath preserves the published `@cesium/gltf` runtime exports and schema type surface. Its implementation is internalized under `src/util/io/gltf/upstream`, with a small CrossJS-owned compatibility subset for the required Cesium core primitives. No Cesium rendering engine or runtime package dependency is required.
