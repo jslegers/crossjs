@@ -8,7 +8,7 @@ const { ComputeRegistry: CjsComputeRegistry } = require('../../src/util/ml/compu
 for (const [label, Registry] of [['ESM', ComputeRegistry], ['CJS', CjsComputeRegistry]]) {
   test(label + ': selects only compatible backends deterministically', () => {
     const registry = new Registry();
-    registry.register({ name: 'js', kind: 'javascript', priority: 1, capabilities: { operations: ['add'], dtypes: ['float32', 'float64'], memoryDomains: ['cpu'] }, operations: { add: ([a, b]) => a + b } });
+    registry.register({ name: 'js', kind: 'javascript', priority: 1, capabilities: { operations: ['add'], dtypes: [], memoryDomains: ['cpu'] }, operations: { add: ([a, b]) => a + b } });
     registry.register({ name: 'gpu', kind: 'webgpu', priority: 10, capabilities: { operations: ['add'], dtypes: ['float32'], memoryDomains: ['webgpu'] }, operations: { add: ([a, b]) => a + b + 100 } });
     assert.equal(registry.select('add').name, 'js');
     assert.equal(registry.select('add', { dtype: 'float32', memoryDomain: 'webgpu' }).name, 'gpu');
