@@ -1178,6 +1178,16 @@ function defineEventAttribute(target, type, _eventClass) {
 }
 
  
+const shim = {
+  Event,
+  EventTarget,
+  defineCustomEventTarget,
+  defineEventAttribute,
+  getEventAttributeValue,
+  setErrorHandler,
+  setEventAttributeValue,
+  setWarningHandler
+};
 export {
   Event,
   EventTarget,
@@ -1188,4 +1198,4 @@ export {
   setEventAttributeValue,
   setWarningHandler
 };
-export default EventTarget;
+export default shim;
