@@ -8,4 +8,4 @@
 - [Architecture](ARCHITECTURE.md)
 - [Third-party provenance](THIRD_PARTY.md)
 
-Browser-native implementations are preferred. Node-specific adapters remain isolated from browser entry points. Minimal implementations are documented subsets, not complete browser engines.
+Browser-native implementations are preferred. Node-specific adapters remain isolated from browser entry points. Minimal implementations are documented subsets, not complete browser engines. Shared numerical data and backend-neutral compute contracts belong in `util`; browser device and graphics integration remains in `web`. See the [compute and interoperability architecture](../../../docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) and [performance strategy](../../../docs/PERFORMANCE.md).
