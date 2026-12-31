@@ -266,3 +266,70 @@ jobs:
       - name: Release gate
         if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
         run: npm run verify:release
+
+  test-ledger:
+    name: Publish test-run ledger
+    if: always()
+    needs:
+      - documentation
+      - apache-arrow-runtime
+      - pyarrow-runtime
+      - node
+      - browsers
+      - transformersjs-runtime
+      - runtimes
+      - cloudflare-worker
+      - report
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Record exact run identity and job outcomes
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p reports
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const record = {
+            schemaVersion: 1,
+            repository: process.env.GITHUB_REPOSITORY,
+            commit: process.env.COMMIT_SHA,
+            workflow: 'CI',
+            runId: process.env.RUN_ID,
+            runAttempt: Number(process.env.RUN_ATTEMPT),
+            event: process.env.EVENT_NAME,
+            ref: process.env.REF_NAME,
+            recordedAt: new Date().toISOString(),
+            jobs: JSON.parse(process.env.NEEDS_JSON)
+          };
+          fs.writeFileSync('reports/test-run-ledger.json', JSON.stringify(record, null, 2) + '\n');
+          const rows = Object.entries(record.jobs).map(([name, job]) => '| ' + name + ' | ' + job.result + ' |').join('\n');
+          const summary = [
+            '# CrossJS test-run ledger',
+            '',
+            '- Commit: ' + record.commit,
+            '- Workflow run: ' + record.runId + ' (attempt ' + record.runAttempt + ')',
+            '- Event/ref: ' + record.event + ' / ' + record.ref,
+            '- Recorded: ' + record.recordedAt,
+            '',
+            '| CI job | Result |',
+            '|---|---|',
+            rows,
+            '',
+            'This is a job-level summary. Steps configured with continue-on-error remain visible in individual job logs and are not converted into job failures here.'
+          ].join('\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: test-run-ledger-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/test-run-ledger.json
+          if-no-files-found: error
+          retention-days: 90
