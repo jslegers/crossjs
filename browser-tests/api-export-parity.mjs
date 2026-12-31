@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
-import { resolve, extname, sep } from "node:path";
+import { readFileSync, existsSync, statSync } from "node:fs";
+import { resolve, extname, sep, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
@@ -24,6 +24,44 @@ function browserBranch(value) {
     if (found) return found;
   }
   return null;
+}
+
+function declarationGraph(declarationPath, seen = new Set(), names = new Set(), issues = []) {
+  const absolute = resolve(root, declarationPath.replace(/^\.\//, ""));
+  if (seen.has(absolute)) return { names, issues };
+  seen.add(absolute);
+  if (!absolute.startsWith(root + sep) || !existsSync(absolute) || !statSync(absolute).isFile()) {
+    issues.push("Missing declaration file: " + declarationPath);
+    return { names, issues };
+  }
+  const source = readFileSync(absolute, "utf8");
+  const parsed = extractDeclarationExports(source);
+  for (const name of parsed.names) names.add(name);
+  for (const item of parsed.unsupported) {
+    const star = /^star export: \*\s+from\s+["']([^"']+)["']/.exec(item);
+    if (!star) {
+      issues.push(declarationPath + ": " + item);
+      continue;
+    }
+    const specifier = star[1];
+    if (!specifier.startsWith(".")) {
+      issues.push("External declaration re-export not expanded: " + declarationPath + " -> " + specifier);
+      continue;
+    }
+    const base = resolve(dirname(absolute), specifier);
+    const candidates = [
+      base,
+      base + ".d.ts",
+      base + ".d.mts",
+      base.replace(/\.js$/, ".d.ts"),
+      resolve(base, "index.d.ts"),
+      resolve(base, "index.d.mts")
+    ];
+    const found = candidates.find(candidate => existsSync(candidate) && statSync(candidate).isFile());
+    if (!found) issues.push("Unresolved declaration re-export: " + declarationPath + " -> " + specifier);
+    else declarationGraph(found.slice(root.length + 1), seen, names, issues);
+  }
+  return { names, issues };
 }
 
 const surfaces = [];
@@ -61,6 +99,9 @@ let browser;
 try {
   browser = await playwright[engine].launch();
   const page = await browser.newPage();
+  const failedRequests = [];
+  page.on("requestfailed", request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText || "request failed" }));
+  page.on("response", response => { if (response.status() >= 400) failedRequests.push({ url: response.url(), status: response.status() }); });
   const origin = "http://127.0.0.1:" + server.address().port;
   await page.goto(origin + "/");
   const imports = await page.evaluate(async ({ origin, targets }) => {
@@ -82,22 +123,30 @@ try {
     let declarationIssues = [];
     if (surface.types) {
       try {
-        const declarationPath = resolve(root, surface.types.replace(/^\.\//, ""));
-        const parsed = extractDeclarationExports(readFileSync(declarationPath, "utf8"));
-        declarationNames = parsed.names;
-        declarationIssues = parsed.unsupported;
+        const parsed = declarationGraph(surface.types);
+        declarationNames = [...parsed.names].sort();
+        declarationIssues = parsed.issues;
       } catch (error) {
         declarationIssues = ["Unable to read declaration " + surface.types + ": " + String(error)];
       }
     }
     const runtimeNames = runtime?.runtimeNames || [];
+    let comparisonNames = runtimeNames;
+    if (surface.types && runtimeNames.includes("default") && declarationNames && !declarationNames.includes("default")) {
+      const runtimePath = resolve(root, surface.target.replace(/^\.\//, ""));
+      const runtimeSource = readFileSync(runtimePath, "utf8");
+      if (/export\s+default\s+module\.exports\b/.test(runtimeSource)) comparisonNames = runtimeNames.filter(name => name !== "default");
+    }
+    const comparable = !!declarationNames && declarationIssues.length === 0;
     return {
       ...surface,
       ...runtime,
       declarationNames,
       declarationIssues,
-      runtimeOnly: declarationNames ? runtimeNames.filter(name => !declarationNames.includes(name)) : [],
-      declarationOnly: declarationNames ? declarationNames.filter(name => !runtimeNames.includes(name)) : []
+      comparisonNames,
+      comparisonComplete: comparable,
+      runtimeOnly: comparable ? comparisonNames.filter(name => !declarationNames.includes(name)) : [],
+      declarationOnly: comparable ? declarationNames.filter(name => !comparisonNames.includes(name)) : []
     };
   });
   const report = {
@@ -106,14 +155,17 @@ try {
     browserVersion: browser.version(),
     generatedAt: new Date().toISOString(),
     packageVersion: pkg.version,
+    failedRequests,
     surfaces: comparedSurfaces,
     summary: {
       exportConditions: surfaces.length,
       uniqueTargets: targets.length,
       loaded: imports.filter(result => result.status === "loaded").length,
       failed: imports.filter(result => result.status !== "loaded").length,
-      declarationComparisons: comparedSurfaces.filter(surface => surface.declarationNames).length,
-      declarationMismatches: comparedSurfaces.filter(surface => surface.runtimeOnly.length || surface.declarationOnly.length || surface.declarationIssues.length).length
+      declarationComparisons: comparedSurfaces.filter(surface => surface.comparisonComplete).length,
+      declarationReviews: comparedSurfaces.filter(surface => surface.declarationIssues.length).length,
+      declarationMismatches: comparedSurfaces.filter(surface => surface.comparisonComplete && (surface.runtimeOnly.length || surface.declarationOnly.length)).length,
+      failedRequests: failedRequests.length
     }
   };
   const { mkdirSync, writeFileSync } = await import("node:fs");
