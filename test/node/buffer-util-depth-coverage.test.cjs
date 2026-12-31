@@ -110,7 +110,7 @@ test('Buffer CJS and ESM exercise encoding, allocation, view, numeric and error 
     assert.equal(B.from('ababa').includes('bab'), true);
     assert.equal(B.from('abc').indexOf('z'), -1);
     assert.equal(B.from('abc').indexOf(1.5), -1);
-    assert.match(B.alloc(55, 0xab).inspect(), /\.{3}/);
+    assert.ok(B.alloc(55, 0xab).inspect().includes('...'));
     assert.deepEqual(B.from([1, 2]).toJSON(), { type: 'Buffer', data: [1, 2] });
 
     const numeric = B.alloc(20);
