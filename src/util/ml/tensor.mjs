@@ -1,9 +1,15 @@
-// Generated counterpart of tensor.cjs.
-import { NDArray } from '../nd-array.mjs';
-import { NumericStorage } from '../storage.mjs';
-import { dtypeForTypedArray, isNumericDType } from '../dtype.mjs';
+import _____nd_array from '../nd-array.mjs';
+import _____storage from '../storage.mjs';
+import _____dtype from '../dtype.mjs';
+const module = { exports: {} };
+(function (module, exports) {
+const { NDArray } = _____nd_array;
+const { NumericStorage } = _____storage;
+const { dtypeForTypedArray, isNumericDType } = _____dtype;
 
-function unwrap(value) { return value instanceof Tensor ? value.array : value; }
+function unwrap(value) {
+  return value instanceof Tensor ? value.array : value;
+}
 
 /**
  * ML-oriented tensor facade over CrossJS NDArray and NumericStorage.
@@ -27,6 +33,7 @@ class Tensor {
     }
     Object.freeze(this);
   }
+
   static from(data, shape, options) { return new Tensor(data, shape, options); }
 
   /** Import a CPU tensor-shaped object compatible with the internal Transformers.js Tensor helper. */
@@ -37,6 +44,7 @@ class Tensor {
     if (value.location !== undefined && value.location !== 'cpu') {
       throw new TypeError('only CPU Transformers.js tensors can be imported');
     }
+    if (!isNumericDType(value.type)) throw new TypeError('unsupported dtype: ' + value.type);
     const data = value.data;
     if (!Array.isArray(data) && !(ArrayBuffer.isView(data) && !(data instanceof DataView))) {
       throw new TypeError('Transformers.js tensor data must be an array or typed array');
@@ -61,22 +69,34 @@ class Tensor {
   }
   static zeros(shape, options) { return new Tensor(NDArray.zeros(shape, options)); }
   static ones(shape, options) { return new Tensor(NDArray.ones(shape, options)); }
+
   static fromInterchange(value) {
     if (!value || !value.layout) throw new TypeError('invalid tensor interchange descriptor');
     return Tensor.fromTransferable(value);
   }
   static fromTransferable(value) {
-    if (!value || value.type !== 'crossjs.tensor' || value.version !== 1 || !value.storage) throw new TypeError('invalid tensor descriptor');
+    if (!value || value.type !== 'crossjs.tensor' || value.version !== 1 || !value.storage) {
+      throw new TypeError('invalid tensor descriptor');
+    }
     const storage = NumericStorage.fromTransferable(value.storage);
-    const tensor = new Tensor(NDArray.from(storage, value.shape, { dtype: value.dtype, offset: value.offset, strides: value.strides, readonly: value.readonly === true }));
+    const array = NDArray.from(storage, value.shape, {
+      dtype: value.dtype,
+      offset: value.offset,
+      strides: value.strides,
+      readonly: value.readonly === true
+    });
+    const tensor = new Tensor(array);
     if (value.layout !== undefined) {
       const layout = value.layout;
       const expectedByteOffset = tensor.data.byteOffset + tensor.offset * tensor.data.BYTES_PER_ELEMENT;
       const expectedByteStrides = tensor.strides.map(stride => stride * tensor.data.BYTES_PER_ELEMENT);
-      if (!layout || !['host', 'shared'].includes(layout.memoryDomain) || layout.memoryDomain !== tensor.storage.memoryDomain || !['owned', 'borrowed', 'shared'].includes(layout.ownership) || layout.ownership !== tensor.storage.ownership || typeof layout.contiguous !== 'boolean' || layout.contiguous !== tensor.array.isContiguous() || layout.byteOffset !== expectedByteOffset || !Array.isArray(layout.byteStrides) || layout.byteStrides.length !== expectedByteStrides.length || layout.byteStrides.some((stride, index) => stride !== expectedByteStrides[index])) throw new TypeError('tensor interchange layout does not match storage and view metadata');
+      if (!layout || !['host', 'shared'].includes(layout.memoryDomain) || layout.memoryDomain !== tensor.storage.memoryDomain || !['owned', 'borrowed', 'shared'].includes(layout.ownership) || layout.ownership !== tensor.storage.ownership || typeof layout.contiguous !== 'boolean' || layout.contiguous !== tensor.array.isContiguous() || layout.byteOffset !== expectedByteOffset || !Array.isArray(layout.byteStrides) || layout.byteStrides.length !== expectedByteStrides.length || layout.byteStrides.some((stride, index) => stride !== expectedByteStrides[index])) {
+        throw new TypeError('tensor interchange layout does not match storage and view metadata');
+      }
     }
     return tensor;
   }
+
   get shape() { return this.array.shape; }
   get strides() { return this.array.strides; }
   get offset() { return this.array.offset; }
@@ -87,6 +107,7 @@ class Tensor {
   get storage() { return this.array.storage; }
   get device() { return 'cpu'; }
   get readonly() { return this.array.readonly; }
+
   get(...indices) { return this.array.get(...indices); }
   set(value, ...indices) { this.array.set(value, ...indices); return this; }
   toArray() { return this.array.toArray(); }
@@ -107,6 +128,7 @@ class Tensor {
   divide(other) { return new Tensor(this.array.divide(unwrap(other))); }
   matmul(other) { return new Tensor(this.array.matmul(unwrap(other))); }
 
+
   /** Export to a supplied Transformers.js-compatible constructor without adding a runtime dependency. */
   toTransformersJS(TensorConstructor, options = {}) {
     if (typeof TensorConstructor !== 'function') throw new TypeError('Transformers.js Tensor constructor is required');
@@ -123,7 +145,25 @@ class Tensor {
   toInterchange(options = {}) { return this.toTransferable(options); }
   toTransferable(options = {}) {
     const { descriptor, transferList } = this.storage.toTransferable({ copy: options.copy !== false });
-    return { descriptor: Object.freeze({ type: 'crossjs.tensor', version: 1, dtype: this.dtype, shape: Array.from(this.shape), strides: Array.from(this.strides), offset: this.offset, readonly: this.readonly, layout: Object.freeze({ memoryDomain: options.copy === false ? this.storage.memoryDomain : 'host', ownership: this.storage.memoryDomain === 'shared' && options.copy === false ? 'shared' : 'borrowed', contiguous: this.array.isContiguous(), byteOffset: descriptor.byteOffset + this.offset * this.data.BYTES_PER_ELEMENT, byteStrides: Object.freeze(this.strides.map(stride => stride * this.data.BYTES_PER_ELEMENT)) }), storage: descriptor }), transferList };
+    return {
+      descriptor: Object.freeze({
+        type: 'crossjs.tensor',
+        version: 1,
+        dtype: this.dtype,
+        shape: Array.from(this.shape),
+        strides: Array.from(this.strides),
+        offset: this.offset,
+        readonly: this.readonly,
+        layout: Object.freeze({ memoryDomain: options.copy === false ? this.storage.memoryDomain : 'host', ownership: this.storage.memoryDomain === 'shared' && options.copy === false ? 'shared' : 'borrowed', contiguous: this.array.isContiguous(), byteOffset: descriptor.byteOffset + this.offset * this.data.BYTES_PER_ELEMENT, byteStrides: Object.freeze(this.strides.map(stride => stride * this.data.BYTES_PER_ELEMENT)) }),
+        storage: descriptor
+      }),
+      transferList
+    };
   }
 }
-export { Tensor };
+
+module.exports = { Tensor };
+})(module, module.exports);
+
+export default module.exports;
+export const { Tensor } = module.exports;

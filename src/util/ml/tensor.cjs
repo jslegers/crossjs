@@ -40,6 +40,7 @@ class Tensor {
     if (value.location !== undefined && value.location !== 'cpu') {
       throw new TypeError('only CPU Transformers.js tensors can be imported');
     }
+    if (!isNumericDType(value.type)) throw new TypeError('unsupported dtype: ' + value.type);
     const data = value.data;
     if (!Array.isArray(data) && !(ArrayBuffer.isView(data) && !(data instanceof DataView))) {
       throw new TypeError('Transformers.js tensor data must be an array or typed array');
