@@ -98,3 +98,6 @@ Table JSON version 2 serializes the index (including Date, BigInt, missing and n
 ### Sorting semantics
 
 `Table.sortBy()` treats `null` and `undefined` as one nullish bucket, ordered first or last according to the existing `nulls` option (default: last). NaN sorts after ordinary non-null values and is stable relative to other NaN values. Equal values retain source order.
+
+
+Table JSON value columns encode BigInt values with an explicit decimal-string marker and restore them as BigInt. This preserves values outside Number's safe-integer range across JSON.stringify/parse round-trips.
