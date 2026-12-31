@@ -322,12 +322,13 @@
         "Import/export for signed/unsigned 8-, 16- and 32-bit integers, float32/float64, booleans, UTF-8, millisecond timezone-naive timestamps and BigInt64/BigUint64",
         "Sliced numeric/boolean array offsets on import and explicit borrowed-view versus materialized copy behavior"
       ],
-      "validation": "test/util/storage-column.test.mjs; test/util/arrow-apache-arrow-runtime.test.mjs; CI apache-arrow-runtime job",
+      "validation": "test/util/storage-column.test.mjs; test/util/arrow-apache-arrow-runtime.test.mjs; conformance/pyarrow-runtime/verify.py; CI apache-arrow-runtime and pyarrow-runtime jobs",
       "testedSurface": [
         "CrossJS exports and Apache Arrow JS 21.2.0 Vector consumption for float32 values, validity bitmaps, null versus valid NaN, UTF-8 values and validity",
         "CrossJS imports Apache Arrow JS sliced float32 vectors with non-zero offsets",
         "CrossJS chunked-column and record-batch descriptors are independently consumable as Arrow JS primitive vectors",
-        "Existing ESM/CommonJS tests cover the CrossJS implementation; Apache Arrow JS is installed only in CI as an ephemeral test dependency"
+        "Existing ESM/CommonJS tests cover the CrossJS implementation; Apache Arrow JS is installed only in CI as an ephemeral test dependency",
+        "PyArrow runtime round-trip for float32 validity and valid NaN, including ESM/CommonJS export and sliced non-zero-offset import; PyArrow is installed only in CI as an ephemeral dependency"
       ]
     },
     {
