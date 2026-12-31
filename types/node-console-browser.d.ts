@@ -6,5 +6,6 @@ export declare const countReset: typeof log, group: typeof log, groupEnd: typeof
 export declare const dirxml: typeof log, groupCollapsed: typeof log, profile: typeof log, profileEnd: typeof log, timeStamp: typeof log;
 export declare function Console(...args: unknown[]): never;
 export declare function createTask(...args: unknown[]): never;
+export declare function context(...args: unknown[]): never;
 declare const api: Record<string, unknown>;
 export default api;
