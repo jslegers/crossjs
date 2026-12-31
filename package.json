@@ -1196,6 +1196,16 @@
       "types": "./types/util-spatial.d.ts",
       "require": "./src/util/quadtree.cjs",
       "import": "./src/util/quadtree.mjs"
+    },
+    "./util/rtree": {
+      "types": "./types/util-spatial.d.ts",
+      "require": "./src/util/rtree.cjs",
+      "import": "./src/util/rtree.mjs"
+    },
+    "./util/packed-rtree": {
+      "types": "./types/util-spatial.d.ts",
+      "require": "./src/util/packed-rtree.cjs",
+      "import": "./src/util/packed-rtree.mjs"
     }
   },
   "sideEffects": false,
