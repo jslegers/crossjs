@@ -1181,6 +1181,11 @@
       "types": "./types/util.d.ts",
       "require": "./src/util/nd-array.cjs",
       "import": "./src/util/nd-array.mjs"
+    },
+    "./util/table": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/table.cjs",
+      "import": "./src/util/table.mjs"
     }
   },
   "sideEffects": false,
