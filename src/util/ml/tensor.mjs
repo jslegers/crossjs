@@ -41,7 +41,7 @@ class Tensor {
       const layout = value.layout;
       const expectedByteOffset = tensor.data.byteOffset + tensor.offset * tensor.data.BYTES_PER_ELEMENT;
       const expectedByteStrides = tensor.strides.map(stride => stride * tensor.data.BYTES_PER_ELEMENT);
-      if (!layout || !['host', 'shared'].includes(layout.memoryDomain) || layout.memoryDomain !== tensor.storage.memoryDomain || !['owned', 'borrowed', 'shared'].includes(layout.ownership) || (layout.memoryDomain === 'shared' ? layout.ownership !== 'shared' : layout.ownership === 'shared') || typeof layout.contiguous !== 'boolean' || layout.contiguous !== tensor.array.isContiguous() || layout.byteOffset !== expectedByteOffset || !Array.isArray(layout.byteStrides) || layout.byteStrides.length !== expectedByteStrides.length || layout.byteStrides.some((stride, index) => stride !== expectedByteStrides[index])) throw new TypeError('tensor interchange layout does not match storage and view metadata');
+      if (!layout || !['host', 'shared'].includes(layout.memoryDomain) || layout.memoryDomain !== tensor.storage.memoryDomain || !['owned', 'borrowed', 'shared'].includes(layout.ownership) || layout.ownership !== tensor.storage.ownership || typeof layout.contiguous !== 'boolean' || layout.contiguous !== tensor.array.isContiguous() || layout.byteOffset !== expectedByteOffset || !Array.isArray(layout.byteStrides) || layout.byteStrides.length !== expectedByteStrides.length || layout.byteStrides.some((stride, index) => stride !== expectedByteStrides[index])) throw new TypeError('tensor interchange layout does not match storage and view metadata');
     }
     return tensor;
   }
@@ -78,7 +78,7 @@ class Tensor {
   toInterchange(options = {}) { return this.toTransferable(options); }
   toTransferable(options = {}) {
     const { descriptor, transferList } = this.storage.toTransferable({ copy: options.copy !== false });
-    return { descriptor: Object.freeze({ type: 'crossjs.tensor', version: 1, dtype: this.dtype, shape: Array.from(this.shape), strides: Array.from(this.strides), offset: this.offset, readonly: this.readonly, layout: Object.freeze({ memoryDomain: options.copy === false ? this.storage.memoryDomain : 'host', ownership: options.copy === false ? this.storage.ownership : 'borrowed', contiguous: this.array.isContiguous(), byteOffset: descriptor.byteOffset + this.offset * this.data.BYTES_PER_ELEMENT, byteStrides: Object.freeze(this.strides.map(stride => stride * this.data.BYTES_PER_ELEMENT)) }), storage: descriptor }), transferList };
+    return { descriptor: Object.freeze({ type: 'crossjs.tensor', version: 1, dtype: this.dtype, shape: Array.from(this.shape), strides: Array.from(this.strides), offset: this.offset, readonly: this.readonly, layout: Object.freeze({ memoryDomain: options.copy === false ? this.storage.memoryDomain : 'host', ownership: this.storage.memoryDomain === 'shared' && options.copy === false ? 'shared' : 'borrowed', contiguous: this.array.isContiguous(), byteOffset: descriptor.byteOffset + this.offset * this.data.BYTES_PER_ELEMENT, byteStrides: Object.freeze(this.strides.map(stride => stride * this.data.BYTES_PER_ELEMENT)) }), storage: descriptor }), transferList };
   }
 }
 export { Tensor };
