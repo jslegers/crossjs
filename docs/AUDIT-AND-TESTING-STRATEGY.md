@@ -1,0 +1,113 @@
+# CrossJS audit and testing strategy
+
+## Purpose
+
+CrossJS has several complementary audits. They answer different questions and must not be collapsed into a single “compatibility passed” statement. This document defines the evidence hierarchy, explains the current audits, and records blind spots that need separate behavioral or runtime tests.
+
+The machine-readable [audit catalog](../conformance/audit-catalog.json) is the checklist used by the meta-audit. The [implementation inventory](IMPLEMENTATION-INVENTORY.md) describes the capabilities being audited.
+
+## Evidence hierarchy
+
+1. **Source and package metadata** establish what files, exports, declarations and feature records are declared.
+2. **Static audits** establish structural relationships: target existence, API classification, export-name parity and test-file mappings.
+3. **Focused unit tests** establish only the behaviors their assertions execute.
+4. **Runtime and browser tests** establish behavior in the named runtime/browser and version matrix.
+5. **Independent interoperability fixtures and optional runtimes** establish the specific data-format or adapter cases they exercise.
+6. **Benchmarks** establish measured performance for a defined runtime, host, workload and configuration—not general performance superiority.
+
+A green result at one layer does not imply the layers above it. For example, an export-symbol match does not establish correct behavior; a mapped test file does not establish that every mapped symbol is asserted; and a Node process resolving a browser condition is not a browser test.
+
+## Current audits
+
+| Audit | Command | What it checks | Main limitation |
+|---|---|---|---|
+| Public API surface | `npm run audit:api` | All concrete package exports, conditional targets, declaration targets, documented symbols, test associations, classifications and source placeholder signals | Static evidence; does not execute every export or prove semantic completeness |
+| Runtime export-symbol parity | `npm run audit:exports` | Loads package targets in Node and compares Node CJS/ESM named export sets; probes browser-conditioned targets with Node's browser condition | Browser-conditioned targets are still executed in Node; name parity is not behavioral parity |
+| Declaration/runtime parity | `npm run audit:declarations` | Named export inventory for the browser-conditioned `crossjs/util` root | Current implementation is scoped to one declaration/runtime pair; no signature, overload or generic type checking |
+| API-to-test traceability | `npm run test:traceability` | API-area mappings point to package exports and existing test files | File existence is not assertion-level coverage or proof of mapping completeness |
+| Generated artifact/doc drift | `npm run test:generated` | Generated source, API references, feature inventories and documentation links | Generated-doc consistency does not validate manually maintained architecture prose or runtime semantics |
+| Audit integrity (meta-audit) | `npm run audit:integrity` | Catalog IDs, command wiring, evidence-file existence, test-file structure and CI job references | Does not prove audit algorithms are correct or that referenced tests are sufficient |
+
+The audit catalog records each audit's `scope`, `doesNotProve`, source/test files and CI jobs. Update it whenever an audit is added, renamed, moved or materially changes scope.
+
+## Test layers
+
+### Unit and regression tests
+
+Focused tests under `test/` cover local behavior and regression cases. Important categories include:
+
+- CJS/ESM and package export parity.
+- Node native passthrough and explicit browser fallback behavior.
+- Numeric storage, dtype/casting, NDArray, Tensor and column/table semantics.
+- Null, missing and valid NaN distinction.
+- Worker transfer, byte offsets, strided and broadcast views.
+- Arrow-compatible primitive buffers, validity bitmaps and sliced offsets.
+- Geodesy, projections and spatial indexes.
+- I/O, serialization, runtime helpers, vendor boundaries and generated artifacts.
+
+Coverage reports measure executed source lines/branches, not semantic completeness. A high percentage can still miss a behavior if the test suite does not encode the relevant invariant. Do not weaken assertions or exclude new core code simply to obtain a passing threshold.
+
+### Node matrix
+
+The CI Node matrix targets Node 18, 20, 22 and 24. It runs API checks, bundle checks, the full test suite, per-version coverage, Test262 subsets, compatibility reporting and performance comparisons. Failures must be triaged against the exact runtime and commit. A fix for a version-specific failure must preserve behavior on the other supported versions.
+
+### Browser matrix
+
+The browser matrix targets Chromium, Firefox, WebKit and Edge. It includes browser smoke tests, Web API checks, a bounded WPT subset and performance profiling. Some steps are explicitly configured with `continue-on-error`; their results are informative but are not blocking release gates. Reports must distinguish required failures from non-blocking observations.
+
+### External-runtime and independent-reference tests
+
+- NumPy/PyTorch fixtures are independently generated reference data, not a live Python bridge.
+- Transformers.js runtime tests are optional outside CI and exercise a bounded CPU tensor surface.
+- Apache Arrow JS and PyArrow are installed in dedicated CI jobs and exercise bounded primitive buffer exchange.
+- These suites do not imply full upstream API, GPU, IPC, nested-type or cross-language zero-copy support.
+
+### Generated artifacts and documentation
+
+Generated outputs must be recreated by their owning scripts and verified with `npm run test:generated`. Do not hand-edit generated API reference output. When generation changes output unexpectedly, inspect the generator and source metadata first; do not normalize the generated diff blindly.
+
+## Findings from the audit-of-audits
+
+The existing audits provide useful complementary checks, but they have several structural blind spots:
+
+1. **Audit scope was distributed across source comments and generated reports.** A machine-readable catalog now centralizes commands, script/test/documentation paths, CI jobs and explicit non-claims.
+2. **Traceability can be mistaken for assertion coverage.** The API map links areas to files; it does not identify the exact assertions or branches that prove each symbol. This remains a manual review responsibility.
+3. **Runtime export parity has a narrower browser scope than its name may suggest.** Browser-conditioned entry points are resolved and executed in Node. Real browser jobs remain necessary.
+4. **Declaration parity is intentionally narrow.** It compares named exports for one browser utility root, not every package subpath or TypeScript type shape.
+5. **Optional runtime tests can be skipped outside dedicated CI.** A skipped test is not a pass and should be reported as skipped/not run rather than as evidence of integration success.
+6. **Coverage and compatibility matrices are not interchangeable.** Coverage shows execution; feature inventories show declared status; neither alone proves full standards conformance.
+7. **Non-blocking browser steps must remain visibly non-blocking.** A successful workflow can still contain `continue-on-error` checks whose failures are not release blockers.
+
+The meta-audit validates catalog wiring and file/CI references. It does not automatically solve these semantic limitations; future improvements should add assertion-level evidence and expand declaration/runtime coverage deliberately.
+
+## Required evidence for a new capability
+
+Every public or architecture-significant addition should include, as applicable:
+
+- A package export and runtime target review, including browser conditions.
+- CJS and ESM behavior tests; native-first or host-specific behavior tests where relevant.
+- Type declarations and declaration/runtime parity evidence.
+- Positive, negative and boundary-case tests, including malformed inputs and error contracts.
+- Ownership, copy/borrow/share, offset, stride and lifetime tests for data interop.
+- Independent fixtures or a real optional runtime when claiming ecosystem interoperability.
+- A feature-registry or ecosystem-matrix update with tested subset and known differences.
+- API-to-test mapping and generated documentation verification.
+- An example where it materially helps users.
+- Benchmarks only when a performance claim is made; include runtime, hardware/backend, workload size, warm-up, allocation and transfer behavior.
+
+## Failure triage protocol
+
+1. Capture the exact commit SHA, Node/browser version, workflow and failing test name.
+2. Reproduce the smallest failing test on that exact commit/runtime.
+3. Decide whether the failure is production behavior, a faulty test/fixture, generated drift, environment setup or an audit defect.
+4. Fix the source of truth. Avoid changing assertions to accept incorrect behavior.
+5. Add or correct a regression test that captures the invariant and relevant boundary.
+6. Run the focused test, relevant audit, generated checks and affected runtime matrix.
+7. Inspect all checks for the exact new head SHA. Do not infer success from a prior commit or a merged PR.
+8. Update documentation and catalog scope only after the behavior and evidence are clear.
+
+## CI interpretation
+
+The canonical workflow is `.github/workflows/ci.yml`. The current Node matrix is the blocking cross-version regression gate. Documentation generation is a prerequisite for most jobs. Dedicated external-runtime jobs are evidence for their bounded interoperability surface. Browser steps marked `continue-on-error` are explicitly non-blocking.
+
+A PR should not be described as fully validated until all required checks for its exact head commit have completed. Report pending, skipped, non-blocking and failed checks separately.
