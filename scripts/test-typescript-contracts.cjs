@@ -73,7 +73,7 @@ function run() {
   const command = process.platform === 'win32' ? 'npx.cmd' : 'npx';
   const args = ['--yes', '--package', 'typescript@5.9.3', '--', 'tsc',
     '--noEmit', '--strict', '--skipLibCheck', '--target', 'ES2022',
-    '--module', 'NodeNext', '--moduleResolution', 'NodeNext',
+    '--module', 'ESNext', '--moduleResolution', 'Bundler',
     '--lib', 'ES2022,DOM,DOM.Iterable',
     generated,
     path.join(root, 'conformance/typescript-contracts/util.mts'),
