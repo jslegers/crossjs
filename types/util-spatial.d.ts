@@ -24,6 +24,8 @@ export declare class RTree<T = unknown> {
   remove(entry: RTreeEntry<T>): boolean;
   search(bounds: [number, number, number, number]): RTreeEntry<T>[];
   collides(bounds: [number, number, number, number]): boolean;
+  /** Nearest entry by Euclidean point-to-bounds distance; null when outside maxDistance or empty. */
+  nearest(x: number, y: number, maxDistance?: number): RTreeEntry<T> | null;
   all(): RTreeEntry<T>[];
   clear(): this;
 }
@@ -35,5 +37,7 @@ export declare class PackedRTree<T = unknown> {
   readonly size: number;
   search(bounds: [number, number, number, number]): RTreeEntry<T>[];
   collides(bounds: [number, number, number, number]): boolean;
+  /** Nearest entry by Euclidean point-to-bounds distance; null when outside maxDistance or empty. */
+  nearest(x: number, y: number, maxDistance?: number): RTreeEntry<T> | null;
   all(): RTreeEntry<T>[];
 }
