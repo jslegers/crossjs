@@ -134,7 +134,7 @@ LuciadRIA is a first-class compatibility target, but it is not currently impleme
 
 The target is the complete public LuciadRIA JavaScript/TypeScript API, tracked independently from `compatibility.json` because that file describes CrossJS's ES/Node/Web feature registry. The symbol-level inventory must be enumerated from a pinned LuciadRIA API reference release before implementation claims are made. LuciadRIA Toolbox and LuciadFusion server APIs remain separately scoped.
 
-The generated [public API audit](../reports/public-api-audit.md) now records every package export key, conditional implementation/type targets, runtime conditions, mapped test files, status classification and TODO/stub review signals. A test-map association is not a coverage claim. Statuses inherited from `compatibility.json` are feature-scoped; broad package exports remain conservative until individually reviewed.
+Run `npm run audit:api` to generate `reports/public-api-audit.md` and its JSON counterpart. The report records every package export key, conditional implementation/type targets, runtime conditions, mapped test files, status classification and TODO/stub review signals. A test-map association is not a coverage claim. Statuses inherited from `compatibility.json` are feature-scoped; broad package exports remain conservative until individually reviewed.
 
 ## Known implementation boundaries
 
