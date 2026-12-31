@@ -12,6 +12,7 @@ module.exports = Object.freeze([
   "nd-array",
   "table",
   "geodesy",
+  "quadtree",
   "rtree",
   "async",
   "when",
