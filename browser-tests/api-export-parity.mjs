@@ -194,6 +194,7 @@ try {
   ].join("\n");
   writeFileSync(resolve(output, "browser-api-imports-" + engine + ".md"), markdown);
   console.log(JSON.stringify(report.summary, null, 2));
+  if (failedRequests.length) console.error("Failed browser requests: " + JSON.stringify(failedRequests));
   for (const surface of comparedSurfaces) {
     if (surface.status !== "loaded" || surface.runtimeOnly.length || surface.declarationOnly.length || surface.declarationIssues.length) {
       console.error(JSON.stringify({ key: surface.key, target: surface.target, status: surface.status, error: surface.error, runtimeOnly: surface.runtimeOnly, declarationOnly: surface.declarationOnly, declarationIssues: surface.declarationIssues }));
