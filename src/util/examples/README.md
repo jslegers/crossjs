@@ -1,12 +1,11 @@
-# Runtime examples
+# Utility and runtime examples
 
-These examples run from the repository root with Node.js 18 or newer:
+These examples run from the repository root with Node.js 18 or newer. The configured aggregate runtime command is `npm run examples:runtime`; the package-install example is network-backed and is intentionally run separately:
 
 ```sh
 node src/util/examples/01-selective-install.mjs
 node src/util/examples/02-virtual-fs.mjs
 node src/util/examples/03-persistent-snapshot.mjs
-node src/util/examples/04-package-install.mjs
 node src/util/examples/05-cli-runner.mjs
 node src/util/examples/06-crypto-and-compression.mjs
 node src/util/examples/07-version-ranges.mjs
@@ -14,6 +13,15 @@ node src/util/examples/08-virtual-fs-links-and-metadata.mjs
 node src/util/examples/09-virtual-fs-descriptors-and-watchers.mjs
 node src/util/examples/10-fs-adapter.mjs
 node src/util/examples/11-runtime-helpers.mjs
+```
+
+The package-install example uses the public npm registry and global `fetch`; run it separately when network access is available:
+
+```sh
+node src/util/examples/04-package-install.mjs
+```
+
+```sh
 node src/util/examples/nd-array.mjs
 node src/util/examples/table.mjs
 ```
