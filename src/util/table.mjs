@@ -540,8 +540,8 @@ class Table {
         } else if (op === 'mean') {
           if (column.dtype === 'bigint') throw new TypeError('mean aggregation does not support bigint columns');
           row[output] = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
-        } else if (op === 'min') row[output] = values.length ? values.reduce((best, value) => value < best ? value : best) : null;
-        else if (op === 'max') row[output] = values.length ? values.reduce((best, value) => value > best ? value : best) : null;
+        } else if (op === 'min') row[output] = values.length ? values.reduce((best, value) => Number.isNaN(best) || Number.isNaN(value) ? NaN : value < best ? value : best) : null;
+        else if (op === 'max') row[output] = values.length ? values.reduce((best, value) => Number.isNaN(best) || Number.isNaN(value) ? NaN : value > best ? value : best) : null;
         else throw new TypeError('unsupported aggregate operation: ' + op);
       }
       return row;
