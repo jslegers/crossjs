@@ -2,6 +2,12 @@
 const module = { exports: {} };
 (function (module, exports) {
 
+/**
+ * Canonical primitive dtype descriptors shared by numerical storage and data adapters.
+ * @publicApi
+ * @module util.dtype
+ */
+
 const NUMERIC_DTYPES = Object.freeze({
   float64: Float64Array,
   float32: Float32Array,
@@ -21,14 +27,14 @@ const DTYPE_INFO = Object.freeze(Object.fromEntries([
     signed: name.startsWith('int'),
     clamped: name === 'uint8clamped', numeric: true, typedArray: Type
   })]),
-  ['bigint', Object.freeze({ name: 'bigint', kind: 'integer', bits: 64, bytesPerElement: 8, signed: true, numeric: false, typedArray: null })],
+  ['bigint', Object.freeze({ name: 'bigint', kind: 'integer', bits: 64, bytesPerElement: 8, signed: null, numeric: false, typedArray: null })],
   ['string', Object.freeze({ name: 'string', kind: 'string', bits: null, bytesPerElement: null, signed: null, numeric: false, typedArray: null })],
   ['boolean', Object.freeze({ name: 'boolean', kind: 'boolean', bits: 1, bytesPerElement: null, signed: null, numeric: false, typedArray: null })],
   ['date', Object.freeze({ name: 'date', kind: 'timestamp', bits: 64, bytesPerElement: 8, signed: true, numeric: false, typedArray: null })],
   ['mixed', Object.freeze({ name: 'mixed', kind: 'mixed', bits: null, bytesPerElement: null, signed: null, numeric: false, typedArray: null })]
 ]));
 function getDTypeInfo(dtype) {
-  const info = DTYPE_INFO[dtype];
+  const info = Object.prototype.hasOwnProperty.call(DTYPE_INFO, dtype) ? DTYPE_INFO[dtype] : null;
   if (!info) throw new TypeError('unsupported dtype: ' + dtype);
   return info;
 }
@@ -42,6 +48,7 @@ function inferNumericDType(value, fallback = 'float64') {
     if (!isNumericDType(value.dtype)) throw new TypeError('unsupported numeric dtype: ' + value.dtype);
     return value.dtype;
   }
+  if (!isNumericDType(fallback)) throw new TypeError('unsupported fallback dtype: ' + fallback);
   return dtypeForTypedArray(value) || fallback;
 }
 module.exports = { NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType };
