@@ -1,0 +1,79 @@
+name: AI quality review
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+    branches: [main]
+
+concurrency:
+  group: ai-quality-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+  copilot-requests: write
+
+jobs:
+  independent-review:
+    name: Independent AI review
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact proposed commit without persisting credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Prepare bounded pull-request diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p reports
+          git diff --no-ext-diff --unified=40 "${BASE_SHA}...${HEAD_SHA}" > reports/pr.diff
+          bytes=$(wc -c < reports/pr.diff)
+          if [ "$bytes" -gt 120000 ]; then
+            head -c 120000 reports/pr.diff > reports/pr.diff.truncated
+            printf '\n\n[DIFF TRUNCATED: original diff was %s bytes; only first 120000 bytes are included.]\n' "$bytes" >> reports/pr.diff.truncated
+            mv reports/pr.diff.truncated reports/pr.diff
+          fi
+          test -s reports/pr.diff
+
+      - name: Set up Node.js for Copilot CLI
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Install pinned GitHub Copilot CLI
+        run: npm install --global @github/copilot@1.0.129
+
+      - name: Run independent AI review (inference only; no agent tools enabled)
+        id: review
+        uses: actions/ai-inference@2c43c91ae16266ca159d311430343c67a5ffa222 # v3
+        with:
+          prompt-file: .github/prompts/pr-review.prompt.yml
+          file_input: |
+            diff: reports/pr.diff
+          model: gpt-4.1
+          token: ${{ github.token }}
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Validate review and enforce critical/high findings
+        env:
+          AI_REVIEW_RESPONSE: ${{ steps.review.outputs.response }}
+        run: node scripts/ci/validate-ai-review.cjs reports/ai-review.md
+
+      - name: Upload review evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ai-review-${{ github.event.pull_request.number }}
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
