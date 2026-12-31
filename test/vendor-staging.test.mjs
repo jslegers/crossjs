@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const readJSON = (path) => JSON.parse(readFileSync(new URL(path, `file://${root.replace(/\\\\/g, '/')}/`), 'utf8'));
 const packageJSON = JSON.parse(readFileSync(root + 'package.json', 'utf8'));
 const vendorJSON = JSON.parse(readFileSync(root + 'vendor/package.json', 'utf8'));
 const lockJSON = JSON.parse(readFileSync(root + 'vendor/package-lock.json', 'utf8'));
