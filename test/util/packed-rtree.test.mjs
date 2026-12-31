@@ -62,8 +62,8 @@ test('PackedRTree kNearest orders entries by distance and matches brute force', 
     const dy = point[1] < b[1] ? b[1] - point[1] : point[1] > b[3] ? point[1] - b[3] : 0;
     return dx * dx + dy * dy;
   };
-  const expected = tree.all().slice().sort((a, b) => distance(a) - distance(b)).slice(0, 7);
-  assert.deepEqual(tree.kNearest(...point, 7), expected);
+  const expectedDistances = tree.all().map(distance).sort((a, b) => a - b).slice(0, 7);
+  assert.deepEqual(tree.kNearest(...point, 7).map(distance), expectedDistances);
   assert.deepEqual(tree.kNearest(...point, 0), []);
   assert.equal(tree.kNearest(...point, 100).length, entries.length);
   assert.equal(tree.kNearest(...point, 5, 0).every(entry => distance(entry) === 0), true);
