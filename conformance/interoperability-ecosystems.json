@@ -203,10 +203,14 @@
         "timezone and datetime semantics",
         "duplicate labels and row ordering"
       ],
-      "validation": "test/util/storage-column.test.mjs; docs/DATA-MEMORY-CONTRACT.md",
+      "validation": "test/util/storage-column.test.mjs; docs/DATA-MEMORY-CONTRACT.md; docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md",
       "testedSurface": [
         "CrossJS numeric Column and Table preserve explicit null, undefined/missing and valid NaN as distinct states through views, filtering, casting and JSON round-trips",
-        "Arrow primitive validity export rejects missing values rather than silently collapsing them into null"
+        "Arrow primitive validity export rejects missing values rather than silently collapsing them into null",
+        "Immutable ordered TableIndex labels with duplicate preservation, position lookup, multi-match label selection, JSON round-trips and propagation through core Table transformations"
+      ],
+      "knownDifferences": [
+        "Hierarchical/MultiIndex semantics, automatic index alignment, Series alignment and index-preserving joins remain planned; current joins reset to a default integer index and CSV/Arrow primitive-buffer exports omit the index"
       ]
     },
     {
