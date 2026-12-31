@@ -266,7 +266,7 @@ export declare class NumericStorage {
 }
 export declare const NUMERIC_STORAGE_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
 export declare class Column {
-  constructor(storage: NumericStorage | NumericTypedArray | number[], options?: { name?: string; offset?: number; stride?: number; length?: number; nullMask?: Uint8Array; maskOffset?: number; maskStride?: number; missingMask?: Uint8Array; missingOffset?: number; missingStride?: number; readonly?: boolean; dtype?: NDArrayDType });
+  constructor(storage: NumericStorage | NumericTypedArray | number[], options?: { name?: string; offset?: number; stride?: number; length?: number; nullMask?: Uint8Array; maskOffset?: number; maskStride?: number; missingMask?: Uint8Array; missingOffset?: number; missingStride?: number; readonly?: boolean; dtype?: SeriesDType });
   static from(values: Iterable<number | null | undefined>, options?: { dtype?: NDArrayDType; name?: string }): Column;
   static fromNDArray(array: NDArray, options?: { name?: string }): Column;
   static fromJSON(value: { name?: string | null; dtype?: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true } | { __crossjsNumber: string }> }, options?: { dtype?: NDArrayDType; name?: string }): Column;
@@ -394,6 +394,7 @@ export * from './util-geodesy';
 export * from './util-spatial';
 
 /** Labelled one-dimensional data with explicit positional and label-based access. */
+export type SeriesDType = NDArrayDType | 'string' | 'boolean' | 'date' | 'bigint' | 'mixed';
 export interface SeriesColumn<T = unknown> {
   readonly length: number; readonly dtype: string; readonly nullCount: number; readonly missingCount: number;
   get(position: number): T | null | undefined; toArray(): Array<T | null | undefined>;
@@ -410,7 +411,7 @@ export declare class Series<T = unknown> {
   toArray(): Array<T | null | undefined>; toObject(): Record<string, T | null | undefined>;
   take(indices: number[]): Series<T>; slice(start?: number, end?: number, step?: number): Series<T>;
   filter(predicate: (value: T | null | undefined, label: TableIndexLabel, position: number) => unknown): Series<T>;
-  map<U>(mapper: (value: T | null | undefined, label: TableIndexLabel, position: number) => U, options?: { name?: string | null; dtype?: NDArrayDType }): Series<U>;
+  map<U>(mapper: (value: T | null | undefined, label: TableIndexLabel, position: number) => U, options?: { name?: string | null; dtype?: SeriesDType }): Series<U>;
   rename(name: string | null): Series<T>;
   add(other: Series<number> | number | bigint): Series<number>;
   subtract(other: Series<number> | number | bigint): Series<number>;
