@@ -44,11 +44,19 @@ Use these labels consistently in new documentation and capability tables:
   functionality depends on that provider being available.
 - **Unsupported** — intentionally absent or explicitly unavailable in the
   relevant entry point/runtime.
+- **Review required** — a conservative module/export classification exists, but
+  the source, symbol, runtime or test evidence has not yet been reviewed.
 
 A feature may need more than one qualifier. For example, a Node native
 passthrough can be implemented for Node while unsupported in a browser worker.
 Avoid promoting a broad domain to **Implemented** when only selected methods
 are covered.
+
+## Public API audit scope and evidence
+
+Run `npm run audit:api` to generate `reports/public-api-audit.md` and its JSON counterpart. The report resolves package export conditions and wildcard targets, maps implementation and declaration files, links generated JSDoc symbols where source paths match, records runtime requirements and test-file associations, and scans public targets for TODO/FIXME, explicit not-implemented errors and stub markers.
+
+A test-file association does not establish assertion-level coverage; a TODO/stub match is a review signal rather than proof of a defect; and runtime requirements inferred from package conditions are not a complete device/permission matrix. This first pass is an entrypoint-to-source audit, not yet a dynamic comparison of every runtime CJS/ESM exported symbol. Runtime export-symbol probing and browser-condition runtime probing remain follow-on audit work.
 
 ## Package surface map
 
@@ -66,17 +74,31 @@ important entry points by implementation boundary.
 | `crossjs/util` | Generated export map in `src/util/export-map.cjs`; CJS lazy namespace and generated ESM entry points | Portable utility baseline; the browser root entry intentionally has a smaller export set than the Node entry | `test/util/*`, `test/io/*`, `test/util/cjs-entrypoints-coverage.test.mjs` |
 | `crossjs/util/ml`, `crossjs/util/tensor` | `src/util/ml/` and `src/util/ml.cjs` | CPU-backed tensor and numerical helpers; optional acceleration is a separate host/provider concern | `test/util/ml.test.mjs`, `test/util/ml-tensor.test.mjs`, `test/util/ml-compute.test.mjs` |
 | `crossjs/util/nd-array`, `crossjs/util/table`, `crossjs/util/column` | `src/util/nd-array.*`, `table.*`, `column.*`, and shared storage modules | JavaScript typed-array / host memory; explicit views and copies; no universal device-resident storage | `test/util/nd-array.test.mjs`, `test/util/foundation.test.mjs`, `test/util/storage-column.test.mjs` |
-| `crossjs/util/geodesy`, `crossjs/util/{quadtree,rtree,packed-rtree}` | Geodesy and spatial-index modules under `src/util/` | Current spatial indexing is planar; coordinate transforms require explicit CRS/ellipsoid inputs where relevant | `test/util/geodesy.test.mjs`, `test/util/quadtree.test.mjs`, `test/util/rtree.test.mjs`, `test/util/packed-rtree.test.mjs` |
+| `crossjs/util/geodesy`, `crossjs/util/{quadtree,rtree,packed-rtree}` | `src/util/geodesy.*` plus the three spatial-index modules | Ellipsoid metadata, built-in geographic/geocentric CRS definitions, WKT1/WKT2 syntax-tree parsing/serialization, geodetic/geocentric conversion, Mercator/Transverse Mercator/equirectangular projections, UTM helpers and reversible pipelines. Spatial indexes remain planar; CRS operation support is deliberately narrow. | `test/util/geodesy.test.mjs`, `test/util/quadtree.test.mjs`, `test/util/rtree.test.mjs`, `test/util/packed-rtree.test.mjs` |
 | `crossjs/util/gpu`, `crossjs/util/webgpu` | GPU.js compatibility adapter and WebGPU/Dawn host adapters under `src/util/` | Optional GPU.js, WebGPU browser runtime, or platform-specific Dawn artifacts; provider/device creation is not implicit | `test/util/gpu-adapters.test.mjs`, `test/util/gpu-backend.test.mjs`, `test/web/webgpu-shared.test.mjs`, `test/node/webgpu-binaries.test.cjs` |
 | `crossjs/runtime`, `crossjs/util/runtime/*` | Runtime feature loader and VirtualFS / worker / package tools under `src/util/runtime/` | Depends on Node, browser, worker or injected host capabilities per adapter; not every native runtime API is emulated | `test/runtime-feature-loader.test.*`, `test/web/virtual-fs-contract*.test.mjs`, `test/node/fs-interoperability.test.mjs` |
 | `crossjs/util/io` and `crossjs/util/io/*` | Byte, CSV, stream, compression, ZIP and glTF modules under `src/util/io/` | Stream and compression support depends on the selected codec and host APIs; glTF build output is generated | `test/io/*`, `test/util/io*.test.mjs` |
 
 The package's conditional exports are meaningful. In particular,
 `src/util/index-browser.mjs` is not identical to the Node-oriented
-`src/util/index.mjs`: it omits several heavier or host-oriented root exports.
-Where a capability is needed in a browser, use its explicit documented
-subpath only after checking that subpath's browser/runtime requirements. Do
-not infer that every Node root export is available from the browser root.
+`src/util/index.mjs`: it omits `NDArray`, `NDARRAY_DTYPES`, `Quadtree`,
+`RTree`, and `PackedRTree`, as well as other storage and provider-oriented
+exports. The current `./util` export maps both runtime branches to the shared
+`types/util.d.ts`; that declaration file includes APIs absent from the
+browser root. Consequently, the browser root's TypeScript declarations are
+currently broader than its runtime named-export surface. Treat this as a
+declaration-parity gap, not as evidence that those APIs are available in a
+browser through `crossjs/util`.
+
+The individual `./util/nd-array`, `./util/geodesy`,
+`./util/quadtree`, `./util/rtree`, and `./util/packed-rtree` package
+subpaths have their own runtime and declaration targets, but they currently
+do not define browser-specific conditions. Do not assume that a root export
+omission means the corresponding package subpath is browser-safe: verify its
+implementation and host dependencies separately. Where a capability is
+needed in a browser, use its explicit documented subpath only after checking
+that subpath's browser/runtime requirements. Do not infer that every Node
+root export is available from the browser root.
 
 ## Capability-to-test map
 
@@ -112,7 +134,8 @@ forms are public.
 | Command | Checks | Does not prove |
 |---|---|---|
 | `npm run test:api` | Package export targets exist; compatibility records have implementation paths; public JSDoc inventory is present in generated API docs | Behavioral correctness, complete symbol parity, full standards conformance |
-| `npm run test:traceability` | Each mapped API area has a matching package-export heuristic and each mapped test file exists | That tests assert every mapped API, or that coverage is sufficient |
+| `npm run test:traceability` | Each mapped API area has a matching package-export heuristic, mapped test files exist, and the public export audit/test assertions pass | That tests assert every mapped API, or that coverage is sufficient |
+| `npm run audit:api` | Every declared package export has resolvable conditional targets; source/type/runtime/test/JSDoc associations and placeholder review signals are reported | Runtime symbol parity, assertion-level coverage or semantic completeness |
 | `npm run docs:verify` | Regenerated documentation matches tracked generated docs and links are valid | That prose accurately describes every runtime edge case |
 | `npm run test:util` | Utility test suite | Untested numerical/data combinations or production performance |
 | `npm run test:web` | Web test suite | Every browser/version/provider combination |
@@ -134,29 +157,6 @@ LuciadRIA is a first-class compatibility target, but it is not currently impleme
 
 The target is the complete public LuciadRIA JavaScript/TypeScript API, tracked independently from `compatibility.json` because that file describes CrossJS's ES/Node/Web feature registry. The symbol-level inventory must be enumerated from a pinned LuciadRIA API reference release before implementation claims are made. LuciadRIA Toolbox and LuciadFusion server APIs remain separately scoped.
 
-Run `npm run audit:api` to generate `reports/public-api-audit.md` and its JSON counterpart. The report records every package export key, conditional implementation/type targets, runtime conditions, mapped test files, status classification and TODO/stub review signals. A test-map association is not a coverage claim. Statuses inherited from `compatibility.json` are feature-scoped; broad package exports remain conservative until individually reviewed.
-
-## Status vocabulary and audit evidence
-
-The generated export matrix uses these conservative classifications:
-
-- **implemented** — an implementation or generated registry data exists and is explicitly classified as implemented; this is scoped to the listed feature/module, not the whole upstream standard.
-- **partial** — a CrossJS implementation or adapter exists, but parity, runtime coverage or the complete upstream surface is not established.
-- **experimental** — optional, provider-dependent or unstable integration; not part of the guaranteed baseline.
-- **host-adapter** — delegates to a host capability or internalized transport. It does not imply a standalone implementation of that host subsystem.
-- **planned** — a declared target with no current implementation claim.
-- **review-required** — no reviewed classification exists.
-
-The separate `reviewRequired` flag remains true for broad domain defaults, even when their conservative status is `partial`. This prevents a broad package export from being mistaken for a fully audited API.
-
-The audit currently:
-- resolves every package export condition and wildcard to concrete implementation, type or data targets after required generated builds;
-- associates source files with generated JSDoc symbols where source paths match;
-- maps package exports to focused test files and records runtime conditions and explicit host requirements;
-- scans public target files for TODO/FIXME, explicit not-implemented errors and stub markers.
-
-Important limits: a test-file association does not establish assertion-level coverage; a TODO/stub match is a review signal rather than proof of a defect; and runtime requirements inferred from package conditions are not a complete device/permission matrix. The current pass is an entrypoint-to-source audit, not yet a dynamic comparison of every runtime CJS/ESM exported symbol. That symbol-level probe and browser-condition runtime probing remain follow-on audit work.
-
 ## Known implementation boundaries
 
 - The compatibility registry currently contains 53 records: implemented and
@@ -170,6 +170,13 @@ Important limits: a test-file association does not establish assertion-level cov
 - GPU capability detection or backend selection does not mean all operations
   have GPU kernels. Provider presence, device creation, transfers, dispatch
   and readback are separate capabilities.
+- The `crossjs/util` browser root has a narrower runtime export set than
+  its shared `types/util.d.ts` declaration: some declared storage, NDArray
+  and spatial-index symbols are not named exports of
+  `src/util/index-browser.mjs`. Browser TypeScript consumers can therefore
+  receive declarations for symbols that the root runtime import does not
+  provide. A browser-specific declaration target and parity check remain
+  follow-up work.
 - Table/column, spatial, geodesy, I/O and runtime modules have domain-specific
   limitations. Consult [LIMITATIONS.md](./LIMITATIONS.md) before making
   broader compatibility claims.
@@ -182,18 +189,24 @@ For every public API change:
 
 1. Confirm the intended public entry point and conditional export target in
    `package.json`.
-2. Confirm the symbol is exported by the correct CJS and ESM entry points.
-3. Add or update `@publicApi` JSDoc and regenerate API docs.
-4. Update `compatibility.json` only when the change represents a registry
+2. Confirm the symbol is exported by the correct CJS, ESM and conditional
+   browser entry points; do not infer parity from the package root alone.
+3. Confirm each conditional runtime target has a matching declaration target
+   whose named exports match that runtime surface.
+4. Add or update `@publicApi` JSDoc and regenerate API docs.
+5. Update `compatibility.json` only when the change represents a registry
    feature; use the narrowest accurate status.
-5. Add focused tests and map the API area in
+6. Add focused tests and map the API area in
    `conformance/api-test-map.json`.
-6. Record host/provider requirements and unsupported cases in the component
+7. Record host/provider requirements and unsupported cases in the component
    compatibility guide and `docs/LIMITATIONS.md`.
-7. Run `npm run audit:api`, `npm run test:api`, `npm run test:traceability`, and the focused
+8. Update `conformance/public-api-overrides.json` when the export classification
+   or host/runtime requirements change; regenerate the audit with
+   `npm run audit:api`.
+9. Run `npm run test:api`, `npm run test:traceability`, and the focused
    component tests. Run `npm run docs:verify` when generated documentation
    changes.
-8. Update this matrix if module ownership, public entry points, test locations
+10. Update this matrix if module ownership, public entry points, test locations
    or status changes.
 
 For new roadmap capabilities, add a **Planned** row with no implementation
