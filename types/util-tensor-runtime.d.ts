@@ -4,7 +4,7 @@ export type NestedNumberArray = number | NestedNumberArray[];
 export type TensorInput = NestedNumberArray | ArrayLike<number> | NDArray | Tensor;
 export interface TensorInterchangeLayout {
   readonly memoryDomain: 'host' | 'shared';
-  readonly ownership: 'owned' | 'borrowed' | 'shared';
+  readonly ownership: 'borrowed' | 'shared';
   readonly contiguous: boolean;
   readonly byteOffset: number;
   readonly byteStrides: readonly number[];
@@ -53,7 +53,7 @@ export declare class Tensor {
   readonly dtype: string;
   readonly size: number;
   readonly rank: number;
-  readonly data: ArrayLike<number>;
+  readonly data: ArrayLike<number | bigint>;
   readonly storage: unknown;
   readonly device: 'cpu';
   get(...indices: number[]): number;
