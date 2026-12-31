@@ -74,6 +74,12 @@ The browser matrix targets Chromium, Firefox, WebKit and Edge. It includes brows
 - Apache Arrow JS and PyArrow are installed in dedicated CI jobs and exercise bounded primitive buffer exchange.
 - These suites do not imply full upstream API, GPU, IPC, nested-type or cross-language zero-copy support.
 
+### TypeScript public contracts
+
+`npm run test:types` is a separate compile-time contract gate. It resolves declaration targets from `package.json` for every concrete ECMAScript shim, Web polyfill and utility subpath, including wildcard fallbacks and browser-conditioned declarations. It fails on missing or nonexistent declaration targets and compiles the distinct declarations with pinned TypeScript 5.9.3. Explicit contract fixtures exercise positive signatures and selected negative cases with `@ts-expect-error`.
+
+This closes a gap in the previous declaration/runtime audit: named-export parity alone did not check signatures, overloads, generic behavior or invalid-call rejection. The existing declaration/runtime export-name audit remains narrow and should not be described as a complete type audit. The new compile suite is still scoped: Node-specific subpaths and unexercised declarations require additional explicit contracts before they can be called covered.
+
 ### Generated artifacts and documentation
 
 Generated outputs must be recreated by their owning scripts and verified with `npm run test:generated`. Do not hand-edit generated API reference output. When generation changes output unexpectedly, inspect the generator and source metadata first; do not normalize the generated diff blindly.
@@ -85,7 +91,7 @@ The existing audits provide useful complementary checks, but they have several s
 1. **Audit scope was distributed across source comments and generated reports.** A machine-readable catalog now centralizes commands, script/test/documentation paths, CI jobs and explicit non-claims.
 2. **Traceability can be mistaken for assertion coverage.** The API map links areas to files; it does not identify the exact assertions or branches that prove each symbol. This remains a manual review responsibility.
 3. **Runtime export parity has a narrower browser scope than its name may suggest.** Browser-conditioned entry points are resolved and executed in Node. Real browser jobs remain necessary.
-4. **Declaration parity is intentionally narrow.** It compares named exports for one browser utility root, not every package subpath or TypeScript type shape.
+4. **Declaration/runtime export-name parity is intentionally narrow.** It compares named exports for one browser utility root, not every package subpath or TypeScript type shape. A separate TypeScript contract gate now covers declaration resolution and compilation for ECMAScript, Web polyfill and utility exports.
 5. **Optional runtime tests can be skipped outside dedicated CI.** A skipped test is not a pass and should be reported as skipped/not run rather than as evidence of integration success.
 6. **Coverage and compatibility matrices are not interchangeable.** Coverage shows execution; feature inventories show declared status; neither alone proves full standards conformance.
 7. **Non-blocking browser steps must remain visibly non-blocking.** A successful workflow can still contain `continue-on-error` checks whose failures are not release blockers.
