@@ -491,6 +491,56 @@ test('Arrow buffer tables preserve primitive schemas, nulls and UTF-8 values in 
   }
 });
 
+test('Arrow timestamps preserve JavaScript Date boundaries and reject unsupported precision or timezone in ESM and CJS', () => {
+  const minimum = new Date(-8640000000000000);
+  const maximum = new Date(8640000000000000);
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const source = T.fromRows([
+      { when: minimum }, { when: null }, { when: maximum }
+    ]);
+    const descriptor = source.toArrowBuffers();
+    assert.deepEqual(descriptor.schema.fields[0].type, {
+      name: 'timestamp', unit: 'MILLISECOND', timezone: null
+    }, label);
+    const restored = T.fromArrowBuffers(descriptor).column('when').toArray();
+    assert.deepEqual(restored.map(value => value?.getTime() ?? null), [
+      -8640000000000000, null, 8640000000000000
+    ], label);
+
+    const make = type => ({
+      format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 1,
+      schema: { fields: [{ name: 'when', nullable: false, type }] },
+      columns: [{
+        name: 'when', length: 1, offset: 0, nullCount: 0,
+        buffers: [null, new Uint8Array(new BigInt64Array([0n]).buffer)]
+      }]
+    });
+    assert.throws(() => T.fromArrowBuffers(make({
+      name: 'timestamp', unit: 'MICROSECOND', timezone: null
+    })), /only timezone-naive millisecond Arrow timestamps are supported/, label);
+    assert.throws(() => T.fromArrowBuffers(make({
+      name: 'timestamp', unit: 'MILLISECOND', timezone: 'UTC'
+    })), /only timezone-naive millisecond Arrow timestamps are supported/, label);
+  }
+});
+
+test('Arrow timestamps reject values outside the JavaScript Date range in ESM and CJS', () => {
+  const descriptor = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 1,
+    schema: { fields: [{
+      name: 'when', nullable: false,
+      type: { name: 'timestamp', unit: 'MILLISECOND', timezone: null }
+    }] },
+    columns: [{
+      name: 'when', length: 1, offset: 0, nullCount: 0,
+      buffers: [null, new Uint8Array(new BigInt64Array([8640000000000001n]).buffer)]
+    }]
+  };
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    assert.throws(() => T.fromArrowBuffers(descriptor), /Arrow timestamp is outside the JavaScript Date range/, label);
+  }
+});
+
 test('Arrow buffer export borrows contiguous numeric storage and materializes strided or copied data', () => {
   const source = Column.from([10, 20, 30, 40], { dtype: 'int32', name: 'value' });
   const table = Table.fromColumns({ value: source });
