@@ -703,13 +703,6 @@ Create a loader that imports once per importer and remembers success. Failures a
 
 **Returns:** {{load: (importer: () => Promise<object>) => Promise<object>, forget: (importer: () => Promise<object>) => void}}
 
-### Module: `util.column`
-
-**Module:** `util.column`
-**Source:** `src/util/column.cjs`
-
-Nullable typed column with a separate null mask and zero-copy NDArray interop.
-
 ### Function: `createCrypto`
 
 **Module:** `src/util/runtime/crypto`
@@ -1570,6 +1563,13 @@ Encode bytes as standard or URL-safe Base64.
 **Source:** `src/util/cache.cjs`
 
 Bounded least-recently-used cache. Map insertion order provides O(1) lookup, recency updates and eviction without a linked-list allocation.
+
+### Module: `util.column`
+
+**Module:** `util.column`
+**Source:** `src/util/column.cjs`
+
+Nullable typed column with a separate null mask and zero-copy NDArray interop.
 
 ### Function: `createCrypto`
 
