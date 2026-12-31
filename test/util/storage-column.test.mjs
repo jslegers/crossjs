@@ -709,7 +709,7 @@ test('numeric casting agrees with independent NumPy dtype-level reference fixtur
 test('Column makes nullable-to-NDArray materialization explicit and preserves source values', () => {
   for (const C of [Column, commonjsColumn]) {
     const source = C.from([1, null, undefined, NaN], { dtype: 'float32', name: 'sample' });
-    assert.throws(() => source.toNDArray(), /nulls or missing values/);
+    assert.throws(() => source.toNDArray(), /nulls? or missing values/);
     const converted = source.toNDArray({ nulls: 'zero', fillValue: -1 });
     assert.equal(converted.dtype, 'float32');
     assert.deepEqual(converted.shape, [4]);
@@ -731,7 +731,7 @@ test('Column distinguishes null, missing and NaN through views, mutation and cas
     assert.equal(source.nullCount, 1);
     assert.equal(source.missingCount, 1);
     assert.deepEqual(source.slice(1, 4).toArray().slice(0, 2), [null, undefined]);
-    assert.throws(() => source.toNDArray(), /nulls or missing values/);
+    assert.throws(() => source.toNDArray(), /nulls? or missing values/);
     const converted = source.astype('float64', { casting: 'safe' });
     assert.equal(converted.dtype, 'float64');
     assert.equal(converted.get(1), null);
