@@ -624,6 +624,8 @@ test('numeric dtype promotion is deterministic and available in ESM and CommonJS
     [['int16', 'uint16'], 'int32'],
     [['int32', 'uint32'], 'float64'],
     [['uint8', 'uint16'], 'uint16'],
+    [['int8', 'uint8clamped'], 'int16'],
+    [['uint8clamped', 'uint16'], 'uint16'],
     [['float32', 'int16'], 'float32'],
     [['float32', 'int32'], 'float64'],
     [['float64', 'uint8'], 'float64']
