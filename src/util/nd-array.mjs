@@ -435,7 +435,10 @@ class NDArray {
     // Align strides directly, avoiding temporary broadcast-view allocations.
     const leftStrides = broadcastStrides(this, shape);
     const rightStrides = other instanceof NDArray ? broadcastStrides(other, shape) : null;
-    const output = NDArray.zeros(shape, { dtype: options.dtype === undefined ? 'float64' : options.dtype });
+    const outputDType = options.dtype === 'promote'
+      ? promoteNumericDTypes(this.dtype, other instanceof NDArray ? other.dtype : 'float64')
+      : options.dtype === undefined ? 'float64' : options.dtype;
+    const output = NDArray.zeros(shape, { dtype: outputDType });
     for (let i = 0; i < output.size; i++) {
       const a = this.data[linearOffset(i, shape, leftStrides, this.offset)];
       const b = rightStrides ? other.data[linearOffset(i, shape, rightStrides, other.offset)] : other;
