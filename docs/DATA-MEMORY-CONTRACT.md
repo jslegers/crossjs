@@ -100,4 +100,4 @@ Table JSON version 2 serializes the index (including Date, BigInt, missing and n
 `Table.sortBy()` treats `null` and `undefined` as one nullish bucket, ordered first or last according to the existing `nulls` option (default: last). NaN sorts after ordinary non-null values and is stable relative to other NaN values. Equal values retain source order.
 
 
-Table JSON value columns encode BigInt values with an explicit decimal-string marker and restore them as BigInt. This preserves values outside Number's safe-integer range across JSON.stringify/parse round-trips.
+Table JSON value columns encode BigInt values with an explicit decimal-string marker and restore them as BigInt. This preserves values outside Number's safe-integer range across JSON.stringify/parse round-trips. Arrow primitive-buffer export is narrower: BigInt values must fit the selected signed or unsigned 64-bit domain; out-of-range values are rejected rather than wrapped.
