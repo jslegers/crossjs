@@ -64,7 +64,7 @@ class Tensor {
   matmul(other) { return new Tensor(this.array.matmul(unwrap(other))); }
   toTransferable(options = {}) {
     const { descriptor, transferList } = this.storage.toTransferable({ copy: options.copy !== false });
-    return { descriptor: Object.freeze({ type: 'crossjs.tensor', version: 1, dtype: this.dtype, shape: Array.from(this.shape), strides: Array.from(this.strides), offset: options.copy === false ? this.offset : 0, storage: descriptor }), transferList };
+    return { descriptor: Object.freeze({ type: 'crossjs.tensor', version: 1, dtype: this.dtype, shape: Array.from(this.shape), strides: Array.from(this.strides), offset: this.offset, storage: descriptor }), transferList };
   }
 }
 export { Tensor };
