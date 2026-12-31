@@ -1,6 +1,6 @@
 # CrossJS UTIL — API reference
 
-> Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
+ > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
 Public API entries: 160.
 
@@ -809,7 +809,7 @@ The examples below are complete, executable programs. Each one introduces a prac
 
 A first look at the namespace: serialize an object with a stable key order, restore it, select a non-null value, hash the resulting bytes, and register orderly shutdown with Destructible.
 
-**Source:** [`bigeasy.mjs`](../examples/bigeasy.mjs)
+**Source:** [`bigeasy.mjs`](../src/util/examples/bigeasy.mjs)
 **Run:** `node src/util/examples/bigeasy.mjs`
 
 ```js
@@ -843,7 +843,7 @@ console.log({
 
 Use an async iterator to consume queued work. The example attaches its consumer before publishing entries and sends a null sentinel to close the stream cleanly.
 
-**Source:** [`bigeasy-queue.mjs`](../examples/bigeasy-queue.mjs)
+**Source:** [`bigeasy-queue.mjs`](../src/util/examples/bigeasy-queue.mjs)
 **Run:** `node src/util/examples/bigeasy-queue.mjs`
 
 ```js
@@ -875,7 +875,7 @@ console.log(received);
 
 Define a named error family with a stable code, then create an instance that callers can classify without parsing an error message.
 
-**Source:** [`bigeasy-errors.mjs`](../examples/bigeasy-errors.mjs)
+**Source:** [`bigeasy-errors.mjs`](../src/util/examples/bigeasy-errors.mjs)
 **Run:** `node src/util/examples/bigeasy-errors.mjs`
 
 ```js
@@ -898,7 +898,7 @@ console.log({
 
 The linked-list building block used by Destructible is also exported for direct use. This example shows insertion, snapshotting, removal and iteration.
 
-**Source:** [`bigeasy-list.mjs`](../examples/bigeasy-list.mjs)
+**Source:** [`bigeasy-list.mjs`](../src/util/examples/bigeasy-list.mjs)
 **Run:** `node src/util/examples/bigeasy-list.mjs`
 
 ```js
