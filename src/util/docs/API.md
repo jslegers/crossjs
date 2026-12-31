@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 167.
+Public API entries: 169.
 
 ### Function: `decompressBzip2`
 
@@ -1642,6 +1642,18 @@ Standalone string utilities.
 **Source:** `src/util/table.cjs`
 
 Column-oriented table composed of nullable numeric and primitive-value columns. Operations preserve column storage where a view is possible.
+### Module: `util.table`
+
+**Module:** `util.table`
+**Source:** `src/util/table.cjs`
+
+Export Arrow-compatible primitive array buffers. This is not Arrow IPC or the C Data Interface. Numeric contiguous columns can be exposed as borrowed views; other layouts are materialized.
+### Module: `util.table`
+
+**Module:** `util.table`
+**Source:** `src/util/table.cjs`
+
+Import the supported primitive subset of the CrossJS Arrow buffer-table representation.
 ### Function: `debounce`
 
 **Module:** `util.timing`
