@@ -5,11 +5,16 @@ const TYPES = Object.freeze({float64:Float64Array,float32:Float32Array,int32:Int
 const BY_TYPE = new Map(Object.entries(TYPES).map(([k,v])=>[v,k]));
 const isShared = b => typeof SharedArrayBuffer !== 'undefined' && b instanceof SharedArrayBuffer;
 function dtypeOf(value, dtype) {
+  if (value instanceof NumericStorage) return value.dtype;
   if (dtype !== undefined) { if (!TYPES[dtype]) throw new TypeError('unsupported dtype: '+dtype); return dtype; }
   if (ArrayBuffer.isView(value) && !(value instanceof DataView) && BY_TYPE.has(value.constructor)) return BY_TYPE.get(value.constructor);
   return 'float64';
 }
-/** Shared typed numerical memory with explicit copy, ownership and transfer semantics. @publicApi @module util.storage */
+/**
+ * Shared typed numerical memory with explicit copy, ownership and transfer semantics.
+ * @publicApi
+ * @module util.storage
+ */
 class NumericStorage {
   constructor(source, options={}) {
     const dtype=dtypeOf(source,options.dtype), Type=TYPES[dtype]; let data;
