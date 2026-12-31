@@ -716,6 +716,48 @@ test('numeric casting agrees with independent NumPy dtype-level reference fixtur
   }
 });
 
+test('Column.astype handles empty and entirely invalid columns without collapsing validity states', () => {
+  for (const C of [Column, commonjsColumn]) {
+    const empty = C.from([], { dtype: 'float32', name: 'empty' });
+    const emptyCast = empty.astype('float64', { casting: 'safe' });
+    assert.equal(emptyCast.dtype, 'float64');
+    assert.equal(emptyCast.name, 'empty');
+    assert.deepEqual(emptyCast.toArray(), []);
+    assert.equal(emptyCast.nullCount, 0);
+    assert.equal(emptyCast.missingCount, 0);
+
+    const invalid = C.from([null, undefined, null], { dtype: 'float32', name: 'invalid' });
+    const converted = invalid.astype('float64', { casting: 'unsafe' });
+    assert.deepEqual(converted.toArray(), [null, undefined, null]);
+    assert.equal(converted.nullCount, 2);
+    assert.equal(converted.missingCount, 1);
+    assert.equal(converted.name, 'invalid');
+    // Casting permission is dtype-level even when no valid payloads exist.
+    assert.throws(() => invalid.astype('int16', { casting: 'safe' }), /cannot cast float32 to int16/);
+  }
+});
+
+test('Column JSON round-trips preserve null, missing and non-finite numeric values across casts', () => {
+  for (const C of [Column, commonjsColumn]) {
+    const source = C.from([null, undefined, NaN, Infinity, -Infinity, 4], { dtype: 'float64', name: 'states' });
+    const restored = C.fromJSON(source.toJSON());
+    assert.equal(restored.name, 'states');
+    assert.equal(restored.nullCount, 1);
+    assert.equal(restored.missingCount, 1);
+    assert.equal(restored.get(0), null);
+    assert.equal(restored.get(1), undefined);
+    assert.ok(Number.isNaN(restored.get(2)));
+    assert.equal(restored.get(3), Infinity);
+    assert.equal(restored.get(4), -Infinity);
+    const converted = restored.astype('float64', { casting: 'no' });
+    assert.equal(converted.nullCount, 1);
+    assert.equal(converted.missingCount, 1);
+    assert.ok(Number.isNaN(converted.get(2)));
+    assert.equal(converted.get(3), Infinity);
+    assert.equal(converted.get(4), -Infinity);
+  }
+});
+
 test('Column distinguishes null, missing and NaN through views, mutation and casting', () => {
   for (const C of [Column, commonjsColumn]) {
     const source = C.from([1, null, undefined, NaN], { dtype: 'float32', name: 'sample' });
