@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import path from 'node:path';
 
 const inventoryPath = fileURLToPath(new URL('../../conformance/luciad-api-symbol-inventory.json', import.meta.url));
 const inventory = JSON.parse(readFileSync(inventoryPath, 'utf8'));
