@@ -1,7 +1,6 @@
 // GENERATED from src/util/dtype.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
-'use strict';
 
 const NUMERIC_DTYPES = Object.freeze({
   float64: Float64Array,
@@ -19,7 +18,7 @@ const DTYPE_INFO = Object.freeze(Object.fromEntries([
   ...Object.entries(NUMERIC_DTYPES).map(([name, Type]) => [name, Object.freeze({
     name, kind: name.startsWith('float') ? 'float' : 'integer',
     bits: Type.BYTES_PER_ELEMENT * 8, bytesPerElement: Type.BYTES_PER_ELEMENT,
-    signed: name.startsWith('int') || name.startsWith('float'),
+    signed: name.startsWith('int'),
     clamped: name === 'uint8clamped', numeric: true, typedArray: Type
   })]),
   ['bigint', Object.freeze({ name: 'bigint', kind: 'integer', bits: 64, bytesPerElement: 8, signed: true, numeric: false, typedArray: null })],
@@ -46,7 +45,6 @@ function inferNumericDType(value, fallback = 'float64') {
   return dtypeForTypedArray(value) || fallback;
 }
 module.exports = { NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType };
-
 })(module, module.exports);
 
 export default module.exports;
