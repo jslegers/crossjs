@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { Series } from '../../src/util/series.mjs';
+import { TableIndex } from '../../src/util/table.mjs';
+
+const require = createRequire(import.meta.url);
+const { Series: CjsSeries } = require('../../src/util/series.cjs');
+
+for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
+  test(label + ': Series composes nullable columns and labelled indexes', () => {
+    const series = new SeriesClass([10, null, NaN, 40], {
+      name: 'score', index: ['a', 'b', 'c', 'd'], dtype: 'float32'
+    });
+    assert.equal(series.name, 'score');
+    assert.equal(series.dtype, 'float32');
+    assert.equal(series.length, 4);
+    assert.equal(series.nullCount, 1);
+    assert.equal(series.loc('a'), 10);
+    assert.equal(series.iloc(1), null);
+    assert.ok(Number.isNaN(series.loc('c')));
+    assert.deepEqual(series.index.toArray(), ['a', 'b', 'c', 'd']);
+  });
+
+  test(label + ': Series selection preserves labels and supports duplicate label lookup', () => {
+    const series = new SeriesClass([2, 4, 6, 8], { index: ['x', 'y', 'x', 'z'] });
+    assert.deepEqual(series.positionsOf('x'), [0, 2]);
+    assert.deepEqual(series.loc('x').toArray(), [2, 6]);
+    assert.deepEqual(series.filter(value => value > 4).index.toArray(), ['x', 'z']);
+    assert.deepEqual(series.slice(1, 4, 2).toArray(), [4, 8]);
+    assert.deepEqual(series.take([3, 0]).index.toArray(), ['z', 'x']);
+  });
+
+  test(label + ': Series arithmetic aligns unique indexes and preserves null/missing distinctions', () => {
+    const left = new SeriesClass([1, null, 3], { index: ['a', 'b', 'c'], dtype: 'float32' });
+    const right = new SeriesClass([10, 30, 40], { index: ['a', 'c', 'd'], dtype: 'float32' });
+    const result = left.add(right);
+    assert.deepEqual(result.index.toArray(), ['a', 'b', 'c', 'd']);
+    assert.deepEqual(result.toArray().map(value => value === undefined ? 'missing' : value), [11, null, 33, 'missing']);
+    assert.equal(result.nullCount, 1);
+    assert.equal(result.missingCount, 1);
+    assert.throws(() => new SeriesClass([1, 2], { index: ['x', 'x'] }).add(new SeriesClass([3], { index: ['x'] })), /unique labels/);
+  });
+
+  test(label + ': Series scalar arithmetic and JSON round-trip retain schema', () => {
+    const series = new SeriesClass([1, null, 3], { name: 'n', index: ['i', 'j', 'k'], dtype: 'int32' });
+    assert.deepEqual(series.multiply(2).toArray(), [2, null, 6]);
+    const restored = SeriesClass.fromJSON(series.toJSON());
+    assert.deepEqual(restored.toArray(), series.toArray());
+    assert.equal(restored.name, 'n');
+    assert.ok(restored.index.equals(new TableIndex(['i', 'j', 'k'])));
+  });
+}
