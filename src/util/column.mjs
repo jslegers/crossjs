@@ -6,7 +6,11 @@ const module = { exports: {} };
 const {NumericStorage}=____storage;
 const {NDArray}=____nd_array;
 function indexOf(i,n){if(!Number.isInteger(i))throw new TypeError('index must be an integer');i=i<0?i+n:i;if(i<0||i>=n)throw new RangeError('index out of range');return i;}
-/** Nullable typed column with a separate null mask and zero-copy NDArray interop. @publicApi @module util.column */
+/**
+ * Nullable typed column with a separate null mask and zero-copy NDArray interop.
+ * @publicApi
+ * @module util.column
+ */
 class Column {
   constructor(storage,options={}) {
     this.storage=storage instanceof NumericStorage?storage:new NumericStorage(storage,options);
