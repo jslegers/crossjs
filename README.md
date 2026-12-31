@@ -109,7 +109,7 @@ The overall architecture is organized around these responsibilities while retain
 | Spatial | CRS, projections, geodesy and spatial indexes |
 | ML interoperability | Tensor formats, model adapters and inference integration |
 | Visualization | Scene graphs, cameras, layers, styling and interaction |
-| Adapters | Cesium, Luciad, D3, Three.js and other ecosystems |
+| Adapters | Cesium, D3, Three.js and other ecosystems |
 | I/O | Arrow, Parquet, GeoJSON, glTF, Zarr, GeoTIFF and more |
 
 These are architectural layers, not a requirement to create ten new top-level packages. Shared implementations belong primarily under `src/util`; browser- and Node-specific bindings belong in `src/web` and `src/node`.
