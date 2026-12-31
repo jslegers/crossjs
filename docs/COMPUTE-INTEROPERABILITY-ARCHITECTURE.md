@@ -321,7 +321,7 @@ The current NDArray indexing increment includes `take(indices, axis?)`. With no 
 
 ### Tabular labels and index boundary
 
-The native `TableIndex` preserves ordered row labels and duplicates independently of positional row access. Pandas-style label selection is explicit (`Table.loc(label)` returns all matches); `row(position)` and `get(position, column)` remain positional. `Series` arithmetic now supports pandas-style duplicate alignment: identical indexes pair positionally, while differing indexes use an outer join and Cartesian expansion for duplicate matches. Table index joins, hierarchical/MultiIndex semantics, index-preserving DataFrame joins and broader pandas Series/DataFrame interchange remain planned.
+The native `TableIndex` preserves ordered row labels and duplicates independently of positional row access. Pandas-style label selection is explicit (`Table.loc(label)` returns all matches); `row(position)` and `get(position, column)` remain positional. `Series` arithmetic supports duplicate alignment: identical indexes pair positionally, while differing indexes use an outer join and Cartesian expansion for duplicate matches. Column-key `Table.join()` now retains source index labels for matched and left-only rows, and uses right labels for right-only rows in right/full joins. This is a CrossJS provenance policy rather than pandas merge parity. Hierarchical/MultiIndex semantics, index-based join keys, and broader pandas Series/DataFrame interchange remain planned.
 
 
 ### Independent PyArrow runtime conformance
