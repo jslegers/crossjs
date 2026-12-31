@@ -64,8 +64,8 @@ function promoteNumericDTypes(...dtypes) {
     // float32 exactly represents every value in <=16-bit integer domains.
     return integers.some(dtype => DTYPE_INFO[dtype].bits > 16) ? 'float64' : 'float32';
   }
-  const signed = dtypes.filter(dtype => dtype.startsWith('int'));
-  const unsigned = dtypes.filter(dtype => dtype.startsWith('uint'));
+  const signed = dtypes.filter(dtype => DTYPE_INFO[dtype].kind === 'integer' && DTYPE_INFO[dtype].signed === true);
+  const unsigned = dtypes.filter(dtype => DTYPE_INFO[dtype].kind === 'integer' && DTYPE_INFO[dtype].signed === false);
   const signedBits = signed.length ? Math.max(...signed.map(dtype => DTYPE_INFO[dtype].bits)) : 0;
   const unsignedBits = unsigned.length ? Math.max(...unsigned.map(dtype => DTYPE_INFO[dtype].bits)) : 0;
   if (!signed.length) return unsignedBits > 16 ? 'uint32' : unsignedBits > 8 ? 'uint16' : 'uint8';
