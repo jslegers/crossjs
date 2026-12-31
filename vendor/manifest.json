@@ -169,6 +169,78 @@
         "vendor/js-pytorch/src/**"
       ],
       "notes": "Pinned source snapshot and license staged for audit. No npm package or dependency tree installed. Upstream declares @eduardoleao052/gpu; integration must instead use CrossJS's already-internalized GPU.js 2.24.2 through src/util/gpu.cjs. Keep upstream GPU require untouched in the staging snapshot; adapt only in CrossJS-owned integration code. layers.ts imports Node fs for save/load and must be split behind a Node-only adapter before shared util exposure."
+    },
+    {
+      "name": "d3-array",
+      "version": "3.2.4",
+      "license": "ISC",
+      "upstream": "https://github.com/d3/d3-array",
+      "packageName": "d3-array",
+      "status": "vendored-npm-staged",
+      "notes": "Pinned in vendor/package.json for source/API investigation. Array aggregation, grouping, bins, quantiles, bisectors and tick generation. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "ml-matrix",
+      "version": "6.15.1",
+      "license": "MIT",
+      "upstream": "https://github.com/mljs/matrix",
+      "packageName": "ml-matrix",
+      "status": "vendored-npm-staged",
+      "notes": "Pinned in vendor/package.json for source/API investigation. Matrix operations, decompositions, factorizations and linear-system solvers. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "robust-predicates",
+      "version": "3.0.3",
+      "license": "Unlicense",
+      "upstream": "https://github.com/mourner/robust-predicates",
+      "packageName": "robust-predicates",
+      "status": "vendored-npm-staged",
+      "notes": "Pinned in vendor/package.json for source/API investigation. Numerically robust 2D/3D orientation and incircle/insphere predicates. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "d3-geo",
+      "version": "3.1.2",
+      "license": "ISC",
+      "upstream": "https://github.com/d3/d3-geo",
+      "packageName": "d3-geo",
+      "status": "vendored-npm-staged",
+      "notes": "Pinned in vendor/package.json for source/API investigation. GeoJSON spherical geometry, projections, clipping and geographic measurements. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "rbush",
+      "version": "4.0.1",
+      "license": "MIT",
+      "upstream": "https://github.com/mourner/rbush",
+      "packageName": "rbush",
+      "status": "vendored-npm-staged",
+      "notes": "Pinned in vendor/package.json for source/API investigation. Dynamic R-tree spatial index for points and rectangles. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "flatbush",
+      "version": "4.10.0",
+      "license": "ISC",
+      "upstream": "https://github.com/mourner/flatbush",
+      "packageName": "flatbush",
+      "status": "vendored-npm-staged",
+      "notes": "Pinned in vendor/package.json for source/API investigation. Static packed Hilbert R-tree spatial index with transferable array-buffer storage. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "martinez-polygon-clipping",
+      "version": "0.9.1",
+      "license": "MIT",
+      "upstream": "https://github.com/w8r/martinez",
+      "packageName": "martinez-polygon-clipping",
+      "status": "vendored-npm-staged",
+      "notes": "Pinned in vendor/package.json for source/API investigation. Polygon boolean operations: intersection, union, difference and xor. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "geographiclib-geodesic",
+      "version": "2.2.0",
+      "license": "MIT",
+      "upstream": "https://github.com/geographiclib/geographiclib-js",
+      "packageName": "geographiclib-geodesic",
+      "status": "vendored-npm-staged",
+      "notes": "Pinned in vendor/package.json for source/API investigation. Ellipsoidal geodesic direct/inverse calculations and accurate distance/azimuth. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
     }
   ]
 }
