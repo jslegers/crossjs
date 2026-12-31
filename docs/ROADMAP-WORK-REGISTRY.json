@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:27:57.356Z",
+  "updated_at": "2026-12-31T21:28:05.064Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -31,6 +31,30 @@
     "done"
   ],
   "work_items": [
+    {
+      "id": "TS-021",
+      "title": "Align heterogeneous Table TypeScript declarations with runtime",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [],
+      "scope": "Model heterogeneous Table rows and columns through a structural TableColumn contract and logical TableDType vocabulary without exporting runtime-private ValueColumn.",
+      "file_scope": [
+        "types/util.d.ts",
+        "conformance/typescript-contracts/util.mts"
+      ],
+      "acceptance": [
+        "Table declarations represent existing heterogeneous runtime behavior.",
+        "Positive TypeScript fixtures cover string, boolean, BigInt and Date values.",
+        "Exact-head CI TypeScript/traceability gate passes."
+      ],
+      "lease": null,
+      "completion": {
+        "commit_sha": "c90f064de94a45bdbddc5fba88197c6da1a9a02d",
+        "verified_on": "624e079d864f9aaa7ade77a41ca444579e95bf3b",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53040353458",
+        "result": "PASS"
+      }
+    },
     {
       "id": "TS-022",
       "title": "Complete declaration-to-runtime signature audit",
