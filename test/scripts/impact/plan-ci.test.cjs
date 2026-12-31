@@ -5,6 +5,9 @@ const assert = require('node:assert/strict');
 const {
   JOBS,
   normalizePath,
+  collectExportTargets,
+  matchExportTargets,
+  generatedRelationsFor,
   classifyPath,
   buildPlan
 } = require('../../../scripts/impact/plan-ci.cjs');
@@ -103,4 +106,20 @@ test('plans are stable regardless of changed-path input order', () => {
   const b = buildPlan(['docs/README.md', 'src/util/table.cjs'], { catalog });
   assert.deepEqual(a.selectedJobs, b.selectedJobs);
   assert.deepEqual(a.changedFiles, b.changedFiles);
+});
+
+test('package export targets are collected across conditional branches and wildcards', () => {
+  const exportsMap = {
+    '.': { types: './types/index.d.ts', import: './index.mjs', require: './index.cjs' },
+    './util/*': { types: './types/util/*.d.ts', import: './src/util/*.mjs', require: './src/util/*.cjs' }
+  };
+  const targets = collectExportTargets(exportsMap);
+  assert.ok(targets.some(item => item.exportKey === '.' && item.target === 'index.mjs'));
+  assert.ok(matchExportTargets('src/util/table.cjs', exportsMap).some(item => item.exportKey === './util/*'));
+  assert.ok(matchExportTargets('types/util/table.d.ts', exportsMap).some(item => item.condition === 'types'));
+});
+
+test('generated GLTF inputs and outputs resolve to the same impact relationship', () => {
+  assert.deepEqual(generatedRelationsFor('src/util/io/gltf/upstream/index.js').map(item => item.id), ['gltf-generated-runtime-entries']);
+  assert.deepEqual(generatedRelationsFor('src/util/io/gltf/index.mjs').map(item => item.id), ['gltf-generated-runtime-entries']);
 });
