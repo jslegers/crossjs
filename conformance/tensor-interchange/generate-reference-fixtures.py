@@ -98,9 +98,10 @@ def main():
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("reference-fixtures.json"))
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    rendered = json.dumps(build_fixture(), indent=2) + "\n"
+    fixture = build_fixture()
+    rendered = json.dumps(fixture, indent=2) + "\n"
     if args.check:
-        if not args.output.exists() or args.output.read_text(encoding="utf-8") != rendered:
+        if not args.output.exists() or json.loads(args.output.read_text(encoding="utf-8")) != fixture:
             raise SystemExit("Tensor reference fixtures are stale; regenerate them.")
         return
     args.output.write_text(rendered, encoding="utf-8")
