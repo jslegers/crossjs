@@ -342,6 +342,18 @@ The following edges were re-read directly from current source files; this is a f
 
 **Verification:** Source and test files fetched back from the branch. Runtime tests and generated-artifact checks have not run; status remains NOT RUN.
 
+
+### F-ARCH-013 — Table join key tokenization threw on BigInt
+
+**Status:** Fixed in source; runtime verification pending  
+**Severity:** Medium (supported dtype interoperability).
+
+**Evidence:** Table.join() hashes composite join keys by JSON-stringifying valueToken() output. BigInt join-key values reached JSON.stringify as BigInt primitives, which throws because JSON has no native BigInt representation. BigInt is an explicitly supported CrossJS primitive column dtype, so valid joins failed before matching.
+
+**Change:** valueToken() now encodes BigInt keys as a distinct type-tagged decimal string. This avoids JSON serialization errors and prevents collisions with numeric or string keys. Updated CJS and generated ESM implementations. Added ESM/CommonJS regression coverage using a BigInt value above Number.MAX_SAFE_INTEGER.
+
+**Verification:** Source, ESM mirror and test were fetched back from GitHub. Runtime tests and generated-artifact checks remain NOT RUN.
+
 ## 14. Prioritized architecture-audit sequence
 
 1. **P0 — Validate public package target resolution.** Run the existing target audit after build:gltf, inspect its generated report and distinguish tracked source files from generated outputs. Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
