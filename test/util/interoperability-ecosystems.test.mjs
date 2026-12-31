@@ -53,6 +53,11 @@ test('external frameworks are adapters, not mandatory reimplementations or depen
   }
   assert.match(inventory.architecture.principle, /not wholesale reimplementations/);
   assert.match(inventory.architecture.zeroCopyPolicy, /ownership and lifetime/);
+  const arrow = inventory.ecosystems.find(item => item.id === 'apache-arrow');
+  assert.equal(arrow.maturity, 'partial');
+  assert.ok(arrow.implementedSurface.some(item => /primitive buffer-table/.test(item)));
+  assert.match(arrow.runtimePolicy, /not Arrow IPC/);
+  assert.equal(arrow.validation, 'test/util/storage-column.test.mjs');
 });
 
 test('shared contracts preserve dataframe and numerical semantics', () => {

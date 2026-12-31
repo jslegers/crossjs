@@ -248,6 +248,7 @@
   "interoperabilityRules": [
     "Keep canonical geometry and feature data independent from renderer objects, GPU resources, map views and vendor model classes.",
     "A geographic feature may have multiple independent render representations (for example Cesium Entity and Primitive, Luciad FeatureLayer painter output, or ArcGIS Graphic/FeatureLayer).",
+    "Do not force all target APIs into a lowest-common-denominator surface. Keep native vendor facades and capability-specific adapters, with shared contracts only where semantics genuinely align.",
     "Do not create a universal Map/Layer/Camera abstraction that erases meaningful differences. Shared interfaces should be capability-based and optional; vendor facades retain native lifecycle, event, query and rendering semantics.",
     "Represent CRS, datum, ellipsoid, axis order, coordinate units, vertical reference and coordinate epoch explicitly. Never infer these from coordinate magnitude.",
     "Keep ellipsoidal geodesy, spherical geodesy and planar geometry distinct. Make the surface model and measurement semantics explicit.",

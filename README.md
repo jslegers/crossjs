@@ -33,7 +33,7 @@ The [machine-readable ecosystem matrix](conformance/interoperability-ecosystems.
 | **3. ML interoperability** | Tensor conventions, model inputs and outputs, embeddings, tokenization, inference pipelines and model formats. |
 | **4. Domain adapters** | Geospatial, scientific computing, visualization, tabular analytics and machine-learning integrations. |
 
-These layers share logical datasets, storage and execution contracts wherever possible. Adapters translate ecosystem-specific APIs and semantics onto the shared foundations; they do not make the core depend on a particular vendor or framework. Interoperability may use shared views, borrowed memory, explicit copies or device transfers depending on runtime and memory-domain constraints. The architecture is a target and roadmap, not a claim that every listed capability is already implemented.
+These layers share logical datasets, storage and execution contracts wherever possible. Adapters translate ecosystem-specific APIs and semantics onto the shared foundations; they do not make the core depend on a particular vendor or framework. Interoperability may use shared views, borrowed memory, explicit copies or device transfers depending on runtime and memory-domain constraints. The architecture is a target and roadmap, not a claim that every listed capability is already implemented. The first implemented columnar exchange milestone is a dependency-free subset of Arrow-compatible primitive buffer layouts; see the [Arrow interoperability contract](docs/ARROW-INTEROPERABILITY.md) for supported types, ownership behavior and explicit limitations.
 
 ### Shared compute, data and interoperability architecture
 

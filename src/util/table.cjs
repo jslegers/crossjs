@@ -117,6 +117,7 @@ function arrowDecodeColumn(field, entry, options = {}) {
     const valid = !validity || ((validity[(offset + i) >> 3] >> ((offset + i) & 7)) & 1) === 1;
     if (!valid) { nullMask[i] = 1; nullCount++; }
   }
+  if (field.nullable === false && nullCount > 0) throw new TypeError('non-nullable Arrow field contains null values');
   if (entry.nullCount !== undefined && entry.nullCount !== nullCount) throw new RangeError('Arrow nullCount does not match validity bitmap');
   const copy = options.copy === true;
   if (type.name === 'int' || type.name === 'floatingpoint' || type.name === 'timestamp') {
@@ -125,7 +126,7 @@ function arrowDecodeColumn(field, entry, options = {}) {
       dtype = type.precision === 'SINGLE' ? 'float32' : type.precision === 'DOUBLE' ? 'float64' : null;
       Type = dtype && ARROW_NUMERIC_DTYPES[dtype];
     } else if (type.name === 'timestamp') {
-      if (type.unit !== 'MILLISECOND' || (type.timezone != null && type.timezone !== null)) throw new TypeError('only timezone-naive millisecond Arrow timestamps are supported');
+      if (type.unit !== 'MILLISECOND' || (type.timezone !== undefined && type.timezone !== null)) throw new TypeError('only timezone-naive millisecond Arrow timestamps are supported');
       dtype = 'date'; Type = BigInt64Array;
     } else if (type.bitWidth === 64) {
       dtype = type.signed ? 'bigint' : 'bigint'; Type = type.signed ? BigInt64Array : BigUint64Array;
@@ -142,12 +143,17 @@ function arrowDecodeColumn(field, entry, options = {}) {
     let values = new Type(data.buffer, data.byteOffset + start, length);
     if (copy) values = new Type(values);
     if (type.name === 'timestamp') {
-      const decoded = Array.from(values, (value, i) => nullMask[i] ? null : new Date(Number(value)));
-      return new ValueColumn(decoded, { name: field.name, dtype: 'date' });
+      const decoded = Array.from(values, (value, i) => {
+        if (nullMask[i]) return null;
+        const milliseconds = Number(value), date = new Date(milliseconds);
+        if (!Number.isSafeInteger(milliseconds) || Number.isNaN(date.getTime())) throw new RangeError('Arrow timestamp is outside the JavaScript Date range');
+        return date;
+      });
+      return new ValueColumn(decoded, { name: field.name, dtype: 'date', readonly: options.readonly === true });
     }
     if (dtype === 'bigint') {
       const decoded = Array.from(values, (value, i) => nullMask[i] ? null : value);
-      return new ValueColumn(decoded, { name: field.name, dtype: 'bigint' });
+      return new ValueColumn(decoded, { name: field.name, dtype: 'bigint', readonly: options.readonly === true });
     }
     const storage = new NumericStorage(dtype === 'uint8clamped' ? new Uint8ClampedArray(values.buffer, values.byteOffset, values.length) : values, { dtype, copy: false, ownership: copy ? 'owned' : 'borrowed', readonly: options.readonly === true });
     return new Column(storage, { name: field.name, nullMask, readonly: options.readonly === true });
@@ -555,8 +561,6 @@ class Table {
   /**
    * Export Arrow-compatible primitive array buffers. This is not Arrow IPC or the C Data Interface.
    * Numeric contiguous columns can be exposed as borrowed views; other layouts are materialized.
-   * @publicApi
-   * @module util.table
    */
   toArrowBuffers(options = {}) {
     const encoded = this.names.map(name => arrowEncodeColumn(this.column(name), options));
@@ -571,8 +575,6 @@ class Table {
 
   /**
    * Import the supported primitive subset of the CrossJS Arrow buffer-table representation.
-   * @publicApi
-   * @module util.table
    */
   static fromArrowBuffers(value, options = {}) {
     if (!value || value.format !== 'crossjs.arrow-buffer-table' || value.version !== 1 ||

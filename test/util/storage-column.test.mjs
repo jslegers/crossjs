@@ -356,6 +356,81 @@ test('Arrow buffer import rejects malformed descriptors, validity and offsets', 
   assert.throws(() => Table.fromArrowBuffers(badLength), /column length does not match/);
 });
 
+test('Arrow uint8clamped metadata survives the primitive buffer round trip', () => {
+  const table = Table.fromColumns({ pixel: Column.from([0, 128, 255], { dtype: 'uint8clamped', name: 'pixel' }) });
+  const descriptor = table.toArrowBuffers();
+  assert.deepEqual(descriptor.schema.fields[0].metadata, { 'crossjs.dtype': 'uint8clamped' });
+  const restored = Table.fromArrowBuffers(descriptor);
+  assert.equal(restored.column('pixel').dtype, 'uint8clamped');
+  assert.deepEqual(restored.column('pixel').toArray(), [0, 128, 255]);
+});
+
+test('Arrow export does not expose read-only numeric storage as a mutable borrowed view', () => {
+  const storage = new NumericStorage(new Float32Array([1, 2]), { readonly: true });
+  const column = new Column(storage, { name: 'locked' });
+  const descriptor = Table.fromColumns({ locked: column }).toArrowBuffers();
+  assert.equal(descriptor.columns[0].copyBehavior, 'materialized');
+  assert.notEqual(descriptor.columns[0].buffers[1].buffer, storage.buffer);
+});
+
+test('Arrow primitive integer and floating dtypes retain their widths and signedness', () => {
+  for (const [dtype, values] of [
+    ['int8', [-3, null, 7]], ['uint8', [0, null, 255]],
+    ['int16', [-300, null, 300]], ['uint16', [0, null, 65000]],
+    ['uint32', [0, null, 4000000000]], ['float32', [1.25, null, 3.5]],
+    ['float64', [1.125, null, 3.75]]
+  ]) {
+    const source = Table.fromColumns({ value: Column.from(values, { dtype, name: 'value' }) });
+    const descriptor = source.toArrowBuffers();
+    const restored = Table.fromArrowBuffers(descriptor);
+    assert.equal(restored.column('value').dtype, dtype);
+    assert.deepEqual(restored.column('value').toArray(), values);
+  }
+  const unsigned = Table.fromRows([{ value: 0n }, { value: 18446744073709551615n }]);
+  assert.deepEqual(Table.fromArrowBuffers(unsigned.toArrowBuffers()).column('value').toArray(), [0n, 18446744073709551615n]);
+});
+
+test('Arrow boolean and UTF-8 imports honor sliced array offsets', () => {
+  const boolean = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 2,
+    schema: { fields: [{ name: 'flag', nullable: false, type: { name: 'bool' } }] },
+    columns: [{ name: 'flag', length: 2, offset: 1, nullCount: 0, buffers: [null, new Uint8Array([0b00001100])] }]
+  };
+  assert.deepEqual(Table.fromArrowBuffers(boolean).column('flag').toArray(), [false, true]);
+
+  const encoder = new TextEncoder();
+  const offsets = new Int32Array([0, 1, 3, 4]);
+  const strings = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 2,
+    schema: { fields: [{ name: 'label', nullable: false, type: { name: 'utf8' } }] },
+    columns: [{ name: 'label', length: 2, offset: 1, nullCount: 0, buffers: [null, new Uint8Array(offsets.buffer), encoder.encode('aβz')] }]
+  };
+  assert.deepEqual(Table.fromArrowBuffers(strings).column('label').toArray(), ['β', 'z']);
+});
+
+test('Arrow import rejects invalid nullability, boolean buffers, UTF-8 offsets and types', () => {
+  const make = (field, entry) => ({
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: entry.length,
+    schema: { fields: [field] }, columns: [entry]
+  });
+  assert.throws(() => Table.fromArrowBuffers(make(
+    { name: 'x', nullable: false, type: { name: 'int', bitWidth: 8, signed: true } },
+    { name: 'x', length: 1, offset: 0, nullCount: 1, buffers: [new Uint8Array([0]), new Uint8Array([0])] }
+  )), /non-nullable Arrow field/);
+  assert.throws(() => Table.fromArrowBuffers(make(
+    { name: 'x', nullable: false, type: { name: 'bool' } },
+    { name: 'x', length: 9, offset: 0, nullCount: 0, buffers: [null, new Uint8Array(1)] }
+  )), /boolean values bitmap is too short/);
+  assert.throws(() => Table.fromArrowBuffers(make(
+    { name: 'x', nullable: false, type: { name: 'utf8' } },
+    { name: 'x', length: 2, offset: 0, nullCount: 0, buffers: [null, new Uint8Array(new Int32Array([0, 3, 2]).buffer), new Uint8Array([1, 2, 3])] }
+  )), /offsets are not monotonic/);
+  assert.throws(() => Table.fromArrowBuffers(make(
+    { name: 'x', nullable: false, type: { name: 'dictionary' } },
+    { name: 'x', length: 1, offset: 0, nullCount: 0, buffers: [] }
+  )), /unsupported Arrow type/);
+});
+
 test('legacy logical Arrow projection remains available but is explicitly distinct from buffers', () => {
   const table = Table.fromRows([{ x: 1 }, { x: 2 }]);
   assert.equal(table.toArrowData().format, 'crossjs.arrow-data');

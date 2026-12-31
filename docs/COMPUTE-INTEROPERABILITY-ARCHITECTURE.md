@@ -170,7 +170,7 @@ Adapters are optional, capability-checked and isolated from core dependencies:
 | PyTorch | Tensor import/export and model input/output adapters; no dependency on PyTorch |
 | TensorFlow.js | Tensor/buffer adapters with explicit disposal and backend constraints |
 | ONNX | Model metadata and inference-session adapters; ONNX Runtime remains optional |
-| Apache Arrow | Actual Arrow arrays/record batches through a format adapter; distinguish from CrossJS's own descriptors |
+| Apache Arrow | Partial dependency-free primitive Arrow buffer layouts via `Table.toArrowBuffers()` / `fromArrowBuffers()`; no IPC, C Data Interface, chunked arrays or nested types yet. See [Arrow interoperability contract](./ARROW-INTEROPERABILITY.md). |
 | Zarr | Chunked array metadata, codecs and lazy chunk access |
 | GeoJSON / GeoTIFF | Geometry/raster conversion into shared spatial and image data models |
 | glTF | Geometry, accessor and image buffers connected to shared geometry/image representations |
@@ -229,6 +229,12 @@ Rendering APIs own graphics resources and synchronization; numerical APIs own lo
 - Add WASM SIMD and WebGPU compute providers incrementally; preserve JavaScript reference behavior.
 - Keep WebGL primarily in graphics/shader roles.
 - Acceptance: cross-backend numerical parity, capability/fallback tests, transfer accounting and reproducible benchmarks.
+
+### M4a — Canonical columnar interchange baseline
+- Stabilize primitive Arrow-compatible schema and buffer layouts for numeric, boolean, UTF-8, timestamp and BigInt columns.
+- Make null validity, sliced offsets, borrowed views and materialization explicit.
+- Keep Arrow IPC, C Data Interface, chunking, dictionaries and nested types outside this initial subset.
+- Acceptance: independent layout tests, CJS/ESM parity, malformed-buffer validation and documented lifetime/copy semantics. See [Arrow interoperability contract](./ARROW-INTEROPERABILITY.md).
 
 ### M5 — Scientific and ML interoperability
 - Add LabeledArray/ImageTensor and adapters for Arrow, Zarr, NumPy, PyTorch, TensorFlow.js and ONNX as optional integrations.
