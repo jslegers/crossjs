@@ -2,21 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Worker } from 'node:worker_threads';
 import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { Tensor } from '../../src/util/ml/tensor.mjs';
 
 const require = createRequire(import.meta.url);
 const { Tensor: CjsTensor } = require('../../src/util/ml/tensor.cjs');
-const esmUrl = pathToFileURL(resolve('src/util/ml/tensor.mjs')).href;
 const cjsPath = resolve('src/util/ml/tensor.cjs');
 
 function runWorker(payload, transferList = []) {
   const source = `
-    import { parentPort } from 'node:worker_threads';
-    import { createRequire } from 'node:module';
-    import { Tensor as EsmTensor } from ${JSON.stringify(esmUrl)};
-    const require = createRequire(import.meta.url);
+    const { parentPort } = require('node:worker_threads');
     const CjsTensor = require(${JSON.stringify(cjsPath)}).Tensor;
     parentPort.once('message', ({ descriptor, mutate, useCjs }) => {
       const T = CjsTensor;
