@@ -3,6 +3,7 @@ const module = { exports: {} };
 (function (module, exports) {
 
 /**
+ * @publicApi
  * @module util.geodesy
  * Dependency-free geodesy, coordinate reference metadata and WKT utilities.
  */
@@ -262,7 +263,6 @@ function transformCoordinates(coordinate, source, target, options) {
   const result = geocentricToGeodetic(coordinate, { ellipsoid, unit: target.angularUnit === 'radian' ? 'radian' : 'degree' });
   return result;
 }
-
 })(module, module.exports);
 
 export default module.exports;
