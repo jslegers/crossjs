@@ -4,13 +4,6 @@ const { Table, TableIndex } = require('./table.cjs');
 const { isNumericDType, promoteNumericDTypes } = require('./dtype.cjs');
 
 const SERIES_COLUMN = '__crossjs_series_value__';
-function normalizeIndex(index, length) {
-  const value = index == null
-    ? new TableIndex(Array.from({ length }, (_, i) => i))
-    : index instanceof TableIndex ? index : new TableIndex(index);
-  if (value.length !== length) throw new RangeError('Series index length must match values length');
-  return value;
-}
 function labelKey(value) {
   if (value instanceof Date) return 'date:' + value.getTime();
   return typeof value + ':' + String(value);
