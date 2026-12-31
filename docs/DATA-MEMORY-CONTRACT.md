@@ -93,3 +93,8 @@ Table JSON version 2 serializes the index (including Date, BigInt, missing and n
 ### Aggregation semantics
 
 `Table.aggregate()` treats both `null` and `undefined` as absent values for count, sum, mean, min and max. NaN remains a numeric value and propagates through mean/min/max. BigInt columns support sum, min, max and count without Number coercion; mean rejects BigInt because converting it to Number can lose precision. Empty sums return the additive identity (`0` or `0n`); empty counts return zero; empty mean/min/max return null.
+
+
+### Sorting semantics
+
+`Table.sortBy()` treats `null` and `undefined` as one nullish bucket, ordered first or last according to the existing `nulls` option (default: last). NaN sorts after ordinary non-null values and is stable relative to other NaN values. Equal values retain source order.
