@@ -66,7 +66,11 @@ class Series {
   }
 
   iloc(position) { return this.getAt(position); }
-  at(label) { return this.loc(label); }
+  at(label) {
+    const positions = this.index.positionsOf(label);
+    if (positions.length !== 1) throw new RangeError('Series.at requires exactly one matching index label');
+    return this._column.get(positions[0]);
+  }
 
   toArray() { return this._column.toArray(); }
   toObject() {
