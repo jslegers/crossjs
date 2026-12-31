@@ -67,14 +67,17 @@ function probe(file,format,timeoutMs){
 }
 function normalizeRuntimeNames(names,kind,format){
  const result=(names||[]).filter(name=>format!=='require'||name!=='__esModule');
- // Node's ESM interop exposes a CommonJS module.exports value as default,
- // while generated CrossJS ESM wrappers also explicitly export default.
- // Add that interop name for every CJS shape before comparing name sets.
- if(format==='require'&&!result.includes('default'))result.push('default');
  return Array.from(new Set(result)).sort();
 }
 function mergeDefaultObjectNames(names,defaultNames){
  return Array.from(new Set([...(names||[]),...(defaultNames||[])])).sort();
+}
+function compareCjsEsmNames(cjsNames,esmNames){
+ const cjs=new Set(cjsNames||[]);
+ // Treat Node's implicit CommonJS default interop as equivalent only when
+ // the ESM entrypoint actually exposes a default export.
+ if((esmNames||[]).includes('default'))cjs.add('default');
+ return compareNames(Array.from(cjs),esmNames);
 }
 function compareNames(left,right){
  const a=new Set(left||[]),b=new Set(right||[]);
@@ -93,7 +96,7 @@ function run(){
    const format=label.endsWith('Cjs')||label==='cjs'?'require':'import';
    dest[label]=Object.assign({target},probe(target,format,timeoutMs));
   }
-  if(item.node.cjs&&item.node.esm&&item.node.cjs.status==='loaded'&&item.node.esm.status==='loaded')item.node.cjsEsmParity=compareNames(item.node.cjs.names,item.node.esm.names);
+  if(item.node.cjs&&item.node.esm&&item.node.cjs.status==='loaded'&&item.node.esm.status==='loaded')item.node.cjsEsmParity=compareCjsEsmNames(item.node.cjs.names,item.node.esm.names);
   if(item.browserConditionNodeProbe.browserCjs&&item.browserConditionNodeProbe.browserEsm&&item.browserConditionNodeProbe.browserCjs.status==='loaded'&&item.browserConditionNodeProbe.browserEsm.status==='loaded')item.browserConditionNodeProbe.cjsEsmParity=compareNames(item.browserConditionNodeProbe.browserCjs.names,item.browserConditionNodeProbe.browserEsm.names);
   return item;
  });
@@ -137,4 +140,4 @@ function run(){
  if(process.argv.includes('--strict')&&(report.summary.nodeParityMismatches||report.summary.failed))process.exitCode=1;
 }
 if(require.main===module)run();
-module.exports={resolveConditionalTarget,replaceWildcard,expandPattern,concreteExports,classifyFailure,normalizeRuntimeNames,isJavaScriptTarget,mergeDefaultObjectNames,compareNames};
+module.exports={resolveConditionalTarget,replaceWildcard,expandPattern,concreteExports,classifyFailure,normalizeRuntimeNames,isJavaScriptTarget,mergeDefaultObjectNames,compareCjsEsmNames,compareNames};
