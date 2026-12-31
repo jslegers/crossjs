@@ -20,7 +20,7 @@ Node.js 18 or newer is supported. Optional transports are loaded only when neede
 
 ## Architecture
 
-The shared data, memory, compute-backend and ML interoperability direction is documented in the [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). It builds on the existing utility data and GPU APIs; the roadmap clearly distinguishes implemented capabilities from planned work. The complete [LuciadRIA JavaScript/TypeScript API](docs/LUCIAD-API-COMPATIBILITY.md) is a first-class compatibility target, currently planned rather than implemented.
+CrossJS is evolving toward a vendor-neutral foundation for geospatial computing, scientific computing, data analysis, visualization and machine learning. Its architecture is organized into four interoperable layers. The [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) describes the design, implementation boundaries and roadmap.
 
 ### Shared compute, data and interoperability architecture
 
@@ -95,24 +95,21 @@ Visualization should consume the same logical arrays and geometry buffers used b
 
 Rendering APIs remain responsible for graphics resources and synchronization; numerical APIs remain responsible for logical values and operation semantics. Their bridge must make resource lifetime, formats and transfer behavior explicit.
 
-#### Architectural layers
+#### Four interoperable architectural layers
 
-The overall architecture is organized around these responsibilities while retaining CrossJS's existing four top-level components (`es`, `node`, `web` and `util`):
+The architecture is defined by four shared layers. They are cross-cutting responsibilities, not independent silos: each layer builds on common data contracts, memory semantics and execution capabilities.
 
-| Layer | Responsibility |
+| Layer | Scope |
 |---|---|
-| Core | Runtime, memory, typed data and workers |
-| Math | Numerical operations, linear algebra and statistics |
-| Data | Arrays, tensors, tables, sparse and chunked storage |
-| Compute | JavaScript, WASM, WebGL, WebGPU and native backends |
-| Geometry | Computational geometry, meshes and topology |
-| Spatial | CRS, projections, geodesy and spatial indexes |
-| ML interoperability | Tensor formats, model adapters and inference integration |
-| Visualization | Scene graphs, cameras, layers, styling and interaction |
-| Adapters | Cesium, D3, Three.js and other ecosystems |
-| I/O | Arrow, Parquet, GeoJSON, glTF, Zarr, GeoTIFF and more |
+| **1. Data and memory** | Typed arrays, NDArray, tensors, tables, columnar storage, memory views, ownership and lifetime contracts, and zero-copy exchange where the underlying runtimes permit it. |
+| **2. Numerical compute** | Linear algebra, statistics, broadcasting, automatic differentiation, operation planning and CPU/GPU backends. |
+| **3. ML interoperability** | Tensor conventions, model inputs and outputs, embeddings, tokenization, inference pipelines and model formats. |
+| **4. Domain adapters** | Geospatial, scientific computing, visualization, tabular analytics and machine-learning integrations. |
 
-These are architectural layers, not a requirement to create ten new top-level packages. Shared implementations belong primarily under `src/util`; browser- and Node-specific bindings belong in `src/web` and `src/node`.
+The layers share logical datasets and storage wherever possible. Adapters translate ecosystem-specific APIs and semantics onto these foundations; they do not make the core depend on a particular vendor or framework. Interoperability may use shared views, borrowed memory, explicit copies or device transfers depending on runtime and memory-domain constraints.
+
+
+These four layers do not require four new top-level packages. Shared implementations belong primarily under `src/util`; browser- and Node-specific bindings belong in `src/web` and `src/node`.
 
 #### Roadmap and implementation status
 
@@ -287,7 +284,6 @@ See the [Web compatibility notes](src/web/docs/COMPATIBILITY.md) and [limitation
 - [API reference](docs/API.md) — generated from public JSDoc and package export metadata.
 - [API-to-implementation traceability](docs/API-IMPLEMENTATION-TRACEABILITY.md) — maps public entry points to source modules, runtime requirements, test evidence and known gaps.
 - Run `npm run audit:api` to generate the per-export audit under `reports/`, including implementation/type targets, runtime conditions, test associations and placeholder review signals.
-- [LuciadRIA API compatibility](docs/LUCIAD-API-COMPATIBILITY.md) — full JavaScript/TypeScript compatibility target and implementation inventory.
 - [Node.js compatibility](docs/NODE-COMPATIBILITY.md) — native-first Node adapters, EventEmitter and timers, process facade, VirtualFS filesystem and stream boundaries.
 - [ECMAScript shim guidance](docs/ES-SHIMS.md) — modular standalone fallbacks and opt-in core-js.
 - [Cryptography architecture](docs/CRYPTO.md) — shared Web Crypto provider model, native Node crypto, and optional provider integrations.
