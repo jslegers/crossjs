@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 51.
+Public API entries: 50.
 
 ### Module: `node.assert`
 
@@ -148,12 +148,6 @@ Native Node.js perf_hooks API passthrough.
 **Source:** `src/node/process.cjs`
 
 Process compatibility adapter. Uses the host process unchanged when one exists. In browser and worker realms, exposes a deliberately constrained process facade with FIFO nextTick scheduling, monotonic timing, mutable environment metadata and EventEmitter-style lifecycle events. It does not emulate an OS process.
-### Module: `node.punycode`
-
-**Module:** `node.punycode`
-**Source:** `src/node/punycode.cjs`
-
-Native deprecated Node.js punycode built-in passthrough.
 ### Module: `node.querystring`
 
 **Module:** `node.querystring`
