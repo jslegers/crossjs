@@ -281,8 +281,6 @@ function transformCoordinates(coordinate, source, target, options) {
 }
 
 
-const MAX_MERCATOR_LATITUDE = 85.0511287798066;
-
 function meridionalArc(latitude, ellipsoid) {
   const e2 = ellipsoid.eccentricitySquared, e4 = e2 * e2, e6 = e4 * e2;
   return ellipsoid.semiMajorAxis * (
@@ -362,7 +360,7 @@ function createProjection(options) {
       x = x0 + a * k0 * delta;
       y = y0 + a * k0 * (psi - psi0);
     } else {
-      if (Math.abs(lat) > 89.9 * Math.PI / 180) throw new RangeError('Transverse Mercator latitude is outside its supported domain');
+      if (Math.abs(lat) > 89.9 * Math.PI / 180 || Math.abs(delta) > Math.PI / 6) throw new RangeError('Transverse Mercator coordinate is outside its supported domain');
       const sin = Math.sin(lat), cos = Math.cos(lat), tan = Math.tan(lat);
       const n = a / Math.sqrt(1 - e2 * sin * sin);
       const t = tan * tan, c = ep2 * cos * cos, A = cos * delta;
@@ -406,10 +404,11 @@ function createProjection(options) {
       // consistent with this implementation and avoids a second truncated series.
       lat = phi0 + dy;
       lon = lambda0 + dx / Math.max(Math.cos(lat), 1e-6);
+      let converged = false;
       for (let i = 0; i < 15; i++) {
         const projected = forward([toDegrees(lon, options.angularUnit || 'degree'), toDegrees(lat, options.angularUnit || 'degree')]);
         const rx = projected[0] - x, ry = projected[1] - y;
-        if (Math.max(Math.abs(rx), Math.abs(ry)) < 1e-7) break;
+        if (Math.max(Math.abs(rx), Math.abs(ry)) < 1e-7) { converged = true; break; }
         const h = 1e-7;
         const px = forward([toDegrees(lon + h, options.angularUnit || 'degree'), toDegrees(lat, options.angularUnit || 'degree')]);
         const py = forward([toDegrees(lon, options.angularUnit || 'degree'), toDegrees(lat + h, options.angularUnit || 'degree')]);
@@ -419,6 +418,10 @@ function createProjection(options) {
         if (!Number.isFinite(det) || Math.abs(det) < 1e-12) throw new RangeError('projection inverse did not converge');
         lon -= (rx * j22 - ry * j12) / det;
         lat -= (ry * j11 - rx * j21) / det;
+      }
+      if (!converged) {
+        const check = forward([toDegrees(lon, options.angularUnit || 'degree'), toDegrees(lat, options.angularUnit || 'degree')]);
+        if (Math.hypot(check[0] - x, check[1] - y) > 1e-5) throw new RangeError('projection inverse did not converge');
       }
     }
     if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lat) > Math.PI / 2 + 1e-10) {
