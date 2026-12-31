@@ -46,3 +46,25 @@ test('NumericStorage copies an existing storage without changing its dtype',()=>
  assert.notEqual(copy.data,source.data);
  assert.deepEqual(Array.from(copy.data),[1.5,2.5]);
 });
+
+
+test('NDArray maps and reduces logical view elements in iteration order',()=>{
+ const source=NDArray.from([1,2,3,4,5,6],[2,3]);
+ const transposed=source.transpose();
+ assert.deepEqual(transposed.map(value=>value*2).toArray(),[[2,8],[4,10],[6,12]]);
+ assert.equal(transposed.sum(),21);
+ assert.equal(transposed.mean(),3.5);
+ assert.equal(transposed.min(),1);
+ assert.equal(transposed.max(),6);
+ assert.equal(transposed.reduce((a,b)=>a+b,10),31);
+});
+
+test('NDArray arithmetic broadcasts scalars and trailing dimensions',()=>{
+ const matrix=NDArray.from([1,2,3,4,5,6],[2,3]);
+ const row=NDArray.from([10,20,30],[3]);
+ assert.deepEqual(matrix.add(row).toArray(),[[11,22,33],[14,25,36]]);
+ assert.deepEqual(matrix.subtract(1).toArray(),[[0,1,2],[3,4,5]]);
+ assert.deepEqual(matrix.multiply(2).toArray(),[[2,4,6],[8,10,12]]);
+ assert.deepEqual(matrix.divide(2).toArray(),[[0.5,1,1.5],[2,2.5,3]]);
+ assert.throws(()=>matrix.add(NDArray.from([1,2],[2])),/broadcast-compatible/);
+});
