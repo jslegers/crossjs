@@ -1119,6 +1119,46 @@
       "browser": "./src/util/io/gltf/index.browser.mjs",
       "require": "./src/util/io/gltf/index.cjs",
       "import": "./src/util/io/gltf/index.mjs"
+    },
+    "./node/url": {
+      "browser": {
+        "types": "./types/node-url-browser.d.ts",
+        "require": "./src/node/url-browser.cjs",
+        "import": "./src/node/url-browser.mjs"
+      },
+      "types": "./types/node-url.d.ts",
+      "require": "./src/node/url.cjs",
+      "import": "./src/node/url.mjs"
+    },
+    "./node/console": {
+      "browser": {
+        "types": "./types/node-console-browser.d.ts",
+        "require": "./src/node/console-browser.cjs",
+        "import": "./src/node/console-browser.mjs"
+      },
+      "types": "./types/node-console.d.ts",
+      "require": "./src/node/console.cjs",
+      "import": "./src/node/console.mjs"
+    },
+    "./node/punycode": {
+      "browser": {
+        "types": "./types/node-punycode-browser.d.ts",
+        "require": "./src/node/punycode-browser.cjs",
+        "import": "./src/node/punycode-browser.mjs"
+      },
+      "types": "./types/node-punycode.d.ts",
+      "require": "./src/node/punycode.cjs",
+      "import": "./src/node/punycode.mjs"
+    },
+    "./node/sys": {
+      "browser": {
+        "types": "./types/node-sys-browser.d.ts",
+        "require": "./src/node/sys-browser.cjs",
+        "import": "./src/node/sys-browser.mjs"
+      },
+      "types": "./types/node-sys.d.ts",
+      "require": "./src/node/sys.cjs",
+      "import": "./src/node/sys.mjs"
     }
   },
   "sideEffects": false,
