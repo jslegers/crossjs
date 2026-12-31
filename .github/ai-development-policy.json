@@ -187,5 +187,12 @@
       "unrecoverable_validation_failure"
     ],
     "routineImplementationAndBugFixingShouldRemainAgentOwned": true
+  },
+  "failureDiagnosis": {
+    "automatedWorkflow": ".github/workflows/ai-ci-diagnosis.yml",
+    "trigger": "workflow_run for failed CI workflow runs on the in-repository shared development branch",
+    "output": "short-lived diagnostic artifact and Actions job summary",
+    "modifiesRepository": false,
+    "treatsLogsAsUntrustedData": true
   }
 }
