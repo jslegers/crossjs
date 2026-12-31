@@ -9,6 +9,14 @@ const policy = require(path.join(root, 'conformance/public-api-overrides.json'))
 const luciad = require(path.join(root, 'conformance/luciad-api-inventory.json'));
 const apiDocsPath = path.join(root, 'docs/API.md');
 const apiDocs = fs.existsSync(apiDocsPath) ? fs.readFileSync(apiDocsPath, 'utf8') : '';
+const tick = String.fromCharCode(96);
+const apiDocEntries = apiDocs.split(/^### /m).slice(1).map(function (block) {
+  const header = block.split(/\r?\n/, 1)[0];
+  const kind = /^(Module|Class|Function): /.exec(header);
+  const nameParts = header.split(tick);
+  const source = new RegExp('\\*\\*Source:\\*\\* ' + tick + '([^' + tick + ']+)' + tick).exec(block);
+  return kind && nameParts.length > 1 && source ? { kind: kind[1], name: nameParts[1], source: source[1] } : null;
+}).filter(Boolean);
 
 function flattenTargets(value, conditions, output) {
   conditions = conditions || [];
@@ -171,7 +179,7 @@ for (const [name, definition] of Object.entries(pkg.exports || {})) {
   const signals = inspectSignals(implementationFiles);
   const apiReferenceListed = apiDocs.includes('| ' + String.fromCharCode(96) + name + String.fromCharCode(96) + ' |');
   if (!apiReferenceListed) warnings.push(name + ': missing from generated package export table in docs/API.md');
-  if (!typeFiles.length) warnings.push(name + ': no explicit TypeScript declaration target');
+  if (!typeFiles.length) warnings.push(name + ': no explicit TypeScript declaration target');\n  if (implementationFiles.length && !documentedSymbols.length) warnings.push(name + ': no JSDoc API symbols linked to its implementation targets');
   if (!tests.length) warnings.push(name + ': no test-map association');
   if (!implementationFiles.length && !dataFiles.length) warnings.push(name + ': no resolved implementation or data target');
   if (signals.length) warnings.push(name + ': ' + signals.length + ' placeholder/TODO review signal(s) in public target files');
@@ -234,10 +242,10 @@ const rows = entries.map(function (entry) {
   const tests = entry.testFiles.length ? entry.testFiles.map(function (file) { return String.fromCharCode(96) + file + String.fromCharCode(96); }).join('<br>') : '—';
   const runtime = entry.runtimeRequirements.join('<br>');
   const types = entry.typeFiles.length ? entry.typeFiles.map(function (file) { return String.fromCharCode(96) + file + String.fromCharCode(96); }).join('<br>') : '—';
-  const signals = entry.placeholderSignals.length ? entry.placeholderSignals.map(function (signal) {
+  const symbols = entry.documentedSymbols.length ? entry.documentedSymbols.map(function (symbol) { return symbol.name; }).join(', ') : '—';\n  const signals = entry.placeholderSignals.length ? entry.placeholderSignals.map(function (signal) {
     return signal.file + ':' + signal.line + ' (' + signal.signal + ')';
   }).join('<br>') : '—';
-  return '| ' + String.fromCharCode(96) + entry.export + String.fromCharCode(96) + ' | ' + entry.status + ' | ' + entry.integrationClass + ' | ' + source + ' | ' + types + ' | ' + runtime + ' | ' + tests + ' | ' + (entry.reviewRequired ? 'yes' : 'no') + ' | ' + signals + ' |';
+  return '| ' + String.fromCharCode(96) + entry.export + String.fromCharCode(96) + ' | ' + entry.status + ' | ' + entry.integrationClass + ' | ' + source + ' | ' + symbols + ' | ' + types + ' | ' + runtime + ' | ' + tests + ' | ' + (entry.reviewRequired ? 'yes' : 'no') + ' | ' + signals + ' |';
 });
 const markdown = [
   '# Public API audit',
@@ -254,7 +262,7 @@ const markdown = [
   '',
   '## Package export matrix',
   '',
-  '| Export | Status | Integration | Source target(s) | Type target(s) | Runtime requirements | Mapped tests | Review required | Placeholder signals |',
+  '| Export | Status | Integration | Source target(s) | JSDoc symbols linked to source | Type target(s) | Runtime requirements | Mapped tests | Review required | Placeholder signals |',
   '|---|---|---|---|---|---|---|---|---|',
   ...rows,
   '',
