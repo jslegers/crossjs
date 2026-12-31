@@ -186,7 +186,70 @@ Follow this sequence for each contract family. Do not implement first and retrof
 9. **Implement vertical slices.** Implement a complete thin path through the hierarchy rather than disconnected interfaces. Include a useful public operation, semantic implementation, representation behavior, provider path, declarations, tests and documentation. For foundational changes start at the lowest affected contract; for user-facing changes start with the observable behavior and trace required lower-level guarantees.
 10. **Record status and traceability.** Link each contract to implementation, public export/declaration, tests/fixtures, audit/CI evidence, documentation/maturity metadata and limitations. A contract is verified only when required evidence passes on the exact commit. Implemented means code exists, not that evidence is complete.
 
-## 6. Decomposition and acceptance rules
+## 6. Two-pass contract convergence
+
+For foundational contracts, use two complementary design passes and deliberately converge before specifying shared middle layers.
+
+### Top-down pass: requirements from consumers
+
+The top-down pass starts with library promises, package/runtime boundaries, public abstractions, domain use cases and operations. For every middle-layer concept it records:
+- externally observable behavior required by consumers;
+- invariants that must hold across implementations and providers;
+- hard requirements, acceptable explicit conversions and unsupported behavior;
+- lifecycle, ordering, indexing, error and interoperability expectations;
+- evidence required to prove the consumer-visible promise.
+
+The top-down pass must not dictate a physical representation merely because it is convenient for one abstraction.
+
+### Bottom-up pass: guarantees from implementation foundations
+
+The bottom-up pass starts with host/runtime capabilities, memory, dtype/value primitives, layouts and providers. For every proposed guarantee it records:
+- current implementation and source locations;
+- observed behavior and edge cases;
+- what can be enforced versus what is advisory metadata;
+- lifetime, aliasing, copy, transfer and synchronization limitations;
+- current tests and unverified assumptions.
+
+The bottom-up pass must not promote an implementation detail into a public semantic requirement without a consumer need.
+
+### Joint convergence matrix
+
+For each concept where the two passes meet, create one shared decision record:
+
+| Field | Required content |
+|---|---|
+| Consumer requirement | Observable promise and motivating use cases |
+| Lower-layer guarantee | Source-backed capability and limitation |
+| Semantic owner | Exactly one canonical contract owner |
+| Smallest intermediate contract | Minimum reusable abstraction satisfying both sides |
+| Representation options | Alternatives, trade-offs and optional capabilities |
+| Conversion policy | Lossless, lossy-with-opt-in, materializing, or unsupported |
+| Failure behavior | Explicit rejection, fallback or error semantics |
+| Evidence | Tests proving both the lower guarantee and upper-layer composition |
+| Decision | Accepted, rejected, or unresolved, with rationale |
+
+The joint design should prefer a structural contract over a new concrete class when multiple existing representations can satisfy the same behavior. Introduce a new runtime abstraction only when a structural contract cannot express or enforce the required invariant.
+
+### Boundary rules for the middle layers
+
+1. **Logical values are not physical storage.** Dtype/value meaning, null/missing/NaN state and casting rules must not be inferred solely from the backing buffer type.
+2. **Storage is not a domain abstraction.** Allocation, ownership and aliasing do not own table labels, Series alignment, tensor semantics or geometry policy.
+3. **Logical layout is not physical allocation.** Shape/index semantics and stride/offset representation must be related by explicit invariants, not collapsed into one descriptor.
+4. **Operations own observable effects.** An operation specifies whether it mutates, returns a view, materializes, casts, transfers or completes asynchronously. Storage/provider contracts explain how those effects are implemented and constrained.
+5. **Providers do not own operation meaning.** A provider declares supported operations and admissible dtype/layout/memory combinations; it must return results satisfying the same operation contract.
+6. **Keep orthogonal dimensions orthogonal.** For example, storage location (host/shared/device) and execution target (CPU/WebGPU/provider) are distinct unless an explicit mapping contract proves otherwise.
+7. **Adapters expose differences.** A conversion is explicitly lossless, lossy with opt-in, materializing or unsupported. Never silently collapse null/missing, truncate precision, reinterpret memory or hide transfers.
+8. **Do not over-generalize from one implementation.** A numeric typed column and a heterogeneous value column may implement one logical-column protocol without sharing the same physical layout or copy behavior.
+
+### Agreement and change control
+
+- Either pass may publish evidence and proposals independently within its registered file scope.
+- Neither pass may unilaterally mark a disputed middle-layer proposal normative.
+- Before editing a shared middle-layer specification or runtime implementation, record the convergence matrix and resolve semantic ownership, conversions and failure behavior.
+- If agreement is not reached, preserve the lower-level guarantee and the upper-level requirement separately, record the conflict and design an explicit adapter boundary or unsupported case. Do not invent a lowest-common-denominator behavior that loses either contract.
+- Acceptance requires tests in both directions: lower-level tests prove the primitive guarantee; composition tests prove the higher abstraction or operation preserves it.
+
+## 7. Decomposition and acceptance rules
 
 - Split when an abstraction has independently versioned semantics, lifecycle, provider behavior or compatibility targets.
 - Keep methods together when they share an invariant and lifecycle.
@@ -200,7 +263,7 @@ A contract is ready for implementation when its semantic owner and dependencies 
 
 A contract is verified when implementation matches the specification; required positive/negative/boundary tests pass; CJS/ESM, type and platform checks pass where applicable; lifecycle/failure paths are covered where applicable; metadata and docs match the tested subset; and evidence is tied to the exact commit SHA.
 
-## 7. Recommended first contract-design campaign
+## 8. Recommended first contract-design campaign
 
 Do not specify the entire library in one pass. Start with a dependency-ordered pilot that exercises the method and creates reusable patterns.
 
@@ -247,7 +310,7 @@ Apply the same procedure to ECMAScript, Node and Web APIs:
 
 The order within campaigns may change based on dependency findings, but shared lower-level contracts must be settled before higher-level work depends on them.
 
-## 8. Suggested traceability model
+## 9. Suggested traceability model
 
 Initially, keep human-readable contracts in relevant architecture/domain files and add a compact machine-readable index only after the taxonomy stabilizes. Avoid duplicating normative prose into JSON.
 
@@ -270,7 +333,7 @@ Suggested stable ID prefixes:
 
 The index should link to the authoritative specification rather than copy it. Status must be derived from evidence, not manually upgraded because a milestone was merged.
 
-## 9. Definition of done for contract work
+## 10. Definition of done for contract work
 
 Every contract milestone must state problem, scope, non-goals and acceptance criteria; identify affected hierarchy levels and semantic owners; document dependencies and compatibility differences; update runtime and declarations together when public behavior changes; add positive, negative and boundary tests; include CJS/ESM and real platform checks where applicable; test copy/borrow/share, lifetime, transfer and synchronization where applicable; update ecosystem/feature metadata and API traceability; regenerate generated docs through owning scripts; report exact evidence and unrun checks accurately; and pass independent review for semantic conflicts, boundary gaps and unsupported compatibility claims.
 
