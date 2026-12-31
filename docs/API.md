@@ -233,7 +233,8 @@ Native Node.js cluster API passthrough. Browser and worker consumers receive exp
 **Module:** `node.console`
 **Source:** `src/node/console.cjs`
 
-Native Node.js console API passthrough. Browser consumers forward host-console methods and reject Node-specific Console construction.
+Native Node.js console API passthrough.
+
 ### Module: `node.constants`
 
 **Module:** `node.constants`
@@ -366,6 +367,7 @@ Process compatibility adapter. Uses the host process unchanged when one exists. 
 **Source:** `src/node/punycode.cjs`
 
 Native deprecated Node.js punycode built-in passthrough.
+
 ### Module: `node.querystring`
 
 **Module:** `node.querystring`
@@ -449,6 +451,7 @@ StringDecoder compatibility subset. Exports incremental decoding helpers for sup
 **Source:** `src/node/sys.cjs`
 
 Native deprecated Node.js sys alias passthrough.
+
 ### Module: `node.test`
 
 **Module:** `node.test`
@@ -503,7 +506,8 @@ Native Node.js tty API passthrough. Browser and worker consumers receive explici
 **Module:** `node.url`
 **Source:** `src/node/url.cjs`
 
-Native Node.js URL API passthrough. Browser consumers retain standard URL constructors; Node-specific filesystem and legacy helpers are explicitly unavailable.
+Native Node.js URL API passthrough.
+
 ### Module: `node.util`
 
 **Module:** `node.util`
@@ -2825,7 +2829,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/protobufjs/ext/textformat` | types: `./src/util/protobufjs/upstream/ext/textformat.d.ts`<br>browser: `./src/util/protobufjs/textformat.browser.mjs`<br>require: `./src/util/protobufjs/textformat.cjs`<br>import: `./src/util/protobufjs/textformat.mjs` |
 | `./util/protobufjs/ext/debug` | types: `./src/util/protobufjs/debug.d.ts`<br>browser: `./src/util/protobufjs/debug.browser.mjs`<br>require: `./src/util/protobufjs/debug.cjs`<br>import: `./src/util/protobufjs/debug.mjs` |
 | `./util/io/gltf` | types: `./src/util/io/gltf/index.d.ts`<br>browser: `./src/util/io/gltf/index.browser.mjs`<br>require: `./src/util/io/gltf/index.cjs`<br>import: `./src/util/io/gltf/index.mjs` |
-| `./node/url` | types: `./types/node-url.d.ts`<br>browser: `./src/node/url-browser.mjs`<br>require: `./src/node/url.cjs`<br>import: `./src/node/url.mjs` |
-| `./node/console` | types: `./types/node-console.d.ts`<br>browser: `./src/node/console-browser.mjs`<br>require: `./src/node/console.cjs`<br>import: `./src/node/console.mjs` |
-| `./node/punycode` | types: `./types/node-punycode.d.ts`<br>browser: `./src/node/punycode-browser.mjs`<br>require: `./src/node/punycode.cjs`<br>import: `./src/node/punycode.mjs` |
-| `./node/sys` | types: `./types/node-sys.d.ts`<br>browser: `./src/node/sys-browser.mjs`<br>require: `./src/node/sys.cjs`<br>import: `./src/node/sys.mjs` |
+| `./node/url` | types: `./types/node-url.d.ts`<br>require: `./src/node/url.cjs`<br>import: `./src/node/url.mjs` |
+| `./node/console` | types: `./types/node-console.d.ts`<br>require: `./src/node/console.cjs`<br>import: `./src/node/console.mjs` |
+| `./node/punycode` | types: `./types/node-punycode.d.ts`<br>require: `./src/node/punycode.cjs`<br>import: `./src/node/punycode.mjs` |
+| `./node/sys` | types: `./types/node-sys.d.ts`<br>require: `./src/node/sys.cjs`<br>import: `./src/node/sys.mjs` |
