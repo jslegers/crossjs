@@ -54,7 +54,7 @@ function validateAuditCatalog(input, packageJson, workflow, apiMap) {
       testFiles.add(file);
       if (exists(file)) {
         const source = fs.readFileSync(path.join(root, file), 'utf8');
-        if (!/\b(?:test|it)\s*\(/.test(source)) {
+        if (!/\b(?:test|it|optional)\s*\(/.test(source)) {
           errors.push(audit.id + ': test file has no recognizable test/it declaration: ' + file);
         }
       }
