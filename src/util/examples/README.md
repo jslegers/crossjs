@@ -14,6 +14,7 @@ node src/util/examples/08-virtual-fs-links-and-metadata.mjs
 node src/util/examples/09-virtual-fs-descriptors-and-watchers.mjs
 node src/util/examples/10-fs-adapter.mjs
 node src/util/examples/11-runtime-helpers.mjs
+node src/util/examples/nd-array.mjs
 ```
 
 The snippets use the repository's ESM entry points. When consuming the published package, replace relative imports with `crossjs/util/runtime` and `crossjs`; the filesystem adapter example also imports `crossjs/node/fs`.
@@ -50,6 +51,7 @@ The Bigeasy API reference embeds these samples with source links and plain-langu
 | `09-virtual-fs-descriptors-and-watchers.mjs` | Descriptor offsets, writes, watchers and async APIs |
 | `10-fs-adapter.mjs` | Node-like filesystem adapter backed by VirtualFS |
 | `11-runtime-helpers.mjs` | Compression and Web Crypto helpers |
+| `nd-array.mjs` | Shared numerical arrays, broadcasting, arithmetic and reductions |
 | `bigeasy.mjs` | Stable keys, hashing, value selection and lifecycle cleanup |
 | `bigeasy-queue.mjs` | Async queue consumption |
 | `bigeasy-errors.mjs` | Typed errors |
