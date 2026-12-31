@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 165.
+Public API entries: 166.
 
 ### Function: `decompressBzip2`
 
@@ -1533,6 +1533,12 @@ Encode text as UTF-8 bytes.
 **Source:** `src/util/io/gltf.cjs`
 
 Cesium-compatible glTF parsing and transformation utilities.
+### Class: `Tensor`
+
+**Module:** `util.ml`
+**Source:** `src/util/ml/tensor.cjs`
+
+ML-oriented tensor facade over CrossJS NDArray and NumericStorage. CPU is the only storage device in this initial contract; accelerators are selected by compute adapters and must not be implied by this metadata.
 ### Module: `util.ml`
 
 **Module:** `util.ml`
