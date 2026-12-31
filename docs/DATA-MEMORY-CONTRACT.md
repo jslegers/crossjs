@@ -88,3 +88,8 @@ Numeric casting policies are additionally checked against independent NumPy `can
 Table row access remains positional: `row(position)` and `get(position, column)` do not become label-based. Use `Table.loc(label)` to select all rows matching a label; the result retains the matching labels, including duplicates. Slicing, filtering, sorting, taking, selecting, dropping, adding columns and renaming preserve the row index.
 
 Table JSON version 2 serializes the index (including Date, BigInt, missing and non-finite labels); version 1 input remains readable and receives a default integer index. The current CSV and Arrow primitive-buffer interchange formats intentionally omit the row index. Column-key joins preserve source row labels: matched and left-only rows retain the left label, while right-only rows in right/full joins retain the right label. Duplicate matches therefore repeat the left label. The output index name uses the left index name when present, otherwise the right index name. This is a CrossJS provenance-preserving policy, not a claim of pandas merge-index parity.
+
+
+### Aggregation semantics
+
+`Table.aggregate()` treats both `null` and `undefined` as absent values for count, sum, mean, min and max. NaN remains a numeric value and propagates through mean/min/max. BigInt columns support sum, min, max and count without Number coercion; mean rejects BigInt because converting it to Number can lose precision. Empty sums return the additive identity (`0` or `0n`); empty counts return zero; empty mean/min/max return null.
