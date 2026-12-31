@@ -35,11 +35,18 @@ The package also provides aggregate and lazy utility entry points. Prefer focuse
 | Arrays and functional helpers | `crossjs/util/array`, `crossjs/util/function` | Transform, group, flatten and compose values |
 | Collections | `crossjs/util/collections` | Lists, maps, sets, stacks and ordered collections |
 | Bytes and encoding | `crossjs/util/bytes` | Work with byte buffers and binary data |
+| Numerical storage and columns | `crossjs/util/storage`, `crossjs/util/column`, `crossjs/util/nd-array` | Share typed backing memory between arrays and nullable columns |
 | I/O | `crossjs/util/io` | CSV, ZIP, checksums and supported compression operations |
 | Cryptography adapters | `crossjs/util/crypto` | Adapt a host Web Crypto provider without reimplementing primitives |
 | Runtime helpers | `crossjs/util/runtime` | VirtualFS, package metadata and selected runtime services |
 
 This table describes the maintained current API surface, not a promise that every capability in a wider scientific-computing roadmap is already implemented.
+
+## Shared numerical storage
+
+`NumericStorage` provides typed backing memory with explicit copy and ownership metadata. `NDArray` and nullable `Column` views can share this storage without copying. Columns keep nullability in a separate mask, so `NaN` remains a valid numeric value. Use `clone()` for independent memory or `toTransferable()` to obtain a structured-clone descriptor and transfer list for worker messaging. Pass that list to the host messaging API yourself.
+
+The foundation does not claim Apache Arrow IPC or table-level CSV adapters; those should be layered on these primitives with separately tested format and zero-copy guarantees.
 
 ## Data and numerical computing direction
 

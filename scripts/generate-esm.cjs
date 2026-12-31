@@ -12,7 +12,8 @@ function emit(target, out) {
 }
 for (const file of fs.readdirSync(from).filter(f => f.endsWith('.cjs') && f !== 'core-js.cjs')) {
   const names = Object.keys(require(path.join(from, file)));
-  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';\n/m, '').trimEnd();
+  const body = fs.readFileSync(path.join(from, file), 'utf8').replace(/^'use strict';
+/m, '').trimEnd();
   const out = `// GENERATED from src/es/${file} by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 // Wrapped so the CommonJS declarations cannot collide with the export names below.
@@ -36,6 +37,8 @@ const shared = {
   'util/cache': [['LRUCache']], 'util/optional-import': [['createOptionalLoader']],
   'util/timing': [['deferred', 'debounce', 'throttle', 'withTimeout']],
   'util/collections': [['ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet']], 'util/traits': [['defineTrait', 'implementTrait', 'isTrait', 'assertTrait']],
+  'util/storage': [['NumericStorage', 'NUMERIC_STORAGE_DTYPES']],
+  'util/column': [['Column']],
   'util/nd-array': [['NDArray', 'NDARRAY_DTYPES']],
   'util/array': [['Arrays', 'groupBy', 'zip', 'zipToObject', 'sum', 'mean', 'first', 'last', 'unique', 'compact', 'cluster', 'chunkBy', 'range', 'select', 'move', 'toggle', 'flatten', 'flatMap', 'tail', 'sortBy', 'min', 'max', 'median', 'mode', 'variance', 'standardDeviation', 'normed', 'rescale', 'sequentialFill', 'toArray', 'isArrayLike', 'forEach', 'map', 'filter', 'every', 'some', 'indexOf', 'lastIndexOf', 'contains', 'sortXY', 'uniqueXY', 'closestXY', 'filterXY', 'maxXY', 'covarianceXY', 'numSort', 'arrayAt', 'arrayToReversed', 'arrayToSorted', 'arrayToSpliced', 'arrayWithIndex', 'arrayClassicMethods', 'arrayClassicStaticMethods']],
   'util/function': [['identity', 'noop', 'constant', 'once', 'memoize', 'memoizeLRU', 'curry', 'pipe', 'compose', 'converge', 'tap', 'tryCatch', 'times', 'mapArgs', 'ifElse']],
@@ -80,7 +83,8 @@ export default nativeModule;
   if (id === 'util/index') continue;
   const source = `src/${id}.cjs`, imports = new Map();
   // Sibling require() calls become static imports.
-  const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';\n/m, '')
+  const body = fs.readFileSync(path.join(root, source), 'utf8').replace(/^'use strict';
+/m, '')
     .replace(/typeof require==='function'/g, 'true')
     .replace(/require\('node:crypto'\)/g, () => { imports.set('node:crypto', '__node_crypto'); return '__node_crypto'; })
     .replace(/require\('((?:\.\.\/|\.\/)[\w./-]+)\.cjs'\)/g, (_, dep) => {
@@ -92,7 +96,9 @@ export default nativeModule;
   const head = [...imports].map(([dep, local]) => {
     const namespaceImport = dep.startsWith('node:') || (id === 'util/io/gltf' && dep === './gltf/index');
     const specifier = dep.startsWith('node:') ? dep : `${dep}.mjs`;
-    return namespaceImport ? `import * as ${local} from '${specifier}';\n` : `import ${local} from '${specifier}';\n`;
+    return namespaceImport ? `import * as ${local} from '${specifier}';
+` : `import ${local} from '${specifier}';
+`;
   }).join('');
   const alias = self ? `export const ${self} = module.exports;
 ` : '';

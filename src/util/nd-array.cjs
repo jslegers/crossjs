@@ -1,5 +1,7 @@
 'use strict';
 
+const { NumericStorage } = require('./storage.cjs');
+
 const DTYPES = Object.freeze({
   float64: Float64Array,
   float32: Float32Array,
@@ -43,6 +45,7 @@ function inferDtype(data, dtype) {
     if (!Object.prototype.hasOwnProperty.call(DTYPES, dtype)) throw new TypeError('unsupported dtype: ' + dtype);
     return dtype;
   }
+  if (data instanceof NumericStorage) return data.dtype;
   if (ArrayBuffer.isView(data) && ARRAY_DTYPES.has(data.constructor)) return ARRAY_DTYPES.get(data.constructor);
   return 'float64';
 }
@@ -64,12 +67,8 @@ class NDArray {
   constructor(data, shape, options = {}) {
     const normalized = normalizeShape(shape);
     const dtype = inferDtype(data, options.dtype);
-    const Type = DTYPES[dtype];
-    let storage;
-    if (data instanceof Type) storage = data;
-    else if (ArrayBuffer.isView(data) || Array.isArray(data)) storage = new Type(data);
-    else if (data == null) storage = new Type(normalized.size);
-    else throw new TypeError('data must be an array, typed array, or null');
+    if (data instanceof NumericStorage && options.dtype !== undefined && options.dtype !== data.dtype) throw new TypeError('cannot reinterpret NumericStorage with another dtype');
+    const storage = data instanceof NumericStorage ? data : new NumericStorage(data, { dtype, length: normalized.size });
     const strides = options.strides === undefined ? makeStrides(normalized.shape) : Array.from(options.strides);
     if (strides.length !== normalized.shape.length || strides.some((stride) => !Number.isSafeInteger(stride) || stride < 0)) {
       throw new RangeError('strides must be non-negative safe integers matching the shape rank');
@@ -79,7 +78,8 @@ class NDArray {
     let maximum = offset;
     if (normalized.size) for (let i = 0; i < normalized.shape.length; i++) maximum += (normalized.shape[i] - 1) * strides[i];
     if (offset > storage.length || (normalized.size && maximum >= storage.length)) throw new RangeError('view exceeds backing storage');
-    this.data = storage;
+    this.storage = storage;
+    this.data = storage.data;
     this.shape = Object.freeze(normalized.shape);
     this.strides = Object.freeze(strides);
     this.offset = offset;
@@ -95,6 +95,7 @@ class NDArray {
       flattenValues(data, values);
       throw new TypeError('shape is required; pass the intended dimensions explicitly');
     }
+    if (data instanceof NumericStorage) return new NDArray(data, shape, options);
     const values = [];
     flattenValues(data, values);
     return new NDArray(values, shape, options);
@@ -136,7 +137,7 @@ class NDArray {
   view(shape, options = {}) {
     const normalized = normalizeShape(shape);
     if (normalized.size !== this.size) throw new RangeError('view must preserve the number of elements');
-    return new NDArray(this.data, normalized.shape, {
+    return new NDArray(this.storage, normalized.shape, {
       dtype: this.dtype,
       offset: options.offset === undefined ? this.offset : options.offset,
       strides: options.strides === undefined ? makeStrides(normalized.shape) : options.strides,
@@ -146,7 +147,7 @@ class NDArray {
 
   reshape(shape) {
     if (!this.isContiguous()) throw new TypeError('reshape requires contiguous storage; call copy() first');
-    return new NDArray(this.data, shape, { dtype: this.dtype, offset: this.offset });
+    return new NDArray(this.storage, shape, { dtype: this.dtype, offset: this.offset });
   }
 
   transpose(axes) {
@@ -154,7 +155,7 @@ class NDArray {
     if (order.length !== this.rank || new Set(order).size !== this.rank || order.some((axis) => !Number.isInteger(axis) || axis < 0 || axis >= this.rank)) {
       throw new RangeError('axes must be a permutation of all dimensions');
     }
-    return new NDArray(this.data, order.map((axis) => this.shape[axis]), {
+    return new NDArray(this.storage, order.map((axis) => this.shape[axis]), {
       dtype: this.dtype,
       offset: this.offset,
       strides: order.map((axis) => this.strides[axis]),
@@ -174,7 +175,7 @@ class NDArray {
     const strides = Array.from(this.strides);
     shape[axis] = count;
     strides[axis] *= step;
-    return new NDArray(this.data, shape, {
+    return new NDArray(this.storage, shape, {
       dtype: this.dtype,
       offset: this.offset + start * this.strides[axis],
       strides,
@@ -193,7 +194,7 @@ class NDArray {
       if (sourceDimension !== target[i] && sourceDimension !== 1) throw new RangeError('shapes are not broadcast-compatible');
       strides[i] = sourceDimension === target[i] ? sourceStride : 0;
     }
-    return new NDArray(this.data, target, { dtype: this.dtype, offset: this.offset, strides, readonly: true });
+    return new NDArray(this.storage, target, { dtype: this.dtype, offset: this.offset, strides, readonly: true });
   }
 
   isContiguous() {
