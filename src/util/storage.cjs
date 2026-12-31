@@ -1,5 +1,5 @@
 'use strict';
-const { NUMERIC_DTYPES, dtypeForTypedArray, inferNumericDType } = require('./dtype.cjs');
+const { NUMERIC_DTYPES, inferNumericDType } = require('./dtype.cjs');
 const TYPES = NUMERIC_DTYPES;
 const isShared = b => typeof SharedArrayBuffer !== 'undefined' && b instanceof SharedArrayBuffer;
 function dtypeOf(value, dtype) {
