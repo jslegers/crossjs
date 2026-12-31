@@ -16,7 +16,7 @@ const DTYPE_INFO = Object.freeze(Object.fromEntries([
   ...Object.entries(NUMERIC_DTYPES).map(([name, Type]) => [name, Object.freeze({
     name, kind: name.startsWith('float') ? 'float' : 'integer',
     bits: Type.BYTES_PER_ELEMENT * 8, bytesPerElement: Type.BYTES_PER_ELEMENT,
-    signed: name.startsWith('int') || name.startsWith('float'),
+    signed: name.startsWith('int'),
     clamped: name === 'uint8clamped', numeric: true, typedArray: Type
   })]),
   ['bigint', Object.freeze({ name: 'bigint', kind: 'integer', bits: 64, bytesPerElement: 8, signed: true, numeric: false, typedArray: null })],
