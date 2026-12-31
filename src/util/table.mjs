@@ -141,8 +141,14 @@ class Table {
 
   filter(predicate) {
     if (typeof predicate !== 'function') throw new TypeError('predicate must be a function');
-    const selected = this.toRows().filter((row, index) => predicate(row, index));
-    return Table.fromRows(selected, { dtypes: Object.fromEntries(this.names.map((name) => [name, this.column(name).dtype])) });
+    const indices = [];
+    for (let index = 0; index < this.rowCount; index++) if (predicate(this.row(index), index)) indices.push(index);
+    const columns = new Map();
+    for (const name of this.names) {
+      const source = this.column(name);
+      columns.set(name, Column.from(indices.map((index) => source.get(index)), { name, dtype: source.dtype }));
+    }
+    return new Table(columns, { rowCount: indices.length });
   }
 
   withColumn(name, values, options = {}) {
