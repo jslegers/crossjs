@@ -169,9 +169,10 @@
         "view versus copy behavior",
         "Python bridge and buffer protocol boundaries"
       ],
-      "validation": "conformance/tensor-interchange/reference-fixtures.json; test/util/tensor-interoperability-conformance.test.mjs",
+      "validation": "conformance/tensor-interchange/reference-fixtures.json; test/util/tensor-interoperability-conformance.test.mjs; conformance/numeric-casting/reference-fixtures.json; test/util/storage-column.test.mjs",
       "testedSurface": [
-        "float32 CPU shape, element strides, storage offset, logical values, contiguous and non-contiguous views, zero-stride broadcasts, scalars and empty arrays, read-only broadcast views"
+        "float32 CPU shape, element strides, storage offset, logical values, contiguous and non-contiguous views, zero-stride broadcasts, scalars and empty arrays, read-only broadcast views",
+        "dtype-level safe, same-kind, no and unsafe casting decisions against independent NumPy can_cast reference fixtures"
       ],
       "knownDifferences": [
         "negative-stride NumPy views are supported by CrossJS NDArray; this does not imply full NumPy view/indexing parity"
@@ -201,6 +202,11 @@
         "categorical and extension dtypes",
         "timezone and datetime semantics",
         "duplicate labels and row ordering"
+      ],
+      "validation": "test/util/storage-column.test.mjs; docs/DATA-MEMORY-CONTRACT.md",
+      "testedSurface": [
+        "CrossJS numeric Column and Table preserve explicit null, undefined/missing and valid NaN as distinct states through views, filtering, casting and JSON round-trips",
+        "Arrow primitive validity export rejects missing values rather than silently collapsing them into null"
       ]
     },
     {
