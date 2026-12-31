@@ -33,11 +33,17 @@ CrossJS already has:
 - ML/tensor layout helpers, typed-dtype utilities, broadcasting and axis/reduction shape calculations adapted from TensorFlow.js.
 - ML metrics, GPU.js 2.24.2, and lazy GPU backend loading.
 - CSV, byte, stream and file-adapter utilities.
-- `NumericStorage`, `NDArray`, nullable `Column` and mixed-value `Table` foundations with explicit views, copies and transfer descriptors.
+- `NumericStorage`, `NDArray`, nullable `Column`, indexed `Series` and mixed-value `Table` foundations with explicit views, copies, transfer descriptors and label-aware alignment.
 - Dependency-free geodesy foundations: ellipsoid metadata, geographic/geocentric CRS definitions, WKT1/WKT2 syntax-tree parsing/serialization, geodetic/geocentric conversion, Mercator and Transverse Mercator, equirectangular projection, UTM helpers and reversible transform pipelines.
 - Planar `Quadtree`, dynamic `RTree` and immutable Hilbert-packed `PackedRTree` spatial indexes.
 
 The next work should consolidate these capabilities rather than introduce parallel APIs with overlapping names or storage models.
+
+## Indexed Series milestone
+
+`Series` is the one-dimensional labelled-data layer over the existing `Column` and `TableIndex` contracts. The first implemented subset includes immutable index metadata, positional access (`iloc` / `getAt`), label access (`loc` / `at`), duplicate-label selection, slicing, filtering, mapping, scalar arithmetic, JSON round-tripping and label-aligned Series arithmetic. Alignment preserves left-index order and appends right-only labels; unmatched labels become `undefined` (the CrossJS missing value), while explicit `null` remains null. Duplicate labels are valid for lookup and selection but rejected for arithmetic alignment until pandas-compatible duplicate-index join semantics are implemented. Integer division promotes to `float64`.
+
+This is a CrossJS-native labelled Series foundation, not a claim of pandas API parity or a Python pandas bridge. Remaining pandas work includes categorical and timezone-aware extension dtypes, index classes and joins, DataFrame/Series interchange, and independent pandas-generated conformance fixtures.
 
 ## Architecture principles
 

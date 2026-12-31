@@ -22,7 +22,7 @@ The following capabilities already exist in the repository and should be evolved
 | --- | --- | --- |
 | `NumericStorage` | Typed-array storage, ownership metadata, views and transferable descriptors | Canonical CPU storage provider and memory contract |
 | `NDArray` | Shape/stride/offset-aware numeric arrays | Canonical dense numerical array; `Tensor` composes this contract without creating another storage engine |
-| `Column` / `Table` | Nullable numeric columns and mixed-value tabular data | Columnar data and dataframe foundation |
+| `Column` / `Series` / `Table` | Nullable columns, indexed one-dimensional values and mixed-value tabular data | Shared columnar data and dataframe foundation; Series alignment is a CrossJS-native subset, not pandas parity |
 | `util/ml` | ML math, tensor layout helpers, metrics, FFT, `Tensor` facade and `ComputeRegistry` | Numerical/ML operations built on shared dtypes and storage; Tensor is CPU-backed and the registry provides explicit capability matching |
 | `util/webgpu` | WebGPU discovery, adapter/device creation and optional Dawn loading | Host integration for the WebGPU compute/render backend |
 | `util/gpu` | GPU.js runtime and deterministic CPU mock | Compatibility adapter; not the canonical execution planner |
@@ -151,7 +151,7 @@ Build on shared storage rather than create independent buffers for every abstrac
 
 - `NDArray`: dense N-dimensional numerical view.
 - `Tensor`: initial ML-oriented shape/dtype facade over `NDArray` and `NumericStorage`, with view semantics and worker-transfer descriptors. It is CPU-backed; device-resident storage, operation graphs and gradient/autodiff metadata remain future work.
-- `Series` / `DataFrame`: typed, nullable columnar data with schema and row semantics.
+- `Series` / `DataFrame`: typed, nullable columnar data with schema and row semantics. The initial CrossJS `Series` composes `Column` and `TableIndex`, and aligns unique-index arithmetic without claiming pandas API parity.
 - `SparseArray` / `SparseTensor`: index/value storage and explicit sparse format (COO first; CSR/CSC as follow-ons).
 - `RaggedTensor`: values plus row-splits/offsets.
 - `LabeledArray`: NDArray plus named dimensions and coordinate metadata.
