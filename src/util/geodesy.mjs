@@ -1,5 +1,6 @@
 // GENERATED from src/util/geodesy.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
+// Wrapped so the CommonJS declarations cannot collide with the export names below.
 (function (module, exports) {
 
 /**
@@ -494,14 +495,22 @@ function transformWithPipeline(coordinate, pipeline, options = {}) {
 }
 
 module.exports = {
-  ELLIPSOIDS, CRS, createEllipsoid, createGeographicCRS, createGeocentricCRS,
-  geodeticToGeocentric, geocentricToGeodetic, parseWKT, serializeWKT,
-  transformCoordinates, createProjection, createUTMProjection,
-  createTransformPipeline, transformWithPipeline
+  ELLIPSOIDS,
+  CRS,
+  createEllipsoid,
+  createGeographicCRS,
+  createGeocentricCRS,
+  geodeticToGeocentric,
+  geocentricToGeodetic,
+  parseWKT,
+  serializeWKT,
+  transformCoordinates,
+  createProjection,
+  createUTMProjection,
+  createTransformPipeline,
+  transformWithPipeline
 };
 })(module, module.exports);
+
 export default module.exports;
-export const { ELLIPSOIDS, CRS, createEllipsoid, createGeographicCRS, createGeocentricCRS,
-  geodeticToGeocentric, geocentricToGeodetic, parseWKT, serializeWKT,
-  transformCoordinates, createProjection, createUTMProjection,
-  createTransformPipeline, transformWithPipeline } = module.exports;
+export const { ELLIPSOIDS, CRS, createEllipsoid, createGeographicCRS, createGeocentricCRS, geodeticToGeocentric, geocentricToGeodetic, parseWKT, serializeWKT, transformCoordinates, createProjection, createUTMProjection, createTransformPipeline, transformWithPipeline } = module.exports;
