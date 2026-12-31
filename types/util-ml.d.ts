@@ -47,6 +47,7 @@ export declare function mel_filter_bank(frequencyBins: number, melFilters: numbe
 
 export * from './util-tensor.d.ts';
 export * from './util-tensor-runtime.d.ts';
+export * from './util-compute.d.ts';
 
 /** Lightweight vector distances and regression metrics. */
 export declare function euclideanDistance(a:ArrayLike<number>,b:ArrayLike<number>):number;
