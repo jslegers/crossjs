@@ -1,5 +1,5 @@
 import {
-  NDArray, NumericStorage, Column, TableIndex, Table, Series,
+  NDArray, NumericStorage, Column, TableColumn, TableIndex, Table, Series,
   canCastNumericDType, parseCSV, readBytes
 } from '../../types/util';
 import { createProjection, geodeticToGeocentric } from '../../types/util-geodesy';
@@ -23,6 +23,16 @@ const series = Series.from<number>([1, 2, 3], { index });
 const aligned: Series<number> = series.add(Series.from<number>([10], { index: ['a'] }));
 const table = Table.fromColumns({ value: column }, { index });
 const selected: Table = table.loc('a');
+const heterogeneous = Table.fromRows([
+  { label: 'alpha', enabled: true, exact: 9007199254740993n, when: new Date(0) },
+  { label: 'beta', enabled: false, exact: 9007199254740995n, when: new Date(1) }
+]);
+const labelColumn: TableColumn = heterogeneous.column('label');
+const labelValue: unknown = labelColumn.get(0);
+const booleanValue: unknown = heterogeneous.get(0, 'enabled');
+const exactValue: unknown = heterogeneous.row(0).exact;
+const heterogeneousRows: Array<Record<string, unknown>> = heterogeneous.toRows();
+const slicedLabels: TableColumn = labelColumn.slice(0, 1);
 const castAllowed: boolean = canCastNumericDType('int32', 'float32', 'safe');
 const rows = parseCSV<{ value: string }>('value\n1');
 const bytes: Promise<Uint8Array> = readBytes(new Uint8Array([1, 2]));
@@ -42,4 +52,4 @@ NumericStorage.allocate(2, { ownership: 'unowned' });
 // @ts-expect-error arithmetic index labels must be declared label types
 new TableIndex([Symbol('not-a-supported-index-label')]);
 
-void [transposed, gathered, storage, readonlyStorage, transfer, transferReadonly, transferred, aligned, selected, castAllowed, rows, bytes, projected, xyz, quad, tree, packed, fs, normalized];
+void [transposed, gathered, storage, readonlyStorage, transfer, transferReadonly, transferred, aligned, selected, labelColumn, labelValue, booleanValue, exactValue, heterogeneousRows, slicedLabels, heterogeneous, castAllowed, rows, bytes, projected, xyz, quad, tree, packed, fs, normalized];
