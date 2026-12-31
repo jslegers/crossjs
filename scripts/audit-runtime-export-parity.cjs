@@ -52,6 +52,9 @@ function classifyFailure(error){
  const message=[error&&error.code,error&&error.name,error&&error.message].filter(Boolean).join(' ');
  return /MODULE_NOT_FOUND|ERR_MODULE_NOT_FOUND|Cannot find package|window is not defined|document is not defined|navigator is not defined|GPU is not defined|No adapter|not available in this environment|WebGPU.*unavailable/i.test(message)?'environment-dependent':'failed';
 }
+function isJavaScriptTarget(target){
+ return typeof target==='string'&&/\.(?:cjs|mjs|js)$/i.test(target);
+}
 function probe(file,format,timeoutMs){
  const result=spawnSync(process.execPath,['-e',worker,path.resolve(root,file),format],{cwd:root,encoding:'utf8',timeout:timeoutMs,maxBuffer:1048576});
  if(result.error){const error={name:result.error.name,code:result.error.code,message:result.error.message};return {status:classifyFailure(error),error};}
@@ -80,6 +83,7 @@ function run(){
   for(const [label,target] of Object.entries(targets)){
    if(!target)continue;
    const dest=label.startsWith('browser')?item.browserConditionNodeProbe:item.node;
+   if(!isJavaScriptTarget(target)){dest[label]={status:'non-applicable',target,reason:'non-JavaScript package export target'};continue;}
    if(!fs.existsSync(path.resolve(root,target))){dest[label]={status:'missing-target',target};continue;}
    const format=label.endsWith('Cjs')||label==='cjs'?'require':'import';
    dest[label]=Object.assign({target},probe(target,format,timeoutMs));
@@ -96,7 +100,7 @@ function run(){
   browserConditionCjsLoaded:count(e=>e.browserConditionNodeProbe.browserCjs&&e.browserConditionNodeProbe.browserCjs.status==='loaded'),
   browserConditionEsmLoaded:count(e=>e.browserConditionNodeProbe.browserEsm&&e.browserConditionNodeProbe.browserEsm.status==='loaded'),
   environmentDependent:sum('node','environment-dependent')+sum('browserConditionNodeProbe','environment-dependent'),
-  failed:sum('node','failed')+sum('browserConditionNodeProbe','failed')},entries};
+  failed:sum('node','failed')+sum('browserConditionNodeProbe','failed'),nonJavaScriptTargets:entries.reduce((n,e)=>n+Object.values(e.node).concat(Object.values(e.browserConditionNodeProbe)).filter(v=>v&&v.status==='non-applicable').length,0)},entries};
  const reports=path.join(root,'reports');fs.mkdirSync(reports,{recursive:true});
  const json=JSON.stringify(report,null,2)+'\n';
  const rows=entries.map(e=>{const n=e.node.cjsEsmParity?(e.node.cjsEsmParity.equal?'match':'MISMATCH'):'not compared';const b=e.browserConditionNodeProbe.cjsEsmParity?(e.browserConditionNodeProbe.cjsEsmParity.equal?'match':'MISMATCH'):'not compared';const s=[e.node.cjs&&e.node.cjs.status,e.node.esm&&e.node.esm.status,e.browserConditionNodeProbe.browserCjs&&e.browserConditionNodeProbe.browserCjs.status,e.browserConditionNodeProbe.browserEsm&&e.browserConditionNodeProbe.browserEsm.status].filter(Boolean).join(', ');return '| '+e.export+' | '+s+' | '+n+' | '+b+' |';});
@@ -112,7 +116,7 @@ function run(){
  else{fs.writeFileSync(jsonPath,json);fs.writeFileSync(mdPath,markdown);}
  console.log('Runtime export-symbol probe: '+(report.summary.nodeParityMismatches||report.summary.failed?'REVIEW':'COMPLETE'));
  console.log('  Exports: '+report.exportCount+'; comparisons: '+report.summary.nodeParityCompared+'; mismatches: '+report.summary.nodeParityMismatches+'; environment-dependent: '+report.summary.environmentDependent+'; failed: '+report.summary.failed);
- const mismatches=entries.filter(entry=>entry.node.cjsEsmParity&&!entry.node.cjsEsmParity.equal).slice(0,12);
+ const mismatches=entries.filter(entry=>entry.node.cjsEsmParity&&!entry.node.cjsEsmParity.equal);
  for(const entry of mismatches)console.log('  MISMATCH '+entry.export+' | CJS-only: '+entry.node.cjsEsmParity.onlyLeft.slice(0,4).join(', ')+' | ESM-only: '+entry.node.cjsEsmParity.onlyRight.slice(0,4).join(', '));
  for(const entry of entries){
   for(const [format,result] of Object.entries(entry.node)){
@@ -127,4 +131,4 @@ function run(){
  if(process.argv.includes('--strict')&&(report.summary.nodeParityMismatches||report.summary.failed))process.exitCode=1;
 }
 if(require.main===module)run();
-module.exports={resolveConditionalTarget,replaceWildcard,expandPattern,concreteExports,classifyFailure,normalizeRuntimeNames,compareNames};
+module.exports={resolveConditionalTarget,replaceWildcard,expandPattern,concreteExports,classifyFailure,normalizeRuntimeNames,isJavaScriptTarget,compareNames};
