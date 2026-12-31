@@ -284,10 +284,76 @@ class NDArray {
   multiply(other) { return this._binary(other, (a, b) => a * b); }
   divide(other) { return this._binary(other, (a, b) => a / b); }
 
-  sum() { return this.reduce((total, value) => total + value, 0); }
-  mean() { return this.size ? this.sum() / this.size : NaN; }
-  min() { return this.size ? this.reduce((result, value) => Math.min(result, value)) : NaN; }
-  max() { return this.size ? this.reduce((result, value) => Math.max(result, value)) : NaN; }
+  _reduceAxis(axis, reducer, initial, options = {}) {
+    axis = normalizeAxis(axis, this.rank);
+    const keepdims = options.keepdims === true;
+    const outputShape = keepdims
+      ? this.shape.map((dimension, index) => index === axis ? 1 : dimension)
+      : this.shape.filter((_, index) => index !== axis);
+    const output = NDArray.zeros(outputShape, { dtype: 'float64' });
+    const outputCoordinates = new Array(outputShape.length);
+    for (let linear = 0; linear < output.size; linear++) {
+      let remainder = linear;
+      for (let i = outputShape.length - 1; i >= 0; i--) {
+        outputCoordinates[i] = outputShape[i] ? remainder % outputShape[i] : 0;
+        remainder = outputShape[i] ? Math.floor(remainder / outputShape[i]) : 0;
+      }
+      let base = this.offset, cursor = 0;
+      for (let sourceAxis = 0; sourceAxis < this.rank; sourceAxis++) {
+        if (sourceAxis === axis) continue;
+        const coordinate = keepdims ? outputCoordinates[sourceAxis] : outputCoordinates[cursor++];
+        base += coordinate * this.strides[sourceAxis];
+      }
+      let value = initial, count = 0;
+      for (let i = 0; i < this.shape[axis]; i++) {
+        const item = this.data[base + i * this.strides[axis]];
+        value = reducer(value, item, count++);
+      }
+      output.data[linear] = count ? value : NaN;
+    }
+    return output;
+  }
+
+  sum(axis, options = {}) {
+    return axis === undefined
+      ? this.reduce((total, value) => total + value, 0)
+      : this._reduceAxis(axis, (total, value) => total + value, 0, options);
+  }
+  mean(axis, options = {}) {
+    if (axis === undefined) return this.size ? this.sum() / this.size : NaN;
+    const result = this._reduceAxis(axis, (total, value) => total + value, 0, options);
+    const count = this.shape[normalizeAxis(axis, this.rank)];
+    for (let i = 0; i < result.size; i++) result.data[i] = count ? result.data[i] / count : NaN;
+    return result;
+  }
+  min(axis, options = {}) {
+    if (axis === undefined) return this.size ? this.reduce((result, value) => Math.min(result, value)) : NaN;
+    return this._reduceAxis(axis, (result, value) => Math.min(result, value), Infinity, options);
+  }
+  max(axis, options = {}) {
+    if (axis === undefined) return this.size ? this.reduce((result, value) => Math.max(result, value)) : NaN;
+    return this._reduceAxis(axis, (result, value) => Math.max(result, value), -Infinity, options);
+  }
+
+  matmul(other) {
+    if (!(other instanceof NDArray) || this.rank !== 2 || other.rank !== 2) {
+      throw new TypeError('matmul expects two rank-2 NDArrays');
+    }
+    const [rows, inner] = this.shape, [otherInner, columns] = other.shape;
+    if (inner !== otherInner) throw new RangeError('matmul dimensions do not align');
+    const output = NDArray.zeros([rows, columns], { dtype: 'float64' });
+    for (let row = 0; row < rows; row++) {
+      for (let column = 0; column < columns; column++) {
+        let total = 0;
+        for (let k = 0; k < inner; k++) {
+          total += this.data[this.offset + row * this.strides[0] + k * this.strides[1]]
+            * other.data[other.offset + k * other.strides[0] + column * other.strides[1]];
+        }
+        output.data[row * columns + column] = total;
+      }
+    }
+    return output;
+  }
 
   toArray() {
     let cursor = 0;
