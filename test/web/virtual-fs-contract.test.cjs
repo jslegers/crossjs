@@ -2,8 +2,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { VirtualFS } = require('../../runtime.cjs');
+const { normalizePath } = require('../../src/util/runtime/virtual-fs.cjs');
 
 test('CJS VirtualFS preserves symbolic and hard links across snapshots', () => {
+  assert.equal(normalizePath('../item', '/workspace/data'), '/workspace/item');
   const fs = new VirtualFS();
   fs.mkdirSync('/workspace', { recursive: true });
   fs.writeFileSync('/workspace/source.txt', 'one');
