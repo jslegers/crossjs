@@ -1181,6 +1181,11 @@
       "types": "./types/util.d.ts",
       "require": "./src/util/nd-array.cjs",
       "import": "./src/util/nd-array.mjs"
+    },
+    "./util/geodesy": {
+      "types": "./types/util-geodesy.d.ts",
+      "require": "./src/util/geodesy.cjs",
+      "import": "./src/util/geodesy.mjs"
     }
   },
   "sideEffects": false,
@@ -1202,4 +1207,4 @@
       "optional": true
     }
   }
-}
+}\n
