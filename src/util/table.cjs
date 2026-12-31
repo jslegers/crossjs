@@ -233,11 +233,12 @@ class ValueColumn {
   toArray() { return this.values.slice(); }
   slice(start=0,end=this.length,step=1) { if(![start,end,step].every(Number.isInteger)||step<=0) throw new RangeError('invalid slice'); start=start<0?Math.max(this.length+start,0):Math.min(start,this.length); end=end<0?Math.max(this.length+end,0):Math.min(end,this.length); const out=[]; for(let i=start;i<end;i+=step) out.push(this.values[i]); return new ValueColumn(out,{name:this.name,dtype:this.dtype}); }
   get nullCount() { return this.values.reduce((n,v)=>n+(v===null?1:0),0); }
+  get missingCount() { return this.values.reduce((n,v)=>n+(v===undefined?1:0),0); }
 
-  toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>v instanceof Date?{__crossjsDate:v.toISOString()}:v===undefined?{__crossjsMissing:true}:v) }; }
+  toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>v instanceof Date?{__crossjsDate:v.toISOString()}:v===undefined?{__crossjsMissing:true}:typeof v==='number'&&!Number.isFinite(v)?{__crossjsNumber:String(v)}:v) }; }
 }
 function inferValueType(values) {
-  const types = new Set(values.filter(v=>v!==null).map(v=>v instanceof Date?'date':typeof v));
+  const types = new Set(values.filter(v=>v!==null&&v!==undefined).map(v=>v instanceof Date?'date':typeof v));
   if (!types.size) return 'float64';
   if (types.size===1 && types.has('number')) return 'float64';
   if (types.size===1 && ['string','boolean','bigint','date'].includes([...types][0])) return [...types][0];
@@ -330,7 +331,7 @@ class Table {
     for (const entry of value.columns) {
       if (!entry || typeof entry.name !== 'string' || columns.has(entry.name)) throw new TypeError('invalid table column entry');
       if (Array.isArray(entry.values)) {
-        const values = entry.values.map(v => v && v.__crossjsDate ? new Date(v.__crossjsDate) : v && v.__crossjsMissing === true ? undefined : v);
+        const values = entry.values.map(v => v && v.__crossjsDate ? new Date(v.__crossjsDate) : v && v.__crossjsMissing === true ? undefined : v && v.__crossjsNumber ? Number(v.__crossjsNumber) : v);
         if (Object.prototype.hasOwnProperty.call(NUMERIC_DTYPES, entry.dtype)) columns.set(entry.name, Column.fromJSON({ ...entry, values }, options));
         else columns.set(entry.name, new ValueColumn(values, { name: entry.name, dtype: entry.dtype }));
       } else columns.set(entry.name, Column.fromJSON(entry, options));
