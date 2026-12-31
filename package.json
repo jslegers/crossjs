@@ -45,8 +45,11 @@
     "docs/PERFORMANCE.md",
     "docs/SOURCE-LAYOUT.md",
     "docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md",
-    "docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md",
-    "docs/UTIL-EXPANSION-ROADMAP.md"
+    "docs/UTIL-EXPANSION-ROADMAP.md",
+    "docs/LUCIAD-API-COMPATIBILITY.md",
+    "conformance/luciad-api-inventory.json",
+    "reports/public-api-audit.md",
+    "reports/public-api-audit.json"
   ],
   "scripts": {
     "build": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/build.cjs",
@@ -61,7 +64,7 @@
     "report:compatibility": "node conformance/report.cjs",
     "test:compat": "node scripts/validate-compatibility.cjs",
     "lint": "node scripts/check-syntax.cjs",
-    "docs": "npm run build:gltf && npm run build:protobufjs && node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs && node scripts/generate-example-docs.cjs && node conformance/generate-ecmascript-inventory.cjs && node conformance/generate-web-platform-inventory.cjs",
+    "docs": "npm run build:gltf && npm run build:protobufjs && node scripts/generate-docs.cjs && node scripts/generate-component-docs.cjs && node scripts/generate-example-docs.cjs && node conformance/generate-ecmascript-inventory.cjs && node conformance/generate-web-platform-inventory.cjs && node scripts/audit-public-api.cjs",
     "prepack": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && npm run docs && npm run test:api && node scripts/build-webrtc.cjs && node scripts/fetch-webrtc-binaries.cjs --target=all && node scripts/fetch-dawn-binaries.cjs",
     "suites:fetch": "node conformance/fetch-suites.cjs",
     "verify:release": "node conformance/report.cjs --gate",
@@ -72,7 +75,7 @@
     "test:coverage": "c8 npm test",
     "test:quality": "npm run lint && npm run test:api && npm run test:traceability && npm run test:coverage",
     "setup:hooks": "node scripts/setup-hooks.cjs",
-    "test:traceability": "node scripts/check-traceability.cjs",
+    "test:traceability": "node scripts/check-traceability.cjs && node scripts/audit-public-api.cjs && node --test test/scripts/audit-public-api.test.cjs",
     "docs:web": "node scripts/web/generate-api-docs.mjs",
     "verify:web": "npm run docs:web && npm run test:web",
     "report:web:compat": "npm run build:urlpattern-polyfill && node scripts/web/compat-report.mjs",
@@ -117,7 +120,8 @@
     "build:protobufjs": "node scripts/build-protobufjs.mjs",
     "build:gltf": "node scripts/build-gltf.mjs",
     "docs:links": "node scripts/check-doc-links.cjs",
-    "bench:util:spatial": "node bench/util/spatial-indexes.mjs"
+    "bench:util:spatial": "node bench/util/spatial-indexes.mjs",
+    "audit:api": "node scripts/audit-public-api.cjs"
   },
   "engines": {
     "node": ">=18"
