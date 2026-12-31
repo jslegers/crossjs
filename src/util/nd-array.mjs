@@ -132,7 +132,7 @@ class NDArray {
   }
 
   set(value, ...indices) {
-    if (this.readonly) throw new TypeError('cannot write to a broadcast view');
+    if (this.readonly) throw new TypeError('cannot write to a read-only array');
     this.data[this._offset(indices)] = value;
     return this;
   }
