@@ -184,3 +184,72 @@ for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
     assert.throws(() => T.from([1], [1]).toTransformersJS(null), /constructor is required/);
   });
 }
+
+
+for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
+  test(label + ': Transformers.js import rejects typed storage that contradicts declared dtype', () => {
+    assert.throws(() => T.fromTransformersJS({
+      type: 'int32', data: new Float32Array([1, 2]), dims: [2], location: 'cpu'
+    }), /type does not match/);
+    assert.throws(() => T.fromTransformersJS({
+      type: 'float32', data: new Int32Array([1, 2]), dims: [2], location: 'cpu'
+    }), /type does not match/);
+    const arrayInput = T.fromTransformersJS({
+      type: 'int32', data: [1, 2], dims: [2], location: 'cpu'
+    });
+    assert.equal(arrayInput.dtype, 'int32');
+    assert.deepEqual(arrayInput.toArray(), [1, 2]);
+  });
+}
+
+
+for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
+  test(label + ': Transformers.js adapter preserves every directly mapped numeric typed-array dtype', () => {
+    const cases = [
+      ['float64', Float64Array, [-1.25, 0, 9.5]],
+      ['float32', Float32Array, [-1.25, 0, 9.5]],
+      ['int32', Int32Array, [-7, 0, 42]],
+      ['uint32', Uint32Array, [0, 42, 900]],
+      ['int16', Int16Array, [-7, 0, 42]],
+      ['uint16', Uint16Array, [0, 42, 900]],
+      ['int8', Int8Array, [-7, 0, 42]],
+      ['uint8', Uint8Array, [0, 42, 200]]
+    ];
+    class ExternalTensor {
+      constructor(type, data, dims) { this.type = type; this.data = data; this.dims = dims; this.location = 'cpu'; }
+    }
+    for (const [dtype, ArrayType, values] of cases) {
+      const external = new ExternalTensor(dtype, new ArrayType(values), [3]);
+      const imported = T.fromTransformersJS(external);
+      assert.equal(imported.dtype, dtype, dtype);
+      assert.deepEqual(imported.toArray(), values, dtype);
+      const exported = imported.toTransformersJS(ExternalTensor);
+      assert.equal(exported.type, dtype, dtype);
+      assert.ok(exported.data instanceof ArrayType, dtype);
+      assert.deepEqual(Array.from(exported.data), values, dtype);
+    }
+  });
+}
+
+
+for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
+  test(label + ': Transformers.js adapter rejects typed-array classes without a supported numeric dtype mapping', () => {
+    const base = { type: 'float32', dims: [1], location: 'cpu' };
+    if (typeof BigInt64Array === 'function') {
+      assert.throws(
+        () => T.fromTransformersJS({ ...base, data: new BigInt64Array([1n]) }),
+        /unsupported Transformers.js typed-array storage/
+      );
+    }
+    if (typeof BigUint64Array === 'function') {
+      assert.throws(
+        () => T.fromTransformersJS({ ...base, data: new BigUint64Array([1n]) }),
+        /unsupported Transformers.js typed-array storage/
+      );
+    }
+    assert.throws(
+      () => T.fromTransformersJS({ ...base, data: new DataView(new ArrayBuffer(4)) }),
+      /must be an array or typed array/
+    );
+  });
+}

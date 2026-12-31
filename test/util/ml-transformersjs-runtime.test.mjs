@@ -67,3 +67,79 @@ optional('Transformers.js runtime: strided exports materialize by default and re
   assert.throws(() => transposed.toTransformersJS(TransformersTensor, { copy: false }), /contiguous/);
 });
 
+
+optional('Transformers.js runtime: int32 tensors preserve dtype, scalar shape and empty dimensions', () => {
+  const integer = new TransformersTensor('int32', new Int32Array([-7, 0, 42, 900]), [2, 2]);
+  const imported = CrossTensor.fromTransformersJS(integer);
+  assert.equal(imported.dtype, 'int32');
+  assert.deepEqual(imported.shape, [2, 2]);
+  assert.deepEqual(imported.toArray(), [[-7, 0], [42, 900]]);
+  const exported = imported.toTransformersJS(TransformersTensor);
+  assert.equal(exported.type, 'int32');
+  assert.deepEqual(exported.dims, [2, 2]);
+  assert.deepEqual(exported.tolist(), [[-7, 0], [42, 900]]);
+
+  const scalar = new TransformersTensor('float32', new Float32Array([3.5]), []);
+  const scalarRoundTrip = CrossTensor.fromTransformersJS(scalar).toTransformersJS(TransformersTensor);
+  assert.deepEqual(scalarRoundTrip.dims, []);
+  assert.equal(scalarRoundTrip.tolist(), 3.5);
+
+  const empty = new TransformersTensor('float32', new Float32Array(0), [0, 2]);
+  const emptyRoundTrip = CrossTensor.fromTransformersJS(empty).toTransformersJS(TransformersTensor);
+  assert.deepEqual(emptyRoundTrip.dims, [0, 2]);
+  assert.deepEqual(emptyRoundTrip.tolist(), []);
+});
+
+
+optional('Transformers.js runtime: declared dtype must match typed-array storage', () => {
+  assert.throws(
+    () => CrossTensor.fromTransformersJS({
+      type: 'int32',
+      data: new Float32Array([1, 2]),
+      dims: [2],
+      location: 'cpu'
+    }),
+    /type does not match/
+  );
+  assert.throws(
+    () => CrossTensor.fromTransformersJS({
+      type: 'float32',
+      data: new Int32Array([1, 2]),
+      dims: [2],
+      location: 'cpu'
+    }),
+    /type does not match/
+  );
+  const converted = CrossTensor.fromTransformersJS({
+    type: 'int32',
+    data: [1, 2],
+    dims: [2],
+    location: 'cpu'
+  });
+  assert.equal(converted.dtype, 'int32');
+  assert.deepEqual(converted.toArray(), [1, 2]);
+});
+
+optional('Transformers.js runtime: supported numeric dtype matrix round-trips without reinterpretation', () => {
+  const cases = [
+    ['float64', Float64Array, [-1.25, 0, 9.5]],
+    ['float32', Float32Array, [-1.25, 0, 9.5]],
+    ['int32', Int32Array, [-7, 0, 42]],
+    ['uint32', Uint32Array, [0, 42, 900]],
+    ['int16', Int16Array, [-7, 0, 42]],
+    ['uint16', Uint16Array, [0, 42, 900]],
+    ['int8', Int8Array, [-7, 0, 42]],
+    ['uint8', Uint8Array, [0, 42, 200]]
+  ];
+
+  for (const [dtype, ArrayType, values] of cases) {
+    const external = new TransformersTensor(dtype, new ArrayType(values), [3]);
+    const imported = CrossTensor.fromTransformersJS(external);
+    assert.equal(imported.dtype, dtype, dtype);
+    assert.deepEqual(imported.toArray(), values, dtype);
+    const exported = imported.toTransformersJS(TransformersTensor);
+    assert.equal(exported.type, dtype, dtype);
+    assert.ok(exported.data instanceof ArrayType, dtype);
+    assert.deepEqual(exported.tolist(), values, dtype);
+  }
+});

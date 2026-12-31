@@ -46,7 +46,10 @@ test('interoperability matrix distinguishes adapter kinds from maturity', () => 
 });
 
 test('external frameworks are adapters, not mandatory reimplementations or dependencies', () => {
-  for (const id of ['transformers-js', 'pytorch', 'onnx-runtime', 'tensorflow-js']) {
+  const transformers = inventory.ecosystems.find(item => item.id === 'transformers-js');
+  assert.equal(transformers.maturity, 'partial');
+  assert.match(transformers.runtimePolicy, /optional|Optional|do not reimplement|do not make|do not claim/i);
+  for (const id of ['pytorch', 'onnx-runtime', 'tensorflow-js']) {
     const target = inventory.ecosystems.find(item => item.id === id);
     assert.equal(target.maturity, 'planned');
     assert.match(target.runtimePolicy, /optional|Optional|do not reimplement|do not make|do not claim/i);
@@ -78,7 +81,7 @@ test('NumPy and PyTorch tensor layout claims are backed by independent reference
   const numpy = inventory.ecosystems.find(item => item.id === 'numpy');
   assert.ok(numpy.knownDifferences.some(item => /negative-stride/.test(item)));
   const transformers = inventory.ecosystems.find(item => item.id === 'transformers-js');
-  assert.match(transformers.validation, /ml-transformers-js-optional/);
-  assert.ok(transformers.testedSurface.some(item => /CPU adapter/.test(item)));
-  assert.ok(transformers.criticalBoundaries.some(item => /GPU locations are rejected/.test(item)));
+  assert.match(transformers.validation, /ml-transformersjs-runtime\.test\.mjs/);
+  assert.ok(transformers.testedSurface.some(item => /CPU Tensor import\/export/.test(item)));
+  assert.ok(transformers.criticalBoundaries.some(item => /CPU versus WebGPU device residency/.test(item)));
 });

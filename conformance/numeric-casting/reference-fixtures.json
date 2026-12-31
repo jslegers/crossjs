@@ -1,0 +1,132 @@
+{
+  "format": "crossjs.numeric-casting-reference-fixtures",
+  "version": 1,
+  "reference": {
+    "ecosystem": "NumPy",
+    "version": "2.3.5",
+    "api": "numpy.can_cast",
+    "note": "Dtype-level casting results captured independently; these cases use primitive integer and floating dtypes supported by both runtimes."
+  },
+  "cases": [
+    {
+      "source": "int8",
+      "target": "int16",
+      "casting": "safe",
+      "expected": true
+    },
+    {
+      "source": "uint8",
+      "target": "int16",
+      "casting": "safe",
+      "expected": true
+    },
+    {
+      "source": "int16",
+      "target": "uint16",
+      "casting": "safe",
+      "expected": false
+    },
+    {
+      "source": "int16",
+      "target": "float32",
+      "casting": "safe",
+      "expected": true
+    },
+    {
+      "source": "uint16",
+      "target": "float32",
+      "casting": "safe",
+      "expected": true
+    },
+    {
+      "source": "int32",
+      "target": "float32",
+      "casting": "safe",
+      "expected": false
+    },
+    {
+      "source": "int32",
+      "target": "float64",
+      "casting": "safe",
+      "expected": true
+    },
+    {
+      "source": "uint32",
+      "target": "float64",
+      "casting": "safe",
+      "expected": true
+    },
+    {
+      "source": "float32",
+      "target": "float64",
+      "casting": "safe",
+      "expected": true
+    },
+    {
+      "source": "float64",
+      "target": "float32",
+      "casting": "safe",
+      "expected": false
+    },
+    {
+      "source": "int32",
+      "target": "int8",
+      "casting": "same-kind",
+      "expected": true
+    },
+    {
+      "source": "uint32",
+      "target": "int32",
+      "casting": "same-kind",
+      "expected": true
+    },
+    {
+      "source": "int32",
+      "target": "float32",
+      "casting": "same-kind",
+      "expected": true
+    },
+    {
+      "source": "float64",
+      "target": "float32",
+      "casting": "same-kind",
+      "expected": true
+    },
+    {
+      "source": "float64",
+      "target": "int32",
+      "casting": "same-kind",
+      "expected": false
+    },
+    {
+      "source": "int32",
+      "target": "int32",
+      "casting": "no",
+      "expected": true
+    },
+    {
+      "source": "int32",
+      "target": "int64",
+      "casting": "no",
+      "expected": false
+    },
+    {
+      "source": "float32",
+      "target": "float32",
+      "casting": "no",
+      "expected": true
+    },
+    {
+      "source": "float32",
+      "target": "int32",
+      "casting": "unsafe",
+      "expected": true
+    },
+    {
+      "source": "uint32",
+      "target": "int8",
+      "casting": "unsafe",
+      "expected": true
+    }
+  ]
+}
