@@ -196,3 +196,17 @@ const feature = index.insert([10, 20, 30, 40], { id: 'feature-1' });
 const visible = index.search([0, 0, 25, 25]);
 index.remove(feature);
 ```
+
+
+## Immutable packed R-tree
+
+For datasets that are built once and queried repeatedly, `crossjs/util/packed-rtree` provides an immutable Hilbert-packed R-tree. Construct it from `{ bounds, data }` records; the builder orders entry centers by a 16-bit Hilbert key and packs bounded fan-out levels. Use `search()` and `collides()` for inclusive rectangle intersection queries. Unlike the dynamic `RTree`, this index has no insert, remove or clear operations; rebuild it when the source dataset changes. It remains a planar 2D index.
+
+```js
+import { PackedRTree } from 'crossjs/util/packed-rtree';
+const index = new PackedRTree([
+  { bounds: [10, 20, 30, 40], data: { id: 'a' } },
+  { bounds: [50, 60, 70, 80], data: { id: 'b' } }
+]);
+console.log(index.search([0, 0, 25, 25]));
+```
