@@ -50,7 +50,7 @@ jobs:
       - run: npm ci
       - name: Install pinned PyArrow as an ephemeral conformance dependency
         run: python -m pip install pyarrow==23.0.1
-      - name: Validate CrossJS buffers against PyArrow arrays
+      - name: Validate CrossJS primitive, chunked and record-batch buffers against PyArrow
         run: python conformance/pyarrow-runtime/verify.py
   node:
     needs: documentation
