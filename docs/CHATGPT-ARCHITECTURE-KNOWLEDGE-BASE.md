@@ -408,3 +408,11 @@ The exporter now checks every non-null BigInt value against the selected complet
 6. **P3 — Build the remediation backlog.** Convert confirmed defects into small, testable changes; retain open questions as questions rather than prematurely changing public contracts.
 
 No runtime tests, benchmarks or full dependency-graph extraction were performed during this remote source inspection.
+
+### F-ARCH-018 — Arrow integer descriptors accepted ambiguous or incompatible schema metadata
+
+**Status:** Fixed in source; runtime verification pending.
+
+Arrow integer import previously treated any `signed` value other than boolean `true` as unsigned, including missing or malformed values. It also accepted `crossjs.dtype=uint8clamped` metadata without verifying that the physical Arrow type was unsigned 8-bit. An inconsistent descriptor could therefore reinterpret wider or signed integer bytes as clamped 8-bit values. The importer and empty-chunk dtype resolver now require boolean signedness and enforce the exact unsigned 8-bit metadata pairing. ESM/CommonJS regression tests cover missing signedness and incompatible signed/wider metadata; the existing valid metadata round-trip remains covered.
+
+**Verification:** Source, ESM mirror, tests and docs are committed and read-back verification is pending. Runtime tests and generated-artifact checks remain NOT RUN until the CI run for the final commit is inspected.
