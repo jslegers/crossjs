@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:58:00.000Z",
+  "updated_at": "2026-12-31T22:05:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -423,7 +423,8 @@
       "file_scope": [
         "scripts/impact/**",
         "test/scripts/impact/**",
-        ".github/workflows/ci.yml"
+        ".github/workflows/ci.yml",
+        "conformance/impact-history.json"
       ],
       "acceptance": [
         "A deterministic planner classifies every changed path or selects a fail-closed broad fallback.",
@@ -438,32 +439,36 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-ts022-20261231-2128",
         "claimed_at": "2026-12-31T21:45:00.000Z",
-        "heartbeat_at": "2026-12-31T21:58:00.000Z",
-        "expires_at": "2026-12-31T23:28:00.000Z",
+        "heartbeat_at": "2026-12-31T22:05:00.000Z",
+        "expires_at": "2026-12-31T23:35:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
       "completion": null,
       "progress": {
-        "summary": "Report-only impact planner v2 now resolves focused tests and contract fixtures from package exports, API test map, public API overrides and compatibility feature modules, and applies a bounded set of verified foundation dependency rules. Existing CI jobs remain ungated.",
+        "summary": "Report-only impact planner v3 now maps implementation changes to affected API areas, focused tests and contract/conformance fixtures, and replays four historical diffs against verified full-CI evidence. No CI jobs are skipped.",
         "findings": [
-          "Planner regression suite passed 17/17 tests on exact head 982d353bfdf4c5c8a3e747e487d6504fb26bdbbc.",
-          "Changed implementation files resolve affected API areas and focused test files through package export conditions, conformance/api-test-map.json, conformance/public-api-overrides.json and compatibility.json.",
-          "Source-verified dependency rules cover NumericStorage, dtype, NDArray, Column, Table, Series, Tensor and compute contracts.",
-          "Generated GLTF input/output relationships contribute affected API area and focused test mappings.",
-          "Unknown/unmapped paths and missing/malformed metadata still fail closed to the full CI job set.",
-          "Exact-head full CI PASS, run 53043579969; API accuracy PASS, run 53043579962. AI review separately failed due Copilot policy access denial."
+          "17 planner regression tests and 4 historical replay safety tests passed on exact head 6c1170267a0da39f0bc463e99c618c72df334136.",
+          "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
+          "Historical replay verified all planner-selected job categories were present in the full CI runs and no recorded failed job would have been omitted.",
+          "Source-to-test mapping uses package exports, conformance/api-test-map.json, conformance/public-api-overrides.json and compatibility.json.",
+          "Bounded verified dependency rules cover NumericStorage, dtype, NDArray, Column, Table, Series, Tensor and compute; they are not a complete import graph.",
+          "Exact-head full CI PASS, run 53044196204; API accuracy PASS, run 53044196197. AI review separately failed due Copilot policy access denial."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
-          "test/scripts/impact/plan-ci.test.cjs"
+          "scripts/impact/replay-history.cjs",
+          "test/scripts/impact/plan-ci.test.cjs",
+          "test/scripts/impact/replay-history.test.cjs",
+          "conformance/impact-history.json",
+          ".github/workflows/ci.yml"
         ],
-        "verification": "17/17 planner tests PASS. Full exact-head CI PASS on 982d353bfdf4c5c8a3e747e487d6504fb26bdbbc, run 53043579969. API accuracy PASS, run 53043579962. No CI jobs were skipped.",
+        "verification": "17 planner tests + 4 replay-safety tests PASS. Four historical replays PASS. Full exact-head CI PASS on 6c1170267a0da39f0bc463e99c618c72df334136, run 53044196204. API accuracy PASS, run 53044196197. No CI jobs were skipped.",
         "remaining": [
-          "Replay historical changed-file sets and compare predicted selected jobs/focused tests with known full-CI evidence.",
-          "Expand dependency rules only from verified dependency-graph edges; keep unresolved edges on broad fallback.",
-          "Review focused-test runner prerequisites and test execution semantics, including optional interoperability fixtures.",
-          "Only after historical validation, introduce conservative conditional job selection and preserve full integration/release checkpoints."
+          "Expand historical replay cases to cover representative documentation-only, type-only, platform-specific, data-foundation and interoperability changes.",
+          "Integrate the complete verified dependency graph from GRAPH-001 and retain broad fallback for unresolved/dynamic edges.",
+          "Review prerequisites and semantics for actually executing focused tests, including generated artifacts and optional interoperability dependencies.",
+          "Only after these validations, introduce conservative conditional job selection and retain full integration/release checkpoints."
         ]
       }
     }
