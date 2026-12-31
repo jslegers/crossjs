@@ -19,7 +19,7 @@ class PackedRTree {
     if (!Array.isArray(entries)) throw new TypeError('entries must be an array');
     const normalized = entries.map((entry, index) => {
       if (!entry || typeof entry !== 'object') throw new TypeError('each entry must be an object');
-      return Object.freeze({ bounds: Object.freeze(normalizeBounds(entry.bounds)), data: entry.data, _index: index });
+      return { entry: Object.freeze({ bounds: Object.freeze(normalizeBounds(entry.bounds)), data: entry.data }), index };
     });
     this._size = normalized.length;
     this._root = buildTree(normalized, this._maxEntries);
@@ -107,12 +107,12 @@ function buildTree(entries, maxEntries) {
     const b = e.bounds;
     const x = Math.max(0, Math.min(65535, Math.floor((((b[0] + b[2]) / 2 - minX) / spanX) * 65535)));
     const y = Math.max(0, Math.min(65535, Math.floor((((b[1] + b[3]) / 2 - minY) / spanY) * 65535)));
-    e._hilbert = hilbert(x, y);
+    e.key = hilbert(x, y);
   }
-  entries.sort((a, b) => a._hilbert - b._hilbert || a._index - b._index);
+  entries.sort((a, b) => a.key - b.key || a.index - b.index);
   let level = [];
   for (let i = 0; i < entries.length; i += maxEntries) {
-    const children = entries.slice(i, i + maxEntries);
+    const children = entries.slice(i, i + maxEntries).map(item => item.entry);
     level.push({ leaf: true, children, bounds: boundsOf(children) });
   }
   while (level.length > 1) {
@@ -123,7 +123,6 @@ function buildTree(entries, maxEntries) {
     }
     level = next;
   }
-  for (const e of entries) { delete e._hilbert; }
   return level[0];
 }
 module.exports = { PackedRTree };
