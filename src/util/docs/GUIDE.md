@@ -246,3 +246,19 @@ SPATIAL_BENCH_SIZE=50000 SPATIAL_BENCH_QUERIES=5000 node bench/util/spatial-inde
 ```
 
 The benchmark reports build and repeated-query wall-clock times for all three indexes. Results are environment-dependent; use identical Node.js versions, hardware and dataset sizes when comparing runs. The benchmark is diagnostic and does not impose brittle timing thresholds in CI.
+
+
+### Nearest bounding-box lookup
+
+Both `RTree` and `PackedRTree` expose `nearest(x, y, maxDistance?)`. The method returns the entry whose bounding box has the smallest Euclidean distance from the query point, or `null` when the index is empty or no entry lies within the optional maximum distance. A point inside a box has distance zero. `maxDistance` is measured in the same coordinate units as the indexed bounds. This is a planar point-to-rectangle distance, not a geodesic calculation. The search uses lower-bound distances to prune branches; exact distance ties retain the first candidate encountered by the tree traversal.
+
+```js
+import { RTree } from 'crossjs/util/rtree';
+
+const index = new RTree();
+index.insert([10, 10, 20, 20], { id: 'parcel-a' });
+index.insert([30, 10, 40, 20], { id: 'parcel-b' });
+
+console.log(index.nearest(25, 15)?.data); // closest rectangle
+console.log(index.nearest(25, 15, 2)); // null when beyond two coordinate units
+```
