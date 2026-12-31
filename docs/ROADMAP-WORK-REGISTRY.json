@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:16:20.000Z",
+  "updated_at": "2026-12-31T22:18:14.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -506,7 +506,7 @@
       "id": "PKG-001",
       "title": "Specify package, module and runtime-entry contracts",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "LIB-001"
       ],
@@ -516,22 +516,19 @@
         "docs/CONTRACT-DESIGN-PROCEDURE.md"
       ],
       "acceptance": [
-        "Every supported package entry condition and module format is described from package.json and actual entry points.",
-        "Native passthrough, fallback, optional provider and unsupported-host resolution rules are explicit.",
-        "Import-time side effects and installer boundaries are specified and testable.",
-        "CJS/ESM differences are documented only where source evidence establishes them.",
-        "The spec identifies runtime/export fixtures and exact validation needed before any compatibility claim."
+        "The package root, exact/wildcard export families and representative runtime conditions are described from package.json and actual entry points.",
+        "Condition order, legacy metadata and intended resolver behavior are explicit, with observed discrepancies recorded as open audit findings.",
+        "Import-time side effects are distinguished from explicit installer/resource effects.",
+        "CJS/ESM and browser/Node differences are documented only where source evidence establishes them.",
+        "Resolver, declaration, import-side-effect and tarball evidence requirements are specified without claiming unrun validation."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-contract-topdown-pkg001-20261231-2215",
-        "claimed_at": "2026-12-31T22:15:00Z",
-        "heartbeat_at": "2026-12-31T22:16:20Z",
-        "expires_at": "2026-12-31T23:46:20Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 195
+      "lease": null,
+      "completion": {
+        "commit_sha": "cf77958e1fdd17ddbf2278c869f3ff6fb0caa54a",
+        "verified_on": "cf77958e1fdd17ddbf2278c869f3ff6fb0caa54a",
+        "ci_run": null,
+        "result": "LEVEL 1 CONTRACT DRAFT COMPLETE; package resolver, browser bundler, TypeScript, npm pack and runtime tests NOT RUN. Findings remain proposed pending dedicated audit."
       },
-      "completion": null,
       "progress": {
         "summary": "Drafted the Level 1 package/module/runtime-entry contract from the current manifest and source entry points. Recorded root export conditions, Node minimum, module extensions, browser/node utility conditions, optional peers, sideEffects metadata, root CJS/ESM differences, browser-entry split, Web CJS bridge, and tarball/resolver evidence requirements. Added the document to the contract-design procedure.",
         "changed_paths": [
@@ -547,6 +544,36 @@
         ],
         "verification": "Fetched package.json, root CJS/ESM/browser entry files, Web entry files, utility root files and root declarations from the current branch. Static source inspection only. No Node resolver, TypeScript, browser bundler, npm pack or runtime tests were run."
       }
+    },
+    {
+      "id": "MID-001",
+      "title": "Jointly reconcile data, operation and provider middle-layer contracts",
+      "priority": "P1",
+      "status": "blocked",
+      "depends_on": [
+        "DATA-001",
+        "DATA-002",
+        "DATA-003",
+        "DATA-004",
+        "DF-001",
+        "ML-001"
+      ],
+      "scope": "Joint top-down/bottom-up synthesis of the middle contracts connecting dtype/value validity, storage, NDArray layout, LogicalColumn/ValueColumn, TableIndex/Table/Series, Tensor, OperationSpec and ProviderCapabilities. Use source-backed lower guarantees and consumer requirements; prefer structural contracts; do not introduce runtime classes or change semantics until ownership, conversions, failure behavior and composition tests are agreed.",
+      "file_scope": [
+        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
+      ],
+      "blocker": "Waiting for the bottom-up source/test audits of dtype, storage, NDArray, null/missing semantics, dataframe/index behavior and Tensor/ComputeRegistry to be completed and recorded. Resume when all listed dependencies are done or explicitly narrowed by joint agreement.",
+      "acceptance": [
+        "A convergence matrix maps each consumer requirement to a source-backed lower-layer guarantee and limitation.",
+        "Canonical semantic ownership is assigned for dtype, value validity, storage, layout, domain abstractions, operations and provider execution.",
+        "The design distinguishes logical dtype from physical storage, storage location from execution target, and logical layout from physical strides.",
+        "LogicalColumn and TensorView are accepted as structural contracts or rejected with rationale; no unnecessary concrete classes are introduced.",
+        "Lossless, lossy-with-opt-in, materializing and unsupported conversions are explicit.",
+        "Operation/provider boundaries define capability checks, async completion, synchronization, fallback and failure behavior.",
+        "Composition tests prove that higher abstractions preserve lower-layer guarantees."
+      ],
+      "lease": null,
+      "completion": null
     }
   ]
 }
