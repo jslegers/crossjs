@@ -196,6 +196,12 @@
   "node.http2": [
     "test/node/http2-native-parity.test.mjs"
   ],
+  "node.stream.promises": [
+    "test/node/promises-subpaths-native-parity.test.mjs"
+  ],
+  "node.timers.promises": [
+    "test/node/promises-subpaths-native-parity.test.mjs"
+  ],
   "node.trace_events": [
     "test/node/runtime-remaining-native-parity.test.mjs"
   ],
