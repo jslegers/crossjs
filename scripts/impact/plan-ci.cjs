@@ -87,6 +87,14 @@ function classifyPath(input, catalog) {
     return { ...result, tier: 'T1', jobs: Array.from(catalogJobs), reason: 'Matched audit catalog entries: ' + matches.join(', ') + '.' };
   }
 
+  if (file === 'test/scripts/typescript-contracts.test.cjs') {
+    return { ...result, tier: 'T2', jobs: ALWAYS, reason: 'TypeScript contract harness change; the documentation job runs the type gate.' };
+  }
+
+  if (/^test\\/scripts\\//.test(file)) {
+    return { ...result, tier: 'T3', jobs: JOBS, reason: 'Unmapped test harness change; full validation required.' };
+  }
+
   if (/^src\/(?:es|node|web)\//.test(file)) {
     const jobs = ['node', 'browsers', 'runtimes', 'cloudflare-worker'];
     return { ...result, tier: 'T3', jobs, reason: 'Platform source change; validate Node, browser, alternate-runtime and worker boundaries.' };
@@ -154,7 +162,7 @@ function buildPlan(changedFiles, options = {}) {
     decisions.push(decision);
     if (rank[decision.tier] > rank[tier]) tier = decision.tier;
     addJobs(jobs, decision.jobs);
-    if (decision.tier === 'T3') fallbackReasons.push(decision.file + ': ' + decision.reason);
+    if (decision.jobs.length === JOBS.length) fallbackReasons.push(decision.file + ': ' + decision.reason);
   }
 
   if (!decisions.length) {
@@ -171,7 +179,7 @@ function buildPlan(changedFiles, options = {}) {
     planner: 'crossjs-impact-planner',
     tier,
     mode: 'report-only',
-    changedFiles: decisions.map(item => item.file),
+    changedFiles: decisions.map(item => item.file).sort(),
     selectedJobs,
     omittedJobs,
     decisions,
