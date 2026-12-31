@@ -158,7 +158,7 @@ Rendering APIs own graphics resources and synchronization; numerical APIs own lo
 
 ## Non-goals and guardrails
 
-- Do not depend on pymath2, NumPy, PyTorch, TensorFlow.js, ONNX Runtime, Three.js, Cesium, D3 or any other ecosystem as a required runtime dependency.
+- Do not depend on pymath2, NumPy, PyTorch, TensorFlow.js, ONNX Runtime, Three.js, Cesium, LuciadRIA, D3 or any other ecosystem as a required runtime dependency.
 - Do not claim zero-copy across incompatible memory domains.
 - Do not make GPU availability a requirement for correctness.
 - Do not add a second NDArray, storage, dtype or execution registry alongside the existing utility foundation.
