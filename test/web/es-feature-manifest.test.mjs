@@ -20,9 +20,9 @@ test('every ECMAScript feature has edition, normative reference and paired modul
       assert.equal(feature.rootFeature, false, feature.id);
       assert.equal(runtimeRegistry[feature.id], undefined, feature.id);
     } else {
-      assert.match(feature.module, /^src\\/es\\/.+\\.cjs$/, feature.id);
+      assert.match(feature.module, /^src\/es\/.+\.cjs$/, feature.id);
       assert.ok(fs.existsSync(path.join(root, feature.module)), feature.id + ' CJS');
-      assert.ok(fs.existsSync(path.join(root, feature.module.replace(/\\.cjs$/, '.mjs'))), feature.id + ' ESM');
+      assert.ok(fs.existsSync(path.join(root, feature.module.replace(/\.cjs$/, '.mjs'))), feature.id + ' ESM');
       if (feature.rootFeature) assert.equal(runtimeRegistry[feature.id]?.cjs, './es/' + path.basename(feature.module), feature.id);
       else assert.equal(runtimeRegistry[feature.id], undefined, feature.id);
     }
