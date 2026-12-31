@@ -45,7 +45,10 @@ test('Cesium core compatibility: clone handles primitives, objects and binary vi
   const shallow = clone(original);
   assert.notEqual(shallow, original);
   assert.equal(shallow.nested, original.nested);
-  assert.notEqual(shallow.items, original.items);
+  assert.equal(shallow.items, original.items);
+  const shallowItems = clone(original.items);
+  assert.notEqual(shallowItems, original.items);
+  assert.equal(shallowItems[0], original.items[0]);
 
   const deep = clone(original, true);
   assert.notEqual(deep.nested, original.nested);
