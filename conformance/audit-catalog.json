@@ -143,8 +143,8 @@
       "command": "test:web:browser:matrix",
       "scriptFile": "browser-tests/web/run-matrix.mjs",
       "testFiles": [
-        "test/web/platform-coverage.test.cjs",
-        "test/web/first-party-webapi-coverage.test.cjs"
+        "test/web/platform-coverage.test.mjs",
+        "test/web/first-party-webapi-coverage.test.mjs"
       ],
       "documentation": [
         "docs/WEB-PLATFORM-COMPATIBILITY.md",
