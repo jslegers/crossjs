@@ -18,6 +18,7 @@
 |---|---|---|---|
 | Initial ledger baseline | — | NOT RUN | Earlier source-only milestones in this working session were not executed locally. Historical CI evidence must be tied to its exact run and SHA; no passing result is inferred. |
 | F-ARCH-017 — Arrow BigInt export range validation | Pending CI for final milestone commit | NOT RUN at authoring time | Added CJS/ESM validation and boundary regression tests. Await the CI run triggered by the resulting PR update. |
+| F-ARCH-018 — Arrow integer descriptor validation | Pending CI for final milestone commit | NOT RUN at authoring time | CJS/ESM reject missing/non-boolean integer signedness and reject uint8clamped metadata unless the physical type is unsigned 8-bit. Regression cases added; await exact-SHA CI. |
 
 ## CI artifact contents
 
@@ -38,4 +39,3 @@ It is a job-level record. For any job that tolerates step failures, inspect its 
 - [ ] Review failed, skipped or cancelled steps and preserve links to logs.
 - [ ] Update the milestone row with exact run URL and PASS/FAIL/NOT RUN details.
 
-| F-ARCH-018 — Arrow integer descriptor validation | Pending CI for final milestone commit | NOT RUN at authoring time | CJS/ESM reject missing/non-boolean integer signedness and reject uint8clamped metadata unless the physical type is unsigned 8-bit. Regression cases added; await exact-SHA CI. |
