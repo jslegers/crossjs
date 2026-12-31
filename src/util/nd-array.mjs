@@ -1,22 +1,11 @@
 // GENERATED from src/util/nd-array.cjs by scripts/generate-esm.cjs. Do not edit.
 import ____storage from './storage.mjs';
+import ____dtype from './dtype.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 
 const { NumericStorage } = ____storage;
-
-const DTYPES = Object.freeze({
-  float64: Float64Array,
-  float32: Float32Array,
-  int32: Int32Array,
-  uint32: Uint32Array,
-  int16: Int16Array,
-  uint16: Uint16Array,
-  int8: Int8Array,
-  uint8: Uint8Array,
-  uint8clamped: Uint8ClampedArray
-});
-const ARRAY_DTYPES = new Map(Object.entries(DTYPES).map(([name, Type]) => [Type, name]));
+const { NUMERIC_DTYPES: DTYPES, dtypeForTypedArray } = ____dtype;
 
 function normalizeShape(shape) {
   if (!Array.isArray(shape)) throw new TypeError('shape must be an array');
@@ -49,7 +38,8 @@ function inferDtype(data, dtype) {
     return dtype;
   }
   if (data instanceof NumericStorage) return data.dtype;
-  if (ArrayBuffer.isView(data) && ARRAY_DTYPES.has(data.constructor)) return ARRAY_DTYPES.get(data.constructor);
+  const inferred = dtypeForTypedArray(data);
+  if (inferred) return inferred;
   return 'float64';
 }
 function flattenValues(value, output) {
