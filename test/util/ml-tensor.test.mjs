@@ -2,13 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { Tensor } from '../../src/util/ml/tensor.mjs';
-import { NDArray } from '../../src/util/nd-array.mjs';
+import { NDArray as ESMNDArray } from '../../src/util/nd-array.mjs';
 const require = createRequire(import.meta.url);
 const { Tensor: CjsTensor } = require('../../src/util/ml/tensor.cjs');
+const { NDArray: CJSNDArray } = require('../../src/util/nd-array.cjs');
 
-for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
+for (const [label, T, ArrayType] of [['ESM', Tensor, ESMNDArray], ['CJS', CjsTensor, CJSNDArray]]) {
   test(label + ': wraps NDArray storage without copying and preserves view semantics', () => {
-    const array = NDArray.from([1, 2, 3, 4], [2, 2]);
+    const array = ArrayType.from([1, 2, 3, 4], [2, 2]);
     const tensor = new T(array);
     assert.equal(tensor.device, 'cpu');
     assert.equal(tensor.storage, array.storage);
