@@ -43,6 +43,7 @@
     "docs/PERFORMANCE.md",
     "docs/SOURCE-LAYOUT.md",
     "docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md",
+    "docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md",
     "docs/UTIL-EXPANSION-ROADMAP.md"
   ],
   "scripts": {
@@ -98,7 +99,7 @@
     "report:quality": "node scripts/generate-quality-report.cjs",
     "test:runtime-features": "npm run build:urlpattern-polyfill && npm run build:gltf && node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs test/lazy-root.test.cjs",
     "test:util": "npm run build:gltf && node scripts/run-util-tests.cjs",
-    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/nd-array.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs && node src/util/examples/geodesy.mjs",
+    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/nd-array.mjs && node src/util/examples/table.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs && node src/util/examples/geodesy.mjs",
     "test:io": "npm run build:gltf && node --test test/io/*.test.mjs",
     "test:vendor": "npm run build:gltf && npm run build:postgres-runtime && node --test test/vendor-boundaries.test.mjs test/vendor-research-packages.test.mjs test/postgres-isolation.test.mjs test/vendor-staging.test.mjs",
     "build:canvas": "node src/node/canvas/build.cjs",
@@ -113,7 +114,8 @@
     "build:urlpattern-polyfill": "node scripts/build-urlpattern-polyfill.mjs",
     "build:protobufjs": "node scripts/build-protobufjs.mjs",
     "build:gltf": "node scripts/build-gltf.mjs",
-    "docs:links": "node scripts/check-doc-links.cjs"
+    "docs:links": "node scripts/check-doc-links.cjs",
+    "bench:util:spatial": "node bench/util/spatial-indexes.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -1182,10 +1184,30 @@
       "require": "./src/util/nd-array.cjs",
       "import": "./src/util/nd-array.mjs"
     },
+    "./util/table": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/table.cjs",
+      "import": "./src/util/table.mjs"
+    },
     "./util/geodesy": {
       "types": "./types/util-geodesy.d.ts",
       "require": "./src/util/geodesy.cjs",
       "import": "./src/util/geodesy.mjs"
+    },
+    "./util/quadtree": {
+      "types": "./types/util-spatial.d.ts",
+      "require": "./src/util/quadtree.cjs",
+      "import": "./src/util/quadtree.mjs"
+    },
+    "./util/rtree": {
+      "types": "./types/util-spatial.d.ts",
+      "require": "./src/util/rtree.cjs",
+      "import": "./src/util/rtree.mjs"
+    },
+    "./util/packed-rtree": {
+      "types": "./types/util-spatial.d.ts",
+      "require": "./src/util/packed-rtree.cjs",
+      "import": "./src/util/packed-rtree.mjs"
     }
   },
   "sideEffects": false,

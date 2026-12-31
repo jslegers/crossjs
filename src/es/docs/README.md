@@ -24,4 +24,4 @@ The optional core-js bundle is isolated from individual CrossJS feature modules 
 - Mark a feature partial until its tested behavior covers the intended normative surface.
 - Do not copy upstream core-js implementation fragments into CrossJS modules.
 
-Shared algorithms belong in `src/util`; browser and Node adapters belong in their respective components.
+Shared algorithms and data structures belong in `src/util`; browser and Node adapters belong in their respective components. The wider data/compute architecture does not change the ES component's scope as a focused ECMAScript compatibility layer. See the [source layout](../../../docs/SOURCE-LAYOUT.md).

@@ -1,8 +1,25 @@
 # Utility data, mathematics and geometry roadmap
 
-## Goal
+## Goal and relationship to the compute architecture
 
-Grow `crossjs/util` into a dependency-free, tree-shakeable foundation for charting and plotting, numerical/data-science workloads, spatial analysis and GIS. The target is a coherent set of data structures and numerical primitives, not a collection of unrelated convenience functions.
+Grow `crossjs/util` into the shared data, numerical and interoperability foundation for scientific computing, machine learning, geospatial processing, data visualization and 3D graphics. This roadmap is subordinate to the [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md), which is the canonical source for dtype, memory ownership, backend and execution-planner contracts.
+
+The target is a coherent set of CrossJS-owned data structures and numerical primitives. Staged upstream projects are research references only; they are not required runtime dependencies or architectural authorities. Keep the existing four-component source layout and evolve the current storage/NDArray/Table foundations rather than creating parallel systems.
+
+## Implementation strategy alignment
+
+This roadmap is subordinate to the [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). That architecture is the single source of truth for canonical dtype identifiers, storage and ownership semantics, memory domains, backend capability contracts, execution planning and milestone acceptance criteria. The domain-specific proposals below must fit those contracts rather than define parallel ones.
+
+The preferred sequence is shared infrastructure before specialized features:
+
+1. **Data and memory contracts:** evolve `NumericStorage`, `NDArray`, `Column` and `Table`; define dtype promotion, nullability, ownership, views, lifetime, synchronization and explicit copy/transfer behavior.
+2. **Backend contracts:** introduce provider registration and deterministic capability matching before migrating kernels. Keep JavaScript as the reference fallback; select accelerators only when supported and cost-effective.
+3. **Composable kernels and structures:** extend numerical math, statistics, signal processing, sparse/ragged data, geometry and spatial operations over the common storage model.
+4. **Adapters and interchange:** add optional ecosystem and format adapters at explicit boundaries, documenting conversion, ownership, lifetime, conformance and copy behavior.
+5. **Visualization convergence:** allow charting, GIS and 3D rendering to consume shared arrays and geometry buffers; isolate renderer resources and host synchronization.
+6. **Advanced execution:** evaluate autodiff, distributed/chunk scheduling, native providers and adaptive planning after foundational contracts and representative workloads are validated.
+
+Do not create a second tensor/NDArray/storage/dtype system to accommodate an upstream project. Existing modules and public imports remain the compatibility baseline. New architectural names are proposals until they are exported, declared, tested and documented in the generated API reference. Optional providers must not become required runtime dependencies.
 
 ## Existing foundations to extend
 
@@ -40,14 +57,17 @@ The next work should consolidate these capabilities rather than introduce parall
 
 Candidate repositories are research targets, not dependencies or conformance claims. The eight candidates above are pinned as isolated npm research packages under `vendor/` (see `vendor/package.json` and `vendor/manifest.json`). Their exact versions and licences are recorded; npm's lockfile captures the complete transitive dependency closure. Keep them out of CrossJS's production dependency graph. Prefer selective internalization of reviewed source over permanent runtime dependency on the staged packages.
 
-## Proposed implementation sequence
+## Domain capability sequence (subordinate to the architecture)
+
+The following sections group candidate work by domain; they are not a competing delivery order. Apply the shared-memory-first sequence above and the milestone gates in the [canonical architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) when scheduling implementation. In particular, automatic differentiation is not a prerequisite for the initial array/tensor foundation.
 
 ### 1. Shared array and tensor foundation
 - Define a typed N-dimensional array contract: shape, strides, offset, dtype, size, rank and backing storage.
 - Support views/slices without copies, reshape, transpose, broadcasting, advanced indexing and safe mutation rules.
 - Add dtype promotion and missing-value/NaN policies.
-- Adapt selected js-pytorch tensor operations and autograd to this storage model; keep upstream snapshot unchanged.
-- Reuse the existing GPU.js loader and CPU mock. GPU acceleration remains opt-in and lazy.
+- Adapt selected tensor operations to this storage model; keep upstream snapshots unchanged.
+- Treat autodiff as a later extension point after operation semantics and backend contracts stabilize.
+- Preserve the existing lazy GPU.js compatibility adapter where useful; it is optional and is not the canonical backend planner.
 
 ### 2. General-purpose data structures
 - Deque, heap/priority queue, binary search helpers, interval/range structures and sparse vectors/matrices.

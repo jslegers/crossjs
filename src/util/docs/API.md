@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 161.
+Public API entries: 167.
 
 ### Function: `decompressBzip2`
 
@@ -1533,6 +1533,18 @@ Encode text as UTF-8 bytes.
 **Source:** `src/util/io/gltf.cjs`
 
 Cesium-compatible glTF parsing and transformation utilities.
+### Class: `ComputeRegistry`
+
+**Module:** `util.ml`
+**Source:** `src/util/ml/compute.cjs`
+
+Deterministic capability registry for pluggable numerical and ML kernels. It selects only explicitly compatible providers and never silently falls back after a backend execution error.
+### Class: `Tensor`
+
+**Module:** `util.ml`
+**Source:** `src/util/ml/tensor.cjs`
+
+ML-oriented tensor facade over CrossJS NDArray and NumericStorage. CPU is the only storage device in this initial contract; accelerators are selected by compute adapters and must not be implied by this metadata.
 ### Module: `util.ml`
 
 **Module:** `util.ml`
@@ -1582,18 +1594,36 @@ Create a unary accessor for a property path.
 **Source:** `src/util/object.cjs`
 
 Standalone object utilities.
+### Class: `PackedRTree`
+
+**Module:** `util.packed-rtree`
+**Source:** `src/util/packed-rtree.cjs`
+
+Immutable Hilbert-packed R-tree for static two-dimensional bounding boxes. Bounds use [minX, minY, maxX, maxY].
 ### Module: `util.protobufjs`
 
 **Module:** `util.protobufjs`
 **Source:** `src/util/protobufjs.cjs`
 
 ProtobufJS-compatible Protocol Buffers runtime exposed through CrossJS utilities.
+### Class: `Quadtree`
+
+**Module:** `util.quadtree`
+**Source:** `src/util/quadtree.cjs`
+
+A bounded two-dimensional point quadtree. Coordinates are finite numbers; bounds are [minX, minY, maxX, maxY].
 ### Module: `util.random`
 
 **Module:** `util.random`
 **Source:** `src/util/random.cjs`
 
 Standalone random utilities.
+### Class: `RTree`
+
+**Module:** `util.rtree`
+**Source:** `src/util/rtree.cjs`
+
+Dynamic two-dimensional R-tree for axis-aligned bounding boxes. Bounds are [minX, minY, maxX, maxY]. Entries are immutable handles.
 ### Module: `util.storage`
 
 **Module:** `util.storage`
@@ -1606,6 +1636,12 @@ Shared typed numerical memory with explicit copy, ownership and transfer semanti
 **Source:** `src/util/string.cjs`
 
 Standalone string utilities.
+### Module: `util.table`
+
+**Module:** `util.table`
+**Source:** `src/util/table.cjs`
+
+Column-oriented table composed of nullable numeric and primitive-value columns. Operations preserve column storage where a view is possible.
 ### Function: `debounce`
 
 **Module:** `util.timing`

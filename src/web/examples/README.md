@@ -20,6 +20,8 @@ node src/web/examples/06-broadcast-locks.mjs
 | `05-wasm-wasi.mjs` | Host Wasm, WASI context |
 | `06-broadcast-locks.mjs` | BroadcastChannel, locks |
 
+These examples exercise browser-facing compatibility APIs and host integration. They are not numerical-compute benchmarks and do not imply that WebGPU/WebGL providers accelerate every utility operation. Optional device/native integrations should be tested separately on supported hardware.
+
 Documentation: [Web API reference](../docs/API.md),
 [Web guide](../docs/GUIDE.md), [compatibility notes](../docs/COMPATIBILITY.md),
 and the [root API/support matrix](../../../README.md#api-and-support-matrix).

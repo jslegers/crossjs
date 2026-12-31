@@ -27,7 +27,7 @@ CrossJS is maintained as four components with distinct responsibilities. This pa
 
 ## Current scope and planned expansion
 
-The utility component currently includes general-purpose helpers, arrays, collections, bytes, cryptography adapters, I/O and selected runtime helpers. The broader data-science direction—richer typed data structures, multidimensional arrays, numerical methods, geometry/GIS and charting primitives—must be documented against implemented and tested exports as those APIs land. A roadmap is not an API guarantee.
+The utility component is the cross-platform foundation for shared numerical data, storage, algorithms and interoperability contracts. Its direction includes a canonical dtype and memory model, composable arrays/tensors/columnar data, pluggable compute backends, scientific and ML adapters, geometry/spatial processing, and visualization data paths. Browser- and Node-specific backend bindings remain in `web` and `node`. See the [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) and the [README architecture overview](../README.md#shared-compute-data-and-interoperability-architecture). These are roadmap responsibilities, not API guarantees: current support must be verified against implemented exports, tests and the feature registry.
 
 ## Validation
 

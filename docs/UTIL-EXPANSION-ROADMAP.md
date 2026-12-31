@@ -1,5 +1,20 @@
 # CrossJS utility expansion roadmap
 
+## Scope alignment
+
+This research roadmap now sits beneath the [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). Its purpose is to record useful upstream references and candidate algorithms—not to define a competing architecture or imply that staged packages are dependencies.
+
+The implementation strategy is to extend the existing CrossJS-owned foundations:
+
+1. **Canonical data and memory first:** evolve `NumericStorage`, `NDArray`, `Column` and `Table` around consistent dtype, ownership, view and transfer semantics.
+2. **Backend contracts next:** define capability-described providers and deterministic planning before moving kernels to accelerators.
+3. **Composable numerical and geometry kernels:** build on shared storage for math, sparse/ragged data, geometry and spatial operations.
+4. **Adapters at explicit boundaries:** add optional ecosystem and file-format adapters with documented copy, conversion, lifetime and conformance guarantees.
+5. **Visualization consumes shared buffers:** keep renderer-specific resources and synchronization in host adapters rather than introducing a second data model.
+
+The architecture's canonical roadmap and acceptance gates take precedence over the historical stages below. Preserve the existing four-component source tree (`es`, `node`, `web`, `util`); the architecture layers are responsibilities, not new top-level packages. WebAssembly, WebGPU, WebGL and Node native execution remain optional providers. JavaScript remains the portable correctness baseline.
+
+
 This roadmap records how the staged reference packages will inform CrossJS-owned utility modules. Staging is for source inspection, compatibility tests and license review only; it does not make a package a CrossJS runtime dependency.
 
 ## Non-negotiable architecture

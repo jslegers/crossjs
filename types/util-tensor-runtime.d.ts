@@ -1,0 +1,59 @@
+import type { NDArray } from './util.d.ts';
+
+export type NestedNumberArray = number | NestedNumberArray[];
+export type TensorInput = NestedNumberArray | ArrayLike<number> | NDArray | Tensor;
+export interface TensorTransferDescriptor {
+  readonly type: 'crossjs.tensor';
+  readonly version: 1;
+  readonly dtype: string;
+  readonly shape: readonly number[];
+  readonly strides: readonly number[];
+  readonly offset: number;
+  readonly 'readonly': boolean;
+  readonly storage: {
+    readonly type: 'crossjs.numeric-storage';
+    readonly version: 1;
+    readonly dtype: string;
+    readonly buffer: ArrayBufferLike;
+    readonly byteOffset: number;
+    readonly length: number;
+  };
+}
+/** ML-oriented CPU tensor facade sharing NDArray and NumericStorage memory. */
+export declare class Tensor {
+  constructor(data: TensorInput, shape?: number[], options?: { dtype?: string; copy?: boolean });
+  static from(data: TensorInput, shape?: number[], options?: { dtype?: string; copy?: boolean }): Tensor;
+  static zeros(shape: number[], options?: { dtype?: string }): Tensor;
+  static ones(shape: number[], options?: { dtype?: string }): Tensor;
+  static fromTransferable(value: TensorTransferDescriptor): Tensor;
+  readonly shape: readonly number[];
+  readonly strides: readonly number[];
+  readonly offset: number;
+  readonly readonly: boolean;
+  readonly dtype: string;
+  readonly size: number;
+  readonly rank: number;
+  readonly data: ArrayLike<number>;
+  readonly storage: unknown;
+  readonly device: 'cpu';
+  get(...indices: number[]): number;
+  set(value: number, ...indices: number[]): this;
+  toArray(): NestedNumberArray;
+  toNDArray(options?: { copy?: boolean }): NDArray;
+  copy(): Tensor;
+  reshape(shape: number[]): Tensor;
+  transpose(axes?: number[]): Tensor;
+  slice(axis: number, start?: number, end?: number, step?: number): Tensor;
+  broadcastTo(shape: number[]): Tensor;
+  map(callback: (value: number, index: number) => number, options?: { dtype?: string }): Tensor;
+  sum(): number; sum(axis: number, options?: { keepdims?: boolean }): Tensor;
+  mean(): number; mean(axis: number, options?: { keepdims?: boolean }): Tensor;
+  min(): number; min(axis: number, options?: { keepdims?: boolean }): Tensor;
+  max(): number; max(axis: number, options?: { keepdims?: boolean }): Tensor;
+  add(other: number | Tensor): Tensor;
+  subtract(other: number | Tensor): Tensor;
+  multiply(other: number | Tensor): Tensor;
+  divide(other: number | Tensor): Tensor;
+  matmul(other: Tensor): Tensor;
+  toTransferable(options?: { copy?: boolean }): { descriptor: TensorTransferDescriptor; transferList: ArrayBuffer[] };
+}

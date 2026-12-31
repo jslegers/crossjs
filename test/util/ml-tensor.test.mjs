@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { Tensor } from '../../src/util/ml/tensor.mjs';
+import { NDArray as ESMNDArray } from '../../src/util/nd-array.mjs';
+const require = createRequire(import.meta.url);
+const { Tensor: CjsTensor } = require('../../src/util/ml/tensor.cjs');
+const { NDArray: CJSNDArray } = require('../../src/util/nd-array.cjs');
+
+for (const [label, T, ArrayType] of [['ESM', Tensor, ESMNDArray], ['CJS', CjsTensor, CJSNDArray]]) {
+  test(label + ': wraps NDArray storage without copying and preserves view semantics', () => {
+    const array = ArrayType.from([1, 2, 3, 4], [2, 2]);
+    const tensor = new T(array);
+    assert.equal(tensor.device, 'cpu');
+    assert.equal(tensor.storage, array.storage);
+    const view = tensor.transpose();
+    view.set(9, 0, 1);
+    assert.equal(tensor.get(1, 0), 9);
+    assert.deepEqual(tensor.copy().toArray(), [[1, 2], [9, 4]]);
+    assert.notEqual(tensor.copy().storage, tensor.storage);
+  });
+  test(label + ': arithmetic, reductions and matrix multiplication reuse NDArray', () => {
+    const a = T.from([[1, 2], [3, 4]], [2, 2]);
+    const b = T.from([[2], [3]], [2, 1]);
+    assert.deepEqual(a.add(1).toArray(), [[2, 3], [4, 5]]);
+    assert.deepEqual(a.matmul(b).toArray(), [[8], [18]]);
+    assert.equal(a.sum(), 10);
+    assert.deepEqual(a.sum(0).toArray(), [4, 6]);
+    assert.equal(a.mean(), 2.5);
+  });
+  test(label + ': transferable descriptors preserve logical views and validate input', () => {
+    const source = T.from([0, 1, 2, 3, 4, 5], [2, 3]).transpose().slice(0, 1, 3);
+    const transfer = source.toTransferable();
+    const restored = T.fromTransferable(transfer.descriptor);
+    assert.deepEqual(restored.toArray(), source.toArray());
+    assert.deepEqual(restored.shape, source.shape);
+    assert.equal(restored.dtype, source.dtype);
+    const readonly = T.from([5], [1]).broadcastTo([3]);
+    const restoredReadonly = T.fromTransferable(readonly.toTransferable().descriptor);
+    assert.throws(() => restoredReadonly.set(8, 0), /read-only/);
+    assert.throws(() => T.fromTransferable({ type: 'wrong', version: 1 }), /invalid tensor descriptor/);
+  });
+}

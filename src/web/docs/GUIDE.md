@@ -45,6 +45,12 @@ console.log(document.querySelector('h1')?.textContent);
 
 It is not a browser rendering engine: layout, CSS, visual rendering and full browser event behavior require a real browser environment.
 
+## Shared data and compute integration
+
+The Web component is the browser-host integration layer for the broader CrossJS data and compute architecture. Reusable dtypes, storage, arrays, tables, numerical algorithms and backend-neutral contracts belong in `crossjs/util`; browser-specific device acquisition and graphics APIs belong here. Use the same utility data structures across runtimes where their contracts permit, but do not assume that a CPU typed-array view is automatically GPU-resident or zero-copy. WebGPU/WebGL resource creation, upload, readback, synchronization and disposal remain explicit host operations.
+
+The presence of a WebGPU or WebGL adapter does not mean every numerical operation has an accelerated implementation. Consult the [compute architecture](../../../docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) and [performance strategy](../../../docs/PERFORMANCE.md) for backend selection principles and current limitations.
+
 ## Optional platform integrations
 
 Some capabilities depend on host support or optional packages/binaries. Examples include WebGPU/Dawn, WebAssembly runtimes, WebRTC and HTTP transports. Use the resolver or installer API documented for that capability, inspect its result and handle an unavailable provider explicitly. Do not assume an optional backend is installed merely because the adapter is exported.
@@ -63,6 +69,7 @@ The maintained scripts cover installation/reporting, Fetch/XHR, minimal DOM, Str
 - Node adapters are isolated and must not leak into browser entry points.
 - Minimal implementations are documented subsets, not complete browser engines.
 - Optional backends may require a package, binary, secure context or host permission.
+- Keep host-specific resources and lifecycle management in Web adapters; do not duplicate shared numerical data models.
 - Consult the [compatibility guide](./COMPATIBILITY.md) and [implementation strategy](./STRATEGY.md) before relying on a feature.
 
 ## Contribution workflow

@@ -22,6 +22,21 @@ This inventory is intentionally conservative. A feature marked partial is not a 
 - Full DOM/CSSOM/layout/paint, a complete HTML5 parser, Canvas/WebGL software engines, Web Audio/media codecs, WebRTC/WebTransport, Push/Service Worker runtime, full IndexedDB and Cache API semantics, a complete cookie jar, all Fetch/CORS algorithms, full WHATWG Streams edge cases, full URLPattern, pure-JS SubtleCrypto and complete platform security policies remain out of scope or partial.
 - WebGPU and WebSocket prefer native implementations; optional Node adapters are host-dependent. The package does not emulate missing browser engines.
 
+### Numerical data, compute and interoperability gaps
+
+The numerical and interoperability architecture is broader than the currently implemented surface. Existing `NumericStorage`, `NDArray`, `Column`, `Table`, ML helpers and the CPU-backed `Tensor` facade are foundations, not a complete scientific-computing or ML platform.
+
+- `Tensor` currently uses CPU-backed `NDArray` / `NumericStorage`; it is not a GPU-resident tensor and does not provide automatic differentiation, a training engine or PyTorch/TensorFlow/ONNX execution.
+- `ComputeRegistry` provides explicit deterministic capability matching for registered operation, dtype and memory-domain handlers. It does not discover or initialize providers, execute a universal kernel catalogue, estimate transfer costs, perform adaptive scheduling or automatically retry failed handlers.
+- WebGPU and WebGL modules expose host/device integration points; their presence does not mean general numerical kernels are implemented or accelerated. GPU.js remains an optional compatibility path, not a complete backend planner.
+- Current numeric storage and array APIs do not yet implement the full proposed dtype catalogue. Float16/bfloat16, complex storage, all 64-bit integer operations and consistent cross-backend casting/promotion are not universally supported.
+- Sparse, ragged, labeled and image-tensor data models, distributed DataFrames, lazy/chunked execution, copy-on-write, memory pools and general device-resident shared storage remain roadmap work unless a specific public API documents otherwise.
+- `Table.toArrowData()` returns a CrossJS columnar descriptor; it is not Apache Arrow IPC or a complete Arrow array/record-batch implementation. CSV parsing does not infer numeric or boolean types automatically.
+- Shared views and transferable descriptors have scope-specific semantics. Do not infer zero-copy across CPU, WebAssembly and GPU memory domains; device upload, readback and incompatible-format conversion require explicit boundaries.
+- NumPy/SciPy compatibility, ONNX model execution, broad ecosystem adapters, complete linear algebra/decomposition coverage and full upstream API compatibility are not claimed.
+
+Treat the current source exports, declarations, tests and generated API reference as the authority for shipped behavior. The [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) is a target design and implementation sequence, not a feature checklist.
+
 ### Runtime and security gaps
 - The Web Worker bridge helpers do not reproduce the complete browser Worker lifecycle or Node worker_threads semantics; the `node/worker_threads` subpath uses the native Node module and a documented browser facade.
 - Compression depends on host CompressionStream/DecompressionStream support; no universal fallback is provided.

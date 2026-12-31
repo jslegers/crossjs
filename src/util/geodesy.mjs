@@ -280,6 +280,219 @@ function transformCoordinates(coordinate, source, target, options) {
     : lonLatHeight;
 }
 
+
+function meridionalArc(latitude, ellipsoid) {
+  const e2 = ellipsoid.eccentricitySquared, e4 = e2 * e2, e6 = e4 * e2;
+  return ellipsoid.semiMajorAxis * (
+    (1 - e2 / 4 - 3 * e4 / 64 - 5 * e6 / 256) * latitude
+    - (3 * e2 / 8 + 3 * e4 / 32 + 45 * e6 / 1024) * Math.sin(2 * latitude)
+    + (15 * e4 / 256 + 45 * e6 / 1024) * Math.sin(4 * latitude)
+    - (35 * e6 / 3072) * Math.sin(6 * latitude)
+  );
+}
+
+function projectionParameters(options) {
+  const p = options.parameters || options;
+  const number = (key, fallback) => p[key] == null ? fallback : Number(p[key]);
+  const values = {
+    centralMeridian: number('centralMeridian', 0),
+    latitudeOfOrigin: number('latitudeOfOrigin', 0),
+    scaleFactor: number('scaleFactor', 1),
+    falseEasting: number('falseEasting', 0),
+    falseNorthing: number('falseNorthing', 0),
+    standardParallel: number('standardParallel', 0)
+  };
+  for (const [key, value] of Object.entries(values)) {
+    if (!Number.isFinite(value)) throw new TypeError(key + ' must be finite');
+  }
+  if (values.scaleFactor <= 0) throw new RangeError('scaleFactor must be positive');
+  if (Math.abs(values.latitudeOfOrigin) > 90 || Math.abs(values.standardParallel) >= 90) {
+    throw new RangeError('projection latitude parameters must be within valid angular bounds');
+  }
+  return Object.freeze(values);
+}
+
+function normalizeLongitudeRadians(value) {
+  let result = (value + Math.PI) % (2 * Math.PI);
+  if (result < 0) result += 2 * Math.PI;
+  return result - Math.PI;
+}
+
+function createProjection(options) {
+  if (!options || typeof options !== 'object') throw new TypeError('projection options are required');
+  const method = String(options.method || 'mercator').toLowerCase();
+  if (!['mercator', 'transverse-mercator', 'equirectangular'].includes(method)) {
+    throw new TypeError('unsupported projection method: ' + method);
+  }
+  const ellipsoid = normalizeEllipsoid(options.ellipsoid);
+  const parameters = projectionParameters(options);
+  const a = ellipsoid.semiMajorAxis, e2 = ellipsoid.eccentricitySquared;
+  const ep2 = ellipsoid.secondEccentricitySquared;
+  const lambda0 = toRadians(parameters.centralMeridian, 'degree');
+  const phi0 = toRadians(parameters.latitudeOfOrigin, 'degree');
+  const phi1 = toRadians(parameters.standardParallel, 'degree');
+  const k0 = parameters.scaleFactor, x0 = parameters.falseEasting, y0 = parameters.falseNorthing;
+  const m0 = meridionalArc(phi0, ellipsoid);
+  const cos1 = Math.cos(phi1);
+  const name = String(options.name || method);
+
+  function forward(coordinate) {
+    if (!Array.isArray(coordinate) || coordinate.length < 2 || coordinate.length > 3) {
+      throw new TypeError('geographic coordinate must be [longitude, latitude, height?]');
+    }
+    const lon = toRadians(coordinate[0], options.angularUnit || 'degree');
+    const lat = toRadians(coordinate[1], options.angularUnit || 'degree');
+    validateCoordinate(lon, 'longitude'); validateCoordinate(lat, 'latitude');
+    if (Math.abs(lat) > Math.PI / 2 + 1e-14) throw new RangeError('latitude is outside [-90, 90] degrees');
+    const delta = normalizeLongitudeRadians(lon - lambda0);
+    let x, y;
+    if (method === 'equirectangular') {
+      x = x0 + a * k0 * delta * cos1;
+      y = y0 + a * k0 * (lat - phi0);
+    } else if (method === 'mercator') {
+      if (Math.abs(lat) >= Math.PI / 2 - 1e-12) throw new RangeError('Mercator is undefined at the poles');
+      const e = Math.sqrt(e2), sin = Math.sin(lat);
+      const psi = Math.log(Math.tan(Math.PI / 4 + lat / 2) *
+        Math.pow((1 - e * sin) / (1 + e * sin), e / 2));
+      const sin0 = Math.sin(phi0);
+      const psi0 = Math.log(Math.tan(Math.PI / 4 + phi0 / 2) *
+        Math.pow((1 - e * sin0) / (1 + e * sin0), e / 2));
+      x = x0 + a * k0 * delta;
+      y = y0 + a * k0 * (psi - psi0);
+    } else {
+      if (Math.abs(lat) > 89.9 * Math.PI / 180 || Math.abs(delta) > Math.PI / 6) throw new RangeError('Transverse Mercator coordinate is outside its supported domain');
+      const sin = Math.sin(lat), cos = Math.cos(lat), tan = Math.tan(lat);
+      const n = a / Math.sqrt(1 - e2 * sin * sin);
+      const t = tan * tan, c = ep2 * cos * cos, A = cos * delta;
+      const A2 = A * A, A3 = A2 * A, A4 = A2 * A2, A5 = A4 * A, A6 = A3 * A3;
+      x = x0 + k0 * n * (A + (1 - t + c) * A3 / 6 +
+        (5 - 18 * t + t * t + 72 * c - 58 * ep2) * A5 / 120);
+      y = y0 + k0 * (meridionalArc(lat, ellipsoid) - m0 +
+        n * tan * (A2 / 2 + (5 - t + 9 * c + 4 * c * c) * A4 / 24 +
+        (61 - 58 * t + t * t + 600 * c - 330 * ep2) * A6 / 720));
+    }
+    const result = [x, y];
+    if (coordinate.length > 2) result.push(coordinate[2]);
+    return result;
+  }
+
+  function inverse(coordinate) {
+    if (!Array.isArray(coordinate) || coordinate.length < 2 || coordinate.length > 3) {
+      throw new TypeError('projected coordinate must be [easting, northing, height?]');
+    }
+    const x = Number(coordinate[0]), y = Number(coordinate[1]);
+    validateCoordinate(x, 'easting'); validateCoordinate(y, 'northing');
+    const dx = (x - x0) / (a * k0), dy = (y - y0) / (a * k0);
+    let lon, lat;
+    if (method === 'equirectangular') {
+      lon = lambda0 + dx / cos1;
+      lat = phi0 + dy;
+    } else if (method === 'mercator') {
+      lon = lambda0 + dx;
+      const psi0 = Math.log(Math.tan(Math.PI / 4 + phi0 / 2) *
+        Math.pow((1 - Math.sqrt(e2) * Math.sin(phi0)) / (1 + Math.sqrt(e2) * Math.sin(phi0)), Math.sqrt(e2) / 2));
+      const t = Math.exp(-(dy + psi0));
+      lat = Math.PI / 2 - 2 * Math.atan(t);
+      const e = Math.sqrt(e2);
+      for (let i = 0; i < 12; i++) {
+        const next = Math.PI / 2 - 2 * Math.atan(t * Math.pow((1 - e * Math.sin(lat)) / (1 + e * Math.sin(lat)), e / 2));
+        if (Math.abs(next - lat) < 1e-13) { lat = next; break; }
+        lat = next;
+      }
+    } else {
+      // Newton inversion of the same ellipsoidal forward series keeps the inverse
+      // consistent with this implementation and avoids a second truncated series.
+      lat = phi0 + dy;
+      lon = lambda0 + dx / Math.max(Math.cos(lat), 1e-6);
+      let converged = false;
+      for (let i = 0; i < 15; i++) {
+        const projected = forward([toDegrees(lon, options.angularUnit || 'degree'), toDegrees(lat, options.angularUnit || 'degree')]);
+        const rx = projected[0] - x, ry = projected[1] - y;
+        if (Math.max(Math.abs(rx), Math.abs(ry)) < 1e-7) { converged = true; break; }
+        const h = 1e-7;
+        const px = forward([toDegrees(lon + h, options.angularUnit || 'degree'), toDegrees(lat, options.angularUnit || 'degree')]);
+        const py = forward([toDegrees(lon, options.angularUnit || 'degree'), toDegrees(lat + h, options.angularUnit || 'degree')]);
+        const j11 = (px[0] - projected[0]) / h, j21 = (px[1] - projected[1]) / h;
+        const j12 = (py[0] - projected[0]) / h, j22 = (py[1] - projected[1]) / h;
+        const det = j11 * j22 - j12 * j21;
+        if (!Number.isFinite(det) || Math.abs(det) < 1e-12) throw new RangeError('projection inverse did not converge');
+        lon -= (rx * j22 - ry * j12) / det;
+        lat -= (ry * j11 - rx * j21) / det;
+      }
+      if (!converged) {
+        const check = forward([toDegrees(lon, options.angularUnit || 'degree'), toDegrees(lat, options.angularUnit || 'degree')]);
+        if (Math.hypot(check[0] - x, check[1] - y) > 1e-5) throw new RangeError('projection inverse did not converge');
+      }
+    }
+    if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lat) > Math.PI / 2 + 1e-10) {
+      throw new RangeError('projected coordinate is outside the inverse projection domain');
+    }
+    const result = [toDegrees(normalizeLongitudeRadians(lon), options.angularUnit || 'degree'),
+      toDegrees(lat, options.angularUnit || 'degree')];
+    if (coordinate.length > 2) result.push(coordinate[2]);
+    return result;
+  }
+
+  return Object.freeze({
+    type: 'Projection',
+    name,
+    method,
+    ellipsoid,
+    parameters,
+    forward,
+    inverse,
+    project: forward,
+    unproject: inverse
+  });
+}
+
+function createUTMProjection(zone, options = {}) {
+  if (!Number.isInteger(zone) || zone < 1 || zone > 60) throw new RangeError('UTM zone must be an integer from 1 to 60');
+  const hemisphere = String(options.hemisphere || 'north').toLowerCase();
+  if (hemisphere !== 'north' && hemisphere !== 'south') throw new TypeError('hemisphere must be north or south');
+  return createProjection({
+    name: 'UTM zone ' + zone + ' ' + hemisphere,
+    method: 'transverse-mercator',
+    ellipsoid: options.ellipsoid || 'WGS84',
+    centralMeridian: zone * 6 - 183,
+    latitudeOfOrigin: 0,
+    scaleFactor: 0.9996,
+    falseEasting: 500000,
+    falseNorthing: hemisphere === 'south' ? 10000000 : 0
+  });
+}
+
+function createTransformPipeline(steps) {
+  if (!Array.isArray(steps) || steps.length === 0) throw new TypeError('pipeline steps must be a non-empty array');
+  const normalized = steps.map((step, index) => {
+    if (!step || typeof step !== 'object') throw new TypeError('pipeline step ' + index + ' must be an object');
+    const forward = typeof step.forward === 'function' ? step.forward : step.project;
+    const inverse = typeof step.inverse === 'function' ? step.inverse : step.unproject;
+    if (typeof forward !== 'function' || typeof inverse !== 'function') {
+      throw new TypeError('pipeline step ' + index + ' must provide forward/inverse functions');
+    }
+    return Object.freeze({ forward: forward.bind(step), inverse: inverse.bind(step), name: step.name || step.method || 'step-' + index });
+  });
+  return Object.freeze({
+    type: 'CoordinateTransformPipeline',
+    steps: Object.freeze(normalized),
+    forward(coordinate) {
+      return normalized.reduce((value, step) => step.forward(value), coordinate.slice());
+    },
+    inverse(coordinate) {
+      return normalized.reduceRight((value, step) => step.inverse(value), coordinate.slice());
+    }
+  });
+}
+
+function transformWithPipeline(coordinate, pipeline, options = {}) {
+  if (!pipeline || pipeline.type !== 'CoordinateTransformPipeline') throw new TypeError('pipeline must be created by createTransformPipeline');
+  const direction = options.direction || 'forward';
+  if (direction === 'forward') return pipeline.forward(coordinate);
+  if (direction === 'inverse') return pipeline.inverse(coordinate);
+  throw new TypeError('pipeline direction must be forward or inverse');
+}
+
 module.exports = {
   ELLIPSOIDS,
   CRS,
@@ -290,9 +503,13 @@ module.exports = {
   geocentricToGeodetic,
   parseWKT,
   serializeWKT,
-  transformCoordinates
+  transformCoordinates,
+  createProjection,
+  createUTMProjection,
+  createTransformPipeline,
+  transformWithPipeline
 };
 })(module, module.exports);
 
 export default module.exports;
-export const { ELLIPSOIDS, CRS, createEllipsoid, createGeographicCRS, createGeocentricCRS, geodeticToGeocentric, geocentricToGeodetic, parseWKT, serializeWKT, transformCoordinates } = module.exports;
+export const { ELLIPSOIDS, CRS, createEllipsoid, createGeographicCRS, createGeocentricCRS, geodeticToGeocentric, geocentricToGeodetic, parseWKT, serializeWKT, transformCoordinates, createProjection, createUTMProjection, createTransformPipeline, transformWithPipeline } = module.exports;

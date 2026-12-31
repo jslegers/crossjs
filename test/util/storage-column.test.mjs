@@ -1,8 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { NumericStorage } from '../../src/util/storage.mjs';
 import { Column } from '../../src/util/column.mjs';
 import { NDArray } from '../../src/util/nd-array.mjs';
+import { Table } from '../../src/util/table.mjs';
+const require = createRequire(import.meta.url);
+const { Table: commonjsTable } = require('../../src/util/table.cjs');
+const { Column: commonjsColumn } = require('../../src/util/column.cjs');
+const { NDArray: commonjsNDArray } = require('../../src/util/nd-array.cjs');
 
 test('NumericStorage wraps typed arrays without copying and clones explicitly',()=>{
  const source=new Float32Array([1,2,3]),storage=new NumericStorage(source);
@@ -79,4 +85,194 @@ test('NDArray broadcasts scalar and zero-sized dimensions',()=>{
  assert.ok(Number.isNaN(empty.mean()));
  assert.ok(Number.isNaN(empty.min()));
  assert.ok(Number.isNaN(empty.max()));
+});
+
+
+function registerTableSuite(label, Table, Column) {
+test(label + ': Table builds a named columnar schema from rows and columns',()=>{
+ const table=Table.fromRows([
+  {x:1,y:10},{x:2,y:null},{x:3,y:30}
+ ],{dtypes:{x:'int32',y:'float32'}});
+ assert.deepEqual(table.names,['x','y']);
+ assert.equal(table.rowCount,3);
+ assert.equal(table.columnCount,2);
+ assert.deepEqual(table.row(1),{x:2,y:null});
+ assert.equal(table.get(-1,'x'),3);
+ assert.equal(table.column('y').dtype,'float32');
+ const fromColumns=Table.fromColumns({x:[4,5],y:[40,50]});
+ assert.deepEqual(fromColumns.toRows(),[{x:4,y:40},{x:5,y:50}]);
+});
+
+test(label + ': Table projections, slices and column additions preserve shared views',()=>{
+ const source=Column.from([1,2,3,4],{name:'x'});
+ const table=Table.fromColumns({x:source,y:[10,20,30,40]});
+ const projected=table.select(['x']);
+ assert.equal(projected.column('x').storage,source.storage);
+ const sliced=table.slice(1,4,2);
+ assert.deepEqual(sliced.toRows(),[{x:2,y:20},{x:4,y:40}]);
+ sliced.column('x').set(0,22);
+ assert.equal(source.get(1),22);
+ const extended=table.withColumn('z',[100,200,300,400]);
+ assert.deepEqual(extended.names,['x','y','z']);
+ assert.equal(extended.get(2,'z'),300);
+ assert.deepEqual(extended.drop('y').names,['x','z']);
+ assert.deepEqual(extended.rename({z:'score'}).names,['x','y','score']);
+});
+
+test(label + ': Table filters rows and preserves empty-table schema',()=>{
+ const table=Table.fromRows([{x:1,y:null},{x:2,y:20},{x:3,y:30}]);
+ const filtered=table.filter((row)=>row.x>1);
+ assert.deepEqual(filtered.toRows(),[{x:2,y:20},{x:3,y:30}]);
+ const empty=table.filter(()=>false);
+ assert.equal(empty.rowCount,0);
+ assert.deepEqual(empty.names,['x','y']);
+ assert.deepEqual(empty.column('x').toArray(),[]);
+});
+
+test(label + ': Table JSON round-trip and schema validation',()=>{
+ const table=Table.fromRows([{x:1,y:null},{x:2,y:3}]);
+ const restored=Table.fromJSON(table.toJSON());
+ assert.deepEqual(restored.toRows(),table.toRows());
+ assert.throws(()=>Table.fromRows([{x:1},{y:2}]),/same columns/);
+ assert.throws(()=>Table.fromColumns({x:[1,2],y:[3]}),/same length/);
+ assert.throws(()=>table.column('missing'),/unknown column/);
+});
+
+
+test(label + ': Table preserves row counts for empty schemas',()=>{
+ const table=Table.fromRows([{},{}]);
+ assert.equal(table.rowCount,2);
+ assert.equal(table.columnCount,0);
+ assert.deepEqual(table.toRows(),[{},{}]);
+});
+
+
+test(label + ': Table grouping, null-aware aggregation, sorting and distinct preserve order',()=>{
+ const table=Table.fromRows([{team:1,score:10},{team:2,score:null},{team:1,score:30},{team:2,score:20}]);
+ assert.deepEqual(table.groupBy('team').map(group=>group.key),[1,2]);
+ assert.deepEqual(table.aggregate({total:{column:'score',op:'sum'},count:{column:'score',op:'count'}},{by:'team'}).toRows(),[
+  {team:1,total:40,count:2},{team:2,total:20,count:1}
+ ]);
+ assert.deepEqual(table.sortBy([{column:'score',direction:'desc'}]).column('score').toArray(),[30,20,10,null]);
+ assert.deepEqual(table.distinct('team').column('team').toArray(),[1,2]);
+});
+
+test(label + ': Table joins support inner, left and full outer matching with duplicate keys',()=>{
+ const left=Table.fromRows([{id:1,a:10},{id:2,a:20},{id:2,a:21}]);
+ const right=Table.fromRows([{id:2,b:200},{id:3,b:300}]);
+ assert.deepEqual(left.join(right,{on:'id'}).toRows(),[{id:2,a:20,b:200},{id:2,a:21,b:200}]);
+ assert.deepEqual(left.join(right,{on:'id',how:'left'}).toRows(),[{id:1,a:10,b:null},{id:2,a:20,b:200},{id:2,a:21,b:200}]);
+ assert.deepEqual(left.join(right,{on:'id',how:'full'}).toRows(),[{id:1,a:10,b:null},{id:2,a:20,b:200},{id:2,a:21,b:200},{id:3,a:null,b:300}]);
+});
+
+
+test(label + ': Table supports composite groups, null keys and right joins',()=>{
+ const table=Table.fromRows([{a:1,b:2,v:10},{a:1,b:3,v:20},{a:null,b:2,v:30},{a:1,b:2,v:40}]);
+ const groups=table.groupBy(['a','b']);
+ assert.equal(groups.length,3);
+ assert.deepEqual(groups[0].key,[1,2]);
+ assert.deepEqual(groups[0].table.column('v').toArray(),[10,40]);
+ const right=Table.fromRows([{a:1,b:2,w:5},{a:4,b:5,w:6}]);
+ assert.deepEqual(table.join(right,{on:['a','b'],how:'right'}).toRows(),[
+  {a:1,b:2,v:10,w:5},{a:1,b:2,v:40,w:5},{a:4,b:5,v:null,w:6}
+ ]);
+});
+
+
+test(label + ': Table supports mixed primitive columns, metadata, CSV and Arrow data interchange',()=>{
+ const table=Table.fromRows([{name:'Ada',active:true,score:10},{name:'Lin',active:false,score:null}]);
+ assert.deepEqual(table.toRows(),[{name:'Ada',active:true,score:10},{name:'Lin',active:false,score:null}]);
+ assert.equal(table.column('name').dtype,'string');
+ assert.equal(table.column('active').dtype,'boolean');
+ const restored=Table.fromJSON(table.toJSON());
+ assert.deepEqual(restored.toRows(),table.toRows());
+ const csv=table.toCSV();
+ assert.deepEqual(Table.fromCSV(csv).toRows(),[{name:'Ada',active:'true',score:'10'},{name:'Lin',active:'false',score:null}]);
+ assert.equal(table.toArrowData().format,'crossjs.arrow-data');
+ assert.equal(table.toArrowData().rowCount,2);
+});
+
+}
+
+registerTableSuite('ESM', Table, Column);
+registerTableSuite('CJS', commonjsTable, commonjsColumn);
+
+
+test('CommonJS NDArray validates shapes, dtypes, strides and indexes',()=>{
+ const A=commonjsNDArray;
+ assert.throws(()=>A.from([1,2]),/shape is required/);
+ assert.throws(()=>A.from([1,2],[3]),/backing storage/);
+ assert.throws(()=>A.zeros([-1]),/non-negative/);
+ assert.throws(()=>A.zeros([Number.MAX_SAFE_INTEGER,2]),/safe integer/);
+ assert.throws(()=>A.from([1],[1],{dtype:'complex64'}),/unsupported dtype/);
+ const a=A.from([1,2,3,4],[2,2]);
+ assert.throws(()=>a.get(0),/expected 2 indices/);
+ assert.throws(()=>a.get(2,0),/index out of range/);
+ assert.throws(()=>a.set(5,0.5,0),/integers/);
+ assert.throws(()=>a.view([3]),/preserve/);
+ assert.throws(()=>a.transpose([0,0]),/permutation/);
+ assert.throws(()=>a.slice(2),/axis out of range/);
+ assert.throws(()=>a.slice(0,0,2,0),/step must be positive/);
+});
+
+test('CommonJS NDArray views preserve offsets, strides, read-only and copy semantics',()=>{
+ const A=commonjsNDArray;
+ const a=A.from([0,1,2,3,4,5],[2,3]);
+ assert.deepEqual(a.transpose().toArray(),[[0,3],[1,4],[2,5]]);
+ assert.deepEqual(a.transpose([1,0]).copy().reshape([6]).toArray(),[0,3,1,4,2,5]);
+ const sliced=a.slice(1,0,3,2);
+ assert.deepEqual(sliced.toArray(),[[0,2],[3,5]]);
+ assert.equal(sliced.storage,a.storage);
+ assert.throws(()=>a.transpose().reshape([6]),/contiguous/);
+ assert.deepEqual(a.transpose().copy().toArray(),[[0,3],[1,4],[2,5]]);
+ const broadcast=A.from([7],[1]).broadcastTo([2,3]);
+ assert.deepEqual(broadcast.toArray(),[[7,7,7],[7,7,7]]);
+ assert.throws(()=>broadcast.set(8,0,0),/read-only/);
+ assert.throws(()=>a.broadcastTo([2]),/lower rank/);
+ assert.throws(()=>a.broadcastTo([2,4]),/broadcast-compatible/);
+});
+
+test('CommonJS NDArray maps, reduces and broadcasts arithmetic operands',()=>{
+ const A=commonjsNDArray;
+ const a=A.from([1,2,3,4,5,6],[2,3]);
+ assert.deepEqual(a.map((v,i)=>v+i).toArray(),[[1,3,5],[7,9,11]]);
+ assert.equal(a.reduce((x,y)=>x+y),21);
+ assert.equal(a.reduce((x,y)=>x+y,10),31);
+ assert.throws(()=>a.map(null),/callback/);
+ assert.throws(()=>a.reduce(null,0),/callback/);
+ assert.throws(()=>A.zeros([0]).reduce((x,y)=>x+y),/empty array/);
+ assert.deepEqual(a.add(2).toArray(),[[3,4,5],[6,7,8]]);
+ assert.deepEqual(a.add(A.from([10,20,30],[3])).toArray(),[[11,22,33],[14,25,36]]);
+ assert.deepEqual(a.subtract(1).toArray(),[[0,1,2],[3,4,5]]);
+ assert.deepEqual(a.multiply(2).toArray(),[[2,4,6],[8,10,12]]);
+ assert.deepEqual(a.divide(2).toArray(),[[0.5,1,1.5],[2,2.5,3]]);
+ assert.throws(()=>a.add('2'),/operand/);
+ assert.throws(()=>a.add(A.from([1,2],[2])),/broadcast-compatible/);
+});
+
+test('CommonJS NDArray performs scalar and axis reductions including empty axes',()=>{
+ const A=commonjsNDArray;
+ const a=A.from([1,2,3,4,5,6],[2,3]);
+ assert.equal(a.sum(),21);
+ assert.deepEqual(a.sum(0).toArray(),[5,7,9]);
+ assert.deepEqual(a.sum(1).toArray(),[6,15]);
+ assert.deepEqual(a.sum(1,{keepdims:true}).toArray(),[[6],[15]]);
+ assert.deepEqual(a.mean(0).toArray(),[2.5,3.5,4.5]);
+ assert.deepEqual(a.min(1).toArray(),[1,4]);
+ assert.deepEqual(a.max(1).toArray(),[3,6]);
+ assert.throws(()=>a.sum(2),/axis out of range/);
+ const empty=A.zeros([2,0]);
+ assert.deepEqual(empty.sum(1).toArray(),[0,0]);
+ assert.ok(Number.isNaN(empty.mean(1).get(0)));
+ assert.deepEqual(empty.min(1,{emptyValue:99}).toArray(),[99,99]);
+});
+
+test('CommonJS NDArray matrix multiplication validates rank and dimensions',()=>{
+ const A=commonjsNDArray;
+ const left=A.from([1,2,3,4,5,6],[2,3]);
+ const right=A.from([7,8,9,10,11,12],[3,2]);
+ assert.deepEqual(left.matmul(right).toArray(),[[58,64],[139,154]]);
+ assert.throws(()=>left.matmul(A.from([1,2],[2])),/rank-2/);
+ assert.throws(()=>left.matmul(A.from([1,2,3,4],[2,2])),/do not align/);
+ assert.deepEqual(A.from([4],[]).toArray(),4);
 });

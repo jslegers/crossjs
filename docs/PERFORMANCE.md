@@ -14,15 +14,20 @@ Run `npm run bench:performance`. The benchmark warms up each operation and repor
 
 The current benchmark includes native versus fallback UTF-8 encoding, 1 MiB hex conversion and 1 MiB Blob construction. Results are environment-dependent; the checked-in benchmark is intended to make regressions repeatable rather than assert fixed timing thresholds.
 
-## WebAssembly and WebGPU decision
+## WebAssembly and WebGPU decision (historical RC10 context)
 
-RC10 intentionally does **not** add a WebAssembly or WebGPU dependency:
+The original RC10 performance decision intentionally avoided adding WebAssembly or WebGPU dependencies to optimize API glue, string scanning, typed-array allocation and byte-copying paths. That decision remains valid for those small compatibility operations: compilation, dispatch, staging and transfer costs can exceed the compute saved.
 
-- The current hot paths are API glue, string scanning, typed-array allocation and byte copying. WebAssembly would still need to cross the JS/Wasm boundary and share/copy memory; that cost is unlikely to pay off for small and medium calls without a measured hot kernel.
-- WebGPU is asynchronous and device-backed. Initializing a device, staging data and copying results back is a poor fit for URL parsing, UTF-8 encoding, Buffer operations and Blob assembly. It is appropriate only for large, highly parallel numeric workloads with enough data to amortize those costs; CrossJS currently has no such workload.
-- Prefer native platform implementations when available, and keep the pure-JavaScript implementation as the portable fallback. If profiling later identifies a stable CPU-heavy kernel (for example, compression, hashing or bulk transcoding), evaluate a separately loaded WASM module with feature detection and a tested JS fallback.
+The broader CrossJS scope has since expanded. The repository now has numerical storage and NDArray foundations, ML/tensor helpers, GPU.js integration, WebGL and WebGPU host adapters, spatial indexes and numerical workloads. The current strategy is therefore **pluggable acceleration behind shared data and execution contracts**, not a blanket decision against GPU/WASM and not a claim that every kernel is accelerated.
 
-No speedup is claimed for WebAssembly or WebGPU because neither is used in this release.
+- Keep JavaScript/native typed-array implementations as the portable correctness baseline.
+- Use WebAssembly for measured CPU-bound kernels and SIMD where supported.
+- Use WebGPU for sufficiently large, parallel compute workloads and device-resident data.
+- Keep WebGL primarily for rendering and shader workloads; do not make it the general compute planner.
+- Keep GPU.js as an optional compatibility provider rather than the canonical execution contract.
+- Avoid mandatory native addons, eager device creation and per-operation upload/readback cycles.
+
+Backend selection must account for supported operations and dtypes, workload size, device availability, memory location and transfer cost. No universal speedup is claimed; benchmark representative workloads on target runtimes and hardware. See the [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) for the canonical backend, memory and planning contracts.
 
 ### Example local sample (Node v22.16.0)
 
@@ -35,7 +40,7 @@ The current root registries are not fully lazy. `src/index.cjs` requires the reg
 
 The aggregate `src/util/index.cjs` similarly spreads exports from every utility module, including I/O and GPU helpers. Focused subpath imports (for example `crossjs/util/array`) avoid that aggregate cost and should be preferred when only a small surface is needed.
 
-CrossJS already has a cached feature loader in `src/util/runtime/feature-loader.cjs`. The next architectural step should converge the root installer and feature loader on one metadata registry and make feature selection drive module resolution. Preserve synchronous CommonJS behavior, and do not promise synchronous lazy ESM named exports: static ESM exports must be linked before module evaluation. An additive asynchronous resolver or generated lazy namespace is safer than silently changing the existing contract.
+CrossJS now uses one registry source at `src/util/runtime/feature-registry.json` for feature metadata and generated CommonJS/ESM resolver artifacts. The root installer and lazy feature loader consume those generated artifacts. Preserve synchronous CommonJS behavior, and do not promise synchronous lazy ESM named exports: static ESM exports must be linked before module evaluation. The additive asynchronous resolver and generated lazy namespaces preserve the established synchronous entry points.
 
 ### Cold import benchmark
 
@@ -43,7 +48,7 @@ The performance benchmark now measures cold import time in fresh Node.js child p
 
 ## Lazy resolution implementation (next phase)
 
-The implementation now follows a single registry source at `src/util/runtime/feature-registry.json`. The generator emits the CommonJS registry, ESM registry and static dynamic-import loader map. Both runtime resolvers consume those generated artifacts, so feature status, domains, module targets, global names and installer adapters no longer live in separate hand-maintained feature tables.
+The feature-loading implementation follows a single registry source at `src/util/runtime/feature-registry.json`. The generator emits the CommonJS registry, ESM registry and static dynamic-import loader map. Both runtime resolvers consume those generated artifacts, so feature status, domains, module targets, global names and installer adapters no longer live in separate hand-maintained feature tables. This feature registry is distinct from the numerical `ComputeRegistry` described in the compute architecture: one resolves compatibility modules; the other matches explicitly registered compute handlers.
 
 ### CommonJS root
 

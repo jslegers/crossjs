@@ -1,0 +1,71 @@
+// Generated counterpart of tensor.cjs.
+import { NDArray } from '../nd-array.mjs';
+import { NumericStorage } from '../storage.mjs';
+
+function unwrap(value) { return value instanceof Tensor ? value.array : value; }
+
+/**
+ * ML-oriented tensor facade over CrossJS NDArray and NumericStorage.
+ * CPU is the only storage device in this initial contract; accelerators are
+ * selected by compute adapters and must not be implied by this metadata.
+ * @publicApi
+ * @class Tensor
+ * @module util.ml
+ */
+class Tensor {
+  constructor(data, shape, options = {}) {
+    if (data instanceof Tensor) {
+      if (shape !== undefined) throw new TypeError('shape must be omitted when wrapping a Tensor');
+      this.array = options.copy ? data.array.copy() : data.array;
+    } else if (data instanceof NDArray) {
+      if (shape !== undefined) throw new TypeError('shape must be omitted when wrapping an NDArray');
+      this.array = options.copy ? data.copy() : data;
+    } else {
+      if (shape === undefined) throw new TypeError('shape is required when constructing a Tensor from data');
+      this.array = NDArray.from(data, shape, options);
+    }
+    Object.freeze(this);
+  }
+  static from(data, shape, options) { return new Tensor(data, shape, options); }
+  static zeros(shape, options) { return new Tensor(NDArray.zeros(shape, options)); }
+  static ones(shape, options) { return new Tensor(NDArray.ones(shape, options)); }
+  static fromTransferable(value) {
+    if (!value || value.type !== 'crossjs.tensor' || value.version !== 1 || !value.storage) throw new TypeError('invalid tensor descriptor');
+    const storage = NumericStorage.fromTransferable(value.storage);
+    return new Tensor(NDArray.from(storage, value.shape, { dtype: value.dtype, offset: value.offset, strides: value.strides, readonly: value.readonly === true }));
+  }
+  get shape() { return this.array.shape; }
+  get strides() { return this.array.strides; }
+  get offset() { return this.array.offset; }
+  get dtype() { return this.array.dtype; }
+  get size() { return this.array.size; }
+  get rank() { return this.array.rank; }
+  get data() { return this.array.data; }
+  get storage() { return this.array.storage; }
+  get device() { return 'cpu'; }
+  get readonly() { return this.array.readonly; }
+  get(...indices) { return this.array.get(...indices); }
+  set(value, ...indices) { this.array.set(value, ...indices); return this; }
+  toArray() { return this.array.toArray(); }
+  toNDArray(options = {}) { return options.copy ? this.array.copy() : this.array; }
+  copy() { return new Tensor(this.array.copy()); }
+  reshape(shape) { return new Tensor(this.array.reshape(shape)); }
+  transpose(axes) { return new Tensor(this.array.transpose(axes)); }
+  slice(axis, start, end, step) { return new Tensor(this.array.slice(axis, start, end, step)); }
+  broadcastTo(shape) { return new Tensor(this.array.broadcastTo(shape)); }
+  map(callback, options) { return new Tensor(this.array.map(callback, options)); }
+  sum(axis, options) { return axis === undefined ? this.array.sum() : new Tensor(this.array.sum(axis, options)); }
+  mean(axis, options) { return axis === undefined ? this.array.mean() : new Tensor(this.array.mean(axis, options)); }
+  min(axis, options) { return axis === undefined ? this.array.min() : new Tensor(this.array.min(axis, options)); }
+  max(axis, options) { return axis === undefined ? this.array.max() : new Tensor(this.array.max(axis, options)); }
+  add(other) { return new Tensor(this.array.add(unwrap(other))); }
+  subtract(other) { return new Tensor(this.array.subtract(unwrap(other))); }
+  multiply(other) { return new Tensor(this.array.multiply(unwrap(other))); }
+  divide(other) { return new Tensor(this.array.divide(unwrap(other))); }
+  matmul(other) { return new Tensor(this.array.matmul(unwrap(other))); }
+  toTransferable(options = {}) {
+    const { descriptor, transferList } = this.storage.toTransferable({ copy: options.copy !== false });
+    return { descriptor: Object.freeze({ type: 'crossjs.tensor', version: 1, dtype: this.dtype, shape: Array.from(this.shape), strides: Array.from(this.strides), offset: this.offset, readonly: this.readonly, storage: descriptor }), transferList };
+  }
+}
+export { Tensor };
