@@ -2949,7 +2949,6 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/column` | types: `./types/util.d.ts`<br>require: `./src/util/column.cjs`<br>import: `./src/util/column.mjs` |
 | `./util/nd-array` | types: `./types/util.d.ts`<br>require: `./src/util/nd-array.cjs`<br>import: `./src/util/nd-array.mjs` |
 | `./util/table` | types: `./types/util.d.ts`<br>require: `./src/util/table.cjs`<br>import: `./src/util/table.mjs` |
-| `./util/series` | types: `./types/util.d.ts`<br>require: `./src/util/series.cjs`<br>import: `./src/util/series.mjs` |
 | `./util/geodesy` | types: `./types/util-geodesy.d.ts`<br>require: `./src/util/geodesy.cjs`<br>import: `./src/util/geodesy.mjs` |
 | `./util/quadtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/quadtree.cjs`<br>import: `./src/util/quadtree.mjs` |
 | `./util/rtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/rtree.cjs`<br>import: `./src/util/rtree.mjs` |
@@ -2957,6 +2956,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/util/types` | browser > types: `./types/node-util-types-browser.d.ts`<br>browser > require: `./src/node/util-types-browser.cjs`<br>browser > import: `./src/node/util-types-browser.mjs`<br>types: `./types/node-util-types.d.ts`<br>require: `./src/node/util-types.cjs`<br>import: `./src/node/util-types.mjs` |
 | `./node/fs/promises` | browser > types: `./types/node-fs-promises-browser.d.ts`<br>browser > require: `./src/node/fs-promises-browser.cjs`<br>browser > import: `./src/node/fs-promises-browser.mjs`<br>types: `./types/node-fs-promises.d.ts`<br>require: `./src/node/fs-promises.cjs`<br>import: `./src/node/fs-promises.mjs` |
 | `./node/dns/promises` | browser > types: `./types/node-dns-promises-browser.d.ts`<br>browser > require: `./src/node/dns-promises-browser.cjs`<br>browser > import: `./src/node/dns-promises-browser.mjs`<br>types: `./types/node-dns-promises.d.ts`<br>require: `./src/node/dns-promises.cjs`<br>import: `./src/node/dns-promises.mjs` |
+| `./util/series` | types: `./types/util.d.ts`<br>require: `./src/util/series.cjs`<br>import: `./src/util/series.mjs` |
 
 ## External compatibility inventories
 
