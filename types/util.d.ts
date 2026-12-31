@@ -266,7 +266,7 @@ export declare class NumericStorage {
 }
 export declare const NUMERIC_STORAGE_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
 export declare class Column {
-  constructor(storage: NumericStorage | NumericTypedArray | number[], options?: { name?: string; offset?: number; stride?: number; length?: number; nullMask?: Uint8Array; maskOffset?: number; maskStride?: number; missingMask?: Uint8Array; missingOffset?: number; missingStride?: number; readonly?: boolean; dtype?: SeriesDType });
+  constructor(storage: NumericStorage | NumericTypedArray | number[], options?: { name?: string; offset?: number; stride?: number; length?: number; nullMask?: Uint8Array; maskOffset?: number; maskStride?: number; missingMask?: Uint8Array; missingOffset?: number; missingStride?: number; readonly?: boolean; dtype?: NDArrayDType });
   static from(values: Iterable<number | null | undefined>, options?: { dtype?: NDArrayDType; name?: string }): Column;
   static fromNDArray(array: NDArray, options?: { name?: string }): Column;
   static fromJSON(value: { name?: string | null; dtype?: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true } | { __crossjsNumber: string }> }, options?: { dtype?: NDArrayDType; name?: string }): Column;
@@ -400,8 +400,8 @@ export interface SeriesColumn<T = unknown> {
   get(position: number): T | null | undefined; toArray(): Array<T | null | undefined>;
 }
 export declare class Series<T = unknown> {
-  constructor(values: Iterable<T | null | undefined> | Column, options?: { index?: TableIndex | Iterable<TableIndexLabel>; name?: string | null; dtype?: NDArrayDType });
-  static from<T = unknown>(values: Iterable<T | null | undefined> | Column, options?: { index?: TableIndex | Iterable<TableIndexLabel>; name?: string | null; dtype?: NDArrayDType }): Series<T>;
+  constructor(values: Iterable<T | null | undefined> | Column, options?: { index?: TableIndex | Iterable<TableIndexLabel>; name?: string | null; dtype?: SeriesDType });
+  static from<T = unknown>(values: Iterable<T | null | undefined> | Column, options?: { index?: TableIndex | Iterable<TableIndexLabel>; name?: string | null; dtype?: SeriesDType }): Series<T>;
   static fromJSON(value: unknown): Series;
   readonly length: number; readonly size: number; readonly dtype: string; readonly name: string | null;
   readonly nullCount: number; readonly missingCount: number; readonly index: TableIndex; readonly values: SeriesColumn<T>;
