@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { Tensor } from '../../src/util/ml/tensor.mjs';
+import { NDArray } from '../../src/util/nd-array.mjs';
+import { NumericStorage } from '../../src/util/storage.mjs';
+
+const require = createRequire(import.meta.url);
+const { Tensor: CjsTensor } = require('../../src/util/ml/tensor.cjs');
+const { NDArray: CjsNDArray } = require('../../src/util/nd-array.cjs');
+const { NumericStorage: CjsNumericStorage } = require('../../src/util/storage.cjs');
+const fixturePath = fileURLToPath(new URL('../../conformance/tensor-interchange/reference-fixtures.json', import.meta.url));
+const fixture = JSON.parse(readFileSync(fixturePath, 'utf8'));
+
+function flatten(value, output = []) {
+  if (Array.isArray(value)) for (const item of value) flatten(item, output);
+  else if (value !== undefined) output.push(value);
+  return output;
+}
+
+for (const [provider, cases] of Object.entries(fixture.cases)) {
+  for (const reference of cases) {
+    for (const [runtime, T, ArrayType, StorageType] of [
+      ['ESM', Tensor, NDArray, NumericStorage],
+      ['CJS', CjsTensor, CjsNDArray, CjsNumericStorage]
+    ]) {
+      test(`${runtime}: ${provider} reference layout — ${reference.name}`, () => {
+        const storage = new StorageType(new Float32Array(reference.storage));
+        if (!reference.crossjsSupported) {
+          assert.throws(
+            () => new ArrayType(storage, reference.shape, {
+              dtype: 'float32', offset: reference.offset, strides: reference.strides
+            }),
+            /strides must be non-negative/
+          );
+          return;
+        }
+
+        const tensor = new T(new ArrayType(storage, reference.shape, {
+          dtype: 'float32', offset: reference.offset, strides: reference.strides
+        }));
+        assert.deepEqual(Array.from(tensor.shape), reference.shape);
+        assert.deepEqual(Array.from(tensor.strides), reference.strides);
+        assert.equal(tensor.offset, reference.offset);
+        assert.equal(tensor.dtype, reference.dtype);
+        assert.equal(tensor.array.isContiguous(), reference.contiguous);
+        assert.deepEqual(flatten(tensor.toArray()), reference.values);
+
+        const borrowed = tensor.toInterchange({ copy: false });
+        const descriptor = borrowed.descriptor;
+        assert.deepEqual(descriptor.shape, reference.shape);
+        assert.deepEqual(descriptor.strides, reference.strides);
+        assert.equal(descriptor.offset, reference.offset);
+        assert.equal(descriptor.layout.byteOffset,
+          descriptor.storage.byteOffset + reference.offset * Float32Array.BYTES_PER_ELEMENT);
+        assert.deepEqual(descriptor.layout.byteStrides,
+          reference.strides.map(stride => stride * Float32Array.BYTES_PER_ELEMENT));
+        assert.equal(descriptor.layout.contiguous, reference.contiguous);
+        assert.equal(descriptor.layout.memoryDomain, 'host');
+        assert.equal(descriptor.layout.ownership, 'borrowed');
+        assert.equal(descriptor.storage.buffer, storage.buffer);
+        assert.deepEqual(flatten(T.fromInterchange(descriptor).toArray()), reference.values);
+
+        const copied = tensor.toInterchange({ copy: true });
+        assert.notEqual(copied.descriptor.storage.buffer, storage.buffer);
+        assert.deepEqual(flatten(T.fromInterchange(copied.descriptor).toArray()), reference.values);
+      });
+    }
+  }
+}
+
+test('reference fixture records external framework provenance and unsupported semantics', () => {
+  assert.match(fixture.references.numpy, /^2\./);
+  assert.match(fixture.references.pytorch, /^2\./);
+  const negative = fixture.cases.numpy.find(item => item.name === 'negative-stride');
+  assert.equal(negative.crossjsSupported, false);
+  assert.match(negative.reason, /non-negative strides/);
+  assert.ok(fixture.cases.pytorch.every(item => item.crossjsSupported));
+});
