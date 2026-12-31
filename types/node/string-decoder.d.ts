@@ -1,6 +1,6 @@
 declare class StringDecoder {
   constructor(encoding?: string);
-  readonly encoding: string;
+  encoding: string;
   write(buffer: Uint8Array | ArrayBufferView): string;
   end(buffer?: Uint8Array | ArrayBufferView): string;
   text(buffer: Uint8Array | ArrayBufferView): string;
