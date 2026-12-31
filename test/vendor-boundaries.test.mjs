@@ -1,9 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
 const vendorManifest = JSON.parse(readFileSync(new URL('../vendor/package.json', import.meta.url), 'utf8'));
 const linkedQlPackage = new URL('../vendor/node_modules/@linked-db/linked-ql/', import.meta.url);
 
