@@ -2726,11 +2726,11 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 
 | Import | CommonJS / ESM target |
 |---|---|
-| `.` | types: `./types/index.d.ts`<br>require: `./index.cjs`<br>import: `./index.mjs` |
-| `./browser` | ./browser.mjs |
-| `./node/path` | types: `./types/node-path.d.ts`<br>require: `./src/node/path.cjs`<br>import: `./src/node/path.mjs` |
+| `.` | browser > import: `./index.browser.mjs`<br>browser > require: `./index.cjs`<br>types: `./types/index.d.ts`<br>require: `./index.cjs`<br>import: `./index.mjs` |
+| `./browser` | `./browser.mjs` |
+| `./node/path` | browser > types: `./types/node-path-browser.d.ts`<br>browser > import: `./src/node/path-browser.mjs`<br>browser > require: `./src/node/path-browser.cjs`<br>types: `./types/node-path.d.ts`<br>require: `./src/node/path.cjs`<br>import: `./src/node/path.mjs` |
 | `./node/timers` | types: `./types/node-timers.d.ts`<br>require: `./src/node/timers.cjs`<br>import: `./src/node/timers.mjs` |
-| `./compatibility` | ./compatibility.json |
+| `./compatibility` | `./compatibility.json` |
 | `./es/array-at` | require: `./src/es/array-at.cjs`<br>import: `./src/es/array-at.mjs` |
 | `./es/object-has-own` | require: `./src/es/object-has-own.cjs`<br>import: `./src/es/object-has-own.mjs` |
 | `./es/string-replace-all` | require: `./src/es/string-replace-all.cjs`<br>import: `./src/es/string-replace-all.mjs` |
@@ -2738,10 +2738,10 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/events` | types: `./types/node-events.d.ts`<br>require: `./src/node/events.cjs`<br>import: `./src/node/events.mjs` |
 | `./node/buffer` | types: `./types/node-buffer.d.ts`<br>require: `./src/node/buffer.cjs`<br>import: `./src/node/buffer.mjs` |
 | `./web/polyfills/text-encoding` | require: `./src/web/polyfills/text-encoding.cjs`<br>import: `./src/web/polyfills/text-encoding.mjs` |
-| `./node/stream` | types: `./types/node-stream.d.ts`<br>require: `./src/node/stream.cjs`<br>import: `./src/node/stream.mjs` |
+| `./node/stream` | browser > types: `./types/node-stream-browser.d.ts`<br>browser > require: `./src/node/stream-browser.cjs`<br>browser > import: `./src/node/stream-browser.mjs`<br>types: `./types/node-stream.d.ts`<br>require: `./src/node/stream.cjs`<br>import: `./src/node/stream.mjs` |
 | `./node/process` | require: `./src/node/process.cjs`<br>import: `./src/node/process.mjs` |
 | `./node/util` | types: `./types/node-util.d.ts`<br>require: `./src/node/util.cjs`<br>import: `./src/node/util.mjs` |
-| `./node/os` | types: `./types/node-os.d.ts`<br>require: `./src/node/os.cjs`<br>import: `./src/node/os.mjs` |
+| `./node/os` | browser > types: `./types/node-os-browser.d.ts`<br>browser > import: `./src/node/os-browser.mjs`<br>browser > require: `./src/node/os-browser.cjs`<br>types: `./types/node-os.d.ts`<br>require: `./src/node/os.cjs`<br>import: `./src/node/os.mjs` |
 | `./node/string-decoder` | require: `./src/node/string-decoder.cjs`<br>import: `./src/node/string-decoder.mjs` |
 | `./web/polyfills/abort-controller` | require: `./src/web/polyfills/abort-controller.cjs`<br>import: `./src/web/polyfills/abort-controller.mjs` |
 | `./web/polyfills/fetch` | require: `./src/web/polyfills/fetch.cjs`<br>import: `./src/web/polyfills/fetch.mjs` |
@@ -2825,7 +2825,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/string` | types: `./types/util.d.ts`<br>require: `./src/util/string.cjs`<br>import: `./src/util/string.mjs` |
 | `./util/async` | types: `./types/util.d.ts`<br>require: `./src/util/async.cjs`<br>import: `./src/util/async.mjs` |
 | `./util/date` | types: `./types/util.d.ts`<br>require: `./src/util/date.cjs`<br>import: `./src/util/date.mjs` |
-| `./util/random` | types: `./types/util.d.ts`<br>browser: `./src/util/random-browser.mjs`<br>import: `./src/util/random-browser.mjs`<br>require: `./src/util/random.cjs` |
+| `./util/random` | types: `./types/util.d.ts`<br>browser: `./src/util/random-browser.mjs`<br>node > import: `./src/util/random.mjs`<br>node > require: `./src/util/random.cjs`<br>import: `./src/util/random-browser.mjs`<br>require: `./src/util/random.cjs` |
 | `./util` | browser > types: `./types/util-browser.d.ts`<br>browser > default: `./src/util/index-browser.mjs`<br>types: `./types/util.d.ts`<br>node > import: `./src/util/index.mjs`<br>node > require: `./src/util/index.cjs`<br>import: `./src/util/index-browser.mjs`<br>require: `./src/util/index.cjs` |
 | `./util/errors` | types: `./types/util.d.ts`<br>require: `./src/util/errors.cjs`<br>import: `./src/util/errors.mjs` |
 | `./util/cache` | types: `./types/util.d.ts`<br>require: `./src/util/cache.cjs`<br>import: `./src/util/cache.mjs` |
@@ -2864,38 +2864,38 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./web/webgl` | types: `./types/webgl.d.ts`<br>import: `./src/web/webgl.js`<br>require: `./src/web/cjs/webgl.cjs` |
 | `./node/crypto` | types: `./types/node-crypto.d.ts`<br>require: `./src/node/crypto.cjs`<br>import: `./src/node/crypto.mjs` |
 | `./web/dom-realtime` | types: `./types/web.d.ts`<br>import: `./src/web/dom-realtime.js`<br>require: `./src/web/cjs/dom-realtime.cjs` |
-| `./node/worker_threads` | types: `./types/node-worker_threads.d.ts`<br>require: `./src/node/worker_threads.cjs`<br>import: `./src/node/worker_threads.mjs` |
-| `./node/child_process` | types: `./types/node-child_process.d.ts`<br>require: `./src/node/child_process.cjs`<br>import: `./src/node/child_process.mjs` |
-| `./node/net` | types: `./types/node-net.d.ts`<br>require: `./src/node/net.cjs`<br>import: `./src/node/net.mjs` |
-| `./node/tls` | types: `./types/node-tls.d.ts`<br>require: `./src/node/tls.cjs`<br>import: `./src/node/tls.mjs` |
-| `./node/http` | types: `./types/node-http.d.ts`<br>require: `./src/node/http.cjs`<br>import: `./src/node/http.mjs` |
-| `./node/https` | types: `./types/node-https.d.ts`<br>require: `./src/node/https.cjs`<br>import: `./src/node/https.mjs` |
-| `./node/dns` | types: `./types/node-dns.d.ts`<br>require: `./src/node/dns.cjs`<br>import: `./src/node/dns.mjs` |
-| `./node/dgram` | types: `./types/node-dgram.d.ts`<br>require: `./src/node/dgram.cjs`<br>import: `./src/node/dgram.mjs` |
-| `./node/cluster` | types: `./types/node-cluster.d.ts`<br>require: `./src/node/cluster.cjs`<br>import: `./src/node/cluster.mjs` |
-| `./node/repl` | types: `./types/node-repl.d.ts`<br>require: `./src/node/repl.cjs`<br>import: `./src/node/repl.mjs` |
-| `./node/tty` | types: `./types/node-tty.d.ts`<br>require: `./src/node/tty.cjs`<br>import: `./src/node/tty.mjs` |
-| `./node/zlib` | types: `./types/node-zlib.d.ts`<br>require: `./src/node/zlib.cjs`<br>import: `./src/node/zlib.mjs` |
-| `./node/async_hooks` | types: `./types/node-async_hooks.d.ts`<br>require: `./src/node/async_hooks.cjs`<br>import: `./src/node/async_hooks.mjs` |
-| `./node/inspector` | types: `./types/node-inspector.d.ts`<br>require: `./src/node/inspector.cjs`<br>import: `./src/node/inspector.mjs` |
-| `./node/module` | types: `./types/node-module.d.ts`<br>require: `./src/node/module.cjs`<br>import: `./src/node/module.mjs` |
-| `./node/perf_hooks` | types: `./types/node-perf_hooks.d.ts`<br>require: `./src/node/perf_hooks.cjs`<br>import: `./src/node/perf_hooks.mjs` |
-| `./node/v8` | types: `./types/node-v8.d.ts`<br>require: `./src/node/v8.cjs`<br>import: `./src/node/v8.mjs` |
-| `./node/vm` | types: `./types/node-vm.d.ts`<br>require: `./src/node/vm.cjs`<br>import: `./src/node/vm.mjs` |
-| `./node/http2` | types: `./types/node-http2.d.ts`<br>require: `./src/node/http2.cjs`<br>import: `./src/node/http2.mjs` |
-| `./node/trace_events` | types: `./types/node-trace_events.d.ts`<br>require: `./src/node/trace_events.cjs`<br>import: `./src/node/trace_events.mjs` |
-| `./node/wasi` | types: `./types/node-wasi.d.ts`<br>require: `./src/node/wasi.cjs`<br>import: `./src/node/wasi.mjs` |
-| `./node/domain` | types: `./types/node-domain.d.ts`<br>require: `./src/node/domain.cjs`<br>import: `./src/node/domain.mjs` |
-| `./node/constants` | types: `./types/node-constants.d.ts`<br>require: `./src/node/constants.cjs`<br>import: `./src/node/constants.mjs` |
-| `./node/stream/promises` | types: `./types/node-stream-promises.d.ts`<br>require: `./src/node/stream-promises.cjs`<br>import: `./src/node/stream-promises.mjs` |
-| `./node/timers/promises` | types: `./types/node-timers-promises.d.ts`<br>require: `./src/node/timers-promises.cjs`<br>import: `./src/node/timers-promises.mjs` |
-| `./node/stream/consumers` | types: `./types/node-stream-consumers.d.ts`<br>require: `./src/node/stream-consumers.cjs`<br>import: `./src/node/stream-consumers.mjs` |
-| `./node/test` | types: `./types/node-test.d.ts`<br>require: `./src/node/test.cjs`<br>import: `./src/node/test.mjs` |
-| `./node/test/reporters` | types: `./types/node-test-reporters.d.ts`<br>require: `./src/node/test-reporters.cjs`<br>import: `./src/node/test-reporters.mjs` |
-| `./node/inspector/promises` | types: `./types/node-inspector-promises.d.ts`<br>require: `./src/node/inspector-promises.cjs`<br>import: `./src/node/inspector-promises.mjs` |
-| `./node/sqlite` | types: `./types/node-sqlite.d.ts`<br>require: `./src/node/sqlite.cjs`<br>import: `./src/node/sqlite.mjs` |
-| `./node/sea` | types: `./types/node-sea.d.ts`<br>require: `./src/node/sea.cjs`<br>import: `./src/node/sea.mjs` |
-| `./node/stream/web` | types: `./types/node-stream-web.d.ts`<br>require: `./src/node/stream-web.cjs`<br>import: `./src/node/stream-web.mjs` |
+| `./node/worker_threads` | browser > types: `./types/node-worker_threads-browser.d.ts`<br>browser > require: `./src/node/worker_threads-browser.cjs`<br>browser > import: `./src/node/worker_threads-browser.mjs`<br>types: `./types/node-worker_threads.d.ts`<br>require: `./src/node/worker_threads.cjs`<br>import: `./src/node/worker_threads.mjs` |
+| `./node/child_process` | browser > types: `./types/node-child_process-browser.d.ts`<br>browser > require: `./src/node/child_process-browser.cjs`<br>browser > import: `./src/node/child_process-browser.mjs`<br>types: `./types/node-child_process.d.ts`<br>require: `./src/node/child_process.cjs`<br>import: `./src/node/child_process.mjs` |
+| `./node/net` | browser > types: `./types/node-net-browser.d.ts`<br>browser > require: `./src/node/net-browser.cjs`<br>browser > import: `./src/node/net-browser.mjs`<br>types: `./types/node-net.d.ts`<br>require: `./src/node/net.cjs`<br>import: `./src/node/net.mjs` |
+| `./node/tls` | browser > types: `./types/node-tls-browser.d.ts`<br>browser > require: `./src/node/tls-browser.cjs`<br>browser > import: `./src/node/tls-browser.mjs`<br>types: `./types/node-tls.d.ts`<br>require: `./src/node/tls.cjs`<br>import: `./src/node/tls.mjs` |
+| `./node/http` | browser > types: `./types/node-http-browser.d.ts`<br>browser > require: `./src/node/http-browser.cjs`<br>browser > import: `./src/node/http-browser.mjs`<br>types: `./types/node-http.d.ts`<br>require: `./src/node/http.cjs`<br>import: `./src/node/http.mjs` |
+| `./node/https` | browser > types: `./types/node-https-browser.d.ts`<br>browser > require: `./src/node/https-browser.cjs`<br>browser > import: `./src/node/https-browser.mjs`<br>types: `./types/node-https.d.ts`<br>require: `./src/node/https.cjs`<br>import: `./src/node/https.mjs` |
+| `./node/dns` | browser > types: `./types/node-dns-browser.d.ts`<br>browser > require: `./src/node/dns-browser.cjs`<br>browser > import: `./src/node/dns-browser.mjs`<br>types: `./types/node-dns.d.ts`<br>require: `./src/node/dns.cjs`<br>import: `./src/node/dns.mjs` |
+| `./node/dgram` | browser > types: `./types/node-dgram-browser.d.ts`<br>browser > require: `./src/node/dgram-browser.cjs`<br>browser > import: `./src/node/dgram-browser.mjs`<br>types: `./types/node-dgram.d.ts`<br>require: `./src/node/dgram.cjs`<br>import: `./src/node/dgram.mjs` |
+| `./node/cluster` | browser > types: `./types/node-cluster-browser.d.ts`<br>browser > require: `./src/node/cluster-browser.cjs`<br>browser > import: `./src/node/cluster-browser.mjs`<br>types: `./types/node-cluster.d.ts`<br>require: `./src/node/cluster.cjs`<br>import: `./src/node/cluster.mjs` |
+| `./node/repl` | browser > types: `./types/node-repl-browser.d.ts`<br>browser > require: `./src/node/repl-browser.cjs`<br>browser > import: `./src/node/repl-browser.mjs`<br>types: `./types/node-repl.d.ts`<br>require: `./src/node/repl.cjs`<br>import: `./src/node/repl.mjs` |
+| `./node/tty` | browser > types: `./types/node-tty-browser.d.ts`<br>browser > require: `./src/node/tty-browser.cjs`<br>browser > import: `./src/node/tty-browser.mjs`<br>types: `./types/node-tty.d.ts`<br>require: `./src/node/tty.cjs`<br>import: `./src/node/tty.mjs` |
+| `./node/zlib` | browser > types: `./types/node-zlib-browser.d.ts`<br>browser > require: `./src/node/zlib-browser.cjs`<br>browser > import: `./src/node/zlib-browser.mjs`<br>types: `./types/node-zlib.d.ts`<br>require: `./src/node/zlib.cjs`<br>import: `./src/node/zlib.mjs` |
+| `./node/async_hooks` | browser > types: `./types/node-async_hooks-browser.d.ts`<br>browser > require: `./src/node/async_hooks-browser.cjs`<br>browser > import: `./src/node/async_hooks-browser.mjs`<br>types: `./types/node-async_hooks.d.ts`<br>require: `./src/node/async_hooks.cjs`<br>import: `./src/node/async_hooks.mjs` |
+| `./node/inspector` | browser > types: `./types/node-inspector-browser.d.ts`<br>browser > require: `./src/node/inspector-browser.cjs`<br>browser > import: `./src/node/inspector-browser.mjs`<br>types: `./types/node-inspector.d.ts`<br>require: `./src/node/inspector.cjs`<br>import: `./src/node/inspector.mjs` |
+| `./node/module` | browser > types: `./types/node-module-browser.d.ts`<br>browser > require: `./src/node/module-browser.cjs`<br>browser > import: `./src/node/module-browser.mjs`<br>types: `./types/node-module.d.ts`<br>require: `./src/node/module.cjs`<br>import: `./src/node/module.mjs` |
+| `./node/perf_hooks` | browser > types: `./types/node-perf_hooks-browser.d.ts`<br>browser > require: `./src/node/perf_hooks-browser.cjs`<br>browser > import: `./src/node/perf_hooks-browser.mjs`<br>types: `./types/node-perf_hooks.d.ts`<br>require: `./src/node/perf_hooks.cjs`<br>import: `./src/node/perf_hooks.mjs` |
+| `./node/v8` | browser > types: `./types/node-v8-browser.d.ts`<br>browser > require: `./src/node/v8-browser.cjs`<br>browser > import: `./src/node/v8-browser.mjs`<br>types: `./types/node-v8.d.ts`<br>require: `./src/node/v8.cjs`<br>import: `./src/node/v8.mjs` |
+| `./node/vm` | browser > types: `./types/node-vm-browser.d.ts`<br>browser > require: `./src/node/vm-browser.cjs`<br>browser > import: `./src/node/vm-browser.mjs`<br>types: `./types/node-vm.d.ts`<br>require: `./src/node/vm.cjs`<br>import: `./src/node/vm.mjs` |
+| `./node/http2` | browser > types: `./types/node-http2-browser.d.ts`<br>browser > require: `./src/node/http2-browser.cjs`<br>browser > import: `./src/node/http2-browser.mjs`<br>types: `./types/node-http2.d.ts`<br>require: `./src/node/http2.cjs`<br>import: `./src/node/http2.mjs` |
+| `./node/trace_events` | browser > types: `./types/node-trace_events-browser.d.ts`<br>browser > require: `./src/node/trace_events-browser.cjs`<br>browser > import: `./src/node/trace_events-browser.mjs`<br>types: `./types/node-trace_events.d.ts`<br>require: `./src/node/trace_events.cjs`<br>import: `./src/node/trace_events.mjs` |
+| `./node/wasi` | browser > types: `./types/node-wasi-browser.d.ts`<br>browser > require: `./src/node/wasi-browser.cjs`<br>browser > import: `./src/node/wasi-browser.mjs`<br>types: `./types/node-wasi.d.ts`<br>require: `./src/node/wasi.cjs`<br>import: `./src/node/wasi.mjs` |
+| `./node/domain` | browser > types: `./types/node-domain-browser.d.ts`<br>browser > require: `./src/node/domain-browser.cjs`<br>browser > import: `./src/node/domain-browser.mjs`<br>types: `./types/node-domain.d.ts`<br>require: `./src/node/domain.cjs`<br>import: `./src/node/domain.mjs` |
+| `./node/constants` | browser > types: `./types/node-constants-browser.d.ts`<br>browser > require: `./src/node/constants-browser.cjs`<br>browser > import: `./src/node/constants-browser.mjs`<br>types: `./types/node-constants.d.ts`<br>require: `./src/node/constants.cjs`<br>import: `./src/node/constants.mjs` |
+| `./node/stream/promises` | browser > types: `./types/node-stream-promises-browser.d.ts`<br>browser > require: `./src/node/stream-promises-browser.cjs`<br>browser > import: `./src/node/stream-promises-browser.mjs`<br>types: `./types/node-stream-promises.d.ts`<br>require: `./src/node/stream-promises.cjs`<br>import: `./src/node/stream-promises.mjs` |
+| `./node/timers/promises` | browser > types: `./types/node-timers-promises-browser.d.ts`<br>browser > require: `./src/node/timers-promises-browser.cjs`<br>browser > import: `./src/node/timers-promises-browser.mjs`<br>types: `./types/node-timers-promises.d.ts`<br>require: `./src/node/timers-promises.cjs`<br>import: `./src/node/timers-promises.mjs` |
+| `./node/stream/consumers` | browser > types: `./types/node-stream-consumers-browser.d.ts`<br>browser > require: `./src/node/stream-consumers-browser.cjs`<br>browser > import: `./src/node/stream-consumers-browser.mjs`<br>types: `./types/node-stream-consumers.d.ts`<br>require: `./src/node/stream-consumers.cjs`<br>import: `./src/node/stream-consumers.mjs` |
+| `./node/test` | browser > types: `./types/node-test-browser.d.ts`<br>browser > require: `./src/node/test-browser.cjs`<br>browser > import: `./src/node/test-browser.mjs`<br>types: `./types/node-test.d.ts`<br>require: `./src/node/test.cjs`<br>import: `./src/node/test.mjs` |
+| `./node/test/reporters` | browser > types: `./types/node-test-reporters-browser.d.ts`<br>browser > require: `./src/node/test-reporters-browser.cjs`<br>browser > import: `./src/node/test-reporters-browser.mjs`<br>types: `./types/node-test-reporters.d.ts`<br>require: `./src/node/test-reporters.cjs`<br>import: `./src/node/test-reporters.mjs` |
+| `./node/inspector/promises` | browser > types: `./types/node-inspector-promises-browser.d.ts`<br>browser > require: `./src/node/inspector-promises-browser.cjs`<br>browser > import: `./src/node/inspector-promises-browser.mjs`<br>types: `./types/node-inspector-promises.d.ts`<br>require: `./src/node/inspector-promises.cjs`<br>import: `./src/node/inspector-promises.mjs` |
+| `./node/sqlite` | browser > types: `./types/node-sqlite-browser.d.ts`<br>browser > require: `./src/node/sqlite-browser.cjs`<br>browser > import: `./src/node/sqlite-browser.mjs`<br>types: `./types/node-sqlite.d.ts`<br>require: `./src/node/sqlite.cjs`<br>import: `./src/node/sqlite.mjs` |
+| `./node/sea` | browser > types: `./types/node-sea-browser.d.ts`<br>browser > require: `./src/node/sea-browser.cjs`<br>browser > import: `./src/node/sea-browser.mjs`<br>types: `./types/node-sea.d.ts`<br>require: `./src/node/sea.cjs`<br>import: `./src/node/sea.mjs` |
+| `./node/stream/web` | browser > types: `./types/node-stream-web-browser.d.ts`<br>browser > require: `./src/node/stream-web-browser.cjs`<br>browser > import: `./src/node/stream-web-browser.mjs`<br>types: `./types/node-stream-web.d.ts`<br>require: `./src/node/stream-web.cjs`<br>import: `./src/node/stream-web.mjs` |
 | `./util/protobufjs` | types: `./src/util/protobufjs/upstream/index.d.ts`<br>browser: `./src/util/protobufjs/index.browser.mjs`<br>require: `./src/util/protobufjs/index.cjs`<br>import: `./src/util/protobufjs/index.mjs` |
 | `./util/protobufjs/light` | types: `./src/util/protobufjs/upstream/light.d.ts`<br>browser: `./src/util/protobufjs/light.browser.mjs`<br>require: `./src/util/protobufjs/light.cjs`<br>import: `./src/util/protobufjs/light.mjs` |
 | `./util/protobufjs/minimal` | types: `./src/util/protobufjs/upstream/minimal.d.ts`<br>browser: `./src/util/protobufjs/minimal.browser.mjs`<br>require: `./src/util/protobufjs/minimal.cjs`<br>import: `./src/util/protobufjs/minimal.mjs` |
@@ -2904,10 +2904,10 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/protobufjs/ext/textformat` | types: `./src/util/protobufjs/upstream/ext/textformat.d.ts`<br>browser: `./src/util/protobufjs/textformat.browser.mjs`<br>require: `./src/util/protobufjs/textformat.cjs`<br>import: `./src/util/protobufjs/textformat.mjs` |
 | `./util/protobufjs/ext/debug` | types: `./src/util/protobufjs/debug.d.ts`<br>browser: `./src/util/protobufjs/debug.browser.mjs`<br>require: `./src/util/protobufjs/debug.cjs`<br>import: `./src/util/protobufjs/debug.mjs` |
 | `./util/io/gltf` | types: `./src/util/io/gltf/index.d.ts`<br>browser: `./src/util/io/gltf/index.browser.mjs`<br>require: `./src/util/io/gltf/index.cjs`<br>import: `./src/util/io/gltf/index.mjs` |
-| `./node/url` | types: `./types/node-url.d.ts`<br>require: `./src/node/url.cjs`<br>import: `./src/node/url.mjs` |
-| `./node/console` | types: `./types/node-console.d.ts`<br>require: `./src/node/console.cjs`<br>import: `./src/node/console.mjs` |
-| `./node/punycode` | types: `./types/node-punycode.d.ts`<br>require: `./src/node/punycode.cjs`<br>import: `./src/node/punycode.mjs` |
-| `./node/sys` | types: `./types/node-sys.d.ts`<br>require: `./src/node/sys.cjs`<br>import: `./src/node/sys.mjs` |
+| `./node/url` | browser > types: `./types/node-url-browser.d.ts`<br>browser > require: `./src/node/url-browser.cjs`<br>browser > import: `./src/node/url-browser.mjs`<br>types: `./types/node-url.d.ts`<br>require: `./src/node/url.cjs`<br>import: `./src/node/url.mjs` |
+| `./node/console` | browser > types: `./types/node-console-browser.d.ts`<br>browser > require: `./src/node/console-browser.cjs`<br>browser > import: `./src/node/console-browser.mjs`<br>types: `./types/node-console.d.ts`<br>require: `./src/node/console.cjs`<br>import: `./src/node/console.mjs` |
+| `./node/punycode` | browser > types: `./types/node-punycode-browser.d.ts`<br>browser > require: `./src/node/punycode-browser.cjs`<br>browser > import: `./src/node/punycode-browser.mjs`<br>types: `./types/node-punycode.d.ts`<br>require: `./src/node/punycode.cjs`<br>import: `./src/node/punycode.mjs` |
+| `./node/sys` | browser > types: `./types/node-sys-browser.d.ts`<br>browser > require: `./src/node/sys-browser.cjs`<br>browser > import: `./src/node/sys-browser.mjs`<br>types: `./types/node-sys.d.ts`<br>require: `./src/node/sys.cjs`<br>import: `./src/node/sys.mjs` |
 | `./util/storage` | types: `./types/util.d.ts`<br>require: `./src/util/storage.cjs`<br>import: `./src/util/storage.mjs` |
 | `./util/column` | types: `./types/util.d.ts`<br>require: `./src/util/column.cjs`<br>import: `./src/util/column.mjs` |
 | `./util/nd-array` | types: `./types/util.d.ts`<br>require: `./src/util/nd-array.cjs`<br>import: `./src/util/nd-array.mjs` |
