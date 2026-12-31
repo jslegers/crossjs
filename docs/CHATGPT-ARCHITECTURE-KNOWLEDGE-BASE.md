@@ -378,6 +378,18 @@ The following edges were re-read directly from current source files; this is a f
 
 **Verification:** Source, ESM mirror and tests fetched back from GitHub. Runtime tests and generated-artifact checks remain NOT RUN.
 
+
+### F-ARCH-016 — Table JSON did not preserve BigInt value columns
+
+**Status:** Fixed in source; runtime verification pending  
+**Severity:** Medium (serialization correctness).
+
+**Evidence:** `ValueColumn.toJSON()` encoded Date, missing and non-finite Number values but did not encode BigInt. `JSON.stringify(table.toJSON())` therefore threw for a BigInt value column. `Table.fromJSON()` also lacked a BigInt marker decoder.
+
+**Change:** Added the same explicit decimal-string BigInt marker used by Series and TableIndex to ValueColumn JSON encoding and Table JSON decoding. Added an ESM/CommonJS regression test covering positive and negative values beyond Number's safe-integer range and null preservation.
+
+**Verification:** CJS and ESM source plus regression test fetched back from GitHub. Runtime tests and generated-artifact checks remain NOT RUN.
+
 ## 14. Prioritized architecture-audit sequence
 
 1. **P0 — Validate public package target resolution.** Run the existing target audit after build:gltf, inspect its generated report and distinguish tracked source files from generated outputs. Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
