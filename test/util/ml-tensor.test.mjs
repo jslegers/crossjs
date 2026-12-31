@@ -184,3 +184,20 @@ for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
     assert.throws(() => T.from([1], [1]).toTransformersJS(null), /constructor is required/);
   });
 }
+
+
+for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
+  test(label + ': Transformers.js import rejects typed storage that contradicts declared dtype', () => {
+    assert.throws(() => T.fromTransformersJS({
+      type: 'int32', data: new Float32Array([1, 2]), dims: [2], location: 'cpu'
+    }), /type does not match/);
+    assert.throws(() => T.fromTransformersJS({
+      type: 'float32', data: new Int32Array([1, 2]), dims: [2], location: 'cpu'
+    }), /type does not match/);
+    const arrayInput = T.fromTransformersJS({
+      type: 'int32', data: [1, 2], dims: [2], location: 'cpu'
+    });
+    assert.equal(arrayInput.dtype, 'int32');
+    assert.deepEqual(arrayInput.toArray(), [1, 2]);
+  });
+}
