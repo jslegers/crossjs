@@ -5,7 +5,7 @@ const module = { exports: {} };
 (function (module, exports) {
 
 const { NumericStorage } = ____storage;
-const { NUMERIC_DTYPES: DTYPES, dtypeForTypedArray } = ____dtype;
+const { NUMERIC_DTYPES: DTYPES, dtypeForTypedArray, promoteNumericDTypes } = ____dtype;
 
 function normalizeShape(shape) {
   if (!Array.isArray(shape)) throw new TypeError('shape must be an array');
