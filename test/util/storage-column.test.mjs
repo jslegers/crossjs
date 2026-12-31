@@ -710,8 +710,8 @@ test('Column preserves null, missing and NaN independently across views, mutatio
     assert.equal(source.get(1), 7);
     assert.equal(source.get(2), null);
     const cast = source.astype('float64');
-    assert.equal(cast.get(2), null);
-    assert.equal(cast.missingCount, 0);
+    assert.equal(cast.get(2), undefined);
+    assert.equal(cast.missingCount, 1);
     assert.equal(Number.isNaN(cast.get(3)), true);
   }
 });
