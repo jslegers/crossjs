@@ -91,6 +91,10 @@ function normalizeName(name) {
   return name;
 }
 function asColumn(value, name, dtype) {
+  if (value instanceof ValueColumn) {
+    if (value.name === name && (!dtype || value.dtype === dtype)) return value;
+    return new ValueColumn(value.toArray(), { name, dtype: dtype || value.dtype, readonly: value.readonly });
+  }
   if (value instanceof Column) {
     if (value.name === name) return value;
     return new Column(value.storage, {
