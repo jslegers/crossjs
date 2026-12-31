@@ -7,6 +7,7 @@ import ____object from './object.mjs';
 import ____number from './number.mjs';
 import ____string from './string.mjs';
 import ____array from './array.mjs';
+import ____table from './table.mjs';
 import ____async from './async.mjs';
 import ____when from './when.mjs';
 import ____date from './date.mjs';
@@ -19,7 +20,7 @@ import ____collections from './collections.mjs';
 import ____traits from './traits.mjs';
 const module = { exports: {} };
 (function (module, exports) {
-module.exports={...____errors,...____cache,...____timing,...____function,...____object,...____number,...____string,...____array,...____async,...____when,...____date,...____random,...____crypto,...____bytes,...____protobufjs,...____io_index,...____collections,...____traits};
+module.exports={...____errors,...____cache,...____timing,...____function,...____object,...____number,...____string,...____array,...____table,...____async,...____when,...____date,...____random,...____crypto,...____bytes,...____protobufjs,...____io_index,...____collections,...____traits};
 })(module, module.exports);
 
 export default module.exports;
