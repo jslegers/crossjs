@@ -162,7 +162,7 @@ function arrowDecodeColumn(field, entry, options = {}) {
       const decoded = Array.from(values, (value, i) => nullMask[i] ? null : value);
       return new ValueColumn(decoded, { name: field.name, dtype: 'bigint', readonly: options.readonly === true });
     }
-    const storage = new NumericStorage(dtype === 'uint8clamped' ? new Uint8ClampedArray(values.buffer, values.byteOffset, values.length) : values, { dtype, copy: false, ownership: copy ? 'owned' : 'borrowed', readonly: options.readonly === true });
+    const storage = new NumericStorage(dtype === 'uint8clamped' ? new Uint8ClampedArray(values.buffer, values.byteOffset, values.length) : values, { dtype, copy: false, ownership: copy ? 'owned' : undefined, readonly: options.readonly === true });
     return new Column(storage, { name: field.name, nullMask, readonly: options.readonly === true });
   }
   if (type.name === 'bool') {
