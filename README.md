@@ -20,7 +20,7 @@ Node.js 18 or newer is supported. Optional transports are loaded only when neede
 
 ## Architecture
 
-The shared data, memory, compute-backend and ML interoperability direction is documented in the [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). It builds on the existing utility data and GPU APIs; the roadmap clearly distinguishes implemented capabilities from planned work.
+The shared data, memory, compute-backend and ML interoperability direction is documented in the [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). It builds on the existing utility data and GPU APIs; the roadmap clearly distinguishes implemented capabilities from planned work. The complete [LuciadRIA JavaScript/TypeScript API](docs/LUCIAD-API-COMPATIBILITY.md) is a first-class compatibility target, currently planned rather than implemented.
 
 ### Shared compute, data and interoperability architecture
 
@@ -286,6 +286,8 @@ See the [Web compatibility notes](src/web/docs/COMPATIBILITY.md) and [limitation
 - [Component documentation hub](docs/COMPONENTS.md) — harmonized guides, API references, examples and boundaries for `es`, `node`, `web` and `util`.
 - [API reference](docs/API.md) — generated from public JSDoc and package export metadata.
 - [API-to-implementation traceability](docs/API-IMPLEMENTATION-TRACEABILITY.md) — maps public entry points to source modules, runtime requirements, test evidence and known gaps.
+- [Generated public API audit](reports/public-api-audit.md) — per-export targets, types, runtime conditions, test associations and placeholder review signals.
+- [LuciadRIA API compatibility](docs/LUCIAD-API-COMPATIBILITY.md) — full JavaScript/TypeScript compatibility target and implementation inventory.
 - [Node.js compatibility](docs/NODE-COMPATIBILITY.md) — native-first Node adapters, EventEmitter and timers, process facade, VirtualFS filesystem and stream boundaries.
 - [ECMAScript shim guidance](docs/ES-SHIMS.md) — modular standalone fallbacks and opt-in core-js.
 - [Cryptography architecture](docs/CRYPTO.md) — shared Web Crypto provider model, native Node crypto, and optional provider integrations.
