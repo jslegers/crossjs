@@ -337,17 +337,17 @@ export interface ArrowRecordBatches {
 }
 
 export declare class Table {
-  constructor(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> });
-  static fromColumns(columns: Record<string, Column | Iterable<number | null>> | Map<string, Column | Iterable<number | null>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> }): Table;
+  constructor(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> });
+  static fromColumns(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> }): Table;
   static fromRows(rows: Array<Record<string, number | null | undefined>>, options?: { dtypes?: Record<string, NDArrayDType> }): Table;
   static fromJSON(value: unknown, options?: unknown): Table;
   static fromCSV(text: string, options?: { delimiter?: string }): Table;
   readonly rowCount: number; readonly columnCount: number; readonly names: readonly string[]; readonly readonly: boolean;
   has(name: string): boolean; column(name: string): Column; get(rowIndex: number, name: string): number | null | undefined;
-  row(rowIndex: number): Record<string, number | null | undefined>; toRows(): Array<Record<string, number | null>>;
+  row(rowIndex: number): Record<string, number | null | undefined>; toRows(): Array<Record<string, number | null | undefined>>;
   select(names: string[]): Table; drop(names: string | string[]): Table; slice(start?: number, end?: number, step?: number): Table;
-  filter(predicate: (row: Record<string, number | null>, index: number) => unknown): Table;
-  withColumn(name: string, values: Column | Iterable<number | null>, options?: { dtype?: NDArrayDType }): Table;
+  filter(predicate: (row: Record<string, number | null | undefined>, index: number) => unknown): Table;
+  withColumn(name: string, values: Column | Iterable<number | null | undefined>, options?: { dtype?: NDArrayDType }): Table;
   rename(mapping: Record<string, string>): Table; groupBy(keys: string | string[]): TableGroup[];
   aggregate(specs: Record<string, TableAggregateSpec>, options?: { by?: string | string[] }): Table;
   sortBy(specs: string | TableSortSpec | Array<string | TableSortSpec>, options?: { nulls?: 'first' | 'last' }): Table;
