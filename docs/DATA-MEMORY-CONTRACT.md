@@ -79,3 +79,12 @@ Numeric `Column` values use two independent validity masks:
 A numeric column containing null or missing values cannot be converted to an `NDArray` without an explicit `{ nulls: 'zero' }` policy. Arrow's primitive validity bitmap has only one invalid state, so CrossJS rejects Arrow buffer/chunked/batch export when a column contains missing values rather than silently collapsing missing into null. Consumers that need Arrow export should make that normalization explicit before export.
 
 Numeric casting policies are additionally checked against independent NumPy `can_cast` reference cases in `conformance/numeric-casting/reference-fixtures.json`. This is a targeted dtype-level conformance set, not a claim of complete NumPy casting parity.
+
+
+## Table row indexes and label semantics
+
+`TableIndex` is an immutable ordered sequence of scalar labels. Duplicate labels are allowed, and `positionsOf(label)` returns every matching row position. A Table without an explicit index receives the default integer labels `0..rowCount-1`.
+
+Table row access remains positional: `row(position)` and `get(position, column)` do not become label-based. Use `Table.loc(label)` to select all rows matching a label; the result retains the matching labels, including duplicates. Slicing, filtering, sorting, taking, selecting, dropping, adding columns and renaming preserve the row index.
+
+Table JSON version 2 serializes the index (including Date, BigInt, missing and non-finite labels); version 1 input remains readable and receives a default integer index. The current CSV and Arrow primitive-buffer interchange formats intentionally omit the row index. Joins currently return a new default integer index rather than claiming pandas merge-index parity.
