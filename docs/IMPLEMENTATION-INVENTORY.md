@@ -31,12 +31,12 @@ The package has conditional package exports for CommonJS, ESM, browser and type 
 
 | Capability | Current implementation | Evidence and boundary |
 |---|---|---|
-| Canonical numeric dtype metadata | Shared dtype registry used by numeric storage, NDArray and columns | `src/util/dtype.cjs`, `src/util/dtype.mjs`, `test/util/dtype.test.mjs`, `test/util/storage-column.test.mjs`. Registry membership is not proof that every provider supports every dtype. |
+| Canonical numeric dtype metadata | Shared dtype registry used by numeric storage, NDArray and columns | `src/util/dtype.cjs`, `src/util/dtype.mjs`, `test/util/storage-column.test.mjs`. Registry membership is not proof that every provider supports every dtype. |
 | Numeric storage | Typed-array storage, views, ownership metadata, transfer descriptors and explicit copy/borrow behavior | `src/util/storage.*`, `docs/DATA-MEMORY-CONTRACT.md`, `test/util/storage-column.test.mjs`. |
 | NDArray | Dense shape/stride/offset-aware arrays, views, slicing, broadcasting and indexed extraction | `src/util/nd-array.*`, `test/util/nd-array.test.mjs`, `test/util/tensor-interoperability-conformance.test.mjs`. Negative strides are supported by the current CrossJS NDArray implementation; this is not complete NumPy indexing parity. |
 | Tensor facade | ML-oriented tensor facade composed over NDArray and NumericStorage, including transferable/interchange descriptors | `src/util/ml/tensor.*`, `test/util/tensor-interoperability-conformance.test.mjs`, `conformance/tensor-interchange`. CPU-backed only; this is not DLPack or GPU tensor interchange. |
 | Column and Table | Nullable numeric columns, mixed-value tables, casting, views, transformations and JSON round-trips | `src/util/column.*`, `src/util/table.*`, `test/util/storage-column.test.mjs`. Null, missing/undefined and valid NaN are distinct states in the covered paths. |
-| TableIndex | Ordered labels with duplicate preservation and explicit label selection | `src/util/table-index.*`, `test/util/storage-column.test.mjs`. Full pandas index alignment, hierarchical indexes and index-preserving joins remain outside the current contract. |
+| TableIndex | Ordered labels with duplicate preservation and explicit label selection | `src/util/table.*`, `test/util/storage-column.test.mjs`. Full pandas index alignment, hierarchical indexes and index-preserving joins remain outside the current contract. |
 | Numerical utilities | ML math, vector distances, regression metrics, FFT, tensor shape/stride and broadcasting helpers | `src/util/ml`, `src/util/array` and their focused tests. The existence of numerical helpers does not imply a complete NumPy or SciPy API. |
 | Compute registry | Deterministic capability matching for registered operations, dtypes and memory domains | `src/util/ml` and compute-registry tests. It is not yet a self-initializing adaptive execution planner. |
 
