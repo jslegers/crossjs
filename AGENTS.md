@@ -1,0 +1,110 @@
+# CrossJS agent instructions
+
+These instructions apply to the entire repository. Follow the nearest nested `AGENTS.md` if one is later added for a more specific area. These instructions complement `CONTRIBUTING.md`; they do not override explicit maintainer direction or repository policy.
+
+## Mission and operating principles
+
+CrossJS is a cross-platform JavaScript compatibility and utility library. It has four main areas: ECMAScript standards, Node.js standards, Web-platform standards, and reusable cross-platform utilities. Preserve the project's preference for native platform behavior, selective compatibility installation, side-effect-free imports, and shared canonical implementations across CommonJS and ESM.
+
+Treat documented architecture and roadmaps as intent, not proof that a capability exists. Verify actual implementation and tests before describing behavior or claiming standards/ecosystem parity. Keep compatibility claims narrow and evidence-based.
+
+Work AI-first: inspect, plan, implement, test, self-correct, and report. Do not ask a human to perform routine investigation, coding, or bug fixing that can be completed safely from repository evidence. Escalate only when requirements are ambiguous, a decision changes public/API/architecture contracts, permissions or secrets are needed, data could be lost, or verification cannot establish safety.
+
+## Mandatory repository workflow
+
+- Read `CONTRIBUTING.md` and `docs/AI-DEVELOPMENT.md` before making changes.
+- Use only the active shared development branch and its single open PR into `main`. The current lane is `dev/architecture-audit-quality` / PR #195. Never create a feature branch, worktree branch, fork PR, or competing PR for normal work.
+- Inspect the current branch, PR, working tree, recent commits, and relevant files before editing. Preserve all unrelated and in-progress changes.
+- Coordinate overlapping work on the shared branch. Make focused, logically grouped commits with descriptive messages.
+- Never rewrite shared history, force-push, reset away others' work, or overwrite unrelated edits.
+- Do not commit directly to `main`. Follow the emergency-hotfix exception in `CONTRIBUTING.md` only when explicitly authorized by the maintainer.
+- Do not merge, publish, deploy, release, change repository settings, or alter secrets/permissions unless explicitly authorized and the required tool permissions are available.
+
+## Task contract and Definition of Done
+
+For each task, establish a written task specification before implementation. Use `.github/ai-development-policy.json` as the machine-readable source of required fields and completion gates.
+
+At minimum, capture:
+1. Problem and intended outcome.
+2. Scope, affected surfaces, and explicit non-goals.
+3. Observable acceptance criteria.
+4. Compatibility/platform constraints and public API implications.
+5. Tests and evidence required.
+6. Risk level, migration/release implications, and unresolved assumptions.
+
+If a task lacks essential information, inspect the repository and infer only what is safe and directly supported. Ask one focused question only when a consequential ambiguity cannot be resolved from existing evidence. Do not invent requirements or silently broaden scope.
+
+A task is not complete merely because code was written or an AI reviewer approves it. Completion requires the applicable Definition of Done gates, passing executable checks, documented evidence, and no unresolved critical/high-severity finding. Mark unavailable, skipped, flaky, and not-run checks accurately; never report them as passing.
+
+## Project commands
+
+Use Node.js 18 or newer and npm. The following commands are defined in the root `package.json`:
+
+- Full project validation: `npm test`
+- Syntax lint: `npm run lint`
+- Generated-artifact consistency and documentation verification: `npm run test:generated`
+- API contracts: `npm run test:api`
+- Audit integrity, traceability, runtime/declaration parity, and TypeScript contracts: `npm run test:traceability`
+- TypeScript contracts alone: `npm run test:types`
+- Runtime regression tests: `npm run test:node`
+- Node parity tests: `npm run test:node-parity`
+- ESM graph: `npm run test:esm`
+- Web tests: `npm run test:web`
+- Compatibility registry validation: `npm run test:compat`
+- Examples: `npm run test:examples`
+- Browser conformance: `npm run test:browser` (requires the browser tooling/environment)
+- Release conformance gate: `npm run verify:release`
+
+Choose the narrowest relevant tests during iteration, then run broader gates appropriate to the change. For cross-cutting changes, run `npm test` when the environment and time budget permit. Many scripts build generated/vendor artifacts; inspect generated diffs and retain only intentional, reproducible outputs. Do not claim a command passed unless it was actually executed and its exit status was successful.
+
+## Implementation and architecture rules
+
+- Inspect the canonical implementation and both runtime entry points before changing shared behavior.
+- Keep CommonJS and ESM behavior aligned where the package exposes both.
+- Preserve browser/Node separation. Do not introduce Node-only imports into browser-reachable modules or browser globals into Node-only code without an explicit platform guard and tests.
+- Prefer native platform implementations when available; polyfills and shims must match documented fallback semantics.
+- Keep imports side-effect-free unless a module is explicitly an installer or registration entry point.
+- Preserve existing public API names, signatures, exports, declarations, and compatibility guarantees unless the task explicitly authorizes a breaking change.
+- Update TypeScript declarations, export maps, feature registries, API inventories, traceability catalogs, and docs when the changed public surface requires it.
+- Treat memory ownership, mutability, lifetime, copying, transfer, synchronization, numeric precision, missing-vs-null semantics, ordering, and error behavior as explicit contracts. Do not imply zero-copy or native parity without evidence.
+- Prefer focused changes over broad refactors. Avoid speculative abstractions and unrelated cleanup.
+
+## Tests and evidence
+
+- Add or update tests for every behavior change, including regression tests for fixed bugs.
+- Prefer the repository's existing `node:test` patterns and nearby fixtures. Keep tests deterministic and isolated; avoid network dependence unless the test is specifically an integration/conformance test.
+- Test both CommonJS and ESM where relevant, and test browser and Node environments when the changed surface is shared.
+- Test edge cases: invalid inputs, boundary values, missing vs explicit null, duplicate labels/keys, ordering, resource cleanup, and failure paths where applicable.
+- For compatibility claims, use the relevant conformance fixtures or reference implementation and state exactly what subset is covered.
+- Never weaken, delete, skip, or loosen a failing test merely to obtain a green run. If a test is obsolete, prove why and replace it with an equivalent or stronger assertion.
+- Do not fabricate fixtures, benchmark results, test output, coverage, or external reference evidence.
+
+## Security and dependency boundaries
+
+- Never commit credentials, tokens, private keys, personal data, or environment files containing secrets.
+- Do not execute untrusted repository content with elevated privileges or expose secrets to pull-request code.
+- Do not add a dependency unless the existing platform/repository facilities are insufficient. Explain the need, evaluate maintenance and license posture, pin versions consistently, and update lockfiles only when applicable.
+- Treat network access, subprocess execution, filesystem access, dynamic code evaluation, deserialization, and native binaries as security-sensitive surfaces.
+- Do not fetch or execute remote scripts as part of tests/builds without an established, pinned, integrity-checked project mechanism.
+- Avoid changing CI permissions. Workflows should use least privilege and should not expose write-capable tokens to untrusted PR code.
+
+## AI implementation and independent verification
+
+- Separate implementation from verification when practical: a second agent or independent review pass should inspect the task contract, diff, tests, security boundaries, and compatibility claims.
+- The reviewer must reason from the diff and independent evidence, not merely repeat the implementer's summary.
+- The reviewer should report findings with severity, file/line references, impact, and a concrete correction. Findings must be fixed and checks rerun, or explicitly documented as accepted residual risk by an authorized maintainer.
+- AI confidence, generated tests alone, or a successful build are not substitutes for independent checks.
+- Do not fabricate an AI review, reviewer identity, approval, or status check. Until a dedicated review workflow exists, record the review as a manual/agent-assisted assessment, not an enforced GitHub gate.
+
+## Completion report
+
+For every task, report:
+- What changed and why.
+- Files and public surfaces affected.
+- Exact validation commands run and their outcomes.
+- Checks not run, with reasons.
+- Independent review findings and their resolution/status.
+- Remaining risks, assumptions, or follow-up work.
+- The shared branch and existing PR receiving the commits.
+
+Keep the report concise and evidence-based.
