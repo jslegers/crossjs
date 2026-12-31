@@ -228,9 +228,10 @@
         ],
         "contiguous": false,
         "dtype": "float32",
-        "crossjsSupported": true,
+        "crossjsSupported": false,
         "readonly": false,
-        "overlapping": false
+        "overlapping": false,
+        "reason": "CrossJS NDArray does not support negative strides"
       }
     ],
     "pytorch": [
