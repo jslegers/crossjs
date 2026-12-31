@@ -25,11 +25,8 @@ export declare class FFT {
   constructor(length: number);
   readonly fft_length: number;
   readonly isPowerOfTwo: boolean;
-  /** Required length of the output buffer. */
   readonly outputBufferSize: number;
-  /** Interleaved [re, im, ...] complex input and output. */
   transform(out: Float64Array, input: Float64Array): void;
-  /** Real input; interleaved complex output. */
   realTransform(out: Float64Array, input: Float64Array): void;
 }
 
@@ -40,7 +37,6 @@ export declare class Random {
   random(): number;
   gauss(mu?: number, sigma?: number): number;
   shuffle<T>(values: T[]): void;
-  /** Picks one item by weight. */
   choices<T>(population: T[], weights: ArrayLike<number>): T;
 }
 
@@ -50,7 +46,7 @@ export declare function window_function(windowLength: number, name: 'boxcar' | '
 export declare function mel_filter_bank(frequencyBins: number, melFilters: number, minFrequency: number, maxFrequency: number, samplingRate: number, norm?: 'slaney' | null, melScale?: string, triangularizeInMelSpace?: boolean): number[][];
 
 export * from './util-tensor.d.ts';
-
+export * from './util-tensor-runtime.d.ts';
 
 /** Lightweight vector distances and regression metrics. */
 export declare function euclideanDistance(a:ArrayLike<number>,b:ArrayLike<number>):number;
