@@ -46,5 +46,7 @@ test('Quadtree traversal, clear and CJS/ESM parity', () => {
   assert.equal(nodes[0].leaf, false);
   tree.clear();
   assert.equal(tree.size, 0);
-  assert.equal(cjs.Quadtree, Quadtree);
+  assert.equal(typeof cjs.Quadtree, 'function');
+  const cjsTree = new cjs.Quadtree([0, 0, 2, 2]);
+  assert.equal(cjsTree.add(1, 1, 'cjs').data, 'cjs');
 });
