@@ -286,6 +286,8 @@ export interface TableColumn<T = unknown> {
   readonly length: number;
   readonly dtype: string;
   readonly readonly: boolean;
+  readonly memoryDomain: 'host' | 'shared';
+  readonly ownership: 'owned' | 'borrowed' | 'shared';
   readonly nullCount: number;
   readonly missingCount: number;
   get(index: number): T | null | undefined;
@@ -408,7 +410,7 @@ export * from './util-geodesy';
 export * from './util-spatial';
 
 /** Labelled one-dimensional data with explicit positional and label-based access. */
-export type SeriesDType = NDArrayDType | 'string' | 'boolean' | 'date' | 'bigint' | 'mixed';
+export type SeriesDType = TableDType;
 export interface SeriesColumn<T = unknown> {
   readonly length: number; readonly dtype: string; readonly nullCount: number; readonly missingCount: number;
   get(position: number): T | null | undefined; toArray(): Array<T | null | undefined>;
