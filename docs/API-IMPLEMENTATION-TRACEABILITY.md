@@ -155,10 +155,13 @@ surface issues; it is not a real browser runtime test. A matching CJS/ESM
 export-name set is structural evidence only, not behavioral equivalence or
 declaration parity. JSON/data targets are not treated as JavaScript modules.
 
-The probe has not yet been executed against the complete repository in this
-change, so no runtime parity counts or pass claim are made here. Run
-`npm run audit:exports` in the repository checkout and review both reports
-before treating its results as evidence.
+An initial unnormalized CI run reported 241 name-set differences across
+245 comparisons and two failed imports. The first review showed expected
+CommonJS interop cases (function exports surfaced as ESM default exports and
+the `__esModule` marker) among the apparent differences. The probe now
+normalizes those conventions before comparison. Treat the initial counts as
+superseded diagnostics; rerun the updated probe and inspect its remaining
+mismatches before declaring a parity baseline.
 
 ## Next milestone: declaration and real-browser parity
 
