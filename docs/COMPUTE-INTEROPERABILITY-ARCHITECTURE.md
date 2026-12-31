@@ -2,7 +2,7 @@
 
 ## Status
 
-Architecture proposal and implementation roadmap. This document distinguishes existing CrossJS capabilities from proposed contracts; roadmap items are not implemented merely because they appear here.
+Living architecture and implementation roadmap. The implementation snapshot below records the current, tested foundations; later roadmap items remain proposals until their contracts, implementations and conformance evidence exist. See [the implementation inventory](IMPLEMENTATION-INVENTORY.md) for a broader repository-wide index and [the audit/testing strategy](AUDIT-AND-TESTING-STRATEGY.md) for evidence scope and limitations.
 
 ## Goal
 
@@ -30,6 +30,29 @@ The following capabilities already exist in the repository and should be evolved
 | glTF and graphics integrations | Asset and rendering-related data handling | Interoperability consumers of shared geometry and image buffers |
 
 Do not break existing imports or silently change the current numeric storage layout while introducing these contracts.
+
+## Implementation status snapshot
+
+This table is a conservative snapshot of the architectural layers. It describes only the behavior supported by current code and tests; it is not an ecosystem-wide compatibility score.
+
+| Layer | Implemented foundation | Status | Current boundary |
+| --- | --- | --- | --- |
+| Data and memory | Canonical dtype metadata, NumericStorage, NDArray, Tensor facade, nullable Column/Table and TableIndex | **Implemented subset** | CPU/host storage is authoritative. Dtype registration does not imply every dtype/backend combination; complete pandas/NumPy semantics are not claimed. |
+| Numerical compute | ML/numerical helpers, FFT and deterministic ComputeRegistry capability matching | **Partial** | Registry starts empty and dispatches explicitly registered handlers; no adaptive planner, complete linear algebra suite or automatic differentiation claim. |
+| ML interoperability | Tensor interchange descriptors, worker transfer tests and CPU Transformers.js adapter | **Partial** | No DLPack, Python buffer protocol, GPU tensor exchange, model training or framework operator parity. |
+| Columnar interoperability | Primitive Arrow-compatible buffer-table descriptors, chunked/record-batch descriptor forms, Arrow JS and PyArrow conformance | **Partial** | No Arrow IPC/Flight/C Data Interface, dictionary or nested/extension types; no cross-language zero-copy guarantee. |
+| Domain adapters | Geodesy/CRS/projections, planar spatial indexes, glTF and graphics integrations | **Implemented subsets / experimental providers** | Not full GIS engine compatibility, full topology or universal renderer/device interop. |
+| Acceleration | WebGPU host integration and GPU.js compatibility adapter | **Experimental** | No universal backend planner or guarantee that GPU execution is faster; CPU correctness remains the baseline. |
+
+### Evidence and status discipline
+
+- The [implementation inventory](IMPLEMENTATION-INVENTORY.md) names the principal source and test locations for each implemented area.
+- The [ecosystem matrix](../conformance/interoperability-ecosystems.json) is authoritative for external ecosystem maturity and tested subsets.
+- The [audit catalog](../conformance/audit-catalog.json) defines the scope and non-claims of structural audits.
+- A reference fixture is independent evidence for the recorded fixture cases, not a live runtime bridge.
+- A passing export-name audit establishes structural symbol parity only; it does not establish semantic or behavioral parity.
+- A passing browser-conditioned probe executed in Node is not evidence from a real browser.
+- A passing runtime test is scoped to the exact runtime/version and test cases that ran.
 
 ## Four shared interoperability layers
 
