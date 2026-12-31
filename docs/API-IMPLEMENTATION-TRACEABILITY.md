@@ -14,7 +14,9 @@ Use each source for the question it can actually answer:
 | `package.json` `exports` | Supported package entry-point names and conditional CJS/ESM/browser targets | That a target implements every related standard feature correctly |
 | `src/**/index.*`, component manifests and export maps | Symbols re-exported by a component entry point | That every internal module is a supported public subpath |
 | Inline `@publicApi` JSDoc and generated `docs/API.md` | Documented API names, signatures, source paths and package export inventory | Runtime availability in every host or behavioral completeness |
-| `compatibility.json` and generated `FEATURES.md` | Registry status and detection metadata for compatibility feature IDs | Test coverage or complete specification conformance |
+| `compatibility.json` and generated `FEATURES.md` | Registry status and detection metadata for ECMAScript/Node/Web compatibility feature IDs | Test coverage or complete specification conformance; external ecosystem adapters use separate inventories |
+| `reports/public-api-audit.json` and generated Markdown | Per-package-export targets, runtime conditions, declaration targets, test-map associations and review signals | Assertion-level coverage or semantic completeness |
+| `conformance/luciad-api-inventory.json` | LuciadRIA API compatibility scope, domain inventory and planned status | Existing Luciad implementation or symbol-complete inventory until explicitly populated |
 | `conformance/api-test-map.json` | Current API-area-to-test-file associations | That each symbol or branch is asserted by those tests |
 | Tests under `test/` | Behaviors actually exercised by those test cases | Untested behavior, other runtime versions, or universal compatibility |
 | `docs/LIMITATIONS.md` and component compatibility guides | Known gaps and host constraints | A guarantee that no additional gaps exist |
@@ -42,11 +44,19 @@ Use these labels consistently in new documentation and capability tables:
   functionality depends on that provider being available.
 - **Unsupported** — intentionally absent or explicitly unavailable in the
   relevant entry point/runtime.
+- **Review required** — a conservative module/export classification exists, but
+  the source, symbol, runtime or test evidence has not yet been reviewed.
 
 A feature may need more than one qualifier. For example, a Node native
 passthrough can be implemented for Node while unsupported in a browser worker.
 Avoid promoting a broad domain to **Implemented** when only selected methods
 are covered.
+
+## Public API audit scope and evidence
+
+Run `npm run audit:api` to generate `reports/public-api-audit.md` and its JSON counterpart. The report resolves package export conditions and wildcard targets, maps implementation and declaration files, links generated JSDoc symbols where source paths match, records runtime requirements and test-file associations, and scans public targets for TODO/FIXME, explicit not-implemented errors and stub markers.
+
+A test-file association does not establish assertion-level coverage; a TODO/stub match is a review signal rather than proof of a defect; and runtime requirements inferred from package conditions are not a complete device/permission matrix. This first pass is an entrypoint-to-source audit, not yet a dynamic comparison of every runtime CJS/ESM exported symbol. Runtime export-symbol probing and browser-condition runtime probing remain follow-on audit work.
 
 ## Package surface map
 
@@ -124,7 +134,8 @@ forms are public.
 | Command | Checks | Does not prove |
 |---|---|---|
 | `npm run test:api` | Package export targets exist; compatibility records have implementation paths; public JSDoc inventory is present in generated API docs | Behavioral correctness, complete symbol parity, full standards conformance |
-| `npm run test:traceability` | Each mapped API area has a matching package-export heuristic and each mapped test file exists | That tests assert every mapped API, or that coverage is sufficient |
+| `npm run test:traceability` | Each mapped API area has a matching package-export heuristic, mapped test files exist, and the public export audit/test assertions pass | That tests assert every mapped API, or that coverage is sufficient |
+| `npm run audit:api` | Every declared package export has resolvable conditional targets; source/type/runtime/test/JSDoc associations and placeholder review signals are reported | Runtime symbol parity, assertion-level coverage or semantic completeness |
 | `npm run docs:verify` | Regenerated documentation matches tracked generated docs and links are valid | That prose accurately describes every runtime edge case |
 | `npm run test:util` | Utility test suite | Untested numerical/data combinations or production performance |
 | `npm run test:web` | Web test suite | Every browser/version/provider combination |
@@ -139,6 +150,12 @@ API IDs and package exports, plus test-file existence. Neither script is a
 static call-graph analyzer or a proof that all exported symbols are exercised.
 The generated reports must therefore be read together with source and focused
 test results.
+
+## External API compatibility targets
+
+LuciadRIA is a first-class compatibility target, but it is not currently implemented. The current repository tree has no Luciad-specific source module, package export, TypeScript facade or Luciad parity tests. Existing geodesy, geometry, spatial-index and glTF utilities are reusable foundations only. See [the LuciadRIA inventory](LUCIAD-API-COMPATIBILITY.md) and its machine-readable source at `conformance/luciad-api-inventory.json`.
+
+The target is the complete public LuciadRIA JavaScript/TypeScript API, tracked independently from `compatibility.json` because that file describes CrossJS's ES/Node/Web feature registry. The symbol-level inventory must be enumerated from a pinned LuciadRIA API reference release before implementation claims are made. LuciadRIA Toolbox and LuciadFusion server APIs remain separately scoped.
 
 ## Known implementation boundaries
 
@@ -183,10 +200,13 @@ For every public API change:
    `conformance/api-test-map.json`.
 7. Record host/provider requirements and unsupported cases in the component
    compatibility guide and `docs/LIMITATIONS.md`.
-8. Run `npm run test:api`, `npm run test:traceability`, and the focused
+8. Update `conformance/public-api-overrides.json` when the export classification
+   or host/runtime requirements change; regenerate the audit with
+   `npm run audit:api`.
+9. Run `npm run test:api`, `npm run test:traceability`, and the focused
    component tests. Run `npm run docs:verify` when generated documentation
    changes.
-9. Update this matrix if module ownership, public entry points, test locations
+10. Update this matrix if module ownership, public entry points, test locations
    or status changes.
 
 For new roadmap capabilities, add a **Planned** row with no implementation
