@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 47.
+Public API entries: 51.
 
 ### Module: `node.assert`
 
@@ -34,6 +34,12 @@ Native Node.js child_process API passthrough. Browser and worker consumers recei
 **Source:** `src/node/cluster.cjs`
 
 Native Node.js cluster API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.console`
+
+**Module:** `node.console`
+**Source:** `src/node/console.cjs`
+
+Native Node.js console API passthrough. Browser consumers forward host-console methods and reject Node-specific Console construction.
 ### Module: `node.constants`
 
 **Module:** `node.constants`
@@ -142,6 +148,12 @@ Native Node.js perf_hooks API passthrough.
 **Source:** `src/node/process.cjs`
 
 Process compatibility adapter. Uses the host process unchanged when one exists. In browser and worker realms, exposes a deliberately constrained process facade with FIFO nextTick scheduling, monotonic timing, mutable environment metadata and EventEmitter-style lifecycle events. It does not emulate an OS process.
+### Module: `node.punycode`
+
+**Module:** `node.punycode`
+**Source:** `src/node/punycode.cjs`
+
+Native deprecated Node.js punycode built-in passthrough.
 ### Module: `node.querystring`
 
 **Module:** `node.querystring`
@@ -208,6 +220,12 @@ Native Node.js stream/promises API passthrough. Browser and worker consumers rec
 **Source:** `src/node/string-decoder.cjs`
 
 StringDecoder compatibility subset. Exports incremental decoding helpers for supported text encodings.
+### Module: `node.sys`
+
+**Module:** `node.sys`
+**Source:** `src/node/sys.cjs`
+
+Native deprecated Node.js sys alias passthrough.
 ### Module: `node.test`
 
 **Module:** `node.test`
@@ -250,6 +268,12 @@ Native Node.js tracing category and tracing-session API passthrough.
 **Source:** `src/node/tty.cjs`
 
 Native Node.js tty API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
+### Module: `node.url`
+
+**Module:** `node.url`
+**Source:** `src/node/url.cjs`
+
+Native Node.js URL API passthrough. Browser consumers retain standard URL constructors; Node-specific filesystem and legacy helpers are explicitly unavailable.
 ### Module: `node.util`
 
 **Module:** `node.util`
