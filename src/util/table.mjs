@@ -241,7 +241,7 @@ class ValueColumn {
   get nullCount() { return this.values.reduce((n,v)=>n+(v===null?1:0),0); }
   get missingCount() { return this.values.reduce((n,v)=>n+(v===undefined?1:0),0); }
 
-  toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>v instanceof Date?{__crossjsDate:v.toISOString()}:v===undefined?{__crossjsMissing:true}:typeof v==='number'&&!Number.isFinite(v)?{__crossjsNumber:String(v)}:v) }; }
+  toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>v instanceof Date?{__crossjsDate:v.toISOString()}:v===undefined?{__crossjsMissing:true}:typeof v==='number'&&!Number.isFinite(v)?{__crossjsNumber:String(v)}:typeof v==='bigint'?{__crossjsBigInt:String(v)}:v) }; }
 }
 function inferValueType(values) {
   const types = new Set(values.filter(v=>v!==null&&v!==undefined).map(v=>v instanceof Date?'date':typeof v));
@@ -407,7 +407,7 @@ class Table {
     for (const entry of value.columns) {
       if (!entry || typeof entry.name !== 'string' || columns.has(entry.name)) throw new TypeError('invalid table column entry');
       if (Array.isArray(entry.values)) {
-        const values = entry.values.map(v => v && v.__crossjsDate ? new Date(v.__crossjsDate) : v && v.__crossjsMissing === true ? undefined : v && v.__crossjsNumber ? Number(v.__crossjsNumber) : v);
+        const values = entry.values.map(v => v && v.__crossjsDate ? new Date(v.__crossjsDate) : v && v.__crossjsMissing === true ? undefined : v && v.__crossjsNumber ? Number(v.__crossjsNumber) : v && v.__crossjsBigInt ? BigInt(v.__crossjsBigInt) : v);
         if (Object.prototype.hasOwnProperty.call(NUMERIC_DTYPES, entry.dtype)) columns.set(entry.name, Column.fromJSON({ ...entry, values }, options));
         else columns.set(entry.name, new ValueColumn(values, { name: entry.name, dtype: entry.dtype }));
       } else columns.set(entry.name, Column.fromJSON(entry, options));
