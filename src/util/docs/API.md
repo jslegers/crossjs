@@ -1648,7 +1648,6 @@ Column-oriented table composed of nullable numeric and primitive-value columns. 
 **Source:** `src/util/table.cjs`
 
 Export Arrow-compatible primitive array buffers. This is not Arrow IPC or the C Data Interface. Numeric contiguous columns can be exposed as borrowed views; other layouts are materialized.
-
 ### Module: `util.table`
 
 **Module:** `util.table`
