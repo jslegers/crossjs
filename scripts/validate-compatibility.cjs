@@ -40,11 +40,11 @@ db.features.filter(function (feature) { return feature.domain === 'ecmascript'; 
       throw new Error('Planned feature must not be registered as a root installer: ' + feature.id);
     }
   } else {
-    if (typeof feature.module !== 'string' || !/^src\\/es\\/[a-z0-9-]+\\.cjs$/.test(feature.module)) {
+    if (typeof feature.module !== 'string' || !/^src\/es\/[a-z0-9-]+\.cjs$/.test(feature.module)) {
       throw new Error('Missing or invalid ECMAScript implementation module: ' + feature.id);
     }
     var cjsPath = path.join(__dirname, '..', feature.module);
-    var esmPath = cjsPath.replace(/\\.cjs$/, '.mjs');
+    var esmPath = cjsPath.replace(/\.cjs$/, '.mjs');
     if (!fs.existsSync(cjsPath) || !fs.existsSync(esmPath)) {
       throw new Error('Missing CommonJS or generated ESM implementation: ' + feature.id);
     }
