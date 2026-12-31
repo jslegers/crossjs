@@ -153,13 +153,14 @@ test results.
 - GPU capability detection or backend selection does not mean all operations
   have GPU kernels. Provider presence, device creation, transfers, dispatch
   and readback are separate capabilities.
-- The `crossjs/util` browser root has a narrower runtime export set than
-  its shared `types/util.d.ts` declaration: some declared storage, NDArray
-  and spatial-index symbols are not named exports of
-  `src/util/index-browser.mjs`. Browser TypeScript consumers can therefore
-  receive declarations for symbols that the root runtime import does not
-  provide. A browser-specific declaration target and parity check remain
-  follow-up work.
+- The `crossjs/util` browser root intentionally has a narrower runtime
+  export set than the Node root. Its `browser` package condition now selects
+  `types/util-browser.d.ts`, an explicit 221-symbol declaration surface
+  aligned with `src/util/index-browser.mjs`; the default and Node conditions
+  retain `types/util.d.ts`. The declaration parity test compares the
+  browser declaration's named exports with the generated browser runtime
+  entry point. This is a named-export inventory check, not a full TypeScript
+  semantic or signature-compatibility check.
 - Table/column, spatial, geodesy, I/O and runtime modules have domain-specific
   limitations. Consult [LIMITATIONS.md](./LIMITATIONS.md) before making
   broader compatibility claims.
@@ -175,7 +176,8 @@ For every public API change:
 2. Confirm the symbol is exported by the correct CJS, ESM and conditional
    browser entry points; do not infer parity from the package root alone.
 3. Confirm each conditional runtime target has a matching declaration target
-   whose named exports match that runtime surface.
+   whose named exports match that runtime surface. Keep browser-specific
+   TypeScript resolution configured to include the `browser` condition.
 4. Add or update `@publicApi` JSDoc and regenerate API docs.
 5. Update `compatibility.json` only when the change represents a registry
    feature; use the narrowest accurate status.
