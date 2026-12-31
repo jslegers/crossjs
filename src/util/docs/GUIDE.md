@@ -183,3 +183,16 @@ const lonLat = pipeline.inverse(xy);
 ```
 
 The supported projection methods are `mercator`, `transverse-mercator` and `equirectangular`. This is a focused projection engine, not a complete EPSG registry or a PROJ replacement; datum-grid shifts, arbitrary WKT operation resolution and other projection families remain outside this stage.
+
+
+## Dynamic R-tree
+
+The focused `crossjs/util/rtree` entry provides a dynamic R-tree for two-dimensional axis-aligned bounding boxes. Bounds use `[minX, minY, maxX, maxY]`; zero-width and zero-height boxes are valid. Insertions return immutable handles that can be removed later. `search()` returns all intersecting entries, `collides()` short-circuits on the first intersection, `load()` inserts a batch, and `all()` returns every entry. This index is planar and does not apply geographic wrapping or geodesic distance rules.
+
+```js
+import { RTree } from 'crossjs/util/rtree';
+const index = new RTree({ maxEntries: 9 });
+const feature = index.insert([10, 20, 30, 40], { id: 'feature-1' });
+const visible = index.search([0, 0, 25, 25]);
+index.remove(feature);
+```
