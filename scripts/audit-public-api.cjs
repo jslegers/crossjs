@@ -177,9 +177,16 @@ for (const [name, definition] of Object.entries(pkg.exports || {})) {
   }))).sort();
   const runtimeRequirements = classification.runtimeRequirements || inferRuntime(name, targets.flatMap(function (target) { return target.conditions; }));
   const signals = inspectSignals(implementationFiles);
+  const docSources = new Set(implementationFiles.flatMap(function (file) {
+    return [file, file.replace(/\.mjs$/, '.cjs'), file.replace(/\.js$/, '.cjs')];
+  }));
+  const documentedSymbols = apiDocEntries.filter(function (entry) {
+    return docSources.has(normalizePath(entry.source));
+  }).map(function (entry) { return { kind: entry.kind, name: entry.name, source: entry.source }; });
   const apiReferenceListed = apiDocs.includes('| ' + String.fromCharCode(96) + name + String.fromCharCode(96) + ' |');
   if (!apiReferenceListed) warnings.push(name + ': missing from generated package export table in docs/API.md');
-  if (!typeFiles.length) warnings.push(name + ': no explicit TypeScript declaration target');\n  if (implementationFiles.length && !documentedSymbols.length) warnings.push(name + ': no JSDoc API symbols linked to its implementation targets');
+  if (!typeFiles.length) warnings.push(name + ': no explicit TypeScript declaration target');
+  if (implementationFiles.length && !documentedSymbols.length) warnings.push(name + ': no JSDoc API symbols linked to its implementation targets');
   if (!tests.length) warnings.push(name + ': no test-map association');
   if (!implementationFiles.length && !dataFiles.length) warnings.push(name + ': no resolved implementation or data target');
   if (signals.length) warnings.push(name + ': ' + signals.length + ' placeholder/TODO review signal(s) in public target files');
@@ -200,6 +207,7 @@ for (const [name, definition] of Object.entries(pkg.exports || {})) {
     testFiles: tests,
     testEvidence: tests.length ? 'Mapped test-file association; assertion-level coverage is not inferred.' : 'No mapped test evidence.',
     apiReferenceListed: apiReferenceListed,
+    documentedSymbols: documentedSymbols,
     placeholderSignals: signals
   });
 }
@@ -242,7 +250,8 @@ const rows = entries.map(function (entry) {
   const tests = entry.testFiles.length ? entry.testFiles.map(function (file) { return String.fromCharCode(96) + file + String.fromCharCode(96); }).join('<br>') : '—';
   const runtime = entry.runtimeRequirements.join('<br>');
   const types = entry.typeFiles.length ? entry.typeFiles.map(function (file) { return String.fromCharCode(96) + file + String.fromCharCode(96); }).join('<br>') : '—';
-  const symbols = entry.documentedSymbols.length ? entry.documentedSymbols.map(function (symbol) { return symbol.name; }).join(', ') : '—';\n  const signals = entry.placeholderSignals.length ? entry.placeholderSignals.map(function (signal) {
+  const symbols = entry.documentedSymbols.length ? entry.documentedSymbols.map(function (symbol) { return symbol.name; }).join(', ') : '—';
+  const signals = entry.placeholderSignals.length ? entry.placeholderSignals.map(function (signal) {
     return signal.file + ':' + signal.line + ' (' + signal.signal + ')';
   }).join('<br>') : '—';
   return '| ' + String.fromCharCode(96) + entry.export + String.fromCharCode(96) + ' | ' + entry.status + ' | ' + entry.integrationClass + ' | ' + source + ' | ' + symbols + ' | ' + types + ' | ' + runtime + ' | ' + tests + ' | ' + (entry.reviewRequired ? 'yes' : 'no') + ' | ' + signals + ' |';
