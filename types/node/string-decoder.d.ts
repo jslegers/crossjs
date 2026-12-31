@@ -1,4 +1,4 @@
-export declare class StringDecoder {
+declare class StringDecoder {
   constructor(encoding?: string);
   readonly encoding: string;
   write(buffer: Uint8Array | ArrayBufferView): string;
