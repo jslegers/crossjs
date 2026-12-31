@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:14:27.000Z",
+  "updated_at": "2026-12-31T22:15:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -473,7 +473,7 @@
       "id": "LIB-001",
       "title": "Specify library-level component responsibilities and dependency boundaries",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Top-down contract pass for Level 0: define the four CrossJS components' ownership, public promises, dependency direction, native-first/fallback responsibilities, and cross-component invariants. Documentation/specification only; do not redefine lower-level storage, dtype, array, operation or provider semantics owned by the bottom-up pass.",
       "file_scope": [
@@ -484,18 +484,15 @@
         "Each of the four components has explicit responsibilities, non-goals and externally visible promises.",
         "Cross-component dependency direction and ownership of shared semantics are explicit.",
         "The specification references lower-level contracts rather than duplicating or pre-empting them.",
-        "Middle-layer hand-off points and unresolved decisions are recorded for joint reconciliation."
+        "Middle-layer hand-off points and unresolved decisions are documented for joint reconciliation."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-contract-topdown-20261231-2215",
-        "claimed_at": "2026-12-31T22:15:00Z",
-        "heartbeat_at": "2026-12-31T22:14:27Z",
-        "expires_at": "2026-12-31T23:44:27Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 195
+      "lease": null,
+      "completion": {
+        "commit_sha": "efbef57b94e34b44394b5b0cd69193dc59853868",
+        "verified_on": "5af54cd2834a6236b72dcbd80ee0a2bd1b30fb4b",
+        "ci_run": null,
+        "result": "DRAFT COMPLETE; runtime tests NOT RUN (documentation-only). Joint semantic review and source/package dependency audit remain follow-up work."
       },
-      "completion": null,
       "progress": {
         "summary": "Drafted the Level 0 library boundary specification and linked it from the contract design procedure. Defined ownership, promises, non-goals and dependency direction for all four components; added cross-component invariants, compatibility claim vocabulary, change-review questions and explicit hand-off points for bottom-up reconciliation.",
         "changed_paths": [
@@ -504,6 +501,28 @@
         ],
         "verification": "Fetched both documents back from the shared branch and checked the four component sections and bottom-up hand-off are present. Markdown link targets are existing architecture documents. No runtime tests run: documentation-only contract draft. Joint bottom-up review and source/package dependency audit remain pending."
       }
+    },
+    {
+      "id": "PKG-001",
+      "title": "Specify package, module and runtime-entry contracts",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "LIB-001"
+      ],
+      "scope": "Top-down Level 1 specification of package export resolution, CJS/ESM entry parity, Node/browser/worker conditions, import side effects, native-first/fallback entry behavior, optional providers and unsupported-host reporting. Specification-first; verify package.json and entry points before making any implementation change.",
+      "file_scope": [
+        "docs/PACKAGE-RUNTIME-CONTRACTS.md"
+      ],
+      "acceptance": [
+        "Every supported package entry condition and module format is described from package.json and actual entry points.",
+        "Native passthrough, fallback, optional provider and unsupported-host resolution rules are explicit.",
+        "Import-time side effects and installer boundaries are specified and testable.",
+        "CJS/ESM differences are documented only where source evidence establishes them.",
+        "The spec identifies runtime/export fixtures and exact validation needed before any compatibility claim."
+      ],
+      "lease": null,
+      "completion": null
     }
   ]
 }
