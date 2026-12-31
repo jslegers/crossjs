@@ -372,5 +372,8 @@
   ],
   "node.util.types": [
     "test/node/remaining-subpaths-native-parity.test.mjs"
+  ],
+  "util.series": [
+    "test/util/series.test.mjs"
   ]
 }
