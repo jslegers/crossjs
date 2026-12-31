@@ -228,8 +228,7 @@
         ],
         "contiguous": false,
         "dtype": "float32",
-        "crossjsSupported": false,
-        "reason": "CrossJS NDArray currently requires non-negative strides.",
+        "crossjsSupported": true,
         "readonly": false,
         "overlapping": false
       }
