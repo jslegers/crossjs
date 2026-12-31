@@ -41,7 +41,8 @@ class Tensor {
     const array = NDArray.from(storage, value.shape, {
       dtype: value.dtype,
       offset: value.offset,
-      strides: value.strides
+      strides: value.strides,
+      readonly: value.readonly === true
     });
     return new Tensor(array);
   }
