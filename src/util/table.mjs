@@ -354,7 +354,7 @@ class Table {
     if (typeof delimiter !== 'string' || delimiter.length !== 1) throw new TypeError('delimiter must be one character');
     const quote = (value) => {
       const s = value == null ? '' : value instanceof Date ? value.toISOString() : String(value);
-      return /[\\r\\n\\"]/.test(s) || s.includes(delimiter) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      return /[\r\n"]/.test(s) || s.includes(delimiter) ? '"' + s.replace(/"/g, '""') + '"' : s;
     };
     return [this.names.map(quote).join(delimiter), ...this.toRows().map(row => this.names.map(name => quote(row[name])).join(delimiter))].join(options.lineEnding || '\n');
   }
