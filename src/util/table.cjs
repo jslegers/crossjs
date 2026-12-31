@@ -2,6 +2,7 @@
 
 const { Column } = require('./column.cjs');
 const { NumericStorage } = require('./storage.cjs');
+const { NUMERIC_DTYPES, getDTypeInfo } = require('./dtype.cjs');
 
 function entriesOf(columns) {
   if (columns instanceof Map) return Array.from(columns.entries());
@@ -9,12 +10,7 @@ function entriesOf(columns) {
   return Object.keys(columns).map((name) => [name, columns[name]]);
 }
 
-const ARROW_NUMERIC_DTYPES = Object.freeze({
-  float64: Float64Array, float32: Float32Array,
-  int32: Int32Array, uint32: Uint32Array,
-  int16: Int16Array, uint16: Uint16Array,
-  int8: Int8Array, uint8: Uint8Array, uint8clamped: Uint8ClampedArray
-});
+const ARROW_NUMERIC_DTYPES = NUMERIC_DTYPES;
 function arrowFieldType(column) {
   const dtype = column.dtype;
   if (Object.prototype.hasOwnProperty.call(ARROW_NUMERIC_DTYPES, dtype)) {
@@ -31,8 +27,19 @@ function arrowFieldType(column) {
   }
   throw new TypeError('Arrow buffer interchange does not support column dtype: ' + dtype);
 }
+const ARRAY_BUFFER_BYTE_LENGTH = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get;
+const SHARED_ARRAY_BUFFER_BYTE_LENGTH = typeof SharedArrayBuffer === 'undefined'
+  ? null
+  : Object.getOwnPropertyDescriptor(SharedArrayBuffer.prototype, 'byteLength').get;
+function isArrayBufferLike(value) {
+  try { ARRAY_BUFFER_BYTE_LENGTH.call(value); return true; } catch {}
+  if (SHARED_ARRAY_BUFFER_BYTE_LENGTH) {
+    try { SHARED_ARRAY_BUFFER_BYTE_LENGTH.call(value); return true; } catch {}
+  }
+  return false;
+}
 function arrowBytes(value) {
-  if (value instanceof ArrayBuffer || (typeof SharedArrayBuffer !== 'undefined' && value instanceof SharedArrayBuffer)) return new Uint8Array(value);
+  if (isArrayBufferLike(value)) return new Uint8Array(value);
   if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
   throw new TypeError('Arrow buffers must be ArrayBuffers or typed-array views');
 }
@@ -155,7 +162,7 @@ function arrowDecodeColumn(field, entry, options = {}) {
       const decoded = Array.from(values, (value, i) => nullMask[i] ? null : value);
       return new ValueColumn(decoded, { name: field.name, dtype: 'bigint', readonly: options.readonly === true });
     }
-    const storage = new NumericStorage(dtype === 'uint8clamped' ? new Uint8ClampedArray(values.buffer, values.byteOffset, values.length) : values, { dtype, copy: false, ownership: copy ? 'owned' : 'borrowed', readonly: options.readonly === true });
+    const storage = new NumericStorage(dtype === 'uint8clamped' ? new Uint8ClampedArray(values.buffer, values.byteOffset, values.length) : values, { dtype, copy: false, ownership: copy ? 'owned' : undefined, readonly: options.readonly === true });
     return new Column(storage, { name: field.name, nullMask, readonly: options.readonly === true });
   }
   if (type.name === 'bool') {
@@ -197,6 +204,8 @@ class ValueColumn {
     this.name = options.name || null;
     this.length = this.values.length;
     this.dtype = options.dtype || inferValueType(this.values);
+    getDTypeInfo(this.dtype);
+    this.memoryDomain = 'host'; this.ownership = 'owned';
     this.readonly = options.readonly === true;
   }
   get(i) { if (!Number.isInteger(i)) throw new TypeError('index must be an integer'); const n=i<0?i+this.length:i; if(n<0||n>=this.length) throw new RangeError('index out of range'); return this.values[n]; }

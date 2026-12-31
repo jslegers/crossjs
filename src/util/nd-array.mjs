@@ -1,22 +1,11 @@
 // GENERATED from src/util/nd-array.cjs by scripts/generate-esm.cjs. Do not edit.
 import ____storage from './storage.mjs';
+import ____dtype from './dtype.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 
 const { NumericStorage } = ____storage;
-
-const DTYPES = Object.freeze({
-  float64: Float64Array,
-  float32: Float32Array,
-  int32: Int32Array,
-  uint32: Uint32Array,
-  int16: Int16Array,
-  uint16: Uint16Array,
-  int8: Int8Array,
-  uint8: Uint8Array,
-  uint8clamped: Uint8ClampedArray
-});
-const ARRAY_DTYPES = new Map(Object.entries(DTYPES).map(([name, Type]) => [Type, name]));
+const { NUMERIC_DTYPES: DTYPES, dtypeForTypedArray } = ____dtype;
 
 function normalizeShape(shape) {
   if (!Array.isArray(shape)) throw new TypeError('shape must be an array');
@@ -24,7 +13,9 @@ function normalizeShape(shape) {
     if (!Number.isSafeInteger(dimension) || dimension < 0) throw new RangeError('shape dimensions must be non-negative safe integers');
     return dimension;
   });
-  const size = result.reduce((product, dimension) => product * dimension, 1);
+  // An array with any zero-length axis has no elements, regardless of the
+  // sizes of its other axes; avoid overflowing before reaching that axis.
+  const size = result.includes(0) ? 0 : result.reduce((product, dimension) => product * dimension, 1);
   if (!Number.isSafeInteger(size)) throw new RangeError('array size exceeds the safe integer range');
   return { shape: result, size };
 }
@@ -49,7 +40,8 @@ function inferDtype(data, dtype) {
     return dtype;
   }
   if (data instanceof NumericStorage) return data.dtype;
-  if (ArrayBuffer.isView(data) && ARRAY_DTYPES.has(data.constructor)) return ARRAY_DTYPES.get(data.constructor);
+  const inferred = dtypeForTypedArray(data);
+  if (inferred) return inferred;
   return 'float64';
 }
 function flattenValues(value, output) {
@@ -78,6 +70,16 @@ function linearOffset(index, shape, strides, offset) {
     result += coordinate * strides[axis];
   }
   return result;
+}
+function broadcastStrides(array, targetShape) {
+  const shift = targetShape.length - array.rank;
+  const strides = new Array(targetShape.length);
+  for (let axis = 0; axis < targetShape.length; axis++) {
+    if (axis < shift) { strides[axis] = 0; continue; }
+    const sourceAxis = axis - shift;
+    strides[axis] = array.shape[sourceAxis] === 1 && targetShape[axis] !== 1 ? 0 : array.strides[sourceAxis];
+  }
+  return strides;
 }
 
 /**
@@ -110,6 +112,9 @@ class NDArray {
     this.size = normalized.size;
     this.rank = normalized.shape.length;
     this.readonly = options.readonly === true || storage.readonly;
+    this.memoryDomain = storage.memoryDomain;
+    this.ownership = storage.ownership;
+    this.alignment = storage.alignment;
   }
 
   static from(data, shape, options) {
@@ -118,7 +123,7 @@ class NDArray {
       flattenValues(data, values);
       throw new TypeError('shape is required; pass the intended dimensions explicitly');
     }
-    if (data instanceof NumericStorage) return new NDArray(data, shape, options);
+    if (data instanceof NumericStorage || (ArrayBuffer.isView(data) && !(data instanceof DataView))) return new NDArray(data, shape, options);
     const values = [];
     flattenValues(data, values);
     return new NDArray(values, shape, options);
@@ -169,8 +174,10 @@ class NDArray {
   }
 
   reshape(shape) {
+    const normalized = normalizeShape(shape);
+    if (normalized.size !== this.size) throw new RangeError('reshape must preserve the number of elements');
     if (!this.isContiguous()) throw new TypeError('reshape requires contiguous storage; call copy() first');
-    return new NDArray(this.storage, shape, { dtype: this.dtype, offset: this.offset });
+    return new NDArray(this.storage, normalized.shape, { dtype: this.dtype, offset: this.offset });
   }
 
   transpose(axes) {
@@ -221,7 +228,15 @@ class NDArray {
   }
 
   isContiguous() {
-    return this.strides.every((stride, axis) => stride === makeStrides(this.shape)[axis]);
+    // Empty arrays are contiguous by definition. Singleton axes do not
+    // constrain the stride because advancing along them never changes offset.
+    if (this.size === 0) return true;
+    let expected = 1;
+    for (let axis = this.rank - 1; axis >= 0; axis--) {
+      if (this.shape[axis] > 1 && this.strides[axis] !== expected) return false;
+      expected *= this.shape[axis];
+    }
+    return true;
   }
 
   copy() {
@@ -265,24 +280,26 @@ class NDArray {
     return accumulator;
   }
 
-  _binary(other, operation) {
+  _binary(other, operation, options = {}) {
     if (typeof other !== 'number' && !(other instanceof NDArray)) throw new TypeError('operand must be a number or NDArray');
+    if (!options || typeof options !== 'object' || Array.isArray(options)) throw new TypeError('options must be an object');
     const shape = other instanceof NDArray ? broadcastShape(this.shape, other.shape) : Array.from(this.shape);
-    const left = this.broadcastTo(shape);
-    const right = other instanceof NDArray ? other.broadcastTo(shape) : null;
-    const output = NDArray.zeros(shape, { dtype: 'float64' });
+    // Align strides directly, avoiding temporary broadcast-view allocations.
+    const leftStrides = broadcastStrides(this, shape);
+    const rightStrides = other instanceof NDArray ? broadcastStrides(other, shape) : null;
+    const output = NDArray.zeros(shape, { dtype: options.dtype === undefined ? 'float64' : options.dtype });
     for (let i = 0; i < output.size; i++) {
-      const a = left.data[linearOffset(i, shape, left.strides, left.offset)];
-      const b = right ? right.data[linearOffset(i, shape, right.strides, right.offset)] : other;
+      const a = this.data[linearOffset(i, shape, leftStrides, this.offset)];
+      const b = rightStrides ? other.data[linearOffset(i, shape, rightStrides, other.offset)] : other;
       output.data[i] = operation(a, b);
     }
     return output;
   }
 
-  add(other) { return this._binary(other, (a, b) => a + b); }
-  subtract(other) { return this._binary(other, (a, b) => a - b); }
-  multiply(other) { return this._binary(other, (a, b) => a * b); }
-  divide(other) { return this._binary(other, (a, b) => a / b); }
+  add(other, options) { return this._binary(other, (a, b) => a + b, options); }
+  subtract(other, options) { return this._binary(other, (a, b) => a - b, options); }
+  multiply(other, options) { return this._binary(other, (a, b) => a * b, options); }
+  divide(other, options) { return this._binary(other, (a, b) => a / b, options); }
 
   _reduceAxis(axis, reducer, initial, options = {}) {
     axis = normalizeAxis(axis, this.rank);

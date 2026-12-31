@@ -73,3 +73,52 @@ test('matrix multiplication handles transposed and sliced storage views', () => 
   assert.throws(() => left.matmul(left), RangeError);
   assert.throws(() => left.matmul(NDArray.from([1, 2, 3], [3])), TypeError);
 });
+
+
+test('contiguity ignores singleton-axis strides and permits zero-copy reshape', () => {
+  const values = NDArray.from([1, 2, 3, 4, 5, 6], [2, 1, 3]);
+  const transposed = values.transpose([0, 2, 1]);
+  assert.deepEqual(transposed.shape, [2, 3, 1]);
+  assert.deepEqual(transposed.strides, [3, 1, 3]);
+  assert.equal(transposed.isContiguous(), true);
+  assert.deepEqual(transposed.reshape([6]).toArray(), [1, 2, 3, 4, 5, 6]);
+  assert.equal(NDArray.zeros([2, 0, Number.MAX_SAFE_INTEGER]).isContiguous(), true);
+});
+
+test('zero-sized shapes do not overflow while normalizing later zero axes', () => {
+  const empty = NDArray.zeros([Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, 0]);
+  assert.equal(empty.size, 0);
+  assert.deepEqual(empty.shape, [Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, 0]);
+});
+
+
+test('reshape rejects shapes that do not preserve a view element count', () => {
+  const storage = new Float32Array([1, 2, 3, 4, 5, 6]);
+  const view = new NDArray(storage, [2], { offset: 1, strides: [1] });
+  assert.throws(() => view.reshape([3]), RangeError);
+  assert.deepEqual(view.reshape([2]).toArray(), [2, 3]);
+});
+
+
+test('elementwise operations broadcast strided views without materializing broadcast views', () => {
+  const left = NDArray.from([[1, 2, 3], [4, 5, 6]], [2, 3]).transpose();
+  // The transposed left operand is [3, 2], so the row vector broadcasts
+  // across its two columns (trailing-axis alignment).
+  const right = NDArray.from([10, 20], [1, 2]);
+  assert.deepEqual(left.add(right).toArray(), [[11, 24], [12, 25], [13, 26]]);
+  assert.deepEqual(left.subtract(1).toArray(), [[0, 3], [1, 4], [2, 5]]);
+  const narrowed = left.multiply(2, { dtype: 'float32' });
+  assert.deepEqual(narrowed.toArray(), [[2, 8], [4, 10], [6, 12]]);
+  assert.equal(narrowed.dtype, 'float32');
+  assert.equal(left.add(1).dtype, 'float64');
+  assert.throws(() => left.add(1, { dtype: 'complex64' }), TypeError);
+  assert.throws(() => left.add(1, null), TypeError);
+  assert.throws(() => left.add('1'), TypeError);
+});
+
+test('elementwise broadcasting handles empty dimensions', () => {
+  const empty = NDArray.zeros([0, 3]);
+  const row = NDArray.from([1, 2, 3], [1, 3]);
+  assert.deepEqual(empty.add(row).shape, [0, 3]);
+  assert.equal(empty.add(row).size, 0);
+});

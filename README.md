@@ -276,6 +276,7 @@ CrossJS is deliberately modular and native-first. A feature marked implemented o
 - Node.js compatibility APIs are not a complete replacement for every `node:` module.
 - Web APIs have documented subsets and browser-specific constraints.
 - Utility runtime features such as VirtualFS and the package installer are abstractions, not complete operating-system or npm implementations.
+- SQL database clients, ORMs, query builders, database-server integrations and replication protocols are outside CrossJS scope. The `crossjs/node/sqlite` entry remains solely as a compatibility adapter for Node.js's built-in `node:sqlite` API; it does not bundle a database engine or third-party driver.
 - Imports do not modify globals. Use explicit installers when global installation is desired.
 
 ## Known missing Web-platform features

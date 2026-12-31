@@ -1,14 +1,84 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { NumericStorage } from '../../src/util/storage.mjs';
+import { runInNewContext } from 'node:vm';
+import { NumericStorage, NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType } from '../../src/util/storage.mjs';
 import { Column } from '../../src/util/column.mjs';
 import { NDArray } from '../../src/util/nd-array.mjs';
 import { Table } from '../../src/util/table.mjs';
+
 const require = createRequire(import.meta.url);
 const { Table: commonjsTable } = require('../../src/util/table.cjs');
+const commonjsDType = require('../../src/util/dtype.cjs');
+const commonjsStorage = require('../../src/util/storage.cjs');
 const { Column: commonjsColumn } = require('../../src/util/column.cjs');
 const { NDArray: commonjsNDArray } = require('../../src/util/nd-array.cjs');
+
+test('canonical dtype registry is shared by storage and NDArray', () => {
+  assert.equal(NumericStorage.from(new Uint16Array([1])).dtype, 'uint16');
+  const typed = new Int16Array([1]);
+  const inferred = NDArray.from(typed, [1]);
+  assert.equal(inferred.dtype, 'int16');
+  assert.equal(inferred.data, typed);
+  assert.equal(dtypeForTypedArray(new Uint8ClampedArray(1)), 'uint8clamped');
+  assert.equal(inferNumericDType(new Float32Array(1)), 'float32');
+  assert.equal(isNumericDType('float64'), true);
+  assert.equal(isNumericDType('string'), false);
+  assert.equal(getDTypeInfo('uint16').bytesPerElement, 2);
+  assert.equal(DTYPE_INFO.boolean.kind, 'boolean');
+  assert.throws(() => getDTypeInfo('not-a-dtype'), /unsupported dtype/);
+  assert.equal(Object.isFrozen(NUMERIC_DTYPES), true);
+  assert.equal(Object.isFrozen(DTYPE_INFO), true);
+  assert.equal(commonjsDType.getDTypeInfo('int32').bytesPerElement, 4);
+  assert.equal(commonjsStorage.getDTypeInfo, commonjsDType.getDTypeInfo);
+  assert.equal(commonjsStorage.NUMERIC_DTYPES, commonjsDType.NUMERIC_DTYPES);
+  assert.equal(commonjsDType.dtypeForTypedArray(new BigInt64Array(1)), undefined);
+  const foreign = runInNewContext('new Int16Array([7, 8])');
+  assert.equal(dtypeForTypedArray(foreign), 'int16');
+  assert.equal(inferNumericDType(foreign), 'int16');
+  assert.equal(commonjsDType.dtypeForTypedArray(foreign), 'int16');
+  assert.equal(NDArray.from(foreign, [2]).dtype, 'int16');
+  assert.deepEqual(NDArray.from(foreign, [2]).toArray(), [7, 8]);
+  const foreignStorage = new NumericStorage(foreign);
+  assert.equal(foreignStorage.dtype, 'int16');
+  assert.equal(foreignStorage.ownership, 'owned');
+  assert.deepEqual(Array.from(foreignStorage.data), [7, 8]);
+});
+
+test('storage, NDArray and columns expose consistent memory-domain and ownership metadata', () => {
+  const buffer = new SharedArrayBuffer(16);
+  const storage = new NumericStorage(buffer, { dtype: 'float32' });
+  const array = new NDArray(storage, [4]);
+  const column = Column.fromNDArray(array);
+  assert.equal(storage.memoryDomain, 'shared');
+  assert.equal(array.memoryDomain, 'shared');
+  assert.equal(column.memoryDomain, 'shared');
+  assert.equal(storage.ownership, 'shared');
+  assert.equal(array.ownership, 'shared');
+  assert.equal(column.ownership, 'shared');
+  assert.equal(storage.contiguous, true);
+  assert.equal(storage.alignment, true);
+  assert.equal(array.alignment, true);
+  assert.equal(array.isContiguous(), true);
+  const ordinary = new NumericStorage(new Float64Array([1]));
+  assert.equal(ordinary.memoryDomain, 'host');
+  assert.equal(ordinary.ownership, 'borrowed');
+  const owned = NumericStorage.allocate(2, { dtype: 'int32' });
+  assert.equal(new NumericStorage(owned).ownership, 'owned');
+  assert.equal(new NumericStorage(owned, { copy: true }).ownership, 'owned');
+});
+
+test('NumericStorage honors copy for raw buffers and reports ownership accurately', () => {
+  const source = new ArrayBuffer(8);
+  new Float64Array(source)[0] = 4;
+  const borrowed = new NumericStorage(source, { dtype: 'float64' });
+  const copied = new NumericStorage(source, { dtype: 'float64', copy: true });
+  assert.equal(borrowed.buffer, source);
+  assert.notEqual(copied.buffer, source);
+  assert.equal(borrowed.ownership, 'borrowed');
+  assert.equal(copied.ownership, 'owned');
+  assert.equal(copied.data[0], 4);
+});
 
 test('NumericStorage wraps typed arrays without copying and clones explicitly',()=>{
  const source=new Float32Array([1,2,3]),storage=new NumericStorage(source);
@@ -435,4 +505,27 @@ test('legacy logical Arrow projection remains available but is explicitly distin
   const table = Table.fromRows([{ x: 1 }, { x: 2 }]);
   assert.equal(table.toArrowData().format, 'crossjs.arrow-data');
   assert.equal(table.toArrowBuffers().format, 'crossjs.arrow-buffer-table');
+});
+
+
+test('Arrow buffer import accepts cross-realm ArrayBuffer and SharedArrayBuffer inputs', () => {
+  const { runInNewContext } = require('node:vm');
+  const foreignArrayBuffer = runInNewContext('new ArrayBuffer(4)');
+  new Int32Array(foreignArrayBuffer)[0] = 37;
+  const descriptor = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 1,
+    schema: { fields: [{ name: 'value', nullable: false, type: { name: 'int', bitWidth: 32, signed: true } }] },
+    columns: [{ name: 'value', length: 1, offset: 0, nullCount: 0, buffers: [null, foreignArrayBuffer] }]
+  };
+  assert.deepEqual(Table.fromArrowBuffers(descriptor).column('value').toArray(), [37]);
+
+  if (typeof SharedArrayBuffer !== 'undefined') {
+    const foreignShared = runInNewContext('new SharedArrayBuffer(4)');
+    new Int32Array(foreignShared)[0] = 91;
+    descriptor.columns[0].buffers[1] = foreignShared;
+    assert.deepEqual(Table.fromArrowBuffers(descriptor).column('value').toArray(), [91]);
+    const imported = Table.fromArrowBuffers(descriptor).column('value');
+    assert.equal(imported.memoryDomain, 'shared');
+    assert.equal(imported.ownership, 'shared');
+  }
 });
