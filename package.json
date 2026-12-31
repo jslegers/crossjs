@@ -82,7 +82,7 @@
     "test:coverage": "c8 npm test",
     "test:quality": "npm run lint && npm run test:api && npm run test:traceability && npm run test:coverage",
     "setup:hooks": "node scripts/setup-hooks.cjs",
-    "test:traceability": "node scripts/check-traceability.cjs && node scripts/audit-public-api.cjs && node --test test/scripts/audit-public-api.test.cjs && node --test test/scripts/audit-runtime-export-parity.test.cjs && node --test test/scripts/audit-declaration-runtime-parity.test.cjs && node scripts/audit-runtime-export-parity.cjs && node scripts/audit-declaration-runtime-parity.cjs",
+    "test:traceability": "node scripts/audit-audit-integrity.cjs && node --test test/scripts/audit-audit-integrity.test.cjs && node scripts/check-traceability.cjs && node scripts/audit-public-api.cjs && node --test test/scripts/audit-public-api.test.cjs && node --test test/scripts/audit-runtime-export-parity.test.cjs && node --test test/scripts/audit-declaration-runtime-parity.test.cjs && node scripts/audit-runtime-export-parity.cjs && node scripts/audit-declaration-runtime-parity.cjs",
     "docs:web": "node scripts/web/generate-api-docs.mjs",
     "verify:web": "npm run docs:web && npm run test:web",
     "report:web:compat": "npm run build:urlpattern-polyfill && node scripts/web/compat-report.mjs",
@@ -133,7 +133,9 @@
     "test:api:browser": "node browser-tests/api-export-parity.mjs",
     "test:api:browser:chromium": "node browser-tests/api-export-parity.mjs chromium",
     "test:api:browser:firefox": "node browser-tests/api-export-parity.mjs firefox",
-    "test:api:browser:webkit": "node browser-tests/api-export-parity.mjs webkit"
+    "test:api:browser:webkit": "node browser-tests/api-export-parity.mjs webkit",
+    "audit:integrity": "node scripts/audit-audit-integrity.cjs",
+    "test:external-runtime": "node --test test/util/ml-transformersjs-runtime.test.mjs test/util/arrow-apache-arrow-runtime.test.mjs test/util/tensor-interoperability-conformance.test.mjs"
   },
   "engines": {
     "node": ">=18"
