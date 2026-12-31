@@ -10,7 +10,7 @@ const lockJSON = JSON.parse(readFileSync(root + 'vendor/package-lock.json', 'utf
 
 test('CrossJS runtime has no required third-party dependencies', () => {
     assert.deepEqual(packageJSON.dependencies || {}, {});
-    assert.match(packageJSON.engines?.node || '', />=\\s*18/);
+    assert.match(packageJSON.engines?.node || '', />=\s*18/);
 });
 
 test('vendor dependencies remain isolated in a private staging package', () => {
