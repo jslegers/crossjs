@@ -207,6 +207,11 @@ export declare class NDArray {
   reshape(shape: number[]): NDArray; transpose(axes?: number[]): NDArray;
   slice(axis: number, start?: number, end?: number, step?: number): NDArray;
   broadcastTo(shape: number[]): NDArray; isContiguous(): boolean; copy(): NDArray;
+  map(callback: (value: number, index: number) => number, options?: { dtype?: NDArrayDType }): NDArray;
+  reduce(callback: (accumulator: number, value: number, index: number) => number, initialValue?: number): number;
+  add(other: number | NDArray): NDArray; subtract(other: number | NDArray): NDArray;
+  multiply(other: number | NDArray): NDArray; divide(other: number | NDArray): NDArray;
+  sum(): number; mean(): number; min(): number; max(): number;
   toArray(): number | number[];
 }
 
