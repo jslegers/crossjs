@@ -294,3 +294,8 @@ Neither Python framework is a CrossJS dependency. The ordinary Node test suite c
 ### NDArray indexed extraction
 
 The current NDArray indexing increment includes `take(indices, axis?)`. With no axis, it indexes the logical C-order flattened array; with an axis, it replaces that axis with the shape of the index input. Scalar, nested rectangular arrays, typed arrays and NDArray index inputs are accepted. Negative indices are normalized against the selected dimension. Results are materialized into independent contiguous storage; source views (including transposed and negative-stride views) are read in logical order. This is indexed extraction, not full NumPy advanced-indexing parity: boolean masks, mixed basic/advanced index tuples, index broadcasting and in-place scatter assignment are not included. The companion `takeAlongAxis(indices, axis)` gathers one value per output coordinate and requires matching rank and matching non-selected dimensions, following NumPy's `take_along_axis` shape contract.
+
+
+### Tabular labels and index boundary
+
+The native `TableIndex` preserves ordered row labels and duplicates independently of positional row access. Pandas-style label selection is explicit (`Table.loc(label)` returns all matches); `row(position)` and `get(position, column)` remain positional. Full index alignment, hierarchical/MultiIndex semantics, index joins and pandas Series alignment remain planned rather than implied by this initial index contract.
