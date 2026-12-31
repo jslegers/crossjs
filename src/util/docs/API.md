@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 162.
+Public API entries: 164.
 
 ### Function: `decompressBzip2`
 
@@ -1588,12 +1588,28 @@ Standalone object utilities.
 **Source:** `src/util/protobufjs.cjs`
 
 ProtobufJS-compatible Protocol Buffers runtime exposed through CrossJS utilities.
+
+### Class: `Quadtree`
+
+**Module:** `util.quadtree`
+**Source:** `src/util/quadtree.cjs`
+
+A bounded two-dimensional point quadtree. Coordinates are finite numbers; bounds are [minX, minY, maxX, maxY].
+
 ### Module: `util.random`
 
 **Module:** `util.random`
 **Source:** `src/util/random.cjs`
 
 Standalone random utilities.
+
+### Class: `RTree`
+
+**Module:** `util.rtree`
+**Source:** `src/util/rtree.cjs`
+
+Dynamic two-dimensional R-tree for axis-aligned bounding boxes. Bounds are [minX, minY, maxX, maxY].
+
 ### Module: `util.storage`
 
 **Module:** `util.storage`
