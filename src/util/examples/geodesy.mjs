@@ -11,3 +11,13 @@ if (Math.abs(restored[0] - position[0]) > 1e-9 || Math.abs(restored[1] - positio
 }
 if (wkt.type !== 'GEOGCRS' || CRS.WGS84.code !== '4326') throw new Error('CRS/WKT example failed');
 console.log({ ecef, restored, wktType: wkt.type });
+
+import { createUTMProjection, createTransformPipeline } from '../geodesy.mjs';
+const utm31 = createUTMProjection(31);
+const pipeline = createTransformPipeline([utm31]);
+const projected = pipeline.forward([4.3517, 50.8503]);
+const unprojected = pipeline.inverse(projected);
+if (Math.abs(unprojected[0] - 4.3517) > 1e-7 || Math.abs(unprojected[1] - 50.8503) > 1e-7) {
+  throw new Error('UTM projection pipeline round-trip failed');
+}
+console.log({ utm31: projected, unprojected });
