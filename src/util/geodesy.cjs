@@ -1,9 +1,9 @@
 'use strict';
 
 /**
+ * Dependency-free geodesy, coordinate reference metadata and WKT utilities.
  * @publicApi
  * @module util.geodesy
- * Dependency-free geodesy, coordinate reference metadata and WKT utilities.
  */
 
 const WGS84 = Object.freeze({ name: 'WGS 84', semiMajorAxis: 6378137, inverseFlattening: 298.257223563 });
