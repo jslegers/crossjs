@@ -89,7 +89,7 @@ class NDArray {
     this.dtype = dtype;
     this.size = normalized.size;
     this.rank = normalized.shape.length;
-    this.readonly = options.readonly === true;
+    this.readonly = options.readonly === true || storage.readonly;
   }
 
   static from(data, shape, options) {
