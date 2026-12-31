@@ -48,3 +48,7 @@ Priorities determine audit order, not implementation status or conformance level
 3. Fix the highest-impact behavioral gaps, starting with Abort, Streams, Fetch and URL.
 4. Expand Blob/File, FormData, Text Encoding and structured-clone behavior against their normative tests.
 5. Regenerate this document and compatibility reports whenever canonical metadata changes.
+
+## TypeScript declaration boundary
+
+The foundational `crossjs/web/polyfills/*` subpaths (Text Encoding, Abort, Fetch, Streams, URL, Blob/File and FormData) have explicit module declarations and compile-time contract fixtures. Their declarations are resolved through the same conditional/wildcard package-export map used by consumers and are checked by `npm run test:types`. This is not a declaration-parity claim for every `crossjs/web/*` adapter or a claim of full WHATWG API parity; broader Web entry points remain separately scoped.
