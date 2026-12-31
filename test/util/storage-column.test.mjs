@@ -276,3 +276,88 @@ test('CommonJS NDArray matrix multiplication validates rank and dimensions',()=>
  assert.throws(()=>left.matmul(A.from([1,2,3,4],[2,2])),/do not align/);
  assert.deepEqual(A.from([4],[]).toArray(),4);
 });
+
+
+test('Arrow buffer tables preserve primitive schemas, nulls and UTF-8 values in ESM and CJS', () => {
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const source = T.fromRows([
+      { id: 7, name: 'Ada 🧮', active: true, score: NaN, when: new Date('2024-01-02T03:04:05.000Z'), big: -9n },
+      { id: null, name: null, active: null, score: null, when: null, big: null },
+      { id: 9, name: 'Zoë', active: false, score: 2.5, when: new Date('2025-06-07T08:09:10.000Z'), big: 12n }
+    ], { dtypes: { id: 'int32' } });
+    const arrow = source.toArrowBuffers();
+    assert.equal(arrow.format, 'crossjs.arrow-buffer-table', label);
+    assert.equal(arrow.version, 1, label);
+    assert.equal(arrow.rowCount, 3, label);
+    assert.deepEqual(arrow.schema.fields.map(field => field.name), ['id', 'name', 'active', 'score', 'when', 'big'], label);
+    assert.deepEqual(arrow.schema.fields.map(field => field.type.name), ['int', 'utf8', 'bool', 'floatingpoint', 'timestamp', 'int'], label);
+    assert.equal(arrow.columns[0].nullCount, 1, label);
+    assert.equal(arrow.columns[1].nullCount, 1, label);
+    assert.equal(arrow.columns[2].nullCount, 1, label);
+    assert.equal(arrow.columns[3].nullCount, 1, label);
+    assert.equal(arrow.columns[4].nullCount, 1, label);
+    assert.equal(arrow.columns[5].nullCount, 1, label);
+    const restored = T.fromArrowBuffers(arrow);
+    assert.deepEqual(restored.column('id').toArray(), [7, null, 9], label);
+    assert.deepEqual(restored.column('name').toArray(), ['Ada 🧮', null, 'Zoë'], label);
+    assert.deepEqual(restored.column('active').toArray(), [true, null, false], label);
+    assert.ok(Number.isNaN(restored.get(0, 'score')), label);
+    assert.equal(restored.get(1, 'score'), null, label);
+    assert.deepEqual(restored.column('when').toArray().map(value => value?.toISOString() ?? null), [
+      '2024-01-02T03:04:05.000Z', null, '2025-06-07T08:09:10.000Z'
+    ], label);
+    assert.deepEqual(restored.column('big').toArray(), [-9n, null, 12n], label);
+  }
+});
+
+test('Arrow buffer export borrows contiguous numeric storage and materializes strided or copied data', () => {
+  const source = Column.from([10, 20, 30, 40], { dtype: 'int32', name: 'value' });
+  const table = Table.fromColumns({ value: source });
+  const borrowed = table.toArrowBuffers();
+  assert.equal(borrowed.columns[0].copyBehavior, 'borrowed-view');
+  assert.equal(borrowed.columns[0].buffers[1].buffer, source.storage.buffer);
+  const copied = table.toArrowBuffers({ copy: true });
+  assert.equal(copied.columns[0].copyBehavior, 'materialized');
+  assert.notEqual(copied.columns[0].buffers[1].buffer, source.storage.buffer);
+  const strided = Table.fromColumns({ value: source.slice(0, 4, 2) }).toArrowBuffers();
+  assert.equal(strided.columns[0].copyBehavior, 'materialized');
+  assert.deepEqual(Array.from(new Int32Array(strided.columns[0].buffers[1].buffer)), [10, 30]);
+});
+
+test('Arrow buffer import supports array offsets and copies on request', () => {
+  const values = new Int32Array([90, 1, 2, 3, 80]);
+  const validity = new Uint8Array([0b00001110]);
+  const descriptor = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 3,
+    schema: { fields: [{ name: 'v', nullable: true, type: { name: 'int', bitWidth: 32, signed: true } }] },
+    columns: [{ name: 'v', length: 3, offset: 1, nullCount: 1, buffers: [validity, new Uint8Array(values.buffer)] }]
+  };
+  const borrowed = Table.fromArrowBuffers(descriptor);
+  assert.deepEqual(borrowed.column('v').toArray(), [1, 2, 3]);
+  assert.equal(borrowed.column('v').storage.buffer, values.buffer);
+  const copied = Table.fromArrowBuffers(descriptor, { copy: true });
+  assert.notEqual(copied.column('v').storage.buffer, values.buffer);
+});
+
+test('Arrow buffer import rejects malformed descriptors, validity and offsets', () => {
+  assert.throws(() => Table.fromArrowBuffers({ format: 'crossjs.arrow-data', version: 1 }), /invalid Arrow buffer-table/);
+  const base = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 1,
+    schema: { fields: [{ name: 'v', nullable: true, type: { name: 'int', bitWidth: 32, signed: true } }] },
+    columns: [{ name: 'v', length: 1, offset: 0, nullCount: 0, buffers: [new Uint8Array(0), new Uint8Array(4)] }]
+  };
+  assert.throws(() => Table.fromArrowBuffers(base), /validity bitmap is too short/);
+  const badCount = structuredClone(base);
+  badCount.columns[0].buffers[0] = null;
+  badCount.columns[0].nullCount = 1;
+  assert.throws(() => Table.fromArrowBuffers(badCount), /nullCount does not match/);
+  const badLength = structuredClone(base);
+  badLength.columns[0].length = 2;
+  assert.throws(() => Table.fromArrowBuffers(badLength), /column length does not match/);
+});
+
+test('legacy logical Arrow projection remains available but is explicitly distinct from buffers', () => {
+  const table = Table.fromRows([{ x: 1 }, { x: 2 }]);
+  assert.equal(table.toArrowData().format, 'crossjs.arrow-data');
+  assert.equal(table.toArrowBuffers().format, 'crossjs.arrow-buffer-table');
+});
