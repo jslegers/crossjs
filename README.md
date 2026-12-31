@@ -22,6 +22,111 @@ Node.js 18 or newer is supported. Optional transports are loaded only when neede
 
 The shared data, memory, compute-backend and ML interoperability direction is documented in the [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). It builds on the existing utility data and GPU APIs; the roadmap clearly distinguishes implemented capabilities from planned work.
 
+### Shared compute, data and interoperability architecture
+
+CrossJS is evolving beyond a compatibility library into a general-purpose JavaScript interoperability and high-performance computing infrastructure. Its goal is to provide shared numerical and data foundations for geospatial applications, scientific computing, machine learning, data visualization and 3D graphics.
+
+The central design principle is **one canonical data model, multiple interoperable execution backends**. Arrays, tensors, columns, images and geometry should share storage and metadata wherever possible. A dataset loaded for spatial processing should also be usable by numerical analysis, ML inference and visualization without repeated conversions or copies. Zero-copy is promised only where the underlying memory domains and runtimes genuinely permit it; all other copy, transfer and readback boundaries must be explicit and measurable.
+
+CrossJS owns its canonical data types, memory semantics and execution contracts. NumPy, PyTorch, TensorFlow.js, ONNX Runtime, Apache Arrow, Zarr, Three.js, Cesium, D3 and similar ecosystems are optional interoperability targets—not required architectural dependencies.
+
+#### 1. Unified numerical and ML data types
+
+Build on the existing `NDArray`, `NumericStorage`, `Column` and `Table` foundations and evolve a coherent family of interoperable data structures:
+
+| Data type | Applications |
+|---|---|
+| `Tensor` | Machine learning, neural networks and accelerated computation |
+| `NDArray` | Numerical computing, imagery and scientific data |
+| `DataFrame` / `Series` | Tabular data, feature engineering and analytics |
+| `SparseArray` / `SparseTensor` | Graphs, large matrices and machine learning |
+| `RaggedTensor` | Variable-length sequences and point clouds |
+| `ImageTensor` | Computer vision and raster processing |
+| `LabeledArray` | Multidimensional scientific and geospatial data |
+| `GeometryBuffer` | Rendering, meshes and spatial computation |
+
+The dtype model should cover floating-point, integer, boolean and complex values, plus categorical, nullable and variable-width data where appropriate. Candidate numeric dtypes include float16, bfloat16, float32, float64, signed and unsigned integer widths, bool, complex64 and complex128. A dtype being registered does not imply every storage provider or backend supports it; representation, casting, promotion and backend capabilities must be explicit.
+
+Interoperability targets include NumPy, PyTorch, TensorFlow.js, ONNX, Apache Arrow and Zarr. Adapters must document whether they share a view, borrow memory, convert or copy.
+
+#### 2. Pluggable acceleration infrastructure
+
+CrossJS exposes one numerical and data API over a backend registry and execution planner. The planner considers operation and dtype support, workload size, memory location, device availability, transfer costs and caller constraints. It should begin deterministic and explainable, with adaptive selection introduced only when repeatable benchmarks justify it.
+
+| Backend | Primary responsibility |
+|---|---|
+| JavaScript | Universal fallback and correctness reference |
+| WebAssembly | CPU kernels, SIMD and memory-aware native-style execution |
+| WebGPU | General-purpose GPU compute, compute shaders and device-resident buffers |
+| WebGL | Graphics and shader-based workloads; not the primary general-purpose compute interface |
+| Node.js native | Optional platform-specific acceleration where installed and available |
+
+Backends are providers behind shared contracts—not features embedded in GIS classes. GPU availability must never be required for correctness, and a backend should not be selected when transfer overhead outweighs the workload.
+
+#### 3. Shared memory and zero-copy interoperability
+
+A provider-neutral memory model should support:
+
+- Typed-array and ArrayBuffer-backed memory.
+- SharedArrayBuffer and worker sharing or transfer.
+- WebAssembly linear memory, including view invalidation after memory growth.
+- GPU buffers and device-resident arrays.
+- Columnar, chunked and lazy storage.
+- Views, slicing, memory pools and eventual copy-on-write where semantics can be guaranteed.
+
+Storage descriptors should define dtype, shape/strides/offset where applicable, memory domain, provider, ownership, mutability, lifetime, synchronization and copy/transfer policy. CPU memory, WASM memory and GPU resources have different access and lifetime rules: a GPU buffer is not a synchronously indexable typed array, and device readback must be explicit. The objective is to share the same logical dataset across GIS, numerical, ML and visualization workflows while exposing every unavoidable materialization or transfer.
+
+#### 4. Machine-learning and scientific-computing interoperability
+
+The initial objective is not to recreate a complete ML framework. It is to establish reusable foundations and integration points:
+
+- Tensor operations, broadcasting and automatic-differentiation extension points.
+- Linear algebra, convolution, FFT and statistical operations.
+- CPU/GPU execution, batching and model input/output adapters.
+- ONNX model and inference-runtime interoperability.
+- Image and geospatial tensor processing.
+- Dataset pipelines, chunking and lazy evaluation.
+
+This foundation can support browser-based ML, computer vision, spatial AI and scientific visualization without coupling CrossJS to a particular framework.
+
+#### 5. Visualization built directly on shared data
+
+Visualization should consume the same logical arrays and geometry buffers used by numerical and ML operations. This enables GPU-accelerated point-cloud rendering, large-geometry filtering, terrain and raster transformations, ML-assisted geospatial imagery analysis, GPU styling and instanced rendering. Streaming and progressive visualization should operate on chunks and partitions rather than requiring complete dataset copies.
+
+Rendering APIs remain responsible for graphics resources and synchronization; numerical APIs remain responsible for logical values and operation semantics. Their bridge must make resource lifetime, formats and transfer behavior explicit.
+
+#### Architectural layers
+
+The overall architecture is organized around these responsibilities while retaining CrossJS's existing four top-level components (`es`, `node`, `web` and `util`):
+
+| Layer | Responsibility |
+|---|---|
+| Core | Runtime, memory, typed data and workers |
+| Math | Numerical operations, linear algebra and statistics |
+| Data | Arrays, tensors, tables, sparse and chunked storage |
+| Compute | JavaScript, WASM, WebGL, WebGPU and native backends |
+| Geometry | Computational geometry, meshes and topology |
+| Spatial | CRS, projections, geodesy and spatial indexes |
+| ML interoperability | Tensor formats, model adapters and inference integration |
+| Visualization | Scene graphs, cameras, layers, styling and interaction |
+| Adapters | Cesium, Luciad, D3, Three.js and other ecosystems |
+| I/O | Arrow, Parquet, GeoJSON, glTF, Zarr, GeoTIFF and more |
+
+These are architectural layers, not a requirement to create ten new top-level packages. Shared implementations belong primarily under `src/util`; browser- and Node-specific bindings belong in `src/web` and `src/node`.
+
+#### Roadmap and implementation status
+
+1. **Dtype and storage contracts:** canonical dtype metadata, ownership/lifetime rules and explicit copy/borrow/share behavior.
+2. **Backend registry and planner:** capability declarations, deterministic selection, explainable fallback and profiling.
+3. **Shared data composition:** align NDArray, Tensor, columns and tables around common storage; introduce sparse and ragged primitives.
+4. **Kernel acceleration:** move selected numerical, image and geometry kernels behind backend contracts; add WASM SIMD and WebGPU incrementally.
+5. **Scientific and ML adapters:** add labeled/image data and optional Arrow, Zarr, NumPy, PyTorch, TensorFlow.js and ONNX integrations.
+6. **Geometry and visualization convergence:** connect geometry, spatial/raster operations, glTF and rendering to shared storage and device resources.
+7. **Advanced execution:** evaluate autodiff, distributed/chunk scheduling, native acceleration and adaptive planning against real workloads.
+
+This is a target architecture and roadmap, not a claim that every listed data type, backend, adapter or capability is already implemented. Existing APIs and tested behavior remain the source of truth; consult the [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md), [feature registry](FEATURES.md), [API reference](docs/API.md) and [limitations](docs/LIMITATIONS.md) for current status and boundaries. Every implementation milestone should include CJS/ESM parity, declarations, tests, documentation and reproducible performance evidence.
+
+
 
 The maintained implementation tree and the published package use the same four-part structure:
 
