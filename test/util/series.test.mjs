@@ -2,15 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { Series } from '../../src/util/series.mjs';
+import { Series as PackageSeries } from 'crossjs/util/series';
+import { Series as RootSeries } from 'crossjs/util';
 import { TableIndex } from '../../src/util/table.mjs';
 import * as utilNamespace from '../../src/util/index.mjs';
 import * as browserUtilNamespace from '../../src/util/index-browser.mjs';
 
 const require = createRequire(import.meta.url);
 const { Series: CjsSeries } = require('../../src/util/series.cjs');
+const { Series: PackageCjsSeries } = require('crossjs/util/series');
 const commonjsUtil = require('../../src/util/index.cjs');
 
 test('Series is exported consistently from ESM, browser and CommonJS utility namespaces', () => {
+  assert.equal(PackageSeries, Series);
+  assert.equal(RootSeries, Series);
+  assert.equal(PackageCjsSeries, CjsSeries);
   assert.equal(utilNamespace.Series, Series);
   assert.equal(browserUtilNamespace.Series, Series);
   assert.equal(commonjsUtil.Series, CjsSeries);
@@ -51,6 +57,14 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
     assert.equal(result.nullCount, 1);
     assert.equal(result.missingCount, 1);
     assert.throws(() => new SeriesClass([1, 2], { index: ['x', 'x'] }).add(new SeriesClass([3], { index: ['x'] })), /unique labels/);
+  });
+
+  test(label + ': Series supports primitive string and missing values', () => {
+    const series = new SeriesClass(['alpha', null, undefined], { index: ['a', 'b', 'c'] });
+    assert.deepEqual(series.toArray(), ['alpha', null, undefined]);
+    assert.equal(series.nullCount, 1);
+    assert.equal(series.missingCount, 1);
+    assert.deepEqual(series.map(value => typeof value === 'string' ? value.toUpperCase() : value).toArray(), ['ALPHA', null, undefined]);
   });
 
   test(label + ': Series scalar arithmetic and JSON round-trip retain schema', () => {
