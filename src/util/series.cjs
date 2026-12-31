@@ -8,13 +8,14 @@ function labelKey(value) {
   if (value instanceof Date) return 'date:' + value.getTime();
   return typeof value + ':' + String(value);
 }
-function assertUnique(index) {
-  const seen = new Set();
-  for (const label of index) {
+function groupPositions(labels) {
+  const groups = new Map();
+  labels.forEach((label, position) => {
     const key = labelKey(label);
-    if (seen.has(key)) throw new TypeError('index alignment requires unique labels');
-    seen.add(key);
-  }
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(position);
+  });
+  return groups;
 }
 /**
  * One-dimensional labelled data backed by the shared Column and TableIndex
@@ -111,22 +112,51 @@ class Series {
 
   _binary(other, operation, options = {}) {
     if (other instanceof Series) {
-      assertUnique(this.index);
-      assertUnique(other.index);
-      const labels = this.index.toArray();
-      const seen = new Set(labels.map(labelKey));
-      for (const label of other.index) {
-        const key = labelKey(label);
-        if (!seen.has(key)) { seen.add(key); labels.push(label); }
+      const leftLabels = this.index.toArray();
+      const rightLabels = other.index.toArray();
+      const sameIndex = leftLabels.length === rightLabels.length
+        && leftLabels.every((label, position) => labelKey(label) === labelKey(rightLabels[position]));
+      const labels = [];
+      const values = [];
+      const appendPair = (leftPosition, rightPosition, label) => {
+        const a = this._column.get(leftPosition), b = other._column.get(rightPosition);
+        labels.push(label);
+        values.push(a === undefined || b === undefined ? undefined
+          : a === null || b === null ? null : operation(a, b));
+      };
+
+      if (sameIndex) {
+        // pandas pairs values positionally when the complete indexes are equal,
+        // including duplicate labels.
+        for (let i = 0; i < leftLabels.length; i++) appendPair(i, i, leftLabels[i]);
+      } else {
+        // Otherwise alignment is an outer join. Duplicate labels form the
+        // Cartesian product of their matching positions, as in pandas Index.join.
+        const leftGroups = groupPositions(leftLabels);
+        const rightGroups = groupPositions(rightLabels);
+        for (const [key, leftPositions] of leftGroups) {
+          const rightPositions = rightGroups.get(key);
+          if (!rightPositions) {
+            for (const leftPosition of leftPositions) {
+              labels.push(leftLabels[leftPosition]);
+              values.push(undefined);
+            }
+            continue;
+          }
+          for (const leftPosition of leftPositions) {
+            for (const rightPosition of rightPositions) {
+              appendPair(leftPosition, rightPosition, leftLabels[leftPosition]);
+            }
+          }
+        }
+        for (const [key, rightPositions] of rightGroups) {
+          if (leftGroups.has(key)) continue;
+          for (const rightPosition of rightPositions) {
+            labels.push(rightLabels[rightPosition]);
+            values.push(undefined);
+          }
+        }
       }
-      const left = new Map(this.index.toArray().map((label, i) => [labelKey(label), this._column.get(i)]));
-      const right = new Map(other.index.toArray().map((label, i) => [labelKey(label), other._column.get(i)]));
-      const values = labels.map(label => {
-        const key = labelKey(label), a = left.has(key) ? left.get(key) : undefined, b = right.has(key) ? right.get(key) : undefined;
-        if (a === undefined || b === undefined) return undefined;
-        if (a === null || b === null) return null;
-        return operation(a, b);
-      });
       const dtype = options.dtype || (isNumericDType(this.dtype) && isNumericDType(other.dtype)
         ? promoteNumericDTypes(this.dtype, other.dtype) : undefined);
       return new Series(values, { index: new TableIndex(labels, { name: this.index.name }), name: this.name === other.name ? this.name : null, dtype });
