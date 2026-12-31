@@ -269,13 +269,13 @@ export declare class Column {
   constructor(storage: NumericStorage | NumericTypedArray | number[], options?: { name?: string; offset?: number; stride?: number; length?: number; nullMask?: Uint8Array; maskOffset?: number; maskStride?: number; missingMask?: Uint8Array; missingOffset?: number; missingStride?: number; readonly?: boolean; dtype?: NDArrayDType });
   static from(values: Iterable<number | null | undefined>, options?: { dtype?: NDArrayDType; name?: string }): Column;
   static fromNDArray(array: NDArray, options?: { name?: string }): Column;
-  static fromJSON(value: { name?: string | null; dtype?: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true }> }, options?: { dtype?: NDArrayDType; name?: string }): Column;
+  static fromJSON(value: { name?: string | null; dtype?: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true } | { __crossjsNumber: string }> }, options?: { dtype?: NDArrayDType; name?: string }): Column;
   readonly storage: NumericStorage; readonly name: string | null; readonly offset: number; readonly stride: number; readonly length: number;
   readonly dtype: NDArrayDType; readonly data: NumericTypedArray; readonly nullMask: Uint8Array; readonly nullCount: number; readonly missingMask: Uint8Array; readonly missingCount: number; readonly readonly: boolean;
   readonly memoryDomain: 'host' | 'shared'; readonly ownership: 'owned' | 'borrowed' | 'shared';
   get(index: number): number | null | undefined; set(index: number, value: number | null | undefined): this;
   slice(start?: number, end?: number, step?: number): Column; astype(dtype: NDArrayDType, options?: { casting?: NumericCastingRule }): Column; toNDArray(options?: { copy?: boolean; nulls?: 'zero'; fillValue?: number }): NDArray;
-  toArray(): Array<number | null | undefined>; toJSON(): { name: string | null; dtype: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true }> };
+  toArray(): Array<number | null | undefined>; toJSON(): { name: string | null; dtype: NDArrayDType; values: Array<number | null | undefined | { __crossjsMissing: true } | { __crossjsNumber: string }> };
 }
 
 export type TableAggregateOperation = 'count' | 'sum' | 'mean' | 'min' | 'max';
@@ -337,17 +337,17 @@ export interface ArrowRecordBatches {
 }
 
 export declare class Table {
-  constructor(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> });
-  static fromColumns(columns: Record<string, Column | Iterable<number | null>> | Map<string, Column | Iterable<number | null>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> }): Table;
+  constructor(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> });
+  static fromColumns(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> }): Table;
   static fromRows(rows: Array<Record<string, number | null | undefined>>, options?: { dtypes?: Record<string, NDArrayDType> }): Table;
   static fromJSON(value: unknown, options?: unknown): Table;
   static fromCSV(text: string, options?: { delimiter?: string }): Table;
   readonly rowCount: number; readonly columnCount: number; readonly names: readonly string[]; readonly readonly: boolean;
   has(name: string): boolean; column(name: string): Column; get(rowIndex: number, name: string): number | null | undefined;
-  row(rowIndex: number): Record<string, number | null | undefined>; toRows(): Array<Record<string, number | null>>;
+  row(rowIndex: number): Record<string, number | null | undefined>; toRows(): Array<Record<string, number | null | undefined>>;
   select(names: string[]): Table; drop(names: string | string[]): Table; slice(start?: number, end?: number, step?: number): Table;
-  filter(predicate: (row: Record<string, number | null>, index: number) => unknown): Table;
-  withColumn(name: string, values: Column | Iterable<number | null>, options?: { dtype?: NDArrayDType }): Table;
+  filter(predicate: (row: Record<string, number | null | undefined>, index: number) => unknown): Table;
+  withColumn(name: string, values: Column | Iterable<number | null | undefined>, options?: { dtype?: NDArrayDType }): Table;
   rename(mapping: Record<string, string>): Table; groupBy(keys: string | string[]): TableGroup[];
   aggregate(specs: Record<string, TableAggregateSpec>, options?: { by?: string | string[] }): Table;
   sortBy(specs: string | TableSortSpec | Array<string | TableSortSpec>, options?: { nulls?: 'first' | 'last' }): Table;

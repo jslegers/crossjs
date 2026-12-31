@@ -38,7 +38,7 @@ class Column {
   }
   toNDArray(options={}){if((this.nullCount||this.missingCount)&&options.nulls!=='zero')throw new TypeError('column contains nulls or missing values; use { nulls: "zero" }');if(!this.nullCount&&!this.missingCount&&!options.copy)return new NDArray(this.storage,[this.length],{offset:this.offset,strides:[this.stride],readonly:this.readonly});const out=NumericStorage.allocate(this.length,{dtype:this.dtype});for(let i=0;i<this.length;i++)out.data[i]=this.get(i)??(options.fillValue??0);return new NDArray(out,[this.length]);}
   toArray(){return Array.from({length:this.length},(_,i)=>this.get(i));}
-  toJSON(){return {name:this.name,dtype:this.dtype,values:this.toArray().map(value=>value===undefined?{__crossjsMissing:true}:value)};}
-  static fromJSON(v,options={}){if(!v||!Array.isArray(v.values))throw new TypeError('invalid column JSON');return Column.from(v.values.map(value=>value&&value.__crossjsMissing===true?undefined:value),{dtype:options.dtype||v.dtype,name:options.name??v.name});}
+  toJSON(){return {name:this.name,dtype:this.dtype,values:this.toArray().map(value=>value===undefined?{__crossjsMissing:true}:typeof value==='number'&&!Number.isFinite(value)?{__crossjsNumber:String(value)}:value)};}
+  static fromJSON(v,options={}){if(!v||!Array.isArray(v.values))throw new TypeError('invalid column JSON');return Column.from(v.values.map(value=>value&&value.__crossjsMissing===true?undefined:value&&value.__crossjsNumber?Number(value.__crossjsNumber):value),{dtype:options.dtype||v.dtype,name:options.name??v.name});}
 }
 module.exports={Column};
