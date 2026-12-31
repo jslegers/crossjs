@@ -2650,10 +2650,6 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `.` | types: `./types/index.d.ts`<br>require: `./index.cjs`<br>import: `./index.mjs` |
 | `./browser` | ./browser.mjs |
 | `./node/path` | types: `./types/node-path.d.ts`<br>require: `./src/node/path.cjs`<br>import: `./src/node/path.mjs` |
-| `./node/url` | types: `./types/node-url.d.ts`<br>browser: `./src/node/url-browser.mjs`<br>require: `./src/node/url.cjs`<br>import: `./src/node/url.mjs` |
-| `./node/console` | types: `./types/node-console.d.ts`<br>browser: `./src/node/console-browser.mjs`<br>require: `./src/node/console.cjs`<br>import: `./src/node/console.mjs` |
-| `./node/punycode` | types: `./types/node-punycode.d.ts`<br>browser: `./src/node/punycode-browser.mjs`<br>require: `./src/node/punycode.cjs`<br>import: `./src/node/punycode.mjs` |
-| `./node/sys` | types: `./types/node-sys.d.ts`<br>browser: `./src/node/sys-browser.mjs`<br>require: `./src/node/sys.cjs`<br>import: `./src/node/sys.mjs` |
 | `./node/timers` | types: `./types/node-timers.d.ts`<br>require: `./src/node/timers.cjs`<br>import: `./src/node/timers.mjs` |
 | `./compatibility` | ./compatibility.json |
 | `./es/array-at` | require: `./src/es/array-at.cjs`<br>import: `./src/es/array-at.mjs` |
@@ -2829,3 +2825,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/protobufjs/ext/textformat` | types: `./src/util/protobufjs/upstream/ext/textformat.d.ts`<br>browser: `./src/util/protobufjs/textformat.browser.mjs`<br>require: `./src/util/protobufjs/textformat.cjs`<br>import: `./src/util/protobufjs/textformat.mjs` |
 | `./util/protobufjs/ext/debug` | types: `./src/util/protobufjs/debug.d.ts`<br>browser: `./src/util/protobufjs/debug.browser.mjs`<br>require: `./src/util/protobufjs/debug.cjs`<br>import: `./src/util/protobufjs/debug.mjs` |
 | `./util/io/gltf` | types: `./src/util/io/gltf/index.d.ts`<br>browser: `./src/util/io/gltf/index.browser.mjs`<br>require: `./src/util/io/gltf/index.cjs`<br>import: `./src/util/io/gltf/index.mjs` |
+| `./node/url` | types: `./types/node-url.d.ts`<br>browser: `./src/node/url-browser.mjs`<br>require: `./src/node/url.cjs`<br>import: `./src/node/url.mjs` |
+| `./node/console` | types: `./types/node-console.d.ts`<br>browser: `./src/node/console-browser.mjs`<br>require: `./src/node/console.cjs`<br>import: `./src/node/console.mjs` |
+| `./node/punycode` | types: `./types/node-punycode.d.ts`<br>browser: `./src/node/punycode-browser.mjs`<br>require: `./src/node/punycode.cjs`<br>import: `./src/node/punycode.mjs` |
+| `./node/sys` | types: `./types/node-sys.d.ts`<br>browser: `./src/node/sys-browser.mjs`<br>require: `./src/node/sys.cjs`<br>import: `./src/node/sys.mjs` |
