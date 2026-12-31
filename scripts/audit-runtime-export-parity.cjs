@@ -5,8 +5,9 @@ function resolveConditionalTarget(value,runtime,format){
  if(typeof value==='string')return value.startsWith('./')?value:null;
  if(Array.isArray(value)){for(const item of value){const target=resolveConditionalTarget(item,runtime,format);if(target)return target;}return null;}
  if(!value||typeof value!=='object')return null;
- if(runtime==='browser')return Object.prototype.hasOwnProperty.call(value,'browser')?resolveConditionalTarget(value.browser,runtime,format):null;
- for(const condition of (format==='require'?['node','require','default']:['node','import','default'])){
+ if(runtime==='browser')return Object.prototype.hasOwnProperty.call(value,'browser')?resolveConditionalTarget(value.browser,'browser-target',format):null;
+ const priorities=runtime==='browser-target'?(format==='require'?['require','default']:['import','default']):(format==='require'?['node','require','default']:['node','import','default']);
+ for(const condition of priorities){
   if(Object.prototype.hasOwnProperty.call(value,condition)){const target=resolveConditionalTarget(value[condition],runtime,format);if(target)return target;}
  }
  return null;
