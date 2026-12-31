@@ -136,6 +136,24 @@ Acceptance:
 
 
 
+## Impact-aware validation and CI efficiency
+
+**Goal:** Reduce routine test duration by selecting all tests and audits affected by a change, while retaining full integration and release evidence.
+
+Work:
+- Build a deterministic impact planner from changed paths, package exports, generated-file relationships, dependency edges, API-to-test traceability and audit catalog metadata.
+- Classify changes into validation tiers T0–T4 as defined in [AUDIT-AND-TESTING-STRATEGY.md](AUDIT-AND-TESTING-STRATEGY.md).
+- Emit an explainable plan listing matched rules, selected tests/jobs, unresolved impact and fallback reasons.
+- Add conservative GitHub Actions job selection only after planner results are validated; unknown impact must run the broader suite.
+- Keep periodic/integration full-matrix runs and exact-head release gates.
+
+Acceptance:
+- Planner is deterministic and tested against representative historical diffs.
+- Every changed path is classified or triggers a fail-closed broad fallback.
+- Transitive dependencies and CJS/ESM plus browser/Node boundaries are covered.
+- Selected jobs match the plan; skipped jobs and reasons are recorded in the ledger.
+- No focused run is labelled as full-suite validation.
+
 ## Explicit multi-session TODO backlog
 
 The machine-readable registry at `docs/ROADMAP-WORK-REGISTRY.json` is the canonical task list and claim state. Each item below has a stable ID, scope, dependencies and acceptance criteria in that registry. Agents must claim an item there before implementation.
@@ -146,6 +164,7 @@ The machine-readable registry at `docs/ROADMAP-WORK-REGISTRY.json` is the canoni
 | TS-023 | P1 | Define and apply the `unknown` / generics / structural types / bounded `any` policy | TS-022 |
 | TS-024 | P1 | Resolve CommonJS and ESM root declaration differences | TS-022 |
 | TS-025 | P1 | Audit Series arithmetic generic result types and BigInt semantics | TS-022 |
+| QA-001 | P1 | Build impact-aware test planning and conservative CI job selection | — |
 | DATA-001 | P1 | Audit dtype taxonomy, promotion, casting, precision and overflow | — |
 | DATA-002 | P1 | Audit shape, strides, views, broadcasting and indexing | — |
 | DATA-003 | P1 | Audit ownership, readonly, memory domains, transfer and lifetime | — |
