@@ -150,3 +150,7 @@ Each entry links its edition, normative specification clause, maintained CommonJ
 - `installDOMParser`
 
 The Web symbols above are public API entry points, not a claim of full standards conformance. See src/web/docs/COMPATIBILITY.md and the README for limits.
+
+## External ecosystem API targets
+
+- **LuciadRIA:** complete public JavaScript/TypeScript API compatibility is a planned target, tracked separately from the ES/Node/Web feature registry. No Luciad-specific implementation is currently shipped. See [LuciadRIA API compatibility](docs/LUCIAD-API-COMPATIBILITY.md).
