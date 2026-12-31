@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - name: Verify generated source artifacts and all API documentation
         run: npm run test:generated
+      - name: Build URLPattern dependency for runtime export probes
+        run: npm run build:urlpattern-polyfill
       - name: Verify audit catalog and API-to-test traceability
         run: npm run test:traceability
   apache-arrow-runtime:
