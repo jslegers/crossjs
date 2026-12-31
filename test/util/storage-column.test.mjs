@@ -751,6 +751,33 @@ test('Column distinguishes null, missing and NaN through views, mutation and cas
   }
 });
 
+test('Arrow sliced numeric buffers preserve null validity separately from NaN in ESM and CJS', () => {
+  const values = new Float32Array([99, 1, NaN, 4, 99]);
+  const descriptor = {
+    format: 'crossjs.arrow-buffer-table',
+    version: 1,
+    rowCount: 3,
+    schema: {
+      fields: [{ name: 'value', nullable: true, type: { name: 'floatingpoint', precision: 'SINGLE' } }]
+    },
+    columns: [{
+      name: 'value',
+      length: 3,
+      offset: 1,
+      nullCount: 1,
+      buffers: [new Uint8Array([0b00001010]), values]
+    }]
+  };
+
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const column = T.fromArrowBuffers(descriptor).column('value');
+    assert.deepEqual(column.toArray().slice(0, 2), [1, null], label);
+    assert.equal(Number.isNaN(column.get(2)), true, label);
+    assert.equal(column.nullCount, 1, label);
+    assert.equal(column.missingCount, 0, label);
+  }
+});
+
 test('Arrow buffer, chunked and record-batch round-trips keep null distinct from NaN', () => {
   for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
     const source = T.fromRows([
