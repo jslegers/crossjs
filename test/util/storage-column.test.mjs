@@ -694,3 +694,35 @@ test('Column.astype preserves null validity separately from NaN in ESM and CJS',
     assert.throws(() => source.astype('int32', { casting: 'same-kind' }), /cannot cast float32 to int32/);
   }
 });
+
+
+test('Column preserves null, missing and NaN independently across views, mutation and casting', () => {
+  for (const C of [Column, commonjsColumn]) {
+    const source = C.from([1, null, undefined, NaN, 5], { dtype: 'float32' });
+    assert.equal(source.nullCount, 1);
+    assert.equal(source.missingCount, 1);
+    assert.equal(source.get(1), null);
+    assert.equal(source.get(2), undefined);
+    assert.equal(Number.isNaN(source.get(3)), true);
+    const view = source.slice(1, 5);
+    view.set(0, 7);
+    view.set(1, null);
+    assert.equal(source.get(1), 7);
+    assert.equal(source.get(2), null);
+    const cast = source.astype('float64');
+    assert.equal(cast.get(2), undefined);
+    assert.equal(cast.missingCount, 1);
+    assert.equal(Number.isNaN(cast.get(3)), true);
+  }
+});
+
+test('Table preserves null, missing and NaN independently and rejects lossy Arrow export', () => {
+  for (const T of [Table, commonjsTable]) {
+    const table = T.fromRows([{ value: 1 }, { value: null }, { value: undefined }, { value: NaN }]);
+    const column = table.column('value');
+    assert.equal(column.get(1), null);
+    assert.equal(column.get(2), undefined);
+    assert.equal(Number.isNaN(column.get(3)), true);
+    assert.throws(() => table.toArrowBuffers(), /missing values separately from nulls/);
+  }
+});
