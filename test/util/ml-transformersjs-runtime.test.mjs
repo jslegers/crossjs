@@ -36,7 +36,7 @@ optional('Transformers.js runtime: CrossJS export round-trips through the real c
 
   const borrowed = source.toTransformersJS(TransformersTensor, { copy: false });
   assert.equal(borrowed.data.buffer, source.data.buffer);
-  assert.equal(borrowed.data.byteOffset, source.data.byteOffset + Float32Array.BYTES_PER_ELEMENT);
+  assert.equal(borrowed.data.byteOffset, source.data.byteOffset + source.offset * Float32Array.BYTES_PER_ELEMENT);
   borrowed.data[0] = 7;
   assert.equal(source.get(0, 0), 7);
 });
