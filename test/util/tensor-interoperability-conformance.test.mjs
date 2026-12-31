@@ -31,7 +31,7 @@ for (const [provider, cases] of Object.entries(fixture.cases)) {
         if (!reference.crossjsSupported) {
           assert.throws(
             () => new ArrayType(storage, reference.shape, {
-              dtype: 'float32', offset: reference.offset, strides: reference.strides
+              dtype: 'float32', offset: reference.offset, strides: reference.strides, readonly: reference.readonly
             }),
             /strides must be non-negative/
           );
@@ -46,6 +46,7 @@ for (const [provider, cases] of Object.entries(fixture.cases)) {
         assert.equal(tensor.offset, reference.offset);
         assert.equal(tensor.dtype, reference.dtype);
         assert.equal(tensor.array.isContiguous(), reference.contiguous);
+        assert.equal(tensor.readonly, reference.readonly);
         assert.deepEqual(flatten(tensor.toArray()), reference.values);
 
         const borrowed = tensor.toInterchange({ copy: false });
@@ -53,6 +54,7 @@ for (const [provider, cases] of Object.entries(fixture.cases)) {
         assert.deepEqual(descriptor.shape, reference.shape);
         assert.deepEqual(descriptor.strides, reference.strides);
         assert.equal(descriptor.offset, reference.offset);
+        assert.equal(descriptor.readonly, reference.readonly);
         assert.equal(descriptor.layout.byteOffset,
           descriptor.storage.byteOffset + reference.offset * Float32Array.BYTES_PER_ELEMENT);
         assert.deepEqual(descriptor.layout.byteStrides,
@@ -61,11 +63,16 @@ for (const [provider, cases] of Object.entries(fixture.cases)) {
         assert.equal(descriptor.layout.memoryDomain, 'host');
         assert.equal(descriptor.layout.ownership, 'borrowed');
         assert.equal(descriptor.storage.buffer, storage.buffer);
-        assert.deepEqual(flatten(T.fromInterchange(descriptor).toArray()), reference.values);
+        const restored = T.fromInterchange(descriptor);
+        assert.equal(restored.readonly, reference.readonly);
+        assert.deepEqual(flatten(restored.toArray()), reference.values);
+        if (reference.readonly) assert.throws(() => restored.set(99, 0, 0), /read-only/);
 
         const copied = tensor.toInterchange({ copy: true });
         assert.notEqual(copied.descriptor.storage.buffer, storage.buffer);
-        assert.deepEqual(flatten(T.fromInterchange(copied.descriptor).toArray()), reference.values);
+        const copiedRestored = T.fromInterchange(copied.descriptor);
+        assert.equal(copiedRestored.readonly, reference.readonly);
+        assert.deepEqual(flatten(copiedRestored.toArray()), reference.values);
       });
     }
   }
