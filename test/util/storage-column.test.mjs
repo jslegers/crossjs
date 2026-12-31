@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { runInNewContext } from 'node:vm';
-import { NumericStorage, NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType, promoteNumericDTypes } from '../../src/util/storage.mjs';
+import { NumericStorage, NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType, promoteNumericDTypes, canCastNumericDType, castNumericArray } from '../../src/util/storage.mjs';
 import { Column } from '../../src/util/column.mjs';
 import { NDArray } from '../../src/util/nd-array.mjs';
 import { Table } from '../../src/util/table.mjs';
@@ -646,4 +646,49 @@ test('NDArray arithmetic can opt into promoted output dtype without changing leg
   const cjsLeft = commonjsNDArray.from([1, 2], [2], { dtype: 'int16' });
   const cjsRight = commonjsNDArray.from([0.5, 1.5], [2], { dtype: 'float32' });
   assert.equal(cjsLeft.add(cjsRight, { dtype: 'promote' }).dtype, 'float32');
+});
+
+test('numeric casting policies distinguish safe, same-kind, no and unsafe conversions in ESM and CommonJS', () => {
+  const cases = [
+    ['int8', 'int16', 'safe', true], ['uint8', 'int8', 'safe', false],
+    ['int32', 'float64', 'safe', true], ['int32', 'float32', 'safe', false],
+    ['float32', 'float64', 'safe', true], ['float64', 'float32', 'safe', false],
+    ['int32', 'float32', 'same-kind', true], ['float64', 'int32', 'same-kind', false],
+    ['int32', 'int8', 'same-kind', true], ['int32', 'int8', 'no', false],
+    ['int32', 'int32', 'no', true], ['float64', 'int8', 'unsafe', true]
+  ];
+  for (const [source, target, casting, expected] of cases) {
+    assert.equal(canCastNumericDType(source, target, casting), expected);
+    assert.equal(commonjsDType.canCastNumericDType(source, target, casting), expected);
+  }
+  assert.throws(() => canCastNumericDType('float32', 'float64', 'invalid'), /unsupported casting rule/);
+  assert.throws(() => canCastNumericDType('string', 'float64'), /unsupported source numeric dtype/);
+  assert.deepEqual(Array.from(castNumericArray(new Int16Array([1, -2]), 'int32', { casting: 'safe' })), [1, -2]);
+  assert.throws(() => castNumericArray(new Int32Array([1]), 'int16', { casting: 'safe' }), /cannot cast int32 to int16/);
+  assert.deepEqual(Array.from(castNumericArray(new Float32Array([1.5]), 'int32', { casting: 'unsafe' })), [1]);
+  assert.deepEqual(Array.from(castNumericArray(new Float32Array([300]), 'uint8clamped', { casting: 'unsafe' })), [255]);
+});
+
+test('NDArray.astype applies casting policy to logical strided values in ESM and CJS', () => {
+  for (const A of [NDArray, commonjsNDArray]) {
+    const source = A.from(new Int16Array([1, 90, -2, 91]), [4], { dtype: 'int16' }).slice(0, 0, 4, 2);
+    const safe = source.astype('int32', { casting: 'safe' });
+    assert.equal(safe.dtype, 'int32');
+    assert.deepEqual(safe.toArray(), [1, -2]);
+    assert.throws(() => source.astype('int8', { casting: 'safe' }), /cannot cast int16 to int8/);
+    assert.equal(source.astype('int16', { casting: 'no', copy: false }), source);
+    assert.throws(() => source.astype('float32', { casting: 'invalid' }), /unsupported casting rule/);
+  }
+});
+
+test('Column.astype preserves null validity separately from NaN in ESM and CJS', () => {
+  for (const C of [Column, commonjsColumn]) {
+    const source = C.from([1, null, NaN], { dtype: 'float32', name: 'measurement' });
+    const converted = source.astype('float64', { casting: 'safe' });
+    assert.equal(converted.name, 'measurement');
+    assert.deepEqual(converted.toArray().slice(0, 2), [1, null]);
+    assert.equal(Number.isNaN(converted.get(2)), true);
+    assert.equal(converted.nullCount, 1);
+    assert.throws(() => source.astype('int32', { casting: 'same-kind' }), /cannot cast float32 to int32/);
+  }
 });
