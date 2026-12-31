@@ -47,7 +47,6 @@ class Column {
   static fromJSON(v,options={}){if(!v||!Array.isArray(v.values))throw new TypeError('invalid column JSON');return Column.from(v.values.map(value=>value&&value.__crossjsMissing===true?undefined:value),{dtype:options.dtype||v.dtype,name:options.name??v.name});}
 }
 module.exports={Column};
-
 })(module, module.exports);
 
 export default module.exports;
