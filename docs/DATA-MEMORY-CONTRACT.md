@@ -71,7 +71,7 @@ This milestone centralizes the current CrossJS dtype vocabulary and host/shared 
 Numeric `Column` values use two independent validity masks:
 
 - `null` is an explicit null and contributes to `nullCount`.
-- `undefined` is a missing value and contributes to `missingCount`.
+- `undefined` is a missing value and contributes to `missingCount`. Table joins do not match rows whose join key is either `null` or `undefined`; outer joins retain those rows as unmatched records.
 - `NaN` is an ordinary, valid floating-point payload; it is neither null nor missing.
 
 `Column.get()`, `toArray()`, slicing, filtering, casting and JSON round-trips preserve these three states. `Column.astype()` converts only valid numeric payloads and carries both masks unchanged. Setting a cell to `null`, `undefined` or a number updates the corresponding validity state.
