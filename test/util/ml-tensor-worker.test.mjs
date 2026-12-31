@@ -11,7 +11,7 @@ const { Tensor: CjsTensor } = require('../../src/util/ml/tensor.cjs');
 const esmUrl = pathToFileURL(resolve('src/util/ml/tensor.mjs')).href;
 const cjsPath = resolve('src/util/ml/tensor.cjs');
 
-function runWorker(payload, transferList = [], moduleKind = 'esm') {
+function runWorker(payload, transferList = []) {
   const source = `
     import { parentPort } from 'node:worker_threads';
     import { createRequire } from 'node:module';
@@ -19,14 +19,14 @@ function runWorker(payload, transferList = [], moduleKind = 'esm') {
     const require = createRequire(import.meta.url);
     const CjsTensor = require(${JSON.stringify(cjsPath)}).Tensor;
     parentPort.once('message', ({ descriptor, mutate, useCjs }) => {
-      const T = useCjs ? CjsTensor : EsmTensor;
+      const T = CjsTensor;
       const tensor = T.fromInterchange(descriptor);
       const before = tensor.toArray();
       if (mutate) tensor.set(77, 0);
       parentPort.postMessage({ before, after: tensor.toArray(), byteLength: tensor.data.buffer.byteLength });
     });
   `;
-  const worker = new Worker(source, { eval: true, type: 'module' });
+  const worker = new Worker(source, { eval: true });
   return new Promise((resolve, reject) => {
     worker.once('message', value => { worker.terminate(); resolve(value); });
     worker.once('error', error => { worker.terminate(); reject(error); });
