@@ -2766,13 +2766,12 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/v8` | types: `./types/node-v8.d.ts`<br>require: `./src/node/v8.cjs`<br>import: `./src/node/v8.mjs` |
 | `./node/vm` | types: `./types/node-vm.d.ts`<br>require: `./src/node/vm.cjs`<br>import: `./src/node/vm.mjs` |
 | `./node/http2` | types: `./types/node-http2.d.ts`<br>require: `./src/node/http2.cjs`<br>import: `./src/node/http2.mjs` |
-| `./node/stream/promises` | types: `./types/node-stream-promises.d.ts`<br>require: `./src/node/stream-promises.cjs`<br>import: `./src/node/stream-promises.mjs` |
-| `./node/timers/promises` | types: `./types/node-timers-promises.d.ts`<br>require: `./src/node/timers-promises.cjs`<br>import: `./src/node/timers-promises.mjs` |
 | `./node/trace_events` | types: `./types/node-trace_events.d.ts`<br>require: `./src/node/trace_events.cjs`<br>import: `./src/node/trace_events.mjs` |
 | `./node/wasi` | types: `./types/node-wasi.d.ts`<br>require: `./src/node/wasi.cjs`<br>import: `./src/node/wasi.mjs` |
 | `./node/domain` | types: `./types/node-domain.d.ts`<br>require: `./src/node/domain.cjs`<br>import: `./src/node/domain.mjs` |
 | `./node/constants` | types: `./types/node-constants.d.ts`<br>require: `./src/node/constants.cjs`<br>import: `./src/node/constants.mjs` |
 | `./node/stream/promises` | types: `./types/node-stream-promises.d.ts`<br>require: `./src/node/stream-promises.cjs`<br>import: `./src/node/stream-promises.mjs` |
+| `./node/timers/promises` | types: `./types/node-timers-promises.d.ts`<br>require: `./src/node/timers-promises.cjs`<br>import: `./src/node/timers-promises.mjs` |
 | `./node/stream/consumers` | types: `./types/node-stream-consumers.d.ts`<br>require: `./src/node/stream-consumers.cjs`<br>import: `./src/node/stream-consumers.mjs` |
 | `./node/test` | types: `./types/node-test.d.ts`<br>require: `./src/node/test.cjs`<br>import: `./src/node/test.mjs` |
 | `./node/test/reporters` | types: `./types/node-test-reporters.d.ts`<br>require: `./src/node/test-reporters.cjs`<br>import: `./src/node/test-reporters.mjs` |
