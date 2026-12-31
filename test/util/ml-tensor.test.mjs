@@ -128,3 +128,59 @@ for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
     assert.throws(() => T.fromTransformersJS({ ...external, location: 'gpu-buffer' }), /only CPU/);
   });
 }
+
+
+for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
+  test(label + ': Transformers.js import makes copy and borrowed-memory semantics explicit', () => {
+    const source = new Float32Array([1, 2, 3, 4]);
+    const copied = T.fromTransformersJS({ type: 'float32', data: source, dims: [2, 2], location: 'cpu' });
+    assert.notEqual(copied.data.buffer, source.buffer);
+    source[0] = 9;
+    assert.equal(copied.get(0, 0), 1);
+
+    const borrowed = T.fromTransformersJS(
+      { type: 'float32', data: source, dims: [2, 2], location: 'cpu' },
+      { copy: false }
+    );
+    assert.equal(borrowed.data.buffer, source.buffer);
+    source[1] = 8;
+    assert.equal(borrowed.get(0, 1), 8);
+  });
+
+  test(label + ': Transformers.js export preserves typed storage and copy policy', () => {
+    class ExternalTensor {
+      constructor(type, data, dims) {
+        this.type = type;
+        this.data = data;
+        this.dims = dims;
+        this.location = 'cpu';
+      }
+    }
+    const backing = new Float32Array([90, 1, 2, 3, 4, 91]);
+    const tensor = T.from(backing.subarray(1, 5), [2, 2]);
+    const borrowed = tensor.toTransformersJS(ExternalTensor, { copy: false });
+    assert.equal(borrowed.type, 'float32');
+    assert.deepEqual(borrowed.dims, [2, 2]);
+    assert.ok(borrowed.data instanceof Float32Array);
+    assert.equal(borrowed.data.buffer, backing.buffer);
+    assert.equal(borrowed.data.byteOffset, backing.byteOffset + Float32Array.BYTES_PER_ELEMENT);
+    borrowed.data[0] = 7;
+    assert.equal(tensor.get(0, 0), 7);
+
+    const copied = tensor.toTransformersJS(ExternalTensor);
+    assert.notEqual(copied.data.buffer, tensor.data.buffer);
+    copied.data[1] = 99;
+    assert.equal(tensor.get(0, 1), 2);
+  });
+
+  test(label + ': Transformers.js adapter rejects malformed and unsupported CPU descriptors', () => {
+    const base = { type: 'float32', data: new Float32Array([1, 2]), dims: [2], location: 'cpu' };
+    assert.throws(() => T.fromTransformersJS(null), /invalid Transformers.js tensor/);
+    assert.throws(() => T.fromTransformersJS({ ...base, dims: [-1] }), /invalid Transformers.js tensor dimensions/);
+    assert.throws(() => T.fromTransformersJS({ ...base, dims: [3] }), /data length does not match/);
+    assert.throws(() => T.fromTransformersJS({ ...base, type: 'float16' }), /unsupported dtype/);
+    assert.throws(() => T.fromTransformersJS({ ...base, data: new DataView(new ArrayBuffer(8)) }), /must be an array or typed array/);
+    assert.throws(() => T.fromTransformersJS({ ...base, location: 'gpu' }), /only CPU/);
+    assert.throws(() => T.toTransformersJS(null), /constructor is required/);
+  });
+}
