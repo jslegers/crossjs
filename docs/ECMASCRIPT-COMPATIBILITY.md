@@ -15,6 +15,10 @@
 | `es.core-js` | multiple | implemented | [Upstream reference](https://github.com/zloirock/core-js) | `src/es/core-js.cjs` | Not mapped |
 | `es.function.bind` | ES5.1 | partial | [ECMA-262](https://tc39.es/ecma262/#sec-15.3.4.5) | `src/es/function-bind.cjs` | Not mapped |
 | `es.iterator-helpers` | ES2025 | partial | [ECMA-262](https://tc39.es/ecma262/#sec-iterator-helpers) | `src/es/iterator-helpers.cjs` | Not mapped |
+| `es.iterator.chunks` | ES2026 | planned | [ECMA-262](https://tc39.es/ecma262/2026/multipage/control-abstraction-objects.html#sec-iterator.prototype.chunks) | — | `built-ins/Iterator/prototype/chunks` |
+| `es.iterator.includes` | ES2026 | planned | [ECMA-262](https://tc39.es/ecma262/2026/multipage/control-abstraction-objects.html#sec-iterator.prototype.includes) | — | `built-ins/Iterator/prototype/includes` |
+| `es.iterator.join` | ES2026 | planned | [ECMA-262](https://tc39.es/ecma262/2026/multipage/control-abstraction-objects.html#sec-iterator.prototype.join) | — | `built-ins/Iterator/prototype/join` |
+| `es.iterator.windows` | ES2026 | planned | [ECMA-262](https://tc39.es/ecma262/2026/multipage/control-abstraction-objects.html#sec-iterator.prototype.windows) | — | `built-ins/Iterator/prototype/windows` |
 | `es.map.groupBy` | ES2024 | implemented | [ECMA-262](https://tc39.es/ecma262/#sec-map.groupby) | `src/es/map-group-by.cjs` | `built-ins/Map/groupBy` |
 | `es.number.math` | ES2015 | partial | [ECMA-262](https://tc39.es/ecma262/#sec-number-objects) | `src/es/number-math.cjs` | Not mapped |
 | `es.object.classic` | ES5.1, ES2015, ES2017 | partial | [ECMA-262](https://tc39.es/ecma262/#sec-properties-of-the-object-constructor) | `src/es/object-classic.cjs` | Not mapped |
@@ -31,10 +35,14 @@
 |---|---:|
 | Implemented (implementation exists; not a blanket conformance claim) | 12 |
 | Partial (deliberately limited surface) | 6 |
-| Planned | 0 |
-| **Total registered** | **18** |
+| Planned | 4 |
+| **Total registered** | **22** |
 
 The optional es.core-js entry is an aggregate, realm-global fallback bundle. It is not equivalent to individually maintained, tree-shakeable CrossJS modules and does not upgrade the status of other entries.
+
+## core-js comparison baseline
+
+The audit uses core-js 3.51.0 as a feature-discovery and compatibility-data reference, not as implementation code to copy. Its documented ECMAScript surface extends through 2026. In particular, its current Iterator coverage includes `Iterator.prototype.chunks`, `windows`, `includes`, and `join`; these are now explicit planned entries in the CrossJS registry because the existing focused Iterator Helpers module does not yet expose them.
 
 ## Specification areas requiring systematic inventory
 
