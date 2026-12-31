@@ -147,13 +147,19 @@ function arrowDecodeColumn(field, entry, options = {}) {
     } else if (type.name === 'timestamp') {
       if (type.unit !== 'MILLISECOND' || (type.timezone !== undefined && type.timezone !== null)) throw new TypeError('only timezone-naive millisecond Arrow timestamps are supported');
       dtype = 'date'; Type = BigInt64Array;
-    } else if (type.bitWidth === 64) {
-      dtype = type.signed ? 'bigint' : 'bigint'; Type = type.signed ? BigInt64Array : BigUint64Array;
-    } else {
-      const bits = type.bitWidth, signed = type.signed === true;
-      dtype = (signed ? 'int' : 'uint') + bits;
-      if (field.metadata?.['crossjs.dtype'] === 'uint8clamped') dtype = 'uint8clamped';
-      Type = ARROW_NUMERIC_DTYPES[dtype];
+    } else if (type.name === 'int') {
+      if (typeof type.signed !== 'boolean') throw new TypeError('Arrow integer signedness must be boolean');
+      if (type.bitWidth === 64) {
+        dtype = 'bigint'; Type = type.signed ? BigInt64Array : BigUint64Array;
+      } else {
+        const bits = type.bitWidth;
+        dtype = (type.signed ? 'int' : 'uint') + bits;
+        if (field.metadata?.['crossjs.dtype'] === 'uint8clamped') {
+          if (bits !== 8 || type.signed !== false) throw new TypeError('uint8clamped metadata requires an unsigned 8-bit Arrow integer');
+          dtype = 'uint8clamped';
+        }
+        Type = ARROW_NUMERIC_DTYPES[dtype];
+      }
     }
     if (!Type || !dtype) throw new TypeError('unsupported Arrow numeric type');
     const data = arrowBytes(entry.buffers[1]);
@@ -212,9 +218,13 @@ function arrowDTypeFromField(field) {
   } else if (type.name === 'timestamp') {
     if (type.unit === 'MILLISECOND' && (type.timezone === undefined || type.timezone === null)) return 'date';
   } else if (type.name === 'int') {
+    if (typeof type.signed !== 'boolean') throw new TypeError('Arrow integer signedness must be boolean');
     if (type.bitWidth === 64) return 'bigint';
-    const dtype = (type.signed === true ? 'int' : 'uint') + type.bitWidth;
-    if (field.metadata && field.metadata['crossjs.dtype'] === 'uint8clamped' && type.bitWidth === 8 && type.signed !== true) return 'uint8clamped';
+    if (field.metadata && field.metadata['crossjs.dtype'] === 'uint8clamped') {
+      if (type.bitWidth !== 8 || type.signed !== false) throw new TypeError('uint8clamped metadata requires an unsigned 8-bit Arrow integer');
+      return 'uint8clamped';
+    }
+    const dtype = (type.signed ? 'int' : 'uint') + type.bitWidth;
     if (Object.prototype.hasOwnProperty.call(ARROW_NUMERIC_DTYPES, dtype)) return dtype;
   } else if (type.name === 'bool') return 'boolean';
   else if (type.name === 'utf8') return 'string';
