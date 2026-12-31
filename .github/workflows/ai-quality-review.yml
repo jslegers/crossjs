@@ -66,6 +66,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           COPILOT_GITHUB_TOKEN: ${{ github.token }}
           COPILOT_AUTO_UPDATE: 'false'
+          ACTIONS_STEP_DEBUG: 'true'
 
       - name: Validate review and enforce critical/high findings
         env:
