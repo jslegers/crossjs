@@ -21,6 +21,7 @@ const column: Column = Column.from([1, null, undefined], { dtype: 'float32', nam
 const index = new TableIndex(['a', 'a', 'b']);
 const series = Series.from<number>([1, 2, 3], { index });
 const aligned: Series<number> = series.add(Series.from<number>([10], { index: ['a'] }));
+const explicitlyTypedArithmetic: Series<number> = series.add(1, { dtype: 'float32' });
 const table = Table.fromColumns({ value: column }, { index });
 const selected: Table = table.loc('a');
 const heterogeneous = Table.fromRows([
