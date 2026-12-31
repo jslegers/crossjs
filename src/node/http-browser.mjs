@@ -14,6 +14,9 @@ export class IncomingMessage { constructor() { throw unavailable('IncomingMessag
 export class OutgoingMessage { constructor() { throw unavailable('OutgoingMessage'); } }
 export class Server { constructor() { throw unavailable('Server'); } }
 export class ServerResponse { constructor() { throw unavailable('ServerResponse'); } }
+export class WebSocket { constructor() { throw unavailable('WebSocket'); } }
+export class CloseEvent { constructor() { throw unavailable('CloseEvent'); } }
+export class MessageEvent { constructor() { throw unavailable('MessageEvent'); } }
 export const createServer = unsupported('createServer');
 export const get = unsupported('get');
 export const request = unsupported('request');
@@ -25,6 +28,6 @@ export const STATUS_CODES = Object.freeze({});
 export const globalAgent = undefined;
 export const maxHeaderSize = undefined;
 const api = { Agent, ClientRequest, IncomingMessage, OutgoingMessage, Server, ServerResponse,
-  createServer, get, request, validateHeaderName, validateHeaderValue, setMaxIdleHTTPParsers,
-  METHODS, STATUS_CODES, globalAgent, maxHeaderSize };
+  WebSocket, CloseEvent, MessageEvent, createServer, get, request, validateHeaderName,
+  validateHeaderValue, setMaxIdleHTTPParsers, METHODS, STATUS_CODES, globalAgent, maxHeaderSize };
 export default api;

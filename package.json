@@ -1229,6 +1229,36 @@
       "types": "./types/util-spatial.d.ts",
       "require": "./src/util/packed-rtree.cjs",
       "import": "./src/util/packed-rtree.mjs"
+    },
+    "./node/util/types": {
+      "browser": {
+        "types": "./types/node-util-types-browser.d.ts",
+        "require": "./src/node/util-types-browser.cjs",
+        "import": "./src/node/util-types-browser.mjs"
+      },
+      "types": "./types/node-util-types.d.ts",
+      "require": "./src/node/util-types.cjs",
+      "import": "./src/node/util-types.mjs"
+    },
+    "./node/fs/promises": {
+      "browser": {
+        "types": "./types/node-fs-promises-browser.d.ts",
+        "require": "./src/node/fs-promises-browser.cjs",
+        "import": "./src/node/fs-promises-browser.mjs"
+      },
+      "types": "./types/node-fs-promises.d.ts",
+      "require": "./src/node/fs-promises.cjs",
+      "import": "./src/node/fs-promises.mjs"
+    },
+    "./node/dns/promises": {
+      "browser": {
+        "types": "./types/node-dns-promises-browser.d.ts",
+        "require": "./src/node/dns-promises-browser.cjs",
+        "import": "./src/node/dns-promises-browser.mjs"
+      },
+      "types": "./types/node-dns-promises.d.ts",
+      "require": "./src/node/dns-promises.cjs",
+      "import": "./src/node/dns-promises.mjs"
     }
   },
   "sideEffects": false,

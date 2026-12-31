@@ -125,7 +125,6 @@
     "test/node/buffer-util-compat.test.cjs",
     "test/node/esm-parity.test.mjs",
     "test/node/buffer-util-depth-coverage.test.cjs"
-
   ],
   "node.path": [
     "test/node/path.test.cjs",
@@ -364,5 +363,14 @@
   ],
   "util.lazy": [
     "test/util/lazy-aggregate.test.mjs"
+  ],
+  "node.fs.promises": [
+    "test/node/remaining-subpaths-native-parity.test.mjs"
+  ],
+  "node.dns.promises": [
+    "test/node/remaining-subpaths-native-parity.test.mjs"
+  ],
+  "node.util.types": [
+    "test/node/remaining-subpaths-native-parity.test.mjs"
   ]
 }
