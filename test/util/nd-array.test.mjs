@@ -122,3 +122,29 @@ test('elementwise broadcasting handles empty dimensions', () => {
   assert.deepEqual(empty.add(row).shape, [0, 3]);
   assert.equal(empty.add(row).size, 0);
 });
+
+
+test('negative-stride views support NumPy-style reverse slicing without copying', () => {
+  const values = NDArray.from([[0, 1, 2], [3, 4, 5]], [2, 3]);
+  const reversed = values.slice(1, undefined, undefined, -1);
+  assert.deepEqual(reversed.shape, [2, 3]);
+  assert.deepEqual(reversed.strides, [3, -1]);
+  assert.equal(reversed.offset, 2);
+  assert.deepEqual(reversed.toArray(), [[2, 1, 0], [5, 4, 3]]);
+  assert.equal(reversed.storage, values.storage);
+  reversed.set(20, 0, 0);
+  assert.equal(values.get(0, 2), 20);
+  assert.deepEqual(values.reverse(0).toArray(), [[3, 4, 5], [0, 1, 20]]);
+  assert.deepEqual(values.slice(1, undefined, undefined, -2).toArray(), [[20, 1], [5, 4]]);
+  assert.throws(() => values.slice(1, 0, 3, 0), RangeError);
+});
+
+test('negative strides validate the complete reachable storage range', () => {
+  const storage = new Float32Array([0, 1, 2, 3, 4, 5]);
+  const reversed = new NDArray(storage, [2, 3], { offset: 2, strides: [3, -1] });
+  assert.deepEqual(reversed.toArray(), [[2, 1, 0], [5, 4, 3]]);
+  assert.equal(reversed.isContiguous(), false);
+  assert.deepEqual(reversed.copy().toArray(), reversed.toArray());
+  assert.throws(() => new NDArray(storage, [2, 3], { offset: 1, strides: [3, -1] }), RangeError);
+  assert.throws(() => new NDArray(storage, [2, 3], { offset: 5, strides: [3, -1] }), RangeError);
+});
