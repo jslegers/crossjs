@@ -1186,6 +1186,7 @@
       "types": "./types/util.d.ts",
       "require": "./src/util/table.cjs",
       "import": "./src/util/table.mjs"
+    },
     "./util/geodesy": {
       "types": "./types/util-geodesy.d.ts",
       "require": "./src/util/geodesy.cjs",
