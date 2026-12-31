@@ -36,4 +36,6 @@ results.push(measure('PackedRTree build', () => {
 results.push(measure('Quadtree queries', () => queries.reduce((n, q) => n + quadtree.query(q).length, 0)));
 results.push(measure('RTree queries', () => queries.reduce((n, q) => n + rtree.search(q).length, 0)));
 results.push(measure('PackedRTree queries', () => queries.reduce((n, q) => n + packed.search(q).length, 0)));
+results.push(measure('RTree k-nearest queries (k=5)', () => queries.reduce((n, q) => n + rtree.kNearest(q[0], q[1], 5).length, 0)));
+results.push(measure('PackedRTree k-nearest queries (k=5)', () => queries.reduce((n, q) => n + packed.kNearest(q[0], q[1], 5).length, 0)));
 console.log(JSON.stringify({ node: process.version, entries: count, queries: queryCount, results }, null, 2));
