@@ -21,7 +21,7 @@ The shared contract distinguishes:
 
 - **Memory domain:** `host` for ordinary `ArrayBuffer` storage and `shared` for `SharedArrayBuffer` storage.
 - **Ownership:** `owned`, `borrowed` or `shared`. This describes the CrossJS storage wrapper's relationship to its backing allocation; it is not a claim that external producers have no other references.
-- **Read-only state:** a CrossJS access contract. JavaScript typed arrays do not provide general immutable memory, so external mutation of a borrowed buffer remains possible.
+- **Read-only state:** a CrossJS access contract. JavaScript typed arrays do not provide general immutable memory, so external mutation of a borrowed buffer remains possible. High-level mutators such as NDArray.set() and Column.set() enforce the flag, but raw aliases remain an escape hatch: NumericStorage.data, NumericStorage.buffer, NumericStorage.toTypedArray() without { copy: true }, NDArray.data, Column.data and the public null/missing masks can be mutated directly. The flag is therefore not a guarantee of immutable backing memory; callers requiring isolation must copy the data and must not expose mutable aliases.
 - **Contiguity and alignment:** `NumericStorage` is a contiguous typed-array span; `alignment` reports whether its byte offset satisfies the element alignment. `NDArray` separately exposes shape, element strides and offset, and may be non-contiguous.
 - **Lifetime:** views retain their backing storage object, but CrossJS cannot revoke arbitrary external references or prevent a transferred `ArrayBuffer` from being detached. Callers must keep borrowed/shared buffers valid for the duration of their use.
 
