@@ -375,8 +375,8 @@ export declare class TableIndex {
 
 export declare class Table {
   constructor(columns: Record<string, Column | Iterable<unknown>> | Map<string, Column | Iterable<unknown>>, options?: { rowCount?: number; dtypes?: Record<string, TableDType>; index?: TableIndex | Iterable<TableIndexLabel> });
-  static fromColumns(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
-  static fromRows(rows: Array<Record<string, unknown>>, options?: { dtypes?: Record<string, NDArrayDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
+  static fromColumns(columns: Record<string, Column | Iterable<unknown>> | Map<string, Column | Iterable<unknown>>, options?: { rowCount?: number; dtypes?: Record<string, TableDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
+  static fromRows(rows: Array<Record<string, unknown>>, options?: { dtypes?: Record<string, TableDType>; index?: TableIndex | Iterable<TableIndexLabel> }): Table;
   static fromJSON(value: unknown, options?: unknown): Table;
   static fromCSV(text: string, options?: { delimiter?: string }): Table;
   readonly rowCount: number; readonly columnCount: number; readonly names: readonly string[]; readonly readonly: boolean; readonly index: TableIndex;
