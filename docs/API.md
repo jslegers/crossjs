@@ -2776,10 +2776,10 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/buffer` | types: `./types/node-buffer.d.ts`<br>require: `./src/node/buffer.cjs`<br>import: `./src/node/buffer.mjs` |
 | `./web/polyfills/text-encoding` | types: `./types/web-polyfills/text-encoding.d.ts`<br>require: `./src/web/polyfills/text-encoding.cjs`<br>import: `./src/web/polyfills/text-encoding.mjs` |
 | `./node/stream` | browser > types: `./types/node-stream-browser.d.ts`<br>browser > require: `./src/node/stream-browser.cjs`<br>browser > import: `./src/node/stream-browser.mjs`<br>types: `./types/node-stream.d.ts`<br>require: `./src/node/stream.cjs`<br>import: `./src/node/stream.mjs` |
-| `./node/process` | require: `./src/node/process.cjs`<br>import: `./src/node/process.mjs` |
+| `./node/process` | types: `./types/node/process.d.ts`<br>require: `./src/node/process.cjs`<br>import: `./src/node/process.mjs` |
 | `./node/util` | types: `./types/node-util.d.ts`<br>require: `./src/node/util.cjs`<br>import: `./src/node/util.mjs` |
 | `./node/os` | browser > types: `./types/node-os-browser.d.ts`<br>browser > import: `./src/node/os-browser.mjs`<br>browser > require: `./src/node/os-browser.cjs`<br>types: `./types/node-os.d.ts`<br>require: `./src/node/os.cjs`<br>import: `./src/node/os.mjs` |
-| `./node/string-decoder` | require: `./src/node/string-decoder.cjs`<br>import: `./src/node/string-decoder.mjs` |
+| `./node/string-decoder` | types: `./types/node/string-decoder.d.ts`<br>require: `./src/node/string-decoder.cjs`<br>import: `./src/node/string-decoder.mjs` |
 | `./web/polyfills/abort-controller` | types: `./types/web-polyfills/abort-controller.d.ts`<br>require: `./src/web/polyfills/abort-controller.cjs`<br>import: `./src/web/polyfills/abort-controller.mjs` |
 | `./web/polyfills/fetch` | types: `./types/web-polyfills/fetch.d.ts`<br>require: `./src/web/polyfills/fetch.cjs`<br>import: `./src/web/polyfills/fetch.mjs` |
 | `./web/polyfills/streams` | types: `./types/web-polyfills/streams.d.ts`<br>require: `./src/web/polyfills/streams.cjs`<br>import: `./src/web/polyfills/streams.mjs` |
@@ -2851,7 +2851,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/readline/promises` | types: `./types/node-readline-promises.d.ts`<br>require: `./src/node/readline-promises.cjs`<br>import: `./src/node/readline-promises.mjs` |
 | `./es/core-js` | types: `./types/es/core-js.d.ts`<br>require: `./src/es/core-js.cjs`<br>import: `./src/es/core-js.mjs` |
 | `./web/core-js` | require: `./src/web/core-js.cjs`<br>import: `./src/web/core-js.mjs` |
-| `./node/diagnostics-channel` | require: `./src/node/diagnostics-channel.cjs`<br>import: `./src/node/diagnostics-channel.mjs` |
+| `./node/diagnostics-channel` | types: `./types/node/diagnostics-channel.d.ts`<br>require: `./src/node/diagnostics-channel.cjs`<br>import: `./src/node/diagnostics-channel.mjs` |
 | `./util/bytes` | types: `./types/util.d.ts`<br>require: `./src/util/bytes.cjs`<br>import: `./src/util/bytes.mjs` |
 | `./util/arrays` | types: `./types/util-array.d.ts`<br>require: `./src/util/array.cjs`<br>import: `./src/util/array.mjs` |
 | `./util/collections` | types: `./types/util.d.ts`<br>require: `./src/util/collections.cjs`<br>import: `./src/util/collections.mjs` |
@@ -2882,7 +2882,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/tensor` | types: `./types/util-ml.d.ts`<br>require: `./src/util/ml/index.cjs`<br>import: `./src/util/ml/index.mjs` |
 | `./util/ml` | types: `./types/util-ml.d.ts`<br>require: `./src/util/ml/index.cjs`<br>import: `./src/util/ml/index.mjs` |
 | `./es/*` | types: `./types/es/*.d.ts`<br>require: `./src/es/*.cjs`<br>import: `./src/es/*.mjs` |
-| `./node/*` | require: `./src/node/*.cjs`<br>import: `./src/node/*.mjs` |
+| `./node/*` | types: `./types/node/*.d.ts`<br>require: `./src/node/*.cjs`<br>import: `./src/node/*.mjs` |
 | `./web/polyfills/*` | types: `./types/web-polyfills/*.d.ts`<br>require: `./src/web/polyfills/*.cjs`<br>import: `./src/web/polyfills/*.mjs` |
 | `./util/runtime` | types: `./types/runtime.d.ts`<br>require: `./src/util/runtime/index.cjs`<br>import: `./src/util/runtime/index.mjs` |
 | `./util/runtime/persistent-fs` | types: `./types/runtime.d.ts`<br>require: `./src/util/runtime/persistent-fs.cjs`<br>import: `./src/util/runtime/persistent-fs.mjs` |
