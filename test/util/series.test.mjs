@@ -76,6 +76,9 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
   test(label + ': Series scalar arithmetic and JSON round-trip retain schema', () => {
     const series = new SeriesClass([1, null, 3], { name: 'n', index: ['i', 'j', 'k'], dtype: 'int32' });
     assert.deepEqual(series.multiply(2).toArray(), [2, null, 6]);
+    const explicitlyTyped = series.add(1, { dtype: 'float32' });
+    assert.equal(explicitlyTyped.dtype, 'float32');
+    assert.deepEqual(explicitlyTyped.toArray(), [2, null, 4]);
     assert.deepEqual(new SeriesClass([1, 2], { dtype: 'int32' }).divide(2).toArray(), [0.5, 1]);
     assert.equal(new SeriesClass([1, 2], { dtype: 'int32' }).divide(2).dtype, 'float64');
     const restored = SeriesClass.fromJSON(series.toJSON());
