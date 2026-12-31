@@ -5,8 +5,8 @@ const table = Table.fromRows([
   { city: 'Antwerp', region: 'BE-VAN', population: 530_000, area: 204.5 },
   { city: 'Ghent', region: 'BE-VOV', population: 270_000, area: 156.2 },
   { city: 'Leuven', region: 'BE-VBR', population: 103_000, area: 56.6 },
-  { city: 'Mechelen', region: 'BE-VAN', population: 87_000, area: 65. Quick }
-].map((row) => ({...row, area: Number(row.area)})), { dtypes: { population: 'int32', area: 'float32' } });
+  { city: 'Mechelen', region: 'BE-VAN', population: 87_000, area: 65.0 }
+], { dtypes: { population: 'int32', area: 'float32' } });
 
 console.log('Schema:', table.names);
 console.log('Large cities:', table.filter(row => row.population >= 500_000).select(['city', 'population']).toRows());
