@@ -15,6 +15,52 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  impact-plan:
+    name: Impact-aware test plan (report only)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - name: Test impact planner
+        run: node --test test/scripts/impact/plan-ci.test.cjs
+      - name: Generate explainable CI impact plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          mkdir -p reports
+          if [ -n "$BASE_SHA" ]; then
+            node scripts/impact/plan-ci.cjs --base "$BASE_SHA" --head "$HEAD_SHA" > reports/ci-impact-plan.json
+          else
+            node scripts/impact/plan-ci.cjs --files-from /dev/null > reports/ci-impact-plan.json
+          fi
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const plan = JSON.parse(fs.readFileSync('reports/ci-impact-plan.json', 'utf8'));
+          const lines = [
+            '## Impact-aware validation plan (report only)',
+            '',
+            '- Tier: **' + plan.tier + '**',
+            '- Mode: **' + plan.mode + '**',
+            '- Changed files: **' + plan.changedFiles.length + '**',
+            '- Conservative fallback: **' + (plan.fallback ? 'yes' : 'no') + '**',
+            '- Selected jobs: ' + plan.selectedJobs.join(', '),
+            '- Omitted jobs (not skipped in this rollout): ' + plan.omittedJobs.join(', '),
+            '',
+            'This planner is informational only. The existing CI matrix still runs in full.',
+            ''
+          ];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n'));
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ci-impact-plan-${{ github.run_id }}
+          path: reports/ci-impact-plan.json
+          if-no-files-found: error
+          retention-days: 14
   documentation:
     runs-on: ubuntu-24.04
     steps:
@@ -271,6 +317,7 @@ jobs:
     name: Publish test-run ledger
     if: always()
     needs:
+      - impact-plan
       - documentation
       - apache-arrow-runtime
       - pyarrow-runtime
