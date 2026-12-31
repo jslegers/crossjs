@@ -342,6 +342,7 @@ class TableIndex {
   }
   take(indices){if(!Array.isArray(indices))throw new TypeError('index positions must be an array');return new TableIndex(indices.map(position=>this.getAt(position)),{name:this.name});}
   toArray(){return this.#labels.map(cloneIndexLabel);}
+  *[Symbol.iterator](){for(const label of this.#labels)yield cloneIndexLabel(label);}
   equals(other){return other instanceof TableIndex&&this.length===other.length&&this.#labels.every((value,i)=>indexLabelsEqual(value,other.#labels[i]));}
   toJSON(){return {type:'crossjs.table-index',version:1,name:this.name,values:this.#labels.map(encodeIndexLabel)};}
   static fromJSON(value){
@@ -364,7 +365,7 @@ class Table {
     }
     if (rowCount === undefined) rowCount = 0;
     if (!Number.isSafeInteger(rowCount) || rowCount < 0) throw new RangeError('rowCount must be a non-negative safe integer');
-    const index=options.index==null?new TableIndex(Array.from({length:rowCount},(_,i)=>i)):options.index instanceof TableIndex?options.index:new TableIndex(options.index);
+    const index=options.index==null?new TableIndex(Array.from({length:rowCount},(_,i)=>i)):options.index instanceof TableIndex?options.index:new TableIndex(options.index,{name:options.index&&options.index.name});
     if(index.length!==rowCount)throw new RangeError('index length must match table rowCount');
     this._columns=normalized;
     Object.defineProperty(this,'index',{value:index,enumerable:true,writable:false,configurable:false});
