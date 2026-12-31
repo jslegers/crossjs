@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:32:38.114Z",
+  "updated_at": "2026-12-31T21:33:58.881Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -72,7 +72,8 @@
         "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
         "docs/CHATGPT-ENGINEERING-ROADMAP.md",
         "docs/TEST-RUN-LEDGER.md",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "test/util/series.test.mjs"
       ],
       "acceptance": [
         "Every audited declaration has source evidence and a runtime behavior reference.",
@@ -83,25 +84,30 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-ts022-20261231-2128",
         "claimed_at": "2026-12-31T21:31:23.509Z",
-        "heartbeat_at": "2026-12-31T21:32:38.114Z",
-        "expires_at": "2026-12-31T23:02:38.114Z",
+        "heartbeat_at": "2026-12-31T21:33:58.881Z",
+        "expires_at": "2026-12-31T23:03:58.881Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
       "completion": null,
       "progress": {
-        "summary": "Audited root capabilities() against CommonJS and ESM runtime implementations. Corrected the missing version field and represented ESM-only web report as optional/nullable. Added package-root TypeScript fixture and CJS/ESM runtime shape regression test.",
+        "summary": "Audited root capabilities() across CJS/ESM and corrected its declaration; added root positive/negative type fixture and runtime shape regression. Audited Series arithmetic and added missing dtype options to all four declarations with TypeScript and ESM/CJS regression coverage.",
         "findings": [
-          "F-ARCH-022 fixed in types and tests.",
-          "Root install options/results and CJS-only lazy Web helper exports remain module-format-specific and require a separate conditional declaration or parity decision (TS-024)."
+          "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
+          "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
+          "F-ARCH-024 remains open: Series arithmetic result types are not accurate for BigInt and some string operations; TS-025 tracks semantic audit.",
+          "Root install options/results and CJS-only lazy Web helpers remain module-format-specific; TS-024 tracks conditional declarations or runtime-parity decision."
         ],
         "changed_paths": [
           "types/index.d.ts",
+          "types/util.d.ts",
           "conformance/typescript-contracts/root.mts",
+          "conformance/typescript-contracts/util.mts",
           "scripts/test-typescript-contracts.cjs",
-          "test/lazy-root.test.cjs"
+          "test/lazy-root.test.cjs",
+          "test/util/series.test.mjs"
         ],
-        "verification": "Source and test files read back from GitHub. TypeScript/runtime tests NOT RUN pending exact-head CI."
+        "verification": "Source and tests fetched back from GitHub. TypeScript compilation and runtime tests NOT RUN pending exact-head CI."
       }
     },
     {
@@ -377,6 +383,32 @@
         "No valid runtime contract is changed solely for declaration convenience.",
         "Positive and negative TypeScript fixtures cover import and require consumers.",
         "Runtime tests prove any intentional CJS/ESM differences."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "TS-025",
+      "title": "Audit Series arithmetic generic result types and BigInt semantics",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "TS-022"
+      ],
+      "scope": "Map Series add/subtract/multiply/divide runtime behavior for number, BigInt, string and heterogeneous values; verify dtype inference, options.dtype, missing values and thrown errors in CJS/ESM. Design declarations that accurately preserve useful inference without falsely claiming Series<number> for every result.",
+      "file_scope": [
+        "src/util/series.*",
+        "src/util/table.*",
+        "types/util.d.ts",
+        "conformance/typescript-contracts/util.mts",
+        "test/util/series.test.mjs",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+      ],
+      "acceptance": [
+        "Operand/result matrix is backed by runtime tests for CJS and ESM.",
+        "BigInt and string behavior and failure combinations are explicit.",
+        "Declarations preserve useful inference for common numeric cases and accurately model dynamic cases.",
+        "Positive and negative TypeScript fixtures cover each supported overload or escape hatch."
       ],
       "lease": null,
       "completion": null
