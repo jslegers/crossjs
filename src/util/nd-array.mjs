@@ -72,7 +72,6 @@ class NDArray {
     else if (ArrayBuffer.isView(data) || Array.isArray(data)) storage = new Type(data);
     else if (data == null) storage = new Type(normalized.size);
     else throw new TypeError('data must be an array, typed array, or null');
-    if (storage.length < normalized.size) throw new RangeError('data is shorter than the requested shape');
     const strides = options.strides === undefined ? makeStrides(normalized.shape) : Array.from(options.strides);
     if (strides.length !== normalized.shape.length || strides.some((stride) => !Number.isSafeInteger(stride) || stride < 0)) {
       throw new RangeError('strides must be non-negative safe integers matching the shape rank');
@@ -81,7 +80,7 @@ class NDArray {
     if (!Number.isSafeInteger(offset) || offset < 0) throw new RangeError('offset must be a non-negative safe integer');
     let maximum = offset;
     if (normalized.size) for (let i = 0; i < normalized.shape.length; i++) maximum += (normalized.shape[i] - 1) * strides[i];
-    if (normalized.size && maximum >= storage.length) throw new RangeError('view exceeds backing storage');
+    if (offset > storage.length || (normalized.size && maximum >= storage.length)) throw new RangeError('view exceeds backing storage');
     this.data = storage;
     this.shape = Object.freeze(normalized.shape);
     this.strides = Object.freeze(strides);
