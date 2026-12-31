@@ -37,6 +37,12 @@ The numerical and interoperability architecture is broader than the currently im
 
 Treat the current source exports, declarations, tests and generated API reference as the authority for shipped behavior. The [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) is a target design and implementation sequence, not a feature checklist.
 
+### External ecosystem API compatibility
+
+- **LuciadRIA:** no Luciad-specific package export, compatibility facade, model/view/controller implementation or Luciad parity test suite is currently shipped. Existing geodesy, CRS, spatial-index, geometry and glTF utilities are reusable foundations only; they do not establish Luciad API compatibility. The complete LuciadRIA JavaScript/TypeScript public API is a planned target, tracked separately in [LUCIAD-API-COMPATIBILITY.md](LUCIAD-API-COMPATIBILITY.md) and `conformance/luciad-api-inventory.json`.
+- LuciadRIA Toolbox and LuciadFusion server APIs are separate product surfaces and are not implicitly covered by the LuciadRIA core target.
+- Other external renderer and visualization integrations must be classified as implemented, partial, experimental or planned independently. A backend adapter or capability probe does not establish parity with the upstream library.
+
 ### Runtime and security gaps
 - The Web Worker bridge helpers do not reproduce the complete browser Worker lifecycle or Node worker_threads semantics; the `node/worker_threads` subpath uses the native Node module and a documented browser facade.
 - Compression depends on host CompressionStream/DecompressionStream support; no universal fallback is provided.
