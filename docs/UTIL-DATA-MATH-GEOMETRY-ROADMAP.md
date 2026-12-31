@@ -1,0 +1,92 @@
+# Utility data, mathematics and geometry roadmap
+
+## Goal
+
+Grow `crossjs/util` into a dependency-free, tree-shakeable foundation for charting and plotting, numerical/data-science workloads, spatial analysis and GIS. The target is a coherent set of data structures and numerical primitives, not a collection of unrelated convenience functions.
+
+## Existing foundations to extend
+
+CrossJS already has:
+- Iterable and array helpers, including XY-series operations and descriptive statistics.
+- ArrayList, HashMap, HashSet, Stack, TreeMap and TreeSet.
+- ML/tensor layout helpers, typed-dtype utilities, broadcasting and axis/reduction shape calculations adapted from TensorFlow.js.
+- ML metrics, GPU.js 2.24.2, and lazy GPU backend loading.
+- CSV, byte, stream and file-adapter utilities.
+
+The next work should consolidate these capabilities rather than introduce parallel APIs with overlapping names or storage models.
+
+## Architecture principles
+
+1. **One numerical storage model.** Build a shared N-dimensional array foundation around typed-array backing storage, shape, strides, offsets, dtype, views and explicit ownership. Tensor operations and tabular/plotting adapters should reuse it.
+2. **Portable by default.** Core algorithms must run in browser and Node without Node built-ins, DOM globals or eager GPU initialization.
+3. **Accelerators are optional.** CPU is the deterministic baseline. GPU.js is loaded lazily through the existing `src/util/gpu.cjs` adapter. Accelerated paths must be behaviorally equivalent within documented floating-point tolerances.
+4. **Composable and tree-shakeable.** Keep modules independently importable; avoid a large aggregate bundle for users who need only a spatial index or scale function.
+5. **Explicit numerical semantics.** Document dtype promotion, NaN/missing-value behavior, precision, bounds, mutation, view/copy behavior and coordinate reference systems.
+6. **Internalize selectively.** Use `vendor/` for pinned upstream source snapshots and review. Move only useful, license-compatible source into the owning `src/util/` modules; retain provenance and license notices. Do not install upstream dependency trees merely to stage source.
+7. **No duplicate GPU runtime.** Reuse CrossJS's existing internalized GPU.js 2.24.2. Do not install `@eduardoleao052/gpu` or another GPU.js copy.
+
+## Candidate selection
+
+| Area | Candidate | Decision | Why |
+|---|---|---|---|
+| Tensor/autograd | [js-pytorch](https://github.com/eduardoleao052/js-pytorch) | **Stage now; selectively internalize** | Offers Tensor, autograd, reductions, broadcasting, matrix multiplication and Adam. Its nested-array storage and GPU-specific code need adaptation; its neural-network layers are not the core target. |
+| Array/statistics | [d3-array](https://github.com/d3/d3-array) | **High priority** | Mature aggregation, grouping, binning, quantiles, bisectors, ticks and array transforms directly useful to charting and data analysis. Internalize selected algorithms, not the package namespace wholesale. |
+| Matrix algebra | [ml-matrix](https://github.com/mljs/matrix) | **High priority** | Complements elementwise/tensor operations with factorizations, decompositions, solves and matrix statistics. Audit typed storage, algorithms and license before staging. |
+| Geometry predicates | [robust-predicates](https://github.com/mourner/robust-predicates) | **High priority** | Robust orientation and incircle predicates are foundational for triangulation, topology and reliable spatial geometry. Small, focused and suitable for selective internalization. |
+| Geographic algorithms | [d3-geo](https://github.com/d3/d3-geo) | **High priority** | GeoJSON spherical geometry, projections, clipping, path generation and geographic measurements; valuable for GIS and map plotting. Keep CRS semantics explicit. |
+| Spatial indexing | [rbush](https://github.com/mourner/rbush) and [flatbush](https://github.com/mourner/flatbush) | **High priority** | R-tree and static packed spatial index for point/box queries, hit testing, map rendering and GIS. Evaluate one dynamic and one immutable index. |
+| Geometry/topology | [martinez-polygon-clipping](https://github.com/w8r/martinez) | **Later** | Polygon intersection/union/difference is useful but should follow robust predicates and geometry model decisions. |
+| Geodesy | [geographiclib](https://github.com/geographiclib/geographiclib-js) | **Later** | Accurate ellipsoidal distance, azimuth and geodesic calculations; keep separate from planar geometry and spherical map projections. |
+
+Candidate repositories are research targets, not dependencies or conformance claims. The eight candidates above are pinned as isolated npm research packages under `vendor/` (see `vendor/package.json` and `vendor/manifest.json`). Their exact versions and licences are recorded; npm's lockfile captures the complete transitive dependency closure. Keep them out of CrossJS's production dependency graph. Prefer selective internalization of reviewed source over permanent runtime dependency on the staged packages.
+
+## Proposed implementation sequence
+
+### 1. Shared array and tensor foundation
+- Define a typed N-dimensional array contract: shape, strides, offset, dtype, size, rank and backing storage.
+- Support views/slices without copies, reshape, transpose, broadcasting, advanced indexing and safe mutation rules.
+- Add dtype promotion and missing-value/NaN policies.
+- Adapt selected js-pytorch tensor operations and autograd to this storage model; keep upstream snapshot unchanged.
+- Reuse the existing GPU.js loader and CPU mock. GPU acceleration remains opt-in and lazy.
+
+### 2. General-purpose data structures
+- Deque, heap/priority queue, binary search helpers, interval/range structures and sparse vectors/matrices.
+- Dynamic and static spatial indexes (R-tree / packed Hilbert R-tree).
+- Typed column/table primitives only where they can share the same storage and missing-value semantics.
+
+### 3. Numerical mathematics and data science
+- Matrix multiplication, decompositions and linear-system solvers (LU, QR, Cholesky, SVD/eigen where practical).
+- Stable statistics: quantiles, covariance/correlation, weighted and online moments, histograms and robust summaries.
+- Interpolation, resampling, convolution, FFT and numerical integration.
+- Explicit tolerances and deterministic CPU reference tests.
+
+### 4. Geometry and GIS
+- 2D/3D vectors, points, extents, lines, rings, polygons and bounding boxes.
+- Robust orientation/intersection predicates, point-in-polygon, clipping, triangulation and polygon operations.
+- GeoJSON utilities, spherical measurements, projections and geodesic calculations.
+- Coordinate reference system metadata and explicit planar-vs-spherical-vs-ellipsoidal APIs; never silently mix coordinate systems.
+
+### 5. Charting primitives
+- Domains, extents, ticks, nice intervals, quantiles, bins, interpolation and continuous/discrete/time scales.
+- XY-series utilities that work with typed arrays and views without unnecessary copies.
+- Keep rendering and DOM concerns outside `crossjs/util`; expose data and geometry primitives only.
+
+## js-pytorch staging audit
+
+The upstream 0.7.2 source and MIT license are staged under `vendor/js-pytorch/`. No npm package or dependency tree was installed.
+
+Known integration boundaries:
+- Upstream `tensor.ts` dynamically requires `@eduardoleao052/gpu` for GPU matrix multiplication. The CrossJS adaptation must instead call the existing lazy `loadGPUJS()` from `src/util/gpu.cjs`.
+- Upstream `layers.ts` imports Node `fs` for model persistence. Split persistence into a Node-only adapter; do not make shared tensor/layer imports depend on `fs`.
+- The current implementation stores nested vanilla arrays. It should not become a second numerical storage engine. Adapt operations onto the shared typed-array/stride model.
+- The package's neural-network layer catalogue and serialization API are optional follow-on work, not a reason to expose all of PyTorch's surface in the general utility namespace.
+
+## Quality gates
+
+- CJS and ESM parity, explicit subpath exports, TypeScript declarations and generated API docs.
+- Browser and Node import-graph tests; no eager Node-only imports or GPU initialization.
+- Reference CPU implementations for all accelerated algorithms.
+- Property-based and differential tests against trusted reference implementations for array, matrix and geometry algorithms.
+- Edge cases: empty dimensions, zero-length arrays, NaN/Infinity, integer overflow, degenerate geometries, collinear points, ring orientation, antimeridian and poles.
+- Benchmarks for time, allocations and memory; optimize copies and data layout before adding more backends.
+- Every internalized upstream component retains provenance, license and a reproducible generation/adaptation path.

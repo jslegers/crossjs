@@ -46,5 +46,20 @@
         "rimraf": "^2.6.1",
         "uglify-js": "^3.19.3",
         "ycssmin": "^1.0.1"
+        "@linked-db/linked-ql": "1.1.19",
+        "@webqit/fetch-plus": "0.1.39",
+        "@webqit/observer": "3.8.22",
+        "@webqit/oohtml": "5.0.17",
+        "@webqit/port-plus": "0.1.24",
+        "@webqit/use-live": "0.5.50",
+        "crossjs": "file:..",
+        "d3-array": "3.2.4",
+        "d3-geo": "3.1.2",
+        "flatbush": "4.10.0",
+        "geographiclib-geodesic": "2.2.0",
+        "martinez-polygon-clipping": "0.9.1",
+        "ml-matrix": "6.15.1",
+        "rbush": "4.0.1",
+        "robust-predicates": "3.0.3"
     }
 }
