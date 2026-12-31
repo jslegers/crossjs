@@ -23,7 +23,6 @@ test('Column distinguishes null from NaN and shares nullable mask on slices',()=
 });
 test('Column and NDArray share one backing NumericStorage',()=>{
  const array=NDArray.from([2,3,4],[3],{dtype:'float32'});
- const column = Column.fromNDArray(array);
  assert.equal(column.storage,array.storage); column.set(1,10); assert.equal(array.get(1),10);
  assert.equal(column.toNDArray().storage,array.storage);
 });
