@@ -29,6 +29,9 @@ CrossJS already has:
 - ML/tensor layout helpers, typed-dtype utilities, broadcasting and axis/reduction shape calculations adapted from TensorFlow.js.
 - ML metrics, GPU.js 2.24.2, and lazy GPU backend loading.
 - CSV, byte, stream and file-adapter utilities.
+- `NumericStorage`, `NDArray`, nullable `Column` and mixed-value `Table` foundations with explicit views, copies and transfer descriptors.
+- Dependency-free geodesy foundations: ellipsoid metadata, geographic/geocentric CRS definitions, WKT1/WKT2 syntax-tree parsing/serialization, geodetic/geocentric conversion, Mercator and Transverse Mercator, equirectangular projection, UTM helpers and reversible transform pipelines.
+- Planar `Quadtree`, dynamic `RTree` and immutable Hilbert-packed `PackedRTree` spatial indexes.
 
 The next work should consolidate these capabilities rather than introduce parallel APIs with overlapping names or storage models.
 
@@ -53,7 +56,7 @@ The next work should consolidate these capabilities rather than introduce parall
 | Geographic algorithms | [d3-geo](https://github.com/d3/d3-geo) | **High priority** | GeoJSON spherical geometry, projections, clipping, path generation and geographic measurements; valuable for GIS and map plotting. Keep CRS semantics explicit. |
 | Spatial indexing | [rbush](https://github.com/mourner/rbush) and [flatbush](https://github.com/mourner/flatbush) | **High priority** | R-tree and static packed spatial index for point/box queries, hit testing, map rendering and GIS. Evaluate one dynamic and one immutable index. |
 | Geometry/topology | [martinez-polygon-clipping](https://github.com/w8r/martinez) | **Later** | Polygon intersection/union/difference is useful but should follow robust predicates and geometry model decisions. |
-| Geodesy | [geographiclib](https://github.com/geographiclib/geographiclib-js) | **Later** | Accurate ellipsoidal distance, azimuth and geodesic calculations; keep separate from planar geometry and spherical map projections. |
+| Advanced geodesics | [GeographicLib](https://github.com/geographiclib/geographiclib-js) | **Later research target** | The focused CRS, conversion and projection foundations are now implemented; accurate ellipsoidal inverse/direct geodesics, area and geodesic-line operations remain separate follow-on work. |
 
 Candidate repositories are research targets, not dependencies or conformance claims. The eight candidates above are pinned as isolated npm research packages under `vendor/` (see `vendor/package.json` and `vendor/manifest.json`). Their exact versions and licences are recorded; npm's lockfile captures the complete transitive dependency closure. Keep them out of CrossJS's production dependency graph. Prefer selective internalization of reviewed source over permanent runtime dependency on the staged packages.
 
@@ -81,10 +84,9 @@ The following sections group candidate work by domain; they are not a competing 
 - Explicit tolerances and deterministic CPU reference tests.
 
 ### 4. Geometry and GIS
-- 2D/3D vectors, points, extents, lines, rings, polygons and bounding boxes.
-- Robust orientation/intersection predicates, point-in-polygon, clipping, triangulation and polygon operations.
-- GeoJSON utilities, spherical measurements, projections and geodesic calculations.
-- Coordinate reference system metadata and explicit planar-vs-spherical-vs-ellipsoidal APIs; never silently mix coordinate systems.
+- **Implemented foundations:** ellipsoid metadata; built-in geographic/geocentric CRS definitions; WKT1/WKT2 syntax-tree parsing and serialization; geodetic/geocentric conversion; ellipsoidal Mercator and Transverse Mercator; equirectangular projection; UTM zone helpers; reversible transform pipelines; and planar Quadtree, RTree and PackedRTree indexes.
+- **Remaining work:** broader geometry primitives and topology, robust predicates, point-in-polygon, clipping, triangulation, polygon operations, GeoJSON workflows, spherical measurements and advanced ellipsoidal geodesics.
+- Keep coordinate order, units, datum and ellipsoid explicit. Current CRS transformation support is deliberately narrow; do not imply arbitrary EPSG operation resolution, datum-grid shifts or full PROJ pipeline semantics.
 
 ### 5. Charting primitives
 - Domains, extents, ticks, nice intervals, quantiles, bins, interpolation and continuous/discrete/time scales.
