@@ -27,6 +27,7 @@ const api = {
   validateHeaderName: unsupported('validateHeaderName'),
   validateHeaderValue: unsupported('validateHeaderValue'),
   setMaxIdleHTTPParsers: unsupported('setMaxIdleHTTPParsers'),
+  setGlobalProxyFromEnv: unsupported('setGlobalProxyFromEnv'),
   METHODS: Object.freeze([]),
   STATUS_CODES: Object.freeze({}),
   globalAgent: undefined,
