@@ -36,15 +36,23 @@ test('Node https entry points preserve the complete native module', () => {
 test('browser http and https facades fail explicitly without opening connections', async () => {
   const httpFallback = await import('../../src/node/http-browser.mjs');
   const httpsFallback = await import('../../src/node/https-browser.mjs');
-  for (const api of [httpBrowser, httpFallback]) {
+  for (const key of Object.keys(nativeHttp).filter(key => !key.startsWith('_'))) {
+    assert.ok(key in httpBrowser, `CommonJS http browser facade is missing ${key}`);
+    assert.ok(key in httpFallback.default, `ESM http browser facade is missing ${key}`);
+  }
+  for (const key of Object.keys(nativeHttps).filter(key => !key.startsWith('_'))) {
+    assert.ok(key in httpsBrowser, `CommonJS https browser facade is missing ${key}`);
+    assert.ok(key in httpsFallback.default, `ESM https browser facade is missing ${key}`);
+  }
+  for (const api of [httpBrowser, httpFallback.default]) {
     for (const name of ['createServer', 'get', 'request', 'validateHeaderName', 'validateHeaderValue']) {
       assert.throws(() => api[name](), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
     }
-    for (const name of ['Agent', 'ClientRequest', 'IncomingMessage', 'OutgoingMessage', 'Server', 'ServerResponse']) {
+    for (const name of ['Agent', 'ClientRequest', 'IncomingMessage', 'OutgoingMessage', 'Server', 'ServerResponse', 'WebSocket', 'CloseEvent', 'MessageEvent']) {
       assert.throws(() => new api[name](), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
     }
   }
-  for (const api of [httpsBrowser, httpsFallback]) {
+  for (const api of [httpsBrowser, httpsFallback.default]) {
     for (const name of ['createServer', 'get', 'request']) {
       assert.throws(() => api[name](), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
     }
