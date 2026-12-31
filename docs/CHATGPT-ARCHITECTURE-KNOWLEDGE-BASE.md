@@ -240,11 +240,53 @@ These counts are inventory signals, not proof that every target resolves. The pu
 
 **Recommendation:** Benchmark cold import and module evaluation for CJS and ESM, then decide whether the difference is intentional. Prefer explicit subpath imports for consumers that need narrow loading until measurements justify a packaging change.
 
-## 12. Prioritized architecture-audit sequence
+## 12. Package export-target resolution pass
 
-1. **P0 — Validate public package target resolution.** Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
+A recursive Git tree snapshot of the reviewed branch contained 1,904 tracked files (tree not truncated). A direct expansion of package.json exports produced 677 condition-specific target references across 194 export keys and 619 unique literal target strings. The 11 wildcard patterns matched 302 tracked files in aggregate; no wildcard pattern was unmatched.
+
+Two literal target paths were absent from the tracked tree:
+
+- src/util/io/gltf/index.cjs
+- src/util/io/gltf/index.mjs
+
+These are **intentional generated build outputs**, not currently demonstrated broken exports. Evidence:
+- scripts/build-gltf.mjs builds both paths from src/util/io/gltf/upstream/index.js using esbuild.
+- package scripts run build:gltf before test:api, test:node, test:esm and the full test suite.
+- src/util/io/gltf/index.browser.mjs and src/util/io/gltf/index.d.ts are tracked.
+- src/util/io/gltf.cjs and src/util/io/gltf.mjs are tracked wrappers that consume the generated entry points.
+
+The existing public API audit's target resolver checks filesystem existence at execution time. Therefore the correct validation sequence is to run npm run build:gltf before npm run audit:api; a raw tracked-tree-only scan will flag the two generated outputs as absent. The generated-output check is separately owned by npm run test:generated / npm run build:gltf -- --check. The current evidence does not establish a package export defect.
+
+## 13. Verified dependency edges — focused data and entry-point sample
+
+The following edges were re-read directly from current source files; this is a focused sample, not the complete graph:
+
+- storage.cjs → dtype.cjs
+- nd-array.cjs → storage.cjs, dtype.cjs
+- column.cjs → storage.cjs, nd-array.cjs, dtype.cjs
+- table.cjs → column.cjs, storage.cjs, dtype.cjs
+- series.cjs → table.cjs, dtype.cjs
+- ml/tensor.cjs → nd-array.cjs, storage.cjs, dtype.cjs
+- ml/compute.cjs has no direct storage/backend imports in the previously inspected source; handlers are injected through registration.
+- runtime/feature-loader.cjs → node:path and runtime/feature-registry.cjs; its require(filename) is computed and cannot be resolved from a literal-only import scan.
+- util/index.cjs → generated export-map.cjs; constituent modules are loaded lazily by computed require('./' + moduleId + '.cjs').
+- util/index.mjs statically imports a broad set of modules and re-exports a generated namespace.
+- util/index-browser.mjs uses a distinct, narrower ESM import list and browser-specific random/protobufjs entry points.
+- util/io/index.cjs and util/io/index.mjs aggregate portable, zip, bzip2 and glTF modules.
+- web/index.cjs exposes an async load() that dynamically imports web/index.mjs; web/index.mjs re-exports browser-apis.js.
+
+### Architectural implications
+
+1. A complete graph must model generated bridges and computed require sites, not just literal static imports.
+2. CJS and ESM utility-root loading differ materially: CJS lazy-loads by property access, while ESM statically imports modules at evaluation time.
+3. The browser utility root has an explicit, narrower dependency surface. A future graph should verify that every transitive import reachable from it remains browser-safe, including generated bundles and optional modules.
+4. The feature loader is a runtime boundary: computed file loading and registry metadata need to be modeled as logical edges in addition to source-level imports.
+
+## 14. Prioritized architecture-audit sequence
+
+1. **P0 — Validate public package target resolution.** Run the existing target audit after build:gltf, inspect its generated report and distinguish tracked source files from generated outputs. Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
 2. **P1 — Complete the data-contract trace.** Follow storage, NDArray, Tensor, Column, ValueColumn, TableIndex, Series and Table through constructors, views, mutation, copy, serialization and interchange. Add focused tests for readonly/raw-memory boundaries, ownership and missing/null/NaN distinctions.
-3. **P1 — Extract the complete dependency graph.** Parse static CJS/ESM imports, dynamic imports, generated bridges, optional and platform-conditioned edges; detect cycles and cross-platform leakage. Treat the graph as generated evidence and review parser blind spots.
+3. **P1 — Extract the complete dependency graph.** Parse static CJS/ESM imports, dynamic imports, computed require/import sites, generated bridges, optional and platform-conditioned edges; detect cycles and cross-platform leakage. Treat the graph as generated evidence and review parser blind spots.
 4. **P2 — Extend declaration-target parity.** Resolve declaration and runtime targets for all concrete exports and conditions; keep named-export parity separate from signature and semantic testing.
 5. **P2 — Measure module-system and backend behavior.** Benchmark CJS/ESM cold import and module evaluation; inspect compute selection, backend failure semantics, transfer/materialization and lifetime contracts.
 6. **P3 — Build the remediation backlog.** Convert confirmed defects into small, testable changes; retain open questions as questions rather than prematurely changing public contracts.
