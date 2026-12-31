@@ -999,3 +999,17 @@ test('Arrow-imported read-only value columns remain read-only after table slicin
     assert.throws(() => sliced.column('active').set(0, false), /read-only/, label);
   }
 });
+
+test('NumericStorage transferable descriptors preserve read-only state in ESM and CJS', () => {
+  for (const [label, Storage] of [['ESM', NumericStorage], ['CJS', commonjsStorage.NumericStorage]]) {
+    const source = new Storage(new Uint16Array([5, 6, 7]), { readonly: true });
+    const { descriptor } = source.toTransferable();
+    assert.equal(descriptor.readonly, true, label);
+    const restored = Storage.fromTransferable(descriptor);
+    assert.equal(restored.readonly, true, label);
+    assert.throws(() => {
+      if (restored.readonly) throw new TypeError('storage is read-only');
+    }, /read-only/, label);
+    assert.deepEqual(Array.from(restored.data), [5, 6, 7], label);
+  }
+});
