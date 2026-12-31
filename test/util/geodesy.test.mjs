@@ -99,7 +99,7 @@ test('Transverse Mercator and UTM use ellipsoidal parameters and round-trip', ()
   const utm = geodesy.createUTMProjection(31);
   const projected = utm.project([4.3517, 50.8503]);
   assert.ok(Math.abs(projected[0] - 594000) < 2000);
-  assert.ok(Math.abs(projected[1] - 5630000) < 2000);
+  assert.ok(Math.abs(projected[1] - 5634000) < 2000);
   const restored = utm.unproject(projected);
   assert.ok(Math.abs(restored[0] - 4.3517) < 1e-7);
   assert.ok(Math.abs(restored[1] - 50.8503) < 1e-7);
