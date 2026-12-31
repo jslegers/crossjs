@@ -58,7 +58,9 @@ const offsets = NDArray.from([10, 20, 30], [3]);
 
 console.log(values.add(offsets).toArray());
 // [[11, 22, 33], [14, 25, 36]]
-console.log(values.mean()); // 3.5\nconsole.log(values.sum(0).toArray()); // [5, 7, 9]\nconsole.log(values.matmul(NDArray.from([[1], [1], [1]], [3, 1])).toArray()); // [[6], [15]]
+console.log(values.mean()); // 3.5
+console.log(values.sum(0).toArray()); // [5, 7, 9]
+console.log(values.matmul(NDArray.from([[1], [1], [1]], [3, 1])).toArray()); // [[6], [15]]
 ```
 
 Arithmetic accepts numeric scalars or another `NDArray`; array operands follow trailing-axis broadcasting rules. Results use `float64` storage so division does not silently truncate integer inputs. `map` and `reduce` traverse logical view order, including transposed and sliced views. `sum(axis)`, `mean(axis)`, `min(axis)` and `max(axis)` reduce one axis and return an `NDArray`; pass `{ keepdims: true }` to retain the reduced dimension. `matmul()` supports rank-2 matrices, including non-contiguous transpose and slice views; batched matrix multiplication and vector promotion are not yet part of this API.
