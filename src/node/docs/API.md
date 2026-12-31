@@ -69,7 +69,6 @@ Native Node.js dns API passthrough. Browser and worker consumers receive explici
 **Source:** `src/node/dns-promises.cjs`
 
 Native Node.js dns/promises API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 ### Module: `node.domain`
 
 **Module:** `node.domain`
@@ -93,7 +92,6 @@ Node-style filesystem adapter for a VirtualFS instance. The adapter deliberately
 **Source:** `src/node/fs-promises.cjs`
 
 Native Node.js fs/promises API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 ### Module: `node.http`
 
 **Module:** `node.http`
@@ -297,7 +295,6 @@ Node util compatibility layer. Provides Node-style object inspection and printf 
 **Source:** `src/node/util-types.cjs`
 
 Native Node.js util/types API passthrough. Browser and worker consumers receive explicit unavailable-operation errors.
-
 ### Module: `node.v8`
 
 **Module:** `node.v8`
