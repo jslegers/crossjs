@@ -60,7 +60,8 @@ function asColumn(value, name, dtype) {
     });
   }
   if (value == null || typeof value[Symbol.iterator] !== 'function') throw new TypeError('column ' + name + ' must be a Column or iterable');
-  const values = Array.from(value);\n  return values.every((item) => item === null || typeof item === 'number') ? Column.from(values, { name, dtype }) : new ValueColumn(values, { name, dtype });
+  const values = Array.from(value);
+  return values.every((item) => item === null || typeof item === 'number') ? Column.from(values, { name, dtype }) : new ValueColumn(values, { name, dtype });
 }
 
 /**
@@ -109,7 +110,8 @@ class Table {
       }
       for (const name of names) values[name].push(row[name]);
     }
-    const columns = new Map(names.map((name) => [name, makeColumn(values[name], name, options.dtypes && options.dtypes[name])]));\n    return new Table(columns, { ...options, rowCount: rows.length });
+    const columns = new Map(names.map((name) => [name, makeColumn(values[name], name, options.dtypes && options.dtypes[name])]));
+    return new Table(columns, { ...options, rowCount: rows.length });
   }
 
   static fromJSON(value, options = {}) {

@@ -283,3 +283,9 @@ export declare class Table {
   join(other: Table, options?: { on?: string | string[]; how?: 'inner' | 'left' | 'right' | 'full'; suffixes?: [string, string] }): Table;
   toJSON(): { type: 'crossjs.table'; version: 1; rowCount: number; columns: unknown[] };
 }
+
+export declare class Table {
+  static fromCSV(text: string, options?: { delimiter?: string }): Table;
+  toCSV(options?: { delimiter?: string; lineEnding?: string }): string;
+  toArrowData(): { format: 'crossjs.arrow-data'; version: 1; schema: Array<{ name: string; type: string; nullable: boolean }>; rowCount: number; columns: Array<{ name: string; values: unknown[] }> };
+}

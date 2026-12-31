@@ -82,7 +82,7 @@ const selected = table.filter(row => row.x > 1).select(['x', 'score']);
 console.log(selected.toRows());
 ```
 
-Column projection and slicing retain shared typed storage when possible. Filtering materializes selected values. The current table contract is deliberately numeric and nullable-numeric; it is not yet a general mixed-type DataFrame, and its JSON representation is not Apache Arrow IPC or a CSV interchange format.
+Column projection and slicing retain shared typed storage when possible. Filtering materializes selected values. Tables now support nullable numeric columns plus primitive string, boolean, bigint and date values. Numeric columns retain typed NumericStorage; other values use value-backed columns. JSON version 2 preserves mixed values and dates. `toCSV()` and `fromCSV()` provide basic delimited text interchange (CSV imports are strings except empty fields, which become null). `toArrowData()` exposes a CrossJS columnar interchange descriptor; it is not Apache Arrow IPC and does not claim zero-copy Arrow buffer compatibility.
 
 ## Data and numerical computing direction
 
@@ -130,3 +130,8 @@ Runtime-oriented examples cover VirtualFS, snapshots, package installation, cryp
 groupBy(keys) returns groups in first-seen order as { key, table } entries. aggregate(specs, { by }) computes null-aware count, sum, mean, min and max. Empty numeric groups return null for mean/min/max and zero for sum. sortBy() is stable and defaults to nulls-last ordering. distinct() retains the first row for each key tuple. take() materializes a selection by row indices.
 
 join(other, { on, how }) supports inner, left, right and full outer joins, including duplicate-key matches. Null keys do not match one another. Overlapping non-key columns in the right table receive the _right suffix by default. Joins materialize their result and retain numeric nullable values.
+
+
+### Mixed-value and interchange support
+
+Mixed-value tables retain numeric typed storage for numeric columns and use value-backed columns for strings, booleans, bigints, dates and heterogeneous primitive values. JSON version 2 stores the column dtype and values. CSV import/export is provided for basic delimited interchange; callers should supply schema conversions after parsing when numeric or boolean inference is required. `toArrowData()` provides a stable CrossJS columnar descriptor for adapter development, not Apache Arrow IPC.
