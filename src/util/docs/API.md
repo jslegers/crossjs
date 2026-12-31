@@ -1611,13 +1611,6 @@ A bounded two-dimensional point quadtree. Coordinates are finite numbers; bounds
 
 Standalone random utilities.
 
-### Class: `PackedRTree`
-
-**Module:** `util.packed-rtree`
-**Source:** `src/util/packed-rtree.cjs`
-
-Immutable Hilbert-packed R-tree for static two-dimensional bounding boxes. Bounds use [minX, minY, maxX, maxY].
-
 ### Module: `util.storage`
 
 **Module:** `util.storage`
