@@ -458,3 +458,23 @@ Added the exported RootCapabilities interface with required version, environment
 **Related open question:** Root-level signatures still have module-format differences beyond this correction (including ESM install() mode behavior and CommonJS-only lazy Web helpers). These need a deliberate conditional-declaration or runtime-parity decision; see TS-024 in the roadmap registry.
 
 **Verification:** Declaration, fixture, runner, and runtime test were fetched back from GitHub. Runtime tests and TypeScript compilation have not yet been executed for this commit; exact-head CI is pending.
+
+
+### F-ARCH-023 — Series arithmetic dtype options were missing from declarations
+
+**Status:** Declaration and regression coverage corrected; exact-head CI pending.
+
+The CommonJS and ESM Series implementations accept an optional second options argument on add(), subtract(), multiply() and divide(). The options object can select the output dtype. The public TypeScript declarations omitted this supported argument, making valid JavaScript calls fail type-checking.
+
+Added the optional { dtype?: SeriesDType } argument to all four arithmetic declarations. Extended the TypeScript fixture with an explicitly typed add() call and the ESM/CommonJS runtime test with a dtype-selection assertion. Runtime behavior was already supported; no implementation change was made.
+
+**Verification:** Both Series implementations, declaration, fixture and regression test were fetched back from GitHub. Runtime tests and TypeScript compilation remain NOT RUN pending exact-head CI.
+
+
+### F-ARCH-024 — Series arithmetic result types may misrepresent dynamic runtime values
+
+**Status:** Open; requires a deliberate generic/overload/escape-hatch decision.
+
+The current Series arithmetic declarations return Series<number> for all operations. Runtime uses JavaScript operators and accepts BigInt scalar operands; for compatible BigInt Series values, addition/subtraction/multiplication can preserve BigInt values. String Series addition with another Series can also concatenate values. A single unconditional Series<number> return type therefore does not describe every supported runtime result. Some mixed numeric/BigInt combinations throw native TypeError, and BigInt division has separate dtype-conversion behavior that needs explicit test coverage.
+
+Do not patch this by simply widening everything to any or by narrowing runtime behavior. Audit supported operand combinations and result dtype/value semantics first, then choose precise overloads/conditional types or a narrowly scoped dynamic escape hatch. Tracked as TS-025.
