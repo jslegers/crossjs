@@ -260,3 +260,15 @@ Coverage thresholds remain enforced. Do not exclude new core code from coverage 
 ## Canonical dtype and memory contract
 
 The shared data layer uses one dtype registry across numerical storage, multidimensional arrays and numeric columns. Host and shared memory domains, ownership, read-only state, contiguity and alignment are explicit metadata rather than assumptions. See [DATA-MEMORY-CONTRACT.md](DATA-MEMORY-CONTRACT.md) for the contract and its current limitations.
+
+## Tensor interchange descriptor (implemented)
+
+The existing `util/ml` `Tensor` facade composes `NDArray` and `NumericStorage`; it does not introduce a second storage engine. Its version-1 `crossjs.tensor` interchange descriptor preserves:
+
+- canonical CrossJS dtype, shape, element strides and element offset;
+- read-only state and the underlying transferable NumericStorage descriptor;
+- a layout summary with memory domain, ownership, contiguity, byte offset and byte strides.
+
+Use `Tensor.toInterchange()` / `Tensor.fromInterchange()` for the provider-neutral interchange naming, or the existing `toTransferable()` / `fromTransferable()` methods. The two method pairs currently share the same version-1 descriptor and transfer-list behavior. A descriptor can represent transposed, sliced, broadcast and other strided views without pretending that their logical values occupy a contiguous span. The storage descriptor carries the actual buffer span; shape/strides/offset describe the logical view.
+
+This is a CPU host/shared-memory contract, not DLPack, NumPy's Python buffer protocol, PyTorch device interoperability or an Apache Arrow tensor extension. It does not expose a raw native pointer or imply zero-copy across languages, processes or devices. External adapters must map byte order, dtype support, device residency, lifetime, mutability and copy/transfer semantics explicitly. Device tensors require a separate provider-specific descriptor and synchronization contract.
