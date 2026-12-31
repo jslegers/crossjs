@@ -31,7 +31,7 @@ class Tensor {
 
   static from(data, shape, options) { return new Tensor(data, shape, options); }
 
-  /** Import the documented CPU tensor surface exposed by Transformers.js. */
+  /** Import a CPU tensor-shaped object compatible with the internal Transformers.js Tensor helper. */
   static fromTransformersJS(value, options = {}) {
     if (!value || !Array.isArray(value.dims) || typeof value.type !== 'string') {
       throw new TypeError('invalid Transformers.js tensor');
@@ -114,7 +114,7 @@ class Tensor {
   matmul(other) { return new Tensor(this.array.matmul(unwrap(other))); }
 
 
-  /** Export to the documented Transformers.js constructor without adding a runtime dependency. */
+  /** Export to a supplied Transformers.js-compatible constructor without adding a runtime dependency. */
   toTransformersJS(TensorConstructor, options = {}) {
     if (typeof TensorConstructor !== 'function') throw new TypeError('Transformers.js Tensor constructor is required');
     if (options.copy === false && !this.array.isContiguous()) {
