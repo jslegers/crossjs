@@ -30,7 +30,7 @@ def numpy_case(name, array, storage, supported=True, reason=None):
         "values": [json_number(value) for value in array.reshape(-1)],
         "contiguous": bool(array.flags.c_contiguous),
         "readonly": not bool(array.flags.writeable),
-        "overlapping": any(dimension > 1 and stride == 0 for dimension, stride in zip(array.shape, [value // array.dtype.itemsize for value in array.strides])),
+        "overlapping": bool(array.size) and any(dimension > 1 and stride == 0 for dimension, stride in zip(array.shape, [value // array.dtype.itemsize for value in array.strides])),
         "dtype": str(array.dtype),
         "crossjsSupported": supported,
     }
