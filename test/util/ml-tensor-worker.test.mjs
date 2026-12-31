@@ -31,7 +31,7 @@ function runWorker(payload, transferList = []) {
 
 test('tensor interchange crosses worker boundary between independent ESM and CJS instances', async () => {
   const source = Tensor.from(new Float32Array([1, 2, 3]), [3]);
-  const exported = source.toInterchange();
+  const exported = source.toInterchange({ copy: false });
   const result = await runWorker({ descriptor: exported.descriptor, mutate: false, useCjs: true }, exported.transferList);
   assert.deepEqual(result.before, [1, 2, 3]);
   assert.deepEqual(result.after, [1, 2, 3]);
