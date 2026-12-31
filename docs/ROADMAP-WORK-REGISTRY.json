@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:33:58.881Z",
+  "updated_at": "2026-12-31T21:40:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -409,6 +409,36 @@
         "BigInt and string behavior and failure combinations are explicit.",
         "Declarations preserve useful inference for common numeric cases and accurately model dynamic cases.",
         "Positive and negative TypeScript fixtures cover each supported overload or escape hatch."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "QA-001",
+      "title": "Build impact-aware test planning and conservative CI job selection",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Create a deterministic, explainable test-impact planner using changed paths, package exports, generated-artifact relationships, static/dynamic dependency edges, API-to-test traceability and audit metadata. Classify validation tiers, validate plans against historical changes and full-suite evidence, then wire conservative job selection into CI.",
+      "file_scope": [
+        "scripts/ci/**",
+        "scripts/**impact**",
+        ".github/workflows/ci.yml",
+        "conformance/audit-catalog.json",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md",
+        "docs/TEST-RUN-LEDGER.md",
+        "test/scripts/**impact**",
+        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "A deterministic planner classifies every changed path or selects a fail-closed broad fallback.",
+        "Planner output explains matched rules, transitive impact, selected commands/jobs, unresolved edges and omitted suites.",
+        "Direct and transitive dependencies, generated artifacts, package exports, CJS/ESM parity and browser/Node boundaries are covered.",
+        "Unit tests cover representative path classes, transitive dependencies, unknown paths, malformed metadata and high-risk fallback.",
+        "Historical PR diffs are replayed and compared with the full CI jobs required for those changes.",
+        "CI only skips a job when the planner proves it is outside the impact set; broad integration and release checkpoints retain full-matrix validation.",
+        "The ledger records exact SHA, selected tier, plan, executed/skipped jobs and reasons."
       ],
       "lease": null,
       "completion": null
