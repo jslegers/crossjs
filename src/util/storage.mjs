@@ -33,7 +33,7 @@ class NumericStorage {
     else if (source==null) { const n=options.length||0; if(!Number.isSafeInteger(n)||n<0) throw new RangeError('invalid storage length'); data=new Type(n); }
     else throw new TypeError('unsupported numeric storage source');
     const shared=isShared(data.buffer), aliasesSource=sourceBuffer!==null&&data.buffer===sourceBuffer;
-    const ownership=options.ownership||(aliasesSource?(shared?'shared':'borrowed'):'owned');
+    const ownership=options.ownership||(source instanceof NumericStorage&&!options.copy?source.ownership:aliasesSource?(shared?'shared':'borrowed'):'owned');
     if(!['owned','borrowed','shared'].includes(ownership)||(ownership==='shared'&&!shared)) throw new TypeError('invalid storage ownership');
     this.data=data; this.dtype=dtype; this.ownership=ownership; this.readonly=options.readonly===true||(source instanceof NumericStorage&&source.readonly); this.memoryDomain=shared?'shared':'host';
   }
