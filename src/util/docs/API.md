@@ -1594,7 +1594,6 @@ Immutable Hilbert-packed R-tree for static two-dimensional bounding boxes. Bound
 **Source:** `src/util/protobufjs.cjs`
 
 ProtobufJS-compatible Protocol Buffers runtime exposed through CrossJS utilities.
-
 ### Class: `Quadtree`
 
 **Module:** `util.quadtree`
@@ -1607,7 +1606,12 @@ A bounded two-dimensional point quadtree. Coordinates are finite numbers; bounds
 **Source:** `src/util/random.cjs`
 
 Standalone random utilities.
+### Class: `RTree`
 
+**Module:** `util.rtree`
+**Source:** `src/util/rtree.cjs`
+
+Dynamic two-dimensional R-tree for axis-aligned bounding boxes. Bounds are [minX, minY, maxX, maxY]. Entries are immutable handles.
 ### Module: `util.storage`
 
 **Module:** `util.storage`
