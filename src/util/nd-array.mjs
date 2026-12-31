@@ -65,7 +65,7 @@ function broadcastShape(left, right) {
     const a = left[left.length - rank + i] ?? 1;
     const b = right[right.length - rank + i] ?? 1;
     if (a !== b && a !== 1 && b !== 1) throw new RangeError('array shapes are not broadcast-compatible');
-    shape[i] = Math.max(a, b);
+    shape[i] = a === 1 ? b : a;
   }
   return shape;
 }
@@ -286,8 +286,8 @@ class NDArray {
 
   sum() { return this.reduce((total, value) => total + value, 0); }
   mean() { return this.size ? this.sum() / this.size : NaN; }
-  min() { return this.reduce((result, value) => Math.min(result, value)); }
-  max() { return this.reduce((result, value) => Math.max(result, value)); }
+  min() { return this.size ? this.reduce((result, value) => Math.min(result, value)) : NaN; }
+  max() { return this.size ? this.reduce((result, value) => Math.max(result, value)) : NaN; }
 
   toArray() {
     let cursor = 0;
