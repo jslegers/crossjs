@@ -1,10 +1,5 @@
 'use strict';
 
-/**
- * Canonical primitive dtype descriptors shared by numerical storage and data adapters.
- * @publicApi
- * @module util.dtype
- */
 
 const NUMERIC_DTYPES = Object.freeze({
   float64: Float64Array,
