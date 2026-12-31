@@ -11,10 +11,10 @@
 | `es.core-js` | ecmascript | implemented | bundle-marker |
 | `es.function.bind` | ecmascript | partial | native-api |
 | `es.iterator-helpers` | ecmascript | partial | native-api |
-| `es.iterator.chunks` | ecmascript | planned | native-api |
-| `es.iterator.includes` | ecmascript | planned | native-api |
-| `es.iterator.join` | ecmascript | planned | native-api |
-| `es.iterator.windows` | ecmascript | planned | native-api |
+| `es.iterator.chunks` | ecmascript | planned | not-implemented |
+| `es.iterator.includes` | ecmascript | planned | not-implemented |
+| `es.iterator.join` | ecmascript | planned | not-implemented |
+| `es.iterator.windows` | ecmascript | planned | not-implemented |
 | `es.map.groupBy` | ecmascript | implemented | native-api |
 | `es.number.math` | ecmascript | partial | native-api |
 | `es.object.classic` | ecmascript | partial | native-api |
