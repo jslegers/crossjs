@@ -1,0 +1,31 @@
+name: Vendor staging bootstrap
+on:
+  push:
+    branches: [feat/util-data-math-geometry]
+    paths:
+      - vendor/package.json
+      - .github/workflows/vendor-staging-bootstrap.yml
+permissions:
+  contents: write
+jobs:
+  lock-vendor-research-packages:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: true
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Install pinned vendor research packages and resolve lockfile
+        run: npm install --prefix vendor --ignore-scripts --no-audit --no-fund --save-exact d3-array@3.2.4 ml-matrix@6.15.1 robust-predicates@3.0.3 d3-geo@3.1.2 rbush@4.0.1 flatbush@4.10.0 martinez-polygon-clipping@0.9.1 geographiclib-geodesic@2.2.0
+      - name: Commit reproducible vendor lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor/package.json vendor/package-lock.json
+          git rm .github/workflows/vendor-staging-bootstrap.yml
+          git commit -m "chore(vendor): lock utility research packages"
+          git push
