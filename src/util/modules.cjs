@@ -11,6 +11,7 @@ module.exports = Object.freeze([
   "array",
   "nd-array",
   "table",
+  "geodesy",
   "async",
   "when",
   "date",

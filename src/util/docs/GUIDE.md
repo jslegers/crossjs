@@ -135,3 +135,22 @@ join(other, { on, how }) supports inner, left, right and full outer joins, inclu
 ### Mixed-value and interchange support
 
 Mixed-value tables retain numeric typed storage for numeric columns and use value-backed columns for strings, booleans, bigints, dates and heterogeneous primitive values. JSON version 2 stores the column dtype and values. CSV import/export is provided for basic delimited interchange; callers should supply schema conversions after parsing when numeric or boolean inference is required. `toArrowData()` provides a stable CrossJS columnar descriptor for adapter development, not Apache Arrow IPC.
+
+## Geodesy and coordinate reference foundations
+
+The focused `crossjs/util/geodesy` entry provides dependency-free ellipsoid metadata, geographic/geocentric CRS definitions, WKT syntax-tree parsing and serialization, and geodetic/geocentric conversion.
+
+```js
+import {
+  CRS, geodeticToGeocentric, geocentricToGeodetic, parseWKT
+} from 'crossjs/util/geodesy';
+
+const ecef = geodeticToGeocentric([4.3517, 50.8503, 35]);
+const geographic = geocentricToGeodetic(ecef);
+const definition = parseWKT('GEOGCRS["WGS 84",DATUM["World Geodetic System 1984"]]');
+console.log(geographic, definition.type, CRS.WGS84.code);
+```
+
+Direct geodetic conversion uses `[longitude, latitude, ellipsoidalHeight]` in degrees by default; pass `{ unit: 'radian' }` for angular radians. `transformCoordinates` instead honors the axis order declared by each CRS: the built-in EPSG:4326 and EPSG:4979 definitions use authority order (latitude, longitude[, height]). Geocentric coordinates are `[x, y, z]` in metres for the built-in definitions. The initial transformation engine supports geographic ↔ geocentric conversions only when datum and ellipsoid definitions match. It does not silently apply datum shifts, projected coordinate operations or grid corrections.
+
+The WKT parser accepts WKT1 and WKT2 CRS root keywords and returns a loss-preserving nested syntax tree. It does not yet resolve arbitrary WKT into executable CRS operations or validate every standard-specific clause. Projection implementations, broad EPSG registry coverage and full PROJ pipeline semantics are follow-on work.

@@ -242,25 +242,6 @@ export declare class Column {
   toArray(): Array<number | null>; toJSON(): { name: string | null; dtype: NDArrayDType; values: Array<number | null> };
 }
 
-
-export declare class Table {
-  constructor(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> });
-  static fromColumns(columns: Record<string, Column | Iterable<number | null | undefined>> | Map<string, Column | Iterable<number | null | undefined>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> }): Table;
-  static fromRows(rows: Array<Record<string, number | null | undefined>>, options?: { dtypes?: Record<string, NDArrayDType> }): Table;
-  static fromJSON(value: { type: 'crossjs.table'; version: 1; rowCount: number; columns: Array<{ name: string; dtype?: NDArrayDType; values: Array<number | null> }> }, options?: { dtype?: NDArrayDType; name?: string }): Table;
-  readonly rowCount: number; readonly columnCount: number; readonly names: readonly string[]; readonly readonly: boolean;
-  has(name: string): boolean; column(name: string): Column;
-  get(rowIndex: number, name: string): number | null; row(rowIndex: number): Record<string, number | null>;
-  toRows(): Array<Record<string, number | null>>;
-  select(names: string[]): Table; drop(names: string | string[]): Table;
-  slice(start?: number, end?: number, step?: number): Table;
-  filter(predicate: (row: Record<string, number | null>, index: number) => boolean): Table;
-  withColumn(name: string, values: Column | Iterable<number | null | undefined>, options?: { dtype?: NDArrayDType }): Table;
-  rename(mapping: Record<string, string>): Table;
-  toJSON(): { type: 'crossjs.table'; version: 1; rowCount: number; columns: Array<{ name: string | null; dtype: NDArrayDType; values: Array<number | null> }> };
-}
-
-
 export type TableAggregateOperation = 'count' | 'sum' | 'mean' | 'min' | 'max';
 export interface TableAggregateSpec { column: string; op?: TableAggregateOperation; }
 export interface TableSortSpec { column: string; direction?: 'asc' | 'desc'; nulls?: 'first' | 'last'; }
@@ -270,6 +251,7 @@ export declare class Table {
   static fromColumns(columns: Record<string, Column | Iterable<number | null>> | Map<string, Column | Iterable<number | null>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> }): Table;
   static fromRows(rows: Array<Record<string, number | null>>, options?: { dtypes?: Record<string, NDArrayDType> }): Table;
   static fromJSON(value: unknown, options?: unknown): Table;
+  static fromCSV(text: string, options?: { delimiter?: string }): Table;
   readonly rowCount: number; readonly columnCount: number; readonly names: readonly string[]; readonly readonly: boolean;
   has(name: string): boolean; column(name: string): Column; get(rowIndex: number, name: string): number | null;
   row(rowIndex: number): Record<string, number | null>; toRows(): Array<Record<string, number | null>>;
@@ -282,10 +264,8 @@ export declare class Table {
   distinct(keys?: string | string[]): Table; take(indices: number[]): Table;
   join(other: Table, options?: { on?: string | string[]; how?: 'inner' | 'left' | 'right' | 'full'; suffixes?: [string, string] }): Table;
   toJSON(): { type: 'crossjs.table'; version: 1; rowCount: number; columns: unknown[] };
-}
-
-export declare class Table {
-  static fromCSV(text: string, options?: { delimiter?: string }): Table;
   toCSV(options?: { delimiter?: string; lineEnding?: string }): string;
   toArrowData(): { format: 'crossjs.arrow-data'; version: 1; schema: Array<{ name: string; type: string; nullable: boolean }>; rowCount: number; columns: Array<{ name: string; values: unknown[] }> };
 }
+
+export * from './util-geodesy';
