@@ -47,7 +47,7 @@ function inferDtype(data, dtype) {
   return 'float64';
 }
 function flattenValues(value, output) {
-  if (Array.isArray(value)) {
+  if (Array.isArray(value) || (ArrayBuffer.isView(value) && !(value instanceof DataView))) {
     for (const item of value) flattenValues(item, output);
   } else {
     output.push(value);

@@ -1,8 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
-const require = createRequire(import.meta.url);
-const { NDArray } = require('../../src/util/nd-array.cjs');
+import { NDArray } from '../../src/util/nd-array.mjs';
 
 test('NDArray creates typed storage and reads/writes by multidimensional index', () => {
   const values = NDArray.from([[1, 2, 3], [4, 5, 6]], [2, 3], { dtype: 'float32' });
@@ -39,4 +37,5 @@ test('constructors validate shapes, indices, and dtype', () => {
   assert.throws(() => NDArray.zeros([2], { dtype: 'complex64' }), TypeError);
   assert.throws(() => NDArray.from([1, 2], [3]), RangeError);
   assert.throws(() => NDArray.from([1, 2], [2]).get(2), RangeError);
+  assert.deepEqual(NDArray.from(new Float32Array([3, 4]), [2]).toArray(), [3, 4]);
 });
