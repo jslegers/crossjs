@@ -37,16 +37,16 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           set -Eeuo pipefail
-          mkdir -p reports
-          gh run view "$RUN_ID" --log-failed > reports/ci-failure.log
-          if [ ! -s reports/ci-failure.log ]; then
-            printf 'GitHub returned no failed-step log content for run %s.\n' "$RUN_ID" > reports/ci-failure.log
+          mkdir -p artifacts/ai-ci-diagnosis
+          gh run view "$RUN_ID" --log-failed > artifacts/ai-ci-diagnosis/ci-failure.log
+          if [ ! -s artifacts/ai-ci-diagnosis/ci-failure.log ]; then
+            printf 'GitHub returned no failed-step log content for run %s.\n' "$RUN_ID" > artifacts/ai-ci-diagnosis/ci-failure.log
           fi
-          bytes=$(wc -c < reports/ci-failure.log)
+          bytes=$(wc -c < artifacts/ai-ci-diagnosis/ci-failure.log)
           if [ "$bytes" -gt 120000 ]; then
-            head -c 120000 reports/ci-failure.log > reports/ci-failure.truncated
-            printf '\n\n[LOG TRUNCATED: original log was %s bytes; only first 120000 bytes are included.]\n' "$bytes" >> reports/ci-failure.truncated
-            mv reports/ci-failure.truncated reports/ci-failure.log
+            head -c 120000 artifacts/ai-ci-diagnosis/ci-failure.log > artifacts/ai-ci-diagnosis/ci-failure.truncated
+            printf '\n\n[LOG TRUNCATED: original log was %s bytes; only first 120000 bytes are included.]\n' "$bytes" >> artifacts/ai-ci-diagnosis/ci-failure.truncated
+            mv artifacts/ai-ci-diagnosis/ci-failure.truncated artifacts/ai-ci-diagnosis/ci-failure.log
           fi
 
       - name: Diagnose CI failure (inference only; no agent tools enabled)
@@ -55,7 +55,7 @@ jobs:
         with:
           prompt-file: .github/prompts/ci-failure-diagnosis.prompt.yml
           file_input: |
-            logs: reports/ci-failure.log
+            logs: artifacts/ai-ci-diagnosis/ci-failure.log
           model: claude-sonnet-4.5
           token: ${{ github.token }}
         env:
@@ -68,11 +68,11 @@ jobs:
         env:
           DIAGNOSIS: ${{ steps.diagnosis.outputs.response }}
         run: |
-          printf '%s\n' "$DIAGNOSIS" > reports/ci-diagnosis.md
+          printf '%s\n' "$DIAGNOSIS" > artifacts/ai-ci-diagnosis/ci-diagnosis.md
           {
             echo '## AI CI failure diagnosis'
             echo
-            cat reports/ci-diagnosis.md
+            cat artifacts/ai-ci-diagnosis/ci-diagnosis.md
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload diagnosis evidence
@@ -80,6 +80,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ai-ci-diagnosis-${{ github.event.workflow_run.id }}
-          path: reports/
+          path: artifacts/ai-ci-diagnosis/
           if-no-files-found: warn
           retention-days: 14
