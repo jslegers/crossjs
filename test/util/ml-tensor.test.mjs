@@ -64,3 +64,12 @@ test('tensor interchange rejects inconsistent layout metadata', () => {
   const malformed = { ...descriptor, layout: { ...descriptor.layout, byteOffset: descriptor.layout.byteOffset + 4 } };
   assert.throws(() => Tensor.fromInterchange(malformed), /layout does not match/);
 });
+
+test('tensor interchange byte offsets describe the exported buffer, including copied subviews', () => {
+  const backing = new Float32Array([90, 91, 0, 1, 2, 3, 4, 5]);
+  const source = Tensor.from(backing.subarray(2), [2, 3]).transpose().slice(0, 1, 3);
+  const exported = source.toInterchange();
+  assert.equal(exported.descriptor.storage.byteOffset, 0);
+  assert.equal(exported.descriptor.layout.byteOffset, source.offset * Float32Array.BYTES_PER_ELEMENT);
+  assert.deepEqual(Tensor.fromInterchange(exported.descriptor).toArray(), source.toArray());
+});
