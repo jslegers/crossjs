@@ -2290,6 +2290,13 @@ Shared typed numerical memory with explicit copy, ownership and transfer semanti
 
 Standalone string utilities.
 
+### Module: `util.table`
+
+**Module:** `util.table`
+**Source:** `src/util/table.cjs`
+
+Column-oriented table composed of nullable typed numeric Columns. Operations preserve column storage where a view is possible.
+
 ### Function: `debounce`
 
 **Module:** `util.timing`
@@ -2857,3 +2864,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/storage` | types: `./types/util.d.ts`<br>require: `./src/util/storage.cjs`<br>import: `./src/util/storage.mjs` |
 | `./util/column` | types: `./types/util.d.ts`<br>require: `./src/util/column.cjs`<br>import: `./src/util/column.mjs` |
 | `./util/nd-array` | types: `./types/util.d.ts`<br>require: `./src/util/nd-array.cjs`<br>import: `./src/util/nd-array.mjs` |
+| `./util/table` | types: `./types/util.d.ts`<br>require: `./src/util/table.cjs`<br>import: `./src/util/table.mjs` |
