@@ -39,7 +39,7 @@ for (const [provider, cases] of Object.entries(fixture.cases)) {
         }
 
         const tensor = new T(new ArrayType(storage, reference.shape, {
-          dtype: 'float32', offset: reference.offset, strides: reference.strides
+          dtype: 'float32', offset: reference.offset, strides: reference.strides, readonly: reference.readonly
         }));
         assert.deepEqual(Array.from(tensor.shape), reference.shape);
         assert.deepEqual(Array.from(tensor.strides), reference.strides);
