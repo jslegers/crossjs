@@ -48,3 +48,6 @@ It is a job-level record. For any job that tolerates step failures, inspect its 
 
 
 | F-ARCH-022 — Root capabilities declaration parity | Current claimed TS-022 work; exact commit pending | NOT RUN | Added RootCapabilities with required version and optional nullable ESM web report, tightened target to object, added positive/negative root TypeScript fixture and CJS/ESM runtime shape test. No test execution claimed yet. |
+
+| F-ARCH-023 — Series arithmetic options declaration parity | Current claimed TS-022 work; exact commit pending | NOT RUN | Added optional dtype options to Series add/subtract/multiply/divide declarations; added positive TypeScript fixture and ESM/CommonJS runtime regression assertion. Tests not yet executed. |
+| F-ARCH-024 — Series arithmetic generic result semantics | Open follow-up TS-025 | NOT RUN | Source inspection shows BigInt and string operator behavior is not represented by unconditional Series<number> declarations. Requires semantic audit before type changes. |
