@@ -31,6 +31,12 @@ For CommonJS, use `require('crossjs/node/buffer')` and the corresponding subpath
 - Treat browser and worker variants as explicit compatibility surfaces, not as full operating-system emulation.
 - Do not assume that network sockets, process control, child processes, terminal behavior or other privileged facilities can be reproduced in a browser.
 
+## Shared data and compute integration
+
+The Node component provides host-specific adapters and native passthroughs; it is not a separate numerical or ML data stack. Reusable dtypes, storage, arrays, tables, numerical algorithms and backend-neutral compute contracts belong in `crossjs/util`. Node-specific native modules, worker integration and optional native compute providers belong behind explicit Node entry points.
+
+Do not assume that access to Node native memory or a native package makes an operation zero-copy. Document buffer ownership, lifetime, synchronization and conversions when crossing between JavaScript typed arrays, native memory, WebAssembly memory or GPU resources. Optional providers must not become requirements for importing the portable utility baseline. See the [compute architecture](../../../docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) and [performance strategy](../../../docs/PERFORMANCE.md).
+
 ## Virtual filesystem adapter
 
 The `node/fs` adapter operates on a supplied `VirtualFS` instance. It exposes only operations supported by that backend; it is not a wrapper around the host machine's filesystem.
