@@ -524,6 +524,8 @@ test('Arrow buffer import accepts cross-realm ArrayBuffer and SharedArrayBuffer 
     new Int32Array(foreignShared)[0] = 91;
     descriptor.columns[0].buffers[1] = foreignShared;
     assert.deepEqual(Table.fromArrowBuffers(descriptor).column('value').toArray(), [91]);
-    assert.equal(Table.fromArrowBuffers(descriptor).column('value').memoryDomain, 'shared');
+    const imported = Table.fromArrowBuffers(descriptor).column('value');
+    assert.equal(imported.memoryDomain, 'shared');
+    assert.equal(imported.ownership, 'shared');
   }
 });

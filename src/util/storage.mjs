@@ -2,9 +2,16 @@
 import ____dtype from './dtype.mjs';
 const module = { exports: {} };
 (function (module, exports) {
-const { NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType } = ____dtype;
+'use strict';
+const { NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType } = require('./dtype.cjs');
 const TYPES = NUMERIC_DTYPES;
-const isShared = b => typeof SharedArrayBuffer !== 'undefined' && b instanceof SharedArrayBuffer;
+const SHARED_ARRAY_BUFFER_BYTE_LENGTH = typeof SharedArrayBuffer === 'undefined'
+  ? null
+  : Object.getOwnPropertyDescriptor(SharedArrayBuffer.prototype, 'byteLength').get;
+const isShared = b => {
+  if (!SHARED_ARRAY_BUFFER_BYTE_LENGTH) return false;
+  try { SHARED_ARRAY_BUFFER_BYTE_LENGTH.call(b); return true; } catch { return false; }
+};
 function dtypeOf(value, dtype) {
   if (dtype !== undefined) { if (!TYPES[dtype]) throw new TypeError('unsupported dtype: '+dtype); return dtype; }
   return inferNumericDType(value);

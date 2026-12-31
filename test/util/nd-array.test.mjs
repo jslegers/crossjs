@@ -102,7 +102,9 @@ test('reshape rejects shapes that do not preserve a view element count', () => {
 
 test('elementwise operations broadcast strided views without materializing broadcast views', () => {
   const left = NDArray.from([[1, 2, 3], [4, 5, 6]], [2, 3]).transpose();
-  const right = NDArray.from([10, 20], [2, 1]);
+  // The transposed left operand is [3, 2], so the row vector broadcasts
+  // across its two columns (trailing-axis alignment).
+  const right = NDArray.from([10, 20], [1, 2]);
   assert.deepEqual(left.add(right).toArray(), [[11, 24], [12, 25], [13, 26]]);
   assert.deepEqual(left.subtract(1).toArray(), [[0, 3], [1, 4], [2, 5]]);
   const narrowed = left.multiply(2, { dtype: 'float32' });
