@@ -197,7 +197,7 @@
         "dtype": "float32",
         "crossjsSupported": true,
         "readonly": false,
-        "overlapping": true
+        "overlapping": false
       },
       {
         "name": "negative-stride",
@@ -228,10 +228,9 @@
         ],
         "contiguous": false,
         "dtype": "float32",
-        "crossjsSupported": false,
+        "crossjsSupported": true,
         "readonly": false,
-        "overlapping": false,
-        "reason": "CrossJS NDArray does not support negative strides"
+        "overlapping": false
       }
     ],
     "pytorch": [
