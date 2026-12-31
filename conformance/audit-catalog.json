@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "description": "Machine-readable inventory of repository audits and the evidence they can and cannot establish.",
+  "audits": [
+    {
+      "id": "public-api-surface",
+      "name": "Public package API and export-target audit",
+      "command": "audit:api",
+      "scriptFile": "scripts/audit-public-api.cjs",
+      "testFiles": [
+        "test/scripts/audit-public-api.test.cjs"
+      ],
+      "documentation": [
+        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+        "docs/IMPLEMENTATION-INVENTORY.md"
+      ],
+      "ciJobs": [
+        "documentation",
+        "node"
+      ],
+      "scope": "All concrete package exports, conditional targets, declaration targets, documented symbols, mapped test files, conservative classifications and source placeholder signals.",
+      "doesNotProve": [
+        "Behavioral correctness of every export",
+        "Assertion-level coverage of every symbol",
+        "Complete Node or browser standard conformance"
+      ]
+    },
+    {
+      "id": "runtime-export-symbol-parity",
+      "name": "Runtime export-symbol parity",
+      "command": "audit:exports",
+      "scriptFile": "scripts/audit-runtime-export-parity.cjs",
+      "testFiles": [
+        "test/scripts/audit-runtime-export-parity.test.cjs"
+      ],
+      "documentation": [
+        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md"
+      ],
+      "ciJobs": [
+        "node"
+      ],
+      "scope": "Loads concrete package targets in Node, compares Node CJS/ESM export names and probes browser-conditioned targets under Node's browser condition.",
+      "doesNotProve": [
+        "Behavioral equivalence",
+        "Real browser execution of browser-conditioned targets",
+        "DOM, worker, graphics or security-context compatibility"
+      ]
+    },
+    {
+      "id": "declaration-runtime-parity",
+      "name": "Declaration/runtime export parity",
+      "command": "audit:declarations",
+      "scriptFile": "scripts/audit-declaration-runtime-parity.cjs",
+      "testFiles": [
+        "test/scripts/audit-declaration-runtime-parity.test.cjs"
+      ],
+      "documentation": [
+        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md"
+      ],
+      "ciJobs": [
+        "node"
+      ],
+      "scope": "Named export inventory parity for the browser-conditioned crossjs/util root declaration and ESM runtime entry.",
+      "doesNotProve": [
+        "TypeScript signature or overload correctness",
+        "Generic/type-level compatibility",
+        "Parity for every package subpath or runtime"
+      ]
+    },
+    {
+      "id": "api-test-file-traceability",
+      "name": "API-area-to-test-file traceability",
+      "command": "test:traceability",
+      "scriptFile": "scripts/check-traceability.cjs",
+      "testFiles": [
+        "test/scripts/audit-public-api.test.cjs"
+      ],
+      "documentation": [
+        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md"
+      ],
+      "ciJobs": [
+        "node"
+      ],
+      "scope": "Checks that mapped API areas point to existing test files and have a package export or recognized runtime mapping.",
+      "doesNotProve": [
+        "That mapped tests assert every mapped API",
+        "That a test passes on every supported runtime",
+        "That the test mapping is complete or semantically precise"
+      ]
+    },
+    {
+      "id": "generated-artifact-and-doc-drift",
+      "name": "Generated source and documentation drift",
+      "command": "test:generated",
+      "testFiles": [
+        "test/scripts/verify-generated-docs.test.cjs"
+      ],
+      "documentation": [
+        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md"
+      ],
+      "ciJobs": [
+        "documentation",
+        "node"
+      ],
+      "scope": "Runs generated-source checks, API documentation generation/verification, documentation links and generated conformance inventories.",
+      "doesNotProve": [
+        "Correctness of manually maintained prose",
+        "Behavioral correctness of generated runtime code",
+        "Completeness of upstream API compatibility"
+      ]
+    },
+    {
+      "id": "node-runtime-matrix",
+      "name": "Node runtime and coverage matrix",
+      "command": "test:node",
+      "scriptFile": "scripts/run-node-tests.cjs",
+      "testFiles": [
+        "test/node/http-https-native-parity.test.mjs",
+        "test/node/net-tls-native-parity.test.mjs",
+        "test/node/buffer-util-depth-coverage.test.cjs"
+      ],
+      "documentation": [
+        "docs/NODE-COMPATIBILITY.md",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md"
+      ],
+      "ciJobs": [
+        "node"
+      ],
+      "scope": "Full Node suite, per-version coverage and compatibility checks on Node 18, 20, 22 and 24.",
+      "doesNotProve": [
+        "Behavior on every Node patch release",
+        "Native addon behavior on every OS/architecture",
+        "Full parity for all Node APIs"
+      ]
+    },
+    {
+      "id": "browser-and-web-platform",
+      "name": "Browser and Web-platform validation",
+      "command": "test:web:browser:matrix",
+      "scriptFile": "browser-tests/web/run-matrix.mjs",
+      "testFiles": [
+        "test/web/platform-coverage.test.mjs",
+        "test/web/first-party-webapi-coverage.test.mjs"
+      ],
+      "documentation": [
+        "docs/WEB-PLATFORM-COMPATIBILITY.md",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md"
+      ],
+      "ciJobs": [
+        "browsers"
+      ],
+      "scope": "Browser smoke, Web API checks and WPT subset across Chromium, Firefox, WebKit and Edge.",
+      "doesNotProve": [
+        "Complete WPT conformance",
+        "Every browser version or device",
+        "All browser tests are blocking: selected smoke/WPT/performance steps are explicitly continue-on-error"
+      ]
+    },
+    {
+      "id": "external-runtime-conformance",
+      "name": "Optional external-runtime interoperability",
+      "command": "test:external-runtime",
+      "scriptFile": "test/util/ml-transformersjs-runtime.test.mjs",
+      "testFiles": [
+        "test/util/ml-transformersjs-runtime.test.mjs",
+        "test/util/arrow-apache-arrow-runtime.test.mjs",
+        "test/util/tensor-interoperability-conformance.test.mjs"
+      ],
+      "documentation": [
+        "docs/ARROW-INTEROPERABILITY.md",
+        "docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md"
+      ],
+      "ciJobs": [
+        "transformersjs-runtime",
+        "apache-arrow-runtime",
+        "pyarrow-runtime"
+      ],
+      "scope": "Selected Tensor/Arrow data interchange paths against optional real runtimes and independently captured reference fixtures.",
+      "doesNotProve": [
+        "Full ecosystem API parity",
+        "Arrow IPC/Flight/C Data Interface or nested-type support",
+        "PyTorch/NumPy runtime bridges or GPU tensor interoperability"
+      ]
+    },
+    {
+      "id": "audit-integrity-meta-audit",
+      "name": "Audit catalog integrity",
+      "command": "audit:integrity",
+      "scriptFile": "scripts/audit-audit-integrity.cjs",
+      "testFiles": [
+        "test/scripts/audit-audit-integrity.test.cjs"
+      ],
+      "documentation": [
+        "docs/AUDIT-AND-TESTING-STRATEGY.md",
+        "docs/IMPLEMENTATION-INVENTORY.md"
+      ],
+      "ciJobs": [
+        "node"
+      ],
+      "scope": "Checks catalog uniqueness, command wiring, evidence-file existence, test-file structure and CI job references.",
+      "doesNotProve": [
+        "That an audit's algorithm is correct",
+        "That evidence is sufficient for every claim",
+        "That an existing test is meaningful beyond its reviewed assertions"
+      ]
+    }
+  ]
+}
