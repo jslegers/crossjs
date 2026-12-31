@@ -52,3 +52,15 @@ This milestone centralizes the current CrossJS dtype vocabulary and host/shared 
 `promoteNumericDTypes(...dtypes)` exposes a deterministic CrossJS numeric promotion policy. It preserves integer signedness where representable, widens mixed signed/unsigned operands when a supported signed type can represent both domains, and uses `float64` when the current typed-array registry has no safe wider integer representation. Floating-point combinations remain `float32` only when the integer operand is at most 16 bits; wider integer domains promote to `float64`. `uint8clamped` participates as an unsigned 8-bit dtype.
 
 `NDArray.add`, `subtract`, `multiply` and `divide` accept `{ dtype: 'promote' }` to opt into this policy. The legacy default remains `float64`, and an explicit concrete dtype continues to request destination typed-array conversion semantics. This is intentionally a bounded CrossJS policy, not full NumPy scalar/weak-type promotion or a universal casting lattice. Nullability remains a separate Column validity-mask concern; numeric `NDArray` does not encode null values.
+
+
+## Numeric casting policy
+
+`canCastNumericDType(source, target, casting)` reports whether a conversion is permitted at the dtype level. Supported policies:
+
+- `no`: only identical dtypes.
+- `safe`: destination represents the complete source dtype domain without loss. Integer-to-float conversions are safe only when the destination mantissa can represent every source integer exactly.
+- `same-kind`: integer-to-integer, integer-to-float, and float-to-float conversions; float-to-integer is rejected.
+- `unsafe`: any supported numeric dtype pair; conversion follows JavaScript typed-array assignment semantics, including truncation, wraparound and Uint8ClampedArray clamping.
+
+`castNumericArray(values, target, { sourceDType, casting })` materializes the requested destination typed array after applying the dtype-level policy. `NDArray.astype()` applies the same rules while reading strided views in logical order. `Column.astype()` carries the null validity mask independently of its numeric payload, so a `null` remains null and a numeric `NaN` remains a valid NaN. These policies are dtype-level: `safe` guarantees that every value in the source dtype's representable domain fits, rather than inspecting a particular data sample.
