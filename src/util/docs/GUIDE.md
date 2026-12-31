@@ -99,9 +99,13 @@ console.log(selected.toRows());
 
 Column projection and slicing retain shared typed storage when possible. Filtering materializes selected values. Tables now support nullable numeric columns plus primitive string, boolean, bigint and date values. Numeric columns retain typed NumericStorage; other values use value-backed columns. JSON version 2 preserves mixed values and dates. `toCSV()` and `fromCSV()` provide basic delimited text interchange (CSV imports are strings except empty fields, which become null). `toArrowData()` exposes a CrossJS columnar interchange descriptor; it is not Apache Arrow IPC and does not claim zero-copy Arrow buffer compatibility.
 
-## Data and numerical computing direction
+## Shared compute and interoperability direction
 
-The intended expansion includes richer data types and array operations, numerical mathematics, geometry, geospatial primitives and charting-oriented helpers. Treat those as roadmap areas until the corresponding exports, declarations, tests and compatibility guarantees appear in the [API reference](./API.md). In particular, do not infer GIS coordinate-system support, advanced matrix algorithms, GPU acceleration or distributed execution from vendor research packages or roadmap documents.
+The utility component is the shared data and numerical foundation for scientific computing, machine learning, geospatial processing and visualization. The target architecture brings together canonical dtypes and storage, arrays and tensors, columnar data, sparse/ragged/labeled structures, geometry buffers, pluggable execution backends and optional ecosystem adapters. It prioritizes shared storage and explicit copy/transfer boundaries so the same logical dataset can move between numerical, GIS, ML and rendering workflows without unnecessary materialization.
+
+The architecture defines JavaScript as the correctness fallback, WebAssembly for CPU/SIMD kernels, WebGPU for general GPU compute, WebGL for graphics/shader workloads and optional Node native providers. A backend registry and deterministic planner will select only supported operations and account for workload size and memory-transfer cost. These are provider contracts, not GIS-specific add-ons.
+
+See the [compute and interoperability architecture](../../../docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) for the canonical dtype, memory ownership, backend, adapter and milestone contracts. Treat proposed types and integrations as roadmap areas until corresponding exports, declarations, tests and compatibility guarantees appear in the [API reference](./API.md). In particular, the current Tensor facade is CPU-backed; it is not yet a GPU-resident tensor, autodiff engine or PyTorch/TensorFlow/ONNX adapter. CrossJS columnar descriptors are not Apache Arrow IPC.
 
 ## Runnable examples
 
