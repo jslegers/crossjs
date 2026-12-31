@@ -29,6 +29,7 @@ def numpy_case(name, array, storage, supported=True, reason=None):
         "storage": [json_number(value) for value in storage.reshape(-1)],
         "values": [json_number(value) for value in array.reshape(-1)],
         "contiguous": bool(array.flags.c_contiguous),
+        "readonly": not bool(array.flags.writeable),
         "dtype": str(array.dtype),
         "crossjsSupported": supported,
     }
@@ -46,6 +47,7 @@ def torch_case(name, tensor, storage):
         "storage": [json_number(value) for value in storage.reshape(-1).tolist()],
         "values": [json_number(value) for value in tensor.reshape(-1).tolist()],
         "contiguous": bool(tensor.is_contiguous()),
+        "readonly": False,
         "dtype": str(tensor.dtype).replace("torch.", ""),
         "crossjsSupported": True,
     }
