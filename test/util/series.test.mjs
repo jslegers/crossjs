@@ -60,7 +60,9 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
     const alignedNull = left.add(new SeriesClass([5, 6, 7], { index: ['a', 'b', 'c'], dtype: 'float32' }));
     assert.deepEqual(alignedNull.toArray(), [6, null, 10]);
     assert.equal(alignedNull.nullCount, 1);
-    assert.throws(() => new SeriesClass([1, 2], { index: ['x', 'x'] }).add(new SeriesClass([3], { index: ['x'] })), /unique labels/);
+    const duplicateAligned = new SeriesClass([1, 2], { index: ['x', 'x'] }).add(new SeriesClass([3], { index: ['x'] }));
+    assert.deepEqual(duplicateAligned.index.toArray(), ['x', 'x']);
+    assert.deepEqual(duplicateAligned.toArray(), [4, 5]);
   });
 
   test(label + ': Series supports primitive string and missing values', () => {
