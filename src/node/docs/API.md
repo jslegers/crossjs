@@ -154,7 +154,6 @@ Process compatibility adapter. Uses the host process unchanged when one exists. 
 **Source:** `src/node/punycode.cjs`
 
 Native deprecated Node.js punycode built-in passthrough.
-
 ### Module: `node.querystring`
 
 **Module:** `node.querystring`
@@ -227,7 +226,6 @@ StringDecoder compatibility subset. Exports incremental decoding helpers for sup
 **Source:** `src/node/sys.cjs`
 
 Native deprecated Node.js sys alias passthrough.
-
 ### Module: `node.test`
 
 **Module:** `node.test`
