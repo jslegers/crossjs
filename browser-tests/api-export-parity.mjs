@@ -10,13 +10,14 @@ if (!["chromium", "firefox", "webkit"].includes(engine)) throw new Error("Expect
 const require = createRequire(import.meta.url);
 const playwright = require("playwright");
 const pkg = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
+const { extractDeclarationExports } = require(resolve(root, "scripts/audit-declaration-runtime-parity.cjs"));
 
 function browserBranch(value) {
   if (!value || typeof value !== "object") return null;
   if (Object.hasOwn(value, "browser")) {
     const branch = value.browser;
-    if (typeof branch === "string") return { target: branch };
-    if (branch && typeof branch === "object") return { target: branch.import || branch.default || null };
+    if (typeof branch === "string") return { target: branch, types: value.types || null };
+    if (branch && typeof branch === "object") return { target: branch.import || branch.default || null, types: branch.types || value.types || null };
   }
   for (const child of Object.values(value)) {
     const found = browserBranch(child);
@@ -28,7 +29,7 @@ function browserBranch(value) {
 const surfaces = [];
 for (const [key, value] of Object.entries(pkg.exports || {})) {
   const branch = browserBranch(value);
-  if (branch && branch.target && !branch.target.includes("*")) surfaces.push({ key, target: branch.target });
+  if (branch && branch.target && !branch.target.includes("*")) surfaces.push({ key, target: branch.target, types: branch.types || null });
 }
 const targets = [...new Set(surfaces.map(surface => surface.target))];
 const mime = { ".mjs": "text/javascript", ".js": "text/javascript", ".cjs": "text/javascript", ".json": "application/json" };
@@ -70,18 +71,44 @@ try {
     return results;
   }, { origin, targets });
   const byTarget = new Map(imports.map(result => [result.target, result]));
+  const comparedSurfaces = surfaces.map(surface => {
+    const runtime = byTarget.get(surface.target);
+    let declarationNames = null;
+    let declarationIssues = [];
+    if (surface.types) {
+      try {
+        const declarationPath = resolve(root, surface.types.replace(/^\.\//, ""));
+        const parsed = extractDeclarationExports(readFileSync(declarationPath, "utf8"));
+        declarationNames = parsed.names;
+        declarationIssues = parsed.unsupported;
+      } catch (error) {
+        declarationIssues = ["Unable to read declaration " + surface.types + ": " + String(error)];
+      }
+    }
+    const runtimeNames = runtime?.runtimeNames || [];
+    return {
+      ...surface,
+      ...runtime,
+      declarationNames,
+      declarationIssues,
+      runtimeOnly: declarationNames ? runtimeNames.filter(name => !declarationNames.includes(name)) : [],
+      declarationOnly: declarationNames ? declarationNames.filter(name => !runtimeNames.includes(name)) : []
+    };
+  });
   const report = {
     schemaVersion: 1,
     engine,
     browserVersion: browser.version(),
     generatedAt: new Date().toISOString(),
     packageVersion: pkg.version,
-    surfaces: surfaces.map(surface => ({ ...surface, ...byTarget.get(surface.target) })),
+    surfaces: comparedSurfaces,
     summary: {
       exportConditions: surfaces.length,
       uniqueTargets: targets.length,
       loaded: imports.filter(result => result.status === "loaded").length,
-      failed: imports.filter(result => result.status !== "loaded").length
+      failed: imports.filter(result => result.status !== "loaded").length,
+      declarationComparisons: comparedSurfaces.filter(surface => surface.declarationNames).length,
+      declarationMismatches: comparedSurfaces.filter(surface => surface.runtimeOnly.length || surface.declarationOnly.length || surface.declarationIssues.length).length
     }
   };
   const { mkdirSync, writeFileSync } = await import("node:fs");
@@ -100,6 +127,9 @@ try {
     "## Results",
     "",
     ...report.surfaces.map(surface => "- " + surface.key + " -> " + surface.target + ": " + surface.status +
+      (surface.runtimeOnly?.length ? "; runtime-only: " + surface.runtimeOnly.join(", ") : "") +
+      (surface.declarationOnly?.length ? "; declaration-only: " + surface.declarationOnly.join(", ") : "") +
+      (surface.declarationIssues?.length ? "; declaration review: " + surface.declarationIssues.join("; ") : "") +
       (surface.error ? " (" + surface.error.split("\n")[0] + ")" : "")),
     "",
     "Importability and matching export-name inventories are structural evidence only; this check does not establish behavioral or TypeScript semantic parity.",
@@ -107,7 +137,7 @@ try {
   ].join("\n");
   writeFileSync(resolve(output, "browser-api-imports-" + engine + ".md"), markdown);
   console.log(JSON.stringify(report.summary, null, 2));
-  if (report.summary.failed) process.exitCode = 1;
+  if (report.summary.failed || report.summary.declarationMismatches) process.exitCode = 1;
 } finally {
   await browser?.close();
   await new Promise(done => server.close(done));
