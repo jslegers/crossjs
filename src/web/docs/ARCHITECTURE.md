@@ -5,7 +5,7 @@
 1. **Native first** — never replace a working platform API.
 2. **CrossJS-owned features** — Web API behavior lives in first-party `src/web` modules.
 3. **Reusable utilities** — byte conversion, numerical storage and other feature-neutral data/compute helpers live in the top-level `src/util/` component; Web-only stream collection, device lifecycle and resolver caching stay with their owning Web features.
-4. **Optional transports** — network transports are supplied by the runtime; Node may use an externally installed optional `undici` package when native Fetch/WebSocket are unavailable.
+4. **Native-first transports** — browsers and modern runtimes use native Fetch/WebSocket; the Node adapter can lazily load the internalized Undici fallback when native support is unavailable.
 5. **Cached resolution** — HTTP and WebSocket resolution is memoized per target.
 6. **Idempotent install** — installers leave existing native APIs untouched.
 
@@ -31,8 +31,7 @@ CrossJS does not bundle Undici as a Web transport fallback or a second Web core-
 
 - Browsers and modern runtimes use their native Fetch and WebSocket APIs.
 - Node uses native Fetch where available.
-- If a Node runtime lacks a needed transport, consumers may install `undici`
-  as an optional dependency. CrossJS does not ship or execute a bundled copy.
+- If a Node runtime lacks a needed transport, the adapter can lazily load the internalized Undici implementation. Browser entry points do not load this Node-only transport.
 - CrossJS owns its Fetch adapters and EventSource parsing; the optional
   transport only supplies network I/O.
 
