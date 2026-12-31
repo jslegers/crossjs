@@ -1,0 +1,13 @@
+export declare const URL: typeof globalThis.URL;
+export declare const URLSearchParams: typeof globalThis.URLSearchParams;
+export declare function parse(...args: unknown[]): never;
+export declare function resolve(...args: unknown[]): never;
+export declare function resolveObject(...args: unknown[]): never;
+export declare function format(...args: unknown[]): never;
+export declare function domainToASCII(...args: unknown[]): never;
+export declare function domainToUnicode(...args: unknown[]): never;
+export declare function pathToFileURL(...args: unknown[]): never;
+export declare function fileURLToPath(...args: unknown[]): never;
+export declare function urlToHttpOptions(...args: unknown[]): never;
+declare const api: { URL: typeof URL; URLSearchParams: typeof URLSearchParams; [key: string]: unknown };
+export default api;
