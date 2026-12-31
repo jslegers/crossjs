@@ -69,4 +69,3 @@ class Tensor {
   }
 }
 export { Tensor };
-export default { Tensor };
