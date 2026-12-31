@@ -135,7 +135,7 @@ test('negative-stride views support NumPy-style reverse slicing without copying'
   reversed.set(20, 0, 0);
   assert.equal(values.get(0, 2), 20);
   assert.deepEqual(values.reverse(0).toArray(), [[3, 4, 5], [0, 1, 20]]);
-  assert.deepEqual(values.slice(1, undefined, undefined, -2).toArray(), [[20, 1], [5, 4]]);
+  assert.deepEqual(values.slice(1, undefined, undefined, -2).toArray(), [[20, 0], [5, 3]]);
   assert.deepEqual(values.slice(1, undefined, -1, -1).toArray(), [[], []]);
   assert.throws(() => values.slice(1, 0, 3, 0), RangeError);
 });
