@@ -64,3 +64,18 @@ This milestone centralizes the current CrossJS dtype vocabulary and host/shared 
 - `unsafe`: any supported numeric dtype pair; conversion follows JavaScript typed-array assignment semantics, including truncation, wraparound and Uint8ClampedArray clamping.
 
 `castNumericArray(values, target, { sourceDType, casting })` materializes the requested destination typed array after applying the dtype-level policy. `NDArray.astype()` applies the same rules while reading strided views in logical order. `Column.astype()` carries the null validity mask independently of its numeric payload, so a `null` remains null and a numeric `NaN` remains a valid NaN. These policies are dtype-level: `safe` guarantees that every value in the source dtype's representable domain fits, rather than inspecting a particular data sample.
+
+
+## Null, missing and NaN semantics
+
+Numeric `Column` values use two independent validity masks:
+
+- `null` is an explicit null and contributes to `nullCount`.
+- `undefined` is a missing value and contributes to `missingCount`.
+- `NaN` is an ordinary, valid floating-point payload; it is neither null nor missing.
+
+`Column.get()`, `toArray()`, slicing, filtering, casting and JSON round-trips preserve these three states. `Column.astype()` converts only valid numeric payloads and carries both masks unchanged. Setting a cell to `null`, `undefined` or a number updates the corresponding validity state.
+
+A numeric column containing null or missing values cannot be converted to an `NDArray` without an explicit `{ nulls: 'zero' }` policy. Arrow's primitive validity bitmap has only one invalid state, so CrossJS rejects Arrow buffer/chunked/batch export when a column contains missing values rather than silently collapsing missing into null. Consumers that need Arrow export should make that normalization explicit before export.
+
+Numeric casting policies are additionally checked against independent NumPy `can_cast` reference cases in `conformance/numeric-casting/reference-fixtures.json`. This is a targeted dtype-level conformance set, not a claim of complete NumPy casting parity.
