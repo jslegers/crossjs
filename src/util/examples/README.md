@@ -58,7 +58,7 @@ The Bigeasy API reference embeds these samples with source links and plain-langu
 ## Security and portability notes
 
 - Importing CrossJS does not patch globals. Call an installer explicitly.
-- VirtualFS is an in-memory, POSIX-path-oriented filesystem abstraction, not a complete operating-system filesystem. Review [the VirtualFS contract](../../docs/VIRTUAL-FS.md) for supported operations and semantic differences.
+- VirtualFS is an in-memory, POSIX-path-oriented filesystem abstraction, not a complete operating-system filesystem. Review [the VirtualFS contract](../runtime/docs/VIRTUAL-FS.md) for supported operations and semantic differences.
 - Permission and ownership fields are simulated metadata, not host operating-system security boundaries. File watchers are synchronous notifications, not OS-level filesystem watchers.
 - File descriptors and snapshots are in-memory abstractions; snapshots are versioned serialized state, not crash-safe transactions.
 - Package installation downloads and extracts files; it does not execute downloaded package code.
