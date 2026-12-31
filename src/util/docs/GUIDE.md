@@ -48,6 +48,21 @@ This table describes the maintained current API surface, not a promise that ever
 
 The foundation does not claim Apache Arrow IPC or table-level CSV adapters; those should be layered on these primitives with separately tested format and zero-copy guarantees.
 
+### Array arithmetic and reductions
+
+```js
+import { NDArray } from 'crossjs/util/nd-array';
+
+const values = NDArray.from([[1, 2, 3], [4, 5, 6]], [2, 3]);
+const offsets = NDArray.from([10, 20, 30], [3]);
+
+console.log(values.add(offsets).toArray());
+// [[11, 22, 33], [14, 25, 36]]
+console.log(values.mean()); // 3.5
+```
+
+Arithmetic accepts numeric scalars or another `NDArray`; array operands follow trailing-axis broadcasting rules. Results use `float64` storage so division does not silently truncate integer inputs. `map` and `reduce` traverse logical view order, including transposed and sliced views. Reductions are whole-array operations in this milestone; axis-wise reductions remain future work.
+
 ## Data and numerical computing direction
 
 The intended expansion includes richer data types and array operations, numerical mathematics, geometry, geospatial primitives and charting-oriented helpers. Treat those as roadmap areas until the corresponding exports, declarations, tests and compatibility guarantees appear in the [API reference](./API.md). In particular, do not infer GIS coordinate-system support, advanced matrix algorithms, GPU acceleration or distributed execution from vendor research packages or roadmap documents.
