@@ -75,7 +75,7 @@ function flattenExportTargets(target, conditions = []) {
 }
 for (const [name, target] of Object.entries(pkg.exports || {})) {
   const values = flattenExportTargets(target);
-  api += `| \`${name}\` | ${values.join('<br>')} |\\n`;
+  api += `| \`${name}\` | ${values.join('<br>')} |\n`;
 }
 fs.writeFileSync(path.join(root, 'docs', 'API.md'), api);
 const rows = db.features.slice().sort((a,b) => a.id.localeCompare(b.id)).map(f => `| \`${f.id}\` | ${f.domain} | ${f.status} | ${f.detection || 'unspecified'} |`);
