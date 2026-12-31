@@ -123,3 +123,10 @@ Runtime-oriented examples cover VirtualFS, snapshots, package installation, cryp
 - [Examples](../examples/README.md)
 - [Utility expansion roadmap](../../../docs/UTIL-EXPANSION-ROADMAP.md)
 - [Data, math and geometry roadmap](../../../docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md)
+
+
+### Table analytics
+
+groupBy(keys) returns groups in first-seen order as { key, table } entries. aggregate(specs, { by }) computes null-aware count, sum, mean, min and max. Empty numeric groups return null for mean/min/max and zero for sum. sortBy() is stable and defaults to nulls-last ordering. distinct() retains the first row for each key tuple. take() materializes a selection by row indices.
+
+join(other, { on, how }) supports inner, left, right and full outer joins, including duplicate-key matches. Null keys do not match one another. Overlapping non-key columns in the right table receive the _right suffix by default. Joins materialize their result and retain numeric nullable values.

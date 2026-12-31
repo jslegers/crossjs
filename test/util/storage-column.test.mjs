@@ -139,3 +139,22 @@ test('Table preserves row counts for empty schemas',()=>{
  assert.equal(table.columnCount,0);
  assert.deepEqual(table.toRows(),[{},{}]);
 });
+
+
+test('Table grouping, null-aware aggregation, sorting and distinct preserve order',()=>{
+ const table=Table.fromRows([{team:1,score:10},{team:2,score:null},{team:1,score:30},{team:2,score:20}]);
+ assert.deepEqual(table.groupBy('team').map(group=>group.key),[1,2]);
+ assert.deepEqual(table.aggregate({total:{column:'score',op:'sum'},count:{column:'score',op:'count'}},{by:'team'}).toRows(),[
+  {team:1,total:40,count:2},{team:2,total:20,count:1}
+ ]);
+ assert.deepEqual(table.sortBy([{column:'score',direction:'desc'}]).column('score').toArray(),[30,20,10,null]);
+ assert.deepEqual(table.distinct('team').column('team').toArray(),[1,2]);
+});
+
+test('Table joins support inner, left and full outer matching with duplicate keys',()=>{
+ const left=Table.fromRows([{id:1,a:10},{id:2,a:20},{id:2,a:21}]);
+ const right=Table.fromRows([{id:2,b:200},{id:3,b:300}]);
+ assert.deepEqual(left.join(right,{on:'id'}).toRows(),[{id:2,a:20,b:200},{id:2,a:21,b:200}]);
+ assert.deepEqual(left.join(right,{on:'id',how:'left'}).toRows(),[{id:1,a:10,b:null},{id:2,a:20,b:200},{id:2,a:21,b:200}]);
+ assert.deepEqual(left.join(right,{on:'id',how:'full'}).toRows(),[{id:1,a:10,b:null},{id:2,a:20,b:200},{id:2,a:21,b:200},{id:3,a:null,b:300}]);
+});

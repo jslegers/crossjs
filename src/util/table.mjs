@@ -172,6 +172,138 @@ class Table {
     return new Table(columns, { rowCount: this.rowCount });
   }
 
+
+  groupBy(keys) {
+    const names = Array.isArray(keys) ? keys.slice() : [keys];
+    if (!names.length || names.some((name) => typeof name !== 'string')) throw new TypeError('group keys must be column names');
+    for (const name of names) this.column(name);
+    const groups = new Map();
+    for (let i = 0; i < this.rowCount; i++) {
+      const values = names.map((name) => this.get(i, name));
+      const token = JSON.stringify(values.map((value) => value === null ? ['null'] : Number.isNaN(value) ? ['nan'] : ['number', value]));
+      if (!groups.has(token)) groups.set(token, { key: names.length === 1 ? values[0] : values, indices: [] });
+      groups.get(token).indices.push(i);
+    }
+    return Array.from(groups.values(), (group) => ({ key: group.key, table: this.take(group.indices) }));
+  }
+
+  aggregate(specs, options = {}) {
+    if (!specs || typeof specs !== 'object' || Array.isArray(specs)) throw new TypeError('aggregate specs must be an object');
+    const by = options.by == null ? [] : (Array.isArray(options.by) ? options.by : [options.by]);
+    for (const name of by) this.column(name);
+    const entries = Object.entries(specs);
+    if (!entries.length) throw new TypeError('at least one aggregate is required');
+    const groups = by.length ? this.groupBy(by) : [{ key: null, table: this }];
+    const rows = groups.map((group) => {
+      const row = {};
+      if (by.length === 1) row[by[0]] = group.key;
+      else if (by.length > 1) by.forEach((name, index) => { row[name] = group.key[index]; });
+      for (const [output, spec] of entries) {
+        if (!spec || typeof spec !== 'object' || typeof spec.column !== 'string') throw new TypeError('aggregate ' + output + ' requires a column');
+        const op = spec.op || 'sum', column = group.table.column(spec.column);
+        const values = column.toArray().filter((value) => value !== null);
+        if (op === 'count') row[output] = values.length;
+        else if (op === 'sum') row[output] = values.reduce((sum, value) => sum + value, 0);
+        else if (op === 'mean') row[output] = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+        else if (op === 'min') row[output] = values.length ? Math.min(...values) : null;
+        else if (op === 'max') row[output] = values.length ? Math.max(...values) : null;
+        else throw new TypeError('unsupported aggregate operation: ' + op);
+      }
+      return row;
+    });
+    return Table.fromRows(rows);
+  }
+
+  sortBy(specs, options = {}) {
+    const list = (Array.isArray(specs) ? specs : [specs]).map((spec) => typeof spec === 'string' ? { column: spec } : spec);
+    if (!list.length) return this;
+    for (const spec of list) {
+      if (!spec || typeof spec.column !== 'string') throw new TypeError('sort specs require column names');
+      this.column(spec.column);
+      if (spec.direction != null && !['asc', 'desc'].includes(spec.direction)) throw new TypeError('sort direction must be asc or desc');
+      if (spec.nulls != null && !['first', 'last'].includes(spec.nulls)) throw new TypeError('nulls must be first or last');
+    }
+    const indices = Array.from({ length: this.rowCount }, (_, i) => i);
+    indices.sort((a, b) => {
+      for (const spec of list) {
+        const av = this.get(a, spec.column), bv = this.get(b, spec.column);
+        if (av === null || bv === null) {
+          if (av === bv) continue;
+          const first = (spec.nulls || options.nulls || 'last') === 'first';
+          return av === null ? (first ? -1 : 1) : (first ? 1 : -1);
+        }
+        if (av !== bv) { const result = av < bv ? -1 : 1; return spec.direction === 'desc' ? -result : result; }
+      }
+      return a - b;
+    });
+    return this.take(indices);
+  }
+
+  distinct(keys = this.names) {
+    const names = Array.isArray(keys) ? keys : [keys];
+    for (const name of names) this.column(name);
+    const seen = new Set(), indices = [];
+    for (let i = 0; i < this.rowCount; i++) {
+      const token = JSON.stringify(names.map((name) => {
+        const value = this.get(i, name);
+        return value === null ? ['null'] : Number.isNaN(value) ? ['nan'] : ['number', value];
+      }));
+      if (!seen.has(token)) { seen.add(token); indices.push(i); }
+    }
+    return this.take(indices);
+  }
+
+  take(indices) {
+    if (!Array.isArray(indices)) throw new TypeError('indices must be an array');
+    const normalized = indices.map((index) => {
+      if (!Number.isInteger(index)) throw new TypeError('row indices must be integers');
+      const value = index < 0 ? index + this.rowCount : index;
+      if (value < 0 || value >= this.rowCount) throw new RangeError('row index out of range');
+      return value;
+    });
+    const columns = new Map();
+    for (const name of this.names) {
+      const source = this.column(name);
+      columns.set(name, Column.from(normalized.map((index) => source.get(index)), { name, dtype: source.dtype }));
+    }
+    return new Table(columns, { rowCount: normalized.length });
+  }
+
+  join(other, options = {}) {
+    if (!(other instanceof Table)) throw new TypeError('other must be a Table');
+    const how = options.how || 'inner';
+    if (!['inner', 'left', 'right', 'full'].includes(how)) throw new TypeError('join how must be inner, left, right or full');
+    const keys = options.on == null ? this.names.filter((name) => other.has(name)) : (Array.isArray(options.on) ? options.on : [options.on]);
+    if (!keys.length) throw new TypeError('join requires at least one key');
+    for (const key of keys) { this.column(key); other.column(key); }
+    const suffixes = options.suffixes || ['_left', '_right'];
+    if (!Array.isArray(suffixes) || suffixes.length !== 2) throw new TypeError('suffixes must contain two strings');
+    const rightNames = other.names.filter((name) => !keys.includes(name));
+    const outputNames = this.names.concat(rightNames.map((name) => this.has(name) ? name + suffixes[1] : name));
+    const leftRows = this.toRows(), rightRows = other.toRows(), buckets = new Map();
+    const keyOf = (row) => JSON.stringify(keys.map((name) => row[name] === null ? ['null'] : ['number', row[name]]));
+    rightRows.forEach((row, index) => {
+      if (keys.some((name) => row[name] === null)) return;
+      const token = keyOf(row);
+      if (!buckets.has(token)) buckets.set(token, []);
+      buckets.get(token).push(index);
+    });
+    const matchedRight = new Set(), rows = [];
+    const append = (left, right) => {
+      const row = {};
+      for (const name of this.names) row[name] = left ? left[name] : (keys.includes(name) && right ? right[name] : null);
+      for (const name of rightNames) row[this.has(name) ? name + suffixes[1] : name] = right ? right[name] : null;
+      rows.push(row);
+    };
+    for (const left of leftRows) {
+      const matches = keys.some((name) => left[name] === null) ? [] : (buckets.get(keyOf(left)) || []);
+      if (!matches.length && (how === 'left' || how === 'full')) append(left, null);
+      for (const index of matches) { matchedRight.add(index); append(left, rightRows[index]); }
+    }
+    if (how === 'right' || how === 'full') rightRows.forEach((right, index) => { if (!matchedRight.has(index)) append(null, right); });
+    return Table.fromRows(rows.map((row) => Object.fromEntries(outputNames.map((name) => [name, row[name]]))));
+  }
+
   toJSON() {
     return {
       type: 'crossjs.table',
