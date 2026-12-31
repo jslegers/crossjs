@@ -19,16 +19,13 @@
 ├──────────────────────────────────────────┤
 │ CrossJS Web API implementations/polyfills   │
 ├──────────────────────────────────────────┤
-│ Cross-domain utilities (byte views and concatenation)  │
+│ Shared utilities (byte views, numerical storage and data contracts)  │
 ├──────────────────────────────────────────┤
 │ Host runtime APIs / optional external peers │
 └──────────────────────────────────────────┘
 ```
 
-CrossJS no longer bundles Undici or a second Web core-js bundle under
-`src/web/vendor`. The legacy `web/core-js` entry delegates ECMAScript
-polyfill installation to the ES domain. Web API polyfills are maintained in
-CrossJS's own Web modules.
+CrossJS does not bundle Undici as a Web transport fallback or a second Web core-js bundle under `src/web/vendor`. The legacy `web/core-js` entry delegates ECMAScript polyfill installation to the ES domain. Web API polyfills are maintained in CrossJS's own Web modules.
 
 ## HTTP and WebSocket
 
@@ -48,3 +45,7 @@ import { parseHTML } from "crossjs/web/dom-min";
 ```
 
 Prefer subpath imports to avoid loading unrelated modules.
+
+## Shared data and compute boundary
+
+The Web component owns browser-facing APIs and host integration, not a second numerical storage or tensor system. Feature-neutral data structures, numerical kernels and backend-neutral contracts belong in `src/util`. Browser device acquisition, WebGPU/WebGL contexts, permissions and synchronization remain explicit Web adapters. A WebGPU or WebGL adapter being present does not imply that a given utility operation has a GPU kernel or that data is shared without transfer. Keep device creation opt-in and document upload, readback, ownership and lifetime at each boundary.
