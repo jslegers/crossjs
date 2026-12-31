@@ -57,7 +57,8 @@
     "conformance/geospatial-compatibility-targets.json",
     "conformance/interoperability-ecosystems.json",
     "conformance/tensor-interchange/",
-    "conformance/pandas-series-alignment/"
+    "conformance/pandas-series-alignment/",
+    "conformance/typescript-contracts/"
   ],
   "scripts": {
     "build": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/build.cjs",
@@ -83,7 +84,7 @@
     "test:coverage": "c8 npm test",
     "test:quality": "npm run lint && npm run test:api && npm run test:traceability && npm run test:coverage",
     "setup:hooks": "node scripts/setup-hooks.cjs",
-    "test:traceability": "node scripts/audit-audit-integrity.cjs && node --test test/scripts/audit-audit-integrity.test.cjs && node scripts/check-traceability.cjs && node scripts/audit-public-api.cjs && node --test test/scripts/audit-public-api.test.cjs && node --test test/scripts/audit-runtime-export-parity.test.cjs && node --test test/scripts/audit-declaration-runtime-parity.test.cjs && node scripts/audit-runtime-export-parity.cjs && node scripts/audit-declaration-runtime-parity.cjs",
+    "test:traceability": "node scripts/audit-audit-integrity.cjs && node --test test/scripts/audit-audit-integrity.test.cjs && node scripts/check-traceability.cjs && node scripts/audit-public-api.cjs && node --test test/scripts/audit-public-api.test.cjs && node --test test/scripts/audit-runtime-export-parity.test.cjs && node --test test/scripts/audit-declaration-runtime-parity.test.cjs && node scripts/audit-runtime-export-parity.cjs && node scripts/audit-declaration-runtime-parity.cjs && npm run test:types",
     "docs:web": "node scripts/web/generate-api-docs.mjs",
     "verify:web": "npm run docs:web && npm run test:web",
     "report:web:compat": "npm run build:urlpattern-polyfill && node scripts/web/compat-report.mjs",
@@ -136,7 +137,8 @@
     "test:api:browser:firefox": "node browser-tests/api-export-parity.mjs firefox",
     "test:api:browser:webkit": "node browser-tests/api-export-parity.mjs webkit",
     "audit:integrity": "node scripts/audit-audit-integrity.cjs",
-    "test:external-runtime": "node --test test/util/ml-transformersjs-runtime.test.mjs test/util/arrow-apache-arrow-runtime.test.mjs test/util/tensor-interoperability-conformance.test.mjs"
+    "test:external-runtime": "node --test test/util/ml-transformersjs-runtime.test.mjs test/util/arrow-apache-arrow-runtime.test.mjs test/util/tensor-interoperability-conformance.test.mjs",
+    "test:types": "node scripts/test-typescript-contracts.cjs"
   },
   "engines": {
     "node": ">=18"
@@ -169,18 +171,22 @@
     },
     "./compatibility": "./compatibility.json",
     "./es/array-at": {
+      "types": "./types/es/array-at.d.ts",
       "require": "./src/es/array-at.cjs",
       "import": "./src/es/array-at.mjs"
     },
     "./es/object-has-own": {
+      "types": "./types/es/object-has-own.d.ts",
       "require": "./src/es/object-has-own.cjs",
       "import": "./src/es/object-has-own.mjs"
     },
     "./es/string-replace-all": {
+      "types": "./types/es/string-replace-all.d.ts",
       "require": "./src/es/string-replace-all.cjs",
       "import": "./src/es/string-replace-all.mjs"
     },
     "./es/promise-with-resolvers": {
+      "types": "./types/es/promise-with-resolvers.d.ts",
       "require": "./src/es/promise-with-resolvers.cjs",
       "import": "./src/es/promise-with-resolvers.mjs"
     },
@@ -195,6 +201,7 @@
       "import": "./src/node/buffer.mjs"
     },
     "./web/polyfills/text-encoding": {
+      "types": "./types/web-polyfills/text-encoding.d.ts",
       "require": "./src/web/polyfills/text-encoding.cjs",
       "import": "./src/web/polyfills/text-encoding.mjs"
     },
@@ -232,26 +239,32 @@
       "import": "./src/node/string-decoder.mjs"
     },
     "./web/polyfills/abort-controller": {
+      "types": "./types/web-polyfills/abort-controller.d.ts",
       "require": "./src/web/polyfills/abort-controller.cjs",
       "import": "./src/web/polyfills/abort-controller.mjs"
     },
     "./web/polyfills/fetch": {
+      "types": "./types/web-polyfills/fetch.d.ts",
       "require": "./src/web/polyfills/fetch.cjs",
       "import": "./src/web/polyfills/fetch.mjs"
     },
     "./web/polyfills/streams": {
+      "types": "./types/web-polyfills/streams.d.ts",
       "require": "./src/web/polyfills/streams.cjs",
       "import": "./src/web/polyfills/streams.mjs"
     },
     "./web/polyfills/url": {
+      "types": "./types/web-polyfills/url.d.ts",
       "require": "./src/web/polyfills/url.cjs",
       "import": "./src/web/polyfills/url.mjs"
     },
     "./web/polyfills/blob": {
+      "types": "./types/web-polyfills/blob.d.ts",
       "require": "./src/web/polyfills/blob.cjs",
       "import": "./src/web/polyfills/blob.mjs"
     },
     "./web/polyfills/form-data": {
+      "types": "./types/web-polyfills/form-data.d.ts",
       "require": "./src/web/polyfills/form-data.cjs",
       "import": "./src/web/polyfills/form-data.mjs"
     },
@@ -280,30 +293,37 @@
       "import": "./src/util/runtime/persistent-fs.mjs"
     },
     "./es/array-to-reversed": {
+      "types": "./types/es/array-to-reversed.d.ts",
       "require": "./src/es/array-to-reversed.cjs",
       "import": "./src/es/array-to-reversed.mjs"
     },
     "./es/array-to-sorted": {
+      "types": "./types/es/array-to-sorted.d.ts",
       "require": "./src/es/array-to-sorted.cjs",
       "import": "./src/es/array-to-sorted.mjs"
     },
     "./es/array-to-spliced": {
+      "types": "./types/es/array-to-spliced.d.ts",
       "require": "./src/es/array-to-spliced.cjs",
       "import": "./src/es/array-to-spliced.mjs"
     },
     "./es/array-with": {
+      "types": "./types/es/array-with.d.ts",
       "require": "./src/es/array-with.cjs",
       "import": "./src/es/array-with.mjs"
     },
     "./es/object-group-by": {
+      "types": "./types/es/object-group-by.d.ts",
       "require": "./src/es/object-group-by.cjs",
       "import": "./src/es/object-group-by.mjs"
     },
     "./es/map-group-by": {
+      "types": "./types/es/map-group-by.d.ts",
       "require": "./src/es/map-group-by.cjs",
       "import": "./src/es/map-group-by.mjs"
     },
     "./es/promise-try": {
+      "types": "./types/es/promise-try.d.ts",
       "require": "./src/es/promise-try.cjs",
       "import": "./src/es/promise-try.mjs"
     },
@@ -520,6 +540,7 @@
       "import": "./src/node/readline-promises.mjs"
     },
     "./es/core-js": {
+      "types": "./types/es/core-js.d.ts",
       "require": "./src/es/core-js.cjs",
       "import": "./src/es/core-js.mjs"
     },
@@ -689,6 +710,7 @@
       "import": "./src/util/ml/index.mjs"
     },
     "./es/*": {
+      "types": "./types/es/*.d.ts",
       "require": "./src/es/*.cjs",
       "import": "./src/es/*.mjs"
     },
@@ -697,6 +719,7 @@
       "import": "./src/node/*.mjs"
     },
     "./web/polyfills/*": {
+      "types": "./types/web-polyfills/*.d.ts",
       "require": "./src/web/polyfills/*.cjs",
       "import": "./src/web/polyfills/*.mjs"
     },
@@ -706,6 +729,7 @@
       "import": "./src/util/runtime/index.mjs"
     },
     "./util/runtime/persistent-fs": {
+      "types": "./types/runtime.d.ts",
       "require": "./src/util/runtime/persistent-fs.cjs",
       "import": "./src/util/runtime/persistent-fs.mjs"
     },
@@ -720,6 +744,7 @@
       "import": "./src/util/io/bzip2.mjs"
     },
     "./util/runtime/*": {
+      "types": "./types/runtime.d.ts",
       "require": "./src/util/runtime/*.cjs",
       "import": "./src/util/runtime/*.mjs"
     },
