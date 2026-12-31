@@ -73,3 +73,32 @@ test('tensor interchange byte offsets describe the exported buffer, including co
   assert.equal(exported.descriptor.layout.byteOffset, source.offset * Float32Array.BYTES_PER_ELEMENT);
   assert.deepEqual(Tensor.fromInterchange(exported.descriptor).toArray(), source.toArray());
 });
+
+
+test('tensor interchange requires layout metadata while legacy transferable descriptors remain accepted', () => {
+  for (const T of [Tensor, CjsTensor]) {
+    const descriptor = T.from([1, 2, 3, 4], [2, 2]).toInterchange().descriptor;
+    const { layout, ...legacy } = descriptor;
+    assert.ok(layout);
+    assert.doesNotThrow(() => T.fromTransferable(legacy));
+    assert.throws(() => T.fromInterchange(legacy), /invalid tensor interchange descriptor/);
+    const inconsistent = { ...descriptor, layout: { ...layout, memoryDomain: 'shared', ownership: 'borrowed' } };
+    assert.throws(() => T.fromInterchange(inconsistent), /layout does not match/);
+  }
+});
+
+if (typeof SharedArrayBuffer === 'function') {
+  test('shared tensor interchange preserves shared-memory ownership without a transfer list', () => {
+    for (const T of [Tensor, CjsTensor]) {
+      const buffer = new SharedArrayBuffer(4 * Float32Array.BYTES_PER_ELEMENT);
+      const tensor = T.from(new Float32Array(buffer), [4]);
+      const exported = tensor.toInterchange({ copy: false });
+      assert.equal(exported.descriptor.layout.memoryDomain, 'shared');
+      assert.equal(exported.descriptor.layout.ownership, 'shared');
+      assert.deepEqual(exported.transferList, []);
+      const restored = T.fromInterchange(exported.descriptor);
+      assert.equal(restored.storage.memoryDomain, 'shared');
+      assert.equal(restored.storage.ownership, 'shared');
+    }
+  });
+}
