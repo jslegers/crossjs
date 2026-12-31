@@ -212,11 +212,12 @@ class NDArray {
       end = end < 0 ? Math.max(length + end, 0) : Math.min(end, length);
     } else {
       start = start === undefined ? length - 1 : start;
-      end = end === undefined ? -1 : end;
+      const endOmitted = end === undefined;
+      end = endOmitted ? -1 : end;
       if (![start, end].every(Number.isInteger)) throw new TypeError('slice bounds must be integers');
       start = start < 0 ? start + length : start;
       start = Math.min(Math.max(start, -1), length - 1);
-      if (end !== -1) end = end < 0 ? end + length : end;
+      if (!endOmitted && end < 0) end += length;
       end = Math.min(Math.max(end, -1), length - 1);
     }
     const count = step > 0
