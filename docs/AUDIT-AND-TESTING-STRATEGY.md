@@ -6,6 +6,18 @@ CrossJS has several complementary audits. They answer different questions and mu
 
 The machine-readable [audit catalog](../conformance/audit-catalog.json) is the checklist used by the meta-audit. The [implementation inventory](IMPLEMENTATION-INVENTORY.md) describes the capabilities being audited.
 
+## Single development lane
+
+All follow-on CrossJS changes for this workstream are kept on one development branch and one pull request:
+
+- Branch: `dev/architecture-audit-quality`
+- Pull request: [#193](https://github.com/jslegers/crossjs/pull/193), targeting `main`
+- Do not open parallel implementation or documentation PRs for this workstream.
+- Before adding a milestone, synchronize the branch with `main` and verify the merge base; preserve one review history and one CI gate.
+- Keep the PR open until the combined scope is reviewed and all required checks pass for the exact latest head commit.
+
+This is a repository workflow constraint for the current development stream, not a claim that the branch is protected by GitHub rulesets.
+
 ## Evidence hierarchy
 
 1. **Source and package metadata** establish what files, exports, declarations and feature records are declared.
