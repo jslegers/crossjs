@@ -1,0 +1,10 @@
+export declare const log: (...args: unknown[]) => void;
+export declare const info: typeof log, debug: typeof log, warn: typeof log, error: typeof log;
+export declare const dir: typeof log, time: typeof log, timeEnd: typeof log, timeLog: typeof log;
+export declare const trace: typeof log, assert: typeof log, clear: typeof log, count: typeof log;
+export declare const countReset: typeof log, group: typeof log, groupEnd: typeof log, table: typeof log;
+export declare const dirxml: typeof log, groupCollapsed: typeof log, profile: typeof log, profileEnd: typeof log, timeStamp: typeof log;
+export declare function Console(...args: unknown[]): never;
+export declare function createTask(...args: unknown[]): never;
+declare const api: Record<string, unknown>;
+export default api;
