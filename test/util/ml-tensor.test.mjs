@@ -35,6 +35,9 @@ for (const [label, T, ArrayType] of [['ESM', Tensor, ESMNDArray], ['CJS', CjsTen
     assert.deepEqual(restored.toArray(), source.toArray());
     assert.deepEqual(restored.shape, source.shape);
     assert.equal(restored.dtype, source.dtype);
+    const readonly = T.from([5], [1]).broadcastTo([3]);
+    const restoredReadonly = T.fromTransferable(readonly.toTransferable().descriptor);
+    assert.throws(() => restoredReadonly.set(8, 0), /read-only/);
     assert.throws(() => T.fromTransferable({ type: 'wrong', version: 1 }), /invalid tensor descriptor/);
   });
 }
