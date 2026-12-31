@@ -13,3 +13,17 @@ export declare class Quadtree<T = unknown> {
   forEach(callback: (node: QuadtreeNodeView<T>) => void): this;
   clear(): this;
 }
+
+/** Dynamic R-tree for two-dimensional axis-aligned bounding boxes. */
+export interface RTreeEntry<T = unknown> { readonly bounds: readonly [number, number, number, number]; readonly data: T; }
+export declare class RTree<T = unknown> {
+  constructor(options?: { maxEntries?: number; minEntries?: number });
+  readonly size: number;
+  insert(bounds: [number, number, number, number], data?: T): RTreeEntry<T>;
+  load(entries: Array<{ bounds: [number, number, number, number]; data?: T }>): this;
+  remove(entry: RTreeEntry<T>): boolean;
+  search(bounds: [number, number, number, number]): RTreeEntry<T>[];
+  collides(bounds: [number, number, number, number]): boolean;
+  all(): RTreeEntry<T>[];
+  clear(): this;
+}
