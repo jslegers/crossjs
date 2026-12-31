@@ -170,7 +170,7 @@ Adapters are optional, capability-checked and isolated from core dependencies:
 | PyTorch | Tensor import/export and model input/output adapters; no dependency on PyTorch |
 | TensorFlow.js | Tensor/buffer adapters with explicit disposal and backend constraints |
 | ONNX | Model metadata and inference-session adapters; ONNX Runtime remains optional |
-| Apache Arrow | Partial dependency-free primitive Arrow buffer layouts via `Table.toArrowBuffers()` / `fromArrowBuffers()`; no IPC, C Data Interface, chunked arrays or nested types yet. See [Arrow interoperability contract](./ARROW-INTEROPERABILITY.md). |
+| Apache Arrow | Dependency-free primitive Arrow buffer layouts plus chunked columns and record-batch descriptors via `Table.toArrow*Buffers()`; no IPC, C Data Interface, dictionary encoding or nested types yet. See [Arrow interoperability contract](./ARROW-INTEROPERABILITY.md). |
 | Zarr | Chunked array metadata, codecs and lazy chunk access |
 | GeoJSON / GeoTIFF | Geometry/raster conversion into shared spatial and image data models |
 | glTF | Geometry, accessor and image buffers connected to shared geometry/image representations |

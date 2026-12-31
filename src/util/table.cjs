@@ -190,6 +190,25 @@ function arrowDecodeColumn(field, entry, options = {}) {
   throw new TypeError('unsupported Arrow type: ' + type.name);
 }
 
+
+function arrowDTypeFromField(field) {
+  const type = field && field.type;
+  if (!type || typeof type.name !== 'string') throw new TypeError('invalid Arrow field type');
+  if (type.name === 'floatingpoint') {
+    if (type.precision === 'SINGLE') return 'float32';
+    if (type.precision === 'DOUBLE') return 'float64';
+  } else if (type.name === 'timestamp') {
+    if (type.unit === 'MILLISECOND' && (type.timezone === undefined || type.timezone === null)) return 'date';
+  } else if (type.name === 'int') {
+    if (type.bitWidth === 64) return 'bigint';
+    const dtype = (type.signed === true ? 'int' : 'uint') + type.bitWidth;
+    if (field.metadata && field.metadata['crossjs.dtype'] === 'uint8clamped' && type.bitWidth === 8 && type.signed !== true) return 'uint8clamped';
+    if (Object.prototype.hasOwnProperty.call(ARROW_NUMERIC_DTYPES, dtype)) return dtype;
+  } else if (type.name === 'bool') return 'boolean';
+  else if (type.name === 'utf8') return 'string';
+  throw new TypeError('unsupported Arrow field type: ' + type.name);
+}
+
 function valueToken(value) {
   if (value === null) return ['null'];
   if (Number.isNaN(value)) return ['nan'];
@@ -602,6 +621,92 @@ class Table {
     return new Table(columns, { rowCount: value.rowCount });
   }
 
+  /** Export Arrow-style chunked columns; this is not an IPC stream. */
+  toArrowChunkedBuffers(options = {}) {
+    const chunkSize = options.chunkSize === undefined ? 65536 : options.chunkSize;
+    if (!Number.isSafeInteger(chunkSize) || chunkSize <= 0) throw new RangeError('chunkSize must be a positive safe integer');
+    const encoded = this.names.map(name => {
+      const source = this.column(name);
+      const field = { name, nullable: source.nullCount > 0, type: arrowFieldType(source) };
+      if (source.dtype === 'uint8clamped') field.metadata = { 'crossjs.dtype': 'uint8clamped' };
+      const chunks = [];
+      if (this.rowCount === 0) chunks.push(arrowEncodeColumn(source.slice(0, 0), options).column);
+      else for (let start = 0; start < this.rowCount; start += chunkSize) {
+        chunks.push(arrowEncodeColumn(source.slice(start, Math.min(this.rowCount, start + chunkSize)), options).column);
+      }
+      return { field, column: { name, length: source.length, nullCount: source.nullCount, chunks } };
+    });
+    return { format: 'crossjs.arrow-chunked-table', version: 1, schema: { fields: encoded.map(item => item.field) }, rowCount: this.rowCount, columns: encoded.map(item => item.column) };
+  }
+
+  /** Import chunked primitive arrays and concatenate them into a contiguous Table. */
+  static fromArrowChunkedBuffers(value, options = {}) {
+    if (!value || value.format !== 'crossjs.arrow-chunked-table' || value.version !== 1 || !value.schema || !Array.isArray(value.schema.fields) || !Array.isArray(value.columns) || value.schema.fields.length !== value.columns.length || !Number.isSafeInteger(value.rowCount) || value.rowCount < 0) throw new TypeError('invalid Arrow chunked-table descriptor');
+    const columns = new Map();
+    for (let i = 0; i < value.columns.length; i++) {
+      const field = value.schema.fields[i], entry = value.columns[i];
+      if (!field || typeof field.name !== 'string' || !entry || entry.name !== field.name || !Array.isArray(entry.chunks)) throw new TypeError('invalid Arrow chunked column');
+      if (columns.has(field.name)) throw new TypeError('duplicate Arrow field: ' + field.name);
+      const values = []; let nullCount = 0, dtype;
+      for (const chunk of entry.chunks) {
+        if (!chunk || chunk.name !== field.name || !Number.isSafeInteger(chunk.length) || chunk.length < 0) throw new TypeError('invalid Arrow chunk');
+        const decoded = arrowDecodeColumn(field, chunk, options);
+        if (dtype !== undefined && decoded.dtype !== dtype) throw new TypeError('Arrow chunk dtype does not match field schema');
+        dtype = decoded.dtype; nullCount += decoded.nullCount; for (const item of decoded.toArray()) values.push(item);
+      }
+      if (values.length !== entry.length || entry.length !== value.rowCount) throw new RangeError('Arrow chunk lengths do not match column or table rowCount');
+      if (entry.nullCount !== undefined && entry.nullCount !== nullCount) throw new RangeError('Arrow chunked nullCount does not match chunks');
+      if (field.nullable === false && nullCount > 0) throw new TypeError('non-nullable Arrow field contains null values');
+      if (dtype === undefined) {
+        if (entry.length !== 0) throw new RangeError('Arrow chunked column with no chunks must be empty');
+        dtype = arrowDTypeFromField(field);
+      }
+      columns.set(field.name, makeColumn(values, field.name, dtype));
+    }
+    return new Table(columns, { rowCount: value.rowCount });
+  }
+
+  /** Export bounded-size Arrow record batches sharing one schema. */
+  toArrowRecordBatches(options = {}) {
+    const batchSize = options.batchSize === undefined ? 65536 : options.batchSize;
+    if (!Number.isSafeInteger(batchSize) || batchSize <= 0) throw new RangeError('batchSize must be a positive safe integer');
+    const count = Math.max(1, Math.ceil(this.rowCount / batchSize)), batches = [];
+    const schema = { fields: this.names.map(name => {
+      const column = this.column(name), field = { name, nullable: column.nullCount > 0, type: arrowFieldType(column) };
+      if (column.dtype === 'uint8clamped') field.metadata = { 'crossjs.dtype': 'uint8clamped' };
+      return field;
+    }) };
+    for (let index = 0; index < count; index++) {
+      const start = index * batchSize, stop = Math.min(this.rowCount, start + batchSize);
+      const batch = this.slice(start, stop).toArrowBuffers(options);
+      batches.push({ rowCount: batch.rowCount, columns: batch.columns });
+    }
+    return { format: 'crossjs.arrow-record-batches', version: 1, schema, rowCount: this.rowCount, batches };
+  }
+
+  /** Validate and concatenate Arrow record batches into one CrossJS Table. */
+  static fromArrowRecordBatches(value, options = {}) {
+    if (!value || value.format !== 'crossjs.arrow-record-batches' || value.version !== 1 || !value.schema || !Array.isArray(value.schema.fields) || !Array.isArray(value.batches) || !Number.isSafeInteger(value.rowCount) || value.rowCount < 0) throw new TypeError('invalid Arrow record-batches descriptor');
+    const names = value.schema.fields.map(field => field && field.name);
+    if (names.some(name => typeof name !== 'string') || new Set(names).size !== names.length) throw new TypeError('invalid or duplicate Arrow record-batch schema fields');
+    if (names.length && value.batches.length === 0) throw new TypeError('Arrow record-batches descriptor must contain a batch for its schema');
+    const valuesByName = new Map(names.map(name => [name, []])), dtypes = new Map(); let rowCount = 0;
+    for (const batch of value.batches) {
+      if (!batch || !Number.isSafeInteger(batch.rowCount) || batch.rowCount < 0 || !Array.isArray(batch.columns) || batch.columns.length !== names.length) throw new TypeError('invalid Arrow record batch');
+      for (let i = 0; i < names.length; i++) {
+        const field = value.schema.fields[i], entry = batch.columns[i];
+        if (!entry || entry.name !== names[i] || entry.length !== batch.rowCount) throw new RangeError('Arrow record-batch column length or order does not match schema');
+        const decoded = arrowDecodeColumn(field, entry, options);
+        if (dtypes.has(names[i]) && dtypes.get(names[i]) !== decoded.dtype) throw new TypeError('Arrow record-batch dtype does not match shared schema');
+        dtypes.set(names[i], decoded.dtype); for (const item of decoded.toArray()) valuesByName.get(names[i]).push(item);
+      }
+      rowCount += batch.rowCount;
+      if (!Number.isSafeInteger(rowCount)) throw new RangeError('Arrow record-batch row count exceeds the safe integer range');
+    }
+    if (rowCount !== value.rowCount) throw new RangeError('Arrow record-batch row counts do not match descriptor rowCount');
+    const columns = new Map(names.map(name => [name, makeColumn(valuesByName.get(name), name, dtypes.get(name))]));
+    return new Table(columns, { rowCount });
+  }
   /**
    * Legacy logical-value projection. Prefer toArrowBuffers() for typed Arrow layouts.
    * @deprecated Use toArrowBuffers(); this method is not an Arrow physical buffer representation.

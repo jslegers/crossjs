@@ -52,12 +52,22 @@ The descriptor format is `crossjs.arrow-buffer-table`, version 1. Its schema has
 
 `Table.toArrowData()` remains as a legacy logical-value projection for compatibility. It is not a physical Arrow representation; new integrations should use `toArrowBuffers()`.
 
+## Chunked columns and record batches
+
+`Table.toArrowChunkedBuffers({ chunkSize })` partitions every field into primitive Arrow array chunks. Each field retains its schema; each column reports total length/null count and contains independently encoded chunks. The default chunk size is 65,536 rows. Empty tables retain their schema with one zero-length chunk per field.
+
+`Table.fromArrowChunkedBuffers()` validates field names, per-chunk lengths, aggregate row counts, null counts and nullability before concatenating chunks into the current contiguous CrossJS `Table` representation. The import therefore materializes the combined result; borrowed chunk buffers do not imply that the final `Table` remains chunked.
+
+`Table.toArrowRecordBatches({ batchSize })` emits one shared schema and bounded row batches. The default batch size is 65,536 rows. Empty tables produce one zero-row batch so the schema is retained. `Table.fromArrowRecordBatches()` validates every batch against the shared schema and total row count before concatenating it into a `Table`.
+
+These descriptors model Arrow's chunked-array and record-batch concepts, but they are not IPC messages or Apache Arrow JS `Vector` instances. Batch export can borrow contiguous numeric slices when permitted; imports currently concatenate batches into CrossJS-owned columns. Set `copy: true` on export to materialize numeric buffers.
+
 ## Explicitly not implemented
 
-This subset does not claim support for Arrow IPC streams/files, Flight, the Arrow C Data Interface, chunked arrays/record batches, dictionary encoding, nested list/struct/map/union types, decimal, half precision, large UTF-8/binary, timezone-aware or sub-millisecond timestamps, extension types, or zero-copy conversion of CrossJS's byte-per-row null mask into Arrow validity buffers.
+This subset now supports Arrow-style chunked columns and record-batch grouping over the existing primitive arrays. It still does not claim support for Arrow IPC streams/files, Flight, the Arrow C Data Interface, dictionary encoding, nested list/struct/map/union types, decimal, half precision, large UTF-8/binary, timezone-aware or sub-millisecond timestamps, extension types, or zero-copy conversion of CrossJS's byte-per-row null mask into Arrow validity buffers.
 
 Use Apache Arrow's own libraries for IPC, Flight, C Data Interface and unsupported types. An optional adapter may be added later; the core CrossJS package does not depend on Apache Arrow JavaScript or Python packages.
 
 ## Validation and evolution
 
-The utility suite covers CommonJS/ESM parity, schema and null preservation, UTF-8, booleans, numeric types, timestamps, BigInt, sliced offsets, borrowed versus copied memory, malformed validity/offsets and round trips. Future extensions should add chunked arrays and dictionary encoding before broader nested types or IPC integration. Every addition must preserve the explicit copy/ownership contract and be tested against an independent Apache Arrow implementation before claiming ecosystem compatibility.
+The utility suite covers CommonJS/ESM parity, schema and null preservation, UTF-8, booleans, numeric types, timestamps, BigInt, sliced offsets, borrowed versus copied memory, malformed validity/offsets and round trips. Future extensions should add dictionary encoding, nested types and IPC integration. Independent conformance testing against Apache Arrow JS and PyArrow remains a separate validation milestone. Every addition must preserve the explicit copy/ownership contract and be tested against an independent Apache Arrow implementation before claiming ecosystem compatibility.

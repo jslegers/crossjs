@@ -300,6 +300,31 @@ export interface ArrowBufferTable {
   columns: ArrowBufferColumn[];
 }
 
+export interface ArrowChunkedColumn {
+  name: string;
+  length: number;
+  nullCount: number;
+  chunks: ArrowBufferColumn[];
+}
+export interface ArrowChunkedTable {
+  format: 'crossjs.arrow-chunked-table';
+  version: 1;
+  schema: { fields: ArrowBufferField[] };
+  rowCount: number;
+  columns: ArrowChunkedColumn[];
+}
+export interface ArrowRecordBatch {
+  rowCount: number;
+  columns: ArrowBufferColumn[];
+}
+export interface ArrowRecordBatches {
+  format: 'crossjs.arrow-record-batches';
+  version: 1;
+  schema: { fields: ArrowBufferField[] };
+  rowCount: number;
+  batches: ArrowRecordBatch[];
+}
+
 export declare class Table {
   constructor(columns: Record<string, Column | Iterable<number | null>> | Map<string, Column | Iterable<number | null>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> });
   static fromColumns(columns: Record<string, Column | Iterable<number | null>> | Map<string, Column | Iterable<number | null>>, options?: { rowCount?: number; dtypes?: Record<string, NDArrayDType> }): Table;
@@ -321,6 +346,10 @@ export declare class Table {
   toCSV(options?: { delimiter?: string; lineEnding?: string }): string;
   toArrowBuffers(options?: { copy?: boolean }): ArrowBufferTable;
   static fromArrowBuffers(value: ArrowBufferTable, options?: { copy?: boolean; readonly?: boolean }): Table;
+  toArrowChunkedBuffers(options?: { chunkSize?: number; copy?: boolean }): ArrowChunkedTable;
+  static fromArrowChunkedBuffers(value: ArrowChunkedTable, options?: { copy?: boolean; readonly?: boolean }): Table;
+  toArrowRecordBatches(options?: { batchSize?: number; copy?: boolean }): ArrowRecordBatches;
+  static fromArrowRecordBatches(value: ArrowRecordBatches, options?: { copy?: boolean; readonly?: boolean }): Table;
   /** @deprecated Logical-value projection only; use toArrowBuffers() for physical layouts. */
   toArrowData(): { format: 'crossjs.arrow-data'; version: 1; schema: Array<{ name: string; type: string; nullable: boolean }>; rowCount: number; columns: Array<{ name: string; values: unknown[] }> };
 }

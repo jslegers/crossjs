@@ -529,3 +529,90 @@ test('Arrow buffer import accepts cross-realm ArrayBuffer and SharedArrayBuffer 
     assert.equal(imported.ownership, 'shared');
   }
 });
+
+
+test('Arrow chunked buffers preserve chunk boundaries, nulls and numeric borrowed views in ESM and CJS', () => {
+  for (const [label, T, C] of [['ESM', Table, Column], ['CJS', commonjsTable, commonjsColumn]]) {
+    const source = C.from([10, null, 30, 40, 50], { name: 'value', dtype: 'int32' });
+    const table = T.fromColumns({ value: source, label: ['a', 'b', 'c', 'd', 'e'] });
+    const descriptor = table.toArrowChunkedBuffers({ chunkSize: 2 });
+    assert.equal(descriptor.format, 'crossjs.arrow-chunked-table', label);
+    assert.deepEqual(descriptor.columns.map(column => column.chunks.map(chunk => chunk.length)), [[2, 2, 1], [2, 2, 1]], label);
+    assert.equal(descriptor.columns[0].nullCount, 1, label);
+    assert.equal(descriptor.columns[0].chunks[0].copyBehavior, 'borrowed-view', label);
+    const restored = T.fromArrowChunkedBuffers(descriptor);
+    assert.deepEqual(restored.column('value').toArray(), [10, null, 30, 40, 50], label);
+    assert.deepEqual(restored.column('label').toArray(), ['a', 'b', 'c', 'd', 'e'], label);
+    assert.equal(restored.column('value').dtype, 'int32', label);
+  }
+});
+
+test('Arrow chunked buffers validate chunk totals, null counts and schema', () => {
+  const descriptor = Table.fromRows([{ value: 1 }, { value: 2 }]).toArrowChunkedBuffers({ chunkSize: 1 });
+  const badLength = structuredClone(descriptor);
+  badLength.columns[0].chunks.pop();
+  assert.throws(() => Table.fromArrowChunkedBuffers(badLength), /chunk lengths do not match/);
+  const badNulls = structuredClone(descriptor);
+  badNulls.columns[0].nullCount = 1;
+  assert.throws(() => Table.fromArrowChunkedBuffers(badNulls), /nullCount does not match/);
+  const badSchema = structuredClone(descriptor);
+  badSchema.schema.fields[0].nullable = false;
+  badSchema.columns[0].chunks[0].buffers[0] = new Uint8Array([0]);
+  badSchema.columns[0].chunks[0].nullCount = 1;
+  assert.throws(() => Table.fromArrowChunkedBuffers(badSchema), /non-nullable Arrow field/);
+  assert.throws(() => Table.fromArrowChunkedBuffers({ ...descriptor, format: 'crossjs.arrow-buffer-table' }), /invalid Arrow chunked-table/);
+});
+
+test('Arrow record batches split by batchSize and round-trip with a stable schema in ESM and CJS', () => {
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const source = T.fromRows([
+      { id: 1, name: 'Ada' }, { id: 2, name: null },
+      { id: 3, name: 'Lin' }, { id: 4, name: 'Zoe' }, { id: 5, name: 'Max' }
+    ], { dtypes: { id: 'int32' } });
+    const descriptor = source.toArrowRecordBatches({ batchSize: 2 });
+    assert.equal(descriptor.format, 'crossjs.arrow-record-batches', label);
+    assert.deepEqual(descriptor.batches.map(batch => batch.rowCount), [2, 2, 1], label);
+    assert.deepEqual(descriptor.schema.fields.map(field => field.name), ['id', 'name'], label);
+    const restored = T.fromArrowRecordBatches(descriptor);
+    assert.deepEqual(restored.toRows(), source.toRows(), label);
+    assert.equal(restored.column('id').dtype, 'int32', label);
+  }
+});
+
+test('Arrow record batches preserve empty schemas and validate batch boundaries', () => {
+  const empty = Table.fromColumns({ value: Column.from([], { name: 'value', dtype: 'float32' }) });
+  const descriptor = empty.toArrowRecordBatches({ batchSize: 4 });
+  assert.deepEqual(descriptor.batches.map(batch => batch.rowCount), [0]);
+  const restored = Table.fromArrowRecordBatches(descriptor);
+  assert.equal(restored.rowCount, 0);
+  assert.equal(restored.column('value').dtype, 'float32');
+  const malformed = Table.fromRows([{ value: 1 }, { value: 2 }]).toArrowRecordBatches({ batchSize: 1 });
+  malformed.batches[0].columns[0].length = 9;
+  assert.throws(() => Table.fromArrowRecordBatches(malformed), /column length or order/);
+  assert.throws(() => Table.fromArrowRecordBatches({ ...descriptor, rowCount: 2 }), /row counts do not match/);
+  assert.throws(() => empty.toArrowRecordBatches({ batchSize: 0 }), /positive safe integer/);
+});
+
+
+test('Arrow record-batch schema nullability is derived from the entire table', () => {
+  for (const T of [Table, commonjsTable]) {
+    const source = T.fromRows([{ value: 1 }, { value: 2 }, { value: null }, { value: 4 }], { dtypes: { value: 'int32' } });
+    const descriptor = source.toArrowRecordBatches({ batchSize: 2 });
+    assert.equal(descriptor.schema.fields[0].nullable, true);
+    assert.deepEqual(descriptor.batches.map(batch => batch.columns[0].nullCount), [0, 1]);
+    assert.deepEqual(T.fromArrowRecordBatches(descriptor).column('value').toArray(), [1, 2, null, 4]);
+  }
+});
+
+
+test('Arrow chunked import accepts a valid zero-chunk empty column', () => {
+  const descriptor = {
+    format: 'crossjs.arrow-chunked-table', version: 1, rowCount: 0,
+    schema: { fields: [{ name: 'value', nullable: false, type: { name: 'floatingpoint', precision: 'SINGLE' } }] },
+    columns: [{ name: 'value', length: 0, nullCount: 0, chunks: [] }]
+  };
+  const restored = Table.fromArrowChunkedBuffers(descriptor);
+  assert.equal(restored.rowCount, 0);
+  assert.equal(restored.column('value').dtype, 'float32');
+  assert.deepEqual(restored.column('value').toArray(), []);
+});
