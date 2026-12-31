@@ -12,7 +12,7 @@
 | `es.array.toSorted` | ES2023 | implemented | [ECMA-262](https://tc39.es/ecma262/#sec-array.prototype.tosorted) | `src/es/array-to-sorted.cjs` | `built-ins/Array/prototype/toSorted` |
 | `es.array.toSpliced` | ES2023 | implemented | [ECMA-262](https://tc39.es/ecma262/#sec-array.prototype.tospliced) | `src/es/array-to-spliced.cjs` | `built-ins/Array/prototype/toSpliced` |
 | `es.array.with` | ES2023 | implemented | [ECMA-262](https://tc39.es/ecma262/#sec-array.prototype.with) | `src/es/array-with.cjs` | `built-ins/Array/prototype/with` |
-| `es.core-js` | multiple | implemented | [ECMA-262](https://github.com/zloirock/core-js) | `src/es/core-js.cjs` | Not mapped |
+| `es.core-js` | multiple | implemented | [Upstream reference](https://github.com/zloirock/core-js) | `src/es/core-js.cjs` | Not mapped |
 | `es.function.bind` | ES5.1 | partial | [ECMA-262](https://tc39.es/ecma262/#sec-15.3.4.5) | `src/es/function-bind.cjs` | Not mapped |
 | `es.iterator-helpers` | ES2025 | partial | [ECMA-262](https://tc39.es/ecma262/#sec-iterator-helpers) | `src/es/iterator-helpers.cjs` | Not mapped |
 | `es.map.groupBy` | ES2024 | implemented | [ECMA-262](https://tc39.es/ecma262/#sec-map.groupby) | `src/es/map-group-by.cjs` | `built-ins/Map/groupBy` |
