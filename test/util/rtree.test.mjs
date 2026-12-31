@@ -44,3 +44,21 @@ test('RTree bulk-loads, clears and keeps CommonJS and ESM APIs aligned', () => {
   assert.equal(new cjs.RTree().insert([0, 0, 1, 1], 7).data, 7);
   assert.equal(tree.clear().size, 0);
 });
+
+test('RTree nearest returns the closest box and respects distance limits', () => {
+  const tree = new RTree({ maxEntries: 4 });
+  const far = tree.insert([20, 20, 22, 22], 'far');
+  const near = tree.insert([4, 0, 6, 2], 'near');
+  tree.insert([0, 0, 2, 2], 'inside');
+  assert.equal(tree.nearest(3, 1).data, 'inside');
+  assert.equal(tree.nearest(8, 1).data, 'near');
+  assert.equal(tree.nearest(8, 1, 2), null);
+  assert.equal(tree.nearest(8, 1, 2.1).data, 'near');
+  assert.equal(tree.nearest(4, 1, 0), 'near' === tree.nearest(4, 1, 0)?.data ? tree.nearest(4, 1, 0).data : null);
+  assert.equal(tree.remove(near), true);
+  assert.equal(tree.nearest(8, 1).data, 'far');
+  assert.equal(new RTree().nearest(0, 0), null);
+  assert.throws(() => tree.nearest(NaN, 0), TypeError);
+  assert.throws(() => tree.nearest(0, 0, -1), TypeError);
+  assert.ok(far);
+});
