@@ -13,6 +13,7 @@ const almostNodeEsmPromise = import('../../src/node/util-almostnode.mjs');
 test('Buffer CJS and ESM exercise encoding, allocation, view, numeric and error paths', async () => {
   const [bufferEsm] = await Promise.all([bufferEsmPromise]);
   for (const B of [BufferCjs, bufferEsm.default]) {
+    assert.strictEqual(B.BufferCompat, B);
     assert.equal(B('callable').toString(), 'callable');
     assert.deepEqual([...B.from(new Uint16Array([0x1234, 0x5678]))], [0x34, 0x78]);
     assert.deepEqual([...B.from(new DataView(new ArrayBuffer(4)))], []);
