@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import { RTree } from '../../src/util/rtree.mjs';
 import cjs from '../../src/util/rtree.cjs';
 
-test('RTree validates capacity and bounding boxes', () => {
+function registerRTreeSuite(label, RTree) {
+test(label + ': RTree validates capacity and bounding boxes', () => {
   assert.throws(() => new RTree({ maxEntries: 3 }), TypeError);
   const tree = new RTree();
   assert.throws(() => tree.insert([2, 0, 1, 1]), TypeError);
   assert.throws(() => tree.insert([0, NaN, 1, 2]), TypeError);
 });
 
-test('RTree inserts and searches overlapping boxes across splits', () => {
+test(label + ': RTree inserts and searches overlapping boxes across splits', () => {
   const tree = new RTree({ maxEntries: 4 });
   const entries = [];
   for (let i = 0; i < 80; i++) entries.push(tree.insert([i, i, i + 2, i + 2], i));
@@ -22,7 +23,7 @@ test('RTree inserts and searches overlapping boxes across splits', () => {
   assert.ok(entries.every(entry => Object.isFrozen(entry) && Object.isFrozen(entry.bounds)));
 });
 
-test('RTree removes exact handles and condenses empty branches', () => {
+test(label + ': RTree removes exact handles and condenses empty branches', () => {
   const tree = new RTree({ maxEntries: 4 });
   const entries = Array.from({ length: 30 }, (_, i) => tree.insert([i, i, i + 1, i + 1], i));
   assert.equal(tree.remove(entries[12]), true);
@@ -34,7 +35,7 @@ test('RTree removes exact handles and condenses empty branches', () => {
   assert.deepEqual(tree.all(), []);
 });
 
-test('RTree bulk-loads, clears and keeps CommonJS and ESM APIs aligned', () => {
+test(label + ': RTree bulk-loads, clears and keeps CommonJS and ESM APIs aligned', () => {
   const tree = new RTree({ maxEntries: 5 }).load([
     { bounds: [0, 0, 1, 1], data: 'a' },
     { bounds: [5, 5, 6, 6], data: 'b' }
@@ -45,7 +46,7 @@ test('RTree bulk-loads, clears and keeps CommonJS and ESM APIs aligned', () => {
   assert.equal(tree.clear().size, 0);
 });
 
-test('RTree nearest returns the closest box and respects distance limits', () => {
+test(label + ': RTree nearest returns the closest box and respects distance limits', () => {
   const tree = new RTree({ maxEntries: 4 });
   const far = tree.insert([20, 20, 22, 22], 'far');
   const near = tree.insert([4, 0, 6, 2], 'near');
@@ -63,7 +64,7 @@ test('RTree nearest returns the closest box and respects distance limits', () =>
   assert.ok(far);
 });
 
-test('RTree kNearest orders entries by distance and matches brute force', () => {
+test(label + ': RTree kNearest orders entries by distance and matches brute force', () => {
   const tree = new RTree({ maxEntries: 4 });
   const boxes = [];
   for (let i = 0; i < 60; i++) {
@@ -88,3 +89,8 @@ test('RTree kNearest orders entries by distance and matches brute force', () => 
   assert.throws(() => tree.kNearest(...point, 1.5), TypeError);
   assert.throws(() => tree.kNearest(...point, 2, -1), TypeError);
 });
+
+}
+
+registerRTreeSuite('ESM', RTree);
+registerRTreeSuite('CJS', cjs.RTree);
