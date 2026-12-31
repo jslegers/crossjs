@@ -143,10 +143,10 @@ try {
         return controller.signal.aborted;
       });
       check("Web EventTarget dispatch", () => {
-        const target = new cross.web.EventTarget();
+        const target = cross.web.createEventTarget();
         let fired = false;
         target.addEventListener("probe", () => { fired = true; });
-        target.dispatchEvent(new cross.web.Event("probe"));
+        target.dispatchEvent(cross.web.createEvent("probe"));
         return fired;
       });
       try {
