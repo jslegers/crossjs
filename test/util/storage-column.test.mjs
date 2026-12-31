@@ -9,6 +9,7 @@ import { Table } from '../../src/util/table.mjs';
 const require = createRequire(import.meta.url);
 const { Table: commonjsTable } = require('../../src/util/table.cjs');
 const commonjsDType = require('../../src/util/dtype.cjs');
+const commonjsStorage = require('../../src/util/storage.cjs');
 const { Column: commonjsColumn } = require('../../src/util/column.cjs');
 const { NDArray: commonjsNDArray } = require('../../src/util/nd-array.cjs');
 
@@ -25,6 +26,8 @@ test('canonical dtype registry is shared by storage and NDArray', () => {
   assert.equal(Object.isFrozen(NUMERIC_DTYPES), true);
   assert.equal(Object.isFrozen(DTYPE_INFO), true);
   assert.equal(commonjsDType.getDTypeInfo('int32').bytesPerElement, 4);
+  assert.equal(commonjsStorage.getDTypeInfo, commonjsDType.getDTypeInfo);
+  assert.equal(commonjsStorage.NUMERIC_DTYPES, commonjsDType.NUMERIC_DTYPES);
   assert.equal(commonjsDType.dtypeForTypedArray(new BigInt64Array(1)), undefined);
 });
 
