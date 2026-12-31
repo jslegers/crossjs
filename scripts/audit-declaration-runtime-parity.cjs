@@ -11,7 +11,7 @@ function matchingBrace(source, start) {
     const char = source[index];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === '\\') escaped = true;
+      else if (char.charCodeAt(0) === 92) escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
@@ -29,6 +29,31 @@ function splitSpecifiers(body) {
     return { name: parts[parts.length - 1], typeOnly };
   });
 }
+function splitTopLevelComma(source) {
+  const parts = [];
+  const stack = [];
+  let start = 0, quote = null, escaped = false;
+  const pairs = { ')': '(', ']': '[', '}': '{', '>': '<' };
+  for (let index = 0; index < source.length; index++) {
+    const char = source[index];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === '\\') escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === "'" || char === '"' || char === String.fromCharCode(96)) { quote = char; continue; }
+    if (char === '(' || char === '[' || char === '{' || char === '<') stack.push(char);
+    else if (pairs[char] && char !== '>' || (char === '>' && source[index - 1] !== '=')) {
+      if (stack[stack.length - 1] === pairs[char]) stack.pop();
+    } else if (char === ',' && stack.length === 0) {
+      parts.push(source.slice(start, index).trim());
+      start = index + 1;
+    }
+  }
+  parts.push(source.slice(start).trim());
+  return parts.filter(Boolean);
+}
 function extractDeclarationExports(source) {
   const names = new Set();
   const unsupported = [];
@@ -44,14 +69,25 @@ function extractDeclarationExports(source) {
   const otherExports = /\bexport\s+(?!type\b|\{|default\b)([^;\n]+)/g;
   while ((match = otherExports.exec(source))) {
     const statement = match[1].trim();
-    if (/^(declare\s+)?(function|class|const|let|var|enum|namespace)\b/.test(statement)) {
-      const identifier = /^(?:declare\s+)?(?:function|class|const|let|var|enum|namespace)\s+([A-Za-z_$][\w$]*)/.exec(statement);
+    if (/^(declare\s+)?(const|let|var)\b/.test(statement)) {
+      const body = statement.replace(/^(?:declare\s+)?(?:const|let|var)\s+/, '');
+      for (const declaration of splitTopLevelComma(body)) {
+        const identifier = /^([A-Za-z_$][\w$]*)/.exec(declaration);
+        if (identifier) names.add(identifier[1]);
+      }
+    } else if (/^(declare\s+)?(abstract\s+)?(function|class|enum|namespace)\b/.test(statement)) {
+      const identifier = /^(?:declare\s+)?(?:abstract\s+)?(?:function|class|enum|namespace)\s+([A-Za-z_$][\w$]*)/.exec(statement);
       if (identifier) names.add(identifier[1]);
-    } else if (/^\*/.test(statement)) unsupported.push('star export: ' + statement.slice(0, 100));
-    else if (!/^(?:interface|type)\b/.test(statement)) unsupported.push('unclassified export: ' + statement.slice(0, 100));
+    } else if (/^\*/.test(statement)) {
+      const namespace = /^\*\s+as\s+([A-Za-z_$][\w$]*)/.exec(statement);
+      if (namespace) names.add(namespace[1]);
+      else unsupported.push('star export: ' + statement.slice(0, 100));
+    }
+    else if (/^=/.test(statement)) names.add('default');
+    else if (!/^(?:interface|type)\b/.test(statement) && !/^as\s+namespace\b/.test(statement)) unsupported.push('unclassified export: ' + statement.slice(0, 100));
   }
   if (/\bexport\s+default\b/.test(source)) names.add('default');
-  if (/\bexport\s*=/.test(source)) unsupported.push('export assignment');
+  if (/\bexport\s*=/.test(source)) names.add('default');
   return { names: Array.from(names).sort(), unsupported };
 }
 function extractRuntimeExports(source) {

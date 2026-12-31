@@ -128,7 +128,11 @@
     "bench:util:spatial": "node bench/util/spatial-indexes.mjs",
     "audit:api": "node scripts/audit-public-api.cjs",
     "audit:exports": "node scripts/audit-runtime-export-parity.cjs",
-    "audit:declarations": "node scripts/audit-declaration-runtime-parity.cjs"
+    "audit:declarations": "node scripts/audit-declaration-runtime-parity.cjs",
+    "test:api:browser": "node browser-tests/api-export-parity.mjs",
+    "test:api:browser:chromium": "node browser-tests/api-export-parity.mjs chromium",
+    "test:api:browser:firefox": "node browser-tests/api-export-parity.mjs firefox",
+    "test:api:browser:webkit": "node browser-tests/api-export-parity.mjs webkit"
   },
   "engines": {
     "node": ">=18"
