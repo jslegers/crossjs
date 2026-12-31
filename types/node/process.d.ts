@@ -38,7 +38,7 @@ export interface ProcessLike {
   setUncaughtExceptionCaptureCallback(callback: ProcessListener | null): void;
   exit(code?: number): never;
   abort(): never;
-  kill(pid: number, signal?: number | string): never;
+  kill(pid: number, signal?: number | string): boolean;
   on(event: ProcessEvent, listener: ProcessListener): this;
   addListener(event: ProcessEvent, listener: ProcessListener): this;
   once(event: ProcessEvent, listener: ProcessListener): this;
