@@ -39,7 +39,7 @@ Native Node.js cluster API passthrough. Browser and worker consumers receive exp
 **Module:** `node.console`
 **Source:** `src/node/console.cjs`
 
-Native Node.js console API passthrough. Browser consumers forward host-console methods and reject Node-specific Console construction.
+Native Node.js console API passthrough.
 ### Module: `node.constants`
 
 **Module:** `node.constants`
@@ -154,6 +154,7 @@ Process compatibility adapter. Uses the host process unchanged when one exists. 
 **Source:** `src/node/punycode.cjs`
 
 Native deprecated Node.js punycode built-in passthrough.
+
 ### Module: `node.querystring`
 
 **Module:** `node.querystring`
@@ -226,6 +227,7 @@ StringDecoder compatibility subset. Exports incremental decoding helpers for sup
 **Source:** `src/node/sys.cjs`
 
 Native deprecated Node.js sys alias passthrough.
+
 ### Module: `node.test`
 
 **Module:** `node.test`
@@ -273,7 +275,7 @@ Native Node.js tty API passthrough. Browser and worker consumers receive explici
 **Module:** `node.url`
 **Source:** `src/node/url.cjs`
 
-Native Node.js URL API passthrough. Browser consumers retain standard URL constructors; Node-specific filesystem and legacy helpers are explicitly unavailable.
+Native Node.js URL API passthrough.
 ### Module: `node.util`
 
 **Module:** `node.util`
