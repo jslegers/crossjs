@@ -232,6 +232,8 @@ export declare class NDArray {
   slice(axis: number, start?: number, end?: number, step?: number): NDArray;
   /** NumPy-style indexed extraction; axis omitted means flatten first. */
   take(indices: number | ArrayLike<number> | NDArrayIndexInput, axis?: number): NDArray;
+  /** Gather one value per output coordinate using an index array of matching rank. */
+  takeAlongAxis(indices: ArrayLike<number> | NDArrayIndexInput, axis: number): NDArray;
   broadcastTo(shape: number[]): NDArray; isContiguous(): boolean; copy(): NDArray;
   map(callback: (value: number, index: number) => number, options?: { dtype?: NDArrayDType }): NDArray;
   reduce(callback: (accumulator: number, value: number, index: number) => number, initialValue?: number): number;
