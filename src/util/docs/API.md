@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 169.
+Public API entries: 167.
 
 ### Function: `decompressBzip2`
 
