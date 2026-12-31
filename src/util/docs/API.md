@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 160.
+Public API entries: 161.
 
 ### Function: `decompressBzip2`
 
@@ -1136,6 +1136,12 @@ Memoize synchronous results in a bounded LRU cache.
 **Source:** `src/util/function.cjs`
 
 Standalone function utilities.
+### Module: `util.geodesy`
+
+**Module:** `util.geodesy`
+**Source:** `src/util/geodesy.cjs`
+
+Dependency-free geodesy, coordinate reference metadata and WKT utilities.
 ### Function: `createGPU`
 
 **Module:** `util.gpu`
