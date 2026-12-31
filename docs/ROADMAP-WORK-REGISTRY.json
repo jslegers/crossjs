@@ -468,6 +468,34 @@
           "Only after these validations, introduce conservative conditional job selection and retain full integration/release checkpoints."
         ]
       }
+    },
+    {
+      "id": "LIB-001",
+      "title": "Specify library-level component responsibilities and dependency boundaries",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Top-down contract pass for Level 0: define the four CrossJS components' ownership, public promises, dependency direction, native-first/fallback responsibilities, and cross-component invariants. Documentation/specification only; do not redefine lower-level storage, dtype, array, operation or provider semantics owned by the bottom-up pass.",
+      "file_scope": [
+        "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md"
+      ],
+      "acceptance": [
+        "Each of the four components has explicit responsibilities, non-goals and externally visible promises.",
+        "Cross-component dependency direction and ownership of shared semantics are explicit.",
+        "The specification references lower-level contracts rather than duplicating or pre-empting them.",
+        "Middle-layer hand-off points and unresolved decisions are recorded for joint reconciliation."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-contract-topdown-20261231-2215",
+        "claimed_at": "2026-12-31T22:15:00Z",
+        "heartbeat_at": "2026-12-31T22:15:00Z",
+        "expires_at": "2026-12-31T23:45:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 195
+      },
+      "completion": null
     }
   ]
 }
