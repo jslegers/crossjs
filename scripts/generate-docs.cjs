@@ -78,6 +78,7 @@ for (const [name, target] of Object.entries(pkg.exports || {})) {
   api += `| \`${name}\` | ${values.join('<br>')} |\n`;
 }
 api += '\n## External compatibility inventories\n\n- **LuciadRIA:** complete public JavaScript/TypeScript API compatibility is a planned target; no Luciad-specific package export or implementation is currently shipped. See [LuciadRIA compatibility inventory](./LUCIAD-API-COMPATIBILITY.md).\n';
+api += '- **Numerical, scientific and ML ecosystems:** Transformers.js, PyTorch, NumPy, pandas, SciPy, scikit-learn, Polars, Apache Arrow, ONNX Runtime and WebGPU are tracked as explicit interoperability targets, not wholesale reimplementations. See [the interoperability architecture](./COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) and [machine-readable ecosystem matrix](../conformance/interoperability-ecosystems.json).\n';
 fs.writeFileSync(path.join(root, 'docs', 'API.md'), api);
 const rows = db.features.slice().sort((a,b) => a.id.localeCompare(b.id)).map(f => `| \`${f.id}\` | ${f.domain} | ${f.status} | ${f.detection || 'unspecified'} |`);
 const webManifest = fs.readFileSync(path.join(root, 'src/web/api-manifest.js'), 'utf8');
