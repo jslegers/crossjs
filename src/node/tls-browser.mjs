@@ -20,6 +20,7 @@ export const convertALPNProtocols = unsupported('convertALPNProtocols');
 export const getCiphers = unsupported('getCiphers');
 export const getCACertificates = unsupported('getCACertificates');
 export const setDefaultCACertificates = unsupported('setDefaultCACertificates');
+export const getCertificateCompressionAlgorithms = unsupported('getCertificateCompressionAlgorithms');
 export const rootCertificates = Object.freeze([]);
 export const DEFAULT_ECDH_CURVE = undefined;
 export const DEFAULT_MAX_VERSION = undefined;
@@ -29,6 +30,7 @@ export const CLIENT_RENEG_LIMIT = undefined;
 export const CLIENT_RENEG_WINDOW = undefined;
 const api = { TLSSocket, Server, SecureContext, connect, createServer, createSecureContext,
   createSecurePair, checkServerIdentity, convertALPNProtocols, getCiphers, getCACertificates,
-  setDefaultCACertificates, rootCertificates, DEFAULT_ECDH_CURVE, DEFAULT_MAX_VERSION,
-  DEFAULT_MIN_VERSION, DEFAULT_CIPHERS, CLIENT_RENEG_LIMIT, CLIENT_RENEG_WINDOW };
+  setDefaultCACertificates, getCertificateCompressionAlgorithms, rootCertificates,
+  DEFAULT_ECDH_CURVE, DEFAULT_MAX_VERSION, DEFAULT_MIN_VERSION, DEFAULT_CIPHERS,
+  CLIENT_RENEG_LIMIT, CLIENT_RENEG_WINDOW };
 export default api;

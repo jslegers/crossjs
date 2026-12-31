@@ -56,6 +56,9 @@ test('browser net and tls facades fail explicitly without opening sockets', asyn
     for (const name of ['connect', 'createServer', 'createSecureContext', 'createSecurePair', 'checkServerIdentity', 'convertALPNProtocols', 'getCiphers', 'getCACertificates', 'setDefaultCACertificates']) {
       assert.throws(() => api[name](), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
     }
+    if (typeof nativeTls.getCertificateCompressionAlgorithms === 'function') {
+      assert.throws(() => api.getCertificateCompressionAlgorithms(), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
+    }
     for (const name of ['TLSSocket', 'Server', 'SecureContext']) {
       assert.throws(() => new api[name](), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
     }

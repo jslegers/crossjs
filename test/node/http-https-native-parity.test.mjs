@@ -51,6 +51,9 @@ test('browser http and https facades fail explicitly without opening connections
     for (const name of ['Agent', 'ClientRequest', 'IncomingMessage', 'OutgoingMessage', 'Server', 'ServerResponse', 'WebSocket', 'CloseEvent', 'MessageEvent']) {
       assert.throws(() => new api[name](), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
     }
+    if (typeof nativeHttp.setGlobalProxyFromEnv === 'function') {
+      assert.throws(() => api.setGlobalProxyFromEnv(), error => error.code === 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM');
+    }
   }
   for (const api of [httpsBrowser, httpsFallback.default]) {
     for (const name of ['createServer', 'get', 'request']) {

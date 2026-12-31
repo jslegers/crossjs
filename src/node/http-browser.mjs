@@ -23,11 +23,13 @@ export const request = unsupported('request');
 export const validateHeaderName = unsupported('validateHeaderName');
 export const validateHeaderValue = unsupported('validateHeaderValue');
 export const setMaxIdleHTTPParsers = unsupported('setMaxIdleHTTPParsers');
+export const setGlobalProxyFromEnv = unsupported('setGlobalProxyFromEnv');
 export const METHODS = Object.freeze([]);
 export const STATUS_CODES = Object.freeze({});
 export const globalAgent = undefined;
 export const maxHeaderSize = undefined;
 const api = { Agent, ClientRequest, IncomingMessage, OutgoingMessage, Server, ServerResponse,
   WebSocket, CloseEvent, MessageEvent, createServer, get, request, validateHeaderName,
-  validateHeaderValue, setMaxIdleHTTPParsers, METHODS, STATUS_CODES, globalAgent, maxHeaderSize };
+  validateHeaderValue, setMaxIdleHTTPParsers, setGlobalProxyFromEnv, METHODS, STATUS_CODES,
+  globalAgent, maxHeaderSize };
 export default api;
