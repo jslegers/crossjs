@@ -22,6 +22,10 @@ AI agents are expected to perform repository investigation, planning, implementa
 
 Human input is reserved for consequential ambiguity, breaking API or architecture decisions, unresolved critical/high risk, repository permissions or secrets, and production release/deployment authorization. AI confidence is not evidence; tests and independent verification remain mandatory. Until a dedicated reviewer workflow is implemented, an agent-assisted review must not be represented as a GitHub approval or required status check.
 
+### AI quality assurance
+
+Pull requests are additionally checked by the independent AI review workflow and existing deterministic CI. AI review findings are evidence to investigate, not automatic truth. Critical/high findings block the AI review check until corrected or resolved through the established process. Failed CI runs on the shared development branch receive an automated AI diagnosis artifact. The diagnosis workflow is read-only and does not push code.
+
 ### Day-to-day workflow
 
 1. **Check the integration lane first.** Before starting work, inspect the active development PR, its branch, latest commit, checks, review comments, and current relationship to `main`.
