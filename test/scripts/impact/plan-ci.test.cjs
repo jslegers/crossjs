@@ -214,6 +214,9 @@ test('documentation-only changes execute only documentation and ledger jobs', ()
   assert.equal(plan.mode, 'selective-docs-types');
   assert.equal(plan.safeToNarrow, true);
   assert.deepEqual(plan.executionJobs, ['documentation', 'test-ledger']);
+  const rootDocs = buildPlan(['README.md', 'CONTRIBUTING.md'], { catalog });
+  assert.equal(rootDocs.mode, 'selective-docs-types');
+  assert.deepEqual(rootDocs.executionJobs, ['documentation', 'test-ledger']);
 });
 
 test('declaration and TypeScript fixture changes execute the documentation type gate only', () => {
