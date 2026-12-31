@@ -61,7 +61,7 @@ A test-file association does not establish assertion-level coverage; a TODO/stub
 
 ## Package surface map
 
-The package currently declares 193 package export keys. The generated
+The package currently declares 194 package export keys. The generated
 [API reference](./API.md) is the authoritative exhaustive list of export names
 and their CJS, ESM, browser, and type targets. The table below groups the
 important entry points by implementation boundary.
@@ -75,6 +75,7 @@ important entry points by implementation boundary.
 | `crossjs/util` | Generated export map in `src/util/export-map.cjs`; CJS lazy namespace and generated ESM entry points | Portable utility baseline; the browser root entry intentionally has a smaller export set than the Node entry | `test/util/*`, `test/io/*`, `test/util/cjs-entrypoints-coverage.test.mjs` |
 | `crossjs/util/ml`, `crossjs/util/tensor` | `src/util/ml/` and `src/util/ml.cjs` | CPU-backed tensor and numerical helpers; optional acceleration is a separate host/provider concern | `test/util/ml.test.mjs`, `test/util/ml-tensor.test.mjs`, `test/util/ml-compute.test.mjs` |
 | `crossjs/util/nd-array`, `crossjs/util/table`, `crossjs/util/column` | `src/util/nd-array.*`, `table.*`, `column.*`, and shared storage modules | JavaScript typed-array / host memory; explicit views and copies; no universal device-resident storage | `test/util/nd-array.test.mjs`, `test/util/foundation.test.mjs`, `test/util/storage-column.test.mjs` |
+| `crossjs/util/series` | `src/util/series.*`, composing `Column` and `TableIndex` | Nullable indexed one-dimensional values; duplicate-label selection is supported, arithmetic alignment is limited to unique indexes; no pandas API parity | `test/util/series.test.mjs` |
 | `crossjs/util/geodesy`, `crossjs/util/{quadtree,rtree,packed-rtree}` | `src/util/geodesy.*` plus the three spatial-index modules | Ellipsoid metadata, built-in geographic/geocentric CRS definitions, WKT1/WKT2 syntax-tree parsing/serialization, geodetic/geocentric conversion, Mercator/Transverse Mercator/equirectangular projections, UTM helpers and reversible pipelines. Spatial indexes remain planar; CRS operation support is deliberately narrow. | `test/util/geodesy.test.mjs`, `test/util/quadtree.test.mjs`, `test/util/rtree.test.mjs`, `test/util/packed-rtree.test.mjs` |
 | `crossjs/util/gpu`, `crossjs/util/webgpu` | GPU.js compatibility adapter and WebGPU/Dawn host adapters under `src/util/` | Optional GPU.js, WebGPU browser runtime, or platform-specific Dawn artifacts; provider/device creation is not implicit | `test/util/gpu-adapters.test.mjs`, `test/util/gpu-backend.test.mjs`, `test/web/webgpu-shared.test.mjs`, `test/node/webgpu-binaries.test.cjs` |
 | `crossjs/runtime`, `crossjs/util/runtime/*` | Runtime feature loader and VirtualFS / worker / package tools under `src/util/runtime/` | Depends on Node, browser, worker or injected host capabilities per adapter; not every native runtime API is emulated | `test/runtime-feature-loader.test.*`, `test/web/virtual-fs-contract*.test.mjs`, `test/node/fs-interoperability.test.mjs` |
