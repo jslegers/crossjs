@@ -28,7 +28,13 @@ function arrowFieldType(column) {
   if (dtype === 'date') return { name: 'timestamp', unit: 'MILLISECOND', timezone: null };
   if (dtype === 'bigint') {
     const values = column.toArray().filter(value => value !== null);
-    return { name: 'int', bitWidth: 64, signed: values.some(value => value < 0n) };
+    const signed = values.some(value => value < 0n);
+    const minimum = signed ? -(1n << 63n) : 0n;
+    const maximum = signed ? (1n << 63n) - 1n : (1n << 64n) - 1n;
+    if (values.some(value => value < minimum || value > maximum)) {
+      throw new RangeError('BigInt column values exceed the Arrow signed/unsigned 64-bit range');
+    }
+    return { name: 'int', bitWidth: 64, signed };
   }
   throw new TypeError('Arrow buffer interchange does not support column dtype: ' + dtype);
 }
