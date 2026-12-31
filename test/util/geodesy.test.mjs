@@ -118,3 +118,14 @@ test('coordinate transform pipelines compose forward and inverse steps', () => {
   assert.throws(() => geodesy.createTransformPipeline([]), TypeError);
   assert.throws(() => geodesy.transformWithPipeline([0, 0], pipeline, { direction: 'sideways' }), TypeError);
 });
+
+test('projection functions are covered through both CJS and ESM entry points', () => {
+  for (const api of [geodesy, commonjsGeodesy]) {
+    const projection = api.createUTMProjection(31);
+    const pipeline = api.createTransformPipeline([projection]);
+    const projected = api.transformWithPipeline([4.3517, 50.8503], pipeline);
+    const restored = api.transformWithPipeline(projected, pipeline, { direction: 'inverse' });
+    assert.ok(Math.abs(restored[0] - 4.3517) < 1e-7);
+    assert.ok(Math.abs(restored[1] - 50.8503) < 1e-7);
+  }
+});
