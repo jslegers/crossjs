@@ -60,7 +60,8 @@ test('external frameworks are adapters, not mandatory reimplementations or depen
   assert.equal(arrow.maturity, 'partial');
   assert.ok(arrow.implementedSurface.some(item => /primitive buffer-table/.test(item)));
   assert.match(arrow.runtimePolicy, /not Arrow IPC/);
-  assert.equal(arrow.validation, 'test/util/storage-column.test.mjs');
+  assert.ok(arrow.validation.includes('test/util/storage-column.test.mjs'));
+  assert.ok(arrow.validation.includes('test/util/arrow-apache-arrow-runtime.test.mjs'));
 });
 
 test('shared contracts preserve dataframe and numerical semantics', () => {
