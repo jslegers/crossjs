@@ -1,4 +1,5 @@
-export interface CoreJSModule { readonly version?: string; detect(target?: any): boolean; install(target?: any): any; uninstall?(target?: any): any; }
-declare const coreJS: CoreJSModule;
-export default coreJS;
-export { coreJS };
+export declare const version: string;
+export declare function detect(target?: any): boolean;
+export declare function install(target?: any): Promise<any>;
+declare const api: { version: string; detect: typeof detect; install: typeof install };
+export default api;
