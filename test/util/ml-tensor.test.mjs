@@ -181,6 +181,6 @@ for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
     assert.throws(() => T.fromTransformersJS({ ...base, type: 'float16' }), /unsupported dtype/);
     assert.throws(() => T.fromTransformersJS({ ...base, data: new DataView(new ArrayBuffer(8)) }), /must be an array or typed array/);
     assert.throws(() => T.fromTransformersJS({ ...base, location: 'gpu' }), /only CPU/);
-    assert.throws(() => T.toTransformersJS(null), /constructor is required/);
+    assert.throws(() => T.from([1], [1]).toTransformersJS(null), /constructor is required/);
   });
 }
