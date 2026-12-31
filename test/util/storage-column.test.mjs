@@ -592,3 +592,14 @@ test('Arrow record batches preserve empty schemas and validate batch boundaries'
   assert.throws(() => Table.fromArrowRecordBatches({ ...descriptor, rowCount: 2 }), /row counts do not match/);
   assert.throws(() => empty.toArrowRecordBatches({ batchSize: 0 }), /positive safe integer/);
 });
+
+
+test('Arrow record-batch schema nullability is derived from the entire table', () => {
+  for (const T of [Table, commonjsTable]) {
+    const source = T.fromRows([{ value: 1 }, { value: 2 }, { value: null }, { value: 4 }], { dtypes: { value: 'int32' } });
+    const descriptor = source.toArrowRecordBatches({ batchSize: 2 });
+    assert.equal(descriptor.schema.fields[0].nullable, true);
+    assert.deepEqual(descriptor.batches.map(batch => batch.columns[0].nullCount), [0, 1]);
+    assert.deepEqual(T.fromArrowRecordBatches(descriptor).column('value').toArray(), [1, 2, null, 4]);
+  }
+});
