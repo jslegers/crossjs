@@ -1,6 +1,6 @@
 # LuciadRIA symbol inventory (2026.1.05)
 
-> **Status: seeded inventory, not complete API parity.** This first pass records 400 public symbol names across 14 module paths from the official LuciadRIA 2026.1.05 module tree. It does not claim that signatures, overloads, inherited members, or every alphabetical reference entry have been reconciled.
+> **Status: seeded inventory, not complete API parity.** LuciadRIA is one of two co-primary framework targets; see the [multi-engine geospatial compatibility architecture](GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md) for the corresponding CesiumJS, ArcGIS and D3-geo strategy. This first pass records 400 public symbol names across 14 module paths from the official LuciadRIA 2026.1.05 module tree. It does not claim that signatures, overloads, inherited members, or every alphabetical reference entry have been reconciled.
 
 ## Source and version pin
 
