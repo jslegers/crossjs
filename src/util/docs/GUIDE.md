@@ -120,6 +120,6 @@ const definition = parseWKT('GEOGCRS["WGS 84",DATUM["World Geodetic System 1984"
 console.log(geographic, definition.type, CRS.WGS84.code);
 ```
 
-Coordinates are `[longitude, latitude, ellipsoidalHeight]` in degrees by default; pass `{ unit: 'radian' }` for angular radians. Geocentric coordinates are `[x, y, z]` in the ellipsoid's linear unit (metres for built-in definitions). The initial transformation engine supports geographic ↔ geocentric conversions only when datum definitions match. It does not silently apply datum shifts, axis swaps, projected coordinate operations or grid corrections.
+Direct geodetic conversion uses `[longitude, latitude, ellipsoidalHeight]` in degrees by default; pass `{ unit: 'radian' }` for angular radians. `transformCoordinates` instead honors the axis order declared by each CRS: the built-in EPSG:4326 and EPSG:4979 definitions use authority order (latitude, longitude[, height]). Geocentric coordinates are `[x, y, z]` in metres for the built-in definitions. The initial transformation engine supports geographic ↔ geocentric conversions only when datum and ellipsoid definitions match. It does not silently apply datum shifts, projected coordinate operations or grid corrections.
 
 The WKT parser accepts WKT1 and WKT2 CRS root keywords and returns a loss-preserving nested syntax tree. It does not yet resolve arbitrary WKT into executable CRS operations or validate every standard-specific clause. Projection implementations, broad EPSG registry coverage and full PROJ pipeline semantics are follow-on work.
