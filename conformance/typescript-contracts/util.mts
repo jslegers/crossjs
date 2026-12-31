@@ -12,6 +12,7 @@ const gathered: NDArray = array.take([0, 1], 0);
 const storage: NumericStorage = NumericStorage.allocate(4, { dtype: 'float32', ownership: 'shared', readonly: true });
 const readonlyStorage: NumericStorage = NumericStorage.from(storage, { copy: true, readonly: true });
 const transfer = readonlyStorage.toTransferable();
+const transferReadonly: boolean = transfer.descriptor.readonly;
 const transferred: NumericStorage = NumericStorage.fromTransferable({
   ...transfer.descriptor,
   readonly: true
@@ -41,4 +42,4 @@ NumericStorage.allocate(2, { ownership: 'unowned' });
 // @ts-expect-error arithmetic index labels must be declared label types
 new TableIndex([Symbol('not-a-supported-index-label')]);
 
-void [transposed, gathered, storage, readonlyStorage, transfer, transferred, aligned, selected, castAllowed, rows, bytes, projected, xyz, quad, tree, packed, fs, normalized];
+void [transposed, gathered, storage, readonlyStorage, transfer, transferReadonly, transferred, aligned, selected, castAllowed, rows, bytes, projected, xyz, quad, tree, packed, fs, normalized];
