@@ -562,10 +562,16 @@ class Table {
     indices.sort((a, b) => {
       for (const spec of list) {
         const av = this.get(a, spec.column), bv = this.get(b, spec.column);
-        if (av === null || bv === null) {
-          if (av === bv) continue;
+        if (av == null || bv == null) {
+          if (av == null && bv == null) continue;
           const first = (spec.nulls || options.nulls || 'last') === 'first';
-          return av === null ? (first ? -1 : 1) : (first ? 1 : -1);
+          return av == null ? (first ? -1 : 1) : (first ? 1 : -1);
+        }
+        const aNaN = typeof av === 'number' && Number.isNaN(av);
+        const bNaN = typeof bv === 'number' && Number.isNaN(bv);
+        if (aNaN || bNaN) {
+          if (aNaN && bNaN) continue;
+          return aNaN ? 1 : -1;
         }
         if (av !== bv) { const result = av < bv ? -1 : 1; return spec.direction === 'desc' ? -result : result; }
       }
