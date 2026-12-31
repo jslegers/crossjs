@@ -765,7 +765,7 @@
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api",
+      "detection": "not-implemented",
       "edition": [
         "ES2027"
       ],
@@ -786,7 +786,7 @@
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api",
+      "detection": "not-implemented",
       "edition": [
         "ES2027"
       ],
@@ -807,7 +807,7 @@
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api",
+      "detection": "not-implemented",
       "edition": [
         "ES2027"
       ],
@@ -828,7 +828,7 @@
         "node": {},
         "browsers": {}
       },
-      "detection": "native-api",
+      "detection": "not-implemented",
       "edition": [
         "ES2027"
       ],
