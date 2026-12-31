@@ -32,3 +32,19 @@ test('PackedRTree handles empty, degenerate and boundary-touching boxes', () => 
   assert.deepEqual(tree.search([0, 0, 1, 1]).map(e => e.data).sort(), ['area', 'point']);
   assert.equal(typeof cjs.PackedRTree, 'function');
 });
+
+test('PackedRTree nearest returns closest bounding box and applies max distance', () => {
+  const tree = new PackedRTree([
+    { bounds: [20, 20, 22, 22], data: 'far' },
+    { bounds: [4, 0, 6, 2], data: 'near' },
+    { bounds: [0, 0, 2, 2], data: 'inside' }
+  ], { maxEntries: 4 });
+  assert.equal(tree.nearest(3, 1).data, 'inside');
+  assert.equal(tree.nearest(8, 1).data, 'near');
+  assert.equal(tree.nearest(8, 1, 2), null);
+  assert.equal(tree.nearest(8, 1, 2.1).data, 'near');
+  assert.equal(tree.nearest(4, 1, 0).data, 'near');
+  assert.equal(new PackedRTree([]).nearest(0, 0), null);
+  assert.throws(() => tree.nearest(Infinity, 0), TypeError);
+  assert.throws(() => tree.nearest(0, 0, -1), TypeError);
+});
