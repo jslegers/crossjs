@@ -1606,7 +1606,6 @@ Standalone string utilities.
 **Source:** `src/util/table.cjs`
 
 Column-oriented table composed of nullable typed numeric Columns. Operations preserve column storage where a view is possible.
-
 ### Function: `debounce`
 
 **Module:** `util.timing`
