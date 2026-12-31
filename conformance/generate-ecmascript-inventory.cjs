@@ -12,7 +12,7 @@ const rows = features.map(feature => {
   const editions = Array.isArray(feature.edition) ? feature.edition.join(', ') : '—';
   const module = feature.module ? tick + feature.module + tick : '—';
   const test = feature.test262 ? tick + feature.test262.directory + tick : 'Not mapped';
-  return '| ' + tick + cell(feature.id) + tick + ' | ' + cell(editions) + ' | ' + cell(feature.status) + ' | ' + link(feature.spec, 'ECMA-262') + ' | ' + module + ' | ' + test + ' |';
+  return '| ' + tick + cell(feature.id) + tick + ' | ' + cell(editions) + ' | ' + cell(feature.status) + ' | ' + link(feature.spec, feature.spec.includes('tc39.es/ecma262') ? 'ECMA-262' : 'Upstream reference') + ' | ' + module + ' | ' + test + ' |';
 });
 const count = status => features.filter(feature => feature.status === status).length;
 const groups = [
