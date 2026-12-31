@@ -1,7 +1,3 @@
-/**
- * Native deprecated Node.js punycode built-in passthrough.
- * @module node.punycode
- * @publicApi
- */
+/** CrossJS-owned Punycode compatibility API; does not load node:punycode. */
 'use strict';
-module.exports = require('node:punycode');
+module.exports = require('./punycode-core.cjs');
