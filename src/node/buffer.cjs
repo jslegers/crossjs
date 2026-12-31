@@ -403,6 +403,7 @@ if (typeof Symbol === 'function' && Symbol.for) {
 BufferCompat.isBuffer = function(value) { return value instanceof Uint8Array && value instanceof BufferCompat; };
 
 BufferCompat.Buffer = BufferCompat;
+BufferCompat.BufferCompat = BufferCompat;
 BufferCompat.SlowBuffer = function(size) { return BufferCompat.alloc(size); };
 BufferCompat.INSPECT_MAX_BYTES = 50;
 BufferCompat.kStringMaxLength = BufferCompat.constants.MAX_STRING_LENGTH;
