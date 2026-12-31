@@ -63,6 +63,9 @@ test('storage, NDArray and columns expose consistent memory-domain and ownership
   const ordinary = new NumericStorage(new Float64Array([1]));
   assert.equal(ordinary.memoryDomain, 'host');
   assert.equal(ordinary.ownership, 'borrowed');
+  const owned = NumericStorage.allocate(2, { dtype: 'int32' });
+  assert.equal(new NumericStorage(owned).ownership, 'owned');
+  assert.equal(new NumericStorage(owned, { copy: true }).ownership, 'owned');
 });
 
 test('NumericStorage honors copy for raw buffers and reports ownership accurately', () => {
