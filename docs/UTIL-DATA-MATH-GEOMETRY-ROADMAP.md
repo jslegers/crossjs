@@ -57,14 +57,17 @@ The next work should consolidate these capabilities rather than introduce parall
 
 Candidate repositories are research targets, not dependencies or conformance claims. The eight candidates above are pinned as isolated npm research packages under `vendor/` (see `vendor/package.json` and `vendor/manifest.json`). Their exact versions and licences are recorded; npm's lockfile captures the complete transitive dependency closure. Keep them out of CrossJS's production dependency graph. Prefer selective internalization of reviewed source over permanent runtime dependency on the staged packages.
 
-## Proposed implementation sequence
+## Domain capability sequence (subordinate to the architecture)
+
+The following sections group candidate work by domain; they are not a competing delivery order. Apply the shared-memory-first sequence above and the milestone gates in the [canonical architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) when scheduling implementation. In particular, automatic differentiation is not a prerequisite for the initial array/tensor foundation.
 
 ### 1. Shared array and tensor foundation
 - Define a typed N-dimensional array contract: shape, strides, offset, dtype, size, rank and backing storage.
 - Support views/slices without copies, reshape, transpose, broadcasting, advanced indexing and safe mutation rules.
 - Add dtype promotion and missing-value/NaN policies.
-- Adapt selected js-pytorch tensor operations and autograd to this storage model; keep upstream snapshot unchanged.
-- Reuse the existing GPU.js loader and CPU mock. GPU acceleration remains opt-in and lazy.
+- Adapt selected tensor operations to this storage model; keep upstream snapshots unchanged.
+- Treat autodiff as a later extension point after operation semantics and backend contracts stabilize.
+- Preserve the existing lazy GPU.js compatibility adapter where useful; it is optional and is not the canonical backend planner.
 
 ### 2. General-purpose data structures
 - Deque, heap/priority queue, binary search helpers, interval/range structures and sparse vectors/matrices.
