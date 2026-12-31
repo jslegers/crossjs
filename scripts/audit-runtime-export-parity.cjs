@@ -62,7 +62,8 @@ function probe(file,format,timeoutMs){
  if(payload.error)return {status:classifyFailure(payload.error),error:payload.error};
  if(result.status!==0)return {status:'failed',error:{message:(result.stderr||'Probe exited non-zero').slice(0,500)}};
  const names=(format==='import'||payload.asyncBridge)?mergeDefaultObjectNames(payload.names,payload.defaultNames):payload.names;
- return {status:'loaded',names:normalizeRuntimeNames(names,payload.kind,format),kind:payload.kind,asyncBridge:!!payload.asyncBridge};
+ const normalizationFormat=payload.asyncBridge?'import':format;
+ return {status:'loaded',names:normalizeRuntimeNames(names,payload.kind,normalizationFormat),kind:payload.kind,asyncBridge:!!payload.asyncBridge};
 }
 function normalizeRuntimeNames(names,kind,format){
  const result=(names||[]).filter(name=>format!=='require'||name!=='__esModule');
