@@ -39,3 +39,11 @@ test('constructors validate shapes, indices, and dtype', () => {
   assert.throws(() => NDArray.from([1, 2], [2]).get(2), RangeError);
   assert.deepEqual(NDArray.from(new Float32Array([3, 4]), [2]).toArray(), [3, 4]);
 });
+
+test('broadcast views validate their reachable storage rather than logical element count', () => {
+  const values = NDArray.from([2, 3, 4], [3]);
+  const broadcast = values.broadcastTo([2, 3]);
+  assert.deepEqual(broadcast.strides, [0, 1]);
+  assert.equal(broadcast.get(1, 2), 4);
+  assert.throws(() => new NDArray(new Float32Array([1, 2]), [2, 2], { strides: [0, 1] }), RangeError);
+});
