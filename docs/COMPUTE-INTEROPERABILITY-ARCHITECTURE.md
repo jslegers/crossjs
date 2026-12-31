@@ -272,3 +272,20 @@ The existing `util/ml` `Tensor` facade composes `NDArray` and `NumericStorage`; 
 Use `Tensor.toInterchange()` / `Tensor.fromInterchange()` for the provider-neutral interchange naming, or the existing `toTransferable()` / `fromTransferable()` methods. The two method pairs currently share the same version-1 descriptor and transfer-list behavior. A descriptor can represent transposed, sliced, broadcast and other strided views without pretending that their logical values occupy a contiguous span. The storage descriptor carries the actual buffer span; shape/strides/offset describe the logical view.
 
 This is a CPU host/shared-memory contract, not DLPack, NumPy's Python buffer protocol, PyTorch device interoperability or an Apache Arrow tensor extension. It does not expose a raw native pointer or imply zero-copy across languages, processes or devices. External adapters must map byte order, dtype support, device residency, lifetime, mutability and copy/transfer semantics explicitly. Device tensors require a separate provider-specific descriptor and synchronization contract.
+
+## Independent tensor layout conformance
+
+The first external reference suite lives in `conformance/tensor-interchange/`. Its checked-in fixtures were captured from NumPy 2.3.5 and PyTorch 2.10.0+cpu using their actual CPU array/tensor objects. The dependency-free Node tests compare CrossJS against those independently produced shape, element-stride, storage-offset, contiguity and logical-value observations for contiguous arrays, transposes, stepped slices, non-zero offsets, zero-stride broadcasts, scalars and empty tensors.
+
+NumPy reports strides in bytes; the fixture normalizes these to element strides using `itemsize`. PyTorch reports element strides and `storage_offset()`. CrossJS's descriptor keeps element strides/offset at the view layer and reports byte strides/offset in its layout summary. The reference definitions are documented by the [NumPy strides API](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html) and [PyTorch storage documentation](https://docs.pytorch.org/docs/stable/storage).
+
+The suite records NumPy negative-stride views as an explicit unsupported case: CrossJS currently rejects negative strides rather than silently copying or misrepresenting them. This is a known compatibility gap, not a passing parity claim. PyTorch's current CPU reference set does not include negative strides. The ecosystem inventory records the tested subset and this known difference; NumPy and PyTorch remain marked planned overall because the fixtures validate only a narrow CPU layout surface, not their complete APIs or Python bridge protocols.
+
+Transformers.js exposes a different public tensor surface: `type`, `dims`, `data`, `size` and `location`, and can wrap an ONNX Runtime tensor. Its documented constructor accepts a dtype, data array and dimensions. That surface is recorded as a separate adapter boundary; this NumPy/PyTorch fixture suite does not claim to execute or validate an installed Transformers.js runtime. See the [Transformers.js tensor API](https://huggingface.co/docs/transformers.js/en/api/utils/tensor).
+
+Regenerate the reference data only in an environment with NumPy and PyTorch installed:
+```sh
+python conformance/tensor-interchange/generate-reference-fixtures.py
+python conformance/tensor-interchange/generate-reference-fixtures.py --check
+```
+Neither Python framework is a CrossJS dependency. The ordinary Node test suite consumes the committed fixture and runs without either package.
