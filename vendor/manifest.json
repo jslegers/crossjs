@@ -158,6 +158,17 @@
       "packageName": "@linked-db/linked-ql",
       "status": "vendored-npm",
       "notes": "Installed under vendor/node_modules as an npm package; upstream commit 4d1debee3cab8e9ede841f761495e03d2c8c9ee4 is pinned in this manifest. Runtime dependency closure is recorded in vendor/package-lock.json. Kept as a dependency for incremental internalization; remove the npm package only after its source and required dependency closure have been internalized and tested."
+    },
+    {
+      "name": "js-pytorch",
+      "version": "0.7.2",
+      "license": "MIT",
+      "upstream": "https://github.com/eduardoleao052/js-pytorch",
+      "status": "source-staged-not-integrated",
+      "usedBy": [
+        "vendor/js-pytorch/src/**"
+      ],
+      "notes": "Pinned source snapshot and license staged for audit. No npm package or dependency tree installed. Upstream declares @eduardoleao052/gpu; integration must instead use CrossJS's already-internalized GPU.js 2.24.2 through src/util/gpu.cjs. Keep upstream GPU require untouched in the staging snapshot; adapt only in CrossJS-owned integration code. layers.ts imports Node fs for save/load and must be split behind a Node-only adapter before shared util exposure."
     }
   ]
 }
