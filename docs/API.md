@@ -2299,13 +2299,6 @@ A bounded two-dimensional point quadtree. Coordinates are finite numbers; bounds
 
 Standalone random utilities.
 
-### Class: `PackedRTree`
-
-**Module:** `util.packed-rtree`
-**Source:** `src/util/packed-rtree.cjs`
-
-Immutable Hilbert-packed R-tree for static two-dimensional bounding boxes. Bounds use [minX, minY, maxX, maxY].
-
 
 ### Module: `util.storage`
 
@@ -2697,6 +2690,7 @@ The following public utility classes are generated from JSDoc in `src/util/`. Th
 - **OutOfBoundsError** — `util.errors` (`src/util/errors.cjs`)
 - **PackedRTree** — `util.packed-rtree` (`src/util/packed-rtree.cjs`)
 - **Quadtree** — `util.quadtree` (`src/util/quadtree.cjs`)
+- **RTree** — `util.rtree` (`src/util/rtree.cjs`)
 
 ## Runtime VirtualFS API inventory
 
