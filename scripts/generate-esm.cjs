@@ -88,9 +88,11 @@ export default nativeModule;
       return local;
     }).trimEnd();
   if (/\brequire\(/.test(body)) throw new Error(`${source}: only sibling require() calls can be generated`);
-  const head = [...imports].map(([dep, local]) => dep.startsWith('node:') ? `import * as ${local} from '${dep}';
-` : `import ${local} from '${dep}.mjs';
-`).join('');
+  const head = [...imports].map(([dep, local]) => {
+    const namespaceImport = dep.startsWith('node:') || (id === 'util/io/gltf' && dep === './gltf/index');
+    const specifier = dep.startsWith('node:') ? dep : `${dep}.mjs`;
+    return namespaceImport ? `import * as ${local} from '${specifier}';\n` : `import ${local} from '${specifier}';\n`;
+  }).join('');
   const alias = self ? `export const ${self} = module.exports;
 ` : '';
   const named = names.length ? `export const { ${names.join(', ')} } = module.exports;

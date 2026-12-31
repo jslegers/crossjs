@@ -1,5 +1,5 @@
 // GENERATED from src/util/io/gltf.cjs by scripts/generate-esm.cjs. Do not edit.
-import ____gltf_index from './gltf/index.mjs';
+import * as ____gltf_index from './gltf/index.mjs';
 const module = { exports: {} };
 (function (module, exports) {
 /**
