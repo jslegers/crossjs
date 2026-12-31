@@ -2304,7 +2304,6 @@ Standalone random utilities.
 
 Dynamic two-dimensional R-tree for axis-aligned bounding boxes. Bounds are [minX, minY, maxX, maxY]. Entries are immutable handles.
 
-
 ### Module: `util.storage`
 
 **Module:** `util.storage`
@@ -2687,13 +2686,6 @@ The following public utility classes are generated from JSDoc in `src/util/`. Th
 - **VirtualFS** — `src/util/runtime/virtual-fs` (`src/util/runtime/virtual-fs.cjs`)
 - **LRUCache** — `util.cache` (`src/util/cache.cjs`)
 - **Destructible** — `util.destructible` (`src/util/destructible.cjs`)
-- **CancelError** — `util.errors` (`src/util/errors.cjs`)
-- **CrossJSError** — `util.errors` (`src/util/errors.cjs`)
-- **InvalidArgumentError** — `util.errors` (`src/util/errors.cjs`)
-- **NotFoundError** — `util.errors` (`src/util/errors.cjs`)
-- **NotImplementedError** — `util.errors` (`src/util/errors.cjs`)
-- **OutOfBoundsError** — `util.errors` (`src/util/errors.cjs`)
-- **ParseError** — `util.errors` (`src/util/errors.cjs`)
 - **CancelError** — `util.errors` (`src/util/errors.cjs`)
 - **CrossJSError** — `util.errors` (`src/util/errors.cjs`)
 - **InvalidArgumentError** — `util.errors` (`src/util/errors.cjs`)
