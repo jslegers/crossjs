@@ -67,6 +67,40 @@ function linearOffset(index, shape, strides, offset) {
   }
   return result;
 }
+
+function normalizeIndexInput(indices) {
+  if (indices instanceof NDArray) {
+    const values = new Array(indices.size);
+    for (let i = 0; i < indices.size; i++) values[i] = indices.data[linearOffset(i, indices.shape, indices.strides, indices.offset)];
+    return { shape: Array.from(indices.shape), values };
+  }
+  if (typeof indices === 'number') {
+    if (!Number.isSafeInteger(indices)) throw new TypeError('indices must contain safe integers');
+    return { shape: [], values: [indices] };
+  }
+  if (ArrayBuffer.isView(indices) && !(indices instanceof DataView)) {
+    const values = Array.from(indices);
+    if (values.some((value) => !Number.isSafeInteger(value))) throw new TypeError('indices must contain safe integers');
+    return { shape: [values.length], values };
+  }
+  if (!Array.isArray(indices)) throw new TypeError('indices must be an integer, array, typed array, or NDArray');
+  const shape = [];
+  const values = [];
+  function visit(value, depth) {
+    if (Array.isArray(value)) {
+      if (shape[depth] === undefined) shape[depth] = value.length;
+      else if (shape[depth] !== value.length) throw new RangeError('indices must be rectangular');
+      for (const item of value) visit(item, depth + 1);
+    } else {
+      if (shape.length > depth) throw new RangeError('indices must be rectangular');
+      if (!Number.isSafeInteger(value)) throw new TypeError('indices must contain safe integers');
+      values.push(value);
+    }
+  }
+  visit(indices, 0);
+  return { shape, values };
+}
+
 function broadcastStrides(array, targetShape) {
   const shift = targetShape.length - array.rank;
   const strides = new Array(targetShape.length);
@@ -233,6 +267,56 @@ class NDArray {
 
   reverse(axis = 0) {
     return this.slice(axis, undefined, undefined, -1);
+  }
+
+
+  take(indices, axis) {
+    const normalized = normalizeIndexInput(indices);
+    const indexShape = normalized.shape;
+    const indexValues = normalized.values;
+    if (axis === undefined) {
+      const output = NDArray.zeros(indexShape, { dtype: this.dtype });
+      for (let i = 0; i < indexValues.length; i++) {
+        let index = indexValues[i] < 0 ? indexValues[i] + this.size : indexValues[i];
+        if (index < 0 || index >= this.size) throw new RangeError('index out of range');
+        output.data[i] = this.data[linearOffset(index, this.shape, this.strides, this.offset)];
+      }
+      return output;
+    }
+    axis = normalizeAxis(axis, this.rank);
+    const outputShape = [
+      ...this.shape.slice(0, axis),
+      ...indexShape,
+      ...this.shape.slice(axis + 1)
+    ];
+    const output = NDArray.zeros(outputShape, { dtype: this.dtype });
+    const outputCoordinates = new Array(outputShape.length);
+    const indexRank = indexShape.length;
+    for (let linear = 0; linear < output.size; linear++) {
+      let remainder = linear;
+      for (let i = outputShape.length - 1; i >= 0; i--) {
+        outputCoordinates[i] = outputShape[i] ? remainder % outputShape[i] : 0;
+        remainder = outputShape[i] ? Math.floor(remainder / outputShape[i]) : 0;
+      }
+      let indexLinear = 0;
+      for (let i = 0; i < indexRank; i++) {
+        indexLinear = indexLinear * indexShape[i] + outputCoordinates[axis + i];
+      }
+      let selected = indexValues[indexLinear];
+      selected = selected < 0 ? selected + this.shape[axis] : selected;
+      if (selected < 0 || selected >= this.shape[axis]) throw new RangeError('index out of range on axis ' + axis);
+      let sourceOffset = this.offset;
+      for (let sourceAxis = 0; sourceAxis < this.rank; sourceAxis++) {
+        const coordinate = sourceAxis < axis
+          ? outputCoordinates[sourceAxis]
+          : sourceAxis === axis
+            ? selected
+            : outputCoordinates[sourceAxis - 1 + indexRank];
+        sourceOffset += coordinate * this.strides[sourceAxis];
+      }
+      output.data[linear] = this.data[sourceOffset];
+    }
+    return output;
   }
 
   broadcastTo(shape) {
