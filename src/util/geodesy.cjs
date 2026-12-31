@@ -1,6 +1,7 @@
 'use strict';
 
 /**
+ * @publicApi
  * @module util.geodesy
  * Dependency-free geodesy, coordinate reference metadata and WKT utilities.
  */
