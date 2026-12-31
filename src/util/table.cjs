@@ -493,7 +493,7 @@ class Table {
       if (columns.has(next)) throw new TypeError('renaming creates duplicate column: ' + next);
       columns.set(next, this.column(name));
     }
-    return new Table(columns, { rowCount: this.rowCount });
+    return new Table(columns, { rowCount: this.rowCount, index: this.index });
   }
 
 
