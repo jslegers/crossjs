@@ -751,6 +751,27 @@ test('Column distinguishes null, missing and NaN through views, mutation and cas
   }
 });
 
+test('Arrow buffer, chunked and record-batch round-trips keep null distinct from NaN', () => {
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const source = T.fromRows([
+      { value: 1 }, { value: null }, { value: NaN }, { value: 4 }
+    ], { dtypes: { value: 'float32' } });
+    const roundTrips = [
+      T.fromArrowBuffers(source.toArrowBuffers()),
+      T.fromArrowChunkedBuffers(source.toArrowChunkedBuffers({ chunkSize: 2 })),
+      T.fromArrowRecordBatches(source.toArrowRecordBatches({ batchSize: 2 }))
+    ];
+    for (const restored of roundTrips) {
+      const column = restored.column('value');
+      assert.deepEqual(column.toArray().slice(0, 2), [1, null], label);
+      assert.equal(Number.isNaN(column.get(2)), true, label);
+      assert.equal(column.get(3), 4, label);
+      assert.equal(column.nullCount, 1, label);
+      assert.equal(column.missingCount, 0, label);
+    }
+  }
+});
+
 test('Table preserves null, missing and NaN independently and rejects lossy Arrow export', () => {
   for (const T of [Table, commonjsTable]) {
     const source = T.fromRows([
