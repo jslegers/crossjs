@@ -140,7 +140,7 @@
       ],
       "validation": "conformance/tensor-interchange/reference-fixtures.json; test/util/tensor-interoperability-conformance.test.mjs",
       "testedSurface": [
-        "float32 CPU shape, element strides, storage_offset, logical values, contiguous and non-contiguous views, zero-stride expanded views, scalars and empty tensors"
+        "float32 CPU shape, element strides, storage_offset, logical values, contiguous and non-contiguous views, zero-stride expanded views, scalars and empty tensors, expanded overlapping views"
       ]
     },
     {
@@ -170,7 +170,7 @@
       ],
       "validation": "conformance/tensor-interchange/reference-fixtures.json; test/util/tensor-interoperability-conformance.test.mjs",
       "testedSurface": [
-        "float32 CPU shape, element strides, storage offset, logical values, contiguous and non-contiguous views, zero-stride broadcasts, scalars and empty arrays"
+        "float32 CPU shape, element strides, storage offset, logical values, contiguous and non-contiguous views, zero-stride broadcasts, scalars and empty arrays, read-only broadcast views"
       ],
       "knownDifferences": [
         "negative-stride views are not currently representable by CrossJS NDArray"
