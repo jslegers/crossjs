@@ -7,7 +7,11 @@ function dtypeOf(value, dtype) {
   if (ArrayBuffer.isView(value) && !(value instanceof DataView) && BY_TYPE.has(value.constructor)) return BY_TYPE.get(value.constructor);
   return 'float64';
 }
-/** Shared typed numerical memory with explicit copy, ownership and transfer semantics. @publicApi @module util.storage */
+/**
+ * Shared typed numerical memory with explicit copy, ownership and transfer semantics.
+ * @publicApi
+ * @module util.storage
+ */
 class NumericStorage {
   constructor(source, options={}) {
     const dtype=dtypeOf(source,options.dtype), Type=TYPES[dtype]; let data;
