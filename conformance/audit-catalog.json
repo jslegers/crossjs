@@ -222,9 +222,7 @@
       "command": "test:types",
       "scriptFile": "scripts/test-typescript-contracts.cjs",
       "testFiles": [
-        "test/scripts/typescript-contracts.test.cjs",
-        "conformance/typescript-contracts/util.mts",
-        "conformance/typescript-contracts/polyfills.mts"
+        "test/scripts/typescript-contracts.test.cjs"
       ],
       "documentation": [
         "docs/API-IMPLEMENTATION-TRACEABILITY.md",
@@ -241,6 +239,10 @@
         "Complete Node.js or Web-platform type parity beyond the explicitly inventoried declaration surfaces",
         "Complete upstream ECMAScript, Fetch, Streams, URL or utility ecosystem API parity",
         "Correctness of declarations that are not exercised by explicit positive or negative contract assertions"
+      ],
+      "contractFiles": [
+        "conformance/typescript-contracts/util.mts",
+        "conformance/typescript-contracts/polyfills.mts"
       ]
     }
   ]
