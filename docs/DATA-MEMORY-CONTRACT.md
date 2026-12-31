@@ -1,0 +1,40 @@
+# Canonical dtype and memory contract
+
+CrossJS uses one dtype registry for its numerical storage, multidimensional arrays and nullable numeric columns. The registry is deliberately independent of NumPy, Arrow, WebGPU and other external runtimes.
+
+## Canonical dtype registry
+
+`util/dtype` exports:
+
+- `NUMERIC_DTYPES`: immutable mapping from numeric dtype names to their typed-array constructors.
+- `DTYPE_INFO`: immutable descriptors for numeric and primitive logical types.
+- `getDTypeInfo(name)`: retrieve a validated descriptor or throw for an unknown dtype.
+- `isNumericDType(name)`: distinguish types backed by `NumericStorage`.
+- `dtypeForTypedArray(view)`: map a supported typed-array constructor to its canonical dtype.
+- `inferNumericDType(value, fallback)`: infer a supported numeric dtype, with an explicit validated fallback.
+
+Numeric dtypes currently supported by `NumericStorage` and `NDArray` are `float64`, `float32`, `int32`, `uint32`, `int16`, `uint16`, `int8`, `uint8` and `uint8clamped`. Logical table-column types include `bigint`, `string`, `boolean`, `date` and `mixed`. The latter are not silently coerced into numeric storage.
+
+## Memory metadata
+
+The shared contract distinguishes:
+
+- **Memory domain:** `host` for ordinary `ArrayBuffer` storage and `shared` for `SharedArrayBuffer` storage.
+- **Ownership:** `owned`, `borrowed` or `shared`. This describes the CrossJS storage wrapper's relationship to its backing allocation; it is not a claim that external producers have no other references.
+- **Read-only state:** a CrossJS access contract. JavaScript typed arrays do not provide general immutable memory, so external mutation of a borrowed buffer remains possible.
+- **Contiguity and alignment:** `NumericStorage` is a contiguous typed-array span; `alignment` reports whether its byte offset satisfies the element alignment. `NDArray` separately exposes shape, element strides and offset, and may be non-contiguous.
+- **Lifetime:** views retain their backing storage object, but CrossJS cannot revoke arbitrary external references or prevent a transferred `ArrayBuffer` from being detached. Callers must keep borrowed/shared buffers valid for the duration of their use.
+
+`NumericStorage`, `NDArray` and numeric `Column` expose memory-domain and ownership metadata. A `ValueColumn` stores JavaScript values and reports host/owned storage; it is not a typed numeric view.
+
+## Interchange rules
+
+- Views preserve dtype and share storage unless an operation explicitly requests a copy.
+- Dtype changes require an explicit conversion or newly allocated storage; a dtype label never reinterprets an existing buffer.
+- Nullable numeric columns keep null validity separate from numeric payloads. A payload value such as `NaN` remains distinct from `null`.
+- Shared memory is reported as `shared`; it is not automatically thread-safe. Synchronization remains the caller's responsibility.
+- Device memory (WebGPU, CUDA, etc.) is not represented as host storage. Future device adapters must expose transfers and synchronization explicitly rather than mislabeling device buffers as zero-copy host views.
+
+## Compatibility and scope
+
+This milestone centralizes the current CrossJS dtype vocabulary and host/shared memory metadata. It does not claim complete NumPy dtype semantics, arbitrary precision numerical storage, Arrow IPC, GPU memory ownership, or automatic lifetime management. New external adapters should map their richer type systems onto this registry only when semantics are lossless; otherwise they must retain explicit adapter-specific metadata.
