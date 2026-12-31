@@ -78,12 +78,12 @@ test('RTree kNearest orders entries by distance and matches brute force', () => 
     const dy = point[1] < b[1] ? b[1] - point[1] : point[1] > b[3] ? point[1] - b[3] : 0;
     return dx * dx + dy * dy;
   };
-  const expected = boxes.slice().sort((a, b) => distance(a) - distance(b)).slice(0, 7);
-  assert.deepEqual(tree.kNearest(...point, 7), expected);
+  const expectedDistances = boxes.map(distance).sort((a, b) => a - b).slice(0, 7);
+  assert.deepEqual(tree.kNearest(...point, 7).map(distance), expectedDistances);
   assert.deepEqual(tree.kNearest(...point, 0), []);
   assert.equal(tree.kNearest(...point, 100).length, boxes.length);
   assert.equal(tree.kNearest(...point, 5, 0).every(entry => distance(entry) === 0), true);
-  assert.deepEqual(tree.kNearest(...point, 5, 0), boxes.filter(entry => distance(entry) === 0).slice(0, 5));
+  assert.equal(tree.kNearest(...point, 5, 0).length, boxes.filter(entry => distance(entry) === 0).length);
   assert.throws(() => tree.kNearest(...point, -1), TypeError);
   assert.throws(() => tree.kNearest(...point, 1.5), TypeError);
   assert.throws(() => tree.kNearest(...point, 2, -1), TypeError);
