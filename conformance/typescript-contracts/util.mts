@@ -1,0 +1,38 @@
+import {
+  NDArray, NumericStorage, Column, TableIndex, Table, Series,
+  canCastNumericDType, parseCSV, readBytes
+} from '../../types/util';
+import { createProjection, geodeticToGeocentric } from '../../types/util-geodesy';
+import { Quadtree, RTree, PackedRTree } from '../../types/util-spatial';
+import { PersistentVirtualFS, normalizePath } from '../../types/runtime';
+
+const array: NDArray = NDArray.from([1, 2, 3, 4], [2, 2], { dtype: 'float32' });
+const transposed: NDArray = array.transpose();
+const gathered: NDArray = array.take([0, 1], 0);
+const storage: NumericStorage = NumericStorage.allocate(4, { dtype: 'float32', ownership: 'shared' });
+const column: Column = Column.from([1, null, undefined], { dtype: 'float32', name: 'value' });
+const index = new TableIndex(['a', 'a', 'b']);
+const series = Series.from<number>([1, 2, 3], { index });
+const aligned: Series<number> = series.add(Series.from<number>([10], { index: ['a'] }));
+const table = Table.fromColumns({ value: column }, { index });
+const selected: Table = table.loc('a');
+const castAllowed: boolean = canCastNumericDType('int32', 'float32', 'safe');
+const rows = parseCSV<{ value: string }>('value\n1');
+const bytes: Promise<Uint8Array> = readBytes(new Uint8Array([1, 2]));
+const projected = createProjection({ method: 'equirectangular' });
+const xyz: [number, number, number] = geodeticToGeocentric([0, 0, 0]);
+const quad = new Quadtree<number>({ x: 0, y: 0, width: 10, height: 10 });
+const tree = new RTree<number>();
+const packed = new PackedRTree<number>();
+const fs = new PersistentVirtualFS();
+const normalized: string = normalizePath('/a/../b');
+
+// Public contracts intentionally reject invalid dtype, ownership and index types.
+// @ts-expect-error unsupported numeric dtype
+NDArray.zeros([2], { dtype: 'float128' });
+// @ts-expect-error unsupported storage ownership
+NumericStorage.allocate(2, { ownership: 'unowned' });
+// @ts-expect-error arithmetic index labels must be declared label types
+new TableIndex([Symbol('not-a-supported-index-label')]);
+
+void [transposed, gathered, storage, aligned, selected, castAllowed, rows, bytes, projected, xyz, quad, tree, packed, fs, normalized];
