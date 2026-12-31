@@ -29,19 +29,6 @@ const DTYPE_INFO = Object.freeze(Object.fromEntries([
   ['date', Object.freeze({ name: 'date', kind: 'timestamp', bits: 64, bytesPerElement: 8, signed: true, numeric: false, typedArray: null })],
   ['mixed', Object.freeze({ name: 'mixed', kind: 'mixed', bits: null, bytesPerElement: null, signed: null, numeric: false, typedArray: null })]
 ]));
-const DTYPE_INFO = Object.freeze(Object.fromEntries([
-  ...Object.entries(NUMERIC_DTYPES).map(([name, Type]) => [name, Object.freeze({
-    name, kind: name.startsWith('float') ? 'float' : 'integer',
-    bits: Type.BYTES_PER_ELEMENT * 8, bytesPerElement: Type.BYTES_PER_ELEMENT,
-    signed: name.startsWith('int'),
-    clamped: name === 'uint8clamped', numeric: true, typedArray: Type
-  })]),
-  ['bigint', Object.freeze({ name: 'bigint', kind: 'integer', bits: 64, bytesPerElement: 8, signed: null, numeric: false, typedArray: null })],
-  ['string', Object.freeze({ name: 'string', kind: 'string', bits: null, bytesPerElement: null, signed: null, numeric: false, typedArray: null })],
-  ['boolean', Object.freeze({ name: 'boolean', kind: 'boolean', bits: 1, bytesPerElement: null, signed: null, numeric: false, typedArray: null })],
-  ['date', Object.freeze({ name: 'date', kind: 'timestamp', bits: 64, bytesPerElement: 8, signed: true, numeric: false, typedArray: null })],
-  ['mixed', Object.freeze({ name: 'mixed', kind: 'mixed', bits: null, bytesPerElement: null, signed: null, numeric: false, typedArray: null })]
-]));
 function getDTypeInfo(dtype) {
   const info = Object.prototype.hasOwnProperty.call(DTYPE_INFO, dtype) ? DTYPE_INFO[dtype] : null;
   if (!info) throw new TypeError('unsupported dtype: ' + dtype);
