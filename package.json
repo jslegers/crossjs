@@ -992,6 +992,16 @@
       "require": "./src/node/stream-promises.cjs",
       "import": "./src/node/stream-promises.mjs"
     },
+    "./node/timers/promises": {
+      "browser": {
+        "types": "./types/node-timers-promises-browser.d.ts",
+        "require": "./src/node/timers-promises-browser.cjs",
+        "import": "./src/node/timers-promises-browser.mjs"
+      },
+      "types": "./types/node-timers-promises.d.ts",
+      "require": "./src/node/timers-promises.cjs",
+      "import": "./src/node/timers-promises.mjs"
+    },
     "./node/stream/consumers": {
       "browser": {
         "types": "./types/node-stream-consumers-browser.d.ts",

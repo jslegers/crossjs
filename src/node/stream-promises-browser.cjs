@@ -1,3 +1,4 @@
+/** Explicitly unavailable Node stream promise helpers for browser and worker runtimes. */
 'use strict';
 function unavailable(name) {
   return Object.assign(new Error(name + ' is unavailable in browser and worker runtimes'), {
