@@ -59,9 +59,11 @@ jobs:
           prompt-file: .github/prompts/pr-review.prompt.yml
           file_input: |
             diff: reports/pr.diff
-          model: gpt-4.1
+          model: claude-sonnet-4.5
           token: ${{ github.token }}
         env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           COPILOT_GITHUB_TOKEN: ${{ github.token }}
           COPILOT_AUTO_UPDATE: 'false'
 
