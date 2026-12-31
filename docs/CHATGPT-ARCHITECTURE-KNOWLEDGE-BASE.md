@@ -354,6 +354,18 @@ The following edges were re-read directly from current source files; this is a f
 
 **Verification:** Source, ESM mirror and test were fetched back from GitHub. Runtime tests and generated-artifact checks remain NOT RUN.
 
+
+### F-ARCH-014 — Table aggregation mishandled missing values and BigInt
+
+**Status:** Fixed in source; runtime verification pending  
+**Severity:** Medium (data semantics and numeric correctness).
+
+**Evidence:** Table.aggregate() excluded null but retained undefined, despite undefined being the distinct missing state. This caused count to include missing entries and arithmetic aggregates to consume undefined. Sum also seeded every dtype with Number zero, which throws for BigInt columns. Min/max used Math.min/Math.max, which cannot accept BigInt and spread large arrays into function calls.
+
+**Change:** Aggregations now exclude both null and undefined. Sum uses a BigInt zero for BigInt columns; min/max use iterative comparisons that support BigInt and preserve NaN propagation. Mean explicitly rejects BigInt rather than silently coercing and losing precision. Empty sum remains the additive identity (0 or 0n); empty count is zero; empty mean/min/max return null. Updated CJS and ESM and added regression tests for missing/null, empty groups, BigInt precision and NaN extrema.
+
+**Verification:** Source, ESM mirror and tests fetched back from GitHub. Runtime tests and generated-artifact checks remain NOT RUN.
+
 ## 14. Prioritized architecture-audit sequence
 
 1. **P0 — Validate public package target resolution.** Run the existing target audit after build:gltf, inspect its generated report and distinguish tracked source files from generated outputs. Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
