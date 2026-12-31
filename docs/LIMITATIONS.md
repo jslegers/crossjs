@@ -24,7 +24,7 @@ This inventory is intentionally conservative. A feature marked partial is not a 
 
 ### TypeScript declaration gaps
 
-The new compile-time contract gate covers all concrete ECMAScript shim, foundational Web polyfill and utility package exports, including their declared conditional and wildcard targets. It checks declaration-target existence and compiles the distinct declarations with TypeScript 5.9.3, with explicit signature assertions for selected APIs. It does not yet establish complete TypeScript parity for every `crossjs/node/*` and `crossjs/web/*` subpath, nor does compilation prove runtime behavior. Treat untested declarations and all uncovered host-specific subpaths as review work, not as verified contracts.
+The compile-time contract gate covers all concrete ECMAScript shim, Node, foundational Web polyfill and utility package exports, including their declared conditional and wildcard targets. It checks declaration-target existence and compiles the distinct declarations with TypeScript 5.9.3, with explicit signature assertions for selected APIs. It does not yet establish complete TypeScript parity for every `crossjs/node/*` and `crossjs/web/*` subpath, nor does compilation prove runtime behavior. Treat untested declarations and all uncovered host-specific subpaths as review work, not as verified contracts.
 
 ### Numerical data, compute and interoperability gaps
 
