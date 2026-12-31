@@ -95,14 +95,21 @@ class NDArray {
     if (data instanceof NumericStorage && options.dtype !== undefined && options.dtype !== data.dtype) throw new TypeError('cannot reinterpret NumericStorage with another dtype');
     const storage = data instanceof NumericStorage ? data : new NumericStorage(data, { dtype, length: normalized.size });
     const strides = options.strides === undefined ? makeStrides(normalized.shape) : Array.from(options.strides);
-    if (strides.length !== normalized.shape.length || strides.some((stride) => !Number.isSafeInteger(stride) || stride < 0)) {
-      throw new RangeError('strides must be non-negative safe integers matching the shape rank');
+    if (strides.length !== normalized.shape.length || strides.some((stride) => !Number.isSafeInteger(stride))) {
+      throw new RangeError('strides must be safe integers matching the shape rank');
     }
     const offset = options.offset === undefined ? 0 : options.offset;
     if (!Number.isSafeInteger(offset) || offset < 0) throw new RangeError('offset must be a non-negative safe integer');
-    let maximum = offset;
-    if (normalized.size) for (let i = 0; i < normalized.shape.length; i++) maximum += (normalized.shape[i] - 1) * strides[i];
-    if (offset > storage.length || (normalized.size && maximum >= storage.length)) throw new RangeError('view exceeds backing storage');
+    let minimum = offset, maximum = offset;
+    if (normalized.size) {
+      for (let i = 0; i < normalized.shape.length; i++) {
+        const extent = (normalized.shape[i] - 1) * strides[i];
+        if (!Number.isSafeInteger(extent)) throw new RangeError('view stride extent exceeds the safe integer range');
+        minimum += Math.min(0, extent);
+        maximum += Math.max(0, extent);
+      }
+    }
+    if (minimum < 0 || (normalized.size ? maximum >= storage.length : offset > storage.length)) throw new RangeError('view exceeds backing storage');
     this.storage = storage;
     this.data = storage.data;
     this.shape = Object.freeze(normalized.shape);
@@ -193,24 +200,42 @@ class NDArray {
     });
   }
 
-  slice(axis, start = 0, end, step = 1) {
+  slice(axis, start, end, step = 1) {
     axis = normalizeAxis(axis, this.rank);
     const length = this.shape[axis];
-    end = end === undefined ? length : end;
-    if (![start, end, step].every(Number.isInteger) || step <= 0) throw new RangeError('slice bounds must be integers and step must be positive');
-    start = start < 0 ? Math.max(length + start, 0) : Math.min(start, length);
-    end = end < 0 ? Math.max(length + end, 0) : Math.min(end, length);
-    const count = Math.max(0, Math.ceil((end - start) / step));
+    if (![step].every(Number.isInteger) || step === 0) throw new RangeError('slice step must be a non-zero integer');
+    if (step > 0) {
+      start = start === undefined ? 0 : start;
+      end = end === undefined ? length : end;
+      if (![start, end].every(Number.isInteger)) throw new TypeError('slice bounds must be integers');
+      start = start < 0 ? Math.max(length + start, 0) : Math.min(start, length);
+      end = end < 0 ? Math.max(length + end, 0) : Math.min(end, length);
+    } else {
+      start = start === undefined ? length - 1 : start;
+      end = end === undefined ? -1 : end;
+      if (![start, end].every(Number.isInteger)) throw new TypeError('slice bounds must be integers');
+      start = start < 0 ? start + length : start;
+      start = Math.min(Math.max(start, -1), length - 1);
+      if (end !== -1) end = end < 0 ? end + length : end;
+      end = Math.min(Math.max(end, -1), length - 1);
+    }
+    const count = step > 0
+      ? Math.max(0, Math.ceil((end - start) / step))
+      : Math.max(0, Math.ceil((start - end) / -step));
     const shape = Array.from(this.shape);
     const strides = Array.from(this.strides);
     shape[axis] = count;
     strides[axis] *= step;
     return new NDArray(this.storage, shape, {
       dtype: this.dtype,
-      offset: this.offset + start * this.strides[axis],
+      offset: this.offset + (count ? start : 0) * this.strides[axis],
       strides,
       readonly: this.readonly
     });
+  }
+
+  reverse(axis = 0) {
+    return this.slice(axis, undefined, undefined, -1);
   }
 
   broadcastTo(shape) {
