@@ -121,7 +121,7 @@ function geocentricToGeodetic(coordinate, options) {
   if (p === 0 && z === 0) throw new RangeError('geocentric origin has no defined geodetic coordinate');
   const lon = p === 0 ? 0 : Math.atan2(y, x);
   if (p < 1e-12) {
-    return [toDegrees(lon, options && options.unit), Math.sign(z) * 90, Math.abs(z) - b];
+    return [toDegrees(lon, options && options.unit), toDegrees(Math.sign(z) * Math.PI / 2, options && options.unit), Math.abs(z) - b];
   }
   const ep2 = (a * a - b * b) / (b * b);
   const theta = Math.atan2(z * a, p * b);
