@@ -106,7 +106,21 @@ Use one state for every required check:
 
 A task is done only when acceptance criteria are supported by evidence, required tests pass or exceptions are accepted, independent-review findings are resolved or recorded, documentation/generated artifacts are consistent, and the shared branch/PR rule is preserved.
 
-## 8. ChatGPT operating discipline
+## 8. Test-run ledger
+
+Every milestone that changes source, tests, generated files or verification policy must be associated with the CI run for the exact resulting commit. The CI workflow publishes a test-run-ledger artifact and job summary containing the commit SHA, workflow run/attempt, event/ref, timestamp and result of each required CI job.
+
+For milestone reporting:
+- Link the run and record its exact head SHA.
+- Report each relevant command or CI job as PASS, FAIL, NOT RUN or NOT APPLICABLE.
+- Distinguish job-level success from individual steps configured with continue-on-error; inspect those step results before claiming they passed.
+- A run on an earlier SHA does not verify later commits. The latest run must match the milestone's final commit.
+- If CI is pending, cancelled, unavailable or blocked by permissions, say so and do not infer a result.
+- Keep a concise milestone history in docs/TEST-RUN-LEDGER.md; the downloadable CI artifact is the detailed machine-readable run record.
+
+The ledger is evidence, not a substitute for reading failing logs or checking whether the workflow exercised the changed behavior.
+
+## 9. ChatGPT operating discipline
 
 ChatGPT should act as architect, implementer, reviewer, QA analyst and technical writer, but should not claim independent verification merely because it reviewed its own output. For material changes, perform a distinct review pass against acceptance criteria and inspect the resulting diff. If a truly independent reviewer or runtime is unavailable, state that limitation.
 
