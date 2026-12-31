@@ -83,12 +83,13 @@ The package's conditional exports are meaningful. In particular,
 `src/util/index-browser.mjs` is not identical to the Node-oriented
 `src/util/index.mjs`: it omits `NDArray`, `NDARRAY_DTYPES`, `Quadtree`,
 `RTree`, and `PackedRTree`, as well as other storage and provider-oriented
-exports. The current `./util` export maps both runtime branches to the shared
-`types/util.d.ts`; that declaration file includes APIs absent from the
-browser root. Consequently, the browser root's TypeScript declarations are
-currently broader than its runtime named-export surface. Treat this as a
-declaration-parity gap, not as evidence that those APIs are available in a
-browser through `crossjs/util`.
+exports. The `./util` export has an explicit browser condition that selects
+`types/util-browser.d.ts` together with `src/util/index-browser.mjs`.
+The default and Node conditions select `types/util.d.ts` and their
+corresponding Node-oriented entry points. Keep the browser declaration
+inventory aligned with the browser runtime entry point; this mapping is a
+conditional-export contract and must be checked with the package resolver,
+not inferred from the default declaration target.
 
 The individual `./util/nd-array`, `./util/geodesy`,
 `./util/quadtree`, `./util/rtree`, and `./util/packed-rtree` package
@@ -128,6 +129,38 @@ package export (if it is a package subpath), feature registry record (if it is
 a compatibility feature), and test-map entry. Add focused tests for behavior,
 not just an import smoke test. Keep CJS and ESM parity tests where both entry
 forms are public.
+
+## Next milestone: runtime export-symbol parity
+
+The existing audit resolves package export targets and records source,
+declaration, test-map and review-signal associations. It does not yet execute
+every public CJS/ESM entry point and compare the actual named-export surface
+across supported conditions. The next implementation step is a runtime parity
+probe that:
+
+1. Enumerates the 190 declared package export keys from `package.json`,
+   expanding wildcard entries into concrete importable subpaths.
+2. Loads each supported CJS and ESM target in an isolated child process so
+   import failures and side effects cannot contaminate later probes.
+3. Captures sorted runtime export names and compares CJS with ESM for entries
+   that intentionally promise parity.
+4. Resolves browser-conditioned entries using an explicit browser-condition
+   resolver or browser test runner, rather than treating Node's default
+   resolver as browser evidence.
+5. Compares runtime names with the matching declaration target, reporting
+   intentional exclusions separately from missing or extra names.
+6. Emits a deterministic JSON and Markdown report, with allowlisted exceptions
+   carrying a reason, owner and expiry/review condition.
+
+The probe must distinguish conditional APIs from parity defects: a browser
+entry may intentionally expose fewer names than the Node entry, but its own
+runtime and declaration surfaces must agree. Provider-backed modules that
+cannot initialize without a device or optional dependency should be reported
+as environment-dependent, not silently counted as passing. Import smoke tests
+must not be presented as behavioral conformance.
+
+Until this probe is implemented and run, the current audit remains a static
+entrypoint-to-source audit. Do not claim complete runtime symbol parity.
 
 ## What the automated checks establish
 
