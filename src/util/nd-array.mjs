@@ -59,6 +59,26 @@ function flattenValues(value, output) {
     output.push(value);
   }
 }
+function broadcastShape(left, right) {
+  const rank = Math.max(left.length, right.length), shape = new Array(rank);
+  for (let i = 0; i < rank; i++) {
+    const a = left[left.length - rank + i] ?? 1;
+    const b = right[right.length - rank + i] ?? 1;
+    if (a !== b && a !== 1 && b !== 1) throw new RangeError('array shapes are not broadcast-compatible');
+    shape[i] = Math.max(a, b);
+  }
+  return shape;
+}
+function linearOffset(index, shape, strides, offset) {
+  let result = offset;
+  for (let axis = shape.length - 1; axis >= 0; axis--) {
+    const dimension = shape[axis];
+    const coordinate = dimension ? index % dimension : 0;
+    index = dimension ? Math.floor(index / dimension) : 0;
+    result += coordinate * strides[axis];
+  }
+  return result;
+}
 
 /**
  * Shared typed-array-backed N-dimensional numerical storage.
@@ -219,6 +239,55 @@ class NDArray {
     else visit(0, this.offset);
     return new NDArray(output, this.shape, { dtype: this.dtype });
   }
+
+  map(callback, options = {}) {
+    if (typeof callback !== 'function') throw new TypeError('callback must be a function');
+    const output = NDArray.zeros(this.shape, { dtype: options.dtype || this.dtype });
+    for (let i = 0; i < this.size; i++) {
+      const value = this.data[linearOffset(i, this.shape, this.strides, this.offset)];
+      output.data[i] = callback(value, i);
+    }
+    return output;
+  }
+
+  reduce(callback, initialValue) {
+    if (typeof callback !== 'function') throw new TypeError('callback must be a function');
+    if (this.size === 0 && arguments.length < 2) throw new TypeError('reduce of empty array with no initial value');
+    let index = 0, accumulator = initialValue;
+    if (arguments.length < 2) {
+      accumulator = this.data[linearOffset(0, this.shape, this.strides, this.offset)];
+      index = 1;
+    }
+    for (; index < this.size; index++) {
+      const value = this.data[linearOffset(index, this.shape, this.strides, this.offset)];
+      accumulator = callback(accumulator, value, index);
+    }
+    return accumulator;
+  }
+
+  _binary(other, operation) {
+    if (typeof other !== 'number' && !(other instanceof NDArray)) throw new TypeError('operand must be a number or NDArray');
+    const shape = other instanceof NDArray ? broadcastShape(this.shape, other.shape) : Array.from(this.shape);
+    const left = this.broadcastTo(shape);
+    const right = other instanceof NDArray ? other.broadcastTo(shape) : null;
+    const output = NDArray.zeros(shape, { dtype: 'float64' });
+    for (let i = 0; i < output.size; i++) {
+      const a = left.data[linearOffset(i, shape, left.strides, left.offset)];
+      const b = right ? right.data[linearOffset(i, shape, right.strides, right.offset)] : other;
+      output.data[i] = operation(a, b);
+    }
+    return output;
+  }
+
+  add(other) { return this._binary(other, (a, b) => a + b); }
+  subtract(other) { return this._binary(other, (a, b) => a - b); }
+  multiply(other) { return this._binary(other, (a, b) => a * b); }
+  divide(other) { return this._binary(other, (a, b) => a / b); }
+
+  sum() { return this.reduce((total, value) => total + value, 0); }
+  mean() { return this.size ? this.sum() / this.size : NaN; }
+  min() { return this.reduce((result, value) => Math.min(result, value)); }
+  max() { return this.reduce((result, value) => Math.max(result, value)); }
 
   toArray() {
     let cursor = 0;
