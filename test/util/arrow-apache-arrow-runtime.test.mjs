@@ -87,7 +87,15 @@ test('Apache Arrow JS consumes CrossJS float32 buffers and validity without chan
 });
 
 test('CrossJS imports a sliced Apache Arrow JS vector with a non-zero offset', () => {
-  const external = vectorFromArray([99, 1, null, NaN, 99], new Float32()).slice(1, 4);
+  const external = new Vector([makeData({
+    type: new Float32(),
+    data: new Float32Array([99, 1, 0, NaN, 99]),
+    offset: 1,
+    length: 3,
+    nullCount: 1,
+    nullBitmap: new Uint8Array([0b00011011])
+  })]);
+  assert.equal(external.data[0].offset, 1);
   const descriptor = descriptorFromArrowFloat32(external);
   const restored = Table.fromArrowBuffers(descriptor);
   const column = restored.column('value');
