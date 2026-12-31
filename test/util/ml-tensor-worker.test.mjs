@@ -114,6 +114,6 @@ test('worker interchange preserves non-zero typed-array byte offsets for borrowe
   const result = await runWorker({ descriptor: exported.descriptor, mutate: false }, exported.transferList);
   assert.deepEqual(result.before, [12, 13, 14]);
   assert.deepEqual(result.after, [12, 13, 14]);
-  assert.equal(result.layout.byteOffset, 0);
+  assert.equal(result.layout.byteOffset, 2 * Float32Array.BYTES_PER_ELEMENT);
   assert.equal(source.data.buffer.byteLength, 0);
 });
