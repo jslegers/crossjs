@@ -282,6 +282,18 @@ The following edges were re-read directly from current source files; this is a f
 3. The browser utility root has an explicit, narrower dependency surface. A future graph should verify that every transitive import reachable from it remains browser-safe, including generated bundles and optional modules.
 4. The feature loader is a runtime boundary: computed file loading and registry metadata need to be modeled as logical edges in addition to source-level imports.
 
+
+### F-ARCH-008 — Read-only state was dropped by ValueColumn.slice()
+
+**Status:** Fixed in source; runtime verification pending  
+**Severity:** Medium (read-only contract inconsistency).
+
+**Evidence:** ValueColumn.slice() materializes a new ValueColumn but previously omitted the source readonly flag. Arrow buffer import can construct read-only ValueColumn instances for string, boolean, date and bigint columns. Table.slice() delegates to each column's slice(), so a sliced table could expose a writable value column even though the source table and column were read-only. Numeric Column.slice() already propagated readonly.
+
+**Change:** ValueColumn.slice() now passes readonly: this.readonly to the new ValueColumn. The generated ESM mirror was updated to match the CJS source. Added an ESM and CJS regression test that imports string and boolean columns from Arrow buffers with readonly: true, slices the table, and asserts both columns and the table remain read-only and reject set().
+
+**Verification:** Source, generated ESM line and test were fetched back after commits. The test has not been executed in this environment; report as NOT RUN until npm run test:util is executed. The generated-file consistency command has likewise not been run.
+
 ## 14. Prioritized architecture-audit sequence
 
 1. **P0 — Validate public package target resolution.** Run the existing target audit after build:gltf, inspect its generated report and distinguish tracked source files from generated outputs. Expand all 194 export entries and wildcard patterns, validate each conditional source/type target, and report missing targets by condition. Do not infer success from target counts.
