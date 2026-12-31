@@ -299,3 +299,10 @@ The current NDArray indexing increment includes `take(indices, axis?)`. With no 
 ### Tabular labels and index boundary
 
 The native `TableIndex` preserves ordered row labels and duplicates independently of positional row access. Pandas-style label selection is explicit (`Table.loc(label)` returns all matches); `row(position)` and `get(position, column)` remain positional. Full index alignment, hierarchical/MultiIndex semantics, index joins and pandas Series alignment remain planned rather than implied by this initial index contract.
+
+
+### Independent PyArrow runtime conformance
+
+The optional PyArrow integration test runs against pinned PyArrow 23.0.1 in a dedicated CI job. It verifies both directions across the actual CrossJS buffer-table descriptor boundary: PyArrow consumes CrossJS float32 and UTF-8 buffers, and CrossJS imports PyArrow-produced float32 and UTF-8 buffers. Fixtures include a nullable float with a valid NaN (kept distinct from null), UTF-8 text, and sliced PyArrow arrays with non-zero offsets. The Python dependency is installed ephemerally in CI and is not part of CrossJS's package or runtime dependencies.
+
+This is a bounded primitive-buffer test, not Arrow IPC or Parquet interoperability. It does not establish support for dictionary, nested, extension, decimal, timezone-aware or device-backed arrays, nor does it establish zero-copy ownership across Python and JavaScript runtimes. Those require separate format and lifetime contracts.
