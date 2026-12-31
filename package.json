@@ -56,7 +56,8 @@
     "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
     "conformance/geospatial-compatibility-targets.json",
     "conformance/interoperability-ecosystems.json",
-    "conformance/tensor-interchange/"
+    "conformance/tensor-interchange/",
+    "conformance/pandas-series-alignment/"
   ],
   "scripts": {
     "build": "npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf && node scripts/build.cjs",
