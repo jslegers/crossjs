@@ -18,6 +18,8 @@ test('PackedRTree builds an immutable Hilbert-packed hierarchy and searches it',
   assert.equal(tree.collides([500, 500, 501, 501]), false);
   assert.equal(tree.all().length, 200);
   assert.ok(Object.isFrozen(tree));
+  assert.ok(Object.isFrozen(tree._root));
+  assert.ok(Object.isFrozen(tree._root.children));
   assert.ok(tree.all().every(e => Object.isFrozen(e) && Object.isFrozen(e.bounds)));
 });
 
