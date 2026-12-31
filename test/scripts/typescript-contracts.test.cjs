@@ -1,0 +1,66 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {
+  typeTargets, wildcardTypeTargets, isRequiredScope, buildInventory
+} = require('../../scripts/test-typescript-contracts.cjs');
+
+test('collects top-level and conditional browser declaration targets', () => {
+  assert.deepEqual(typeTargets({
+    types: './types/node.d.ts',
+    browser: { types: './types/node-browser.d.ts', import: './src/browser.mjs' },
+    import: './src/node.mjs'
+  }), ['./types/node.d.ts', './types/node-browser.d.ts']);
+});
+
+test('resolves wildcard declaration targets for concrete package subpaths', () => {
+  const exportsMap = {
+    './es/*': { types: './types/es/*.d.ts', import: './src/es/*.mjs' },
+    './util/runtime/*': { types: './types/runtime.d.ts', import: './src/util/runtime/*.mjs' }
+  };
+  assert.deepEqual(wildcardTypeTargets(exportsMap, './es/array-at'), ['./types/es/array-at.d.ts']);
+  assert.deepEqual(wildcardTypeTargets(exportsMap, './util/runtime/worker'), ['./types/runtime.d.ts']);
+});
+
+test('requires declaration contracts for every ES, Web-polyfill and util export', () => {
+  assert.equal(isRequiredScope('./es/array-at'), true);
+  assert.equal(isRequiredScope('./web/polyfills/fetch'), true);
+  assert.equal(isRequiredScope('./util/series'), true);
+  assert.equal(isRequiredScope('./node/http'), false);
+  const inventory = buildInventory({
+    exports: {
+      './es/array-at': { import: './src/es/array-at.mjs' },
+      './es/*': { types: './types/es/*.d.ts' },
+      './util/series': { types: './types/util.d.ts' },
+      './web/polyfills/fetch': { types: './types/web-polyfills/fetch.d.ts' }
+    }
+  }, () => true);
+  assert.deepEqual(inventory.failures, []);
+  assert.equal(inventory.rows.length, 3);
+  assert.deepEqual(inventory.declarations, [
+    './types/es/array-at.d.ts',
+    './types/util.d.ts',
+    './types/web-polyfills/fetch.d.ts'
+  ]);
+});
+
+test('reports missing declaration targets rather than silently skipping them', () => {
+  const inventory = buildInventory({
+    exports: { './util/new-api': { import: './src/util/new-api.mjs' } }
+  }, () => true);
+  assert.deepEqual(inventory.failures, [{
+    key: './util/new-api',
+    reason: 'missing TypeScript declaration target'
+  }]);
+});
+
+test('reports declaration files that do not exist', () => {
+  const inventory = buildInventory({
+    exports: { './util/new-api': { types: './types/missing.d.ts' } }
+  }, () => false);
+  assert.deepEqual(inventory.failures, [{
+    key: './util/new-api',
+    declaration: './types/missing.d.ts',
+    reason: 'declaration target does not exist'
+  }]);
+});
