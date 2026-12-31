@@ -20,7 +20,7 @@ Node.js 18 or newer is supported. Optional transports are loaded only when neede
 
 ## Architecture
 
-The shared data, memory, compute-backend and ML interoperability direction is documented in the [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). It builds on the existing utility data and GPU APIs; the roadmap clearly distinguishes implemented capabilities from planned work.
+The shared data, memory, compute-backend and ML interoperability direction is documented in the [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). It builds on the existing utility data and GPU APIs; the roadmap clearly distinguishes implemented capabilities from planned work. Geospatial foundations and compatibility targets are governed by the [multi-engine geospatial architecture](docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md): LuciadRIA and CesiumJS are co-primary, with ArcGIS Maps SDK and D3-geo as explicit additional targets.
 
 ### Shared compute, data and interoperability architecture
 
