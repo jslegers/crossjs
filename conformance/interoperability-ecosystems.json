@@ -105,7 +105,12 @@
         "CPU versus WebGPU device residency",
         "tokenizer input/output conventions",
         "model input/output names and shapes",
-        "browser and Node capability differences"
+        "browser and Node capability differences",
+        "the optional runtime integration test skips unless @huggingface/transformers is installed; GPU locations are rejected by the CPU adapter"
+      ],
+      "validation": "test/util/ml-tensor.test.mjs; test/util/ml-transformers-js-optional.test.mjs",
+      "testedSurface": [
+        "optional CPU adapter for documented type/dims/data tensor shape; contiguous exports and explicit materialization of strided views"
       ]
     },
     {
@@ -132,6 +137,10 @@
         "dtype support and promotion",
         "ownership and lifetime",
         "explicit host/device transfers"
+      ],
+      "validation": "conformance/tensor-interchange/reference-fixtures.json; test/util/tensor-interoperability-conformance.test.mjs",
+      "testedSurface": [
+        "float32 CPU shape, element strides, storage_offset, logical values, contiguous and non-contiguous views, zero-stride expanded views, scalars and empty tensors, expanded overlapping views"
       ]
     },
     {
@@ -158,6 +167,13 @@
         "broadcasting semantics",
         "view versus copy behavior",
         "Python bridge and buffer protocol boundaries"
+      ],
+      "validation": "conformance/tensor-interchange/reference-fixtures.json; test/util/tensor-interoperability-conformance.test.mjs",
+      "testedSurface": [
+        "float32 CPU shape, element strides, storage offset, logical values, contiguous and non-contiguous views, zero-stride broadcasts, scalars and empty arrays, read-only broadcast views"
+      ],
+      "knownDifferences": [
+        "negative-stride NumPy views are supported by CrossJS NDArray; this does not imply full NumPy view/indexing parity"
       ]
     },
     {

@@ -214,9 +214,13 @@ export declare function getDTypeInfo(dtype: string): DTypeInfo;
 export declare function isNumericDType(dtype: string): dtype is NDArrayDType;
 export declare function dtypeForTypedArray(value: unknown): NDArrayDType | undefined;
 export declare function inferNumericDType(value: unknown, fallback?: NDArrayDType): NDArrayDType;
+/** Deterministic CrossJS promotion policy; not full NumPy dtype promotion parity. */
+export declare function promoteNumericDTypes(...dtypes: NDArrayDType[]): NDArrayDType;
+export declare function promoteNumericDTypes(dtypes: NDArrayDType[]): NDArrayDType;
 
 export type NumericTypedArray = Float64Array | Float32Array | Int32Array | Uint32Array | Int16Array | Uint16Array | Int8Array | Uint8Array | Uint8ClampedArray;
 export declare const NDARRAY_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
+export type NDArrayIndexInput = number | ArrayLike<number> | NDArray | NDArrayIndexInput[];
 export declare class NDArray {
   constructor(data: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, shape: number[], options?: { dtype?: NDArrayDType; offset?: number; strides?: number[]; readonly?: boolean });
   readonly storage: NumericStorage; readonly data: NumericTypedArray; readonly shape: readonly number[]; readonly strides: readonly number[];
@@ -229,11 +233,15 @@ export declare class NDArray {
   view(shape: number[], options?: { offset?: number; strides?: number[] }): NDArray;
   reshape(shape: number[]): NDArray; transpose(axes?: number[]): NDArray;
   slice(axis: number, start?: number, end?: number, step?: number): NDArray;
+  /** NumPy-style indexed extraction; axis omitted means flatten first. */
+  take(indices: number | ArrayLike<number> | NDArrayIndexInput, axis?: number): NDArray;
+  /** Gather one value per output coordinate using an index array of matching rank. */
+  takeAlongAxis(indices: ArrayLike<number> | NDArrayIndexInput, axis: number): NDArray;
   broadcastTo(shape: number[]): NDArray; isContiguous(): boolean; copy(): NDArray;
   map(callback: (value: number, index: number) => number, options?: { dtype?: NDArrayDType }): NDArray;
   reduce(callback: (accumulator: number, value: number, index: number) => number, initialValue?: number): number;
-  add(other: number | NDArray, options?: { dtype?: NDArrayDType }): NDArray; subtract(other: number | NDArray, options?: { dtype?: NDArrayDType }): NDArray;
-  multiply(other: number | NDArray, options?: { dtype?: NDArrayDType }): NDArray; divide(other: number | NDArray, options?: { dtype?: NDArrayDType }): NDArray;
+  add(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray; subtract(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray;
+  multiply(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray; divide(other: number | NDArray, options?: { dtype?: NDArrayDType | 'promote' }): NDArray;
   sum(): number; sum(axis: number, options?: { keepdims?: boolean }): NDArray;
   mean(): number; mean(axis: number, options?: { keepdims?: boolean }): NDArray;
   min(): number; min(axis: number, options?: { keepdims?: boolean }): NDArray;

@@ -1,5 +1,5 @@
 'use strict';
-const { NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType } = require('./dtype.cjs');
+const { NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType, promoteNumericDTypes } = require('./dtype.cjs');
 const TYPES = NUMERIC_DTYPES;
 const SHARED_ARRAY_BUFFER_BYTE_LENGTH = typeof SharedArrayBuffer === 'undefined'
   ? null
@@ -52,4 +52,4 @@ class NumericStorage {
   clone(){return new NumericStorage(this.data,{dtype:this.dtype,copy:true,ownership:'owned'});}
   toTransferable(options={}) { const data=options.copy===false?this.data:new this.data.constructor(this.data); const descriptor=Object.freeze({type:'crossjs.numeric-storage',version:1,dtype:this.dtype,buffer:data.buffer,byteOffset:data.byteOffset,length:data.length}); return {descriptor,transferList:isShared(data.buffer)?[]:[data.buffer]}; }
 }
-module.exports={NumericStorage,NUMERIC_STORAGE_DTYPES:TYPES,NUMERIC_DTYPES,DTYPE_INFO,getDTypeInfo,isNumericDType,dtypeForTypedArray,inferNumericDType};
+module.exports={NumericStorage,NUMERIC_STORAGE_DTYPES:TYPES,NUMERIC_DTYPES,DTYPE_INFO,getDTypeInfo,isNumericDType,dtypeForTypedArray,inferNumericDType,promoteNumericDTypes};

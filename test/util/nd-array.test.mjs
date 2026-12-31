@@ -122,3 +122,70 @@ test('elementwise broadcasting handles empty dimensions', () => {
   assert.deepEqual(empty.add(row).shape, [0, 3]);
   assert.equal(empty.add(row).size, 0);
 });
+
+
+test('negative-stride views support NumPy-style reverse slicing without copying', () => {
+  const values = NDArray.from([[0, 1, 2], [3, 4, 5]], [2, 3]);
+  const reversed = values.slice(1, undefined, undefined, -1);
+  assert.deepEqual(reversed.shape, [2, 3]);
+  assert.deepEqual(reversed.strides, [3, -1]);
+  assert.equal(reversed.offset, 2);
+  assert.deepEqual(reversed.toArray(), [[2, 1, 0], [5, 4, 3]]);
+  assert.equal(reversed.storage, values.storage);
+  reversed.set(20, 0, 0);
+  assert.equal(values.get(0, 2), 20);
+  assert.deepEqual(values.reverse(0).toArray(), [[3, 4, 5], [0, 1, 20]]);
+  assert.deepEqual(values.slice(1, undefined, undefined, -2).toArray(), [[20, 0], [5, 3]]);
+  assert.deepEqual(values.slice(1, undefined, -1, -1).toArray(), [[], []]);
+  assert.throws(() => values.slice(1, 0, 3, 0), RangeError);
+});
+
+test('negative strides validate the complete reachable storage range', () => {
+  const storage = new Float32Array([0, 1, 2, 3, 4, 5]);
+  const reversed = new NDArray(storage, [2, 3], { offset: 2, strides: [3, -1] });
+  assert.deepEqual(reversed.toArray(), [[2, 1, 0], [5, 4, 3]]);
+  assert.equal(reversed.isContiguous(), false);
+  assert.deepEqual(reversed.copy().toArray(), reversed.toArray());
+  assert.throws(() => new NDArray(storage, [2, 3], { offset: 1, strides: [3, -1] }), RangeError);
+  assert.throws(() => new NDArray(storage, [2, 3], { offset: 5, strides: [3, -1] }), RangeError);
+});
+
+
+test('take supports scalar, multidimensional and negative indices', () => {
+  const values = NDArray.from([[10, 11, 12], [20, 21, 22]], [2, 3]);
+  assert.equal(values.take(4).toArray(), 21);
+  assert.deepEqual(values.take([5, 0, -2]).toArray(), [22, 10, 21]);
+  assert.deepEqual(values.take(NDArray.from([2, 0], [2]), 1).toArray(), [[12, 10], [22, 20]]);
+  assert.throws(() => values.take(NDArray.from([1.5], [1]), 1), TypeError);
+  assert.deepEqual(values.take([[2, 0], [1, 2]], 1).toArray(), [
+    [[12, 10], [11, 12]],
+    [[22, 20], [21, 22]]
+  ]);
+  assert.deepEqual(values.take([1, 0], 0).toArray(), [[20, 21, 22], [10, 11, 12]]);
+  assert.throws(() => values.take([3], 1), RangeError);
+  assert.throws(() => values.take([1.5], 1), TypeError);
+  assert.throws(() => values.take([[0], [1, 2]], 0), RangeError);
+  assert.throws(() => values.take([0, [1]], 0), RangeError);
+});
+
+test('take reads logical values from transposed and reversed views', () => {
+  const values = NDArray.from([[1, 2, 3], [4, 5, 6]], [2, 3]).transpose().reverse(0);
+  assert.deepEqual(values.take([0, 2], 0).toArray(), [[3, 6], [1, 4]]);
+  assert.deepEqual(values.take([5, 0, 2]).toArray(), [4, 3, 2]);
+});
+
+
+test('takeAlongAxis gathers values with NumPy-compatible shape rules', () => {
+  const values = NDArray.from([[10, 11, 12], [20, 21, 22]], [2, 3]);
+  assert.deepEqual(values.takeAlongAxis([[2, 1, 0], [0, 2, 1]], 1).toArray(), [
+    [12, 11, 10],
+    [20, 22, 21]
+  ]);
+  assert.deepEqual(values.takeAlongAxis([[1, 0, 1], [0, 1, 0]], 0).toArray(), [
+    [20, 11, 22],
+    [10, 21, 12]
+  ]);
+  assert.throws(() => values.takeAlongAxis([[0, 1]], 1), RangeError);
+  assert.throws(() => values.takeAlongAxis([[0, 1, 3], [0, 1, 2]], 1), RangeError);
+  assert.throws(() => values.takeAlongAxis([[0, 1, 2]], 1), RangeError);
+});

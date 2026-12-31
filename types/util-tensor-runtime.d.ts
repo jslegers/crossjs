@@ -2,6 +2,22 @@ import type { NDArray } from './util.d.ts';
 
 export type NestedNumberArray = number | NestedNumberArray[];
 export type TensorInput = NestedNumberArray | ArrayLike<number> | NDArray | Tensor;
+export interface TensorInterchangeLayout {
+  readonly memoryDomain: 'host' | 'shared';
+  readonly ownership: 'borrowed' | 'shared';
+  readonly contiguous: boolean;
+  readonly byteOffset: number;
+  readonly byteStrides: readonly number[];
+}
+export interface TransformersJSTensorLike {
+  readonly type: string;
+  readonly data: ArrayLike<number | bigint>;
+  readonly dims: readonly number[];
+  readonly location?: string;
+}
+export interface TransformersJSTensorConstructor {
+  new (type: string, data: ArrayLike<number | bigint>, dims: number[]): unknown;
+}
 export interface TensorTransferDescriptor {
   readonly type: 'crossjs.tensor';
   readonly version: 1;
@@ -10,6 +26,7 @@ export interface TensorTransferDescriptor {
   readonly strides: readonly number[];
   readonly offset: number;
   readonly 'readonly': boolean;
+  readonly layout?: TensorInterchangeLayout;
   readonly storage: {
     readonly type: 'crossjs.numeric-storage';
     readonly version: 1;
@@ -19,6 +36,7 @@ export interface TensorTransferDescriptor {
     readonly length: number;
   };
 }
+export type TensorInterchangeDescriptor = TensorTransferDescriptor & { readonly layout: TensorInterchangeLayout };
 /** ML-oriented CPU tensor facade sharing NDArray and NumericStorage memory. */
 export declare class Tensor {
   constructor(data: TensorInput, shape?: number[], options?: { dtype?: string; copy?: boolean });
@@ -26,6 +44,8 @@ export declare class Tensor {
   static zeros(shape: number[], options?: { dtype?: string }): Tensor;
   static ones(shape: number[], options?: { dtype?: string }): Tensor;
   static fromTransferable(value: TensorTransferDescriptor): Tensor;
+  static fromTransformersJS(value: TransformersJSTensorLike, options?: { copy?: boolean }): Tensor;
+  static fromInterchange(value: TensorInterchangeDescriptor): Tensor;
   readonly shape: readonly number[];
   readonly strides: readonly number[];
   readonly offset: number;
@@ -33,7 +53,7 @@ export declare class Tensor {
   readonly dtype: string;
   readonly size: number;
   readonly rank: number;
-  readonly data: ArrayLike<number>;
+  readonly data: ArrayLike<number | bigint>;
   readonly storage: unknown;
   readonly device: 'cpu';
   get(...indices: number[]): number;
@@ -55,5 +75,7 @@ export declare class Tensor {
   multiply(other: number | Tensor): Tensor;
   divide(other: number | Tensor): Tensor;
   matmul(other: Tensor): Tensor;
+  toTransformersJS(TensorConstructor: TransformersJSTensorConstructor, options?: { copy?: boolean }): unknown;
   toTransferable(options?: { copy?: boolean }): { descriptor: TensorTransferDescriptor; transferList: ArrayBuffer[] };
+  toInterchange(options?: { copy?: boolean }): { descriptor: TensorInterchangeDescriptor; transferList: ArrayBuffer[] };
 }

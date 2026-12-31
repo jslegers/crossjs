@@ -30,9 +30,35 @@ class Tensor {
   }
 
   static from(data, shape, options) { return new Tensor(data, shape, options); }
+
+  /** Import a CPU tensor-shaped object compatible with the internal Transformers.js Tensor helper. */
+  static fromTransformersJS(value, options = {}) {
+    if (!value || !Array.isArray(value.dims) || typeof value.type !== 'string') {
+      throw new TypeError('invalid Transformers.js tensor');
+    }
+    if (value.location !== undefined && value.location !== 'cpu') {
+      throw new TypeError('only CPU Transformers.js tensors can be imported');
+    }
+    const data = value.data;
+    if (!Array.isArray(data) && !(ArrayBuffer.isView(data) && !(data instanceof DataView))) {
+      throw new TypeError('Transformers.js tensor data must be an array or typed array');
+    }
+    let size = 1;
+    for (const dimension of value.dims) {
+      if (!Number.isSafeInteger(dimension) || dimension < 0) throw new RangeError('invalid Transformers.js tensor dimensions');
+      size *= dimension;
+      if (!Number.isSafeInteger(size)) throw new RangeError('Transformers.js tensor size exceeds the safe integer range');
+    }
+    if (data.length !== size) throw new RangeError('Transformers.js tensor data length does not match dimensions');
+    return Tensor.from(data, value.dims, { dtype: value.type, copy: options.copy !== false });
+  }
   static zeros(shape, options) { return new Tensor(NDArray.zeros(shape, options)); }
   static ones(shape, options) { return new Tensor(NDArray.ones(shape, options)); }
 
+  static fromInterchange(value) {
+    if (!value || !value.layout) throw new TypeError('invalid tensor interchange descriptor');
+    return Tensor.fromTransferable(value);
+  }
   static fromTransferable(value) {
     if (!value || value.type !== 'crossjs.tensor' || value.version !== 1 || !value.storage) {
       throw new TypeError('invalid tensor descriptor');
@@ -44,7 +70,16 @@ class Tensor {
       strides: value.strides,
       readonly: value.readonly === true
     });
-    return new Tensor(array);
+    const tensor = new Tensor(array);
+    if (value.layout !== undefined) {
+      const layout = value.layout;
+      const expectedByteOffset = tensor.data.byteOffset + tensor.offset * tensor.data.BYTES_PER_ELEMENT;
+      const expectedByteStrides = tensor.strides.map(stride => stride * tensor.data.BYTES_PER_ELEMENT);
+      if (!layout || !['host', 'shared'].includes(layout.memoryDomain) || layout.memoryDomain !== tensor.storage.memoryDomain || !['owned', 'borrowed', 'shared'].includes(layout.ownership) || layout.ownership !== tensor.storage.ownership || typeof layout.contiguous !== 'boolean' || layout.contiguous !== tensor.array.isContiguous() || layout.byteOffset !== expectedByteOffset || !Array.isArray(layout.byteStrides) || layout.byteStrides.length !== expectedByteStrides.length || layout.byteStrides.some((stride, index) => stride !== expectedByteStrides[index])) {
+        throw new TypeError('tensor interchange layout does not match storage and view metadata');
+      }
+    }
+    return tensor;
   }
 
   get shape() { return this.array.shape; }
@@ -78,6 +113,21 @@ class Tensor {
   divide(other) { return new Tensor(this.array.divide(unwrap(other))); }
   matmul(other) { return new Tensor(this.array.matmul(unwrap(other))); }
 
+
+  /** Export to a supplied Transformers.js-compatible constructor without adding a runtime dependency. */
+  toTransformersJS(TensorConstructor, options = {}) {
+    if (typeof TensorConstructor !== 'function') throw new TypeError('Transformers.js Tensor constructor is required');
+    if (options.copy === false && !this.array.isContiguous()) {
+      throw new TypeError('copy:false requires a contiguous CrossJS tensor');
+    }
+    const data = options.copy === false
+      ? this.data.subarray(this.offset, this.offset + this.size)
+      : this.array.copy().data;
+    return new TensorConstructor(this.dtype, data, Array.from(this.shape));
+  }
+
+  /** Export a versioned, provider-neutral CPU tensor interchange descriptor. */
+  toInterchange(options = {}) { return this.toTransferable(options); }
   toTransferable(options = {}) {
     const { descriptor, transferList } = this.storage.toTransferable({ copy: options.copy !== false });
     return {
@@ -89,6 +139,7 @@ class Tensor {
         strides: Array.from(this.strides),
         offset: this.offset,
         readonly: this.readonly,
+        layout: Object.freeze({ memoryDomain: options.copy === false ? this.storage.memoryDomain : 'host', ownership: this.storage.memoryDomain === 'shared' && options.copy === false ? 'shared' : 'borrowed', contiguous: this.array.isContiguous(), byteOffset: descriptor.byteOffset + this.offset * this.data.BYTES_PER_ELEMENT, byteStrides: Object.freeze(this.strides.map(stride => stride * this.data.BYTES_PER_ELEMENT)) }),
         storage: descriptor
       }),
       transferList

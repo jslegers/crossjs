@@ -1,7 +1,7 @@
 'use strict';
 
 const { NumericStorage } = require('./storage.cjs');
-const { NUMERIC_DTYPES: DTYPES, dtypeForTypedArray } = require('./dtype.cjs');
+const { NUMERIC_DTYPES: DTYPES, dtypeForTypedArray, promoteNumericDTypes } = require('./dtype.cjs');
 
 function normalizeShape(shape) {
   if (!Array.isArray(shape)) throw new TypeError('shape must be an array');
@@ -67,6 +67,48 @@ function linearOffset(index, shape, strides, offset) {
   }
   return result;
 }
+
+function normalizeIndexInput(indices) {
+  if (indices instanceof NDArray) {
+    const values = new Array(indices.size);
+    for (let i = 0; i < indices.size; i++) {
+      const value = indices.data[linearOffset(i, indices.shape, indices.strides, indices.offset)];
+      if (!Number.isSafeInteger(value)) throw new TypeError('indices must contain safe integers');
+      values[i] = value;
+    }
+    return { shape: Array.from(indices.shape), values };
+  }
+  if (typeof indices === 'number') {
+    if (!Number.isSafeInteger(indices)) throw new TypeError('indices must contain safe integers');
+    return { shape: [], values: [indices] };
+  }
+  if (ArrayBuffer.isView(indices) && !(indices instanceof DataView)) {
+    const values = Array.from(indices);
+    if (values.some((value) => !Number.isSafeInteger(value))) throw new TypeError('indices must contain safe integers');
+    return { shape: [values.length], values };
+  }
+  if (!Array.isArray(indices)) throw new TypeError('indices must be an integer, array, typed array, or NDArray');
+  const values = [];
+  function visit(value) {
+    if (!Array.isArray(value)) {
+      if (!Number.isSafeInteger(value)) throw new TypeError('indices must contain safe integers');
+      values.push(value);
+      return [];
+    }
+    let childShape = null;
+    for (const item of value) {
+      const currentShape = visit(item);
+      if (childShape === null) childShape = currentShape;
+      else if (childShape.length !== currentShape.length || childShape.some((dimension, index) => dimension !== currentShape[index])) {
+        throw new RangeError('indices must be rectangular');
+      }
+    }
+    return [value.length, ...(childShape || [])];
+  }
+  const shape = visit(indices);
+  return { shape, values };
+}
+
 function broadcastStrides(array, targetShape) {
   const shift = targetShape.length - array.rank;
   const strides = new Array(targetShape.length);
@@ -91,14 +133,21 @@ class NDArray {
     if (data instanceof NumericStorage && options.dtype !== undefined && options.dtype !== data.dtype) throw new TypeError('cannot reinterpret NumericStorage with another dtype');
     const storage = data instanceof NumericStorage ? data : new NumericStorage(data, { dtype, length: normalized.size });
     const strides = options.strides === undefined ? makeStrides(normalized.shape) : Array.from(options.strides);
-    if (strides.length !== normalized.shape.length || strides.some((stride) => !Number.isSafeInteger(stride) || stride < 0)) {
-      throw new RangeError('strides must be non-negative safe integers matching the shape rank');
+    if (strides.length !== normalized.shape.length || strides.some((stride) => !Number.isSafeInteger(stride))) {
+      throw new RangeError('strides must be safe integers matching the shape rank');
     }
     const offset = options.offset === undefined ? 0 : options.offset;
     if (!Number.isSafeInteger(offset) || offset < 0) throw new RangeError('offset must be a non-negative safe integer');
-    let maximum = offset;
-    if (normalized.size) for (let i = 0; i < normalized.shape.length; i++) maximum += (normalized.shape[i] - 1) * strides[i];
-    if (offset > storage.length || (normalized.size && maximum >= storage.length)) throw new RangeError('view exceeds backing storage');
+    let minimum = offset, maximum = offset;
+    if (normalized.size) {
+      for (let i = 0; i < normalized.shape.length; i++) {
+        const extent = (normalized.shape[i] - 1) * strides[i];
+        if (!Number.isSafeInteger(extent)) throw new RangeError('view stride extent exceeds the safe integer range');
+        minimum += Math.min(0, extent);
+        maximum += Math.max(0, extent);
+      }
+    }
+    if (minimum < 0 || (normalized.size ? maximum >= storage.length : offset > storage.length)) throw new RangeError('view exceeds backing storage');
     this.storage = storage;
     this.data = storage.data;
     this.shape = Object.freeze(normalized.shape);
@@ -189,24 +238,123 @@ class NDArray {
     });
   }
 
-  slice(axis, start = 0, end, step = 1) {
+  slice(axis, start, end, step = 1) {
     axis = normalizeAxis(axis, this.rank);
     const length = this.shape[axis];
-    end = end === undefined ? length : end;
-    if (![start, end, step].every(Number.isInteger) || step <= 0) throw new RangeError('slice bounds must be integers and step must be positive');
-    start = start < 0 ? Math.max(length + start, 0) : Math.min(start, length);
-    end = end < 0 ? Math.max(length + end, 0) : Math.min(end, length);
-    const count = Math.max(0, Math.ceil((end - start) / step));
+    if (![step].every(Number.isInteger) || step === 0) throw new RangeError('slice step must be a non-zero integer');
+    if (step > 0) {
+      start = start === undefined ? 0 : start;
+      end = end === undefined ? length : end;
+      if (![start, end].every(Number.isInteger)) throw new TypeError('slice bounds must be integers');
+      start = start < 0 ? Math.max(length + start, 0) : Math.min(start, length);
+      end = end < 0 ? Math.max(length + end, 0) : Math.min(end, length);
+    } else {
+      start = start === undefined ? length - 1 : start;
+      const endOmitted = end === undefined;
+      end = endOmitted ? -1 : end;
+      if (![start, end].every(Number.isInteger)) throw new TypeError('slice bounds must be integers');
+      start = start < 0 ? start + length : start;
+      start = Math.min(Math.max(start, -1), length - 1);
+      if (!endOmitted && end < 0) end += length;
+      end = Math.min(Math.max(end, -1), length - 1);
+    }
+    const count = step > 0
+      ? Math.max(0, Math.ceil((end - start) / step))
+      : Math.max(0, Math.ceil((start - end) / -step));
     const shape = Array.from(this.shape);
     const strides = Array.from(this.strides);
     shape[axis] = count;
     strides[axis] *= step;
     return new NDArray(this.storage, shape, {
       dtype: this.dtype,
-      offset: this.offset + start * this.strides[axis],
+      offset: this.offset + (count ? start : 0) * this.strides[axis],
       strides,
       readonly: this.readonly
     });
+  }
+
+  reverse(axis = 0) {
+    return this.slice(axis, undefined, undefined, -1);
+  }
+
+
+  take(indices, axis) {
+    const normalized = normalizeIndexInput(indices);
+    const indexShape = normalized.shape;
+    const indexValues = normalized.values;
+    if (axis === undefined) {
+      const output = NDArray.zeros(indexShape, { dtype: this.dtype });
+      for (let i = 0; i < indexValues.length; i++) {
+        let index = indexValues[i] < 0 ? indexValues[i] + this.size : indexValues[i];
+        if (index < 0 || index >= this.size) throw new RangeError('index out of range');
+        output.data[i] = this.data[linearOffset(index, this.shape, this.strides, this.offset)];
+      }
+      return output;
+    }
+    axis = normalizeAxis(axis, this.rank);
+    const outputShape = [
+      ...this.shape.slice(0, axis),
+      ...indexShape,
+      ...this.shape.slice(axis + 1)
+    ];
+    const output = NDArray.zeros(outputShape, { dtype: this.dtype });
+    const outputCoordinates = new Array(outputShape.length);
+    const indexRank = indexShape.length;
+    for (let linear = 0; linear < output.size; linear++) {
+      let remainder = linear;
+      for (let i = outputShape.length - 1; i >= 0; i--) {
+        outputCoordinates[i] = outputShape[i] ? remainder % outputShape[i] : 0;
+        remainder = outputShape[i] ? Math.floor(remainder / outputShape[i]) : 0;
+      }
+      let indexLinear = 0;
+      for (let i = 0; i < indexRank; i++) {
+        indexLinear = indexLinear * indexShape[i] + outputCoordinates[axis + i];
+      }
+      let selected = indexValues[indexLinear];
+      selected = selected < 0 ? selected + this.shape[axis] : selected;
+      if (selected < 0 || selected >= this.shape[axis]) throw new RangeError('index out of range on axis ' + axis);
+      let sourceOffset = this.offset;
+      for (let sourceAxis = 0; sourceAxis < this.rank; sourceAxis++) {
+        const coordinate = sourceAxis < axis
+          ? outputCoordinates[sourceAxis]
+          : sourceAxis === axis
+            ? selected
+            : outputCoordinates[sourceAxis - 1 + indexRank];
+        sourceOffset += coordinate * this.strides[sourceAxis];
+      }
+      output.data[linear] = this.data[sourceOffset];
+    }
+    return output;
+  }
+
+
+  takeAlongAxis(indices, axis) {
+    axis = normalizeAxis(axis, this.rank);
+    const normalized = normalizeIndexInput(indices);
+    if (normalized.shape.length !== this.rank) throw new RangeError('indices must have the same rank as the source array');
+    for (let dimension = 0; dimension < this.rank; dimension++) {
+      if (dimension !== axis && normalized.shape[dimension] !== this.shape[dimension]) {
+        throw new RangeError('indices dimensions other than the selected axis must match the source');
+      }
+    }
+    const output = NDArray.zeros(normalized.shape, { dtype: this.dtype });
+    const coordinates = new Array(this.rank);
+    for (let linear = 0; linear < output.size; linear++) {
+      let remainder = linear;
+      for (let dimension = this.rank - 1; dimension >= 0; dimension--) {
+        coordinates[dimension] = normalized.shape[dimension] ? remainder % normalized.shape[dimension] : 0;
+        remainder = normalized.shape[dimension] ? Math.floor(remainder / normalized.shape[dimension]) : 0;
+      }
+      let selected = normalized.values[linear];
+      selected = selected < 0 ? selected + this.shape[axis] : selected;
+      if (selected < 0 || selected >= this.shape[axis]) throw new RangeError('index out of range on axis ' + axis);
+      let sourceOffset = this.offset;
+      for (let dimension = 0; dimension < this.rank; dimension++) {
+        sourceOffset += (dimension === axis ? selected : coordinates[dimension]) * this.strides[dimension];
+      }
+      output.data[linear] = this.data[sourceOffset];
+    }
+    return output;
   }
 
   broadcastTo(shape) {
@@ -283,7 +431,10 @@ class NDArray {
     // Align strides directly, avoiding temporary broadcast-view allocations.
     const leftStrides = broadcastStrides(this, shape);
     const rightStrides = other instanceof NDArray ? broadcastStrides(other, shape) : null;
-    const output = NDArray.zeros(shape, { dtype: options.dtype === undefined ? 'float64' : options.dtype });
+    const outputDType = options.dtype === 'promote'
+      ? promoteNumericDTypes(this.dtype, other instanceof NDArray ? other.dtype : 'float64')
+      : options.dtype === undefined ? 'float64' : options.dtype;
+    const output = NDArray.zeros(shape, { dtype: outputDType });
     for (let i = 0; i < output.size; i++) {
       const a = this.data[linearOffset(i, shape, leftStrides, this.offset)];
       const b = rightStrides ? other.data[linearOffset(i, shape, rightStrides, other.offset)] : other;
