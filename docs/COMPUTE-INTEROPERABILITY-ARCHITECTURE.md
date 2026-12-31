@@ -10,6 +10,8 @@ Evolve `crossjs/util` into a shared, cross-runtime data and compute foundation f
 
 CrossJS owns its canonical data types, memory semantics and execution contracts. External libraries and runtimes integrate through adapters; they are not architectural dependencies.
 
+For geospatial interoperability, follow the dedicated [multi-engine geospatial compatibility architecture](GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md). LuciadRIA and CesiumJS are co-primary targets; ArcGIS Maps SDK for JavaScript and D3-geo are explicit additional targets. The geometry/CRS core remains renderer-independent, and each ecosystem retains its own native object and lifecycle semantics.
+
 The primary optimization target is to avoid unnecessary materialization and host/device transfers. A logical array, column, tensor or geometry buffer should retain its identity and storage relationship as it moves through compatible operations. Where a backend cannot access the current memory domain directly, the boundary must be explicit, observable and measurable.
 
 ## Existing foundations
