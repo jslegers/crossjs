@@ -387,6 +387,47 @@ class Table {
     return Table.fromRows(rows.map((row) => Object.fromEntries(outputNames.map((name) => [name, row[name]]))));
   }
 
+
+  toCSV(options = {}) {
+    const delimiter = options.delimiter || ',';
+    if (typeof delimiter !== 'string' || delimiter.length !== 1) throw new TypeError('delimiter must be one character');
+    const quote = (value) => {
+      const s = value == null ? '' : value instanceof Date ? value.toISOString() : String(value);
+      return /[\\r\\n\\"]/.test(s) || s.includes(delimiter) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    return [this.names.map(quote).join(delimiter), ...this.toRows().map(row => this.names.map(name => quote(row[name])).join(delimiter))].join(options.lineEnding || '\\n');
+  }
+
+  static fromCSV(text, options = {}) {
+    if (typeof text !== 'string') throw new TypeError('CSV input must be a string');
+    const delimiter = options.delimiter || ',';
+    if (typeof delimiter !== 'string' || delimiter.length !== 1) throw new TypeError('delimiter must be one character');
+    const rows = []; let row = [], field = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (ch === '"') quoted = false;
+        else field += ch;
+      } else if (ch === '"' && field === '') quoted = true;
+      else if (ch === delimiter) { row.push(field); field = ''; }
+      else if (ch === '\\n' || ch === '\\r') { if (ch === '\\r' && text[i + 1] === '\\n') i++; row.push(field); rows.push(row); row = []; field = ''; }
+      else field += ch;
+    }
+    if (quoted) throw new TypeError('unterminated quoted CSV field');
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    if (!rows.length) return new Table({});
+    const names = rows.shift();
+    if (new Set(names).size !== names.length) throw new TypeError('duplicate CSV header');
+    const data = rows.filter(r => !(r.length === 1 && r[0] === ''));
+    for (const r of data) if (r.length !== names.length) throw new TypeError('CSV row width does not match header');
+    return Table.fromRows(data.map(r => Object.fromEntries(names.map((name, i) => [name, r[i] === '' ? null : r[i]]))));
+  }
+
+  toArrowData() {
+    return { format: 'crossjs.arrow-data', version: 1, schema: this.names.map(name => ({ name, type: this.column(name).dtype, nullable: this.column(name).nullCount > 0 })), rowCount: this.rowCount, columns: this.names.map(name => ({ name, values: this.column(name).toArray() })) };
+  }
+
   toJSON() {
     return {
       type: 'crossjs.table',
