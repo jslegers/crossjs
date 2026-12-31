@@ -9,6 +9,7 @@ CrossJS exposes Node-specific adapters under `crossjs/node/*`. The design is **n
 | `node:crypto` / `crossjs/node/crypto` | Native Node crypto passthrough | No crypto reimplementation; use the shared Web Crypto provider layer for cross-runtime code. |
 | `crossjs/node/process` | Native process object in Node; constrained facade otherwise | No OS process, real environment, TTY or process control in browsers/workers. |
 | `crossjs/node/fs` | Adapter over an injected VirtualFS | Does not read or write the host machine's disk. |
+| `crossjs/node/fs/promises` | Exact native `node:fs/promises` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Filesystem promise operations require Node's host filesystem and are not redirected to the VirtualFS adapter. |
 | `crossjs/node/stream` | Exact native `node:stream` passthrough in Node; queued stream subset in browser/worker builds | Node receives the complete host API. Browser/worker builds receive a portable fallback with documented subset semantics. |
 | `crossjs/node/child_process` | Exact native `node:child_process` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Process creation, shell execution and IPC are not emulated outside Node. |
 | `crossjs/node/http2` | Exact native `node:http2` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | HTTP/2 sessions, multiplexed streams and Node HTTP/2 servers are not emulated. |
@@ -24,6 +25,7 @@ CrossJS exposes Node-specific adapters under `crossjs/node/*`. The design is **n
 | `crossjs/node/tls` | Exact native `node:tls` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | TLS sockets, secure contexts and certificate stores are not emulated in browser/worker runtimes. |
 | `crossjs/node/dgram` | Exact native `node:dgram` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | UDP sockets and datagram transport are not emulated. |
 | `crossjs/node/dns` | Exact native `node:dns` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | DNS resolver and `dns.promises` operations require host resolver access. |
+| `crossjs/node/dns/promises` | Exact native `node:dns/promises` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Promise-based DNS lookups and resolver configuration require host resolver access. |
 | `crossjs/node/cluster` | Exact native `node:cluster` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Cluster worker lifecycle and process coordination are not emulated. |
 | `crossjs/node/repl` | Exact native `node:repl` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Interactive terminal REPL sessions are not available in browser/worker runtimes. |
 | `crossjs/node/tty` | Exact native `node:tty` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | Terminal devices, TTY streams and keypress handling require a Node terminal. |
@@ -47,6 +49,7 @@ CrossJS exposes Node-specific adapters under `crossjs/node/*`. The design is **n
 | `crossjs/node/timers` | Host-backed timeout/interval/immediate functions and Promise timer helpers | Browser handles cannot keep a process alive; `ref()` / `unref()` semantics are unavailable outside Node. |
 | `crossjs/node/buffer` | Uint8Array-backed Buffer implementation | Core construction, encoding, views, numeric accessors, searching, copying, transcode and inspection; no pooled unsafe allocator or complete module parity. |
 | `crossjs/node/util` | Node-style formatting and inspection helpers | `inspect`, `format`, `formatWithOptions`, callback adapters, type predicates and MIME/argument helpers; advanced inspector features remain partial. |
+| `crossjs/node/util/types` | Exact native `node:util/types` passthrough in Node; explicit unavailable-operation facade in browser/worker builds | V8-backed runtime type predicates are not emulated in browser/worker runtimes. |
 | `crossjs/node/path` | Exact native `node:path` passthrough in Node; POSIX-only fallback in browser builds | Node exposes the complete API and both `posix` and `win32`; browser/worker builds expose a deliberately limited POSIX subset only. |
 | `crossjs/node/os` | Exact native `node:os` passthrough in Node; constrained facade in browser builds | Browser/worker values are explicit sentinels, not claims about the underlying machine; real host facts are available only in Node. |
 
