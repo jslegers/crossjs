@@ -78,5 +78,7 @@ test('NumPy and PyTorch tensor layout claims are backed by independent reference
   const numpy = inventory.ecosystems.find(item => item.id === 'numpy');
   assert.ok(numpy.knownDifferences.some(item => /negative-stride/.test(item)));
   const transformers = inventory.ecosystems.find(item => item.id === 'transformers-js');
-  assert.match(transformers.validation, /ml-transformers-js-optional/);\n  assert.ok(transformers.testedSurface.some(item => /CPU adapter/.test(item)));\n  assert.ok(transformers.criticalBoundaries.some(item => /GPU locations are rejected/.test(item)));
+  assert.match(transformers.validation, /ml-transformers-js-optional/);
+  assert.ok(transformers.testedSurface.some(item => /CPU adapter/.test(item)));
+  assert.ok(transformers.criticalBoundaries.some(item => /GPU locations are rejected/.test(item)));
 });
