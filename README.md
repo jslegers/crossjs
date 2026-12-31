@@ -284,7 +284,8 @@ See the [Web compatibility notes](src/web/docs/COMPATIBILITY.md) and [limitation
 ## Documentation
 
 - [Component documentation hub](docs/COMPONENTS.md) — harmonized guides, API references, examples and boundaries for `es`, `node`, `web` and `util`.
-- [API reference](docs/API.md) — generated from public JSDoc.
+- [API reference](docs/API.md) — generated from public JSDoc and package export metadata.
+- [API-to-implementation traceability](docs/API-IMPLEMENTATION-TRACEABILITY.md) — maps public entry points to source modules, runtime requirements, test evidence and known gaps.
 - [Node.js compatibility](docs/NODE-COMPATIBILITY.md) — native-first Node adapters, EventEmitter and timers, process facade, VirtualFS filesystem and stream boundaries.
 - [ECMAScript shim guidance](docs/ES-SHIMS.md) — modular standalone fallbacks and opt-in core-js.
 - [Cryptography architecture](docs/CRYPTO.md) — shared Web Crypto provider model, native Node crypto, and optional provider integrations.

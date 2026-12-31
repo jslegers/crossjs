@@ -2,7 +2,7 @@
 
 ## Missing and incomplete features
 
-This inventory is intentionally conservative. A feature marked partial is not a drop-in replacement for the corresponding Node.js or Web implementation. A registry status of `implemented` means code is present, **not** that every specification edge case has passed conformance tests. See `compatibility.json`, `FEATURES.md`, [`API.md`](API.md), and `reports/` for the machine-readable inventory and measured results.
+This inventory is intentionally conservative. A feature marked partial is not a drop-in replacement for the corresponding Node.js or Web implementation. A registry status of `implemented` means code is present, **not** that every specification edge case has passed conformance tests. See `compatibility.json`, `FEATURES.md`, [`API.md`](API.md), the [API-to-implementation traceability matrix](API-IMPLEMENTATION-TRACEABILITY.md), and `reports/` for the feature inventory, source mappings, test associations and measured results. A mapped test file is evidence of an association, not proof that every exported symbol or edge case is covered.
 
 ### ECMAScript gaps
 - The gaps below describe the CrossJS helpers. The opt-in `crossjs/es/core-js` and `crossjs/web/core-js` entry point covers what core-js 3.51.0 provides.

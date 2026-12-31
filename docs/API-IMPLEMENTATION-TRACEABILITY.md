@@ -1,0 +1,169 @@
+# API-to-implementation traceability
+
+This document connects the published package surface to implementation modules,
+runtime assumptions, and the tests that exercise those modules. It is an
+orientation and maintenance contract; it does not replace generated API
+references, executable tests, or the feature registry.
+
+## Sources of truth
+
+Use each source for the question it can actually answer:
+
+| Source | Authoritative for | Does not establish |
+|---|---|---|
+| `package.json` `exports` | Supported package entry-point names and conditional CJS/ESM/browser targets | That a target implements every related standard feature correctly |
+| `src/**/index.*`, component manifests and export maps | Symbols re-exported by a component entry point | That every internal module is a supported public subpath |
+| Inline `@publicApi` JSDoc and generated `docs/API.md` | Documented API names, signatures, source paths and package export inventory | Runtime availability in every host or behavioral completeness |
+| `compatibility.json` and generated `FEATURES.md` | Registry status and detection metadata for compatibility feature IDs | Test coverage or complete specification conformance |
+| `conformance/api-test-map.json` | Current API-area-to-test-file associations | That each symbol or branch is asserted by those tests |
+| Tests under `test/` | Behaviors actually exercised by those test cases | Untested behavior, other runtime versions, or universal compatibility |
+| `docs/LIMITATIONS.md` and component compatibility guides | Known gaps and host constraints | A guarantee that no additional gaps exist |
+
+Generated files must be updated through their documented generators. In
+particular, do not hand-edit `docs/API.md`, `FEATURES.md`, or component API
+references that are generated from source metadata.
+
+## Status vocabulary
+
+Use these labels consistently in new documentation and capability tables:
+
+- **Implemented** — a concrete implementation exists and has focused tests for
+  the stated behavior. The label is scoped to that behavior, not an entire
+  standard or ecosystem.
+- **Partial** — a working subset exists, with known unsupported behavior or
+  host-dependent limits.
+- **Experimental** — an implementation or adapter exists, but its API,
+  portability, performance, or compatibility contract is not yet stable.
+- **Planned** — architectural direction only; no supported implementation is
+  claimed.
+- **Native passthrough** — delegates to a host implementation. CrossJS provides
+  a stable import/adapter boundary, not an independent implementation.
+- **Host adapter** — bridges to a runtime, device, or optional provider; actual
+  functionality depends on that provider being available.
+- **Unsupported** — intentionally absent or explicitly unavailable in the
+  relevant entry point/runtime.
+
+A feature may need more than one qualifier. For example, a Node native
+passthrough can be implemented for Node while unsupported in a browser worker.
+Avoid promoting a broad domain to **Implemented** when only selected methods
+are covered.
+
+## Package surface map
+
+The package currently declares 190 package export keys. The generated
+[API reference](./API.md) is the authoritative exhaustive list of export names
+and their CJS, ESM, browser, and type targets. The table below groups the
+important entry points by implementation boundary.
+
+| Public entry point | Implementation boundary | Runtime / provider assumptions | Test evidence |
+|---|---|---|---|
+| `crossjs` (`.`) | Root facade and feature registry in `src/index.*`; generated root entry files | Node.js 18+ package baseline; imports are side-effect-free; installation targets a supplied or detected realm | `test/node/exports.test.mjs`, `test/node/core.test.cjs`, `test/lazy-root.test.cjs` |
+| `crossjs/es/*` | Selective shims and compatibility modules in `src/es/` | Host JavaScript parser and built-ins vary; installers are opt-in and feature-specific | `test/node/es-shims.test.mjs`, `test/web/ecmascript-conformance.test.mjs`, `test/web/iterator-helpers.test.mjs` |
+| `crossjs/node/*` | Node API adapters and native passthrough modules in `src/node/` | Native Node APIs require Node; selected conditional browser targets are deliberately constrained subsets | `test/node/*`, including native-parity, adapter and export tests |
+| `crossjs/web` and `crossjs/web/*` | Web adapters re-exported by `src/web/browser-apis.js` | Native browser APIs are preferred; individual APIs may require a browser, secure context, GPU, DOM, or optional Node integration | `test/web/*`, including API completeness, fallback, adapter and host integration tests |
+| `crossjs/util` | Generated export map in `src/util/export-map.cjs`; CJS lazy namespace and generated ESM entry points | Portable utility baseline; the browser root entry intentionally has a smaller export set than the Node entry | `test/util/*`, `test/io/*`, `test/util/cjs-entrypoints-coverage.test.mjs` |
+| `crossjs/util/ml`, `crossjs/util/tensor` | `src/util/ml/` and `src/util/ml.cjs` | CPU-backed tensor and numerical helpers; optional acceleration is a separate host/provider concern | `test/util/ml.test.mjs`, `test/util/ml-tensor.test.mjs`, `test/util/ml-compute.test.mjs` |
+| `crossjs/util/nd-array`, `crossjs/util/table`, `crossjs/util/column` | `src/util/nd-array.*`, `table.*`, `column.*`, and shared storage modules | JavaScript typed-array / host memory; explicit views and copies; no universal device-resident storage | `test/util/nd-array.test.mjs`, `test/util/foundation.test.mjs`, `test/util/storage-column.test.mjs` |
+| `crossjs/util/geodesy`, `crossjs/util/{quadtree,rtree,packed-rtree}` | Geodesy and spatial-index modules under `src/util/` | Current spatial indexing is planar; coordinate transforms require explicit CRS/ellipsoid inputs where relevant | `test/util/geodesy.test.mjs`, `test/util/quadtree.test.mjs`, `test/util/rtree.test.mjs`, `test/util/packed-rtree.test.mjs` |
+| `crossjs/util/gpu`, `crossjs/util/webgpu` | GPU.js compatibility adapter and WebGPU/Dawn host adapters under `src/util/` | Optional GPU.js, WebGPU browser runtime, or platform-specific Dawn artifacts; provider/device creation is not implicit | `test/util/gpu-adapters.test.mjs`, `test/util/gpu-backend.test.mjs`, `test/web/webgpu-shared.test.mjs`, `test/node/webgpu-binaries.test.cjs` |
+| `crossjs/runtime`, `crossjs/util/runtime/*` | Runtime feature loader and VirtualFS / worker / package tools under `src/util/runtime/` | Depends on Node, browser, worker or injected host capabilities per adapter; not every native runtime API is emulated | `test/runtime-feature-loader.test.*`, `test/web/virtual-fs-contract*.test.mjs`, `test/node/fs-interoperability.test.mjs` |
+| `crossjs/util/io` and `crossjs/util/io/*` | Byte, CSV, stream, compression, ZIP and glTF modules under `src/util/io/` | Stream and compression support depends on the selected codec and host APIs; glTF build output is generated | `test/io/*`, `test/util/io*.test.mjs` |
+
+The package's conditional exports are meaningful. In particular,
+`src/util/index-browser.mjs` is not identical to the Node-oriented
+`src/util/index.mjs`: it omits several heavier or host-oriented root exports.
+Where a capability is needed in a browser, use its explicit documented
+subpath only after checking that subpath's browser/runtime requirements. Do
+not infer that every Node root export is available from the browser root.
+
+## Capability-to-test map
+
+The machine-readable
+[`conformance/api-test-map.json`](../conformance/api-test-map.json) currently
+maps 74 API areas to one or more test files. The generated
+[`reports/api-test-traceability.md`](../reports/api-test-traceability.md)
+is produced by `npm run test:traceability` when the report is generated.
+Treat the map as a set of test associations, not a coverage percentage.
+
+Representative mappings:
+
+| Capability | Implementation | Focused tests | Status / boundary |
+|---|---|---|---|
+| NDArray views, broadcasting and arithmetic | `src/util/nd-array.*` | `test/util/nd-array.test.mjs` | Implemented numerical array subset |
+| Tensor wrapper and transfer descriptors | `src/util/ml/tensor.*` | `test/util/ml-tensor.test.mjs` | Partial, CPU-backed; no autodiff or training engine |
+| Compute registry | `src/util/ml/compute.*` | `test/util/ml-compute.test.mjs` | Explicit registered-handler selection; not a universal scheduler |
+| GPU capability / backend selection | `src/util/gpu.*`, `src/util/webgpu.*` | `test/util/gpu-backend.test.mjs`, `test/util/gpu-adapters.test.mjs` | Host adapters and selection; not general kernel acceleration |
+| Table and column operations | `src/util/table.*`, `src/util/column.*` | `test/util/foundation.test.mjs`, `test/util/storage-column.test.mjs` | Implemented tabular subset; Arrow descriptor is not Arrow IPC |
+| Spatial indexing | `src/util/{quadtree,rtree,packed-rtree}.*` | Corresponding `test/util/*tree*.test.mjs` | Implemented planar index operations; not geodesic indexing |
+| WebGPU adapter behavior | `src/web/webgpu.js`, `src/util/webgpu.*` | `test/web/webgpu-shared.test.mjs`, `test/web/webgpu-device-unmap.test.mjs` | Host/device integration; not evidence of arbitrary util kernels |
+| Node native parity | `src/node/*.cjs` | `test/node/*native-parity*.test.mjs` | Native passthrough where the runtime supports the API |
+| Web API surface and fallbacks | `src/web/browser-apis.js` and re-exported modules | `test/web/api-completeness.test.mjs`, `test/web/fallback-paths.test.mjs` | API inventory and tested subsets; not complete WHATWG conformance |
+
+When adding or changing a public API, update the relevant source JSDoc,
+package export (if it is a package subpath), feature registry record (if it is
+a compatibility feature), and test-map entry. Add focused tests for behavior,
+not just an import smoke test. Keep CJS and ESM parity tests where both entry
+forms are public.
+
+## What the automated checks establish
+
+| Command | Checks | Does not prove |
+|---|---|---|
+| `npm run test:api` | Package export targets exist; compatibility records have implementation paths; public JSDoc inventory is present in generated API docs | Behavioral correctness, complete symbol parity, full standards conformance |
+| `npm run test:traceability` | Each mapped API area has a matching package-export heuristic and each mapped test file exists | That tests assert every mapped API, or that coverage is sufficient |
+| `npm run docs:verify` | Regenerated documentation matches tracked generated docs and links are valid | That prose accurately describes every runtime edge case |
+| `npm run test:util` | Utility test suite | Untested numerical/data combinations or production performance |
+| `npm run test:web` | Web test suite | Every browser/version/provider combination |
+| `npm run test:node` and `npm run test:node-parity` | Node regression and selected native parity suites | APIs or Node versions not exercised |
+| `npm run test:compat` | Compatibility inventory validation | Universal conformance |
+| `npm test` | Project's configured full test pipeline | Unexecuted browser projects, hardware or optional providers |
+
+The current `scripts/check-api.cjs` validates export-target existence,
+compatibility-record source paths, and generated JSDoc inventory. The current
+`scripts/check-traceability.cjs` validates a heuristic relationship between
+API IDs and package exports, plus test-file existence. Neither script is a
+static call-graph analyzer or a proof that all exported symbols are exercised.
+The generated reports must therefore be read together with source and focused
+test results.
+
+## Known implementation boundaries
+
+- The compatibility registry currently contains 53 records: implemented and
+  partial entries coexist, and planned ECMAScript records remain roadmap
+  items. See [FEATURES.md](../FEATURES.md) for the generated registry.
+- A public API may be a native passthrough or host adapter rather than an
+  independent implementation. This distinction must be retained in API docs.
+- The ML/tensor surface is a CPU-backed numerical subset. Automatic
+  differentiation, model training, ONNX execution and broad PyTorch /
+  TensorFlow compatibility are not established by the current API.
+- GPU capability detection or backend selection does not mean all operations
+  have GPU kernels. Provider presence, device creation, transfers, dispatch
+  and readback are separate capabilities.
+- Table/column, spatial, geodesy, I/O and runtime modules have domain-specific
+  limitations. Consult [LIMITATIONS.md](./LIMITATIONS.md) before making
+  broader compatibility claims.
+- Performance claims require reproducible benchmarks on named runtimes and
+  hardware. Passing functional tests is not a performance result.
+
+## Maintenance checklist
+
+For every public API change:
+
+1. Confirm the intended public entry point and conditional export target in
+   `package.json`.
+2. Confirm the symbol is exported by the correct CJS and ESM entry points.
+3. Add or update `@publicApi` JSDoc and regenerate API docs.
+4. Update `compatibility.json` only when the change represents a registry
+   feature; use the narrowest accurate status.
+5. Add focused tests and map the API area in
+   `conformance/api-test-map.json`.
+6. Record host/provider requirements and unsupported cases in the component
+   compatibility guide and `docs/LIMITATIONS.md`.
+7. Run `npm run test:api`, `npm run test:traceability`, and the focused
+   component tests. Run `npm run docs:verify` when generated documentation
+   changes.
+8. Update this matrix if module ownership, public entry points, test locations
+   or status changes.
+
+For new roadmap capabilities, add a **Planned** row with no implementation
+claim until the public API, source module, runtime contract and tests exist.
