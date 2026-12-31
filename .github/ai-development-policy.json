@@ -142,7 +142,8 @@
     ],
     "blockCompletionOn": [
       "critical",
-      "high"
+      "high",
+      "insufficient_context"
     ],
     "reviewMustBeIndependentOfImplementation": true,
     "aiConfidenceIsNotEvidence": true,
