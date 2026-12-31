@@ -45,6 +45,9 @@ class Tensor {
       throw new TypeError('Transformers.js tensor data must be an array or typed array');
     }
     const actualDType = ArrayBuffer.isView(data) ? dtypeForTypedArray(data) : undefined;
+    if (ArrayBuffer.isView(data) && !actualDType) {
+      throw new TypeError('unsupported Transformers.js typed-array storage');
+    }
     if (actualDType && actualDType !== value.type) {
       throw new TypeError('Transformers.js tensor type does not match its typed-array data');
     }
