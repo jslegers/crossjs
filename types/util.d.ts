@@ -217,6 +217,7 @@ export declare function inferNumericDType(value: unknown, fallback?: NDArrayDTyp
 
 export type NumericTypedArray = Float64Array | Float32Array | Int32Array | Uint32Array | Int16Array | Uint16Array | Int8Array | Uint8Array | Uint8ClampedArray;
 export declare const NDARRAY_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
+export type NDArrayIndexInput = number | ArrayLike<number> | NDArray | NDArrayIndexInput[];
 export declare class NDArray {
   constructor(data: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, shape: number[], options?: { dtype?: NDArrayDType; offset?: number; strides?: number[]; readonly?: boolean });
   readonly storage: NumericStorage; readonly data: NumericTypedArray; readonly shape: readonly number[]; readonly strides: readonly number[];
@@ -230,7 +231,7 @@ export declare class NDArray {
   reshape(shape: number[]): NDArray; transpose(axes?: number[]): NDArray;
   slice(axis: number, start?: number, end?: number, step?: number): NDArray;
   /** NumPy-style indexed extraction; axis omitted means flatten first. */
-  take(indices: number | ArrayLike<number> | number[][] | NDArray, axis?: number): NDArray;
+  take(indices: number | ArrayLike<number> | NDArrayIndexInput, axis?: number): NDArray;
   broadcastTo(shape: number[]): NDArray; isContiguous(): boolean; copy(): NDArray;
   map(callback: (value: number, index: number) => number, options?: { dtype?: NDArrayDType }): NDArray;
   reduce(callback: (accumulator: number, value: number, index: number) => number, initialValue?: number): number;
