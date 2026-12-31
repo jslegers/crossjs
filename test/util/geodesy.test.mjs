@@ -9,7 +9,8 @@ const commonjsGeodesy = require('../../src/util/geodesy.cjs');
 function registerGeodesySuite(label, api) {
   const {
     ELLIPSOIDS, CRS, createEllipsoid, createGeographicCRS, createGeocentricCRS,
-    geodeticToGeocentric, geocentricToGeodetic, parseWKT, serializeWKT, transformCoordinates
+    geodeticToGeocentric, geocentricToGeodetic, parseWKT, serializeWKT, transformCoordinates,
+    createProjection, createUTMProjection, createTransformPipeline, transformWithPipeline
   } = api;
 
   test(label + ': ellipsoid metadata validates dimensions and derives eccentricity', () => {
@@ -80,4 +81,50 @@ registerGeodesySuite('CJS', commonjsGeodesy);
 test('CommonJS and ESM geodesy entry points expose the same API', () => {
   assert.deepEqual(Object.keys(commonjsGeodesy).sort(), Object.keys(geodesy).sort());
   assert.equal(commonjsGeodesy.CRS.WGS84.code, geodesy.CRS.WGS84.code);
+});
+
+registerGeodesySuite('projection API', {
+  ELLIPSOIDS: geodesy.ELLIPSOIDS, CRS: geodesy.CRS,
+  createEllipsoid: geodesy.createEllipsoid, createGeographicCRS: geodesy.createGeographicCRS,
+  createGeocentricCRS: geodesy.createGeocentricCRS, geodeticToGeocentric: geodesy.geodeticToGeocentric,
+  geocentricToGeodetic: geodesy.geocentricToGeodetic, parseWKT: geodesy.parseWKT,
+  serializeWKT: geodesy.serializeWKT, transformCoordinates: geodesy.transformCoordinates,
+  createProjection: geodesy.createProjection, createUTMProjection: geodesy.createUTMProjection,
+  createTransformPipeline: geodesy.createTransformPipeline, transformWithPipeline: geodesy.transformWithPipeline
+});
+
+test('Mercator and equirectangular projections round-trip coordinates', () => {
+  for (const method of ['mercator', 'equirectangular']) {
+    const projection = geodesy.createProjection({ method, centralMeridian: 3, latitudeOfOrigin: 0, standardParallel: 50 });
+    const projected = projection.forward([4.3517, 50.8503]);
+    const restored = projection.inverse(projected);
+    assert.ok(Math.abs(restored[0] - 4.3517) < 1e-8);
+    assert.ok(Math.abs(restored[1] - 50.8503) < 1e-8);
+  }
+  assert.throws(() => geodesy.createProjection({ method: 'mercator' }).forward([0, 90]), RangeError);
+});
+
+test('Transverse Mercator and UTM use ellipsoidal parameters and round-trip', () => {
+  const utm = geodesy.createUTMProjection(31);
+  const projected = utm.project([4.3517, 50.8503]);
+  assert.ok(Math.abs(projected[0] - 594000) < 2000);
+  assert.ok(Math.abs(projected[1] - 5630000) < 2000);
+  const restored = utm.unproject(projected);
+  assert.ok(Math.abs(restored[0] - 4.3517) < 1e-7);
+  assert.ok(Math.abs(restored[1] - 50.8503) < 1e-7);
+  assert.throws(() => geodesy.createUTMProjection(0), RangeError);
+  assert.throws(() => geodesy.createUTMProjection(61), RangeError);
+  assert.throws(() => geodesy.createUTMProjection(31, { hemisphere: 'east' }), TypeError);
+});
+
+test('coordinate transform pipelines compose forward and inverse steps', () => {
+  const first = geodesy.createProjection({ method: 'equirectangular', centralMeridian: 0 });
+  const second = geodesy.createProjection({ method: 'mercator', centralMeridian: 0 });
+  const pipeline = geodesy.createTransformPipeline([first, second]);
+  const projected = geodesy.transformWithPipeline([4, 50], pipeline);
+  const restored = geodesy.transformWithPipeline(projected, pipeline, { direction: 'inverse' });
+  assert.ok(Math.abs(restored[0] - 4) < 1e-8);
+  assert.ok(Math.abs(restored[1] - 50) < 1e-8);
+  assert.throws(() => geodesy.createTransformPipeline([]), TypeError);
+  assert.throws(() => geodesy.transformWithPipeline([0, 0], pipeline, { direction: 'sideways' }), TypeError);
 });
