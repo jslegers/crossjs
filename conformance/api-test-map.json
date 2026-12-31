@@ -249,5 +249,119 @@
   ],
   "node.sys": [
     "test/node/url-console-native-parity.test.mjs"
+  ],
+  "util": [
+    "test/util/cjs-entrypoints-coverage.test.mjs",
+    "test/util/foundation.test.mjs",
+    "test/util/lazy-aggregate.test.mjs"
+  ],
+  "util.array": [
+    "test/util/arrays.test.mjs",
+    "test/util/array-es-implementations.test.mjs"
+  ],
+  "util.arrays": [
+    "test/util/arrays.test.mjs",
+    "test/util/array-es-implementations.test.mjs"
+  ],
+  "util.collections": [
+    "test/util/collections.test.mjs"
+  ],
+  "util.errors": [
+    "test/util/cache-timing-errors.test.mjs"
+  ],
+  "util.cache": [
+    "test/util/cache-timing-errors.test.mjs"
+  ],
+  "util.timing": [
+    "test/util/timing.test.mjs",
+    "test/util/cache-timing-errors.test.mjs"
+  ],
+  "util.when": [
+    "test/util/when.test.mjs"
+  ],
+  "util.traits": [
+    "test/util/traits.test.mjs"
+  ],
+  "util.crypto": [
+    "test/util/crypto.test.mjs"
+  ],
+  "util.destructible": [
+    "test/util/destructible.test.mjs"
+  ],
+  "util.bigeasy": [
+    "test/util/bigeasy.test.mjs"
+  ],
+  "util.protobufjs": [
+    "test/util/protobufjs-compat.test.mjs"
+  ],
+  "util.storage": [
+    "test/util/storage-column.test.mjs",
+    "test/util/foundation.test.mjs"
+  ],
+  "util.column": [
+    "test/util/storage-column.test.mjs"
+  ],
+  "util.nd-array": [
+    "test/util/nd-array.test.mjs"
+  ],
+  "util.table": [
+    "test/util/foundation.test.mjs",
+    "test/util/storage-column.test.mjs"
+  ],
+  "util.ml": [
+    "test/util/ml.test.mjs",
+    "test/util/ml-tensor.test.mjs",
+    "test/util/ml-compute.test.mjs"
+  ],
+  "util.tensor": [
+    "test/util/tensor.test.mjs",
+    "test/util/ml-tensor.test.mjs"
+  ],
+  "util.geodesy": [
+    "test/util/geodesy.test.mjs"
+  ],
+  "util.quadtree": [
+    "test/util/quadtree.test.mjs",
+    "test/util/spatial-index-parity.test.mjs"
+  ],
+  "util.rtree": [
+    "test/util/rtree.test.mjs",
+    "test/util/spatial-index-parity.test.mjs"
+  ],
+  "util.packed-rtree": [
+    "test/util/packed-rtree.test.mjs",
+    "test/util/spatial-index-parity.test.mjs"
+  ],
+  "util.gpu": [
+    "test/util/gpu-adapters.test.mjs",
+    "test/util/gpu-backend.test.mjs"
+  ],
+  "util.webgpu": [
+    "test/util/gpu-backend.test.mjs",
+    "test/web/webgpu-shared.test.mjs",
+    "test/node/webgpu-binaries.test.cjs"
+  ],
+  "util.io": [
+    "test/util/io-adapter.test.mjs",
+    "test/util/io-csv.test.mjs",
+    "test/util/io-streams.test.mjs",
+    "test/util/io.test.mjs"
+  ],
+  "util.io.gltf": [
+    "test/io/gltf-compat.test.mjs",
+    "test/io/gltf-core.test.mjs"
+  ],
+  "io": [
+    "test/io/cjs-entrypoints.test.mjs",
+    "test/util/io.test.mjs"
+  ],
+  "io.zip": [
+    "test/io/zip.test.mjs"
+  ],
+  "io.bzip2": [
+    "test/io/bzip2.test.mjs"
+  ],
+  "util.lazy": [
+    "test/util/lazy-aggregate.test.mjs"
   ]
 }
