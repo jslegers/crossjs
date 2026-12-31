@@ -9,11 +9,13 @@ Each maintained component has its own runnable examples directory and a companio
 | Web | [Guide](../src/web/docs/GUIDE.md) | [API](../src/web/docs/API.md) | [Examples](../src/web/examples/README.md) | `npm run examples:web` |
 | Utilities | [Guide](../src/util/docs/GUIDE.md) | [API](../src/util/docs/API.md) | [Examples](../src/util/examples/README.md) | `npm run examples:util` |
 
-Run all examples with:
+Run the configured example suite with:
 
 ```sh
 npm run test:examples
 ```
+
+The suite runs the examples wired into the component scripts. It does not run every individually documented sample: in particular, the utility package-install example contacts the public npm registry and must be started explicitly (see the [utility example guide](../src/util/examples/README.md)).
 
 Examples are designed to run from the repository root on Node.js 18 or newer. Browser-only examples may require a browser host; examples that need optional native backends or external services document those requirements in their component README.
 
