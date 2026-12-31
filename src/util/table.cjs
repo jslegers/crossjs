@@ -70,7 +70,7 @@ class Table {
       }
       for (const name of names) values[name].push(row[name]);
     }
-    return Table.fromColumns(values, options);
+    return Table.fromColumns(values, { ...options, rowCount: rows.length });
   }
 
   static fromJSON(value, options = {}) {
