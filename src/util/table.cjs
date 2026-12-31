@@ -353,7 +353,7 @@ class Table {
       const s = value == null ? '' : value instanceof Date ? value.toISOString() : String(value);
       return /[\\r\\n\\"]/.test(s) || s.includes(delimiter) ? '"' + s.replace(/"/g, '""') + '"' : s;
     };
-    return [this.names.map(quote).join(delimiter), ...this.toRows().map(row => this.names.map(name => quote(row[name])).join(delimiter))].join(options.lineEnding || '\\n');
+    return [this.names.map(quote).join(delimiter), ...this.toRows().map(row => this.names.map(name => quote(row[name])).join(delimiter))].join(options.lineEnding || '\n');
   }
 
   static fromCSV(text, options = {}) {
@@ -369,7 +369,7 @@ class Table {
         else field += ch;
       } else if (ch === '"' && field === '') quoted = true;
       else if (ch === delimiter) { row.push(field); field = ''; }
-      else if (ch === '\\n' || ch === '\\r') { if (ch === '\\r' && text[i + 1] === '\\n') i++; row.push(field); rows.push(row); row = []; field = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\\r' && text[i + 1] === '\n') i++; row.push(field); rows.push(row); row = []; field = ''; }
       else field += ch;
     }
     if (quoted) throw new TypeError('unterminated quoted CSV field');
