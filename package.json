@@ -98,7 +98,7 @@
     "report:quality": "node scripts/generate-quality-report.cjs",
     "test:runtime-features": "npm run build:urlpattern-polyfill && npm run build:gltf && node --test test/runtime-feature-loader.test.cjs test/runtime-feature-loader.test.mjs test/lazy-root.test.cjs",
     "test:util": "npm run build:gltf && node scripts/run-util-tests.cjs",
-    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
+    "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/nd-array.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
     "test:io": "npm run build:gltf && node --test test/io/*.test.mjs",
     "test:vendor": "npm run build:gltf && npm run build:postgres-runtime && node --test test/vendor-boundaries.test.mjs test/vendor-research-packages.test.mjs test/postgres-isolation.test.mjs test/vendor-staging.test.mjs",
     "build:canvas": "node src/node/canvas/build.cjs",
@@ -1166,6 +1166,21 @@
       "types": "./types/node-sys.d.ts",
       "require": "./src/node/sys.cjs",
       "import": "./src/node/sys.mjs"
+    },
+    "./util/storage": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/storage.cjs",
+      "import": "./src/util/storage.mjs"
+    },
+    "./util/column": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/column.cjs",
+      "import": "./src/util/column.mjs"
+    },
+    "./util/nd-array": {
+      "types": "./types/util.d.ts",
+      "require": "./src/util/nd-array.cjs",
+      "import": "./src/util/nd-array.mjs"
     }
   },
   "sideEffects": false,

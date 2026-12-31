@@ -35,11 +35,35 @@ The package also provides aggregate and lazy utility entry points. Prefer focuse
 | Arrays and functional helpers | `crossjs/util/array`, `crossjs/util/function` | Transform, group, flatten and compose values |
 | Collections | `crossjs/util/collections` | Lists, maps, sets, stacks and ordered collections |
 | Bytes and encoding | `crossjs/util/bytes` | Work with byte buffers and binary data |
+| Numerical storage and columns | `crossjs/util/storage`, `crossjs/util/column`, `crossjs/util/nd-array` | Share typed backing memory between arrays and nullable columns |
 | I/O | `crossjs/util/io` | CSV, ZIP, checksums and supported compression operations |
 | Cryptography adapters | `crossjs/util/crypto` | Adapt a host Web Crypto provider without reimplementing primitives |
 | Runtime helpers | `crossjs/util/runtime` | VirtualFS, package metadata and selected runtime services |
 
 This table describes the maintained current API surface, not a promise that every capability in a wider scientific-computing roadmap is already implemented.
+
+## Shared numerical storage
+
+`NumericStorage` provides typed backing memory with explicit copy and ownership metadata. `NDArray` and nullable `Column` views can share this storage without copying. Columns keep nullability in a separate mask, so `NaN` remains a valid numeric value. Use `clone()` for independent memory or `toTransferable()` to obtain a structured-clone descriptor and transfer list for worker messaging. Pass that list to the host messaging API yourself.
+
+The foundation does not claim Apache Arrow IPC or table-level CSV adapters; those should be layered on these primitives with separately tested format and zero-copy guarantees.
+
+### Array arithmetic and reductions
+
+```js
+import { NDArray } from 'crossjs/util/nd-array';
+
+const values = NDArray.from([[1, 2, 3], [4, 5, 6]], [2, 3]);
+const offsets = NDArray.from([10, 20, 30], [3]);
+
+console.log(values.add(offsets).toArray());
+// [[11, 22, 33], [14, 25, 36]]
+console.log(values.mean()); // 3.5
+console.log(values.sum(0).toArray()); // [5, 7, 9]
+console.log(values.matmul(NDArray.from([[1], [1], [1]], [3, 1])).toArray()); // [[6], [15]]
+```
+
+Arithmetic accepts numeric scalars or another `NDArray`; array operands follow trailing-axis broadcasting rules. Results use `float64` storage so division does not silently truncate integer inputs. `map` and `reduce` traverse logical view order, including transposed and sliced views. `sum(axis)`, `mean(axis)`, `min(axis)` and `max(axis)` reduce one axis and return an `NDArray`; pass `{ keepdims: true }` to retain the reduced dimension. `matmul()` supports rank-2 matrices, including non-contiguous transpose and slice views; batched matrix multiplication and vector promotion are not yet part of this API.
 
 ## Data and numerical computing direction
 

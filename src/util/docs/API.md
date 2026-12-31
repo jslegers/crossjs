@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 158.
+Public API entries: 160.
 
 ### Function: `decompressBzip2`
 
@@ -941,6 +941,12 @@ Encode bytes as standard or URL-safe Base64.
 **Source:** `src/util/cache.cjs`
 
 Bounded least-recently-used cache. Map insertion order provides O(1) lookup, recency updates and eviction without a linked-list allocation.
+### Module: `util.column`
+
+**Module:** `util.column`
+**Source:** `src/util/column.cjs`
+
+Nullable typed column with a separate null mask and zero-copy NDArray interop.
 ### Function: `createCrypto`
 
 **Module:** `util.crypto`
@@ -1582,6 +1588,12 @@ ProtobufJS-compatible Protocol Buffers runtime exposed through CrossJS utilities
 **Source:** `src/util/random.cjs`
 
 Standalone random utilities.
+### Module: `util.storage`
+
+**Module:** `util.storage`
+**Source:** `src/util/storage.cjs`
+
+Shared typed numerical memory with explicit copy, ownership and transfer semantics.
 ### Module: `util.string`
 
 **Module:** `util.string`

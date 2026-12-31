@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { NumericStorage } from '../../src/util/storage.mjs';
+import { Column } from '../../src/util/column.mjs';
+import { NDArray } from '../../src/util/nd-array.mjs';
+
+test('NumericStorage wraps typed arrays without copying and clones explicitly',()=>{
+ const source=new Float32Array([1,2,3]),storage=new NumericStorage(source);
+ assert.equal(storage.data,source);
+ const copy=storage.clone(); assert.notEqual(copy.data,source); copy.data[0]=8; assert.equal(source[0],1);
+});
+test('NumericStorage transferable descriptor round-trips safely',()=>{
+ const storage=new NumericStorage(new Uint16Array([5,6,7]));
+ const {descriptor,transferList}=storage.toTransferable();
+ assert.equal(transferList.length,1); assert.notEqual(descriptor.buffer,storage.buffer);
+ assert.deepEqual(Array.from(NumericStorage.fromTransferable(descriptor).data),[5,6,7]);
+});
+test('Column distinguishes null from NaN and shares nullable mask on slices',()=>{
+ const column=Column.from([1,null,NaN,4],{dtype:'float32',name:'sample'});
+ assert.equal(column.nullCount,1); assert.equal(column.get(1),null); assert.ok(Number.isNaN(column.get(2)));
+ const slice=column.slice(1,4,2); assert.deepEqual(slice.toArray(),[null,4]); slice.set(0,2); assert.equal(column.get(1),2);
+});
+test('Column and NDArray share one backing NumericStorage',()=>{
+ const array=NDArray.from([2,3,4],[3],{dtype:'float32}),column=Column.fromNDArray(array);
+ assert.equal(column.storage,array.storage); column.set(1,10); assert.equal(array.get(1),10);
+ assert.equal(column.toNDArray().storage,array.storage);
+});
+test('Column null conversion requires an explicit fill policy',()=>{
+ const column=Column.from([1,null,3]); assert.throws(()=>column.toNDArray(),/contains nulls/);
+ assert.deepEqual(column.toNDArray({nulls:'zero',fillValue:-1}).toArray(),[1,-1,3]);
+});
+
+test('NDArray preserves read-only storage guarantees across views',()=>{
+ const storage=new NumericStorage(new Float64Array([1,2]),{readonly:true});
+ const array=new NDArray(storage,[2]);
+ assert.equal(array.readonly,true);
+ assert.throws(()=>array.set(9,0),/read-only/);
+ assert.equal(array.transpose().readonly,true);
+ assert.throws(()=>array.transpose().set(9,0),/read-only/);
+});
+
+test('NumericStorage copies an existing storage without changing its dtype',()=>{
+ const source=new NumericStorage(new Float32Array([1.5,2.5]));
+ const copy=NumericStorage.from(source,{copy:true});
+ assert.equal(copy.dtype,'float32');
+ assert.notEqual(copy.data,source.data);
+ assert.deepEqual(Array.from(copy.data),[1.5,2.5]);
+});
+
+
+test('NDArray maps and reduces logical view elements in iteration order',()=>{
+ const source=NDArray.from([1,2,3,4,5,6],[2,3]);
+ const transposed=source.transpose();
+ assert.deepEqual(transposed.map(value=>value*2).toArray(),[[2,8],[4,10],[6,12]]);
+ assert.equal(transposed.sum(),21);
+ assert.equal(transposed.mean(),3.5);
+ assert.equal(transposed.min(),1);
+ assert.equal(transposed.max(),6);
+ assert.equal(transposed.reduce((a,b)=>a+b,10),31);
+});
+
+test('NDArray arithmetic broadcasts scalars and trailing dimensions',()=>{
+ const matrix=NDArray.from([1,2,3,4,5,6],[2,3]);
+ const row=NDArray.from([10,20,30],[3]);
+ assert.deepEqual(matrix.add(row).toArray(),[[11,22,33],[14,25,36]]);
+ assert.deepEqual(matrix.subtract(1).toArray(),[[0,1,2],[3,4,5]]);
+ assert.deepEqual(matrix.multiply(2).toArray(),[[2,4,6],[8,10,12]]);
+ assert.deepEqual(matrix.divide(2).toArray(),[[0.5,1,1.5],[2,2.5,3]]);
+ assert.throws(()=>matrix.add(NDArray.from([1,2],[2])),/broadcast-compatible/);
+});
+
+
+test('NDArray broadcasts scalar and zero-sized dimensions',()=>{
+ const scalar=NDArray.from([2],[]);
+ assert.deepEqual(scalar.add(NDArray.from([1,3],[2])).toArray(),[3,5]);
+ const empty=NDArray.zeros([0,3]);
+ assert.deepEqual(empty.add(NDArray.from([1,2,3],[3])).toArray(),[]);
+ assert.equal(empty.sum(),0);
+ assert.ok(Number.isNaN(empty.mean()));
+ assert.ok(Number.isNaN(empty.min()));
+ assert.ok(Number.isNaN(empty.max()));
+});

@@ -1,5 +1,7 @@
 'use strict';
 
+const { NumericStorage } = require('./storage.cjs');
+
 const DTYPES = Object.freeze({
   float64: Float64Array,
   float32: Float32Array,
@@ -43,6 +45,7 @@ function inferDtype(data, dtype) {
     if (!Object.prototype.hasOwnProperty.call(DTYPES, dtype)) throw new TypeError('unsupported dtype: ' + dtype);
     return dtype;
   }
+  if (data instanceof NumericStorage) return data.dtype;
   if (ArrayBuffer.isView(data) && ARRAY_DTYPES.has(data.constructor)) return ARRAY_DTYPES.get(data.constructor);
   return 'float64';
 }
@@ -52,6 +55,26 @@ function flattenValues(value, output) {
   } else {
     output.push(value);
   }
+}
+function broadcastShape(left, right) {
+  const rank = Math.max(left.length, right.length), shape = new Array(rank);
+  for (let i = 0; i < rank; i++) {
+    const a = left[left.length - rank + i] ?? 1;
+    const b = right[right.length - rank + i] ?? 1;
+    if (a !== b && a !== 1 && b !== 1) throw new RangeError('array shapes are not broadcast-compatible');
+    shape[i] = a === 1 ? b : a;
+  }
+  return shape;
+}
+function linearOffset(index, shape, strides, offset) {
+  let result = offset;
+  for (let axis = shape.length - 1; axis >= 0; axis--) {
+    const dimension = shape[axis];
+    const coordinate = dimension ? index % dimension : 0;
+    index = dimension ? Math.floor(index / dimension) : 0;
+    result += coordinate * strides[axis];
+  }
+  return result;
 }
 
 /**
@@ -64,12 +87,8 @@ class NDArray {
   constructor(data, shape, options = {}) {
     const normalized = normalizeShape(shape);
     const dtype = inferDtype(data, options.dtype);
-    const Type = DTYPES[dtype];
-    let storage;
-    if (data instanceof Type) storage = data;
-    else if (ArrayBuffer.isView(data) || Array.isArray(data)) storage = new Type(data);
-    else if (data == null) storage = new Type(normalized.size);
-    else throw new TypeError('data must be an array, typed array, or null');
+    if (data instanceof NumericStorage && options.dtype !== undefined && options.dtype !== data.dtype) throw new TypeError('cannot reinterpret NumericStorage with another dtype');
+    const storage = data instanceof NumericStorage ? data : new NumericStorage(data, { dtype, length: normalized.size });
     const strides = options.strides === undefined ? makeStrides(normalized.shape) : Array.from(options.strides);
     if (strides.length !== normalized.shape.length || strides.some((stride) => !Number.isSafeInteger(stride) || stride < 0)) {
       throw new RangeError('strides must be non-negative safe integers matching the shape rank');
@@ -79,14 +98,15 @@ class NDArray {
     let maximum = offset;
     if (normalized.size) for (let i = 0; i < normalized.shape.length; i++) maximum += (normalized.shape[i] - 1) * strides[i];
     if (offset > storage.length || (normalized.size && maximum >= storage.length)) throw new RangeError('view exceeds backing storage');
-    this.data = storage;
+    this.storage = storage;
+    this.data = storage.data;
     this.shape = Object.freeze(normalized.shape);
     this.strides = Object.freeze(strides);
     this.offset = offset;
     this.dtype = dtype;
     this.size = normalized.size;
     this.rank = normalized.shape.length;
-    this.readonly = options.readonly === true;
+    this.readonly = options.readonly === true || storage.readonly;
   }
 
   static from(data, shape, options) {
@@ -95,6 +115,7 @@ class NDArray {
       flattenValues(data, values);
       throw new TypeError('shape is required; pass the intended dimensions explicitly');
     }
+    if (data instanceof NumericStorage) return new NDArray(data, shape, options);
     const values = [];
     flattenValues(data, values);
     return new NDArray(values, shape, options);
@@ -128,7 +149,7 @@ class NDArray {
   }
 
   set(value, ...indices) {
-    if (this.readonly) throw new TypeError('cannot write to a broadcast view');
+    if (this.readonly) throw new TypeError('cannot write to a read-only array');
     this.data[this._offset(indices)] = value;
     return this;
   }
@@ -136,7 +157,7 @@ class NDArray {
   view(shape, options = {}) {
     const normalized = normalizeShape(shape);
     if (normalized.size !== this.size) throw new RangeError('view must preserve the number of elements');
-    return new NDArray(this.data, normalized.shape, {
+    return new NDArray(this.storage, normalized.shape, {
       dtype: this.dtype,
       offset: options.offset === undefined ? this.offset : options.offset,
       strides: options.strides === undefined ? makeStrides(normalized.shape) : options.strides,
@@ -146,7 +167,7 @@ class NDArray {
 
   reshape(shape) {
     if (!this.isContiguous()) throw new TypeError('reshape requires contiguous storage; call copy() first');
-    return new NDArray(this.data, shape, { dtype: this.dtype, offset: this.offset });
+    return new NDArray(this.storage, shape, { dtype: this.dtype, offset: this.offset });
   }
 
   transpose(axes) {
@@ -154,7 +175,7 @@ class NDArray {
     if (order.length !== this.rank || new Set(order).size !== this.rank || order.some((axis) => !Number.isInteger(axis) || axis < 0 || axis >= this.rank)) {
       throw new RangeError('axes must be a permutation of all dimensions');
     }
-    return new NDArray(this.data, order.map((axis) => this.shape[axis]), {
+    return new NDArray(this.storage, order.map((axis) => this.shape[axis]), {
       dtype: this.dtype,
       offset: this.offset,
       strides: order.map((axis) => this.strides[axis]),
@@ -174,7 +195,7 @@ class NDArray {
     const strides = Array.from(this.strides);
     shape[axis] = count;
     strides[axis] *= step;
-    return new NDArray(this.data, shape, {
+    return new NDArray(this.storage, shape, {
       dtype: this.dtype,
       offset: this.offset + start * this.strides[axis],
       strides,
@@ -193,7 +214,7 @@ class NDArray {
       if (sourceDimension !== target[i] && sourceDimension !== 1) throw new RangeError('shapes are not broadcast-compatible');
       strides[i] = sourceDimension === target[i] ? sourceStride : 0;
     }
-    return new NDArray(this.data, target, { dtype: this.dtype, offset: this.offset, strides, readonly: true });
+    return new NDArray(this.storage, target, { dtype: this.dtype, offset: this.offset, strides, readonly: true });
   }
 
   isContiguous() {
@@ -214,6 +235,121 @@ class NDArray {
     if (this.rank === 0) output[0] = this.data[this.offset];
     else visit(0, this.offset);
     return new NDArray(output, this.shape, { dtype: this.dtype });
+  }
+
+  map(callback, options = {}) {
+    if (typeof callback !== 'function') throw new TypeError('callback must be a function');
+    const output = NDArray.zeros(this.shape, { dtype: options.dtype || this.dtype });
+    for (let i = 0; i < this.size; i++) {
+      const value = this.data[linearOffset(i, this.shape, this.strides, this.offset)];
+      output.data[i] = callback(value, i);
+    }
+    return output;
+  }
+
+  reduce(callback, initialValue) {
+    if (typeof callback !== 'function') throw new TypeError('callback must be a function');
+    if (this.size === 0 && arguments.length < 2) throw new TypeError('reduce of empty array with no initial value');
+    let index = 0, accumulator = initialValue;
+    if (arguments.length < 2) {
+      accumulator = this.data[linearOffset(0, this.shape, this.strides, this.offset)];
+      index = 1;
+    }
+    for (; index < this.size; index++) {
+      const value = this.data[linearOffset(index, this.shape, this.strides, this.offset)];
+      accumulator = callback(accumulator, value, index);
+    }
+    return accumulator;
+  }
+
+  _binary(other, operation) {
+    if (typeof other !== 'number' && !(other instanceof NDArray)) throw new TypeError('operand must be a number or NDArray');
+    const shape = other instanceof NDArray ? broadcastShape(this.shape, other.shape) : Array.from(this.shape);
+    const left = this.broadcastTo(shape);
+    const right = other instanceof NDArray ? other.broadcastTo(shape) : null;
+    const output = NDArray.zeros(shape, { dtype: 'float64' });
+    for (let i = 0; i < output.size; i++) {
+      const a = left.data[linearOffset(i, shape, left.strides, left.offset)];
+      const b = right ? right.data[linearOffset(i, shape, right.strides, right.offset)] : other;
+      output.data[i] = operation(a, b);
+    }
+    return output;
+  }
+
+  add(other) { return this._binary(other, (a, b) => a + b); }
+  subtract(other) { return this._binary(other, (a, b) => a - b); }
+  multiply(other) { return this._binary(other, (a, b) => a * b); }
+  divide(other) { return this._binary(other, (a, b) => a / b); }
+
+  _reduceAxis(axis, reducer, initial, options = {}) {
+    axis = normalizeAxis(axis, this.rank);
+    const keepdims = options.keepdims === true;
+    const outputShape = keepdims
+      ? this.shape.map((dimension, index) => index === axis ? 1 : dimension)
+      : this.shape.filter((_, index) => index !== axis);
+    const output = NDArray.zeros(outputShape, { dtype: 'float64' });
+    const outputCoordinates = new Array(outputShape.length);
+    for (let linear = 0; linear < output.size; linear++) {
+      let remainder = linear;
+      for (let i = outputShape.length - 1; i >= 0; i--) {
+        outputCoordinates[i] = outputShape[i] ? remainder % outputShape[i] : 0;
+        remainder = outputShape[i] ? Math.floor(remainder / outputShape[i]) : 0;
+      }
+      let base = this.offset, cursor = 0;
+      for (let sourceAxis = 0; sourceAxis < this.rank; sourceAxis++) {
+        if (sourceAxis === axis) continue;
+        const coordinate = keepdims ? outputCoordinates[sourceAxis] : outputCoordinates[cursor++];
+        base += coordinate * this.strides[sourceAxis];
+      }
+      let value = initial, count = 0;
+      for (let i = 0; i < this.shape[axis]; i++) {
+        const item = this.data[base + i * this.strides[axis]];
+        value = reducer(value, item, count++);
+      }
+      output.data[linear] = count ? value : (options.emptyValue === undefined ? NaN : options.emptyValue);
+    }
+    return output;
+  }
+
+  sum(axis, options = {}) {
+    return axis === undefined
+      ? this.reduce((total, value) => total + value, 0)
+      : this._reduceAxis(axis, (total, value) => total + value, 0, { ...options, emptyValue: 0 });
+  }
+  mean(axis, options = {}) {
+    if (axis === undefined) return this.size ? this.sum() / this.size : NaN;
+    const result = this._reduceAxis(axis, (total, value) => total + value, 0, options);
+    const count = this.shape[normalizeAxis(axis, this.rank)];
+    for (let i = 0; i < result.size; i++) result.data[i] = count ? result.data[i] / count : NaN;
+    return result;
+  }
+  min(axis, options = {}) {
+    if (axis === undefined) return this.size ? this.reduce((result, value) => Math.min(result, value)) : NaN;
+    return this._reduceAxis(axis, (result, value) => Math.min(result, value), Infinity, options);
+  }
+  max(axis, options = {}) {
+    if (axis === undefined) return this.size ? this.reduce((result, value) => Math.max(result, value)) : NaN;
+    return this._reduceAxis(axis, (result, value) => Math.max(result, value), -Infinity, options);
+  }
+
+  matmul(other) {
+    if (!(other instanceof NDArray) || this.rank !== 2 || other.rank !== 2) {
+      throw new TypeError('matmul expects two rank-2 NDArrays');
+    }
+    const [rows, inner] = this.shape, [otherInner, columns] = other.shape;
+    if (inner !== otherInner) throw new RangeError('matmul dimensions do not align');
+    const output = NDArray.zeros([rows, columns], { dtype: 'float64' });
+    for (let row = 0; row < rows; row++) {
+      for (let column = 0; column < columns; column++) {
+        let total = 0;
+        for (let k = 0; k < inner; k++) {
+          total += this.data[this.offset + row * this.strides[0] + k * this.strides[1]]
+            * other.data[other.offset + k * other.strides[0] + column * other.strides[1]];
+        }
+        output.data[row * columns + column] = total;
+      }
+    }
+    return output;
   }
 
   toArray() {

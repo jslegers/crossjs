@@ -196,8 +196,8 @@ export type NDArrayDType = 'float64' | 'float32' | 'int32' | 'uint32' | 'int16' 
 export type NumericTypedArray = Float64Array | Float32Array | Int32Array | Uint32Array | Int16Array | Uint16Array | Int8Array | Uint8Array | Uint8ClampedArray;
 export declare const NDARRAY_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
 export declare class NDArray {
-  constructor(data: NumericTypedArray | number[] | null, shape: number[], options?: { dtype?: NDArrayDType; offset?: number; strides?: number[]; readonly?: boolean });
-  readonly data: NumericTypedArray; readonly shape: readonly number[]; readonly strides: readonly number[];
+  constructor(data: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, shape: number[], options?: { dtype?: NDArrayDType; offset?: number; strides?: number[]; readonly?: boolean });
+  readonly storage: NumericStorage; readonly data: NumericTypedArray; readonly shape: readonly number[]; readonly strides: readonly number[];
   readonly offset: number; readonly dtype: NDArrayDType; readonly size: number; readonly rank: number; readonly readonly: boolean;
   static from(data: unknown, shape: number[], options?: { dtype?: NDArrayDType }): NDArray;
   static zeros(shape: number[], options?: { dtype?: NDArrayDType }): NDArray;
@@ -207,5 +207,37 @@ export declare class NDArray {
   reshape(shape: number[]): NDArray; transpose(axes?: number[]): NDArray;
   slice(axis: number, start?: number, end?: number, step?: number): NDArray;
   broadcastTo(shape: number[]): NDArray; isContiguous(): boolean; copy(): NDArray;
+  map(callback: (value: number, index: number) => number, options?: { dtype?: NDArrayDType }): NDArray;
+  reduce(callback: (accumulator: number, value: number, index: number) => number, initialValue?: number): number;
+  add(other: number | NDArray): NDArray; subtract(other: number | NDArray): NDArray;
+  multiply(other: number | NDArray): NDArray; divide(other: number | NDArray): NDArray;
+  sum(): number; sum(axis: number, options?: { keepdims?: boolean }): NDArray;
+  mean(): number; mean(axis: number, options?: { keepdims?: boolean }): NDArray;
+  min(): number; min(axis: number, options?: { keepdims?: boolean }): NDArray;
+  max(): number; max(axis: number, options?: { keepdims?: boolean }): NDArray;
+  matmul(other: NDArray): NDArray;
   toArray(): number | number[];
+}
+
+export declare class NumericStorage {
+  constructor(source: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, options?: { dtype?: NDArrayDType; length?: number; byteOffset?: number; copy?: boolean; ownership?: 'owned' | 'borrowed' | 'shared'; readonly?: boolean });
+  static allocate(length: number, options?: { dtype?: NDArrayDType; ownership?: 'owned' | 'borrowed' | 'shared' }): NumericStorage;
+  static from(source: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, options?: { dtype?: NDArrayDType; copy?: boolean }): NumericStorage;
+  static fromTransferable(descriptor: { type: 'crossjs.numeric-storage'; version: 1; dtype: NDArrayDType; buffer: ArrayBufferLike; byteOffset: number; length: number }): NumericStorage;
+  readonly data: NumericTypedArray; readonly dtype: NDArrayDType; readonly ownership: 'owned' | 'borrowed' | 'shared'; readonly readonly: boolean;
+  readonly length: number; readonly byteLength: number; readonly byteOffset: number; readonly buffer: ArrayBufferLike; readonly shared: boolean;
+  view(offset?: number, length?: number): NumericStorage; toTypedArray(options?: { copy?: boolean }): NumericTypedArray; clone(): NumericStorage;
+  toTransferable(options?: { copy?: boolean }): { descriptor: { type: 'crossjs.numeric-storage'; version: 1; dtype: NDArrayDType; buffer: ArrayBufferLike; byteOffset: number; length: number }; transferList: ArrayBuffer[] };
+}
+export declare const NUMERIC_STORAGE_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
+export declare class Column {
+  constructor(storage: NumericStorage | NumericTypedArray | number[], options?: { name?: string; offset?: number; stride?: number; length?: number; nullMask?: Uint8Array; maskOffset?: number; maskStride?: number; readonly?: boolean; dtype?: NDArrayDType });
+  static from(values: Iterable<number | null | undefined>, options?: { dtype?: NDArrayDType; name?: string }): Column;
+  static fromNDArray(array: NDArray, options?: { name?: string }): Column;
+  static fromJSON(value: { name?: string | null; dtype?: NDArrayDType; values: Array<number | null> }, options?: { dtype?: NDArrayDType; name?: string }): Column;
+  readonly storage: NumericStorage; readonly name: string | null; readonly offset: number; readonly stride: number; readonly length: number;
+  readonly dtype: NDArrayDType; readonly data: NumericTypedArray; readonly nullMask: Uint8Array; readonly nullCount: number; readonly readonly: boolean;
+  get(index: number): number | null; set(index: number, value: number | null | undefined): this;
+  slice(start?: number, end?: number, step?: number): Column; toNDArray(options?: { copy?: boolean; nulls?: 'zero'; fillValue?: number }): NDArray;
+  toArray(): Array<number | null>; toJSON(): { name: string | null; dtype: NDArrayDType; values: Array<number | null> };
 }
