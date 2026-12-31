@@ -41,3 +41,20 @@ for (const [label, T, ArrayType] of [['ESM', Tensor, ESMNDArray], ['CJS', CjsTen
     assert.throws(() => T.fromTransferable({ type: 'wrong', version: 1 }), /invalid tensor descriptor/);
   });
 }
+
+for (const [label, T] of [['ESM', Tensor], ['CJS', CjsTensor]]) {
+  test(label + ': interchange descriptors expose byte layout and preserve strided views', () => {
+    const source = T.from(new Float32Array([0, 1, 2, 3, 4, 5]), [2, 3]).transpose().slice(0, 1, 3);
+    const exported = source.toInterchange();
+    const descriptor = exported.descriptor;
+    assert.equal(descriptor.type, 'crossjs.tensor');
+    assert.equal(descriptor.layout.memoryDomain, 'host');
+    assert.equal(descriptor.layout.contiguous, false);
+    assert.deepEqual(descriptor.layout.byteStrides, source.strides.map(value => value * 4));
+    assert.equal(descriptor.layout.byteOffset, source.data.byteOffset + source.offset * 4);
+    const restored = T.fromInterchange(descriptor);
+    assert.deepEqual(restored.toArray(), source.toArray());
+    assert.deepEqual(restored.strides, source.strides);
+    assert.equal(restored.dtype, 'float32');
+  });
+}
