@@ -26,7 +26,7 @@ const selected: Table = table.loc('a');
 const heterogeneous = Table.fromRows([
   { label: 'alpha', enabled: true, exact: 9007199254740993n, when: new Date(0) },
   { label: 'beta', enabled: false, exact: 9007199254740995n, when: new Date(1) }
-]);
+], { dtypes: { label: 'string', enabled: 'boolean', exact: 'bigint', when: 'date' } });
 const labelColumn: TableColumn = heterogeneous.column('label');
 const labelValue: unknown = labelColumn.get(0);
 const booleanValue: unknown = heterogeneous.get(0, 'enabled');
