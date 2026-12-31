@@ -121,6 +121,7 @@ Acceptance:
 | F-ARCH-016 | P1 | Table JSON did not preserve BigInt value columns | Fixed in source; tests not yet run |
 | F-ARCH-017 | P1 | Arrow BigInt export could silently wrap values outside signed/unsigned 64-bit domains | Fixed in source; tests not yet run |
 | F-ARCH-018 | P1 | Arrow integer import accepted missing signedness and incompatible uint8clamped metadata | Fixed in CJS/ESM source; runtime verification pending |
+| F-ARCH-019 | P2 | Arrow timestamp precision, timezone and JavaScript Date boundaries need explicit regression coverage | Coverage added; runtime verification pending; no defect established |
 | F-ARCH-003 | Closed | Audit strategy's stale PR #193 reference | Corrected |
 
 ## Operating constraints
