@@ -2873,3 +2873,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/nd-array` | types: `./types/util.d.ts`<br>require: `./src/util/nd-array.cjs`<br>import: `./src/util/nd-array.mjs` |
 | `./util/table` | types: `./types/util.d.ts`<br>require: `./src/util/table.cjs`<br>import: `./src/util/table.mjs` |
 | `./util/geodesy` | types: `./types/util-geodesy.d.ts`<br>require: `./src/util/geodesy.cjs`<br>import: `./src/util/geodesy.mjs` |
+| `./util/quadtree` | types: `./types/util-spatial.d.ts`<br>require: `./src/util/quadtree.cjs`<br>import: `./src/util/quadtree.mjs` |
