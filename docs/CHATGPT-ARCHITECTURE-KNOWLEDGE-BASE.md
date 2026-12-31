@@ -379,7 +379,15 @@ The following edges were re-read directly from current source files; this is a f
 **Verification:** Source, ESM mirror and tests fetched back from GitHub. Runtime tests and generated-artifact checks remain NOT RUN.
 
 
-### F-ARCH-016 — Table JSON did not preserve BigInt value columns
+### F-ARCH-017 — Arrow BigInt export range validation
+
+**Status:** Fixed in source; runtime verification pending.
+
+Arrow primitive-buffer export represents BigInt columns using either signed int64 or unsigned uint64. The previous exporter selected signedness from whether any value was negative, then assigned every value into a fixed-width BigInt typed array. JavaScript typed-array assignment wraps values outside the target domain, so mixed negative and oversized positive values, values below int64 minimum, or values above uint64 maximum could be silently corrupted.
+
+The exporter now checks every non-null BigInt value against the selected complete 64-bit domain before materialization and throws a RangeError for values that cannot be represented losslessly. Regression coverage exercises signed and unsigned boundaries and out-of-range cases in both ESM and CJS. Tests have been added but not run in this environment.
+
+## F-ARCH-016 — Table JSON did not preserve BigInt value columns
 
 **Status:** Fixed in source; runtime verification pending  
 **Severity:** Medium (serialization correctness).
