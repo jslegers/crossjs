@@ -416,3 +416,10 @@ No runtime tests, benchmarks or full dependency-graph extraction were performed 
 Arrow integer import previously treated any `signed` value other than boolean `true` as unsigned, including missing or malformed values. It also accepted `crossjs.dtype=uint8clamped` metadata without verifying that the physical Arrow type was unsigned 8-bit. An inconsistent descriptor could therefore reinterpret wider or signed integer bytes as clamped 8-bit values. The importer and empty-chunk dtype resolver now require boolean signedness and enforce the exact unsigned 8-bit metadata pairing. ESM/CommonJS regression tests cover missing signedness and incompatible signed/wider metadata; the existing valid metadata round-trip remains covered.
 
 **Verification:** Source, ESM mirror, tests and docs are committed and read-back verification is pending. Runtime tests and generated-artifact checks remain NOT RUN until the CI run for the final commit is inspected.
+
+
+### F-ARCH-019 — Arrow timestamp boundary and semantic limits need explicit regression coverage
+
+**Status:** Regression coverage added; runtime verification pending. No runtime defect was established in the inspected implementation. CrossJS currently maps Arrow timestamps only when they are timezone-naive and millisecond-resolution, because its public `date` column representation is JavaScript `Date`. The decoder also rejects timestamp integers outside the JavaScript Date range. Added ESM/CommonJS tests for the minimum and maximum valid Date millisecond values, null preservation, rejection of microsecond timestamps, rejection of timezone-aware timestamps, and rejection of an out-of-range timestamp payload. Higher-precision timestamp semantics remain a separate future type-design decision; they should not be silently rounded into Date.
+
+**Verification:** Regression tests and docs are committed; runtime tests and generated-artifact checks are NOT RUN pending exact-commit CI.
