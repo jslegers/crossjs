@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:00.000Z",
+  "updated_at": "2027-01-01T22:52:37.477Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -774,6 +774,31 @@
       ],
       "status": "machine_source_manual_markdown_sync",
       "update_trigger": "Regenerate release metadata whenever the roadmap work registry, release policy, package version, or release-status README block changes."
+    },
+    {
+      "id": "DOC-EARTH-CONTRACTS-001",
+      "title": "Earth component architecture and TypeScript contract drafts",
+      "authority": "human_authored_with_machine_references",
+      "status": "draft",
+      "source_paths": [
+        "docs/EARTH-PORT-ARCHITECTURE.md",
+        "docs/EARTH-ROADMAP.md",
+        "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
+        "docs/EARTH-GEOMETRY-CONTRACTS.md",
+        "conformance/earth/component-architecture.json",
+        "conformance/earth/core-geodesy-contracts.d.ts",
+        "conformance/earth/core-geodesy-decisions.json",
+        "conformance/earth/geometry-contracts.d.ts",
+        "conformance/earth/geometry-decisions.json"
+      ],
+      "output_paths": [],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage",
+        "JSON parse validation for conformance/earth/*.json",
+        "TypeScript declaration validation when Earth contract type-check harness is added"
+      ],
+      "update_trigger": "Review when Earth component boundaries, TypeScript contracts, accepted decisions or implementation status change."
     }
   ],
   "known_gaps": [],
