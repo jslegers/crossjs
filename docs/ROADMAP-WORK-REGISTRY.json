@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:10:00.000Z",
+  "updated_at": "2027-01-01T15:02:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -130,7 +130,7 @@
       "id": "DATA-003",
       "title": "Audit ownership, mutability, memory domains and transfer",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Trace owned/borrowed/shared memory, readonly enforcement, exposed backing buffers, detachment, transfer descriptors, lifetime and compute-device boundaries.",
       "file_scope": [
@@ -151,15 +151,14 @@
         "Raw-memory escape hatches and transfer lifetime are tested/documented.",
         "Storage and compute memory-domain vocabularies are reconciled or intentionally distinguished."
       ],
-      "lease": {
-        "session_id": "chatgpt-data003-20270101-1455",
-        "claimed_at": "2027-01-01T14:55:00.000Z",
-        "heartbeat_at": "2027-01-01T14:55:00.000Z",
-        "expires_at": "2027-01-01T16:25:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
+      "lease": null,
+      "completion": {
+        "commit_sha": "eb315d0a5aca1184d31f58af24727bc22f037830",
+        "verified_on": "94bf980adc10f71fc1093e6590f455756522a231",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53155178295",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53155178329",
+        "result": "DATA-003 ownership/transfer audit first draft and runtime validation fixes complete; full CI and API accuracy passed. Storage-versus-execution domain vocabulary and lifetime/ownership semantics remain documented for MID-001 reconciliation."
       },
-      "completion": null,
       "owner": "ChatGPT",
       "progress": {
         "summary": "Completed source-backed ownership/transfer audit. Hardened NumericStorage length, byteOffset, ownership and transferable-descriptor validation; added intrinsic brand recognition for cross-realm ArrayBuffer and SharedArrayBuffer; added ESM/CJS tests for invalid options, cross-realm buffers, destructive zero-copy ArrayBuffer transfer/detachment and non-transferable shared memory. Documented storage-vs-compute domain vocabulary and raw-alias/lifetime limitations.",
@@ -173,7 +172,7 @@
           "docs/DECISION-LOG.md",
           "docs/DECISION-LOG.json"
         ],
-        "verification": "Pending targeted tests and full CI."
+        "verification": "Passed CI run 53155178295 on PR merge commit 94bf980adc10f71fc1093e6590f455756522a231: generated source/docs and TypeScript contracts; API-to-test traceability; full Node 18/20/22/24 tests and coverage; Chromium/Firefox/WebKit/Edge browser jobs; Node runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration. API accuracy run 53155178329 passed. Test-run ledger artifact test-run-ledger-53155178295-1 published."
       }
     },
     {

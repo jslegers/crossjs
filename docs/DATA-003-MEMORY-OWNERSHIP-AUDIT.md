@@ -90,4 +90,4 @@ Ownership is a wrapper/allocation relationship label. Views can share an allocat
 - `types/util.d.ts`: ownership, memory domain, transferable descriptor and tensor declarations.
 - `test/util/storage-column.test.mjs` and `test/util/ml-tensor.test.mjs`: ownership, readonly, transfer, shared-memory and tensor-layout tests.
 
-Targeted ESM/CJS validation, cross-realm buffer tests, invalid-option tests and actual transfer/detachment tests are included in this draft. Full CI evidence will be recorded after verification.
+Targeted ESM/CJS validation, cross-realm buffer tests, invalid-option tests and actual transfer/detachment tests are included in this draft. Full CI passed on PR merge commit `94bf980adc10f71fc1093e6590f455756522a231`: Node 18/20/22/24 full tests and coverage, generated source/API documentation, TypeScript contracts, browser jobs on Chromium/Firefox/WebKit/Edge, Node/runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration. API accuracy also passed.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "audit_id": "DATA-003",
   "title": "Ownership, mutability, memory domains and transfer audit",
-  "status": "first-draft",
+  "status": "verified-first-draft",
   "branch": "dev/architecture-audit-quality",
   "pr": 196,
   "state_model": [
@@ -180,11 +180,34 @@
     }
   ],
   "verification": {
-    "status": "pending",
+    "status": "passed",
+    "implementation_commit": "eb315d0a5aca1184d31f58af24727bc22f037830",
+    "verified_merge_commit": "94bf980adc10f71fc1093e6590f455756522a231",
+    "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53155178295",
+    "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53155178329",
+    "test_run_ledger_artifact": "test-run-ledger-53155178295-1",
     "tests": [
-      "node --test test/util/storage-column.test.mjs",
-      "node --test test/util/ml-tensor.test.mjs"
+      "test/util/storage-column.test.mjs within full test suite",
+      "generated source and API documentation verification",
+      "TypeScript public contracts",
+      "API-to-test traceability",
+      "actual structuredClone transfer/detachment tests"
     ],
-    "full_ci": "pending"
+    "matrix": [
+      "Node 18",
+      "Node 20",
+      "Node 22",
+      "Node 24",
+      "Chromium",
+      "Firefox",
+      "WebKit",
+      "Edge",
+      "Apache Arrow JS",
+      "PyArrow",
+      "Transformers.js",
+      "Cloudflare Workers",
+      "Node runtime integration"
+    ],
+    "note": "The CI impact plan selected test/util/storage-column.test.mjs and the full runtime matrix; all jobs passed."
   }
 }
