@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "title": "CrossJS project history and design research",
+  "status": "first-draft",
+  "repository": "jslegers/crossjs",
+  "capture": {
+    "captured_at": "2027-01-01",
+    "normative_baseline": "main",
+    "baseline_latest_commit": "See commit-history-main-001.json record 1",
+    "commit_history": {
+      "complete": true,
+      "total_records": 4328,
+      "per_page": 100,
+      "pages": 44,
+      "first_page": "conformance/history/commit-history-main-001.json",
+      "second_page": "conformance/history/commit-history-main-002.json",
+      "third_page": "conformance/history/commit-history-main-003.json",
+      "range": "2026-12-29 through 2027-01-01",
+      "fields": [
+        "sha",
+        "parents",
+        "author name/date",
+        "committer name/date",
+        "full commit message",
+        "html URL"
+      ],
+      "limitation": "This is a complete snapshot of the main branch as observed during capture. It does not include subsequent commits on the development branch; the archive must be refreshed before a repository reset or release."
+    },
+    "pull_request_history": {
+      "complete": true,
+      "total_records": 197,
+      "file": "conformance/history/pull-request-history.json",
+      "fields": [
+        "number",
+        "title",
+        "full body",
+        "state",
+        "draft",
+        "timestamps",
+        "head/base refs and SHAs",
+        "merge commit",
+        "commit count",
+        "changed file count",
+        "labels",
+        "URL"
+      ],
+      "limitation": "PR descriptions are archived; full discussion timelines are captured only for selected key PRs in key-pull-request-discussions.json. Other review threads and comments remain to be inventoried."
+    },
+    "key_discussions": {
+      "file": "conformance/history/key-pull-request-discussions.json",
+      "pull_requests": [
+        196,
+        195,
+        193,
+        155,
+        197
+      ],
+      "limitation": "Selected high-value discussions, not yet a complete archive of every PR discussion."
+    },
+    "repository_evidence": {
+      "sources": [
+        "docs/DECISION-LOG.json",
+        "docs/DECISION-LOG.md",
+        "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md",
+        "docs/CORE-ARCHITECTURE.md",
+        "conformance/core-architecture.json",
+        "conformance/audit-catalog.json",
+        "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+        "docs/TEST-RUN-LEDGER.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "conformance/architecture-migration-plan.json",
+        "conformance/module-architecture.json"
+      ],
+      "note": "These artifacts represent different points in the project's evolution. Their current content must be distinguished from historical snapshots and prior states."
+    }
+  },
+  "interpretation_policy": {
+    "attribution": "Git author/committer metadata identifies the recorded Git identity only; it does not prove whether a human or AI agent authored a change. Attribute a design choice to the maintainer only where a direct instruction, review comment or other explicit evidence supports that attribution.",
+    "evidence": "Separate direct statements, merged PR descriptions, commit messages, code/test evidence, and later interpretation. Mark inferred rationale as inference and state confidence.",
+    "temporal_status": "Preserve original decision status and record later transitions; never silently rewrite a historical proposal as if it had always been accepted.",
+    "compatibility": "Separate normative observable compatibility commitments from implementation choices and from future aspirations.",
+    "completeness": "Use explicit complete/partial/not-yet-reviewed states for every evidence family."
+  },
+  "historical_phases": [
+    {
+      "id": "PHASE-01",
+      "title": "Initial repository and compatibility foundations",
+      "evidence": [
+        "commit-history-main-003.json",
+        "pull-request-history.json"
+      ],
+      "themes": [
+        "initial repository bootstrap",
+        "package and module structure",
+        "language/runtime compatibility",
+        "build and test foundations"
+      ],
+      "status": "needs-commit-level thematic review"
+    },
+    {
+      "id": "PHASE-02",
+      "title": "ECMAScript and Web-platform standards inventories",
+      "evidence": [
+        "PR #128",
+        "PR #129"
+      ],
+      "themes": [
+        "specification-to-implementation inventories",
+        "Test262 and WPT",
+        "native-first fallbacks",
+        "explicit partial-support claims"
+      ],
+      "status": "PR-level evidence captured; detailed commit mapping pending"
+    },
+    {
+      "id": "PHASE-03",
+      "title": "Node.js compatibility and runtime facades",
+      "evidence": [
+        "pull-request-history.json"
+      ],
+      "themes": [
+        "Node built-in API coverage",
+        "CJS/ESM parity",
+        "browser/worker facades",
+        "native passthrough and explicit unavailable operations"
+      ],
+      "status": "PR-level evidence captured; detailed commit mapping pending"
+    },
+    {
+      "id": "PHASE-04",
+      "title": "Vendor staging, provenance and internalization",
+      "evidence": [
+        "pull-request-history.json"
+      ],
+      "themes": [
+        "vendor staging workspace",
+        "dependency boundary enforcement",
+        "source provenance and licenses",
+        "removal of excluded integrations"
+      ],
+      "status": "PR-level evidence captured; detailed commit mapping pending"
+    },
+    {
+      "id": "PHASE-05",
+      "title": "Cross-runtime data, numerical and spatial foundations",
+      "evidence": [
+        "PR #131",
+        "PR #137",
+        "PR #141"
+      ],
+      "themes": [
+        "shared storage and arrays",
+        "tables and spatial primitives",
+        "geospatial foundations",
+        "avoid parallel competing data stacks"
+      ],
+      "status": "PR-level evidence captured; detailed commit mapping pending"
+    },
+    {
+      "id": "PHASE-06",
+      "title": "Public API auditing and evidence traceability",
+      "evidence": [
+        "PR #143",
+        "PR #140",
+        "PR #144",
+        "PR #148",
+        "PR #153",
+        "PR #193"
+      ],
+      "themes": [
+        "public export inventory",
+        "API-to-test mapping",
+        "audit integrity",
+        "explicit does-not-prove limits",
+        "generated reports"
+      ],
+      "status": "PR-level evidence captured"
+    },
+    {
+      "id": "PHASE-07",
+      "title": "Four-layer interoperability architecture",
+      "evidence": [
+        "PR #145",
+        "PR #147",
+        "PR #149",
+        "PR #150",
+        "PR #154",
+        "PR #155",
+        "PR #172",
+        "PR #175",
+        "PR #196"
+      ],
+      "themes": [
+        "data/memory",
+        "numerical compute",
+        "ML interoperability",
+        "domain adapters",
+        "canonical representations",
+        "Arrow and tensor interchange",
+        "vendor-neutral architecture"
+      ],
+      "status": "historical evolution captured at PR level"
+    },
+    {
+      "id": "PHASE-08",
+      "title": "DataFrame, Series and semantic contract refinement",
+      "evidence": [
+        "PR #194",
+        "PR #195",
+        "PR #196"
+      ],
+      "themes": [
+        "indexed Series",
+        "table/index semantics",
+        "dtype and missing-value behavior",
+        "runtime/declaration consistency"
+      ],
+      "status": "current work and prior decisions need reconciliation"
+    },
+    {
+      "id": "PHASE-09",
+      "title": "AI-first development research and autonomous coordination",
+      "evidence": [
+        "PR #196",
+        "key-pull-request-discussions.json"
+      ],
+      "themes": [
+        "GitHub-first agent workflow",
+        "machine-readable roadmap registry",
+        "leases and file-scope ownership",
+        "human review after working drafts",
+        "measurable autonomous development"
+      ],
+      "status": "research program exists; baseline metrics not yet complete"
+    },
+    {
+      "id": "PHASE-10",
+      "title": "Transition to six-layer implementation architecture",
+      "evidence": [
+        "PR #197",
+        "conformance/architecture-migration-plan.json"
+      ],
+      "themes": [
+        "environment providers",
+        "compatibility",
+        "shared root",
+        "foundation",
+        "domain engines",
+        "interoperability",
+        "ecosystem compatibility",
+        "report-only architecture auditing"
+      ],
+      "status": "active draft; no production migration claim"
+    }
+  ],
+  "open_research_gaps": [
+    "Review every commit message for decisions not represented in PR bodies or current decision logs.",
+    "Archive complete discussions and review threads for all PRs, or document a principled selection and completeness boundary.",
+    "Recover branch and tag history, including abandoned branches and unmerged work, before repository deletion.",
+    "Map every significant decision to source commits, PRs, tests, audit outputs and successor decisions.",
+    "Distinguish maintainers' explicit instructions from agent-generated proposals and implementation-derived decisions.",
+    "Establish a repeatable update process for new commits, PRs, comments, audits and generated documentation."
+  ]
+}
