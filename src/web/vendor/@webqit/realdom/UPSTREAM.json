@@ -1,0 +1,10 @@
+{
+  "name": "@webqit/realdom",
+  "version": "2.1.40",
+  "upstream": "https://github.com/webqit/realdom",
+  "license": "MIT",
+  "sourceTarball": "https://registry.npmjs.org/@webqit/realdom/-/realdom-2.1.40.tgz",
+  "integrity": "sha512-eDxUPQAJA3h3e1LfyrOrLQI1eM1p5g47dQuww0CFDgXv6tF9ZUQ9H8nJpT7K/kFxoIDHrs5rlk4bC73OrAmEmQ==",
+  "internalization": "Runtime source closure copied into CrossJS-owned src/web/vendor/@webqit/realdom; relative imports resolve to adjacent CrossJS-owned @webqit/observer and @webqit/util source trees.",
+  "patches": "CROSSJS-PATCHES.md"
+}
