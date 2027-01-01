@@ -23,6 +23,10 @@ For each candidate decision, record stable ID, status, attribution, decision tex
 
 The initial commit archive contains 4328 commits across 44 pages. The PR archive contains 197 records. The key discussion archive is partial. Branches, tags, releases, issue discussions and remaining PR reviews are not yet certified complete.
 
+## Regeneration and verification
+
+Run node scripts/docs/project-history/generate.cjs to regenerate the publications, node scripts/docs/project-history/generate.cjs --check to detect drift, and node --test test/scripts/project-history.test.cjs for focused validation. The dedicated project-history GitHub Actions workflow runs the check and tests when relevant files change.
+
 ## AI-first experiment method
 
 1. State the bottleneck and falsifiable hypothesis.
