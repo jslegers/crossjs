@@ -27,16 +27,16 @@
   },
   "summary": {
     "vendorManifestRecords": 24,
-    "vendorRuntimeReferences": 2,
+    "vendorRuntimeReferences": 0,
     "unregisteredVendorRuntimeReferences": 0,
     "unregisteredVendorDependencyClosurePackages": 0,
-    "brokenVendorLoaderTargets": 1,
-    "vendorRuntimePolicyFindings": 2,
-    "provenanceCompleteVendorRuntimeReferences": 1,
+    "brokenVendorLoaderTargets": 0,
+    "vendorRuntimePolicyFindings": 0,
+    "provenanceCompleteVendorRuntimeReferences": 0,
     "undiciManifestMismatch": false,
-    "undiciLoaderTargetMissing": true,
-    "undiciOptionalPeerUndeclared": true,
-    "externalPeerDependencies": 2,
+    "undiciLoaderTargetMissing": false,
+    "undiciOptionalPeerUndeclared": false,
+    "externalPeerDependencies": 3,
     "internalizedPeerCandidates": 2,
     "vendorIncludedByPackageAllowlist": true,
     "structuralErrors": 0
@@ -49,85 +49,10 @@
     "note": "The files allowlist is not tarball evidence. Verify with npm pack --dry-run and a consumer-install test."
   },
   "runtime": {
-    "vendorNodeModulesReferences": [
-      {
-        "path": "src/web/dom-realtime.js",
-        "line": 13,
-        "specifier": "../../vendor/node_modules/@webqit/realdom/src/index.js",
-        "targetPath": "vendor/node_modules/@webqit/realdom/src/index.js",
-        "targetExists": true,
-        "excerpt": "const REALDOM_MODULE = '../../vendor/node_modules/@webqit/realdom/src/index.js';",
-        "packageName": "@webqit/realdom",
-        "manifestRecordPresent": true,
-        "manifestStatus": "vendored-and-loaded",
-        "installedPackageVersion": "2.1.40",
-        "packageLicense": "MIT",
-        "packageRepository": "git+https://github.com/webqit/realdom.git",
-        "lockVersion": "2.1.40",
-        "dependencyClosure": [
-          {
-            "name": "@webqit/realdom",
-            "version": "2.1.40",
-            "license": "MIT",
-            "repository": "git+https://github.com/webqit/realdom.git",
-            "lockIntegrity": "sha512-eDxUPQAJA3h3e1LfyrOrLQI1eM1p5g47dQuww0CFDgXv6tF9ZUQ9H8nJpT7K/kFxoIDHrs5rlk4bC73OrAmEmQ==",
-            "manifestRecordPresent": true,
-            "manifestStatus": "vendored-and-loaded"
-          },
-          {
-            "name": "@webqit/observer",
-            "version": "3.8.22",
-            "license": "MIT",
-            "repository": "git+https://github.com/webqit/observer.git",
-            "lockIntegrity": "sha512-zBifzm0S/4395qEE5RDAOTHrIiQxVvxqec1O1w8D3Zz1E++oHEKtTDs1gVkJLFstQZGyKekxKKY3DCSf4e4IKQ==",
-            "manifestRecordPresent": true,
-            "manifestStatus": "vendored-npm"
-          },
-          {
-            "name": "@webqit/util",
-            "version": "0.8.19",
-            "license": "MIT",
-            "repository": "git+https://github.com/webqit/util.git",
-            "lockIntegrity": "sha512-mQt4a+Yui3VpcW/0OXzWMEqOoiRIyMeGpgZsYaGAxE02Upk3dkIhk028/PnoGRHPidonyHwarM/yrCy4gow+8w==",
-            "manifestRecordPresent": true,
-            "manifestStatus": "vendored-npm"
-          }
-        ],
-        "provenanceComplete": true,
-        "policyStatus": "production-policy-violation-vendor-staging-runtime-reference"
-      },
-      {
-        "path": "src/web/http-adapters.js",
-        "line": 8,
-        "specifier": "../../vendor/node_modules/undici/index.js",
-        "targetPath": "vendor/node_modules/undici/index.js",
-        "targetExists": false,
-        "excerpt": "const undiciSpecifier = \"../../vendor/node_modules/undici/index.js\";",
-        "packageName": "undici",
-        "manifestRecordPresent": true,
-        "manifestStatus": "unresolved-loader-target",
-        "installedPackageVersion": null,
-        "packageLicense": null,
-        "packageRepository": null,
-        "lockVersion": null,
-        "dependencyClosure": [
-          {
-            "name": "undici",
-            "version": null,
-            "license": null,
-            "repository": null,
-            "lockIntegrity": null,
-            "manifestRecordPresent": true,
-            "manifestStatus": "unresolved-loader-target"
-          }
-        ],
-        "provenanceComplete": false,
-        "policyStatus": "unresolved-loader-target"
-      }
-    ],
+    "vendorNodeModulesReferences": [],
     "unregisteredVendorReferences": [],
     "unregisteredVendorPackages": [],
-    "status": "unresolved-loader-targets-present",
+    "status": "no-static-text-matches",
     "limitations": [
       "The scan finds literal vendor/node_modules text in JavaScript and TypeScript source; it does not prove runtime reachability.",
       "Computed loaders without a literal path require separate dependency-graph or manual evidence.",
@@ -135,11 +60,11 @@
     ]
   },
   "undici": {
-    "manifestStatus": "unresolved-loader-target",
+    "manifestStatus": "optional-peer-provider",
     "declaredInVendorPackage": false,
     "presentInVendorLock": false,
     "trackedEntryExists": false,
-    "optionalPeerDeclared": false,
+    "optionalPeerDeclared": true,
     "fallbackCallSites": [
       "src/web/fetch-http.js",
       "src/web/websocket.js"
@@ -159,6 +84,13 @@
       "manifestStatus": "internalized",
       "internalizedCandidate": true,
       "disposition": "review-for-obsolete-peer-declaration"
+    },
+    {
+      "name": "undici",
+      "range": "^5.28.5",
+      "manifestStatus": "optional-peer-provider",
+      "internalizedCandidate": false,
+      "disposition": "retain-pending-contract-review"
     }
   ],
   "vendorPackages": [
@@ -169,13 +101,13 @@
       "license": "MIT",
       "upstream": "https://github.com/nodejs/undici",
       "upstreamCommit": null,
-      "status": "unresolved-loader-target",
+      "status": "optional-peer-provider",
       "usedBy": [
         "src/web/http-adapters.js",
         "src/web/fetch-http.js",
         "src/web/websocket.js"
       ],
-      "notes": "A literal loader in src/web/http-adapters.js targets vendor/node_modules/undici/index.js, but that file is absent from the tracked tree, vendor/package.json and vendor/package-lock.json. Native Fetch is preferred, but fetch-http.js and websocket.js call this fallback when host capabilities are missing. The fallback is not declared as an optional peer in the root package manifest. The recorded 6.21.3 version has no matching local package or lockfile integrity evidence; treat this as an unresolved compatibility gap, not a vendored implementation."
+      "notes": "Undici is not bundled or loaded from vendor/node_modules. CrossJS declares undici@^5.28.5 as an optional peer provider and loads it lazily by package specifier only on Node when host APIs are missing. Consumers requiring the Node 18/20 WebSocket fallback must supply the peer. No local tarball or lock integrity is claimed."
     },
     {
       "name": "webgpu",
@@ -308,9 +240,12 @@
       "license": "MIT",
       "upstream": "https://github.com/ConvergentMachines/delta-api",
       "upstreamCommit": "c06c3fad1c46606b88decb6412ffdb54330a97e0",
-      "status": "vendored-npm",
-      "usedBy": [],
-      "notes": "Installed under vendor/node_modules as an npm package; upstream commit c06c3fad1c46606b88decb6412ffdb54330a97e0 is pinned in this manifest. Runtime dependency closure is recorded in vendor/package-lock.json. Kept as a dependency for incremental internalization; remove the npm package only after its source and required dependency closure have been internalized and tested."
+      "status": "source-internalized-runtime-closure; staging-copy-retained",
+      "usedBy": [
+        "src/web/vendor/@webqit/observer/**",
+        "src/web/vendor/@webqit/realdom/src/realtime/DOMLiveResult.js"
+      ],
+      "notes": "The runtime source closure required by internalized RealDOM 2.1.40 is copied under src/web/vendor/@webqit/observer with its MIT license and exact npm tarball integrity recorded in UPSTREAM.json. The vendor/node_modules package remains staging-only; its package provenance record retains the historical upstream commit."
     },
     {
       "name": "reflex-js",
@@ -341,11 +276,12 @@
       "license": "MIT",
       "upstream": "https://github.com/webqit/realdom",
       "upstreamCommit": null,
-      "status": "vendored-and-loaded",
+      "status": "source-internalized; staging-copy-retained",
       "usedBy": [
-        "src/web/dom-realtime.js"
+        "src/web/dom-realtime.js",
+        "src/web/vendor/@webqit/realdom/**"
       ],
-      "notes": "Loaded lazily by src/web/dom-realtime.js from vendor/node_modules. Exact npm package version and tarball integrity are pinned in vendor/package-lock.json; no upstream Git commit SHA is currently recorded. Depends on @webqit/observer@^3.8.22 (recorded as delta-api) and @webqit/util@^0.8.19 (recorded separately). This remains a production runtime dependency pending source internalization and dependency-closure validation."
+      "notes": "RealDOM 2.1.40 runtime source is internalized under src/web/vendor/@webqit/realdom with its observer/util source closure, upstream MIT license, CROSSJS-PATCHES.md and exact npm tarball integrity recorded in UPSTREAM.json. src/web/dom-realtime.js imports the CrossJS-owned source path. The original npm package remains in vendor/node_modules only as a staging copy; it is not a production loader target."
     },
     {
       "name": "util",
@@ -354,12 +290,13 @@
       "license": "MIT",
       "upstream": "https://github.com/webqit/util",
       "upstreamCommit": null,
-      "status": "vendored-npm",
+      "status": "source-internalized-runtime-closure; staging-copy-retained",
       "usedBy": [
-        "vendor/node_modules/@webqit/realdom",
-        "vendor/node_modules/@webqit/observer"
+        "src/web/vendor/@webqit/util/arr/**",
+        "src/web/vendor/@webqit/util/js/**",
+        "src/web/vendor/@webqit/util/obj/**"
       ],
-      "notes": "Transitive runtime dependency of @webqit/realdom and @webqit/observer. Exact npm package version and tarball integrity are pinned in vendor/package-lock.json; no upstream Git commit SHA is currently recorded. Source is not yet internalized."
+      "notes": "The arr, js and obj source directories required by internalized RealDOM 2.1.40 and its observer closure are copied under src/web/vendor/@webqit/util with the MIT license and exact npm tarball integrity recorded in UPSTREAM.json. The vendor/node_modules package remains staging-only."
     },
     {
       "name": "js-pytorch",
