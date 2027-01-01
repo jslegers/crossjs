@@ -96,6 +96,17 @@ The generated `PROPOSAL.md` embeds both `contract.ts` and `profile-validation.mj
 - **Not executed:** generator tests, profile-validator tests and TypeScript compilation. The source draft remains on `main`; no repository execution environment was available in this review session. No test or typecheck pass is claimed.
 - **Compiler observation:** the repository's existing TypeScript test script invokes TypeScript 5.9.3 through `npx`, but does not include this draft's `contract.ts`.
 
+## Unresolved design questions
+
+These questions are intentionally not guessed or silently decided by the review:
+
+1. **Evidence source-class naming:** distinguish static source inspection from runtime observation, either by renaming the source class or by explicitly constraining its meaning.
+2. **`usesShared` semantics:** decide whether the field is asserted and cross-validated or derived from the dependency graph.
+3. **Fixture/evidence URI policy:** choose repository-relative fixture paths with containment checks plus separately typed immutable external evidence, or a controlled immutable artifact store.
+4. **Claim status/verification matrix:** define permitted combinations and required fields, or separate claim disposition from evidence-verification state.
+5. **Numeric comparison semantics:** define tolerance combination and exceptional-value rules per dtype, or reference versioned executable comparator policies.
+6. **Reuse review thresholds:** define minimum SBOM/dependency-closure and redistribution/patent evidence, or keep source reuse disabled pending a maintainer-approved checklist.
+
 ## Recommended next sequence
 
 1. Resolve the schema vocabulary and status-specific claim semantics.
