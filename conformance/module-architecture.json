@@ -89,6 +89,51 @@
       "layer": null,
       "classification": "unclassified",
       "confidence": "none"
+    },
+    {
+      "id": "future-compat",
+      "prefix": "src/compat/",
+      "role": "runtime",
+      "layer": "compat",
+      "classification": "provisional",
+      "confidence": "low",
+      "rationale": "Reserved target root; classification is provisional until module contracts and ownership are audited."
+    },
+    {
+      "id": "future-foundation",
+      "prefix": "src/foundation/",
+      "role": "runtime",
+      "layer": "foundation",
+      "classification": "provisional",
+      "confidence": "low",
+      "rationale": "Reserved target root; classification is provisional until module contracts and ownership are audited."
+    },
+    {
+      "id": "future-domain",
+      "prefix": "src/domain/",
+      "role": "runtime",
+      "layer": "domain",
+      "classification": "provisional",
+      "confidence": "low",
+      "rationale": "Reserved target root; classification is provisional until module contracts and ownership are audited."
+    },
+    {
+      "id": "future-interoperability",
+      "prefix": "src/interoperability/",
+      "role": "runtime",
+      "layer": "interoperability",
+      "classification": "provisional",
+      "confidence": "low",
+      "rationale": "Reserved target root; classification is provisional until module contracts and ownership are audited."
+    },
+    {
+      "id": "future-ecosystems",
+      "prefix": "src/ecosystems/",
+      "role": "runtime",
+      "layer": "ecosystems",
+      "classification": "provisional",
+      "confidence": "low",
+      "rationale": "Reserved target root; classification is provisional until module contracts and ownership are audited."
     }
   ],
   "roleRules": [
