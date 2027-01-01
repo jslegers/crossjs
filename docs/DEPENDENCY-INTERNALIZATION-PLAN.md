@@ -143,7 +143,7 @@ The provider packaging verifier is `scripts/verify-provider-packaging.cjs`. The 
 - The RealDOM development staging package copies are absent from the package file list.
 - WebRTC and Dawn provider manifests are present.
 - The host Dawn binary exists, has the manifest-declared byte size and SHA-256, and is included in the package file list.
-- On Node 20+, the host WebRTC Node-API artifact exists and is included with the expected size.
+- On Node 20+, the host WebRTC Node-API artifact exists, matches the manifest-declared size and SHA-256, and is included in the package file list.
 
 The verifier and CI wiring are committed, but acceptance requires a successful exact-head CI run. The manifests describe eight WebRTC targets and five Dawn targets; the current CI check verifies the host artifacts it downloads on the Linux Node matrix, not every platform artifact. Full matrix artifact presence/loadability and unsupported-platform absence behavior remain open.
 
