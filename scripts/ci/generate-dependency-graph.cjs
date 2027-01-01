@@ -184,6 +184,24 @@ function tokenizeForDynamicLoads(source) {
   }
   return tokens;
 }
+function reExportSpecifiers(source) {
+  const tokens = tokenizeForDynamicLoads(source), specifiers = new Set();
+  for (let index = 0; index < tokens.length; index++) {
+    const token = tokens[index];
+    if (token.type !== 'identifier' || token.value !== 'export' ||
+        !['{', '*'].includes(tokens[index + 1]?.value)) continue;
+    for (let cursor = index + 2; cursor < Math.min(tokens.length, index + 82); cursor++) {
+      const current = tokens[cursor];
+      if (current.value === 'from' && tokens[cursor + 1]?.type === 'string') {
+        specifiers.add(tokens[cursor + 1].value);
+        break;
+      }
+      if (current.value === ';' || current.value === 'export' || current.value === 'import' ||
+          current.line > token.line + 20) break;
+    }
+  }
+  return specifiers;
+}
 function computedLoadSites(source, file) {
   const tokens = tokenizeForDynamicLoads(source), sites = [];
   for (let index = 0; index < tokens.length; index++) {
@@ -261,9 +279,11 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
     generated: generatedMarker(sources.get(file) || '') || !!generatedOutputFor(file) }));
   const edges = [], unresolved = [], patterns = [], rootRelativeUrls = [];
   for (const [from, input] of Object.entries(metafile.inputs || {})) {
+    const reExports = reExportSpecifiers(sources.get(from) || '');
     for (const item of input.imports || []) {
+      const edgeKind = item.kind === 'import-statement' && reExports.has(item.path) ? 're-export' : item.kind;
       const result = classifySpecifier(from, item.path, fileSet, packageJson, packageMetadata);
-      const edge = { from, specifier: item.path, kind: item.kind, original: item.original || item.path,
+      const edge = { from, specifier: item.path, kind: edgeKind, originalKind: edgeKind === item.kind ? undefined : item.kind, original: item.original || item.path,
         status: result.status, category: result.category, to: result.target || undefined,
         generator: result.generator, package: result.package, platform: result.platform,
         fromPlatform: platformOf(from), fromRole: roleOf(from), toPlatform: result.target ? platformOf(result.target) : result.platform,
@@ -314,6 +334,7 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
     platformBoundaryCandidates, platformAdapterEdges,
     summary: { files: nodes.length, edges: edges.length,
       staticImports: edges.filter(edge => edge.kind === 'import-statement').length,
+      reExports: edges.filter(edge => edge.kind === 're-export').length,
       requireCalls: edges.filter(edge => edge.kind === 'require-call').length,
       dynamicImports: edges.filter(edge => edge.kind === 'dynamic-import').length,
       unresolvedSites: unresolved.length,
@@ -398,5 +419,5 @@ async function main() {
 }
 if (require.main === module) main().catch(error => { console.error(error && error.stack || error); process.exitCode = 1; });
 module.exports = { trackedJavaScriptFiles, platformOf, isVendor, generatedMarker, resolveRelative,
-  tokenizeForDynamicLoads, computedLoadSites, stronglyConnectedComponents, classifySpecifier,
+  tokenizeForDynamicLoads, reExportSpecifiers, computedLoadSites, stronglyConnectedComponents, classifySpecifier,
   buildGraph, renderMarkdown, generate };
