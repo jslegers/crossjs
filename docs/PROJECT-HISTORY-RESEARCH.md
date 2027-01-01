@@ -17,13 +17,13 @@ The snapshot spans 2026-12-29T00:55:47Z to 2027-01-01T18:36:19Z. The development
 ### Evidence archive
 
 - Complete main baseline commit messages: conformance/history/commit-history-main-001.json, commit-history-main-002.json and commit-history-main-003.json (4328 records).
-- Shared development branch delta: conformance/history/commit-history-dev-after-main-2027-01-01.json (353 additional records after the main baseline).
+- Shared development branch delta: conformance/history/commit-history-dev-after-main-2027-01-01.json (353 additional records after the main baseline).\n- Current repository refs: conformance/history/repository-refs-2027-01-01.json (2 branches, 0 tags, 0 releases at capture).
 - Complete PR descriptions and metadata: conformance/history/pull-request-history.json (197 records).
 - Selected discussions: conformance/history/key-pull-request-discussions.json (88 records across 5 PRs).
 - Curated synthesis: conformance/project-history.json, conformance/project-decisions.json and conformance/ai-development-research.json.
 - Baseline snapshots of the existing decision log and audit catalog: conformance/history/decision-log-snapshot-2027-01-01.json and conformance/history/audit-catalog-snapshot-2027-01-01.json.
 
-This is a snapshot, not yet a complete archive of every branch, tag, release, issue discussion or PR review.
+This is a point-in-time snapshot, not a complete historical archive of deleted or abandoned refs, issue discussions or every PR review.
 
 ## 2. Commit-message analysis
 
@@ -599,7 +599,7 @@ The four-layer architecture (data/memory, numerical compute, ML interoperability
 
 ## 10. Research limitations and confidence
 
-- The main-branch commit archive is complete for the captured 4,328-record baseline. A 353-record development-branch delta is captured through d700c3f233664a128ec2f071ebd5c54f1aa9367d (2027-01-01T18:36:19Z); its own archive-creation commit and later commits are not included. Other branches, tags and releases are not yet archived.
+- The main-branch commit archive is complete for the captured 4,328-record baseline. A 353-record development-branch delta is captured through d700c3f233664a128ec2f071ebd5c54f1aa9367d (2027-01-01T18:36:19Z); its own archive-creation commit and later commits are not included. The current-ref snapshot records 2 branches, 0 tags and 0 releases; deleted or abandoned refs are not recoverable from that point-in-time inventory.
 - All 197 PR descriptions are archived; complete discussion timelines are currently captured only for selected PRs #196, #195, #193, #155 and #197.
 - Historical phases are a first-pass synthesis. Commit-level attribution and decision mapping remain to be completed.
 - A merged PR proves integration, not that every proposal in its body became a permanent architectural rule.
