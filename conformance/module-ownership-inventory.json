@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:38:13.912Z",
+  "generatedAt": "2027-01-01T22:39:14.277Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "bfe56b8c1dc36dd849df012fc04ca535e5b5226e",
@@ -977,7 +977,24 @@
       "bytes": 787,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides explicit unavailable browser/worker facades for Node async_hooks resources, async-local storage and hook operations.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/async_hooks-browser.cjs",
+        "src/node/async_hooks-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/async_hooks-browser.mjs",
@@ -985,7 +1002,24 @@
       "bytes": 924,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides explicit unavailable browser/worker facades for Node async_hooks resources, async-local storage and hook operations.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/async_hooks-browser.mjs",
+        "src/node/async_hooks-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/async_hooks.cjs",
@@ -1891,7 +1925,24 @@
       "bytes": 967,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides explicit unavailable browser/worker facades for Node child-process APIs; it never emulates a shell or executes package code.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/child_process-browser.cjs",
+        "src/node/child_process-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/child_process-browser.mjs",
@@ -1899,7 +1950,24 @@
       "bytes": 1152,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides explicit unavailable browser/worker facades for Node child-process APIs; it never emulates a shell or executes package code.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/child_process-browser.mjs",
+        "src/node/child_process-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/child_process.cjs",
@@ -1949,7 +2017,24 @@
       "bytes": 1023,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides explicit unavailable browser/worker facades for Node cluster process-management APIs.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/cluster-browser.cjs",
+        "src/node/cluster-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/cluster-browser.mjs",
@@ -1957,7 +2042,24 @@
       "bytes": 1461,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides explicit unavailable browser/worker facades for Node cluster process-management APIs.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/cluster-browser.mjs",
+        "src/node/cluster-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/cluster.cjs",
@@ -2032,7 +2134,24 @@
       "bytes": 951,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Forwards supported console methods to the host browser/worker console and explicitly rejects Node-only Console/context APIs.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/console-browser.cjs",
+        "src/node/console-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional env ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/console-browser.mjs",
@@ -2040,7 +2159,24 @@
       "bytes": 1441,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Forwards supported console methods to the host browser/worker console and explicitly rejects Node-only Console/context APIs.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/console-browser.mjs",
+        "src/node/console-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional env ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/console.cjs",
@@ -2099,7 +2235,24 @@
       "bytes": 50,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides an intentionally empty constants object for browser/worker Node API compatibility conditions.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/constants-browser.cjs",
+        "src/node/constants-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/constants-browser.mjs",
@@ -2107,7 +2260,24 @@
       "bytes": 63,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides an intentionally empty constants object for browser/worker Node API compatibility conditions.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/constants-browser.mjs",
+        "src/node/constants-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/constants.cjs",
@@ -2216,7 +2386,24 @@
       "bytes": 632,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides explicit unavailable browser/worker facades for UDP datagram socket APIs.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/dgram-browser.cjs",
+        "src/node/dgram-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/dgram-browser.mjs",
@@ -2224,7 +2411,24 @@
       "bytes": 675,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides explicit unavailable browser/worker facades for UDP datagram socket APIs.",
+      "confidence": "Medium. The paired source explicitly defines the browser/worker host boundary and public Node API shape; behavior is intentionally unavailable or host-forwarded, with API import coverage in the Node export suite.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/dgram-browser.mjs",
+        "src/node/dgram-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for the browser/worker-side Node API boundary. Preserve explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported OS/process behavior."
     },
     {
       "path": "src/node/dgram.cjs",
@@ -16848,6 +17052,14 @@
       },
       "generator": "scripts/generate-esm.cjs",
       "limitations": "Native Node built-in passthroughs are assigned to env; portable Node API adapters are assigned to compat. CJS/ESM pairs are mapped only where the generator rule is explicit. Focused API parity, error semantics and browser conditional behavior remain separate test acceptance."
+    },
+    "nodeBrowserFacadeReview": {
+      "reviewed": 12,
+      "owners": {
+        "compat": 10,
+        "env": 2
+      },
+      "limitations": "These are explicit browser/worker condition facades, not Node API implementations. They intentionally report unavailable platform capabilities or forward the host console; full parity is not claimed."
     }
   }
 }
