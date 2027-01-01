@@ -29,11 +29,15 @@ test('confirmed Undici loader remains a visible production-boundary finding', ()
   assert.equal(undici.specifier, '../../vendor/node_modules/undici/index.js');
   assert.equal(undici.targetPath, 'vendor/node_modules/undici/index.js');
   assert.equal(undici.targetExists, false);
-  assert.equal(report.undici.manifestStatus, 'vendored-and-loaded');
+  assert.equal(report.undici.manifestStatus, 'unresolved-loader-target');
   assert.equal(report.undici.declaredInVendorPackage, false);
   assert.equal(report.undici.presentInVendorLock, false);
   assert.equal(report.undici.trackedEntryExists, false);
-  assert.equal(report.summary.undiciManifestMismatch, true);
+  assert.equal(report.undici.optionalPeerDeclared, false);
+  assert.deepEqual(report.undici.fallbackCallSites, ['src/web/fetch-http.js', 'src/web/websocket.js']);
+  assert.equal(report.summary.undiciManifestMismatch, false);
+  assert.equal(report.summary.undiciLoaderTargetMissing, true);
+  assert.equal(report.summary.undiciOptionalPeerUndeclared, true);
 });
 
 test('RealDOM vendor loader is tracked as a runtime dependency but lacks a provenance record', () => {
