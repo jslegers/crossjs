@@ -57,7 +57,11 @@ test('RealDOM runtime closure is source-internalized with upstream licenses and 
   }
   assert.ok(fs.existsSync(path.join(root, 'src/web/vendor/@webqit/realdom/CROSSJS-PATCHES.md')));
   assert.equal(report.vendorPackages.find(record => record.name === 'realdom').status,
-    'source-internalized; staging-copy-retained');
+    'source-internalized; dev-staging-copy-excluded-from-package');
+  assert.equal(report.vendorPackages.find(record => record.name === 'delta-api').status,
+    'source-internalized-runtime-closure; dev-staging-copy-excluded-from-package');
+  assert.equal(report.vendorPackages.find(record => record.name === 'util').status,
+    'source-internalized-runtime-closure; dev-staging-copy-excluded-from-package');
 });
 
 test('internalized RealDOM dependency closure is retained as source, not a production vendor loader', () => {
