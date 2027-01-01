@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:52:43.334Z",
+  "generatedAt": "2027-01-01T22:53:38.094Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -13429,7 +13429,25 @@
       "bytes": 118,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for debug.browser.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/debug.browser.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/debug.cjs",
@@ -13437,7 +13455,25 @@
       "bytes": 73,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements debugging and diagnostic helpers for protobuf reflection.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/debug.cjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/debug.d.ts",
@@ -13445,7 +13481,25 @@
       "bytes": 182,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers debug API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/debug.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/debug.mjs",
@@ -13453,7 +13507,25 @@
       "bytes": 208,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements debugging and diagnostic helpers for protobuf reflection.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/debug.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/descriptor.browser.mjs",
@@ -13461,7 +13533,25 @@
       "bytes": 101,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for descriptor.browser.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/descriptor.browser.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/descriptor.cjs",
@@ -13469,7 +13559,25 @@
       "bytes": 72,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements FileDescriptorSet and descriptor-based reflection extensions.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/descriptor.cjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/descriptor.mjs",
@@ -13477,7 +13585,25 @@
       "bytes": 191,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements FileDescriptorSet and descriptor-based reflection extensions.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/descriptor.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/index.browser.mjs",
@@ -13485,7 +13611,25 @@
       "bytes": 370,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements browser build entrypoint for full protobuf.js runtime.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/index.browser.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/index.cjs",
@@ -13493,7 +13637,25 @@
       "bytes": 63,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS public protobuf.js interop entrypoint by re-exporting the pinned upstream runtime.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/index.cjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/index.mjs",
@@ -13501,7 +13663,25 @@
       "bytes": 461,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements full reflection, parsing, encoding, decoding and service API aggregation.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/index.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained Node ESM bridge using createRequire to load the CommonJS upstream package entrypoint.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/light.browser.mjs",
@@ -13509,7 +13689,25 @@
       "bytes": 346,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for light.browser.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/light.browser.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/light.cjs",
@@ -13517,7 +13715,25 @@
       "bytes": 63,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements light browser protobuf.js runtime bundle.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/light.cjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/light.mjs",
@@ -13525,7 +13741,25 @@
       "bytes": 436,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements light browser protobuf.js runtime bundle.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/light.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/minimal.browser.mjs",
@@ -13533,7 +13767,25 @@
       "bytes": 179,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for minimal.browser.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/minimal.browser.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/minimal.cjs",
@@ -13541,7 +13793,25 @@
       "bytes": 65,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements minimal browser protobuf.js runtime bundle.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/minimal.cjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/minimal.mjs",
@@ -13549,7 +13819,25 @@
       "bytes": 269,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements minimal browser protobuf.js runtime bundle.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/minimal.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/protojson.browser.mjs",
@@ -13557,7 +13845,26 @@
       "bytes": 97,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for protojson.browser.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/protojson.browser.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json",
+        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/protojson.cjs",
@@ -13565,7 +13872,26 @@
       "bytes": 71,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements JSON representation and conversion for Protocol Buffers messages.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/protojson.cjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json",
+        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/protojson.mjs",
@@ -13573,7 +13899,26 @@
       "bytes": 187,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements JSON representation and conversion for Protocol Buffers messages.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/protojson.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json",
+        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/textformat.browser.mjs",
@@ -13581,7 +13926,25 @@
       "bytes": 101,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for textformat.browser.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/textformat.browser.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/textformat.cjs",
@@ -13589,7 +13952,25 @@
       "bytes": 72,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements human-readable text format parser/serializer for Protocol Buffers messages.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/textformat.cjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/textformat.mjs",
@@ -13597,7 +13978,25 @@
       "bytes": 191,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements human-readable text format parser/serializer for Protocol Buffers messages.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/textformat.mjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/debug/index.js",
@@ -13605,7 +14004,25 @@
       "bytes": 2091,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements full reflection, parsing, encoding, decoding and service API aggregation.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/debug/index.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/descriptor.d.ts",
@@ -13613,7 +14030,25 @@
       "bytes": 3233,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers descriptor API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/descriptor.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/descriptor.generated.d.ts",
@@ -13621,7 +14056,25 @@
       "bytes": 9918,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers descriptor.generated API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/descriptor.generated.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/descriptor.js",
@@ -13629,7 +14082,25 @@
       "bytes": 49339,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements FileDescriptorSet and descriptor-based reflection extensions.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/descriptor.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/descriptor/index.d.ts",
@@ -13637,7 +14108,25 @@
       "bytes": 67,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers index API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/descriptor/index.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/descriptor/index.js",
@@ -13645,7 +14134,25 @@
       "bytes": 57,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements full reflection, parsing, encoding, decoding and service API aggregation.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/descriptor/index.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/protojson.d.ts",
@@ -13653,7 +14160,26 @@
       "bytes": 915,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers protojson API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/protojson.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json",
+        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/protojson.generated.d.ts",
@@ -13661,7 +14187,26 @@
       "bytes": 1923,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers protojson.generated API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/protojson.generated.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json",
+        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/protojson.js",
@@ -13669,7 +14214,26 @@
       "bytes": 35750,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements JSON representation and conversion for Protocol Buffers messages.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/protojson.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json",
+        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/textformat.d.ts",
@@ -13677,7 +14241,25 @@
       "bytes": 720,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers textformat API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/textformat.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/textformat.generated.d.ts",
@@ -13685,7 +14267,25 @@
       "bytes": 1149,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers textformat.generated API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/textformat.generated.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/textformat.js",
@@ -13693,7 +14293,25 @@
       "bytes": 42414,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements human-readable text format parser/serializer for Protocol Buffers messages.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/textformat.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/index.d.ts",
@@ -13701,7 +14319,25 @@
       "bytes": 101471,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers index API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/index.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/index.js",
@@ -13709,7 +14345,25 @@
       "bytes": 85,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements full reflection, parsing, encoding, decoding and service API aggregation.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/index.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/light.d.ts",
@@ -13717,7 +14371,25 @@
       "bytes": 55,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers light API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/light.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/light.js",
@@ -13725,7 +14397,25 @@
       "bytes": 91,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements light browser protobuf.js runtime bundle.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/light.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/long-types.d.ts",
@@ -13733,7 +14423,25 @@
       "bytes": 10071,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers long-types API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/long-types.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/long.cjs",
@@ -13741,7 +14449,26 @@
       "bytes": 44220,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements 64-bit integer representation used by Protocol Buffers scalar fields.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/long.cjs",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json",
+        "src/util/protobufjs/upstream/long.LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/long.d.ts",
@@ -13749,7 +14476,26 @@
       "bytes": 61,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers long API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/long.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json",
+        "src/util/protobufjs/upstream/long.LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/minimal.d.ts",
@@ -13757,7 +14503,25 @@
       "bytes": 55,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers minimal API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/minimal.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/minimal.js",
@@ -13765,7 +14529,25 @@
       "bytes": 96,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements minimal browser protobuf.js runtime bundle.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/minimal.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/common.js",
@@ -13773,7 +14555,25 @@
       "bytes": 9559,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements shared runtime helpers and environment abstraction.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/common.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/converter.js",
@@ -13781,7 +14581,25 @@
       "bytes": 14771,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements object-to-message conversion and verification support.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/converter.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/decoder.js",
@@ -13789,7 +14607,25 @@
       "bytes": 11680,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers binary message decoding.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/decoder.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/encoder.js",
@@ -13797,7 +14633,25 @@
       "bytes": 5403,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers binary message encoding.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/encoder.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/enum.js",
@@ -13805,7 +14659,25 @@
       "bytes": 8016,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements reflection and lookup for Protocol Buffers enum definitions.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/enum.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/field.js",
@@ -13813,7 +14685,25 @@
       "bytes": 16192,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements reflection model and validation for Protocol Buffers fields.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/field.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/index-light.js",
@@ -13821,7 +14711,25 @@
       "bytes": 3635,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements lightweight reflection and message construction API aggregation.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/index-light.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/index-minimal.js",
@@ -13829,7 +14737,25 @@
       "bytes": 913,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements minimal message encode/decode API aggregation.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/index-minimal.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/index.js",
@@ -13837,7 +14763,25 @@
       "bytes": 339,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements full reflection, parsing, encoding, decoding and service API aggregation.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/index.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/mapfield.js",
@@ -13845,7 +14789,25 @@
       "bytes": 4902,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements map-field reflection and conversion semantics.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/mapfield.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/message.js",
@@ -13853,7 +14815,25 @@
       "bytes": 3904,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers message reflection and field access.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/message.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/method.js",
@@ -13861,7 +14841,25 @@
       "bytes": 5575,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements RPC method reflection and request/response type binding.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/method.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/namespace.js",
@@ -13869,7 +14867,25 @@
       "bytes": 19666,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements package and namespace reflection.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/namespace.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/object.js",
@@ -13877,7 +14893,25 @@
       "bytes": 12866,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for object.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/object.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/oneof.js",
@@ -13885,7 +14919,25 @@
       "bytes": 6705,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements oneof field grouping and presence semantics.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/oneof.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/parse.js",
@@ -13893,7 +14945,25 @@
       "bytes": 35559,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers .proto source parsing.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/parse.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/reader_buffer.js",
@@ -13901,7 +14971,25 @@
       "bytes": 1839,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements buffer-backed binary reader implementation.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/reader_buffer.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/reader.js",
@@ -13909,7 +14997,25 @@
       "bytes": 26588,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements binary reader primitives and wire-type decoding.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/reader.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/root.js",
@@ -13917,7 +15023,25 @@
       "bytes": 14457,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements root namespace and type lookup.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/root.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/roots.js",
@@ -13925,7 +15049,25 @@
       "bytes": 471,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements predefined common protobuf type roots.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/roots.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/rpc.js",
@@ -13933,7 +15075,25 @@
       "bytes": 1204,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements transport-agnostic RPC service base.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/rpc.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/rpc/service.js",
@@ -13941,7 +15101,25 @@
       "bytes": 4925,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements RPC service reflection and call dispatch.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/rpc/service.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/service.js",
@@ -13949,7 +15127,25 @@
       "bytes": 6394,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements RPC service reflection and call dispatch.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/service.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/tokenize.js",
@@ -13957,7 +15153,25 @@
       "bytes": 13647,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements tokenization of Protocol Buffers schema source.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/tokenize.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/type.js",
@@ -13965,7 +15179,25 @@
       "bytes": 24334,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements message type reflection, field lookup and verification.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/type.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/types.js",
@@ -13973,7 +15205,25 @@
       "bytes": 5535,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers scalar type definitions and wire encodings.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/types.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/typescript.js",
@@ -13981,7 +15231,25 @@
       "bytes": 596,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements TypeScript declaration/code generation helpers.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/typescript.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util.js",
@@ -13989,7 +15257,25 @@
       "bytes": 7646,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements shared protobuf runtime utilities and platform adapters.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/aspromise.d.ts",
@@ -13997,7 +15283,25 @@
       "bytes": 445,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers aspromise API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/aspromise.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/aspromise.js",
@@ -14005,7 +15309,25 @@
       "bytes": 1540,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for aspromise.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/aspromise.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/base64.d.ts",
@@ -14013,7 +15335,25 @@
       "bytes": 1094,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers base64 API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/base64.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/base64.js",
@@ -14021,7 +15361,25 @@
       "bytes": 4047,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for base64.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/base64.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/codegen.d.ts",
@@ -14029,7 +15387,25 @@
       "bytes": 1131,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers codegen API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/codegen.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/codegen.js",
@@ -14037,7 +15413,25 @@
       "bytes": 4341,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for codegen.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/codegen.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/eventemitter.d.ts",
@@ -14045,7 +15439,25 @@
       "bytes": 1333,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers eventemitter API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/eventemitter.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/eventemitter.js",
@@ -14053,7 +15465,25 @@
       "bytes": 2262,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for eventemitter.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/eventemitter.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/fetch.d.ts",
@@ -14061,7 +15491,25 @@
       "bytes": 1598,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers fetch API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/fetch.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/fetch.js",
@@ -14069,7 +15517,25 @@
       "bytes": 3833,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for fetch.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/fetch.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/float.d.ts",
@@ -14077,7 +15543,25 @@
       "bytes": 2543,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers float API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/float.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/float.js",
@@ -14085,7 +15569,25 @@
       "bytes": 11113,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for float.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/float.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/fs.js",
@@ -14093,7 +15595,25 @@
       "bytes": 256,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for fs.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/fs.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/longbits.js",
@@ -14101,7 +15621,25 @@
       "bytes": 5438,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for longbits.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/longbits.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/minimal.js",
@@ -14109,7 +15647,25 @@
       "bytes": 15114,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements minimal browser protobuf.js runtime bundle.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/minimal.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/path.d.ts",
@@ -14117,7 +15673,25 @@
       "bytes": 816,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers path API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/path.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/path.js",
@@ -14125,7 +15699,25 @@
       "bytes": 2946,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for path.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/path.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/patterns.js",
@@ -14133,7 +15725,25 @@
       "bytes": 538,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for patterns.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/patterns.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/pool.d.ts",
@@ -14141,7 +15751,25 @@
       "bytes": 873,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers pool API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/pool.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/pool.js",
@@ -14149,7 +15777,25 @@
       "bytes": 1190,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for pool.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/pool.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/utf8.d.ts",
@@ -14157,7 +15803,25 @@
       "bytes": 734,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares the TypeScript contract for the Protocol Buffers utf8 API; declaration-only, not executable runtime code.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/utf8.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/util/utf8.js",
@@ -14165,7 +15829,25 @@
       "bytes": 4816,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for utf8.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/utf8.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/verifier.js",
@@ -14173,7 +15855,25 @@
       "bytes": 6425,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for verifier.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/verifier.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/wrappers.js",
@@ -14181,7 +15881,25 @@
       "bytes": 3823,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for wrappers.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/wrappers.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/writer_buffer.js",
@@ -14189,7 +15907,25 @@
       "bytes": 2328,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for writer_buffer.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/writer_buffer.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/protobufjs/upstream/src/writer.js",
@@ -14197,7 +15933,25 @@
       "bytes": 20037,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements Protocol Buffers runtime helper or declaration for writer.",
+      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
+      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/writer.js",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
     },
     {
       "path": "src/util/quadtree.cjs",
@@ -23377,6 +25131,17 @@
       ],
       "supportingArtifactsReclassified": 7,
       "limitations": "BigEasy package descriptions, upstream versions/licenses and per-file source paths are now explicit. Filesystem/errno host bridges are assigned to env; the remaining utility and data-structure behavior is assigned to shared. Full dependency closure and per-package consumer tests remain separate acceptance."
+    },
+    "protobufjsInteropReview": {
+      "reviewed": 97,
+      "owner": "interop",
+      "upstream": "protobuf.js (exact source tag/commit not yet recovered)",
+      "licenses": [
+        "protobuf.js BSD-3-Clause",
+        "Long.js MIT",
+        "protojson extension license"
+      ],
+      "limitations": "The full Protocol Buffers reflection/encode/decode/descriptor/JSON/text-format source closure is classified as interop. Exact upstream source tag/commit, package version, dependency closure and complete per-file tests remain unresolved provenance evidence."
     }
   }
 }
