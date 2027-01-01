@@ -58,7 +58,8 @@
       "dependsOn": [
         "core",
         "geometry"
-      ]
+      ],
+      "contract": "Polygon fill, winding, index layout, precision, degeneracy and atomic failure."
     },
     {
       "id": "spatial",
@@ -66,7 +67,8 @@
       "dependsOn": [
         "core",
         "geometry"
-      ]
+      ],
+      "contract": "Conservative bounds, exact versus broad-phase predicates, snapshot consistency, stable ordering and query completeness."
     },
     {
       "id": "scene",
@@ -164,6 +166,12 @@
     "roadmap": "docs/EARTH-ROADMAP.md",
     "discretizationContracts": "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
     "discretizationTypescript": "conformance/earth/discretization-contracts.d.ts",
-    "discretizationDecisions": "conformance/earth/discretization-decisions.json"
+    "discretizationDecisions": "conformance/earth/discretization-decisions.json",
+    "tessellationContracts": "docs/EARTH-TESSELLATION-CONTRACTS.md",
+    "tessellationTypescript": "conformance/earth/tessellation-contracts.d.ts",
+    "tessellationDecisions": "conformance/earth/tessellation-decisions.json",
+    "spatialContracts": "docs/EARTH-SPATIAL-CONTRACTS.md",
+    "spatialTypescript": "conformance/earth/spatial-contracts.d.ts",
+    "spatialDecisions": "conformance/earth/spatial-decisions.json"
   }
 }
