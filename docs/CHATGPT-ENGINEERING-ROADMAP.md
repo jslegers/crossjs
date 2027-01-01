@@ -228,3 +228,9 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 
 
 **Focused runner parity correction:** The focused CI path now delegates to `scripts/run-util-tests.cjs` rather than calling `node --test` directly. This preserves the repository's existing serial per-file execution, timeout and open-handle isolation. The runner accepts only existing flat utility test paths; nested/missing/unsupported inputs fail closed. Added impact-planner and runner validation tests. Exact-head CI for this correction is pending.
+
+### TypeScript signature audit — F-ARCH-025
+
+- Added the missing `NDArray.reverse(axis?: number): NDArray` declaration for the existing negative-stride view operation.
+- Added a positive TypeScript contract fixture. Existing runtime tests already exercise reverse views and storage sharing.
+- No runtime behavior changed. Exact-head TypeScript/CI verification is pending.
