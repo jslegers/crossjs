@@ -200,3 +200,14 @@ test('build-time aliases and bundler helpers are not external package dependenci
   assert.equal(graph.externalPackageSummary.runtimeEdgeCount,0);
   assert.ok(graph.edges.some(x=>x.status==='build-time-alias'&&x.to==='src/util/io/gltf/core.mjs'));
 });
+
+test('manually reviewed computed loaders remain separate from graph-derived edges',()=>{
+  const graph=buildGraph({files:[],sources:new Map(),metafile:{inputs:{}},packageJson:{name:'crossjs'}});
+  assert.equal(graph.manualLoaderObservations.length,1);
+  const item=graph.manualLoaderObservations[0];
+  assert.equal(item.from,'src/web/http-adapters.js');
+  assert.equal(item.target,'vendor/node_modules/undici/index.js');
+  assert.equal(item.fromSourceRole,'runtime');
+  assert.equal(item.targetSourceRole,'vendor-staging');
+  assert.equal(item.status,'manually-confirmed-vendor-runtime-candidate');
+});
