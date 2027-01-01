@@ -7,7 +7,7 @@ This document defines how AI coding agents and maintainers execute normal CrossJ
 - Make AI agents responsible for routine repository investigation, planning, implementation, testing, documentation, and repair.
 - Reduce human involvement in routine coding, review, and bug fixing.
 - Preserve correctness through independent verification and executable evidence.
-- Keep all work on the one shared development branch and one open PR required by [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+- Keep all work on the one shared development branch and at most one open PR required by [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 - Escalate to a human only for consequential ambiguity, architectural/public API decisions, permission boundaries, residual high risk, or release authorization.
 
 ## Standard task lifecycle
@@ -20,7 +20,7 @@ The agent should first inspect the repository and existing behavior. It may reso
 
 ### 2. Inspect and plan
 
-Read the root `AGENTS.md`, `CONTRIBUTING.md`, relevant architecture/compatibility documents, canonical implementation, adjacent tests, package exports, and declarations as applicable. Inspect the active shared branch and PR before editing.
+Read the root `AGENTS.md`, `CONTRIBUTING.md`, [ecosystem-driven compatibility strategy](ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md), relevant architecture/compatibility documents, canonical implementation, adjacent tests, package exports, and declarations as applicable. Inspect the active shared branch and PR before editing.
 
 Produce a short implementation plan internally or in the task/PR notes. Identify affected CommonJS, ESM, Node, browser, type, generated, and documentation surfaces. Keep the patch focused.
 
