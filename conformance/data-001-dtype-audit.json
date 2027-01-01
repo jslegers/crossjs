@@ -2,7 +2,7 @@
   "schema_version": 1,
   "audit_id": "DATA-001",
   "title": "Dtype and numeric-promotion audit",
-  "status": "first-draft",
+  "status": "verified-first-draft",
   "branch": "dev/architecture-audit-quality",
   "pr": 196,
   "scope": [
@@ -178,10 +178,34 @@
     }
   ],
   "verification": {
-    "status": "pending",
+    "status": "passed",
+    "implementation_commit": "a05726d31b3d40c260b293846f646f76af84ebd6",
+    "verified_merge_commit": "321643d6fd811f796d66c2b33369abd3a6c2328e",
+    "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53153541262",
+    "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53153535662",
+    "test_run_ledger_artifact": "test-run-ledger-53153541262-1",
     "tests": [
-      "node --test test/util/storage-column.test.mjs"
+      "test/util/storage-column.test.mjs within full test suite",
+      "generated source and API documentation verification",
+      "TypeScript public contracts",
+      "API-to-test traceability",
+      "browser API parity"
     ],
-    "full_ci": "Pending rerun after generated ESM parity fix."
+    "matrix": [
+      "Node 18",
+      "Node 20",
+      "Node 22",
+      "Node 24",
+      "Chromium",
+      "Firefox",
+      "WebKit",
+      "Edge",
+      "Apache Arrow JS",
+      "PyArrow",
+      "Transformers.js",
+      "Cloudflare Workers",
+      "Node runtime integration"
+    ],
+    "note": "The first CI attempt correctly exposed the stale generated src/util/storage.mjs counterpart; the generated ESM file was synchronized in a follow-up commit and the full CI run above passed."
   }
 }

@@ -88,4 +88,4 @@ The independent NumPy 2.3.5 fixture covers representative dtype-level `can_cast`
 - `conformance/numeric-casting/reference-fixtures.json`: pinned NumPy 2.3.5 dtype-casting cases.
 - `test/util/storage-column.test.mjs`: ESM/CJS parity, promotion and casting tests.
 
-The targeted regression and pairwise promotion tests are included in this draft. Full CI evidence is recorded in the roadmap registry after the commit is verified.
+The targeted regression and pairwise promotion tests are included in this draft. The generated ESM counterpart is synchronized with the CommonJS source. Full CI passed on the PR merge commit (Node 18/20/22/24; generated documentation and declarations; Chromium, Firefox, WebKit and Edge; Node/runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration). API accuracy passed separately. See the roadmap registry and test-run ledger for run evidence.
