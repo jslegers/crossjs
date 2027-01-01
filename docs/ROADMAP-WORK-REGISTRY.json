@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T05:05:00.000Z",
+  "updated_at": "2027-01-01T05:20:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -84,8 +84,8 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-ts022-20270101-0410",
         "claimed_at": "2027-01-01T04:10:00.000Z",
-        "heartbeat_at": "2027-01-01T05:05:00.000Z",
-        "expires_at": "2027-01-01T06:35:00.000Z",
+        "heartbeat_at": "2027-01-01T05:20:00.000Z",
+        "expires_at": "2027-01-01T06:50:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
@@ -106,7 +106,8 @@
           "F-ARCH-025: NDArray.reverse(axis = 0) is present in runtime but absent from types/util.d.ts. Added reverse(axis?: number): NDArray and a positive TypeScript fixture; existing runtime tests already cover negative-stride reverse views and shared storage.",
           "F-ARCH-026: PackedRTree.kNearest(x, y, k, maxDistance?) is implemented and covered by ESM/CommonJS runtime tests but missing from types/util-spatial.d.ts. Added the matching generic declaration and positive TypeScript fixture.",
           "F-ARCH-027: NDArray.toArray() returns a scalar for rank zero and recursively nested arrays for higher ranks, but its declaration was number | number[]. Added recursive NDArrayNestedArray and corrected the return type; positive rank-two TypeScript fixture added.",
-          "F-ARCH-028: TransformPipeline.steps exposed runtime step objects with name/forward/inverse, while the declaration exposed only { name }. Added TransformPipelineStep and a positive TypeScript fixture invoking a step's forward()."
+          "F-ARCH-028: TransformPipeline.steps exposed runtime step objects with name/forward/inverse, while the declaration exposed only { name }. Added TransformPipelineStep and a positive TypeScript fixture invoking a step's forward().",
+          "CI checkpoint on 3b6fa276e29e79baa2ba86ef5da5ef66102390b7: documentation/type gate failed with TS2551 because the first F-ARCH-026 edit had not inserted kNearest into PackedRTree (it was already present on RTree). Corrected the PackedRTree class specifically in 7e1c1e77d733b9f2ba4a3fe6ac97d1ef954cb636; a new exact-head CI run is pending. Failure recorded in the ledger."
         ],
         "changed_paths": [
           "types/index.d.ts",
@@ -123,7 +124,7 @@
           "types/util-spatial.d.ts",
           "types/util-geodesy.d.ts"
         ],
-        "verification": "Root capabilities and Series dtype-option corrections passed exact-head CI 53077539924 and API accuracy 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. F-ARCH-025 through F-ARCH-028 declaration/fixture updates are newer and await exact-head CI. Existing runtime implementations and ESM/CommonJS tests were source-inspected; no local commands were executed.",
+        "verification": "Root capabilities and Series dtype-option corrections passed exact-head CI 53077539924 and API accuracy 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. F-ARCH-025/027/028 remain pending exact-head CI. F-ARCH-026 first failed at the TypeScript gate on 3b6fa276 due to the missing PackedRTree member; corrected declaration is committed and awaits rerun. No runtime behavior changed.",
         "remaining": [
           "Finish source-to-declaration mapping for remaining public root and utility signatures not covered by TS-023/024/025.",
           "Add or refine positive/negative fixtures for any additional confirmed signature gaps.",
