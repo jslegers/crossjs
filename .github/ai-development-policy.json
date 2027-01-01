@@ -4,34 +4,49 @@
   "status": "adopted_as_project_policy",
   "enforcement": {
     "current": "agent_instructions_and_pull_request_process",
-    "automated": "CI failure-queue events are published automatically on tracked workflow failure. Code repair and shared-branch pushes remain agent-owned. Copilot-dependent AI workflows stay disabled; independent review remains manual.",
+    "automated": "Actions may open the shared development PR and publish CI failure-queue events. Code repair and shared-branch pushes remain agent-owned. Actions must not merge, release, or deploy. Independent review remains manual.",
     "note": "This file defines the task contract and completion gates. It does not itself execute checks or create GitHub status checks.",
     "automatedWorkflows": [
-      ".github/workflows/ci-failure-queue.yml"
-    ]
+      ".github/workflows/ci-failure-queue.yml",
+      ".github/workflows/development-lane.yml"
+    ],
+    "actionsPermissions": {
+      "workflowPermissions": "read-write",
+      "mayCreateAndApprovePullRequests": true,
+      "mustNotMergeToProduction": true,
+      "operatingLoop": "docs/AGENT-OPERATING-LOOP.md"
+    }
   },
   "workflow": {
     "productionBranch": "main",
     "sharedDevelopmentBranch": "dev/architecture-audit-quality",
     "maximumOpenDevelopmentPullRequests": 1,
-    "developmentPullRequestNumber": 197,
+    "developmentPullRequestNumber": null,
+    "developmentPullRequestDiscovery": "List open PRs into main from dev/architecture-audit-quality; ensure-development-pr creates one if missing.",
     "prohibitFeatureBranches": true,
     "prohibitParallelDevelopmentPullRequests": true,
     "commitStyle": "small_focused_descriptive_commits",
     "preserveUnrelatedWork": true,
     "forcePushSharedBranch": false,
     "directPushToProduction": false,
+    "agentIntegration": {
+      "pushOnlyToSharedBranch": true,
+      "doNotOpenFeaturePullRequests": true,
+      "relyOnEnsureDevelopmentPrWorkflow": true
+    },
     "parallelAgents": {
       "coordinationArtifact": "docs/ROADMAP-WORK-REGISTRY.json",
       "failureQueueArtifact": "conformance/ci/failure-queue.json",
       "policyDoc": "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+      "operatingLoop": "docs/AGENT-OPERATING-LOOP.md",
       "rules": [
         "One shared development branch and one open development PR.",
         "Claim-before-edit with optimistic concurrency on the registry blob SHA.",
         "Non-overlapping file_scope for concurrent claims; serialize writes on shared paths.",
         "Respect unexpired leases unless force_claim_policy is explicitly authorized.",
         "Before claiming a new roadmap milestone, inspect the CI failure queue and open failure-queue PR comments.",
-        "Open CI failures outrank new P0/P1 roadmap claims that depend on green validation."
+        "Open CI failures outrank new P0/P1 roadmap claims that depend on green validation.",
+        "Push to the shared branch only; never open a second development PR."
       ]
     }
   },
@@ -118,7 +133,7 @@
       },
       {
         "id": "full",
-        "command": "npm run test",
+        "command": "npm test",
         "appliesTo": "cross_cutting_changes_and_pre_release_validation"
       }
     ],
@@ -182,14 +197,16 @@
       "production_data_or_external_side_effects_are_at_risk"
     ],
     "automated": false,
-    "automationBoundary": "Failure-queue events are published automatically. Diagnosis and code repair remain with development agents using the failure queue and ci-failure-diagnosis prompt; shared-branch pushes stay agent-owned."
+    "automationBoundary": "Failure-queue events and development-lane PR ensure are automated. Diagnosis and code repair remain with development agents; shared-branch pushes stay agent-owned; merge stays human."
   },
   "security": {
     "leastPrivilege": true,
     "neverCommitSecrets": true,
     "noUnapprovedProductionActions": true,
     "noUnreviewedDependencyAddition": true,
-    "untrustedPullRequestCodeMustNotReceiveWriteSecrets": true
+    "untrustedPullRequestCodeMustNotReceiveWriteSecrets": true,
+    "actionsMayCreateDevelopmentLanePrOnly": true,
+    "actionsMustNotMergeToMain": true
   },
   "humanEscalation": {
     "requiredFor": [
@@ -242,7 +259,8 @@
       "never-report-unexecuted-or-incomplete-validation-as-passed",
       "preserve-unrelated-work-and-record-evidence",
       "stop-and-escalate-for-consequential-ambiguity-or-unresolved-high-risk",
-      "drain-or-claim-open-ci-failure-queue-before-new-p0-p1-milestones"
+      "drain-or-claim-open-ci-failure-queue-before-new-p0-p1-milestones",
+      "push-only-to-shared-branch-rely-on-ensure-development-pr"
     ],
     "adaptiveReview": {
       "enabled": true,
