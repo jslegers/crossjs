@@ -8,7 +8,7 @@ This layer supplies small value and protocol building blocks shared by higher-le
 
 | Family | First-draft choice | Observable contract | Implementation freedom / open work |
 |---|---|---|---|
-| Algebraic values | some, none, ok, err, variant, UNIT | Explicit discriminants; some(undefined) differs from none; Result preserves arbitrary error values; combinators validate callback results | Frozen records are sufficient; classes or symbols may be reconsidered if cross-realm needs emerge |
+| Algebraic values | Option, Result, Variant, UNIT | Explicit discriminants; Option.some(undefined) differs from none; Result preserves arbitrary error values; combinators validate callback results | Frozen records are sufficient; classes or symbols may be reconsidered if cross-realm needs emerge |
 | Byte memory | ByteSpan | Byte offset/length preserved; borrowing is default; copying is explicit; slices are bounded views | Backing storage is a Uint8Array view; shared memory does not imply synchronization or immutability |
 | Validity bits | BitSet | Bounds-checked indexing, count, boolean algebra and packed byte export | Uint32Array words; independent from current byte-per-element Column masks |
 | Index descriptors | Range, Slice, Interval | Range is half-open; Slice uses Python-like omitted/negative bounds; Interval endpoint closure is explicit | Normalized descriptors do not dictate downstream array layout |

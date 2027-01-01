@@ -3,23 +3,26 @@ const module = { exports: {} };
 (function (module, exports) {
 const UNIT = Object.freeze({ kind: 'unit' });
 const NONE = Object.freeze({ kind: 'option', isSome: false });
-function some(value) { return Object.freeze({ kind: 'option', isSome: true, value }); }
-function none() { return NONE; }
+function optionSome(value) { return Object.freeze({ kind: 'option', isSome: true, value }); }
+function optionNone() { return NONE; }
 function isOption(x) { return !!x && x.kind === 'option' && typeof x.isSome === 'boolean'; }
-function optionMap(x, fn) { assertOption(x); if (typeof fn !== 'function') throw new TypeError('fn must be a function'); return x.isSome ? some(fn(x.value)) : NONE; }
+function optionMap(x, fn) { assertOption(x); if (typeof fn !== 'function') throw new TypeError('fn must be a function'); return x.isSome ? optionSome(fn(x.value)) : NONE; }
 function optionFlatMap(x, fn) { assertOption(x); if (typeof fn !== 'function') throw new TypeError('fn must be a function'); if (!x.isSome) return NONE; const y = fn(x.value); assertOption(y); return y; }
 function optionOrElse(x, fallback) { assertOption(x); return x.isSome ? x.value : (typeof fallback === 'function' ? fallback() : fallback); }
 function assertOption(x) { if (!isOption(x)) throw new TypeError('expected an Option'); }
-function ok(value) { return Object.freeze({ kind: 'result', isOk: true, value }); }
-function err(error) { return Object.freeze({ kind: 'result', isOk: false, error }); }
+function resultOk(value) { return Object.freeze({ kind: 'result', isOk: true, value }); }
+function resultErr(error) { return Object.freeze({ kind: 'result', isOk: false, error }); }
 function isResult(x) { return !!x && x.kind === 'result' && typeof x.isOk === 'boolean'; }
 function assertResult(x) { if (!isResult(x)) throw new TypeError('expected a Result'); }
-function resultMap(x, fn) { assertResult(x); if (typeof fn !== 'function') throw new TypeError('fn must be a function'); return x.isOk ? ok(fn(x.value)) : x; }
-function resultMapError(x, fn) { assertResult(x); if (typeof fn !== 'function') throw new TypeError('fn must be a function'); return x.isOk ? x : err(fn(x.error)); }
+function resultMap(x, fn) { assertResult(x); if (typeof fn !== 'function') throw new TypeError('fn must be a function'); return x.isOk ? resultOk(fn(x.value)) : x; }
+function resultMapError(x, fn) { assertResult(x); if (typeof fn !== 'function') throw new TypeError('fn must be a function'); return x.isOk ? x : resultErr(fn(x.error)); }
 function resultAndThen(x, fn) { assertResult(x); if (typeof fn !== 'function') throw new TypeError('fn must be a function'); if (!x.isOk) return x; const y = fn(x.value); assertResult(y); return y; }
 function resultUnwrapOr(x, fallback) { assertResult(x); return x.isOk ? x.value : (typeof fallback === 'function' ? fallback(x.error) : fallback); }
 function variant(tag, value) { if (typeof tag !== 'string' || !tag) throw new TypeError('variant tag must be a non-empty string'); return Object.freeze({ kind: 'variant', tag, value }); }
 function isVariant(x, tag) { return !!x && x.kind === 'variant' && typeof x.tag === 'string' && (tag === undefined || tag === x.tag); }
+const Option = Object.freeze({ some: optionSome, none: optionNone, isOption, map: optionMap, flatMap: optionFlatMap, orElse: optionOrElse });
+const Result = Object.freeze({ ok: resultOk, err: resultErr, isResult, map: resultMap, mapError: resultMapError, andThen: resultAndThen, unwrapOr: resultUnwrapOr });
+const Variant = Object.freeze({ of: variant, isVariant });
 
 function bytesOf(source) {
   if (source instanceof ArrayBuffer) return new Uint8Array(source);
@@ -93,9 +96,9 @@ class Interval {
   constructor(start, end, options = {}) { if (typeof start !== 'number' || typeof end !== 'number' || Number.isNaN(start) || Number.isNaN(end) || start > end) throw new TypeError('invalid Interval endpoints'); const closed = options.closed === undefined ? 'both' : options.closed; if (!['both', 'left', 'right', 'neither'].includes(closed)) throw new TypeError('invalid closure'); this.start = start; this.end = end; this.closed = closed; Object.freeze(this); }
   contains(x) { return (x > this.start || (x === this.start && (this.closed === 'both' || this.closed === 'left'))) && (x < this.end || (x === this.end && (this.closed === 'both' || this.closed === 'right'))); }
 }
-const LIMITS = Object.freeze({ int8: [-128,127], uint8: [0,255], int16: [-32768,32767], uint16: [0,65535], int32: [-2147483648,2147483647], uint32: [0,4294967295], float32: [-3.4028234663852886e38,3.4028234663852886e38], float64: [-Number.MAX_VALUE,Number.MAX_VALUE] });
+const LIMITS = Object.freeze({ int8: [-128,127], uint8: [0,255], int16: [-32768,32767], uint16: [0,65535], int32: [-2147483648,2147483647], uint32: [0,4294967295], uint8clamped: [0,255], float32: [-3.4028234663852886e38,3.4028234663852886e38], float64: [-Number.MAX_VALUE,Number.MAX_VALUE] });
 function numericLimits(dtype) { const x = LIMITS[dtype]; if (!x) throw new TypeError('unsupported numeric dtype: ' + dtype); return Object.freeze({ min: x[0], max: x[1] }); }
-function checked(value, dtype) { const x = numericLimits(dtype); if (typeof value !== 'number' || !Number.isFinite(value) || ((dtype.startsWith('int') || dtype.startsWith('uint')) && !Number.isInteger(value)) || value < x.min || value > x.max) return err(new RangeError('value is outside ' + dtype + ' domain')); return ok(dtype === 'float32' ? Math.fround(value) : value); }
+function checked(value, dtype) { const x = numericLimits(dtype); if (typeof value !== 'number' || !Number.isFinite(value) || ((dtype.startsWith('int') || dtype.startsWith('uint')) && !Number.isInteger(value)) || value < x.min || value > x.max) return resultErr(new RangeError('value is outside ' + dtype + ' domain')); return resultOk(dtype === 'float32' ? Math.fround(value) : value); }
 function checkedBinary(a, b, dtype, fn) { const x = checked(a, dtype), y = checked(b, dtype); if (!x.isOk) return x; if (!y.isOk) return y; return checked(fn(x.value, y.value), dtype); }
 function checkedAdd(a,b,dtype='int32') { return checkedBinary(a,b,dtype,(x,y)=>x+y); }
 function checkedSubtract(a,b,dtype='int32') { return checkedBinary(a,b,dtype,(x,y)=>x-y); }
@@ -109,8 +112,8 @@ function *zipIterables(...iterables) {
   try { while (its.length) { const row = []; for (const it of its) { const next = it.next(); if (next.done) { done = true; return; } row.push(next.value); } yield row; } }
   finally { for (const it of its) { try { closeIterator(it); } catch (e) { if (!done) throw e; } } }
 }
-module.exports = { UNIT, some, none, isOption, optionMap, optionFlatMap, optionOrElse, ok, err, isResult, resultMap, resultMapError, resultAndThen, resultUnwrapOr, variant, isVariant, ByteSpan, BitSet, Range, Slice, Interval, numericLimits, checkedCast, checkedAdd, checkedSubtract, checkedMultiply, enumerate, zipIterables, closeIterator };
+module.exports = { UNIT, Option, Result, Variant, optionSome, optionNone, isOption, optionMap, optionFlatMap, optionOrElse, resultOk, resultErr, isResult, resultMap, resultMapError, resultAndThen, resultUnwrapOr, variant, isVariant, ByteSpan, BitSet, Range, Slice, Interval, numericLimits, checkedCast, checkedAdd, checkedSubtract, checkedMultiply, enumerate, zipIterables, closeIterator };
 })(module, module.exports);
 
 export default module.exports;
-export const { UNIT, some, none, isOption, optionMap, optionFlatMap, optionOrElse, ok, err, isResult, resultMap, resultMapError, resultAndThen, resultUnwrapOr, variant, isVariant, ByteSpan, BitSet, Range, Slice, Interval, numericLimits, checkedCast, checkedAdd, checkedSubtract, checkedMultiply, enumerate, zipIterables, closeIterator } = module.exports;
+export const { UNIT, Option, Result, Variant, optionSome, optionNone, isOption, optionMap, optionFlatMap, optionOrElse, resultOk, resultErr, isResult, resultMap, resultMapError, resultAndThen, resultUnwrapOr, variant, isVariant, ByteSpan, BitSet, Range, Slice, Interval, numericLimits, checkedCast, checkedAdd, checkedSubtract, checkedMultiply, enumerate, zipIterables, closeIterator } = module.exports;

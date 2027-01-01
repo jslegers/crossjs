@@ -8,19 +8,22 @@ export interface Variant<Tag extends string = string, Value = unknown> {
   readonly kind: 'variant'; readonly tag: Tag; readonly value: Value;
 }
 export declare const UNIT: Readonly<{ kind: 'unit' }>;
-export declare function some<T>(value: T): Option<T>;
-export declare function none<T = never>(): Option<T>;
+export declare const Option: Readonly<{ some: <T>(value: T) => Option<T>; none: <T = never>() => Option<T>; isOption: (value: unknown) => value is Option<unknown>; map: typeof optionMap; flatMap: typeof optionFlatMap; orElse: typeof optionOrElse }>;
+export declare function optionSome<T>(value: T): Option<T>;
+export declare function optionNone<T = never>(): Option<T>;
 export declare function isOption(value: unknown): value is Option<unknown>;
 export declare function optionMap<T, U>(value: Option<T>, fn: (value: T) => U): Option<U>;
 export declare function optionFlatMap<T, U>(value: Option<T>, fn: (value: T) => Option<U>): Option<U>;
 export declare function optionOrElse<T, U>(value: Option<T>, fallback: U | (() => U)): T | U;
-export declare function ok<T>(value: T): Result<T, never>;
-export declare function err<E = unknown>(error: E): Result<never, E>;
+export declare const Result: Readonly<{ ok: typeof resultOk; err: typeof resultErr; isResult: typeof isResult; map: typeof resultMap; mapError: typeof resultMapError; andThen: typeof resultAndThen; unwrapOr: typeof resultUnwrapOr }>;
+export declare function resultOk<T>(value: T): Result<T, never>;
+export declare function resultErr<E = unknown>(error: E): Result<never, E>;
 export declare function isResult(value: unknown): value is Result<unknown, unknown>;
 export declare function resultMap<T, U, E>(value: Result<T, E>, fn: (value: T) => U): Result<U, E>;
 export declare function resultMapError<T, E, F>(value: Result<T, E>, fn: (error: E) => F): Result<T, F>;
 export declare function resultAndThen<T, U, E, F>(value: Result<T, E>, fn: (value: T) => Result<U, F>): Result<U, E | F>;
 export declare function resultUnwrapOr<T, E, U>(value: Result<T, E>, fallback: U | ((error: E) => U)): T | U;
+export declare const Variant: Readonly<{ of: typeof variant; isVariant: typeof isVariant }>;
 export declare function variant<Tag extends string, T>(tag: Tag, value: T): Variant<Tag, T>;
 export declare function isVariant<Tag extends string>(value: unknown, tag?: Tag): value is Variant<Tag, unknown>;
 export declare class ByteSpan {
@@ -62,7 +65,7 @@ export declare class Interval {
   readonly start: number; readonly end: number; readonly closed: 'both' | 'left' | 'right' | 'neither';
   contains(value: number): boolean;
 }
-export type NumericDType = 'int8' | 'uint8' | 'int16' | 'uint16' | 'int32' | 'uint32' | 'float32' | 'float64';
+export type NumericDType = 'int8' | 'uint8' | 'int16' | 'uint16' | 'int32' | 'uint32' | 'uint8clamped' | 'float32' | 'float64';
 export declare function numericLimits(dtype: NumericDType): Readonly<{ min: number; max: number }>;
 export declare function checkedCast(value: number, dtype: NumericDType): Result<number, RangeError>;
 export declare function checkedAdd(a: number, b: number, dtype?: NumericDType): Result<number, RangeError>;
@@ -72,8 +75,8 @@ export declare function enumerate<T>(iterable: Iterable<T>, start?: number): Ite
 export declare function zipIterables<T extends unknown[]>(...iterables: { [K in keyof T]: Iterable<T[K]> }): IterableIterator<T>;
 export declare function closeIterator<T>(iterator: Iterator<T>): IteratorResult<T> | undefined;
 export default {
-  UNIT, some, none, isOption, optionMap, optionFlatMap, optionOrElse,
-  ok, err, isResult, resultMap, resultMapError, resultAndThen, resultUnwrapOr,
+  UNIT, Option, Result, Variant, optionSome, optionNone, isOption, optionMap, optionFlatMap, optionOrElse,
+  resultOk, resultErr, isResult, resultMap, resultMapError, resultAndThen, resultUnwrapOr,
   variant, isVariant, ByteSpan, BitSet, Range, Slice, Interval,
   numericLimits, checkedCast, checkedAdd, checkedSubtract, checkedMultiply,
   enumerate, zipIterables, closeIterator

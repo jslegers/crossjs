@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as p from '../../../src/util/primitives/index.mjs';
-test('Option distinguishes none from some(undefined)',()=>{assert.equal(p.some(undefined).isSome,true);assert.equal(p.none().isSome,false);assert.equal(p.optionMap(p.some(2),x=>x*3).value,6);assert.equal(p.optionFlatMap(p.some(2),x=>p.some(x+1)).value,3);assert.equal(p.optionOrElse(p.none(),9),9);});
-test('Result preserves arbitrary errors and validates chaining',()=>{const e={code:'x'};assert.equal(p.resultMap(p.err(e),x=>x).error,e);assert.equal(p.resultAndThen(p.ok(2),x=>p.ok(x+1)).value,3);assert.throws(()=>p.resultAndThen(p.ok(1),()=>null),TypeError);});
+import * as p from '../../src/util/primitives/index.mjs';
+test('Option distinguishes none from some(undefined)',()=>{assert.equal(p.Option.some(undefined).isSome,true);assert.equal(p.Option.none().isSome,false);assert.equal(p.optionMap(p.Option.some(2),x=>x*3).value,6);assert.equal(p.optionFlatMap(p.Option.some(2),x=>p.Option.some(x+1)).value,3);assert.equal(p.optionOrElse(p.Option.none(),9),9);});
+test('Result preserves arbitrary errors and validates chaining',()=>{const e={code:'x'};assert.equal(p.resultMap(p.Result.err(e),x=>x).error,e);assert.equal(p.resultAndThen(p.Result.ok(2),x=>p.Result.ok(x+1)).value,3);assert.throws(()=>p.resultAndThen(p.Result.ok(1),()=>null),TypeError);});
 test('Variant has a tagged immutable value',()=>{const x=p.variant('point',{x:1});assert.equal(p.isVariant(x,'point'),true);assert.equal(p.isVariant(x,'line'),false);});
 test('ByteSpan preserves offsets and makes copying explicit',()=>{const a=new Uint8Array([0,1,2,3]);const s=p.ByteSpan.from(a.subarray(1,3));assert.equal(s.byteOffset,1);const c=s.copy();a[1]=8;assert.equal(s.toUint8Array()[0],8);assert.equal(c.toUint8Array()[0],1);});
 test('BitSet bounds and boolean operations',()=>{const x=p.BitSet.allocate(35).set(0).set(31).set(34);assert.equal(x.count(),3);assert.deepEqual([...x.toUint8Array()],[1,0,0,128,4]);assert.equal(x.not().count(),32);assert.throws(()=>x.get(35),RangeError);});
