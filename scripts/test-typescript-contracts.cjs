@@ -99,7 +99,11 @@ function run() {
     '--module', 'ESNext', '--moduleResolution', 'Bundler',
     '--lib', 'ES2022,DOM,DOM.Iterable',
     path.join(root, 'conformance/earth/core-geodesy-contracts.d.ts'),
-    path.join(root, 'conformance/earth/geometry-contracts.d.ts')];
+    path.join(root, 'conformance/earth/geometry-contracts.d.ts'),
+    path.join(root, 'conformance/earth/discretization-contracts.d.ts'),
+    path.join(root, 'conformance/earth/tessellation-contracts.d.ts'),
+    path.join(root, 'conformance/earth/spatial-contracts.d.ts'),
+    path.join(root, 'conformance/earth/contracts.mts')];
   const earthResult = spawnSync(command, earthArgs, { cwd: root, encoding: 'utf8', shell: process.platform === 'win32' });
   if (earthResult.stdout) process.stdout.write(earthResult.stdout);
   if (earthResult.stderr) process.stderr.write(earthResult.stderr);
