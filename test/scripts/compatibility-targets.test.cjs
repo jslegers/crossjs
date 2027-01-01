@@ -49,5 +49,5 @@ test('ecosystem landscape includes Rust and Java candidates without rankings',()
   for(const name of ['Keras','ndarray','GeoTools']) assert.ok(names.includes(name),name);
   assert.ok(byId['rust-ecosystem']);
   assert.ok(byId['java-geospatial']);
-  assert.match(landscape.ranking_policy,/No ranks or scores/);
+  assert.match(landscape.evidence_status,/unranked/);
 });
