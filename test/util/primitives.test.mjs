@@ -29,3 +29,18 @@ test('zip closes iterators already acquired when a later input is invalid',()=>{
   assert.throws(()=>[...p.zipIterables(first, {})],TypeError);
   assert.equal(closed,true);
 });
+test('ByteSpan.from preserves DataView byte windows and explicit copy ownership',()=>{
+  const buffer = new ArrayBuffer(8);
+  const bytes = new Uint8Array(buffer);
+  bytes.set([0,1,2,3,4,5,6,7]);
+  const view = new DataView(buffer, 2, 3);
+  const borrowed = p.ByteSpan.from(view);
+  const owned = p.ByteSpan.from(view, { copy: true });
+  assert.equal(borrowed.byteOffset, 2);
+  assert.equal(borrowed.byteLength, 3);
+  assert.deepEqual([...borrowed.toUint8Array()], [2,3,4]);
+  assert.equal(owned.ownership, 'owned');
+  bytes[2] = 9;
+  assert.equal(borrowed.toUint8Array()[0], 9);
+  assert.equal(owned.toUint8Array()[0], 2);
+});
