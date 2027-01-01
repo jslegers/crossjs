@@ -57,9 +57,14 @@ export interface Projection {
   forward(coordinate: number[]): number[]; inverse(coordinate: number[]): number[];
   project(coordinate: number[]): number[]; unproject(coordinate: number[]): number[];
 }
+export interface TransformPipelineStep {
+  readonly name: string;
+  forward(coordinate: number[]): number[];
+  inverse(coordinate: number[]): number[];
+}
 export interface TransformPipeline {
   readonly type: 'CoordinateTransformPipeline';
-  readonly steps: ReadonlyArray<{ name: string }>;
+  readonly steps: ReadonlyArray<TransformPipelineStep>;
   forward(coordinate: number[]): number[]; inverse(coordinate: number[]): number[];
 }
 export declare function createProjection(options: {
