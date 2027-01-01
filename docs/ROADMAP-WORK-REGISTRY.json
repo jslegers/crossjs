@@ -2641,7 +2641,7 @@
       }
     },
     {
-      "id": "ECO-002",
+      "id": "HYPARAM-RESEARCH-001",
       "title": "Investigate Hyparam data infrastructure and CrossJS interoperability",
       "priority": "P3",
       "status": "available",
