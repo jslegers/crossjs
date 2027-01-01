@@ -39,7 +39,7 @@ function auditArchitecture({graph,allPaths,config,architecture,packageJson}){
    externalPackageEdges.push(item);
    if(a&&a.layer==='shared')sharedExternalPackageEdges.push(item);
   }
-  if(e.from.startsWith('src/')&&toVendor)productionVendorBoundaryEdges.push({from:e.from,to:e.to,specifier:e.specifier,kind:e.kind,status:e.status});
+  if(e.from.startsWith('src/')&&e.to&&e.to.startsWith('vendor/'))productionVendorBoundaryEdges.push({from:e.from,to:e.to,specifier:e.specifier,kind:e.kind,status:e.status});
   if(e.vendorBoundary||fromVendor||toVendor)vendor.push({from:e.from,to:e.to||null,specifier:e.specifier,kind:e.kind,status:e.status,fromVendor,toVendor});
   if(!e.to)continue;const b=byPath.get(e.to);if(!a||!b)continue;
   if(a.layer==='shared'&&b.layer!=='shared')shared.push({from:e.from,to:e.to,kind:e.kind});
