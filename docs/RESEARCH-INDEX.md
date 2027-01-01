@@ -19,7 +19,8 @@ This index separates normative architecture, historical research, machine-readab
 | `conformance/project-history.json` | Historical phases, archive manifest, completeness and commit-message analysis |
 | `conformance/project-decisions.json` | Curated historical decisions and their provenance |
 | `conformance/ai-development-research.json` | AI-first research questions, principles, methods and metrics |
-| `conformance/history/commit-history-main-*.json` | Complete captured main-branch commit metadata and full messages |
+| `conformance/history/commit-history-main-*.json` | Complete captured main-branch commit metadata and full messages (4,328 records) |
+| `conformance/history/commit-history-dev-after-main-2027-01-01.json` | 79-record shared development-branch delta after the captured main baseline |
 | `conformance/history/pull-request-history.json` | Complete captured PR descriptions and metadata |
 | `conformance/history/key-pull-request-discussions.json` | Selected high-value PR discussion records |
 | `conformance/history/decision-log-snapshot-2027-01-01.json` | Exact 26-record baseline snapshot of the existing decision log |
