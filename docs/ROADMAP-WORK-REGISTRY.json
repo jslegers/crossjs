@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:43:00.000Z",
+  "updated_at": "2027-01-01T18:04:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -711,7 +711,7 @@
       "id": "SCI-001",
       "title": "Inventory scientific computing foundations",
       "priority": "P2",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "DATA-001",
         "DATA-002"
@@ -743,20 +743,27 @@
         "Missing capabilities are prioritized by dependencies.",
         "No SciPy parity claim without conformance evidence."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-sci001-20270101-1756",
-        "claimed_at": "2027-01-01T17:56:00.000Z",
-        "heartbeat_at": "2027-01-01T17:56:00.000Z",
-        "expires_at": "2027-01-01T19:26:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
+      "lease": null,
+      "completion": {
+        "commit_sha": "90ed4f79353c60d8c1fee26a2d8866d86ac77e90",
+        "verified_on": "90ed4f79353c60d8c1fee26a2d8866d86ac77e90",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53176334843",
+        "result": "Completed an evidence-backed audit of NDArray, numeric dtype/storage, scalar number helpers and secure random utilities. Added machine-readable and human-readable reports and a test validating evidence paths and capability gaps. The report distinguishes the nine NumericStorage typed-array dtypes from logical BigInt/table values, records float64-default elementwise semantics and rank-2 matmul, and identifies missing FFT/sparse/signal/interpolation/integration/optimization/statistics families. It deliberately excludes Tensor/Compute modules owned by ML-001."
       },
-      "completion": null,
       "progress": {
-        "summary": "Claimed the scientific-computing inventory after DATA-001 and DATA-002 completed. Scope is deliberately limited to NDArray, dtype/storage/Column, number and random modules; excludes ML Tensor/Compute modules owned by the parallel ML-001 workstream.",
-        "changed_paths": [],
-        "verification": "Pending source-backed inventory and SciPy-family gap analysis."
+        "summary": "Completed SCI-001. NDArray supports explicit shape/strides/views/broadcasting, reductions and 2D matmul; it is not broad NumPy parity. NumericStorage supports nine typed numeric dtypes with host/shared domains, while BigInt is higher-level metadata/value support rather than NDArray storage. Scalar number helpers are basic; random utilities are secure ID generation, not seeded scientific PRNG. SciPy should be split into submodule profiles.",
+        "changed_paths": [
+          "conformance/sci-001-scientific-computing-audit.json",
+          "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md",
+          "test/scripts/scientific-computing-audit.test.cjs",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+          ".github/workflows/documentation-governance.yml"
+        ],
+        "verification": "Documentation architecture integrity workflow run 53176334843 passed on exact head 90ed4f79353c60d8c1fee26a2d8866d86ac77e90, including SCI-001 evidence validation, docs registry/inventory checks, target tests, dependency graph generation and package-content audit."
       }
     },
     {
