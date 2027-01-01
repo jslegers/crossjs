@@ -62,7 +62,16 @@
         155,
         197
       ],
-      "limitation": "Selected high-value discussions, not yet a complete archive of every PR discussion."
+      "limitation": "All issue comments are captured for selected PRs #196, #195, #193, #155 and #197 (88 total). PR review threads and submitted reviews were checked for PR #197 and returned zero; the remaining 192 PRs have not yet had their complete discussion/review timelines inventoried.",
+      "comment_counts": {
+        "155": 10,
+        "193": 0,
+        "195": 13,
+        "196": 25,
+        "197": 40
+      },
+      "total_comments": 88,
+      "last_refreshed_at": "2027-01-01T18:37:34Z"
     },
     "repository_evidence": {
       "sources": [
