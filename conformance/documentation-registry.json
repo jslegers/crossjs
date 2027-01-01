@@ -740,6 +740,30 @@
       ],
       "update_trigger": "Changes to post-migration research scope, target selection, sequencing, evidence requirements or milestone acceptance criteria.",
       "notes": "Planning-only research roadmap. Its start gate is architecture migration closeout; listing a target does not assert compatibility, authorize source reuse or authorize implementation."
+    },
+    {
+      "id": "DOC-ECO-CONTRACT-REVIEW-001",
+      "title": "Ecosystem compatibility contract full source-draft review",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "drafts/session-33a1e866/ecosystem-contract/**",
+        "conformance/ecosystem-compatibility-contract.json",
+        "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md"
+      ],
+      "output_paths": [
+        "conformance/ecosystem-contract-full-review.json",
+        "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage",
+        "Documentation architecture integrity workflow",
+        "Source-file SHA and disposition completeness checks",
+        "JSON parse and Markdown/JSON review consistency"
+      ],
+      "update_trigger": "Any change to the original source-draft files, adopted ecosystem compatibility contract, or the review's findings, dispositions, reservations and alternatives.",
+      "notes": "Complete file-by-file static review of all seven files in drafts/session-33a1e866/ecosystem-contract on main at 9da03de46fd0f42472e78da33de65b70e48383d2. The report distinguishes inspected from executed tests and does not approve compatibility or source reuse."
     }
   ],
   "known_gaps": [
