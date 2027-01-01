@@ -114,7 +114,7 @@ The implementation should not make core Table lazy merely to appear Polars-like.
 
 This is a proposed mapping, not permission to move files yet.
 
-- **Foundation:** Column/ValueColumn structural contracts, nullable/missing metadata, TableIndex label-axis primitives and stable value representations.
+- **Foundation:** NumericStorage/dtype and reusable low-level nullable/missing mask/buffer primitives. **Domain:** Column/ValueColumn semantic objects, TableIndex alignment/relational semantics, and Table/Series operations.
 - **Domain:** Table/Series semantics, alignment, joins, grouping, aggregation, sorting and distinct.
 - **Interoperability:** Arrow-compatible buffers/chunks/record batches, CSV and JSON adapters.
 - **Ecosystems:** separate pandas/Polars-compatible facades, each preserving its own public behavior and execution model.
