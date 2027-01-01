@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:04:00.000Z",
+  "updated_at": "2027-01-01T18:05:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -485,7 +485,7 @@
       "id": "ML-001",
       "title": "Audit tensor and compute execution contracts",
       "priority": "P2",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "DATA-001",
         "DATA-002",
@@ -506,11 +506,19 @@
         "Copy/sync/lifetime behavior is tested.",
         "Backend capabilities and limitations are accurately typed and documented."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-ml001-verify-20270101-1805",
+        "claimed_at": "2027-01-01T18:05:00.000Z",
+        "heartbeat_at": "2027-01-01T18:05:00.000Z",
+        "expires_at": "2027-01-01T19:35:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197
+      },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Completed runtime inventory and first draft findings. Fixed ESM/CommonJS Tensor composition with a shared brand and validated zero-copy NDArray view reconstruction; added bidirectional wrapping, alias/copy, add and matmul tests. Added draft audit and machine-readable decisions.\nLease reconciled: prior lease expired and referenced closed PR #196. Work and existing changes are preserved; item is available to be claimed on PR #197.",
+        "summary": "Claimed the completed first-draft ML-001 work for independent verification after its previous PR #196 lease was reconciled. This pass will inspect the existing Tensor/Compute implementation, audit record and tests; no overlap with SCI-001, which excludes these files.",
         "changed_paths": [
           "src/util/ml/tensor.cjs",
           "src/util/ml/tensor.mjs",
