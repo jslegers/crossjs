@@ -1,5 +1,5 @@
 /**
- * Optional reactive DOM utilities powered by the vendored @webqit/realdom
+ * Optional reactive DOM utilities powered by the source-internalized @webqit/realdom
  * 2.1.40 implementation. Importing this module does not load RealDOM or patch
  * the host. Call installRealDOM() explicitly in a real DOM environment.
  *
