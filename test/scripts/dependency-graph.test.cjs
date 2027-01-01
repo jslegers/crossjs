@@ -97,7 +97,7 @@ test('specifier classification distinguishes optional packages, builtins and pac
 test('graph records generated, vendor, platform and computed boundaries', () => {
   const files = [
     'src/web/a.js', 'src/node/b.cjs', 'src/util/bridge.cjs',
-    'src/util/vendor/v.cjs', 'src/util/io/bridge.cjs'
+    'src/util/vendor/v.cjs', 'src/util/io/bridge.cjs', 'src/web/adapter.js', 'src/util/gpu.mjs'
   ];
   const sources = new Map([
     ['src/web/a.js', "require('../node/b.cjs'); export { adapter } from './adapter.js';"],
