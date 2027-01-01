@@ -481,3 +481,7 @@ The [adoption roadmap](ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md) proposes schema/v
 The draft's multi-domain vector-to-inference workflow remains a useful eventual integration test, but is deferred as the first conformance pilot because it couples too many upstream contracts. Begin with a narrow target-specific slice and compose it after the constituent semantics are independently evidenced. The RAPIDS candidate scores remain low-confidence local research signals, not an ecosystem-wide ranking.
 
 The proposal remains provisional until its runtime validator is hardened, its TypeScript contract is compiled with pinned tooling, its generated publication is registered, and target-specific conformance evidence exists. These gates do not change the existing release or maintainer-approval requirements.
+
+## 16. Publication boundary for unapproved adapters
+
+An adapter may remain as internal implementation or test scaffolding while it is under research, but it is not part of the public compatibility surface until explicitly approved. Do not list unapproved adapters in public documentation, package manifests, conformance target registries, generated inventories or published compatibility claims. This boundary is recorded by [DEC-PUB-001](DECISION-LOG.md#dec-pub-001).
