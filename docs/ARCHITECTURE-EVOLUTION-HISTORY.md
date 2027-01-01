@@ -10,6 +10,8 @@
 - package and module structure
 - language/runtime compatibility
 - build and test foundations
+- Undici/Fetch behavioral coverage and restoration of Node runtime coverage baselines
+- Node 18/20/22/24 and browser-matrix CI stabilization
 
 **Evidence:** commit-history-main-003.json, pull-request-history.json.  
 **Status:** needs-commit-level thematic review.
