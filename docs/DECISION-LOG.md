@@ -88,3 +88,13 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Evidence: current bytes/dtype/collections/NDArray/Column implementation and tests; PRIM-001 exploratory draft.
 - Consequences: Range is half-open and separate from existing inclusive range(); BitSet does not replace Column masks; checked operations are opt-in and do not alter NDArray promotion; ByteSpan borrowing is explicit and copying is opt-in.
 - Revisit when: DATA-001 through DATA-004 or MID-001 identify conflicting lower-layer guarantees; consumer tests reveal missing semantics; CJS/ESM/type parity or performance evidence suggests changes.
+
+
+## DEC-PRIM-002 — Namespace algebraic values to preserve existing utility names
+- Status: trial.
+- Decision: expose Option, Result and Variant as frozen namespaces, with descriptive top-level helper names where needed; do not export bare some/none/ok/err aliases.
+- Motivation: the existing utility aggregate already exposes some from its asynchronous helper module. A bare Option.some export would silently change that established root API.
+- Alternatives: overwrite the existing name; rename the existing helper; use namespaced algebraic constructors and preserve the old root binding.
+- Evidence: source-backed module order and current util export map; CJS/ESM aggregate contract.
+- Consequences: Option.some, Result.ok and Variant.of are discoverable without a breaking collision; direct named helpers use optionSome/resultOk names.
+- Revisit when: a future major-version API policy explicitly permits renaming or reorganizing the legacy utility surface.

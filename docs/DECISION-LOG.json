@@ -245,6 +245,30 @@
         "Consumer tests reveal missing semantics",
         "CJS/ESM/type parity or performance evidence suggests changes"
       ]
+    },
+    {
+      "id": "DEC-PRIM-002",
+      "title": "Namespace algebraic values to preserve existing utility names",
+      "status": "trial",
+      "decision": "Expose Option, Result and Variant as frozen namespaces; avoid bare some/none/ok/err exports.",
+      "motivation": "The existing utility aggregate already exports some from its asynchronous helper module; shadowing it would silently break a public API.",
+      "alternatives": [
+        "Overwrite the existing some binding",
+        "Rename the legacy helper",
+        "Use namespaced constructors and preserve the legacy binding"
+      ],
+      "evidence": [
+        "Existing src/util/modules.cjs and src/util/export-map.cjs",
+        "CJS and ESM aggregate export contract"
+      ],
+      "consequences": [
+        "Option.some, Result.ok and Variant.of are namespaced",
+        "Existing util.some remains unchanged",
+        "Explicit top-level helpers use optionSome and resultOk naming"
+      ],
+      "revisit_when": [
+        "A future major-version API policy explicitly permits reorganizing the legacy utility surface"
+      ]
     }
   ]
 }

@@ -20,6 +20,8 @@ This layer supplies small value and protocol building blocks shared by higher-le
 
 ## Composition guidance
 
+The public algebraic surface is namespaced as Option, Result and Variant. This avoids taking over existing top-level utility names such as the established util.some helper.
+
 - Option models presence, not nullable-column validity. Do not collapse null, undefined, NaN or invalidity into one state.
 - Result models an operation outcome; it is synchronous and does not replace Promise rejection or existing CrossJS errors.
 - ByteSpan is byte-oriented. Ownership is descriptive, not an enforceable exclusivity guarantee.
