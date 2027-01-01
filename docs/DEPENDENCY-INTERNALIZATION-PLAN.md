@@ -149,3 +149,18 @@ node --test test/vendor/dependency-provenance.test.cjs
 The generated report preserves upstream commit pins and notes, separates package-allowlist inclusion from verified tarball contents, and records the known limitations of literal source scanning. It is an evidence snapshot, not an authority that overrides the source manifests. A passing \`--check\` proves only deterministic agreement with those inputs; it does not prove production reachability, a clean npm tarball, license compliance, or absence of all external JavaScript dependencies.
 
 The source scan includes JavaScript and TypeScript extensions. Computed loader expressions and runtime reachability still require reconciliation with the dependency graph and manual inspection. The Undici mismatch and the \`gpu.js\`/\`indexeddb\` peer declarations remain findings for follow-up, not automatic deletion instructions.
+
+
+## 7. Additional runtime loader discovered: @webqit/realdom
+
+The expanded source scan found a second direct production loader in \`src/web/dom-realtime.js\`:
+
+- It resolves \`../../vendor/node_modules/@webqit/realdom/src/index.js\`.
+- The target exists in the tracked vendor tree.
+- The package is pinned as \`@webqit/realdom@2.1.40\` in \`vendor/package-lock.json\`; its package metadata identifies MIT and the upstream repository \`https://github.com/webqit/realdom\`.
+- The dependency is **not** represented by a record in \`vendor/manifest.json\`, even though the loader is part of CrossJS source and therefore a production runtime boundary.
+- Its package dependency closure includes \`@webqit/observer\` and \`@webqit/util\`; the parent \`@webqit/oohtml\` also depends on RealDOM. The full closure and which portions are actually reachable from CrossJS entry points still need to be established.
+
+This is distinct from the broken Undici loader: RealDOM's target currently exists, but it is an unregistered vendor runtime dependency. The generated report now records package name, installed package version/license/repository, lockfile version and manifest-record presence for every literal loader. It reports both findings without silently treating an existing vendor file as approved or fully internalized.
+
+Do not remove the loader or vendor package as part of this audit-only change. The next provenance step is to reconcile the RealDOM package and its transitive closure with the authoritative vendor manifest, verify package reachability and tarball contents, and then choose between internalization and a separately justified host-provider boundary.
