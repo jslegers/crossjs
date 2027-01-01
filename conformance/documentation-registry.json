@@ -779,17 +779,18 @@
       "id": "DOC-EARTH-CONTRACTS-001",
       "title": "Earth component architecture and TypeScript contract drafts",
       "authority": "human_authored_with_machine_references",
-      "status": "draft",
+      "status": "human_authored_summary",
       "source_paths": [
-        "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
-        "docs/EARTH-GEOMETRY-CONTRACTS.md",
         "conformance/earth/component-architecture.json",
         "conformance/earth/core-geodesy-contracts.d.ts",
         "conformance/earth/core-geodesy-decisions.json",
         "conformance/earth/geometry-contracts.d.ts",
         "conformance/earth/geometry-decisions.json"
       ],
-      "output_paths": [],
+      "output_paths": [
+        "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
+        "docs/EARTH-GEOMETRY-CONTRACTS.md"
+      ],
       "generator": null,
       "validation": [
         "Documentation inventory coverage",
