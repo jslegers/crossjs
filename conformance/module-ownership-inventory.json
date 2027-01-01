@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:56:50.222Z",
+  "generatedAt": "2027-01-01T22:58:16.532Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -17813,7 +17813,24 @@
       "bytes": 54,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the abort browser/runtime module at src/web/abort.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/abort.cjs",
+        "src/web/abort.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/api-manifest.cjs",
@@ -17821,7 +17838,24 @@
       "bytes": 61,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the api-manifest browser/runtime module at src/web/api-manifest.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/api-manifest.cjs",
+        "src/web/api-manifest.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/array.cjs",
@@ -17829,7 +17863,24 @@
       "bytes": 54,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the array browser/runtime module at src/web/array.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/array.cjs",
+        "src/web/array.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/base64.cjs",
@@ -17837,7 +17888,24 @@
       "bytes": 55,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the base64 browser/runtime module at src/web/base64.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/base64.cjs",
+        "src/web/base64.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/blob.cjs",
@@ -17845,7 +17913,24 @@
       "bytes": 53,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the blob browser/runtime module at src/web/blob.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/blob.cjs",
+        "src/web/blob.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/broadcast-channel.cjs",
@@ -17853,7 +17938,24 @@
       "bytes": 66,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the broadcast-channel browser/runtime module at src/web/broadcast-channel.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/broadcast-channel.cjs",
+        "src/web/broadcast-channel.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/browser-apis.cjs",
@@ -17861,7 +17963,24 @@
       "bytes": 55,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the browser-apis browser/runtime module at src/web/browser-apis.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/browser-apis.cjs",
+        "src/web/browser-apis.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/cache.cjs",
@@ -17869,7 +17988,24 @@
       "bytes": 54,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the cache browser/runtime module at src/web/cache.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/cache.cjs",
+        "src/web/cache.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/canvas.cjs",
@@ -17877,7 +18013,24 @@
       "bytes": 55,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the canvas browser/runtime module at src/web/canvas.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/canvas.cjs",
+        "src/web/canvas.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/core.cjs",
@@ -17885,7 +18038,24 @@
       "bytes": 53,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the core browser/runtime module at src/web/core.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/core.cjs",
+        "src/web/core.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/custom-elements.cjs",
@@ -17893,7 +18063,24 @@
       "bytes": 64,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the custom-elements browser/runtime module at src/web/custom-elements.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/custom-elements.cjs",
+        "src/web/custom-elements.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/dom-min.cjs",
@@ -17901,7 +18088,24 @@
       "bytes": 56,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the dom-min browser/runtime module at src/web/dom-min.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/dom-min.cjs",
+        "src/web/dom-min.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/dom-parser.cjs",
@@ -17909,7 +18113,24 @@
       "bytes": 59,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the dom-parser browser/runtime module at src/web/dom-parser.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/dom-parser.cjs",
+        "src/web/dom-parser.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/dom-realtime.cjs",
@@ -17917,7 +18138,24 @@
       "bytes": 61,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the dom-realtime browser/runtime module at src/web/dom-realtime.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/dom-realtime.cjs",
+        "src/web/dom-realtime.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/dom-traversal.cjs",
@@ -17925,7 +18163,24 @@
       "bytes": 62,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the dom-traversal browser/runtime module at src/web/dom-traversal.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/dom-traversal.cjs",
+        "src/web/dom-traversal.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/encoding.cjs",
@@ -17933,7 +18188,24 @@
       "bytes": 57,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the encoding browser/runtime module at src/web/encoding.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/encoding.cjs",
+        "src/web/encoding.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/events.cjs",
@@ -17941,7 +18213,24 @@
       "bytes": 55,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the events browser/runtime module at src/web/events.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/events.cjs",
+        "src/web/events.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/eventsource.cjs",
@@ -17949,7 +18238,24 @@
       "bytes": 60,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the eventsource browser/runtime module at src/web/eventsource.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/eventsource.cjs",
+        "src/web/eventsource.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/fetch-http.cjs",
@@ -17957,7 +18263,24 @@
       "bytes": 59,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the fetch-http browser/runtime module at src/web/fetch-http.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/fetch-http.cjs",
+        "src/web/fetch-http.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/formdata.cjs",
@@ -17965,7 +18288,24 @@
       "bytes": 57,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the formdata browser/runtime module at src/web/formdata.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/formdata.cjs",
+        "src/web/formdata.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/headers.cjs",
@@ -17973,7 +18313,24 @@
       "bytes": 56,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the headers browser/runtime module at src/web/headers.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/headers.cjs",
+        "src/web/headers.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/indexeddb.cjs",
@@ -17981,7 +18338,24 @@
       "bytes": 58,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the indexeddb browser/runtime module at src/web/indexeddb.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/indexeddb.cjs",
+        "src/web/indexeddb.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/install.cjs",
@@ -17989,7 +18363,24 @@
       "bytes": 56,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the install browser/runtime module at src/web/install.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/install.cjs",
+        "src/web/install.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/locks.cjs",
@@ -17997,7 +18388,24 @@
       "bytes": 54,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the locks browser/runtime module at src/web/locks.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/locks.cjs",
+        "src/web/locks.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/message-channel.cjs",
@@ -18005,7 +18413,24 @@
       "bytes": 64,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the message-channel browser/runtime module at src/web/message-channel.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/message-channel.cjs",
+        "src/web/message-channel.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/node-adapters.cjs",
@@ -18013,7 +18438,24 @@
       "bytes": 62,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the node-adapters browser/runtime module at src/web/node-adapters.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/node-adapters.cjs",
+        "src/web/node-adapters.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/observers.cjs",
@@ -18021,7 +18463,24 @@
       "bytes": 58,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the observers browser/runtime module at src/web/observers.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/observers.cjs",
+        "src/web/observers.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/performance-api.cjs",
@@ -18029,7 +18488,24 @@
       "bytes": 64,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the performance-api browser/runtime module at src/web/performance-api.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/performance-api.cjs",
+        "src/web/performance-api.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/permissions-stub.cjs",
@@ -18037,7 +18513,24 @@
       "bytes": 65,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the permissions-stub browser/runtime module at src/web/permissions-stub.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/permissions-stub.cjs",
+        "src/web/permissions-stub.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/platform.cjs",
@@ -18045,7 +18538,24 @@
       "bytes": 57,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the platform browser/runtime module at src/web/platform.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/platform.cjs",
+        "src/web/platform.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/queue-microtask.cjs",
@@ -18053,7 +18563,24 @@
       "bytes": 64,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the queue-microtask browser/runtime module at src/web/queue-microtask.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/queue-microtask.cjs",
+        "src/web/queue-microtask.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/request-animation-frame.cjs",
@@ -18061,7 +18588,24 @@
       "bytes": 72,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the request-animation-frame browser/runtime module at src/web/request-animation-frame.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/request-animation-frame.cjs",
+        "src/web/request-animation-frame.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/resolver-cache.cjs",
@@ -18069,7 +18613,24 @@
       "bytes": 63,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the resolver-cache browser/runtime module at src/web/resolver-cache.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/resolver-cache.cjs",
+        "src/web/resolver-cache.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/storage-persist.cjs",
@@ -18077,7 +18638,24 @@
       "bytes": 64,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the storage-persist browser/runtime module at src/web/storage-persist.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/storage-persist.cjs",
+        "src/web/storage-persist.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/storage.cjs",
@@ -18085,7 +18663,24 @@
       "bytes": 56,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the storage browser/runtime module at src/web/storage.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/storage.cjs",
+        "src/web/storage.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/streams-min.cjs",
@@ -18093,7 +18688,24 @@
       "bytes": 60,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the streams-min browser/runtime module at src/web/streams-min.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/streams-min.cjs",
+        "src/web/streams-min.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/streams.cjs",
@@ -18101,7 +18713,24 @@
       "bytes": 56,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the streams browser/runtime module at src/web/streams.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/streams.cjs",
+        "src/web/streams.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/structured-clone.cjs",
@@ -18109,7 +18738,24 @@
       "bytes": 65,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the structured-clone browser/runtime module at src/web/structured-clone.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/structured-clone.cjs",
+        "src/web/structured-clone.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/undici-vendor.cjs",
@@ -18117,7 +18763,24 @@
       "bytes": 62,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the undici-vendor browser/runtime module at src/web/undici-vendor.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/undici-vendor.cjs",
+        "src/web/undici-vendor.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/url.cjs",
@@ -18125,7 +18788,24 @@
       "bytes": 52,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the url browser/runtime module at src/web/url.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/url.cjs",
+        "src/web/url.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/urlpattern-full.cjs",
@@ -18133,7 +18813,24 @@
       "bytes": 64,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the urlpattern-full browser/runtime module at src/web/urlpattern-full.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/urlpattern-full.cjs",
+        "src/web/urlpattern-full.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/wasm.cjs",
@@ -18141,7 +18838,24 @@
       "bytes": 53,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the wasm browser/runtime module at src/web/wasm.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/wasm.cjs",
+        "src/web/wasm.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/wasmtime-bridge.cjs",
@@ -18149,7 +18863,24 @@
       "bytes": 64,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the wasmtime-bridge browser/runtime module at src/web/wasmtime-bridge.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/wasmtime-bridge.cjs",
+        "src/web/wasmtime-bridge.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/webcrypto.cjs",
@@ -18157,7 +18888,24 @@
       "bytes": 58,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the webcrypto browser/runtime module at src/web/webcrypto.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/webcrypto.cjs",
+        "src/web/webcrypto.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/webgl.cjs",
@@ -18165,7 +18913,24 @@
       "bytes": 54,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the webgl browser/runtime module at src/web/webgl.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/webgl.cjs",
+        "src/web/webgl.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/webgpu.cjs",
@@ -18173,7 +18938,24 @@
       "bytes": 55,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the webgpu browser/runtime module at src/web/webgpu.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/webgpu.cjs",
+        "src/web/webgpu.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/webrtc.cjs",
@@ -18181,7 +18963,24 @@
       "bytes": 55,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the webrtc browser/runtime module at src/web/webrtc.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/websocket.cjs",
@@ -18189,7 +18988,24 @@
       "bytes": 58,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the websocket browser/runtime module at src/web/websocket.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/websocket.cjs",
+        "src/web/websocket.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/worker-node.cjs",
@@ -18197,7 +19013,24 @@
       "bytes": 60,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the worker-node browser/runtime module at src/web/worker-node.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/worker-node.cjs",
+        "src/web/worker-node.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/cjs/xhr.cjs",
@@ -18205,7 +19038,24 @@
       "bytes": 52,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS dynamic-import bridge for the xhr browser/runtime module at src/web/xhr.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
+      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
+      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "sourceEvidence": [
+        "src/web/cjs/xhr.cjs",
+        "src/web/xhr.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
     },
     {
       "path": "src/web/core-js.cjs",
@@ -25854,6 +26704,11 @@
         "interop": 3
       },
       "limitations": "The runtime package installer, VirtualFS, feature registry, persistence, worker and sandbox provider boundaries are assigned individually. Native/worker/iframe capabilities remain explicit host dependencies; the installer does not claim npm/Arborist parity or evaluate downloaded code."
+    },
+    "webCjsBridgeReview": {
+      "reviewed": 50,
+      "owner": "interop",
+      "limitations": "All 50 CommonJS files are one-line dynamic-import bridges to explicit src/web ESM modules. They return Promises and do not provide synchronous CommonJS parity; that behavior is a module-format compatibility contract."
     }
   }
 }
