@@ -129,7 +129,7 @@
       "depends_on": [
         "ECO-CONTRACT-003"
       ],
-      "status": "proposed-next",
+      "status": "completed-static-review",
       "acceptance": [
         "Review every file under drafts/session-33a1e866/ecosystem-contract on main, including PROPOSAL.md, proposal.json, contract.ts, generator source and all generator/validator tests.",
         "Trace each substantive proposal requirement to the adopted CrossJS contract, architecture, conformance schema, validator and roadmap; identify omissions and contradictions.",
@@ -138,7 +138,16 @@
         "For every rejected or modified detail, state the reservation and a concrete alternative; do not silently omit disagreements.",
         "Update the human-readable contract/review report and machine-readable decision record in the same change.",
         "Start this review as the next work item after ECO-CONTRACT-003 completes; do not defer it behind RAPIDS profile or conformance implementation."
-      ]
+      ],
+      "completion": {
+        "reviewRecord": "conformance/ecosystem-contract-full-review.json",
+        "humanReadableReport": "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+        "sourceBaseline": "main@9da03de46fd0f42472e78da33de65b70e48383d2",
+        "filesReviewed": 7,
+        "findings": 16,
+        "testsExecuted": false,
+        "notes": "All seven source files were read in full. Generator and validator tests and TypeScript compilation were inspected but not executed; no test pass is claimed."
+      }
     }
   ],
   "sequencing": {
@@ -162,6 +171,10 @@
   "reviewScheduling": {
     "requiredImmediateFollowOn": "ECO-CONTRACT-REVIEW-001",
     "trigger": "Completion of ECO-CONTRACT-003",
-    "ordering": "Before ECO-PROFILE-001, ECO-CONFORMANCE-001, ECO-COMPOSE-001 or ECO-PROVIDER-001 begins."
+    "ordering": "Before ECO-PROFILE-001, ECO-CONFORMANCE-001, ECO-COMPOSE-001 or ECO-PROVIDER-001 begins.",
+    "completedAt": "2027-01-01",
+    "reviewRecord": "conformance/ecosystem-contract-full-review.json",
+    "humanReadableReport": "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+    "clarification": "The shared work-registry ECO-CONTRACT-003 documentation-integration task is complete. The broader roadmap milestone ECO-CONTRACT-003 remains proposed until ECO-CONTRACT-001 and ECO-CONTRACT-002 are completed; this source review does not bypass those dependencies."
   }
 }
