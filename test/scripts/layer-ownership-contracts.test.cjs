@@ -47,6 +47,10 @@ test('global dependency and provider invariants remain explicit',()=>{
 });
 test('middle-layer questions and migration gates are recorded',()=>{
   assert.deepEqual(contracts.open_middle_layer_questions.map(x=>x.id),['MID-001','MID-002','MID-003','MID-004','MID-005']);
+  for(const question of contracts.open_middle_layer_questions){
+    assert.equal(question.alternatives.length,3,question.id);
+    for(const option of question.alternatives){assert.ok(option.advantages.length,question.id+option.id);assert.ok(option.tradeoffs.length,question.id+option.id);}
+  }
   assert.ok(contracts.no_source_relocation_until.length>=4);
   assert.equal(contracts.status,'first-draft');
 });
