@@ -233,3 +233,13 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Evidence: DATA-005 temporal audit and Arrow timestamp boundary tests.
 - Consequences: no silent precision/timezone loss; Arrow interoperability subset remains narrow and explicit.
 - Revisit when: a dedicated high-precision/zoned timestamp representation is designed.
+
+
+## DEC-WEB-001 — Serialize file-backed Storage writes and expose flush
+- Status: proposed.
+- Decision: use a serialized write queue for file-backed Web Storage and expose an explicit asynchronous flush boundary; the memory fallback provides a no-op flush.
+- Motivation: independent unawaited file writes can complete out of order and allow an older snapshot to overwrite newer state. A flush operation makes persistence completion and asynchronous errors observable without making the Web Storage mutation methods asynchronous.
+- Alternatives: keep independent writes and poll in tests; make setItem/removeItem/clear asynchronous; serialize queued snapshots and expose flush.
+- Consequences: setItem/removeItem/clear remain synchronous mutations; writes are queued in mutation order; callers can await flush; persistence failures are surfaced by flush; memory storage has a no-op flush.
+- Revisit when: storage persistence is replaced by a transactional/atomic backend or a broader durability contract is defined.
+- Evidence: Node 18 first-attempt failure in CI run 53158201820 and inspection of src/web/storage-persist.js.

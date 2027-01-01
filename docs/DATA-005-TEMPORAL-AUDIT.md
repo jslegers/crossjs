@@ -1,6 +1,6 @@
 # DATA-005 temporal and high-precision timestamp audit — first draft
 
-**Status:** first evidence-backed audit draft; not a 1.0.0 contract approval.
+**Status:** verified first draft; provisional, not a 1.0.0 contract approval.
 **Work item:** DATA-005
 **Branch / PR:** dev/architecture-audit-quality / PR #196
 
@@ -68,7 +68,16 @@ The runtime importer accepts timezone omitted or null, while the declared Arrow 
 - docs/ARROW-INTEROPERABILITY.md: supported timestamp subset and explicit exclusions.
 - test/util/storage-column.test.mjs: Date boundaries, Arrow precision/timezone rejection, out-of-range import, and new Date snapshot/invalid/cross-realm tests.
 
-The draft adds ESM/CJS tests for valid Date snapshot behavior, invalid Date rejection and cross-realm Date recognition. Full CI evidence will be recorded after verification.
+The draft adds ESM/CJS tests for valid Date snapshot behavior, invalid Date rejection and cross-realm Date recognition.
+
+## Verification
+
+- **CI:** [run 53158201820](https://github.com/jslegers/crossjs/actions/runs/53158201820), attempt 2 passed on PR merge commit `4a4ddd50fb1c2b97d89a6c8ca0b6da775d28c153`, testing PR head `134ce28d4716bee76f9a41fd9187b2362c554709`.
+- **API accuracy:** [run 53158201784](https://github.com/jslegers/crossjs/actions/runs/53158201784) passed.
+- The full Node 18, 20, 22 and 24 suites passed, as did Chromium, Firefox, WebKit, Edge, Node runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration jobs. The focused utility job was skipped because source changes retained the full matrix; `test/util/storage-column.test.mjs` ran within the full Node suites.
+- Test-run ledger artifact: `test-run-ledger-53158201820-2` (artifact ID `18408239379`).
+- Node 18 attempt 1 had an unrelated intermittent file-storage persistence timeout; attempt 2 passed. The unsequenced asynchronous write issue is tracked separately as WEB-001 and does not alter this temporal audit's result.
+
 
 
 ### D005-F05 — TableIndex labels and ValueColumn values remain shallow public aliases

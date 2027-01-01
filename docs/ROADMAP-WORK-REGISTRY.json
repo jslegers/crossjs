@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:40:00.000Z",
+  "updated_at": "2027-01-01T15:33:02.092Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -252,10 +252,12 @@
       "lease": null,
       "completion": {
         "commit_sha": "b4ede45a0c1681d3dff131645e42bc2de26fd587",
-        "verified_on": "4a4ddd50fb1c2b97d89a6c8ca0b6da775d28c153",
+        "verified_on": "134ce28d4716bee76f9a41fd9187b2362c554709",
         "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53158201820",
+        "ci_run_attempt": 2,
         "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53158201784",
-        "result": "DATA-005 temporal audit first draft and Date snapshot/validation implementation complete; full CI and API accuracy passed after a Node 18 retry. Public raw Date aliases are documented as shallow escape hatches. High-precision and timezone-aware temporal types remain deferred."
+        "test_run_ledger_artifact": "test-run-ledger-53158201820-2",
+        "result": "DATA-005 temporal audit first draft and Date snapshot/validation implementation complete; full CI and API accuracy passed after Node 18 retry. High-precision and timezone-aware temporal types remain deferred."
       },
       "owner": "ChatGPT",
       "progress": {
@@ -271,7 +273,7 @@
           "docs/DECISION-LOG.md",
           "docs/DECISION-LOG.json"
         ],
-        "verification": "Passed CI run 53158201820 (overall conclusion success after Node 18 job retry, attempt 2) on PR merge commit 4a4ddd50fb1c2b97d89a6c8ca0b6da775d28c153 and API accuracy run 53158201784. Node 18/20/22/24 full tests and coverage, generated docs/API, browser matrix and runtime integrations passed. The first Node 18 attempt had a transient timeout in an unrelated pre-existing file-storage persistence test; rerun attempt 2 passed. Test ledger artifact test-run-ledger-53158201820-1 reflects the first attempt."
+        "verification": "Passed CI run 53158201820 attempt 2 on PR head 134ce28d4716bee76f9a41fd9187b2362c554709 (merge commit 4a4ddd50fb1c2b97d89a6c8ca0b6da775d28c153): Node 18/20/22/24, Chromium/Firefox/WebKit/Edge, Node runtime, Cloudflare Worker, Apache Arrow JS, PyArrow, Transformers.js, documentation and traceability. API accuracy run 53158201784 passed. The full Node suite includes test/util/storage-column.test.mjs. Ledger artifact test-run-ledger-53158201820-2 (18408239379). Node 18 attempt 1 failed a separate file-storage persistence test; retry attempt 2 passed. Follow-up WEB-001 tracks the underlying write-order issue."
       }
     },
     {
@@ -952,6 +954,45 @@
           "Collect comparable Julia/R package-level activity and production evidence before any ranking.",
           "Pin exact ONNX IR/opset and ONNX Runtime release/provider baselines before conformance fixtures."
         ]
+      }
+    },
+    {
+      "id": "WEB-001",
+      "title": "Serialize file-backed Storage persistence and expose flush",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Ensure file-backed Web Storage writes cannot overtake one another, expose a deterministic flush boundary, and surface asynchronous persistence failures.",
+      "file_scope": [
+        "src/web/storage-persist.js",
+        "types/web.d.ts",
+        "test/web/node-coverage-expansion.test.mjs",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "CHANGELOG.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "File-backed setItem/removeItem/clear mutations enqueue snapshots in order; an older write cannot overwrite a later state.",
+        "A public flush() awaits all writes queued before it is called and surfaces any persistence error from those writes.",
+        "The memory-storage fallback exposes a no-op flush() with matching declaration shape.",
+        "Tests deterministically verify sequential and batched mutations, reload persistence, and write failures without timing-based polling.",
+        "Type declarations describe the persisted-storage and flush contracts accurately."
+      ],
+      "owner": "ChatGPT",
+      "lease": {
+        "session_id": "chatgpt-web001-20270101-1532",
+        "claimed_at": "2027-01-01T15:33:02.092Z",
+        "heartbeat_at": "2027-01-01T15:33:02.092Z",
+        "expires_at": "2027-01-01T17:02:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "progress": {
+        "summary": "Claimed after Node 18 CI exposed an independent file-backed Storage write-order race: createFileStorage starts unawaited fs.writeFile calls for each mutation, so snapshots can complete out of order. First draft will serialize snapshots, add flush() and replace timing-based persistence polling with deterministic assertions.",
+        "changed_paths": [],
+        "verification": "Implementation and targeted/full CI pending."
       }
     }
   ]

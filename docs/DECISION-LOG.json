@@ -580,6 +580,33 @@
         "DATA-005 temporal and timestamp audit",
         "Date snapshot/precision/timezone ESM/CJS tests"
       ]
+    },
+    {
+      "id": "DEC-WEB-001",
+      "title": "Serialize file-backed Storage writes and expose flush",
+      "status": "proposed",
+      "decision": "Use a serialized write queue for file-backed Web Storage and expose an explicit asynchronous flush boundary; the memory fallback provides a no-op flush.",
+      "motivation": "Independent unawaited file writes can complete out of order and allow an older snapshot to overwrite newer state. A flush operation makes persistence completion and asynchronous errors observable without making the Web Storage mutation methods asynchronous.",
+      "alternatives": [
+        "Keep independent writes and poll in tests",
+        "Make setItem/removeItem/clear asynchronous",
+        "Serialize queued snapshots and expose flush"
+      ],
+      "consequences": [
+        "setItem/removeItem/clear remain synchronous mutations",
+        "Writes are queued in mutation order",
+        "Callers can await flush",
+        "Persistence failures are surfaced by flush",
+        "Memory storage has a no-op flush"
+      ],
+      "revisit_when": [
+        "Storage persistence is replaced by a transactional/atomic backend",
+        "A broader durability contract is defined"
+      ],
+      "evidence": [
+        "CI run 53158201820 Node 18 first-attempt persistence timeout",
+        "src/web/storage-persist.js unawaited independent fs.writeFile calls"
+      ]
     }
   ]
 }
