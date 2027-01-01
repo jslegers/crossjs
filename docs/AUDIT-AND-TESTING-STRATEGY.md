@@ -185,3 +185,18 @@ Every public or architecture-significant addition should include, as applicable:
 The canonical workflow is `.github/workflows/ci.yml`. The documentation job runs both `npm run test:generated` and `npm run test:traceability`, so generated-artifact checks, the audit meta-check and the structural API audits gate downstream jobs. The Node matrix is the blocking cross-version regression gate. Dedicated external-runtime jobs are evidence for their bounded interoperability surface. Browser steps marked `continue-on-error` are explicitly non-blocking.
 
 A PR should not be described as fully validated until all required checks for its exact head commit have completed. Report pending, skipped, non-blocking and failed checks separately.
+
+
+### Focused utility-test execution — conservative next step
+
+The impact planner may replace the full Node regression job only when **every changed path** is an isolated `test/util/*.test.cjs` or `test/util/*.test.mjs` file, the planner resolves at least one focused utility test, every resolved test is within that same supported path class, and no fallback or unresolved impact is present.
+
+In that case CI runs the selected test files directly with Node's test runner on Node 18, 20, 22 and 24. It first installs the locked dependencies and builds the generated URLPattern, protobuf and GLTF prerequisites. Other impact-selected jobs (for example alternate-runtime or Arrow/PyArrow checks) remain selected; only the full Node suite is replaced by the focused Node matrix.
+
+This first focused-execution boundary deliberately excludes:
+- runtime source changes, even when focused tests can be identified;
+- mixed documentation, declaration, source or test changes;
+- `test/web`, `test/io`, `test/scripts`, conformance and unclassified test paths;
+- missing or malformed test plans, missing files, unresolved metadata, planner errors or unknown paths.
+
+All excluded cases retain the full matrix. The focused job validates the selected utility test files across the supported Node versions; it does not claim full-suite coverage. Full integration and release checkpoints continue to run the full matrix. Eligibility can expand only after focused execution is proven by exact-head CI and additional historical replay evidence.
