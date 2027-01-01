@@ -10,7 +10,18 @@
       197
     ],
     "captured_at": "2027-01-01",
-    "capture_method": "GitHub pull-request discussion API"
+    "capture_method": "GitHub pull-request discussion API",
+    "last_refreshed_at": "2027-01-01T18:37:34Z",
+    "refresh_log": [
+      {
+        "pr_number": 197,
+        "issue_comments": 40,
+        "review_threads": 0,
+        "reviews": 0,
+        "captured_at": "2027-01-01T18:37:34Z",
+        "method": "All-page GitHub issue-comment retrieval; PR review-thread and review APIs also checked and returned zero."
+      }
+    ]
   },
   "discussions": [
     {
@@ -562,7 +573,448 @@
     },
     {
       "pr_number": 197,
-      "comments": []
+      "comments": [
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:11:37Z",
+          "updated_at": "2027-01-01T17:11:37Z",
+          "body": "## Independent first-draft review — ARCH-MIG-001\n\nThe first executable draft is a useful start. I inspected the report artifact from the latest architecture-audit run and the auditor/test implementation. The dedicated architecture workflow and project-history workflow pass on the current draft; full CI and API accuracy are still running on the newer branch head.\n\nThe report correctly avoids a compliance claim: it records 903 runtime/native source files, 493 provisionally classified, 406 unclassified, 612 unclassified dependency edges, 101 unresolved loader sites, and one explicitly mapped production-to-vendor path (the Undici loader). The zero upward/shared counts are only meaningful for currently classified modules.\n\nBefore treating ARCH-MIG-001 as complete, please refine these report-quality issues:\n\n1. **Separate source roles from production runtime candidates.** The current external-package scan includes all graph edges, including tests, examples, build scripts, vendor-only source and package self-imports. It then treats every edge originating under `src/` as a published-source candidate. The artifact includes entries such as `crossjs/util/bigeasy`, test-only `proof` imports, and imports from vendored package tests. These are useful graph observations, but they must not be mixed into external production dependency counts. Use the existing role/configuration model or add explicit source-scope categories (runtime, generated runtime, build tooling, test, example, vendor staging, package self-reference, unknown), and publish counts by category.\n\n2. **Distinguish builtins from external packages.** The artifact contains `<runtime>` as an undeclared package candidate for Node builtins/runtime imports. Builtins should be separately identified and excluded from external JavaScript package counts. Add fixture coverage for `node:` and unprefixed Node builtins.\n\n3. **Separate vendor-only cycles from project cycles.** All seven cycles in this report are marked `vendorOnly: true`, including the vendored ProtobufJS and @webqit cycles. Report vendor-only cycles separately from cycles in CrossJS-owned runtime source; otherwise the headline cycle count can be misread as an internal architecture defect.\n\n4. **Avoid overstating publication reachability.** `publishedInPackage` is currently inferred from broad `package.json.files` prefix inclusion. Label it as a packaging candidate until actual `npm pack --dry-run`/tarball inspection and entry-point reachability are recorded. The current report does correctly expose that `vendor/` is included in the files allowlist, which is an important finding.\n\n5. **Keep the configuration and implementation in sync.** `sourceExtensions` and `excludedPathSegments` are declared in `conformance/module-architecture.json`, but the auditor currently uses a hard-coded extension set and hard-coded docs/examples exclusions. Either consume these config values or remove the redundant config fields. Add a test proving configuration changes affect classification.\n\n6. **Report cycle and loader provenance.** Keep exact evidence/source lines for manual computed-loader mappings and distinguish graph-derived from manually reviewed observations. For cycles, retain the component membership and edge evidence, but summarize by ownership/scope.\n\nThese are refinements to the audit instrument, not reasons to abandon the approach. Please keep the first draft report-only, preserve the confirmed Undici finding, and add tests for the corrections. Do not start source moves or enforcement as part of this milestone.\n\nSuggested acceptance for the refined first draft: report counts are partitioned by source role; external JS package counts exclude builtins/self-imports/test-only/vendor-only edges; cycle categories distinguish CrossJS-owned and vendor-only SCCs; package inclusion remains explicitly a candidate until tarball evidence exists; and configuration drives source classification. Then ARCH-MIG-001 can close with a defensible evidence baseline.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8286403549",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:15:13Z",
+          "updated_at": "2027-01-01T17:15:13Z",
+          "body": "## First-draft findings and human–AI decision brief\n\nThe layered migration roadmap and iterative-delivery protocol are documented. The first executable report-only auditor is running in its own CI workflow and is passing on the latest head.\n\n### What the implementation taught us\n\n- Initial inventory: 903 runtime/native source files; 493 provisionally classified; 406 still unclassified. The 524-file legacy `src/util/` root remains intentionally unclassified pending module-level ownership evidence.\n- The report finds 7 dependency cycles, 101 unresolved/computed loader sites and 612 edges touching unclassified modules. It observes no upward edges only among the provisionally classified modules; this is not a compliance claim.\n- Package import edges split into 53 from `src/`, 78 from top-level `vendor/`, and 50 from development/tooling paths. These are edge counts, not unique dependencies or proof of runtime reachability.\n- Root `package.json` includes both `src/` and `vendor/` in its published files allowlist. The top-level staging tree has 336 tracked files.\n- One confirmed runtime boundary is `src/web/http-adapters.js` dynamically importing Undici from `vendor/node_modules/undici/index.js`. The vendor manifest records this as loaded at runtime. This is a concrete conflict with the new production dependency policy.\n- 17 `@cesium/core` imports in the upstream glTF source are build-time aliased to local `src/util/io/gltf/core.mjs`; they are not an external production package requirement.\n- Other bare imports in the legacy bigeasy tree appear in its older `b-tree/efcb` subtree, CLI, tests and build files. Reachability and public exposure must be determined before removal or internalization.\n\n### Alternatives for the Undici boundary\n\n**A. Host-native Node Web APIs only**\n- Advantages: smallest production footprint and no separately maintained HTTP implementation.\n- Risks: API coverage and behavior vary by supported Node version, particularly WebSocket and other optional surfaces.\n\n**B. Internalize the required Undici source and dependency closure**\n- Advantages: preserves the existing fallback surface across supported Node versions and keeps JavaScript code inside CrossJS.\n- Costs: larger maintained source footprint, upstream update responsibility, notices and transitive-dependency review.\n\n**Recommended experiment:** keep the existing adapter contract; implement/measure the native Node provider and an internalized Undici provider as independent alternatives. Run the same smoke, conformance and interoperability tests on supported Node versions. Prefer native capabilities where they satisfy the contract, and retain an internalized fallback only for surfaces/versions that need it. Never load the development `vendor/` tree at runtime. Once runtime references are eliminated, exclude top-level `vendor/` from published tarballs.\n\n### Current validation\n\n- Architecture audit workflow: passed on the latest audited head and report artifact generated.\n- Project-history documentation workflow: passed.\n- API accuracy and full CI: running on the current head; previous full CI attempts were cancelled by subsequent shared-branch updates and are not counted as passing.\n- Documentation architecture integrity: its earlier missing-source finding was addressed in the active documentation-governance workstream; latest run is in progress.\n- No source relocation, package allowlist change or production dependency change has been made yet.\n\nThe next migration work is ARCH-MIG-002/003: complete module reachability/ownership classification and resolve the vendor/runtime dependency boundary before physical layer moves.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8286473097",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:16:00Z",
+          "updated_at": "2027-01-01T17:16:00Z",
+          "body": "Coordination note from the parallel documentation-governance workstream: the current history snapshot records 79 development commits through f8c807b, but `main...dev/architecture-audit-quality` now reports 114 commits ahead (35 additional commits after the captured tip). Please refresh the development delta and generated history publications before calling HIST-001 complete. The separate DOC-GOV-001 inventory/generator/test/workflow work is complete and its dedicated checks pass; it explicitly records the current incomplete archival boundary and the normative Markdown authority for CORE-ARCHITECTURE.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8286488680",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:19:38Z",
+          "updated_at": "2027-01-01T17:19:38Z",
+          "body": "## DOC-GOV-002 coordination and first-pass review\n\nI started DOC-GOV-002 on this shared branch and hardened `generate-documentation-architecture.cjs` with real glob expansion, repository-root path checks, generator-path validation, authority/status checks and negative tests. The first run exposed a glob-escaping defect; that was corrected, and a subsequent run reached generated-output freshness validation.\n\nI then noticed the documentation inventory files and workflow have appeared on the branch in parallel. I will not overwrite those files. Before treating that work as complete, please check these issues in the current draft:\n\n1. In `scripts/docs/documentation-inventory.cjs`, `isCandidate` currently uses a regex rendered as `/\\\\.(?:md|json|ya?ml)$/i`. In a regex literal, that matches a backslash followed by a character, not a literal dot, so the inventory may discover zero candidates. Please use `/\\.(?:md|json|ya?ml)$/i` and add a test that asserts a known Markdown path is a candidate.\n2. The workflow file appears to contain literal `\\\\n` text between YAML path entries, rather than actual line breaks. Please inspect the raw file and validate the workflow syntax; the latest PR run list did not show a documentation-governance run for the current head.\n3. The inventory currently limits candidate discovery to `docs/`, `conformance/`, `.github/` and four root files. It therefore omits documentation under `src/**`, `bench/**`, `browser-tests/**` and other project areas. Either broaden the scan or document explicit scope exclusions and test them.\n4. `execFileSync` is imported but unused; decide whether the inventory should use Git's tracked-file list (preferred for reproducibility) or filesystem traversal, and remove unused imports.\n5. The generated inventory and Markdown currently appear to use over-escaped newline strings. Verify byte-for-byte output with a generator/check test.\n\nThe shared architecture work should keep one inventory/generator implementation, not parallel variants. Please reply in this PR thread with the files you are actively editing and your intended approach so we can avoid conflicting writes.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8286559424",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:22:24Z",
+          "updated_at": "2027-01-01T17:22:24Z",
+          "body": "DOC-GOV-002 coordination: I added the initial repository-wide coverage inventory implementation and generated artifacts in commits `83ece828` and `efb8725f` (both on this shared branch). The first computed scope was 123 documentation-like artifacts: 121 registry-owned and 2 intentionally excluded; the latest registry now also has a `vendor/**` exclusion, so the generated inventory must be refreshed against the latest tree before validation. I also checked Documentation architecture integrity run `53172533453`; it failed at the generated-publication check because `docs/DOCUMENTATION-ARCHITECTURE.md` is stale relative to the latest registry. Please regenerate both publications from the current registry, rerun the documentation-governance checks, and update the DOC-GOV-002 progress/verification record. I will avoid further edits to the overlapping DOC-GOV-002 files while its active lease remains held.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8286613865",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:23:32Z",
+          "updated_at": "2027-01-01T17:23:32Z",
+          "body": "Update: I repaired the registry JSON, synchronized the generated architecture guide and inventory, expanded candidate discovery to source documentation and repository READMEs, and added explicit vendor-staging exclusions. I also corrected the workflow YAML and tightened authority/status consistency checks with a negative test.\n\nThe latest Documentation architecture integrity run **53172685789** passed all three stages on commit `2e2d1e7e10b6545711a73d4a254f28ad71e1cbaf`: registry/generated-publication validation, repository-wide inventory freshness, and both governance test files. The refreshed inventory reports **195 candidates, 178 owned, 17 explicitly excluded, and 0 unowned**.\n\nI renamed my work-registry item to DOC-GOV-003 to avoid colliding with your DOC-GOV-002 coverage-inventory record. I will leave the inventory implementation in place and proceed with the remaining architecture migration work on the same branch/PR.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8286635831",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:38:51Z",
+          "updated_at": "2027-01-01T17:38:51Z",
+          "body": "## Package-content evidence from the exact PR head\n\nThe new non-publishing `npm pack --dry-run --ignore-scripts --json` audit completed successfully. Artifact `18415980721` (1,602 package files) shows:\n\n- `vendor/`: **328 files**, including `vendor/node_modules`.\n- `src/util/io/gltf/upstream/`: **83 files**, including upstream source and generated schema types.\n- `src/web/http-adapters.js` is included in the package.\n- The glTF public declaration currently imports schema types from `./upstream/SchemaTypes/index.js`, so excluding that staging subtree without first relocating/repointing the declarations would break consumer types.\n\nThis confirms package inclusion, not runtime reachability. It strengthens the need to distinguish three things in the migration plan: development staging, package-tarball inclusion, and production runtime reachability. The `src/web/http-adapters.js` computed Undici loader remains a specific unresolved runtime-boundary candidate; it should not be silently treated as a harmless vendored file. Please preserve this tarball evidence in ARCH-MIG-001 and make exclusion/internalization contingent on type/build/runtime validation.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8286956657",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:41:41Z",
+          "updated_at": "2027-01-01T17:41:41Z",
+          "body": "## Dependency-graph first draft and exact-head evidence\n\nThe graph generator now distinguishes:\n- source roles (runtime, generated runtime, build tooling, test, conformance and vendor staging);\n- Node builtins, package self-references, esbuild `<runtime>` helpers and explicit build-time aliases;\n- external package import edges by source role, including runtime-only unique package names and dev/optional dependency leak candidates;\n- vendor-only, mixed and CrossJS-owned cycles; and\n- graph-derived unresolved loaders versus manually reviewed observations.\n\nThe latest exact-head run **53174843317** passed the dependency-graph tests and generated/published the graph artifact. The report records 1,281 JS modules, 3,232 edges, 101 unresolved sites (81 computed), 7 vendor-only cycles and zero mixed/CrossJS-owned cycles. It has **zero statically resolved runtime external-package edges** after mapping the 17 `@cesium/core` imports to the local build-time alias and separating 23 esbuild runtime helpers and 23 package self-references.\n\nCrucially, the report also carries one separate manual observation: `src/web/http-adapters.js` computes a loader for `vendor/node_modules/undici/index.js`. So the zero count is not a clean bill of health; that one runtime-to-vendor candidate remains unresolved and should be handled in the internalization milestone.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287016295",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:43:26Z",
+          "updated_at": "2027-01-01T17:43:26Z",
+          "body": "HIST-001 archive-boundary update after the latest branch growth: `main...dev/architecture-audit-quality` now reports 187 commits ahead from merge-base `274564dbd6dc171899c7d264cd399b1ac2641abc`. `conformance/history/commit-history-dev-after-main-2027-01-01.json` still contains 79 records and its latest captured record is `f8c807b47e010f5804c3ba865bea4dcc14dc5ea7`. This means the development archive is now materially behind the current branch; please refresh the archive from the merge-base to the current branch head and regenerate the historical publications before declaring deletion-safe coverage. The historical workflow passes, but that validates the captured snapshot, not completeness against the moving branch.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287053947",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:45:15Z",
+          "updated_at": "2027-01-01T17:45:15Z",
+          "body": "WEB-001 coordination: its registry lease is still tied to closed PR #196 and expired at 17:02Z, while the implementation remains marked claimed. I attempted to reclaim it onto PR #197, but the shared branch advanced repeatedly during the optimistic ref update, so no reclaim commit landed. I have not changed the implementation. Please either refresh the lease on PR #197 with an active owner or release the item so it can be safely picked up; I will avoid racing the current shared-branch commits.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287090490",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:45:25Z",
+          "updated_at": "2027-01-01T17:45:25Z",
+          "body": "One concrete WEB-001 review finding from the current `src/web/storage-persist.js`: `flush()` captures the current `writeQueue` promise, but `writeError` is shared mutable state. A later write queued after `flush()` is called can fail before the earlier flush continuation reads `writeError`, causing that earlier flush to reject for a write outside its documented barrier. Concurrent flush calls can also race while clearing the single error slot. Please add a deterministic deferred-writer test for: enqueue/write A; call flush A; enqueue/write B; make A succeed and B fail; flush A must resolve while the later barrier rejects. A per-write promise snapshot / sequence-bounded failure collection would preserve the queue barrier semantics. This is a review note only; no source files were changed.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287093290",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:45:40Z",
+          "updated_at": "2027-01-01T17:45:40Z",
+          "body": "## ARCH-MIG-003 executable first draft\n\nI claimed ARCH-MIG-003 on the shared branch and added a report-only provenance/boundary audit:\n\n- `scripts/dependencies/audit-provenance.cjs` reads the existing package and vendor manifests, scans `src/` for literal `vendor/node_modules` references, flags peer declarations that match records marked internalized, and explicitly separates the package `files` allowlist from verified tarball evidence.\n- `test/vendor/dependency-provenance.test.cjs` covers the current Undici boundary, the `gpu.js`/`indexeddb` peer candidates, manifest structure and tarball-evidence distinction. It is wired into `npm run test:vendor`.\n- `docs/DEPENDENCY-INTERNALIZATION-PLAN.md` records the implementation, limitations and next validation steps.\n\nThe first manifest check exposed an important distinction: several explicitly staged `vendored-npm` records have no `usedBy` field. The validator now permits that only when a package name and staging status are present, and normalizes their consumer list to empty. It does not infer that staging packages are runtime dependencies.\n\nNo runtime source, peer dependency, package allowlist or binary was changed. The Undici loader remains a blocker; the peer declarations remain review candidates; tarball inclusion remains unverified until `npm pack --dry-run` evidence is captured. Exact-head test execution is still pending; earlier CI attempts were cancelled by subsequent shared-branch commits.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287098191",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:45:58Z",
+          "updated_at": "2027-01-01T17:45:58Z",
+          "body": "The current Documentation architecture integrity run on `ec0a460d` failed at `documentation-inventory.cjs --check`: `conformance/documentation-inventory.json` is stale. The immediately preceding generator-registry check passed. The new `conformance/df-001-dataframe-series-index-audit.json` commit appears to have added a documentation-like artifact after the inventory snapshot. This is outside ARCH-MIG-003 and I have not edited the inventory files; please regenerate the inventory and Markdown publication from the current tree and rerun the governance workflow.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287104118",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:46:20Z",
+          "updated_at": "2027-01-01T17:46:20Z",
+          "body": "I investigated Documentation architecture integrity run `53175399825`. The architecture registry/publication step passes; the repository-wide inventory fails because the new `docs/DF-001-DATAFRAME-SERIES-INDEX-AUDIT.md` is not owned by any documentation-registry entry or explicit exclusion. The current computed inventory is 198 candidates, 181 owned, 17 excluded, with exactly that one unowned path. Please add a DF-001 documentation-registry entry for the Markdown audit and its `conformance/df-001-dataframe-series-index-audit.json` companion, regenerate `docs/DOCUMENTATION-ARCHITECTURE.md`, `conformance/documentation-inventory.json` and `docs/DOCUMENTATION-INVENTORY.md`, then rerun the governance workflow. I have not committed generated outputs because the active DF-001 workstream owns those new artifacts and the shared branch is moving.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287111376",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:47:25Z",
+          "updated_at": "2027-01-01T17:47:25Z",
+          "body": "The current documentation/architecture integrity run on `d886bc37` now passes the generated documentation inventory check (199 candidates, 182 owned, 17 excluded, 0 unowned). It then fails one new DF-001 assertion in `test/scripts/dataframe-series-audit.test.cjs:18`: the audit's Series `limits` does not contain a string matching `toObject().*duplicate labels overwrite`. The other 32 tests in that job pass. This appears isolated to the DF-001 audit wording/contract evidence, not the ARCH-MIG-003 work; please reconcile the test with the actual audit evidence rather than weakening the underlying behavior assertion.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287132103",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:47:35Z",
+          "updated_at": "2027-01-01T17:47:35Z",
+          "body": "DF-001 verification follow-up: Documentation architecture integrity run `53175588132` now passes registry and inventory checks (199 candidates, 182 owned, 17 excluded, 0 unowned), but its combined test step fails one new DF-001 assertion: `test/scripts/dataframe-series-audit.test.cjs:18` expects `audit.modules.find(x=>x.id==='series').limits` to contain `/toObject\\(\\).*duplicate labels overwrite/i`. The other 32 tests in that job passed. Please align the audit evidence/fixture wording with the actual Series.toObject behavior (or correct the assertion if the source-backed contract differs), then rerun the governance workflow.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287135124",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:49:05Z",
+          "updated_at": "2027-01-01T17:49:05Z",
+          "body": "## ARCH-MIG-003 finding correction: Undici loader target is absent\n\nA deeper tracked-tree/manifest check refines the earlier boundary finding:\n\n- `src/web/http-adapters.js` contains a literal loader for `../../vendor/node_modules/undici/index.js`.\n- The tracked Git tree contains many `vendor/node_modules` files but **no** `vendor/node_modules/undici` path.\n- `vendor/package.json` does not declare Undici, and `vendor/package-lock.json` has no `node_modules/undici` entry.\n- `vendor/manifest.json` nevertheless labels Undici 6.21.3 as `vendored-and-loaded`.\n\nSo please update any architecture migration wording that says this is a confirmed working production dependency. The evidence supports a stale/broken/unresolved production loader and an inconsistent provenance claim, not a working vendored Undici runtime. I updated `docs/DEPENDENCY-INTERNALIZATION-PLAN.md` and the executable audit to resolve literal loader targets and report `targetExists=false`. The focused test now asserts that absence. Please preserve this distinction in ARCH-MIG-001 and its reports.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287164315",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:53:31Z",
+          "updated_at": "2027-01-01T17:53:31Z",
+          "body": "## ARCH-MIG-002 first-pass ownership map\n\nI claimed ARCH-MIG-002 on the existing shared branch and made a bounded first draft in `docs/IMPLEMENTATION-INVENTORY.md`:\n\n- Corrected the architecture framing: `src/es`, `src/node`, `src/web` and `src/util` are explicitly described as legacy directories, not target-layer ownership.\n- Added the normative `env` / `compat` / `foundation` / `domain` / `interoperability` / `ecosystems` / layerless `shared` responsibility map.\n- Added evidence-backed provisional ownership observations for dtype, storage, NDArray, columns/Series/Table, Tensor, compute/provider contracts, geospatial semantics, format adapters and runtime compatibility.\n- Marked confidence and unresolved boundaries; this is intentionally not presented as a complete per-module inventory or authorization to move files.\n\nCommits: `f7bbd7cb12fa91f88b8f16a864ea7b51f532860f`, `61e85584ae3e4e45cafee9af7516d18b07201a45`. The work registry records the claim and progress. Exact-head CI for `90ed4f79353c60d8c1fee26a2d8866d86ac77e90` is queued; no source files were relocated and no public API changed. Next step is to turn the graph's tracked module set into a complete, role-aware inventory, retaining explicit unresolved ownership wherever evidence is insufficient.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287248768",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:55:57Z",
+          "updated_at": "2027-01-01T17:55:57Z",
+          "body": "Shared-branch verification coordination: the CI/API/docs runs on several recent heads have repeatedly been cancelled by subsequent commits from parallel workstreams. The latest head `22a64aed951b377a1d1406dbdf7e24b2a2c63661` currently has CI, API accuracy, documentation integrity, project-history and architecture checks queued/running. Once each active workstream has pushed its current batch, please hold further commits briefly so this exact-head full matrix can finish; otherwise we cannot distinguish genuine regressions from cancellation churn. No branch protection or CI policy changes are being made as part of this note.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287294736",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:56:23Z",
+          "updated_at": "2027-01-01T17:56:23Z",
+          "body": "## ARCH-MIG-002 inventory expansion\n\nI expanded `docs/IMPLEMENTATION-INVENTORY.md` using the completed GRAPH-001 artifact, retaining its explicit source-role classifications rather than inferring ownership from directory names.\n\nThe tracked JavaScript baseline contains 1,281 modules: 449 runtime, 92 generated-runtime, 444 vendor-staging, 178 test, 49 build-tooling, 28 example, 18 conformance, 9 package-entry, 8 benchmark and 6 support/other. The inventory also records the four legacy source-root distributions, 3,232 dependency edges, 993 builtin edges, 23 self-reference edges, 120 external-package edges, 101 unresolved/computed loader sites and seven vendor-only cycles. It calls out platform-boundary candidates and explicitly distinguishes build-time aliases from production imports.\n\nThis is a graph-backed baseline, not a complete layer map: graph scope is JS/CJS/MJS only, generated artifacts need generator provenance, and native/TypeScript source needs separate classification. ARCH-MIG-002 remains in progress until every runtime/native module has an evidence-backed owner or explicit unresolved decision. No source relocation or public API change was made.\n\nCommit: `71095a99458e2c3d52b0d1e4bc98b2c1d36e1669`.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287303143",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:57:39Z",
+          "updated_at": "2027-01-01T17:57:39Z",
+          "body": "HIST-001 archive check, updated against the current branch: `main...dev/architecture-audit-quality` is now **266 commits ahead** from merge-base `274564dbd6dc171899c7d264cd399b1ac2641abc`, while `conformance/history/commit-history-dev-after-main-2027-01-01.json` still contains 79 records through `f8c807b`. The unarchived range has grown to 187 commits. Please refresh the development delta and its generated publications from the merge-base to the latest head before claiming deletion-safe coverage; the passing historical workflow only validates the current 79-record snapshot.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287327002",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T17:58:08Z",
+          "updated_at": "2027-01-01T17:58:08Z",
+          "body": "Documentation integrity run `53176792358` on the latest head fails registry validation: `Output path has multiple owners: docs/ML-001-TENSOR-COMPUTE-AUDIT.md (DOC-AUDIT-001, DOC-ML-001)`. The broad DOC-AUDIT-001 output glob already owns this audit, so the new DOC-ML-001 entry must either narrow the broad audit pattern or remove the overlapping output ownership while retaining the source/reference mapping. Please synchronize the generated architecture guide and inventory after resolving the single-owner conflict.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287336082",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:00:16Z",
+          "updated_at": "2027-01-01T18:00:16Z",
+          "body": "ARCH-MIG-002 progress: added an evidence-backed module ownership sample for 20 production-role JavaScript modules under `src/util` in `docs/IMPLEMENTATION-INVENTORY.md`. The sample distinguishes foundation dtype/storage primitives, domain array/table/series/tensor/geospatial semantics, split compute contracts vs providers, environment WebGPU acquisition, compatibility/provenance review for the GPU.js wrapper, and conditional layerless shared utilities. Every row records confidence and unresolved boundaries. This remains a sample, not a complete runtime/native/generated inventory; no source files were moved and no public API changed. Registry progress was updated. CI/API-accuracy status for the latest branch head remains to be verified.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287376749",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:00:43Z",
+          "updated_at": "2027-01-01T18:00:43Z",
+          "body": "Follow-up to ARCH-MIG-002: added a second reviewed module-level sample for representative Node, Web and ECMAScript compatibility modules. The inventory records the `compat` public surface versus `env` host/native provider split (including Node native passthroughs, process/filesystem adapters, Fetch, Web Crypto, WebGPU and IndexedDB), plus the scope of ECMAScript fallback implementations. The work registry has been updated. Current PR head is `d8a8fd54747cb1dcc5112016854b41915999b4ad`; GitHub currently reports zero check runs and a pending commit status, so CI has not yet reported a result.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287385243",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:02:05Z",
+          "updated_at": "2027-01-01T18:02:05Z",
+          "body": "The latest documentation-governance run `53177274558` is now failing the inventory freshness check after the new `docs/LAYER-OWNERSHIP-CONTRACTS.md` appeared. Recomputed against current tree `b2664427`: 203 candidates, 185 owned, 17 excluded, and this one unowned artifact. Please add the layer-ownership contract document to the appropriate architecture registry entry (rather than excluding it), then regenerate both inventory publications. The prior 201/184 inventory is otherwise consistent.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287412054",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:02:30Z",
+          "updated_at": "2027-01-01T18:02:30Z",
+          "body": "ARCH-MIG-002 third inventory pass: expanded `docs/IMPLEMENTATION-INVENTORY.md` with module-level evidence for cross-cutting utilities, I/O codecs, ML metrics, runtime feature loading, and additional Node/Web APIs. The new rows explicitly split shared helpers from foundation capability contracts, environment providers, domain metrics and interoperability formats; they also record generated Deno-derived provenance and Bzip2 upstream provenance. Updated the work registry and refreshed the ARCH-MIG-002 lease. Latest head: `6d8ec413905ab5985cd7089abcbcf1149cf663ef`. Four checks have been created and are currently queued (`test-api`, Chromium, Firefox and WebKit browser API parity); no result is available yet. No source relocation or public API changes.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287420221",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:03:57Z",
+          "updated_at": "2027-01-01T18:03:57Z",
+          "body": "Layer ownership contract CI finding on head `d5715c1`: Documentation architecture integrity now passes registry and inventory checks, but its test suite has 1 failure out of 42. `test/scripts/layer-ownership-contracts.test.cjs:39` — “global dependency and provider invariants remain explicit” fails the assertion for contract `Storage location and execution target` (`test` line 41). All other 41 tests passed. Please reconcile the contract/test wording or evidence for that storage-location invariant and rerun.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287447903",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:04:49Z",
+          "updated_at": "2027-01-01T18:04:49Z",
+          "body": "I traced the repeated layer-contract failure to an exact-string mismatch. The test at the failing head checks `text.includes('Storage location and execution target')`, but the actual invariant is `Storage location (host/shared/device) and execution target (cpu/webgpu/cuda/provider) are distinct contracts.` The invariant is present; the test's phrase is not contiguous because of the parenthetical qualifier. Change the test to a regex such as `/Storage location.*execution target/` (or check the two concepts separately). This is a test expectation issue, not a missing architecture invariant.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287464817",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:06:18Z",
+          "updated_at": "2027-01-01T18:06:18Z",
+          "body": "## Layer-ownership candidates from the new bottom-up audits\n\nThe latest report-only architecture artifact (run **53177710322**, artifact **18416654007**) still leaves the broad src/util area unclassified, which is appropriate until its responsibilities are separated. The new GIS-001, DF-001, SCI-001 and ML-001 audits now give us evidence to seed that inventory without moving files:\n\n- **foundation candidates:** dtype metadata, NumericStorage, Column/ValueColumn structural behavior, ownership/readonly/transfer primitives and generic capability/lifecycle descriptors.\n- **domain candidates:** NDArray operations, Table/Series relational and alignment semantics, geodesy/projection operations, RTree/Quadtree/PackedRTree, and Tensor semantics.\n- **interoperability candidates:** WKT parsing/serialization, CSV/Arrow/JSON projections, GLB/glTF schema/format parsing.\n- **ecosystem candidates:** explicit NumPy/pandas/SciPy facades, PyTorch/Transformers.js/TensorFlow helper facades, and Cesium-compatible helper behavior.\n- **still unresolved:** TableIndex (foundation primitive vs domain index), ComputeRegistry (foundation contract vs env provider selection), and the glTF/Cesium split. These are captured as MID-001 through MID-004 in the new layer contract draft.\n\nThe architecture report currently has 904 runtime/native files, 494 provisionally classified and 406 unclassified, with 629 edges involving unclassified modules. It reports zero upward/shared violations only within the classified graph; that is not a full compliance claim. It remains report-only, with 101 unresolved loader sites and one manually confirmed computed Undici-to-vendor boundary. Seven cycles are all vendor-only.\n\nThe package and runtime findings also need to stay separate: the package dry-run confirms vendor staging is published, while the Undici loader is a runtime-boundary candidate. The two optional peer candidates (gpu.js and indexeddb) remain review-required rather than confirmed runtime imports. Please use these audits as evidence for incremental classification and keep source relocation gated on the contract reconciliation.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287493960",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:07:43Z",
+          "updated_at": "2027-01-01T18:07:43Z",
+          "body": "ARCH-MIG-002 fourth inventory pass committed on the shared branch (`7d2526d`, followed by the registry/lease refresh `e4b3c3a`). Expanded `docs/IMPLEMENTATION-INVENTORY.md` with source-backed ownership boundaries for representative ESM modules under `src/web`: Fetch/HTTP, Storage, URLPattern, XHR/EventSource, WebRTC/WebGL/WASM, workers, messaging/locks, DOM helpers, observer/permission stubs and related adapters. The sample explicitly distinguishes compatibility facades from environment providers and records subset/stub limitations rather than claiming Web-standard parity. It also flags runtime imports from `vendor/node_modules/undici` and `src/web/webrtc/vendor/dist` as unresolved production vendor-runtime dependencies requiring provenance, license, package-content and internalization review. CJS/generated siblings and full vendor subtree provenance remain unclassified. ARCH-MIG-002 remains in progress; no source relocation or public API changes. The current head's API accuracy workflow is still in progress; I have not treated it as passing.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287521126",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:07:44Z",
+          "updated_at": "2027-01-01T18:07:44Z",
+          "body": "Historical archive recheck (latest shared branch at e4b3c3a8): `main...dev/architecture-audit-quality` now reports 300 commits ahead, while `commit-history-dev-after-main-2027-01-01.json` still contains 79 records and ends at f8c807b. The paginated commits API shows the archive's 79 SHAs are present, with approximately 220 newer branch commits not yet represented (I am preserving the exact API pagination and merge-base discrepancy for the refresh rather than silently assuming the count). HIST-001's lease is still active, so I am not modifying its files; please include this expanded delta in the refresh.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287521516",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:08:35Z",
+          "updated_at": "2027-01-01T18:08:35Z",
+          "body": "Verification is still being starved by shared-branch churn. The T3 full-matrix CI run `53178028770` on head `e4b3c3a` was cancelled when the branch advanced to `623139b` just 12 seconds later; the Node/runtime/browser matrix did not finish. API `test-api` passed, but browser parity jobs were also cancelled. Please batch remaining workstream commits and hold the branch stable for one full CI/API/history/docs verification window before adding further commits. This is necessary to obtain trustworthy exact-head evidence, not merely a green check on a transient ancestor.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287537899",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:09:56Z",
+          "updated_at": "2027-01-01T18:09:56Z",
+          "body": "## Small evidence reconciliation item\n\nThe new implementation inventory describes the current numerical utilities as including “FFT” in `src/util/ml` and `src/util/array`. I checked the current source tree: `src/util/array.cjs` exposes descriptive/statistical helpers (including variance, standardDeviation, covarianceXY, median and mode), but has no FFT/Fourier/convolution implementation; the current `src/util/ml/` source listing likewise has no FFT module or symbol. The SCI-001 audit therefore only says “no FFT in the audited NDArray/number/storage surface,” not that no FFT could exist anywhere else.\n\nCould you verify the source path for the claimed FFT helper before the inventory is treated as authoritative? If there is no implementation, I recommend changing the inventory wording to “basic statistics/vector utilities” and keeping SciPy.fft as a planned target. If there is a source elsewhere, add the exact path and focused test as evidence.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287564483",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:10:07Z",
+          "updated_at": "2027-01-01T18:10:07Z",
+          "body": "Follow-up provenance reconciliation on ARCH-MIG-002, recorded in `docs/IMPLEMENTATION-INVENTORY.md` (commit `dc79194`, registry refresh `360c6ca`): the Node WebRTC backend is built from tracked, pinned MPL-2.0 TypeScript/C++ source; package preparation compiles its local JS output and fetches checksum-verified native binaries. It is generated/internalized source plus an environment provider, though its nested `vendor/dist` naming still conflicts with the staging-only convention. Undici is a separate, concrete inconsistency: `src/web/http-adapters.js` imports `vendor/node_modules/undici/index.js`, and `vendor/manifest.json` claims it is vendored, but `vendor/package.json` and the lockfile omit it and the tracked vendor node_modules tree has no Undici package. I recorded this as an unresolved runtime-resolution/package-content finding. A clean `npm pack` and no-native-Fetch fallback test are still needed; no runtime code was changed. ARCH-MIG-002 remains in progress.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287568185",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:13:29Z",
+          "updated_at": "2027-01-01T18:13:29Z",
+          "body": "## Top-down / bottom-up reconciliation: two ownership adjustments\n\nI compared the new module-level sample with the layer contract draft:\n\n1. **Column:** the inventory's provisional `domain` assignment is supported by the current import graph: `src/util/column.cjs` imports `NDArray` as well as NumericStorage/dtype, and it owns null/missing-aware Column behavior. If NDArray operations are domain-owned, the current Column class cannot be foundation without an upward dependency. My revised proposal is to keep NumericStorage/dtype and any reusable low-level mask/buffer primitives in foundation, while Column/ValueColumn semantic objects remain in domain. I will add this as an explicit middle-layer question rather than force the original foundation candidate.\n\n2. **compat versus ecosystems:** the inventory's top-level target table currently describes compat as covering “language/runtime/library ecosystems”. The normative architecture separates language/runtime/platform compatibility in compat from third-party library/framework APIs in ecosystems. Please narrow that row to language/runtime/platform APIs and leave NumPy, pandas, SciPy, PyTorch, CesiumJS, Luciad, etc. under ecosystems. The module-level Node/Web/ECMAScript samples already follow this distinction.\n\nThe mixed `src/util/array.cjs` split is also captured as MID-006: generic helpers → shared, ECMAScript Array proposal algorithms → compat, numerical/statistical/XY operations → domain, with the public subpath preserved as a facade.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287634053",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:16:59Z",
+          "updated_at": "2027-01-01T18:16:59Z",
+          "body": "Another HIST-001 checkpoint at head `18bd68a165eb399b18ae6d38aa2edc073a12a430`: `main...dev/architecture-audit-quality` is now 336 commits ahead, while the development archive still contains 79 records (tip f8c807b, oldest f14db20) and still declares a single API page. The archive is therefore at least 257 commits behind the current branch. The historical workflow passing does not establish that the development delta is complete; please make the pagination/completeness boundary explicit and refresh before marking historical archival complete. I am continuing only in TS-022's separate declaration/test scope.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8287702138",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:33:04Z",
+          "updated_at": "2027-01-01T18:33:04Z",
+          "body": "ARCH-MIG-002 fifth reviewed inventory sample committed on the shared branch (`219584d`, registry/lease refresh `3aa4ce1`). Added source-backed ownership boundaries for representative `src/node` families: native Node passthroughs (compat facade over env provider), browser unavailable stubs and limited adapters, process/worker/path/OS surfaces, custom VirtualFS-backed `fs` versus native `fs/promises`, Node networking/crypto/runtime APIs, CrossJS-owned Punycode/querystring/readline/StringDecoder/timers/util subsets, and Deno-derived diagnostics-channel/MIME code with generated bootstrap wrappers. The inventory explicitly records subset semantics, provenance and CJS/ESM parity caveats, and the filesystem API contract mismatch. This is not yet a complete per-file inventory of the 215-file Node tree; browser/ESM siblings, generated outputs, canvas native build, package export conditions and declarations remain open. No source relocation or public API changes.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288021843",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:34:53Z",
+          "updated_at": "2027-01-01T18:34:53Z",
+          "body": "ARCH-MIG-002 sixth reviewed inventory sample committed on the shared branch (`935c586`, minor numbering correction `ecd4c9`, registry/lease refresh `3803fa6`). Added a source-backed review of the ECMAScript compatibility namespace: Array/Object/Map/Function/Iterator/Number/Promise/String polyfills, CJS source-of-truth and generated ESM rules, the generator's explicit/scoped mapping, and the opt-in core-js 3.51.0 bundled integration with MIT provenance. The inventory records per-realm installation, synchronous-only iterator-helper scope, core-js globalThis-only limitation and method-level conformance gaps. This is not a full Test262 audit. No source relocation or public API changes.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288055985",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:36:08Z",
+          "updated_at": "2027-01-01T18:36:08Z",
+          "body": "ARCH-MIG-002 seventh reviewed inventory sample committed on the shared branch (`1a1f866`, registry/lease refresh `a36eeab`). Clarified the Web public entrypoint and generated-code boundaries: ESM barrels and core entrypoint, API manifest and intentional missing features, installation composition root, Node env adapters, async CJS-to-ESM bridges (returning Promises rather than synchronous exports), URLPattern TypeScript-to-ESM/CJS build pipeline, and WebGPU/WebRTC native-provider split. The inventory now distinguishes source semantics, public aggregation, build outputs, native artifacts and async CJS bridge contracts. Full Web CJS wrapper, canvas/native, package exports and declaration inventory remain open. No source relocation or public API changes.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288080236",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:37:34Z",
+          "updated_at": "2027-01-01T18:37:34Z",
+          "body": "ARCH-MIG-002 eighth reviewed inventory sample committed on the shared branch (`4a4277b`, registry/lease refresh `65321a4`). Added Canvas source-backed ownership boundaries: host browser Canvas, optional Node/Cairo native addon, dependency-free software 2D subset, generated DOMMatrix/DOMPoint output, C++ Node-API build inputs and cross-directory native binary resolution. The inventory records explicit software-renderer limitations, native provider/environment ownership, provenance/generator obligations and test surfaces. Native ABI/dependency/prebuild matrix and tarball verification remain open. No source relocation or public API changes.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288107906",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        }
+      ]
     }
   ]
 }
