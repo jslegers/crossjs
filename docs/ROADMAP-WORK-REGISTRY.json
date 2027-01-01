@@ -1168,14 +1168,14 @@
         "pr": 197
       },
       "progress": {
-        "summary": "Added the first executable report-only provenance audit at scripts/dependencies/audit-provenance.cjs and four focused tests under test/vendor/. The audit separates source text matches, package allowlist inclusion, unverified tarball evidence, and peer declarations whose matching provenance records say internalized. It preserves the Undici runtime boundary as a blocker candidate and flags gpu.js/indexeddb peers for review without removing them. The validator permits vendored-npm staging records without usedBy only when packageName and explicit staging status are present. Wired the suite into npm run test:vendor; exact-head CI validation is pending.",
+        "summary": "Added the first executable report-only provenance audit at scripts/dependencies/audit-provenance.cjs and four focused tests under test/vendor/. The audit separates source text matches, package allowlist inclusion, unverified tarball evidence, and peer declarations whose matching provenance records say internalized. It preserves the Undici runtime boundary as a blocker candidate and flags gpu.js/indexeddb peers for review without removing them. The validator permits vendored-npm staging records without usedBy only when packageName and explicit staging status are present. Wired the suite into npm run test:vendor; exact-head CI validation is pending. Added a Node capability evidence section: Node 18 has host Fetch APIs, Node WebSocket starts at 20.10 and is stable from 22.4, while CrossJS already owns EventSource. This narrows the likely internalization target to the WebSocket capability rather than all of Undici; preserving Node 18 behavior remains mandatory.",
         "changed_paths": [
           "scripts/dependencies/audit-provenance.cjs",
           "test/vendor/dependency-provenance.test.cjs",
           "package.json",
           "docs/DEPENDENCY-INTERNALIZATION-PLAN.md"
         ],
-        "verification": "Source and manifest structure checked against current branch files. Full test execution and CI result pending on the exact current PR head."
+        "verification": "The provenance manifest structure and staged-only usedBy exception were checked against all 22 current vendor records. The exact-head full CI run is still in progress/cancelled by subsequent commits; documentation-inventory workflow also exposed a separate stale generated inventory caused by a parallel DF-001 JSON artifact, reported to the documentation agent. Focused test execution remains pending."
       }
     },
     {
