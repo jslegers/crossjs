@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: architecture-audit-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   report-only-layer-audit:
     name: Report-only architecture inventory
