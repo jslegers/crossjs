@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:48:30.956Z",
+  "generatedAt": "2027-01-01T22:48:59.211Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -11628,7 +11628,25 @@
       "bytes": 1946,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides standalone string normalization, casing, tokenization, escaping, truncation and comparison helpers.",
+      "confidence": "Medium. Source semantics and direct dependencies are explicit; CJS/ESM generated relationship is pinned by the repository generator and API tests.",
+      "evidenceStatus": "shared-utility-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/util/string.cjs",
+        "src/util/string.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS utility implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "Provisional shared ownership; preserve API parity and the utility's explicit dependency edges."
     },
     {
       "path": "src/util/string.mjs",
@@ -11636,7 +11654,25 @@
       "bytes": 2307,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides standalone string normalization, casing, tokenization, escaping, truncation and comparison helpers.",
+      "confidence": "Medium. Source semantics and direct dependencies are explicit; CJS/ESM generated relationship is pinned by the repository generator and API tests.",
+      "evidenceStatus": "shared-utility-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/util/string.mjs",
+        "src/util/string.cjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS implementation by scripts/generate-esm.cjs.",
+      "note": "Provisional shared ownership; preserve API parity and the utility's explicit dependency edges."
     },
     {
       "path": "src/util/table.cjs",
@@ -11692,7 +11728,25 @@
       "bytes": 4552,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides deferred settlement, debounce/throttle, timeout and cancellation timing primitives.",
+      "confidence": "Medium. Source semantics and direct dependencies are explicit; CJS/ESM generated relationship is pinned by the repository generator and API tests.",
+      "evidenceStatus": "shared-utility-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/util/timing.cjs",
+        "src/util/timing.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS utility implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "Provisional shared ownership; preserve API parity and the utility's explicit dependency edges."
     },
     {
       "path": "src/util/timing.mjs",
@@ -11700,7 +11754,25 @@
       "bytes": 4843,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides deferred settlement, debounce/throttle, timeout and cancellation timing primitives.",
+      "confidence": "Medium. Source semantics and direct dependencies are explicit; CJS/ESM generated relationship is pinned by the repository generator and API tests.",
+      "evidenceStatus": "shared-utility-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/util/timing.mjs",
+        "src/util/timing.cjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS implementation by scripts/generate-esm.cjs.",
+      "note": "Provisional shared ownership; preserve API parity and the utility's explicit dependency edges."
     },
     {
       "path": "src/util/traits.cjs",
@@ -11708,7 +11780,25 @@
       "bytes": 4677,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides runtime structural trait definitions, conformance checks and object/prototype implementation helpers.",
+      "confidence": "Medium. Source semantics and direct dependencies are explicit; CJS/ESM generated relationship is pinned by the repository generator and API tests.",
+      "evidenceStatus": "shared-utility-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/util/traits.cjs",
+        "src/util/traits.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS utility implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "Provisional shared ownership; preserve API parity and the utility's explicit dependency edges."
     },
     {
       "path": "src/util/traits.mjs",
@@ -11716,7 +11806,25 @@
       "bytes": 4950,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides runtime structural trait definitions, conformance checks and object/prototype implementation helpers.",
+      "confidence": "Medium. Source semantics and direct dependencies are explicit; CJS/ESM generated relationship is pinned by the repository generator and API tests.",
+      "evidenceStatus": "shared-utility-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/util/traits.mjs",
+        "src/util/traits.cjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS implementation by scripts/generate-esm.cjs.",
+      "note": "Provisional shared ownership; preserve API parity and the utility's explicit dependency edges."
     },
     {
       "path": "src/util/webgpu.cjs",
@@ -11783,7 +11891,25 @@
       "bytes": 5760,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides Promise/thenable assimilation, promise-like checks and lightweight async sequencing helpers.",
+      "confidence": "Medium. Source semantics and direct dependencies are explicit; CJS/ESM generated relationship is pinned by the repository generator and API tests.",
+      "evidenceStatus": "shared-utility-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/util/when.cjs",
+        "src/util/when.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS utility implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "Provisional shared ownership; preserve API parity and the utility's explicit dependency edges."
     },
     {
       "path": "src/util/when.mjs",
@@ -11791,7 +11917,25 @@
       "bytes": 6094,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides Promise/thenable assimilation, promise-like checks and lightweight async sequencing helpers.",
+      "confidence": "Medium. Source semantics and direct dependencies are explicit; CJS/ESM generated relationship is pinned by the repository generator and API tests.",
+      "evidenceStatus": "shared-utility-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/util/when.mjs",
+        "src/util/when.cjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS implementation by scripts/generate-esm.cjs.",
+      "note": "Provisional shared ownership; preserve API parity and the utility's explicit dependency edges."
     },
     {
       "path": "src/web/abort.js",
@@ -20027,6 +20171,17 @@
         "env": 3
       },
       "limitations": "This sample covers public utility aggregation, lazy loading, byte/crypto helpers, lifecycle, audio/ML numerical helpers and spatial indexes. Deep per-file dependency and provider semantics remain to be reconciled in the larger util/io, bigeasy and protobufjs trees."
+    },
+    "utilityPrimitiveReview": {
+      "reviewed": 8,
+      "owner": "shared",
+      "modules": [
+        "string",
+        "timing",
+        "traits",
+        "when"
+      ],
+      "limitations": "These shared primitives are individually source-reviewed; API edge cases and consumer graph reconciliation remain separate acceptance."
     }
   }
 }
