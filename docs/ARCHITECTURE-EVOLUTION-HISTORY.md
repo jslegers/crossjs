@@ -13,8 +13,7 @@
 - Undici/Fetch behavioral coverage and restoration of Node runtime coverage baselines
 - Node 18/20/22/24 and browser-matrix CI stabilization
 
-**Evidence:** commit-history-main-003.json, pull-request-history.json.  
-**Status:** needs-commit-level thematic review.
+Evidence: commit-history-main-003.json, pull-request-history.json. Status: needs-commit-level thematic review.
 
 ### PHASE-02 — ECMAScript and Web-platform standards inventories
 
@@ -23,8 +22,7 @@
 - native-first fallbacks
 - explicit partial-support claims
 
-**Evidence:** PR #128, PR #129.  
-**Status:** PR-level evidence captured; detailed commit mapping pending.
+Evidence: PR #128, PR #129. Status: PR-level evidence captured; detailed commit mapping pending.
 
 ### PHASE-03 — Node.js compatibility and runtime facades
 
@@ -33,8 +31,7 @@
 - browser/worker facades
 - native passthrough and explicit unavailable operations
 
-**Evidence:** pull-request-history.json.  
-**Status:** PR-level evidence captured; detailed commit mapping pending.
+Evidence: pull-request-history.json. Status: PR-level evidence captured; detailed commit mapping pending.
 
 ### PHASE-04 — Vendor staging, provenance and internalization
 
@@ -43,8 +40,7 @@
 - source provenance and licenses
 - removal of excluded integrations
 
-**Evidence:** pull-request-history.json.  
-**Status:** PR-level evidence captured; detailed commit mapping pending.
+Evidence: pull-request-history.json. Status: PR-level evidence captured; detailed commit mapping pending.
 
 ### PHASE-05 — Cross-runtime data, numerical and spatial foundations
 
@@ -53,8 +49,7 @@
 - geospatial foundations
 - avoid parallel competing data stacks
 
-**Evidence:** PR #131, PR #137, PR #141.  
-**Status:** PR-level evidence captured; detailed commit mapping pending.
+Evidence: PR #131, PR #137, PR #141. Status: PR-level evidence captured; detailed commit mapping pending.
 
 ### PHASE-06 — Public API auditing and evidence traceability
 
@@ -64,8 +59,7 @@
 - explicit does-not-prove limits
 - generated reports
 
-**Evidence:** PR #143, PR #140, PR #144, PR #148, PR #153, PR #193.  
-**Status:** PR-level evidence captured.
+Evidence: PR #143, PR #140, PR #144, PR #148, PR #153, PR #193. Status: PR-level evidence captured.
 
 ### PHASE-07 — Four-layer interoperability architecture
 
@@ -77,8 +71,7 @@
 - Arrow and tensor interchange
 - vendor-neutral architecture
 
-**Evidence:** PR #145, PR #147, PR #149, PR #150, PR #154, PR #155, PR #172, PR #175, PR #196.  
-**Status:** historical evolution captured at PR level.
+Evidence: PR #145, PR #147, PR #149, PR #150, PR #154, PR #155, PR #172, PR #175, PR #196. Status: historical evolution captured at PR level.
 
 ### PHASE-08 — DataFrame, Series and semantic contract refinement
 
@@ -87,8 +80,7 @@
 - dtype and missing-value behavior
 - runtime/declaration consistency
 
-**Evidence:** PR #194, PR #195, PR #196.  
-**Status:** current work and prior decisions need reconciliation.
+Evidence: PR #194, PR #195, PR #196. Status: current work and prior decisions need reconciliation.
 
 ### PHASE-09 — AI-first development research and autonomous coordination
 
@@ -98,8 +90,7 @@
 - human review after working drafts
 - measurable autonomous development
 
-**Evidence:** PR #196, key-pull-request-discussions.json.  
-**Status:** research program exists; baseline metrics not yet complete.
+Evidence: PR #196, key-pull-request-discussions.json. Status: research program exists; baseline metrics not yet complete.
 
 ### PHASE-10 — Transition to six-layer implementation architecture
 
@@ -112,8 +103,7 @@
 - ecosystem compatibility
 - report-only architecture auditing
 
-**Evidence:** PR #197, conformance/architecture-migration-plan.json.  
-**Status:** active draft; no production migration claim.
+Evidence: PR #197, conformance/architecture-migration-plan.json. Status: active draft; no production migration claim.
 
 ## Architecture decisions
 
