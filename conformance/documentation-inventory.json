@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 243,
-  "owned_count": 228,
+  "candidate_count": 244,
+  "owned_count": 229,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -929,6 +929,13 @@
     },
     {
       "path": "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
       "owners": [
         "DOC-EARTH-CONTRACTS-001"
       ],
