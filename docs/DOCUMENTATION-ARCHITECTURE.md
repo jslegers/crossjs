@@ -59,13 +59,13 @@ A commit cannot contain its own final Git metadata. Archive snapshots therefore 
 
 ## Known gaps
 
-- This is an initial inventory, not yet a complete inventory of every Markdown, JSON, YAML, code-comment and generated artifact in the repository.
 - Several JSON-to-Markdown pairs are still manually synchronized and must be converted to deterministic generation.
 - The AI-first research Markdown remains partly manually authored despite having a machine-readable companion.
 - Commit and PR archive refresh is not yet automated on every development-branch update.
 - Full branch, tag, release, issue-comment and PR-review archival is not yet certified complete.
-- Documentation registry coverage itself must be audited against the complete repository tree.
-
+- The first-pass inventory covers Markdown, JSON and YAML under docs, conformance, .github, source documentation folders and selected repository READMEs; source comments and generated API surfaces require separate inventories.
+- The automated coverage inventory includes Markdown, JSON and YAML artifacts under docs/, conformance/ and .github/, plus selected root-level project documents; documentation embedded in source comments or other file extensions is outside this inventory's scope.
+- A small number of internal adapter-specific documentation artifacts are intentionally excluded from the public inventory by narrow, reasoned path patterns.
 ## Validation
 
 Run node scripts/docs/generate-documentation-architecture.cjs --check and node --test test/scripts/documentation-architecture.test.cjs. The dedicated workflow validates registry integrity and generated-document freshness.

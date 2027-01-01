@@ -1,8 +1,6 @@
 name: Documentation architecture integrity
-
 on:
   pull_request:
-    branches: [main]
     paths:
       - "conformance/documentation-registry.json"
       - "conformance/documentation-inventory.json"
@@ -26,30 +24,24 @@ on:
       - "test/scripts/documentation-inventory.test.cjs"
       - ".github/workflows/documentation-governance.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: documentation-governance-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   verify:
-    name: Verify documentation authority and coverage
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - name: Validate registry and generated architecture
+      - name: Validate registry and generated publication
         run: node scripts/docs/generate-documentation-architecture.cjs --check
-      - name: Validate repository-wide documentation coverage
+      - name: Verify repository-wide documentation inventory
         run: node scripts/docs/documentation-inventory.cjs --check
       - name: Run documentation governance tests
         run: node --test test/scripts/documentation-architecture.test.cjs test/scripts/documentation-inventory.test.cjs
