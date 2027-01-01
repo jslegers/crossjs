@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:25:00.000Z",
+  "updated_at": "2027-01-01T20:18:27.552Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1247,7 +1247,6 @@
       "file_scope": [
         "conformance/dependency-provenance.json",
         "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
-        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
         "test/vendor/**",
         "scripts/dependencies/**"
       ],
@@ -1259,15 +1258,15 @@
       ],
       "lease": {
         "owner": "ChatGPT",
-        "session_id": "chatgpt-archmig003-20270101-1843",
-        "claimed_at": "2027-01-01T18:43:00.000Z",
-        "heartbeat_at": "2027-01-01T18:43:00.000Z",
-        "expires_at": "2027-01-01T20:13:00.000Z",
+        "session_id": "chatgpt-archmig003-resume-20270101",
+        "claimed_at": "2027-01-01T20:18:27.552Z",
+        "heartbeat_at": "2027-01-01T20:18:27.552Z",
+        "expires_at": "2027-01-01T21:48:27.552Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "progress": {
-        "summary": "Added the first executable report-only provenance audit at scripts/dependencies/audit-provenance.cjs and focused tests under test/vendor/. The audit distinguishes source literal references, resolved target existence, package allowlist inclusion, unverified tarball evidence, and peer declarations whose matching provenance records say internalized. It flags gpu.js/indexeddb peers for review without removing them. The Undici loader target is absent from the tracked tree, vendor/package.json and vendor/package-lock.json despite vendor/manifest.json claiming vendored-and-loaded; it is now reported as a broken/unresolved loader, not a confirmed working dependency. Node capability research narrows the possible replacement to WebSocket while preserving Node 18 behavior; no source behavior or package policy was changed.",
+        "summary": "Added the first executable report-only provenance audit at scripts/dependencies/audit-provenance.cjs and focused tests under test/vendor/. The audit distinguishes source literal references, resolved target existence, package allowlist inclusion, unverified tarball evidence, and peer declarations whose matching provenance records say internalized. It flags gpu.js/indexeddb peers for review without removing them. The Undici loader target is absent from the tracked tree, vendor/package.json and vendor/package-lock.json despite vendor/manifest.json claiming vendored-and-loaded; it is now reported as a broken/unresolved loader, not a confirmed working dependency. Node capability research narrows the possible replacement to WebSocket while preserving Node 18 behavior; no source behavior or package policy was changed. Resumed after stale lease verification in a disjoint scope; the shared migration-plan document remains reserved for ARCH-MIG-002 and is excluded from this session's write scope.",
         "changed_paths": [
           "scripts/dependencies/audit-provenance.cjs",
           "test/vendor/dependency-provenance.test.cjs",
