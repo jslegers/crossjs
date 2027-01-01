@@ -139,12 +139,12 @@ Evidence: PR #128, PR #129.
 
 Evidence: PR #129, PR #189.
 
-### HIST-DEC-015 — Six-layer implementation architecture migration
+### HIST-DEC-015 — Normative six-layer logical architecture; incremental physical migration
 
-**under-review** — Migrate the legacy four-directory source layout towards a six-layer architecture: L0 environment/providers, L1 compatibility, a layerless shared root, L2 foundation, L3 domain engines, L4 interoperability and L5 ecosystem compatibility.
+**adopted** — Adopt the six-layer env → compat → foundation → domain → interoperability → ecosystems logical architecture plus a layerless shared root. The physical source-tree migration remains incremental and evidence-gated.
 
-Evidence: PR #197, conformance/architecture-migration-plan.json.
+Evidence: PR #197, conformance/architecture-migration-plan.json, docs/DECISION-LOG.json#DEC-ARCH-001.
 
 ## Four-layer to layered transition
 
-The four-layer model established a shared data and compute foundation with vendor-neutral domain adapters. The later migration draft makes environment/provider boundaries, language/platform compatibility, shared primitives, canonical domain semantics, interoperability formats and ecosystem compatibility independently visible. This is a proposed migration, not a completed source-tree transition. Existing public exports and declarations must be preserved through facades unless an explicit breaking-change decision is made.
+The four-layer model established a shared data and compute foundation with vendor-neutral domain adapters. The later six-layer logical architecture is accepted; the physical source-tree migration remains incremental and evidence-gated. Environment/provider boundaries, language/platform compatibility, shared primitives, canonical domain semantics, interoperability formats and ecosystem compatibility are independently visible. Existing public exports and declarations must be preserved through facades unless an explicit breaking-change decision is made.
