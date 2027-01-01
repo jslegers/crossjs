@@ -14,10 +14,9 @@ on:
       - "docs/HISTORICAL-RESEARCH-METHODOLOGY.md"
       - "test/scripts/project-history.test.cjs"
       - ".github/workflows/project-history.yml"
+  # Feature branches are validated by the PR workflow; push runs are reserved for main.
   push:
-    branches:
-      - main
-      - "dev/**"
+    branches: [main]
     paths:
       - "conformance/project-history.json"
       - "conformance/project-decisions.json"
