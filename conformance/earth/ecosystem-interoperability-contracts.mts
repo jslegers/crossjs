@@ -11,6 +11,8 @@ declare const features: EarthFeatureSource;
 declare const raster: EarthRasterSource;
 declare const elevation: EarthElevationSource;
 declare const tiles: EarthTileSource;
+declare const sceneTiles: EarthSceneTileSource;
+declare const pointCloud: EarthPointCloudSource;
 declare const layer: EarthLayerDescriptor;
 
 async function verifyPortableSources(): Promise<void> {
@@ -24,6 +26,8 @@ async function verifyPortableSources(): Promise<void> {
       if (binding.kind === 'raster') await provider.openRasterSource?.(binding);
       if (binding.kind === 'elevation') await provider.openElevationSource?.(binding);
       if (binding.kind === 'tiles') await provider.openTileSource?.(binding);
+      if (binding.kind === 'scene-tiles') await provider.openSceneTileSource?.(binding);
+      if (binding.kind === 'point-cloud') await provider.openPointCloudSource?.(binding);
     }
   }
 
@@ -36,7 +40,10 @@ async function verifyPortableSources(): Promise<void> {
   const elevationInfo = await elevation.describe();
   const samples = await elevation.sample([{ x: 0, y: 0 }]);
   const tile = await tiles.getTile({ matrixSetId: 'world', matrixId: '0', column: 0, row: 0 });
-  void [rasterInfo, block, elevationInfo, samples, tile, layer.content];
+  const sceneContent = await sceneTiles.getContent(sceneTiles.root.id);
+  const pointCloudInfo = await pointCloud.describe();
+  for await (const chunk of pointCloud.query({ limit: 100 })) void chunk.pointCount;
+  void [rasterInfo, block, elevationInfo, samples, tile, sceneContent, pointCloudInfo, layer.content];
 }
 
 declare const feature: EarthFeature;
