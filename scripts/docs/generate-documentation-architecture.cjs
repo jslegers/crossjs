@@ -23,7 +23,7 @@ function isInside(root, target) {
 }
 function normalizePattern(pattern) {
   if (typeof pattern !== 'string' || !pattern.trim()) throw new Error('Path patterns must be non-empty strings.');
-  const normalized = pattern.replaceAll('\\\\', '/');
+  const normalized = pattern.replaceAll('\\', '/');
   if (normalized.startsWith('/') || /^[A-Za-z]:/.test(normalized) || normalized.split('/').includes('..')) {
     throw new Error('Path pattern escapes repository root: ' + pattern);
   }
