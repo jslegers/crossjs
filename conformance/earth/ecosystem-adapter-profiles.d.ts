@@ -50,6 +50,13 @@ export interface EarthEcosystemAdapterProfile {
   readonly exclusions: readonly string[];
   readonly compatibilityClaim: 'none';
 }
+export interface EarthAdapterConformanceCase {
+  readonly id: string;
+  readonly title: string;
+  readonly status: 'planned' | 'observed' | 'passed' | 'failed';
+  readonly participatingEcosystems: readonly EarthAdapterEcosystem[];
+  readonly intent: string;
+}
 export interface EarthAdapterSharedMapping {
   readonly id: string;
   readonly standard: string;
@@ -63,6 +70,7 @@ export interface EarthAdapterSharedMapping {
     readonly targetContract: string;
     readonly mapping: string;
   }[];
+  readonly conformancePlan: readonly EarthAdapterConformanceCase[];
   readonly knownGaps: readonly {
     readonly id: string;
     readonly topic: string;
