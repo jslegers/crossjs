@@ -425,7 +425,7 @@ The original decision log is preserved as an exact baseline snapshot. The follow
 
 ## 6. Audit catalog and evidence boundaries
 
-The audit catalog makes each check's scope and non-proofs explicit. These are audit definitions, not claims that every check passed at the current head.
+The audit catalog makes each audit scope and non-proofs explicit. These are audit definitions, not claims that every check passed at the current head.
 
 | Audit ID | Name | Command | Does not prove |
 | public-api-surface | Public package API and export-target audit | audit:api | Behavioral correctness of every export; Assertion-level coverage of every symbol; Complete Node or browser standard conformance |
