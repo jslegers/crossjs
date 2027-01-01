@@ -51,6 +51,20 @@ Initial mappings:
 
 The OGC specification defines geometric error in metres, additive and replacement refinement, and region, box and sphere bounding volumes. It also defines implicit quadtree/octree tiling and subtree availability. [3D Tiles 1.1 specification](https://docs.ogc.org/cs/22-025r4/22-025r4.html).
 
+**Planned cross-ecosystem observations (not yet executed):**
+
+- Tile hierarchy and lazy child discovery.
+- Geometric-error units and separation from screen-space error.
+- ADD / REPLACE refinement and inherited child values.
+- Region, box and sphere conversion, including CRS, axis order and units.
+- Multiple content resources and content-specific bounds.
+- Tile transform composition and viewer request volumes.
+- Implicit tiling, subtree boundaries and availability.
+- Metadata classes, property tables and feature identity.
+- View-dependent refinement inputs and outcomes.
+
+The machine-readable profile assigns these cases `3DTILES-TEST-001` through `3DTILES-TEST-010`; each remains `planned` until evidence is collected. Run the same applicable cases against all four ecosystems and keep unsupported behaviours explicit.
+
 **Known contract gaps before a conformant adapter can be claimed:**
 
 1. Tile-local and parent-to-child 4×4 transforms.
