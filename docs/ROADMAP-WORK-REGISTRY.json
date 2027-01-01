@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:15:55.687Z",
+  "updated_at": "2027-01-01T15:16:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -325,7 +325,7 @@
       "id": "GRAPH-001",
       "title": "Generate complete static and dynamic dependency graph",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
       "scope": "Extract CJS/ESM imports, re-exports, dynamic imports and computed require sites; label platform, generated, optional and vendor boundaries.",
       "file_scope": [
@@ -338,8 +338,25 @@
         "Unresolved/dynamic edges are represented separately.",
         "Cycles and platform leaks are source-verified before remediation."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-graph001-20270101-1616",
+        "claimed_at": "2027-01-01T15:16:00.000Z",
+        "heartbeat_at": "2027-01-01T15:16:00.000Z",
+        "expires_at": "2027-01-01T16:46:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "progress": {
+        "summary": "Claimed for reproducible source dependency graph extraction. Will inventory static CJS/ESM imports and re-exports, dynamic/computed edges, generated/optional/vendor boundaries, and source-verify cycles/platform leaks. Existing DATA-005 scope is disjoint.",
+        "changed_paths": [
+          "scripts/ci/**",
+          "docs/SOURCE-LAYOUT.md",
+          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+        ],
+        "verification": "No graph extraction or dependency claims have yet been made; source inspection and generated artifact verification are pending."
+      }
     },
     {
       "id": "LIB-001",
