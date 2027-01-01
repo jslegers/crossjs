@@ -19,6 +19,7 @@ function fixture() {
     research: { principles: [{ id: 'R1', decision_ref: 'D1' }] },
     commitArchives: [{ records: [{ sha: 'abc', message: 'feat: add X', author: { date: '2027-01-01' } }] }],
     developmentArchive: { records: [] },
+    repositoryRefsArchive: { branches: { complete: true, count: 1, records: [{ name: 'main', head_sha: 'abc' }] }, tags: { complete: true, count: 0, records: [] }, releases: { complete: true, count: 0, records: [] } },
     pullRequestArchive: { records: [{ number: 1 }] },
     decisionLogSnapshot: { snapshot: { records: [{ id: 'LEGACY1' }] } },
     auditCatalogSnapshot: { snapshot: { audits: [{ id: 'AUDIT1' }] } }
@@ -39,6 +40,16 @@ test('detects missing or duplicate commit records and archive count drift', () =
   const result = validateSnapshot(data);
   assert.ok(result.errors.some((e) => e.includes('Duplicate commit SHA')));
   assert.ok(result.errors.some((e) => e.includes('Commit archive count mismatch')));
+});
+
+test('rejects incomplete or inconsistent current repository ref inventories', () => {
+  const data = fixture();
+  data.repositoryRefsArchive.tags.complete = false;
+  data.repositoryRefsArchive.branches.records.push({ name: 'main', head_sha: 'duplicate' });
+  data.repositoryRefsArchive.branches.count = 2;
+  const result = validateSnapshot(data);
+  assert.ok(result.errors.some((e) => e.includes('Repository refs inventory is incomplete: tags')));
+  assert.ok(result.errors.some((e) => e.includes('Duplicate repository branch name')));
 });
 
 test('validates development archive pagination evidence and first-parent continuity', () => {
