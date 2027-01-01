@@ -264,6 +264,8 @@ This document is the core logical architecture. Domain documents remain authorit
 - [Architecture evolution protocol](ARCHITECTURE-EVOLUTION-PROTOCOL.md) governs changes and additions to architecture.
 - [ChatGPT core architecture instructions](CHATGPT-CORE-ARCHITECTURE.md) is the concise agent-oriented execution contract.
 - [AI-first development research](AI-FIRST-DEVELOPMENT-RESEARCH.md) governs research into AI-first repository development.
+- [Human–AI iterative delivery protocol](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md) governs the roadmap → executable first draft → evidence-based dialogue → production-readiness cycle for all future work.
+- [Architecture migration plan](ARCHITECTURE-MIGRATION-PLAN.md) defines the staged transition from legacy source layout to the normative layers.
 - [Contract design procedure](CONTRACT-DESIGN-PROCEDURE.md) governs contract discovery and design.
 - [Ecosystem-driven compatibility strategy](ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md) governs external target research and compatibility work.
 - [Compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) governs data, memory, compute and provider semantics.

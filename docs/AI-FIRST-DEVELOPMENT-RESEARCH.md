@@ -151,3 +151,8 @@ Every new automation must have a threat model, permission model, deterministic b
 ## 11. Success criterion
 
 The research succeeds when comparable complex milestones can be completed with fewer routine human interventions and less coordination/verification overhead, while maintaining or improving defect rates, compatibility evidence, reviewability, security and long-term maintainability. The outcome should be a repeatable engineering method, not merely a sequence of successful AI-generated patches.
+
+
+## 12. Delivery protocol in active use
+
+All roadmap and architecture work now follows [HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md): document precise milestones, implement a useful executable first draft, defer ordinary human review until initial evidence exists, initiate a structured human–AI dialogue about what was learned and the trade-offs, and iterate until human and AI agree the milestone is production-ready. Where pure-JavaScript implementation choice is uncertain, compare multiple independent implementations using shared conformance, smoke, differential and interoperability tests plus representative benchmarks. This sequencing does not waive early safety/legal/permission escalation or separate merge/release approval gates.
