@@ -227,7 +227,8 @@
         "ARCH-MIG-002",
         "ARCH-MIG-003",
         "ARCH-MIG-004",
-        "ARCH-MIG-012"
+        "ARCH-MIG-012",
+        "ARCH-MIG-015"
       ],
       "status": "available",
       "acceptance": [
@@ -253,7 +254,8 @@
         "ARCH-MIG-010",
         "ARCH-MIG-011",
         "ARCH-MIG-012",
-        "ARCH-MIG-013"
+        "ARCH-MIG-013",
+        "ARCH-MIG-015"
       ],
       "status": "available",
       "acceptance": [
