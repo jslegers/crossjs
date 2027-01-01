@@ -12,7 +12,7 @@ CrossJS is a JavaScript compatibility and utility library organized around ECMAS
 
 - Production branch: `main`
 - Shared development branch: `dev/architecture-audit-quality`
-- PR #196 has been merged to main; the shared development branch is fast-forwarded to main before the migration draft.
+- PR #196 has been merged to main. The shared development branch was fast-forwarded to main before migration work; PR #197 is the sole open draft development PR.
 - Repository workflow: one shared development branch and one open development PR; no parallel feature branches or competing PRs.
 - Runtime baseline declared by package metadata: Node.js >=18.
 

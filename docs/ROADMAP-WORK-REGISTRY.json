@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:44:02.479Z",
+  "updated_at": "2027-01-01T16:45:54.562Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": null,
+    "pull_request": 197,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -1076,11 +1076,12 @@
         "heartbeat_at": "2027-01-01T16:44:02.479Z",
         "expires_at": "2027-01-01T18:14:02.479Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": null
+        "pr": 197
       },
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Fast-forwarded dev to main and implemented first draft of migration plan, human–AI protocol, machine-readable classification, report-only auditor, tests and dedicated CI workflow. One test failure was found on the first CI run and is being corrected."
+        "summary": "Fast-forwarded dev to main and implemented first draft of migration plan, human–AI protocol, machine-readable classification, report-only auditor, tests and dedicated CI workflow. One test failure was found on the first CI run and is being corrected.",
+        "pr": 197
       }
     },
     {

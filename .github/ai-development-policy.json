@@ -12,7 +12,7 @@
     "productionBranch": "main",
     "sharedDevelopmentBranch": "dev/architecture-audit-quality",
     "maximumOpenDevelopmentPullRequests": 1,
-    "developmentPullRequestNumber": 195,
+    "developmentPullRequestNumber": 197,
     "prohibitFeatureBranches": true,
     "prohibitParallelDevelopmentPullRequests": true,
     "commitStyle": "small_focused_descriptive_commits",

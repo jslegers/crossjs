@@ -1,7 +1,7 @@
 # CrossJS engineering roadmap — evidence-driven quality and architecture
 
 **Status:** Active working sequence, not a release commitment  
-**Integration lane:** dev/architecture-audit-quality → next single development PR → main
+**Integration lane:** dev/architecture-audit-quality → PR #197 → main
 
 ## Governing architecture
 
