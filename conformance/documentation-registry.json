@@ -785,7 +785,9 @@
         "conformance/earth/core-geodesy-contracts.d.ts",
         "conformance/earth/core-geodesy-decisions.json",
         "conformance/earth/geometry-contracts.d.ts",
-        "conformance/earth/geometry-decisions.json"
+        "conformance/earth/geometry-decisions.json",
+        "conformance/earth/contracts.mts",
+        "scripts/test-earth-typescript-contracts.cjs"
       ],
       "output_paths": [
         "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
