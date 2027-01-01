@@ -22,7 +22,12 @@ function validateSnapshot(data) {
   const devCommits = data.developmentArchive.records || [];
   if (devCommits.length !== data.history.capture.development_branch_delta.total_records) errors.push('Development branch delta count mismatch.');
   const mainShas = new Set(commits.map((x) => x.sha));
-  for (const x of devCommits) if (mainShas.has(x.sha)) errors.push('Development delta duplicates main commit: ' + x.sha);
+  for (const x of devCommits) {
+    if (mainShas.has(x.sha)) errors.push('Development delta duplicates main commit: ' + x.sha);
+    if (seen.has(x.sha)) errors.push('Duplicate development commit SHA: ' + x.sha);
+    seen.add(x.sha);
+  }
+  if (seen.size !== data.history.capture.commit_history.total_unique_known_at_delta_capture) errors.push('Total known unique commit count mismatch.');
   if (data.pullRequestArchive.records.length !== data.history.capture.pull_request_history.total_records) errors.push('PR archive count mismatch.');
   if (data.decisionLogSnapshot.snapshot.records.length !== data.history.capture.existing_decision_log.records) errors.push('Existing decision-log snapshot count mismatch.');
   if (data.auditCatalogSnapshot.snapshot.audits.length !== data.history.capture.audit_catalog.audits) errors.push('Audit-catalog snapshot count mismatch.');
@@ -41,7 +46,7 @@ function validateSnapshot(data) {
   }
   for (const p of data.history.historical_phases) if (!p.id || !p.title || !p.evidence.length) errors.push('Incomplete historical phase.');
   for (const p of data.research.principles) if (p.decision_ref && !ids.has(p.decision_ref)) errors.push('Unknown decision reference: ' + p.decision_ref);
-  return { errors, commitCount: commits.length, uniqueCommitCount: seen.size, pullRequestCount: data.pullRequestArchive.records.length };
+  return { errors, commitCount: seen.size, mainCommitCount: commits.length, developmentCommitCount: devCommits.length, uniqueCommitCount: seen.size, pullRequestCount: data.pullRequestArchive.records.length };
 }
 function mdTable(rows) {
   return rows.map((r) => '| ' + r.map((v) => String(v == null ? '' : v).replace(/\|/g, '\\|').replace(/\n/g, ' ')).join(' | ') + ' |').join('\n');
