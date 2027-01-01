@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { validateSnapshot } = require('../../../scripts/docs/project-history/generate.cjs');
+const { validateSnapshot } = require('../../scripts/docs/project-history/generate.cjs');
 
 function fixture() {
   return {
@@ -49,7 +49,7 @@ test('detects duplicate decisions and broken successor/principle references', ()
 });
 
 test('generated research documents match the machine-readable sources', () => {
-  const root = path.resolve(__dirname, '../../..');
+  const root = path.resolve(__dirname, '../..');
   const script = path.join(root, 'scripts/docs/project-history/generate.cjs');
   const result = spawnSync(process.execPath, [script, '--check'], { cwd: root, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr || result.stdout);
