@@ -283,7 +283,7 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 
 ## DEC-REL-001 — Roadmap-derived release maturity and version metadata
 - Status: accepted.
-- Decision: derive release maturity from explicit roadmap milestone states and priority gates; generate package version/release metadata and the README status block deterministically. Begin at `0.1.0-experimental.0`.
+- Decision: derive release maturity from explicit roadmap milestone states and priority gates; generate package version/release metadata and the README status block deterministically. Begin at `0.1.0-dev.0`.
 - Motivation: the former `1.0.0-rc.21` label overstated readiness and drifted from the actual roadmap.
 - Alternatives: manually maintained labels; aggregate completion percentages; explicit priority gates plus maintainer-approved release gates.
 - Rationale: milestone priority and completion state provide actionable evidence, while aggregate percentages can be distorted by low-priority research. RC/stable status remains a maintainer decision.
