@@ -596,7 +596,7 @@ Candidate metrics include verified throughput, cycle time, human interventions, 
 
 The four-layer architecture (data/memory, numerical compute, ML interoperability and domain adapters) was a major consolidation step, not an eternal constraint. The six-layer env → compat → foundation → domain → interoperability → ecosystems logical architecture plus a layerless shared root is now accepted in DEC-ARCH-001. The physical source-tree migration remains incremental and evidence-gated; the current PR #197 is a draft migration plan, not proof that source relocation is complete. Its report-only auditor and provisional classifications must not be interpreted as proof of compliance.
 
-The initial report-only baseline inventoried 903 runtime/native source files, provisionally classified 493, left 406 unclassified, identified 242 vendor/provenance review files and detected zero upward edges among currently classified modules. This is not a compliance claim because the legacy util component remained unclassified. The artifact and exact source commit are recorded in conformance/project-history.json.
+The initial report inventoried 903 runtime/native source files, provisionally classified 493, left 406 unclassified, identified 242 vendor/provenance review files and detected zero upward edges among currently classified modules. This is not a compliance claim because the legacy util component remained unclassified; see the report artifact recorded in conformance/project-history.json.
 
 ## 10. Research limitations and confidence
 
