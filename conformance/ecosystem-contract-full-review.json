@@ -315,7 +315,58 @@
       "generatorTestsInspected": 10,
       "profileValidatorTestsInspected": 12
     },
-    "existingCompiler": "Repository's existing TypeScript contract script invokes TypeScript 5.9.3 via npx, but does not include this draft's contract.ts."
+    "existingCompiler": "Repository's existing TypeScript contract script invokes TypeScript 5.9.3 via npx, but does not include this draft's contract.ts.",
+    "reviewExecution": "Static review complete; tests and compiler execution remain outstanding and are explicitly not claimed."
   },
-  "conclusion": "Accept the draft's central architecture and evidence model with the corrections listed above. Treat profile-validation.mjs as a prototype, not a canonical gate. The RAPIDS profile and vector-to-inference pilot remain research/deferred work; no compatibility or source-reuse claim is approved. The next implementation step should harden the profile schema/validator, add TypeScript compilation and invariant tests, then run a narrow target-specific pilot."
+  "conclusion": "Accept the draft's central architecture and evidence model with the corrections listed above. Treat profile-validation.mjs as a prototype, not a canonical gate. The RAPIDS profile and vector-to-inference pilot remain research/deferred work; no compatibility or source-reuse claim is approved. The next implementation step should harden the profile schema/validator, add TypeScript compilation and invariant tests, then run a narrow target-specific pilot.",
+  "unresolved": [
+    {
+      "topic": "Evidence source-class naming",
+      "question": "Should upstream-source-observation mean static source inspection or runtime observation?",
+      "alternatives": [
+        "Rename it upstream-source-inspection and reserve upstream-runtime-observation for black-box-run evidence.",
+        "Keep the current name but define source-review as static inspection and prohibit it from satisfying runtime verification."
+      ]
+    },
+    {
+      "topic": "usesShared semantics",
+      "question": "Should usesShared be an asserted profile field or derived from the component dependency graph?",
+      "alternatives": [
+        "Keep and validate it against actual graph edges.",
+        "Remove authored usesShared and derive it during validation."
+      ]
+    },
+    {
+      "topic": "Fixture and evidence URI policy",
+      "question": "Which fixture URIs are permitted and how are external evidence artifacts pinned?",
+      "alternatives": [
+        "Use repository-relative fixture paths with strict root containment and separately typed immutable external evidence URLs.",
+        "Use a controlled artifact store with immutable IDs and digests for both fixture and evidence artifacts."
+      ]
+    },
+    {
+      "topic": "Claim status/verification matrix",
+      "question": "Which status and verification combinations are permitted, particularly for unsupported and documented-difference claims?",
+      "alternatives": [
+        "Publish a normative matrix and enforce status-specific required fields.",
+        "Use separate claim disposition and evidence-verification records so unsupported scope is not conflated with observed behavior."
+      ]
+    },
+    {
+      "topic": "Numeric comparison semantics",
+      "question": "How should absolute/relative tolerances combine, and how should NaN, infinity, signed zero and complex values be compared?",
+      "alternatives": [
+        "Define per-dtype comparison policies with explicit exceptional-value rules.",
+        "Use named comparison-policy IDs backed by separately versioned executable comparators."
+      ]
+    },
+    {
+      "topic": "Reuse review thresholds",
+      "question": "What minimum dependency-closure and redistribution/patent evidence is required for each source unit?",
+      "alternatives": [
+        "Require a reviewed SBOM/closure plus license, notice, provenance and redistribution review.",
+        "Keep source reuse disabled until a maintainer-approved legal review checklist is adopted."
+      ]
+    }
+  ]
 }
