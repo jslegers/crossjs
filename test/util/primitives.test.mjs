@@ -44,3 +44,12 @@ test('ByteSpan.from preserves DataView byte windows and explicit copy ownership'
   assert.equal(borrowed.toUint8Array()[0], 9);
   assert.equal(owned.toUint8Array()[0], 2);
 });
+test('ByteSpan.slice clamps negative bounds and retains borrowed-view semantics',()=>{
+  const bytes = new Uint8Array([0,1,2,3,4]);
+  const span = p.ByteSpan.from(bytes);
+  const slice = span.slice(-3, -1);
+  assert.deepEqual([...slice.toUint8Array()], [2,3]);
+  assert.equal(slice.ownership, 'borrowed');
+  bytes[2] = 9;
+  assert.equal(slice.toUint8Array()[0], 9);
+});
