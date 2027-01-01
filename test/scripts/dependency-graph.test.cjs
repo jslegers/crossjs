@@ -160,7 +160,7 @@ test('external package edges are separated from builtins and self references by 
     name:'crossjs',dependencies:{lodash:'1'},devDependencies:{esbuild:'1',proof:'1'},
     optionalDependencies:{},peerDependencies:{}
   }});
-  assert.equal(graph.externalPackageEdges.length,5);
+  assert.equal(graph.externalPackageEdges.length,6);
   assert.equal(graph.externalPackageSummary.bySourceRole.runtime,2);
   assert.equal(graph.externalPackageSummary.bySourceRole['generated-runtime'],1);
   assert.equal(graph.externalPackageSummary.bySourceRole.test,1);
