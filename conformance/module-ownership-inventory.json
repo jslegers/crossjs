@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-01T23:52:07.639Z",
+  "generatedAt": "2027-01-01T23:52:25.974Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
   "sourceTreeSha": "c3a1407f1fecd937bca40d041f3033b121f1ee50",
-  "sourceScope": "All tracked blob entries under src/ at sourceHead. Every JS/TS and native implementation source is included in runtimeModules; documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
+  "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1220,
-    "runtimeModules": 1017,
-    "jsTsModules": 970,
+    "runtimeModules": 988,
+    "jsTsModules": 941,
     "nativeModules": 47,
-    "supportingArtifacts": 203
+    "supportingArtifacts": 232
   },
   "columns": [
     "path",
@@ -11126,56 +11126,6 @@
       "note": "Browser entrypoint; verify it never resolves Node-only modules."
     },
     {
-      "path": "src/util/io/gltf/index.d.ts",
-      "blobSha": "d8f1a7c8116953ba33254d477eb80b20cf117025",
-      "bytes": 1393,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript surface of the CrossJS glTF interoperability facade.",
-      "confidence": "Medium. Module responsibility is evidenced by source and the pinned upstream package or direct aggregator/import relationship. Format-specific conformance, per-file consumers and licensing closure remain separate acceptance.",
-      "evidenceStatus": "io-module-source-and-upstream-boundary-reviewed",
-      "sourceEvidence": [
-        "src/util/io/gltf/index.d.ts",
-        "src/util/io/gltf/index.mjs",
-        "src/util/io/gltf/upstream/gltf.entry.d.ts"
-      ],
-      "generatedSourceOutputRelationship": "Type declaration for the CrossJS glTF facade; not executable runtime code.",
-      "note": "Declaration-only contract; keep aligned with the ESM/browser facade."
-    },
-    {
-      "path": "src/util/io/gltf/upstream/gltf.entry.d.ts",
-      "blobSha": "d77918aece06f559e96ce140b2f017caac65a9dc",
-      "bytes": 269,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the public TypeScript contract for the upstream @cesium/gltf package entrypoint.",
-      "confidence": "Medium. Module responsibility is evidenced by source and the pinned upstream package or direct aggregator/import relationship. Format-specific conformance, per-file consumers and licensing closure remain separate acceptance.",
-      "evidenceStatus": "io-module-source-and-upstream-boundary-reviewed",
-      "sourceEvidence": [
-        "src/util/io/gltf/upstream/gltf.entry.d.ts",
-        "src/util/io/gltf/upstream/UPSTREAM_PACKAGE.json",
-        "src/util/io/gltf/upstream/LICENSE.md",
-        "src/util/io/gltf/upstream/README.md",
-        "src/util/io/gltf/index.mjs"
-      ],
-      "generatedSourceOutputRelationship": "Unmodified upstream @cesium/gltf 0.2.1 source/declaration file; no CrossJS generator output is claimed.",
-      "note": "Third-party Cesium glTF source under Apache-2.0; preserve upstream package metadata and LICENSE.md. The source is consumed through the CrossJS glTF interop facade."
-    },
-    {
       "path": "src/util/io/gltf/upstream/index.js",
       "blobSha": "08567b4f267de6f67cd1dc3697c0e4dcb491ab30",
       "bytes": 932,
@@ -14291,30 +14241,6 @@
       "note": "Foundational value types; keep runtime implementation and declaration contracts synchronized."
     },
     {
-      "path": "src/util/primitives/index.d.ts",
-      "blobSha": "8ecbc75719dbe7a3687680fe25333e053e98e68d",
-      "bytes": 5919,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
-      "targetLayers": [
-        "foundation"
-      ],
-      "targetLayer": "foundation",
-      "responsibility": "Declares the TypeScript Option, Result, Variant and UNIT contracts for the shared primitives module.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
-      "sourceEvidence": [
-        "src/util/primitives/index.d.ts",
-        "src/util/primitives/index.cjs",
-        "src/util/primitives/index.mjs"
-      ],
-      "generatedSourceOutputRelationship": "Declaration-only contract for the generated CJS/ESM primitive implementation.",
-      "note": "Keep type-level readonly/discriminated-union semantics aligned with runtime values."
-    },
-    {
       "path": "src/util/primitives/index.mjs",
       "blobSha": "c093d163b4c86e0e0f3d562e31395478bd26de7d",
       "bytes": 12883,
@@ -14457,32 +14383,6 @@
       "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/debug.cjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
-    },
-    {
-      "path": "src/util/protobufjs/debug.d.ts",
-      "blobSha": "50d3241ee33acb949f518e73779078a11f8cbf38",
-      "bytes": 182,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers debug API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
-      "sourceEvidence": [
-        "src/util/protobufjs/debug.d.ts",
         "src/util/protobufjs/upstream/README.md",
         "src/util/protobufjs/upstream/LICENSE",
         "src/util/protobufjs/index.cjs",
@@ -15019,66 +14919,6 @@
       "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
     },
     {
-      "path": "src/util/protobufjs/upstream/ext/descriptor.d.ts",
-      "blobSha": "5bf1a74c676125731a634579f9f555fd9ac54306",
-      "bytes": 3233,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers descriptor API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/ext/descriptor.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/ext/descriptor.generated.d.ts",
-      "blobSha": "f0df174268ed10aa4aa60c4d83cbe9c6c3d95c2b",
-      "bytes": 9918,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers descriptor.generated API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/ext/descriptor.generated.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
       "path": "src/util/protobufjs/upstream/ext/descriptor.js",
       "blobSha": "9e4eb8bfba80cb48a8f31e9395ba518b26ae65ed",
       "bytes": 49339,
@@ -15096,36 +14936,6 @@
       "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
       "sourceEvidence": [
         "src/util/protobufjs/upstream/ext/descriptor.js",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/ext/descriptor/index.d.ts",
-      "blobSha": "5b42eaa5490585fa129e8d13f5163d491e4ea79a",
-      "bytes": 67,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers index API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/ext/descriptor/index.d.ts",
         "src/util/protobufjs/upstream/README.md",
         "src/util/protobufjs/upstream/LICENSE",
         "src/util/protobufjs/index.cjs",
@@ -15169,68 +14979,6 @@
       "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
     },
     {
-      "path": "src/util/protobufjs/upstream/ext/protojson.d.ts",
-      "blobSha": "9a82e2ab87b8a41a65abeda908d2f87afbca056e",
-      "bytes": 915,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers protojson API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/ext/protojson.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json",
-        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/ext/protojson.generated.d.ts",
-      "blobSha": "860e84adb5390d6aae24688d3b3337ca3e440cc4",
-      "bytes": 1923,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers protojson.generated API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/ext/protojson.generated.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json",
-        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
       "path": "src/util/protobufjs/upstream/ext/protojson.js",
       "blobSha": "0c8ae7ff183ae37a59251405532b7ca0d4db2920",
       "bytes": 35750,
@@ -15262,66 +15010,6 @@
       "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
     },
     {
-      "path": "src/util/protobufjs/upstream/ext/textformat.d.ts",
-      "blobSha": "809be85ada84cc85dcb5b7e2a028d7083320b95e",
-      "bytes": 720,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers textformat API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/ext/textformat.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/ext/textformat.generated.d.ts",
-      "blobSha": "f07670dbd5ce02f7bead9feae2e167557dc3c765",
-      "bytes": 1149,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers textformat.generated API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/ext/textformat.generated.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
       "path": "src/util/protobufjs/upstream/ext/textformat.js",
       "blobSha": "50bef2d3fa846c87014bd873739b9119518ed4d1",
       "bytes": 42414,
@@ -15339,36 +15027,6 @@
       "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
       "sourceEvidence": [
         "src/util/protobufjs/upstream/ext/textformat.js",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/index.d.ts",
-      "blobSha": "7632d072d2519f24e329d22c5af2a9094df805aa",
-      "bytes": 101471,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers index API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/index.d.ts",
         "src/util/protobufjs/upstream/README.md",
         "src/util/protobufjs/upstream/LICENSE",
         "src/util/protobufjs/index.cjs",
@@ -15412,36 +15070,6 @@
       "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
     },
     {
-      "path": "src/util/protobufjs/upstream/light.d.ts",
-      "blobSha": "d83e7f99ce8cb18a48734f781db4c36de830a61e",
-      "bytes": 55,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers light API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/light.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
       "path": "src/util/protobufjs/upstream/light.js",
       "blobSha": "1209e64c15ad3d014136668a86a7e2a7060c06ff",
       "bytes": 91,
@@ -15459,36 +15087,6 @@
       "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
       "sourceEvidence": [
         "src/util/protobufjs/upstream/light.js",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/long-types.d.ts",
-      "blobSha": "7693ca4c795c89fcdde88104dcba197d1cb66175",
-      "bytes": 10071,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers long-types API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/long-types.d.ts",
         "src/util/protobufjs/upstream/README.md",
         "src/util/protobufjs/upstream/LICENSE",
         "src/util/protobufjs/index.cjs",
@@ -15524,67 +15122,6 @@
         "src/util/protobufjs/index.cjs",
         "package.json",
         "src/util/protobufjs/upstream/long.LICENSE"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/long.d.ts",
-      "blobSha": "72c1236695c68b74116c422026fd3b70c855bd24",
-      "bytes": 61,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers long API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/long.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json",
-        "src/util/protobufjs/upstream/long.LICENSE"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/minimal.d.ts",
-      "blobSha": "d83e7f99ce8cb18a48734f781db4c36de830a61e",
-      "bytes": 55,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers minimal API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/minimal.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
       ],
       "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
       "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
@@ -16464,36 +16001,6 @@
       "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
     },
     {
-      "path": "src/util/protobufjs/upstream/src/util/aspromise.d.ts",
-      "blobSha": "3db03dbee77754f1b03986a6a059cdbbb47eb1d1",
-      "bytes": 445,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers aspromise API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/src/util/aspromise.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
       "path": "src/util/protobufjs/upstream/src/util/aspromise.js",
       "blobSha": "d6f642cb705543dd156190fc3a81fe90e1085901",
       "bytes": 1540,
@@ -16511,36 +16018,6 @@
       "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
       "sourceEvidence": [
         "src/util/protobufjs/upstream/src/util/aspromise.js",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/src/util/base64.d.ts",
-      "blobSha": "085d0a7a01688302e822f8c08de2fb48608c3ec1",
-      "bytes": 1094,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers base64 API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/src/util/base64.d.ts",
         "src/util/protobufjs/upstream/README.md",
         "src/util/protobufjs/upstream/LICENSE",
         "src/util/protobufjs/index.cjs",
@@ -16584,36 +16061,6 @@
       "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
     },
     {
-      "path": "src/util/protobufjs/upstream/src/util/codegen.d.ts",
-      "blobSha": "f8ed9089cb7d554be7b1a2d915935de66edc1b90",
-      "bytes": 1131,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers codegen API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/src/util/codegen.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
       "path": "src/util/protobufjs/upstream/src/util/codegen.js",
       "blobSha": "e0ed75cd5beabd5bdafe8ed66f75399f3c30de13",
       "bytes": 4341,
@@ -16631,36 +16078,6 @@
       "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
       "sourceEvidence": [
         "src/util/protobufjs/upstream/src/util/codegen.js",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/src/util/eventemitter.d.ts",
-      "blobSha": "ae967eca43511595f1ae47f823b0c2e6b73f24b7",
-      "bytes": 1333,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers eventemitter API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/src/util/eventemitter.d.ts",
         "src/util/protobufjs/upstream/README.md",
         "src/util/protobufjs/upstream/LICENSE",
         "src/util/protobufjs/index.cjs",
@@ -16704,36 +16121,6 @@
       "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
     },
     {
-      "path": "src/util/protobufjs/upstream/src/util/fetch.d.ts",
-      "blobSha": "a3c5838334319b121b527315dd6e5248871d99d1",
-      "bytes": 1598,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers fetch API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/src/util/fetch.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
       "path": "src/util/protobufjs/upstream/src/util/fetch.js",
       "blobSha": "7e1bb557538eeb91acc56222c09c94b925916f60",
       "bytes": 3833,
@@ -16751,36 +16138,6 @@
       "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
       "sourceEvidence": [
         "src/util/protobufjs/upstream/src/util/fetch.js",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/src/util/float.d.ts",
-      "blobSha": "ab05de3612c16cc6b6a77dee2b02f9073f6acac6",
-      "bytes": 2543,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers float API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/src/util/float.d.ts",
         "src/util/protobufjs/upstream/README.md",
         "src/util/protobufjs/upstream/LICENSE",
         "src/util/protobufjs/index.cjs",
@@ -16914,36 +16271,6 @@
       "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
     },
     {
-      "path": "src/util/protobufjs/upstream/src/util/path.d.ts",
-      "blobSha": "b664d81f63e861679d90a9953805c01f71cedc11",
-      "bytes": 816,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers path API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/src/util/path.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
       "path": "src/util/protobufjs/upstream/src/util/path.js",
       "blobSha": "9858a18d77995b6791b968d0ad89d3205dbb1c7b",
       "bytes": 2946,
@@ -17004,36 +16331,6 @@
       "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
     },
     {
-      "path": "src/util/protobufjs/upstream/src/util/pool.d.ts",
-      "blobSha": "23fe38c5a0e6442ab32819e0caa7c6553cbe868e",
-      "bytes": 873,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers pool API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/src/util/pool.d.ts",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
       "path": "src/util/protobufjs/upstream/src/util/pool.js",
       "blobSha": "d599d2c44c78e813e19408ca573c68a296edfa14",
       "bytes": 1190,
@@ -17051,36 +16348,6 @@
       "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
       "sourceEvidence": [
         "src/util/protobufjs/upstream/src/util/pool.js",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
-      ],
-      "generatedSourceOutputRelationship": "Canonical internalized upstream CommonJS source. Browser ESM outputs are generated at package-entrypoint level by scripts/build-protobufjs.mjs into src/util/protobufjs/browser; they are not one-to-one generated siblings of this file.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
-      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
-      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
-      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
-      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD."
-    },
-    {
-      "path": "src/util/protobufjs/upstream/src/util/utf8.d.ts",
-      "blobSha": "2f1d0ab1cb6494fcc320c547ddd7c7d6c1413864",
-      "bytes": 734,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "util",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Declares the TypeScript contract for the Protocol Buffers utf8 API; declaration-only, not executable runtime code.",
-      "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-consumer-browser-build-and-license-reviewed; exact-upstream-revision-open",
-      "sourceEvidence": [
-        "src/util/protobufjs/upstream/src/util/utf8.d.ts",
         "src/util/protobufjs/upstream/README.md",
         "src/util/protobufjs/upstream/LICENSE",
         "src/util/protobufjs/index.cjs",
@@ -22020,33 +21287,6 @@
       "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
-      "path": "src/web/polyfills/urlpattern/index.d.ts",
-      "blobSha": "429e17c7da62d3c8a4ccfdc0287947c6a7df0cf0",
-      "bytes": 314,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "web",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat",
-      "targetLayers": [
-        "compat"
-      ],
-      "targetLayer": "compat",
-      "responsibility": "Declares URLPattern component, option, key and result TypeScript contracts.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
-      "sourceEvidence": [
-        "src/web/polyfills/urlpattern/index.d.ts",
-        "src/web/polyfills/urlpattern/UPSTREAM.md",
-        "src/web/polyfills/urlpattern/LICENSE",
-        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
-        "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
-      ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
-    },
-    {
       "path": "src/web/polyfills/urlpattern/parseShorthand.ts",
       "blobSha": "2c6ee427447ba07960dc788550dc7055405d0473",
       "bytes": 861,
@@ -22091,33 +21331,6 @@
       "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/path-to-regex-modified.ts",
-        "src/web/polyfills/urlpattern/UPSTREAM.md",
-        "src/web/polyfills/urlpattern/LICENSE",
-        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
-        "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
-      ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
-    },
-    {
-      "path": "src/web/polyfills/urlpattern/types.d.ts",
-      "blobSha": "f430b985ee6af6bbca77af183a68d531ef1c10d5",
-      "bytes": 1216,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "web",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat",
-      "targetLayers": [
-        "compat"
-      ],
-      "targetLayer": "compat",
-      "responsibility": "Declares URLPattern component, option, key and result TypeScript contracts.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
-      "sourceEvidence": [
-        "src/web/polyfills/urlpattern/types.d.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
@@ -26240,34 +25453,6 @@
       "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
-      "path": "src/web/webgpu/types.d.ts",
-      "blobSha": "bf07571868a239d59581716e43f25d3240341bdf",
-      "bytes": 118,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "web",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "public declaration metadata; not a runtime implementation",
-      "targetLayers": [],
-      "targetLayer": null,
-      "responsibility": "Declares the public type surface for the Node Dawn adapter and references the external WebGPU type definitions; it is declaration metadata, not executable runtime code.",
-      "confidence": "High for classification as declaration metadata rather than runtime implementation; the declaration describes the Dawn adapter and imports the external @webgpu/types declaration package.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
-      "sampleEvidence": [
-        {
-          "document": "docs/IMPLEMENTATION-INVENTORY.md",
-          "line": 463,
-          "owner": "compat declaration surface",
-          "summary": "Imports @webgpu/types and declares the Dawn adapter exports. Declaration dependency and package availability must be checked against the public package export map.",
-          "confidence": ""
-        }
-      ],
-      "sourceEvidence": [
-        "src/web/webgpu/types.d.ts"
-      ],
-      "reviewedSourceBlobSha": "bf07571868a239d59581716e43f25d3240341bdf"
-    },
-    {
       "path": "src/web/webrtc.js",
       "blobSha": "39da0ad22391d9919f0942bc717c789742eff607",
       "bytes": 3439,
@@ -26300,33 +25485,6 @@
       ],
       "generatedSourceOutputRelationship": "Hand-maintained host/provider resolver; no generated source relationship is claimed.",
       "note": "Browser-native WebRTC wins; Node provider is optional and limited to peer connections/data channels, not media tracks/codecs."
-    },
-    {
-      "path": "src/web/webrtc/upstream/index.d.ts",
-      "blobSha": "5f5ed5714dba149fe33eb120319eb7b2e16ff632",
-      "bytes": 19193,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "web",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env",
-      "targetLayers": [
-        "env"
-      ],
-      "targetLayer": "env",
-      "responsibility": "Declares the public WebRTC provider TypeScript API and exported W3C-compatible constructors.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
-      "sourceEvidence": [
-        "src/web/webrtc/upstream/index.d.ts",
-        "src/web/webrtc/upstream/package.json",
-        "src/web/webrtc/upstream/README.md",
-        "src/web/webrtc/upstream/LICENSE",
-        "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
-      ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
     },
     {
       "path": "src/web/webrtc/upstream/src/certificate.ts",
@@ -28854,6 +28012,44 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/util/io/gltf/index.d.ts",
+      "blobSha": "d8f1a7c8116953ba33254d477eb80b20cf117025",
+      "bytes": 1393,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/io/gltf/index.d.ts",
+        "src/util/io/gltf/index.mjs",
+        "src/util/io/gltf/upstream/gltf.entry.d.ts"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "artifactRole": "public-or-internal-declaration-metadata"
+    },
+    {
+      "path": "src/util/io/gltf/upstream/gltf.entry.d.ts",
+      "blobSha": "d77918aece06f559e96ce140b2f017caac65a9dc",
+      "bytes": 269,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/io/gltf/upstream/gltf.entry.d.ts",
+        "src/util/io/gltf/upstream/UPSTREAM_PACKAGE.json",
+        "src/util/io/gltf/upstream/LICENSE.md",
+        "src/util/io/gltf/upstream/README.md",
+        "src/util/io/gltf/index.mjs"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
       "path": "src/util/io/gltf/upstream/LICENSE.md",
       "blobSha": "8e426a08213c72a1bd9a657717b9b2ec627e1983",
       "bytes": 55679,
@@ -28962,6 +28158,44 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/util/primitives/index.d.ts",
+      "blobSha": "8ecbc75719dbe7a3687680fe25333e053e98e68d",
+      "bytes": 5919,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/primitives/index.d.ts",
+        "src/util/primitives/index.cjs",
+        "src/util/primitives/index.mjs"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "artifactRole": "public-or-internal-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/debug.d.ts",
+      "blobSha": "50d3241ee33acb949f518e73779078a11f8cbf38",
+      "bytes": 182,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/debug.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "artifactRole": "public-or-internal-declaration-metadata"
+    },
+    {
       "path": "src/util/protobufjs/upstream/ext/debug/README.md",
       "blobSha": "a48517e42051d7d5d683226d244dd1db28b743dd",
       "bytes": 82,
@@ -28974,6 +28208,78 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/util/protobufjs/upstream/ext/descriptor.d.ts",
+      "blobSha": "5bf1a74c676125731a634579f9f555fd9ac54306",
+      "bytes": 3233,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/descriptor.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/ext/descriptor.generated.d.ts",
+      "blobSha": "f0df174268ed10aa4aa60c4d83cbe9c6c3d95c2b",
+      "bytes": 9918,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/descriptor.generated.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/ext/descriptor/index.d.ts",
+      "blobSha": "5b42eaa5490585fa129e8d13f5163d491e4ea79a",
+      "bytes": 67,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/descriptor/index.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
       "path": "src/util/protobufjs/upstream/ext/descriptor/README.md",
       "blobSha": "90f6d6ff4a4ade39eaeb91567ceb3304ecae1db1",
       "bytes": 255,
@@ -28984,6 +28290,56 @@
       "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/util/protobufjs/upstream/ext/protojson.d.ts",
+      "blobSha": "9a82e2ab87b8a41a65abeda908d2f87afbca056e",
+      "bytes": 915,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/protojson.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json",
+        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/ext/protojson.generated.d.ts",
+      "blobSha": "860e84adb5390d6aae24688d3b3337ca3e440cc4",
+      "bytes": 1923,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/protojson.generated.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json",
+        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
     },
     {
       "path": "src/util/protobufjs/upstream/ext/protojson.LICENSE",
@@ -29008,6 +28364,54 @@
       "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/util/protobufjs/upstream/ext/textformat.d.ts",
+      "blobSha": "809be85ada84cc85dcb5b7e2a028d7083320b95e",
+      "bytes": 720,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/textformat.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/ext/textformat.generated.d.ts",
+      "blobSha": "f07670dbd5ce02f7bead9feae2e167557dc3c765",
+      "bytes": 1149,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/ext/textformat.generated.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
     },
     {
       "path": "src/util/protobufjs/upstream/google/api/annotations.json",
@@ -29226,6 +28630,30 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/util/protobufjs/upstream/index.d.ts",
+      "blobSha": "7632d072d2519f24e329d22c5af2a9094df805aa",
+      "bytes": 101471,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/index.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
       "path": "src/util/protobufjs/upstream/LICENSE",
       "blobSha": "57b7e30978f88510f19dd4364eeacfeb5037719d",
       "bytes": 1937,
@@ -29236,6 +28664,79 @@
       "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/util/protobufjs/upstream/light.d.ts",
+      "blobSha": "d83e7f99ce8cb18a48734f781db4c36de830a61e",
+      "bytes": 55,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/light.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/long-types.d.ts",
+      "blobSha": "7693ca4c795c89fcdde88104dcba197d1cb66175",
+      "bytes": 10071,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/long-types.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/long.d.ts",
+      "blobSha": "72c1236695c68b74116c422026fd3b70c855bd24",
+      "bytes": 61,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/long.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json",
+        "src/util/protobufjs/upstream/long.LICENSE"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
     },
     {
       "path": "src/util/protobufjs/upstream/long.LICENSE",
@@ -29250,6 +28751,30 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/util/protobufjs/upstream/minimal.d.ts",
+      "blobSha": "d83e7f99ce8cb18a48734f781db4c36de830a61e",
+      "bytes": 55,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/minimal.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
       "path": "src/util/protobufjs/upstream/README.md",
       "blobSha": "1c937773b7c26b3cf00657f79ef16f9c69ac441a",
       "bytes": 19644,
@@ -29260,6 +28785,222 @@
       "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/util/protobufjs/upstream/src/util/aspromise.d.ts",
+      "blobSha": "3db03dbee77754f1b03986a6a059cdbbb47eb1d1",
+      "bytes": 445,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/aspromise.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/src/util/base64.d.ts",
+      "blobSha": "085d0a7a01688302e822f8c08de2fb48608c3ec1",
+      "bytes": 1094,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/base64.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/src/util/codegen.d.ts",
+      "blobSha": "f8ed9089cb7d554be7b1a2d915935de66edc1b90",
+      "bytes": 1131,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/codegen.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/src/util/eventemitter.d.ts",
+      "blobSha": "ae967eca43511595f1ae47f823b0c2e6b73f24b7",
+      "bytes": 1333,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/eventemitter.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/src/util/fetch.d.ts",
+      "blobSha": "a3c5838334319b121b527315dd6e5248871d99d1",
+      "bytes": 1598,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/fetch.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/src/util/float.d.ts",
+      "blobSha": "ab05de3612c16cc6b6a77dee2b02f9073f6acac6",
+      "bytes": 2543,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/float.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/src/util/path.d.ts",
+      "blobSha": "b664d81f63e861679d90a9953805c01f71cedc11",
+      "bytes": 816,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/path.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/src/util/pool.d.ts",
+      "blobSha": "23fe38c5a0e6442ab32819e0caa7c6553cbe868e",
+      "bytes": 873,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/pool.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/src/util/utf8.d.ts",
+      "blobSha": "2f1d0ab1cb6494fcc320c547ddd7c7d6c1413864",
+      "bytes": 734,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "util",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/util/protobufjs/upstream/src/util/utf8.d.ts",
+        "src/util/protobufjs/upstream/README.md",
+        "src/util/protobufjs/upstream/LICENSE",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "consumers": "Internal protobuf.js implementation dependency graph; consumed by src/util/protobufjs/index.cjs and the public Node ESM facade src/util/protobufjs/index.mjs. Browser-conditioned entrypoints are built from upstream entrypoints by scripts/build-protobufjs.mjs; direct intra-upstream import edges are represented by the source dependency graph.",
+      "publicExposure": "Private upstream implementation file, not an independent CrossJS package subpath. Public access is through the crossjs/util/protobufjs namespace; browser consumers use the generated browser ESM entrypoints.",
+      "hostPlatform": "Node.js CommonJS source for the upstream implementation; CrossJS also produces browser-neutral ESM bundles using scripts/build-protobufjs.mjs with Node fs resolved to a browser stub. Browser support is through those generated bundles, not direct loading of these upstream CJS files.",
+      "vendorProvenanceLicense": "protobuf.js upstream source; BSD-3-Clause terms recorded in src/util/protobufjs/upstream/LICENSE. Exact upstream release tag, package version and commit SHA have not yet been recovered; provenance remains incomplete and must not be inferred from README badges or current upstream HEAD.",
+      "artifactRole": "upstream-declaration-metadata"
     },
     {
       "path": "src/util/README.md",
@@ -29802,6 +29543,27 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/web/polyfills/urlpattern/index.d.ts",
+      "blobSha": "429e17c7da62d3c8a4ccfdc0287947c6a7df0cf0",
+      "bytes": 314,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "web",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/index.d.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "artifactRole": "public-or-internal-declaration-metadata"
+    },
+    {
       "path": "src/web/polyfills/urlpattern/LICENSE",
       "blobSha": "9610430b8b26359a90df8d5a8f5609ca98be63b1",
       "bytes": 1056,
@@ -29824,6 +29586,27 @@
       "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/web/polyfills/urlpattern/types.d.ts",
+      "blobSha": "f430b985ee6af6bbca77af183a68d531ef1c10d5",
+      "bytes": 1216,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "web",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/types.d.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "artifactRole": "public-or-internal-declaration-metadata"
     },
     {
       "path": "src/web/polyfills/urlpattern/UPSTREAM.md",
@@ -29958,6 +29741,32 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/web/webgpu/types.d.ts",
+      "blobSha": "bf07571868a239d59581716e43f25d3240341bdf",
+      "bytes": 118,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "web",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sampleEvidence": [
+        {
+          "document": "docs/IMPLEMENTATION-INVENTORY.md",
+          "line": 463,
+          "owner": "compat declaration surface",
+          "summary": "Imports @webgpu/types and declares the Dawn adapter exports. Declaration dependency and package availability must be checked against the public package export map.",
+          "confidence": ""
+        }
+      ],
+      "sourceEvidence": [
+        "src/web/webgpu/types.d.ts"
+      ],
+      "reviewedSourceBlobSha": "bf07571868a239d59581716e43f25d3240341bdf",
+      "artifactRole": "public-or-internal-declaration-metadata",
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer."
+    },
+    {
       "path": "src/web/webrtc/NOTICE.md",
       "blobSha": "86c411dd4d47e533dd3bc55a8ec0dfa7f0a72e99",
       "bytes": 1000,
@@ -29980,6 +29789,27 @@
       "responsibility": "Native build configuration or dependency declaration for an optional provider; belongs to the build/provider plane, not a JS runtime layer.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/web/webrtc/upstream/index.d.ts",
+      "blobSha": "5f5ed5714dba149fe33eb120319eb7b2e16ff632",
+      "bytes": 19193,
+      "extension": "ts",
+      "kind": "js-ts",
+      "currentRoot": "web",
+      "responsibility": "TypeScript declaration-only contract; describes runtime exports and types but contains no executable runtime implementation and is therefore a supporting artifact, not a runtime module.",
+      "confidence": "High. The .d.ts extension and declaration syntax identify this as compile-time metadata, not executable JavaScript/TypeScript runtime source.",
+      "evidenceStatus": "declaration-file-reclassified-as-supporting-artifact",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/index.d.ts",
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "scripts/build-webrtc.cjs",
+        "binaries/webrtc/manifest.json"
+      ],
+      "note": "Retain as type-contract evidence and package/declaration input; do not assign a production runtime layer.",
+      "artifactRole": "upstream-declaration-metadata"
     },
     {
       "path": "src/web/webrtc/upstream/LICENSE",
@@ -30064,7 +29894,7 @@
   "sampleCoverage": {
     "sourceDocument": "docs/IMPLEMENTATION-INVENTORY.md",
     "tableRows": 140,
-    "matchedRuntimeModules": 1017,
+    "matchedRuntimeModules": 988,
     "remainingUnresolvedRuntimeModules": 0,
     "limitations": "All runtime modules have an explicit provisional owner or explicit non-runtime metadata disposition. This does not close ARCH-MIG-002: per-file consumer/public exposure/host-platform/generated-source/provenance and dependency-edge evidence is still being reconciled where not yet recorded.",
     "nativeProviderReview": {
@@ -30084,7 +29914,7 @@
       "limitations": "Native modules were assigned provisional env provider ownership from source and build-boundary evidence. Per-file dependency closure, native ABI/platform matrix, provenance notices, packaging and fallback behavior remain ARCH-MIG-003 acceptance work."
     },
     "supportingArtifactReview": {
-      "reviewed": 203,
+      "reviewed": 232,
       "roles": {
         "license-notice": 25,
         "documentation": 48,
@@ -30098,9 +29928,11 @@
         "generated-schema-descriptor": 8,
         "protocol-schema": 8,
         "upstream-patch-record": 1,
-        "upstream-build-entrypoint": 2
+        "upstream-build-entrypoint": 2,
+        "public-or-internal-declaration-metadata": 6,
+        "upstream-declaration-metadata": 23
       },
-      "limitations": "All supporting artifacts have explicit artifact-role and relationship descriptions. This is not a production-layer assignment; generated-source provenance and license completeness remain validated in their owning component audits."
+      "limitations": "All supporting artifacts, including 29 declaration-only .d.ts files reclassified out of the runtime denominator, have explicit artifact roles and relationship descriptions. Generated-source provenance and license completeness remain validated in their owning component audits."
     },
     "ecmascriptCompatReview": {
       "reviewed": 36,
@@ -30376,10 +30208,10 @@
       "limitations": "Canvas native wrappers and build helpers are separated from the first-party software Canvas subset; DOM, EventTarget, Web API installers and edge/Node adapters have explicit owners. Software Canvas and minimal DOM/Streams are deliberately partial compatibility subsets."
     },
     "ownershipCoverage": {
-      "runtimeModules": 1017,
-      "ownerAssigned": 1017,
+      "runtimeModules": 988,
+      "ownerAssigned": 988,
       "unresolved": 0,
-      "supportingArtifacts": 203,
+      "supportingArtifacts": 232,
       "topDownBottomUpConflicts": 8,
       "reconciledConflicts": 8
     },
