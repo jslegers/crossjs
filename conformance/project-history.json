@@ -193,7 +193,7 @@
       "file": "conformance/history/commit-history-dev-after-main-2027-01-01.json",
       "total_records": 342,
       "captured_tip": "3803fa60bb6a0887949afb2296fd96a1dab4bde9",
-      "captured_tip_date": "2027-01-01T19:31:42Z",
+      "captured_tip_date": "2027-01-01T18:34:45Z",
       "completeness": "Complete through the immutable captured tip 3803fa60bb6a0887949afb2296fd96a1dab4bde9: 342 unique commits after the main baseline. Retrieved using explicit pagination pinned to the tip SHA; baseline located at page 4, zero-based index 42; additional pages 5 and 6 verified; first-parent chain is contiguous through the baseline. This is a point-in-time snapshot; subsequent commits, including the archive-refresh commit, require a later checkpoint.",
       "self_reference_limitation": "The archive-refresh commit and any commits after its pinned captured tip cannot be included in the same commit tree without creating another uncaptured commit. Maintain a later checkpoint or final external export.",
       "pagination": {
