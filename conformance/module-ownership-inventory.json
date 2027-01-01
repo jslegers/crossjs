@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:37:14.933Z",
+  "generatedAt": "2027-01-01T22:38:02.319Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "bfe56b8c1dc36dd849df012fc04ca535e5b5226e",
@@ -16502,6 +16502,15 @@
         "test/earth/earth-scaffold.test.cjs"
       ],
       "limitations": "EARTH-000 is a pure-JavaScript scaffold and capability probe, not a complete geospatial domain implementation; the ESM bridge is hand-maintained and currently Node-specific."
+    },
+    "nodeApiBoundaryReview": {
+      "reviewed": 0,
+      "owners": {
+        "env": 0,
+        "compat": 0
+      },
+      "generator": "scripts/generate-esm.cjs",
+      "limitations": "Native Node built-in passthroughs are assigned to env; portable Node API adapters are assigned to compat. CJS/ESM pairs are mapped only where the generator rule is explicit. Focused API parity, error semantics and browser conditional behavior remain separate test acceptance."
     }
   }
 }
