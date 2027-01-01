@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "id": "ARCH-CONTRACT-001",
+  "title": "Top-down six-layer ownership and boundary contracts",
+  "status": "first-draft",
+  "authority": "Derived from normative DEC-ARCH-001 and conformance/core-architecture.json; details remain proposals until reconciled with bottom-up module evidence and human approval.",
+  "architecture_decision": "DEC-ARCH-001",
+  "ordered_layers": [
+    {
+      "id": "env",
+      "order": 0,
+      "name": "Environment and execution providers",
+      "owns": [
+        "runtime and OS detection",
+        "CPU/GPU/hardware capabilities",
+        "hardware-specific implementations",
+        "native binaries and bindings",
+        "provider loading and dispatch",
+        "provider lifecycle, ABI and platform availability"
+      ],
+      "must_not_own": [
+        "domain operation semantics",
+        "ecosystem public API semantics",
+        "general language standard-library behavior",
+        "format semantics"
+      ],
+      "allowed_layer_dependencies": [],
+      "required_contracts": [
+        "ENV-CAPABILITY-001"
+      ],
+      "current_evidence": [
+        "ML-001",
+        "SCI-001"
+      ],
+      "evidence_status": "top-down contract drafted; bottom-up provider inventory remains incomplete"
+    },
+    {
+      "id": "compat",
+      "order": 1,
+      "name": "Language and platform compatibility",
+      "owns": [
+        "native language components from any language",
+        "language builtins and standard-library compatibility",
+        "platform APIs and conventions",
+        "observable language/runtime behavior and version-specific quirks"
+      ],
+      "must_not_own": [
+        "CrossJS domain algorithms",
+        "ecosystem library facade behavior",
+        "hardware-specific binary ownership",
+        "format translation semantics"
+      ],
+      "allowed_layer_dependencies": [
+        "env"
+      ],
+      "required_contracts": [
+        "COMPAT-LANGUAGE-001"
+      ],
+      "current_evidence": [
+        "ARCH-MIG-001"
+      ],
+      "evidence_status": "top-down contract drafted; full native-language and platform inventory remains incomplete"
+    },
+    {
+      "id": "foundation",
+      "order": 2,
+      "name": "Shared technical foundations",
+      "owns": [
+        "canonical types and errors",
+        "dtype metadata",
+        "memory and storage abstractions",
+        "collections and value containers",
+        "resource lifecycle contracts",
+        "capability descriptors and generic registries"
+      ],
+      "must_not_own": [
+        "GIS or ML domain semantics",
+        "specific external ecosystem API behavior",
+        "hardware provider implementations",
+        "format-specific serialization policy"
+      ],
+      "allowed_layer_dependencies": [
+        "env",
+        "compat"
+      ],
+      "required_contracts": [
+        "FOUNDATION-VALUE-001",
+        "FOUNDATION-STORAGE-001"
+      ],
+      "current_evidence": [
+        "DF-001",
+        "SCI-001",
+        "ML-001"
+      ],
+      "evidence_status": "partially evidenced by dtype/storage, TableIndex, NDArray and Tensor audits; ownership of TableIndex and ComputeRegistry needs reconciliation"
+    },
+    {
+      "id": "domain",
+      "order": 3,
+      "name": "CrossJS-owned semantic engines",
+      "owns": [
+        "canonical domain models",
+        "domain operation semantics",
+        "domain algorithms and engines",
+        "provider-independent numerical, tabular, tensor, geometry, geospatial, spatial and visualization behavior"
+      ],
+      "must_not_own": [
+        "hardware/OS provider selection details",
+        "wire-format encoding rules",
+        "private implementation details of upstream libraries",
+        "implicit data-loss or fallback policy"
+      ],
+      "allowed_layer_dependencies": [
+        "env",
+        "compat",
+        "foundation"
+      ],
+      "required_contracts": [
+        "DOMAIN-OPERATION-001",
+        "DOMAIN-DATA-SEMANTICS-001"
+      ],
+      "current_evidence": [
+        "GIS-001",
+        "DF-001",
+        "SCI-001",
+        "ML-001"
+      ],
+      "evidence_status": "partially evidenced; geometry, table/series, NDArray and Tensor semantics have first-draft audits"
+    },
+    {
+      "id": "interoperability",
+      "order": 4,
+      "name": "Formats and integration bridges",
+      "owns": [
+        "format adapters and serializers",
+        "external runtime and service bridges",
+        "translation to/from CrossJS contracts",
+        "versioned schema and protocol compatibility"
+      ],
+      "must_not_own": [
+        "canonical domain semantics",
+        "hardware provider dispatch",
+        "ecosystem API policy beyond format/bridge behavior"
+      ],
+      "allowed_layer_dependencies": [
+        "env",
+        "compat",
+        "foundation",
+        "domain"
+      ],
+      "required_contracts": [
+        "INTEROP-FORMAT-001",
+        "INTEROP-LOSS-POLICY-001"
+      ],
+      "current_evidence": [
+        "GIS-001",
+        "DF-001",
+        "ML-001"
+      ],
+      "evidence_status": "partially evidenced by WKT, glTF, Arrow, CSV and tensor interchange"
+    },
+    {
+      "id": "ecosystems",
+      "order": 5,
+      "name": "Ecosystem-facing compatibility",
+      "owns": [
+        "selected upstream public APIs",
+        "observable behavior and developer workflows",
+        "versioned compatibility profiles",
+        "explicit ecosystem-specific adapters and facades"
+      ],
+      "must_not_own": [
+        "private upstream implementation copying",
+        "hardware provider internals",
+        "canonical lower-layer storage or domain semantics",
+        "untracked semantic differences"
+      ],
+      "allowed_layer_dependencies": [
+        "env",
+        "compat",
+        "foundation",
+        "domain",
+        "interoperability"
+      ],
+      "required_contracts": [
+        "ECOSYSTEM-FACADE-001"
+      ],
+      "current_evidence": [
+        "ECO-002",
+        "GIS-001",
+        "DF-001",
+        "SCI-001",
+        "ML-001"
+      ],
+      "evidence_status": "target profiles exist; behavioral compatibility remains profile- and version-specific"
+    }
+  ],
+  "shared": {
+    "id": "shared",
+    "classification": "layerless-independent-root",
+    "owns": [
+      "public general-purpose utilities",
+      "private generic helpers"
+    ],
+    "may_be_imported_by": [
+      "env",
+      "compat",
+      "foundation",
+      "domain",
+      "interoperability",
+      "ecosystems"
+    ],
+    "may_import_layers": [],
+    "constraints": [
+      "no layer imports",
+      "no runtime-specific assumptions",
+      "no domain or ecosystem types",
+      "not a dependency-rule escape hatch",
+      "keep surface small, stable and independently testable"
+    ]
+  },
+  "dependency_rules": {
+    "allowed_if": "dependency.order <= consumer.order",
+    "same_layer": "Allowed only with explicit ownership and an acyclic dependency graph.",
+    "higher_layer": false,
+    "shared": "Every layer may depend on shared; shared may not depend on any layer.",
+    "packaging": "Logical layers do not imply separate npm packages. Preserve current public exports/subpaths during incremental migration.",
+    "cycles": "Same-layer cycles are prohibited. Cross-layer dependency cycles are prohibited. Vendor-only cycles are tracked separately and do not justify CrossJS-owned cycles."
+  },
+  "boundary_contracts": [
+    {
+      "id": "ENV-CAPABILITY-001",
+      "provider_layer": "env",
+      "consumer_layers": [
+        "compat",
+        "foundation",
+        "domain",
+        "interoperability",
+        "ecosystems"
+      ],
+      "purpose": "Describe and acquire an environment-specific implementation without leaking host details into semantic contracts.",
+      "required_fields": [
+        "provider_id",
+        "provider_version",
+        "runtime",
+        "os",
+        "architecture",
+        "abi",
+        "supported_platforms",
+        "capabilities",
+        "supported_dtypes",
+        "supported_shapes",
+        "precision",
+        "memory_locations",
+        "execution_targets",
+        "lifecycle",
+        "security_review",
+        "license",
+        "provenance"
+      ],
+      "invariants": [
+        "Capability is checked before dispatch.",
+        "Provider absence or incompatibility is explicit.",
+        "No silent provider fallback after a selected provider fails.",
+        "Storage location and execution target are separate fields.",
+        "A performance accelerator has a complete pure-JavaScript fallback unless the capability is impossible in JavaScript.",
+        "Provider startup, transfer and synchronization costs are included in selection evidence."
+      ]
+    },
+    {
+      "id": "COMPAT-LANGUAGE-001",
+      "provider_layer": "compat",
+      "consumer_layers": [
+        "foundation",
+        "domain",
+        "interoperability",
+        "ecosystems"
+      ],
+      "purpose": "Expose the observable public behavior of a language, runtime or platform API independently of its private implementation.",
+      "required_fields": [
+        "language_or_platform",
+        "target_version",
+        "public_symbols",
+        "observable_semantics",
+        "errors",
+        "coercions",
+        "lifecycle",
+        "host_requirements",
+        "native_provider_requirements",
+        "provenance",
+        "license",
+        "conformance_fixtures"
+      ],
+      "invariants": [
+        "Native language components may originate in any language.",
+        "JavaScript runtime dependencies are internalized before production use.",
+        "Compatibility behavior is not used to redefine CrossJS domain semantics.",
+        "Private implementation details of the target are not copied as compatibility requirements."
+      ]
+    },
+    {
+      "id": "FOUNDATION-VALUE-001",
+      "provider_layer": "foundation",
+      "consumer_layers": [
+        "domain",
+        "interoperability",
+        "ecosystems"
+      ],
+      "purpose": "Define canonical cross-domain value, dtype, error, collection and lifecycle primitives.",
+      "required_fields": [
+        "logical_type",
+        "physical_storage",
+        "null_semantics",
+        "missing_semantics",
+        "nan_semantics",
+        "precision",
+        "range",
+        "mutability",
+        "ownership",
+        "lifetime",
+        "equality",
+        "ordering",
+        "serialization_identity"
+      ],
+      "invariants": [
+        "Logical dtype is distinct from physical storage.",
+        "Null, missing and valid NaN remain distinct unless a named lossy projection is explicitly selected.",
+        "BigInt range and conversion behavior are explicit.",
+        "Collections document duplicate-label and ordering semantics.",
+        "No host-specific assumptions are embedded in foundation types."
+      ]
+    },
+    {
+      "id": "FOUNDATION-STORAGE-001",
+      "provider_layer": "foundation",
+      "consumer_layers": [
+        "domain",
+        "interoperability",
+        "ecosystems"
+      ],
+      "purpose": "Describe storage location, ownership, aliasing, readonly state and transfer without conflating them with execution placement.",
+      "required_fields": [
+        "storage_id",
+        "dtype",
+        "shape",
+        "strides",
+        "offset",
+        "byte_length",
+        "alignment",
+        "memory_location",
+        "ownership",
+        "readonly",
+        "aliasing",
+        "lifetime",
+        "transfer_policy"
+      ],
+      "invariants": [
+        "memory_location is host/shared/device; execution_target is cpu/webgpu/cuda/provider.",
+        "Copy, borrow, transfer and materialization are explicit.",
+        "No silent device transfer, readback or fallback.",
+        "Views document reachable storage and aliasing."
+      ]
+    },
+    {
+      "id": "DOMAIN-OPERATION-001",
+      "provider_layer": "domain",
+      "consumer_layers": [
+        "interoperability",
+        "ecosystems"
+      ],
+      "purpose": "Define provider-independent operation semantics and observable results.",
+      "required_fields": [
+        "operation_id",
+        "inputs",
+        "outputs",
+        "dtype_rules",
+        "shape_rules",
+        "precision",
+        "units_or_crs",
+        "null_missing_nan_behavior",
+        "ordering",
+        "mutability",
+        "side_effects",
+        "errors",
+        "capability_requirements",
+        "determinism"
+      ],
+      "invariants": [
+        "Operation meaning is independent of the selected provider.",
+        "Provider result is validated against the operation contract.",
+        "No silent cast, materialization, transfer, readback or provider retry after failure.",
+        "Numerical and geospatial accuracy/units are explicit."
+      ]
+    },
+    {
+      "id": "DOMAIN-DATA-SEMANTICS-001",
+      "provider_layer": "domain",
+      "consumer_layers": [
+        "interoperability",
+        "ecosystems"
+      ],
+      "purpose": "Define table, series, tensor, geometry and spatial model behavior on top of foundation values.",
+      "required_fields": [
+        "logical_model",
+        "index_or_coordinate_semantics",
+        "duplicate_policy",
+        "alignment_policy",
+        "dimension_rules",
+        "geometry_or_crs_rules",
+        "measurement_metric",
+        "lifecycle",
+        "errors"
+      ],
+      "invariants": [
+        "Index labels are independent from row positions and column buffers.",
+        "Duplicate-label behavior is explicit.",
+        "CRS is never inferred silently.",
+        "Planar and geodesic metrics are named separately.",
+        "Eager and lazy execution models are not conflated."
+      ]
+    },
+    {
+      "id": "INTEROP-FORMAT-001",
+      "provider_layer": "interoperability",
+      "consumer_layers": [
+        "ecosystems"
+      ],
+      "purpose": "Translate explicit domain contracts to/from external formats and protocols.",
+      "required_fields": [
+        "format_id",
+        "format_version",
+        "schema_version",
+        "source_contract",
+        "target_contract",
+        "supported_features",
+        "unsupported_features",
+        "encoding",
+        "loss_policy",
+        "error_policy",
+        "provenance",
+        "license"
+      ],
+      "invariants": [
+        "Every lossy conversion is explicit and named.",
+        "No silent null/missing collapse, BigInt truncation, CRS inference or row-label loss.",
+        "Format parsers do not redefine canonical domain semantics.",
+        "Generated type declarations do not imply runtime conformance."
+      ]
+    },
+    {
+      "id": "INTEROP-LOSS-POLICY-001",
+      "provider_layer": "interoperability",
+      "consumer_layers": [
+        "ecosystems"
+      ],
+      "purpose": "Declare and validate information-preserving and lossy projections.",
+      "required_fields": [
+        "source_fields",
+        "target_fields",
+        "preserved_semantics",
+        "losses",
+        "preconditions",
+        "rejection_conditions",
+        "round_trip_expectation",
+        "tests"
+      ],
+      "invariants": [
+        "Lossy conversion is opt-in or fails explicitly.",
+        "Round-trip guarantees are stated per field and type.",
+        "Unknown extensions are preserved or rejected by documented policy."
+      ]
+    },
+    {
+      "id": "ECOSYSTEM-FACADE-001",
+      "provider_layer": "ecosystems",
+      "consumer_layers": [],
+      "purpose": "Reproduce selected public APIs and workflows while delegating semantics to lower layers.",
+      "required_fields": [
+        "ecosystem",
+        "library",
+        "version_range",
+        "public_surface",
+        "observable_behavior",
+        "known_differences",
+        "lower_layer_contracts",
+        "provider_requirements",
+        "conformance_fixtures",
+        "security",
+        "license",
+        "migration_impact"
+      ],
+      "invariants": [
+        "Compatibility is versioned and evidence-backed.",
+        "Public behavior is the target; private architecture is not copied.",
+        "Distinct ecosystems remain distinct even when they share lower-layer engines.",
+        "No broad parity claim without operation-level conformance evidence."
+      ]
+    },
+    {
+      "id": "SHARED-UTILITY-001",
+      "provider_layer": "shared",
+      "consumer_layers": [
+        "env",
+        "compat",
+        "foundation",
+        "domain",
+        "interoperability",
+        "ecosystems"
+      ],
+      "purpose": "Provide small general-purpose helpers with no layer dependency.",
+      "required_fields": [
+        "symbol",
+        "input_contract",
+        "output_contract",
+        "side_effects",
+        "errors",
+        "stability"
+      ],
+      "invariants": [
+        "No imports from any layer.",
+        "No runtime or domain assumptions.",
+        "No layer-specific types.",
+        "Not used to bypass dependency direction."
+      ]
+    }
+  ],
+  "global_invariants": [
+    "No external JavaScript production dependencies; JavaScript code is internalized before production runtime use.",
+    "vendor/ is development-only staging and is forbidden from production imports, runtime dependency graphs, bundles and published artifacts.",
+    "Non-JavaScript dependencies are optional and allowed only for capabilities impossible in JavaScript or for significant measured acceleration with a complete JavaScript fallback.",
+    "Native binaries and hardware/OS/runtime-specific providers belong in env; native language/library compatibility surfaces belong in compat.",
+    "Storage location (host/shared/device) and execution target (cpu/webgpu/cuda/provider) are distinct contracts.",
+    "No silent casts, materialization, data transfer, readback, lossy conversion, CRS inference or fallback after selected provider failure.",
+    "Public exports/subpaths remain stable during logical layer migration unless a breaking change is explicitly approved.",
+    "Security, licensing, provenance and platform support are recorded for every native/provider dependency.",
+    "First-draft-complete and production-ready are separate states; production-ready requires evidence, independent review and explicit human agreement."
+  ],
+  "current_evidence_and_gaps": [
+    {
+      "evidence": "GIS-001",
+      "observation": "Geodesy/projection semantics are domain candidates; WKT and glTF parsing are interoperability candidates; spatial indexes are 2D planar algorithms; Cesium helper facade is not full CesiumJS."
+    },
+    {
+      "evidence": "DF-001",
+      "observation": "Column/ValueColumn and label-axis primitives are foundation candidates; Table/Series alignment and joins are domain semantics; Arrow/CSV/JSON are interoperability projections."
+    },
+    {
+      "evidence": "SCI-001",
+      "observation": "NumericStorage/dtype/shape/stride primitives are foundation candidates; NDArray operations are domain semantics; hardware execution providers are not integrated in this surface."
+    },
+    {
+      "evidence": "ML-001",
+      "observation": "Tensor is CPU-only; ComputeRegistry is standalone; memoryDomains vocabulary conflates execution placement; provider result validation is missing; Tensor and provider ownership must be reconciled."
+    },
+    {
+      "evidence": "PACKAGE-001",
+      "observation": "A non-publishing npm pack dry-run includes 328 files under vendor/ and 83 files under src/util/io/gltf/upstream/. Package inclusion is distinct from runtime reachability, but the normative policy forbids vendor staging in published artifacts."
+    },
+    {
+      "evidence": "LOADER-001",
+      "observation": "src/web/http-adapters.js contains a computed loader into vendor/node_modules/undici/index.js; this is manually confirmed as a runtime-boundary candidate and must be removed or internalized before production qualification."
+    }
+  ],
+  "open_middle_layer_questions": [
+    {
+      "id": "MID-001",
+      "question": "Should TableIndex be a foundation ordered-label primitive or a domain-specific table/series index contract?",
+      "evidence": [
+        "DF-001"
+      ],
+      "candidate_resolution": "Keep generic ordered label/equality/serialization primitives in foundation; keep alignment and relational semantics in domain."
+    },
+    {
+      "id": "MID-002",
+      "question": "Where does ComputeRegistry live, and how are memoryDomains renamed/split?",
+      "evidence": [
+        "ML-001",
+        "SCI-001"
+      ],
+      "candidate_resolution": "Foundation owns provider capability/result contract types; env owns provider discovery/selection and lifecycle; domain owns operation semantics. Replace or supplement memoryDomains with explicit executionTargets while storage memoryLocation remains separate."
+    },
+    {
+      "id": "MID-003",
+      "question": "Where does Tensor live relative to NDArray and ecosystems?",
+      "evidence": [
+        "ML-001",
+        "SCI-001"
+      ],
+      "candidate_resolution": "Foundation owns storage/view primitives; domain owns tensor semantics; ecosystem adapters own PyTorch/Transformers.js/TensorFlow public facade behavior."
+    },
+    {
+      "id": "MID-004",
+      "question": "How should glTF/3D Tiles schemas and Cesium helper behavior split?",
+      "evidence": [
+        "GIS-001"
+      ],
+      "candidate_resolution": "Interoperability owns glTF/GLB schemas and format translation; ecosystems owns the explicit Cesium-compatible helper facade; env owns any future renderer/GPU providers."
+    },
+    {
+      "id": "MID-005",
+      "question": "Where do CRS descriptors and WKT parsing belong?",
+      "evidence": [
+        "GIS-001"
+      ],
+      "candidate_resolution": "Domain owns CRS and coordinate-operation semantics; interoperability owns WKT syntax and format conversion; foundation owns only generic unit/coordinate value primitives where cross-domain reuse is demonstrated."
+    }
+  ],
+  "maturity_states": [
+    {
+      "id": "proposed",
+      "meaning": "Idea or candidate; not yet specified."
+    },
+    {
+      "id": "first-draft",
+      "meaning": "Initial contract and implementation/evidence draft exists; human review is now appropriate."
+    },
+    {
+      "id": "implemented",
+      "meaning": "Implementation exists but conformance is incomplete."
+    },
+    {
+      "id": "conformance-tested",
+      "meaning": "Declared behavior is covered by targeted conformance and interoperability tests."
+    },
+    {
+      "id": "production-ready",
+      "meaning": "Security, licensing, performance, platform coverage, independent review and explicit human agreement are complete."
+    }
+  ],
+  "no_source_relocation_until": [
+    "Each module has an agreed owner layer and contract.",
+    "Dependency graph and package/runtime reachability are classified with known false positives understood.",
+    "Public exports, declarations, tests and package inclusion consequences are mapped.",
+    "Middle-layer questions MID-001 through MID-005 are resolved or explicitly deferred with non-overlapping interfaces.",
+    "A reversible file-by-file migration plan and CI ratchet are approved."
+  ]
+}
