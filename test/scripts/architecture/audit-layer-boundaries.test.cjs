@@ -31,7 +31,7 @@ test('upward, shared, unclassified, vendor and package observations are reported
  const r=auditArchitecture({graph,allPaths:graph.files.map(f=>f.path),config,architecture,packageJson:{files:['src/','vendor/'],dependencies:{},optionalDependencies:{},peerDependencies:{'gpu.js':'^2.24.1',indexeddb:'0.0.1'},peerDependenciesMeta:{'gpu.js':{optional:true}}}});
  assert.equal(r.status,'report-only');assert.equal(r.policyEnforced,false);
  assert.equal(r.upwardDependencies.length,1);assert.equal(r.sharedDependencyViolations.length,1);
- assert.equal(r.unclassifiedDependencyEdges.length,1);assert.equal(r.vendorEdges.length,2);assert.equal(r.productionVendorBoundaryEdges.length,1);assert.equal(r.packageContentPolicy.includesVendor,true);assert.equal(r.summary.publishedVendorPackageImports,1);
+ assert.equal(r.unclassifiedDependencyEdges.length,1);assert.equal(r.vendorEdges.length,3);assert.equal(r.productionVendorBoundaryEdges.length,1);assert.equal(r.packageContentPolicy.includesVendor,true);assert.equal(r.summary.publishedVendorPackageImports,1);
  assert.equal(r.productionPackageCandidates.length,2);assert.equal(r.externalPackageEdges.length,2);assert.equal(r.externalPackageEdges.find(x=>x.package==='gpu.js').sourceScope,'published-source-candidate');assert.equal(r.externalPackageEdges.find(x=>x.package==='@fastify/busboy').sourceScope,'vendor-staging');assert.equal(r.externalPackageEdges.find(x=>x.package==='@fastify/busboy').publishedInPackage,true);assert.equal(r.summary.cycles,1);
  assert.equal(r.summary.unresolvedLoaderSites,1);assert.match(renderMarkdown(r),/External package imports/);assert.match(renderMarkdown(r),/Interpretation limits/);
 });
