@@ -413,6 +413,72 @@
       "revisit_when": [
         "MID-001 identifies a consumer requiring parent-view confinement or a separate storage-view API"
       ]
+    },
+    {
+      "id": "DEC-DATA-006",
+      "status": "trial",
+      "decision": "Recognize genuine cross-realm ArrayBuffer instances with an intrinsic byteLength getter brand check.",
+      "motivation": "The public ArrayBufferLike input contract and cross-realm typed-array support should not reject a genuine raw buffer solely because instanceof is realm-local.",
+      "alternatives": [
+        "Keep instanceof behavior",
+        "Copy all cross-realm buffers through an external conversion",
+        "Use intrinsic brand getter"
+      ],
+      "consequences": [
+        "Cross-realm raw ArrayBuffer can be borrowed or copied explicitly",
+        "SharedArrayBuffer detection remains separate"
+      ],
+      "revisit_when": [
+        "A different host runtime requires another supported buffer brand"
+      ],
+      "evidence": [
+        "DATA-003 ownership and transfer audit",
+        "Cross-realm ArrayBuffer/SAB ESM and CJS tests"
+      ]
+    },
+    {
+      "id": "DEC-DATA-007",
+      "status": "trial",
+      "decision": "Reject invalid explicit allocation and transferable descriptor values rather than coercing them to defaults.",
+      "motivation": "Only omitted values should receive defaults; null, NaN and invalid ownership labels must fail validation.",
+      "alternatives": [
+        "Preserve truthiness defaults",
+        "Coerce invalid values",
+        "Distinguish undefined from explicit invalid values"
+      ],
+      "consequences": [
+        "Invalid byteOffset/length/ownership fails predictably",
+        "Static allocate requires an explicit non-negative safe integer"
+      ],
+      "revisit_when": [
+        "The public option contract intentionally adds nullable or coercible forms"
+      ],
+      "evidence": [
+        "DATA-003 ownership and transfer audit",
+        "Invalid allocation and descriptor validation tests"
+      ]
+    },
+    {
+      "id": "DEC-DATA-008",
+      "status": "proposed",
+      "decision": "Keep storage memory domains (host/shared) distinct from compute provider execution-placement labels (cpu/webgpu).",
+      "motivation": "Allocation backing and execution placement are independent axes and cannot be compared directly.",
+      "alternatives": [
+        "Conflate both under memoryDomain",
+        "Rename compute field immediately",
+        "Document distinct vocabularies and map in adapters"
+      ],
+      "consequences": [
+        "No public rename in this draft",
+        "Adapters must make explicit capability mapping"
+      ],
+      "revisit_when": [
+        "MID-001 designs provider capability and memory transfer contracts"
+      ],
+      "evidence": [
+        "DATA-003 ownership and transfer audit",
+        "NumericStorage, Tensor and ComputeRegistry source comparison"
+      ]
     }
   ]
 }

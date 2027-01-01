@@ -27,6 +27,20 @@ The shared contract distinguishes:
 
 `NumericStorage`, `NDArray` and numeric `Column` expose memory-domain and ownership metadata. A `ValueColumn` stores JavaScript values and reports host/owned storage; it is not a typed numeric view.
 
+## Ownership and transfer lifecycle
+
+- `owned` describes storage allocated by CrossJS; `borrowed` describes a wrapper over an externally supplied allocation; `shared` describes a SharedArrayBuffer-backed allocation. These are provenance/relationship labels, not exclusive ownership, reference counts or disposal guarantees. Views retain the source allocation's ownership label.
+- NumericStorage wraps same-realm typed arrays and raw ArrayBuffers without copying by default; raw ArrayBuffer and typed-array imports are borrowed unless copied. A cross-realm typed array is normalized into a local typed-array allocation and is therefore owned. SharedArrayBuffer inputs are shared by default.
+- `NumericStorage.clone()` creates independent owned storage. `view()` creates a shared subspan and preserves ownership and read-only metadata.
+- `toTransferable()` copies by default. With `{ copy: false }`, an ordinary ArrayBuffer is placed in the transfer list; when the caller performs the transfer, the original buffer and every alias to it are detached. The sender-side NumericStorage wrapper does not provide a separate disposal or detached-state API. Callers must not use detached storage as if it still contained its original values.
+- SharedArrayBuffer is never placed in a transfer list. With `{ copy: false }`, the descriptor shares the same allocation; synchronization and race prevention remain the caller's responsibility.
+- `fromTransferable()` validates the versioned descriptor and restores non-shared buffers as borrowed storage and SharedArrayBuffer-backed data as shared storage. The descriptor preserves read-only metadata; tensor interchange additionally preserves shape, strides, offset and view layout.
+- Read-only is a high-level access guard only. Public typed-array and buffer aliases remain mutable, so callers requiring isolation must copy and avoid exposing raw aliases.
+
+## Storage memory domains versus compute placement
+
+`NumericStorage.memoryDomain` is an allocation property with the values `host` (ArrayBuffer) and `shared` (SharedArrayBuffer). `Tensor.device` currently reports `cpu`. By contrast, `ComputeRegistry.capabilities.memoryDomains` and its selection option are provider execution-placement labels, currently used with values such as `cpu` and `webgpu`. These vocabularies are not interchangeable: a CPU kernel may consume host or shared storage, and a future GPU provider may require an explicit upload from host storage. Adapters must map storage allocation domain to provider execution capability explicitly rather than comparing the strings directly.
+
 ## NDArray shape, layout and view semantics
 
 - Shape dimensions are non-negative safe integers. A non-empty shape must have a safe-integer element count. Any shape containing a zero-length axis has size zero, even when the product of its other dimensions would exceed the safe-integer range.

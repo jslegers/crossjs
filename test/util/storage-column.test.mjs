@@ -131,6 +131,67 @@ test('NumericStorage honors copy for raw buffers and reports ownership accuratel
   assert.equal(copied.data[0], 4);
 });
 
+test('NumericStorage validates explicit lengths, byte offsets and ownership values', () => {
+  for (const Storage of [NumericStorage, commonjsStorage.NumericStorage]) {
+    assert.throws(() => Storage.allocate(NaN), RangeError);
+    assert.throws(() => Storage.allocate(null), RangeError);
+    assert.throws(() => Storage.allocate(undefined), RangeError);
+    assert.throws(() => new Storage(null, { dtype: 'float32', length: NaN }), RangeError);
+    assert.throws(() => new Storage(new ArrayBuffer(8), { dtype: 'float32', byteOffset: NaN, length: 1 }), RangeError);
+    assert.throws(() => new Storage(new ArrayBuffer(8), { dtype: 'float32', byteOffset: null, length: 1 }), RangeError);
+    assert.throws(() => new Storage(new Float32Array([1]), { ownership: '' }), TypeError);
+    assert.throws(() => Storage.allocate(1, { ownership: null }), TypeError);
+  }
+});
+
+test('NumericStorage accepts genuine cross-realm ArrayBuffer and SharedArrayBuffer inputs', () => {
+  const foreignBuffer = runInNewContext('(() => { const buffer = new ArrayBuffer(4); new Int32Array(buffer)[0] = 37; return buffer; })()');
+  assert.equal(foreignBuffer instanceof ArrayBuffer, false);
+  for (const Storage of [NumericStorage, commonjsStorage.NumericStorage]) {
+    const ordinary = new Storage(foreignBuffer, { dtype: 'int32' });
+    assert.equal(ordinary.memoryDomain, 'host');
+    assert.equal(ordinary.ownership, 'borrowed');
+    assert.equal(ordinary.data[0], 37);
+  }
+  if (typeof SharedArrayBuffer === 'function') {
+    const foreignShared = runInNewContext('(() => { const buffer = new SharedArrayBuffer(4); new Int32Array(buffer)[0] = 41; return buffer; })()');
+    for (const Storage of [NumericStorage, commonjsStorage.NumericStorage]) {
+      const shared = new Storage(foreignShared, { dtype: 'int32' });
+      assert.equal(shared.memoryDomain, 'shared');
+      assert.equal(shared.ownership, 'shared');
+      assert.equal(shared.data[0], 41);
+    }
+  }
+});
+
+test('zero-copy transferable storage detaches ArrayBuffer aliases and preserves shared memory', () => {
+  const backing = new Float32Array([10, 20, 30, 40]);
+  const storage = new NumericStorage(backing.subarray(1, 3));
+  const transfer = storage.toTransferable({ copy: false });
+  assert.equal(transfer.descriptor.buffer, backing.buffer);
+  assert.equal(transfer.descriptor.byteOffset, Float32Array.BYTES_PER_ELEMENT);
+  assert.deepEqual(transfer.transferList, [backing.buffer]);
+  const received = structuredClone(transfer.descriptor, { transfer: transfer.transferList });
+  assert.equal(storage.length, 0);
+  assert.equal(backing.length, 0);
+  const restored = NumericStorage.fromTransferable(received);
+  assert.deepEqual(Array.from(restored.data), [20, 30]);
+  assert.equal(restored.ownership, 'borrowed');
+
+  if (typeof SharedArrayBuffer === 'function') {
+    const sharedBuffer = new SharedArrayBuffer(4);
+    new Int32Array(sharedBuffer)[0] = 7;
+    const shared = new NumericStorage(sharedBuffer, { dtype: 'int32' });
+    const sharedTransfer = shared.toTransferable({ copy: false });
+    assert.equal(sharedTransfer.descriptor.buffer, sharedBuffer);
+    assert.deepEqual(sharedTransfer.transferList, []);
+    const sharedRestored = NumericStorage.fromTransferable(sharedTransfer.descriptor);
+    sharedRestored.data[0] = 9;
+    assert.equal(shared.data[0], 9);
+    assert.equal(sharedRestored.ownership, 'shared');
+  }
+});
+
 test('NumericStorage wraps typed arrays without copying and clones explicitly',()=>{
  const source=new Float32Array([1,2,3]),storage=new NumericStorage(source);
  assert.equal(storage.data,source);

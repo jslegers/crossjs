@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T14:55:00.000Z",
+  "updated_at": "2027-01-01T15:10:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -139,7 +139,12 @@
         "src/util/column.*",
         "src/util/ml/**",
         "types/util*.d.ts",
-        "test/util/**"
+        "test/util/**",
+        "docs/DATA-003-MEMORY-OWNERSHIP-AUDIT.md",
+        "conformance/data-003-memory-ownership-audit.json",
+        "docs/DATA-MEMORY-CONTRACT.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
       ],
       "acceptance": [
         "Ownership and mutation state transitions are explicit.",
@@ -155,7 +160,21 @@
         "pr": 196
       },
       "completion": null,
-      "owner": "ChatGPT"
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed source-backed ownership/transfer audit. Hardened NumericStorage length, byteOffset, ownership and transferable-descriptor validation; added intrinsic brand recognition for cross-realm ArrayBuffer and SharedArrayBuffer; added ESM/CJS tests for invalid options, cross-realm buffers, destructive zero-copy ArrayBuffer transfer/detachment and non-transferable shared memory. Documented storage-vs-compute domain vocabulary and raw-alias/lifetime limitations.",
+        "changed_paths": [
+          "src/util/storage.cjs",
+          "src/util/storage.mjs",
+          "test/util/storage-column.test.mjs",
+          "docs/DATA-MEMORY-CONTRACT.md",
+          "docs/DATA-003-MEMORY-OWNERSHIP-AUDIT.md",
+          "conformance/data-003-memory-ownership-audit.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "Pending targeted tests and full CI."
+      }
     },
     {
       "id": "DATA-004",

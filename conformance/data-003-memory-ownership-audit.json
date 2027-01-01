@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "audit_id": "DATA-003",
+  "title": "Ownership, mutability, memory domains and transfer audit",
+  "status": "first-draft",
+  "branch": "dev/architecture-audit-quality",
+  "pr": 196,
+  "state_model": [
+    {
+      "source": "NumericStorage.allocate(n)",
+      "memory_domain": "host",
+      "ownership": "owned",
+      "copy": "allocation"
+    },
+    {
+      "source": "same-realm typed array, no copy",
+      "memory_domain": "host or shared",
+      "ownership": "borrowed or shared",
+      "copy": "aliases input"
+    },
+    {
+      "source": "raw ArrayBuffer, no copy",
+      "memory_domain": "host",
+      "ownership": "borrowed",
+      "copy": "aliases input"
+    },
+    {
+      "source": "copy:true",
+      "memory_domain": "host",
+      "ownership": "owned",
+      "copy": "independent allocation"
+    },
+    {
+      "source": "SharedArrayBuffer",
+      "memory_domain": "shared",
+      "ownership": "shared",
+      "copy": "shared backing"
+    },
+    {
+      "source": "cross-realm typed array",
+      "memory_domain": "host",
+      "ownership": "owned",
+      "copy": "normalized local typed-array copy"
+    },
+    {
+      "source": "view()",
+      "memory_domain": "inherited",
+      "ownership": "inherited",
+      "copy": "shared subspan"
+    },
+    {
+      "source": "clone()",
+      "memory_domain": "host",
+      "ownership": "owned",
+      "copy": "independent"
+    },
+    {
+      "source": "toTransferable() default",
+      "memory_domain": "host",
+      "ownership": "borrowed on receiver",
+      "copy": "copy then transfer"
+    },
+    {
+      "source": "toTransferable({copy:false}) ArrayBuffer",
+      "memory_domain": "host",
+      "ownership": "borrowed on receiver",
+      "copy": "transfers original; sender aliases detach"
+    },
+    {
+      "source": "toTransferable({copy:false}) SharedArrayBuffer",
+      "memory_domain": "shared",
+      "ownership": "shared",
+      "copy": "same shared buffer; no transfer list"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D003-F01",
+      "severity": "medium",
+      "status": "fixed-in-draft",
+      "title": "Invalid explicit allocation options can be silently treated as defaults",
+      "evidence": "Truthiness defaults for byteOffset, null-source length and ownership converted invalid explicit values into defaults.",
+      "change": "Distinguish undefined from supplied values; validate allocate length and transfer descriptor fields."
+    },
+    {
+      "id": "D003-F02",
+      "severity": "medium",
+      "status": "fixed-in-draft",
+      "title": "Raw cross-realm ArrayBuffer inputs are not recognized by instanceof",
+      "evidence": "Typed-array and SharedArrayBuffer detection are cross-realm aware but raw ArrayBuffer used instanceof.",
+      "change": "Use intrinsic ArrayBuffer byteLength getter brand check and test cross-realm ArrayBuffer/SAB in ESM/CJS."
+    },
+    {
+      "id": "D003-F03",
+      "severity": "high",
+      "status": "tested-documented",
+      "title": "Zero-copy transfer is destructive for ordinary ArrayBuffer aliases",
+      "evidence": "copy:false includes the original ArrayBuffer in transferList; actual transfer detaches sender aliases. SharedArrayBuffer has an empty transfer list.",
+      "change": "Add structuredClone transfer/detachment test and shared-memory round-trip test."
+    },
+    {
+      "id": "D003-F04",
+      "severity": "medium",
+      "status": "documented",
+      "title": "Storage allocation domain and compute execution placement share a name but not a vocabulary",
+      "evidence": "NumericStorage memoryDomain is host/shared; ComputeRegistry uses cpu/webgpu provider placement labels; Tensor.device reports cpu.",
+      "recommendation": "Keep distinct and map explicitly at adapter boundaries; rename only through a separate compatibility decision."
+    },
+    {
+      "id": "D003-F05",
+      "severity": "medium",
+      "status": "documented",
+      "title": "Read-only metadata does not prevent mutation through raw aliases",
+      "evidence": "High-level mutators guard readonly but data/buffer/toTypedArray and masks expose mutable aliases.",
+      "recommendation": "Retain explicit high-level access-guard semantics; require copies and no exposed aliases for isolation."
+    },
+    {
+      "id": "D003-F06",
+      "severity": "medium",
+      "status": "documented",
+      "title": "Ownership labels do not model lifetime or exclusive ownership",
+      "evidence": "Views preserve ownership labels; no reference counting, dispose/release or detached-state machine exists.",
+      "recommendation": "Treat ownership as provenance/relationship metadata and keep lifetime/transfer timing caller-managed."
+    }
+  ],
+  "draft_decisions": [
+    {
+      "id": "DEC-DATA-006",
+      "status": "trial",
+      "decision": "Recognize genuine cross-realm ArrayBuffer instances with an intrinsic byteLength getter brand check.",
+      "motivation": "The public ArrayBufferLike input contract and cross-realm typed-array support should not reject a genuine raw buffer solely because instanceof is realm-local.",
+      "alternatives": [
+        "Keep instanceof behavior",
+        "Copy all cross-realm buffers through an external conversion",
+        "Use intrinsic brand getter"
+      ],
+      "consequences": [
+        "Cross-realm raw ArrayBuffer can be borrowed or copied explicitly",
+        "SharedArrayBuffer detection remains separate"
+      ],
+      "revisit_when": [
+        "A different host runtime requires another supported buffer brand"
+      ]
+    },
+    {
+      "id": "DEC-DATA-007",
+      "status": "trial",
+      "decision": "Reject invalid explicit allocation and transferable descriptor values rather than coercing them to defaults.",
+      "motivation": "Only omitted values should receive defaults; null, NaN and invalid ownership labels must fail validation.",
+      "alternatives": [
+        "Preserve truthiness defaults",
+        "Coerce invalid values",
+        "Distinguish undefined from explicit invalid values"
+      ],
+      "consequences": [
+        "Invalid byteOffset/length/ownership fails predictably",
+        "Static allocate requires an explicit non-negative safe integer"
+      ],
+      "revisit_when": [
+        "The public option contract intentionally adds nullable or coercible forms"
+      ]
+    },
+    {
+      "id": "DEC-DATA-008",
+      "status": "proposed",
+      "decision": "Keep storage memory domains (host/shared) distinct from compute provider execution-placement labels (cpu/webgpu).",
+      "motivation": "Allocation backing and execution placement are independent axes and cannot be compared directly.",
+      "alternatives": [
+        "Conflate both under memoryDomain",
+        "Rename compute field immediately",
+        "Document distinct vocabularies and map in adapters"
+      ],
+      "consequences": [
+        "No public rename in this draft",
+        "Adapters must make explicit capability mapping"
+      ],
+      "revisit_when": [
+        "MID-001 designs provider capability and memory transfer contracts"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pending",
+    "tests": [
+      "node --test test/util/storage-column.test.mjs",
+      "node --test test/util/ml-tensor.test.mjs"
+    ],
+    "full_ci": "pending"
+  }
+}

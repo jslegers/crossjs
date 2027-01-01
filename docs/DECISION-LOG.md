@@ -161,3 +161,31 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Evidence: DATA-002 source inspection of `NDArray.view()` and constructor bounds validation.
 - Consequences: no observable behavior change; middle-layer consumers must choose intended view semantics explicitly.
 - Revisit when: MID-001 identifies a consumer requiring parent-view confinement or a separate storage-view API.
+
+
+## DEC-DATA-006 — Recognize cross-realm ArrayBuffer by intrinsic brand
+- Status: trial.
+- Decision: use the intrinsic ArrayBuffer byteLength getter to recognize genuine buffers across realms.
+- Motivation: the public ArrayBufferLike input contract and cross-realm typed-array support should not reject a genuine raw buffer solely because instanceof is realm-local.
+- Alternatives: keep instanceof; copy all cross-realm buffers through an external conversion; use intrinsic brand getter.
+- Evidence: DATA-003 audit and ESM/CommonJS tests for cross-realm ArrayBuffer and SharedArrayBuffer.
+- Consequences: cross-realm raw ArrayBuffer can be borrowed or copied explicitly; SharedArrayBuffer detection remains separate.
+- Revisit when: another host runtime requires a different supported buffer brand.
+
+## DEC-DATA-007 — Reject invalid explicit allocation values
+- Status: trial.
+- Decision: reject invalid explicit byteOffset, length, ownership and transfer descriptor values instead of coercing them to defaults.
+- Motivation: only omitted values should receive defaults; null, NaN and invalid ownership labels must fail validation.
+- Alternatives: preserve truthiness defaults; coerce invalid values; distinguish undefined from explicit invalid values.
+- Evidence: DATA-003 invalid-option regression tests and source audit.
+- Consequences: invalid byteOffset/length/ownership fails predictably; static allocate requires an explicit non-negative safe integer.
+- Revisit when: the public option contract intentionally adds nullable or coercible forms.
+
+## DEC-DATA-008 — Keep storage domains distinct from compute execution placement
+- Status: proposed.
+- Decision: keep storage allocation domains (`host/shared`) distinct from compute provider execution-placement labels (`cpu/webgpu`).
+- Motivation: allocation backing and execution placement are independent axes and cannot be compared directly.
+- Alternatives: conflate both under memoryDomain; rename compute field immediately; document distinct vocabularies and map in adapters.
+- Evidence: DATA-003 audit of NumericStorage, Tensor and ComputeRegistry.
+- Consequences: no public rename in this draft; adapters must make explicit capability mapping.
+- Revisit when: MID-001 designs provider capability and memory transfer contracts.
