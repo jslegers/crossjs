@@ -224,6 +224,7 @@ export declare function castNumericArray(values: ArrayLike<number>, targetDType:
 export type NumericTypedArray = Float64Array | Float32Array | Int32Array | Uint32Array | Int16Array | Uint16Array | Int8Array | Uint8Array | Uint8ClampedArray;
 export declare const NDARRAY_DTYPES: Readonly<Record<NDArrayDType, new (length: number) => NumericTypedArray>>;
 export type NDArrayIndexInput = number | ArrayLike<number> | NDArray | NDArrayIndexInput[];
+export type NDArrayNestedArray = number | NDArrayNestedArray[];
 export declare class NDArray {
   constructor(data: NumericStorage | NumericTypedArray | ArrayBufferLike | number[] | null, shape: number[], options?: { dtype?: NDArrayDType; offset?: number; strides?: number[]; readonly?: boolean });
   readonly storage: NumericStorage; readonly data: NumericTypedArray; readonly shape: readonly number[]; readonly strides: readonly number[];
@@ -250,7 +251,7 @@ export declare class NDArray {
   min(): number; min(axis: number, options?: { keepdims?: boolean }): NDArray;
   max(): number; max(axis: number, options?: { keepdims?: boolean }): NDArray;
   matmul(other: NDArray): NDArray;
-  toArray(): number | number[];
+  toArray(): NDArrayNestedArray;
 }
 
 export declare class NumericStorage {
