@@ -50,9 +50,30 @@ export interface EarthEcosystemAdapterProfile {
   readonly exclusions: readonly string[];
   readonly compatibilityClaim: 'none';
 }
+export interface EarthAdapterSharedMapping {
+  readonly id: string;
+  readonly standard: string;
+  readonly standardVersion: string;
+  readonly status: 'draft';
+  readonly compatibilityClaim: 'none';
+  readonly participatingEcosystems: readonly EarthAdapterEcosystem[];
+  readonly earthContracts: readonly string[];
+  readonly semantics: readonly {
+    readonly sourceConcept: string;
+    readonly targetContract: string;
+    readonly mapping: string;
+  }[];
+  readonly knownGaps: readonly {
+    readonly id: string;
+    readonly topic: string;
+    readonly reason: string;
+  }[];
+  readonly evidence: readonly EarthAdapterEvidence[];
+}
 export interface EarthEcosystemAdapterProfileSet {
   readonly schemaVersion: 1;
   readonly id: 'EARTH-ECOSYSTEM-ADAPTER-PROFILES-001';
   readonly status: 'draft';
   readonly profiles: readonly EarthEcosystemAdapterProfile[];
+  readonly sharedMappings: readonly EarthAdapterSharedMapping[];
 }
