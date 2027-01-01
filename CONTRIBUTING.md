@@ -26,6 +26,10 @@ Human input is reserved for consequential ambiguity, breaking API or architectur
 
 Deterministic CI remains the automated verification gate. Copilot-dependent AI review and CI-diagnosis workflows are disabled. Use a manual, independent ChatGPT-assisted review and diagnosis when appropriate; record findings and evidence in the PR discussion. This manual assessment is not a GitHub approval or an enforced status check. AI review findings are evidence to investigate, not automatic truth. Critical/high findings block task completion until corrected or explicitly resolved by the maintainer.
 
+### Draft-first design and decision records
+
+Prefer a useful working draft and incremental evidence-driven refinement over speculative pre-design. Maintain explicit observable contracts and safety boundaries, but allow implementation and tests to change provisional assumptions. Consequential decisions must be logged in docs/DECISION-LOG.md and docs/DECISION-LOG.json with stable IDs, motivation, alternatives, evidence, status and revisit conditions. See docs/STRATEGY-EXECUTION-PROTOCOL.md.
+
 ### Day-to-day workflow
 
 1. **Check the integration lane first.** Before starting work, inspect the active development PR, its branch, latest commit, checks, review comments, and current relationship to `main`.
