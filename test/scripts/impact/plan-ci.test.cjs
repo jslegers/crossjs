@@ -245,6 +245,14 @@ test('isolated utility test changes replace the full Node suite with the focused
   assert.deepEqual(plan.replacedJobs.map(item => [item.job, item.replacement]), [['node', 'focused-node']]);
 });
 
+test('nested utility test paths retain the full matrix because the utility runner accepts flat files only', () => {
+  const plan = buildPlan(['test/util/nested/example.test.mjs'], { catalog, ...impactMetadata });
+  assert.equal(plan.mode, 'full-matrix');
+  assert.equal(plan.safeToRunFocusedNodeTests, false);
+  assert.ok(plan.executionJobs.includes('node'));
+  assert.ok(!plan.executionJobs.includes('focused-node'));
+});
+
 test('focused utility selection fails closed for mixed changes and unsupported test paths', () => {
   const mixed = buildPlan(['test/util/series.test.mjs', 'src/util/series.cjs'], { catalog, ...impactMetadata });
   assert.equal(mixed.mode, 'full-matrix');
