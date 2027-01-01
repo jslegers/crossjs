@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Arrays, zip, zipToObject, indexOf, lastIndexOf, contains, forEach } from '../../src/util/array.mjs';
+import { Arrays, zip, zipToObject, indexOf, lastIndexOf, contains, forEach, sortXY } from '../../src/util/array.mjs';
 
 test('Arrays.sort sorts the full array or a selected range in place', () => {
   const values = [9, 4, 3, 8, 1];
@@ -44,4 +44,8 @@ test('iterable-or-array-like helpers accept plain array-like objects and preserv
     visited.push([value, index]);
   }), source);
   assert.deepEqual(visited, [['alpha', 0], ['beta', 1]]);
+});
+
+test('x/y series helpers accept iterable coordinates and return materialized arrays', () => {
+  assert.deepEqual(sortXY({ x: new Set([2, 1]), y: new Set(['b', 'a']) }), { x: [1, 2], y: ['a', 'b'] });
 });
