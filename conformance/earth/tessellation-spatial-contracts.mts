@@ -74,18 +74,18 @@ const queryResult: EarthSpatialQueryResult = {
   truncated: false
 };
 
-// @ts-expect-error Disjoint is not a conservative broad-phase relation.
 const invalidBroadPhase: EarthSpatialQuery = {
   kind: 'geometry',
   crs,
   geometry: polygon,
+  // @ts-expect-error Disjoint is not a conservative broad-phase relation.
   relation: 'disjoint',
   precision: 'broad-phase'
 };
 
-// @ts-expect-error Triangle meshes use an explicit supported index array.
 const invalidMesh: EarthMesh = {
   ...mesh,
+  // @ts-expect-error Triangle meshes use an explicit supported index array.
   indices: new Float32Array([0, 1, 2])
 };
 
