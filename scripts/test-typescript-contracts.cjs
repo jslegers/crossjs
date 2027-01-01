@@ -113,7 +113,7 @@ function run() {
     scopedPackageExports: inventory.rows.length,
     declarationTargets: inventory.declarations.length,
     explicitContractFiles: ['conformance/typescript-contracts/util.mts', 'conformance/typescript-contracts/polyfills.mts', 'conformance/typescript-contracts/node.mts', 'conformance/typescript-contracts/root.mts'],
-    designContractFiles: ['conformance/earth/core-geodesy-contracts.d.ts', 'conformance/earth/geometry-contracts.d.ts'],
+    designContractFiles: ['conformance/earth/core-geodesy-contracts.d.ts', 'conformance/earth/geometry-contracts.d.ts', 'conformance/earth/contracts.mts'],
     status: 'passed',
     earthDesignDeclarations: 'strict-check-passed'
   };
