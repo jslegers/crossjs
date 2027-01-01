@@ -21,7 +21,7 @@ For each candidate decision, record stable ID, status, attribution, decision tex
 
 ## Snapshot completeness
 
-The initial main-branch archive contains 4328 commits across 44 pages. A separate development-branch delta contains 353 commits through 2027-01-01T18:36:19Z (captured at immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination and first-parent continuity verification); it excludes its own archive-creation commit and later commits. The PR archive contains 197 records. The key discussion archive is partial. Branches, tags, releases, issue discussions and remaining PR reviews are not yet certified complete.
+The initial main-branch archive contains 4328 commits across 44 pages. A separate development-branch delta contains 353 commits through 2027-01-01T18:36:19Z (captured at immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination and first-parent continuity verification); it excludes its own archive-creation commit and later commits. The PR archive contains 197 records. The repository-wide discussion snapshot contains 103 issue comments, 1 inline review comment, 1 submitted review and 1 review thread. Review/thread endpoints were checked for 9 PRs; remaining PR review history is not yet certified complete.
 
 ## Regeneration and verification
 
