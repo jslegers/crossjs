@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T05:20:00.000Z",
+  "updated_at": "2027-01-01T04:13:50.900Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -608,6 +608,40 @@
         "Composition tests prove that higher abstractions preserve lower-layer guarantees."
       ],
       "lease": null,
+      "completion": null
+    },
+    {
+      "id": "STRAT-001",
+      "title": "Establish ecosystem-driven behavioral compatibility strategy and agent protocol",
+      "priority": "P0",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Document the end-to-end CrossJS strategy for ecosystem research, evidence-based target selection, observable API/behavioral/semantic contracts, implementation independence, intermediate representation evaluation, 1.0.0 scope decisions, contract-first implementation, conformance audits, compatibility scoring and multi-agent coordination. This is strategy/protocol documentation only; do not modify PRIM-001 implementation files or decide its primitive design.",
+      "file_scope": [
+        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md",
+        "docs/ROADMAP-WORKFLOW.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Strategy explicitly separates observable compatibility from implementation independence and makes the latter a positive design requirement.",
+        "Defines reproducible ecosystem research, historical/current/future relevance scoring and evidence quality.",
+        "Defines compatibility target profiles and versioned TypeScript/runtime behavioral contracts.",
+        "Defines intermediate representation evaluation and top-down/bottom-up reconciliation with documented decision gates.",
+        "Defines 1.0.0 scope selection, implementation sequencing, compatibility scoring and audit/conformance evidence.",
+        "Defines multi-agent work decomposition, registry claims, file-scope isolation, independent review and merge discipline.",
+        "Links from existing contract and roadmap workflow documents without duplicating their canonical responsibilities.",
+        "Documentation consistency checks pass; all other unrun checks are explicitly recorded."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-strat001-20270101",
+        "claimed_at": "2027-01-01T04:13:50.900Z",
+        "heartbeat_at": "2027-01-01T04:13:50.900Z",
+        "expires_at": "2027-01-01T05:43:50.900Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": null
+      },
       "completion": null
     }
   ]
