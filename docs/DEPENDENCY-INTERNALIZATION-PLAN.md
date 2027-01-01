@@ -117,3 +117,18 @@ This is intentionally report-only. The source scan detects literal path referenc
 The new focused suite is wired into `test:vendor`; its result must be taken from CI on the exact current PR head. No production source, peer dependency, package allowlist, native binary or public API has been changed by this first draft.
 
 The report-only validator intentionally permits staging-only `vendored-npm` records to omit `usedBy`; it normalizes those records to an empty consumer list. This distinction is important: absence of a runtime consumer is meaningful only when the record is explicitly classified as staging and still carries its package name, version, upstream and license provenance.
+
+
+### Node-native capability evidence and Undici scope
+
+The Node runtime's own API history narrows the replacement problem:
+
+- Node global `fetch`, `Request`, `Response`, `Headers` and `FormData` are available from Node 18.0.0 (initially behind the experimental-fetch flag; no longer behind it from 18.0.0). Node's Fetch implementation is based on a bundled Undici version, exposed as `process.versions.undici`.
+- Node global `WebSocket` was added in Node 20.10.0 / 21.0.0, was no longer behind the experimental flag in Node 22.0.0, and became stable in Node 22.4.0.
+- CrossJS already owns an EventSource implementation in `src/web/eventsource.js`; the current adapter's EventSource behavior does not require Undici's EventSource implementation.
+
+Sources: [Node.js v22.4.0 global API history](https://nodejs.org/download/release/v22.4.0/docs/api/globals.html), [Node.js v24.4.0 global APIs](https://nodejs.org/download/release/v24.4.0/docs/api/globals.html).
+
+**Implication:** do not internalize all of Undici just to keep Fetch working on supported Node versions. The first replacement prototype should use feature-detected host Fetch APIs for the HTTP path and isolate the remaining WebSocket fallback as its own capability. Node 18 and Node 20.0–20.9 still need an explicit WebSocket strategy if the current behavior is to be preserved; Node 20.10–22.3 require tests with experimental WebSocket enabled/disabled; Node 22.4+ provides a stable native implementation. Do not infer support from version strings—probe the actual target capability.
+
+The implementation decision remains open until the native path and a narrowly internalized WebSocket alternative pass the same contract suite on the supported Node matrix. No feature removal or minimum-Node-version increase is authorized by this audit.
