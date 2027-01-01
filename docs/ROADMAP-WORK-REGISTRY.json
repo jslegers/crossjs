@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:28:00.000Z",
+  "updated_at": "2027-01-01T17:37:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -341,7 +341,7 @@
       "id": "GRAPH-001",
       "title": "Generate complete static and dynamic dependency graph",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Extract CJS/ESM imports, re-exports, dynamic imports and computed require sites; label platform, generated, optional and vendor boundaries.",
       "file_scope": [
@@ -360,30 +360,22 @@
         "Unresolved/dynamic edges are represented separately.",
         "Cycles and platform leaks are source-verified before remediation."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-graph001-reclaim-20270101-1728",
-        "claimed_at": "2027-01-01T17:28:00.000Z",
-        "heartbeat_at": "2027-01-01T17:28:00.000Z",
-        "expires_at": "2027-01-01T18:58:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
+      "lease": null,
+      "completion": {
+        "commit_sha": "464cf5db1834005dc518bcc69c42ef98b7fc5ed5",
+        "verified_on": "464cf5db1834005dc518bcc69c42ef98b7fc5ed5",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53173694615",
+        "result": "Completed a deterministic tracked-file JavaScript dependency graph with static imports, re-exports, literal dynamic loads, computed loader sites, generated targets, vendor/platform roles, source-role-aware package import classification, Node builtins, package self-references, bundler runtime helpers, explicit build-time aliases, package candidates by role, and SCC ownership categories. Focused graph tests passed and the generated JSON/Markdown report was published as a CI artifact. The report contains 1,279 JS modules and 3,227 edges; 101 unresolved/computed sites remain explicitly reported, not guessed."
       },
-      "completion": null,
       "progress": {
-        "summary": "Reclaimed the stale GRAPH-001 lease after the prior lease expired at 17:15Z. Checked the latest branch commits and found no subsequent graph-work commits; the initial generator and fixture tests are present, but exact-head CI and generated graph evidence remain to be inspected before completion.",
+        "summary": "Completed the tracked-file graph generator and report. Source roles are separated (runtime, generated-runtime, build-tooling, test, conformance, vendor-staging, etc.). Node builtins and esbuild '<runtime>' helpers are not counted as external packages; package self-references are separate; the 17 @cesium/core imports in the upstream glTF source are mapped to the existing build-time alias in scripts/build-gltf.mjs. External package counts are split by source role and runtime-only unique packages. Cycles are categorized as vendor-only, mixed or CrossJS-owned.",
         "changed_paths": [
           "scripts/ci/generate-dependency-graph.cjs",
           "test/scripts/dependency-graph.test.cjs",
-          "package.json",
-          ".github/workflows/ci.yml",
-          "docs/SOURCE-LAYOUT.md",
-          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
-          "docs/ROADMAP-WORK-REGISTRY.json",
-          "reports/dependency-graph.json",
-          "reports/dependency-graph.md"
+          ".github/workflows/documentation-governance.yml",
+          "docs/SOURCE-LAYOUT.md"
         ],
-        "verification": "Initial exact-head CI run 53158021556 on 89bf12d4a8c6b22b57f303370abc1e226650b1e6 failed one scanner fixture: module.require() was double-counted as generic require(). Corrected generic require detection in e0e809c46ac5efa71a95368e4965d2fd6241517d; run 53158129669 is pending. The initial failure is recorded in docs/TEST-RUN-LEDGER.md. No graph totals are claimed yet.",
+        "verification": "Documentation architecture integrity workflow run 53173694615 passed documentation registry/inventory checks, compatibility-target tests, dependency-graph tests and dependency graph generation/publication on exact head 464cf5db1834005dc518bcc69c42ef98b7fc5ed5. Artifact 18414084179 contains the generated JSON and Markdown graph.",
         "remaining": [
           "Run and inspect the first generated graph artifact; verify esbuild metafile behavior and file coverage.",
           "Resolve or explicitly classify every unresolved relative/generated edge and computed loader site.",
