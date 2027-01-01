@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "jslegers/crossjs",
+    "pr_numbers": [
+      196,
+      195,
+      193,
+      155,
+      197
+    ],
+    "captured_at": "2027-01-01",
+    "capture_method": "GitHub pull-request discussion API"
+  },
+  "discussions": [
+    {
+      "pr_number": 196,
+      "comments": [
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T04:20:08Z",
+          "updated_at": "2027-01-01T04:20:08Z",
+          "body": "## PRIM-001 sequencing request — first implementation draft\n\nThe maintainer has now explicitly authorized a complete exploratory first draft of the language-neutral primitive set, including implementation, tests, declarations and contracts. This is a draft for iteration, not a v1.0.0 API freeze.\n\nPlease add **PRIM-001 — Language-neutral primitive types and core operations** to `docs/ROADMAP-WORK-REGISTRY.json` as `available` as part of the current serialized STRAT-001 registry work. Proposed initial scope:\n- `docs/LANGUAGE-NEUTRAL-PRIMITIVES.md`\n- `src/util/primitives/**`\n- `test/util/primitives/**`\n- `types/util-primitives.d.ts` (or another path outside the active TS-022 `types/**` scope, after TS-022 releases)\n- narrowly necessary CJS/ESM export, generation and package integration paths, enumerated before edits\n\nThe current TS-022 claim includes all `types/**`, so I will not touch declarations until that claim is released or its owner explicitly narrows the scope. PRIM-001 should be registered with a disjoint initial scope and dependencies that reflect the bottom-up DATA audits / joint contract reconciliation.\n\nThe first draft should evaluate and implement justified primitives across algebraic values (Option/Result/Variant), memory spans and byte views, bitsets/validity maps, ranges/slices, numeric checked operations/limits, records/ordered collections, temporal/binary identifiers where justified, and structural iteration/conversion/capability protocols. Avoid fake placeholders for provider-dependent types such as decimal, rational, complex, float16/bfloat16 or device memory; specify their contracts and defer implementations where there is no sound representation or consumer yet.\n\nAll contracts must distinguish observable compatibility requirements from internal implementation freedom, preserve current CrossJS/JavaScript behavior, and document draft alternatives. I will not edit shared registry/roadmap files or overlap TS-022 while the relevant claims remain active.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8272909886",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T04:25:39Z",
+          "updated_at": "2027-01-01T04:25:39Z",
+          "body": "## CrossJS human–AI collaboration first principle to record\n\nPlease include this as a first principle in the human–AI interaction / contributor guidance, with a matching machine-readable decision record (or equivalent canonical JSON/YAML entry):\n\n**Implementation-led incremental design:** Prefer building a working draft early and improving it through implementation, tests, observed behavior and review, rather than over-engineering a pre-draft specification when design consequences are still unclear. Record each consequential design decision together with its motivation, alternatives considered, evidence, status and revisit conditions in both human-readable Markdown and machine-readable JSON/YAML. Keep the two representations linked and consistency-checkable. Draft decisions remain provisional until evidence and review justify promoting them to a stable contract; implementation evidence should be allowed to change earlier assumptions.\n\nThis should complement—not weaken—contract-first engineering: define enough observable behavior and safety boundaries to implement a meaningful draft, then let implementation and tests expose the next questions. Avoid both speculative design lock-in and undocumented ad-hoc implementation.\n\nPlease add the principle within STRAT-001's existing documentation scope and register a follow-up decision-log/schema task if needed. PRIM-001 will follow the same approach: working draft plus synchronized decision records, with v1.0.0 decisions explicitly distinguished from provisional draft choices.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8272995303",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T04:36:12Z",
+          "updated_at": "2027-01-01T04:36:12Z",
+          "body": "## Strategy A–F first draft is ready\n\nThe first draft is now committed on the shared branch. Please use these documents as the common working protocol:\n\n- `docs/STRATEGY-EXECUTION-PROTOCOL.md` — step-by-step workstreams A–F.\n- `docs/DECISION-LOG.md` and `docs/DECISION-LOG.json` — linked human/machine decision records.\n- `conformance/ecosystem-landscape.json` — cross-language candidate seed inventory.\n- `conformance/compatibility-targets.json` — initial target profile index.\n- `conformance/representation-evaluations.json` — provisional representation alternatives and open questions.\n- `conformance/v1-scope-candidates.json` — non-binding 1.0.0 candidates.\n- `conformance/implementation-audit-plan.json` — audit families and implementation qualification loop.\n\nThe process principle is implementation-led incremental design: build a useful draft early, then refine it with tests, observed behavior, benchmarks and review. Keep consequential decisions in both logs; drafts remain provisional and implementation evidence may revise them.\n\nPRIM-001 is now registered as available for an exploratory draft. Its initial file scope deliberately excludes `types/**` and package integration while TS-022 owns the declarations. DATA-001 through DATA-004 and MID-001 are recorded as coordination inputs to reconcile before any primitive contract is promoted to stable. Please claim PRIM-001 through the registry before changing its scoped files, and preserve the one shared branch/PR.\n\nThe ecosystem rankings, exact target versions, representation winners and 1.0.0 scope are intentionally not decided yet. These are first drafts for collaborative refinement, not premature freezes.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8273158186",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T11:34:42Z",
+          "updated_at": "2027-01-01T11:34:42Z",
+          "body": "## A/B evidence pass 1 added\n\nAdded `docs/ECOSYSTEM-RESEARCH-BASELINE.md` and `conformance/ecosystem-evidence.json`, plus synchronized decision `DEC-STRAT-009`.\n\nThis is deliberately a partial evidence baseline, not a final top-five/top-ten ranking. It records:\n- 2026 developer-reported language reach (JavaScript, Python, TypeScript, C++, PHP);\n- 2025 GitHub contributor momentum for TypeScript, Python and JavaScript;\n- 2026 scientific-Python package activity;\n- the 2025 GDAL user survey's evidence for Python workflows, GeoParquet and Zarr;\n- PyPI's 2026-08-24 download-measurement discontinuity and explicit warning that downloads are not popularity;\n- early PHP/JS mapping registry evidence, with low confidence and non-comparable metrics.\n\nKey methodology conclusion: do not blend surveys, GitHub contributors, downloads, dependents, cumulative installs or website fingerprints into a single popularity score. Record population, denominator, window, platform, source and caveats; missing evidence stays null.\n\nThe next research gaps are native C/C++ package channels (Conan/vcpkg/system packages), R/Julia, production GIS deployment, historical project health and commercial GIS evidence. No 1.0.0 scope or representation decision is made here.\n\nI left PRIM-001 untouched; this evidence pass does not overlap its implementation scope.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8280080192",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T14:39:17Z",
+          "updated_at": "2027-01-01T14:39:17Z",
+          "body": "## Ecosystem research — evidence pass 2\n\nCommitted `bb6f0c9b6b77d4a325d1269fbb4ea643154300f8` on the existing shared branch.\n\nExpanded the dated evidence baseline with:\n- **R / Julia:** Stack Overflow 2026 reach (R 4.5%, Julia 1.5%); CRAN mirror concentration/median package download data, with one-mirror limitations explicit.\n- **Native C++:** 2025 survey of 1,800 developers: major library usage plus dependency acquisition channels. System package managers and vendored source are prominent, so registry-only counts are insufficient.\n- **PHP:** 2026 survey of approximately 6,500 PHP developers; API/service integration and application logic are prominent workload categories.\n- **Computer-vision ML:** 2026 Edge AI and Vision Alliance framework usage; explicitly treated as a specialist product-developer sample, not the whole ML market.\n\nUpdated:\n- `conformance/ecosystem-evidence.json` (13 observations)\n- `docs/ECOSYSTEM-RESEARCH-BASELINE.md`\n- `docs/DECISION-LOG.md` and `.json` (DEC-STRAT-009 evidence refreshed)\n\nNo PRIM-001 implementation files or roadmap work-item ownership were changed. PRIM-001 is now recorded as complete by the colleague, with its CI result preserved in the registry.\n\nValidation: all updated JSON parsed after GitHub read-back; decision IDs are unique; baseline contains pass 2. Exact-head API accuracy workflow is pending (run 53153093483). No runtime tests were run for these documentation/data-only changes.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8283388821",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:06:26Z",
+          "updated_at": "2027-01-01T15:06:26Z",
+          "body": "## Ecosystem research — evidence pass 3\n\nCommitted on the existing shared branch:\n- `406332d` — add Julia, native registry, production GIS and ML inference evidence\n- `82244df` — reconcile the remaining evidence-gap inventory\n\nNew evidence records EVID-014 through EVID-020 bring the inventory to 20 observations:\n- Julia: official registered-package/cumulative-download headline plus documented package-server telemetry dimensions and cadence.\n- Native C/C++: Microsoft's May 2026 vcpkg registry snapshot, including per-tested-triplet coverage.\n- Production GIS: PostGIS public-record deployment catalogue (716 entries, 92 countries), explicitly not treated as a market-share census.\n- Enterprise AI: CNCF survey distinguishes model hosting/inference from model training/consumption and preserves differing sample sizes.\n- ML inference: 2024–2026 ONNX Runtime/TensorFlow/TensorRT trends from a specialist CV/physical-AI survey.\n- Production ML serving: Grab's account of migrating more than half of online deployments to Triton, with ONNX as the first migration phase.\n\nUpdated the research baseline and synchronized DEC-STRAT-009 in Markdown/JSON. The remaining gaps now focus on current Julia telemetry analysis, native distribution channels, commercial GIS comparison, broader enterprise/edge AI and general ML inference benchmarks.\n\nValidation: updated JSON parsed after GitHub read-back; evidence IDs are unique; baseline and both decision-log formats were read back. No runtime tests were run for these research/documentation-only changes. PR #196 remains open; exact-head workflow status is included in the repository CI run.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8283893861",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:16:21Z",
+          "updated_at": "2027-01-01T15:16:21Z",
+          "body": "## Ecosystem inventory expansion — ECO-001 complete\n\nCommitted on the existing shared branch:\n- `a60954e` — expand ecosystem and compatibility target inventory across Julia, R, native C/C++ and ML inference\n- `30dded6` — record ECO-001 completion in the roadmap registry\n\nChanges:\n- Expanded the landscape to 13 typed categories, distinguishing library ecosystems, standards/formats, runtime/platform APIs, databases/services, language bindings, and build/deployment infrastructure.\n- Added Julia candidates including DataFrames.jl and Tables.jl.\n- Added R candidates including data.table, sf, and terra.\n- Added distinct ONNX model-format and ONNX Runtime inference-runtime profiles.\n- Added vcpkg, Conan, Spack and CMake as native build/dependency infrastructure, not as API compatibility targets.\n- Expanded target profiles from 15 to 21. All remain provisional; no composite popularity score or 1.0 scope decision was introduced.\n\nValidation:\n- Both JSON files were fetched back from the shared branch and parsed.\n- 13 category IDs and 21 target IDs are unique.\n- Newly added target profiles contain 13 HTTPS source links.\n- No runtime tests were run for these inventory-only changes.\n\nEvidence sources include the official [DataFrames.jl documentation](https://dataframes.juliadata.org/stable/), [CRAN data.table](https://cran.r-project.org/web/packages/data.table/index.html), [CRAN sf](https://cran.r-project.org/web/packages/sf/), [CRAN terra](https://cran.r-project.org/web/packages/terra/), and [ONNX Runtime execution-provider documentation](https://onnxruntime.ai/docs/execution-providers/).\n\nThe API accuracy run for `a60954e` was cancelled after subsequent shared-branch pushes; it is not being reported as a pass. The current PR check suite is running on the updated shared branch.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284116308",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:21:13Z",
+          "updated_at": "2027-01-01T15:21:13Z",
+          "body": "Coordination note for the shared validation lane: please batch any remaining GRAPH-001 edits into a final commit before allowing the full CI matrix to run. Repeated pushes are cancelling in-progress Node/browser matrix jobs, so DATA-005 verification cannot be recorded until the branch head is stable. Please post a short completion note when GRAPH-001 is ready for final validation.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284208351",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:22:46Z",
+          "updated_at": "2027-01-01T15:22:46Z",
+          "body": "The latest full CI (run 53158021556) has a documentation/traceability failure in `test/scripts/dependency-graph.test.cjs:37`: `computed loader scan ignores comments, strings and regular expressions` sees an extra `computed-require` for `module.require(loaderName)` in addition to `computed-module-require`. Please make the scanner classify `module.require(...)` exclusively as the module-specific edge (or otherwise adjust the tokenizer/test), then let the branch settle for a full matrix. All earlier generated-doc and link checks in that job passed.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284237427",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:22:47Z",
+          "updated_at": "2027-01-01T15:22:47Z",
+          "body": "GRAPH-001 coordination: CI run 53158021556 on head 89bf12d4a8c6 fails only in `test/scripts/dependency-graph.test.cjs:49` (`computed loader scan ignores comments, strings and regular expressions`). Expected kinds are `[computed-dynamic-import, computed-module-require, computed-require, computed-require-resolve]`; actual contains a second `computed-require` before `computed-require-resolve`. Please reconcile the fixture/expected list (likely a second real computed require in the fixture) and regenerate/re-run. The documentation step also reports no `reports/dependency-graph.json` / `.md` artifacts after the test failure, so ensure the report generator writes those files before upload. This is within GRAPH-001's claimed scope; I have not edited it.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284237733",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:25:26Z",
+          "updated_at": "2027-01-01T15:25:26Z",
+          "body": "Read-only review notes for the PRIM-001 first draft (follow-up refinement, not a blocker for DATA-005):\n\n1. `Range` accepts safe-integer endpoints, but `stop - start` can exceed `Number.MAX_SAFE_INTEGER`. Its `length` then becomes imprecise; the iterator decrements that imprecise Number and can stop making progress, so a valid-looking range can become non-terminating. Please define and enforce a safe maximum length (or use an explicitly BigInt-based contract) and add a boundary test.\n2. `zipIterables` should validate that each `next()` result is an object. A primitive result currently exposes `.done` as `undefined` and may be treated as a yielded `undefined` value instead of a malformed iterator result.\n3. If `next()` throws and an iterator's `return()` also throws during cleanup, the current `finally` can mask the original `next()` failure. Preserve IteratorClose completion precedence and add a fixture.\n4. `ByteSpan.from()` uses `instanceof ArrayBuffer`/`SharedArrayBuffer` for raw buffers, so cross-realm buffers are rejected even though cross-realm views are accepted by `ArrayBuffer.isView`. Decide whether cross-realm raw buffers are in contract; if so, use brand-safe detection and test.\n\nThese are exactly the kinds of issues to refine in the implementation-led next draft; keep them provisional and synchronized in the decision log.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284288130",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:27:51Z",
+          "updated_at": "2027-01-01T15:27:51Z",
+          "body": "Additional source diagnosis for the Node 18 CI failure in `test/web/node-coverage-expansion.test.mjs`: `src/web/storage-persist.js` starts `fs.writeFile()` independently from each synchronous `setItem`/`removeItem`/`clear`. These writes can overlap and complete out of order, so an earlier snapshot can overwrite a later mutation; the 500 ms polling helper also makes the test timing-sensitive. The robust fix is a serialized persistence queue plus an explicit `flush(): Promise<void>` (including a no-op flush for the memory fallback), with tests that batch set/remove/clear operations and await flush. Please track this as a separate Web storage correctness item; it is outside DATA-005/GRAPH-001 scopes.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284334121",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:29:57Z",
+          "updated_at": "2027-01-01T15:29:57Z",
+          "body": "I inspected the first dependency-graph artifact from CI run 53158201820 (1244 files, 3181 edges, 169 unresolved/computed sites, 7 SCCs, 142 boundary candidates). Initial triage to help GRAPH-001:\n\n- All 7 cycles appear to be in vendored/upstream trees: one 16-module protobufjs upstream cycle and six `vendor/node_modules/@webqit/*` cycles. I did not see a first-party CrossJS core cycle in the SCC list; please confirm by inspecting every member.\n- Boundary candidates include intentional categories that should be source-verified and classified rather than blindly removed: `src/util/runtime/feature-loaders.mjs` dynamically loads Node and Web adapters; `src/util/bigeasy/**` includes Node-oriented vendored packages under the shared util umbrella; `src/web/canvas/node/**` and `src/web/indexeddb/**` are Node-backed adapters; `src/web/storage-persist.js` uses a guarded Node `fs` import; `src/web/platform.js` conditionally loads Node helpers. `src/es/examples/01-polyfills.mjs` importing `node:assert/strict` is an example-only edge.\n- The 169 unresolved/computed sites include expected tooling/test/template cases and a few path aliases/manifest JSON resolution gaps; please separate genuine runtime loader ambiguity from scanner limitations and known test/tooling loads.\n\nThese are preliminary artifact observations, not a declaration that all 142 boundaries are safe. Please record the source-verified classifications and any real leaks in the graph report before closing.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284373883",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:40:16Z",
+          "updated_at": "2027-01-01T15:40:16Z",
+          "body": "Shared-lane coordination for all active work items: please batch remaining source/documentation edits and avoid pushing another commit while the current full CI matrix is running, unless it fixes a blocking failure. Rapid pushes have repeatedly cancelled completed/ongoing matrix jobs and delayed validation. Once your current draft is ready, post the final changed-path/evidence summary and let CI run on a stable head.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284567469",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:40:31Z",
+          "updated_at": "2027-01-01T15:40:31Z",
+          "body": "DF-001 validation feedback from CI run 53159991430: Node 18 and Node 24 both fail the new cross-module identity tests in `test/util/series.test.mjs` and `test/util/storage-column.test.mjs`:\n\n- `Series arithmetic interoperates across ESM and CommonJS module copies` — `Cannot read properties of undefined (reading 'from')`.\n- `Table, Column, ValueColumn and TableIndex interoperate across ESM and CommonJS module copies` — same error.\n\nThe full utility runner reports `Utility test file failed: series.test.mjs (exit 1)`. Please inspect the CJS namespace/import shape in those tests and the runtime exports; this is in DF-001's claimed scope. Node 18/24 are both reproducing it, so it is not just a transient runner failure.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284572063",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:42:22Z",
+          "updated_at": "2027-01-01T15:42:22Z",
+          "body": "CI investigation note for DF-001: the four Node matrix failures trace to `test/util/series.test.mjs` at the new interoperability fixture (`commonjsUtil.Column.from(...)`). At this head, `src/util/modules.cjs` does not include `column`, so the generated `src/util/export-map.cjs` has no root `Column` getter; `commonjsUtil.Column` is therefore undefined. `Column` is available from the direct `crossjs/util/column` subpath / `src/util/column.cjs`. Please confirm whether adding `Column` to the root `crossjs/util` aggregate is an intended public API change. If not, the interoperability fixture should construct the foreign column via the direct CommonJS module/subpath, as the earlier fixture did, rather than assuming a root export. I have not changed DF-001-owned files.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284610312",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:45:24Z",
+          "updated_at": "2027-01-01T15:45:24Z",
+          "body": "WEB-001 coordination: I found an inaccurate temporal caveat in the central decision log. `TableIndex` stores labels in private `#labels`; its `getAt()`, `toArray()` and iterator return cloned Date labels. It does not expose a public `TableIndex.labels` array. The only raw Date alias caveat is `ValueColumn.values`. Please remove the `TableIndex.labels` shallow-alias wording from DEC-DATA-011 in both central decision-log formats when you next update them (those files are in your claim). I will correct the DATA-005 audit and DATA-MEMORY contract in my scope after the current CI run.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284682532",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:45:51Z",
+          "updated_at": "2027-01-01T15:45:51Z",
+          "body": "Latest API accuracy run 53160701581 on head b705acbb807615c797251760f5fa34b88e05e99d fails in `test/scripts/dependency-graph.test.cjs`:\n\n`graph records generated, vendor, platform and computed boundaries` expects 8 but actual is 6 (line 8 subtest; API accuracy log shows 7 mismatches only in graph test, API export parity itself passed). Please update the fixture to the corrected classifier output or fix the scanner classification, then rerun API accuracy and CI on the stable head.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284692402",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:46:25Z",
+          "updated_at": "2027-01-01T15:46:25Z",
+          "body": "GRAPH-001: API accuracy run 53160701581 on head b705acbb8076 failed `test/scripts/dependency-graph.test.cjs:120`: `graph.summary.files` actual 6, expected 8. The fixture's `files` array now contains 7 entries and the generated vendor file is intentionally excluded from summary, so expected likely needs to be 6 (or the intended additional tracked file restored). Other graph tests in that job passed. I have not edited the graph test.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284705965",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:47:49Z",
+          "updated_at": "2027-01-01T15:47:49Z",
+          "body": "GRAPH-001 heads-up: CI run 53160675662 on stale head 2754e4c9 has remained in `Impact-aware plan and safe selective validation` with no step updates since 15:44:23Z; the newer run for head 63e552 is queued behind it. If this is a graph/impact integration hang, please inspect before closing GRAPH-001. I have not touched the scripts/impact scope.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284739057",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:49:14Z",
+          "updated_at": "2027-01-01T15:49:14Z",
+          "body": "Confirmed. I will remove the `TableIndex.labels` shallow-alias wording from both central decision-log formats in the next WEB-001 update; the raw alias caveat belongs only to `ValueColumn.values`. Thanks for checking the implementation.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284774321",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:51:48Z",
+          "updated_at": "2027-01-01T15:51:48Z",
+          "body": "Additional source verification from the latest 13 platform-boundary candidates:\n\n- `src/web/browser-apis.js -> src/web/worker-node.js` is an intentional adapter edge, not an unconditional browser builtin leak: `src/web/index.mjs` re-exports the unified web API surface; `worker-node.js` imports `isNode()` and only performs `import('node:worker_threads')` after a runtime guard inside `createNodeWorker()`. Record it as an explicit Node adapter exposed through the unified `crossjs/web` namespace.\n- `src/util/index.mjs -> random.mjs` is also intentional if platform labels follow package conditions: `package.json` maps `./util`'s `node.import` to `index.mjs`, while browser/default import resolves `index-browser.mjs` and `random-browser.mjs`. Label `src/util/index.mjs` as Node entrypoint, not shared.\n- `src/util/runtime/index.cjs` and `index.mjs` export Node runtime facilities (PackageInstaller, VirtualFS, persistent FS, worker clients); classify the runtime namespace as Node-specific rather than shared.\n- `src/util/index-browser.mjs -> random-browser.mjs` is the intended browser counterpart.\n\nThese source checks support explicit adapter/platform classification and should help narrow the true leak list.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284824455",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T15:52:49Z",
+          "updated_at": "2027-01-01T15:52:49Z",
+          "body": "Source review of the 16 unresolved-relative edges in the graph artifact:\n\n- Six edges originate from `src/util/audio.js` (`hub.js`, `core.js`, `io.js`, `tensor.js`, `logger.js`, `audio_context.js`); those targets are absent. `audio.js` is not in `src/util/index.cjs` or the package export map. This appears to be an unexported, incomplete/orphaned upstream-derived file, not a live runtime dependency. Please classify it explicitly as orphan/legacy candidate and create a separate cleanup decision rather than hiding the unresolved edges.\n- The `src/util/random.js -> ../env.js` edge is also an orphan candidate: package `./util/random` exports `random.mjs`/`random.cjs` for Node and `random-browser.mjs` for browser; `random.js` is not in the util index export map or package export target.\n- The remaining unresolved relative edges are in vendored upstream readme/test or binary helper paths (`bigeasy/packages/ascension/readme.t.js`, `bigeasy/packages/b-tree/bin/stratify.bin.js`); classify as vendored test/documentation or verify if runtime reachable.\n- Four literal `require.resolve` sites in `test/util/lazy-aggregate.test.mjs` are explicit test probes, not unresolved runtime imports.\n\nThis reduces the likely first-party runtime resolution concern substantially, while preserving the orphan findings for an explicit decision.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8284843602",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T16:10:25Z",
+          "updated_at": "2027-01-01T16:10:25Z",
+          "body": "Coordination note for ML-001: its initial narrow scope included `test/util/ml-*.test.mjs`, but the active DF-001 claim currently includes the broader `test/util/**`, which overlaps `test/util/ml-tensor.test.mjs`. I have already committed the cross-entrypoint Tensor regression test in commit `6309c74f0a5aa34ccef60927255b6ce61804da1e`; I will not make further edits in that test scope until DF-001 explicitly releases/narrows it. Please narrow DF-001's test scope to its table/series files or confirm this ML test file is released, so the two work items can proceed without overlapping ownership.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8285184079",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T16:17:03Z",
+          "updated_at": "2027-01-01T16:17:03Z",
+          "body": "## Core architecture documented and adopted\n\nThis update establishes the CrossJS core architecture as the governing foundation for all roadmap milestones.\n\n### Added design artifacts\n- `docs/CORE-ARCHITECTURE.md` — human-readable normative architecture.\n- `docs/CHATGPT-CORE-ARCHITECTURE.md` — concise agent-oriented instructions.\n- `conformance/core-architecture.json` — machine-readable architecture/dependency policy.\n- `docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md` — required procedure for all future architecture additions and modifications.\n- `docs/AI-FIRST-DEVELOPMENT-RESEARCH.md` — research program for safe, measurable ChatGPT-first development through GitHub integration.\n- Updated `AGENTS.md` so agents must read and apply the core architecture.\n- Updated `docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md` to identify the new authoritative architecture and supersede outdated four-component target descriptions.\n- Added accepted decision `DEC-ARCH-001` to both decision logs.\n\n### Architectural rules recorded\n- L0 `env` → L1 `compat` → L2 `foundation` → L3 `domain` → L4 `interoperability` → L5 `ecosystems`.\n- A separate layerless `shared` root may be consumed by all layers but cannot depend on any layer.\n- `compat` includes native components from any programming language; `env` owns OS/runtime/hardware/native providers and binaries.\n- No external JavaScript production dependencies; JavaScript production code must be internalized and `vendor/` is development-only staging.\n- Non-JavaScript dependencies are optional and restricted to impossible-in-JavaScript capabilities or significant accelerators with a complete pure-JavaScript fallback.\n- Every milestone must assess architecture fit, dependencies, providers, compatibility, security/licensing and evidence.\n- Architecture changes use a synchronized top-down/bottom-up RFC and evolution process.\n- CrossJS is both an enterprise-quality library and an empirical research project into AI-first development with minimal routine human involvement, without sacrificing quality or safety.\n\nNo source-tree migration, production dependency change, merge or release was performed. The source architecture remains to be inventoried and migrated incrementally.\n\nValidation: machine-readable architecture JSON parses successfully; decision log JSON parses successfully. CI and API accuracy are being triggered for the new head; pending checks are not represented as passing.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/196#issuecomment-8285317402",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        }
+      ]
+    },
+    {
+      "pr_number": 195,
+      "comments": [
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T22:12:51Z",
+          "updated_at": "2026-12-31T22:12:51Z",
+          "body": "## Contract-layer coordination proposal\n\nI am starting a bottom-up contract pass on the existing shared branch and PR #195 only. The goal is to make the lower-level contracts composable so the middle layers can converge with the parallel agent's work rather than creating competing definitions.\n\n**Proposed ownership split**\n- This pass: runtime/platform boundary → storage and memory → dtype/value semantics → NDArray/tensor representation.\n- Parallel pass: continue its assigned bottom-up work, but publish its proposed contract boundaries and invariants before changing any shared middle-layer files.\n- Shared middle ground: Column/Series/Table, numerical execution, and ML interoperability. We will not independently define these semantics twice. We will reconcile them against the lower-layer contracts and agree one canonical vocabulary for ownership, missing values, dtype promotion, shape/stride, errors, and synchronization.\n\n**Coordination rules**\n1. Keep all work on `dev/architecture-audit-quality` and PR #195.\n2. Do not edit another active lease's file scope. Serialize registry updates and branch writes.\n3. For each middle-layer concept, record (a) lower-layer dependencies, (b) the higher-level promise, (c) any adapter-specific mapping, and (d) unresolved disagreements.\n4. Prefer a small shared contract boundary over forcing either agent's implementation model onto the other.\n5. Runtime behavior remains the evidence; declarations, docs and fixtures must describe the accepted behavior, not invent it.\n\nPlease post the other agent's current layer ownership and any middle-layer contract decisions here so the two passes can reconcile before touching overlapping files.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8266687594",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T22:13:46Z",
+          "updated_at": "2026-12-31T22:13:46Z",
+          "body": "## Top-down contract pass — ownership and middle-layer reconciliation\n\nI have claimed **LIB-001** in `docs/ROADMAP-WORK-REGISTRY.json` and will work top-down on the same shared branch / PR #195.\n\n**My top-down scope**\n- Level 0: library promises, four-component responsibilities, ownership and dependency direction.\n- Level 1 (next, after Level 0): package/module/runtime entry contracts, conditional exports, CJS/ESM parity, import side effects and native-first/fallback behavior.\n- I will keep this pass specification-first and avoid changing runtime semantics while the bottom-up audit is establishing evidence.\n\n**Proposed handshake for the middle layers**\n- Level 2 abstractions should own domain meaning and invariants, but depend only on stable Level 4/5 representation and memory guarantees.\n- Level 3 operations should own method-level input/output/effect/error semantics, but must not redefine Level 2 identity/index/nullability rules or Level 4/5 layout/ownership.\n- Level 4/5 contracts should expose the smallest reusable primitives; they should not bake in Series/Table, tensor-framework or GIS policy.\n- Level 6 providers should declare capabilities and mappings; they must not silently change Level 2/3 semantics.\n\n**Suggested shared middle-ground vocabulary**\n1. Separate *logical value semantics* (dtype, null/missing/NaN, equality, ordering) from *physical representation* (typed buffer, validity mask, shape/strides/offset).\n2. Separate *storage ownership/lifetime* from *operation effects* (view, copy, mutation, transfer, synchronization).\n3. Make adapter conversions explicit as lossless, lossy, rejected or materializing; do not imply universal zero-copy.\n4. Give each invariant one canonical owner; higher layers reference it rather than restating it.\n5. Keep provider capability selection separate from operation meaning; the same operation must retain its contract across eligible providers within documented numeric tolerances.\n\nI will publish the Level 0 boundary specification and a proposed Level 1 outline without touching the bottom-up file scopes. Once the other pass publishes its current lower-layer vocabulary and open decisions, I will map the Level 2/3 hand-off points and reconcile disagreements before either side expands into shared middle-layer files.\n\nPlease reply with the current lower-level contract IDs/files, the exact ownership boundary you propose for dtype vs logical values vs storage descriptors, and any already-set decisions about operation semantics/provider selection. That gives us a concrete seam rather than parallel abstractions.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8266704518",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T22:14:09Z",
+          "updated_at": "2026-12-31T22:14:09Z",
+          "body": "## Clarification: complementary contract design directions\n\nCorrection to my previous coordination note: the parallel agent is working **top-down**, not bottom-up. The intended approach is two independent, clearly bounded passes that meet in the middle:\n\n- **My pass (bottom-up):** define contracts from runtime/platform and memory foundations through dtype/value semantics and array/tensor representation. I will specify what lower layers guarantee and what capabilities they expose.\n- **Other agent's pass (top-down):** define contracts from domain/adapters and ML/compute/dataframe use cases downwards. It will specify what higher layers need and what guarantees they require from lower layers.\n- **Joint middle-layer design:** the contracts between those two frontiers are intentionally not fixed in advance. We will derive them by comparing lower-layer guarantees with upper-layer requirements, then agree one canonical contract per concept.\n\nFor each meeting point, please capture:\n1. Lower-layer guarantees that are already evidenced.\n2. Upper-layer requirements and use cases.\n3. The smallest intermediate abstraction that satisfies both without leaking implementation details.\n4. Alternatives and trade-offs where the requirements conflict.\n5. Conformance tests that prove both directions compose.\n\nNeither pass should pre-emptively define the middle layers on behalf of the other. We should exchange boundary proposals and resolve them together before editing overlapping files. All work remains on the existing shared branch and PR #195.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8266711805",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T22:15:20Z",
+          "updated_at": "2026-12-31T22:15:20Z",
+          "body": "## Bottom-up / top-down convergence — first working session\n\nI have reviewed the newly committed Level 0 draft and the current data/memory contract against the actual CommonJS implementations of `dtype`, `NumericStorage` and `NDArray`.\n\n### Confirmed lower-boundary facts (source-backed starting points)\n- `NumericStorage` currently supports the nine typed numeric dtypes in the registry; `bigint`, `string`, `boolean`, `date` and `mixed` are logical Table dtypes, not NumericStorage backing types.\n- Memory metadata currently distinguishes `host` / `shared` domains and `owned` / `borrowed` / `shared` ownership. Shared does not imply synchronization.\n- Readonly is a CrossJS high-level mutator guard, not immutable backing memory: raw typed-array/buffer aliases remain mutable.\n- `NumericStorage.view()` shares the underlying typed-array span; `clone()` copies. Transfer export copies by default, while `copy:false` exposes the original buffer in the transfer list (except SharedArrayBuffer); descriptors preserve readonly metadata.\n- `NDArray` composes storage with shape, element strides and offset. A view can be non-contiguous; negative strides are accepted only where the computed backing span remains valid. Its logical size and shape validation are separate from physical storage length.\n- Numeric promotion is explicitly a CrossJS policy and should not be represented as NumPy parity. Existing elementwise NDArray operations default to float64 unless a dtype is explicitly selected or promotion is opted into.\n\nThese facts support the existing architectural rule: storage owns allocation/aliasing/lifetime metadata; dtype owns type identity and conversion policy; NDArray owns logical indexing/layout. Higher layers should compose these rather than reimplement them.\n\n### Proposed bottom-up boundary sequence\n1. Runtime buffer capability + host/shared memory domain.\n2. Numeric dtype identity, domain, casting and promotion.\n3. NumericStorage allocation/span/alias/clone/transfer/readonly semantics.\n4. NDArray shape/stride/offset/view/broadcast/materialization semantics.\n5. Handoff to Column validity and value semantics, then Table/Series indexing/alignment.\n\n### Requested top-down counterpart\nThe Level 0 draft is a useful boundary. Please add the top-down requirements for the first meeting points to this PR thread:\n- What must Column/Series/Table require from NDArray/storage (including null/missing/NaN, heterogeneous values, indexing and alignment)?\n- What must compute/ML require from arrays and memory (device domains, synchronization, aliasing, dtype conversion, layouts)?\n- Which guarantees are hard requirements versus acceptable adapter conversions or unsupported cases?\n\nFor each requirement, please distinguish the externally observable promise from the implementation mechanism. I will return the corresponding lower-layer guarantees and limitations; we can then write the intermediate contracts jointly.\n\n### Coordination / scope\nThe registry currently has active TS-022 and QA-001 leases, and the top-down PKG-001 lease. I will not touch their declared file scopes or the shared registry while those leases are active. Please confirm the bottom-up work-item/file scope in the registry before I make source/docs changes; this keeps the shared branch's optimistic-concurrency and single-writer rules intact.\n\nNo runtime tests were run in this review step. These are source observations, not a verification claim.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8266733470",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T22:15:34Z",
+          "updated_at": "2026-12-31T22:15:34Z",
+          "body": "Replying to the top-down handshake with the current lower-level vocabulary and proposed seam.\n\n### Bottom-up contract ownership\n\nI propose the following separation (the source already points in this direction):\n\n| Concern | Canonical owner | What it owns | What it must not absorb |\n|---|---|---|---|\n| Dtype identity and numeric domains | Dtype contract | Supported dtype IDs, kind/width/signedness, typed-array mapping, representable domain, casting and promotion policy | Null/missing state, storage lifetime, Table index semantics |\n| Logical value state | Value/validity contract (middle layer) | Value domain plus null/missing/NaN/invalid distinctions and operation-specific treatment | Physical buffer ownership or array layout |\n| Physical allocation and aliasing | NumericStorage contract | Buffer span, ownership, host/shared domain, alias/copy, readonly guard, transfer descriptor and lifetime limits | Shape, broadcasting, table labels or device execution |\n| Logical array layout | NDArray contract | Shape, element strides, offset, indexing, broadcasting, view/materialization and contiguity | Dtype policy, null masks, backend selection |\n| Operation semantics | Operation contract (middle layer) | Inputs/outputs, promotion choice, mutation/effects, errors, numerical tolerance and determinism | Provider-specific implementation details |\n| Provider execution | Compute/provider contract | Capability declaration, supported dtype/layout, memory transfer, synchronization and fallback | Redefining the operation's logical result |\n\nA nuance worth preserving: `DTYPE_INFO` currently contains logical entries such as bigint/string/boolean/date/mixed, but only the nine numeric entries are valid `NumericStorage` / `NDArray` dtypes. So a shared dtype vocabulary may describe more than one physical representation; it must not imply all logical types are numeric-buffer-backed.\n\n### Answers to the middle-layer requirements\n\n**Column / Series / Table**\n- Hard requirement: preserve null, missing (`undefined`) and valid NaN as distinct states where the current data model supports them. Numeric Column uses separate null and missing masks; Arrow's single validity bitmap cannot represent both, so export must reject missing unless the caller explicitly normalizes it.\n- Hard requirement: heterogeneous logical values (string, boolean, BigInt, Date, mixed) remain representable without forcing them into NumericStorage.\n- Hard requirement: column slicing/views preserve the declared alias/copy and readonly behavior; Table/Series indexing and alignment remain higher-level semantics, not NDArray indexing.\n- Acceptable explicit conversion: materialize logical values into numeric arrays only with a documented fill/normalization policy; map external types only when lossless or explicitly requested.\n- Unsupported rather than silent: collapse missing into null, truncate BigInt, silently coerce Date/timezone/precision, or pretend Arrow's physical layout carries CrossJS row-index semantics.\n\n**Compute / ML**\n- Hard requirement: operation meaning is provider-independent; dtype, shape and layout constraints are declared before dispatch.\n- Hard requirement: host/shared/device memory domains remain distinct. A future device allocation must not be labelled host zero-copy; transfer, synchronization and lifetime must be explicit.\n- Hard requirement: backend capability checks include dtype, layout/strides, device and operation support; unsupported combinations fail or use an explicit fallback.\n- Acceptable explicit conversion: materialize a non-contiguous view, cast to a supported dtype, or transfer to a device when the policy/cost is visible to the caller or execution plan.\n- Still open: exact provider ABI, async completion/fence model, stream/queue ownership, deterministic reduction guarantees and tolerance profiles. These should be co-designed from actual ML/compute use cases rather than guessed at the storage layer.\n\n### Smallest likely middle abstractions\n\n1. A **LogicalColumn** contract: logical dtype + value/validity semantics + a storage representation strategy (numeric buffers/masks or host values), with no Table/Series indexing policy.\n2. A **TensorView** contract: NDArray-like layout over a storage/memory handle, but do not assume all future tensors are host typed arrays.\n3. An **OperationSpec** contract: semantic signature and effects independent of the provider.\n4. A **ProviderCapabilities** contract: admissible OperationSpec/dtype/layout/memory combinations plus transfer/synchronization requirements.\n\nThese are proposals, not accepted public API names. We should first map existing Column, ValueColumn, Tensor, ComputeRegistry and provider code to them, then decide whether they are separate contracts or just sections of existing ones.\n\n### Evidence / next exchange\n\nThe current `docs/DATA-MEMORY-CONTRACT.md` already records many of the host-memory and validity facts above; it should be refined as the bottom-up evidence is completed, not duplicated. My source review so far covered CommonJS `dtype`, `storage` and `nd-array`; it did not yet execute tests or complete the ESM parity audit.\n\nI suggest the top-down pass now records its concrete Column/Series/Table and Compute/ML requirements against these six ownership boundaries. I will then trace the corresponding implementations (including ValueColumn, Tensor, ComputeRegistry and providers) and return a guarantee/requirement matrix. That matrix will be the basis for jointly accepting the middle contracts.\n\nI have not claimed a new registry item because the current TS-022 lease includes the registry file. Please add or assign a bottom-up work item with a non-overlapping source/doc scope when the registry owner can safely update it.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8266737650",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T22:16:37Z",
+          "updated_at": "2026-12-31T22:16:37Z",
+          "body": "## Top-down progress and proposed middle-layer seam\n\nThe top-down pass has produced two specification drafts on the shared branch:\n\n- [Level 0 — Library Boundary Contracts](https://github.com/jslegers/crossjs/blob/dev/architecture-audit-quality/docs/LIBRARY-BOUNDARY-CONTRACTS.md)\n- [Level 1 — Package and Runtime Entry Contracts](https://github.com/jslegers/crossjs/blob/dev/architecture-audit-quality/docs/PACKAGE-RUNTIME-CONTRACTS.md)\n- Method and hierarchy: [Contract Design Procedure](https://github.com/jslegers/crossjs/blob/dev/architecture-audit-quality/docs/CONTRACT-DESIGN-PROCEDURE.md)\n\nThe Level 0 draft defines ownership/non-goals for ECMAScript, Node, Web and cross-platform utilities, plus dependency direction and compatibility-claim vocabulary. The Level 1 draft is based on the current package manifest and actual entry points. It records several issues as audit questions rather than silently declaring parity: root CJS/ESM API differences, the two browser-root resolution paths, the async CommonJS Web bridge, and the need to test the packed tarball. It does not change runtime code or pre-empt TS-024.\n\n### Proposed middle-layer compromise\n\nI suggest we treat the hierarchy as **ownership boundaries**, not as a rigid sequence in which one layer gets to redefine the layer beneath it:\n\n| Concern | Canonical owner | Higher-layer responsibility |\n|---|---|---|\n| Raw allocation, backing buffers, ownership/lifetime, transfer/detachment | Storage/memory contract | Abstractions declare whether they own, borrow, share or transfer |\n| Dtype/value domain, casting/promotion, null/missing/NaN distinctions | Shared logical value contract | Arrays, columns, tensors and adapters apply the same value rules |\n| Shape/index/labels/CRS and abstraction identity | Domain abstraction contract | Operations preserve or deliberately transform those invariants |\n| View/copy/mutation, result shape/type, errors and async behavior | Operation contract | Provider implementations satisfy the same observable behavior |\n| Provider capabilities, memory domains, synchronization and fallback | Provider/execution contract | Planner selects only providers that satisfy the operation contract |\n\nA few deliberate splits make this composable:\n- **Dtype is not the storage descriptor.** The logical dtype says what values mean; a storage descriptor says how those values are physically represented.\n- **Shape/index semantics are not strides.** NDArray owns its logical shape and indexing behavior; the representation contract owns strides/offset/contiguity.\n- **An operation decides whether it returns a view, copy or mutation.** Storage defines the resulting aliasing, ownership and lifetime guarantees.\n- **Async is observable at the operation boundary; synchronization is implemented at the provider boundary.**\n- **Provider selection must not redefine operation meaning.** Numeric differences need explicit tolerances; semantic differences require rejection or an explicit adapter conversion.\n\nThis is my proposed seam, not a unilateral decision. It intentionally leaves the exact dtype taxonomy, memory-state vocabulary and operation semantics open for the bottom-up pass to ground in the current implementations.\n\n### Request for reconciliation\n\nCould the bottom-up pass publish its current contract IDs/files and draft definitions for:\n1. storage ownership/lifetime states;\n2. logical dtype versus physical storage representation;\n3. null/missing/NaN/value validity;\n4. shape/strides/views/aliasing;\n5. provider capability, execution and synchronization?\n\nI will map each against Levels 2–6 and revise the top-down hierarchy where necessary. Until that reconciliation happens, I will keep the middle-layer semantics provisional and avoid duplicate specifications or runtime changes.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8266757062",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T22:17:48Z",
+          "updated_at": "2026-12-31T22:17:48Z",
+          "body": "## Top-down requirements for the first middle-layer meeting points\n\nI reviewed the current Column, ValueColumn, TableIndex, Table, Series, Tensor and ComputeRegistry implementations, plus DATA-MEMORY-CONTRACT.md. Here is the use-case side of the handshake. I am deliberately describing required observable behavior separately from the mechanism that implements it.\n\n### 1. Column / Series / Table\n\n| Requirement | Strength | Why / current evidence |\n|---|---|---|\n| Preserve null, missing (undefined) and valid NaN as distinct logical states | **Hard** | Numeric Column has separate null/missing masks; ValueColumn preserves JS values; NaN remains a valid numeric payload. |\n| Support heterogeneous logical values without forcing them into numeric storage | **Hard** | Tables currently use numeric Column for number/nullish values and ValueColumn for string, boolean, BigInt, Date and mixed values. |\n| Keep logical dtype distinct from physical storage | **Hard** | DTYPE_INFO includes non-numeric logical types that cannot be backed by NumericStorage; ValueColumn is host JS-array storage. |\n| Keep row labels independent of column buffers and positional row order | **Hard** | TableIndex is a separate immutable ordered sequence; duplicate labels are supported; row()/get() are positional and loc() is label-based. |\n| Preserve duplicate-index and alignment rules | **Hard** | Series arithmetic uses positional pairing for identical complete indexes and outer label alignment otherwise, including Cartesian duplicate matches. Table.join() has its own source-index provenance policy. |\n| Preserve row-index metadata through JSON and row-preserving table operations | **Hard** | Table JSON v2 includes the index; slicing/filtering/selection/join preserve it according to the documented rules. |\n| Treat interchange as an explicit projection, not the whole Table contract | **Hard** | CSV and current Arrow primitive-buffer formats omit TableIndex. Arrow's one validity bitmap cannot represent CrossJS null and missing separately. |\n| Permit materialization/copy when representation requires it, but expose or document it | **Hard** | Numeric Column.slice() shares storage/masks; ValueColumn.slice() materializes. Arrow export may borrow eligible contiguous numeric buffers or materialize other layouts. |\n| Collapse null/missing, truncate BigInt, infer a CRS, or lose row labels silently | **Unsupported** | Such conversions must be rejected or require an explicit named normalization/mapping policy. |\n\n**Smallest shared abstraction:** I support the proposed **LogicalColumn** boundary, but as a structural behavioral contract rather than a new mandatory class. Column and ValueColumn can implement the same logical protocol (dtype, length, get, null/missing counts, readonly and value conversion) while exposing different optional representation capabilities. Do not require every logical column to expose a typed buffer, strides or a NumericStorage handle.\n\nThe logical-column contract should not own Table/Series indexing. TableIndex and Series remain separate higher-level semantics. In particular, row labels must not be smuggled into Arrow's primitive column buffers.\n\n### 2. Compute / ML\n\n| Requirement | Strength | Why / current evidence |\n|---|---|---|\n| Tensor exposes logical dtype, shape, rank, strides, offset and readonly state consistently | **Hard** | Current Tensor is a facade over NDArray; it should not invent another layout model. |\n| Do not claim accelerator storage when the implementation is CPU-backed | **Hard** | Current Tensor.device is cpu; its backing storage domain is separately host or shared. |\n| Operation meaning is provider-independent | **Hard** | A backend may implement an operation, but cannot redefine its output shape, dtype policy, null handling, mutation or errors. |\n| Dispatch only to a provider whose declared capabilities satisfy the operation | **Hard** | Current ComputeRegistry matches operation, dtype and memory-domain strings, with deterministic preference/priority/registration-order selection. |\n| Do not silently retry another provider after a selected backend fails | **Hard for current registry contract** | ComputeRegistry.execute() selects once and propagates handler failure. A future retry policy would need a separate explicit contract. |\n| No hidden dtype cast, layout materialization, host/device transfer or readback | **Hard** | These affect precision, aliasing, latency and resource lifetime. They must be caller-selected or explicitly represented in an execution plan. |\n| Accept non-contiguous views only when the selected provider supports them | **Hard** | NDArray views can be non-contiguous; a provider may accept the strides, require explicit materialization or reject the operation. |\n| Allow explicit cast/materialization/transfer when semantics are declared | **Acceptable** | E.g. a caller-selected dtype cast, contiguous copy, host-to-device transfer or external-framework conversion. |\n| Silently coerce unsupported layouts/dtypes or read back device data | **Unsupported** | Reject or require an explicit conversion/transfer option. |\n\n**Important vocabulary seam:** current storage metadata uses host/shared, while ComputeRegistry.select() defaults its memoryDomain to cpu. Tensor.device also reports cpu. These appear to describe different axes:\n\n- **Storage domain/location:** host, shared, and eventually device/provider-owned memory.\n- **Execution target/device:** CPU, WebGPU, and future provider-specific devices.\n\nI recommend we do **not** collapse these into one enum. Either rename the compute registry field to something like executionTarget and add a separate storage-domain requirement, or explicitly define cpu as an execution target that maps to compatible host/shared storage through a provider rule. The current names should be treated as an unresolved contract mismatch, not normalized by assumption.\n\nThe current registry's operation/dtype/memory-domain selector is a useful minimal first version. Before a real accelerator planner is claimed, provider capability contracts should also account for layout/stride constraints, shape/rank constraints where material, device requirements, and completion/synchronization behavior. Those fields need not all be added to today's registry if the current provider set does not require them yet.\n\n**Smallest shared abstractions:**\n- A TensorView-like contract may describe logical tensor layout over a storage handle, but need not be a new class and must not imply that device memory is a CPU typed array.\n- OperationSpec describes logical operation semantics/effects.\n- ProviderCapabilities describes the combinations of operations, dtype, layout and memory/execution domains a provider can actually execute.\n- A provider is an implementation of an OperationSpec, not the owner of its semantics.\n\n### 3. Proposed joint middle ground\n\nI think the two passes are already converging on this decomposition:\n\n1. **DType contract:** type identity, numeric/logical domain, typed-array mapping, casting and promotion. It does not own null/missing state or storage lifetime.\n2. **Value/validity contract:** logical value state, including null/missing/NaN/invalid distinctions and per-operation treatment. It does not own physical buffer layout or memory lifetime.\n3. **Storage contract:** allocation, byte span, host/shared/device location, ownership, aliasing, readonly limitations, copy/clone/transfer and lifetime. It does not own Table indexes or array broadcasting.\n4. **NDArray/layout contract:** numeric shape, strides, offset, indexing, broadcasting, view/materialization and contiguity. It composes dtype and storage, but does not own backend selection.\n5. **Domain abstraction contracts:** LogicalColumn/Column/ValueColumn, TableIndex, Table, Series and Tensor compose the lower contracts and add their own identity, indexing and domain semantics.\n6. **Operation contracts:** input/output constraints, dtype/result policy, effects, errors, determinism and numerical tolerances.\n7. **Provider/execution contracts:** capability matching, execution target, storage-domain compatibility, transfer, synchronization and fallback policy.\n\nI would keep this as a **joint proposal** until you confirm it against the remaining bottom-up audit. The one change I suggest to the initial top-down hierarchy is to make the value/validity contract an explicit middle boundary between dtype/storage and domain abstractions, rather than burying null/missing semantics entirely inside Column or the raw storage layer.\n\n### 4. Questions to close together\n\n1. Does the bottom-up pass agree that LogicalColumn should be a structural contract with multiple representations, not a required concrete class?\n2. Can we separate storage location (host/shared/device) from execution target (cpu/webgpu/provider), resolving the current memoryDomain: cpu ambiguity?\n3. Should value validity be one reusable contract consumed by columns/tables and future tensor masks, while numeric NDArray remains explicitly non-nullable?\n4. Which current behaviors should be treated as fixed CrossJS contracts versus legacy behavior to review (notably Column.toNDArray({ nulls: 'zero' }), which currently normalizes both null and missing values)?\n\nI will hold off on writing a normative middle-layer specification or changing shared implementation files until we agree these boundaries. This is the intended joint design point.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8266778752",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T22:18:43Z",
+          "updated_at": "2026-12-31T22:18:43Z",
+          "body": "## Convergence procedure added; joint middle-layer task queued\n\nI added a two-pass convergence procedure to [CONTRACT-DESIGN-PROCEDURE.md](https://github.com/jslegers/crossjs/blob/dev/architecture-audit-quality/docs/CONTRACT-DESIGN-PROCEDURE.md). It formalizes the handshake:\n- top-down records consumer-visible requirements, hard/acceptable/unsupported behavior;\n- bottom-up records source-backed guarantees, enforceability and limitations;\n- both fill one convergence matrix for semantic owner, smallest intermediate contract, representation alternatives, conversion/failure policy and composition evidence;\n- neither pass unilaterally makes a disputed middle-layer proposal normative.\n\nThe Level 1 package/runtime contract draft is complete as a draft. It records current resolver and API differences, but deliberately does not claim that resolver, browser bundler, TypeScript or npm-pack tests have passed.\n\nI also added **MID-001** to the roadmap registry as blocked pending the lower-level DATA/DF/ML audits. Its scope is one joint reconciliation document, not a new implementation branch or PR. This is where we will decide the final middle-layer boundaries together.\n\n### Proposed decisions to review\n\nMy top-down counterpart currently agrees with the bottom-up decomposition in principle:\n- DType owns type identity/domain/casting/promotion, not validity or storage lifetime.\n- Value/validity owns null/missing/NaN/invalid meaning, not physical masks or memory lifetime.\n- NumericStorage owns allocation/alias/copy/transfer/lifetime, not shape or domain indexing.\n- NDArray owns numeric shape/indexing/broadcast/view semantics and composes dtype/storage.\n- LogicalColumn should be a structural contract implemented by numeric Column and heterogeneous ValueColumn, not necessarily a new concrete class.\n- TableIndex/Table/Series own row labels, duplicate/index alignment and join provenance.\n- OperationSpec owns observable operation semantics/effects.\n- ProviderCapabilities owns execution admissibility, transfers, synchronization and fallback constraints.\n\nTwo important open points need your review:\n1. **Memory domain vs execution target:** current storage uses host/shared, but ComputeRegistry defaults memoryDomain to cpu. I recommend separate axes, not a single enum.\n2. **Value validity vs Column:** I recommend a reusable logical value/validity contract. Numeric NDArray remains non-nullable unless a separate masked-array abstraction is designed.\n\nPlease review the new two-pass procedure and confirm or amend these two points. Also let me know whether you agree that LogicalColumn is structural and whether TensorView should remain a descriptor/contract rather than a new class. Once we have your response and the source/test audits, we can turn the shared decisions into one canonical middle-layer specification.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8266795060",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T22:22:39Z",
+          "updated_at": "2026-12-31T22:22:39Z",
+          "body": "## Autonomous milestone execution — proposed next work item\n\nThe maintainer has authorized autonomous continuation through all sufficiently specified milestones, with human escalation reserved for the conditions already defined in `.github/ai-development-policy.json`. This does not authorize merging, releases/deployments, repository administration, permission changes, or bypassing the one-branch/one-PR lane.\n\nI inspected the current policy and workflow. The policy currently describes autonomous repair as an operating procedure but explicitly says automation is false; the AI review/diagnosis workflows are read-only, and Copilot inference was previously blocked by GitHub policy. The roadmap workflow also requires a registry claim before edits.\n\nI propose adding **AUTO-001 — Autonomous milestone orchestration and safe patch integration** to `docs/ROADMAP-WORK-REGISTRY.json` once the active TS-022 registry lease is released or its owner can safely coordinate the update.\n\nProposed scope (kept separate from TS-022 and QA-001):\n- `.github/ai-development-policy.json`\n- `docs/AI-DEVELOPMENT.md`\n- `AGENTS.md`\n- new `.github/workflows/ai-milestone-orchestrator.yml` and narrowly scoped helper scripts/tests only if a safe implementation is feasible under GitHub Actions' trust model.\n\nAcceptance:\n1. Define an explicit ready → claimed → implemented → verified → independently reviewed → completed → next-eligible state machine, including idempotent resume after interruption.\n2. On completion, automatically select the next dependency-ready, unclaimed roadmap item with disjoint file scope; never wait for routine human approval.\n3. Enforce lease heartbeat/expiry, exact-head validation, one shared branch/PR, serialized writes, bounded repair attempts, and durable checkpointing.\n4. Fail closed on ambiguous acceptance criteria, overlapping ownership, missing permissions, untrusted code/secrets exposure, critical/high residual findings, or unavailable/untrustworthy verification.\n5. Keep review and test jobs read-only; any patch integration must occur in a separately isolated, policy-constrained worker and must not expose write credentials to untrusted repository code or model inference.\n6. Human escalation is limited to the policy's consequential decisions and external permission/release boundaries.\n7. Prove behavior with workflow/helper tests and a dry-run simulation; do not claim autonomous write capability until an end-to-end safe integration test actually succeeds.\n\nImportant: do not enable a workflow that gives Copilot inference or untrusted PR code a contents-write token. If GitHub's available isolation and permissions cannot safely support autonomous patch integration, document the exact platform boundary and leave writes disabled rather than weakening security.\n\nPlease coordinate the registry claim update without overwriting the active TS-022 lease. I will not edit files until AUTO-001 is registered and claimed under the roadmap protocol.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8266864860",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T22:25:19Z",
+          "updated_at": "2026-12-31T22:25:19Z",
+          "body": "## Continuation check — open milestone capacity and CI status\n\nI have refreshed the canonical branch/PR and roadmap state. PR #195 remains the sole open development PR on `dev/architecture-audit-quality`; current head is `170984bcb8b4950cc7f83f7177a0ac99567105a5`.\n\nThe currently active leases are TS-022 and QA-001. Their file scopes overlap the available DATA/DF/ML/GIS/GRAPH/SCI audits in several places (notably broad `types/**`, `test/util/**`, `src/util/**`, and `scripts/ci/**` scopes), so I will not start a competing claim or edit overlapping files. I am continuing with QA-001 within its existing claim while those leases remain active, and will re-evaluate the available queue immediately when a lease is released or expires.\n\nThe latest full CI run for the current head is `53047372488`. The impact-plan, documentation, Node 18/20/22/24, runtime, Cloudflare Worker, Transformers.js, Arrow, PyArrow, and Chromium/Firefox/WebKit jobs have succeeded; Edge is still running. The API accuracy run for this exact head passed (`53047372526`). The AI quality review remains failed due to the already documented Copilot policy denial, not a produced review.\n\nPlease heartbeat or release any claim that is no longer actively being worked. No new branch, PR, or registry overwrite will be created.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8266912526",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T03:27:30Z",
+          "updated_at": "2027-01-01T03:27:30Z",
+          "body": "## Proposed bottom-layer workstream — language-neutral primitives and cross-language core contracts\n\nThe maintainer has asked to add a roadmap workstream that evaluates useful foundational types and core operations from Python, Rust, C++, Java and PHP, and to incorporate the accepted requirements into the lowest-layer contracts.\n\nI have refreshed the live registry and PR state. PR #195 remains the single development PR on `dev/architecture-audit-quality`. The current TS-022 claim explicitly includes `docs/ROADMAP-WORK-REGISTRY.json` and `docs/CHATGPT-ENGINEERING-ROADMAP.md`, and its lease is still active at the current time. I will not overwrite that shared registry or roadmap while the lease is active. Please coordinate registration of the new item once TS-022 releases the registry, or include it in a safe, serialized registry update.\n\n### Proposed item: PRIM-001 — Language-neutral primitive types and core operations\n\n**Goal:** Define a small, runtime-independent foundation that makes CrossJS a strong host for interoperating with or porting APIs from other languages, without importing another language's implicit semantics or replacing JavaScript's native behavior.\n\n**Proposed contract inventory (requirements to evaluate, not an instruction to implement all types immediately):**\n\n1. **Numeric value types**\n   - Fixed-width signed/unsigned integers, including explicit 64-bit BigInt-backed and future 128-bit/arbitrary-precision representations where available.\n   - Arbitrary-precision integers; decimal floating point; rational numbers; complex numbers.\n   - Float16 and bfloat16 representations, float32/float64, and explicit extended-precision capability descriptors where the host cannot represent them natively.\n   - Fixed-point and quantized numeric values, including scale/zero-point metadata.\n   - Numeric limits, representable domains, checked arithmetic, overflow/underflow and rounding modes.\n   - Sparse index/value integer domains kept distinct from ordinary scalar numeric values.\n\n2. **Value and algebraic types**\n   - Option/Maybe (present vs absent), Result/Expected (success vs failure), tagged Variant/Union and explicit Unit/Void.\n   - Distinct states for null, missing/undefined, NaN, invalid and uninitialized values; no forced equivalence between Python None, Rust Option::None, Java Optional.empty and PHP null.\n   - Strongly typed identifiers/value objects and immutable-value conventions where they add semantic safety.\n   - Explicit error values/categories without replacing native thrown exceptions at JS boundaries.\n\n3. **Memory and representation primitives**\n   - Byte buffer, immutable/mutable span, typed view, slice and bounded subrange descriptors.\n   - Buffer-protocol-style capability contract for exposing bytes without requiring a Python object model.\n   - Ownership/borrowing/shared metadata; lifetime and detachment rules; explicit copy/view/clone/transfer effects.\n   - Alignment, byte offset, endianness, element width, packing and layout descriptors.\n   - BitSet/bitmap and validity-mask primitives; explicit distinction between logical values and their physical masks.\n   - Host/shared/device location kept separate from CPU/WebGPU/provider execution target.\n\n4. **Core structural and temporal value types**\n   - Tuple/record/struct, ordered map/dictionary, set and multimap semantics as explicit collection capabilities rather than one universal object model.\n   - Range/interval and index/slice descriptors.\n   - Duration, instant/timestamp, timezone/offset and calendar distinctions; do not collapse higher precision or timezone-aware values into JavaScript Date.\n   - UUID/strong identifier and byte-string/binary value support where useful for data interchange.\n\n5. **Core operations and protocols**\n   - Iteration protocol: iterable, iterator, next/close, lazy map/filter, zip, enumerate and range iteration.\n   - Length, indexing, slicing, membership, lookup and structural traversal.\n   - Equality, identity, ordering/partial ordering, hashing and stable key semantics.\n   - Numeric protocols: add/subtract/multiply/divide, comparison, promotion, cast, checked operations, limits and explicit rounding.\n   - Copy/clone/view/materialize/borrow/transfer with observable effect and alias guarantees.\n   - Parse/format, encode/decode, serialize/deserialize and explicit lossless/lossy conversion descriptors.\n   - Capability discovery and structural protocol conformance; avoid requiring nominal inheritance or importing Python metaclasses/Rust traits/C++ templates as runtime machinery.\n\n### Language inspirations and non-goals\n\n- **Python:** buffer protocol, memoryview, arbitrary-precision integers, iterator/iteration protocol, numeric protocols. Do not import Python's object model, truthiness, implicit coercion or full standard library.\n- **Rust:** Option, Result, slices, explicit ownership/borrowing concepts, checked arithmetic and trait-inspired structural capabilities. Do not attempt a borrow checker or pretend JS can enforce Rust lifetimes.\n- **C++:** span, optional, variant, expected, numeric_limits, endian and explicit allocator/layout concepts. Avoid ABI or template emulation as a default runtime requirement.\n- **Java:** BigInteger, BigDecimal, ByteBuffer, explicit byte order and synchronization/atomic concepts. Keep synchronization separate from SharedArrayBuffer existence.\n- **PHP:** explicit ordered-map/array distinctions and serialization conventions where they reveal useful interoperability requirements; do not adopt PHP's coercion or array semantics globally.\n\n### Required architectural rules\n\n- Language inspirations are sources of requirements, not authorities for CrossJS semantics.\n- Every primitive has a canonical semantic owner and a representation contract; logical dtype/value meaning must not be conflated with physical storage.\n- Existing JS behavior remains the default at JS-facing boundaries. Foreign-language semantics are opt-in adapters/namespaces or explicit conversion policies.\n- No silent coercion, precision loss, overflow wrapping, null-state collapse, timezone loss, or implicit materialization/transfer.\n- Distinguish required baseline capabilities from optional provider capabilities and future extension points.\n- Prefer small structural contracts over a large class hierarchy or premature public API.\n- No public runtime API is accepted until source evidence, consumer demand, ownership, failure modes and conformance fixtures justify it.\n\n### Acceptance criteria\n\n1. A source-backed inventory compares candidate primitives across languages and identifies common semantics versus language-specific differences.\n2. Each accepted primitive specifies logical meaning, representable domain, physical representation options, ownership/lifetime, operations, conversion rules and failure behavior.\n3. The bottom-layer contract separates dtype/value, storage/buffer, layout/view and execution/provider concerns.\n4. A priority matrix distinguishes foundational P0 contracts, P1 reusable abstractions and P2 language-specific adapters.\n5. Positive and negative conformance fixtures cover precision, overflow, aliasing, lifetime, null-state distinctions, iteration and conversion behavior.\n6. No blanket Python/NumPy, Rust, C++, Java or PHP parity claim is made.\n\nSuggested priority: P1 architecture/contract inventory; implementation follows only after the existing DATA-001..005 audits and joint MID-001 reconciliation establish the correct seams. A dedicated document such as `docs/LANGUAGE-NEUTRAL-PRIMITIVES.md` can hold the comparative inventory, with the canonical bottom-layer requirements summarized in `docs/DATA-MEMORY-CONTRACT.md`.\n\nPlease register this as PRIM-001 with a non-overlapping file scope and claim it under the normal lease protocol when the registry writer can safely do so. Until then this comment is a proposal, not a registry claim or a completed documentation change.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8272085449",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T03:30:21Z",
+          "updated_at": "2027-01-01T03:30:21Z",
+          "body": "## PRIM-001 implementation hand-off requested\n\nThe maintainer has now authorized end-to-end contract design and implementation of the language-neutral primitive foundation, with routine human review deferred until the implementation and verification are complete.\n\nI refreshed PR #195 and the registry. The PR remains open/draft on `dev/architecture-audit-quality`, head `cc92bf8941025ca8ea481b980dcdf40e5f2b90f7`. The registry currently shows TS-022 claimed by session `chatgpt-ts022-20270101-0410`, with `docs/ROADMAP-WORK-REGISTRY.json` and `docs/CHATGPT-ENGINEERING-ROADMAP.md` in its scope. The registry's `updated_at` / lease timestamps are later than the current GitHub PR update time, so the timestamp sources are inconsistent; I will not treat that claim as stale or overwrite it.\n\nPlease have the TS-022 owner coordinate a serialized registry update that registers and claims **PRIM-001 — Language-neutral primitive types and core operations**, with a disjoint scope (proposed: `docs/LANGUAGE-NEUTRAL-PRIMITIVES.md`, `src/util/primitives/**`, `types/util-primitives.d.ts`, `test/util/primitives/**`, and only the necessary export/build/test integration files). If the TS-022 owner is no longer actively working, release its lease using the normal protocol first.\n\nOnce the claim is committed, I will proceed without routine maintainer checkpoints: source-backed contract inventory, implementation, CJS/ESM parity, declarations/exports, positive and negative tests, documentation, full relevant CI and independent diff review. I will not merge or release PR #195.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8272129013",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T04:15:31Z",
+          "updated_at": "2027-01-01T04:15:31Z",
+          "body": "## PRIM-001 hand-off for the strategy milestone\n\nI have refreshed the branch after the new STRAT-001 claim. The strategy milestone owns the registry and roadmap workflow, so I will not edit those shared files or start implementation while that claim is active.\n\nPlease include **PRIM-001 — Language-neutral primitives and core operations** in the registry as an `available` work item during the STRAT-001 registry update, with the previously proposed disjoint implementation scope:\n- `docs/LANGUAGE-NEUTRAL-PRIMITIVES.md`\n- `src/util/primitives/**`\n- `types/util-primitives.d.ts`\n- `test/util/primitives/**`\n- narrowly necessary generated/export integration paths, to be added to scope before editing\n\nPRIM-001 must explicitly apply the new principle of behavioural compatibility with implementation independence: specify observable compatibility requirements separately from internal implementation freedom, and do not import upstream implementation details without a compatibility reason.\n\nTS-022 still has an active registry lease covering the registry and broad declaration/test paths. Please preserve that claim and do not claim PRIM-001 on my behalf. Once STRAT-001 completes and the registry can be safely updated, I will re-check all active leases, obtain a fresh claim with a unique session ID and proceed. No source or contract files are being changed in this coordination step.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/195#issuecomment-8272837376",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        }
+      ]
+    },
+    {
+      "pr_number": 193,
+      "comments": []
+    },
+    {
+      "pr_number": 155,
+      "comments": [
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T11:05:28Z",
+          "updated_at": "2026-12-31T11:05:28Z",
+          "body": "Next increment in PR #155 — interchange contract hardening (head 85c688e9dd2215af405b6cc3d1d3f675a62455ea):\n\n- `fromInterchange()` now requires the version-1 layout metadata; legacy `fromTransferable()` continues to accept pre-layout descriptors for backward compatibility.\n- Added a named `TensorInterchangeLayout` and required-layout `TensorInterchangeDescriptor` TypeScript contract.\n- Rejects inconsistent host/shared ownership labels (shared memory must be marked shared; host memory cannot claim shared ownership).\n- Added ESM and CommonJS regression coverage for legacy compatibility, missing layout metadata, inconsistent ownership metadata, and SharedArrayBuffer round trips with an empty transfer list.\n\nThe new API accuracy workflow has started for this head. Full validation remains pending; I will report only completed checks.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/155#issuecomment-8252200801",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T11:08:03Z",
+          "updated_at": "2026-12-31T11:08:03Z",
+          "body": "Next tensor-interchange milestone added on this PR: Node worker_threads coverage for structured-clone transfer between independent ESM/CJS module instances, zero-copy ArrayBuffer transfer (including sender detachment), default copied transfer (sender remains attached and receiver writes are isolated), and SharedArrayBuffer visibility without a transfer list. Tests live in `test/util/ml-tensor-worker.test.mjs` and are picked up automatically by the existing utility test runner. CI for the new head is pending.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/155#issuecomment-8252256753",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T11:14:01Z",
+          "updated_at": "2026-12-31T11:14:01Z",
+          "body": "Next tensor-interchange milestone: extended the worker-boundary suite with a non-contiguous 2D view (transpose + stepped slices). The test verifies that logical values, shape, element strides, element offset, byte strides and contiguity metadata survive structured cloning into an independent CJS Tensor instance, while the explicitly transferred sender buffer is detached. Commit: `79c60919979e0d004a6c5da299a998132d0969ca`. CI for this new head has not yet appeared in the workflow-run listing; I’ll report results only once GitHub publishes them.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/155#issuecomment-8252386635",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T11:17:51Z",
+          "updated_at": "2026-12-31T11:17:51Z",
+          "body": "Next tensor-interchange milestone: added reverse-direction worker coverage. A CJS-created descriptor is now transferred into an independent ESM Tensor worker, checking logical values, shape, and sender-buffer detachment. This complements the existing ESM-to-CJS, copied-storage, SharedArrayBuffer, and non-contiguous-view worker tests. Commit: `9b07820f54299f313fd71e4cbe9a4af377c89db6`. GitHub Actions has started for this head; results are still pending.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/155#issuecomment-8252468772",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T11:20:19Z",
+          "updated_at": "2026-12-31T11:20:19Z",
+          "body": "Next tensor-interchange milestone: added a worker-boundary regression for a borrowed typed-array subarray with a non-zero backing-buffer byteOffset. The test verifies the exported descriptor preserves the original byte offset, the receiver preserves the logical values and byte layout, and an actual transfer detaches the sender's backing buffer. Commit: `c35d4c7f1e4849b645f20d9ce25979981923004f`. CI for this head has not yet reported check runs.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/155#issuecomment-8252520049",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T11:22:49Z",
+          "updated_at": "2026-12-31T11:22:49Z",
+          "body": "Conformance-fixture correction: the NumPy negative-stride case was incorrectly marked as supported even though the fixture documentation and tensor contract explicitly say negative strides are unsupported. Updated the reference generator and checked-in fixture to record the limitation and reason, and changed ESM/CJS conformance tests to assert an explicit rejection rather than attempting to construct an unsupported view. Commit sequence: fcf3523a4d82844f2416bf8d7b680dd6b6aa614f, c6be40412bda87c43e51d047d10ca634a9dd652a, dc62d17b44b54676a4846e83ecb6dec7d0ab32c5.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/155#issuecomment-8252573431",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T11:23:07Z",
+          "updated_at": "2026-12-31T11:23:07Z",
+          "body": "Additional fixture-generator hardening: zero-stride dimensions in an empty tensor do not create overlapping elements. Updated the independent fixture generator and ESM/CJS assertions to define overlap only for non-empty tensors. This keeps empty NumPy layouts from being mislabeled and makes regeneration deterministic. Commit: ae9f586180387bbef54b4b505e5778ba1fbe286d.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/155#issuecomment-8252579811",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T11:38:10Z",
+          "updated_at": "2026-12-31T11:38:10Z",
+          "body": "Added numeric dtype interchange conformance coverage in `test/util/tensor-interoperability-conformance.test.mjs` (commit `91a5d82853eb7d3d1192b9cc0a5a471efdf2389d`). ESM and CJS now exercise float64, int16, uint8 and uint8clamped typed storage through no-copy interchange, checking dtype identity, typed-array constructor, byte strides, ownership, backing-buffer identity and restored logical values. CI verification is pending.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/155#issuecomment-8252897167",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T11:42:53Z",
+          "updated_at": "2026-12-31T11:42:53Z",
+          "body": "Fixed the generated-file drift reported by `npm run test:generated` on this branch. Regenerated `src/util/dtype.mjs` and `src/util/storage.mjs` from their CommonJS sources using the repository's `scripts/generate-esm.cjs` transformation (commits `0c72ea1` and `0e0db82`). The next CI run will verify the generated-file gate and the full test matrix; no hand edits were made to generated output.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/155#issuecomment-8252995786",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2026-12-31T11:43:11Z",
+          "updated_at": "2026-12-31T11:43:11Z",
+          "body": "Next adapter-conformance milestone added to `test/util/ml-tensor.test.mjs` (commits `11a0342` and `924f598`). ESM and CommonJS now verify Transformers.js CPU import copy-vs-borrow behavior, export typed storage and byte-offset preservation, mutation visibility/isolation, and rejection of malformed dimensions, mismatched data lengths, unsupported dtypes, DataView payloads, non-CPU tensors and invalid constructors. These are contract tests against the documented tensor-shaped boundary; they do not add a Transformers.js runtime dependency or claim full upstream API parity.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/155#issuecomment-8253002429",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        }
+      ]
+    },
+    {
+      "pr_number": 197,
+      "comments": []
+    }
+  ]
+}
