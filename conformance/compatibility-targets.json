@@ -700,6 +700,714 @@
         "https://onnxruntime.ai/docs/execution-providers/",
         "https://onnxruntime.ai/docs/reference/high-level-design.html"
       ]
+    },
+    {
+      "id": "luciad-fusion",
+      "name": "LuciadFusion",
+      "category": "enterprise-geospatial-server",
+      "baseline": "TBD: pin product release and available public API/documentation baseline",
+      "languages": [
+        "Java"
+      ],
+      "platforms": [
+        "JVM",
+        "server",
+        "HTTP/OGC services"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md"
+      ],
+      "families": [
+        "geospatial data catalogue and source management",
+        "data conversion and ingestion workflows",
+        "publication and service delivery",
+        "raster/vector/3D data pipelines",
+        "metadata, access and lifecycle management",
+        "client/service integration boundaries"
+      ],
+      "risks": [
+        "Server-side product workflow, not a browser map SDK or direct CesiumJS/LuciadRIA equivalent",
+        "Commercial API access, versioned documentation and representative fixtures may constrain conformance",
+        "Prefer service/client and format interoperability unless concrete public workflows justify an API-compatible subset"
+      ],
+      "sources": [
+        "https://dev.luciad.com/portal/",
+        "https://enterprise.arcgis.com/en/",
+        "https://docs.geoserver.org/"
+      ]
+    },
+    {
+      "id": "luciad-lightspeed",
+      "name": "LuciadLightspeed",
+      "category": "enterprise-desktop-geospatial-sdk",
+      "baseline": "TBD: pin product release and available public API/documentation baseline",
+      "languages": [
+        "Java"
+      ],
+      "platforms": [
+        "JVM",
+        "desktop",
+        "native rendering integrations"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md"
+      ],
+      "families": [
+        "desktop map/view lifecycle",
+        "layer, model and data-source workflows",
+        "geometry and coordinate reference systems",
+        "high-performance 2D/3D visualization",
+        "editing, interaction and selection",
+        "styling, rendering and data presentation"
+      ],
+      "risks": [
+        "Desktop Java SDK and host lifecycle differ materially from browser SDKs",
+        "Do not conflate with LuciadRIA, CesiumJS, ArcGIS Pro SDK or QGIS plugin semantics",
+        "Commercial API access and specialist desktop fixtures require validation"
+      ],
+      "sources": [
+        "https://dev.luciad.com/portal/",
+        "https://developers.arcgis.com/"
+      ]
+    },
+    {
+      "id": "scipy",
+      "name": "SciPy",
+      "category": "python-scientific-algorithms",
+      "baseline": "TBD: pin SciPy and NumPy releases per selected submodule fixture suite",
+      "languages": [
+        "Python",
+        "C",
+        "C++",
+        "Fortran"
+      ],
+      "platforms": [
+        "CPython",
+        "NumPy",
+        "native numerical libraries"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "scipy.spatial",
+        "scipy.sparse",
+        "scipy.signal",
+        "scipy.fft",
+        "scipy.interpolate",
+        "scipy.stats"
+      ],
+      "risks": [
+        "A suite-wide parity claim is explicitly out of scope; each submodule requires its own workflow inventory and conformance fixtures",
+        "Numerical results may depend on dtype, backend, algorithm choice and tolerance",
+        "Start with GIS/ML-relevant workflows and differential tests against pinned releases"
+      ],
+      "sources": [
+        "https://docs.scipy.org/doc/scipy/",
+        "https://numpy.org/doc/stable/"
+      ]
+    },
+    {
+      "id": "shapely",
+      "name": "Shapely",
+      "category": "python-geometry",
+      "baseline": "TBD: pin Shapely and GEOS versions",
+      "languages": [
+        "Python",
+        "C"
+      ],
+      "platforms": [
+        "CPython",
+        "GEOS"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "geometry construction and type model",
+        "topological predicates",
+        "set-theoretic operations",
+        "measurement and distance",
+        "precision and validity",
+        "STRtree spatial indexing",
+        "WKB/WKT/GeoJSON IO"
+      ],
+      "risks": [
+        "GEOS version and precision behavior are observable compatibility inputs",
+        "Do not infer CRS or conflate planar geometry with geodesic operations",
+        "Use GEOS as differential/provider reference without copying its internal architecture"
+      ],
+      "sources": [
+        "https://shapely.readthedocs.io/en/stable/",
+        "https://libgeos.org/"
+      ]
+    },
+    {
+      "id": "rasterio",
+      "name": "Rasterio",
+      "category": "python-raster-io",
+      "baseline": "TBD: pin Rasterio and GDAL versions",
+      "languages": [
+        "Python",
+        "C",
+        "C++"
+      ],
+      "platforms": [
+        "CPython",
+        "GDAL",
+        "PROJ"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "dataset open/close and resource lifetime",
+        "band and windowed reads/writes",
+        "affine transforms and CRS metadata",
+        "masks, nodata and validity",
+        "resampling and reprojection",
+        "block/chunk IO",
+        "raster drivers and metadata"
+      ],
+      "risks": [
+        "GDAL build and driver availability affect behavior",
+        "Windowing, masks, nodata and resource lifetime must be tested separately",
+        "Avoid silently inferring CRS or converting nodata to null"
+      ],
+      "sources": [
+        "https://rasterio.readthedocs.io/en/stable/",
+        "https://gdal.org/"
+      ]
+    },
+    {
+      "id": "xarray",
+      "name": "xarray",
+      "category": "python-labeled-multidimensional-data",
+      "baseline": "TBD: pin xarray, NumPy and optional backend versions",
+      "languages": [
+        "Python"
+      ],
+      "platforms": [
+        "CPython",
+        "NumPy",
+        "Dask",
+        "Zarr",
+        "NetCDF"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "DataArray and Dataset",
+        "named dimensions and coordinates",
+        "alignment and broadcasting",
+        "indexes and coordinate transforms",
+        "groupby and resampling",
+        "lazy/chunked execution",
+        "NetCDF/Zarr/CF metadata IO"
+      ],
+      "risks": [
+        "Labeled dimensions and coordinate alignment are semantic, not just ndarray shape",
+        "Lazy execution and chunk layout must not be claimed from eager arrays",
+        "Prioritize earth-observation, climate and multidimensional GIS workflows"
+      ],
+      "sources": [
+        "https://docs.xarray.dev/en/stable/",
+        "https://zarr.dev/",
+        "https://www.unidata.ucar.edu/software/netcdf/"
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "category": "machine-learning-framework",
+      "baseline": "TBD: pin TensorFlow release and supported runtime/provider matrix",
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "platforms": [
+        "CPU",
+        "GPU",
+        "TPU",
+        "browser via TensorFlow.js"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "tensor metadata and dtype/device",
+        "model input/output and serialization",
+        "selected inference workflows",
+        "preprocessing and data pipelines",
+        "execution/provider capability boundaries",
+        "graph and eager execution distinctions"
+      ],
+      "risks": [
+        "TensorFlow and TensorFlow.js are separate products and API surfaces",
+        "Full training-framework parity is not implied by tensor/model interoperability",
+        "Native provider and device behavior must remain explicit"
+      ],
+      "sources": [
+        "https://www.tensorflow.org/api_docs",
+        "https://www.tensorflow.org/js"
+      ]
+    },
+    {
+      "id": "keras",
+      "name": "Keras",
+      "category": "python-neural-network-api",
+      "baseline": "TBD: pin Keras release and backend configuration",
+      "languages": [
+        "Python"
+      ],
+      "platforms": [
+        "JAX",
+        "TensorFlow",
+        "PyTorch"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "model/layer construction",
+        "compile/fit/evaluate/predict workflows",
+        "serialization and model interchange",
+        "preprocessing layers",
+        "backend and device boundaries"
+      ],
+      "risks": [
+        "Keras API behavior depends on selected backend and release",
+        "Prioritize model interchange, preprocessing and inference before training API emulation",
+        "Do not conflate Keras with TensorFlow's lower-level runtime"
+      ],
+      "sources": [
+        "https://keras.io/api/",
+        "https://keras.io/guides/"
+      ]
+    },
+    {
+      "id": "jax",
+      "name": "JAX",
+      "category": "python-accelerated-array-computing",
+      "baseline": "TBD: pin JAX/jaxlib and accelerator provider versions",
+      "languages": [
+        "Python"
+      ],
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "TPU",
+        "XLA"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "array and dtype semantics",
+        "jit compilation",
+        "automatic differentiation",
+        "vectorization and batching",
+        "parallelization/sharding",
+        "PRNG key semantics",
+        "device placement and synchronization"
+      ],
+      "risks": [
+        "Tracing, compilation and transformation semantics differ from eager NumPy",
+        "Backend/device availability is environment-dependent",
+        "Focus on data/tensor interchange and selected workflows, not broad API parity"
+      ],
+      "sources": [
+        "https://docs.jax.dev/"
+      ]
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "category": "embedded-analytical-database",
+      "baseline": "TBD: pin DuckDB release and client API versions",
+      "languages": [
+        "SQL",
+        "C++",
+        "Python",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browser/WASM",
+        "native",
+        "Python"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "SQL semantics and types",
+        "table/Arrow interchange",
+        "Parquet and file scans",
+        "query parameters and result materialization",
+        "transactions and connection lifecycle",
+        "extensions and execution capabilities"
+      ],
+      "risks": [
+        "Database SQL and transaction semantics are not equivalent to in-memory dataframe APIs",
+        "Lazy execution and query planning require their own behavioral tests",
+        "Native/WASM extension availability differs by platform"
+      ],
+      "sources": [
+        "https://duckdb.org/docs/"
+      ]
+    },
+    {
+      "id": "deck-gl",
+      "name": "deck.gl",
+      "category": "web-gpu-geospatial-visualization",
+      "baseline": "TBD: pin deck.gl release and renderer integration",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "platforms": [
+        "browser",
+        "WebGL",
+        "WebGPU where supported by selected integration"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "layer lifecycle and props",
+        "data accessors and attribute generation",
+        "picking and interaction",
+        "coordinate systems and projections",
+        "GPU data attributes and updates",
+        "view state and multi-view"
+      ],
+      "risks": [
+        "GPU rendering and lifecycle are core observable semantics",
+        "Do not flatten into generic map/layer compatibility with CesiumJS or OpenLayers",
+        "Renderer and WebGL/WebGPU support must be version-pinned"
+      ],
+      "sources": [
+        "https://deck.gl/docs"
+      ]
+    },
+    {
+      "id": "turf-js",
+      "name": "Turf.js",
+      "category": "javascript-geospatial-analysis",
+      "baseline": "TBD: pin Turf.js release",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browser"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "GeoJSON feature model",
+        "measurement and distance",
+        "bearing and destination",
+        "predicates and boolean operations",
+        "buffer and geometric transformations",
+        "units and spherical assumptions"
+      ],
+      "risks": [
+        "Coordinate order, units and spherical/planar assumptions must be explicit",
+        "Do not conflate Turf functions with GEOS/Shapely topology or CRS-aware GIS engines"
+      ],
+      "sources": [
+        "https://turfjs.org/"
+      ]
+    },
+    {
+      "id": "d3-geo",
+      "name": "D3-geo",
+      "category": "javascript-spherical-geometry-projection",
+      "baseline": "TBD: pin d3-geo release",
+      "languages": [
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browser"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "spherical geometry streams",
+        "projection definitions and clipping",
+        "path generation",
+        "graticules and geographic bounds",
+        "rotation and precision"
+      ],
+      "risks": [
+        "Spherical projection and stream semantics are distinct from planar GIS geometry APIs",
+        "Keep projection behavior independent from map rendering engines"
+      ],
+      "sources": [
+        "https://d3js.org/d3-geo"
+      ]
+    },
+    {
+      "id": "julia-tables",
+      "name": "Tables.jl",
+      "category": "julia-tabular-interoperability",
+      "baseline": "TBD: pin Tables.jl release",
+      "languages": [
+        "Julia"
+      ],
+      "platforms": [
+        "Julia runtime",
+        "Arrow.jl"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "table/column access protocol",
+        "row and column table representations",
+        "schema and metadata",
+        "DataFrames.jl interoperability",
+        "Arrow interchange"
+      ],
+      "risks": [
+        "Treat as a language-neutral table interoperability reference, not a JavaScript API clone",
+        "Julia iteration and type behavior need explicit bridge contracts"
+      ],
+      "sources": [
+        "https://tables.juliadata.org/",
+        "https://arrow.apache.org/julia/"
+      ]
+    },
+    {
+      "id": "r-stars",
+      "name": "stars",
+      "category": "r-spatiotemporal-arrays",
+      "baseline": "TBD: pin stars and sf versions",
+      "languages": [
+        "R",
+        "C"
+      ],
+      "platforms": [
+        "R runtime",
+        "GDAL",
+        "PROJ"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "stars array model",
+        "dimensions and coordinate metadata",
+        "spatiotemporal raster workflows",
+        "subsetting and aggregation",
+        "GDAL-backed IO",
+        "sf interoperability"
+      ],
+      "risks": [
+        "Labeled spatiotemporal array semantics differ from simple raster and ndarray models",
+        "Native dependency versions and dimension metadata must be pinned",
+        "Prefer format and workflow interoperability over R API emulation"
+      ],
+      "sources": [
+        "https://r-spatial.github.io/stars/"
+      ]
+    },
+    {
+      "id": "rust-ndarray",
+      "name": "ndarray",
+      "category": "rust-numerical-array",
+      "baseline": "TBD: pin ndarray crate release",
+      "languages": [
+        "Rust"
+      ],
+      "platforms": [
+        "native",
+        "WASM"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "array shape and layout",
+        "views and slicing",
+        "iteration and broadcasting",
+        "matrix operations",
+        "ndarray/Arrow interchange"
+      ],
+      "risks": [
+        "Rust ownership, borrowing and lifetimes do not map directly to JavaScript API behavior",
+        "Treat as a layout/interoperability and provider reference, not a Rust facade clone"
+      ],
+      "sources": [
+        "https://docs.rs/ndarray/latest/ndarray/"
+      ]
+    },
+    {
+      "id": "rust-geo",
+      "name": "geo and geo-types",
+      "category": "rust-geospatial-geometry",
+      "baseline": "TBD: pin geo and geo-types crate releases",
+      "languages": [
+        "Rust"
+      ],
+      "platforms": [
+        "native",
+        "WASM"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "geometry data model",
+        "geometric algorithms",
+        "coordinate and bounding primitives",
+        "GeoJSON/GeoArrow interchange",
+        "WASM/native provider boundary"
+      ],
+      "risks": [
+        "Rust ownership and trait semantics are not direct JS API compatibility targets",
+        "Prioritize geometry contracts and interchange over language API cloning"
+      ],
+      "sources": [
+        "https://docs.rs/geo/latest/geo/",
+        "https://docs.rs/geo-types/latest/geo_types/"
+      ]
+    },
+    {
+      "id": "java-jts",
+      "name": "JTS Topology Suite",
+      "category": "java-geospatial-geometry",
+      "baseline": "TBD: pin JTS release",
+      "languages": [
+        "Java"
+      ],
+      "platforms": [
+        "JVM"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "geometry model and factories",
+        "topological predicates and operations",
+        "precision model",
+        "spatial indexing",
+        "WKB/WKT/GeoJSON integration"
+      ],
+      "risks": [
+        "Use as a differential geometry/topology reference and Java service boundary, not a broad Java API clone",
+        "Precision and validity semantics need pinned-version fixtures"
+      ],
+      "sources": [
+        "https://locationtech.github.io/jts/"
+      ]
+    },
+    {
+      "id": "cpp-eigen",
+      "name": "Eigen",
+      "category": "cpp-numerical-linear-algebra",
+      "baseline": "TBD: pin Eigen release and compiler/build matrix",
+      "languages": [
+        "C++"
+      ],
+      "platforms": [
+        "native",
+        "WASM where supported"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "matrix/vector layout and expressions",
+        "linear algebra operations",
+        "decomposition and solver workflows",
+        "alignment and SIMD behavior",
+        "native/JS memory interchange"
+      ],
+      "risks": [
+        "C++ expression templates, ABI and ownership are not direct JavaScript API targets",
+        "Treat as native provider and differential numerical reference; measure build and binary costs"
+      ],
+      "sources": [
+        "https://eigen.tuxfamily.org/"
+      ]
+    },
+    {
+      "id": "cpp-xtensor",
+      "name": "xtensor",
+      "category": "cpp-multidimensional-array",
+      "baseline": "TBD: pin xtensor release and compiler/build matrix",
+      "languages": [
+        "C++"
+      ],
+      "platforms": [
+        "native",
+        "WASM where supported"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "multidimensional array model",
+        "views and broadcasting",
+        "expression evaluation",
+        "adaptors and strides",
+        "native/JS buffer interchange"
+      ],
+      "risks": [
+        "C++ templates, expression evaluation and ownership differ from NumPy's Python API",
+        "Use as an implementation/provider reference and selected workflow differential target"
+      ],
+      "sources": [
+        "https://xtensor.readthedocs.io/"
+      ]
     }
   ],
   "status_vocabulary": [
