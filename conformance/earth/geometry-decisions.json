@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "EARTH-GEOMETRY-CONTRACTS-001",
+  "status": "draft",
+  "decisions": [
+    {
+      "id": "GEOM-001",
+      "decision": "Every geometry declares one CRS and coordinate dimension.",
+      "why": "Prevents ambiguous coordinates and makes validation and transformation boundaries explicit."
+    },
+    {
+      "id": "GEOM-002",
+      "decision": "Constructors preserve coordinate order and do not silently normalize or repair geometry.",
+      "why": "Avoids invisible data mutation and makes normalization observable."
+    },
+    {
+      "id": "GEOM-003",
+      "decision": "Structural and topological validity are reported independently.",
+      "why": "A valid representation can still contain invalid geometric relationships."
+    },
+    {
+      "id": "GEOM-004",
+      "decision": "Polygon ring role is positional: first exterior, subsequent holes; winding is preserved.",
+      "why": "Keeps role unambiguous without silently rewriting input."
+    },
+    {
+      "id": "GEOM-005",
+      "decision": "Measurement requires an explicit planar, geodesic or projected model.",
+      "why": "Avoids treating angular coordinates as linear distances or areas."
+    },
+    {
+      "id": "GEOM-006",
+      "decision": "Geometry transformations return new values and fail atomically.",
+      "why": "Prevents aliasing surprises and partially transformed successful results."
+    }
+  ],
+  "openQuestions": [
+    "Heterogeneous dimensions in geometry collections.",
+    "Exact versus tolerance-based ring closure validation.",
+    "Initial topology robustness and repair guarantees.",
+    "Repair result/change-report shape.",
+    "Repeated endpoint versus implicit ring closure in packed storage."
+  ],
+  "acceptanceTests": [
+    "finite coordinate validation",
+    "dimension and CRS axis count checks",
+    "mixed-CRS collection rejection",
+    "ring closure and minimum position checks",
+    "winding preservation",
+    "separate structural and topological results",
+    "type and order preservation through transform",
+    "atomic transform failure",
+    "explicit geodesic model for geographic measurement",
+    "bounds semantics under projection"
+  ],
+  "artifacts": {
+    "markdown": "docs/EARTH-GEOMETRY-CONTRACTS.md",
+    "typescript": "conformance/earth/geometry-contracts.d.ts"
+  }
+}
