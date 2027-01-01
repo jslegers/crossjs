@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:35:00.000Z",
+  "updated_at": "2027-01-01T11:50:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -364,7 +364,8 @@
         "scripts/generate-esm.cjs",
         "src/util/export-map.cjs",
         "src/util/primitives/index.mjs",
-        "package.json"
+        "package.json",
+        "test/util/primitives.test.mjs"
       ],
       "acceptance": [
         "Working draft implementation with focused tests; TypeScript declaration and export integration are separately scoped after TS-022 releases or narrows its types/** claim.",
