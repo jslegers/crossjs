@@ -79,7 +79,9 @@ function run() {
     path.join(root, 'conformance/typescript-contracts/util.mts'),
     path.join(root, 'conformance/typescript-contracts/polyfills.mts'),
     path.join(root, 'conformance/typescript-contracts/node.mts'),
-    path.join(root, 'conformance/typescript-contracts/root.mts')];
+    path.join(root, 'conformance/typescript-contracts/root.mts'),
+    path.join(root, 'conformance/earth/core-geodesy-contracts.d.ts'),
+    path.join(root, 'conformance/earth/geometry-contracts.d.ts')];
   const result = spawnSync(command, args, { cwd: root, encoding: 'utf8', shell: process.platform === 'win32' });
   if (result.stdout) process.stdout.write(result.stdout);
   if (result.stderr) process.stderr.write(result.stderr);
@@ -94,6 +96,7 @@ function run() {
     scopedPackageExports: inventory.rows.length,
     declarationTargets: inventory.declarations.length,
     explicitContractFiles: ['conformance/typescript-contracts/util.mts', 'conformance/typescript-contracts/polyfills.mts', 'conformance/typescript-contracts/node.mts', 'conformance/typescript-contracts/root.mts'],
+    designContractFiles: ['conformance/earth/core-geodesy-contracts.d.ts', 'conformance/earth/geometry-contracts.d.ts'],
     status: 'passed'
   };
   fs.writeFileSync(path.join(reports, 'typescript-contracts.json'), JSON.stringify(summary, null, 2) + '\n');
