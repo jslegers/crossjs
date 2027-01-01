@@ -668,5 +668,127 @@
         "LTS, HSPC, ECWP and panoramic services remain optional protocol adapters; prefer OGC and independently specified standards for shared contracts."
       ]
     }
+  ],
+  "sharedMappings": [
+    {
+      "id": "EARTH-SHARED-3DTILES-001",
+      "standard": "OGC 3D Tiles",
+      "standardVersion": "1.1 (OGC 22-025r4)",
+      "status": "draft",
+      "compatibilityClaim": "none",
+      "participatingEcosystems": [
+        "cesiumjs",
+        "luciad-ria",
+        "luciad-lightspeed",
+        "luciad-fusion"
+      ],
+      "earthContracts": [
+        "ecosystem-interoperability-contracts",
+        "scene-terrain-contracts"
+      ],
+      "semantics": [
+        {
+          "sourceConcept": "Tile hierarchy and lazy child discovery",
+          "targetContract": "EarthSceneTileDescriptor.children and EarthSceneTileSource.getChildren",
+          "mapping": "Map explicit tile-tree nodes directly; resolve implicit subdivisions and subtree availability in the adapter until Earth has a dedicated availability contract."
+        },
+        {
+          "sourceConcept": "Tile geometricError",
+          "targetContract": "EarthSceneTileDescriptor.geometricError and geometricErrorUnit",
+          "mapping": "Preserve the non-negative geometric error and declare metre as its unit. Keep screen-space error thresholds and view-dependent selection outside the source descriptor."
+        },
+        {
+          "sourceConcept": "Tile refinement ADD / REPLACE",
+          "targetContract": "EarthSceneTileDescriptor.refinement",
+          "mapping": "Normalize ADD to add and REPLACE to replace; preserve inherited refinement semantics when source nodes omit a value."
+        },
+        {
+          "sourceConcept": "Bounding volumes region / box / sphere",
+          "targetContract": "EarthSpatialVolume",
+          "mapping": "Map region to CRS-bound geodetic bounds after explicit radian/height-unit conversion; map box to oriented-box and sphere to sphere. Preserve source coordinate frame and transform provenance."
+        },
+        {
+          "sourceConcept": "Content boundingVolume",
+          "targetContract": "EarthSceneTilePayload.bounds",
+          "mapping": "Map per-content bounds separately from the tile-wide enclosing volume."
+        },
+        {
+          "sourceConcept": "Tile content resources and media types",
+          "targetContract": "EarthSceneTileDescriptor.contentMediaTypes and EarthSceneTilePayload",
+          "mapping": "Preserve each content resource as a separate payload with its media type and opaque bytes; do not assume one content per tile."
+        }
+      ],
+      "knownGaps": [
+        {
+          "id": "3DTILES-GAP-001",
+          "topic": "Tile transforms",
+          "reason": "The current neutral tile contract has no explicit parent-to-child or tile-local 4x4 transform representation."
+        },
+        {
+          "id": "3DTILES-GAP-002",
+          "topic": "Viewer request volumes",
+          "reason": "The current neutral tile contract cannot express a camera-inside-volume request condition."
+        },
+        {
+          "id": "3DTILES-GAP-003",
+          "topic": "Implicit tiling and subtree availability",
+          "reason": "Lazy child retrieval exists, but quadtree/octree subdivision, subtree addressing and tile/content availability bitstreams are not represented."
+        },
+        {
+          "id": "3DTILES-GAP-004",
+          "topic": "Feature and batch metadata",
+          "reason": "The current scene tile payload is opaque and does not model 3D Tiles metadata classes, property tables or feature identifiers."
+        },
+        {
+          "id": "3DTILES-GAP-005",
+          "topic": "View-dependent refinement",
+          "reason": "Earth has not yet defined a renderer-neutral screen-space-error selection policy that combines geometric error, camera distance and viewport state."
+        }
+      ],
+      "evidence": [
+        {
+          "uri": "https://www.ogc.org/standards/3DTiles/",
+          "title": "OGC 3D Tiles Standard overview",
+          "productVersion": "1.1 (22-025r4)",
+          "accessedOn": "2027-01-02",
+          "evidenceStage": "public-documentation"
+        },
+        {
+          "uri": "https://docs.ogc.org/cs/22-025r4/22-025r4.html",
+          "title": "OGC 3D Tiles Specification 1.1",
+          "productVersion": "1.1 (22-025r4)",
+          "accessedOn": "2027-01-02",
+          "evidenceStage": "public-documentation"
+        },
+        {
+          "uri": "https://cesium.com/learn/cesiumjs/ref-doc/Cesium3DTileset.html",
+          "title": "Cesium3DTileset API reference",
+          "productVersion": "1.148.1",
+          "accessedOn": "2027-01-02",
+          "evidenceStage": "public-documentation"
+        },
+        {
+          "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/documentationoverview.html",
+          "title": "LuciadRIA documentation overview",
+          "productVersion": "2026.1.05",
+          "accessedOn": "2027-01-02",
+          "evidenceStage": "public-documentation"
+        },
+        {
+          "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadLightspeed/docs/components.html",
+          "title": "LuciadLightspeed component documentation",
+          "productVersion": "2026.1 documentation stream",
+          "accessedOn": "2027-01-02",
+          "evidenceStage": "public-documentation"
+        },
+        {
+          "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html",
+          "title": "LuciadFusion formats, standards and service documentation",
+          "productVersion": "2026.1 documentation stream",
+          "accessedOn": "2027-01-02",
+          "evidenceStage": "public-documentation"
+        }
+      ]
+    }
   ]
 }
