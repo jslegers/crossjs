@@ -1168,7 +1168,14 @@
         "pr": 197
       },
       "progress": {
-        "summary": "Claimed for the next migration pass. Scope is limited to dependency provenance, runtime reachability, staged-vendor boundaries and non-JavaScript provider policy; no source relocation or production dependency changes will occur before evidence and tests justify them."
+        "summary": "Added the first executable report-only provenance audit at scripts/dependencies/audit-provenance.cjs and four focused tests under test/vendor/. The audit separates source text matches, package allowlist inclusion, unverified tarball evidence, and peer declarations whose matching provenance records say internalized. It preserves the Undici runtime boundary as a blocker candidate and flags gpu.js/indexeddb peers for review without removing them. The validator permits vendored-npm staging records without usedBy only when packageName and explicit staging status are present. Wired the suite into npm run test:vendor; exact-head CI validation is pending.",
+        "changed_paths": [
+          "scripts/dependencies/audit-provenance.cjs",
+          "test/vendor/dependency-provenance.test.cjs",
+          "package.json",
+          "docs/DEPENDENCY-INTERNALIZATION-PLAN.md"
+        ],
+        "verification": "Source and manifest structure checked against current branch files. Full test execution and CI result pending on the exact current PR head."
       }
     },
     {
