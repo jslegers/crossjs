@@ -122,6 +122,23 @@
         "End-to-end benchmarks include setup, transfer and synchronization costs.",
         "Portable baseline remains complete and native provider remains optional."
       ]
+    },
+    {
+      "id": "ECO-CONTRACT-REVIEW-001",
+      "title": "Complete full source-draft review immediately after documentation integration",
+      "depends_on": [
+        "ECO-CONTRACT-003"
+      ],
+      "status": "proposed-next",
+      "acceptance": [
+        "Review every file under drafts/session-33a1e866/ecosystem-contract on main, including PROPOSAL.md, proposal.json, contract.ts, generator source and all generator/validator tests.",
+        "Trace each substantive proposal requirement to the adopted CrossJS contract, architecture, conformance schema, validator and roadmap; identify omissions and contradictions.",
+        "Re-run or independently verify the draft's generator and profile-validation tests where the repository/tooling permits, and distinguish verified results from static review.",
+        "Record each material detail as accepted, accepted with modification, deferred, rejected or unresolved, with source-file/section evidence and rationale.",
+        "For every rejected or modified detail, state the reservation and a concrete alternative; do not silently omit disagreements.",
+        "Update the human-readable contract/review report and machine-readable decision record in the same change.",
+        "Start this review as the next work item after ECO-CONTRACT-003 completes; do not defer it behind RAPIDS profile or conformance implementation."
+      ]
     }
   ],
   "sequencing": {
@@ -141,5 +158,10 @@
       "subject": "Treating interim RAPIDS scores as ecosystem-wide rankings",
       "alternative": "Use a shared evidence rubric before cross-target ranking."
     }
-  ]
+  ],
+  "reviewScheduling": {
+    "requiredImmediateFollowOn": "ECO-CONTRACT-REVIEW-001",
+    "trigger": "Completion of ECO-CONTRACT-003",
+    "ordering": "Before ECO-PROFILE-001, ECO-CONFORMANCE-001, ECO-COMPOSE-001 or ECO-PROVIDER-001 begins."
+  }
 }
