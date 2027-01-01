@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "id": "EARTH-ECOSYSTEM-ADAPTER-PROFILES-001",
+  "status": "draft",
+  "policy": {
+    "compatibilityClaim": "none",
+    "evidenceRule": "Public documentation establishes candidate capability only. Do not mark black-box-observed, conformance-tested or implemented until separately evidenced.",
+    "mappingRule": "Map product capabilities to neutral Earth contract groups; preserve product-specific semantics in adapters and record lossy mappings.",
+    "priorityRule": "Prefer capabilities shared by CesiumJS, LuciadRIA and/or LuciadLightspeed. LuciadFusion contributes primarily client-consumable data delivery. Server-only operations are out of scope for initial adapters."
+  },
+  "profiles": [
+    {
+      "schemaVersion": 1,
+      "id": "EARTH-ADAPTER-CESIUMJS-001",
+      "ecosystem": "cesiumjs",
+      "productVersion": "1.148.1 (2026-12-02)",
+      "profileStatus": "draft",
+      "implementationPolicy": "license-permitted-reference",
+      "scopePriority": "shared-client-capabilities",
+      "compatibilityClaim": "none",
+      "mappings": [
+        {
+          "capability": "crs-and-transformations",
+          "earthContracts": [
+            "core-geodesy-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://cesium.com/learn/cesiumjs/ref-doc/Cartesian3.html",
+              "title": "Cartesian3 API reference",
+              "productVersion": "1.148.1",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ],
+          "notes": [
+            "Review coordinate conventions, ellipsoid assumptions and transformation boundaries before mapping."
+          ]
+        },
+        {
+          "capability": "geometry-and-features",
+          "earthContracts": [
+            "geometry-contracts",
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://cesium.com/platform/cesiumjs/",
+              "title": "CesiumJS feature overview",
+              "productVersion": "1.148.1",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "raster-and-imagery",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://cesium.com/platform/cesiumjs/",
+              "title": "CesiumJS imagery and terrain overview",
+              "productVersion": "1.148.1",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "elevation-and-terrain",
+          "earthContracts": [
+            "scene-terrain-contracts",
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://cesium.com/learn/cesiumjs-learn/cesiumjs-quickstart/",
+              "title": "CesiumJS quickstart and terrain setup",
+              "productVersion": "1.148.1",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "tile-matrices-and-lod",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://cesium.com/platform/cesiumjs/",
+              "title": "CesiumJS tiling and imagery overview",
+              "productVersion": "1.148.1",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "scene-tiles-and-3d-content",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://cesium.com/learn/cesiumjs/ref-doc/Cesium3DTileset.html",
+              "title": "Cesium3DTileset API reference",
+              "productVersion": "1.148.1",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ],
+          "notes": [
+            "3D Tiles is a shared interchange boundary; do not make Cesium's internal tile selection algorithm an Earth core requirement."
+          ]
+        },
+        {
+          "capability": "point-clouds",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://cesium.com/platform/cesiumjs/",
+              "title": "CesiumJS 3D Tiles and point-cloud overview",
+              "productVersion": "1.148.1",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "camera-and-view",
+          "earthContracts": [
+            "scene-terrain-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://cesium.com/learn/cesiumjs-learn/cesiumjs-quickstart/",
+              "title": "CesiumJS camera quickstart",
+              "productVersion": "1.148.1",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "scene-and-layer-composition",
+          "earthContracts": [
+            "scene-terrain-contracts",
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://cesium.com/platform/cesiumjs/",
+              "title": "CesiumJS scene and layer capabilities",
+              "productVersion": "1.148.1",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "Cesium ion account, asset hosting and billing workflows are not Earth core contracts.",
+        "Renderer/GPU resource objects remain behind rendering adapters.",
+        "Do not assume all Cesium ion services, sample assets or transitive dependencies share the CesiumJS source license."
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "EARTH-ADAPTER-LUCIADRIA-001",
+      "ecosystem": "luciad-ria",
+      "productVersion": "2026.1.05",
+      "profileStatus": "draft",
+      "implementationPolicy": "clean-room-public-api-only",
+      "scopePriority": "shared-client-capabilities",
+      "compatibilityClaim": "none",
+      "mappings": [
+        {
+          "capability": "crs-and-transformations",
+          "earthContracts": [
+            "core-geodesy-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/index.html",
+              "title": "LuciadRIA public API reference",
+              "productVersion": "2026.1.05",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "geometry-and-features",
+          "earthContracts": [
+            "geometry-contracts",
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/documentationoverview.html",
+              "title": "LuciadRIA documentation overview",
+              "productVersion": "2026.1.05",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "raster-and-imagery",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/documentationoverview.html",
+              "title": "LuciadRIA raster and feature data documentation",
+              "productVersion": "2026.1.05",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "elevation-and-terrain",
+          "earthContracts": [
+            "scene-terrain-contracts",
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/documentationoverview.html",
+              "title": "LuciadRIA elevation and terrain documentation",
+              "productVersion": "2026.1.05",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "tile-matrices-and-lod",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/documentationoverview.html",
+              "title": "LuciadRIA tiled data documentation",
+              "productVersion": "2026.1.05",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "scene-tiles-and-3d-content",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/documentationoverview.html",
+              "title": "LuciadRIA 3D Tiles and mesh documentation",
+              "productVersion": "2026.1.05",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "point-clouds",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/documentationoverview.html",
+              "title": "LuciadRIA point-cloud documentation",
+              "productVersion": "2026.1.05",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "camera-and-view",
+          "earthContracts": [
+            "scene-terrain-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/documentationoverview.html",
+              "title": "LuciadRIA map, camera and navigation documentation",
+              "productVersion": "2026.1.05",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "scene-and-layer-composition",
+          "earthContracts": [
+            "scene-terrain-contracts",
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/index.html",
+              "title": "LuciadRIA public API reference",
+              "productVersion": "2026.1.05",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "No LuciadRIA implementation, sample source, proprietary assets or translated implementation code.",
+        "Map widget and DOM-specific interaction remain optional presentation adapters rather than Earth core."
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "EARTH-ADAPTER-LUCIAD-LIGHTSPEED-001",
+      "ecosystem": "luciad-lightspeed",
+      "productVersion": "2026.1 documentation stream; API patch version not independently confirmed",
+      "profileStatus": "draft",
+      "implementationPolicy": "clean-room-public-api-only",
+      "scopePriority": "shared-client-capabilities",
+      "compatibilityClaim": "none",
+      "mappings": [
+        {
+          "capability": "crs-and-transformations",
+          "earthContracts": [
+            "core-geodesy-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/reference/LuciadLightspeed/index.html",
+              "title": "LuciadLightspeed public Java API reference",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "geometry-and-features",
+          "earthContracts": [
+            "geometry-contracts",
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadLightspeed/docs/components.html",
+              "title": "LuciadLightspeed component documentation",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "raster-and-imagery",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadLightspeed/docs/components.html",
+              "title": "LuciadLightspeed raster and visualization documentation",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "elevation-and-terrain",
+          "earthContracts": [
+            "scene-terrain-contracts",
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/reference/LuciadLightspeed/index.html",
+              "title": "LuciadLightspeed public Java API reference",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "tile-matrices-and-lod",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadLightspeed/docs/components.html",
+              "title": "LuciadLightspeed raster and tiled data documentation",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "scene-tiles-and-3d-content",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadLightspeed/docs/components.html",
+              "title": "LuciadLightspeed 3D visualization and mesh documentation",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "point-clouds",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadLightspeed/docs/components.html",
+              "title": "LuciadLightspeed point-cloud documentation",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "camera-and-view",
+          "earthContracts": [
+            "scene-terrain-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/reference/LuciadLightspeed/index.html",
+              "title": "LuciadLightspeed public Java API reference",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "scene-and-layer-composition",
+          "earthContracts": [
+            "scene-terrain-contracts",
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadLightspeed/docs/components.html",
+              "title": "LuciadLightspeed component documentation",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        "No LuciadLightspeed Java implementation or source code is used.",
+        "Java public APIs are evidence for capabilities and observable contracts, not a template for mechanical TypeScript class translation."
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "EARTH-ADAPTER-LUCIAD-FUSION-001",
+      "ecosystem": "luciad-fusion",
+      "productVersion": "2026.1 documentation stream; REST API version is server-instance-specific",
+      "profileStatus": "draft",
+      "implementationPolicy": "clean-room-public-api-only",
+      "scopePriority": "shared-data-delivery",
+      "compatibilityClaim": "none",
+      "mappings": [
+        {
+          "capability": "geometry-and-features",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html",
+              "title": "LuciadFusion formats, standards and service documentation",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "raster-and-imagery",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html",
+              "title": "LuciadFusion WMS, WMTS and raster service documentation",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "elevation-and-terrain",
+          "earthContracts": [
+            "scene-terrain-contracts",
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html",
+              "title": "LuciadFusion LTS elevation and coverage service documentation",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "tile-matrices-and-lod",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html",
+              "title": "LuciadFusion WMTS, MBTiles and tiled services documentation",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "scene-tiles-and-3d-content",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html",
+              "title": "LuciadFusion OGC 3D Tiles, HSPC and panoramic service documentation",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "point-clouds",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/guide/lf_tiers.html",
+              "title": "LuciadFusion point-cloud and reality-mesh capabilities",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "metadata-and-catalogues",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/guide/lf_tiers.html",
+              "title": "LuciadFusion data management and catalogue capabilities",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "service-discovery",
+          "earthContracts": [
+            "ecosystem-interoperability-contracts"
+          ],
+          "readiness": "candidate",
+          "evidence": [
+            {
+              "uri": "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/tutorial/fusion/choose_technology.html",
+              "title": "LuciadFusion service and protocol overview",
+              "productVersion": "2026.1 documentation stream",
+              "accessedOn": "2027-01-02",
+              "evidenceStage": "public-documentation"
+            }
+          ]
+        },
+        {
+          "capability": "camera-and-view",
+          "earthContracts": [],
+          "readiness": "out-of-scope",
+          "evidence": [],
+          "notes": [
+            "Fusion is treated as a data and service delivery source, not a client view/camera engine."
+          ]
+        },
+        {
+          "capability": "scene-and-layer-composition",
+          "earthContracts": [],
+          "readiness": "out-of-scope",
+          "evidence": [],
+          "notes": [
+            "Client scene composition belongs to the consuming Earth, CesiumJS, LuciadRIA or LuciadLightspeed environment."
+          ]
+        }
+      ],
+      "exclusions": [
+        "Studio REST API, authentication, user/role administration, server deployment, topology, service orchestration and monitoring are lower-priority server-specific concerns.",
+        "LTS, HSPC, ECWP and panoramic services remain optional protocol adapters; prefer OGC and independently specified standards for shared contracts."
+      ]
+    }
+  ]
+}
