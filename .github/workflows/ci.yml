@@ -7,10 +7,11 @@ on:
   pull_request:
   workflow_dispatch:
 
-# A newer commit on the same branch supersedes its older queued or running CI.
-# Use the PR source branch for pull_request events and the branch ref for pushes.
+# Newer runs supersede older runs of the same event on the same branch.
+# Keep push and pull_request events separate: push plans may safely focus on the
+# last pushed commit, while pull_request plans must consider the cumulative diff.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 permissions:
   contents: read
