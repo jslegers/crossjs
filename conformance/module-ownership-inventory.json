@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:40:45.025Z",
+  "generatedAt": "2027-01-01T22:41:14.893Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "bfe56b8c1dc36dd849df012fc04ca535e5b5226e",
@@ -2557,7 +2557,24 @@
       "bytes": 985,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node dns APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/dns-browser.cjs",
+        "src/node/dns-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/dns-browser.mjs",
@@ -2565,7 +2582,24 @@
       "bytes": 1702,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node dns APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/dns-browser.mjs",
+        "src/node/dns-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/dns-promises-browser.cjs",
@@ -2573,7 +2607,24 @@
       "bytes": 1451,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node dns/promises APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/dns-promises-browser.cjs",
+        "src/node/dns-promises-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/dns-promises-browser.mjs",
@@ -2581,7 +2632,24 @@
       "bytes": 3057,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node dns/promises APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/dns-promises-browser.mjs",
+        "src/node/dns-promises-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/dns-promises.cjs",
@@ -2706,7 +2774,24 @@
       "bytes": 365,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node domain APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/domain-browser.cjs",
+        "src/node/domain-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/domain-browser.mjs",
@@ -2714,7 +2799,24 @@
       "bytes": 402,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node domain APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/domain-browser.mjs",
+        "src/node/domain-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/domain.cjs",
@@ -2806,7 +2908,24 @@
       "bytes": 868,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node fs/promises APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/fs-promises-browser.cjs",
+        "src/node/fs-promises-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/fs-promises-browser.mjs",
@@ -2814,7 +2933,24 @@
       "bytes": 2206,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node fs/promises APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/fs-promises-browser.mjs",
+        "src/node/fs-promises-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/fs-promises.cjs",
@@ -3024,7 +3160,24 @@
       "bytes": 1110,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node http2 APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/http2-browser.cjs",
+        "src/node/http2-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/http2-browser.mjs",
@@ -3032,7 +3185,24 @@
       "bytes": 1855,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node http2 APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/http2-browser.mjs",
+        "src/node/http2-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/http2.cjs",
@@ -3090,7 +3260,24 @@
       "bytes": 757,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node https APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/https-browser.cjs",
+        "src/node/https-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/https-browser.mjs",
@@ -3098,7 +3285,24 @@
       "bytes": 869,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node https APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/https-browser.mjs",
+        "src/node/https-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/https.cjs",
@@ -3156,7 +3360,24 @@
       "bytes": 595,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node inspector APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/inspector-browser.cjs",
+        "src/node/inspector-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/inspector-browser.mjs",
@@ -3164,7 +3385,24 @@
       "bytes": 692,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node inspector APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/inspector-browser.mjs",
+        "src/node/inspector-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/inspector-promises-browser.cjs",
@@ -3172,7 +3410,24 @@
       "bytes": 615,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node inspector/promises APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/inspector-promises-browser.cjs",
+        "src/node/inspector-promises-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/inspector-promises-browser.mjs",
@@ -3180,7 +3435,24 @@
       "bytes": 651,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node inspector/promises APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/inspector-promises-browser.mjs",
+        "src/node/inspector-promises-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/inspector-promises.cjs",
@@ -3254,7 +3526,24 @@
       "bytes": 978,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node module APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/module-browser.cjs",
+        "src/node/module-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/module-browser.mjs",
@@ -3262,7 +3551,24 @@
       "bytes": 1274,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node module APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/module-browser.mjs",
+        "src/node/module-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/module.cjs",
@@ -3320,7 +3626,24 @@
       "bytes": 1440,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node net APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/net-browser.cjs",
+        "src/node/net-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/net-browser.mjs",
@@ -3328,7 +3651,24 @@
       "bytes": 1813,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines the browser/worker conditional facade for Node net APIs, returning explicit ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors instead of fabricating unsupported host behavior.",
+      "confidence": "Medium. Paired CJS/ESM source explicitly models the browser/worker boundary and public Node API shape; package conditions and export tests provide consumer evidence.",
+      "evidenceStatus": "browser-host-facade-source-reviewed",
+      "sourceEvidence": [
+        "src/node/net-browser.mjs",
+        "src/node/net-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser facade pair; no generator mapping is claimed.",
+      "note": "Provisional compat ownership for an unavailable Node API facade. Preserve explicit platform error codes and avoid synthetic OS/network/process behavior."
     },
     {
       "path": "src/node/net.cjs",
@@ -17362,12 +17702,12 @@
       "limitations": "Native Node built-in passthroughs are assigned to env; portable Node API adapters are assigned to compat. CJS/ESM pairs are mapped only where the generator rule is explicit. Focused API parity, error semantics and browser conditional behavior remain separate test acceptance."
     },
     "nodeBrowserFacadeReview": {
-      "reviewed": 12,
+      "reviewed": 32,
       "owners": {
-        "compat": 10,
+        "compat": 30,
         "env": 2
       },
-      "limitations": "These are explicit browser/worker condition facades, not Node API implementations. They intentionally report unavailable platform capabilities or forward the host console; full parity is not claimed."
+      "limitations": "Browser/worker conditional facades explicitly reject Node-only host operations. They are compatibility boundaries, not implementations of the unavailable OS, process, network or inspector providers."
     },
     "nodeNativePassthroughReview": {
       "reviewed": 20,
