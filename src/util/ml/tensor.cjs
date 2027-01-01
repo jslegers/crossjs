@@ -3,8 +3,27 @@ const { NDArray } = require('../nd-array.cjs');
 const { NumericStorage } = require('../storage.cjs');
 const { dtypeForTypedArray, isNumericDType } = require('../dtype.cjs');
 
+const TENSOR_BRAND = Symbol.for('crossjs.Tensor');
+
+function isTensor(value) {
+  return value !== null && (typeof value === 'object' || typeof value === 'function') && value[TENSOR_BRAND] === true;
+}
+
 function unwrap(value) {
-  return value instanceof Tensor ? value.array : value;
+  if (!isTensor(value)) return value;
+  const array = value.array;
+  if (array instanceof NDArray) return array;
+  if (!array || !Array.isArray(array.shape) || !Array.isArray(array.strides) ||
+      !Number.isSafeInteger(array.offset) || typeof array.dtype !== 'string' ||
+      !ArrayBuffer.isView(array.data) || dtypeForTypedArray(array.data) !== array.dtype) {
+    throw new TypeError('invalid CrossJS tensor instance');
+  }
+  return NDArray.from(array.data, Array.from(array.shape), {
+    dtype: array.dtype,
+    offset: array.offset,
+    strides: Array.from(array.strides),
+    readonly: array.readonly === true
+  });
 }
 
 /**
@@ -17,9 +36,10 @@ function unwrap(value) {
  */
 class Tensor {
   constructor(data, shape, options = {}) {
-    if (data instanceof Tensor) {
+    if (isTensor(data)) {
       if (shape !== undefined) throw new TypeError('shape must be omitted when wrapping a Tensor');
-      this.array = options.copy ? data.array.copy() : data.array;
+      const array = unwrap(data);
+      this.array = options.copy ? array.copy() : array;
     } else if (data instanceof NDArray) {
       if (shape !== undefined) throw new TypeError('shape must be omitted when wrapping an NDArray');
       this.array = options.copy ? data.copy() : data;
@@ -27,6 +47,7 @@ class Tensor {
       if (shape === undefined) throw new TypeError('shape is required when constructing a Tensor from data');
       this.array = NDArray.from(data, shape, options);
     }
+    Object.defineProperty(this, TENSOR_BRAND, { value: true });
     Object.freeze(this);
   }
 

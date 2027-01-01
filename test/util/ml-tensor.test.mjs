@@ -7,6 +7,32 @@ const require = createRequire(import.meta.url);
 const { Tensor: CjsTensor } = require('../../src/util/ml/tensor.cjs');
 const { NDArray: CJSNDArray } = require('../../src/util/nd-array.cjs');
 
+test('ESM and CommonJS Tensor instances interoperate without copying their backing storage', () => {
+  const backing = new Float32Array([1, 2, 3, 4]);
+  const cjsSource = CjsTensor.from(backing, [2, 2]);
+  const esmWrapped = new Tensor(cjsSource);
+  assert.deepEqual(esmWrapped.toArray(), [[1, 2], [3, 4]]);
+  esmWrapped.set(9, 0, 1);
+  assert.equal(cjsSource.get(0, 1), 9);
+
+  const esmSource = Tensor.from(new Float32Array([5, 6, 7, 8]), [2, 2]).transpose();
+  const cjsWrapped = new CjsTensor(esmSource);
+  assert.deepEqual(cjsWrapped.toArray(), [[5, 7], [6, 8]]);
+  cjsWrapped.set(10, 1, 0);
+  assert.equal(esmSource.get(1, 0), 10);
+
+  const copied = new Tensor(cjsSource, undefined, { copy: true });
+  copied.set(11, 0, 0);
+  assert.equal(cjsSource.get(0, 0), 1);
+
+  const left = Tensor.from([[1, 2], [3, 4]], [2, 2]);
+  const right = CjsTensor.from([[5, 6], [7, 8]], [2, 2]);
+  assert.deepEqual(left.add(right).toArray(), [[6, 8], [10, 12]]);
+  assert.deepEqual(right.add(left).toArray(), [[6, 8], [10, 12]]);
+  assert.deepEqual(left.matmul(right).toArray(), [[19, 22], [43, 50]]);
+  assert.deepEqual(right.matmul(left).toArray(), [[23, 34], [31, 46]]);
+});
+
 for (const [label, T, ArrayType] of [['ESM', Tensor, ESMNDArray], ['CJS', CjsTensor, CJSNDArray]]) {
   test(label + ': wraps NDArray storage without copying and preserves view semantics', () => {
     const array = ArrayType.from([1, 2, 3, 4], [2, 2]);

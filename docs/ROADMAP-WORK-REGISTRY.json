@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:05:00.000Z",
+  "updated_at": "2027-01-01T16:25:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -471,7 +471,10 @@
         "src/util/ml/**",
         "test/util/ml-*.test.mjs",
         "docs/ML-001-TENSOR-COMPUTE-AUDIT.md",
-        "conformance/ml-001-tensor-compute-audit.json"
+        "conformance/ml-001-tensor-compute-audit.json",
+        "src/util/ml/tensor.cjs",
+        "src/util/ml/tensor.mjs",
+        "test/util/ml-tensor.test.mjs"
       ],
       "acceptance": [
         "Execution vs storage domain semantics are clear.",
@@ -489,9 +492,15 @@
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Claimed a disjoint first-draft scope for runtime tensor/compute audit. Type declarations are deferred because DF-001/TS-022 may own overlapping declaration files; this draft will record declaration gaps without editing those files.",
-        "changed_paths": [],
-        "verification": "Pending source and test audit."
+        "summary": "Completed runtime inventory and first draft findings. Fixed ESM/CommonJS Tensor composition with a shared brand and validated zero-copy NDArray view reconstruction; added bidirectional wrapping, alias/copy, add and matmul tests. Added draft audit and machine-readable decisions.",
+        "changed_paths": [
+          "src/util/ml/tensor.cjs",
+          "src/util/ml/tensor.mjs",
+          "test/util/ml-tensor.test.mjs",
+          "docs/ML-001-TENSOR-COMPUTE-AUDIT.md",
+          "conformance/ml-001-tensor-compute-audit.json"
+        ],
+        "verification": "Pending focused tests and full CI."
       }
     },
     {
