@@ -330,10 +330,19 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
   const countBy = (items, key) => Object.fromEntries([...items.reduce((counts, item) => {
     const value = item[key] || 'unknown'; counts.set(value, (counts.get(value) || 0) + 1); return counts;
   }, new Map())].sort((a,b)=>a[0].localeCompare(b[0])));
+  const uniquePackagesBySourceRole = Object.fromEntries([...externalPackageEdges.reduce((groups, edge) => {
+    const role = edge.fromSourceRole || 'unknown';
+    if (!groups.has(role)) groups.set(role, new Set());
+    if (edge.package) groups.get(role).add(edge.package);
+    return groups;
+  }, new Map())].sort((a,b)=>a[0].localeCompare(b[0])).map(([role,names])=>[role,[...names].sort()]));
+  const runtimeUniquePackageNames = [...new Set(runtimeExternalPackageEdges.map(edge => edge.package).filter(Boolean))].sort();
   const externalPackageSummary = {
     bySourceRole: countBy(externalPackageEdges, 'fromSourceRole'),
     byStatus: countBy(externalPackageEdges, 'status'),
     uniquePackageNames: [...new Set(externalPackageEdges.map(edge => edge.package).filter(Boolean))].sort(),
+    uniquePackagesBySourceRole,
+    runtimeUniquePackageNames,
     runtimeEdgeCount: runtimeExternalPackageEdges.length,
     runtimeDevDependencyLeakCandidates: runtimeDevDependencyLeakCandidates.length,
     runtimeOptionalDependencyEdges: runtimeOptionalDependencyEdges.length,
@@ -379,6 +388,7 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
       crossjsOwnedCycles: cycles.filter(item => item.ownership === 'crossjs-owned').length,
       externalPackageEdges: externalPackageEdges.length, uniqueExternalPackages: externalPackageSummary.uniquePackageNames.length,
       runtimeExternalPackageEdges: runtimeExternalPackageEdges.length,
+      runtimeUniqueExternalPackages: runtimeUniquePackageNames.length,
       runtimeDevDependencyLeakCandidates: runtimeDevDependencyLeakCandidates.length,
       runtimeOptionalDependencyEdges: runtimeOptionalDependencyEdges.length,
       packageSelfReferenceEdges: packageSelfReferences.length, builtinEdges: builtinEdges.length,
@@ -419,6 +429,7 @@ function renderMarkdown(graph) {
     ...Object.entries(graph.externalPackageSummary.bySourceRole).map(([role, count]) => '- ' + role + ': ' + count + ' import edge(s)'),
     '- Unique external package names: ' + graph.externalPackageSummary.uniquePackageNames.length,
     '- Runtime/generated-runtime package edges: ' + graph.externalPackageSummary.runtimeEdgeCount,
+    '- Unique runtime/generated-runtime package names: ' + graph.externalPackageSummary.runtimeUniquePackageNames.length,
     '- Runtime devDependency leak candidates: ' + graph.externalPackageSummary.runtimeDevDependencyLeakCandidates,
     '- Runtime optional-package edges: ' + graph.externalPackageSummary.runtimeOptionalDependencyEdges,
     '- Package self-references (excluded from external package counts): ' + graph.externalPackageSummary.packageSelfReferenceEdges,
