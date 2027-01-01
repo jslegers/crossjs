@@ -970,7 +970,9 @@
         "docs/DECISION-LOG.md",
         "docs/DECISION-LOG.json",
         "CHANGELOG.md",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "docs/API.md",
+        "src/web/docs/API.md"
       ],
       "acceptance": [
         "File-backed setItem/removeItem/clear mutations enqueue snapshots in order; an older write cannot overwrite a later state.",
