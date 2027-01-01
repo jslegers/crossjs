@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:02:17.817Z",
+  "updated_at": "2027-01-01T18:24:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1732,6 +1732,60 @@
         "verified_on": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
         "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53174937876",
         "result": "Added 20 bounded compatibility profiles and expanded the ecosystem landscape to 15 categories. LuciadFusion and LuciadLightspeed are distinct server and desktop profiles; SciPy is scoped to six named submodules; TensorFlow, Keras and JAX remain separate; Shapely, Rasterio, xarray, DuckDB, deck.gl, Turf.js and D3-geo are explicit; Julia/R/Rust/C++/Java profiles are framed as interoperability/reference work. Added product-specific geospatial and overall strategy documentation. Unique-ID/metadata/scope tests and documentation governance CI passed. No parity or popularity ranking is asserted."
+      }
+    },
+    {
+      "id": "ARCH-CONTRACT-001",
+      "title": "Top-down six-layer ownership and boundary contract first draft",
+      "status": "done",
+      "depends_on": [
+        "GIS-001",
+        "DF-001",
+        "SCI-001",
+        "ML-001"
+      ],
+      "file_scope": [
+        "conformance/layer-ownership-contracts.json",
+        "docs/LAYER-OWNERSHIP-CONTRACTS.md",
+        "test/scripts/layer-ownership-contracts.test.cjs",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md",
+        "conformance/documentation-registry.json",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        ".github/workflows/documentation-governance.yml"
+      ],
+      "acceptance": [
+        "Machine-readable contract order matches the normative six-layer architecture.",
+        "Every layer records owns/must-not-own, allowed dependencies, examples and required boundary contracts.",
+        "Layerless shared root is independent and cannot import a layer.",
+        "Cross-layer contracts specify required fields and invariants.",
+        "Open middle-layer questions MID-001 through MID-005 are recorded with candidate resolutions.",
+        "Vendor/package/runtime risks are connected to bottom-up evidence.",
+        "Focused contract tests and documentation governance checks pass.",
+        "No source relocation, package split or breaking API change is performed by this first-draft task."
+      ],
+      "lease": null,
+      "progress": {
+        "summary": "Completed the first top-down six-layer contract draft. The contract matrix separates env providers, compat language/platform behavior, foundation value/storage/capability/lifecycle primitives, domain semantics, interoperability formats, ecosystem facades and the layerless shared root. It records 12 boundary contracts and five open middle-layer questions to reconcile against bottom-up evidence.",
+        "changed_paths": [
+          "conformance/layer-ownership-contracts.json",
+          "docs/LAYER-OWNERSHIP-CONTRACTS.md",
+          "test/scripts/layer-ownership-contracts.test.cjs",
+          "docs/CONTRACT-DESIGN-PROCEDURE.md",
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          ".github/workflows/documentation-governance.yml"
+        ],
+        "verification": "Documentation architecture integrity workflow run 53177635112 passed on exact head c2d4a7fc00a0c8376ddbc53d25db89756a3be726. It validated registry and inventory, all GIS/DF/SCI/ML audit tests, layer contract tests, dependency graph generation and npm pack dry-run."
+      },
+      "completion": {
+        "commit_sha": "c2d4a7fc00a0c8376ddbc53d25db89756a3be726",
+        "verified_on": "c2d4a7fc00a0c8376ddbc53d25db89756a3be726",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53177635112",
+        "result": "First draft completed and validated. This is not a production-ready or human-approved final contract. MID-001 through MID-005 remain open, and source migration remains blocked on reconciliation."
       }
     }
   ]
