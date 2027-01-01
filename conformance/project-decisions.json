@@ -477,11 +477,11 @@
     },
     {
       "id": "HIST-DEC-015",
-      "title": "Six-layer implementation architecture migration",
-      "status": "under-review",
-      "attribution": "agent-proposed",
-      "decision": "Migrate the legacy four-directory source layout towards a six-layer architecture: L0 environment/providers, L1 compatibility, a layerless shared root, L2 foundation, L3 domain engines, L4 interoperability and L5 ecosystem compatibility.",
-      "motivation": "Separate host mechanics, language/platform compatibility, domain-neutral primitives, canonical domain semantics, format/service adapters and ecosystem-specific compatibility while preserving public facades.",
+      "title": "Normative six-layer logical architecture; incremental physical migration",
+      "status": "adopted",
+      "attribution": "maintainer-explicit",
+      "decision": "Adopt the six-layer env → compat → foundation → domain → interoperability → ecosystems logical architecture plus a layerless shared root. The physical source-tree migration remains incremental and evidence-gated.",
+      "motivation": "Provide coherent responsibility and dependency boundaries for all roadmap work while avoiding premature source relocation or public API changes.",
       "alternatives": [
         "Retain legacy four-directory layout",
         "Physically reorganize without semantic ownership changes",
@@ -497,15 +497,24 @@
           "kind": "repository-file",
           "ref": "conformance/architecture-migration-plan.json",
           "detail": "Fourteen milestones with dependencies and exit criteria."
+        },
+        {
+          "kind": "accepted-decision",
+          "ref": "docs/DECISION-LOG.json#DEC-ARCH-001",
+          "detail": "The current decision log explicitly marks the six-layer logical architecture and AI-first research mission accepted."
         }
       ],
       "consequences": [
         "Do not claim migration complete while modules remain unclassified.",
         "Preserve public exports and declarations through facades.",
-        "Architecture enforcement should ratchet only after classification and evidence improve."
+        "Architecture enforcement should ratchet only after classification and evidence improve.",
+        "Distinguish adoption of the logical architecture from completion of physical source migration."
       ],
       "revisit_when": [
         "Module inventory reveals a better separation or a migration milestone fails its evidence-based exit criteria."
+      ],
+      "related_decision_ids": [
+        "DEC-ARCH-001"
       ]
     },
     {
