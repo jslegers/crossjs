@@ -195,3 +195,22 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Evidence update: Julia's official project site reports 12,000+ registered packages and 100M+ cumulative downloads; Julia package-server maintainers publish daily request telemetry rollups by package/client/region/date and other dimensions. Microsoft reported 2,824 curated vcpkg ports in May 2026. The PostGIS project catalogue lists 716 public-record deployment entries across 92 countries. The 2025 CNCF survey (published January 2026) distinguishes inference hosting from model training/consumption. The 2026 computer-vision survey reports ONNX Runtime inference use at 40%, and Grab documents a production migration of more than half of online deployments to Triton with ONNX as its first migration phase.
 - Interpretation: Julia merits continued numerical/scientific compatibility research; native dependency evidence must include distribution channels beyond registries; production GIS evidence supports database/service contracts; and ML compatibility should distinguish authoring/training from interchange, serving and inference.
 - Sources: https://www.julialang.org/ ; https://discourse.julialang.org/t/announcing-package-download-stats/69073 ; https://devblogs.microsoft.com/cppblog/whats-new-in-vcpkg-may-2026/ ; https://www.postgis.net/casestudy/ ; https://www.linuxfoundation.org/hubfs/Research%20Reports/CNCF_Annual_Survey_Report_1.15.26.pdf ; https://www.edge-ai-vision.com/wp-content/uploads/2026/12/Edge_AI_and_Vision_Alliance_Member_Briefing_20261201_FINAL.pdf ; https://engineering.grab.com/modernising-grab-model-serving-platform
+
+
+## DEC-DATA-009 — Keep null, missing and NaN distinct
+- Status: trial.
+- Decision: keep null, missing and NaN as three distinct logical states across numeric columns and table operations.
+- Motivation: null and missing encode different absence states while NaN is a valid numeric payload; collapsing them changes filtering, aggregation, sorting and interchange.
+- Alternatives: collapse undefined into null; treat NaN as missing; keep independent states.
+- Evidence: DATA-004 behavior matrix and ESM/CommonJS tests for masks, grouping, joins, aggregates, Arrow and JSON.
+- Consequences: separate masks/counts remain canonical; NDArray conversion requires explicit fill; Arrow missing export remains rejected.
+- Revisit when: a consumer requires a deliberate normalization adapter.
+
+## DEC-DATA-010 — Defer marker-safe mixed-object JSON to a versioned serialization contract
+- Status: proposed.
+- Decision: treat Table CSV as lossy text projection and defer marker-safe mixed-object JSON to a versioned serialization contract.
+- Motivation: CSV has no universal null/missing/empty-string representation, and current JSON marker objects can collide with ordinary mixed object values.
+- Alternatives: introduce CSV null/missing/type markers now; version a JSON tagged-value envelope immediately; document limitations and design a focused serialization version.
+- Evidence: DATA-004 audit of Table/Series codecs and CSV/Arrow behavior.
+- Consequences: no implicit wire-format changes in this draft; JSON marker collision remains an explicit open defect; CSV is not promoted as lossless interchange.
+- Revisit when: a versioned Table/Series serialization milestone is scheduled.

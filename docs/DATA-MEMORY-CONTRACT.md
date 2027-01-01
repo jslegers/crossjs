@@ -104,6 +104,25 @@ A numeric column containing null or missing values cannot be converted to an `ND
 Numeric casting policies are additionally checked against independent NumPy `can_cast` reference cases in `conformance/numeric-casting/reference-fixtures.json`. This is a targeted dtype-level conformance set, not a claim of complete NumPy casting parity.
 
 
+### Operation behavior matrix
+
+| Operation | null | undefined (missing) | NaN |
+|---|---|---|---|
+| Numeric Column | Null mask; counted in nullCount | Missing mask; counted in missingCount | Valid numeric payload |
+| NDArray conversion | Requires explicit nulls: 'zero' normalization | Same explicit fill policy | Remains NaN |
+| Series arithmetic | Propagates null unless either operand is missing | Missing propagates and takes precedence over null | Arithmetic NaN propagates |
+| Table groupBy / distinct | Separate key category | Separate key category | Separate valid numeric key category |
+| Table join key | Never matches another null key | Never matches another missing key | NaN keys match NaN keys under current CrossJS token semantics |
+| Table aggregate | Excluded from count/sum/mean/min/max | Excluded from count/sum/mean/min/max | Counted as valid; sum/mean/min/max propagate NaN |
+| Table sort | Shared nullish bucket | Shared nullish bucket, stable source order | After ordinary non-null values; stable among NaNs |
+| JSON (primitive/numeric values) | Preserved | Preserved with explicit marker | Preserved with explicit marker |
+| Arrow primitive buffers | Represented by validity bit clear | Export rejected; no separate Arrow missing state | Valid payload, validity bit set |
+| Table CSV | Written as empty field; reads back as null | Written as empty field; reads back as null | Written as text NaN; type is not restored |
+
+Table.toCSV() / Table.fromCSV() are a text projection, not a lossless typed interchange. Empty strings also become null on import; non-empty values return as strings; single-column blank records may be discarded as empty lines. Use versioned Table JSON or Arrow buffers when their respective contracts fit.
+
+**Open JSON edge case:** mixed ValueColumn and Series values may contain ordinary objects. The current JSON decoder reserves marker-shaped objects such as { __crossjsMissing: true }, { __crossjsNumber: 'NaN' } and { __crossjsDate: '...' }. A user object with one of those shapes can be mistaken for an encoded special value. A versioned escape/envelope contract is needed before claiming lossless JSON round-trips for arbitrary object-valued mixed cells.
+
 ## Table row indexes and label semantics
 
 `TableIndex` is an immutable ordered sequence of scalar labels. Duplicate labels are allowed, and `positionsOf(label)` returns every matching row position. A Table without an explicit index receives the default integer labels `0..rowCount-1`.

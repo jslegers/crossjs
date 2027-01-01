@@ -489,6 +489,52 @@
         "DATA-003 ownership and transfer audit",
         "NumericStorage, Tensor and ComputeRegistry source comparison"
       ]
+    },
+    {
+      "id": "DEC-DATA-009",
+      "status": "trial",
+      "decision": "Keep null, missing and NaN as three distinct logical states across numeric columns and table operations.",
+      "motivation": "Null and missing encode different absence states while NaN is a valid numeric payload; collapsing them changes filtering, aggregation, sorting and interchange.",
+      "alternatives": [
+        "Collapse undefined into null",
+        "Treat NaN as missing",
+        "Keep independent states"
+      ],
+      "consequences": [
+        "Separate masks/counts remain canonical",
+        "NDArray conversion requires explicit fill",
+        "Arrow missing export remains rejected"
+      ],
+      "revisit_when": [
+        "A consumer requires a deliberate normalization adapter"
+      ],
+      "evidence": [
+        "DATA-004 null/missing/NaN audit",
+        "Operation behavior matrix and ESM/CommonJS tests"
+      ]
+    },
+    {
+      "id": "DEC-DATA-010",
+      "status": "proposed",
+      "decision": "Treat Table CSV as lossy text projection and defer marker-safe mixed-object JSON to a versioned serialization contract.",
+      "motivation": "CSV has no universal null/missing/empty-string representation, and current JSON marker objects can collide with ordinary mixed object values.",
+      "alternatives": [
+        "Introduce CSV null/missing/type markers now",
+        "Version a JSON tagged-value envelope immediately",
+        "Document current limitations and design a focused serialization version"
+      ],
+      "consequences": [
+        "No implicit wire-format changes in this draft",
+        "JSON marker collision remains an explicit open defect",
+        "CSV is not promoted as a lossless interchange"
+      ],
+      "revisit_when": [
+        "A versioned Table/Series serialization milestone is scheduled"
+      ],
+      "evidence": [
+        "DATA-004 null/missing/NaN audit",
+        "Operation behavior matrix and ESM/CommonJS tests"
+      ]
     }
   ]
 }

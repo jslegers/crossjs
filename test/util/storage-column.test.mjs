@@ -329,6 +329,72 @@ test(label + ': Table preserves row counts for empty schemas',()=>{
 });
 
 
+test(label + ': Table grouping and distinct keep null, missing and NaN distinct; joins do not match nullish keys', () => {
+  const category = value => value === null ? 'null' : value === undefined ? 'missing' : Number.isNaN(value) ? 'nan' : value;
+  const table = Table.fromRows([
+    { key: null }, { key: undefined }, { key: NaN },
+    { key: null }, { key: undefined }, { key: NaN }
+  ], { dtypes: { key: 'float64' } });
+  assert.deepEqual(table.groupBy('key').map(group => category(group.key)), ['null', 'missing', 'nan']);
+  assert.deepEqual(table.distinct('key').column('key').toArray().map(category), ['null', 'missing', 'nan']);
+
+  const left = Table.fromRows([
+    { id: null, left: 'null-left' },
+    { id: undefined, left: 'missing-left' },
+    { id: NaN, left: 'nan-left' }
+  ], { dtypes: { id: 'float64' } });
+  const right = Table.fromRows([
+    { id: null, right: 'null-right' },
+    { id: undefined, right: 'missing-right' },
+    { id: NaN, right: 'nan-right' }
+  ], { dtypes: { id: 'float64' } });
+  const inner = left.join(right, { on: 'id' });
+  assert.equal(inner.rowCount, 1);
+  assert.ok(Number.isNaN(inner.get(0, 'id')));
+});
+
+test(label + ': Table aggregation counts NaN as valid and propagates it through numeric reductions', () => {
+  const table = Table.fromRows([
+    { value: null }, { value: undefined }, { value: NaN }, { value: 2 }
+  ], { dtypes: { value: 'float64' } });
+  const row = table.aggregate({
+    count: { column: 'value', op: 'count' },
+    sum: { column: 'value', op: 'sum' },
+    mean: { column: 'value', op: 'mean' },
+    min: { column: 'value', op: 'min' },
+    max: { column: 'value', op: 'max' }
+  }).toRows()[0];
+  assert.equal(row.count, 2);
+  for (const key of ['sum', 'mean', 'min', 'max']) assert.ok(Number.isNaN(row[key]), key);
+});
+
+test(label + ': Table CSV is a lossy text projection for nullish and numeric values', () => {
+  const table = Table.fromRows([
+    { value: null, kind: 'null' },
+    { value: undefined, kind: 'missing' },
+    { value: '', kind: 'empty' },
+    { value: NaN, kind: 'nan' }
+  ]);
+  const restored = Table.fromCSV(table.toCSV());
+  assert.equal(restored.rowCount, 4);
+  assert.deepEqual(restored.column('value').toArray(), [null, null, null, 'NaN']);
+});
+
+test(label + ': Table JSON round-trips mixed primitive null, missing and non-finite values', () => {
+  const date = new Date('2024-01-02T03:04:05.000Z');
+  const table = Table.fromRows([
+    { value: 'text' }, { value: null }, { value: undefined }, { value: NaN },
+    { value: Infinity }, { value: 42n }, { value: date }
+  ]);
+  const restored = Table.fromJSON(JSON.parse(JSON.stringify(table.toJSON())));
+  const values = restored.column('value').toArray();
+  assert.deepEqual(values.slice(0, 3), ['text', null, undefined]);
+  assert.ok(Number.isNaN(values[3]));
+  assert.equal(values[4], Infinity);
+  assert.equal(values[5], 42n);
+  assert.equal(values[6].toISOString(), date.toISOString());
+});
+
 test(label + ': Table sorting treats null and missing as stable nullish values and orders NaN consistently', () => {
  const table = Table.fromRows([
   { key: undefined, id: 'missing-a' },

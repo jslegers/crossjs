@@ -73,6 +73,29 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
     assert.deepEqual(series.map(value => typeof value === 'string' ? value.toUpperCase() : value).toArray(), ['ALPHA', null, undefined]);
   });
 
+  test(label + ': Series arithmetic gives missing precedence over null', () => {
+    const left = new SeriesClass([null, undefined, NaN], { index: ['a', 'b', 'c'], dtype: 'float64' });
+    const right = new SeriesClass([undefined, null, 1], { index: ['a', 'b', 'c'], dtype: 'float64' });
+    const result = left.add(right);
+    assert.deepEqual(result.toArray().slice(0, 2), [undefined, undefined]);
+    assert.ok(Number.isNaN(result.getAt(2)));
+    assert.equal(result.nullCount, 0);
+    assert.equal(result.missingCount, 2);
+  });
+
+  test(label + ': Series JSON round-trip preserves null, missing, NaN and infinities', () => {
+    const source = new SeriesClass([null, undefined, NaN, Infinity, -Infinity], {
+      name: 'states', index: ['null', 'missing', 'nan', 'positive', 'negative'], dtype: 'float64'
+    });
+    const restored = SeriesClass.fromJSON(JSON.parse(JSON.stringify(source.toJSON())));
+    assert.equal(restored.nullCount, 1);
+    assert.equal(restored.missingCount, 1);
+    assert.deepEqual(restored.toArray().slice(0, 2), [null, undefined]);
+    assert.ok(Number.isNaN(restored.getAt(2)));
+    assert.equal(restored.getAt(3), Infinity);
+    assert.equal(restored.getAt(4), -Infinity);
+  });
+
   test(label + ': Series scalar arithmetic and JSON round-trip retain schema', () => {
     const series = new SeriesClass([1, null, 3], { name: 'n', index: ['i', 'j', 'k'], dtype: 'int32' });
     assert.deepEqual(series.multiply(2).toArray(), [2, null, 6]);

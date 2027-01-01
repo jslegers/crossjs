@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:02:00.000Z",
+  "updated_at": "2027-01-01T15:15:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -188,7 +188,13 @@
         "src/util/series.*",
         "src/util/io/**",
         "types/util*.d.ts",
-        "test/util/**"
+        "test/util/**",
+        "docs/DATA-004-NULL-MISSING-NAN-AUDIT.md",
+        "conformance/data-004-null-semantics-audit.json",
+        "docs/DATA-MEMORY-CONTRACT.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "test/util/series.test.mjs"
       ],
       "acceptance": [
         "A behavior matrix defines each missing-value category by operation.",
@@ -204,7 +210,20 @@
         "pr": 196
       },
       "completion": null,
-      "owner": "ChatGPT"
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed source-backed null/missing/NaN behavior audit. Added ESM/CJS tests for distinct groupBy/distinct categories, nullish join-key behavior versus NaN keys, NaN aggregation, lossy Table CSV semantics, mixed primitive JSON round-trips, Series missing precedence and Series JSON preservation. Documented operation matrix, Arrow's missing-value rejection, CSV lossiness and the open marker-shaped mixed-object JSON collision.",
+        "changed_paths": [
+          "test/util/storage-column.test.mjs",
+          "test/util/series.test.mjs",
+          "docs/DATA-MEMORY-CONTRACT.md",
+          "docs/DATA-004-NULL-MISSING-NAN-AUDIT.md",
+          "conformance/data-004-null-semantics-audit.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "Pending targeted tests and full CI."
+      }
     },
     {
       "id": "DATA-005",
