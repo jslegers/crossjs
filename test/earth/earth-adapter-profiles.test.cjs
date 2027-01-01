@@ -51,6 +51,8 @@ test('the first shared OGC 3D Tiles mapping preserves semantics and records open
   assert.equal(mapping.compatibilityClaim, 'none');
   assert.deepEqual(mapping.participatingEcosystems.sort(),
     ['cesiumjs', 'luciad-fusion', 'luciad-lightspeed', 'luciad-ria']);
+  assert.equal(mapping.conformancePlan.length, 10);
+  assert.ok(mapping.conformancePlan.every(item => item.status === 'planned'));
   for (const gap of ['3DTILES-GAP-001', '3DTILES-GAP-002', '3DTILES-GAP-003', '3DTILES-GAP-004', '3DTILES-GAP-005']) {
     assert.ok(mapping.knownGaps.some(item => item.id === gap), 'missing known gap ' + gap);
   }
