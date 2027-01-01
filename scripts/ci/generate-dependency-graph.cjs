@@ -342,18 +342,30 @@ function renderMarkdown(graph) {
       (item.line ? ':' + item.line : '') + ' — ' + BT + (item.kind || 'import') + BT + ' ' +
       (item.specifier ? BT + item.specifier + BT : '') + ': ' + (item.reason || item.status || 'review required'))
       : ['- None detected.']),
+    '', '## Glob-based module patterns', '',
+    ...(graph.patterns.length ? graph.patterns.map(item => '- ' + BT + item.from + BT + ' — ' + BT + item.kind + BT + ' ' + BT + item.specifier + BT)
+      : ['- None detected.']),
+    '', '## Root-relative browser URLs', '',
+    ...(graph.rootRelativeUrls.length ? graph.rootRelativeUrls.map(item => '- ' + BT + item.from + BT + ' — ' + BT + item.kind + BT + ' ' + BT + item.specifier + BT)
+      : ['- None detected.']),
     '', '## Strongly connected components', '',
     ...(graph.cycles.length ? graph.cycles.map((item, index) => (index + 1) + '. ' +
+      (item.vendorOnly ? '**vendor-only:** ' : '**contains CrossJS-owned modules:** ') +
       item.members.map(member => BT + member + BT).join(', ')) : ['- No cycles detected in the resolved graph.']),
     '', '## Platform-boundary candidates', '',
     ...(graph.platformBoundaryCandidates.length ? graph.platformBoundaryCandidates.map(item =>
       '- ' + BT + item.from + BT + ' → ' + BT + (item.to || item.specifier) + BT +
       ' (' + item.kind + '; ' + item.fromPlatform + ' → ' + (item.toPlatform || 'external') + ')') : ['- None detected.']),
+    '', '## Explicit platform-adapter edges', '',
+    ...(graph.platformAdapterEdges.length ? graph.platformAdapterEdges.map(item =>
+      '- ' + BT + item.from + BT + ' → ' + BT + (item.to || item.specifier) + BT +
+      ' (' + item.kind + '; ' + item.fromPlatform + ' → ' + (item.toPlatform || 'external') + ')') : ['- None detected.']),
     '', '## Interpretation limits', '',
     '- This graph records syntactic import/re-export edges and literal loader calls identified by esbuild. It does not prove that conditional branches execute.',
     '- Computed require() and import() sites are separately listed for manual resolution; no invented edges are assigned.',
-    '- Template-literal interpolation containing loader-like text is flagged for review because the scanner does not parse the interpolation expression.',
-    '- Relative targets absent from the tracked tree are unresolved unless they are known generated outputs.',
+    '- Template-literal review sites are flagged only when a loader call appears inside a template interpolation; template text that merely contains loader-like source is not an executable dependency.',
+    '- All tracked files, not only JavaScript files, are used to resolve relative imports. Glob patterns and root-relative browser URLs are listed separately from unresolved relative targets.',
+    '- Generated targets are mapped to their build scripts where known; unknown generated paths remain unresolved.',
     '- Platform-boundary candidates and cycles are observations, not defects. Verify guards, conditional exports, generated outputs and runtime reachability before remediation.',
     '- Package-level dependencies are classified using the manifest; transitive dependency graphs and runtime-loaded optional packages require separate package-manager evidence.', ''];
   return rows.join('\n');
