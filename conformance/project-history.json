@@ -62,7 +62,7 @@
         155,
         197
       ],
-      "limitation": "All issue comments are captured for selected PRs #196, #195, #193, #155 and #197 (88 total). PR review threads and submitted reviews were checked for PR #197 and returned zero; the remaining 192 PRs have not yet had their complete discussion/review timelines inventoried.",
+      "limitation": "The selected high-value discussion archive contains 88 issue comments across PRs #196, #195, #193, #155 and #197. The separate repository-wide discussion archive captures all 103 issue comments and one inline review comment; submitted review/thread completeness remains partial.",
       "comment_counts": {
         "155": 10,
         "193": 0,
@@ -228,6 +228,20 @@
       "releases": 0,
       "complete_for_current_refs": true,
       "limitation": "Point-in-time inventory only; does not recover deleted refs or prove that no external refs ever existed."
+    },
+    "discussion_comments": {
+      "file": "conformance/history/repository-discussion-comments-2027-01-01.json",
+      "captured_at": "2027-01-01T18:39:30Z",
+      "issue_comments": 103,
+      "issue_comment_prs": 9,
+      "inline_review_comments": 1,
+      "submitted_reviews": 1,
+      "review_threads": 1,
+      "review_endpoints_checked_for_prs": 9,
+      "review_endpoint_prs_not_yet_checked": 188,
+      "complete_issue_comment_collection": true,
+      "complete_review_history": false,
+      "limitation": "All 103 repository issue comments and the single inline review comment are archived. Submitted review and thread endpoints were checked for the nine PRs with issue comments; only PR #120 returned one submitted review and one unresolved thread. The other 188 PRs have not yet been queried for review records or thread state."
     }
   },
   "interpretation_policy": {
