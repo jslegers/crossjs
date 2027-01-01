@@ -216,3 +216,12 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 
 
 **Planner safety correction:** Removed the extension-only Markdown shortcut from both path classification and selective docs/type eligibility. Only files under `docs/` and explicitly recognized root documentation files (extensionless or `.md`) qualify for the docs-only path; source-path Markdown and root lookalikes such as `README.cjs` fail closed. Added regression tests for both cases.
+
+
+### Exact-head full CI checkpoint — QA-001
+
+- Exact head `37ac95886290d080e6d50399646b0d9456c8de1b` passed the full CI workflow (`53061290527`) and API accuracy (`53061290621`).
+- Passed jobs included planner and documentation gates, Node 18/20/22/24, Chromium/Firefox/WebKit/Edge, Cloudflare Worker, alternate runtimes, Apache Arrow, PyArrow, Transformers.js, report and test-ledger publication.
+- The focused utility job was skipped as intended because the cumulative diff included planner/workflow/docs changes; full Node jobs ran instead.
+- The focused-only path remains unverified at workflow execution level. Candidate historical utility-test-only commits were inspected, but their exact-head CI runs were cancelled/incomplete, so they are excluded from successful historical replay evidence.
+- Independent AI review failed due policy denial and did not produce a report.
