@@ -2863,7 +2863,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./util/async` | types: `./types/util.d.ts`<br>require: `./src/util/async.cjs`<br>import: `./src/util/async.mjs` |
 | `./util/date` | types: `./types/util.d.ts`<br>require: `./src/util/date.cjs`<br>import: `./src/util/date.mjs` |
 | `./util/random` | types: `./types/util.d.ts`<br>browser: `./src/util/random-browser.mjs`<br>node > import: `./src/util/random.mjs`<br>node > require: `./src/util/random.cjs`<br>import: `./src/util/random-browser.mjs`<br>require: `./src/util/random.cjs` |
-| `./util` | browser > types: `./types/util-browser.d.ts`<br>browser > default: `./src/util/index-browser.mjs`<br>types: `./types/util.d.ts`<br>node > import: `./src/util/index.mjs`<br>node > require: `./src/util/index.cjs`<br>import: `./src/util/index-browser.mjs`<br>require: `./src/util/index.cjs` |
+| `./util` | browser > types: `./types/util-browser.d.ts`<br>browser > default: `./src/util/index-browser.mjs`<br>types: `./types/util-root.d.ts`<br>node > import: `./src/util/index.mjs`<br>node > require: `./src/util/index.cjs`<br>import: `./src/util/index-browser.mjs`<br>require: `./src/util/index.cjs` |
 | `./util/errors` | types: `./types/util.d.ts`<br>require: `./src/util/errors.cjs`<br>import: `./src/util/errors.mjs` |
 | `./util/cache` | types: `./types/util.d.ts`<br>require: `./src/util/cache.cjs`<br>import: `./src/util/cache.mjs` |
 | `./util/timing` | types: `./types/util.d.ts`<br>require: `./src/util/timing.cjs`<br>import: `./src/util/timing.mjs` |
