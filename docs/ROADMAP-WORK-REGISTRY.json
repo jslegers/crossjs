@@ -895,7 +895,8 @@
         "scripts/ci/**",
         "test/lazy-root.test.cjs",
         "test/util/series.test.mjs",
-        "test/util/arrays.test.mjs"
+        "test/util/arrays.test.mjs",
+        "test/util/geodesy.test.mjs"
       ],
       "acceptance": [
         "Every audited declaration has source evidence and a runtime behavior reference.",
@@ -913,7 +914,7 @@
       },
       "completion": null,
       "progress": {
-        "summary": "Expanded declaration/runtime audit to array utility contracts. Corrected tuple inference for zip, property-key and missing-value semantics for zipToObject, iterable-or-array-like input declarations, callback source/return typing, and the Arrays.sort comparator overload supported by runtime. Added strict TypeScript fixtures and runtime regression coverage.",
+        "summary": "Expanded declaration/runtime audit to array utility and geodesy pipeline contracts. Corrected tuple and property-key typing, array-like support, callback source/return typing, Arrays.sort overloads, and non-empty transform-pipeline step requirements. Added strict TypeScript fixtures and runtime regression coverage.",
         "findings": [
           "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
           "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
@@ -933,7 +934,8 @@
           "F-ARCH-029: types/util-array.d.ts declared zip as unknown[][] despite runtime preserving positional values; added mapped tuple row type and strict inference fixtures.",
           "F-ARCH-030: zipToObject accepted unconstrained keys and Iterable<V>, although runtime requires property keys and treats only arrays as positional value lists; added precise array/scalar/callback overloads including undefined for short arrays.",
           "F-ARCH-031: indexOf, lastIndexOf and contains were declared Iterable-only although runtime uses Array.from and accepts array-like inputs; widened declarations and callback source types.",
-          "F-ARCH-032: Arrays.sort runtime accepts (array, fromIndex, comparator) but declarations omitted the comparator-as-third-argument overload; added overload in both utility declaration entry points."
+          "F-ARCH-032: Arrays.sort runtime accepts (array, fromIndex, comparator) but declarations omitted the comparator-as-third-argument overload; added overload in both utility declaration entry points.",
+          "F-ARCH-034: createTransformPipeline accepted an empty array and steps with no transform methods in its declaration, while runtime rejects both. Added a non-empty tuple input and a union requiring forward/project plus inverse/unproject, with positive and negative TypeScript fixtures and a runtime rejection test."
         ],
         "changed_paths": [
           "types/index.d.ts",
@@ -951,7 +953,8 @@
           "types/util-geodesy.d.ts",
           "types/util-array.d.ts",
           "types/util-foundation.d.ts",
-          "test/util/arrays.test.mjs"
+          "test/util/arrays.test.mjs",
+          "test/util/geodesy.test.mjs"
         ],
         "verification": "Root capabilities and Series dtype-option corrections passed exact-head CI 53077539924 and API accuracy 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. F-ARCH-025/027/028 remain pending exact-head CI. F-ARCH-026 first failed at the TypeScript gate on 3b6fa276 due to the missing PackedRTree member; corrected declaration is committed and awaits rerun. No runtime behavior changed.",
         "remaining": [
