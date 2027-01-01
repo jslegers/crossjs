@@ -167,12 +167,6 @@
           "null/missing distinctions",
           "read-only and shared storage views"
         ]
-      },
-      {
-        "path": "test/util/series.test.mjs",
-        "coverage": [
-          "higher-level Table/Series behavior; not a direct numerical algorithm suite"
-        ]
       }
     ],
     "missing_test_coverage": [
