@@ -6,6 +6,9 @@ on:
       - "conformance/compatibility-targets.json"
       - "conformance/ecosystem-landscape.json"
       - "test/scripts/compatibility-targets.test.cjs"
+      - "scripts/ci/generate-dependency-graph.cjs"
+      - "test/scripts/dependency-graph.test.cjs"
+      - "docs/SOURCE-LAYOUT.md"
       - "conformance/documentation-inventory.json"
       - "scripts/docs/generate-documentation-architecture.cjs"
       - "scripts/docs/documentation-inventory.cjs"
@@ -45,9 +48,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - name: Install build-time tooling for dependency graph verification
+        run: npm ci
       - name: Validate registry and generated publication
         run: node scripts/docs/generate-documentation-architecture.cjs --check
       - name: Verify repository-wide documentation inventory
         run: node scripts/docs/documentation-inventory.cjs --check
-      - name: Run documentation and compatibility-target governance tests
-        run: node --test test/scripts/documentation-architecture.test.cjs test/scripts/documentation-inventory.test.cjs test/scripts/compatibility-targets.test.cjs
+      - name: Run documentation, compatibility-target and dependency-graph tests
+        run: node --test test/scripts/documentation-architecture.test.cjs test/scripts/documentation-inventory.test.cjs test/scripts/compatibility-targets.test.cjs test/scripts/dependency-graph.test.cjs
+      - name: Generate source dependency graph
+        run: npm run audit:dependency-graph
+      - name: Publish source dependency graph
+        uses: actions/upload-artifact@v4
+        with:
+          name: crossjs-dependency-graph-${{ github.sha }}
+          path: |
+            reports/dependency-graph.json
+            reports/dependency-graph.md
+          if-no-files-found: error
+          retention-days: 14
