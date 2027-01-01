@@ -120,6 +120,15 @@ Owns elevation sampling, terrain surface representation, tile addressing and lev
 ### IO
 Owns streaming data sources, parsers, serializers and format capability negotiation. Format support is registered and testable independently.
 
+## Component contract drafts
+
+The first focused contracts are maintained separately so they can be refined without treating the entire architecture as frozen:
+
+- [Core and geodesy contracts](EARTH-CORE-GEODESY-CONTRACTS.md) — CRS-bound coordinates, axis and unit semantics, ellipsoids, transformations and projections.
+- [Geometry contracts](EARTH-GEOMETRY-CONTRACTS.md) — geometry models, structural/topological validity, ring semantics, measurements and transformations.
+
+Their TypeScript declarations and machine-readable decision records live under `conformance/earth/`. These are design artifacts only; they are not exported by the package and are not yet supported public API.
+
 ## Implementation sequence
 
 1. Finalise the shared core and geodesy contracts.
