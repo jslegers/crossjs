@@ -1,6 +1,6 @@
 /**
  * @module fetch-http
- * HTTP resolution: host-native Fetch first, optional Undici peer second.
+ * HTTP resolution: host-native Fetch only; unavailable when the host lacks Fetch.
  */
 import { resolveFetch, createFetchAdapter, getFetch } from "./fetch.js";
 import { installHeaders, createHeaders } from "./headers.js";
