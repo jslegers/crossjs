@@ -603,7 +603,7 @@ The four-layer architecture (data/memory, numerical compute, ML interoperability
 
 - The main-branch commit archive is complete for the captured 4,328-record baseline. A 353-record development-branch delta is captured through d700c3f233664a128ec2f071ebd5c54f1aa9367d (2027-01-01T18:36:19Z); its own archive-creation commit and later commits are not included. The current-ref snapshot records 2 branches, 0 tags and 0 releases; deleted or abandoned refs are not recoverable from that point-in-time inventory.
 - All 197 PR descriptions and all 103 repository issue comments are archived, along with 1 inline review comment, 1 submitted review and 1 review thread. Review/thread endpoints were checked for nine PRs; the other 188 PRs have not yet been queried for submitted reviews or thread state.
-- Historical phases are a first-pass synthesis. Commit-level attribution and decision mapping remain to be completed.
+- Historical phases are a first-pass synthesis. Exact commit evidence is mapped for 13 of 16 curated decisions (21 commit references); full thematic review across all captured messages remains outstanding.
 - A merged PR proves integration, not that every proposal in its body became a permanent architectural rule.
 - Git identity does not establish whether an AI agent or a human authored a commit.
 - CI success is evidence only for the exact commit, workflow and checks actually run; skipped and continue-on-error checks are not equivalent to passes.
