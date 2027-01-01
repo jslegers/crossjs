@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:55:00.000Z",
+  "updated_at": "2027-01-01T20:10:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1824,6 +1824,163 @@
         "verified_on": "c2d4a7fc00a0c8376ddbc53d25db89756a3be726",
         "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53177635112",
         "result": "First draft completed and validated. This is not a production-ready or human-approved final contract. MID-001 through MID-005 remain open, and source migration remains blocked on reconciliation."
+      }
+    },
+    {
+      "id": "ENG-CI-001",
+      "title": "RAPIDS-informed reusable CI, dependency-complete gate and artifact provenance",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "scope": "Apply reusable workflow composition, final required-job gate, dependency closure, exact-SHA artifact provenance/reuse, bounded retries, compiler caching, immutable pins and least-privilege security.",
+      "file_scope": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        ".github/workflows/**",
+        "scripts/ci/**",
+        "test/ci/**",
+        "conformance/ci/**"
+      ],
+      "acceptance": [
+        "Research evidence and constraints are documented before implementation.",
+        "First draft is independently tested and linked to reproducible evidence.",
+        "No external JavaScript production dependency is introduced.",
+        "Optional native/performance providers preserve a pure JavaScript baseline.",
+        "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
+        "Human review follows the first draft; first draft is not production-ready approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "changed_paths": [
+          "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation-only roadmap entry; implementation evidence pending."
+      }
+    },
+    {
+      "id": "ENG-DOC-001",
+      "title": "Multi-language documentation extraction and evidence-linked publication",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "DOC-GOV-001",
+        "DOC-GOV-003",
+        "ARCH-CONTRACT-001"
+      ],
+      "scope": "Extend the machine-first documentation architecture with JS/TS, C/C++, Rust, WASM and schema extractors, evidence links, reusable native API artifacts, previews and versioned publication.",
+      "file_scope": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "conformance/documentation-registry.json",
+        "scripts/docs/**",
+        "test/scripts/**",
+        ".github/workflows/documentation-governance.yml"
+      ],
+      "acceptance": [
+        "Research evidence and constraints are documented before implementation.",
+        "First draft is independently tested and linked to reproducible evidence.",
+        "No external JavaScript production dependency is introduced.",
+        "Optional native/performance providers preserve a pure JavaScript baseline.",
+        "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
+        "Human review follows the first draft; first draft is not production-ready approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "changed_paths": [
+          "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation-only roadmap entry; implementation evidence pending."
+      }
+    },
+    {
+      "id": "GPU-MEM-001",
+      "title": "RMM-informed provider-neutral memory-resource and execution-lifecycle contracts",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-008",
+        "DATA-003",
+        "ML-001"
+      ],
+      "scope": "Specify provider-neutral resource allocation, pools, alignment, ownership, lifetime, memory location versus execution target, synchronization, transfers and JS/WASM/WebGPU/optional CUDA capability contracts.",
+      "file_scope": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "conformance/layer-ownership-contracts.json",
+        "docs/DATA-MEMORY-CONTRACT.md",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and constraints are documented before implementation.",
+        "First draft is independently tested and linked to reproducible evidence.",
+        "No external JavaScript production dependency is introduced.",
+        "Optional native/performance providers preserve a pure JavaScript baseline.",
+        "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
+        "Human review follows the first draft; first draft is not production-ready approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "changed_paths": [
+          "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation-only roadmap entry; implementation evidence pending."
+      }
+    },
+    {
+      "id": "GPU-ALG-001",
+      "title": "Portable GPU algorithm feasibility: tree inference and image-processing primitives",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "GPU-MEM-001",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011"
+      ],
+      "scope": "Implement an independent JS reference for bounded decision-tree inference; qualify WASM and optional WebGPU with differential tests and end-to-end benchmarks; separately assess cuCIM-inspired image algorithms, codecs and I/O.",
+      "file_scope": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "src/**",
+        "test/**",
+        "bench/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and constraints are documented before implementation.",
+        "First draft is independently tested and linked to reproducible evidence.",
+        "No external JavaScript production dependency is introduced.",
+        "Optional native/performance providers preserve a pure JavaScript baseline.",
+        "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
+        "Human review follows the first draft; first draft is not production-ready approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "changed_paths": [
+          "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation-only roadmap entry; implementation evidence pending."
       }
     }
   ]
