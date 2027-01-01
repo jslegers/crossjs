@@ -32,6 +32,11 @@
       "id": "DISC-006",
       "decision": "Cancellation is observable and does not return a successful partial result.",
       "why": "Callers need deterministic cancellation semantics separate from configured approximation limits."
+    },
+    {
+      "id": "DISC-007",
+      "decision": "Screen-space tolerance uses pixel or device-pixel units and remains distinct from source/target coordinate-space tolerance.",
+      "why": "Screen-space error depends on a view and cannot be expressed as a geospatial coordinate unit."
     }
   ],
   "acceptanceTests": [
