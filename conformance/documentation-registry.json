@@ -73,9 +73,10 @@
     },
     {
       "id": "DOC-ARCH-001",
-      "title": "Normative logical architecture",
-      "authority": "machine_registry",
+      "title": "Normative logical architecture (human-readable authority with machine-readable companion)",
+      "authority": "human_readable_normative_source",
       "source_paths": [
+        "docs/CORE-ARCHITECTURE.md",
         "conformance/core-architecture.json"
       ],
       "output_paths": [
@@ -85,9 +86,9 @@
       "validation": [
         "Architecture audit and architecture contract tests"
       ],
-      "status": "machine_source_manual_markdown_sync",
+      "status": "human_authored_summary",
       "update_trigger": "Any normative layer, dependency, boundary or architectural principle change.",
-      "migration_target": "Generate normative Markdown from JSON and validate every layer/boundary reference."
+      "migration_target": "The current architecture JSON is a structured companion, not a complete replacement for the normative Markdown. Promote JSON to canonical authority only after it contains all normative content and a generator can reproduce the full document without losing rationale or reviewability."
     },
     {
       "id": "DOC-ROADMAP-001",
