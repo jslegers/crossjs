@@ -216,6 +216,12 @@
       "title": "Adapters sit above the portable Earth component model",
       "decision": "Implement ecosystem adapters as an outer interoperability layer that depends on Earth contracts but is never a dependency of core geodesy, geometry, scene, terrain or rendering contracts.",
       "rationale": "Vendor-specific API translation, protocol handling and compatibility gaps must not leak into or constrain the cross-platform core. The same Earth contracts must remain usable without any ecosystem SDK installed."
+    },
+    {
+      "id": "EARTH-ECO-012",
+      "title": "Use OGC 3D Tiles 1.1 as the first shared ecosystem mapping",
+      "decision": "Start cross-ecosystem adapter mapping with the open OGC 3D Tiles 1.1 standard and map hierarchy, geometric error, refinement, bounding volumes and content payloads into neutral Earth scene-tile contracts. Track transforms, viewer request volumes, implicit availability, metadata and view-dependent selection as explicit gaps.",
+      "rationale": "3D Tiles is a shared open interchange format across the four candidate ecosystems and gives Earth a standards-led compatibility baseline without adopting any vendor's renderer or internal tile-selection algorithm."
     }
   ],
   "provenanceAccessDate": "2027-01-02",
@@ -293,6 +299,12 @@
       "fixture": "conformance/earth/ecosystem-adapter-profiles.mts",
       "machineProfiles": "conformance/earth/ecosystem-adapter-profiles.json",
       "documentation": "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md"
+    },
+    "shared3DTilesMapping": {
+      "profile": "conformance/earth/ecosystem-adapter-profiles.json#EARTH-SHARED-3DTILES-001",
+      "documentation": "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+      "contractTypes": "conformance/earth/ecosystem-adapter-profiles.d.ts",
+      "fixture": "conformance/earth/ecosystem-adapter-profiles.mts"
     }
   },
   "compatibilityVerificationStatus": "draft-contracts-only; no ecosystem adapter conformance claim"
