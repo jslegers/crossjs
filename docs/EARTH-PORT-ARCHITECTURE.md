@@ -1,140 +1,145 @@
-# Earth port architecture (from Photon)
+# Earth component architecture
 
-**Status:** First-draft architecture · development-lane · 2027-01-01  
-**Rename:** Luciad Photon concepts → CrossJS **`earth`** (no `photon` / `luciad` public names).  
-**License presumption:** Maintainer asserts a lawful license to use the Photon sources as reference for this port.  
-**Implementation rule:** **Do not ship C++.** Target **pure JavaScript** first, then optional **WebAssembly** and **WebGPU** providers behind one contract.
+**Status:** Draft · TypeScript contract design · 2027-01-01
 
-This is not a completion claim. It is the integration plan for agent-owned implementation on `dev/architecture-audit-quality`.
+Earth is a modular geospatial engine for JavaScript environments. Its public contracts describe observable behaviour and data exchange independently of internal algorithms or execution backends.
 
-## Goals
+This document is a design baseline, not a claim that the listed components are implemented. The TypeScript contract draft in `conformance/earth/typescript-contracts.d.ts` is the machine-readable companion.
 
-1. Re-express Photon-class geospatial visualization capabilities as a **CrossJS domain adapter** named **earth**.
-2. Keep CrossJS core (data / numerical compute / ML interop) free of mandatory native deps.
-3. Match CrossJS patterns: CJS+ESM, optional providers, evidence-backed tests, clean public contracts.
-4. Prefer readable pure-JS for correctness; move hot paths to WASM/WebGPU only when benchmarks justify it.
+## Design goals
 
-## Non-goals
+1. Define stable, composable contracts before committing to internal implementations.
+2. Keep a complete pure-JavaScript execution path as the correctness baseline.
+3. Permit optional WebAssembly and WebGPU implementations behind backend-neutral contracts.
+4. Make coordinate reference systems, units, ownership, precision and failure modes explicit.
+5. Keep geometry, geodesy, spatial queries, scene composition, rendering and data access independently usable.
+6. Make asynchronous work cancellable and resource ownership deterministic.
+7. Keep browser-only capabilities optional; core data and numerical operations must remain usable in Node.js and other JavaScript hosts.
 
-- Vendoring or compiling the original C++ tree into the repo.
-- Claiming LuciadRIA or Photon API compatibility.
-- Making WebGPU mandatory for basic geodesy or discretization.
-- Replacing existing `util` geodesy/CRS helpers overnight (extend and adapt; do not break public APIs without approval).
+## Component model
 
-## Target stack
+| Component | Responsibility | Contract boundary |
+|---|---|---|
+| `core` | Shared numeric, coordinate, bounds, resource and error primitives | Value semantics, units, ownership and validation |
+| `geodesy` | Ellipsoids, coordinate reference systems, transforms and projections | Explicit source/target CRS and transformation failure |
+| `geometry` | Geometry models, topology and geometry operations | Coordinate dimensions, CRS, validity and immutable/mutable behaviour |
+| `discretize` | Curve and boundary approximation under error constraints | Tolerance, subdivision limits and discontinuity handling |
+| `tessellate` | Convert supported geometry into renderable mesh data | Winding, holes, indices, attributes and degeneracy policy |
+| `spatial` | Bounds, intersection, nearest and spatial-index queries | Query semantics, stable result ordering and update behaviour |
+| `scene` | Cameras, views, layers, features and scene state | Update lifecycle, visibility and coordinate-space boundaries |
+| `render` | Render graph, draw data, resource lifecycle and backend dispatch | Backend-neutral commands and explicit resource ownership |
+| `terrain` | Elevation models, terrain surfaces and tile selection | Sampling, vertical reference, availability and level of detail |
+| `io` | Readers, writers, codecs and data-source adapters | Format capability, streaming, cancellation and errors |
+| `runtime` | Backend discovery, provider registration and capability resolution | Runtime support distinguished from installed implementation |
 
-| Layer | Technology | Responsibility |
-|-------|------------|----------------|
-| **Contract** | Pure JS (CJS/ESM) + TypeScript declarations | Public `earth` API, types, errors |
-| **CPU reference** | Pure JS | Geodesy, discretize, tessellate decisions, spatial indexes — authoritative correctness |
-| **Accelerated CPU** | Optional WASM (later) | Same contracts; faster densify/tessellate/terrain |
-| **GPU** | Optional WebGPU (later) | Line/area/mesh/icon techniques, terrain, post-fx (FXAA, lighting) |
-| **Fallback** | WebGL2 only if required for reach | Not the primary port target |
+The component model is intentionally not a mandatory dependency chain. For example, geodesy and geometry must be usable without creating a scene or renderer.
 
-Runtime selection follows existing CrossJS provider style: capability detect → explicit option → CPU reference always available.
+## Dependency direction
 
-## Component mapping (Photon → earth)
+- `core` has no dependency on other Earth components.
+- `geodesy` depends on `core`.
+- `geometry` depends on `core`, and may use `geodesy` where a transformation is explicitly requested.
+- `discretize` depends on `core`, `geometry` and `geodesy`.
+- `tessellate` depends on `core` and `geometry`.
+- `spatial` depends on `core` and `geometry`.
+- `scene` composes geometry, spatial and data-facing contracts without owning their algorithms.
+- `render` consumes scene and mesh contracts; it must not redefine geospatial semantics.
+- `terrain` composes geodesy, geometry, spatial and IO contracts.
+- `io` depends on core data contracts and optional format-specific providers.
+- `runtime` resolves providers but must not silently report a host API as an implemented Earth backend.
 
-| Photon component | `earth` module (proposed) | Port priority | Primary target |
-|------------------|---------------------------|---------------|----------------|
-| base (buffers, shapes, KD/octree, color) | `earth/core` | P0 | Pure JS |
-| geodesy (projections, ellipsoid) | `earth/geodesy` | P0 | Pure JS (align with `util` geodesy) |
-| discretizer | `earth/discretize` | P0 | Pure JS |
-| tessellator | `earth/tessellate` | P1 | Pure JS → WASM candidate |
-| shapepainter techniques | `earth/paint` | P1 | WebGPU shaders + JS command buffer |
-| graphics (shaders, FXAA, lighting) | `earth/gpu` | P1 | WebGPU WGSL (from GLSL ideas) |
-| map / scenepainter | `earth/map` | P2 | Pure JS scene graph + GPU backend |
-| terrain / grid / tiles | `earth/terrain` | P2 | JS + GPU; 3D Tiles/b3dm as optional |
-| dataloader / imageio / parsers | `earth/io` | P2 | Pure JS; reuse CrossJS IO where possible |
-| log | use CrossJS / host logging | — | — |
+Cross-component dependencies must be acyclic. Optional acceleration is an implementation detail behind the same observable contract.
 
-Public package surface (aspirational):
+## Contract principles
 
-- `crossjs/earth` — aggregate
-- `crossjs/earth/geodesy`, `…/discretize`, `…/tessellate`, `…/map`, `…/gpu` — subpaths as they stabilize
+### Coordinates and units
 
-## Naming
+- Angular values use radians internally unless a field explicitly names another unit.
+- Linear values carry a declared unit or inherit one from an explicit reference system.
+- Coordinate tuples state their dimension and axis order through their CRS or an explicitly named type.
+- Geographic longitude wrapping and latitude validity are separate concerns.
+- A coordinate without a known CRS must not be silently interpreted as geographic or Cartesian.
 
-| Avoid in public API | Use |
-|---------------------|-----|
-| `photon`, `luciad`, `LCD`, LuciadRIA types | `earth`, CrossJS vocabulary |
-| GLES2-centric type names | WebGPU / neutral names |
-| Internal SWIG/IDL names | JS-idiomatic classes and functions |
+### Precision and tolerance
 
-Internal research notes may cite Photon component names for traceability; **published** docs and exports must use `earth`.
+- APIs accepting tolerances document the unit and the space in which the tolerance is measured.
+- Algorithms document whether error bounds are absolute, relative or angular.
+- Floating-point comparisons use explicit tolerances; exact equality is reserved for identity and discrete metadata.
+- CPU reference behaviour defines the acceptance contract for optional accelerated implementations.
 
-## Design principles (from Photon docs, rephrased)
+### Ownership and mutation
 
-1. **Model vs world:** densify/interpolate in model (geodetic) space; transform to world/projected space carefully.
-2. **Anti-meridian & projection borders:** split geometries; binary-search boundaries; never assume a single continuous chart.
-3. **Discontinuity detection:** mid-point distance ratios to detect chart wraps.
-4. **Painter passivity:** painting is driven by explicit updates (O(1) style batching goals); host owns data change detection.
-5. **Tessellation policy:** outline/fill/extrude matrix decides when lines need tessellation vs gridded paths (encode as pure data + tests).
-6. **CPU authority:** GPU paths are accelerators; numerical geodesy tests run on CPU reference.
+- Inputs are read-only unless mutation is explicitly part of the method contract.
+- Results document whether buffers are newly allocated, shared views or transferred resources.
+- GPU resources expose deterministic disposal and must not be confused with ordinary typed arrays.
+- Reuse and zero-copy are opt-in where aliasing could surprise callers.
 
-## Implementation phases
+### Errors and cancellation
 
-### Phase 0 — Contracts & scaffolding (this PR track)
+- Invalid input, unsupported operations, unavailable data and backend failures are distinguishable.
+- Long-running or asynchronous operations accept an `AbortSignal` where cancellation is meaningful.
+- Cancellation is not reported as successful completion.
+- Fallback behaviour is explicit; an explicit backend request must not silently change backend unless the method documents that policy.
 
-- Architecture doc (this file)
-- `docs/EARTH-ROADMAP.md` milestone list aligned with work registry style
-- Empty/minimal `src/earth/` module shell exporting a version + capability probe
-- Conformance note: no Luciad API claim
+### Backend neutrality
 
-### Phase 1 — Geodesy + discretize (pure JS)
+- Public geometry, geodesy and scene contracts do not expose WebGPU-specific objects.
+- Backend capability is the conjunction of host runtime support and a registered Earth provider.
+- The JavaScript provider is always the required baseline.
+- Accelerated providers must pass the same contract tests and numerical acceptance criteria.
 
-- Ellipsoid + common projections needed by discretizer tests (reuse/extend `util` geodesy where equivalent)
-- `discretizeLine` / `discretizeRing` with meridian split and projection-domain clip
-- Golden tests from **independently generated** fixtures (do not require proprietary binary assets)
+## Draft component boundaries
 
-### Phase 2 — Tessellate + core mesh
+### Core
+Owns common value types, validation, typed buffer views, bounds, colors, identifiers and structured errors. It must not become a dumping ground for domain-specific algorithms.
 
-- Ear-clip / constrained tessellation for fills; extrude helpers
-- Decision table tests (closed/extruded/line/fill combinations)
+### Geodesy
+Owns ellipsoid definitions, CRS metadata, coordinate transformations, projection forward/inverse operations, and transformation pipelines. Transformations must report unsupported domains rather than manufacturing coordinates.
 
-### Phase 3 — WebGPU paint backend
+### Geometry
+Owns point, line, ring, polygon and collection models plus geometry-level validation and operations. It distinguishes structural validity from topological validity.
 
-- WGSL ports of line, area, icon, mesh techniques (clean-room shader text under `earth` names)
-- JS-side buffer layout + batching matching CrossJS buffer ownership rules
-- Feature-detect `navigator.gpu`; skip tests when unavailable
+### Discretization
+Owns approximation of continuous curves and boundaries into finite coordinate sequences. Its contract makes error tolerance, maximum segment length, recursion/iteration limits and discontinuity policy explicit.
 
-### Phase 4 — Map/scene/terrain
+### Tessellation
+Owns conversion from supported polygonal or path geometry into indexed mesh data. It reports unsupported or invalid inputs and documents hole, winding and degeneracy handling.
 
-- Camera, layer paint order, light
-- Optional terrain elevation and tile pipelines
+### Spatial
+Owns bounding volumes, intersection predicates, spatial indexes and query result semantics. Indexes state whether they are static, incrementally mutable or rebuilt from snapshots.
 
-### Phase 5 — WASM acceleration (optional)
+### Scene
+Owns scene composition, camera/view state, layers and feature visibility. It does not own file decoding or backend-specific GPU resources.
 
-- Only after Phase 1–2 have stable tests: compile **our** C or Rust reimplementation (not the original tree) to WASM for hot loops
+### Rendering
+Owns backend-neutral render descriptions, render scheduling, resource lifetime and provider dispatch. WebGPU is a provider, not a required dependency of the scene model.
 
-## CrossJS integration rules
+### Terrain
+Owns elevation sampling, terrain surface representation, tile addressing and level-of-detail selection. Vertical datum and no-data behaviour must be explicit.
 
-- **Layer:** domain-adapters (see interoperability architecture)
-- **Maturity:** start `planned` → `partial` with tested surfaces listed explicitly
-- **Interop kinds:** `data-format-memory-interoperability`, `optional-external-runtime-adapter` only if a host GPU/WASM runtime is required; pure JS paths are `native-crossjs`
-- **Memory:** use CrossJS NumericStorage / typed-array ownership vocabulary for vertex buffers
-- **Agents:** implement on shared development branch; humans approve scope and production merge
+### IO
+Owns streaming data sources, parsers, serializers and format capability negotiation. Format support is registered and testable independently.
 
-## Suggested registry-style milestones
+## Implementation sequence
 
-| ID | Title | Depends |
-|----|-------|--------|
-| EARTH-000 | Scaffold `src/earth` + docs + capability probe | — |
-| EARTH-001 | Geodesy projection set + ellipsoid tests | EARTH-000 |
-| EARTH-002 | Line discretizer (meridian + border) | EARTH-001 |
-| EARTH-003 | Tessellation policy + fill triangulate | EARTH-002 |
-| EARTH-010 | WebGPU device bootstrap + hello triangle in earth | EARTH-000 |
-| EARTH-011 | WebGPU line technique | EARTH-003, EARTH-010 |
-| EARTH-012 | WebGPU area/mesh techniques | EARTH-011 |
-| EARTH-020 | Map camera + layer paint order | EARTH-012 |
+1. Finalise the shared core and geodesy contracts.
+2. Implement and test the pure-JavaScript geodesy and geometry baseline.
+3. Add discretization and tessellation contracts and reference implementations.
+4. Add spatial indexes and query semantics.
+5. Compose scene and terrain models.
+6. Define backend-neutral rendering contracts and only then implement optional GPU providers.
+7. Add format-specific IO providers as independent milestones.
 
-## Risk notes
+The order is a dependency-aware starting point, not a requirement to build the entire engine before useful components can ship.
 
-- **Scope size:** Photon is ~1.6k files; port is multi-milestone, not a single PR.
-- **Shader dialect:** GLES GLSL → WGSL is a rewrite, not a copy-paste.
-- **API expectation:** Users must not expect LuciadRIA drop-in behavior.
-- **License hygiene:** Keep attribution files as required by the lawful license; do not reintroduce C++ sources into the JS tree.
+## Open design questions
 
-## Immediate next implementation step
+- Which CRS metadata subset is required for the first stable release?
+- Which geometry mutability model offers the clearest ownership guarantees?
+- Should coordinate arrays be represented by tuples, typed views, or both?
+- Which projection families are required by the first real workflows?
+- What are the initial topology validity and repair guarantees?
+- Which terrain addressing and vertical-reference model should be the first supported baseline?
+- Which render resources are owned by Earth versus supplied by the host application?
 
-EARTH-000: add `src/earth` shell (CJS/ESM), `types/earth.d.ts` stub, capability probe (`hasWebGPU`, `backends: ['js']`), and wire a minimal test so CI can track the module without claiming geodesy parity.
+These questions should be resolved through small contract drafts and executable tests, not by prematurely freezing implementation details.
