@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:17:11.755Z",
+  "generatedAt": "2027-01-01T22:17:59.293Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "52a627722ec2bf617a1307400ccd2405e1c0c386",
@@ -998,7 +998,21 @@
       "bytes": 33497,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements Node Buffer construction, encodings, numeric accessors and Buffer-specific behavior over typed arrays and shared byte helpers.",
+      "confidence": "High. Keep Node Buffer observable semantics distinct from foundation storage semantics.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/node/canvas/build.cjs",
@@ -2803,7 +2817,22 @@
       "bytes": 166,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "targetOwnerDecision": "compat surface delegated to env native OS provider | Split: Node OS facade in compat over env; browser placeholders in compat",
+      "targetLayers": [
+        "compat",
+        "env"
+      ],
+      "targetLayer": null,
+      "responsibility": "Directly re-exports node:os and explicitly avoids synthesizing machine information. | Node passthrough returns actual host OS facts; browser module returns neutral sentinels (unknown arch, empty host, zero memory/CPU, fixed browser platform).",
+      "confidence": "High. Host facts and OS capabilities must originate from the actual host. | High. Browser sentinels are deliberately non-factual; APIs consuming them must not mistake them for real OS telemetry or hardware capability.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/node/path-browser.cjs",
@@ -3544,7 +3573,22 @@
       "bytes": 5366,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "targetOwnerDecision": "Split: compat Node timers API, env host scheduler/clock",
+      "targetLayers": [
+        "compat",
+        "env"
+      ],
+      "targetLayer": null,
+      "responsibility": "Uses global host timers, maps immediate scheduling to timeout where unavailable, and supplies abortable promise delay/interval helpers.",
+      "confidence": "Medium. Browser handles do not support Node ref/unref/refresh semantics; scheduling order, abort races and ESM/CJS parity require conformance.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/node/tls-browser.cjs",
@@ -4094,7 +4138,21 @@
       "bytes": 28767,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "shared candidate",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides generic iterable/array helpers and depends on the generic collections module.",
+      "confidence": "Medium. Keep generic helpers out of numerical array semantics; review exported names for domain-specific behavior.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/async.cjs",
@@ -4128,7 +4186,21 @@
       "bytes": 2535,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "shared candidate",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides generic promise aggregation, sleep, retry and timeout helpers.",
+      "confidence": "Medium. Timer and AbortSignal behavior are host capabilities; helpers should accept/inject them without importing a platform layer.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/audio.js",
@@ -4988,7 +5060,21 @@
       "bytes": 2658,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements a bounded LRU cache using Map insertion order and a generic eviction callback.",
+      "confidence": "High. Confirm the shared error dependency remains layerless.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/collections.cjs",
@@ -5022,7 +5108,21 @@
       "bytes": 7628,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "shared candidate",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides generic ArrayList/Map/Set-style collection abstractions without domain semantics.",
+      "confidence": "Medium. Reconcile with the planned HAMT/RRB-tree/trie collection contracts; avoid prematurely freezing public structure.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/column.cjs",
@@ -5056,7 +5156,21 @@
       "bytes": 7227,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Implements nullable/missing-aware typed column behavior and composes NumericStorage, NDArray and dtype.",
+      "confidence": "High. Preserve separate logical null/missing semantics and physical storage.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/crypto.cjs",
@@ -5125,7 +5239,21 @@
       "bytes": 4683,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "shared candidate",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides generic Date coercion, comparison, day/week boundaries and calendar helpers.",
+      "confidence": "Medium. Clarify timezone/local-calendar semantics and avoid domain-specific temporal types.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/destructible.cjs",
@@ -5175,7 +5303,21 @@
       "bytes": 7074,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Defines numeric and logical dtype metadata, typed-array recognition, promotion and casting primitives consumed by storage and arrays.",
+      "confidence": "High. Reconcile all ESM/generated variants and declarations before migration.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/errors.cjs",
@@ -5209,7 +5351,21 @@
       "bytes": 3772,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "shared candidate",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Defines structured CrossJS error classes and stable codes used across public utilities.",
+      "confidence": "Medium. Decide which error taxonomy is universal shared vocabulary versus foundation/domain-specific errors.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/export-map.cjs",
@@ -5251,7 +5407,21 @@
       "bytes": 3141,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements host-neutral function helpers (identity, curry, memoization and related utilities).",
+      "confidence": "High for layerless placement; review dependencies such as LRUCache for any cross-layer leakage.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/geodesy.cjs",
@@ -5285,7 +5455,21 @@
       "bytes": 24687,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Defines ellipsoid, coordinate-reference metadata, geodesy/projection and WKT semantics without external runtime dependency.",
+      "confidence": "High. Existing CRS/projection coverage remains limited; do not infer full GIS compatibility.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/gpu.cjs",
@@ -6483,7 +6667,21 @@
       "bytes": 25140,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Implements shape, strides, offsets, views, indexing and broadcasting over NumericStorage and dtype contracts.",
+      "confidence": "High. Foundation owns storage mechanics; array semantics remain domain-owned.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/number.cjs",
@@ -6517,7 +6715,21 @@
       "bytes": 1788,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "shared candidate",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides generic scalar-number helpers independent of NDArray/storage.",
+      "confidence": "Medium. Confirm it remains general-purpose and does not become a second numerical-domain contract.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/object.cjs",
@@ -6551,7 +6763,21 @@
       "bytes": 3169,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides generic object path, pick/omit and immutable update helpers.",
+      "confidence": "High. Keep generic object utilities independent of domain records.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/optional-import.cjs",
@@ -7478,7 +7704,21 @@
       "bytes": 5672,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Implements bounded two-dimensional point quadtree semantics and queries.",
+      "confidence": "High. 2D and coordinate-system agnostic; spatial semantics belong to domain.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/random-browser.mjs",
@@ -7529,7 +7769,22 @@
       "bytes": 1945,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "Split: shared deterministic helpers, env secure entropy",
+      "targetLayers": [
+        "shared",
+        "env"
+      ],
+      "targetLayer": null,
+      "responsibility": "Provides random helpers and resolves secure bytes from Web Crypto or Node crypto.",
+      "confidence": "Medium. Separate seeded/pseudo-random algorithms from secure entropy acquisition; never silently downgrade secure randomness.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/rtree.cjs",
@@ -7802,7 +8057,21 @@
       "bytes": 9121,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Implements labeled one-dimensional Series and index-aligned operations using Table and dtype contracts.",
+      "confidence": "High. Keep label alignment semantics out of foundation.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/storage.cjs",
@@ -7836,7 +8105,21 @@
       "bytes": 6284,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Owns typed numerical buffers, copy/borrow, ownership and transfer descriptors; imports dtype primitives.",
+      "confidence": "High. Host/shared memory and future device storage need explicit provider contracts; do not imply device support.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/string.cjs",
@@ -7886,7 +8169,21 @@
       "bytes": 51007,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Implements TableIndex, ValueColumn and Table behavior over columns/storage, including labels and table operations.",
+      "confidence": "High. Review Arrow projection boundaries independently in interoperability.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "sourceEvidence": [
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
     },
     {
       "path": "src/util/timing.cjs",
@@ -13095,6 +13392,34 @@
         "src/es/core-js.mjs"
       ],
       "limitations": "The scoped generator covers src/es/*.cjs except core-js.cjs. CJS implementations were source-inspected and ESM output ownership/provenance mapped to the explicit generator. This is not a full Test262 conformance claim; realm behavior and API edge cases remain tested per module."
+    },
+    "generatedSiblingReview": {
+      "reviewed": 21,
+      "generator": "scripts/generate-esm.cjs",
+      "paths": [
+        "src/node/buffer.mjs",
+        "src/node/os.mjs",
+        "src/node/timers.mjs",
+        "src/util/array.mjs",
+        "src/util/async.mjs",
+        "src/util/cache.mjs",
+        "src/util/collections.mjs",
+        "src/util/column.mjs",
+        "src/util/date.mjs",
+        "src/util/dtype.mjs",
+        "src/util/errors.mjs",
+        "src/util/function.mjs",
+        "src/util/geodesy.mjs",
+        "src/util/nd-array.mjs",
+        "src/util/number.mjs",
+        "src/util/object.mjs",
+        "src/util/quadtree.mjs",
+        "src/util/random.mjs",
+        "src/util/series.mjs",
+        "src/util/storage.mjs",
+        "src/util/table.mjs"
+      ],
+      "limitations": "Only ESM siblings whose CJS source already had a reviewed owner/responsibility record and whose path is explicitly listed in the generator's shared mapping were promoted. No directory-wide or unverified sibling inference was used."
     }
   }
 }
