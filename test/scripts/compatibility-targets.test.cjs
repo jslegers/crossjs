@@ -19,14 +19,11 @@ test('compatibility target profiles have unique IDs and complete metadata',()=>{
   }
 });
 
-test('Luciad server, desktop and browser profiles remain distinct',()=>{
+test('globe and web-map profiles remain distinct',()=>{
   const byId=Object.fromEntries(targets.targets.map(x=>[x.id,x]));
-  assert.notEqual(byId['luciad-fusion'].category,byId['luciad-lightspeed'].category);
-  assert.ok(byId['luciad-fusion'].families.some(x=>/publication|service delivery/i.test(x)));
-  assert.ok(byId['luciad-lightspeed'].families.some(x=>/desktop map|desktop/i.test(x)));
-  assert.ok(byId['luciad-ria']);
   assert.ok(byId['cesiumjs']);
-  assert.ok(byId['luciad-fusion'].risks.some(x=>/not a browser map SDK/i.test(x)));
+  assert.ok(byId['maplibre-gl-js']);
+  assert.notEqual(byId['cesiumjs'].category,byId['maplibre-gl-js'].category);
 });
 
 test('scientific and ML profiles are bounded rather than blanket parity promises',()=>{
@@ -46,10 +43,10 @@ test('cross-language targets are framed as interoperability/reference work',()=>
   }
 });
 
-test('ecosystem landscape includes distinct Luciad, Rust and Java candidates without rankings',()=>{
+test('ecosystem landscape includes Rust and Java candidates without rankings',()=>{
   const byId=Object.fromEntries(landscape.categories.map(x=>[x.id,x]));
   const names=landscape.categories.flatMap(x=>(x.candidates||[]).map(c=>c[0]));
-  for(const name of ['LuciadFusion','LuciadLightspeed','Keras','ndarray','JTS Topology Suite']) assert.ok(names.includes(name),name);
+  for(const name of ['Keras','ndarray','JTS Topology Suite']) assert.ok(names.includes(name),name);
   assert.ok(byId['rust-ecosystem']);
   assert.ok(byId['java-geospatial']);
   assert.match(landscape.ranking_policy,/No ranks or scores/);
