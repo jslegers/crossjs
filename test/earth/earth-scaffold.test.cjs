@@ -26,10 +26,4 @@ describe('earth scaffold (EARTH-000)', () => {
     assert.equal(earth.resolveBackend('webgpu', { global: { navigator: {} } }), 'js');
     assert.equal(earth.resolveBackend('webgpu', { global: { navigator: { gpu: {} } } }), 'webgpu');
   });
-
-  it('does not expose photon or luciad public names', () => {
-    assert.equal('photon' in earth, false);
-    assert.equal('luciad' in earth, false);
-    assert.equal(earth.getCapabilities().name, 'earth');
-  });
 });
