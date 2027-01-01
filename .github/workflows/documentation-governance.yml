@@ -2,18 +2,18 @@ name: Documentation architecture integrity
 on:
   pull_request:
     paths:
-      - "conformance/documentation-registry.json"
-      - "scripts/docs/generate-documentation-architecture.cjs"
-      - "docs/DOCUMENTATION-ARCHITECTURE.md"
-      - "test/scripts/documentation-architecture.test.cjs"
+      - "conformance/documentation-registry.json"\n      - "conformance/documentation-inventory.json"
+      - "scripts/docs/generate-documentation-architecture.cjs"\n      - "scripts/docs/documentation-inventory.cjs"
+      - "docs/DOCUMENTATION-ARCHITECTURE.md"\n      - "docs/DOCUMENTATION-INVENTORY.md"
+      - "test/scripts/documentation-architecture.test.cjs"\n      - "test/scripts/documentation-inventory.test.cjs"
       - ".github/workflows/documentation-governance.yml"
   push:
     branches: [main, "dev/**"]
     paths:
-      - "conformance/documentation-registry.json"
-      - "scripts/docs/generate-documentation-architecture.cjs"
-      - "docs/DOCUMENTATION-ARCHITECTURE.md"
-      - "test/scripts/documentation-architecture.test.cjs"
+      - "conformance/documentation-registry.json"\n      - "conformance/documentation-inventory.json"
+      - "scripts/docs/generate-documentation-architecture.cjs"\n      - "scripts/docs/documentation-inventory.cjs"
+      - "docs/DOCUMENTATION-ARCHITECTURE.md"\n      - "docs/DOCUMENTATION-INVENTORY.md"
+      - "test/scripts/documentation-architecture.test.cjs"\n      - "test/scripts/documentation-inventory.test.cjs"
       - ".github/workflows/documentation-governance.yml"
   workflow_dispatch:
 permissions:
