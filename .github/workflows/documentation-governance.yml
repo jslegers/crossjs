@@ -61,8 +61,9 @@ on:
       - "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md"
       - "conformance/ecosystem-contract-roadmap.json"
       - "conformance/ecosystem-compatibility-contract.json"
+  # Feature branches are validated by pull_request; push checks are reserved for main.
   push:
-    branches: [main, "dev/**"]
+    branches: [main]
     paths:
       - "package.json"
       - "package-lock.json"
