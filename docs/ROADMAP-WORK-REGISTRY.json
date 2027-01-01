@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:33:02.092Z",
+  "updated_at": "2027-01-01T15:40:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -280,7 +280,7 @@
       "id": "DF-001",
       "title": "Inventory DataFrame/Series/index semantics",
       "priority": "P2",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "DATA-004"
       ],
@@ -289,15 +289,30 @@
         "src/util/table.*",
         "src/util/series.*",
         "types/util*.d.ts",
-        "test/util/**"
+        "test/util/**",
+        "docs/DF-001-DATAFRAME-SERIES-INDEX-AUDIT.md",
+        "conformance/df-001-dataframe-series-index-audit.json"
       ],
       "acceptance": [
         "Existing behavior and tested non-parity boundaries are listed.",
         "Candidate contract gaps have concrete source/test evidence.",
         "No broad pandas/Polars parity claim."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "session_id": "chatgpt-df001-20270101-1540",
+        "claimed_at": "2027-01-01T15:40:00.000Z",
+        "heartbeat_at": "2027-01-01T15:40:00.000Z",
+        "expires_at": "2027-01-01T17:10:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Beginning source-backed inventory of Table, Series and TableIndex semantics, including alignment, duplicate labels, index operations, categorical/hierarchical gaps and compatibility mapping to pandas/Polars. Will add ESM/CJS tests for any behavior gaps found and keep draft decisions in a dedicated Markdown/JSON audit while the shared decision log is owned by WEB-001.",
+        "changed_paths": [],
+        "verification": "Pending source and test audit."
+      }
     },
     {
       "id": "GIS-001",
