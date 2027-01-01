@@ -40,10 +40,11 @@ async function verifyPortableSources(): Promise<void> {
   const elevationInfo = await elevation.describe();
   const samples = await elevation.sample([]);
   const tile = await tiles.getTile({ matrixSetId: 'world', matrixId: '0', column: 0, row: 0 });
+  const sceneChildren = await sceneTiles.getChildren(sceneTiles.root.id);
   const sceneContent = await sceneTiles.getContent(sceneTiles.root.id);
   const pointCloudInfo = await pointCloud.describe();
   for await (const chunk of pointCloud.query({ limit: 100 })) void chunk.pointCount;
-  void [rasterInfo, block, elevationInfo, samples, tile, sceneContent, pointCloudInfo, layer.content];
+  void [rasterInfo, block, elevationInfo, samples, tile, sceneChildren, sceneContent, pointCloudInfo, layer.content];
 }
 
 declare const feature: EarthFeature;
