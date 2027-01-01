@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:15:00.000Z",
+  "updated_at": "2027-01-01T19:45:17.194Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2280,6 +2280,85 @@
         "Cross-domain GIS/visualization examples compose without dependency cycles or semantic duplication."
       ],
       "lease": null
+    },
+    {
+      "id": "ECO-CONTRACT-003",
+      "title": "Complete ecosystem contract documentation integration and generated ownership",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [
+        "DOC-GOV-003",
+        "ARCH-CONTRACT-001"
+      ],
+      "scope": "Integrate the proposed ecosystem compatibility contract and adoption roadmap into CrossJS documentation governance. Register the Markdown and JSON artifacts with unambiguous ownership, regenerate and verify the documentation architecture and inventory, and reconcile the shared roadmap so the required full source-draft review is the immediate next task.",
+      "file_scope": [
+        "conformance/documentation-registry.json",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "conformance/ecosystem-contract-roadmap.json",
+        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md"
+      ],
+      "acceptance": [
+        "All ecosystem contract and roadmap Markdown/JSON artifacts have exactly one appropriate documentation owner.",
+        "Generated documentation architecture and documentation inventory match their authoritative registries.",
+        "The shared work registry includes the documentation integration item and the mandatory immediate follow-on full source-draft review.",
+        "All edits remain on dev/architecture-audit-quality and PR #197; no conflicting active lease is bypassed.",
+        "Exact-head documentation integrity checks are recorded; no unrun or failed check is represented as passing."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-eco-contract-doc-20270101",
+        "claimed_at": "2027-01-01T19:45:17.194Z",
+        "heartbeat_at": "2027-01-01T19:45:17.194Z",
+        "expires_at": "2027-01-01T21:15:17.195Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Integrating ownership and generated documentation; scheduling a complete line-by-line source-draft review as the immediate next work item.",
+        "changed_paths": [
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "conformance/ecosystem-contract-roadmap.json",
+          "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md"
+        ],
+        "verification": "Pending exact-head generated-document and CI validation."
+      }
+    },
+    {
+      "id": "ECO-CONTRACT-REVIEW-001",
+      "title": "Complete full source-draft review immediately after documentation integration",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ECO-CONTRACT-003"
+      ],
+      "scope": "Immediately after ECO-CONTRACT-003 completes, perform a complete review of every file in drafts/session-33a1e866/ecosystem-contract on main. Audit the proposal, machine-readable schema, TypeScript contract, generator and all tests against the adopted CrossJS contract, normative architecture and evidence rules. Record accepted, modified, deferred, rejected and unresolved details, with source evidence, rationale, reservations and concrete alternatives.",
+      "file_scope": [
+        "drafts/session-33a1e866/ecosystem-contract/**",
+        "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md",
+        "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+        "conformance/ecosystem-compatibility-contract.json",
+        "conformance/ecosystem-contract-full-review.json",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Every file in the exact source-draft directory is inspected; no partial or related-material substitute is represented as complete.",
+        "Proposal statements are traced to the adopted CrossJS contract and architecture, with missing/contradictory details identified.",
+        "Generator and profile-validation tests are run or independently assessed; evidence and limitations are explicit.",
+        "Each material detail has a disposition: accepted, accepted-with-modification, deferred, rejected or unresolved.",
+        "Every reservation includes a concrete alternative and rationale.",
+        "Markdown and machine-readable review/decision records are updated together.",
+        "The review starts immediately after ECO-CONTRACT-003 and before the RAPIDS profile/conformance/provider milestones."
+      ],
+      "lease": null,
+      "owner": "Unassigned"
     }
   ]
 }
