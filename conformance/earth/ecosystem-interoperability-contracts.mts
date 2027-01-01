@@ -1,7 +1,7 @@
 import type {
   EarthDataCatalog, EarthDataProvider, EarthElevationSource, EarthFeature,
-  EarthFeatureSource, EarthLayerDescriptor, EarthRasterSource, EarthServiceCatalog,
-  EarthTileSource
+  EarthFeatureSource, EarthLayerDescriptor, EarthPointCloudSource, EarthRasterSource,
+  EarthSceneTileSource, EarthServiceCatalog, EarthTileSource
 } from './ecosystem-interoperability-contracts.js';
 
 declare const catalog: EarthDataCatalog;
