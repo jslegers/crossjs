@@ -115,6 +115,7 @@ export type EarthLayerContent =
   | { readonly kind: 'raster'; readonly source: EarthRasterSource }
   | { readonly kind: 'elevation'; readonly source: EarthElevationSource }
   | { readonly kind: 'tiles'; readonly source: EarthTileSource }
+  | { readonly kind: 'map-image'; readonly source: EarthMapImageSource }
   | { readonly kind: 'scene-tiles'; readonly source: EarthSceneTileSource }
   | { readonly kind: 'point-cloud'; readonly source: EarthPointCloudSource };
 export interface EarthLayerDescriptor { readonly id: EarthLayerId; readonly title: string; readonly visibleByDefault: boolean; readonly content: EarthLayerContent; readonly attribution?: readonly EarthAttribution[]; }
@@ -123,7 +124,7 @@ export interface EarthLayerState { readonly id: EarthLayerId; readonly visible: 
 export interface EarthLayerCollection { list(options?: EarthPageRequest): Promise<EarthPage<EarthLayerDescriptor>>; get(id: EarthLayerId): Promise<EarthLayerDescriptor | undefined>; }
 export interface EarthDataCatalog { list(options?: EarthPageRequest): Promise<EarthPage<EarthResourceMetadata>>; get(id: EarthResourceId, options?: { readonly signal?: AbortSignal }): Promise<EarthResourceMetadata | undefined>; }
 
-export type EarthServiceBindingKind = 'features' | 'raster' | 'elevation' | 'tiles' | 'scene-tiles' | 'point-cloud' | 'metadata';
+export type EarthServiceBindingKind = 'features' | 'raster' | 'elevation' | 'tiles' | 'map-image' | 'scene-tiles' | 'point-cloud' | 'metadata';
 export interface EarthServiceBinding { readonly kind: EarthServiceBindingKind; readonly resourceId: EarthResourceId; readonly mediaTypes: readonly string[]; readonly links: readonly EarthResourceLink[]; }
 export interface EarthServiceDescription extends EarthResourceMetadata { readonly bindings: readonly EarthServiceBinding[]; readonly conformsTo: readonly string[]; }
 /** Optional protocol bridge; deliberately excludes server deployment and administration. */
@@ -134,6 +135,7 @@ export interface EarthDataProvider {
   openRasterSource?(binding: EarthServiceBinding): Promise<EarthRasterSource>;
   openElevationSource?(binding: EarthServiceBinding): Promise<EarthElevationSource>;
   openTileSource?(binding: EarthServiceBinding): Promise<EarthTileSource>;
+  openMapImageSource?(binding: EarthServiceBinding): Promise<EarthMapImageSource>;
   openSceneTileSource?(binding: EarthServiceBinding): Promise<EarthSceneTileSource>;
   openPointCloudSource?(binding: EarthServiceBinding): Promise<EarthPointCloudSource>;
 }
@@ -201,4 +203,25 @@ export interface EarthPointCloudChunk {
 export interface EarthPointCloudSource {
   describe(options?: { readonly signal?: AbortSignal }): Promise<EarthPointCloudDescriptor>;
   query(request?: EarthPointCloudQuery): AsyncIterable<EarthPointCloudChunk>;
+}
+
+/** A protocol-neutral request for a server- or locally-rendered map image. */
+export interface EarthMapImageRequest {
+  readonly bounds: EarthGeometryBounds;
+  readonly width: number;
+  readonly height: number;
+  readonly styleId?: string;
+  readonly time?: string;
+  readonly signal?: AbortSignal;
+}
+export interface EarthMapImagePayload {
+  readonly bounds: EarthGeometryBounds;
+  readonly width: number;
+  readonly height: number;
+  readonly mediaType: string;
+  readonly data: ArrayBuffer | ArrayBufferView;
+  readonly attribution?: readonly EarthAttribution[];
+}
+export interface EarthMapImageSource {
+  render(request: EarthMapImageRequest): Promise<EarthMapImagePayload>;
 }
