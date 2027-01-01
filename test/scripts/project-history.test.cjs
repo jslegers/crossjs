@@ -8,7 +8,7 @@ const { validateSnapshot } = require('../../scripts/docs/project-history/generat
 function fixture() {
   return {
     history: {
-      capture: { commit_history: { total_records: 1, pages: 1 }, pull_request_history: { total_records: 1 } },
+      capture: { commit_history: { total_records: 1, pages: 1 }, pull_request_history: { total_records: 1 }, existing_decision_log: { records: 1 }, audit_catalog: { audits: 1 } },
       historical_phases: [{ id: 'P1', title: 'Phase', evidence: ['PR #1'] }]
     },
     decisions: {
@@ -18,7 +18,9 @@ function fixture() {
     },
     research: { principles: [{ id: 'R1', decision_ref: 'D1' }] },
     commitArchives: [{ records: [{ sha: 'abc', message: 'feat: add X', author: { date: '2027-01-01' } }] }],
-    pullRequestArchive: { records: [{ number: 1 }] }
+    pullRequestArchive: { records: [{ number: 1 }] },
+    decisionLogSnapshot: { snapshot: { records: [{ id: 'LEGACY1' }] } },
+    auditCatalogSnapshot: { snapshot: { audits: [{ id: 'AUDIT1' }] } }
   };
 }
 
