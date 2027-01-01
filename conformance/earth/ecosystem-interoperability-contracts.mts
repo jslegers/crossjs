@@ -3,6 +3,7 @@ import type {
   EarthFeatureSource, EarthLayerDescriptor, EarthMapImageSource, EarthPointCloudSource, EarthRasterSource,
   EarthSceneTileSource, EarthServiceCatalog, EarthTileSource
 } from './ecosystem-interoperability-contracts.js';
+import type { EarthTerrainSource } from './scene-terrain-contracts.js';
 
 declare const catalog: EarthDataCatalog;
 declare const provider: EarthDataProvider;
