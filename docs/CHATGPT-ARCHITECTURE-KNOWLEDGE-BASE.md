@@ -478,3 +478,11 @@ Added the optional { dtype?: SeriesDType } argument to all four arithmetic decla
 The current Series arithmetic declarations return Series<number> for all operations. Runtime uses JavaScript operators and accepts BigInt scalar operands; for compatible BigInt Series values, addition/subtraction/multiplication can preserve BigInt values. String Series addition with another Series can also concatenate values. A single unconditional Series<number> return type therefore does not describe every supported runtime result. Some mixed numeric/BigInt combinations throw native TypeError, and BigInt division has separate dtype-conversion behavior that needs explicit test coverage.
 
 Do not patch this by simply widening everything to any or by narrowing runtime behavior. Audit supported operand combinations and result dtype/value semantics first, then choose precise overloads/conditional types or a narrowly scoped dynamic escape hatch. Tracked as TS-025.
+
+### F-ARCH-025 — NDArray.reverse() missing from TypeScript declarations
+
+**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+
+The runtime NDArray class exposes `reverse(axis = 0)`, implemented as a negative-stride slice view. The public `types/util.d.ts` declaration covered `slice()` but omitted `reverse()`, so a supported runtime method was unavailable to TypeScript consumers. Added `reverse(axis?: number): NDArray` and a positive package-contract fixture assigning `array.reverse(1)` to NDArray. Existing runtime regression coverage already verifies reverse views, negative strides, values and shared-storage behavior; no runtime implementation change was made.
+
+**Verification:** Declaration and fixture were committed on the shared branch and fetched back for inspection. The exact-head TypeScript and full CI gates are pending; no test pass is claimed for this change.
