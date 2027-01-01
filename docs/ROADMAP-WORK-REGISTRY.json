@@ -868,7 +868,7 @@
       "id": "TS-022",
       "title": "Complete declaration-to-runtime signature audit",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "TS-021"
       ],
@@ -878,10 +878,6 @@
         "conformance/typescript-contracts/**",
         "scripts/ci/**",
         "test/lazy-root.test.cjs",
-        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
-        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
-        "docs/TEST-RUN-LEDGER.md",
-        "docs/ROADMAP-WORK-REGISTRY.json",
         "test/util/series.test.mjs"
       ],
       "acceptance": [
@@ -889,10 +885,18 @@
         "Positive and negative fixtures cover corrected signatures.",
         "No runtime behavior is changed solely to satisfy declarations."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-ts022-signature-audit-20270101",
+        "claimed_at": "2027-01-01T18:07:52.962Z",
+        "heartbeat_at": "2027-01-01T18:07:52.965Z",
+        "expires_at": "2027-01-01T20:00:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197
+      },
       "completion": null,
       "progress": {
-        "summary": "Completed a further source-backed pass over root and Series declaration signatures. The prior root capabilities and Series dtype-option corrections are included in exact-head full CI and API accuracy passes. Remaining root module-format differences, dynamic Series result typing and broad any cleanup are explicitly partitioned to TS-024, TS-025 and TS-023 rather than being papered over in a shared declaration.",
+        "summary": "Resumed TS-022 in a non-overlapping implementation scope. Focused work will stay within declaration, TypeScript fixture and runtime-contract test files; shared roadmap/knowledge-base documentation is deferred while ARCH-MIG work is active.",
         "findings": [
           "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
           "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
@@ -932,7 +936,8 @@
           "Re-run exact-head CI after any declaration or fixture changes and record the exact SHA."
         ]
       },
-      "note": "Previous lease expired at 2027-01-01T06:50:00Z without renewal; released for safe re-claim under ROADMAP-WORKFLOW.md. No completion is implied."
+      "note": "Previous lease expired at 2027-01-01T06:50:00Z without renewal; released for safe re-claim under ROADMAP-WORKFLOW.md. No completion is implied.",
+      "owner": "ChatGPT"
     },
     {
       "id": "TS-023",
