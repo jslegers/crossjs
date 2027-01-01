@@ -14,7 +14,7 @@ if (requestedFiles.length) {
   var seen = new Set();
   for (var requested of requestedFiles) {
     var normalized = String(requested).replace(/\\/g, '/');
-    if (!/^test\/util\/.+\.test\.(?:cjs|mjs)$/.test(normalized)) {
+    if (!/^test\/util\/[^/]+\.test\.(?:cjs|mjs)$/.test(normalized)) {
       process.stderr.write('Unsupported utility test path: ' + requested + '\n');
       process.exitCode = 1;
       process.exit();
