@@ -34,7 +34,8 @@
     "externalPeerDependencies": 2,
     "internalizedPeerCandidates": 2,
     "vendorIncludedByPackageAllowlist": true,
-    "structuralErrors": 0
+    "structuralErrors": 0,
+    "unregisteredVendorDependencyClosurePackages": 2
   },
   "publication": {
     "vendorIncludedByPackageAllowlist": true,
@@ -56,7 +57,36 @@
         "installedPackageVersion": "2.1.40",
         "packageLicense": "MIT",
         "packageRepository": "git+https://github.com/webqit/realdom.git",
-        "lockVersion": "2.1.40"
+        "lockVersion": "2.1.40",
+        "dependencyClosure": [
+          {
+            "name": "@webqit/realdom",
+            "version": "2.1.40",
+            "license": "MIT",
+            "repository": "git+https://github.com/webqit/realdom.git",
+            "lockIntegrity": "sha512-eDxUPQAJA3h3e1LfyrOrLQI1eM1p5g47dQuww0CFDgXv6tF9ZUQ9H8nJpT7K/kFxoIDHrs5rlk4bC73OrAmEmQ==",
+            "manifestRecordPresent": false,
+            "manifestStatus": null
+          },
+          {
+            "name": "@webqit/observer",
+            "version": "3.8.22",
+            "license": "MIT",
+            "repository": "git+https://github.com/webqit/observer.git",
+            "lockIntegrity": "sha512-zBifzm0S/4395qEE5RDAOTHrIiQxVvxqec1O1w8D3Zz1E++oHEKtTDs1gVkJLFstQZGyKekxKKY3DCSf4e4IKQ==",
+            "manifestRecordPresent": true,
+            "manifestStatus": "vendored-npm"
+          },
+          {
+            "name": "@webqit/util",
+            "version": "0.8.19",
+            "license": "MIT",
+            "repository": "git+https://github.com/webqit/util.git",
+            "lockIntegrity": "sha512-mQt4a+Yui3VpcW/0OXzWMEqOoiRIyMeGpgZsYaGAxE02Upk3dkIhk028/PnoGRHPidonyHwarM/yrCy4gow+8w==",
+            "manifestRecordPresent": false,
+            "manifestStatus": null
+          }
+        ]
       },
       {
         "path": "src/web/http-adapters.js",
@@ -71,7 +101,18 @@
         "installedPackageVersion": null,
         "packageLicense": null,
         "packageRepository": null,
-        "lockVersion": null
+        "lockVersion": null,
+        "dependencyClosure": [
+          {
+            "name": "undici",
+            "version": null,
+            "license": null,
+            "repository": null,
+            "lockIntegrity": null,
+            "manifestRecordPresent": true,
+            "manifestStatus": "vendored-and-loaded"
+          }
+        ]
       }
     ],
     "unregisteredVendorReferences": [
@@ -96,6 +137,26 @@
       "The scan finds literal vendor/node_modules text in JavaScript and TypeScript source; it does not prove runtime reachability.",
       "Computed loaders without a literal path require separate dependency-graph or manual evidence.",
       "A clean scan is not proof that no external JavaScript runtime dependency exists."
+    ],
+    "unregisteredVendorPackages": [
+      {
+        "name": "@webqit/realdom",
+        "version": "2.1.40",
+        "license": "MIT",
+        "repository": "git+https://github.com/webqit/realdom.git",
+        "lockIntegrity": "sha512-eDxUPQAJA3h3e1LfyrOrLQI1eM1p5g47dQuww0CFDgXv6tF9ZUQ9H8nJpT7K/kFxoIDHrs5rlk4bC73OrAmEmQ==",
+        "manifestRecordPresent": false,
+        "manifestStatus": null
+      },
+      {
+        "name": "@webqit/util",
+        "version": "0.8.19",
+        "license": "MIT",
+        "repository": "git+https://github.com/webqit/util.git",
+        "lockIntegrity": "sha512-mQt4a+Yui3VpcW/0OXzWMEqOoiRIyMeGpgZsYaGAxE02Upk3dkIhk028/PnoGRHPidonyHwarM/yrCy4gow+8w==",
+        "manifestRecordPresent": false,
+        "manifestStatus": null
+      }
     ]
   },
   "undici": {
