@@ -56,7 +56,7 @@ class BitSet {
     this.size = size; this._words = words ? words.slice() : new Uint32Array(n); this._clearUnused();
   }
   static allocate(size, fill = false) { const x = new BitSet(size); if (fill) x.fill(); return x; }
-  _index(i) { if (!Number.isSafeInteger(i) || i < 0 || i >= this.size) throw new RangeError('bit index out of bounds'); return [i >>> 5, i & 31]; }
+  _index(i) { if (!Number.isSafeInteger(i) || i < 0 || i >= this.size) throw new RangeError('bit index out of bounds'); return [Math.floor(i / 32), i % 32]; }
   _clearUnused() { const n = this.size & 31; if (n && this._words.length) this._words[this._words.length - 1] &= (2 ** n - 1) >>> 0; }
   get(i) { const [w, b] = this._index(i); return ((this._words[w] >>> b) & 1) !== 0; }
   set(i, value = true) { const [w, b] = this._index(i), mask = (1 << b) >>> 0; if (value) this._words[w] |= mask; else this._words[w] &= ~mask; return this; }
@@ -69,7 +69,7 @@ class BitSet {
   xor(x) { return this._combine(x, (a, b) => a ^ b); }
   not() { const x = this.clone(); for (let i = 0; i < x._words.length; i++) x._words[i] = ~x._words[i]; x._clearUnused(); return x; }
   toUint32Array() { return this._words.slice(); }
-  toUint8Array() { const out = new Uint8Array(Math.ceil(this.size / 8)); for (let i = 0; i < this.size; i++) if (this.get(i)) out[i >>> 3] |= 1 << (i & 7); return out; }
+  toUint8Array() { const out = new Uint8Array(Math.ceil(this.size / 8)); for (let i = 0; i < this.size; i++) if (this.get(i)) out[Math.floor(i / 8)] |= 1 << (i % 8); return out; }
 }
 class Range {
   constructor(start, stop, step = 1) { if (![start, stop, step].every(Number.isSafeInteger) || step === 0) throw new TypeError('Range requires safe integer bounds and non-zero step'); this.start = start; this.stop = stop; this.step = step; Object.freeze(this); }

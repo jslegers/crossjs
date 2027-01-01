@@ -29,7 +29,7 @@ import ____webgpu from './webgpu.mjs';
 import ____gpu from './gpu.mjs';
 const module = { exports: {} };
 (function (module, exports) {
-module.exports={...____errors,...____cache,...____timing,...____function,...____object,...____number,...____string,...____array,...____nd_array,...____table,...____series,...____quadtree,...____rtree,...____packed_rtree,...____async,...____when,...____date,...____random,...____crypto,...____bytes,...____protobufjs,...____io_index,...____collections,...____primitives_index,...____traits,...____webgpu,...____gpu};
+module.exports={...____errors,...____cache,...____timing,...____function,...____object,...____number,...____string,...____array,...____nd_array,...____table,...____series,...____quadtree,...____rtree,...____packed_rtree,...____async,...____when,...____date,...____random,...____crypto,...____bytes,...____protobufjs,...____io_index,...____primitives_index,...____collections,...____traits,...____webgpu,...____gpu};
 })(module, module.exports);
 
 export default module.exports;
