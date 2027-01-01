@@ -45,7 +45,6 @@ This registry makes documentation ownership explicit. Machine-readable records a
 | DOC-MIGRATION-STATUS-001 | Migration and documentation status report | human_authored_with_machine_references | human_authored_summary | docs/ARCHITECTURE-MIGRATION-PLAN.md<br>docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md<br>docs/ROADMAP-WORK-REGISTRY.json<br>docs/AUDIT-AND-TESTING-STRATEGY.md | docs/MIGRATION-AND-DOCUMENTATION-STATUS.md | — |
 | DOC-HYPARAM-001 | Hyparam ecosystem research | human_authored_with_machine_references | human_authored_summary | docs/HYPARAM-ECOSYSTEM-RESEARCH.md<br>docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md<br>conformance/compatibility-targets.json | docs/HYPARAM-ECOSYSTEM-RESEARCH.md | — |
 | DOC-WEBXR-001 | WebXR and 3D ecosystem research | human_authored_with_machine_references | human_authored_summary | docs/WEBXR-ECOSYSTEM-RESEARCH.md<br>docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md<br>conformance/compatibility-targets.json | docs/WEBXR-ECOSYSTEM-RESEARCH.md | — |
-
 | DOC-REL-STATUS-001 | Roadmap-derived release version and maturity metadata | machine_registry | machine_source_manual_markdown_sync | conformance/release-policy.json<br>docs/ROADMAP-WORK-REGISTRY.json<br>README.md | package.json<br>package-lock.json | scripts/update-release-status.cjs |
 
 ## Required update lifecycle
