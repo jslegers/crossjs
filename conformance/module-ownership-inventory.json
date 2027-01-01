@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-01T23:52:48.817Z",
+  "generatedAt": "2027-01-01T23:53:29.583Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
@@ -14280,15 +14280,23 @@
       "targetLayer": "interoperability",
       "responsibility": "Provides the browser ESM ProtobufJS namespace wrapper over the full browser-safe protobuf.js graph.",
       "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-util-aggregate-consumer-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs.browser.mjs",
-        "src/util/protobufjs/index.browser.mjs",
-        "src/util/protobufjs/browser/full.mjs",
+        "src/util/index.cjs",
+        "src/util/index.mjs",
+        "src/util/protobufjs/index.cjs",
+        "src/util/protobufjs/index.mjs",
+        "scripts/generate-esm.cjs",
+        "scripts/build-protobufjs.mjs",
         "package.json"
       ],
-      "generatedSourceOutputRelationship": "Browser-specific ESM aggregate over the internalized protobuf.js browser build.",
-      "note": "Browser interop wrapper; avoid Node createRequire and preserve browser build feature coverage."
+      "generatedSourceOutputRelationship": "Browser aggregate wrapper generated from the shared protobuf.js browser graph; imports the generated browser entrypoint.",
+      "note": "Browser interop wrapper; avoid Node createRequire and preserve browser build feature coverage.",
+      "consumers": "Public CrossJS utility namespace aggregate in src/util/index.cjs and src/util/index.mjs; the namespace exposes the protobufjs member and delegates to the dedicated protobuf.js package entrypoint.",
+      "publicExposure": "Public member `protobufjs` of the crossjs/util aggregate; not a separate `crossjs/util/protobufjs` package subpath at this wrapper level.",
+      "hostPlatform": "Browser ESM aggregate adapter importing the generated src/util/protobufjs/index.browser.mjs bundle.",
+      "vendorProvenanceLicense": "CrossJS-owned public namespace wrapper over internalized protobuf.js implementation; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved."
     },
     {
       "path": "src/util/protobufjs.cjs",
@@ -14305,14 +14313,23 @@
       "targetLayer": "interoperability",
       "responsibility": "Provides the public CommonJS ProtobufJS-compatible Protocol Buffers namespace wrapper.",
       "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-util-aggregate-consumer-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs.cjs",
+        "src/util/index.cjs",
+        "src/util/index.mjs",
         "src/util/protobufjs/index.cjs",
+        "src/util/protobufjs/index.mjs",
+        "scripts/generate-esm.cjs",
+        "scripts/build-protobufjs.mjs",
         "package.json"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS public wrapper over the internalized protobuf.js runtime.",
-      "note": "Preserve protobuf.js upstream BSD license and separate Long/protojson notices."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS public utility namespace wrapper; delegates to the dedicated protobuf.js entrypoint.",
+      "note": "Preserve protobuf.js upstream BSD license and separate Long/protojson notices.",
+      "consumers": "Public CrossJS utility namespace aggregate in src/util/index.cjs and src/util/index.mjs; the namespace exposes the protobufjs member and delegates to the dedicated protobuf.js package entrypoint.",
+      "publicExposure": "Public member `protobufjs` of the crossjs/util aggregate; not a separate `crossjs/util/protobufjs` package subpath at this wrapper level.",
+      "hostPlatform": "Node CommonJS aggregate wrapper; delegates to src/util/protobufjs/index.cjs.",
+      "vendorProvenanceLicense": "CrossJS-owned public namespace wrapper over internalized protobuf.js implementation; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved."
     },
     {
       "path": "src/util/protobufjs.mjs",
@@ -14329,15 +14346,23 @@
       "targetLayer": "interoperability",
       "responsibility": "Provides the generated ESM public ProtobufJS-compatible Protocol Buffers namespace wrapper.",
       "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-util-aggregate-consumer-and-build-boundary-reviewed",
       "sourceEvidence": [
-        "src/util/protobufjs.cjs",
         "src/util/protobufjs.mjs",
+        "src/util/index.cjs",
+        "src/util/index.mjs",
+        "src/util/protobufjs/index.cjs",
+        "src/util/protobufjs/index.mjs",
         "scripts/generate-esm.cjs",
-        "src/util/protobufjs/index.mjs"
+        "scripts/build-protobufjs.mjs",
+        "package.json"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling of protobufjs.cjs by scripts/generate-esm.cjs.",
-      "note": "Generated interop wrapper; preserve CJS/ESM public namespace parity."
+      "generatedSourceOutputRelationship": "Generated ESM wrapper from src/util/protobufjs.cjs by scripts/generate-esm.cjs; do not treat as an independent semantic implementation.",
+      "note": "Generated interop wrapper; preserve CJS/ESM public namespace parity.",
+      "consumers": "Public CrossJS utility namespace aggregate in src/util/index.cjs and src/util/index.mjs; the namespace exposes the protobufjs member and delegates to the dedicated protobuf.js package entrypoint.",
+      "publicExposure": "Public member `protobufjs` of the crossjs/util aggregate; not a separate `crossjs/util/protobufjs` package subpath at this wrapper level.",
+      "hostPlatform": "Node ESM aggregate wrapper generated from the CommonJS namespace by scripts/generate-esm.cjs; its underlying protobuf.js entrypoint is Node-specific.",
+      "vendorProvenanceLicense": "CrossJS-owned public namespace wrapper over internalized protobuf.js implementation; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved."
     },
     {
       "path": "src/util/protobufjs/debug.browser.mjs",
@@ -30192,7 +30217,7 @@
       ],
       "limitations": "The full Protocol Buffers reflection/encode/decode/descriptor/JSON/text-format source closure is classified as interop. Exact upstream source tag/commit, package version, dependency closure and complete per-file tests remain unresolved provenance evidence.",
       "fieldReconciliation": {
-        "reviewed": 97,
+        "reviewed": 78,
         "fields": [
           "consumers",
           "publicExposure",
@@ -30206,7 +30231,8 @@
           "src/util/protobufjs/upstream/LICENSE",
           "scripts/build-protobufjs.mjs"
         ],
-        "limitations": "All 97 executable runtime files in the protobuf.js integration are now reconciled at source, public conditional-export, host and license boundary level. Exact upstream tag/version/commit remains unresolved; direct intra-upstream import edges and format-specific conformance remain separate acceptance."
+        "limitations": "All 78 executable runtime modules across the dedicated protobuf.js tree and public util aggregate wrappers are reconciled at source, public conditional-export, host and license boundary level. Declaration-only files are counted as supporting artifacts. Exact upstream tag/version/commit remains unresolved; direct intra-upstream import edges and format-specific conformance remain separate acceptance.",
+        "supportingDeclarationArtifacts": 22
       }
     },
     "mlModuleReview": {
