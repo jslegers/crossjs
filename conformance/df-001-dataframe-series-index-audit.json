@@ -65,15 +65,16 @@
         "groupBy returns an array of key/Table groups; aggregate materializes a new Table with a default index rather than a hierarchical grouped index.",
         "No categorical dtype, MultiIndex, pivot/unstack/stack, resample, rolling/window, as-of join or query expression engine is evidenced.",
         "Table._columns is an underscore-prefixed but externally reachable Map; the Table object does not freeze this Map.",
-        "CSV is a lossy text projection: null and missing both serialize as blank, blank input becomes null, and index/type metadata are not preserved."
+        "CSV is a lossy text projection: null and missing both serialize as blank, blank input becomes null, and index/type metadata are not preserved.",
+        "Column currently imports NDArray and therefore cannot be placed in foundation unchanged if NDArray remains domain-owned; split low-level storage/mask primitives from the Column semantic facade or keep Column in domain."
       ],
       "architecture_candidates": {
         "foundation": [
-          "columnar value storage and TableColumn structural contract",
-          "nullable/missing value metadata"
+          "NumericStorage/dtype and reusable low-level nullable/missing mask/buffer primitives (if separated from Column)"
         ],
         "domain": [
-          "eager table operations, joins, grouping and label semantics"
+          "Column/ValueColumn semantic objects",
+          "Table operations, joins, grouping and label semantics"
         ],
         "interoperability": [
           "CSV and Arrow projections"
@@ -105,9 +106,11 @@
       ],
       "architecture_candidates": {
         "foundation": [
-          "Column/ValueColumn and index primitives"
+          "low-level column storage/mask primitives",
+          "generic ordered-label primitives"
         ],
         "domain": [
+          "Column/ValueColumn and Series semantic objects",
           "Series label alignment and arithmetic semantics"
         ],
         "ecosystems": [
