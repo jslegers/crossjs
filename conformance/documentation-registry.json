@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:09:00.000Z",
+  "updated_at": "2027-01-01T18:12:00.000Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -134,7 +134,8 @@
       "source_paths": [
         "conformance/audit-catalog.json",
         "conformance/data-*-audit.json",
-        "conformance/ml-*-audit.json"
+        "conformance/ml-*-audit.json",
+        "test/scripts/ml-audit-evidence.test.cjs"
       ],
       "output_paths": [
         "docs/AUDIT-AND-TESTING-STRATEGY.md",
@@ -604,39 +605,6 @@
         "npm run test:traceability"
       ],
       "notes": "First-draft inventory. ML Tensor/Compute modules are intentionally owned by the separate ML-001 workstream; SciPy targets remain submodule-scoped."
-    },
-    {
-      "id": "DOC-ML-001",
-      "title": "Tensor and compute execution audit",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "src/util/ml/**",
-        "types/util-tensor.d.ts",
-        "types/util-tensor-runtime.d.ts",
-        "types/util-compute.d.ts",
-        "types/util-ml.d.ts",
-        "test/util/ml-tensor.test.mjs",
-        "test/util/ml-compute.test.mjs",
-        "test/util/ml-tensor-worker.test.mjs",
-        "test/util/ml-transformers-js-optional.test.mjs",
-        "test/util/ml-transformersjs-runtime.test.mjs",
-        "test/util/tensor-interoperability-conformance.test.mjs",
-        "test/scripts/ml-audit-evidence.test.cjs",
-        "scripts/build-util-vendor.cjs",
-        "package.json"
-      ],
-      "output_paths": [
-        "conformance/ml-001-tensor-compute-audit.json",
-        "docs/ML-001-TENSOR-COMPUTE-AUDIT.md"
-      ],
-      "generator": "Evidence-backed manual synthesis; structured audit JSON is the machine-readable record",
-      "update_trigger": "Update when Tensor, ComputeRegistry, tensor interchange, Transformers.js adapters, ML helper internalization, declarations or focused tests change.",
-      "validation": [
-        "node --test test/scripts/ml-audit-evidence.test.cjs",
-        "node --test test/util/ml-tensor.test.mjs test/util/ml-compute.test.mjs test/util/ml-tensor-worker.test.mjs test/util/ml-transformers-js-optional.test.mjs test/util/ml-transformersjs-runtime.test.mjs test/util/tensor-interoperability-conformance.test.mjs"
-      ],
-      "notes": "First-draft ML contract audit. Tensor is CPU-only and not wired to ComputeRegistry; selected upstream helper subsets do not imply full TensorFlow.js/Transformers.js parity."
     }
   ],
   "known_gaps": [
