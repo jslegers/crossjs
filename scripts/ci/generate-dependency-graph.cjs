@@ -193,6 +193,8 @@ function buildGraph({ files, metafile, sources, packageJson }) {
   const fileSet = new Set(files);
   const nodes = files.map(file => ({ path: file, platform: platformOf(file), vendor: isVendor(file),
     generated: generatedMarker(sources.get(file) || '') || GENERATED_TARGETS.has(file) }));
+  for (const [file, generator] of GENERATED_TARGETS) if (!fileSet.has(file))
+    nodes.push({ path: file, platform: platformOf(file), vendor: isVendor(file), generated: true, generator });
   const edges = [], unresolved = [];
   for (const [from, input] of Object.entries(metafile.inputs || {})) {
     for (const item of input.imports || []) {
@@ -241,7 +243,7 @@ async function generate(root = ROOT) {
   const files = trackedJavaScriptFiles(root);
   const sources = new Map(files.map(file => [file, fs.readFileSync(path.join(root, file), 'utf8')]));
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-  const entryPoints = files.map(file => path.join(root, file));
+  const entryPoints = Object.fromEntries(files.map((file, index) => ['entry-' + index, path.join(root, file)]));
   const result = await esbuild.build({ absWorkingDir: root, entryPoints, bundle: true, external: ['*'],
     outdir: path.join(os.tmpdir(), 'crossjs-dependency-graph'), write: false, metafile: true,
     platform: 'neutral', format: 'esm', logLevel: 'silent', legalComments: 'none' });
