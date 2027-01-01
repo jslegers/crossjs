@@ -1087,7 +1087,7 @@ CrossJS no longer loads external Undici JavaScript at runtime.
 
 ```
 @deprecated Compatibility aliases for the former bundled Undici adapter.
-Install "undici" as an optional dependency to use the Node fallback.
+CrossJS no longer loads external Undici JavaScript at runtime.
 /
 ```
 
@@ -1400,7 +1400,7 @@ WebSocket resolution — host-native provider only.
 
 ```
 @module websocket
-WebSocket resolution — native first, vendored Undici fallback on supported Node versions.
+WebSocket resolution — host-native provider only.
 /
 ```
 
