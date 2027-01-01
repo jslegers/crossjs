@@ -682,7 +682,7 @@
     {
       "id": "DOC-PHYS-001",
       "title": "Physics domain architecture and engine research",
-      "authority": "human_authored_research_with_machine_profiles",
+      "authority": "human_authored_with_machine_references",
       "source_paths": [
         "conformance/compatibility-targets.json",
         "conformance/architecture-migration-plan.json",
@@ -696,7 +696,7 @@
         "JSON parse and roadmap schema validation",
         "Physics target/profile and architecture review"
       ],
-      "status": "first_draft_research",
+      "status": "human_authored_summary",
       "update_trigger": "Every physics domain contract, solver taxonomy, target profile, license/provenance finding or milestone change."
     }
   ],
