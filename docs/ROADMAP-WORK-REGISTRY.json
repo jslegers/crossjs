@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:58:00.000Z",
+  "updated_at": "2027-01-01T12:05:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -352,7 +352,7 @@
         "DATA-004",
         "MID-001"
       ],
-      "scope": "Exploratory draft of language-neutral primitive types and core operations: algebraic values, memory spans/byte views, bitsets/validity maps, ranges/slices, checked numeric operations, ordered records/collections and structural iteration/conversion/capability protocols. Draft-first; not a v1.0.0 freeze. Provider-dependent types without a sound representation or consumer remain documented proposals rather than placeholders. Reconcile with bottom-up DATA audits and MID-001 before promoting any contract to stable. Include generated CJS/ESM utility export integration and the linked Markdown/JSON decision log; declarations remain separately coordinated with TS-022.",
+      "scope": "Exploratory draft of language-neutral primitive types and core operations: algebraic values, memory spans/byte views, bitsets/validity maps, ranges/slices, checked numeric operations, ordered records/collections and structural iteration/conversion/capability protocols. Draft-first; not a v1.0.0 freeze. Provider-dependent types without a sound representation or consumer remain documented proposals rather than placeholders. Reconcile with bottom-up DATA audits and MID-001 before promoting any contract to stable. Include generated CJS/ESM utility export integration and the linked Markdown/JSON decision log; declarations remain separately coordinated with TS-022. Root util declarations are included now that the stale TS-022 lease was safely released; preserve any existing uncommitted TS-022 work by checking the branch before editing.",
       "file_scope": [
         "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
         "src/util/primitives/**",
@@ -366,7 +366,8 @@
         "src/util/primitives/index.mjs",
         "package.json",
         "test/util/primitives.test.mjs",
-        "docs/API.md"
+        "docs/API.md",
+        "types/util.d.ts"
       ],
       "acceptance": [
         "Working draft implementation with focused tests; TypeScript declaration and export integration are separately scoped after TS-022 releases or narrows its types/** claim.",
@@ -576,7 +577,7 @@
       "id": "TS-022",
       "title": "Complete declaration-to-runtime signature audit",
       "priority": "P1",
-      "status": "claimed",
+      "status": "available",
       "depends_on": [
         "TS-021"
       ],
@@ -597,15 +598,7 @@
         "Positive and negative fixtures cover corrected signatures.",
         "No runtime behavior is changed solely to satisfy declarations."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-ts022-20270101-0410",
-        "claimed_at": "2027-01-01T04:10:00.000Z",
-        "heartbeat_at": "2027-01-01T05:20:00.000Z",
-        "expires_at": "2027-01-01T06:50:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 195
-      },
+      "lease": null,
       "completion": null,
       "progress": {
         "summary": "Completed a further source-backed pass over root and Series declaration signatures. The prior root capabilities and Series dtype-option corrections are included in exact-head full CI and API accuracy passes. Remaining root module-format differences, dynamic Series result typing and broad any cleanup are explicitly partitioned to TS-024, TS-025 and TS-023 rather than being papered over in a shared declaration.",
@@ -647,7 +640,8 @@
           "Add or refine positive/negative fixtures for any additional confirmed signature gaps.",
           "Re-run exact-head CI after any declaration or fixture changes and record the exact SHA."
         ]
-      }
+      },
+      "note": "Previous lease expired at 2027-01-01T06:50:00Z without renewal; released for safe re-claim under ROADMAP-WORKFLOW.md. No completion is implied."
     },
     {
       "id": "TS-023",
