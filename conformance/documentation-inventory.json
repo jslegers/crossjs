@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 201,
-  "owned_count": 184,
+  "candidate_count": 203,
+  "owned_count": 186,
   "excluded_count": 17,
   "unowned_count": 0,
   "records": [
@@ -202,7 +202,8 @@
       "owners": [
         "DOC-ARCH-001",
         "DOC-STANDARDS-001",
-        "DOC-README-001"
+        "DOC-README-001",
+        "DOC-ARCH-CONTRACT-001"
       ],
       "disposition": "owned"
     },
@@ -250,7 +251,8 @@
       "path": "conformance/df-001-dataframe-series-index-audit.json",
       "owners": [
         "DOC-STANDARDS-001",
-        "DOC-DF-001"
+        "DOC-DF-001",
+        "DOC-ARCH-CONTRACT-001"
       ],
       "disposition": "owned"
     },
@@ -300,7 +302,8 @@
       "path": "conformance/gis-001-geometry-crs-audit.json",
       "owners": [
         "DOC-STANDARDS-001",
-        "DOC-GIS-001"
+        "DOC-GIS-001",
+        "DOC-ARCH-CONTRACT-001"
       ],
       "disposition": "owned"
     },
@@ -391,6 +394,14 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/layer-ownership-contracts.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-ARCH-CONTRACT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/luciad-api-inventory.json",
       "owners": [
         "DOC-STANDARDS-001"
@@ -408,7 +419,8 @@
       "path": "conformance/ml-001-tensor-compute-audit.json",
       "owners": [
         "DOC-AUDIT-001",
-        "DOC-STANDARDS-001"
+        "DOC-STANDARDS-001",
+        "DOC-ARCH-CONTRACT-001"
       ],
       "disposition": "owned"
     },
@@ -469,7 +481,8 @@
       "path": "conformance/sci-001-scientific-computing-audit.json",
       "owners": [
         "DOC-STANDARDS-001",
-        "DOC-SCI-001"
+        "DOC-SCI-001",
+        "DOC-ARCH-CONTRACT-001"
       ],
       "disposition": "owned"
     },
@@ -637,14 +650,16 @@
     {
       "path": "docs/CONTRACT-DESIGN-PROCEDURE.md",
       "owners": [
-        "DOC-REFERENCE-001"
+        "DOC-REFERENCE-001",
+        "DOC-ARCH-CONTRACT-001"
       ],
       "disposition": "owned"
     },
     {
       "path": "docs/CORE-ARCHITECTURE.md",
       "owners": [
-        "DOC-ARCH-001"
+        "DOC-ARCH-001",
+        "DOC-ARCH-CONTRACT-001"
       ],
       "disposition": "owned"
     },
@@ -829,6 +844,13 @@
       "path": "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
       "owners": [
         "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/LAYER-OWNERSHIP-CONTRACTS.md",
+      "owners": [
+        "DOC-ARCH-CONTRACT-001"
       ],
       "disposition": "owned"
     },
