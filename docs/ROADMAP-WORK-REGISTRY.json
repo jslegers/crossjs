@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:18:27.552Z",
+  "updated_at": "2027-01-01T20:35:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2348,7 +2348,14 @@
         "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
         "conformance/ecosystem-compatibility-contract.json",
         "conformance/ecosystem-contract-full-review.json",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+        "conformance/ecosystem-contract-roadmap.json",
+        "conformance/documentation-registry.json",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        ".github/workflows/documentation-governance.yml"
       ],
       "acceptance": [
         "Every file in the exact source-draft directory is inspected; no partial or related-material substitute is represented as complete.",
@@ -2363,16 +2370,23 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-eco-contract-review-20270101",
         "claimed_at": "2027-01-01T20:25:00.000Z",
-        "heartbeat_at": "2027-01-01T20:25:00.000Z",
-        "expires_at": "2027-01-01T21:55:00.000Z",
+        "heartbeat_at": "2027-01-01T20:35:00Z",
+        "expires_at": "2027-01-01T22:05:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Claimed immediately after ECO-CONTRACT-003 completion. Beginning full file-by-file review of the exact source draft on main, including proposal, JSON, TypeScript contract, generator and tests.",
+        "summary": "Completed a full static read of all seven source-draft files on main at 9da03de46fd0f42472e78da33de65b70e48383d2. Parsed proposal.json and traced generated Markdown to both TypeScript and validator source. Recording dispositions, validator gaps and alternatives in synchronized Markdown/JSON review artifacts; source tests/typecheck were inspected but not executed.",
         "changed_paths": [
-          "docs/ROADMAP-WORK-REGISTRY.json"
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+          "conformance/ecosystem-contract-full-review.json",
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          ".github/workflows/documentation-governance.yml"
         ],
         "verification": "Pending source-by-source review and focused validation."
       }
