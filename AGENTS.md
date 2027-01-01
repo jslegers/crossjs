@@ -117,3 +117,8 @@ Keep the report concise and evidence-based.
 - Keep parallel implementation scopes disjoint. If a scope expands or overlaps another claim, stop and coordinate before editing.
 - Record completion evidence and the exact commit SHA in the registry and test-run ledger. Never leave abandoned claims marked active.
 - TypeScript declarations must accurately model the JavaScript runtime contract. Prefer generics, overloads, structural types and `unknown`; permit narrowly scoped, documented `any` where a more precise type would misrepresent intentionally dynamic runtime behavior. Do not distort runtime semantics to satisfy TypeScript.
+
+
+## Autonomy policy
+
+Before selecting or expanding work, read `.github/ai-development-policy.json` and follow its `autonomy` section. The current operating level is L2 (proactive), with bounded scope, low risk tolerance and strict evidence requirements. Routine dependency-ready work may be selected and completed without repeated maintainer prompts. The explicit approval gates in the policy always apply; the autonomy level does not grant permissions or authorize merges, releases, deployments, breaking API changes, security-policy changes or repository administration. Review autonomy calibration at each milestone; recommend changes, but do not silently increase permissions or thresholds.
