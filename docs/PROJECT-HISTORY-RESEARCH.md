@@ -6,7 +6,7 @@
 
 ## Abstract
 
-This paper reconstructs the evolution of CrossJS from its repository history, pull-request records, selected review discussions and existing machine-readable audits. It treats CrossJS as both a software library and a research environment for AI-first engineering. The captured baseline contains **4,328 main-branch commits plus 353 development-branch commits (4,681 total)**, **197 pull requests** (185 merged, 1 open at capture), and 88 comments across selected high-value PR discussions. Complete commit messages and PR descriptions are preserved in machine-readable archives so a future repository reset does not erase their contents.
+This paper reconstructs the evolution of CrossJS from its repository history, pull-request records, selected review discussions and existing machine-readable audits. It treats CrossJS as both a software library and a research environment for AI-first engineering. The captured baseline contains **4,328 main-branch commits plus 353 development-branch commits (4,681 total)**, **197 pull requests** (185 merged, 1 open at capture), and 88 comments/review records across selected high-value PR discussions. Complete commit messages and PR descriptions are preserved in machine-readable archives so a future repository reset does not erase their contents.
 
 ## 1. Scope and evidence
 
