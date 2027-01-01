@@ -37,6 +37,34 @@ The target is absent from the tracked Git tree, `vendor/package.json` does not d
 
 Do not simply delete the import or remove `vendor/` from the package allowlist: first establish all call sites, observable behavior, supported Node versions, WebSocket/EventSource expectations and regression coverage.
 
+### 2.4 Production JavaScript loader and staging reconciliation
+
+The current source-level loader audit reports exactly two production references into the top-level `vendor/node_modules` tree:
+
+| Loader | Target / closure | Evidence | Disposition |
+|---|---|---|---|
+| `src/web/http-adapters.js` | `vendor/node_modules/undici/index.js` | Target is absent from the tracked tree, `vendor/package.json` and `vendor/package-lock.json`; `fetch-http.js` and `websocket.js` reach it only when host-native APIs are missing. | Broken unresolved loader. Keep the missing-target status; compare Node-native capability handling with an owned, pinned implementation before changing behavior. |
+| `src/web/dom-realtime.js` | `vendor/node_modules/@webqit/realdom/src/index.js` | `@webqit/realdom@2.1.40` is present in the vendor lockfile with integrity; its runtime closure includes `@webqit/observer@3.8.22` and `@webqit/util@0.8.19`. | Provenance-complete but not internalized. This remains a production dependency on the development-only vendor tree and therefore violates the publication policy. |
+
+The RealDOM wrapper's comments currently call the module “internalized”; that wording is inaccurate because its import target remains under `vendor/node_modules`. The implementation must not be described as internalized until the source and required closure are moved under CrossJS-owned source, upstream notices are preserved, and tests prove that no production loader reaches `vendor/`. The dependency-provenance report deliberately separates `provenanceComplete` from `policyStatus`: a pinned tarball and license do not make a vendor-staged runtime dependency policy-compliant.
+
+The vendor package currently declares 42 direct research/build packages plus the WebQit runtime staging packages (exact count is generated from `vendor/package.json`); the root package allowlist still includes all of `vendor/`. These are two different concerns: package-lock provenance can be complete while the npm publication boundary remains non-compliant. Do not remove `vendor/` from the root allowlist until the RealDOM loader and any other runtime paths are removed or internalized and clean-pack consumer tests pass.
+
+The root `package.json` currently reports `0.1.0-dev.0`, while the `vendor/package-lock.json` file's `..` package snapshot still reports `1.0.0-rc.21`. This is stale lockfile metadata and should be reconciled in a dedicated dependency-lock update; it is not evidence that the Undici target exists.
+
+### 2.5 Non-JavaScript provider audit
+
+Non-JavaScript providers are classified as `env` implementations behind CrossJS-owned compatibility or capability facades. They are not JavaScript package dependencies, but their optionality, ABI, platform coverage, integrity, licensing and no-provider behavior are part of the production contract.
+
+| Provider | Source / artifact evidence | Current boundary | Remaining acceptance evidence |
+|---|---|---|---|
+| Node Canvas | C++ Node-API source under `src/node/canvas/src/`; `binding.gyp` compiles the addon against Cairo/Pango, FreeType and PNG, with optional JPEG/GIF/RSVG support. | Native Node host provider; the public Canvas facade and software renderer are separate compatibility/semantic surfaces. | Prove optional build behavior and fallback behavior on supported platforms; audit native ABI, system-library licensing, package contents and clean-install absence behavior. |
+| WebRTC | Pinned MPL-2.0 TypeScript/C++ source under `src/web/webrtc/upstream`; source compiles to `src/web/webrtc/vendor/dist`. Native Node-API v8 artifacts are declared in `binaries/webrtc/manifest.json`. | Optional Node 20+ provider; browser-native WebRTC wins. Current upstream subset is peer connections and data channels, not media tracks/transceivers/codecs. | Validate all eight target artifacts against their declared size/SHA-256 in CI, Node-API compatibility, no-artifact behavior, native dependency closure and MPL-2.0 notices. |
+| WebGPU / Dawn | Internalized JavaScript wrapper under `src/web/webgpu`; five native Dawn artifacts in `binaries/webgpu/manifest.json`, with explicit target, byte size and SHA-256. | Optional Node provider; browser `navigator.gpu` wins. No pure-JavaScript WebGPU polyfill is claimed. | Validate all five artifacts, target detection and absent/unsupported-platform behavior; document GPU-driver requirements and upstream license notices. |
+| Native Canvas dependencies | Cairo, Pango, FreeType, libpng and optional codec/vector libraries are discovered by the native build configuration. | System/native build dependencies, not runtime JavaScript packages. | Record minimum supported versions, OS packaging expectations and whether each optional feature is disabled or fails clearly when unavailable. |
+
+The WebRTC and Dawn fetch scripts perform SHA-256 and size checks before atomically placing extracted/downloaded artifacts. That is meaningful integrity evidence, but it does not by itself prove that all eight WebRTC or all five Dawn binaries are present in every published tarball, that each target loads successfully, or that missing artifacts fail without corrupting native-first browser behavior. Those checks must be run by CI on the exact shared-branch head and captured as provider evidence. The Canvas provider is a separate system-library-linked addon; it must not be treated as equivalent to self-contained prebuilt WebRTC/Dawn artifacts.
+
 ### 2.3 Other recorded vendor states
 
 | Upstream component | Current recorded state | Migration disposition |
