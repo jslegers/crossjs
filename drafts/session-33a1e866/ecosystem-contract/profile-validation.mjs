@@ -119,7 +119,80 @@ function validateProfileEvidenceScope(evidence, path, profile) {
   }
 }
 
-function validateInvocation(step, path) {
+function validateJsonValue(value, path) {
+  if (
+    value === null ||
+    typeof value === 'string' ||
+    typeof value === 'boolean' ||
+    (typeof value === 'number' && Number.isFinite(value))
+  ) {
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => validateJsonValue(item, `${path}[${index}]`));
+    return;
+  }
+  requireRecord(value, path);
+  for (const [key, item] of Object.entries(value)) {
+    validateJsonValue(item, `${path}.${key}`);
+  }
+}
+
+function validateCapturedValue(value, path, profile) {
+  requireRecord(value, path);
+  if (value.kind === 'json') {
+    validateJsonValue(value.value, `${path}.value`);
+  } else if (value.kind === 'fixture') {
+    validateFixture(value.fixture, `${path}.fixture`);
+  } else if (value.kind === 'array') {
+    requireText(value.dtype, `${path}.dtype`);
+    if (!Array.isArray(value.shape) || value.shape.some(dimension => !Number.isInteger(dimension) || dimension < 0)) {
+      throw new Error(`${path}.shape must contain non-negative integers`);
+    }
+    if (
+      value.strides !== undefined &&
+      (!Array.isArray(value.strides) || value.strides.some(stride => !Number.isInteger(stride)))
+    ) {
+      throw new Error(`${path}.strides must contain integers`);
+    }
+    if (value.offset !== undefined && (!Number.isInteger(value.offset) || value.offset < 0)) {
+      throw new Error(`${path}.offset must be a non-negative integer`);
+    }
+    validateFixture(value.values, `${path}.values`);
+  } else if (value.kind === 'opaque') {
+    requireText(value.summary, `${path}.summary`);
+    validateEvidence(value.evidence, `${path}.evidence`);
+    validateProfileEvidenceScope(value.evidence, `${path}.evidence`, profile);
+  } else {
+    throw new Error(`${path}.kind is not a supported captured value`);
+  }
+}
+
+function validateErrorObservation(error, path) {
+  requireRecord(error, path);
+  for (const field of ['name', 'code', 'messagePattern']) {
+    if (error[field] !== undefined) requireText(error[field], `${path}.${field}`);
+  }
+  if (error.observableFields !== undefined) {
+    requireRecord(error.observableFields, `${path}.observableFields`);
+    for (const [key, value] of Object.entries(error.observableFields)) {
+      validateJsonValue(value, `${path}.observableFields.${key}`);
+    }
+  }
+}
+
+function validateObservableEffect(effect, path) {
+  requireRecord(effect, path);
+  if (!['mutation', 'ordering', 'allocation', 'copy', 'transfer', 'resource', 'io', 'warning'].includes(effect.kind)) {
+    throw new Error(`${path}.kind is not a supported observable effect`);
+  }
+  requireText(effect.description, `${path}.description`);
+  if (effect.resultingFixture !== undefined) {
+    validateFixture(effect.resultingFixture, `${path}.resultingFixture`);
+  }
+}
+
+function validateInvocation(step, path, profile) {
   requireRecord(step, path);
   if (!['construct', 'call', 'await', 'iterate', 'dispose'].includes(step.kind)) {
     throw new Error(`${path}.kind is not a supported invocation step`);
@@ -128,13 +201,20 @@ function validateInvocation(step, path) {
   if (step.kind === 'construct' || step.kind === 'call') {
     if (step.kind === 'call') requireText(step.member, `${path}.member`);
     if (!Array.isArray(step.args)) throw new Error(`${path}.args must be an array`);
+    step.args.forEach((value, index) => validateCapturedValue(value, `${path}.args[${index}]`, profile));
+    if (step.options !== undefined) {
+      requireRecord(step.options, `${path}.options`);
+      for (const [key, value] of Object.entries(step.options)) {
+        validateCapturedValue(value, `${path}.options.${key}`, profile);
+      }
+    }
   }
   if (step.kind === 'iterate' && step.limit !== undefined && (!Number.isInteger(step.limit) || step.limit < 0)) {
     throw new Error(`${path}.limit must be a non-negative integer`);
   }
 }
 
-function validateCase(testCase, path, caseIds) {
+function validateCase(testCase, path, caseIds, profile) {
   requireRecord(testCase, path);
   requireText(testCase.id, `${path}.id`);
   if (caseIds.has(testCase.id)) throw new Error(`Duplicate conformance case id: ${testCase.id}`);
@@ -142,7 +222,9 @@ function validateCase(testCase, path, caseIds) {
   requireNonEmptyArray(testCase.inputs, `${path}.inputs`);
   testCase.inputs.forEach((fixture, index) => validateFixture(fixture, `${path}.inputs[${index}]`));
   requireNonEmptyArray(testCase.calls, `${path}.calls`);
-  testCase.calls.forEach((step, index) => validateInvocation(step, `${path}.calls[${index}]`));
+  testCase.calls.forEach((step, index) =>
+    validateInvocation(step, `${path}.calls[${index}]`, profile)
+  );
   requireRecord(testCase.expected, `${path}.expected`);
   if (!['return', 'throw'].includes(testCase.expected.kind)) {
     throw new Error(`${path}.expected.kind must be return or throw`);
@@ -150,6 +232,20 @@ function validateCase(testCase, path, caseIds) {
   if (!Array.isArray(testCase.expected.effects)) {
     throw new Error(`${path}.expected.effects must be an array`);
   }
+  if (testCase.expected.kind === 'return') {
+    if (!Object.hasOwn(testCase.expected, 'value')) {
+      throw new Error(`${path}.expected.value is required for return observations`);
+    }
+    validateCapturedValue(testCase.expected.value, `${path}.expected.value`, profile);
+  } else {
+    if (!Object.hasOwn(testCase.expected, 'error')) {
+      throw new Error(`${path}.expected.error is required for throw observations`);
+    }
+    validateErrorObservation(testCase.expected.error, `${path}.expected.error`);
+  }
+  testCase.expected.effects.forEach((effect, index) =>
+    validateObservableEffect(effect, `${path}.expected.effects[${index}]`)
+  );
   requireRecord(testCase.comparison, `${path}.comparison`);
   caseIds.add(testCase.id);
 
@@ -193,7 +289,7 @@ function validateClaim(claim, path, componentIds, caseIds, profile) {
     validateProfileEvidenceScope(evidence, `${path}.evidence[${index}]`, profile)
   );
   claim.cases.forEach((testCase, index) =>
-    validateCase(testCase, `${path}.cases[${index}]`, caseIds)
+    validateCase(testCase, `${path}.cases[${index}]`, caseIds, profile)
   );
 
   const requiredEvidenceKind = evidenceForSourceClass[claim.sourceClass];

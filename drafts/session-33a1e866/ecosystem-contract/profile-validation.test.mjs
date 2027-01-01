@@ -118,6 +118,43 @@ test('pins behavioral evidence to the profile version and platform', () => {
   assert.throws(() => validateProfile(wrongPlatform), /outside the profile platform matrix/);
 });
 
+test('rejects malformed nested observations, effects, and captured values', () => {
+  const missingReturnValue = makeProfile();
+  delete missingReturnValue.claims[0].cases[0].expected.value;
+  assert.throws(
+    () => validateProfile(missingReturnValue),
+    /expected.value is required for return observations/
+  );
+
+  const missingThrownError = makeProfile();
+  missingThrownError.claims[0].cases[0].expected = { kind: 'throw', effects: [] };
+  assert.throws(
+    () => validateProfile(missingThrownError),
+    /expected.error is required for throw observations/
+  );
+
+  const invalidCapturedValue = makeProfile();
+  invalidCapturedValue.claims[0].cases[0].calls[0].args = [{ kind: 'unknown' }];
+  assert.throws(
+    () => validateProfile(invalidCapturedValue),
+    /args\[0\]\.kind is not a supported captured value/
+  );
+
+  const invalidEffect = makeProfile();
+  invalidEffect.claims[0].cases[0].expected.effects = [{ kind: 'io' }];
+  assert.throws(
+    () => validateProfile(invalidEffect),
+    /description must be a non-empty string/
+  );
+
+  const nonJsonNumber = makeProfile();
+  nonJsonNumber.claims[0].cases[0].expected.value = { kind: 'json', value: Number.NaN };
+  assert.throws(
+    () => validateProfile(nonJsonNumber),
+    /expected.value.value must be an object/
+  );
+});
+
 test('requires claim source classes to match their evidence kinds', () => {
   const profile = makeProfile();
   profile.claims[0].sourceClass = 'official-documentation';
