@@ -720,6 +720,26 @@
       ],
       "update_trigger": "Every change to ecosystem compatibility claim vocabulary, evidence requirements, architecture ownership, implementation/reuse policy, adoption sequencing or full source-draft review disposition.",
       "notes": "Proposed first-draft contract and roadmap derived from drafts/session-33a1e866/ecosystem-contract on main. This entry does not assert upstream compatibility or approve source reuse."
+    },
+    {
+      "id": "DOC-ECO-POST-001",
+      "title": "Post-migration ecosystem research roadmap",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/POST-MIGRATION-ECOSYSTEM-RESEARCH-ROADMAP.md"
+      ],
+      "output_paths": [
+        "docs/POST-MIGRATION-ECOSYSTEM-RESEARCH-ROADMAP.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage",
+        "Documentation architecture integrity workflow",
+        "Roadmap milestone/dependency and source-link review"
+      ],
+      "update_trigger": "Changes to post-migration research scope, target selection, sequencing, evidence requirements or milestone acceptance criteria.",
+      "notes": "Planning-only research roadmap. Its start gate is architecture migration closeout; listing a target does not assert compatibility, authorize source reuse or authorize implementation."
     }
   ],
   "known_gaps": [
