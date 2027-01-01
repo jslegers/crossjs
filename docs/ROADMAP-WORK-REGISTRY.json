@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:05:00.000Z",
+  "updated_at": "2027-01-01T18:14:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -485,7 +485,7 @@
       "id": "ML-001",
       "title": "Audit tensor and compute execution contracts",
       "priority": "P2",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "DATA-001",
         "DATA-002",
@@ -506,27 +506,25 @@
         "Copy/sync/lifetime behavior is tested.",
         "Backend capabilities and limitations are accurately typed and documented."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-ml001-verify-20270101-1805",
-        "claimed_at": "2027-01-01T18:05:00.000Z",
-        "heartbeat_at": "2027-01-01T18:05:00.000Z",
-        "expires_at": "2027-01-01T19:35:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
+      "lease": null,
+      "completion": {
+        "commit_sha": "33a137255011340dc8c437be52c433b3a1a6ec14",
+        "verified_on": "33a137255011340dc8c437be52c433b3a1a6ec14",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53176995717",
+        "result": "Completed and independently verified the first-draft Tensor/Compute audit on PR #197. Corrected stale PR metadata and a nonexistent test path, added audit evidence validation, and ran all six focused ML/tensor interoperability test files. The audit records CPU-only Tensor behavior, ESM/CJS cross-entrypoint composition, transfer/copy semantics, standalone ComputeRegistry selection, provider/storage vocabulary mismatch, missing Tensor dispatch, and selected upstream helper subsets. Focused tests passed; full CI/API accuracy remain separate gates."
       },
-      "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Claimed the completed first-draft ML-001 work for independent verification after its previous PR #196 lease was reconciled. This pass will inspect the existing Tensor/Compute implementation, audit record and tests; no overlap with SCI-001, which excludes these files.",
+        "summary": "Completed ML-001 first-draft verification. Tensor remains a CPU-only NDArray facade; ESM/CommonJS composition now works through a shared brand and validated view reconstruction. ComputeRegistry is deterministic but standalone, not wired to Tensor or GPU providers, and uses an unresolved memoryDomains vocabulary. Tensor interchange is a versioned CrossJS CPU descriptor, not DLPack/Arrow Tensor. Selected Transformers.js/TensorFlow.js helpers are subsets, not full compatibility. Added result-contract validation gap.",
         "changed_paths": [
-          "src/util/ml/tensor.cjs",
-          "src/util/ml/tensor.mjs",
-          "test/util/ml-tensor.test.mjs",
+          "conformance/ml-001-tensor-compute-audit.json",
           "docs/ML-001-TENSOR-COMPUTE-AUDIT.md",
-          "conformance/ml-001-tensor-compute-audit.json"
+          "test/scripts/ml-audit-evidence.test.cjs",
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          ".github/workflows/documentation-governance.yml"
         ],
-        "verification": "Pending focused tests and full CI."
+        "verification": "Documentation architecture integrity workflow run 53176995717 passed on exact head 33a137255011340dc8c437be52c433b3a1a6ec14, including audit evidence validation and six focused ML/tensor interoperability test files. Full CI and API accuracy are still separate checks."
       }
     },
     {
