@@ -1,80 +1,57 @@
 # Migration and Documentation Track Status
 
-**Point-in-time report · 2027-01-01 ~21:22 UTC · PR #197 · branch `dev/architecture-audit-quality`**
+**Point-in-time report · 2027-01-01 ~21:24 UTC · PR #197 · branch `dev/architecture-audit-quality`**
 
-This document records the status of the two parallel workstreams on the shared development PR. It is an evidence-based snapshot, not a completion claim.
+Evidence-based snapshot — not a completion claim for migration or history reconstruction.
 
 ## Integration lane
 
 | Item | Value |
 |------|--------|
 | Shared branch | `dev/architecture-audit-quality` |
-| Open development PR | [#197](https://github.com/jslegers/crossjs/pull/197) (draft) |
-| Base | `main` |
+| Open development PR | [#197](https://github.com/jslegers/crossjs/pull/197) |
 | Policy | One shared development branch and one open development PR |
-| Registry | `docs/ROADMAP-WORK-REGISTRY.json` |
+| Registry | `docs/ROADMAP-WORK-REGISTRY.json` (formal WEB-001 / SCI-001 / ENG-CI-001 status writes still need SHA-checked updates) |
 
-## Architecture migration track (ARCH-MIG)
+## Active claims (do not disturb)
 
-### Done
+- **ARCH-MIG-002 / 003** — ChatGPT
+- **HIST-001** — ChatGPT
+- **QA-001** — ChatGPT (impact planner; ENG-CI-001 deliberately does not rewrite it)
 
-- **ARCH-MIG-001** — Report-only architecture inventory and boundary auditor.
-- **GRAPH-001** — Deterministic tracked-file JavaScript dependency graph with source-role classification.
+## Grok session outcomes
 
-### In progress (active claims — do not disturb)
+### WEB-001 — verified complete (registry formalization pending)
 
-- **ARCH-MIG-002** — Bottom-up module ownership inventory (ChatGPT, ~22:15 UTC).
-- **ARCH-MIG-003** — JS internalization / non-JS provider audit (ChatGPT, ~22:20 UTC).
+Focused tests: `test/web/node-coverage-expansion.test.mjs` → **9/9 pass**. Serial write queue, sequence-bounded `flush()`, memory no-op, declarations, DEC-WEB-001 all present.
 
-### Soft blocker
+### SCI-001 — verified complete (registry formalization pending)
 
-- **MID-001** blocked on remaining DF-001 / ML-001 prerequisites.
+Audit already includes NDArray, storage/dtypes, **array-utilities**, number, random. Tests:
+- `test/scripts/scientific-computing-audit.test.cjs` → **3/3**
+- array utility tests → **7/7**  
+No SciPy parity claim; FFT/sparse/signal/optimize gaps remain explicit.
 
-## WEB-001 (Grok — reclaimed and verified)
+### ENG-CI-001 — first draft landed (not production-ready approval)
 
-**Title:** Serialize file-backed Storage persistence and expose flush  
-**Priority:** P1 · **Dependencies:** none
-
-### Outcome
-
-Implementation was already on the branch. Grok reclaimed the available item, mapped acceptance criteria to code/tests/types/decision record, and re-ran focused tests.
-
-**Focused validation:** `node --test test/web/node-coverage-expansion.test.mjs` → **9 pass / 0 fail**.
-
-| Acceptance criterion | Evidence |
+| Artifact | Path |
 |---|---|
-| Ordered mutation snapshots | `createSerialWriteQueue` + `persist()` on set/remove/clear |
-| Sequence-bounded `flush()` | queue barriers; later failures do not reject earlier flushes |
-| Memory no-op `flush()` | `createMemoryStoragePersist` |
-| Deterministic tests | serial/concurrent barrier tests; reload; ENOENT failure; recovery |
-| Declarations | `PersistableStorage.flush()` in `types/web.d.ts` |
-| Decision record | DEC-WEB-001 |
+| Policy | `conformance/ci/dependency-complete-gate-policy.json` |
+| Checker | `scripts/ci/check-dependency-complete-gate.cjs` |
+| Tests | `test/ci/check-dependency-complete-gate.test.cjs` (**7/7**) |
+| Design doc | `docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md` |
+| Workflow | `test-ledger` runs fail-closed checker after ledger write |
 
-**Registry:** formal `status=done` write still needed (optimistic concurrency on the large registry file). PR #197 comment records the claim and evidence.
+Residual: unexplained-skip classification via impact-plan evidence; human review of branch-protection use.
 
-**Not run this session:** full matrix CI / API-accuracy exact-head gate.
+## Still available
 
-## Historical research (HIST-001)
-
-- Discussion totals aligned in `project-history.json` (112 / 97).
-- **HIST-001** claimed by ChatGPT (~22:45 UTC) — do not edit its file scope while leased.
-- Reconstruction remains incomplete by design.
-
-## Available reclaim targets (after this work)
-
-- **SCI-001** (P2) — scientific computing foundations inventory
-- **TS-022** (P1) — declaration-to-runtime signature audit (depends on done TS-021)
-- **ENG-CI-001** (P1) — reusable CI / dependency-complete gate
+- **TS-022** (P1) — declaration-to-runtime audit (parity scripts currently pass; formal residual documentation may remain)
+- **ENG-DOC-001** (P1) — multi-language documentation extraction
+- Registry formal closes for WEB-001 / SCI-001 / ENG-CI-001
 
 ## Standing rules
 
 - Claim via the registry (latest blob SHA) before editing.
 - One shared branch, one open PR.
 - Never describe historical reconstruction or architecture migration as complete while documented gaps remain.
-
-## Related documents
-
-- [Architecture migration plan](ARCHITECTURE-MIGRATION-PLAN.md)
-- [Roadmap work registry](ROADMAP-WORK-REGISTRY.json)
-- [Research index](RESEARCH-INDEX.md)
-- [Core architecture](CORE-ARCHITECTURE.md)
