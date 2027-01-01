@@ -82,6 +82,8 @@ The first design-only contract file is conformance/earth/ecosystem-interoperabil
 - raster grid georeferencing, bands, no-data values and window reads;
 - elevation descriptors, vertical references and explicit no-data/out-of-coverage samples;
 - tile matrix sets, addresses, payloads and expiry/ETag metadata;
+- streamed scene-tile hierarchies with spatial volumes, geometric error and refinement semantics;
+- point-cloud descriptors, typed attributes, spatial queries and streamed chunks;
 - layer descriptors and portable content-source unions;
 - protocol-neutral service descriptions and optional provider bindings.
 
@@ -98,9 +100,9 @@ The following official documentation portals are the initial evidence index. Rec
 | CesiumJS | https://cesium.com/learn/cesiumjs/ref-doc/ | Pin the exact npm package/API version for each profile. |
 | LuciadRIA | https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/index.html | API reference observed as 2026.1.05. |
 | LuciadLightspeed | https://dev.luciad.com/portal/reference/LuciadLightspeed/index.html | Developer portal documentation stream observed as 2026.1; verify exact API patch version per profile. |
-| LuciadFusion | https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/ | Developer portal documentation stream observed as 2026.1; verify exact API/REST reference version per profile. |
+| LuciadFusion | https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html | Documentation stream observed as 2026.1; verify exact API/REST reference version per profile. |
 
-Luciad documentation is used only for the public-documentation and clean-room analysis described above. No Luciad implementation codebase, source, samples or proprietary assets are used by these contracts.
+Luciad documentation is used only for the public-documentation and clean-room analysis described above. No Luciad implementation codebase, source, samples or proprietary assets are used by these contracts. The Fusion documentation specifically identifies client-consumable WMS, WFS, WCS, WMTS, CSW and OGC 3D Tiles services, as well as LTS elevation/coverage delivery, point-cloud and reality-mesh streaming, and I3S. These are treated as evidence for shared data and streaming capabilities, not as a reason to reproduce Fusion server operations.
 
 ## Open questions
 
@@ -110,3 +112,4 @@ Luciad documentation is used only for the public-documentation and clean-room an
 - How should tile matrix definitions represent non-square tiles, variable matrix dimensions and non-standard origins?
 - Which temporal, vertical datum and dynamic CRS metadata are required by the first real workflows?
 - Which service capabilities can be discovered generically, and which require explicit adapter metadata?
+\n## LuciadFusion evidence notes\n\n- The 2026.1 component documentation lists WMS, WFS, WCS, WMTS, CSW, OGC 3D Tiles, LTS, MBTiles and point-cloud/reality-mesh related services.\n- The component overview describes data cataloguing, metadata harvesting, tiled coverages, raster/vector formats and on-the-fly publication.\n- The product architecture distinguishes Studio/Platform, OGC Web Server Suite and preprocessing components. These server products remain lower-priority integration contexts; their shared outputs and data contracts are the relevant Earth targets.\n- The OGC 3D Tiles, point-cloud, raster, elevation, feature, catalogue and tile capabilities should be compared against client-side support in CesiumJS, LuciadRIA and LuciadLightspeed before any adapter-specific work is prioritized.\n
