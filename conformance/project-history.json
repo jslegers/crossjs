@@ -46,9 +46,9 @@
       ],
       "limitation": "PR descriptions are archived; full discussion timelines are captured only for selected key PRs in key-pull-request-discussions.json. Other review threads and comments remain to be inventoried.",
       "status_counts": {
-        "merged": 0,
+        "merged": 185,
         "open": 1,
-        "closed_unmerged": 0
+        "closed_unmerged": 11
       }
     },
     "key_discussions": {
