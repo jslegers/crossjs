@@ -143,6 +143,35 @@ The utility surface also includes text/JSON/CSV and byte I/O, archives/compressi
 |---|---|---|
 | Virtual filesystem | CJS/ESM VirtualFS with file descriptors, path normalization, symbolic/hard links, mounts, metadata, watchers and versioned snapshots; PersistentVirtualFS is declared for browser persistence | `src/util/runtime/virtual-fs.cjs`, `src/util/runtime/virtual-fs.mjs`, `types/runtime.d.ts`, `test/web/virtual-fs-contract.test.cjs`, `test/web/virtual-fs-contract-esm.test.mjs`. Persistent storage depends on the supplied IndexedDB/store provider. |
 
+## Module-level ownership sample (reviewed source evidence)
+
+The following is the first module-level pass over the production-role JavaScript files under `src/util`. It is deliberately a reviewed sample, not a claim that the full runtime inventory is complete. “Target owner” identifies the semantic contract owner; it does not prescribe a destination path or authorize relocation. A split means the present module combines concerns that should be separated by contract when later refactoring is justified.
+
+| Current module | Provisional target owner | Evidence from implementation | Confidence / unresolved boundary |
+|---|---|---|---|
+| `src/util/dtype.cjs` | `foundation` | Defines numeric and logical dtype metadata, typed-array recognition, promotion and casting primitives consumed by storage and arrays. | High. Reconcile all ESM/generated variants and declarations before migration. |
+| `src/util/storage.cjs` | `foundation` | Owns typed numerical buffers, copy/borrow, ownership and transfer descriptors; imports dtype primitives. | High. Host/shared memory and future device storage need explicit provider contracts; do not imply device support. |
+| `src/util/nd-array.cjs` | `domain` | Implements shape, strides, offsets, views, indexing and broadcasting over NumericStorage and dtype contracts. | High. Foundation owns storage mechanics; array semantics remain domain-owned. |
+| `src/util/column.cjs` | `domain` | Implements nullable/missing-aware typed column behavior and composes NumericStorage, NDArray and dtype. | High. Preserve separate logical null/missing semantics and physical storage. |
+| `src/util/table.cjs` | `domain` | Implements TableIndex, ValueColumn and Table behavior over columns/storage, including labels and table operations. | High. Review Arrow projection boundaries independently in interoperability. |
+| `src/util/series.cjs` | `domain` | Implements labeled one-dimensional Series and index-aligned operations using Table and dtype contracts. | High. Keep label alignment semantics out of foundation. |
+| `src/util/ml/tensor.cjs` | `domain` | Tensor is explicitly an ML-oriented facade over NDArray/NumericStorage; current contract states CPU-only storage. | High. No device-resident tensor semantics established. |
+| `src/util/ml/compute.cjs` | Split: `foundation` contracts, `env` providers, `domain` operation meaning | ComputeRegistry validates provider kinds/capabilities and deterministically selects compatible operation handlers. | Medium. Registry selection is not itself a hardware provider; split contracts from provider implementations and keep operation semantics provider-independent. |
+| `src/util/geodesy.cjs` | `domain` | Defines ellipsoid, coordinate-reference metadata, geodesy/projection and WKT semantics without external runtime dependency. | High. Existing CRS/projection coverage remains limited; do not infer full GIS compatibility. |
+| `src/util/quadtree.cjs` | `domain` | Implements bounded two-dimensional point quadtree semantics and queries. | High. 2D and coordinate-system agnostic; spatial semantics belong to domain. |
+| `src/util/rtree.cjs` | `domain` | Implements dynamic two-dimensional R-tree over axis-aligned bounding boxes. | High. 2D bounds only; no CRS behavior implied. |
+| `src/util/packed-rtree.cjs` | `domain` | Implements immutable Hilbert-packed R-tree for static two-dimensional bounding boxes. | High. Keep indexing semantics in domain; review generated/vendor provenance separately. |
+| `src/util/webgpu.cjs` | `env` adapter surface (public facade may remain in `compat`) | Detects navigator.gpu and requests GPU adapters/devices from a supplied host target. | Medium. Separate WebGPU host binding/capability acquisition from any cross-platform compute contract. |
+| `src/util/gpu.cjs` | `compat` candidate with `env` provider boundary | Public GPU.js-oriented integration wraps GPU.js behavior and embeds an upstream gpu-mock implementation in source. | Medium. Provenance/license and internalization review required; no third-party runtime dependency or vendor-staging assumption is acceptable in production. |
+| `src/util/bytes.cjs` | `shared` candidate | Provides host-neutral byte-view normalization, concatenation and Base64 operations. | Medium. Confirm no platform-specific assumptions and define whether byte primitives are shared utilities or foundation memory primitives. |
+| `src/util/collections.cjs` | `shared` candidate | Provides generic ArrayList/Map/Set-style collection abstractions without domain semantics. | Medium. Reconcile with the planned HAMT/RRB-tree/trie collection contracts; avoid prematurely freezing public structure. |
+| `src/util/function.cjs` | `shared` | Implements host-neutral function helpers (identity, curry, memoization and related utilities). | High for layerless placement; review dependencies such as LRUCache for any cross-layer leakage. |
+| `src/util/array.cjs` | `shared` candidate | Provides generic iterable/array helpers and depends on the generic collections module. | Medium. Keep generic helpers out of numerical array semantics; review exported names for domain-specific behavior. |
+| `src/util/number.cjs` | `shared` candidate | Provides generic scalar-number helpers independent of NDArray/storage. | Medium. Confirm it remains general-purpose and does not become a second numerical-domain contract. |
+| `src/util/errors.cjs` | `shared` candidate | Defines structured CrossJS error classes and stable codes used across public utilities. | Medium. Decide which error taxonomy is universal shared vocabulary versus foundation/domain-specific errors. |
+
+This pass is evidence-based at the module boundary but not a full dependency-contract audit. It does not settle package-entry routing, CJS/ESM parity, generated-file provenance, public declaration parity, consumers outside `src/util`, or whether a module needs splitting. In particular, a proposed `shared` owner is conditional on the module remaining genuinely layerless and host-independent; `shared` must not become a general dumping ground. The complete owner/evidence inventory must still cover every production runtime and native-language source, plus generated outputs and their generators.
+
 ## Evidence map
 
 | Concern | Primary source of truth |
