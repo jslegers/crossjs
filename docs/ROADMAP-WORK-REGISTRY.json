@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:13:50.900Z",
+  "updated_at": "2027-01-01T04:16:08.840Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -621,7 +621,10 @@
         "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
         "docs/CONTRACT-DESIGN-PROCEDURE.md",
         "docs/ROADMAP-WORKFLOW.md",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "docs/AI-DEVELOPMENT.md"
       ],
       "acceptance": [
         "Strategy explicitly separates observable compatibility from implementation independence and makes the latter a positive design requirement.",
@@ -631,7 +634,8 @@
         "Defines 1.0.0 scope selection, implementation sequencing, compatibility scoring and audit/conformance evidence.",
         "Defines multi-agent work decomposition, registry claims, file-scope isolation, independent review and merge discipline.",
         "Links from existing contract and roadmap workflow documents without duplicating their canonical responsibilities.",
-        "Documentation consistency checks pass; all other unrun checks are explicitly recorded."
+        "Documentation consistency checks pass; all other unrun checks are explicitly recorded.",
+        "Repository agent/contributor instructions reference the new strategy and accurately describe the current manual ChatGPT review/diagnosis process; stale PR #195 references are removed."
       ],
       "lease": {
         "owner": "ChatGPT",
