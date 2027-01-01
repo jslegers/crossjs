@@ -62,7 +62,7 @@
         155,
         197
       ],
-      "limitation": "The selected high-value discussion archive contains 88 issue comments across PRs #196, #195, #193, #155 and #197. The separate repository-wide discussion archive captures all 103 issue comments and one inline review comment; submitted review/thread completeness remains partial.",
+      "limitation": "The selected high-value discussion archive contains 88 issue comments across PRs #196, #195, #193, #155 and #197. The separate repository-wide discussion archive captures all 103 issue comments and the complete current review-comment/review/thread inventory across all 197 PRs.",
       "comment_counts": {
         "155": 10,
         "193": 0,
@@ -238,11 +238,11 @@
       "inline_review_comments": 1,
       "submitted_reviews": 1,
       "review_threads": 1,
-      "review_endpoints_checked_for_prs": 9,
-      "review_endpoint_prs_not_yet_checked": 188,
+      "review_endpoints_checked_for_prs": 197,
+      "review_endpoint_prs_not_yet_checked": 0,
       "complete_issue_comment_collection": true,
-      "complete_review_history": false,
-      "limitation": "All 103 repository issue comments and the single inline review comment are archived. Submitted review and thread endpoints were checked for the nine PRs with issue comments; only PR #120 returned one submitted review and one unresolved thread. The other 188 PRs have not yet been queried for review records or thread state."
+      "complete_review_history": true,
+      "limitation": "All 103 repository issue comments, the one inline review comment, one submitted review and one review thread are archived. Submitted-review endpoints were queried for all 197 PRs; only PR #120 returned a review. The complete global inline-review-comment endpoint contains one comment, and PR #120's one thread was directly inspected. This is a point-in-time snapshot."
     },
     "decision_commit_mapping": {
       "curated_decisions": 16,
@@ -436,7 +436,7 @@
   ],
   "open_research_gaps": [
     "Review every commit message for decisions not represented in PR bodies or current decision logs.",
-    "Complete submitted PR review records and review-thread resolution state for the remaining 188 PRs, or document a principled selection and completeness boundary.",
+    "Refresh repository-wide discussion/review snapshots whenever new PR comments, reviews or review threads appear; the current captured inventory covers all 197 PRs at the recorded timestamp.",
     "Preserve the complete current branch/ref inventory and investigate deleted or abandoned branch/tag history where GitHub exposes it; the captured current-ref inventory contains two branches, zero tags and zero releases.",
     "Map every significant decision to source commits, PRs, tests, audit outputs and successor decisions.",
     "Distinguish maintainers' explicit instructions from agent-generated proposals and implementation-derived decisions.",
