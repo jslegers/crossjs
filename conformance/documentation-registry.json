@@ -794,9 +794,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage",
-        "JSON parse validation for conformance/earth/*.json",
-        "node --test test/scripts/typescript-contracts.test.cjs",
-        "npm run test:types (strict-checks design-only Earth Core/Geodesy and Geometry declarations)"
+        "node scripts/test-earth-typescript-contracts.cjs",
+        "JSON parse validation for conformance/earth/*.json"
       ],
       "update_trigger": "Review when Earth component boundaries, TypeScript contracts, accepted decisions or implementation status change."
     }
