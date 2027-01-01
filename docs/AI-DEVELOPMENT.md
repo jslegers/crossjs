@@ -10,6 +10,12 @@ This document defines how AI coding agents and maintainers execute normal CrossJ
 - Keep all work on the one shared development branch and at most one open PR required by [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 - Escalate to a human only for consequential ambiguity, architectural/public API decisions, permission boundaries, residual high risk, or release authorization.
 
+## Draft-first incremental design
+
+Prefer an executable first draft over speculative exhaustive pre-design. Before implementation, define only the observable behavior, safety constraints, scope and tests needed for a meaningful slice. Refine the contract using implementation results, differential tests, interoperability experiments, benchmarks and independent review. This does not excuse undocumented behavior, skipped tests or premature stable API commitments.
+
+Record consequential decisions in the linked Markdown and JSON decision logs. Preserve provisional status and revisit triggers; implementation evidence may supersede an earlier proposal. Use the A–F protocol for ecosystem compatibility work.
+
 ## Standard task lifecycle
 
 ### 1. Specify
