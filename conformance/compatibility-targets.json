@@ -2071,6 +2071,84 @@
       "existing_refs": [
         "conformance/interoperability-ecosystems.json"
       ]
+    },
+    {
+      "id": "matter-js",
+      "name": "Matter.js",
+      "category": "javascript-2d-rigid-body-physics",
+      "baseline": "Matter.js 0.20.0 package baseline; pin exact upstream commit and test vectors before conformance",
+      "languages": [
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browsers"
+      ],
+      "priority": "candidate-high",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "docs/PHYSICS-ARCHITECTURE-RESEARCH.md"
+      ],
+      "families": [
+        "2D rigid bodies and compound bodies",
+        "convex/concave polygon geometry and hulls",
+        "broad/mid/narrow-phase collision detection",
+        "contact resolution, friction, restitution and stacking",
+        "constraints and joints",
+        "gravity, sleeping, static bodies and time scaling",
+        "raycasting and region queries",
+        "world composition and simulation events"
+      ],
+      "risks": [
+        "MIT; preserve notices if source is reused, but prefer independent implementation and no production external JS dependency.",
+        "2D rigid-body engine, not a general multiphysics, fluid, continuum, FEM or 3D engine.",
+        "Rendering, DOM input, runner timing and physics core must be evaluated separately.",
+        "Numerical stability and determinism require workload-specific tests; do not infer them from demos."
+      ],
+      "sources": [
+        "https://github.com/liabru/matter-js",
+        "https://github.com/liabru/matter-js/blob/master/README.md",
+        "https://github.com/liabru/matter-js/blob/master/package.json",
+        "https://github.com/liabru/matter-js/blob/master/LICENSE"
+      ]
+    },
+    {
+      "id": "physics-simulation-engine",
+      "name": "Physics Simulation Engine (pSEngine)",
+      "category": "javascript-educational-physics-simulation",
+      "baseline": "Package metadata 3.1.0; latest observed source commit 592000c6d4e9a7160b618514a7d28d1fa847f7bc (2022-06-04); pin source snapshot before conformance",
+      "languages": [
+        "JavaScript"
+      ],
+      "platforms": [
+        "browser",
+        "Node.js build tooling"
+      ],
+      "priority": "candidate-low",
+      "status": "reference-only",
+      "existing_refs": [
+        "docs/PHYSICS-ARCHITECTURE-RESEARCH.md"
+      ],
+      "families": [
+        "educational physics/math simulations",
+        "time-stepped animation and simulation lifecycle",
+        "2D canvas/p5.js rendering integration",
+        "mathematical notation/MathJax presentation",
+        "examples including electric fields and solar-system motion"
+      ],
+      "risks": [
+        "GitHub metadata and LICENSE say GPL-3.0, while package.json declares MIT and README paraphrases a permissive notice requirement; treat source as GPL-3.0 pending written clarification and do not copy/internalize.",
+        "Package metadata references a legacy MecanicaScience repository URL and old webpack 4 / webpack-dev-server 3 tooling.",
+        "Latest observed source commit is from 2022; maintenance and API stability need reassessment.",
+        "README establishes an educational simulation/animation framework, not a validated general-purpose physics solver or numerical accuracy guarantees.",
+        "p5.js and MathJax are presentation dependencies, not physics-domain contracts."
+      ],
+      "sources": [
+        "https://github.com/explorablescience/PhysicsSimulationEngine",
+        "https://github.com/explorablescience/PhysicsSimulationEngine/blob/master/README.md",
+        "https://github.com/explorablescience/PhysicsSimulationEngine/blob/master/package.json",
+        "https://github.com/explorablescience/PhysicsSimulationEngine/blob/master/LICENSE"
+      ]
     }
   ],
   "status_vocabulary": [
