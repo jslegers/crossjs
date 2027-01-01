@@ -42,7 +42,7 @@ A milestone is complete only when its exit evidence is linked, tests pass on the
 
 ## Mandatory immediate follow-on: full source-draft review
 
-<badge color="success">Completed — static review</badge>
+**Status: completed — static review.**
 
 The required immediate follow-on, `ECO-CONTRACT-REVIEW-001`, has been completed. All seven files in `drafts/session-33a1e866/ecosystem-contract/` were read in full from `main@9da03de46fd0f42472e78da33de65b70e48383d2`.
 
