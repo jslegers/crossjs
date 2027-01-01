@@ -379,6 +379,27 @@ test('graph reverse-edge expansion follows transitive dependants and terminates 
   assert.ok(impact.focusedTests.includes('test/util/tensor.test.mjs'));
 });
 
+test('generated graph snapshot expands real transitive storage dependants when available', t => {
+  const graph = loadDependencyGraph(process.cwd());
+  if (!graph) {
+    t.skip('The CI impact-plan preflight generates the graph; local unit runs may not have it.');
+    return;
+  }
+  assert.ok(graph.edgeCount > 0);
+  const impact = resolveTestImpact('src/util/storage.cjs', [], {
+    apiTestMap: {
+      'util.column': [],
+      'util.series': [],
+      'util.ml.tensor': []
+    },
+    dependencyGraph: graph
+  });
+  assert.ok(impact.dependencyGraphDependants.includes('src/util/column.cjs'));
+  assert.ok(impact.dependencyGraphDependants.includes('src/util/series.cjs'));
+  assert.ok(impact.dependencyGraphDependants.includes('src/util/ml/tensor.cjs'));
+  assert.ok(impact.dependencyRules.includes('graph-reverse-edges'));
+});
+
 test('buildPlan remains conservative when graph is absent', () => {
   const plan = buildPlan(['src/util/storage.cjs'], { catalog });
   assert.equal(plan.fallback, false);
