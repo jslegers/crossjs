@@ -177,7 +177,8 @@
       "owners": [
         "DOC-ARCHMIG-001",
         "DOC-STANDARDS-001",
-        "DOC-ROADMAP-GUIDANCE-001"
+        "DOC-ROADMAP-GUIDANCE-001",
+        "DOC-RAPIDS-001"
       ],
       "disposition": "owned"
     },
