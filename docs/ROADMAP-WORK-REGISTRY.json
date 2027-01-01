@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:47:11.722Z",
+  "updated_at": "2027-01-01T21:52:36.064Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2676,7 +2676,7 @@
       "id": "ECO-INTEROP-001",
       "title": "Normalize ecosystem interoperability classification vocabulary",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Keep interoperability profile classifications within the canonical vocabulary while preserving profile-specific capability detail and keeping maturity states independent.",
       "file_scope": [
@@ -2693,18 +2693,24 @@
         "The candidate maturity state is accepted independently from interoperability classification.",
         "The decision and motivation are recorded in Markdown and JSON."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-eco-interop-20270101",
-        "claimed_at": "2027-01-01T21:47:11.722Z",
-        "heartbeat_at": "2027-01-01T21:47:11.722Z",
-        "expires_at": "2027-01-01T22:17:11.726Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 202
-      },
+      "lease": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Normalized the RAPIDS and pvtsutils profile classification values and recorded DEC-INTEROP-001. Focused matrix and full Node validation are pending."
+        "summary": "Normalized RAPIDS.ai Node and pvtsutils interoperability classifications to the four canonical values. Kept candidate maturity independent and recorded DEC-INTEROP-001 in Markdown and JSON.",
+        "changed_paths": [
+          "conformance/interoperability-ecosystems.json",
+          "test/util/interoperability-ecosystems.test.mjs",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "On PR #202 head dbd4ba20da74dcd2c463e4c0e9112694bedee0fb, the Node 24 regression run executed test/util/interoperability-ecosystems.test.mjs and passed the subtest 'interoperability matrix distinguishes adapter kinds from maturity' (job 164760356547). The full Node job subsequently failed in the separately owned TS-022 TypeScript declaration fixture; this does not invalidate the focused interoperability result."
+      },
+      "completion": {
+        "commit_sha": "de05372f3b262c6425b81954f18ab53987c13aa4",
+        "verified_on": "dbd4ba20da74dcd2c463e4c0e9112694bedee0fb",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53204811304",
+        "result": "Canonical interoperability classifications are consistent across all ecosystem profiles; the candidate maturity assertion and matrix test pass. The overall CI run remains blocked by the independently owned TS-022 declaration fixture."
       }
     }
   ]
