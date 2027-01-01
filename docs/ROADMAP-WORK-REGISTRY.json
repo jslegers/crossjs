@@ -179,7 +179,7 @@
       "id": "DATA-004",
       "title": "Audit null, missing, NaN and nullable-value semantics",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
       "scope": "Trace null, undefined, NaN, masks, nullCount/missingCount, arithmetic, joins, sorting, aggregation, JSON and Arrow conversion.",
       "file_scope": [
@@ -195,8 +195,16 @@
         "Round-trip and negative tests cover supported interchange paths.",
         "Declarations expose nullable values without collapsing distinct states."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "session_id": "chatgpt-data004-20270101-1502",
+        "claimed_at": "2027-01-01T15:02:00.000Z",
+        "heartbeat_at": "2027-01-01T15:02:00.000Z",
+        "expires_at": "2027-01-01T16:32:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "owner": "ChatGPT"
     },
     {
       "id": "DATA-005",
