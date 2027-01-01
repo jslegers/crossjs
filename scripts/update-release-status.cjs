@@ -7,6 +7,8 @@ const ROADMAP_PATH = path.join(ROOT, 'docs/ROADMAP-WORK-REGISTRY.json');
 const PACKAGE_PATH = path.join(ROOT, 'package.json');
 const LOCK_PATH = path.join(ROOT, 'package-lock.json');
 const README_PATH = path.join(ROOT, 'README.md');
+const CJS_ENTRY_PATH = path.join(ROOT, 'src/index.cjs');
+const ESM_ENTRY_PATH = path.join(ROOT, 'index.mjs');
 const START = '<!-- crossjs:release-status:start -->';
 const END = '<!-- crossjs:release-status:end -->';
 
@@ -84,6 +86,15 @@ function updateReadme(readme, release) {
   return readme.slice(0, start) + block + readme.slice(end + END.length);
 }
 
+function updateVersionSource(source, version, format) {
+  const pattern = format === 'cjs'
+    ? /(\\bvar version = )'[^']+';/
+    : /(\\bexport const version = )'[^']+';/;
+  const matches = source.match(new RegExp(pattern.source, 'g')) || [];
+  if (matches.length !== 1) throw new Error('Expected exactly one ' + format + ' package version declaration.');
+  return source.replace(pattern, '$1' + String.fromCharCode(39) + version + String.fromCharCode(39) + ';');
+}
+
 function buildOutputs() {
   const release = deriveRelease(readJson(POLICY_PATH), readJson(ROADMAP_PATH));
   const pkg = readJson(PACKAGE_PATH);
@@ -95,12 +106,15 @@ function buildOutputs() {
   if (lock.packages && lock.packages['']) lock.packages[''].version = release.version;
   return { release, packageJson: JSON.stringify(pkg, null, 2) + '\n',
     packageLock: JSON.stringify(lock, null, 2) + '\n',
-    readme: updateReadme(fs.readFileSync(README_PATH, 'utf8'), { status: pkg.crossjs.release.status, version: pkg.version }) };
+    readme: updateReadme(fs.readFileSync(README_PATH, 'utf8'), { status: pkg.crossjs.release.status, version: pkg.version }),
+    cjsEntry: updateVersionSource(fs.readFileSync(CJS_ENTRY_PATH, 'utf8'), pkg.version, 'cjs'),
+    esmEntry: updateVersionSource(fs.readFileSync(ESM_ENTRY_PATH, 'utf8'), pkg.version, 'esm') };
 }
 
 function main() {
   const outputs = buildOutputs();
-  const expected = [[PACKAGE_PATH, outputs.packageJson], [LOCK_PATH, outputs.packageLock], [README_PATH, outputs.readme]];
+  const expected = [[PACKAGE_PATH, outputs.packageJson], [LOCK_PATH, outputs.packageLock], [README_PATH, outputs.readme],
+    [CJS_ENTRY_PATH, outputs.cjsEntry], [ESM_ENTRY_PATH, outputs.esmEntry]];
   const stale = expected.filter(([file, content]) => fs.readFileSync(file, 'utf8') !== content).map(([file]) => path.relative(ROOT, file));
   if (process.argv.includes('--check')) {
     if (stale.length) {
@@ -117,4 +131,4 @@ function main() {
 if (require.main === module) {
   try { main(); } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
-module.exports = { deriveRelease, renderReadme, updateReadme };
+module.exports = { deriveRelease, renderReadme, updateReadme, updateVersionSource };
