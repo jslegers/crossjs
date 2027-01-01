@@ -29,7 +29,7 @@ jobs:
         with:
           script: |
             const { owner, repo } = context.repo;
-            const head = context.ref.replace(/^refs\\/heads\\//, '');
+            const head = context.ref.replace('refs/heads/', '');
             const base = 'main';
 
             const { data: openPulls } = await github.rest.pulls.list({
@@ -69,6 +69,7 @@ jobs:
             core.info('Created development PR #' + pull.number + ': ' + pull.html_url);
 
   enforce-development-lane:
+    if: github.event_name != 'push'
     name: Development lane policy
     runs-on: ubuntu-latest
     steps:
