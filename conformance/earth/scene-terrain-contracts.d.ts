@@ -3,7 +3,8 @@
  * Design-only declarations; not a published or implemented API.
  */
 import type { EarthCRSDefinition, EarthCoordinateValue } from './core-geodesy-contracts.js';
-import type { EarthLayerDescriptor, EarthLayerId, EarthLayerState, EarthSpatialLinearUnit, EarthTileAddress, EarthTileMatrixSet } from './ecosystem-interoperability-contracts.js';
+import type { EarthGeometryBounds } from './geometry-contracts.js';
+import type { EarthDataAvailability, EarthLayerDescriptor, EarthLayerId, EarthLayerState, EarthResourceMetadata, EarthSpatialLinearUnit, EarthTileAddress, EarthTileMatrixSet } from './ecosystem-interoperability-contracts.js';
 
 export type EarthViewMode = '2d' | '2.5d' | '3d';
 export interface EarthViewport {
@@ -19,6 +20,7 @@ export interface EarthQuaternion {
 }
 export interface EarthCameraOrientation {
   readonly frame: 'local-east-north-up';
+  /** Rotation maps the camera-local frame into the declared local ENU frame. */
   readonly rotation: EarthQuaternion;
 }
 export interface EarthCameraPose {
@@ -26,8 +28,8 @@ export interface EarthCameraPose {
   readonly orientation: EarthCameraOrientation;
 }
 export type EarthCameraProjection =
-  | { readonly kind: 'perspective'; readonly verticalFieldOfViewRadians: number; readonly near: number; readonly far: number }
-  | { readonly kind: 'orthographic'; readonly width: number; readonly height: number; readonly near: number; readonly far: number };
+  | { readonly kind: 'perspective'; readonly verticalFieldOfViewRadians: number; readonly near: number; readonly far: number; readonly distanceUnit: EarthSpatialLinearUnit }
+  | { readonly kind: 'orthographic'; readonly width: number; readonly height: number; readonly near: number; readonly far: number; readonly distanceUnit: EarthSpatialLinearUnit };
 export interface EarthViewState {
   readonly mode: EarthViewMode;
   readonly crs: EarthCRSDefinition;
@@ -41,7 +43,7 @@ export interface EarthScreenPoint {
   readonly space: 'css-pixel' | 'device-pixel';
 }
 export type EarthMapToScreenResult =
-  | { readonly state: 'visible'; readonly point: EarthScreenPoint; readonly depth: number }
+  | { readonly state: 'visible'; readonly point: EarthScreenPoint; readonly normalizedDepth: number }
   | { readonly state: 'outside-view' | 'behind-camera' | 'outside-domain' };
 export type EarthScreenToMapResult =
   | { readonly state: 'position'; readonly position: EarthCoordinateValue }
@@ -49,7 +51,7 @@ export type EarthScreenToMapResult =
 export interface EarthViewTransform {
   readonly state: EarthViewState;
   mapToScreen(position: EarthCoordinateValue, space?: EarthScreenPoint['space']): EarthMapToScreenResult;
-  screenToMap(point: EarthScreenPoint, targetCRS: EarthCRSDefinition): EarthScreenToMapResult;
+  screenToMap(point: EarthScreenPoint, targetCRS: EarthCRSDefinition, surface?: 'nearest' | 'terrain' | 'ellipsoid'): EarthScreenToMapResult;
 }
 
 export interface EarthLayerPresentation {
@@ -70,7 +72,7 @@ export interface EarthSceneSnapshot {
   readonly layers: readonly EarthSceneLayer[];
 }
 export type EarthSceneOperation =
-  | { readonly kind: 'add-layer'; readonly descriptor: EarthLayerDescriptor; readonly state?: Partial<EarthLayerState>; readonly presentation?: EarthLayerPresentation }
+  | { readonly kind: 'add-layer'; readonly descriptor: EarthLayerDescriptor; readonly state?: Partial<Omit<EarthLayerState, 'id'>>; readonly presentation?: EarthLayerPresentation }
   | { readonly kind: 'remove-layer'; readonly layerId: EarthLayerId }
   | { readonly kind: 'set-layer-state'; readonly layerId: EarthLayerId; readonly state: Partial<Omit<EarthLayerState, 'id'>> }
   | { readonly kind: 'set-layer-presentation'; readonly layerId: EarthLayerId; readonly presentation: EarthLayerPresentation }
@@ -81,16 +83,14 @@ export interface EarthSceneModel {
   apply(operations: readonly EarthSceneOperation[]): EarthSceneSnapshot;
 }
 
-export interface EarthTerrainDescriptor {
-  readonly id: string;
-  readonly title: string;
+export interface EarthTerrainDescriptor extends EarthResourceMetadata {
+  readonly kind: 'terrain';
   readonly crs: EarthCRSDefinition;
   readonly verticalUnit: EarthSpatialLinearUnit;
   readonly verticalReference?: string;
-  readonly extent: {
-    readonly bounds: import('./geometry-contracts.js').EarthGeometryBounds;
-  };
+  readonly extent: { readonly bounds: EarthGeometryBounds };
   readonly tileMatrixSet: EarthTileMatrixSet;
+  readonly availability: EarthDataAvailability;
 }
 export interface EarthTerrainTile {
   readonly address: EarthTileAddress;
@@ -99,6 +99,8 @@ export interface EarthTerrainTile {
   /** Row-major height samples; one value per grid position. */
   readonly heights: Float32Array | Float64Array;
   readonly noDataValue?: number;
+  readonly bounds: EarthGeometryBounds;
+  readonly sampleOrder: 'row-major';
   readonly minimumHeight?: number;
   readonly maximumHeight?: number;
   readonly verticalUnit: EarthSpatialLinearUnit;
