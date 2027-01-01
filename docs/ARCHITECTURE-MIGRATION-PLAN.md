@@ -75,3 +75,10 @@ Every runtime/native module has an evidence-backed owner; dependencies flow down
 - This is not a compliance claim: the mixed legacy `src/util/` tree and other modules remain unclassified. Static import edges do not prove runtime reachability.
 - Full CI on the first PR head was cancelled before all Node matrix jobs completed (Node 18, 20 and 24 were cancelled); this is not a pass. A fresh exact-head run is required before the first draft is considered broadly validated.
 - The auditor has since been extended to enumerate external package import edges (including optional peers and dev-dependency leakage); that refinement awaits its own CI result.
+
+
+## ARCH-MIG-003 early findings
+
+A separate [dependency internalization plan](DEPENDENCY-INTERNALIZATION-PLAN.md) records the first concrete production-boundary findings. In particular, root `package.json` includes `vendor/` in its published files allowlist, and `src/web/http-adapters.js` dynamically loads Undici 6.21.3 from `vendor/node_modules`. This is a confirmed policy blocker, not merely an unverified package candidate. The top-level vendor tree currently contains 336 tracked files and includes staging-only npm packages and research snapshots.
+
+Do not remove `vendor/` from package publication until the Undici runtime path has been replaced by host-native capabilities or internalized under CrossJS ownership, all other runtime references are checked, and package tarball/consumer tests prove that the staging tree is unnecessary. The same audit identifies already-internalized GPU.js and IndexedDB implementations, internalized WebGPU/WebRTC wrappers with native binary providers, and a build-time Cesium glTF alias to a local compatibility subset.
