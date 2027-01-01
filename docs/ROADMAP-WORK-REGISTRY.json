@@ -1601,15 +1601,15 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-hist001-20270101",
         "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T18:37:38Z",
-        "expires_at": "2027-01-01T19:07:38Z",
+        "heartbeat_at": "2027-01-01T18:47:30Z",
+        "expires_at": "2027-01-01T19:17:30Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta has been refreshed to a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with six API pages fetched, the main baseline boundary verified, unique SHAs checked and first-parent continuity verified. Archive validation now enforces captured-tip, pagination, uniqueness, ancestry and baseline consistency. The project-history workflow passed generated-document validation and focused tests on commit 34d0ad1ebd35142ae5ba4cd892edb8dc236ab1fb. This is a point-in-time checkpoint, not a complete all-branches/tags/releases/PR-discussion archive.",
+        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. All 103 repository issue comments, one inline review comment, one submitted review and one review thread are archived; 88 comments are also retained in the curated five-PR discussion set. Review/thread endpoints were checked for nine PRs; 188 PRs remain unqueried. Commit-level provenance has been added for 21 source commits across 13 of 16 curated decisions. Generated docs and focused tests passed on the latest HIST-001 validation checkpoint.",
         "changed_paths": [
           "README.md",
           "docs/RESEARCH-INDEX.md",
@@ -1627,7 +1627,7 @@
           "conformance/history/commit-history-dev-after-main-2027-01-01.json",
           "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
         ],
-        "verification": "Project history workflow run 53181736028 passed both `node scripts/docs/project-history/generate.cjs --check` and `node --test test/scripts/project-history.test.cjs` on commit 34d0ad1ebd35142ae5ba4cd892edb8dc236ab1fb. The immutable development checkpoint is d700c3f233664a128ec2f071ebd5c54f1aa9367d with 353 unique records; first-parent chain is contiguous and the oldest archived commit parents the declared main baseline. API accuracy run 53181735998 was cancelled; full CI remains separate and not yet established for the current PR head."
+        "verification": "Project history workflow run 53182930145 passed archive validation, generated-document drift check and focused tests on commit 6add589f67b1262d51a266fbda9117cad5880f85. The validator checks main/development commit counts, development captured-tip and pagination evidence, first-parent continuity, baseline boundary, repository-ref inventory, discussion archive counts/unique IDs, decision references and commit evidence presence in the captured commit archives. Full CI/API verification for the final shared-branch head remains separate."
       }
     },
     {
