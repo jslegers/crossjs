@@ -3,6 +3,8 @@
 **Status:** Ongoing engineering research program.  
 **Primary workflow:** ChatGPT agents operating through the GitHub integration/plugin against repository-native artifacts, one shared development branch and one integration PR when that is the active repository policy.
 
+**Machine-readable research companion:** [`conformance/ai-development-research.json`](../conformance/ai-development-research.json). The historical evidence and design rationale are documented in the [project history research paper](PROJECT-HISTORY-RESEARCH.md), [design decision reference](DESIGN-DECISION-REFERENCE.md), and [research index](RESEARCH-INDEX.md). The machine-readable companion is intended to become the canonical source for structured principles, questions, experiments and metrics; this Markdown document remains a readable research narrative during the initial migration.
+
 ## 1. Research mission
 
 CrossJS is not only a software library. It is also a practical research environment for discovering how complex, high-quality software can be developed with highly automated, streamlined, AI-first workflows and minimal routine human involvement.
