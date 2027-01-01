@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:57:30.000Z",
+  "updated_at": "2027-01-01T22:58:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2816,6 +2816,47 @@
           "test/scripts/typescript-contracts.test.cjs"
         ],
         "verification": "The declaration compiler integration is committed. A push-triggered Development lane policy workflow is in progress on head 0e5d286096ab27612e09d5597c44f9dd6772cd20. No TypeScript compiler result or full CI result is claimed yet; PR-event workflow query returned no runs."
+      }
+    },
+    {
+      "id": "EARTH-002",
+      "title": "Geometry TypeScript contract refinement",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [
+        "EARTH-001"
+      ],
+      "scope": "Refine geometry type contracts for CRS/dimension consistency, ring structure, structural versus topological validity, measurement models, bounds and atomic transformations.",
+      "file_scope": [
+        "docs/EARTH-GEOMETRY-CONTRACTS.md",
+        "conformance/earth/geometry-contracts.d.ts",
+        "conformance/earth/geometry-decisions.json",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "All geometry types have explicit CRS and dimension consistency rules.",
+        "Ring closure and minimum-position semantics are explicit.",
+        "Structural and topological validity remain distinct.",
+        "Measurement units and models cannot imply planar measurement for angular coordinates.",
+        "Bounds and transformation semantics are explicit.",
+        "Factories cover all declared geometry types or clearly defer unsupported forms.",
+        "Human-readable and machine-readable decisions agree."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "earth-geometry-contracts-20270101",
+        "claimed_at": "2027-01-01T22:58:00Z",
+        "heartbeat_at": "2027-01-01T22:58:00Z",
+        "expires_at": "2027-01-02T00:28:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 203
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Claimed geometry contract refinement after confirming no existing EARTH-002 registry item. Geometry declaration and decision files already exist and will be refined in place.",
+        "changed_paths": [],
+        "verification": "In progress."
       }
     }
   ]
