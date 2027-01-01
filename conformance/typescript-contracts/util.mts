@@ -1,9 +1,10 @@
 import {
-  NDArray, NDArrayNestedArray, NumericStorage, Column, TableColumn, TableIndex, Table, Series,
-  canCastNumericDType, parseCSV, readBytes,
+  NDArray, NDArrayNestedArray, TableIndex, Table, Series,
+  parseCSV, readBytes,
   Option, Result, Variant, ByteSpan, BitSet, Range, Slice, Interval,
   checkedAdd, enumerate, zipIterables
-} from '../../types/util';
+} from '../../types/util-root';
+import { NumericStorage, Column, TableColumn, canCastNumericDType } from '../../types/util-foundation';
 import { createProjection, createTransformPipeline, TransformPipelineStepInput, geodeticToGeocentric } from '../../types/util-geodesy';
 import { Quadtree, RTree, PackedRTree } from '../../types/util-spatial';
 import { PersistentVirtualFS, normalizePath } from '../../types/runtime';
