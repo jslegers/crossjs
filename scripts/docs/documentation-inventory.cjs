@@ -9,7 +9,8 @@ const JSON_OUTPUT = 'conformance/documentation-inventory.json';
 const MD_OUTPUT = 'docs/DOCUMENTATION-INVENTORY.md';
 function read(root, file) { return JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')); }
 function isCandidate(file) {
-  const inScope = file.startsWith('docs/') || file.startsWith('conformance/') || file.startsWith('.github/') || /(^|\\/)(?:docs|examples)\\/|(^|\\/)(?:README|CHANGELOG|FEATURES|CONTRIBUTING)\\.md$/i.test(file) || ['README.md','CHANGELOG.md','FEATURES.md','CONTRIBUTING.md'].includes(file);
+  const inScope = file.startsWith('docs/') || file.startsWith('conformance/') || file.startsWith('.github/') ||
+    /(^|\\/)(?:docs|examples)\\/|(^|\\/)(?:README|CHANGELOG|FEATURES|CONTRIBUTING)\\.md$/i.test(file) ||
     ['README.md','CHANGELOG.md','FEATURES.md','CONTRIBUTING.md'].includes(file);
   return inScope && /\\.(?:md|json|ya?ml)$/i.test(file);
 }
