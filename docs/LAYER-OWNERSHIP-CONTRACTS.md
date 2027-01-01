@@ -227,13 +227,15 @@ This is a logical dependency rule, not a requirement that every consumer import 
 
 ## 4. Cross-layer boundary contracts
 
-The machine-readable record defines ten first-draft boundary contracts. The most important seams are:
+The machine-readable record defines twelve first-draft boundary contracts. The most important seams are:
 
 | Boundary | Contract owner | What crosses the boundary |
 |---|---|---|
 | env → compat and higher consumers | env | Provider identity, capability, platform/ABI, lifecycle and explicit acquisition/errors |
 | compat → foundation and higher consumers | compat | Versioned language/runtime behavior, values, coercions and errors |
 | foundation → domain | foundation | Dtypes, storage, shape/layout, collections, ownership and capability descriptors |
+| foundation capability → domain and higher consumers | foundation | Normalized operation capability requirements mapped from env provider descriptors; env must not import foundation |
+| foundation lifecycle → domain and higher consumers | foundation | Ownership, borrowing, release, transfer and shared-resource lifecycle semantics |
 | domain → interoperability | domain | Canonical values/operations plus explicit conversion preconditions |
 | interoperability → ecosystems | interoperability | Versioned format/schema adapters and loss policies |
 | domain/interoperability → ecosystems | ecosystems | Public API/workflow facade behavior mapped to lower-layer contracts |
