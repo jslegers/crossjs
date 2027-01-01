@@ -76,7 +76,9 @@
         "docs/TEST-RUN-LEDGER.md",
         "docs/ROADMAP-WORK-REGISTRY.json",
         "conformance/architecture-migration-plan.json",
-        "conformance/module-architecture.json"
+        "conformance/module-architecture.json",
+        "conformance/history/decision-log-snapshot-2027-01-01.json",
+        "conformance/history/audit-catalog-snapshot-2027-01-01.json"
       ],
       "note": "These artifacts represent different points in the project's evolution. Their current content must be distinguished from historical snapshots and prior states."
     },
@@ -158,12 +160,14 @@
         "trial": 10,
         "accepted": 1
       },
-      "note": "Existing decision log is preserved as a separate source pending a deliberate consolidation/migration. It must not be silently replaced by the historical synthesis registry."
+      "note": "Existing decision log is preserved as a separate source pending a deliberate consolidation/migration. It must not be silently replaced by the historical synthesis registry.",
+      "snapshot": "conformance/history/decision-log-snapshot-2027-01-01.json"
     },
     "audit_catalog": {
       "file": "conformance/audit-catalog.json",
       "audits": 10,
-      "note": "The audit catalog records audit scope and does-not-prove boundaries; it is a key source for the research methodology."
+      "note": "The audit catalog records audit scope and does-not-prove boundaries; it is a key source for the research methodology.",
+      "snapshot": "conformance/history/audit-catalog-snapshot-2027-01-01.json"
     }
   },
   "interpretation_policy": {
