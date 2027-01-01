@@ -18,7 +18,7 @@ A tolerance is a triple:
 - unit;
 - measurement space: source, target or screen.
 
-The unit and space are not optional because a value such as 0.5 has no stable meaning without them. Screen-space error depends on a view/camera and is therefore a separate capability; it must not be silently treated as a source- or target-space tolerance.
+The unit and space are not optional because a value such as 0.5 has no stable meaning without them. Screen-space error uses pixel or device-pixel units and depends on a view/camera; it is therefore a separate capability and must not be silently treated as a source- or target-space tolerance.
 
 Maximum segment length is an independent optional constraint. An operation may need to satisfy both approximation error and segment-length limits.
 
