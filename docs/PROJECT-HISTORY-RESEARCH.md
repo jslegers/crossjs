@@ -21,7 +21,7 @@ The snapshot spans 2026-12-29T00:55:47Z to 2027-01-01T18:36:19Z. The development
 - Current repository refs: conformance/history/repository-refs-2027-01-01.json (2 branches, 0 tags, 0 releases at capture).
 - Complete PR descriptions and metadata: conformance/history/pull-request-history.json (197 records).
 - Selected discussions: conformance/history/key-pull-request-discussions.json (88 records across 5 PRs).
-- Repository-wide discussion comments: conformance/history/repository-discussion-comments-2027-01-01.json (103 issue comments, 1 inline review comment, 1 submitted review and 1 review thread).
+- Repository-wide discussion comments: conformance/history/repository-discussion-comments-2027-01-01.json (103 issue comments, 1 inline review comments, 1 submitted reviews and 1 review threads).
 - Curated synthesis: conformance/project-history.json, conformance/project-decisions.json and conformance/ai-development-research.json.
 - Baseline snapshots of the existing decision log and audit catalog: conformance/history/decision-log-snapshot-2027-01-01.json and conformance/history/audit-catalog-snapshot-2027-01-01.json.
 
