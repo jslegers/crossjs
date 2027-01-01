@@ -15,7 +15,7 @@ export async function loadExternalUndici(importer = importUndici) {
 }
 export async function getExternalUndiciFetch(importer = importUndici) {
   const { module, source, error } = await loadExternalUndici(importer);
-  if (!module || typeof module.fetch !== "function") throw new Error(error || "Vendored undici.fetch is unavailable");
+  if (!module || typeof module.fetch !== "function") throw new Error(error || "Optional undici.fetch peer is unavailable");
   return {
     fetch: module.fetch.bind(module), Request: module.Request, Response: module.Response,
     Headers: module.Headers, FormData: module.FormData, WebSocket: module.WebSocket,
@@ -24,7 +24,7 @@ export async function getExternalUndiciFetch(importer = importUndici) {
 }
 export async function getExternalUndiciWebSocket(importer = importUndici) {
   const { module, source, error } = await loadExternalUndici(importer);
-  if (!module || typeof module.WebSocket !== "function") throw new Error(error || "Vendored undici.WebSocket is unavailable");
+  if (!module || typeof module.WebSocket !== "function") throw new Error(error || "Optional undici.WebSocket peer is unavailable");
   return { WebSocket: module.WebSocket, source };
 }
 export function resetExternalUndiciCache(importer = importUndici) {
