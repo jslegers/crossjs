@@ -1587,7 +1587,11 @@
         "docs/ROADMAP-WORK-REGISTRY.json",
         "README.md",
         "docs/RESEARCH-INDEX.md",
-        "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
+        "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md",
+        "scripts/docs/documentation-inventory.cjs",
+        "test/scripts/documentation-inventory.test.cjs",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md"
       ],
       "acceptance": [
         "Capture complete repository commit metadata and full commit messages with stable SHA references and pagination/completeness evidence.",
@@ -1603,15 +1607,15 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-hist001-20270101",
         "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T18:54:52Z",
-        "expires_at": "2027-01-01T19:24:52Z",
+        "heartbeat_at": "2027-01-01T19:01:03Z",
+        "expires_at": "2027-01-01T19:31:03Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. All 103 repository issue comments and the complete current PR review inventory are archived: one inline review comment, one submitted review and one review thread (PR #120). Submitted-review endpoints were checked for all 197 PRs. Commit-level provenance maps 21 exact source commits across 13 of 16 curated decisions. Remaining work includes the full thematic review of 4,681 messages, broader source/test linkage and future history refreshes.",
+        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. All 103 repository issue comments and the complete current PR review inventory are archived: one inline review comment, one submitted review and one review thread (PR #120). Submitted-review endpoints were checked for all 197 PRs. Commit-level provenance maps 21 exact source commits across 13 of 16 curated decisions. Remaining work includes the full thematic review of 4,681 messages, broader source/test linkage and future history refreshes. Extended HIST-001's non-overlapping documentation-validation scope to fix a CI-discovered inventory defect: generated `dist/` build outputs were incorrectly treated as authored documentation. The candidate scanner now excludes generated distribution trees, with regression tests; the generated inventory remains focused on canonical repository sources.",
         "changed_paths": [
           "README.md",
           "docs/RESEARCH-INDEX.md",
