@@ -51,7 +51,7 @@ test('relative resolver handles extensionless indexes and known generated output
 });
 
 test('ESM re-export scanner distinguishes re-exports from ordinary imports', () => {
-  const specifiers = reExportSpecifiers("export { value } from './value.mjs';\\nexport * from './all.mjs';\\nimport item from './ordinary.mjs';");
+  const specifiers = reExportSpecifiers("export { value } from './value.mjs';\nexport * from './all.mjs';\nimport item from './ordinary.mjs';");
   assert.deepEqual([...specifiers].sort(), ['./all.mjs', './value.mjs']);
 });
 
