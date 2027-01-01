@@ -23,7 +23,7 @@
       ".ts"
     ],
     "tarballEvidence": null,
-    "tarballEvidenceRequired": "npm pack --dry-run --ignore-scripts --json"
+    "tarballEvidenceRequired": "npm pack --dry-run --json with normal lifecycle scripts, followed by consumer-install smoke tests"
   },
   "summary": {
     "vendorManifestRecords": 24,
@@ -37,12 +37,16 @@
     "externalPeerDependencies": 2,
     "internalizedPeerCandidates": 2,
     "vendorIncludedByPackageAllowlist": true,
-    "structuralErrors": 0
+    "structuralErrors": 0,
+    "vendorRuntimePolicyFindings": 2,
+    "provenanceCompleteVendorRuntimeReferences": 1
   },
   "publication": {
     "vendorIncludedByPackageAllowlist": true,
     "tarballInclusionVerified": false,
-    "note": "The files allowlist is not tarball evidence. Verify with npm pack --dry-run and a consumer-install test."
+    "note": "The files allowlist is not tarball evidence. Verify with npm pack --dry-run and a consumer-install test.",
+    "policyCompliant": false,
+    "policyStatus": "vendor-staging-included-by-package-allowlist"
   },
   "runtime": {
     "vendorNodeModulesReferences": [
@@ -88,7 +92,9 @@
             "manifestRecordPresent": true,
             "manifestStatus": "vendored-npm"
           }
-        ]
+        ],
+        "provenanceComplete": true,
+        "policyStatus": "production-policy-violation-vendor-staging-runtime-reference"
       },
       {
         "path": "src/web/http-adapters.js",
@@ -114,7 +120,9 @@
             "manifestRecordPresent": true,
             "manifestStatus": "unresolved-loader-target"
           }
-        ]
+        ],
+        "provenanceComplete": false,
+        "policyStatus": "unresolved-loader-target"
       }
     ],
     "unregisteredVendorReferences": [],
