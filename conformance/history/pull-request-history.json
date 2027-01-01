@@ -1231,7 +1231,7 @@
     {
       "number": 145,
       "title": "Docs/geospatial capability alignment",
-      "body": "Expands PR #145 from a GIS-focused alignment into a vendor-neutral data, numerical compute, ML and domain interoperability foundation.\n\n### Shared architecture\n- Defines four shared layers: **data/memory**, **numerical compute**, **ML interoperability**, and **domain adapters**.\n- Keeps shared representations, storage ownership, dtype/layout semantics and compute contracts in CrossJS rather than coupling them to any one vendor framework.\n- Makes zero-copy a per-operation guarantee, only where dtype/layout, memory domain, mutability, ownership and lifetime actually permit it.\n\n### Ecosystem interoperability matrix\nAdds `conformance/interoperability-ecosystems.json` covering:\n- **Transformers.js:** tensor I/O, embeddings, tokenization, inference and browser/Node execution.\n- **PyTorch:** tensor interchange, dtype/shape/stride, device-aware exchange and model I/O conventions.\n- **NumPy:** ndarray-compatible shapes, dtypes, strides, views, broadcasting and selected numerical semantics.\n- **pandas:** DataFrames/Series, indexes, nullable values, extension dtypes and columnar interchange.\n- **SciPy, scikit-learn, Polars, Apache Arrow, ONNX Runtime, WebGPU and TensorFlow.js.**\n\nThe matrix distinguishes native CrossJS capabilities, API-compatible subsets, data-format/memory interchange, optional external-runtime adapters and planned capabilities. It explicitly avoids claims of wholesale framework reimplementation or full API parity.\n\n### Geospatial remains a major domain\nLuciadRIA and CesiumJS remain co-primary geospatial framework targets, with ArcGIS Maps SDK and D3-geo as additional targets. Their domain adapters consume the shared data/compute foundation while preserving vendor-specific geometry, map, scene and rendering semantics.\n\n### Validation and packaging\n- Adds focused integrity tests for the machine-readable ecosystem matrix.\n- Packages the matrix with the existing geospatial and Luciad inventories.\n- Updates the compute architecture and README to describe the broader scope.\n\nAll newly introduced ecosystem bridges remain marked planned; this is an architecture and traceability milestone, not a claim that those integrations are already implemented.",
+      "body": "Expands PR #145 from a GIS-focused alignment into a vendor-neutral data, numerical compute, ML and domain interoperability foundation.\n\n### Shared architecture\n- Defines four shared layers: **data/memory**, **numerical compute**, **ML interoperability**, and **domain adapters**.\n- Keeps shared representations, storage ownership, dtype/layout semantics and compute contracts in CrossJS rather than coupling them to any one vendor framework.\n- Makes zero-copy a per-operation guarantee, only where dtype/layout, memory domain, mutability, ownership and lifetime actually permit it.\n\n### Ecosystem interoperability matrix\nAdds `conformance/interoperability-ecosystems.json` covering:\n- **Transformers.js:** tensor I/O, embeddings, tokenization, inference and browser/Node execution.\n- **PyTorch:** tensor interchange, dtype/shape/stride, device-aware exchange and model I/O conventions.\n- **NumPy:** ndarray-compatible shapes, dtypes, strides, views, broadcasting and selected numerical semantics.\n- **pandas:** DataFrames/Series, indexes, nullable values, extension dtypes and columnar interchange.\n- **SciPy, scikit-learn, Polars, Apache Arrow, ONNX Runtime, WebGPU and TensorFlow.js.**\n\nThe matrix distinguishes native CrossJS capabilities, API-compatible subsets, data-format/memory interchange, optional external-runtime adapters and planned capabilities. It explicitly avoids claims of wholesale framework reimplementation or full API parity.\n\n### Geospatial remains a major domain\nvendor-specific web GIS SDK and CesiumJS remain co-primary geospatial framework targets, with ArcGIS Maps SDK and D3-geo as additional targets. Their domain adapters consume the shared data/compute foundation while preserving vendor-specific geometry, map, scene and rendering semantics.\n\n### Validation and packaging\n- Adds focused integrity tests for the machine-readable ecosystem matrix.\n- Packages the matrix with the existing geospatial and vendor-specific GIS adapter inventories.\n- Updates the compute architecture and README to describe the broader scope.\n\nAll newly introduced ecosystem bridges remain marked planned; this is an architecture and traceability milestone, not a claim that those integrations are already implemented.",
       "state": "closed",
       "draft": false,
       "created_at": "2026-12-31T05:25:26Z",
@@ -1261,7 +1261,7 @@
       "closed_at": "2026-12-31T05:23:24Z",
       "merged_at": "2026-12-31T05:23:24Z",
       "head": {
-        "ref": "audit/public-api-traceability-luciad-rebased",
+        "ref": "audit/public-api-traceability-rebased",
         "sha": "d9e0b046ce1b6ea54da7216e186d0153d8363e7b"
       },
       "base": {
@@ -1283,7 +1283,7 @@
       "closed_at": "2026-12-31T05:21:45Z",
       "merged_at": "2026-12-31T05:21:45Z",
       "head": {
-        "ref": "audit/public-api-traceability-luciad",
+        "ref": "audit/public-api-traceability",
         "sha": "46b89602900abcfafe15287c348af46330482a69"
       },
       "base": {

@@ -17895,7 +17895,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:31:20Z"
       },
-      "message": "docs: position Luciad inventory in multi-engine strategy",
+      "message": "docs: position vendor-specific GIS adapter inventory in multi-engine strategy",
       "html_url": "https://github.com/jslegers/crossjs/commit/f31667cb0fe2177471c54f64b571969bc227e1f3"
     },
     {
@@ -18039,7 +18039,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:28:08Z"
       },
-      "message": "build: package LuciadRIA symbol inventory",
+      "message": "build: package vendor-specific web GIS SDK symbol inventory",
       "html_url": "https://github.com/jslegers/crossjs/commit/b6ff543fa60598ca70c40e091adbd26efa643c3d"
     },
     {
@@ -18071,7 +18071,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:27:52Z"
       },
-      "message": "test: validate LuciadRIA symbol inventory",
+      "message": "test: validate vendor-specific web GIS SDK symbol inventory",
       "html_url": "https://github.com/jslegers/crossjs/commit/11687ee6aeeb394c4111e02bf7bdf9d8afe1166e"
     },
     {
@@ -18087,7 +18087,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:27:30Z"
       },
-      "message": "docs: document LuciadRIA symbol inventory baseline",
+      "message": "docs: document vendor-specific web GIS SDK symbol inventory baseline",
       "html_url": "https://github.com/jslegers/crossjs/commit/355d5dc89b3e292d076870fcfbc18522a01f74f8"
     },
     {
@@ -18103,7 +18103,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:27:28Z"
       },
-      "message": "docs: seed LuciadRIA 2026.1.05 symbol inventory",
+      "message": "docs: seed vendor-specific web GIS SDK 2026.1.05 symbol inventory",
       "html_url": "https://github.com/jslegers/crossjs/commit/f2729c5c73c7b7cc6053c634ee11bb6ea0eee19c"
     },
     {
@@ -18216,7 +18216,7 @@
         "name": "GitHub",
         "date": "2026-12-31T05:23:23Z"
       },
-      "message": "Merge pull request #144 from jslegers/audit/public-api-traceability-luciad-rebased\n\nAudit/public api traceability",
+      "message": "Merge pull request #144 from jslegers/audit/public-api-traceability-rebased\n\nAudit/public api traceability",
       "html_url": "https://github.com/jslegers/crossjs/commit/d8d6e57385471a7f17a4a87a503418d8e070ce71"
     },
     {
@@ -18232,7 +18232,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:22:01Z"
       },
-      "message": "test(audit): verify export traceability and Luciad status",
+      "message": "test(audit): verify export traceability and vendor-specific GIS adapter status",
       "html_url": "https://github.com/jslegers/crossjs/commit/d9e0b046ce1b6ea54da7216e186d0153d8363e7b"
     },
     {
@@ -18248,7 +18248,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:21:59Z"
       },
-      "message": "rebase(audit): carry Luciad compatibility inventory into docs generator",
+      "message": "rebase(audit): carry vendor-specific GIS adapter compatibility inventory into docs generator",
       "html_url": "https://github.com/jslegers/crossjs/commit/60cfa3a203dd0cb81efffa3f8f97242feb6c69ee"
     },
     {
@@ -18297,7 +18297,7 @@
         "name": "GitHub",
         "date": "2026-12-31T05:21:44Z"
       },
-      "message": "Merge pull request #143 from jslegers/audit/public-api-traceability-luciad\n\nfeat(audit): public API traceability and compatibility inventory",
+      "message": "Merge pull request #143 from jslegers/audit/public-api-traceability\n\nfeat(audit): public API traceability and compatibility inventory",
       "html_url": "https://github.com/jslegers/crossjs/commit/aa678d2f42ed72ab67d9d18fe53f3906307f77e4"
     },
     {
@@ -18346,7 +18346,7 @@
         "name": "GitHub",
         "date": "2026-12-31T05:21:34Z"
       },
-      "message": "Merge branch 'main' into audit/public-api-traceability-luciad",
+      "message": "Merge branch 'main' into audit/public-api-traceability",
       "html_url": "https://github.com/jslegers/crossjs/commit/46b89602900abcfafe15287c348af46330482a69"
     },
     {
@@ -18506,7 +18506,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:20:34Z"
       },
-      "message": "merge(main): preserve architecture updates and add LuciadRIA target",
+      "message": "merge(main): preserve architecture updates and add vendor-specific web GIS SDK target",
       "html_url": "https://github.com/jslegers/crossjs/commit/02760be30766eeb18513ead093f925128e452fc8"
     },
     {
@@ -18522,7 +18522,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:20:31Z"
       },
-      "message": "merge(main): preserve current traceability guidance and add audit/Luciad inventory",
+      "message": "merge(main): preserve current traceability guidance and add audit/vendor-specific GIS adapter inventory",
       "html_url": "https://github.com/jslegers/crossjs/commit/980f0d833e9436681789ffecd425262f84140ac5"
     },
     {
@@ -18603,7 +18603,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:17:09Z"
       },
-      "message": "docs(compat): align generated Luciad inventory reference",
+      "message": "docs(compat): align generated vendor-specific GIS adapter inventory reference",
       "html_url": "https://github.com/jslegers/crossjs/commit/f0a207c5943b7ac4c56cb9d16f1ccbf4fa6705ee"
     },
     {
@@ -18619,7 +18619,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:17:02Z"
       },
-      "message": "docs(compat): document planned LuciadRIA target in feature inventory",
+      "message": "docs(compat): document planned vendor-specific web GIS SDK target in feature inventory",
       "html_url": "https://github.com/jslegers/crossjs/commit/1292652c6420d45e12b3ddd7e58110215ca52084"
     },
     {
@@ -18635,7 +18635,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:17:00Z"
       },
-      "message": "docs(compat): distinguish external Luciad target from platform feature registry",
+      "message": "docs(compat): distinguish external vendor-specific GIS adapter target from platform feature registry",
       "html_url": "https://github.com/jslegers/crossjs/commit/7a69c756f0b348c422145307c5ff13bf2b7ca3d9"
     },
     {
@@ -18683,7 +18683,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:16:05Z"
       },
-      "message": "test(audit): verify export traceability and Luciad status",
+      "message": "test(audit): verify export traceability and vendor-specific GIS adapter status",
       "html_url": "https://github.com/jslegers/crossjs/commit/8514555a8b0201d72aaca3fbfd6c9ba54274c325"
     },
     {
@@ -18731,7 +18731,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:15:16Z"
       },
-      "message": "docs(api): commit generated LuciadRIA inventory reference",
+      "message": "docs(api): commit generated vendor-specific web GIS SDK inventory reference",
       "html_url": "https://github.com/jslegers/crossjs/commit/aafbcf4a6dc8ceda1d1292b09d1388d4bb4e3a6f"
     },
     {
@@ -18860,7 +18860,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:12:35Z"
       },
-      "message": "docs(architecture): include LuciadRIA compatibility adapter target",
+      "message": "docs(architecture): include vendor-specific web GIS SDK compatibility adapter target",
       "html_url": "https://github.com/jslegers/crossjs/commit/90021edd9538be20a0a81aef3c00eea24708f983"
     },
     {
@@ -18892,7 +18892,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:12:33Z"
       },
-      "message": "docs(traceability): add export audit and LuciadRIA target",
+      "message": "docs(traceability): add export audit and vendor-specific web GIS SDK target",
       "html_url": "https://github.com/jslegers/crossjs/commit/2f96590cecac5f3bc0427f27f00fa371f2f420c3"
     },
     {
@@ -18908,7 +18908,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:12:31Z"
       },
-      "message": "docs(limitations): state LuciadRIA compatibility boundary",
+      "message": "docs(limitations): state vendor-specific web GIS SDK compatibility boundary",
       "html_url": "https://github.com/jslegers/crossjs/commit/a6b7dd2545639f3d4c9913317b6d16761157c81c"
     },
     {
@@ -18924,7 +18924,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:12:30Z"
       },
-      "message": "docs(readme): surface API audit and LuciadRIA compatibility target",
+      "message": "docs(readme): surface API audit and vendor-specific web GIS SDK compatibility target",
       "html_url": "https://github.com/jslegers/crossjs/commit/48faf6585365067418b36d3d73cfe5809c3cb0a2"
     },
     {
@@ -19020,7 +19020,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:11:46Z"
       },
-      "message": "docs(luciad): document full LuciadRIA API compatibility",
+      "message": "docs(vendor-specific GIS adapter): document full vendor-specific web GIS SDK API compatibility",
       "html_url": "https://github.com/jslegers/crossjs/commit/2ea8be5e6046fa14c89cff1a4a6079ba51d03b40"
     },
     {
@@ -19036,7 +19036,7 @@
         "name": "John Slegers",
         "date": "2026-12-31T05:11:44Z"
       },
-      "message": "docs(luciad): inventory complete LuciadRIA compatibility target",
+      "message": "docs(vendor-specific GIS adapter): inventory complete vendor-specific web GIS SDK compatibility target",
       "html_url": "https://github.com/jslegers/crossjs/commit/8eb7c7fc0083eb410c9ab7a806c9658cbb783faf"
     },
     {
