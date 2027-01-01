@@ -242,7 +242,8 @@
       "review_endpoint_prs_not_yet_checked": 0,
       "complete_issue_comment_collection": true,
       "complete_review_history": true,
-      "limitation": "All 103 repository issue comments, the one inline review comment, one submitted review and one review thread are archived. Submitted-review endpoints were queried for all 197 PRs; only PR #120 returned a review. The complete global inline-review-comment endpoint contains one comment, and PR #120's one thread was directly inspected. This is a point-in-time snapshot."
+      "limitation": "All 103 repository issue comments, the one inline review comment, one submitted review and one review thread are archived. Submitted-review endpoints were queried for all 197 PRs; only PR #120 returned a review. The complete global inline-review-comment endpoint contains one comment, and PR #120's one thread was directly inspected. This is a point-in-time snapshot.",
+      "review_inventory_captured_at": "2027-01-01T18:52:29Z"
     },
     "decision_commit_mapping": {
       "curated_decisions": 16,
