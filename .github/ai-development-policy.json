@@ -4,14 +4,9 @@
   "status": "adopted_as_project_policy",
   "enforcement": {
     "current": "agent_instructions_and_pull_request_process",
-    "automated": "AI pull-request review and failed-CI diagnosis workflows are implemented; autonomous code repair and repository writes are not enabled.",
+    "automated": "Copilot-dependent AI workflows are disabled; review and CI-failure diagnosis use ChatGPT manually. Autonomous code repair and repository writes are not enabled.",
     "note": "This file defines the task contract and completion gates. It does not itself execute checks or create GitHub status checks.",
-    "automatedWorkflows": [
-      ".github/workflows/ai-quality-review.yml",
-      ".github/workflows/ai-ci-diagnosis.yml"
-    ],
-    "copilotAccessStatus": "blocked_on_first_live_run_by_github_policy_access_denied",
-    "copilotAccessResolution": "Enable GitHub Copilot CLI in https://github.com/settings/copilot or have the organization administrator enable the required policy; confirm active Copilot entitlement."
+    "automatedWorkflows": []
   },
   "workflow": {
     "productionBranch": "main",
@@ -150,8 +145,8 @@
     "reviewMustBeIndependentOfImplementation": true,
     "aiConfidenceIsNotEvidence": true,
     "reviewStatusMustNotBeMisrepresentedAsGitHubApproval": true,
-    "automatedWorkflow": ".github/workflows/ai-quality-review.yml",
-    "reportArtifact": "ai-review-<pull-request-number>"
+    "automatedWorkflow": null,
+    "reportArtifact": "Manual ChatGPT review recorded in the pull-request discussion"
   },
   "repairLoop": {
     "enabledAsOperatingProcedure": true,
@@ -170,7 +165,7 @@
       "production_data_or_external_side_effects_are_at_risk"
     ],
     "automated": false,
-    "automationBoundary": "AI diagnosis is automated; code edits, commits, and shared-branch pushes remain with the normal development agent until a sandboxed patch-integration design is implemented."
+    "automationBoundary": "CI failures are diagnosed manually with ChatGPT; code edits, commits, and shared-branch pushes remain with the normal development agent."
   },
   "security": {
     "leastPrivilege": true,
@@ -191,9 +186,9 @@
     "routineImplementationAndBugFixingShouldRemainAgentOwned": true
   },
   "failureDiagnosis": {
-    "automatedWorkflow": ".github/workflows/ai-ci-diagnosis.yml",
-    "trigger": "workflow_run for failed CI workflow runs on the in-repository shared development branch",
-    "output": "short-lived diagnostic artifact and Actions job summary",
+    "automatedWorkflow": null,
+    "trigger": "manual ChatGPT-assisted diagnosis when a CI workflow fails",
+    "output": "diagnostic findings recorded in the pull-request discussion",
     "modifiesRepository": false,
     "treatsLogsAsUntrustedData": true
   },
