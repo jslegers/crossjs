@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:50:31.804Z",
+  "updated_at": "2027-01-01T21:02:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -675,14 +675,14 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-qa001-resume-20270101-2028",
         "claimed_at": "2027-01-01T20:28:00.000Z",
-        "heartbeat_at": "2027-01-01T20:42:00.000Z",
-        "expires_at": "2027-01-01T22:12:00.000Z",
+        "heartbeat_at": "2027-01-01T21:02:00.000Z",
+        "expires_at": "2027-01-01T22:32:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "progress": {
-        "summary": "Integrated GRAPH-001 dependency evidence into the impact planner, verified the generated graph in CI, and hardened graph snapshot integrity validation. The planner preflight now fails if CI does not produce a valid graph, while ad-hoc local runs may omit the generated artifact. Remaining acceptance gaps are a genuine focused-only workflow execution and further successful historical replay evidence.",
+        "summary": "Integrated and hardened dependency-graph impact closure; 42 planner tests and five historical replay cases pass on PR run 53198260627. CI concurrency and focused-job dependency changes are in place, but the isolated push run was cancelled before jobs were created, so the Node 18/20/22/24 focused matrix remains unverified. Documentation/API generation failures remain separate blockers.",
         "findings": [
           "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
@@ -712,7 +712,13 @@
           "Current graph preflight run 53196642618 failed before planner tests because esbuild found a syntax error at scripts/dependencies/audit-provenance.cjs:61:46. This file is in the active ARCH-MIG-003 lease scope; no edits were made there. The failed impact-plan job correctly triggers the full matrix.",
           "GRAPH-001 integration was traced end-to-end: the CI impact-plan job installs locked tooling, generates reports/dependency-graph.json, then runs the planner tests; the planner loads the report and expands reverse/transitive src/ dependants into API test areas. The generated snapshot is intentionally a CI artifact rather than a tracked source file. Hardened the generated-snapshot test so missing graph output is a hard failure under GitHub Actions (process.env.CI) and remains a skip only for ad-hoc local unit runs.",
           "GRAPH-001 end-to-end integration passed on commit e39d4d2ddb9422b9d70cc2e48fa7f23fe2b99895: CI generated a 1,298-file / 3,295-edge dependency graph; all 42 impact-planner tests passed with zero skips, including generated graph transitive-dependant closure and malformed/inconsistent snapshot rejection. Historical impact replay step also completed successfully.",
-          "Graph loader now validates schemaVersion, summary file/edge counts, unique normalized node paths and every edge's source/target membership before constructing reverse adjacency. Invalid or truncated snapshots are ignored and the planner retains conservative hand-maintained rules; unknown utility paths still fail closed."
+          "Graph loader now validates schemaVersion, summary file/edge counts, unique normalized node paths and every edge's source/target membership before constructing reverse adjacency. Invalid or truncated snapshots are ignored and the planner retains conservative hand-maintained rules; unknown utility paths still fail closed.",
+          "CI concurrency refinement was committed before the isolated push attempt: push and pull_request events use separate concurrency groups; in-flight push checks are not cancelled by later pushes, while newer PR runs may supersede older cumulative-diff runs. The focused-node job depends only on the impact-plan job, so a documentation failure should not gate it.",
+          "The isolated utility push run 53198255381 for commit fd68a1d1ac1889495685e2db654c7c0b55877563 did not execute: GitHub ultimately marked it cancelled and returned no jobs. This is not a focused matrix failure or pass. The run was superseded while queued by subsequent branch activity; no Node 18/20/22/24 focused evidence exists.",
+          "The associated push API accuracy run 53198255389 failed at 'Generate and verify API documentation before validation'; npm run test:api and public API traceability were skipped. Browser API parity (WebKit, Firefox and Chromium) jobs passed. This is an independent documentation/API-generation gate failure, not evidence about the focused utility test.",
+          "PR CI run 53198260627 for fd68a1d1ac1889495685e2db654c7c0b55877563 used base 9da03de46fd0f42472e78da33de65b70e48383d2 and therefore evaluated a cumulative broad diff, not the one-file push. Its impact-plan job passed, documentation failed at generated source/API documentation verification, and focused-node was skipped; the remaining broad jobs were cancelled. Do not treat this PR run as a focused-matrix attempt.",
+          "Run 53198260627 generated and validated the dependency graph, passed all 42 impact-planner tests with zero skips, and passed the historical replay step. Artifact ci-impact-plan-53198260627 (artifact 18424188141) contains a passing five-entry replay report: F-ARCH-017-018, F-ARCH-020-021, QA-001 v1, QA-001 v2, and isolated utility-test series 17de30a. Every entry reports passed=true, with no missing selected jobs, no omitted failed jobs, and no problems.",
+          "Historical replay qualification is now five cases, including the successful isolated utility-test evidence from commit 17de30ad277afd6b10068e2df880fd2e9ac120e1 / base b93966b46d0e7a5a96d4a2e0f43459bd6b2b4cf3 / full CI run 53008726986. This does not substitute for the still-required focused-node execution on the current workflow."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
@@ -730,11 +736,12 @@
           "conformance/documentation-inventory.json",
           "test/util/primitives.test.mjs"
         ],
-        "verification": "On exact head e39d4d2ddb9422b9d70cc2e48fa7f23fe2b99895, push CI run 53197013454 and PR CI run 53197017984 both passed the impact-plan job: graph generation and all 42 planner tests passed with zero skips; the documentation job also passed. PR API accuracy run 53197017943 passed. Several downstream full-matrix jobs were cancelled during concurrent branch updates, so neither CI run is recorded as a full-matrix pass. Push API accuracy run 53197013667 was cancelled.",
+        "verification": "Run 53198260627 on exact PR head fd68a1d1ac1889495685e2db654c7c0b55877563: dependency graph generation passed; all 42 impact-planner tests passed (0 skipped); five historical replay entries passed; artifact ci-impact-plan-53198260627 (18424188141) published. The PR documentation job failed at generated source/API documentation verification and focused-node was skipped because this was a cumulative PR diff. Push CI run 53198255381 for the isolated utility-test commit was cancelled before job creation (jobs=[]); no focused Node 18/20/22/24 result. Push API accuracy run 53198255389 failed at documentation generation; test:api and API traceability skipped; WebKit/Firefox/Chromium browser API parity jobs passed.",
         "remaining": [
-          "Demonstrate the focused-node matrix on a true push containing only an eligible test/util/*.test.cjs or *.test.mjs change; verify Node 18/20/22/24 focused jobs all pass.",
-          "Find additional successful historical utility-test-only CI evidence if available.",
-          "Record exact-head full CI and API accuracy outcomes after the next stable branch checkpoint."
+          "Obtain a genuine push event whose changed-file diff is exactly one eligible test/util/*.test.cjs or *.test.mjs path, and verify focused-node runs independently of documentation status with Node 18/20/22/24 results.",
+          "Keep historical replay qualification expanding against exact successful full-CI evidence; retain the five currently passing cases and add cases only when parent/head and observed CI job evidence are verified.",
+          "Resolve the unrelated generated documentation/API inventory path mismatch with its owning documentation workstream; do not broaden QA-001 scope or bypass the owner.",
+          "Record a stable exact-head full CI and API accuracy checkpoint after concurrent architecture migration commits settle."
         ]
       },
       "owner": "ChatGPT"
