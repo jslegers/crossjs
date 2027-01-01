@@ -25,13 +25,13 @@ The top-level `vendor/` tree currently contains **336 tracked files**, including
 
 The `vendor/README.md` describes this material as temporary compatibility/research dependencies and states that the long-term target is to remove generic `vendor/node_modules`. Nevertheless, the root package allowlist currently includes `vendor/`, so the staging tree is included in the npm package candidate. This is a distribution-boundary violation to resolve; do not remove it until runtime references have been migrated and pack/consumer tests prove safety.
 
-### 2.2 Confirmed production path into staging
+### 2.2 Unresolved production loader target
 
 - `src/web/http-adapters.js` constructs a dynamic import of `../../vendor/node_modules/undici/index.js`.
-- `vendor/manifest.json` records Undici 6.21.3 as `vendored-and-loaded`, used by `src/web/http-adapters.js`.
+- `vendor/manifest.json` records Undici 6.21.3 as `vendored-and-loaded`, used by `src/web/http-adapters.js`, but this claim is inconsistent with the tracked dependency state.
 - The same adapter prefers host-native Node Fetch behavior where available but exposes optional Undici-backed Fetch/Request/Response/Headers/FormData/WebSocket/EventSource helpers.
 
-This is a concrete runtime dependency on development staging and therefore the first internalization/removal candidate. Two implementation strategies should be compared behind the existing adapter contract:
+The target is absent from the tracked Git tree, `vendor/package.json` does not declare Undici, and `vendor/package-lock.json` has no `node_modules/undici` entry. Therefore this is a literal production loader to a missing/unresolved target—not evidence that Undici currently loads successfully in a clean checkout. Reproduce the failure on a clean checkout and keep it classified as a broken loader until runtime evidence proves otherwise. Two replacement strategies should be compared behind the existing adapter contract:
 1. Prefer Node-native Web APIs wherever the supported Node version provides equivalent behavior; report unsupported optional surfaces explicitly.
 2. Internalize the required Undici implementation and its required dependency closure under a CrossJS-owned Node environment/provider path, preserving notices and source provenance.
 
@@ -85,13 +85,13 @@ The dedicated report-only audit passed on PR head `e6301ff6f3842288efc5aa5b12720
 
 The report confirms:
 - Root package publication includes both `src/` and `vendor/`; the tracked staging tree has **336 files**.
-- One confirmed computed loader mapping imports Undici from `vendor/node_modules` via `src/web/http-adapters.js`.
+- One manually reviewed literal loader in `src/web/http-adapters.js` targets `vendor/node_modules/undici/index.js`; the target is absent from the tracked tree and vendor lockfile.
 - **181** package-import edges split into **53** from source under `src/`, **78** from top-level vendor staging, and **50** from development/tooling paths. These are import-edge counts, not unique dependency counts or proof of runtime reachability.
 - Of the source-side package imports, **17** `@cesium/core` references in the glTF upstream source are build-time aliased to local `src/util/io/gltf/core.mjs` by `scripts/build-gltf.mjs`; they are not evidence of an external production package requirement.
 - Other bare imports in `src/util/bigeasy` include `cadence`, `mkdirp`, `staccato`, `rimraf`, `restrictor` and `signal`. Several occur in the legacy `b-tree/efcb` subtree, CLI, tests or build files. Their reachability and public exposure must be determined before removal or internalization.
 - The package allowlist currently publishes 78 package-import edges originating inside the vendor staging tree. This reinforces the need to remove top-level `vendor/` from published artifacts after the Undici runtime dependency is resolved.
 
-The report's **one** production vendor boundary is manually mapped because the dependency graph correctly marks the variable-based dynamic import as unresolved. The manual mapping is evidence-backed and intentionally remains visible as a blocker until the implementation changes.
+The report's **one** vendor loader reference is manually mapped because the dependency graph correctly marks the variable-based dynamic import as unresolved. The target's absence from the tracked tree and vendor lockfile makes this a broken/unresolved loader finding, not a confirmed working vendor dependency. It remains a blocker until the code is repaired or removed and clean-checkout runtime tests establish the intended behavior.
 
 
 ## 6. ARCH-MIG-003 executable audit first draft
