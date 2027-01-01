@@ -25,7 +25,8 @@
         "html URL"
       ],
       "limitation": "This is a complete snapshot of the main branch as observed during capture. It does not include subsequent commits on the development branch; the archive must be refreshed before a repository reset or release.",
-      "baseline_commit_sha": "274564dbd6dc171899c7d264cd399b1ac2641abc"
+      "baseline_commit_sha": "274564dbd6dc171899c7d264cd399b1ac2641abc",
+      "total_unique_known_at_delta_capture": 4407
     },
     "pull_request_history": {
       "complete": true,
@@ -185,6 +186,16 @@
       "sha": "274564dbd6dc171899c7d264cd399b1ac2641abc",
       "date": "2027-01-01T16:20:57Z",
       "branch": "main"
+    },
+    "development_branch_delta": {
+      "branch": "dev/architecture-audit-quality",
+      "baseline_commit": "274564dbd6dc171899c7d264cd399b1ac2641abc",
+      "file": "conformance/history/commit-history-dev-after-main-2027-01-01.json",
+      "total_records": 79,
+      "captured_tip": "f8c807b47e010f5804c3ba865bea4dcc14dc5ea7",
+      "captured_tip_date": "2027-01-01T17:??:??Z",
+      "completeness": "All commits newer than the main baseline observed in the first 100-commit API page at capture; the baseline commit itself is excluded.",
+      "self_reference_limitation": "This archive file's own creation commit and subsequent commits cannot be embedded in the same commit tree without creating another uncaptured commit. A later checkpoint or final external export must include this commit and all subsequent history."
     }
   },
   "interpretation_policy": {
