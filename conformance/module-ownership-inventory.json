@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:59:50.491Z",
+  "generatedAt": "2027-01-01T23:01:56.345Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -20051,7 +20051,25 @@
       "bytes": 4249,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements AbortController and AbortSignal, including abort reasons, any(), timeout(), listener options and dependent-signal propagation.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/abort-controller.cjs",
+        "src/web/polyfills/abort-controller.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/abort-controller.mjs",
@@ -20059,7 +20077,25 @@
       "bytes": 4537,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements AbortController and AbortSignal, including abort reasons, any(), timeout(), listener options and dependent-signal propagation.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/abort-controller.mjs",
+        "src/web/polyfills/abort-controller.cjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/blob.cjs",
@@ -20067,7 +20103,25 @@
       "bytes": 2607,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements byte-backed Blob and File data models with slicing, text, arrayBuffer and Web Streams support.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/blob.cjs",
+        "src/web/polyfills/blob.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/blob.mjs",
@@ -20075,7 +20129,25 @@
       "bytes": 2931,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements byte-backed Blob and File data models with slicing, text, arrayBuffer and Web Streams support.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/blob.mjs",
+        "src/web/polyfills/blob.cjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/fetch.cjs",
@@ -20083,7 +20155,25 @@
       "bytes": 16449,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements the Fetch API compatibility subset (Headers, Request, Response and fetch facade), delegating network transport to host adapters.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/fetch.cjs",
+        "src/web/polyfills/fetch.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/fetch.mjs",
@@ -20091,7 +20181,25 @@
       "bytes": 15498,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements the Fetch API compatibility subset (Headers, Request, Response and fetch facade), delegating network transport to host adapters.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/fetch.mjs",
+        "src/web/polyfills/fetch.cjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/form-data.cjs",
@@ -20099,7 +20207,25 @@
       "bytes": 8850,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements ordered FormData entries, HTML form control serialization and multipart parsing/serialization helpers.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/form-data.cjs",
+        "src/web/polyfills/form-data.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/form-data.mjs",
@@ -20107,7 +20233,25 @@
       "bytes": 9119,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements ordered FormData entries, HTML form control serialization and multipart parsing/serialization helpers.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/form-data.mjs",
+        "src/web/polyfills/form-data.cjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/streams.cjs",
@@ -20115,7 +20259,25 @@
       "bytes": 14555,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements the selected Web Streams compatibility subset: ReadableStream, WritableStream, TransformStream, readers, writers, queuing and BYOB behavior.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/streams.cjs",
+        "src/web/polyfills/streams.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/streams.mjs",
@@ -20123,7 +20285,25 @@
       "bytes": 14857,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements the selected Web Streams compatibility subset: ReadableStream, WritableStream, TransformStream, readers, writers, queuing and BYOB behavior.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/streams.mjs",
+        "src/web/polyfills/streams.cjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/text-encoding.cjs",
@@ -20131,7 +20311,25 @@
       "bytes": 6439,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements UTF-8 TextEncoder and TextDecoder with streaming, fatal and BOM options plus selected legacy decoding labels.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/text-encoding.cjs",
+        "src/web/polyfills/text-encoding.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/text-encoding.mjs",
@@ -20139,7 +20337,25 @@
       "bytes": 6720,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements UTF-8 TextEncoder and TextDecoder with streaming, fatal and BOM options plus selected legacy decoding labels.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/text-encoding.mjs",
+        "src/web/polyfills/text-encoding.cjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/url.cjs",
@@ -20147,7 +20363,25 @@
       "bytes": 14767,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements the selected WHATWG URL and URLSearchParams compatibility subset with explicit partial IDNA behavior.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/url.cjs",
+        "src/web/polyfills/url.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/url.mjs",
@@ -20155,7 +20389,25 @@
       "bytes": 15017,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements the selected WHATWG URL and URLSearchParams compatibility subset with explicit partial IDNA behavior.",
+      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
+      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/url.mjs",
+        "src/web/polyfills/url.cjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
     },
     {
       "path": "src/web/polyfills/urlpattern/index.d.ts",
@@ -20163,7 +20415,26 @@
       "bytes": 314,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Declares URLPattern component, option, key and result TypeScript contracts.",
+      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
+      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/index.d.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web"
+      ],
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
     },
     {
       "path": "src/web/polyfills/urlpattern/parseShorthand.ts",
@@ -20171,7 +20442,26 @@
       "bytes": 861,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Parses URLPattern shorthand strings into protocol, hostname, pathname, search and hash components.",
+      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
+      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/parseShorthand.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web"
+      ],
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
     },
     {
       "path": "src/web/polyfills/urlpattern/path-to-regex-modified.ts",
@@ -20179,7 +20469,26 @@
       "bytes": 22713,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides the modified path-to-regexp lexer/parser and token-to-regexp compiler used by URLPattern.",
+      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
+      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/path-to-regex-modified.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web"
+      ],
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
     },
     {
       "path": "src/web/polyfills/urlpattern/types.d.ts",
@@ -20187,7 +20496,26 @@
       "bytes": 1216,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Declares URLPattern component, option, key and result TypeScript contracts.",
+      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
+      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/types.d.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web"
+      ],
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-pattern-list.ts",
@@ -20195,7 +20523,26 @@
       "bytes": 1892,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements URLPatternList parsing and matching over multiple URLPattern definitions.",
+      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
+      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/url-pattern-list.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web"
+      ],
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-pattern-parser.ts",
@@ -20203,7 +20550,26 @@
       "bytes": 18824,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Parses URLPattern shorthand and component syntax into URLPatternInit values.",
+      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
+      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/url-pattern-parser.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web"
+      ],
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
@@ -20211,7 +20577,26 @@
       "bytes": 961,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Declares URLPattern component, option, key and result TypeScript contracts.",
+      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
+      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web"
+      ],
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-pattern.ts",
@@ -20219,7 +20604,26 @@
       "bytes": 24332,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements the URLPattern constructor, component matching, exec/test results and pattern compilation.",
+      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
+      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/url-pattern.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web"
+      ],
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-utils.ts",
@@ -20227,7 +20631,26 @@
       "bytes": 8536,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Canonicalizes URL components and applies WHATWG component-specific encoding rules for URLPattern.",
+      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
+      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/url-utils.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web"
+      ],
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
     },
     {
       "path": "src/web/queue-microtask.js",
@@ -27644,6 +28067,14 @@
       "owner": "interop",
       "upstream": "bigeasy/indexeddb@0.0.1 (MIT)",
       "limitations": "The internalized Node IndexedDB backend is explicitly experimental and limited. Native browser IndexedDB remains the browser provider; complete IndexedDB conformance is not claimed."
+    },
+    "webPolyfillReview": {
+      "reviewed": 23,
+      "owners": {
+        "compat": 23
+      },
+      "upstream": "urlpattern-polyfill@10.1.0 (MIT) plus separately licensed path-to-regexp-derived parser",
+      "limitations": "AbortController, Blob/File, Fetch, FormData, Streams, TextEncoder/Decoder, URL/URLSearchParams and URLPattern are selected compatibility subsets. Native APIs remain preferred; full WPT parity is not claimed."
     }
   }
 }
