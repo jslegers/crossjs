@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:30:00.000Z",
+  "updated_at": "2027-01-01T21:20:00.000Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -678,6 +678,26 @@
         "Documentation architecture integrity workflow"
       ],
       "notes": "79-repository public organization search census; selected READMEs, package manifests, licenses and monorepo package docs inspected. Research first draft, not a full source/security audit."
+    },
+    {
+      "id": "DOC-PHYS-001",
+      "title": "Physics domain architecture and engine research",
+      "authority": "human_authored_research_with_machine_profiles",
+      "source_paths": [
+        "conformance/compatibility-targets.json",
+        "conformance/architecture-migration-plan.json",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "output_paths": [
+        "docs/PHYSICS-ARCHITECTURE-RESEARCH.md"
+      ],
+      "generator": null,
+      "validation": [
+        "JSON parse and roadmap schema validation",
+        "Physics target/profile and architecture review"
+      ],
+      "status": "first_draft_research",
+      "update_trigger": "Every physics domain contract, solver taxonomy, target profile, license/provenance finding or milestone change."
     }
   ],
   "known_gaps": [
