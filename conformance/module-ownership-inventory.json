@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:59:06.443Z",
+  "generatedAt": "2027-01-01T22:59:50.491Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -19432,7 +19432,25 @@
       "bytes": 2047,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements IndexedDB key comparison and ordering semantics for supported key types.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/compare.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/cursor.js",
@@ -19440,7 +19458,25 @@
       "bytes": 527,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Defines the IndexedDB cursor API contract for source, direction, key movement, update and delete operations.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/cursor.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/cursorwithvalue.js",
@@ -19448,7 +19484,25 @@
       "bytes": 145,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements the IndexedDB cursor-with-value facade and record value access.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/cursorwithvalue.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/database.js",
@@ -19456,7 +19510,25 @@
       "bytes": 1396,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements the database facade, object-store schema operations and transaction creation.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/database.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/domstringlist.js",
@@ -19464,7 +19536,25 @@
       "bytes": 182,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements the DOMStringList-compatible collection used by objectStoreNames and indexNames.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/domstringlist.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/error.js",
@@ -19472,7 +19562,25 @@
       "bytes": 181,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Defines IndexedDB DataError and error naming for invalid stored key/data values.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/error.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/factory.js",
@@ -19480,7 +19588,25 @@
       "bytes": 8190,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements indexedDB.open/deleteDatabase operations and orchestrates database creation, schema upgrades and transaction queues.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/factory.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/index.js",
@@ -19488,7 +19614,25 @@
       "bytes": 767,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Aggregates the IndexedDB database, factory, request, transaction, object store, index and key-range classes.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/index.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/indexeddb.js",
@@ -19496,7 +19640,25 @@
       "bytes": 387,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the Node IndexedDB factory/provider adapter and public capability integration.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/indexeddb.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/keyrange.js",
@@ -19504,7 +19666,25 @@
       "bytes": 623,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements IDBKeyRange construction, bounds, inclusion and range matching.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/keyrange.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/loop.js",
@@ -19512,7 +19692,25 @@
       "bytes": 458,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Coordinates asynchronous transaction operation loops and request event dispatch.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/loop.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/queue.js",
@@ -19520,7 +19718,25 @@
       "bytes": 127,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Queues schema and object-store operations for ordered transaction application.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/queue.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/request.js",
@@ -19528,7 +19744,25 @@
       "bytes": 1220,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements IDBRequest and IDBOpenDBRequest state and success/error/upgrade event attributes.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/request.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/store.js",
@@ -19536,7 +19770,25 @@
       "bytes": 1377,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements IDBObjectStore methods, key generation, record access and index operations.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/store.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/transaction.js",
@@ -19544,7 +19796,25 @@
       "bytes": 583,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Implements the IDBTransaction facade and object-store access over the underlying B-tree transaction.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/transaction.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/indexeddb/transactor.js",
@@ -19552,7 +19822,25 @@
       "bytes": 2347,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the persistent B-tree-backed transaction engine for the limited Node IndexedDB implementation.",
+      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
+      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/indexeddb/transactor.js",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
     },
     {
       "path": "src/web/install.js",
@@ -27350,6 +27638,12 @@
         "interop": 1
       },
       "limitations": "The pinned TypeScript WebRTC provider and CrossJS facade are classified. Native binary size/SHA verification and package inclusion are delegated to exact-head CI; browser-native behavior and Node 20+ addon behavior require matrix tests."
+    },
+    "indexeddbProviderReview": {
+      "reviewed": 16,
+      "owner": "interop",
+      "upstream": "bigeasy/indexeddb@0.0.1 (MIT)",
+      "limitations": "The internalized Node IndexedDB backend is explicitly experimental and limited. Native browser IndexedDB remains the browser provider; complete IndexedDB conformance is not claimed."
     }
   }
 }
