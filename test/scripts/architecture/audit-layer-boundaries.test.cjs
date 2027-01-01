@@ -23,14 +23,15 @@ test('upward, shared, unclassified, vendor and package observations are reported
  {from:'src/compat/a.mjs',to:'src/domain/b.mjs',kind:'import-statement'},
  {from:'src/domain/b.mjs',to:'src/compat/a.mjs',kind:'import-statement'},
  {from:'src/shared/c.mjs',to:'src/foundation/d.mjs',kind:'import-statement'},
- {from:'src/domain/b.mjs',to:'src/util/legacy.mjs',kind:'require-call',vendorBoundary:true}],
+ {from:'src/domain/b.mjs',to:'src/util/legacy.mjs',kind:'require-call',vendorBoundary:true},
+ {from:'src/domain/b.mjs',package:'gpu.js',specifier:'gpu.js',status:'optional-package',optional:true,kind:'require-call'}],
  cycles:[{members:['a','b']}],unresolved:[{kind:'computed-require'}]};
  const r=auditArchitecture({graph,allPaths:graph.files.map(f=>f.path),config,architecture,packageJson:{dependencies:{},optionalDependencies:{},peerDependencies:{'gpu.js':'^2.24.1',indexeddb:'0.0.1'},peerDependenciesMeta:{'gpu.js':{optional:true}}}});
  assert.equal(r.status,'report-only');assert.equal(r.policyEnforced,false);
  assert.equal(r.upwardDependencies.length,1);assert.equal(r.sharedDependencyViolations.length,1);
  assert.equal(r.unclassifiedDependencyEdges.length,1);assert.equal(r.vendorEdges.length,1);
- assert.equal(r.productionPackageCandidates.length,2);assert.equal(r.summary.cycles,1);
- assert.equal(r.summary.unresolvedLoaderSites,1);assert.match(renderMarkdown(r),/Interpretation limits/);
+ assert.equal(r.productionPackageCandidates.length,2);assert.equal(r.externalPackageEdges.length,1);assert.equal(r.externalPackageEdges[0].package,'gpu.js');assert.equal(r.summary.cycles,1);
+ assert.equal(r.summary.unresolvedLoaderSites,1);assert.match(renderMarkdown(r),/External package imports/);assert.match(renderMarkdown(r),/Interpretation limits/);
 });
 test('layer ordering comes from normative architecture registry',()=>{
  const altered=JSON.parse(JSON.stringify(architecture));
