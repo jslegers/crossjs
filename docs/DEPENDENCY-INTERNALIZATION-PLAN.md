@@ -39,7 +39,7 @@ Do not simply delete the import or remove `vendor/` from the package allowlist: 
 
 ### 2.4 Production JavaScript loader and staging reconciliation
 
-The current source-level loader audit reports exactly two production references into the top-level `vendor/node_modules` tree:
+The current source-level literal scan now reports zero production references into the top-level `vendor/node_modules` tree. The two previously identified loader boundaries have distinct resolutions:
 
 | Loader | Target / closure | Evidence | Disposition |
 |---|---|---|---|
@@ -48,7 +48,7 @@ The current source-level loader audit reports exactly two production references 
 
 The RealDOM source closure has now been copied into CrossJS-owned `src/web/vendor/@webqit/{realdom,observer,util}` paths, including upstream MIT license files, the existing `CROSSJS-PATCHES.md`, and exact-version/tarball-integrity `UPSTREAM.json` records. `src/web/dom-realtime.js` loads that source tree directly; the previous `vendor/node_modules` path is no longer a production loader. The old staging packages may remain for unrelated vendor research consumers until their complete package reachability is separately reconciled.
 
-The vendor package currently declares 48 direct dependencies: five `@webqit/*` staging packages, 42 research/build packages, and the local `crossjs` self-reference. The root package allowlist still includes all of `vendor/`. These are two different concerns: package-lock provenance can be complete while the npm publication boundary remains non-compliant. Do not remove `vendor/` from the root allowlist until the RealDOM loader and any other runtime paths are removed or internalized and clean-pack consumer tests pass.
+The vendor package currently declares 48 direct dependencies: five `@webqit/*` staging packages, 42 research/build packages, and the local `crossjs` self-reference. The root package allowlist still includes all of `vendor/`. This remains a separate publication concern: the staging tree is still needed by other source/runtime and development consumers, and the files allowlist is not tarball evidence. Do not remove `vendor/` until all source-side consumers (including the bigeasy compatibility closure) are mapped, migrated or isolated, and clean-pack consumer tests pass.
 
 The root package lock is maintained separately from the vendor staging lock. Vendor lock metadata is not evidence that an Undici loader target exists; the production adapter now resolves the declared optional peer package by its package specifier.
 
@@ -134,7 +134,7 @@ This is intentionally report-only. The source scan detects literal path referenc
 
 ### First-draft findings retained as explicit blockers/candidates
 
-1. The source contains a literal runtime path from `src/web/http-adapters.js` to `vendor/node_modules/undici`. This remains a production-boundary blocker until replaced or internalized and tested.
+1. The former literal Undici path into `vendor/node_modules` is removed; the adapter now resolves a declared optional peer by package specifier. This is an explicit external provider exception, not an internalized dependency.
 2. The root package `files` allowlist includes `vendor/`. This is a package-content candidate, not tarball evidence; use `npm pack --dry-run --ignore-scripts --json` and consumer-install tests before changing the allowlist.
 3. Root peer declarations `gpu.js` and `indexeddb` match provenance records marked `internalized`. They are review candidates only. Remove neither declaration until all public entry points, peer-resolution expectations and consumer tests have been checked.
 4. The current provenance manifest mixes runtime-loaded, internalized, public-API, build-time-only, native-binary and research-staging records. The next refinement should make those dimensions explicit rather than infer runtime status from a single free-form `status` string.
