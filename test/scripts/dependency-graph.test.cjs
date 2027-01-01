@@ -18,9 +18,15 @@ test('platform and vendor classification preserve repository boundaries', () => 
   assert.equal(platformOf('src/es/array-at.cjs'), 'ecmascript');
   assert.equal(platformOf('src/node/buffer.cjs'), 'node');
   assert.equal(platformOf('src/web/fetch.js'), 'web');
+  assert.equal(platformOf('src/web/indexeddb/factory.js'), 'node');
+  assert.equal(platformOf('src/web/platform.js'), 'platform-adapter');
+  assert.equal(platformOf('src/util/destructible.mjs'), 'node');
   assert.equal(platformOf('src/util/storage.cjs'), 'shared');
   assert.equal(platformOf('scripts/ci/check.cjs'), 'tooling');
   assert.equal(isVendor('src/util/vendor/library/index.js'), true);
+  assert.equal(isVendor('src/util/bigeasy/packages/errno/errno.js'), true);
+  assert.equal(isVendor('src/util/protobufjs/upstream/src/type.js'), true);
+  assert.equal(isVendor('src/web/canvas/node/index.js'), true);
   assert.equal(isVendor('src/util/library/index.js'), false);
   assert.equal(generatedMarker('// GENERATED from source. Do not edit.\nconst x = 1;'), true);
   assert.equal(generatedMarker("'use strict';\nconst x = 1;"), false);
@@ -32,6 +38,10 @@ test('relative resolver handles extensionless indexes and known generated output
     { target: 'src/dep/index.mjs', status: 'resolved' });
   assert.equal(resolveRelative('src/util/io/bridge.cjs', './gltf/index.cjs', files).status, 'generated-target');
   assert.equal(resolveRelative('src/a.cjs', './missing', files).status, 'unresolved-relative');
+  const packageFiles = new Set(['src/pkg/consumer.cjs', 'src/pkg/dep/package.json', 'src/pkg/dep/main.js']);
+  const packageMetadata = new Map([['src/pkg/dep/package.json', { main: 'main' }]]);
+  assert.equal(resolveRelative('src/pkg/consumer.cjs', './dep', packageFiles, packageMetadata).target, 'src/pkg/dep/main.js');
+  assert.equal(resolveRelative('src/a.cjs', './**/*.cjs', files).status, 'glob-pattern');
 });
 
 test('computed loader scan ignores comments, strings and regular expressions', () => {
@@ -50,6 +60,8 @@ test('computed loader scan ignores comments, strings and regular expressions', (
     ['computed-dynamic-import', 'computed-module-require', 'computed-require', 'computed-require-resolve'].sort());
   assert.ok(sites.every(site => site.from === 'src/example.cjs' && site.line >= 1));
   assert.equal(tokenizeForDynamicLoads(source).filter(token => token.type === 'string').length, 1);
+  assert.deepEqual(computedLoadSites('const raw = `require(fake) ${value}`;', 'src/raw.cjs'), []);
+  assert.equal(computedLoadSites('const value = `${require(name)}`;', 'src/template.cjs')[0].kind, 'template-expression-review');
 });
 
 test('SCC detection reports cycles and omits acyclic nodes', () => {
@@ -64,9 +76,11 @@ test('specifier classification distinguishes optional packages, builtins and pac
   const files = new Set();
   assert.equal(classifySpecifier('src/a.cjs', 'node:fs', files, pkg).status, 'builtin');
   assert.equal(classifySpecifier('src/a.cjs', 'optional/subpath', files, pkg).status, 'optional-package');
-  assert.equal(classifySpecifier('src/a.cjs', 'required', files, pkg).status, 'declared-package');
+  assert.equal(classifySpecifier('src/a.cjs', 'required', files, pkg).status, 'dependency');
   assert.equal(classifySpecifier('src/a.cjs', '#internal', files, pkg).status, 'package-import-map');
   assert.equal(classifySpecifier('src/a.cjs', 'unknown-package', files, pkg).status, 'undeclared-or-unclassified-package');
+  assert.equal(classifySpecifier('src/a.cjs', '/browser.mjs', files, pkg).status, 'root-relative-url');
+  assert.equal(classifySpecifier('src/a.cjs', './**/*.mjs', files, pkg).status, 'glob-pattern');
 });
 
 test('graph records generated, vendor, platform and computed boundaries', () => {
@@ -89,7 +103,7 @@ test('graph records generated, vendor, platform and computed boundaries', () => 
   } };
   const graph = buildGraph({ files, metafile, sources,
     packageJson: { dependencies: {}, devDependencies: {}, optionalDependencies: {}, peerDependencies: {} } });
-  assert.equal(graph.summary.files, 7);
+  assert.equal(graph.summary.files, 6);
   assert.equal(graph.cycles.length, 1);
   assert.equal(graph.platformBoundaryCandidates.length, 2);
   assert.ok(graph.edges.some(edge => edge.status === 'generated-target' && edge.generatedBoundary));
