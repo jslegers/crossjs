@@ -34,7 +34,7 @@ class ByteSpan {
   constructor(bytes, ownership = 'borrowed') {
     if (!(bytes instanceof Uint8Array)) throw new TypeError('bytes must be a Uint8Array');
     if (ownership !== 'borrowed' && ownership !== 'owned') throw new TypeError('invalid ownership');
-    this._bytes = bytes; this.ownership = ownership;
+    this._bytes = bytes; this.ownership = ownership; Object.freeze(this);
   }
   static from(source, options = {}) { const bytes = bytesOf(source); return options.copy === true ? new ByteSpan(bytes.slice(), 'owned') : new ByteSpan(bytes); }
   static copy(source) { return ByteSpan.from(source, { copy: true }); }
@@ -107,10 +107,31 @@ function checkedCast(value,dtype) { return checked(value,dtype); }
 function closeIterator(iterator) { if (iterator && typeof iterator.return === 'function') return iterator.return(); }
 function *enumerate(iterable, start = 0) { if (!Number.isSafeInteger(start)) throw new TypeError('start must be a safe integer'); let i = start; for (const value of iterable) yield [i++, value]; }
 function *zipIterables(...iterables) {
-  const its = iterables.map(x => { if (x == null || typeof x[Symbol.iterator] !== 'function') throw new TypeError('zip inputs must be iterable'); return x[Symbol.iterator](); });
+  const its = [];
   let done = false;
-  try { while (its.length) { const row = []; for (const it of its) { const next = it.next(); if (next.done) { done = true; return; } row.push(next.value); } yield row; } }
-  finally { for (const it of its) { try { closeIterator(it); } catch (e) { if (!done) throw e; } } }
+  try {
+    for (const value of iterables) {
+      if (value == null || typeof value[Symbol.iterator] !== 'function') throw new TypeError('zip inputs must be iterable');
+      const iterator = value[Symbol.iterator]();
+      if (!iterator || typeof iterator.next !== 'function') throw new TypeError('iterator must provide next()');
+      its.push(iterator);
+    }
+    while (its.length) {
+      const row = [];
+      for (const iterator of its) {
+        const next = iterator.next();
+        if (next.done) { done = true; return; }
+        row.push(next.value);
+      }
+      yield row;
+    }
+  } finally {
+    let closeError;
+    for (const iterator of its) {
+      try { closeIterator(iterator); } catch (error) { if (!closeError) closeError = error; }
+    }
+    if (closeError && !done) throw closeError;
+  }
 }
 module.exports = { UNIT, Option, Result, Variant, optionSome, optionNone, isOption, optionMap, optionFlatMap, optionOrElse, resultOk, resultErr, isResult, resultMap, resultMapError, resultAndThen, resultUnwrapOr, variant, isVariant, ByteSpan, BitSet, Range, Slice, Interval, numericLimits, checkedCast, checkedAdd, checkedSubtract, checkedMultiply, enumerate, zipIterables, closeIterator };
 })(module, module.exports);
