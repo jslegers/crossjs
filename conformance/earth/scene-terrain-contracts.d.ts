@@ -40,6 +40,7 @@ export interface EarthViewState {
 export interface EarthScreenPoint {
   readonly x: number;
   readonly y: number;
+  readonly origin: 'top-left';
   readonly space: 'css-pixel' | 'device-pixel';
 }
 export type EarthMapToScreenResult =
@@ -50,7 +51,7 @@ export type EarthScreenToMapResult =
   | { readonly state: 'no-intersection' | 'outside-domain' };
 export interface EarthViewTransform {
   readonly state: EarthViewState;
-  mapToScreen(position: EarthCoordinateValue, space?: EarthScreenPoint['space']): EarthMapToScreenResult;
+  mapToScreen(position: EarthCoordinateValue, space: EarthScreenPoint['space']): EarthMapToScreenResult;
   screenToMap(point: EarthScreenPoint, targetCRS: EarthCRSDefinition, surface?: 'nearest' | 'terrain' | 'ellipsoid'): EarthScreenToMapResult;
 }
 
@@ -96,9 +97,10 @@ export interface EarthTerrainTile {
   readonly address: EarthTileAddress;
   readonly width: number;
   readonly height: number;
-  /** Row-major height samples; one value per grid position. */
+  /** Row-major height samples; one value per grid position, so heights.length equals width*height. */
   readonly heights: Float32Array | Float64Array;
   readonly noDataValue?: number;
+  /** Bounds use the terrain descriptor CRS; min/max use verticalUnit. */
   readonly bounds: EarthGeometryBounds;
   readonly sampleOrder: 'row-major';
   readonly minimumHeight?: number;
