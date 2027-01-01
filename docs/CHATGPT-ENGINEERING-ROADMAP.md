@@ -213,3 +213,6 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 - Added planner regression tests for the eligible utility-only case and mixed/unsupported fallback cases.
 - The full Node matrix is skipped only for the narrowly eligible case; this is not yet a general source-change selector. Full integration/release checkpoints remain full-matrix.
 - Verification for this milestone is pending exact-head CI. No focused-runner or workflow success is claimed until that run completes.
+
+
+**Planner safety correction:** Removed the extension-only Markdown shortcut from both path classification and selective docs/type eligibility. Only files under `docs/` and explicitly recognized root documentation files qualify for the docs-only path; Markdown files under source or other paths now fail closed. Added a regression test for `src/util/README.md`.
