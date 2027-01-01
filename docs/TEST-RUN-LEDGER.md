@@ -63,3 +63,5 @@ It is a job-level record. For any job that tolerates step failures, inspect its 
 
 
 **Focused runner parity correction:** Changed the focused job to reuse `scripts/run-util-tests.cjs`, preserving serial execution and the existing per-file timeout/open-handle handling. Added validation tests for unsupported, missing and nested test paths and planner fail-closed coverage. New changes are pending exact-head CI.
+
+| F-ARCH-025 — NDArray.reverse() declaration parity | `2d68cbbc4108afd07e3ef2e10b036cd7c28f6ae7` — pending exact-head CI | NOT RUN | Added `reverse(axis?: number): NDArray` to the public declaration and a positive TypeScript fixture. Existing runtime tests cover negative-stride reverse views and shared storage. New declaration/fixture validation has not yet run on this exact head. |
