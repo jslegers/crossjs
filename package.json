@@ -1359,18 +1359,17 @@
         "TS-022",
         "TS-023",
         "TS-024",
-        "TS-025",
-        "WEB-001"
+        "TS-025"
       ],
       "counts": {
         "total": 63,
-        "done": 26,
-        "incomplete": 37,
+        "done": 28,
+        "incomplete": 35,
         "byStatus": {
-          "available": 30,
+          "available": 29,
           "claimed": 6,
-          "blocked": 1,
-          "done": 26
+          "blocked": 0,
+          "done": 28
         }
       },
       "incompleteByPriority": {
@@ -1403,16 +1402,14 @@
           "TS-022",
           "TS-023",
           "TS-024",
-          "TS-025",
-          "WEB-001"
+          "TS-025"
         ],
         "P2": [
           "ARCH-MIG-011",
           "GPU-ALG-001",
           "PV-FONT-001",
           "PV-HARDWARE-001",
-          "PV-PDF-001",
-          "SCI-001"
+          "PV-PDF-001"
         ],
         "P3": [
           "HYPARAM-RESEARCH-001",
