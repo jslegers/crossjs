@@ -37,11 +37,13 @@ function trackedJavaScriptFiles(root = ROOT) {
 }
 function platformOf(file) {
   if (/^src\/(?:es|node|web|util)\/examples\//.test(file)) return 'example';
-  if (/^src\/web\/(?:canvas\/node\/|indexeddb\/)|^src\/web\/(?:worker-node\.js|webgpu\/node\.mjs)$/.test(file)) return 'node';
-  if (/^src\/util\/(?:bigeasy\/|destructible\.)/.test(file)) return 'node';
+  if (/^src\/web\/(?:canvas\/node\/|indexeddb\/)|^src\/web\/(?:worker-node\.js|webgpu\/node\.mjs|cjs\/worker-node\.cjs)$/.test(file)) return 'node';
+  if (/^src\/util\/(?:bigeasy\/|destructible\.|random\.(?:cjs|mjs)|runtime\/(?:feature-loader\.cjs|package-installer\.(?:cjs|mjs)|virtual-fs\.(?:cjs|mjs)))/.test(file)) return 'node';
+  if (file === 'src/util/random-browser.mjs') return 'web';
   if (/^src\/util\/protobufjs\/.*\.browser\.mjs$/.test(file) || /^src\/util\/protobufjs\/browser\//.test(file)) return 'web';
   if (/^src\/util\/protobufjs\//.test(file)) return 'node';
-  if (/^src\/web\/(?:platform\.js|storage-persist\.js|webcrypto\.js|http-adapters\.js|wasmtime-bridge\.js|webrtc\.js|indexeddb\.js|canvas\.js|webgl\.js|polyfills\/fetch\.(?:cjs|mjs))$/.test(file)) return 'platform-adapter';
+  if (/^src\/util\/(?:gpu\.(?:cjs|mjs)|webgpu\.(?:cjs|mjs)|io\/portable\.(?:cjs|mjs)|runtime\/feature-loaders\.mjs)$/.test(file)) return 'platform-adapter';
+  if (/^src\/web\/(?:platform\.js|storage-persist\.js|webcrypto\.js|http-adapters\.js|wasmtime-bridge\.js|webrtc\.js|indexeddb\.js|canvas\.js|webgl\.js|fetch-http\.js|websocket\.js|node-adapters\.js|polyfills\/fetch\.(?:cjs|mjs))$/.test(file)) return 'platform-adapter';
   if (/^src\/es\//.test(file)) return 'ecmascript';
   if (/^src\/node\//.test(file)) return 'node';
   if (/^src\/web\//.test(file)) return 'web';
@@ -290,8 +292,9 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
       .map(edge => ({ from: edge.from, to: edge.to, kind: edge.kind }))
   }));
   const platformBoundaryCandidates = edges.filter(edge => edge.fromRole === 'runtime' && !edge.vendorBoundary &&
-    ['web', 'shared', 'ecmascript'].includes(edge.fromPlatform) &&
-    (edge.toPlatform === 'node' || edge.toPlatform === 'web'))
+    ((edge.fromPlatform === 'web' && edge.toPlatform === 'node') ||
+      (edge.fromPlatform === 'ecmascript' && ['node', 'web'].includes(edge.toPlatform)) ||
+      (edge.fromPlatform === 'shared' && ['node', 'web'].includes(edge.toPlatform))))
     .map(edge => ({ from: edge.from, to: edge.to, specifier: edge.specifier, kind: edge.kind,
       fromPlatform: edge.fromPlatform, toPlatform: edge.toPlatform, status: edge.status }));
   const platformAdapterEdges = edges.filter(edge => edge.fromPlatform === 'platform-adapter' &&
