@@ -87,22 +87,48 @@ function loadDependencyGraph(rootDir) {
     try {
       if (!fs.existsSync(file)) continue;
       const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (!raw || typeof raw !== 'object') continue;
-      const edges = Array.isArray(raw.edges) ? raw.edges : [];
+      if (!raw || typeof raw !== 'object' || raw.schemaVersion !== 1) continue;
+      const edges = raw.edges;
+      const files = raw.files;
+      const summary = raw.summary;
+      if (!Array.isArray(edges) || !Array.isArray(files) || !summary ||
+          summary.files !== files.length || summary.edges !== edges.length) continue;
+
+      // Reject truncated or internally inconsistent snapshots rather than using
+      // a plausible-looking subset of edges for selective test planning.
+      const filePaths = new Set();
+      let validSnapshot = true;
+      for (const node of files) {
+        if (!node || typeof node.path !== 'string' || !node.path ||
+            normalizePath(node.path) !== node.path || filePaths.has(node.path)) {
+          validSnapshot = false;
+          break;
+        }
+        filePaths.add(node.path);
+      }
+      if (!validSnapshot) continue;
+      for (const edge of edges) {
+        if (!edge || typeof edge.from !== 'string' || !filePaths.has(edge.from) ||
+            (edge.to !== undefined && (typeof edge.to !== 'string' || !filePaths.has(edge.to)))) {
+          validSnapshot = false;
+          break;
+        }
+      }
+      if (!validSnapshot) continue;
+
       // Build reverse adjacency: target -> set of source files that import it
       const reverse = new Map();
       for (const edge of edges) {
-        if (!edge || typeof edge !== 'object') continue;
-        const to = normalizePath(edge.to || edge.target);
-        const from = normalizePath(edge.from || edge.source);
-        if (!to || !from) continue;
+        const to = normalizePath(edge.to);
+        const from = normalizePath(edge.from);
+        if (!to) continue;
         // Only keep runtime-relevant edges
         if (!to.startsWith('src/') || !from.startsWith('src/')) continue;
         if (!reverse.has(to)) reverse.set(to, new Set());
         reverse.get(to).add(from);
       }
       if (reverse.size === 0) continue;
-      return { source: file, reverse, edgeCount: edges.length };
+      return { source: file, reverse, edgeCount: edges.length, fileCount: files.length };
     } catch (_) {
       // Malformed artifact: ignore and keep hard-coded rules.
     }
