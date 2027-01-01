@@ -177,7 +177,7 @@ by implementation convenience.
 ## 10. Decision record
 
 The machine-readable companion is
-`conformance/earth/core-geodesy-contract-decisions.json`. It records the
+`conformance/earth/core-geodesy-decisions.json`. It records the
 current provisional decisions, rationale, acceptance criteria and unresolved
 questions. Both artifacts remain design-only and are not exported from the
 package.
