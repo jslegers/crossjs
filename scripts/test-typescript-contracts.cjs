@@ -80,6 +80,7 @@ function run() {
     path.join(root, 'conformance/typescript-contracts/polyfills.mts'),
     path.join(root, 'conformance/typescript-contracts/node.mts'),
     path.join(root, 'conformance/typescript-contracts/root.mts'),
+    path.join(root, 'conformance/earth/discretization-contracts.d.ts'),
     path.join(root, 'conformance/earth/core-geodesy-contracts.d.ts'),
     path.join(root, 'conformance/earth/geometry-contracts.d.ts'),
     path.join(root, 'conformance/earth/contracts.mts')];
@@ -113,7 +114,7 @@ function run() {
     scopedPackageExports: inventory.rows.length,
     declarationTargets: inventory.declarations.length,
     explicitContractFiles: ['conformance/typescript-contracts/util.mts', 'conformance/typescript-contracts/polyfills.mts', 'conformance/typescript-contracts/node.mts', 'conformance/typescript-contracts/root.mts'],
-    designContractFiles: ['conformance/earth/core-geodesy-contracts.d.ts', 'conformance/earth/geometry-contracts.d.ts', 'conformance/earth/contracts.mts'],
+    designContractFiles: ['conformance/earth/core-geodesy-contracts.d.ts', 'conformance/earth/geometry-contracts.d.ts', 'conformance/earth/discretization-contracts.d.ts', 'conformance/earth/contracts.mts'],
     status: 'passed',
     earthDesignDeclarations: 'strict-check-passed'
   };
