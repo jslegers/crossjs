@@ -27,7 +27,8 @@
   },
   "summary": {
     "vendorManifestRecords": 22,
-    "vendorRuntimeReferences": 1,
+    "vendorRuntimeReferences": 2,
+    "unregisteredVendorRuntimeReferences": 1,
     "brokenVendorLoaderTargets": 1,
     "undiciManifestMismatch": true,
     "externalPeerDependencies": 2,
@@ -48,7 +49,46 @@
         "specifier": "../../vendor/node_modules/undici/index.js",
         "targetPath": "vendor/node_modules/undici/index.js",
         "targetExists": false,
-        "excerpt": "const undiciSpecifier = \"../../vendor/node_modules/undici/index.js\";"
+        "excerpt": "const undiciSpecifier = \"../../vendor/node_modules/undici/index.js\";",
+        "packageName": "undici",
+        "manifestRecordPresent": true,
+        "manifestStatus": "vendored-and-loaded",
+        "installedPackageVersion": null,
+        "packageLicense": null,
+        "packageRepository": null,
+        "lockVersion": null
+      },
+      {
+        "path": "src/web/dom-realtime.js",
+        "line": 13,
+        "specifier": "../../vendor/node_modules/@webqit/realdom/src/index.js",
+        "targetPath": "vendor/node_modules/@webqit/realdom/src/index.js",
+        "targetExists": true,
+        "excerpt": "const REALDOM_MODULE = '../../vendor/node_modules/@webqit/realdom/src/index.js';",
+        "packageName": "@webqit/realdom",
+        "manifestRecordPresent": false,
+        "manifestStatus": null,
+        "installedPackageVersion": "2.1.40",
+        "packageLicense": "MIT",
+        "packageRepository": "git+https://github.com/webqit/realdom.git",
+        "lockVersion": "2.1.40"
+      }
+    ],
+    "unregisteredVendorReferences": [
+      {
+        "path": "src/web/dom-realtime.js",
+        "line": 13,
+        "specifier": "../../vendor/node_modules/@webqit/realdom/src/index.js",
+        "targetPath": "vendor/node_modules/@webqit/realdom/src/index.js",
+        "targetExists": true,
+        "excerpt": "const REALDOM_MODULE = '../../vendor/node_modules/@webqit/realdom/src/index.js';",
+        "packageName": "@webqit/realdom",
+        "manifestRecordPresent": false,
+        "manifestStatus": null,
+        "installedPackageVersion": "2.1.40",
+        "packageLicense": "MIT",
+        "packageRepository": "git+https://github.com/webqit/realdom.git",
+        "lockVersion": "2.1.40"
       }
     ],
     "status": "unresolved-loader-targets-present",
