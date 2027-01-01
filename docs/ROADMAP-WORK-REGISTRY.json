@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:16:41.907Z",
+  "updated_at": "2027-01-01T05:33:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 195,
+    "pull_request": 196,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -31,6 +31,502 @@
     "done"
   ],
   "work_items": [
+    {
+      "id": "DATA-001",
+      "title": "Audit dtype taxonomy and numeric promotion",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Trace dtype definitions, casting, promotion, overflow, integer precision, BigInt, float, complex-number support and mixed logical dtypes across storage, arrays, columns, tables and declarations.",
+      "file_scope": [
+        "src/util/dtype.cjs",
+        "src/util/dtype.mjs",
+        "src/util/storage.*",
+        "src/util/nd-array.*",
+        "src/util/column.*",
+        "types/util*.d.ts",
+        "test/util/**"
+      ],
+      "acceptance": [
+        "Promotion/casting matrix is evidence-backed.",
+        "Runtime and declarations agree on supported dtypes and failure modes.",
+        "Boundary tests cover precision and overflow."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "DATA-002",
+      "title": "Audit shape, strides, views and indexing semantics",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Trace shape validation, zero-size dimensions, strides, transpose, reshape, slicing, views, broadcasting, advanced indexing and aliasing.",
+      "file_scope": [
+        "src/util/nd-array.*",
+        "src/util/storage.*",
+        "types/util*.d.ts",
+        "test/util/nd-array.test.mjs"
+      ],
+      "acceptance": [
+        "Shape/indexing contract is documented from runtime evidence.",
+        "View/copy and aliasing behavior is tested.",
+        "Declarations match accepted index forms and return semantics."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "DATA-003",
+      "title": "Audit ownership, mutability, memory domains and transfer",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Trace owned/borrowed/shared memory, readonly enforcement, exposed backing buffers, detachment, transfer descriptors, lifetime and compute-device boundaries.",
+      "file_scope": [
+        "src/util/storage.*",
+        "src/util/nd-array.*",
+        "src/util/column.*",
+        "src/util/ml/**",
+        "types/util*.d.ts",
+        "test/util/**"
+      ],
+      "acceptance": [
+        "Ownership and mutation state transitions are explicit.",
+        "Raw-memory escape hatches and transfer lifetime are tested/documented.",
+        "Storage and compute memory-domain vocabularies are reconciled or intentionally distinguished."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "DATA-004",
+      "title": "Audit null, missing, NaN and nullable-value semantics",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Trace null, undefined, NaN, masks, nullCount/missingCount, arithmetic, joins, sorting, aggregation, JSON and Arrow conversion.",
+      "file_scope": [
+        "src/util/column.*",
+        "src/util/table.*",
+        "src/util/series.*",
+        "src/util/io/**",
+        "types/util*.d.ts",
+        "test/util/**"
+      ],
+      "acceptance": [
+        "A behavior matrix defines each missing-value category by operation.",
+        "Round-trip and negative tests cover supported interchange paths.",
+        "Declarations expose nullable values without collapsing distinct states."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "DATA-005",
+      "title": "Audit temporal and high-precision timestamp contracts",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Inventory Date, Arrow timestamps, timezone handling, units, precision, duration and future high-precision semantic type requirements without prematurely adding a public API.",
+      "file_scope": [
+        "src/util/**",
+        "types/**",
+        "test/util/**",
+        "docs/ARROW-INTEROPERABILITY.md"
+      ],
+      "acceptance": [
+        "Existing temporal behavior and unsupported cases are explicit.",
+        "No silent precision or timezone loss is permitted.",
+        "Any future Timestamp proposal remains separate from JavaScript Date until independently designed."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "DF-001",
+      "title": "Inventory DataFrame/Series/index semantics",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "DATA-004"
+      ],
+      "scope": "Map Table, Series and TableIndex behavior to pandas/Polars concepts; audit alignment, duplicate labels, categorical and hierarchical index gaps.",
+      "file_scope": [
+        "src/util/table.*",
+        "src/util/series.*",
+        "types/util*.d.ts",
+        "test/util/**"
+      ],
+      "acceptance": [
+        "Existing behavior and tested non-parity boundaries are listed.",
+        "Candidate contract gaps have concrete source/test evidence.",
+        "No broad pandas/Polars parity claim."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "GIS-001",
+      "title": "Inventory GIS geometry and CRS capabilities against contracts",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Inspect geodesy, projections, spatial indexes, glTF and tests for geometry/CRS primitives; map capabilities to GIS requirements without claiming LuciadRIA/Cesium parity.",
+      "file_scope": [
+        "src/util/geodesy.*",
+        "src/util/*tree*",
+        "src/util/io/gltf/**",
+        "types/util-geodesy.d.ts",
+        "types/util-spatial.d.ts",
+        "test/**"
+      ],
+      "acceptance": [
+        "Inventory is source/test-backed.",
+        "Missing first-class geometry/CRS semantics are distinguished from absent implementation.",
+        "No speculative public API is introduced."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "GRAPH-001",
+      "title": "Generate complete static and dynamic dependency graph",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Extract CJS/ESM imports, re-exports, dynamic imports and computed require sites; label platform, generated, optional and vendor boundaries.",
+      "file_scope": [
+        "scripts/ci/**",
+        "docs/SOURCE-LAYOUT.md",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+      ],
+      "acceptance": [
+        "Graph generation is reproducible.",
+        "Unresolved/dynamic edges are represented separately.",
+        "Cycles and platform leaks are source-verified before remediation."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "LIB-001",
+      "title": "Specify library-level component responsibilities and dependency boundaries",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [],
+      "scope": "Top-down contract pass for Level 0: define the four CrossJS components' ownership, public promises, dependency direction, native-first/fallback responsibilities, and cross-component invariants. Documentation/specification only; do not redefine lower-level storage, dtype, array, operation or provider semantics owned by the bottom-up pass.",
+      "file_scope": [
+        "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md"
+      ],
+      "acceptance": [
+        "Each of the four components has explicit responsibilities, non-goals and externally visible promises.",
+        "Cross-component dependency direction and ownership of shared semantics are explicit.",
+        "The specification references lower-level contracts rather than duplicating or pre-empting them.",
+        "Middle-layer hand-off points and unresolved decisions are documented for joint reconciliation."
+      ],
+      "lease": null,
+      "completion": {
+        "commit_sha": "efbef57b94e34b44394b5b0cd69193dc59853868",
+        "verified_on": "5af54cd2834a6236b72dcbd80ee0a2bd1b30fb4b",
+        "ci_run": null,
+        "result": "DRAFT COMPLETE; runtime tests NOT RUN (documentation-only). Joint semantic review and source/package dependency audit remain follow-up work."
+      },
+      "progress": {
+        "summary": "Drafted the Level 0 library boundary specification and linked it from the contract design procedure. Defined ownership, promises, non-goals and dependency direction for all four components; added cross-component invariants, compatibility claim vocabulary, change-review questions and explicit hand-off points for bottom-up reconciliation.",
+        "changed_paths": [
+          "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
+          "docs/CONTRACT-DESIGN-PROCEDURE.md"
+        ],
+        "verification": "Fetched both documents back from the shared branch and checked the four component sections and bottom-up hand-off are present. Markdown link targets are existing architecture documents. No runtime tests run: documentation-only contract draft. Joint bottom-up review and source/package dependency audit remain pending."
+      }
+    },
+    {
+      "id": "MID-001",
+      "title": "Jointly reconcile data, operation and provider middle-layer contracts",
+      "priority": "P1",
+      "status": "blocked",
+      "depends_on": [
+        "DATA-001",
+        "DATA-002",
+        "DATA-003",
+        "DATA-004",
+        "DF-001",
+        "ML-001"
+      ],
+      "scope": "Joint top-down/bottom-up synthesis of the middle contracts connecting dtype/value validity, storage, NDArray layout, LogicalColumn/ValueColumn, TableIndex/Table/Series, Tensor, OperationSpec and ProviderCapabilities. Use source-backed lower guarantees and consumer requirements; prefer structural contracts; do not introduce runtime classes or change semantics until ownership, conversions, failure behavior and composition tests are agreed.",
+      "file_scope": [
+        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
+      ],
+      "blocker": "Waiting for the bottom-up source/test audits of dtype, storage, NDArray, null/missing semantics, dataframe/index behavior and Tensor/ComputeRegistry to be completed and recorded. Resume when all listed dependencies are done or explicitly narrowed by joint agreement.",
+      "acceptance": [
+        "A convergence matrix maps each consumer requirement to a source-backed lower-layer guarantee and limitation.",
+        "Canonical semantic ownership is assigned for dtype, value validity, storage, layout, domain abstractions, operations and provider execution.",
+        "The design distinguishes logical dtype from physical storage, storage location from execution target, and logical layout from physical strides.",
+        "LogicalColumn and TensorView are accepted as structural contracts or rejected with rationale; no unnecessary concrete classes are introduced.",
+        "Lossless, lossy-with-opt-in, materializing and unsupported conversions are explicit.",
+        "Operation/provider boundaries define capability checks, async completion, synchronization, fallback and failure behavior.",
+        "Composition tests prove that higher abstractions preserve lower-layer guarantees."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "ML-001",
+      "title": "Audit tensor and compute execution contracts",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "DATA-001",
+        "DATA-002",
+        "DATA-003"
+      ],
+      "scope": "Trace Tensor, adapters, compute registry, device execution, synchronization, copies, dtypes and backend errors against ML interoperability needs.",
+      "file_scope": [
+        "src/util/ml/**",
+        "types/**",
+        "test/util/ml-*.test.mjs"
+      ],
+      "acceptance": [
+        "Execution vs storage domain semantics are clear.",
+        "Copy/sync/lifetime behavior is tested.",
+        "Backend capabilities and limitations are accurately typed and documented."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "PKG-001",
+      "title": "Specify package, module and runtime-entry contracts",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [
+        "LIB-001"
+      ],
+      "scope": "Top-down Level 1 specification of package export resolution, CJS/ESM entry parity, Node/browser/worker conditions, import side effects, native-first/fallback entry behavior, optional providers and unsupported-host reporting. Specification-first; verify package.json and entry points before making any implementation change.",
+      "file_scope": [
+        "docs/PACKAGE-RUNTIME-CONTRACTS.md",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md"
+      ],
+      "acceptance": [
+        "The package root, exact/wildcard export families and representative runtime conditions are described from package.json and actual entry points.",
+        "Condition order, legacy metadata and intended resolver behavior are explicit, with observed discrepancies recorded as open audit findings.",
+        "Import-time side effects are distinguished from explicit installer/resource effects.",
+        "CJS/ESM and browser/Node differences are documented only where source evidence establishes them.",
+        "Resolver, declaration, import-side-effect and tarball evidence requirements are specified without claiming unrun validation."
+      ],
+      "lease": null,
+      "completion": {
+        "commit_sha": "cf77958e1fdd17ddbf2278c869f3ff6fb0caa54a",
+        "verified_on": "cf77958e1fdd17ddbf2278c869f3ff6fb0caa54a",
+        "ci_run": null,
+        "result": "LEVEL 1 CONTRACT DRAFT COMPLETE; package resolver, browser bundler, TypeScript, npm pack and runtime tests NOT RUN. Findings remain proposed pending dedicated audit."
+      },
+      "progress": {
+        "summary": "Drafted the Level 1 package/module/runtime-entry contract from the current manifest and source entry points. Recorded root export conditions, Node minimum, module extensions, browser/node utility conditions, optional peers, sideEffects metadata, root CJS/ESM differences, browser-entry split, Web CJS bridge, and tarball/resolver evidence requirements. Added the document to the contract-design procedure.",
+        "changed_paths": [
+          "docs/PACKAGE-RUNTIME-CONTRACTS.md",
+          "docs/CONTRACT-DESIGN-PROCEDURE.md"
+        ],
+        "findings": [
+          "Root CJS and ESM surfaces are observably different; TS-024 is the existing audit owner and remains untouched.",
+          "exports.browser.import selects index.browser.mjs while legacy browser field points to browser.mjs, which re-exports index.mjs; bundler resolution needs direct verification.",
+          "The ./web CommonJS bridge is asynchronous and not a synchronous named-export mirror of the ESM entry.",
+          "Package sideEffects:false is metadata, not proof; fresh-process import tests are required.",
+          "The source tree is not a substitute for npm pack tarball consumer tests."
+        ],
+        "verification": "Fetched package.json, root CJS/ESM/browser entry files, Web entry files, utility root files and root declarations from the current branch. Static source inspection only. No Node resolver, TypeScript, browser bundler, npm pack or runtime tests were run."
+      }
+    },
+    {
+      "id": "PRIM-001",
+      "title": "Language-neutral primitive types and core operations",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "coordination_dependencies": [
+        "DATA-001",
+        "DATA-002",
+        "DATA-003",
+        "DATA-004",
+        "MID-001"
+      ],
+      "scope": "Exploratory draft of language-neutral primitive types and core operations: algebraic values, memory spans/byte views, bitsets/validity maps, ranges/slices, checked numeric operations, ordered records/collections and structural iteration/conversion/capability protocols. Draft-first; not a v1.0.0 freeze. Provider-dependent types without a sound representation or consumer remain documented proposals rather than placeholders. Reconcile with bottom-up DATA audits and MID-001 before promoting any contract to stable.",
+      "file_scope": [
+        "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
+        "src/util/primitives/**",
+        "test/util/primitives/**"
+      ],
+      "acceptance": [
+        "Working draft implementation with focused tests; TypeScript declaration and export integration are separately scoped after TS-022 releases or narrows its types/** claim.",
+        "Each primitive distinguishes observable guarantees from implementation freedom.",
+        "Alternatives, motivation, evidence, provisional status and revisit triggers are logged in both decision records.",
+        "No overlap with active TS-022 types/** scope.",
+        "No fake placeholder implementations for provider-dependent types.",
+        "Review findings from DATA-001 through DATA-004 and MID-001 are reflected before stable contract promotion."
+      ],
+      "lease": null,
+      "completion": null,
+      "note": "Available for an exploratory draft in parallel with bottom-up audits. Coordination dependencies are mandatory reconciliation inputs, not claim-blocking prerequisites; no normative 1.0 contract may be frozen before joint review."
+    },
+    {
+      "id": "QA-001",
+      "title": "Build impact-aware test planning and conservative CI job selection",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "scope": "Create a deterministic, explainable test-impact planner using changed paths, package exports, generated-artifact relationships, static/dynamic dependency edges, API-to-test traceability and audit metadata. Classify validation tiers, validate plans against historical changes and full-suite evidence, then wire conservative job selection into CI.",
+      "file_scope": [
+        "scripts/impact/**",
+        "test/scripts/impact/**",
+        ".github/workflows/ci.yml",
+        "conformance/impact-history.json",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md",
+        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+        "docs/TEST-RUN-LEDGER.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "A deterministic planner classifies every changed path or selects a fail-closed broad fallback.",
+        "Planner output explains matched rules, transitive impact, selected commands/jobs, unresolved edges and omitted suites.",
+        "Direct and transitive dependencies, generated artifacts, package exports, CJS/ESM parity and browser/Node boundaries are covered.",
+        "Unit tests cover representative path classes, transitive dependencies, unknown paths, malformed metadata and high-risk fallback.",
+        "Historical PR diffs are replayed and compared with the full CI jobs required for those changes.",
+        "CI only skips a job when the planner proves it is outside the impact set; broad integration and release checkpoints retain full-matrix validation.",
+        "The ledger records exact SHA, selected tier, plan, executed/skipped jobs and reasons."
+      ],
+      "lease": null,
+      "completion": null,
+      "progress": {
+        "summary": "Exact-head full CI and API accuracy passed on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. Focused runner safety correction is validated; remaining acceptance gaps are a demonstrated focused-only run and further historical replay evidence. Prior lease expired and was reconciled; no work is lost.",
+        "findings": [
+          "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
+          "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
+          "Historical replay verified all planner-selected job categories were present in the full CI runs and no recorded failed job would have been omitted.",
+          "Source-to-test mapping uses package exports, conformance/api-test-map.json, conformance/public-api-overrides.json and compatibility.json.",
+          "Area-derived job rules select Transformers.js when NumericStorage/dtype/NDArray dependency areas reach Tensor/ML, and Arrow/PyArrow for relevant storage/tabular areas.",
+          "Unmapped utility source paths now fail closed to the full job set until their dependency impact is verified.",
+          "Exact-head full CI PASS, run 53045445267. AI review separately failed due Copilot policy access denial.",
+          "Current branch head before this milestone was 170984bcb8b4950cc7f83f7177a0ac99567105a5; exact-head CI run 53047372488 completed successfully with the prior report-only/docs-types planner and full matrix.",
+          "Focused execution eligibility is restricted to changed test/util *.test.cjs and *.test.mjs files with all resolved focused tests in the same path class.",
+          "The focused job builds URLPattern, protobuf and GLTF prerequisites and runs selected test files on Node 18/20/22/24.",
+          "Mixed changes, source changes, unsupported test paths, unknown paths and planner errors retain the full matrix.",
+          "Safety review found that a generic Markdown extension rule could classify a source-path README as documentation-only. Removed the extension-only shortcut from both path classification and selective eligibility; added a regression for src/util/README.md.",
+          "A second docs-only edge was closed: the root-name rule now accepts only extensionless or .md forms of README, CHANGELOG, CONTRIBUTING and AGENTS; README.cjs and other non-Markdown lookalikes fail closed.",
+          "Exact-head CI 53061290527 and API accuracy 53061290621 passed on 37ac95886290d080e6d50399646b0d9456c8de1b. Full Node 18/20/22/24, all four browsers, Cloudflare Worker, runtimes, Arrow, PyArrow and Transformers.js jobs passed.",
+          "The focused utility matrix was skipped on the cumulative PR diff, and the full Node matrix ran successfully. This confirms conservative fallback but does not demonstrate focused-only execution.",
+          "Inspected historical utility-test-only candidates 1ba7ce0, bf00748, d38b9d8 and b2af884; available exact-head push runs were cancelled or failed/incomplete, so none qualify for successful historical replay evidence.",
+          "Source inspection found that the first focused CI implementation bypassed scripts/run-util-tests.cjs, which serializes files and applies a 60-second per-file timeout. The focused job now delegates to the existing runner to preserve those semantics.",
+          "Focused runner validates flat test/util/*.test.cjs and *.test.mjs paths, file existence and containment; nested/missing/unsupported paths fail closed. Added runner validation tests and planner nested-path fallback coverage."
+        ],
+        "changed_paths": [
+          "scripts/impact/plan-ci.cjs",
+          "test/scripts/impact/plan-ci.test.cjs",
+          ".github/workflows/ci.yml",
+          "docs/AUDIT-AND-TESTING-STRATEGY.md",
+          "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+          "docs/TEST-RUN-LEDGER.md",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "scripts/run-util-tests.cjs",
+          "test/scripts/impact/run-util-tests.test.cjs"
+        ],
+        "verification": "Full CI run 53077539924 and API accuracy run 53077539992 passed on exact head da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. Focused utility matrix skipped by conservative full-matrix fallback. QA-001 remains open and available for a future isolated focused-run demonstration and dependency graph integration.",
+        "remaining": [
+          "Demonstrate the focused-node matrix on an eligible isolated utility-test change without creating another branch or PR.",
+          "Find additional successful historical utility-test-only CI evidence if available.",
+          "Integrate GRAPH-001 dependency evidence."
+        ]
+      }
+    },
+    {
+      "id": "SCI-001",
+      "title": "Inventory scientific computing foundations",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "DATA-001",
+        "DATA-002"
+      ],
+      "scope": "Inventory numerical algorithms, linear algebra, FFT, sparse structures, optimization, integration and statistics against SciPy/NumPy concepts.",
+      "file_scope": [
+        "src/util/**",
+        "types/**",
+        "test/**"
+      ],
+      "acceptance": [
+        "Existing capability inventory cites implementation and tests.",
+        "Missing capabilities are prioritized by dependencies.",
+        "No SciPy parity claim without conformance evidence."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "STRAT-001",
+      "title": "Establish ecosystem-driven behavioral compatibility strategy and agent protocol",
+      "priority": "P0",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Document the end-to-end CrossJS strategy for ecosystem research, evidence-based target selection, observable API/behavioral/semantic contracts, implementation independence, intermediate representation evaluation, 1.0.0 scope decisions, contract-first implementation, conformance audits, compatibility scoring and multi-agent coordination. This is strategy/protocol documentation only; do not modify PRIM-001 implementation files or decide its primitive design.",
+      "file_scope": [
+        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md",
+        "docs/ROADMAP-WORKFLOW.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "docs/AI-DEVELOPMENT.md",
+        "docs/STRATEGY-EXECUTION-PROTOCOL.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "conformance/ecosystem-landscape.json",
+        "conformance/compatibility-targets.json",
+        "conformance/representation-evaluations.json",
+        "conformance/v1-scope-candidates.json",
+        "conformance/implementation-audit-plan.json",
+        "conformance/strategy-records.schema.json"
+      ],
+      "acceptance": [
+        "Strategy explicitly separates observable compatibility from implementation independence and makes the latter a positive design requirement.",
+        "Defines reproducible ecosystem research, historical/current/future relevance scoring and evidence quality.",
+        "Defines compatibility target profiles and versioned TypeScript/runtime behavioral contracts.",
+        "Defines intermediate representation evaluation and top-down/bottom-up reconciliation with documented decision gates.",
+        "Defines 1.0.0 scope selection, implementation sequencing, compatibility scoring and audit/conformance evidence.",
+        "Defines multi-agent work decomposition, registry claims, file-scope isolation, independent review and merge discipline.",
+        "Links from existing contract and roadmap workflow documents without duplicating their canonical responsibilities.",
+        "Documentation consistency checks pass; all other unrun checks are explicitly recorded.",
+        "Repository agent/contributor instructions reference the new strategy and accurately describe the current manual ChatGPT review/diagnosis process; stale PR #195 references are removed.",
+        "First drafts of workstreams A–F exist in Markdown and machine-readable records.",
+        "Consequential decisions use synchronized Markdown/JSON records with stable IDs.",
+        "Candidate rankings and 1.0.0 scope are clearly provisional.",
+        "Active PR number and shared branch are current."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-strat001-20270101",
+        "claimed_at": "2027-01-01T04:13:50.900Z",
+        "heartbeat_at": "2027-01-01T04:16:41.907Z",
+        "expires_at": "2027-01-01T05:46:41.907Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "progress": {
+        "summary": "First drafts of A–F protocol and companion machine-readable records committed; cross-linking, validation and independent review remain.",
+        "changed_paths": [
+          "docs/STRATEGY-EXECUTION-PROTOCOL.md",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json",
+          "conformance/ecosystem-landscape.json",
+          "conformance/compatibility-targets.json",
+          "conformance/representation-evaluations.json",
+          "conformance/v1-scope-candidates.json",
+          "conformance/implementation-audit-plan.json",
+          "conformance/strategy-records.schema.json"
+        ]
+      }
+    },
     {
       "id": "TS-021",
       "title": "Align heterogeneous Table TypeScript declarations with runtime",
@@ -155,231 +651,6 @@
       "completion": null
     },
     {
-      "id": "DATA-001",
-      "title": "Audit dtype taxonomy and numeric promotion",
-      "priority": "P1",
-      "status": "available",
-      "depends_on": [],
-      "scope": "Trace dtype definitions, casting, promotion, overflow, integer precision, BigInt, float, complex-number support and mixed logical dtypes across storage, arrays, columns, tables and declarations.",
-      "file_scope": [
-        "src/util/dtype.cjs",
-        "src/util/dtype.mjs",
-        "src/util/storage.*",
-        "src/util/nd-array.*",
-        "src/util/column.*",
-        "types/util*.d.ts",
-        "test/util/**"
-      ],
-      "acceptance": [
-        "Promotion/casting matrix is evidence-backed.",
-        "Runtime and declarations agree on supported dtypes and failure modes.",
-        "Boundary tests cover precision and overflow."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
-      "id": "DATA-002",
-      "title": "Audit shape, strides, views and indexing semantics",
-      "priority": "P1",
-      "status": "available",
-      "depends_on": [],
-      "scope": "Trace shape validation, zero-size dimensions, strides, transpose, reshape, slicing, views, broadcasting, advanced indexing and aliasing.",
-      "file_scope": [
-        "src/util/nd-array.*",
-        "src/util/storage.*",
-        "types/util*.d.ts",
-        "test/util/nd-array.test.mjs"
-      ],
-      "acceptance": [
-        "Shape/indexing contract is documented from runtime evidence.",
-        "View/copy and aliasing behavior is tested.",
-        "Declarations match accepted index forms and return semantics."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
-      "id": "DATA-003",
-      "title": "Audit ownership, mutability, memory domains and transfer",
-      "priority": "P1",
-      "status": "available",
-      "depends_on": [],
-      "scope": "Trace owned/borrowed/shared memory, readonly enforcement, exposed backing buffers, detachment, transfer descriptors, lifetime and compute-device boundaries.",
-      "file_scope": [
-        "src/util/storage.*",
-        "src/util/nd-array.*",
-        "src/util/column.*",
-        "src/util/ml/**",
-        "types/util*.d.ts",
-        "test/util/**"
-      ],
-      "acceptance": [
-        "Ownership and mutation state transitions are explicit.",
-        "Raw-memory escape hatches and transfer lifetime are tested/documented.",
-        "Storage and compute memory-domain vocabularies are reconciled or intentionally distinguished."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
-      "id": "DATA-004",
-      "title": "Audit null, missing, NaN and nullable-value semantics",
-      "priority": "P1",
-      "status": "available",
-      "depends_on": [],
-      "scope": "Trace null, undefined, NaN, masks, nullCount/missingCount, arithmetic, joins, sorting, aggregation, JSON and Arrow conversion.",
-      "file_scope": [
-        "src/util/column.*",
-        "src/util/table.*",
-        "src/util/series.*",
-        "src/util/io/**",
-        "types/util*.d.ts",
-        "test/util/**"
-      ],
-      "acceptance": [
-        "A behavior matrix defines each missing-value category by operation.",
-        "Round-trip and negative tests cover supported interchange paths.",
-        "Declarations expose nullable values without collapsing distinct states."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
-      "id": "DATA-005",
-      "title": "Audit temporal and high-precision timestamp contracts",
-      "priority": "P2",
-      "status": "available",
-      "depends_on": [],
-      "scope": "Inventory Date, Arrow timestamps, timezone handling, units, precision, duration and future high-precision semantic type requirements without prematurely adding a public API.",
-      "file_scope": [
-        "src/util/**",
-        "types/**",
-        "test/util/**",
-        "docs/ARROW-INTEROPERABILITY.md"
-      ],
-      "acceptance": [
-        "Existing temporal behavior and unsupported cases are explicit.",
-        "No silent precision or timezone loss is permitted.",
-        "Any future Timestamp proposal remains separate from JavaScript Date until independently designed."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
-      "id": "GRAPH-001",
-      "title": "Generate complete static and dynamic dependency graph",
-      "priority": "P1",
-      "status": "available",
-      "depends_on": [],
-      "scope": "Extract CJS/ESM imports, re-exports, dynamic imports and computed require sites; label platform, generated, optional and vendor boundaries.",
-      "file_scope": [
-        "scripts/ci/**",
-        "docs/SOURCE-LAYOUT.md",
-        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
-      ],
-      "acceptance": [
-        "Graph generation is reproducible.",
-        "Unresolved/dynamic edges are represented separately.",
-        "Cycles and platform leaks are source-verified before remediation."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
-      "id": "GIS-001",
-      "title": "Inventory GIS geometry and CRS capabilities against contracts",
-      "priority": "P2",
-      "status": "available",
-      "depends_on": [],
-      "scope": "Inspect geodesy, projections, spatial indexes, glTF and tests for geometry/CRS primitives; map capabilities to GIS requirements without claiming LuciadRIA/Cesium parity.",
-      "file_scope": [
-        "src/util/geodesy.*",
-        "src/util/*tree*",
-        "src/util/io/gltf/**",
-        "types/util-geodesy.d.ts",
-        "types/util-spatial.d.ts",
-        "test/**"
-      ],
-      "acceptance": [
-        "Inventory is source/test-backed.",
-        "Missing first-class geometry/CRS semantics are distinguished from absent implementation.",
-        "No speculative public API is introduced."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
-      "id": "DF-001",
-      "title": "Inventory DataFrame/Series/index semantics",
-      "priority": "P2",
-      "status": "available",
-      "depends_on": [
-        "DATA-004"
-      ],
-      "scope": "Map Table, Series and TableIndex behavior to pandas/Polars concepts; audit alignment, duplicate labels, categorical and hierarchical index gaps.",
-      "file_scope": [
-        "src/util/table.*",
-        "src/util/series.*",
-        "types/util*.d.ts",
-        "test/util/**"
-      ],
-      "acceptance": [
-        "Existing behavior and tested non-parity boundaries are listed.",
-        "Candidate contract gaps have concrete source/test evidence.",
-        "No broad pandas/Polars parity claim."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
-      "id": "SCI-001",
-      "title": "Inventory scientific computing foundations",
-      "priority": "P2",
-      "status": "available",
-      "depends_on": [
-        "DATA-001",
-        "DATA-002"
-      ],
-      "scope": "Inventory numerical algorithms, linear algebra, FFT, sparse structures, optimization, integration and statistics against SciPy/NumPy concepts.",
-      "file_scope": [
-        "src/util/**",
-        "types/**",
-        "test/**"
-      ],
-      "acceptance": [
-        "Existing capability inventory cites implementation and tests.",
-        "Missing capabilities are prioritized by dependencies.",
-        "No SciPy parity claim without conformance evidence."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
-      "id": "ML-001",
-      "title": "Audit tensor and compute execution contracts",
-      "priority": "P2",
-      "status": "available",
-      "depends_on": [
-        "DATA-001",
-        "DATA-002",
-        "DATA-003"
-      ],
-      "scope": "Trace Tensor, adapters, compute registry, device execution, synchronization, copies, dtypes and backend errors against ML interoperability needs.",
-      "file_scope": [
-        "src/util/ml/**",
-        "types/**",
-        "test/util/ml-*.test.mjs"
-      ],
-      "acceptance": [
-        "Execution vs storage domain semantics are clear.",
-        "Copy/sync/lifetime behavior is tested.",
-        "Backend capabilities and limitations are accurately typed and documented."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
       "id": "TS-024",
       "title": "Resolve CommonJS and ESM root declaration differences",
       "priority": "P1",
@@ -433,219 +704,6 @@
         "Positive and negative TypeScript fixtures cover each supported overload or escape hatch."
       ],
       "lease": null,
-      "completion": null
-    },
-    {
-      "id": "QA-001",
-      "title": "Build impact-aware test planning and conservative CI job selection",
-      "priority": "P1",
-      "status": "available",
-      "depends_on": [],
-      "scope": "Create a deterministic, explainable test-impact planner using changed paths, package exports, generated-artifact relationships, static/dynamic dependency edges, API-to-test traceability and audit metadata. Classify validation tiers, validate plans against historical changes and full-suite evidence, then wire conservative job selection into CI.",
-      "file_scope": [
-        "scripts/impact/**",
-        "test/scripts/impact/**",
-        ".github/workflows/ci.yml",
-        "conformance/impact-history.json",
-        "docs/AUDIT-AND-TESTING-STRATEGY.md",
-        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
-        "docs/TEST-RUN-LEDGER.md",
-        "docs/ROADMAP-WORK-REGISTRY.json"
-      ],
-      "acceptance": [
-        "A deterministic planner classifies every changed path or selects a fail-closed broad fallback.",
-        "Planner output explains matched rules, transitive impact, selected commands/jobs, unresolved edges and omitted suites.",
-        "Direct and transitive dependencies, generated artifacts, package exports, CJS/ESM parity and browser/Node boundaries are covered.",
-        "Unit tests cover representative path classes, transitive dependencies, unknown paths, malformed metadata and high-risk fallback.",
-        "Historical PR diffs are replayed and compared with the full CI jobs required for those changes.",
-        "CI only skips a job when the planner proves it is outside the impact set; broad integration and release checkpoints retain full-matrix validation.",
-        "The ledger records exact SHA, selected tier, plan, executed/skipped jobs and reasons."
-      ],
-      "lease": null,
-      "completion": null,
-      "progress": {
-        "summary": "Exact-head full CI and API accuracy passed on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. Focused runner safety correction is validated; remaining acceptance gaps are a demonstrated focused-only run and further historical replay evidence. Prior lease expired and was reconciled; no work is lost.",
-        "findings": [
-          "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
-          "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
-          "Historical replay verified all planner-selected job categories were present in the full CI runs and no recorded failed job would have been omitted.",
-          "Source-to-test mapping uses package exports, conformance/api-test-map.json, conformance/public-api-overrides.json and compatibility.json.",
-          "Area-derived job rules select Transformers.js when NumericStorage/dtype/NDArray dependency areas reach Tensor/ML, and Arrow/PyArrow for relevant storage/tabular areas.",
-          "Unmapped utility source paths now fail closed to the full job set until their dependency impact is verified.",
-          "Exact-head full CI PASS, run 53045445267. AI review separately failed due Copilot policy access denial.",
-          "Current branch head before this milestone was 170984bcb8b4950cc7f83f7177a0ac99567105a5; exact-head CI run 53047372488 completed successfully with the prior report-only/docs-types planner and full matrix.",
-          "Focused execution eligibility is restricted to changed test/util *.test.cjs and *.test.mjs files with all resolved focused tests in the same path class.",
-          "The focused job builds URLPattern, protobuf and GLTF prerequisites and runs selected test files on Node 18/20/22/24.",
-          "Mixed changes, source changes, unsupported test paths, unknown paths and planner errors retain the full matrix.",
-          "Safety review found that a generic Markdown extension rule could classify a source-path README as documentation-only. Removed the extension-only shortcut from both path classification and selective eligibility; added a regression for src/util/README.md.",
-          "A second docs-only edge was closed: the root-name rule now accepts only extensionless or .md forms of README, CHANGELOG, CONTRIBUTING and AGENTS; README.cjs and other non-Markdown lookalikes fail closed.",
-          "Exact-head CI 53061290527 and API accuracy 53061290621 passed on 37ac95886290d080e6d50399646b0d9456c8de1b. Full Node 18/20/22/24, all four browsers, Cloudflare Worker, runtimes, Arrow, PyArrow and Transformers.js jobs passed.",
-          "The focused utility matrix was skipped on the cumulative PR diff, and the full Node matrix ran successfully. This confirms conservative fallback but does not demonstrate focused-only execution.",
-          "Inspected historical utility-test-only candidates 1ba7ce0, bf00748, d38b9d8 and b2af884; available exact-head push runs were cancelled or failed/incomplete, so none qualify for successful historical replay evidence.",
-          "Source inspection found that the first focused CI implementation bypassed scripts/run-util-tests.cjs, which serializes files and applies a 60-second per-file timeout. The focused job now delegates to the existing runner to preserve those semantics.",
-          "Focused runner validates flat test/util/*.test.cjs and *.test.mjs paths, file existence and containment; nested/missing/unsupported paths fail closed. Added runner validation tests and planner nested-path fallback coverage."
-        ],
-        "changed_paths": [
-          "scripts/impact/plan-ci.cjs",
-          "test/scripts/impact/plan-ci.test.cjs",
-          ".github/workflows/ci.yml",
-          "docs/AUDIT-AND-TESTING-STRATEGY.md",
-          "docs/CHATGPT-ENGINEERING-ROADMAP.md",
-          "docs/TEST-RUN-LEDGER.md",
-          "docs/ROADMAP-WORK-REGISTRY.json",
-          "scripts/run-util-tests.cjs",
-          "test/scripts/impact/run-util-tests.test.cjs"
-        ],
-        "verification": "Full CI run 53077539924 and API accuracy run 53077539992 passed on exact head da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. Focused utility matrix skipped by conservative full-matrix fallback. QA-001 remains open and available for a future isolated focused-run demonstration and dependency graph integration.",
-        "remaining": [
-          "Demonstrate the focused-node matrix on an eligible isolated utility-test change without creating another branch or PR.",
-          "Find additional successful historical utility-test-only CI evidence if available.",
-          "Integrate GRAPH-001 dependency evidence."
-        ]
-      }
-    },
-    {
-      "id": "LIB-001",
-      "title": "Specify library-level component responsibilities and dependency boundaries",
-      "priority": "P1",
-      "status": "done",
-      "depends_on": [],
-      "scope": "Top-down contract pass for Level 0: define the four CrossJS components' ownership, public promises, dependency direction, native-first/fallback responsibilities, and cross-component invariants. Documentation/specification only; do not redefine lower-level storage, dtype, array, operation or provider semantics owned by the bottom-up pass.",
-      "file_scope": [
-        "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
-        "docs/CONTRACT-DESIGN-PROCEDURE.md"
-      ],
-      "acceptance": [
-        "Each of the four components has explicit responsibilities, non-goals and externally visible promises.",
-        "Cross-component dependency direction and ownership of shared semantics are explicit.",
-        "The specification references lower-level contracts rather than duplicating or pre-empting them.",
-        "Middle-layer hand-off points and unresolved decisions are documented for joint reconciliation."
-      ],
-      "lease": null,
-      "completion": {
-        "commit_sha": "efbef57b94e34b44394b5b0cd69193dc59853868",
-        "verified_on": "5af54cd2834a6236b72dcbd80ee0a2bd1b30fb4b",
-        "ci_run": null,
-        "result": "DRAFT COMPLETE; runtime tests NOT RUN (documentation-only). Joint semantic review and source/package dependency audit remain follow-up work."
-      },
-      "progress": {
-        "summary": "Drafted the Level 0 library boundary specification and linked it from the contract design procedure. Defined ownership, promises, non-goals and dependency direction for all four components; added cross-component invariants, compatibility claim vocabulary, change-review questions and explicit hand-off points for bottom-up reconciliation.",
-        "changed_paths": [
-          "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
-          "docs/CONTRACT-DESIGN-PROCEDURE.md"
-        ],
-        "verification": "Fetched both documents back from the shared branch and checked the four component sections and bottom-up hand-off are present. Markdown link targets are existing architecture documents. No runtime tests run: documentation-only contract draft. Joint bottom-up review and source/package dependency audit remain pending."
-      }
-    },
-    {
-      "id": "PKG-001",
-      "title": "Specify package, module and runtime-entry contracts",
-      "priority": "P1",
-      "status": "done",
-      "depends_on": [
-        "LIB-001"
-      ],
-      "scope": "Top-down Level 1 specification of package export resolution, CJS/ESM entry parity, Node/browser/worker conditions, import side effects, native-first/fallback entry behavior, optional providers and unsupported-host reporting. Specification-first; verify package.json and entry points before making any implementation change.",
-      "file_scope": [
-        "docs/PACKAGE-RUNTIME-CONTRACTS.md",
-        "docs/CONTRACT-DESIGN-PROCEDURE.md"
-      ],
-      "acceptance": [
-        "The package root, exact/wildcard export families and representative runtime conditions are described from package.json and actual entry points.",
-        "Condition order, legacy metadata and intended resolver behavior are explicit, with observed discrepancies recorded as open audit findings.",
-        "Import-time side effects are distinguished from explicit installer/resource effects.",
-        "CJS/ESM and browser/Node differences are documented only where source evidence establishes them.",
-        "Resolver, declaration, import-side-effect and tarball evidence requirements are specified without claiming unrun validation."
-      ],
-      "lease": null,
-      "completion": {
-        "commit_sha": "cf77958e1fdd17ddbf2278c869f3ff6fb0caa54a",
-        "verified_on": "cf77958e1fdd17ddbf2278c869f3ff6fb0caa54a",
-        "ci_run": null,
-        "result": "LEVEL 1 CONTRACT DRAFT COMPLETE; package resolver, browser bundler, TypeScript, npm pack and runtime tests NOT RUN. Findings remain proposed pending dedicated audit."
-      },
-      "progress": {
-        "summary": "Drafted the Level 1 package/module/runtime-entry contract from the current manifest and source entry points. Recorded root export conditions, Node minimum, module extensions, browser/node utility conditions, optional peers, sideEffects metadata, root CJS/ESM differences, browser-entry split, Web CJS bridge, and tarball/resolver evidence requirements. Added the document to the contract-design procedure.",
-        "changed_paths": [
-          "docs/PACKAGE-RUNTIME-CONTRACTS.md",
-          "docs/CONTRACT-DESIGN-PROCEDURE.md"
-        ],
-        "findings": [
-          "Root CJS and ESM surfaces are observably different; TS-024 is the existing audit owner and remains untouched.",
-          "exports.browser.import selects index.browser.mjs while legacy browser field points to browser.mjs, which re-exports index.mjs; bundler resolution needs direct verification.",
-          "The ./web CommonJS bridge is asynchronous and not a synchronous named-export mirror of the ESM entry.",
-          "Package sideEffects:false is metadata, not proof; fresh-process import tests are required.",
-          "The source tree is not a substitute for npm pack tarball consumer tests."
-        ],
-        "verification": "Fetched package.json, root CJS/ESM/browser entry files, Web entry files, utility root files and root declarations from the current branch. Static source inspection only. No Node resolver, TypeScript, browser bundler, npm pack or runtime tests were run."
-      }
-    },
-    {
-      "id": "MID-001",
-      "title": "Jointly reconcile data, operation and provider middle-layer contracts",
-      "priority": "P1",
-      "status": "blocked",
-      "depends_on": [
-        "DATA-001",
-        "DATA-002",
-        "DATA-003",
-        "DATA-004",
-        "DF-001",
-        "ML-001"
-      ],
-      "scope": "Joint top-down/bottom-up synthesis of the middle contracts connecting dtype/value validity, storage, NDArray layout, LogicalColumn/ValueColumn, TableIndex/Table/Series, Tensor, OperationSpec and ProviderCapabilities. Use source-backed lower guarantees and consumer requirements; prefer structural contracts; do not introduce runtime classes or change semantics until ownership, conversions, failure behavior and composition tests are agreed.",
-      "file_scope": [
-        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
-      ],
-      "blocker": "Waiting for the bottom-up source/test audits of dtype, storage, NDArray, null/missing semantics, dataframe/index behavior and Tensor/ComputeRegistry to be completed and recorded. Resume when all listed dependencies are done or explicitly narrowed by joint agreement.",
-      "acceptance": [
-        "A convergence matrix maps each consumer requirement to a source-backed lower-layer guarantee and limitation.",
-        "Canonical semantic ownership is assigned for dtype, value validity, storage, layout, domain abstractions, operations and provider execution.",
-        "The design distinguishes logical dtype from physical storage, storage location from execution target, and logical layout from physical strides.",
-        "LogicalColumn and TensorView are accepted as structural contracts or rejected with rationale; no unnecessary concrete classes are introduced.",
-        "Lossless, lossy-with-opt-in, materializing and unsupported conversions are explicit.",
-        "Operation/provider boundaries define capability checks, async completion, synchronization, fallback and failure behavior.",
-        "Composition tests prove that higher abstractions preserve lower-layer guarantees."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
-      "id": "STRAT-001",
-      "title": "Establish ecosystem-driven behavioral compatibility strategy and agent protocol",
-      "priority": "P0",
-      "status": "claimed",
-      "depends_on": [],
-      "scope": "Document the end-to-end CrossJS strategy for ecosystem research, evidence-based target selection, observable API/behavioral/semantic contracts, implementation independence, intermediate representation evaluation, 1.0.0 scope decisions, contract-first implementation, conformance audits, compatibility scoring and multi-agent coordination. This is strategy/protocol documentation only; do not modify PRIM-001 implementation files or decide its primitive design.",
-      "file_scope": [
-        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
-        "docs/CONTRACT-DESIGN-PROCEDURE.md",
-        "docs/ROADMAP-WORKFLOW.md",
-        "docs/ROADMAP-WORK-REGISTRY.json",
-        "AGENTS.md",
-        "CONTRIBUTING.md",
-        "docs/AI-DEVELOPMENT.md"
-      ],
-      "acceptance": [
-        "Strategy explicitly separates observable compatibility from implementation independence and makes the latter a positive design requirement.",
-        "Defines reproducible ecosystem research, historical/current/future relevance scoring and evidence quality.",
-        "Defines compatibility target profiles and versioned TypeScript/runtime behavioral contracts.",
-        "Defines intermediate representation evaluation and top-down/bottom-up reconciliation with documented decision gates.",
-        "Defines 1.0.0 scope selection, implementation sequencing, compatibility scoring and audit/conformance evidence.",
-        "Defines multi-agent work decomposition, registry claims, file-scope isolation, independent review and merge discipline.",
-        "Links from existing contract and roadmap workflow documents without duplicating their canonical responsibilities.",
-        "Documentation consistency checks pass; all other unrun checks are explicitly recorded.",
-        "Repository agent/contributor instructions reference the new strategy and accurately describe the current manual ChatGPT review/diagnosis process; stale PR #195 references are removed."
-      ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-strat001-20270101",
-        "claimed_at": "2027-01-01T04:13:50.900Z",
-        "heartbeat_at": "2027-01-01T04:16:41.907Z",
-        "expires_at": "2027-01-01T05:46:41.907Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
-      },
       "completion": null
     }
   ]
