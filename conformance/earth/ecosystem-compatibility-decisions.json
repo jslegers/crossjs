@@ -73,5 +73,51 @@
     "Make Earth core depend on a server runtime.",
     "Treat host API availability as proof that an Earth provider is implemented.",
     "Claim proposed contracts are implemented or compatibility verified."
-  ]
+  ],
+  "sharedCapabilityPriorities": {
+    "P0": [
+      "CRS and transformations",
+      "geometry and feature models",
+      "raster and elevation data",
+      "tile matrices, LOD and streaming",
+      "scene tiles, point clouds and mesh payload interoperability",
+      "resource metadata, attribution and availability",
+      "portable layer composition and service discovery"
+    ],
+    "P1": [
+      "catalogue discovery and metadata query",
+      "format and service capability negotiation",
+      "portable preprocessing descriptions",
+      "cache validation, paging and cancellation"
+    ],
+    "P3": [
+      "server deployment and topology",
+      "server administration and monitoring",
+      "product-specific job orchestration",
+      "server-only user and role administration"
+    ]
+  },
+  "luciadFusionEvidence": {
+    "documentationVersion": "2026.1 documentation stream; exact API/REST version to be verified per profile",
+    "officialSources": [
+      "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html",
+      "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/guide/lf_tiers.html",
+      "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/tutorial/fusion/choose_technology.html"
+    ],
+    "sharedEvidence": [
+      "WMS",
+      "WFS",
+      "WCS",
+      "WMTS",
+      "CSW",
+      "OGC 3D Tiles",
+      "LTS elevation and coverage",
+      "MBTiles",
+      "point clouds",
+      "reality meshes",
+      "I3S",
+      "raster and vector data"
+    ],
+    "scopeRule": "Use Fusion to inform portable client-consumable data and streaming contracts; server product operations remain lower priority."
+  }
 }
