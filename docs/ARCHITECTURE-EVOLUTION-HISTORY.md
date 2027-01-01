@@ -119,7 +119,7 @@
 
 **superseded** — Organize shared capabilities into data/memory, numerical compute, ML interoperability and domain adapters, with vendor-neutral representations and explicit zero-copy conditions.
 
-Evidence: PR #137, PR #145, PR #147.
+Evidence: PR #137, PR #145, PR #147. Related decisions: DEC-ARCH-001.
 
 ### HIST-DEC-009 — Zero-copy is an explicit per-operation guarantee
 
@@ -143,8 +143,8 @@ Evidence: PR #129, PR #189.
 
 **adopted** — Adopt the six-layer env → compat → foundation → domain → interoperability → ecosystems logical architecture plus a layerless shared root. The physical source-tree migration remains incremental and evidence-gated.
 
-Evidence: PR #197, conformance/architecture-migration-plan.json, docs/DECISION-LOG.json#DEC-ARCH-001.
+Evidence: PR #197, conformance/architecture-migration-plan.json, docs/DECISION-LOG.json#DEC-ARCH-001. Related decisions: DEC-ARCH-001.
 
 ## Four-layer to layered transition
 
-The four-layer model established a shared data and compute foundation with vendor-neutral domain adapters. The later six-layer logical architecture is accepted; the physical source-tree migration remains incremental and evidence-gated. Environment/provider boundaries, language/platform compatibility, shared primitives, canonical domain semantics, interoperability formats and ecosystem compatibility are independently visible. Existing public exports and declarations must be preserved through facades unless an explicit breaking-change decision is made.
+The four-layer model established a shared data and compute foundation with vendor-neutral domain adapters. The six-layer logical architecture is accepted; the physical source-tree migration remains incremental and evidence-gated. Environment/provider boundaries, language/platform compatibility, shared primitives, canonical domain semantics, interoperability formats and ecosystem compatibility are independently visible. Existing public exports and declarations must be preserved through facades unless an explicit breaking-change decision is made.
