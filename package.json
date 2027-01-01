@@ -1296,6 +1296,11 @@
       "types": "./types/util.d.ts",
       "require": "./src/util/series.cjs",
       "import": "./src/util/series.mjs"
+    },
+    "./util/primitives": {
+      "types": "./src/util/primitives/index.d.ts",
+      "require": "./src/util/primitives/index.cjs",
+      "import": "./src/util/primitives/index.mjs"
     }
   },
   "sideEffects": false,
