@@ -12,6 +12,7 @@
 - **Evidence:** pull-request — PR #196: Merged strategy establishes behavioral/API/semantic compatibility as the public promise and implementation independence as a positive design requirement.
 - **Consequences:** Separate observable compatibility requirements from internal implementation notes.; Keep upstream compatibility, CrossJS-native APIs and extensions distinguishable.; Use differential and workflow-level evidence rather than relying on symbol presence.
 - **Revisit when:** A compatibility requirement appears to depend on an internal detail.; Internal optimization changes observable timing, precision, errors, lifecycle or resource behavior.
+- **Related decisions:** DEC-STRAT-001
 
 ## HIST-DEC-002 — Implementation-led incremental design
 
@@ -23,6 +24,7 @@
 - **Evidence:** pull-request-comment — PR #196 comment 2027-01-01T04:25:39Z: Maintainer explicitly requested this as a first principle of human–AI collaboration.
 - **Consequences:** Draft decisions remain provisional until qualified.; Record motivation, alternatives, evidence, status and revisit conditions in machine-readable and human-readable form.; Human review generally follows a working first draft and evidence, not every intermediate action.
 - **Revisit when:** Draft-first repeatedly causes avoidable rework or risk.; Documentation overhead outweighs decision traceability.
+- **Related decisions:** DEC-STRAT-002
 
 ## HIST-DEC-003 — Dual human-readable and machine-readable decision records
 
@@ -34,6 +36,7 @@
 - **Evidence:** pull-request-comment — PR #196 comment 2027-01-01T04:25:39Z: Maintainer explicitly requested paired records. | pull-request — PR #196: The current strategy includes synchronized decision log artifacts.
 - **Consequences:** Avoid independent manual duplication where generation can safely provide Markdown.; Validate stable IDs and source/evidence references.; Preserve history and status transitions.
 - **Revisit when:** A generated single-source approach can eliminate drift without reducing human readability or reviewability.
+- **Related decisions:** DEC-STRAT-003
 
 ## HIST-DEC-004 — Ecosystem-driven compatibility target selection
 
@@ -45,6 +48,7 @@
 - **Evidence:** pull-request — PR #196: Establishes repeatable ecosystem research, evidence quality and candidate scoring.
 - **Consequences:** Preserve provenance, dates, confidence and non-comparable metrics.; Separate target categories and workflow profiles.; Do not publish unverified rankings or blend incompatible evidence.
 - **Revisit when:** The ecosystem taxonomy or evidence landscape changes materially.
+- **Related decisions:** DEC-STRAT-004
 
 ## HIST-DEC-005 — Top-down and bottom-up contract convergence
 
@@ -56,6 +60,7 @@
 - **Evidence:** pull-request — PR #196: Strategy defines top-down and bottom-up intermediate-representation convergence. | roadmap — MID-001: Contract reconciliation work depends on data, dataframe, ML and GIS audits.
 - **Consequences:** Record both consumer and implementation evidence.; Keep unresolved seams provisional.; Require one semantic owner per shared contract.
 - **Revisit when:** A domain demonstrates that dual-pass reconciliation adds cost without meaningful correctness or interoperability benefit.
+- **Related decisions:** DEC-STRAT-005
 
 ## HIST-DEC-006 — Separate compatibility, native and extension API surfaces
 
@@ -67,6 +72,7 @@
 - **Evidence:** pull-request — PR #196: Defines explicit compatibility surfaces and status vocabulary.
 - **Consequences:** Document surface ownership and compatibility target/version.; Expose non-equivalent optimizations explicitly.; Keep compatibility claims feature-scoped.
 - **Revisit when:** User evidence demonstrates that the separation materially harms discoverability or adoption.
+- **Related decisions:** DEC-STRAT-006
 
 ## HIST-DEC-007 — Multidimensional compatibility claims
 
@@ -78,6 +84,7 @@
 - **Evidence:** pull-request — PR #196: Defines target-specific compatibility profiles and criteria for any 90% drop-in claim. | pull-request — PR #193: Audit catalog documents the scope and non-proofs of each audit.
 - **Consequences:** Require representative workflows for broad compatibility claims.; Benchmark performance separately with reproducible workloads.; State what every audit does not prove.
 - **Revisit when:** Validated evidence demonstrates a simpler metric predicts migration outcomes more accurately.
+- **Related decisions:** DEC-STRAT-007
 
 ## HIST-DEC-008 — Four-layer shared data and compute architecture
 
@@ -89,7 +96,8 @@
 - **Evidence:** pull-request — PR #137: Introduces cross-cutting data and compute foundation. | pull-request — PR #145: Broadens GIS alignment into a vendor-neutral four-layer architecture. | pull-request — PR #147: Aligns README to the four-layer architecture.
 - **Consequences:** Shared storage, dtype, ownership and execution contracts.; Zero-copy only where operation-level constraints permit.; Preserve domain/vendor semantics at adapter boundaries.
 - **Revisit when:** The six-layer architecture migration is rejected or materially revised.
-- **Superseded by:** HIST-DEC-015
+- **Related decisions:** DEC-ARCH-001
+- **Superseded by:** DEC-ARCH-001
 
 ## HIST-DEC-009 — Zero-copy is an explicit per-operation guarantee
 
@@ -167,6 +175,7 @@
 - **Evidence:** pull-request — PR #197: Draft migration plan and report-only auditor; no production migration or API change claimed. | repository-file — conformance/architecture-migration-plan.json: Fourteen milestones with dependencies and exit criteria. | accepted-decision — docs/DECISION-LOG.json#DEC-ARCH-001: The current decision log explicitly marks the six-layer logical architecture and AI-first research mission accepted.
 - **Consequences:** Do not claim migration complete while modules remain unclassified.; Preserve public exports and declarations through facades.; Architecture enforcement should ratchet only after classification and evidence improve.; Distinguish adoption of the logical architecture from completion of physical source migration.
 - **Revisit when:** Module inventory reveals a better separation or a migration milestone fails its evidence-based exit criteria.
+- **Related decisions:** DEC-ARCH-001
 
 ## HIST-DEC-016 — Research AI-first development as a measurable engineering discipline
 
@@ -178,3 +187,4 @@
 - **Evidence:** repository-file — docs/AI-FIRST-DEVELOPMENT-RESEARCH.md: Defines mission, research questions, experimental method and candidate metrics. | pull-request — PR #196: Connects agent protocol, research methodology and evidence-based compatibility strategy.
 - **Consequences:** Record baselines and limitations before claiming process improvements.; Keep humans in control of consequential public promises, merge/release and external side effects.; Prefer durable repository artifacts over chat-only context.
 - **Revisit when:** Measured outcomes show that the workflow increases defects, rework or reviewer burden.
+- **Related decisions:** DEC-ARCH-001
