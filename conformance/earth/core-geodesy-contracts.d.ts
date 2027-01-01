@@ -63,6 +63,7 @@ export interface EarthCoordinateValue {
 }
 
 export interface EarthGeographicPosition {
+  readonly crs: EarthCRSDefinition;
   readonly longitude: number;
   readonly latitude: number;
   readonly angularUnit: 'radian' | 'degree';
