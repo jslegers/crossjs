@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:06:44.890Z",
+  "updated_at": "2027-01-01T21:08:14.578Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -790,7 +790,7 @@
     {
       "id": "DOC-MIGRATION-STATUS-001",
       "title": "Migration and documentation status report",
-      "authority": "human_authored_summary",
+      "authority": "human_authored_with_machine_references",
       "status": "human_authored_summary",
       "source_paths": [
         "docs/ARCHITECTURE-MIGRATION-PLAN.md",
