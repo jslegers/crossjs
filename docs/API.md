@@ -26,7 +26,6 @@ const report = crossjs.capabilities();
 
 CrossJS Earth — geospatial domain adapter (pure JS reference; optional WASM/WebGPU later).
 
-
 ### Module: `es.array-to-reversed`
 
 **Module:** `es.array-to-reversed`
