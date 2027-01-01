@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:43:00.000Z",
+  "updated_at": "2027-01-01T17:55:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -280,7 +280,7 @@
       "id": "DF-001",
       "title": "Inventory DataFrame/Series/index semantics",
       "priority": "P2",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "DATA-004"
       ],
@@ -301,21 +301,27 @@
         "Candidate contract gaps have concrete source/test evidence.",
         "No broad pandas/Polars parity claim."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-df001-reclaim-20270101-1748",
-        "claimed_at": "2027-01-01T17:48:00.000Z",
-        "heartbeat_at": "2027-01-01T17:48:00.000Z",
-        "expires_at": "2027-01-01T19:18:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
+      "lease": null,
+      "completion": {
+        "commit_sha": "6596524b2928f3d40e6ab31333912091cf25858b",
+        "verified_on": "6596524b2928f3d40e6ab31333912091cf25858b",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53175664791",
+        "result": "Completed a source-backed Table, Series and TableIndex behavior audit with machine-readable and human-readable reports. The audit records duplicate-label and outer-alignment behavior, null/missing/NaN semantics, join/index provenance, CSV/Arrow loss boundaries, BigInt typing gaps, and separate pandas/Polars compatibility boundaries. Added a test verifying evidence paths and critical contract claims; all documentation governance tests, dependency graph generation and package-content audit passed."
       },
-      "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Reclaimed the stale DF-001 lease after the prior lease expired at 17:10Z and checked that no DataFrame/Series commits followed the 15:40Z work. Scope narrowed to the actual table/series modules, declarations and focused tests to avoid overlapping other bottom-up work.",
-        "changed_paths": [],
-        "verification": "Pending source and test audit."
+        "summary": "Completed DF-001. Table is an eager columnar abstraction backed by Column/ValueColumn; TableIndex is an independent ordered label axis with duplicate labels; Series arithmetic uses positional pairing for equal indexes and outer alignment with Cartesian duplicate matches for differing indexes. Null/missing/NaN remain distinct. Identified gaps: toObject duplicate-label loss, BigInt arithmetic declarations, index-name semantics, lack of index joins/MultiIndex and no lazy query engine. Arrow is a custom buffer/chunk/record-batch projection, not Arrow IPC/C Data Interface; CSV is lossy.",
+        "changed_paths": [
+          "conformance/df-001-dataframe-series-index-audit.json",
+          "docs/DF-001-DATAFRAME-SERIES-INDEX-AUDIT.md",
+          "test/scripts/dataframe-series-audit.test.cjs",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          ".github/workflows/documentation-governance.yml"
+        ],
+        "verification": "Documentation architecture integrity workflow run 53175664791 passed on exact head 6596524b2928f3d40e6ab31333912091cf25858b, including DF-001 evidence validation, documentation registry and inventory freshness, compatibility-target tests, dependency-graph tests/generation, and package-content audit."
       }
     },
     {
