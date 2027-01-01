@@ -367,8 +367,7 @@
         "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
         "docs/ECOSYSTEM-RESEARCH-BASELINE.md",
         "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
-        "docs/NODE-COMPATIBILITY.md",
-        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md"
+        "docs/NODE-COMPATIBILITY.md"
       ],
       "generator": null,
       "validation": [
