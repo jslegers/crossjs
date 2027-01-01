@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "EARTH-DISCRETIZATION-CONTRACTS-001",
+  "status": "draft",
+  "decisions": [
+    {
+      "id": "DISC-001",
+      "decision": "Every discretization tolerance declares value, unit and measurement space.",
+      "why": "A numeric tolerance is meaningless without a unit and a coordinate/render space."
+    },
+    {
+      "id": "DISC-002",
+      "decision": "Maximum segment length is independent of approximation error.",
+      "why": "Applications may require both shape fidelity and a bound on segment length."
+    },
+    {
+      "id": "DISC-003",
+      "decision": "Discontinuity and anti-meridian policies are explicit options.",
+      "why": "Implicit wrapping or bridging can create invalid segments and topology."
+    },
+    {
+      "id": "DISC-004",
+      "decision": "A result distinguishes complete output from depth/vertex limit termination.",
+      "why": "A truncated path must never be mistaken for satisfying the requested tolerance."
+    },
+    {
+      "id": "DISC-005",
+      "decision": "Discretized output is represented as ordered parts with explicit closure per part.",
+      "why": "Splitting at discontinuities can produce multiple open parts even when the input is a closed ring."
+    },
+    {
+      "id": "DISC-006",
+      "decision": "Cancellation is observable and does not return a successful partial result.",
+      "why": "Callers need deterministic cancellation semantics separate from configured approximation limits."
+    }
+  ],
+  "acceptanceTests": [
+    "reject non-positive or non-finite tolerance and segment length",
+    "reject invalid depth and vertex limits",
+    "preserve CRS and coordinate dimension",
+    "verify error space and unit are retained in results",
+    "verify maximum segment length independently",
+    "split or reject discontinuities according to policy",
+    "handle anti-meridian crossings without unintended long segments",
+    "report max-depth and max-vertices termination as incomplete",
+    "preserve ring closure when no split is required",
+    "return multiple correctly ordered parts when a ring is split",
+    "cancellation is observable and not reported as complete"
+  ],
+  "openQuestions": [
+    "How is maximum error estimated or guaranteed for each curve family?",
+    "Which error metric is appropriate for source, target and screen spaces?",
+    "Should screen-space tolerance require a camera/view dependency or remain a separate scene-level operation?",
+    "How should a discontinuity split encode endpoint duplication across adjacent parts?",
+    "What is the numerical policy for a projection boundary that cannot be sampled on one side?"
+  ],
+  "artifacts": {
+    "markdown": "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
+    "typescript": "conformance/earth/discretization-contracts.d.ts",
+    "decisions": "conformance/earth/discretization-decisions.json"
+  }
+}
