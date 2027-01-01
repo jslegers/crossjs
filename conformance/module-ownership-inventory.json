@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:41:14.893Z",
+  "generatedAt": "2027-01-01T22:41:44.603Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "bfe56b8c1dc36dd849df012fc04ca535e5b5226e",
@@ -4421,7 +4421,24 @@
       "bytes": 178,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js stream/consumers builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/stream-consumers.cjs",
+        "src/node/stream-consumers.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/stream-consumers.mjs",
@@ -4429,7 +4446,24 @@
       "bytes": 231,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js stream/consumers builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/stream-consumers.mjs",
+        "src/node/stream-consumers.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/stream-promises-browser.cjs",
@@ -4453,7 +4487,24 @@
       "bytes": 359,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js stream/promises builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/stream-promises.cjs",
+        "src/node/stream-promises.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/stream-promises.mjs",
@@ -4461,7 +4512,24 @@
       "bytes": 288,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js stream/promises builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/stream-promises.mjs",
+        "src/node/stream-promises.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/stream-web-browser.cjs",
@@ -4485,7 +4553,24 @@
       "bytes": 155,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js stream/web builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/stream-web.cjs",
+        "src/node/stream-web.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/stream-web.mjs",
@@ -4493,7 +4578,24 @@
       "bytes": 207,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js stream/web builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/stream-web.mjs",
+        "src/node/stream-web.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/stream.cjs",
@@ -4700,7 +4802,24 @@
       "bytes": 248,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js timers/promises builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/timers-promises.cjs",
+        "src/node/timers-promises.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/timers-promises.mjs",
@@ -4708,7 +4827,24 @@
       "bytes": 288,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js timers/promises builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/timers-promises.mjs",
+        "src/node/timers-promises.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/timers.cjs",
@@ -4791,7 +4927,24 @@
       "bytes": 212,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js tls builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/tls.cjs",
+        "src/node/tls.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/tls.mjs",
@@ -4799,7 +4952,24 @@
       "bytes": 240,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js tls builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/tls.mjs",
+        "src/node/tls.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/trace_events-browser.cjs",
@@ -4823,7 +4993,24 @@
       "bytes": 184,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js trace_events builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/trace_events.cjs",
+        "src/node/trace_events.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/trace_events.mjs",
@@ -4831,7 +5018,24 @@
       "bytes": 233,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js trace_events builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/trace_events.mjs",
+        "src/node/trace_events.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/tty-browser.cjs",
@@ -4855,7 +5059,24 @@
       "bytes": 212,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js tty builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/tty.cjs",
+        "src/node/tty.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/tty.mjs",
@@ -4863,7 +5084,24 @@
       "bytes": 240,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js tty builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/tty.mjs",
+        "src/node/tty.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/url-browser.cjs",
@@ -4887,7 +5125,24 @@
       "bytes": 133,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js url builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/url.cjs",
+        "src/node/url.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/url.mjs",
@@ -4895,7 +5150,24 @@
       "bytes": 255,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js url builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/url.mjs",
+        "src/node/url.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/util-almostnode.cjs",
@@ -5108,7 +5380,24 @@
       "bytes": 130,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js v8 builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/v8.cjs",
+        "src/node/v8.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/v8.mjs",
@@ -5116,7 +5405,24 @@
       "bytes": 163,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js v8 builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/v8.mjs",
+        "src/node/v8.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/vm-browser.cjs",
@@ -5140,7 +5446,24 @@
       "bytes": 130,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js vm builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/vm.cjs",
+        "src/node/vm.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/vm.mjs",
@@ -5148,7 +5471,24 @@
       "bytes": 163,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node.js vm builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
+      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
+      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "sourceEvidence": [
+        "src/node/vm.mjs",
+        "src/node/vm.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
     },
     {
       "path": "src/node/wasi-browser.cjs",
@@ -17710,7 +18050,7 @@
       "limitations": "Browser/worker conditional facades explicitly reject Node-only host operations. They are compatibility boundaries, not implementations of the unavailable OS, process, network or inspector providers."
     },
     "nodeNativePassthroughReview": {
-      "reviewed": 20,
+      "reviewed": 40,
       "owner": "env",
       "apis": [
         "dns-promises",
@@ -17722,7 +18062,17 @@
         "perf_hooks",
         "repl",
         "sea",
-        "sqlite"
+        "sqlite",
+        "stream-consumers",
+        "stream-promises",
+        "stream-web",
+        "timers-promises",
+        "tls",
+        "trace_events",
+        "tty",
+        "url",
+        "v8",
+        "vm"
       ],
       "limitations": "These modules expose Node builtins directly; browser/worker conditions are separate unavailable facades. Node-version-gated builtins remain capability-gated rather than polyfilled."
     }
