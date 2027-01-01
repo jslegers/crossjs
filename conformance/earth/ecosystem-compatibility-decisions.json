@@ -15,14 +15,19 @@
       "role": "first-class compatibility and implementation reference",
       "referencePolicy": "Implementation code may be studied or reused only within the applicable project, dependency and asset licenses; preserve required notices and attribution.",
       "documentation": "https://cesium.com/learn/cesiumjs/ref-doc/",
-      "versionPolicy": "Pin exact package/API version per compatibility profile."
+      "versionPolicy": "Pin exact package/API version per compatibility profile.",
+      "licenseEvidence": {
+        "projectLicense": "Apache-2.0",
+        "source": "https://cesium.com/platform/cesiumjs/",
+        "qualification": "Verify licenses for each dependency, dataset, model, font, texture and other asset separately."
+      }
     },
     {
       "id": "luciad-ria",
       "role": "first-class compatibility candidate",
       "referencePolicy": "Public documentation and black-box observations only. Independently author contracts and tests. Do not use, copy, adapt, import or translate implementation code, examples or proprietary assets.",
       "documentation": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/index.html",
-      "observedDocumentationVersion": "2026.1.05"
+      "observedDocumentationVersion": "2026.1 documentation stream; pin exact API reference version per profile"
     },
     {
       "id": "luciad-lightspeed",
@@ -165,5 +170,65 @@
       "rationale": "This prevents documented capabilities or hypotheses from being misrepresented as verified compatibility or completed implementation."
     }
   ],
-  "provenanceAccessDate": "2027-01-02"
+  "provenanceAccessDate": "2027-01-02",
+  "capabilityEvidence": [
+    {
+      "ecosystem": "cesiumjs",
+      "sources": [
+        "https://cesium.com/platform/cesiumjs/",
+        "https://cesium.com/learn/cesiumjs/ref-doc/Cesium3DTileset.html",
+        "https://cesium.com/learn/cesiumjs-learn/cesiumjs-imagery/"
+      ],
+      "areas": [
+        "3D Tiles",
+        "terrain and imagery",
+        "vectors and geometry",
+        "time-dynamic visualization"
+      ]
+    },
+    {
+      "ecosystem": "luciad-ria",
+      "sources": [
+        "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/articles/guide/ria_tiers.html",
+        "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/articles/tutorial/tileset3dpainting/visualize_pointcloud.html",
+        "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/interfaces/_luciad_ria_model_RasterConfiguration.RasterConfiguration.html"
+      ],
+      "areas": [
+        "CRS transformations",
+        "geometry and feature data",
+        "imagery and elevation rasters",
+        "3D Tiles",
+        "point clouds and mesh layers"
+      ]
+    },
+    {
+      "ecosystem": "luciad-lightspeed",
+      "sources": [
+        "https://dev.luciad.com/portal/productDocumentation/LuciadLightspeed/docs/articles/guide/lls_tiers.html",
+        "https://dev.luciad.com/portal/reference/LuciadLightspeed/index.html"
+      ],
+      "areas": [
+        "geodesy and data models",
+        "raster and vector data",
+        "terrain",
+        "point clouds and reality meshes",
+        "3D Tiles and I3S"
+      ]
+    },
+    {
+      "ecosystem": "luciad-fusion",
+      "sources": [
+        "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html",
+        "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/guide/lf_tiers.html",
+        "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/tutorial/fusion/choose_technology.html"
+      ],
+      "areas": [
+        "feature, raster and elevation services",
+        "tile and coverage delivery",
+        "catalogues and metadata",
+        "3D Tiles, point clouds and reality meshes",
+        "I3S"
+      ]
+    }
+  ]
 }
