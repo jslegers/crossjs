@@ -181,3 +181,22 @@ test('external package edges are separated from builtins and self references by 
   assert.equal(graph.cycles.length,0);
   assert.match(renderMarkdown(graph),/External package imports by source role/);
 });
+
+test('build-time aliases and bundler helpers are not external package dependencies',()=>{
+  const files=['src/util/io/gltf/upstream/index.js','src/util/io/gltf/core.mjs'];
+  const sources=new Map([
+    ['src/util/io/gltf/upstream/index.js',"import core from '@cesium/core';"],
+    ['src/util/io/gltf/core.mjs','export default {};']
+  ]);
+  const graph=buildGraph({files,sources,metafile:{inputs:{
+    'src/util/io/gltf/upstream/index.js':{imports:[
+      {path:'@cesium/core',kind:'import-statement'},
+      {path:'<runtime>',kind:'import-statement'}]},
+    'src/util/io/gltf/core.mjs':{imports:[]}
+  }},packageJson:{name:'crossjs',dependencies:{},devDependencies:{},optionalDependencies:{},peerDependencies:{}}});
+  assert.equal(graph.buildTimeAliasEdges.length,1);
+  assert.equal(graph.bundlerRuntimeEdges.length,1);
+  assert.equal(graph.externalPackageEdges.length,0);
+  assert.equal(graph.externalPackageSummary.runtimeEdgeCount,0);
+  assert.ok(graph.edges.some(x=>x.status==='build-time-alias'&&x.to==='src/util/io/gltf/core.mjs'));
+});
