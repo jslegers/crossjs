@@ -89,7 +89,7 @@ The random module provides secure bytes through Web Crypto or Node crypto, plus 
 | scipy.signal | None in the audited source | Filtering, convolution, spectral analysis and resampling |
 | scipy.fft | None in the audited source | FFT algorithms and provider/backend contract |
 | scipy.interpolate | Scalar lerp only | Multidimensional, spline, grid and scattered-data interpolation |
-| scipy.stats | Basic sum/average/median and NDArray sum/mean/min/max | Variance, covariance, distributions, hypothesis tests and broader statistics |
+| scipy.stats | Basic sum/mean/min/max/median/mode/variance/standardDeviation and XY covariance helpers in src/util/array, plus NDArray reductions | Distributions, statistical tests and broader probability/statistics APIs |
 | scipy.integrate | None | Numerical quadrature and ODE integration |
 | scipy.optimize | None | Root finding, minimization, fitting and constrained optimization |
 | scipy.linalg | 2D matrix multiplication only | Decompositions, solvers, eigenvalues, condition estimates and advanced matrix functions |
