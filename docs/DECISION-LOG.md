@@ -270,3 +270,12 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Alternatives: expand the classification vocabulary with every ecosystem-specific capability label; remove detailed capability information from ecosystem profiles; or normalize classifications while preserving capability detail in descriptive fields.
 - Consequences: RAPIDS.ai Node is classified as an API-compatible subset, data-format/memory interoperability target, and optional external runtime adapter. Peculiar Ventures TypeScript Utilities is classified as an API-compatible subset and data-format/memory interoperability target. Profile-specific details remain in their descriptive fields. The `candidate` maturity state remains valid and is tested independently.
 - Revisit when: the maintainer approves a new cross-ecosystem interoperability classification with a clear semantic definition and corresponding schema/test update.
+
+## DEC-CI-LEDGER-001 — Check out before generating the CI test-run ledger
+- Status: accepted.
+- Decision: the `test-ledger` job checks out the repository before generating `reports/test-run-ledger.json`, then passes that generated file to the dependency-complete gate and uploads the same file as an artifact.
+- Motivation: `actions/checkout` cleans the working tree. Generating an untracked ledger before checkout can cause checkout to delete it, leaving the gate with a missing file. Checkout-first ordering ensures the ledger is created after cleanup and is the exact file validated and published.
+- Alternatives: preserve a pre-checkout ledger across cleanup; generate the ledger in a separate job and transfer it as an artifact; or check out first, generate once, validate and upload the same file.
+- Consequences: checkout cannot remove the generated ledger, and the gate and artifact upload consume the same file. A successful gate and artifact upload directly verify the ordering.
+- Evidence: `.github/workflows/ci.yml`; CI run `53205207144`, ledger job `164762568403`; artifact `18428126215` (`test-run-ledger-53205207144-1`).
+- Revisit when: the ledger moves to a dedicated producer job or the CI workspace lifecycle changes.
