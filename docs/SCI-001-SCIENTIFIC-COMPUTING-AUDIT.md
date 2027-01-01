@@ -50,7 +50,7 @@ NumericStorage supports nine typed-array dtypes: float64, float32, int32, uint32
 
 The dtype registry also contains metadata for bigint, string, boolean, date and mixed values, but these are not NumericStorage typed-array dtypes. In particular, BigInt is represented in higher-level value/table semantics, not in NDArray's numeric storage.
 
-NumericStorage has explicit owned/borrowed/shared ownership, readonly state, host/shared memory-domain metadata, views, cloning and transferable descriptors. It supports ArrayBuffer and SharedArrayBuffer, but not device memory.
+NumericStorage has explicit owned/borrowed/shared ownership, readonly state, host/shared memory-domain metadata, views, cloning and transferable descriptors. It supports ArrayBuffer and SharedArrayBuffer, but not device memory. The current Column facade composes NDArray as well as NumericStorage, so the top-down ownership proposal keeps Column/ValueColumn semantic objects in domain; only reusable low-level mask/buffer primitives are foundation candidates.
 
 The existing DATA-001 and DATA-002 audits already document dtype promotion, storage and shape/indexing decisions. This SCI-001 report deliberately builds on those records instead of duplicating them.
 
@@ -101,11 +101,11 @@ This is a strategic inventory, not a ranking. SciPy should remain decomposed int
 This is a proposed mapping, not permission to move source yet.
 
 - **Foundation:** dtype registry, NumericStorage, Column, shape/stride/offset/view descriptors, readonly/ownership and host/shared memory-domain contracts.
-- **Domain:** NDArray arithmetic, reductions, matrix multiplication and future numerical algorithms.
+- **Domain:** NDArray arithmetic, reductions, matrix multiplication, Column/ValueColumn semantics, statistical array helpers and future numerical algorithms.
 - **Interoperability:** storage-transfer descriptors and explicit buffer exchange.
 - **Env:** future CPU/WASM/WebGPU/native providers, selected explicitly through capability contracts.
 - **Ecosystems:** NumPy/SciPy-compatible public facades that preserve each ecosystem's behavior without forcing it into core domain semantics.
-- **Shared:** only small utilities that remain independent of numeric storage and scientific meaning.
+- **Shared:** only small utilities that remain independent of numeric storage and scientific meaning, such as the generic portion of the mixed array utility module.
 
 Storage location and execution target must remain separate: host/shared/device describes where data lives; CPU/WebGPU/provider describes where an operation executes. The current NumericStorage has only host/shared memory domains and should not be retroactively treated as a device tensor abstraction.
 
