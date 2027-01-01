@@ -125,7 +125,14 @@
       "raster and vector data",
       "rendered map imagery"
     ],
-    "scopeRule": "Use Fusion to inform portable client-consumable data and streaming contracts; server product operations remain lower priority."
+    "scopeRule": "Use Fusion to inform portable client-consumable data and streaming contracts; server product operations remain lower priority.",
+    "productSpecificAdapters": [
+      "LTS",
+      "HSPC",
+      "ECWP",
+      "PANORAMICS"
+    ],
+    "protocolPolicy": "Prefer independently specified OGC and other open standards for shared contracts. Product-specific Fusion protocols remain optional adapter candidates and must not shape Earth core."
   },
   "decisions": [
     {
@@ -175,6 +182,12 @@
       "title": "Portable scene, view and terrain contracts",
       "decision": "Define camera/view transforms, scene/layer composition and terrain tile sources as host-neutral contracts, independent of DOM and graphics APIs.",
       "rationale": "These capabilities are shared by geospatial clients and are directly relevant to CesiumJS, LuciadRIA and LuciadLightspeed; Fusion contributes only reusable data-delivery contracts."
+    },
+    {
+      "id": "EARTH-ECO-009",
+      "title": "Separate open standards from product-specific service protocols",
+      "decision": "Use OGC and independently specified formats/protocols as shared interoperability profiles; keep LTS, HSPC, ECWP and panoramic service protocols optional adapter candidates.",
+      "rationale": "Cross-platform core contracts should represent reusable geospatial capabilities rather than inherit a product-specific server protocol."
     }
   ],
   "provenanceAccessDate": "2027-01-02",
