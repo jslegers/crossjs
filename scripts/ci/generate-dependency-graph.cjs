@@ -383,6 +383,7 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
   rootRelativeUrls.sort((a, b) => a.from.localeCompare(b.from) || a.specifier.localeCompare(b.specifier));
   platformBoundaryCandidates.sort((a, b) => a.from.localeCompare(b.from) || String(a.specifier).localeCompare(String(b.specifier)));
   platformAdapterEdges.sort((a, b) => a.from.localeCompare(b.from) || String(a.specifier).localeCompare(String(b.specifier)));
+  const manualLoaderObservations = MANUALLY_REVIEWED_LOADERS.map(item => ({ ...item, fromSourceRole: sourceRoleOf(item.from), targetSourceRole: sourceRoleOf(item.target) }));
   return { schemaVersion: 1,
     scope: 'all tracked JavaScript modules (.js, .cjs, .mjs), with all tracked files used for relative target resolution',
     files: nodes.sort((a, b) => a.path.localeCompare(b.path)), edges, unresolved, patterns, rootRelativeUrls, cycles,
