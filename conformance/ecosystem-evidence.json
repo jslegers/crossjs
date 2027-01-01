@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "status": "partial-evidence-baseline",
+  "as_of": "2027-01-01",
+  "scope": "Initial evidence pass for A/B; not a comprehensive census or final ranking.",
+  "metric_policy": {
+    "never_combine": [
+      "developer-survey percentages",
+      "GitHub contributor counts",
+      "package downloads",
+      "package dependents",
+      "cumulative installs",
+      "website fingerprints"
+    ],
+    "required_fields": [
+      "metric",
+      "value",
+      "unit",
+      "population",
+      "denominator",
+      "time_window",
+      "platform_or_registry",
+      "source",
+      "retrieved_at",
+      "methodology",
+      "caveats",
+      "confidence"
+    ],
+    "missing": "null rather than zero",
+    "pypi_break_date": "2026-08-24"
+  },
+  "observations": [
+    {
+      "id": "EVID-001",
+      "area": "language-reach",
+      "status": "source-backed",
+      "metric": "developer-reported extensive work",
+      "window": "2026 survey",
+      "population": "Stack Overflow respondents",
+      "denominator": 14099,
+      "values": {
+        "JavaScript": 62,
+        "Python": 58,
+        "TypeScript": 43.8,
+        "Cpp": 24.3,
+        "C": 21.8,
+        "PHP": 17.7
+      },
+      "unit": "percent",
+      "source": "https://survey.stackoverflow.co/2026/technology/data/languages",
+      "publisher": "Stack Overflow",
+      "published_at": "2026",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium",
+      "caveats": [
+        "Self-selected sample",
+        "Multiple selections possible",
+        "Not production usage"
+      ]
+    },
+    {
+      "id": "EVID-002",
+      "area": "language-momentum",
+      "status": "source-backed",
+      "metric": "monthly GitHub contributors YoY",
+      "window": "Aug 2025 vs Aug 2024",
+      "population": "GitHub contributors by language",
+      "values": {
+        "TypeScript": {
+          "rank": 1,
+          "growth_percent": 66
+        },
+        "Python": {
+          "rank": 2,
+          "growth_percent": 48
+        },
+        "JavaScript": {
+          "growth_percent": 24.79
+        }
+      },
+      "unit": "contributors and percent change",
+      "source": "https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/",
+      "publisher": "GitHub",
+      "published_at": "2025",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium-high",
+      "caveats": [
+        "GitHub activity only",
+        "Not production deployment"
+      ]
+    },
+    {
+      "id": "EVID-003",
+      "area": "scientific-python",
+      "status": "source-backed",
+      "metric": "scikit-learn PyPI downloads",
+      "window": "prior 12 months as reported 2026-07-21",
+      "population": "PyPI artifact downloads",
+      "values": {
+        "downloads_over_12_months": 2000000000,
+        "growth_year_over_year_percent": 93
+      },
+      "unit": "downloads",
+      "source": "https://probabl.substack.com/p/data-deep-dive-1-scikit-learn-was",
+      "publisher": "Probabl",
+      "published_at": "2026-07-21",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium",
+      "caveats": [
+        "Not unique users",
+        "Conda and other indexes omitted",
+        "CI/mirrors affect counts",
+        "AI-agent causation unproven"
+      ]
+    },
+    {
+      "id": "EVID-004",
+      "area": "geospatial",
+      "status": "source-backed",
+      "metric": "GDAL user survey",
+      "window": "2025 survey",
+      "population": "GDAL survey respondents",
+      "denominator": 592,
+      "values": {
+        "python_most_common_usage_route": true,
+        "geoParquet_future_interest": "more than half",
+        "zarr_future_interest": "more than one third"
+      },
+      "unit": "survey response",
+      "source": "https://gdal.org/en/stable/community/user_survey_2025.html",
+      "publisher": "GDAL project",
+      "published_at": "2025/2026",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium-high",
+      "caveats": [
+        "Experienced-user bias",
+        "Not representative census of all GIS users"
+      ]
+    },
+    {
+      "id": "EVID-005",
+      "area": "python-package-metrics",
+      "status": "source-backed",
+      "metric": "PyPI instrumentation change",
+      "window": "2026-08-24 onward",
+      "population": "PyPI artifact request logs",
+      "values": {
+        "change": "metadata requests no longer counted",
+        "break_date": "2026-08-24"
+      },
+      "unit": "measurement-method change",
+      "source": "https://blog.pypi.org/posts/2026-08-31-download-counts/",
+      "publisher": "Python Package Index",
+      "published_at": "2026-08-31",
+      "retrieved_at": "2027-01-01",
+      "confidence": "high",
+      "caveats": [
+        "PyPI explicitly warns downloads are not popularity",
+        "CI, caches, mirrors and artificial inflation remain"
+      ]
+    },
+    {
+      "id": "EVID-006",
+      "area": "python-package-metrics",
+      "status": "source-backed",
+      "metric": "PyPI download limitations",
+      "window": "current guidance",
+      "population": "PyPI package downloads",
+      "values": {
+        "limitations": [
+          "pip cache lowers counts",
+          "mirrors distort counts",
+          "packages outside PyPI omitted",
+          "CI/CD included",
+          "historical data issues"
+        ]
+      },
+      "unit": "methodology caveats",
+      "source": "https://packaging.python.org/en/latest/guides/analyzing-pypi-package-downloads/",
+      "publisher": "Python Packaging Authority",
+      "published_at": null,
+      "retrieved_at": "2027-01-01",
+      "confidence": "high",
+      "caveats": [
+        "No reliable direct mapping from downloads to users"
+      ]
+    },
+    {
+      "id": "EVID-007",
+      "area": "php-geospatial",
+      "status": "source-backed",
+      "metric": "Packagist package metadata",
+      "window": "snapshot 2027-01-01",
+      "population": "Composer package registry",
+      "values": {
+        "geoPHP": {
+          "installs": 8903186,
+          "dependents": 3,
+          "latest": "1.13"
+        },
+        "brickGeo": {
+          "installs": 1876788,
+          "dependents": 22,
+          "latest": "0.13.1"
+        }
+      },
+      "unit": "cumulative installs/dependents",
+      "source": "https://packagist.org/packages/itamair/geophp ; https://packagist.org/packages/brick/geo",
+      "publisher": "Packagist",
+      "published_at": "snapshot",
+      "retrieved_at": "2027-01-01",
+      "confidence": "low-medium",
+      "caveats": [
+        "Not active users",
+        "Small package ecosystem",
+        "Not comparable with npm/PyPI"
+      ]
+    },
+    {
+      "id": "EVID-008",
+      "area": "javascript-mapping",
+      "status": "observed",
+      "metric": "npm package metadata",
+      "window": "snapshot 2027-01-01",
+      "population": "npm package pages",
+      "values": {
+        "openlayers_dependents": 1187,
+        "cesium_dependents": 520,
+        "maplibre_weekly_downloads": 12603926
+      },
+      "unit": "dependents and weekly downloads",
+      "source": "https://www.npmjs.com/package/ol ; https://www.npmjs.com/package/cesium ; https://www.npmjs.com/package/maplibre-gl",
+      "publisher": "npm",
+      "published_at": "live snapshot",
+      "retrieved_at": "2027-01-01",
+      "confidence": "low",
+      "caveats": [
+        "Different fields/windows",
+        "Dependents are not users",
+        "Automation/transitive installs affect downloads"
+      ]
+    }
+  ],
+  "gaps": [
+    "Native C/C++ distribution evidence via Conan/vcpkg/system package managers",
+    "R and Julia ecosystem measurements",
+    "Production GIS deployment evidence",
+    "Historical release/maintenance/governance timelines",
+    "Commercial GIS adoption evidence",
+    "Real production WebGPU/WASM usage"
+  ],
+  "hypotheses": [
+    {
+      "id": "HYP-001",
+      "claim": "TypeScript contracts should be first-class.",
+      "confidence": "medium-high",
+      "basis": [
+        "EVID-001",
+        "EVID-002"
+      ],
+      "horizon_years": 2
+    },
+    {
+      "id": "HYP-002",
+      "claim": "Scientific Python compatibility and interchange are high-leverage targets.",
+      "confidence": "medium",
+      "basis": [
+        "EVID-003"
+      ],
+      "horizon_years": 2
+    },
+    {
+      "id": "HYP-003",
+      "claim": "GeoParquet/Zarr and columnar interchange merit elevated research priority.",
+      "confidence": "medium-high",
+      "basis": [
+        "EVID-004"
+      ],
+      "horizon_years": 2
+    },
+    {
+      "id": "HYP-004",
+      "claim": "PHP should initially be treated mainly as a format/database/service integration target.",
+      "confidence": "low-medium",
+      "basis": [
+        "EVID-001",
+        "EVID-007"
+      ],
+      "horizon_years": 3
+    }
+  ]
+}

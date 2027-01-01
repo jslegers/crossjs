@@ -68,3 +68,12 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Motivation: compatibility commitments are consequential and costly to reverse.
 - Consequences: candidate scope is nonbinding; experimental/deferred/unsupported states remain visible.
 - Revisit when: project governance changes through explicit maintainer direction.
+
+## DEC-STRAT-009 — Separate ecosystem adoption metrics and preserve provenance
+- Status: proposed.
+- Decision: never collapse developer surveys, GitHub contributors, registry downloads, dependents, cumulative installs and website fingerprints into one popularity score. Preserve population, denominator, time window, platform, source and caveats; unknown is null.
+- Motivation: each source measures a different population and is affected by distinct sampling, automation, mirrors, caches and distribution channels.
+- Alternatives: blended popularity score; download-only ranking; separate evidence dimensions with provenance.
+- Evidence: Stack Overflow Developer Survey 2026; GitHub Octoverse 2025; GDAL 2025 user survey; PyPI's 2026 download-count correction; Python Packaging User Guide.
+- Consequences: rankings remain multidimensional; split PyPI series at 2026-08-24; do not treat missing evidence as zero; collect native C/C++ and PHP through their own channels.
+- Revisit when: a validated cross-platform metric with a defensible shared population becomes available.

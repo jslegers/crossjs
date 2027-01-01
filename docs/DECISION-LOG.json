@@ -189,6 +189,34 @@
       "revisit_when": [
         "Maintainer changes project governance"
       ]
+    },
+    {
+      "id": "DEC-STRAT-009",
+      "title": "Separate ecosystem adoption metrics and preserve provenance",
+      "status": "proposed",
+      "decision": "Do not combine developer survey percentages, GitHub contributor counts, package downloads, dependents, cumulative installs or website fingerprints into one popularity score. Record population, denominator, time window, platform, source and caveats; preserve unknown as null.",
+      "motivation": "Each source measures a different population and is affected by distinct sampling, automation, mirrors, caches and distribution channels.",
+      "alternatives": [
+        "Single blended popularity score",
+        "Package-download-only ranking",
+        "Separate evidence dimensions with provenance"
+      ],
+      "evidence": [
+        "Stack Overflow Developer Survey 2026",
+        "GitHub Octoverse 2025",
+        "GDAL 2025 user survey",
+        "PyPI 2026 download-count correction",
+        "Python Packaging User Guide"
+      ],
+      "consequences": [
+        "Candidate rankings remain multidimensional",
+        "Split PyPI series at 2026-08-24",
+        "Do not treat missing evidence as zero",
+        "Collect native C/C++ and PHP through their own channels"
+      ],
+      "revisit_when": [
+        "A validated cross-platform metric with a defensible shared population becomes available"
+      ]
     }
   ]
 }
