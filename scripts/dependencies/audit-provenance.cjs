@@ -3,7 +3,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const SOURCE_EXTENSIONS = new Set(['.js', '.mjs', '.cjs']);
+const SOURCE_EXTENSIONS = new Set(['.cjs', '.cts', '.js', '.mjs', '.mts', '.ts']);
+const REPORT_PATH = 'conformance/dependency-provenance.json';
 
 function walk(directory, root, output = []) {
   if (!fs.existsSync(directory)) return output;
@@ -71,21 +72,34 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
   const vendorAllowlisted = (packageJson.files || []).some(entry => entry === 'vendor' || entry === 'vendor/');
   const structuralErrors = [];
   for (const [index, record] of packages.entries()) {
-    for (const field of ['name', 'version', 'license', 'upstream', 'status']) {
+    for (const field of ['name', 'version', 'license', 'upstream', 'status', 'notes']) {
       if (typeof record[field] !== 'string' || record[field].trim() === '') {
-        structuralErrors.push(`vendor/manifest.json packages[${index}] is missing ${field}`);
+        structuralErrors.push(\`vendor/manifest.json packages[\${index}] is missing \${field}\`);
       }
     }
     if (!Array.isArray(record.usedBy) && !(record.packageName && /vendored-npm/i.test(record.status || ''))) {
-      structuralErrors.push(`vendor/manifest.json packages[${index}].usedBy must be an array`);
+      structuralErrors.push(\`vendor/manifest.json packages[\${index}].usedBy must be an array\`);
+    }
+    if (record.upstreamCommit !== undefined && !/^[0-9a-f]{40}$/i.test(record.upstreamCommit)) {
+      structuralErrors.push(\`vendor/manifest.json packages[\${index}].upstreamCommit must be a full Git commit SHA\`);
     }
   }
 
   return {
     schemaVersion: 1,
+    generatedBy: 'scripts/dependencies/audit-provenance.cjs',
+    sourceInputs: [
+      'package.json',
+      'vendor/manifest.json',
+      'vendor/package.json',
+      'vendor/package-lock.json',
+      'src/**/*.{js,mjs,cjs,ts,mts,cts}'
+    ],
     evidence: {
       packageManifest: 'package.json',
       provenanceManifest: 'vendor/manifest.json',
+      vendorPackageManifest: 'vendor/package.json',
+      vendorPackageLock: 'vendor/package-lock.json',
       sourceScanRoot: 'src/',
       sourceFileExtensions: [...SOURCE_EXTENSIONS].sort(),
       tarballEvidence: null,
@@ -111,7 +125,12 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       vendorNodeModulesReferences: runtimeReferences,
       status: runtimeReferences.some(item => item.targetExists === false)
         ? 'unresolved-loader-targets-present'
-        : runtimeReferences.length ? 'loader-targets-present-needs-reachability-review' : 'no-static-text-matches'
+        : runtimeReferences.length ? 'loader-targets-present-needs-reachability-review' : 'no-static-text-matches',
+      limitations: [
+        'The scan finds literal vendor/node_modules text in JavaScript and TypeScript source; it does not prove runtime reachability.',
+        'Computed loaders without a literal path require separate dependency-graph or manual evidence.',
+        'A clean scan is not proof that no external JavaScript runtime dependency exists.'
+      ]
     },
     undici,
     peerDependencies: peerCandidates,
@@ -121,21 +140,58 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       version: record.version,
       license: record.license,
       upstream: record.upstream,
+      upstreamCommit: record.upstreamCommit || null,
       status: record.status,
-      usedBy: record.usedBy || []
+      usedBy: record.usedBy || [],
+      notes: record.notes
     })),
     structuralErrors
   };
 }
 
+function reportText(root) {
+  return JSON.stringify(buildReport(root), null, 2) + '\n';
+}
+
+function writeReport(root = path.resolve(__dirname, '../..')) {
+  const output = path.join(root, REPORT_PATH);
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  fs.writeFileSync(output, reportText(root));
+  return output;
+}
+
+function checkReport(root = path.resolve(__dirname, '../..')) {
+  const output = path.join(root, REPORT_PATH);
+  if (!fs.existsSync(output)) return { valid: false, reason: 'missing' };
+  return fs.readFileSync(output, 'utf8') === reportText(root)
+    ? { valid: true }
+    : { valid: false, reason: 'stale' };
+}
+
 if (require.main === module) {
-  const report = buildReport();
-  if (process.argv.includes('--strict') && report.structuralErrors.length) {
+  const root = path.resolve(__dirname, '../..');
+  const report = buildReport(root);
+  if (process.argv.includes('--write')) {
+    writeReport(root);
+    process.stdout.write(\`Wrote \${REPORT_PATH}\n\`);
+    if (report.structuralErrors.length) process.exitCode = 1;
+  } else if (process.argv.includes('--check')) {
+    const result = checkReport(root);
+    if (!result.valid) {
+      process.stderr.write(\`Generated dependency provenance report is \${result.reason}: \${REPORT_PATH}\n\`);
+      process.exitCode = 1;
+    } else if (report.structuralErrors.length) {
+      process.stderr.write(report.structuralErrors.join('\n') + '\n');
+      process.exitCode = 1;
+    } else {
+      process.stdout.write(\`Generated dependency provenance report is current: \${REPORT_PATH}\n\`);
+    }
+  } else if (process.argv.includes('--strict') && report.structuralErrors.length) {
     process.stderr.write(report.structuralErrors.join('\n') + '\n');
     process.exitCode = 1;
   } else {
-    process.stdout.write(JSON.stringify(report, null, 2) + '\n');
+    process.stdout.write(reportText(root));
   }
 }
 
-module.exports = { buildReport, findVendorRuntimeReferences };
+module.exports = { buildReport, checkReport, findVendorRuntimeReferences, writeReport };
