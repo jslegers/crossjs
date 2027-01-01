@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:10:00.000Z",
+  "updated_at": "2027-01-01T04:20:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -91,12 +91,18 @@
       },
       "completion": null,
       "progress": {
-        "summary": "Resumed declaration-to-runtime audit after reconciling expired lease. Prior findings and changed paths retained; next pass will verify root and utility declarations against current runtime exports and exact CI evidence.",
+        "summary": "Completed a further source-backed pass over root and Series declaration signatures. The prior root capabilities and Series dtype-option corrections are included in exact-head full CI and API accuracy passes. Remaining root module-format differences, dynamic Series result typing and broad any cleanup are explicitly partitioned to TS-024, TS-025 and TS-023 rather than being papered over in a shared declaration.",
         "findings": [
           "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
           "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
           "F-ARCH-024 remains open: Series arithmetic result types are not accurate for BigInt and some string operations; TS-025 tracks semantic audit.",
-          "Root install options/results and CJS-only lazy Web helpers remain module-format-specific; TS-024 tracks conditional declarations or runtime-parity decision."
+          "Root install options/results and CJS-only lazy Web helpers remain module-format-specific; TS-024 tracks conditional declarations or runtime-parity decision.",
+          "Exact-head CI run 53077539924 and API accuracy run 53077539992 passed on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a; the documentation job includes the TypeScript contract gate.",
+          "Root runtime comparison confirms ESM install() accepts mode polyfill/native-first/both/web and returns mode, while CommonJS install() uses the legacy feature/group options and returns only global/installed. Do not add mode to the shared root declaration without conditional module declarations.",
+          "Root runtime comparison confirms CommonJS-only lazy Web helpers loadWeb(), installWeb() and ensureWeb() are not declared on the shared root type; ESM instead exports the Web namespace and named Web helpers. TS-024 owns the conditional declaration/runtime parity decision.",
+          "Root uninstall() differs: CommonJS returns undefined while ESM returns { removed: [] }. The current shared declaration is void, which is compatible with ignoring the ESM result but under-describes it; preserve the distinction for TS-024.",
+          "Series arithmetic runtime uses native JavaScript operators over generic values, while declarations currently constrain Series operands to Series<number> and return Series<number>. BigInt and string cases require the TS-025 operand/result matrix before changing the declaration.",
+          "types/web.d.ts contains broad any-based interoperability signatures; this is a policy and targeted-safety audit item for TS-023, not grounds for blanket replacement."
         ],
         "changed_paths": [
           "types/index.d.ts",
@@ -107,7 +113,12 @@
           "test/lazy-root.test.cjs",
           "test/util/series.test.mjs"
         ],
-        "verification": "Source and tests fetched back from GitHub. TypeScript compilation and runtime tests NOT RUN pending exact-head CI.\nPrior lease expired; work-in-progress findings and changed paths are retained for a future claimant. No completion is inferred."
+        "verification": "The root capabilities and Series dtype-option changes were included in exact-head full CI run 53077539924 and API accuracy run 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. This pass used GitHub source inspection only; no local commands were executed. Runtime and declaration differences that require separate contract decisions are assigned to TS-023/024/025.",
+        "remaining": [
+          "Finish source-to-declaration mapping for remaining public root and utility signatures not covered by TS-023/024/025.",
+          "Add or refine positive/negative fixtures for any additional confirmed signature gaps.",
+          "Re-run exact-head CI after any declaration or fixture changes and record the exact SHA."
+        ]
       }
     },
     {
