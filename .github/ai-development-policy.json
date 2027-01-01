@@ -27,8 +27,7 @@
       "policyDoc": "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
       "rules": [
         "One shared development branch and one open development PR.",
-        "Claim-before-edit with optimistic concurrency on the registry blob SHA.
-",
+        "Claim-before-edit with optimistic concurrency on the registry blob SHA.",
         "Non-overlapping file_scope for concurrent claims; serialize writes on shared paths.",
         "Respect unexpired leases unless force_claim_policy is explicitly authorized.",
         "Before claiming a new roadmap milestone, inspect the CI failure queue and open failure-queue PR comments.",
@@ -119,7 +118,7 @@
       },
       {
         "id": "full",
-        "command": "npm test",
+        "command": "npm run test",
         "appliesTo": "cross_cutting_changes_and_pre_release_validation"
       }
     ],
