@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 241,
-  "owned_count": 226,
+  "candidate_count": 243,
+  "owned_count": 228,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -337,10 +337,26 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/earth/ecosystem-compatibility-decisions.json",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/earth/geometry-decisions.json",
       "owners": [
         "DOC-STANDARDS-001",
         "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/earth/scene-terrain-decisions.json",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001",
+        "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
     },
