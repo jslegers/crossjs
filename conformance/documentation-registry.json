@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:30:52.730Z",
+  "updated_at": "2027-01-01T23:31:53.247Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -787,6 +787,7 @@
         "conformance/earth/core-geodesy-decisions.json",
         "conformance/earth/discretization-contracts.d.ts",
         "conformance/earth/discretization-decisions.json",
+        "conformance/earth/ecosystem-adapter-profiles.json",
         "conformance/earth/ecosystem-adapter-profiles.mts",
         "conformance/earth/ecosystem-compatibility-decisions.json",
         "conformance/earth/geometry-contracts.d.ts",
