@@ -229,3 +229,5 @@ export {
 } from './util';
 
 export type { SeriesColumn } from './util';
+
+export { UNIT, Option, Result, Variant, optionSome, optionNone, isOption, optionMap, optionFlatMap, optionOrElse, resultOk, resultErr, isResult, resultMap, resultMapError, resultAndThen, resultUnwrapOr, variant, isVariant, ByteSpan, BitSet, Range, Slice, Interval, numericLimits, checkedCast, checkedAdd, checkedSubtract, checkedMultiply, enumerate, zipIterables, closeIterator } from '../src/util/primitives/index.js';

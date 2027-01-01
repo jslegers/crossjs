@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as p from '../../src/util/primitives/index.mjs';
 import * as util from '../../src/util/index.mjs';
+import * as utilBrowser from '../../src/util/index-browser.mjs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 test('Option distinguishes none from some(undefined)',()=>{assert.equal(p.Option.some(undefined).isSome,true);assert.equal(p.Option.none().isSome,false);assert.equal(p.optionMap(p.Option.some(2),x=>x*3).value,6);assert.equal(p.optionFlatMap(p.Option.some(2),x=>p.Option.some(x+1)).value,3);assert.equal(p.optionOrElse(p.Option.none(),9),9);});
@@ -18,6 +19,7 @@ test('root CJS and ESM util entries expose primitives without shadowing existing
   const cjs = require('../../src/util/index.cjs');
   assert.equal(typeof util.Option.some,'function');
   assert.equal(typeof cjs.Option.some,'function');
+  assert.equal(typeof utilBrowser.Option.some,'function');
   assert.equal(typeof util.some,'function');
   assert.equal(typeof cjs.some,'function');
 });

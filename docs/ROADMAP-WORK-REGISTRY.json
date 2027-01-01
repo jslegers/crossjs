@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:15:00.000Z",
+  "updated_at": "2027-01-01T12:20:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -368,7 +368,9 @@
         "test/util/primitives.test.mjs",
         "docs/API.md",
         "types/util.d.ts",
-        "conformance/typescript-contracts/util.mts"
+        "conformance/typescript-contracts/util.mts",
+        "src/util/index-browser.mjs",
+        "types/util-browser.d.ts"
       ],
       "acceptance": [
         "Working draft implementation with focused tests; TypeScript declaration and export integration are separately scoped after TS-022 releases or narrows its types/** claim.",
