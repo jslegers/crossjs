@@ -25,7 +25,7 @@ function deriveRelease(policy, roadmap) {
   }
   const incomplete = items.filter(item => item.status !== 'done');
   const incompleteByPriority = Object.fromEntries([...priorities].map(priority => [
-    priority, incomplete.filter(item => item.priority === priority).map(item => item.id).sort()
+    priority, incomplete.filter(item => (item.priority || 'P1') === priority).map(item => item.id).sort()
   ]));
   const gates = policy.maturity_gates || {};
   const gateReady = name => {
@@ -54,7 +54,7 @@ function deriveRelease(policy, roadmap) {
   const identifier = ({ experimental: 'dev', alpha: 'alpha', beta: 'beta', 'release-candidate': 'rc' })[status];
   const version = status === 'stable' ? baseVersion : baseVersion + '-' + identifier + '.' + number;
   const blockers = status === 'release-candidate' || status === 'stable' ? [] :
-    incomplete.filter(item => item.priority === 'P0' || item.priority === 'P1' || (status === 'alpha' && item.priority === 'P2')).map(item => item.id).sort();
+    incomplete.filter(item => (item.priority || 'P1') === 'P0' || (item.priority || 'P1') === 'P1' || (status === 'alpha' && (item.priority || 'P1') === 'P2')).map(item => item.id).sort();
   return {
     version, status, roadmap: 'docs/ROADMAP-WORK-REGISTRY.json', policy: 'conformance/release-policy.json',
     blockingWorkItems: blockers,
