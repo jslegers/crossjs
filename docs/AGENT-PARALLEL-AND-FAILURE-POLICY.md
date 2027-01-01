@@ -1,0 +1,100 @@
+# Parallel agents and CI failure pickup
+
+**Status:** Working policy · 2027-01-01  
+**Scope:** How multiple agents share one development lane, and how test/CI failures become first-class work before the next milestone.
+
+## Audit summary (current state)
+
+### What already works
+
+| Mechanism | Role |
+|-----------|------|
+| Single shared branch + single open development PR | Serializes integration; forbids parallel feature branches/PRs (`.github/ai-development-policy.json`, development-lane workflow). |
+| `docs/ROADMAP-WORK-REGISTRY.json` leases | Optimistic concurrency via blob SHA; TTL 90m; heartbeat 30m; non-overlapping `file_scope`; claim-before-edit. |
+| Impact planner + test-run ledger | Explains which CI jobs ran; ledger records job-level results every run. |
+| ENG-CI-001 dependency-complete gate | Fail-closed check that required jobs completed acceptably (first draft). |
+| `ci-failure-diagnosis.prompt.yml` | Manual diagnostic prompt; logs treated as untrusted data. |
+
+### Gaps this policy closes
+
+1. **No durable failure event for agents** — CI failures stayed in Actions UI / manual ChatGPT diagnosis. Agents could claim the next roadmap item while the branch was red.
+2. **No mandatory pre-claim failure check** — Lease protocol ordered dependency-ready available items, not open incidents.
+3. **Repair loop is procedural, not queued** — `repairLoop` exists in policy but was not bound to a machine-readable queue other agents could pick up.
+4. **Parallelism is file-scoped only** — Two agents on disjoint `file_scope` can still both ignore a red CI run caused by a third change.
+
+## Parallel operation rules
+
+1. **One integration lane** — All normal work lands on `dev/architecture-audit-quality` and the single open development PR into `main`.
+2. **Claim before edit** — Fetch registry, retain blob SHA, claim one available item whose dependencies are done and whose `file_scope` does not overlap an active lease.
+3. **Do not disturb active leases** — Respect unexpired claims (including ARCH-MIG-*/HIST-*/QA-* owners) unless the owner force-claim policy applies.
+4. **Serialize branch writes** — Coordinate overlapping paths; never force-push the shared branch; preserve unrelated work.
+5. **Evidence over assertion** — Do not mark milestones done without commands/results; never weaken tests to obtain green.
+
+## CI / test failure pickup (mandatory)
+
+### Trigger
+
+Whenever a tracked workflow on the shared development PR concludes **failure** (or the dependency-complete gate fails), a **failure-queue event** is published:
+
+- Machine-readable entry under `conformance/ci/failure-queue.json` (agents update claim/resolve state).
+- Structured PR comment with marker `<!-- crossjs-ci-failure-queue -->` including run URL, failed jobs, and log pointers.
+- Workflow artifact with a compact failure summary when available.
+
+Tracked workflows (initial set): `CI`, `Documentation governance`, `API accuracy`.
+
+### Agent obligation
+
+**Before claiming a new roadmap milestone**, every agent must:
+
+1. Read `conformance/ci/failure-queue.json` and recent PR comments with the failure-queue marker.
+2. If any entry is `open` (or has a stale `claimed` lease), either:
+   - **Claim that failure** (set `claimed`, owner, session, expiry) and repair it on the shared branch, **or**
+   - Record an explicit `notes` reason that the failure is outside this session’s competence (e.g. requires secrets the agent lacks) and leave it `open` for another agent — then only claim **non-overlapping, non-CI-blocking** documentation work if the maintainer has allowed it.
+3. Do **not** start a new P0/P1 implementation milestone while an open failure affects the jobs that milestone’s acceptance criteria rely on.
+4. After repair, re-run the affected validation commands and wait for (or trigger) CI; set the queue entry to `resolved` only with evidence (new green run id / commit).
+
+### Claim shape for a failure entry
+
+```json
+{
+  "id": "CI-FAIL-<run_id>-<job>",
+  "status": "claimed",
+  "workflow": "CI",
+  "run_id": 123,
+  "run_url": "https://github.com/jslegers/crossjs/actions/runs/123",
+  "head_sha": "…",
+  "failed_jobs": ["node (22)", "documentation"],
+  "summary": "short excerpt",
+  "log_refs": ["…"],
+  "lease": {
+    "owner": "Grok",
+    "session_id": "…",
+    "claimed_at": "…",
+    "expires_at": "…"
+  }
+}
+```
+
+### Priority relative to roadmap items
+
+| Situation | Action |
+|-----------|--------|
+| Open CI failure on shared PR | Failure claim outranks new `available` roadmap items. |
+| Failure only in optional/browser `continue-on-error` steps | Does not block milestone claims; still may be queued as low priority if logged. |
+| Failure in documentation governance / inventory | Blocks doc-generating milestones; agents owning docs should pick up first. |
+| Startup_failure (policy/event misconfiguration) | Treat as infra/policy incident; fix workflow or settings before feature work. |
+
+## Non-goals
+
+- Autonomous merge, release, or secret use.
+- Silent overwrite of another agent’s lease or uncommitted work.
+- Claiming the failure queue is “green” without a successful re-run.
+- Expanding `pull_request_target` surface for convenience.
+
+## Related artifacts
+
+- `.github/ai-development-policy.json` — Definition of Done, repair loop, autonomy level.
+- `docs/ROADMAP-WORK-REGISTRY.json` — milestone leases.
+- `conformance/ci/failure-queue.json` — open test/CI failures.
+- `.github/workflows/ci-failure-queue.yml` — publishes failure events.
+- `.github/prompts/ci-failure-diagnosis.prompt.yml` — diagnostic prompt for log analysis.
