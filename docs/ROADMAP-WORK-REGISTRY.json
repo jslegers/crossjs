@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:15:00.000Z",
+  "updated_at": "2027-01-01T17:20:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1466,15 +1466,15 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-hist001-20270101",
         "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T17:15:00.000Z",
-        "expires_at": "2027-01-01T18:45:00.000Z",
+        "heartbeat_at": "2027-01-01T17:20:00.000Z",
+        "expires_at": "2027-01-01T18:50:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "First draft now captures 4,328 main-branch commits plus a 79-record shared development-branch delta (4,407 known unique commits at the delta snapshot), all 197 PR descriptions/metadata (185 merged, 11 closed unmerged, one open), and 48 discussion records across five key PRs. It includes a ten-phase historical outline, 16 curated historical decision records cross-linked to the existing 26-record decision log, exact snapshots of the decision log and ten-audit catalog, AI-first research registry, four generated research publications, a research index, README architecture alignment, deterministic generator/validator, tests and a dedicated CI workflow.",
+        "summary": "First draft: machine-first historical research architecture, full captured main commit messages and PR descriptions, development branch delta, snapshots of existing decision/audit registries, 16 curated historical decision records, AI-first research registry, four generated research publications, research index and README alignment. Deterministic generation and focused CI validation pass.",
         "changed_paths": [
           "README.md",
           "docs/RESEARCH-INDEX.md",
@@ -1492,7 +1492,7 @@
           "conformance/history/commit-history-dev-after-main-2027-01-01.json",
           "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
         ],
-        "verification": "Project history workflow run 53170661118 passed both archive/generated-document validation and focused tests. The main archive count and unique SHAs, development delta count and non-overlap, PR count, decision snapshot and audit snapshot counts, cross-decision references and generated Markdown drift checks passed. The captured dev delta ends at f8c807b... on 2027-01-01T17:04:13Z; the archive-creation commit and later commits are explicitly excluded due to self-reference and require a subsequent checkpoint/final export."
+        "verification": "Project history workflow run 53170800141 passed archive/generated-document validation and focused tests on branch head 1fcf162abe4fe455a16bee1905273f3a7dbff41d. The architecture layer audit also passed on that head (run 53170800042). The main archive contains 4,328 unique commits; the captured development delta contains 79 non-overlapping commits (4,407 known unique commits at that checkpoint); all 197 PR records, 26 decision-log snapshot records and ten audit-catalog records validate. The development archive intentionally excludes its own creation commit and subsequent commits; other branches, tags, releases and remaining PR discussions are not yet certified complete."
       }
     }
   ]
