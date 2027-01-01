@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "EARTH-SCENE-TERRAIN-CONTRACTS-001",
+  "status": "draft",
+  "decisions": [
+    {
+      "id": "EARTH-SCENE-001",
+      "decision": "Keep view state, camera pose and map/screen transforms independent of DOM and rendering backends.",
+      "rationale": "The same geospatial view semantics must be usable across browser, desktop, Node.js-driven rendering and other supported hosts."
+    },
+    {
+      "id": "EARTH-SCENE-002",
+      "decision": "Separate immutable layer source descriptors from scene-owned layer presentation state.",
+      "rationale": "One data source can be reused in multiple scenes and environments without conflating data identity with visibility or ordering."
+    },
+    {
+      "id": "EARTH-SCENE-003",
+      "decision": "Apply batches of scene operations atomically and version successful snapshots.",
+      "rationale": "Consumers need coherent scene snapshots and predictable synchronization across asynchronous renderers."
+    },
+    {
+      "id": "EARTH-TERRAIN-001",
+      "decision": "Represent terrain as a portable tile source using shared tile addressing, CRS and explicit vertical-reference semantics.",
+      "rationale": "Terrain delivery is a shared client capability; server processing and rendering are separate concerns."
+    },
+    {
+      "id": "EARTH-TERRAIN-002",
+      "decision": "Represent height samples as row-major typed arrays with explicit dimensions, no-data and vertical units.",
+      "rationale": "This provides a neutral data exchange boundary without prescribing terrain mesh generation or GPU upload."
+    }
+  ],
+  "artifacts": {
+    "typescript": "conformance/earth/scene-terrain-contracts.d.ts",
+    "fixture": "conformance/earth/scene-terrain-contracts.mts",
+    "documentation": "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md"
+  }
+}
