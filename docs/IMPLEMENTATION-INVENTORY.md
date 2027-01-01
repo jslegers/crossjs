@@ -63,6 +63,24 @@ TypeScript declarations are part of the supported public contract, not optional 
 | Numerical utilities | ML math, vector distances, regression metrics, FFT, tensor shape/stride and broadcasting helpers | `src/util/ml`, `src/util/array` and their focused tests. The existence of numerical helpers does not imply a complete NumPy or SciPy API. |
 | Compute registry | Deterministic capability matching for registered operations, dtypes and memory domains | `src/util/ml` and compute-registry tests. It is not yet a self-initializing adaptive execution planner. |
 
+### Provisional ownership observations from completed audits
+
+The following mappings are the first bottom-up observations supported by existing source and behavior audits. They are candidate ownership decisions for ARCH-MIG-004, not authorization to move files. The table is deliberately limited to audited core surfaces; it is not the complete module inventory.
+
+| Existing module or contract | Candidate target owner | Confidence | Evidence and unresolved boundary |
+|---|---|---|---|
+| DType metadata and numeric promotion | `foundation` | High | `DATA-001` establishes domain-neutral logical dtype metadata and promotion behavior. Provider-specific supported dtypes remain capability-dependent. |
+| NumericStorage, ownership, mutability and transfer descriptors | `foundation` | High | `DATA-003` and `DATA-MEMORY-CONTRACT.md` establish storage/ownership contracts. Host/shared/device location must remain distinct from execution target. |
+| NDArray shape, strides, views, broadcasting and indexing | `domain` | High | `DATA-002` records array semantics over foundation storage. Do not move storage primitives into the array owner. |
+| ValueColumn, LogicalColumn behavior, TableIndex, Series and Table | `domain` | High | `DATA-004`, `DF-001` and `DATA-MEMORY-CONTRACT.md` record nullable values, index alignment, duplicate labels and table semantics. LogicalColumn is a behavioral contract, not a required class. |
+| Tensor facade and tensor/NDArray composition | `domain` | Medium | Existing Tensor is CPU-backed and composes NDArray/storage. Device allocation and native execution providers belong behind environment/provider contracts; no full GPU tensor abstraction is established. |
+| Compute operation specifications and provider capability matching | Split: `foundation` contracts; `env` provider implementations | Medium | Current registry matches operations, dtype and memory domain. Operation meaning should remain provider-independent; host/device execution, synchronization and failure behavior need the ML-001 audit. |
+| Geometry, geodesy, CRS transforms and planar spatial indexes | `domain` | High | `GIS-001` confirms CrossJS-owned spatial semantics, while current indexes are 2D and CRS-agnostic and CRS conversion coverage is limited. |
+| Arrow, ONNX and external format/model adapters | `interoperability` | Medium | Arrow paths exist with explicit lossy boundaries; ONNX profiles are compatibility targets, not proof of an implemented adapter. Ecosystem-facing wrappers may live in `ecosystems`. |
+| Node, Web and ECMAScript compatibility surfaces | `compat`, with host mechanics in `env` | Medium | Legacy directory names are not sufficient evidence for individual files. Split runtime API compatibility from OS, browser, hardware and native-provider mechanics. |
+
+Confidence describes the strength of the ownership inference, not implementation maturity. Any ambiguous module remains unclassified until its imports, consumers, public exposure, generated/vendor provenance and behavioral contract have been inspected.
+
 ### Explicitly not yet implemented as complete foundations
 
 The architecture roadmap includes sparse/ragged/labeled arrays, complex and broad 64-bit numerical compute, a complete operation planner, automatic differentiation, distributed scheduling, and fully device-resident tensor storage. These must not be described as implemented until their storage, semantics, runtime behavior and independent tests exist.
