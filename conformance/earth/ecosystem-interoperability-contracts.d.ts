@@ -3,7 +3,7 @@
  * Design-only declarations; not a published or implemented API.
  * These contracts describe portable geospatial capabilities and data exchange.
  */
-import type { EarthCRSDefinition } from './core-geodesy-contracts.js';
+import type { EarthCRSDefinition, EarthCoordinateValue, EarthUnitId } from './core-geodesy-contracts.js';
 import type { EarthGeometry } from './geometry-contracts.js';
 import type { EarthGeometryBounds } from './geometry-contracts.js';
 
@@ -52,6 +52,7 @@ export type EarthFeatureFilter =
 export interface EarthFeatureQuery { readonly bounds?: EarthGeometryBounds; readonly filter?: EarthFeatureFilter; readonly limit?: number; readonly cursor?: string; readonly signal?: AbortSignal; }
 export interface EarthFeatureSource {
   describe(options?: { readonly signal?: AbortSignal }): Promise<EarthFeatureCollectionDescriptor>;
+  /** Query results preserve provider order unless a request explicitly asks otherwise; abort rejects iteration. */
   query(request?: EarthFeatureQuery): AsyncIterable<EarthFeature>;
   get(id: EarthFeatureId, options?: { readonly signal?: AbortSignal }): Promise<EarthFeature | undefined>;
 }
@@ -63,7 +64,7 @@ export interface EarthRasterBand {
 }
 export interface EarthRasterGridDefinition {
   readonly width: number; readonly height: number; readonly crs: EarthCRSDefinition;
-  /** Affine mapping from pixel-corner coordinates to CRS coordinates. */
+  /** Affine coefficients [a,b,c,d,e,f]: x=a*column+b*row+c; y=d*column+e*row+f. Input uses pixel-corner coordinates. */
   readonly pixelToCoordinate: readonly [number, number, number, number, number, number];
   readonly bands: readonly EarthRasterBand[]; readonly pixelInterpretation: 'area' | 'point';
 }
@@ -74,6 +75,7 @@ export interface EarthRasterDescriptor extends EarthResourceMetadata {
 export interface EarthRasterWindow { readonly x: number; readonly y: number; readonly width: number; readonly height: number; readonly bands?: readonly number[]; readonly signal?: AbortSignal; }
 export interface EarthRasterBlock {
   readonly x: number; readonly y: number; readonly width: number; readonly height: number;
+  /** Each value buffer corresponds positionally to one selected band and contains width*height samples. */
   readonly bands: readonly number[]; readonly values: readonly ArrayBufferView[]; readonly complete: true;
 }
 export interface EarthRasterSource {
@@ -93,11 +95,12 @@ export type EarthElevationSample =
   | { readonly state: 'outside-coverage' };
 export interface EarthElevationSource {
   describe(options?: { readonly signal?: AbortSignal }): Promise<EarthElevationDescriptor>;
-  sample(coordinates: readonly { readonly x: number; readonly y: number }[], options?: { readonly signal?: AbortSignal }): Promise<readonly EarthElevationSample[]>;
+  /** Each coordinate must use the descriptor CRS; input order is preserved in the result. */
+  sample(coordinates: readonly EarthCoordinateValue[], options?: { readonly signal?: AbortSignal }): Promise<readonly EarthElevationSample[]>;
 }
 
 export interface EarthTileMatrix {
-  readonly id: string; readonly scaleDenominator: number; readonly cellSize: number;
+  readonly id: string; readonly scaleDenominator: number; readonly cellSize: number; readonly cellSizeUnit: EarthUnitId;
   readonly tileWidth: number; readonly tileHeight: number;
   readonly matrixWidth: number; readonly matrixHeight: number;
   readonly origin: readonly [number, number];
@@ -115,6 +118,7 @@ export type EarthLayerContent =
   | { readonly kind: 'scene-tiles'; readonly source: EarthSceneTileSource }
   | { readonly kind: 'point-cloud'; readonly source: EarthPointCloudSource };
 export interface EarthLayerDescriptor { readonly id: EarthLayerId; readonly title: string; readonly visibleByDefault: boolean; readonly content: EarthLayerContent; readonly attribution?: readonly EarthAttribution[]; }
+/** Opacity is constrained to [0,1]; order is stable within its owning collection. */
 export interface EarthLayerState { readonly id: EarthLayerId; readonly visible: boolean; readonly opacity: number; readonly order: number; }
 export interface EarthLayerCollection { list(options?: EarthPageRequest): Promise<EarthPage<EarthLayerDescriptor>>; get(id: EarthLayerId): Promise<EarthLayerDescriptor | undefined>; }
 export interface EarthDataCatalog { list(options?: EarthPageRequest): Promise<EarthPage<EarthResourceMetadata>>; get(id: EarthResourceId, options?: { readonly signal?: AbortSignal }): Promise<EarthResourceMetadata | undefined>; }
@@ -182,6 +186,7 @@ export interface EarthPointCloudQuery {
   readonly signal?: AbortSignal;
 }
 export interface EarthPointCloudChunk {
+  /** Positions contain exactly pointCount triples; each named attribute contains pointCount items. */
   readonly pointCount: number;
   readonly positions: Float32Array | Float64Array;
   readonly attributes: Readonly<Record<string, ArrayBufferView>>;
