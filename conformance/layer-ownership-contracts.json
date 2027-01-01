@@ -89,7 +89,7 @@
         "canonical types and errors",
         "dtype metadata",
         "memory and storage abstractions",
-        "collections and value containers",
+        "generic collections and low-level value/storage descriptors",
         "resource lifecycle contracts",
         "capability descriptors and generic registries"
       ],
@@ -97,7 +97,8 @@
         "GIS or ML domain semantics",
         "specific external ecosystem API behavior",
         "hardware provider implementations",
-        "format-specific serialization policy"
+        "format-specific serialization policy",
+        "domain-level Column/ValueColumn behavior"
       ],
       "allowed_layer_dependencies": [
         "env",
@@ -134,7 +135,8 @@
         "canonical domain models",
         "domain operation semantics",
         "domain algorithms and engines",
-        "provider-independent numerical, tabular, tensor, geometry, geospatial, spatial and visualization behavior"
+        "provider-independent numerical, tabular, tensor, geometry, geospatial, spatial and visualization behavior",
+        "nullable Column/ValueColumn semantics"
       ],
       "must_not_own": [
         "hardware/OS provider selection details",
@@ -678,7 +680,7 @@
     },
     {
       "evidence": "DF-001",
-      "observation": "Column/ValueColumn and label-axis primitives are foundation candidates; Table/Series alignment and joins are domain semantics; Arrow/CSV/JSON are interoperability projections."
+      "observation": "NumericStorage/dtype and low-level mask/buffer primitives are foundation candidates; current Column/ValueColumn objects are domain candidates because Column composes NDArray and owns null/missing-aware column behavior; Table/Series alignment and joins are domain; Arrow/CSV/JSON are interoperability projections."
     },
     {
       "evidence": "SCI-001",
@@ -968,6 +970,53 @@
           ],
           "tradeoffs": [
             "Requires careful export and declaration preservation and may temporarily add a facade module."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MID-007",
+      "question": "Should the current Column class be foundation or domain, given that it composes NDArray and implements nullable/missing-aware column behavior?",
+      "evidence": [
+        "DF-001",
+        "SCI-001",
+        "ARCH-MIG-002"
+      ],
+      "candidate_resolution": "Keep NumericStorage/dtype and reusable low-level nullable/missing mask/buffer primitives in foundation; keep Column/ValueColumn semantic objects in domain. Preserve a narrow structural contract between them.",
+      "alternatives": [
+        {
+          "id": "A",
+          "proposal": "Place the complete Column class in foundation.",
+          "advantages": [
+            "Makes a reusable column abstraction available to multiple domains.",
+            "Centralizes null/missing and dtype handling."
+          ],
+          "tradeoffs": [
+            "The current Column imports NDArray, which is domain-owned under the current proposal and would create an upward dependency.",
+            "Table-specific view and conversion behavior may leak into foundation."
+          ]
+        },
+        {
+          "id": "B",
+          "proposal": "Place the complete Column class in domain.",
+          "advantages": [
+            "Matches current imports and keeps nullable column semantics near Table/Series.",
+            "Avoids foundation depending on NDArray."
+          ],
+          "tradeoffs": [
+            "Reusable low-level masks and storage metadata may be duplicated if not extracted.",
+            "Other domains may need a generic value-buffer contract."
+          ]
+        },
+        {
+          "id": "C",
+          "proposal": "Split low-level storage/mask primitives into foundation and keep Column/ValueColumn objects in domain.",
+          "advantages": [
+            "Respects dependency direction and preserves generic storage reuse.",
+            "Keeps NDArray composition and table semantics in domain."
+          ],
+          "tradeoffs": [
+            "Requires a narrow structural interface and may involve an internal refactor while preserving the public Column API."
           ]
         }
       ]
