@@ -1403,7 +1403,8 @@
       ],
       "risks": [
         "C++ templates, expression evaluation and ownership differ from NumPy's Python API",
-        "Use as an implementation/provider reference and selected workflow differential target"
+        "Use as an implementation/provider reference and selected workflow differential target",
+        "This profile is a provider/reference target, not a C++ API clone commitment."
       ],
       "sources": [
         "https://xtensor.readthedocs.io/"
