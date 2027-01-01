@@ -30,7 +30,7 @@ function auditArchitecture({graph,allPaths,config,architecture,packageJson}){
  const packageStatuses=new Set(['dependency','optional-package','peer-package','dev-dependency','undeclared-or-unclassified-package']);
  const packageFiles=packageJson.files||[];
  const included=(dir)=>packageFiles.some(entry=>entry===dir||entry===dir.slice(0,-1)||entry.startsWith(dir));
- const isVendor=(file)=>!!file&&((graphFiles.get(file)||{}).vendor===true||(config.vendorPrefixes||[]).some(prefix=>file.startsWith(prefix))||/(?:^|\\/)vendor(?:\\/|$)/.test(file));
+ const isVendor=(file)=>!!file&&((graphFiles.get(file)||{}).vendor===true||(config.vendorPrefixes||[]).some(prefix=>file.startsWith(prefix))||file.split('/').includes('vendor'));
  for(const e of graph.edges||[]){
   const a=byPath.get(e.from),fromVendor=isVendor(e.from),toVendor=isVendor(e.to);
   if(packageStatuses.has(e.status)){
