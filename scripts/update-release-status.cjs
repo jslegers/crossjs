@@ -44,7 +44,9 @@ function deriveRelease(policy, roadmap) {
     rcIds.every(id => byId.has(id) && byId.get(id).status === 'done'));
   if (rcReady) status = 'release-candidate';
   const stableGate = policy.maturity_gates && policy.maturity_gates.stable;
-  const stableReady = Boolean(stableGate && stableGate.maintainer_approved === true && rcReady);
+  const stableIds = stableGate && Array.isArray(stableGate.required_work_items) ? stableGate.required_work_items : [];
+  const stableReady = Boolean(stableGate && stableGate.maintainer_approved === true && rcReady && stableIds.length > 0 &&
+    stableIds.every(id => byId.has(id) && byId.get(id).status === 'done'));
   if (stableReady) status = 'stable';
 
   const baseVersion = policy.base_version;
