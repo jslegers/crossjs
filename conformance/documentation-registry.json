@@ -794,7 +794,9 @@
       "output_paths": [
         "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
         "docs/EARTH-GEOMETRY-CONTRACTS.md",
-        "docs/EARTH-DISCRETIZATION-CONTRACTS.md"
+        "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
+        "docs/EARTH-SPATIAL-CONTRACTS.md",
+        "docs/EARTH-TESSELLATION-CONTRACTS.md"
       ],
       "generator": null,
       "validation": [
