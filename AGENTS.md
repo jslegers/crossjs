@@ -4,7 +4,7 @@ These instructions apply to the entire repository. Follow the nearest nested `AG
 
 ## Mission and operating principles
 
-CrossJS is a cross-platform JavaScript compatibility and utility library. It has four main areas: ECMAScript standards, Node.js standards, Web-platform standards, and reusable cross-platform utilities. Preserve the project's preference for native platform behavior, selective compatibility installation, side-effect-free imports, and shared canonical implementations across CommonJS and ESM.
+CrossJS is an enterprise-quality, cross-platform compatibility/interoperability library and an empirical research project into safe, highly automated ChatGPT-first development through the GitHub integration. The normative six-layer architecture is in docs/CORE-ARCHITECTURE.md; the current src/es, src/node, src/web and src/util directories are legacy implementation layout, not the target architecture. Preserve native platform behavior, selective compatibility installation, side-effect-free imports, and shared canonical implementations across CommonJS and ESM.
 
 Treat documented architecture and roadmaps as intent, not proof that a capability exists. Verify actual implementation and tests before describing behavior or claiming standards/ecosystem parity. Keep compatibility claims narrow and evidence-based.
 
@@ -12,7 +12,7 @@ Work AI-first: inspect, plan, implement, test, self-correct, and report. Do not 
 
 ## Mandatory repository workflow
 
-- Read `CONTRIBUTING.md`, `docs/AI-DEVELOPMENT.md`, `docs/CORE-ARCHITECTURE.md`, `docs/CHATGPT-CORE-ARCHITECTURE.md`, `docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md` and `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` before roadmap or compatibility work. The core architecture is the governing foundation for every roadmap milestone.
+- Read `CONTRIBUTING.md`, `docs/AI-DEVELOPMENT.md`, `docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md`, `docs/ARCHITECTURE-MIGRATION-PLAN.md`, `docs/CORE-ARCHITECTURE.md`, `docs/CHATGPT-CORE-ARCHITECTURE.md`, `docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md` and `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` before roadmap or compatibility work. The core architecture is the governing foundation for every roadmap milestone.
 - Use only the active shared development branch and its single open PR into `main`. Inspect the active development PR to identify the current shared branch; the branch name and PR number may change after a merge. Never create a feature branch, worktree branch, fork PR, or competing PR for normal work.
 - Inspect the current branch, PR, working tree, recent commits, and relevant files before editing. Preserve all unrelated and in-progress changes.
 - Coordinate overlapping work on the shared branch. Make focused, logically grouped commits with descriptive messages.
@@ -22,7 +22,7 @@ Work AI-first: inspect, plan, implement, test, self-correct, and report. Do not 
 
 ## Draft-first incremental design and decision traceability
 
-Prefer a working, testable draft followed by iterative refinement over exhaustive speculative pre-design. Establish the minimum observable contract, safety boundaries and acceptance criteria needed for a meaningful first implementation. Let tests, real workloads, interoperability experiments and benchmarks refine provisional assumptions; do not use draft-first as permission for undocumented behavior or skipped safety analysis.
+Follow docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md: document unambiguous milestones, implement a meaningful executable first draft, defer ordinary human roadmap/implementation review until initial draft evidence exists, then initiate structured human–AI dialogue about lessons, alternatives, trade-offs and actual test/benchmark/interoperability evidence. When pure-JS implementation choice is uncertain, prototype multiple alternatives behind one contract and compare them. Repeat until human and AI agree on production readiness. Escalate earlier only for legal, safety, security, permission, irreversible or consequential public-contract decisions. Draft-first never permits undocumented behavior or skipped validation.
 
 Record consequential decisions in docs/DECISION-LOG.md and docs/DECISION-LOG.json with stable IDs, motivation, alternatives, evidence, status, consequences and revisit triggers. Keep both records synchronized. Draft choices are provisional and may change when implementation evidence warrants it. Follow docs/STRATEGY-EXECUTION-PROTOCOL.md for workstreams A–F.
 

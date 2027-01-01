@@ -1,7 +1,7 @@
 # CrossJS architecture knowledge base
 
 **Status:** Initial evidence-based baseline  
-**Reviewed ref:** `dev/architecture-audit-quality` / PR #196  
+**Reviewed ref:** `main` baseline `274564dbd6dc171899c7d264cd399b1ac2641abc`  
 **Reviewed source:** repository files fetched from GitHub; see evidence index below.
 
 This document distinguishes implemented and documented behavior from architectural direction. It is an index and synthesis, not a replacement for the detailed contracts linked below.
@@ -12,13 +12,13 @@ CrossJS is a JavaScript compatibility and utility library organized around ECMAS
 
 - Production branch: `main`
 - Shared development branch: `dev/architecture-audit-quality`
-- Sole open development PR: #196
+- PR #196 has been merged to main; the shared development branch is fast-forwarded to main before the migration draft.
 - Repository workflow: one shared development branch and one open development PR; no parallel feature branches or competing PRs.
 - Runtime baseline declared by package metadata: Node.js >=18.
 
-## 2. Canonical source architecture
+## 2. Legacy source layout (not the normative target architecture)
 
-The maintained implementation tree is `src/`, with four canonical component directories:
+The current maintained implementation tree is `src/`, with four legacy component directories. These are implementation-state groupings only; the normative target is the six-layer model in CORE-ARCHITECTURE.md:
 
 | Component | Responsibility | Architectural boundary |
 |---|---|---|
@@ -536,3 +536,12 @@ Production JavaScript dependencies are prohibited: JavaScript used in production
 CrossJS is also an AI-first development research project. [AI-FIRST-DEVELOPMENT-RESEARCH.md](AI-FIRST-DEVELOPMENT-RESEARCH.md) defines the empirical program for improving ChatGPT-first development through GitHub integration, repository-native contracts/registries, safe multi-agent coordination, deterministic CI, independent review and measurable reductions in routine human involvement without sacrificing quality or safety.
 
 These documents supersede older descriptions of the canonical architecture as only four components (`es`, `node`, `web`, `util`) or as a fixed four-level data/compute model. Those descriptions remain useful as historical or implementation-state inventories, but not as the governing target architecture. The new logical model does not itself authorize a source-tree migration; inventory and plan first.
+
+
+## 12. Active layered architecture migration and delivery protocol
+
+The shared dev branch was fast-forwarded to main commit `274564dbd6dc171899c7d264cd399b1ac2641abc`. The active migration roadmap is [ARCHITECTURE-MIGRATION-PLAN.md](ARCHITECTURE-MIGRATION-PLAN.md), with machine-readable milestones in [../conformance/architecture-migration-plan.json](../conformance/architecture-migration-plan.json).
+
+The first implementation draft adds `scripts/architecture/audit-layer-boundaries.cjs`, `conformance/module-architecture.json`, regression tests and a report-only CI workflow. Its path rules are provisional; `src/util` remains deliberately unclassified. The audit does not authorize file moves.
+
+All future human–AI development follows [HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md): unambiguous roadmap, executable first draft, ordinary human review after initial evidence, structured dialogue about lessons/trade-offs and iterative production qualification. When pure-JS design choice is uncertain, compare multiple independent implementations using the same conformance/smoke/interoperability tests.

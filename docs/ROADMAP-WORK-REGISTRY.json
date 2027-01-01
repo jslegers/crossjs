@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:13:30.000Z",
+  "updated_at": "2027-01-01T16:44:02.479Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 196,
+    "pull_request": null,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -1039,6 +1039,384 @@
         ],
         "verification": "Targeted and full CI pending."
       }
+    },
+    {
+      "id": "ARCH-MIG-001",
+      "title": "Report-only architecture inventory and boundary auditor",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Build deterministic module classification and dependency-boundary audit, initial classification config, regression fixtures and report-only CI workflow.",
+      "file_scope": [
+        "scripts/architecture/**",
+        "test/scripts/architecture/**",
+        "conformance/module-architecture.json",
+        "conformance/architecture-migration-plan.json",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
+        ".github/workflows/architecture-audit.yml",
+        "docs/AI-DEVELOPMENT.md",
+        "AGENTS.md",
+        ".github/ai-development-policy.json",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Auditor reuses existing dependency graph and normative layer registry.",
+        "Tests cover legal/downward edges, upward edges, shared purity, unclassified modules and vendor/provider observations.",
+        "Dedicated least-privilege CI workflow executes tests and uploads deterministic report.",
+        "No source moves, production dependency changes or public API changes.",
+        "Roadmap and human–AI protocol synchronized with work registry."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-architecture-migration-20270101",
+        "claimed_at": "2027-01-01T16:44:02.479Z",
+        "heartbeat_at": "2027-01-01T16:44:02.479Z",
+        "expires_at": "2027-01-01T18:14:02.479Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": null
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Fast-forwarded dev to main and implemented first draft of migration plan, human–AI protocol, machine-readable classification, report-only auditor, tests and dedicated CI workflow. One test failure was found on the first CI run and is being corrected."
+      }
+    },
+    {
+      "id": "ARCH-MIG-002",
+      "title": "Complete bottom-up module ownership inventory",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "scope": "Classify every runtime/native module by responsibility, layer, contract, consumers, public/internal status, runtime/platform, generated/vendor state, confidence and evidence.",
+      "file_scope": [
+        "conformance/module-architecture.json",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+      ],
+      "acceptance": [
+        "Every runtime/native module has an owner or explicit unresolved decision.",
+        "Classification is module-level and evidence-linked, not guessed from directory name.",
+        "Generated code, tests, examples, build tools, package entries and vendor material are distinguished.",
+        "Top-down/bottom-up conflicts recorded."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-003",
+      "title": "Audit JavaScript internalization and non-JavaScript providers",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "scope": "Inventory package dependencies, peer/optional dependencies, runtime imports, production bundle/tarball reachability, vendor source, licenses, provenance and native provider categories.",
+      "file_scope": [
+        "conformance/dependency-provenance.json",
+        "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "test/vendor/**",
+        "scripts/dependencies/**"
+      ],
+      "acceptance": [
+        "No external JS runtime dependency remains in production paths.",
+        "Every vendored JS source is classified as dev-only staging, internalized first-party code or policy violation.",
+        "Every native dependency is optional and classified as impossible-in-JS or performance accelerator with fallback where required.",
+        "Binary/source distribution, integrity, platform and security posture are recorded."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-004",
+      "title": "Reconcile target module ownership and migration order",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "DATA-001",
+        "DATA-002",
+        "DATA-003",
+        "DATA-004",
+        "DATA-005",
+        "DF-001",
+        "ML-001"
+      ],
+      "scope": "Reconcile consumer contracts and implementation evidence into target layer map, module contracts, dependency exceptions and facade-based move plan.",
+      "file_scope": [
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "conformance/module-architecture.json",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
+      ],
+      "acceptance": [
+        "One authoritative semantic owner per contract.",
+        "Every dependency legal or explicitly excepted.",
+        "Cross-domain contracts compose without duplicate dtype/storage/tensor/table/geometry semantics.",
+        "Facade and rollback plan for every move."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-005",
+      "title": "Establish L0 env provider boundaries",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "scope": "Extract environment detection, host bindings, CPU/GPU/native providers, OS/architecture-specific implementations, binary manifests and capability loading.",
+      "file_scope": [
+        "src/env/**",
+        "test/env/**",
+        "types/env*.d.ts",
+        "docs/ENVIRONMENT-PROVIDERS.md"
+      ],
+      "acceptance": [
+        "Provider capability/lifecycle/failure contracts explicit.",
+        "Base JS works without optional providers.",
+        "No provider owns domain semantics.",
+        "Platform/binary matrix and provenance are testable."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-006",
+      "title": "Establish L1 compat language/platform components",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005"
+      ],
+      "scope": "Gradually organize ECMAScript, Node and Web compatibility; define extension model for Python, PHP, Clojure, C++ and Rust native components as justified.",
+      "file_scope": [
+        "src/compat/**",
+        "test/compat/**",
+        "types/compat*.d.ts",
+        "docs/COMPATIBILITY-LAYERS.md"
+      ],
+      "acceptance": [
+        "Language/platform APIs separated from host mechanics.",
+        "Observable compatibility profiles specify supported versions.",
+        "Language compatibility distinct from ecosystem APIs.",
+        "Legacy exports retained through facades."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-007",
+      "title": "Establish layerless shared root",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "scope": "Extract only genuinely generic public utilities and private helpers into a layer-independent root.",
+      "file_scope": [
+        "src/shared/**",
+        "test/shared/**",
+        "types/shared*.d.ts",
+        "docs/SHARED-COMPONENTS.md"
+      ],
+      "acceptance": [
+        "Shared modules import no layer.",
+        "No runtime/domain/ecosystem assumptions.",
+        "Private helpers not exported.",
+        "Moves tested for cycles and behavior."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-008",
+      "title": "Establish L2 foundation contracts",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-007"
+      ],
+      "scope": "Extract types, errors, dtype metadata, memory/storage, collections, lifecycle and capability contracts.",
+      "file_scope": [
+        "src/foundation/**",
+        "test/foundation/**",
+        "types/foundation*.d.ts",
+        "docs/FOUNDATION-CONTRACTS.md"
+      ],
+      "acceptance": [
+        "Domain-neutral primitives have one owner.",
+        "Storage location distinct from execution target.",
+        "Logical dtype distinct from physical storage.",
+        "Ownership, mutability, lifetime, copying and transfer tested."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-009",
+      "title": "Establish L3 domain engines",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008"
+      ],
+      "scope": "Organize numerical, arrays, tables, tensors, geometry, geospatial, spatial and visualization engines.",
+      "file_scope": [
+        "src/domain/**",
+        "test/domain/**",
+        "types/domain*.d.ts",
+        "docs/DOMAIN-SEMANTICS.md"
+      ],
+      "acceptance": [
+        "CrossJS owns canonical semantics.",
+        "Legal lower-layer and acyclic same-layer dependencies.",
+        "Alternative implementations share one conformance contract.",
+        "No silent casts/copies/transfers/semantic fallback."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-010",
+      "title": "Establish L4 interoperability adapters",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009"
+      ],
+      "scope": "Organize Arrow, ONNX, GeoJSON, WKB/WKT, Parquet and external format/service adapters.",
+      "file_scope": [
+        "src/interoperability/**",
+        "test/interoperability/**",
+        "types/interoperability*.d.ts",
+        "docs/INTEROPERABILITY-ADAPTERS.md"
+      ],
+      "acceptance": [
+        "Adapters translate to/from CrossJS contracts.",
+        "Lossy conversions explicit.",
+        "Formats do not own domain semantics.",
+        "Optional integrations isolated/testable."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-011",
+      "title": "Establish L5 ecosystem compatibility",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-006",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010"
+      ],
+      "scope": "Organize selected NumPy, pandas, PyTorch, Transformers.js, CesiumJS, LuciadRIA and other ecosystem APIs/workflows.",
+      "file_scope": [
+        "src/ecosystems/**",
+        "test/ecosystems/**",
+        "types/ecosystems*.d.ts",
+        "docs/ECOSYSTEM-COMPATIBILITY.md"
+      ],
+      "acceptance": [
+        "Versioned compatibility profiles.",
+        "APIs map onto domain contracts.",
+        "Behavioral/workflow/interoperability evidence.",
+        "Unsupported surface explicit."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-012",
+      "title": "Preserve package exports and declarations throughout migration",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-005",
+        "ARCH-MIG-006",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011"
+      ],
+      "scope": "Maintain old subpaths as facades, update conditional exports and declaration targets incrementally, validate external consumer resolution.",
+      "file_scope": [
+        "package.json",
+        "types/**",
+        "index.cjs",
+        "index.mjs",
+        "src/index.cjs",
+        "test/package-exports/**",
+        "docs/PACKAGE-RUNTIME-CONTRACTS.md"
+      ],
+      "acceptance": [
+        "Existing exports remain valid or approved migration.",
+        "CJS/ESM/browser/Node/worker and types aligned.",
+        "External-consumer smoke tests pass.",
+        "Deprecations explicit/versioned."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-013",
+      "title": "Ratchet architecture and dependency enforcement",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "ARCH-MIG-004",
+        "ARCH-MIG-012"
+      ],
+      "scope": "Move validated architecture checks from report-only to warnings and blocking CI with narrow temporary exceptions.",
+      "file_scope": [
+        "scripts/architecture/**",
+        "test/scripts/architecture/**",
+        "conformance/module-architecture.json",
+        ".github/workflows/architecture-audit.yml",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md"
+      ],
+      "acceptance": [
+        "No upward/shared violation except approved expiring exception.",
+        "Cycles/platform leaks owned and dispositioned.",
+        "No external JS production dependency or staging import.",
+        "Native-provider metadata and optionality validated.",
+        "False-positive/resolver limitations documented."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-014",
+      "title": "Production-readiness qualification and migration closeout",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-006",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011",
+        "ARCH-MIG-012",
+        "ARCH-MIG-013"
+      ],
+      "scope": "Qualify architecture migration for compatibility, correctness, performance, security, licensing, platform support, documentation and maintainability.",
+      "file_scope": [
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/SOURCE-LAYOUT.md",
+        "docs/TEST-RUN-LEDGER.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
+      ],
+      "acceptance": [
+        "Exact-head applicable tests and CI pass.",
+        "Performance claims reproducible/workload-specific.",
+        "No unresolved critical/high findings.",
+        "Limitations and residual risks documented.",
+        "Human and AI explicitly agree production-ready; merge/release remain separate gates."
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 # CrossJS engineering roadmap — evidence-driven quality and architecture
 
-**Status:** Proposed working sequence, not a release commitment  
-**Integration lane:** dev/architecture-audit-quality → PR #196 → main
+**Status:** Active working sequence, not a release commitment  
+**Integration lane:** dev/architecture-audit-quality → next single development PR → main
 
 ## Governing architecture
 
@@ -256,3 +256,27 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 - Added a positive TypeScript fixture invoking a pipeline step. No runtime change; exact-head CI is pending.
 
 **F-ARCH-026 verification correction:** The first TypeScript gate correctly failed because `kNearest()` had not actually been inserted into the `PackedRTree` declaration. The method is now present in the correct class. The failure is retained in the test ledger and a new exact-head CI run is pending.
+
+
+## Layered architecture migration — active roadmap
+
+The normative architecture is defined in [CORE-ARCHITECTURE.md](CORE-ARCHITECTURE.md). The detailed migration sequence and exit criteria are in [ARCHITECTURE-MIGRATION-PLAN.md](ARCHITECTURE-MIGRATION-PLAN.md), with machine-readable milestone contracts in [architecture-migration-plan.json](../conformance/architecture-migration-plan.json).
+
+| Milestone | Priority | Objective | Dependencies |
+|---|---|---|---|
+| ARCH-MIG-001 | P1 | Report-only module/layer inventory, boundary audit, fixtures and CI artifact | — |
+| ARCH-MIG-002 | P1 | Evidence-backed bottom-up module ownership classification | 001, GRAPH-001 |
+| ARCH-MIG-003 | P1 | JS internalization, vendor provenance and native-provider audit | 001, GRAPH-001 |
+| ARCH-MIG-004 | P1 | Reconcile top-down contracts with bottom-up module ownership | 002, 003, data/ecosystem audits |
+| ARCH-MIG-005 | P1 | Establish L0 env and optional hardware/native providers | 004 |
+| ARCH-MIG-006 | P1 | Establish L1 compat for ECMAScript, Node, Web and justified languages | 004, 005 |
+| ARCH-MIG-007 | P1 | Establish layerless shared root | 004 |
+| ARCH-MIG-008 | P1 | Extract L2 foundation contracts | 004, 005, 007 |
+| ARCH-MIG-009 | P1 | Extract L3 domain engines | 004, 008 |
+| ARCH-MIG-010 | P1 | Extract L4 interoperability adapters | 004, 008, 009 |
+| ARCH-MIG-011 | P2 | Establish L5 ecosystem compatibility | 004, 006, 009, 010 |
+| ARCH-MIG-012 | P1 | Preserve exports, declarations and runtime behavior throughout migration | Incremental across 005–011 |
+| ARCH-MIG-013 | P1 | Ratchet report-only architecture checks to blocking enforcement | 001–004, 012 |
+| ARCH-MIG-014 | P1 | Production-readiness qualification and closeout | 002–013 |
+
+No physical source moves occur before ARCH-MIG-004 reconciles ownership. `src/util` remains unclassified until module-level evidence exists. Existing vendor and peer integrations must be audited before policy compliance is claimed. Package facades and declarations are updated continuously. Every milestone follows the [human–AI iterative delivery protocol](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md): first draft before ordinary review, then evidence-based dialogue and iterative production qualification.

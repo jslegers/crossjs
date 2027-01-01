@@ -234,5 +234,33 @@
       ],
       "policyChangesRequireMaintainerApproval": true
     }
+  },
+  "humanAiIterativeDelivery": {
+    "protocol": "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
+    "adopted": true,
+    "sequence": [
+      "document-unambiguous-roadmap-milestones",
+      "implement-executable-first-draft",
+      "defer-ordinary-human-review-until-first-draft",
+      "evidence-based-human-ai-dialogue",
+      "iterate-until-human-and-ai-agree-production-ready",
+      "repeat-for-next-milestone"
+    ],
+    "reviewTiming": "Ordinary human review of roadmap and implementation follows the first meaningful executable draft and initial evidence.",
+    "alternativesWhenUncertain": {
+      "pureJavaScript": "Implement multiple independent alternatives behind one contract and compare with shared conformance, smoke, differential, interoperability tests and representative benchmarks.",
+      "retainAlternativesUntilEvidence": true
+    },
+    "earlyEscalation": [
+      "legal-or-license-risk",
+      "security-or-safety-risk",
+      "data-loss-or-destructive-action",
+      "permission-or-repository-administration",
+      "irreversible-external-side-effect",
+      "consequential-public-contract-ambiguity",
+      "critical-or-high-risk"
+    ],
+    "productionReadyRequiresHumanAndAiAgreement": true,
+    "mergeReleaseDeploymentRemainSeparateApprovalGates": true
   }
 }
