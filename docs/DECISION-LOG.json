@@ -606,10 +606,10 @@
         "A broader durability contract is defined"
       ],
       "evidence": [
-        "CI run 53158201820 Node 18 first-attempt persistence timeout",
-        "src/web/storage-persist.js unawaited independent fs.writeFile calls",
+        "CI run 53158201820 Node 18 first-attempt persistence timeout caused by unawaited independent fs.writeFile calls",
+        "src/web/storage-persist.js serializes snapshots through src/web/internal/storage-write-queue.js",
         "test/web/node-coverage-expansion.test.mjs deferred-writer tests for later-write isolation and concurrent flush barriers",
-        "src/web/storage-write-queue.js sequence-bounded failure tracking"
+        "src/web/internal/storage-write-queue.js sequence-bounded failure tracking"
       ]
     },
     {

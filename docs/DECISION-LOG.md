@@ -242,7 +242,7 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Alternatives: keep independent writes and poll in tests; make setItem/removeItem/clear asynchronous; serialize queued snapshots with a per-call flush barrier.
 - Consequences: setItem/removeItem/clear remain synchronous mutations; writes are queued in mutation order; each flush() is a barrier over its captured write sequence; later failures cannot reject an earlier barrier; concurrent barriers do not consume one another's errors; the queue continues after a failed write; memory storage has a no-op flush.
 - Revisit when: storage persistence is replaced by a transactional/atomic backend or a broader durability contract is defined.
-- Evidence: Node 18 first-attempt failure in CI run 53158201820; current implementation in src/web/storage-persist.js and src/web/storage-write-queue.js; deterministic deferred-writer tests in test/web/node-coverage-expansion.test.mjs.
+- Evidence: Node 18 first-attempt failure in CI run 53158201820, caused by unawaited independent `fs.writeFile` calls; current implementation in `src/web/storage-persist.js` and `src/web/internal/storage-write-queue.js`; deterministic deferred-writer tests in `test/web/node-coverage-expansion.test.mjs`.
 
 
 ## DEC-ARCH-001 — Normative layered core architecture and AI-first research mission
