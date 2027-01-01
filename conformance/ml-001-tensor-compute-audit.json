@@ -4,7 +4,7 @@
   "title": "Tensor and compute execution audit",
   "status": "first-draft",
   "branch": "dev/architecture-audit-quality",
-  "pr": 196,
+  "pr": 197,
   "scope": {
     "runtime_paths": [
       "src/util/ml/**"
@@ -233,14 +233,14 @@
     }
   ],
   "verification": {
-    "status": "pending",
+    "status": "focused-tests-pending",
     "focused_tests": [
-      "test/util/ml-tensor.test.mjs",
       "test/util/ml-compute.test.mjs",
-      "test/util/ml.test.mjs",
       "test/util/ml-tensor-worker.test.mjs",
-      "test/util/tensor-interoperability-conformance.test.mjs",
-      "test/util/ml-transformersjs-runtime.test.mjs"
+      "test/util/ml-tensor.test.mjs",
+      "test/util/ml-transformers-js-optional.test.mjs",
+      "test/util/ml-transformersjs-runtime.test.mjs",
+      "test/util/tensor-interoperability-conformance.test.mjs"
     ],
     "full_ci": "pending",
     "api_accuracy": "pending"
