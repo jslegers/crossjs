@@ -101,3 +101,22 @@ Both workflows use the GitHub Actions token with the narrow `copilot-requests: w
 AI review and CI failure diagnosis are automated. Automated code repair and pushing commits are deliberately not enabled yet. A safe repair worker needs a separately designed sandbox and a controlled way to integrate a patch onto the one shared development branch without granting untrusted pull-request code repository-write credentials. Until that is implemented, the AI diagnosis recommends a repair and the normal shared-branch development agent applies it, reruns the affected tests, and obtains a fresh independent review.
 
 The AI reviewer is an additional signal, not proof of correctness. Verify reported findings against source and test evidence. A clean AI review does not override failing deterministic CI, and a model finding is not automatically a human GitHub approval.
+
+
+## Configurable autonomy policy
+
+The machine-readable autonomy settings live in `.github/ai-development-policy.json`. They describe the operating envelope for the development agent; they do not grant GitHub permissions or override platform/tool authorization.
+
+The initial policy is **L2 — Proactive**, with bounded scope and low risk tolerance:
+
+- The agent may select and start the next dependency-ready roadmap task, investigate issues, implement routine fixes, add regression coverage, update documentation and repair ordinary test failures.
+- Work stays on the canonical shared development branch and the existing development PR.
+- Validation remains strict: incomplete, skipped, unavailable or unexecuted checks are never reported as passing.
+- Automatic repair is bounded to three iterations. Consequential ambiguity, unresolved high risk, unavailable permissions and unapproved public-contract or architecture breaks require escalation.
+- Merge, release, deployment, breaking public API changes, security-policy changes, repository administration and irreversible external side effects require explicit maintainer approval.
+
+### Adaptive tuning
+
+At each milestone, review the decisions made independently, their evidence, scope/risk calibration, verification effectiveness and repair-loop outcomes. The agent may recommend policy adjustments, but changes to autonomy permissions or thresholds require maintainer approval. This keeps the policy adjustable without silently increasing the agent's authority.
+
+The numeric level is an operating convention, not a technical security boundary. Actual actions remain limited by available tools, repository permissions and the explicit approval gates above.
