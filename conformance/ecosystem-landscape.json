@@ -68,6 +68,18 @@
           "C++/Python",
           "Desktop GIS",
           "https://qgis.org/"
+        ],
+        [
+          "LuciadFusion",
+          "Java",
+          "Server-side geospatial data management, conversion, publication and delivery",
+          "https://dev.luciad.com/portal/"
+        ],
+        [
+          "LuciadLightspeed",
+          "Java",
+          "Desktop/native GIS SDK and high-performance visualization workflows",
+          "https://dev.luciad.com/portal/"
         ]
       ],
       "kind": "library-ecosystem"
@@ -312,6 +324,12 @@
           "Multi-language",
           "Model interchange",
           "https://onnx.ai/"
+        ],
+        [
+          "Keras",
+          "Python",
+          "Multi-backend neural-network API and model workflows",
+          "https://keras.io/api/"
         ]
       ],
       "kind": "library-ecosystem"
@@ -641,6 +659,68 @@
           "https://gdal.org/"
         ]
       ]
+    },
+    {
+      "id": "rust-ecosystem",
+      "label": "Rust numerical, geometry and ML interoperability ecosystem",
+      "kind": "library-ecosystem",
+      "candidates": [
+        [
+          "ndarray",
+          "Rust",
+          "Multidimensional arrays and numerical operations",
+          "https://docs.rs/ndarray/latest/ndarray/"
+        ],
+        [
+          "geo / geo-types",
+          "Rust",
+          "Geometry models and geospatial algorithms",
+          "https://docs.rs/geo/latest/geo/"
+        ],
+        [
+          "GeoArrow",
+          "Rust/multi-language",
+          "Arrow-native geospatial interchange",
+          "https://geoarrow.org/"
+        ],
+        [
+          "Burn",
+          "Rust",
+          "Deep-learning framework and tensor workflows",
+          "https://burn.dev/"
+        ],
+        [
+          "Candle",
+          "Rust",
+          "Tensor and ML inference framework",
+          "https://github.com/huggingface/candle"
+        ]
+      ]
+    },
+    {
+      "id": "java-geospatial",
+      "label": "Java geospatial geometry, services and processing ecosystem",
+      "kind": "library-ecosystem",
+      "candidates": [
+        [
+          "JTS Topology Suite",
+          "Java",
+          "Geometry and topology reference implementation",
+          "https://locationtech.github.io/jts/"
+        ],
+        [
+          "GeoTools",
+          "Java",
+          "Geospatial data access, coordinate systems and processing",
+          "https://geotools.org/"
+        ],
+        [
+          "Apache Sedona",
+          "Java/Scala",
+          "Distributed geospatial processing",
+          "https://sedona.apache.org/"
+        ]
+      ]
     }
   ],
   "languages": [
@@ -664,7 +744,8 @@
     "measure dependency graph and production deployment evidence separately by ecosystem",
     "audit native package-manager recipes, binary variants, ABI/compiler matrices and vendored dependencies",
     "compare Julia Tables.jl and Arrow.jl interoperability with Arrow C Data and CrossJS table contracts",
-    "review category overlap and retain explicit entity kinds"
+    "review category overlap and retain explicit entity kinds",
+    "separate LuciadFusion server workflows from LuciadLightspeed desktop SDK workflows and validate available public API/license baselines"
   ],
   "entity_kinds": [
     {
