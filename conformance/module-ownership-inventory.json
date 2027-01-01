@@ -6,7 +6,7 @@
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "bfe56b8c1dc36dd849df012fc04ca535e5b5226e",
-  "sourceTreeSha": "bfe56b8c1dc36dd849df012fc04ca535e5b5226e",
+  "sourceTreeSha": "6af7a1f6080a0ec98e03df67d6f73e9190011fe7",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Every JS/TS and native implementation source is included in runtimeModules; documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1218,
