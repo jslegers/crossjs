@@ -326,7 +326,8 @@
       "output_paths": [
         "docs/AI-DEVELOPMENT.md",
         "docs/CHATGPT-CORE-ARCHITECTURE.md",
-        "docs/CHATGPT-QUALITY-FRAMEWORK.md"
+        "docs/CHATGPT-QUALITY-FRAMEWORK.md",
+        "docs/AGENT-OPERATING-LOOP.md"
       ],
       "generator": null,
       "validation": [
