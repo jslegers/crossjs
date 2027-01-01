@@ -92,3 +92,26 @@ The report confirms:
 - The package allowlist currently publishes 78 package-import edges originating inside the vendor staging tree. This reinforces the need to remove top-level `vendor/` from published artifacts after the Undici runtime dependency is resolved.
 
 The report's **one** production vendor boundary is manually mapped because the dependency graph correctly marks the variable-based dynamic import as unresolved. The manual mapping is evidence-backed and intentionally remains visible as a blocker until the implementation changes.
+
+
+## 6. ARCH-MIG-003 executable audit first draft
+
+A dependency-provenance audit now derives a report from the existing `package.json`, `vendor/manifest.json` and JavaScript files under `src/`:
+
+- `scripts/dependencies/audit-provenance.cjs` reports vendor provenance records, literal source references to `vendor/node_modules`, peer declarations whose matching provenance records say the implementation is already internalized, and the distinction between package allowlist inclusion and verified tarball contents.
+- `test/vendor/dependency-provenance.test.cjs` checks that the current Undici boundary remains visible, `gpu.js` and `indexeddb` are flagged as peer-declaration review candidates rather than silently removed, provenance records have required fields, and the audit does not misrepresent the package allowlist as tarball evidence.
+- The focused test is included in `npm run test:vendor`.
+
+This is intentionally report-only. The source scan detects literal path references, not arbitrary computed loaders or complete runtime reachability. It must be reconciled with the static dependency graph and manually reviewed loader mappings. A clean text scan is not proof of no vendor dependency.
+
+### First-draft findings retained as explicit blockers/candidates
+
+1. The source contains a literal runtime path from `src/web/http-adapters.js` to `vendor/node_modules/undici`. This remains a production-boundary blocker until replaced or internalized and tested.
+2. The root package `files` allowlist includes `vendor/`. This is a package-content candidate, not tarball evidence; use `npm pack --dry-run --ignore-scripts --json` and consumer-install tests before changing the allowlist.
+3. Root peer declarations `gpu.js` and `indexeddb` match provenance records marked `internalized`. They are review candidates only. Remove neither declaration until all public entry points, peer-resolution expectations and consumer tests have been checked.
+4. The current provenance manifest mixes runtime-loaded, internalized, public-API, build-time-only, native-binary and research-staging records. The next refinement should make those dimensions explicit rather than infer runtime status from a single free-form `status` string.
+5. Native provider review remains separate from JavaScript dependency internalization. WebGPU/Dawn and WebRTC native artifacts require platform/architecture coverage, integrity verification and absence-path tests; node-canvas requires a build-time/runtime boundary audit.
+
+### Validation status
+
+The new focused suite is wired into `test:vendor`; its result must be taken from CI on the exact current PR head. No production source, peer dependency, package allowlist, native binary or public API has been changed by this first draft.
