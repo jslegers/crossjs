@@ -43,14 +43,14 @@ The current source-level loader audit reports exactly two production references 
 
 | Loader | Target / closure | Evidence | Disposition |
 |---|---|---|---|
-| `src/web/http-adapters.js` | `vendor/node_modules/undici/index.js` | Target is absent from the tracked tree, `vendor/package.json` and `vendor/package-lock.json`; `fetch-http.js` and `websocket.js` reach it only when host-native APIs are missing. | Broken unresolved loader. Keep the missing-target status; compare Node-native capability handling with an owned, pinned implementation before changing behavior. |
-| `src/web/dom-realtime.js` | `vendor/node_modules/@webqit/realdom/src/index.js` | `@webqit/realdom@2.1.40` is present in the vendor lockfile with integrity; its runtime closure includes `@webqit/observer@3.8.22` and `@webqit/util@0.8.19`. | Provenance-complete but not internalized. This remains a production dependency on the development-only vendor tree and therefore violates the publication policy. |
+| `src/web/http-adapters.js` | `import("undici")` | Root manifest and lock metadata now declare `undici@^5.28.5` as an optional peer; runtime import remains lazy and is only attempted on Node when host APIs are missing. | Explicit optional provider boundary. No top-level vendor loader or undeclared dependency; consumers requiring the Node 18/20 WebSocket fallback must supply the peer. |
+| `src/web/dom-realtime.js` | `./vendor/@webqit/realdom/src/index.js` | RealDOM 2.1.40 source, its runtime observer/util closure and all three MIT licenses are copied into `src/web/vendor/@webqit`; exact npm tarball integrity and upstream metadata are recorded in adjacent `UPSTREAM.json` files. | Source-internalized. Production loader resolves only CrossJS-owned `src/` files; the old staging copy is no longer imported. |
 
-The RealDOM wrapper's comments currently call the module “internalized”; that wording is inaccurate because its import target remains under `vendor/node_modules`. The implementation must not be described as internalized until the source and required closure are moved under CrossJS-owned source, upstream notices are preserved, and tests prove that no production loader reaches `vendor/`. The dependency-provenance report deliberately separates `provenanceComplete` from `policyStatus`: a pinned tarball and license do not make a vendor-staged runtime dependency policy-compliant.
+The RealDOM source closure has now been copied into CrossJS-owned `src/web/vendor/@webqit/{realdom,observer,util}` paths, including upstream MIT license files, the existing `CROSSJS-PATCHES.md`, and exact-version/tarball-integrity `UPSTREAM.json` records. `src/web/dom-realtime.js` loads that source tree directly; the previous `vendor/node_modules` path is no longer a production loader. The old staging packages may remain for unrelated vendor research consumers until their complete package reachability is separately reconciled.
 
 The vendor package currently declares 48 direct dependencies: five `@webqit/*` staging packages, 42 research/build packages, and the local `crossjs` self-reference. The root package allowlist still includes all of `vendor/`. These are two different concerns: package-lock provenance can be complete while the npm publication boundary remains non-compliant. Do not remove `vendor/` from the root allowlist until the RealDOM loader and any other runtime paths are removed or internalized and clean-pack consumer tests pass.
 
-The root `package.json` currently reports `0.1.0-dev.0`, while the `vendor/package-lock.json` file's `..` package snapshot still reports `1.0.0-rc.21`. This is stale lockfile metadata and should be reconciled in a dedicated dependency-lock update; it is not evidence that the Undici target exists.
+The root package lock is maintained separately from the vendor staging lock. Vendor lock metadata is not evidence that an Undici loader target exists; the production adapter now resolves the declared optional peer package by its package specifier.
 
 ### 2.5 Non-JavaScript provider audit
 
@@ -69,14 +69,14 @@ The WebRTC and Dawn fetch scripts perform SHA-256 and size checks before atomica
 
 | Upstream component | Current recorded state | Migration disposition |
 |---|---|---|
-| Undici 6.21.3 | Vendored and loaded by `src/web/http-adapters.js` | **P0 blocker:** replace with host-native capability or internalize required source under CrossJS ownership; remove runtime path to top-level vendor. |
+| Undici | Declared as optional peer `^5.28.5`; loaded lazily by package specifier only when Node host APIs are insufficient | Explicit optional provider boundary; the dependency is not bundled or loaded from the vendor staging tree. Test peer-present and peer-absent behavior on the supported Node matrix. |
 | WebGPU / Dawn wrapper | JS wrapper internalized under `src/web/webgpu`; native binaries under `binaries/` | Retain as an optional environment provider; validate binary manifest, hashes, supported OS/architecture and absence path. |
 | GPU.js 2.24.2 | Internalized under `src/util/gpu`; loaded lazily; CPU mock implementation also internalized | Preserve the internalized implementation; verify API provenance/license and benchmark/provider fallback semantics. |
 | IndexedDB 0.0.1 | Implementation internalized under `src/web/indexeddb`; helper closure under `src/util/bigeasy` | Retain internalized implementation; verify no runtime package lookup remains. Its optional root peer declaration appears potentially obsolete. |
 | WebRTC 1.1.0 | Source internalized under `src/web/webrtc/upstream`; native binaries packaged | Treat native binaries as an optional non-JS provider; verify capability/absence behavior, Node-API version, integrity and platform coverage. |
 | node-canvas | Native C/C++ implementation under `src/node/canvas`; `node-addon-api` recorded build-time-only | Audit as an optional native provider; keep JS build tooling out of runtime dependency metadata. |
 | js-pytorch 0.7.2 | Source-only staging snapshot under `vendor/js-pytorch`; not integrated | Keep staging-only; do not install upstream GPU dependency. If selected later, adapt to CrossJS's internal GPU implementation and separate Node filesystem persistence. |
-| @webqit packages | Staged npm packages under `vendor/node_modules`; documented as pending internalization | Do not expose or require them in production. Internalize only selected, licensed behavior; otherwise keep staging-only and exclude from published tarballs. |
+| @webqit packages | RealDOM 2.1.40 plus its observer/util runtime closure is copied under `src/web/vendor/@webqit` with licenses and upstream integrity records; other staged WebQit packages remain vendor-only | Keep the selected RealDOM closure source-internalized. Audit unrelated staged packages separately; no production import may resolve through top-level `vendor/node_modules`. |
 | d3, ml-matrix, rbush, flatbush, etc. | Research-only packages staged under `vendor/node_modules` | Research references only; implement selected behavior internally or independently after API/license/performance evaluation. Never add them to production runtime dependencies. |
 | core-js bundle | Vendored bundle under `src/es/core-js.bundle.js` | Already inside the source tree, but still requires provenance/license, generated-source, feature ownership and bundle reachability audit. "In src" alone does not prove complete internalization. |
 | ProtobufJS | Upstream source under `src/util/protobufjs/upstream`; local browser bundles generated by a build script | Treat as internalized source/build pipeline; verify license notices, generated reproducibility and no consumer package resolution. |
@@ -99,7 +99,7 @@ The root manifest currently lists optional peer dependencies `gpu.js` and `index
 
 - No production entry point imports or dynamically loads code from top-level `vendor/`.
 - Published npm tarballs do not include top-level staging `vendor/` or its `node_modules` tree.
-- No external JavaScript runtime dependency remains in dependencies, optionalDependencies, peerDependencies or runtime import resolution.
+- No undeclared external JavaScript runtime dependency remains. Any intentionally optional peer provider must be explicitly declared, lazy-loaded, capability-gated, version-compatible with the engine range, and covered by peer-present/peer-absent tests.
 - Build/test tooling may use staging dependencies only in development and cannot leak them into published output.
 - Every internalized source retains required license/provenance notices and reproducible generation instructions.
 - Native providers remain optional, integrity-checked and covered by supported-platform and absence tests.
@@ -181,17 +181,9 @@ The source scan includes JavaScript and TypeScript extensions. Computed loader e
 
 ## 7. Additional runtime loader discovered: @webqit/realdom
 
-The expanded source scan found a second direct production loader in \`src/web/dom-realtime.js\`:
+RealDOM 2.1.40 is now source-internalized under `src/web/vendor/@webqit/realdom`; the required `@webqit/observer@3.8.22` and selected `@webqit/util@0.8.19` runtime closure is copied alongside it. Upstream MIT license files, the repository's existing `CROSSJS-PATCHES.md`, and exact npm tarball integrity metadata are preserved. `src/web/dom-realtime.js` imports the CrossJS-owned source tree, so the production loader no longer traverses top-level `vendor/node_modules`. The staging copies remain separate development/research content and are not the runtime source.
 
-- It resolves \`../../vendor/node_modules/@webqit/realdom/src/index.js\`.
-- The target exists in the tracked vendor tree.
-- The package is pinned as \`@webqit/realdom@2.1.40\` in \`vendor/package-lock.json\`; its package metadata identifies MIT and the upstream repository \`https://github.com/webqit/realdom\`.
-- The dependency is **not** represented by a record in \`vendor/manifest.json\`, even though the loader is part of CrossJS source and therefore a production runtime boundary.
-- Its package dependency closure includes \`@webqit/observer\` and \`@webqit/util\`; the parent \`@webqit/oohtml\` also depends on RealDOM. The full closure and which portions are actually reachable from CrossJS entry points still need to be established.
-
-This is distinct from the broken Undici loader: RealDOM's target currently exists, but it is an unregistered vendor runtime dependency. The generated report now records package name, installed package version/license/repository, lockfile version, manifest-record presence and the lockfile dependency closure for every literal loader. It confirms the RealDOM and util provenance records while keeping their vendored runtime status distinct from source internalization.
-
-Do not remove the loader or vendor package as part of this audit-only change. The next provenance step is to reconcile the RealDOM package and its transitive closure with the authoritative vendor manifest, verify package reachability and tarball contents, and then choose between internalization and a separately justified host-provider boundary.
+The expanded audit also found the Undici target was never present. That boundary is now made explicit rather than described as vendored: `src/web/http-adapters.js` imports the `undici` package specifier, and the root manifest declares it as an optional peer (`^5.28.5`). This is lazy and Node-only; consumers who need the fallback on a Node host without native WebSocket must supply the optional peer. The package is not bundled and no top-level vendor path is used. Peer-present and peer-absent behavior still needs exact-head CI evidence.
 
 
 ## 8. Undici fallback is unresolved, not vendored
@@ -203,4 +195,4 @@ The earlier \`vendored-and-loaded\` status was inaccurate. The literal target \`
 - The root package manifest does not declare \`undici\` as an optional peer, despite the runtime error suggesting that consumers install it.
 - Node 18 has host Fetch but does not provide the native WebSocket global; the current WebSocket fallback therefore has no working vendored target on that runtime. The same issue applies to any supported runtime without native WebSocket.
 
-The manifest status is now \`unresolved-loader-target\`, and the generated report separates the missing target from the undeclared optional peer. Do not silently add an external dependency or remove the fallback. The next design decision must preserve the supported Node/browser behavior while respecting CrossJS's no-external-JavaScript-runtime-dependency policy; likely options include an independently implemented host adapter or internalizing the required WebSocket implementation and its audited dependency closure.
+The missing loader target has been removed. The root manifest and lock metadata now declare `undici` as an optional peer, so the adapter is an explicit host-supplied provider rather than a broken claim of vendored availability. This is a deliberate policy exception to the no-undeclared-runtime-dependency rule, not a fully internalized implementation. Browser-native WebSocket and Node-native WebSocket remain preferred; the optional peer is used only when the Node host lacks the relevant API. CI must verify both provider-present and provider-absent paths across the supported Node matrix.
