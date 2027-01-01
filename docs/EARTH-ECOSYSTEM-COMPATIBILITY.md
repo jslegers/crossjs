@@ -100,11 +100,23 @@ The following official documentation portals are the initial evidence index. Rec
 | Candidate | Official reference | Version evidence |
 |---|---|---|
 | CesiumJS | https://cesium.com/learn/cesiumjs/ref-doc/ | Pin the exact npm package/API version for each profile. |
-| LuciadRIA | https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/index.html | API reference observed as 2026.1.05. |
+| LuciadRIA | https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/index.html | 2026.1 documentation stream; exact API page version must be pinned per profile. |
 | LuciadLightspeed | https://dev.luciad.com/portal/reference/LuciadLightspeed/index.html | Developer portal documentation stream observed as 2026.1; verify exact API patch version per profile. |
 | LuciadFusion | https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html | Documentation stream observed as 2026.1; verify exact API/REST reference version per profile. |
 
 Luciad documentation is used only for the public-documentation and clean-room analysis described above. No Luciad implementation codebase, source, samples or proprietary assets are used by these contracts. The Fusion documentation specifically identifies client-consumable WMS, WFS, WCS, WMTS, CSW and OGC 3D Tiles services, as well as LTS elevation/coverage delivery, point-cloud and reality-mesh streaming, and I3S. These are treated as evidence for shared data and streaming capabilities, not as a reason to reproduce Fusion server operations. See the official [Fusion components overview](https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html), [component architecture and data capabilities](https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/guide/lf_tiers.html), and [Studio versus Web Server Suite architecture](https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/tutorial/fusion/choose_technology.html).
+
+
+## Capability evidence cross-check
+
+These links establish candidate capability areas, not compatibility conformance. Every adapter profile must pin its exact product/API version and independently verify behaviour.
+
+| Ecosystem | Useful public evidence | Shared areas to investigate |
+|---|---|---|
+| CesiumJS | [Feature overview](https://cesium.com/platform/cesiumjs/), [3D Tiles API](https://cesium.com/learn/cesiumjs/ref-doc/Cesium3DTileset.html), [imagery guide](https://cesium.com/learn/cesiumjs-learn/cesiumjs-imagery/) | 3D Tiles, terrain and imagery layers, vectors and geometry, time-dynamic data. The CesiumJS project is Apache-2.0 licensed; individual dependencies and assets still require their own provenance/license checks. |
+| LuciadRIA | [Component overview](https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/articles/guide/ria_tiers.html), [3D Tiles and point clouds](https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/articles/tutorial/tileset3dpainting/visualize_pointcloud.html), [raster configuration API](https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/interfaces/_luciad_ria_model_RasterConfiguration.RasterConfiguration.html) | CRS transformations, geometry, feature/vector data, imagery, elevation rasters, 3D Tiles, point clouds and mesh layers. |
+| LuciadLightspeed | [Component overview](https://dev.luciad.com/portal/productDocumentation/LuciadLightspeed/docs/articles/guide/lls_tiers.html), [Java API reference](https://dev.luciad.com/portal/reference/LuciadLightspeed/index.html) | Geodesy, data models, raster/vector formats, terrain, point clouds, reality meshes, 3D Tiles and I3S. |
+| LuciadFusion | [Components and services](https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html), [component architecture](https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/guide/lf_tiers.html), [Studio versus Web Server Suite](https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/tutorial/fusion/choose_technology.html) | Client-consumable feature, raster, elevation, tile, catalogue, mesh and point-cloud delivery. Server deployment and administration remain out of scope for the core contracts. |
 
 ## Open questions
 
