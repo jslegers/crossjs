@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:07:00.000Z",
+  "updated_at": "2027-01-01T21:09:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -675,14 +675,14 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-qa001-resume-20270101-2028",
         "claimed_at": "2027-01-01T20:28:00.000Z",
-        "heartbeat_at": "2027-01-01T21:07:00.000Z",
-        "expires_at": "2027-01-01T22:37:00.000Z",
+        "heartbeat_at": "2027-01-01T21:09:00.000Z",
+        "expires_at": "2027-01-01T22:39:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "progress": {
-        "summary": "Graph-backed impact planning, strict dependency graph validation, 42 planner tests and five historical replay cases are passing. Two exact one-file utility push demonstrations now confirm Node 18/20/22/24 focused tests pass. Crucially, run 53199416734 proves all four focused jobs pass even while documentation validation fails; the focused-node job is no longer suppressed by the docs gate. Its separate runtimes job was still in progress at the last check. Current-head full CI/API and generated-doc verification remain separate outstanding gates.",
+        "summary": "Graph-backed impact planning, strict dependency graph validation, 42 planner tests and five historical replay cases are passing. Two exact one-file utility push demonstrations confirm focused Node 18/20/22/24 PASS. The latest run 53199416734 proves all four focused jobs and the separate runtimes job PASS even though documentation validation FAILed; ledger publication also PASSed. The only failure in this selective run is generated documentation verification, owned by the active documentation/public-boundary workstream. Current-head full CI/API qualification remains outstanding.",
         "findings": [
           "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
@@ -728,7 +728,8 @@
           "A fresh one-file push commit e1dbb2b4451091a2f0cadc824e5f7b1946b626ea changed only test/util/primitives.test.mjs (ByteSpan full-range bound-clamping regression). Its push CI run 53199416734 used exact parent base 45d28c0c7033c875c363b19fde311ba336e2eae5 and exact head e1dbb2b4451091a2f0cadc824e5f7b1946b626ea. The impact-plan artifact 18425004280 confirms changedFiles contains only test/util/primitives.test.mjs, tier T1, mode selective-focused-node-tests, safeToNarrow=true, safeToRunFocusedNodeTests=true, fallback=false, and executionJobs includes focused-node. It omitted broad browser, Arrow, PyArrow, Transformers.js, Cloudflare and report jobs.",
           "Most importantly, in run 53199416734 the documentation job failed at npm run docs:verify because generated docs/API.md differed from HEAD, while all four independent focused jobs completed successfully: Node 18 job 164742954976 PASS; Node 20 job 164742954958 PASS; Node 22 job 164742954884 PASS; Node 24 job 164742954878 PASS. The focused jobs started and passed despite the documentation failure, proving the focused-node dependency decoupling works on a real push event.",
           "Run 53199416734 impact-plan job passed, including dependency graph generation, all planner tests and five-case historical replay. The separate runtimes job 164743035743 was still in progress at registry update time; no result is claimed yet. Other broad jobs were skipped as the plan intended.",
-          "The earlier exact isolated push run 53195405855 also passed all four focused Node versions, with the selected runtimes job cancelled by subsequent branch activity. Run 53199416734 is the stronger current-workflow evidence because docs failed and the four focused jobs nevertheless passed."
+          "The earlier exact isolated push run 53195405855 also passed all four focused Node versions, with the selected runtimes job cancelled by subsequent branch activity. Run 53199416734 is the stronger current-workflow evidence because docs failed and the four focused jobs nevertheless passed.",
+          "Final job recheck for run 53199416734: the separate runtimes job 164743035743 also completed successfully. The ledger publication job 164743146923 succeeded. Final run job outcomes: impact-plan PASS; documentation FAIL; focused Node 18/20/22/24 PASS; runtimes PASS; ledger publication PASS; all other broad jobs SKIPPED by plan. Thus the intended selective execution completed, and the documentation failure did not suppress either focused Node or runtime validation."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
@@ -754,9 +755,8 @@
           "package.json",
           "scripts/audit-public-api.cjs"
         ],
-        "verification": "Run 53199416734 on exact one-file push head e1dbb2b4451091a2f0cadc824e5f7b1946b626ea (base 45d28c0c7033c875c363b19fde311ba336e2eae5): impact-plan PASS; all four focused Node jobs PASS (18/20/22/24); documentation FAIL at docs:verify because docs/API.md differs from HEAD; runtimes job in progress; other broad jobs skipped per safe selective plan. Artifact ci-impact-plan-53199416734 (18425004280) confirms one changed file, T1, selective-focused-node-tests, no fallback, focused-node selected. Prior run 53195405855 also passed all four focused versions; its runtimes job was cancelled.",
+        "verification": "Run 53199416734 on exact one-file push head e1dbb2b4451091a2f0cadc824e5f7b1946b626ea (base 45d28c0c7033c875c363b19fde311ba336e2eae5): impact-plan PASS; focused Node 18/20/22/24 PASS; runtimes PASS; test-run ledger publication PASS; documentation FAIL at docs:verify because docs/API.md differs from HEAD; other broad jobs skipped per safe selective plan. Artifact ci-impact-plan-53199416734 (18425004280) confirms one changed file, T1, selective-focused-node-tests, no fallback. Prior run 53195405855 also passed all four focused versions; its runtimes job was cancelled.",
         "remaining": [
-          "Verify and record the final outcome of the separate runtimes job in push run 53199416734; it must not be conflated with the focused Node matrix.",
           "Coordinate with the active documentation/public-boundary workstream to regenerate and commit the stale generated API documentation; do not edit overlapping docs or generator files from QA-001.",
           "Verify API accuracy and full current-head CI after documentation generation and concurrent architecture changes settle.",
           "Close QA-001 only after stable current-head CI/API evidence and ledger publication are confirmed."
