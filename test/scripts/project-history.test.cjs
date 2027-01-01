@@ -1,0 +1,56 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const { validateSnapshot } = require('../../../scripts/docs/project-history/generate.cjs');
+
+function fixture() {
+  return {
+    history: {
+      capture: { commit_history: { total_records: 1, pages: 1 }, pull_request_history: { total_records: 1 } },
+      historical_phases: [{ id: 'P1', title: 'Phase', evidence: ['PR #1'] }]
+    },
+    decisions: {
+      status_vocabulary: ['adopted', 'proposed'],
+      attribution_vocabulary: ['maintainer-explicit', 'repository-evidence'],
+      records: [{ id: 'D1', title: 'Decision', status: 'adopted', attribution: 'maintainer-explicit', decision: 'Do X', motivation: 'Because Y', evidence: [{ ref: 'PR #1' }] }]
+    },
+    research: { principles: [{ id: 'R1', decision_ref: 'D1' }] },
+    commitArchives: [{ records: [{ sha: 'abc', message: 'feat: add X', author: { date: '2027-01-01' } }] }],
+    pullRequestArchive: { records: [{ number: 1 }] }
+  };
+}
+
+test('validates a complete minimal history snapshot', () => {
+  const result = validateSnapshot(fixture());
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.commitCount, 1);
+  assert.equal(result.uniqueCommitCount, 1);
+  assert.equal(result.pullRequestCount, 1);
+});
+
+test('detects missing or duplicate commit records and archive count drift', () => {
+  const data = fixture();
+  data.commitArchives[0].records.push({ sha: 'abc', message: 'duplicate' });
+  const result = validateSnapshot(data);
+  assert.ok(result.errors.some((e) => e.includes('Duplicate commit SHA')));
+  assert.ok(result.errors.some((e) => e.includes('Commit archive count mismatch')));
+});
+
+test('detects duplicate decisions and broken successor/principle references', () => {
+  const data = fixture();
+  data.decisions.records.push({ ...data.decisions.records[0], superseded_by: 'MISSING' });
+  data.research.principles.push({ id: 'R2', decision_ref: 'MISSING' });
+  const result = validateSnapshot(data);
+  assert.ok(result.errors.some((e) => e.includes('duplicate decision ID')));
+  assert.ok(result.errors.some((e) => e.includes('Unknown successor')));
+  assert.ok(result.errors.some((e) => e.includes('Unknown decision reference')));
+});
+
+test('generated research documents match the machine-readable sources', () => {
+  const root = path.resolve(__dirname, '../../..');
+  const script = path.join(root, 'scripts/docs/project-history/generate.cjs');
+  const result = spawnSync(process.execPath, [script, '--check'], { cwd: root, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+});
