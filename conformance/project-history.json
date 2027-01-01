@@ -68,10 +68,10 @@
         "193": 0,
         "195": 13,
         "196": 25,
-        "197": 40
+        "197": 44
       },
-      "total_comments": 88,
-      "last_refreshed_at": "2027-01-01T18:37:34Z"
+      "total_comments": 92,
+      "last_refreshed_at": "2027-01-01T19:04:00Z"
     },
     "repository_evidence": {
       "sources": [
@@ -232,8 +232,8 @@
     },
     "discussion_comments": {
       "file": "conformance/history/repository-discussion-comments-2027-01-01.json",
-      "captured_at": "2027-01-01T18:39:30Z",
-      "issue_comments": 103,
+      "captured_at": "2027-01-01T19:04:00Z",
+      "issue_comments": 107,
       "issue_comment_prs": 9,
       "inline_review_comments": 1,
       "submitted_reviews": 1,
