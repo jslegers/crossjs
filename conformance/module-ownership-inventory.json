@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:47:29.717Z",
+  "generatedAt": "2027-01-01T22:48:30.956Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -7333,7 +7333,25 @@
       "bytes": 38654,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Provides audio file/URL decoding, waveform conversion and RawAudio wrapping for audio/ML pipelines through the selected AudioContext and utility providers.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/audio.js",
+        "src/util/audio_context.js",
+        "src/util/math.js",
+        "src/util/tensor.js",
+        "src/util/io.js"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained audio-domain implementation.",
+      "note": "Browser audio provider and model/tensor dependencies are explicit; keep AudioContext capability checks at the environment boundary."
     },
     {
       "path": "src/util/bigeasy/destructible/destructible.cjs",
@@ -8127,14 +8145,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared candidate",
+      "targetOwnerDecision": "shared",
       "targetLayers": [
         "shared"
       ],
       "targetLayer": "shared",
-      "responsibility": "Provides host-neutral byte-view normalization, concatenation and Base64 operations.",
-      "confidence": "Medium. Confirm no platform-specific assumptions and define whether byte primitives are shared utilities or foundation memory primitives.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "responsibility": "Implements cross-component byte-view conversion, concatenation and Base64 encoding/decoding.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -8143,7 +8161,14 @@
           "summary": "Provides host-neutral byte-view normalization, concatenation and Base64 operations.",
           "confidence": "Medium. Confirm no platform-specific assumptions and define whether byte primitives are shared utilities or foundation memory primitives."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/bytes.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "Preserve the explicit shared/domain or host-provider responsibility and CJS/ESM parity."
     },
     {
       "path": "src/util/bytes.mjs",
@@ -8151,7 +8176,25 @@
       "bytes": 3395,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements cross-component byte-view conversion, concatenation and Base64 encoding/decoding.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/bytes.cjs",
+        "src/util/bytes.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CJS implementation by scripts/generate-esm.cjs.",
+      "note": "Ownership follows the reviewed canonical CJS implementation."
     },
     {
       "path": "src/util/cache.cjs",
@@ -8305,15 +8348,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Split: foundation provider contract, env providers",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "foundation",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Resolves an explicitly supplied or host Web Crypto provider and exposes capability helpers; it does not implement cryptographic primitives.",
-      "confidence": "High. Keep algorithm/provider selection contract separate from native browser/Node provider acquisition.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Resolves secure Web Crypto providers and exposes capability helpers while delegating cryptographic primitives to the host/provider.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -8322,7 +8364,14 @@
           "summary": "Resolves an explicitly supplied or host Web Crypto provider and exposes capability helpers; it does not implement cryptographic primitives.",
           "confidence": "High. Keep algorithm/provider selection contract separate from native browser/Node provider acquisition."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/crypto.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "Preserve the explicit shared/domain or host-provider responsibility and CJS/ESM parity."
     },
     {
       "path": "src/util/crypto.mjs",
@@ -8330,7 +8379,25 @@
       "bytes": 5738,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Resolves secure Web Crypto providers and exposes capability helpers while delegating cryptographic primitives to the host/provider.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/crypto.cjs",
+        "src/util/crypto.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CJS implementation by scripts/generate-esm.cjs.",
+      "note": "Ownership follows the reviewed canonical CJS implementation."
     },
     {
       "path": "src/util/date.cjs",
@@ -8386,7 +8453,24 @@
       "bytes": 674,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides the CrossJS public lifecycle wrapper for the internalized BigEasy Destructible coordinator.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/destructible.cjs",
+        "src/util/bigeasy/destructible/destructible.cjs",
+        "src/util/bigeasy/LICENSE",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "CommonJS compatibility wrapper over the reviewed BigEasy source closure.",
+      "note": "Third-party source ownership remains recorded separately; this wrapper is a shared lifecycle facade."
     },
     {
       "path": "src/util/destructible.mjs",
@@ -8394,7 +8478,23 @@
       "bytes": 270,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides the Node-only ESM lifecycle wrapper over the CommonJS Destructible implementation.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/destructible.mjs",
+        "src/util/destructible.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained ESM bridge using node:module createRequire; not generated by generate-esm.cjs.",
+      "note": "Node-only shared utility entrypoint; browser conditional behavior must remain explicit."
     },
     {
       "path": "src/util/dtype.cjs",
@@ -8498,7 +8598,23 @@
       "bytes": 7691,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides the generated public utility export-to-module map used by the lazy CommonJS aggregator.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/export-map.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/index.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated metadata from scripts/generate-util-export-map.cjs.",
+      "note": "Treat as generated API metadata, not an independent implementation."
     },
     {
       "path": "src/util/function.cjs",
@@ -8703,7 +8819,26 @@
       "bytes": 4376,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides the browser-conditioned ESM utility namespace, substituting browser-safe random and protobuf providers while aggregating shared utilities.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/index.cjs",
+        "src/util/index-browser.mjs",
+        "src/util/random-browser.mjs",
+        "src/util/protobufjs.browser.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Generated browser-specific ESM aggregate from the utility CommonJS entry by the repository's ESM generator.",
+      "note": "Browser provider substitutions are explicit; do not infer Node-only utility modules are browser-safe."
     },
     {
       "path": "src/util/index.cjs",
@@ -8711,7 +8846,25 @@
       "bytes": 729,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides the lazy CommonJS public utility namespace using export-map.cjs and per-module require caching.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/index.cjs",
+        "src/util/export-map.cjs",
+        "src/util/modules.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS utility aggregator; adjacent ESM/browser entries are generated or condition-specific.",
+      "note": "Shared public utility aggregation boundary; module semantics remain in their owning utility modules."
     },
     {
       "path": "src/util/index.mjs",
@@ -8719,7 +8872,24 @@
       "bytes": 5050,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides the generated ESM public utility namespace with static imports and the same export aggregation precedence as index.cjs.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/index.cjs",
+        "src/util/index.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of index.cjs by scripts/generate-esm.cjs.",
+      "note": "Keep CJS/ESM export parity enforced."
     },
     {
       "path": "src/util/io/bzip2.cjs",
@@ -9526,7 +9696,23 @@
       "bytes": 754,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides lazy CommonJS loading of named utility modules with memoized success and retryable failures.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/lazy.cjs",
+        "src/util/modules.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS lazy loader; ESM counterpart is separately maintained.",
+      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries."
     },
     {
       "path": "src/util/lazy.mjs",
@@ -9534,7 +9720,23 @@
       "bytes": 1789,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides lazy ESM loading of named utility modules without evaluating unrelated modules.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/lazy.mjs",
+        "src/util/modules.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained ESM dynamic-import loader; no CJS-to-ESM generator mapping is claimed.",
+      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries."
     },
     {
       "path": "src/util/math.js",
@@ -9542,7 +9744,23 @@
       "bytes": 37437,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides numerical and typed-array helpers for interpolation, FFT, vector operations and model pipelines.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/math.js",
+        "src/util/ml.cjs",
+        "scripts/build-util-vendor.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Canonical numerical source; selected functions are bundled into the Transformers-derived ml.cjs/mjs outputs.",
+      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries."
     },
     {
       "path": "src/util/ml.cjs",
@@ -9550,7 +9768,24 @@
       "bytes": 38189,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Provides the bundled Transformers-derived numerical/ML helper implementation including FFT, similarity, resampling and typed-array operations.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml.cjs",
+        "src/util/math.js",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt"
+      ],
+      "generatedSourceOutputRelationship": "Generated CJS bundle from selected src/util sources by scripts/build-util-vendor.cjs.",
+      "note": "Provisional domain ownership from explicit source responsibility and package aggregation/build boundaries."
     },
     {
       "path": "src/util/ml.mjs",
@@ -9558,7 +9793,24 @@
       "bytes": 36969,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Provides the ESM Transformers-derived ML helper bundle, preserving the selected numerical utility surface.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml.mjs",
+        "src/util/math.js",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM bundle by scripts/build-util-vendor.cjs.",
+      "note": "Provisional domain ownership from explicit source responsibility and package aggregation/build boundaries."
     },
     {
       "path": "src/util/ml/compute.cjs",
@@ -9758,7 +10010,23 @@
       "bytes": 494,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Defines the canonical CommonJS utility aggregation order and module-name allowlist used by lazy loading.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/modules.cjs",
+        "src/util/index.cjs",
+        "src/util/lazy.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained canonical module order metadata.",
+      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries."
     },
     {
       "path": "src/util/nd-array.cjs",
@@ -9912,15 +10180,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Split: foundation optional capability contract, env module resolution",
+      "targetOwnerDecision": "shared",
       "targetLayers": [
-        "foundation",
-        "env"
+        "shared"
       ],
-      "targetLayer": null,
-      "responsibility": "Provides lazy/optional import handling with runtime-dependent resolution behavior.",
-      "confidence": "Medium. This is a key dynamic-loader audit surface; preserve explicit failure semantics and package-boundary restrictions.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "shared",
+      "responsibility": "Implements lazy cached optional-module loading with retryable failures and explicit provider source/error reporting.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -9929,7 +10196,14 @@
           "summary": "Provides lazy/optional import handling with runtime-dependent resolution behavior.",
           "confidence": "Medium. This is a key dynamic-loader audit surface; preserve explicit failure semantics and package-boundary restrictions."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/optional-import.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "Preserve the explicit shared/domain or host-provider responsibility and CJS/ESM parity."
     },
     {
       "path": "src/util/optional-import.mjs",
@@ -9937,7 +10211,25 @@
       "bytes": 1333,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements lazy cached optional-module loading with retryable failures and explicit provider source/error reporting.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/optional-import.cjs",
+        "src/util/optional-import.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CJS implementation by scripts/generate-esm.cjs.",
+      "note": "Ownership follows the reviewed canonical CJS implementation."
     },
     {
       "path": "src/util/packed-rtree.cjs",
@@ -9952,9 +10244,9 @@
         "domain"
       ],
       "targetLayer": "domain",
-      "responsibility": "Implements immutable Hilbert-packed R-tree for static two-dimensional bounding boxes.",
-      "confidence": "High. Keep indexing semantics in domain; review generated/vendor provenance separately.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "responsibility": "Implements an immutable Hilbert-packed R-tree for static two-dimensional bounding boxes.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -9963,7 +10255,14 @@
           "summary": "Implements immutable Hilbert-packed R-tree for static two-dimensional bounding boxes.",
           "confidence": "High. Keep indexing semantics in domain; review generated/vendor provenance separately."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/packed-rtree.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "Preserve the explicit shared/domain or host-provider responsibility and CJS/ESM parity."
     },
     {
       "path": "src/util/packed-rtree.mjs",
@@ -9971,7 +10270,25 @@
       "bytes": 8987,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Implements an immutable Hilbert-packed R-tree for static two-dimensional bounding boxes.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/packed-rtree.cjs",
+        "src/util/packed-rtree.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CJS implementation by scripts/generate-esm.cjs.",
+      "note": "Ownership follows the reviewed canonical CJS implementation."
     },
     {
       "path": "src/util/primitives/index.cjs",
@@ -10851,7 +11168,24 @@
       "bytes": 1647,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides browser/edge random utilities backed by secure Web Crypto random bytes from util.crypto.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/random-browser.mjs",
+        "src/util/crypto.mjs",
+        "src/util/index-browser.mjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Browser-specific provider implementation; not generated from the Node random module.",
+      "note": "Provisional env ownership from explicit source responsibility and package aggregation/build boundaries."
     },
     {
       "path": "src/util/random.cjs",
@@ -10886,7 +11220,24 @@
       "bytes": 8723,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Provides deterministic Mersenne Twister 19937 random generation matching Python's random.Random sequence for reproducible ML/data workflows.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/random.js",
+        "src/util/env.js",
+        "src/util/ml.cjs",
+        "scripts/build-util-vendor.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Canonical deterministic PRNG source; selected code may be bundled into the ML package output.",
+      "note": "Provisional domain ownership from explicit source responsibility and package aggregation/build boundaries."
     },
     {
       "path": "src/util/random.mjs",
@@ -10924,9 +11275,9 @@
         "domain"
       ],
       "targetLayer": "domain",
-      "responsibility": "Implements dynamic two-dimensional R-tree over axis-aligned bounding boxes.",
-      "confidence": "High. 2D bounds only; no CRS behavior implied.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "responsibility": "Implements a dynamic two-dimensional R-tree for axis-aligned bounding boxes.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -10935,7 +11286,14 @@
           "summary": "Implements dynamic two-dimensional R-tree over axis-aligned bounding boxes.",
           "confidence": "High. 2D bounds only; no CRS behavior implied."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/rtree.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
+      "note": "Preserve the explicit shared/domain or host-provider responsibility and CJS/ESM parity."
     },
     {
       "path": "src/util/rtree.mjs",
@@ -10943,7 +11301,25 @@
       "bytes": 11581,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Implements a dynamic two-dimensional R-tree for axis-aligned bounding boxes.",
+      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
+      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/rtree.cjs",
+        "src/util/rtree.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/util"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CJS implementation by scripts/generate-esm.cjs.",
+      "note": "Ownership follows the reviewed canonical CJS implementation."
     },
     {
       "path": "src/util/runtime/compression.cjs",
@@ -19642,6 +20018,15 @@
         "scripts/generate-esm.cjs"
       ],
       "limitations": "Node compatibility implementations sourced from Deno/Node internals are separated from the Deno host bootstrap provider. The Punycode and querystring modules are CrossJS-owned compatibility code. Full semantic conformance and upstream notice review remain separate acceptance checks."
+    },
+    "utilityEntrypointReview": {
+      "reviewed": 25,
+      "owners": {
+        "shared": 14,
+        "domain": 8,
+        "env": 3
+      },
+      "limitations": "This sample covers public utility aggregation, lazy loading, byte/crypto helpers, lifecycle, audio/ML numerical helpers and spatial indexes. Deep per-file dependency and provider semantics remain to be reconciled in the larger util/io, bigeasy and protobufjs trees."
     }
   }
 }
