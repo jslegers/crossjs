@@ -78,13 +78,18 @@ export interface EarthCartesianPosition {
   readonly crs: EarthCRSDefinition;
 }
 
+export type EarthEllipsoidShape =
+  | { readonly kind: 'sphere' }
+  | { readonly kind: 'inverseFlattening'; readonly inverseFlattening: number }
+  | { readonly kind: 'semiMinorAxis'; readonly semiMinorAxis: number };
+
 export interface EarthEllipsoidDefinition {
   readonly id: string;
   readonly name: string;
   readonly semiMajorAxis: number;
   readonly linearUnit: 'metre' | 'kilometre' | 'foot';
-  readonly inverseFlattening?: number;
-  readonly semiMinorAxis?: number;
+  /** Exactly one defining shape is selected by this discriminant. */
+  readonly shape: EarthEllipsoidShape;
 }
 
 export interface EarthEllipsoidParameters {
@@ -99,8 +104,14 @@ export interface EarthEllipsoidParameters {
 
 export type EarthDimensionPolicy =
   | { readonly mode: 'preserve' }
-  | { readonly mode: 'drop'; readonly axes: readonly number[] }
-  | { readonly mode: 'supply'; readonly values: readonly number[] }
+  | { readonly mode: 'drop'; readonly sourceAxes: readonly number[] }
+  | {
+      readonly mode: 'supply';
+      readonly values: readonly {
+        readonly targetAxis: number;
+        readonly value: number;
+      }[];
+    }
   | { readonly mode: 'reject-mismatch' };
 
 export interface EarthTransformAccuracy {
@@ -122,18 +133,30 @@ export interface EarthTransformOptions {
 
 export interface EarthCoordinateTransform {
   readonly definition: EarthTransformDefinition;
+  /** Synchronous scalar transform. Throws a stable Earth geodesy error on failure. */
   transform(coordinate: EarthCoordinateValue): EarthCoordinateValue;
+  /**
+   * Asynchronous all-or-error batch transform. Input order is preserved and no
+   * partial result is returned. Cancellation rejects with EARTH_CANCELLED.
+   */
   transformMany(
     coordinates: readonly EarthCoordinateValue[],
     options?: EarthTransformOptions
   ): Promise<readonly EarthCoordinateValue[]>;
 }
 
+export type EarthProjectionFailureCode =
+  | 'EARTH_INVALID_COORDINATE'
+  | 'EARTH_OUTSIDE_DOMAIN'
+  | 'EARTH_PROJECTION_SINGULARITY'
+  | 'EARTH_NUMERICAL_NON_CONVERGENCE'
+  | 'EARTH_INVERSE_UNAVAILABLE';
+
 export type EarthProjectionResult<T> =
   | { readonly ok: true; readonly value: T }
   | {
       readonly ok: false;
-      readonly reason: 'outside-domain' | 'singularity' | 'non-convergent' | 'invalid-input';
+      readonly code: EarthProjectionFailureCode;
       readonly message?: string;
     };
 
@@ -150,7 +173,8 @@ export interface EarthProjection {
   readonly definition: EarthProjectionDefinition;
   contains(position: EarthGeographicPosition): boolean;
   forward(position: EarthGeographicPosition): EarthProjectionResult<EarthCartesianPosition>;
-  inverseAvailable(): boolean;
+  /** Must equal definition.inverseAvailable. */
+  readonly hasInverse: boolean;
   inverse(position: EarthCartesianPosition): EarthProjectionResult<EarthGeographicPosition>;
 }
 
@@ -167,6 +191,20 @@ export interface EarthEllipsoidRegistry {
   register(definition: EarthEllipsoidDefinition): () => void;
   parameters(id: string): EarthEllipsoidParameters;
   list(): readonly EarthEllipsoidDefinition[];
+}
+
+export interface EarthGeodesyError extends Error {
+  readonly code:
+    | EarthProjectionFailureCode
+    | 'EARTH_INVALID_CRS'
+    | 'EARTH_UNKNOWN_CRS'
+    | 'EARTH_UNSUPPORTED_TRANSFORM'
+    | 'EARTH_DIMENSION_MISMATCH'
+    | 'EARTH_CANCELLED'
+    | 'EARTH_INVALID_ELLIPSOID';
+  readonly component: 'core' | 'geodesy';
+  readonly operation?: string;
+  readonly details?: Readonly<Record<string, unknown>>;
 }
 
 export interface EarthCoreContract {
