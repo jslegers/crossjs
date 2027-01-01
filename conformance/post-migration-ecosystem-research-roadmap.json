@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "id": "ECO-POST-001",
+  "title": "Post-migration ecosystem research and interoperability roadmap",
+  "status": "planned",
+  "start_after": "ARCH-MIG-014",
+  "integration": {
+    "branch": "dev/architecture-audit-quality",
+    "pull_request": 197,
+    "policy": "one shared development branch and one open development PR"
+  },
+  "purpose": "Evidence-led post-migration research into selected geospatial, numerical, data, ML and integration ecosystems. Reference-only; no source copying, dependency addition, parity promise or implementation commitment.",
+  "architecture": {
+    "layers": [
+      "env",
+      "compat",
+      "foundation",
+      "domain",
+      "interoperability",
+      "ecosystems"
+    ],
+    "layerless": "shared",
+    "dependency_direction": "downward only"
+  },
+  "constraints": [
+    "Must not delay or alter ARCH-MIG-001 through ARCH-MIG-014 acceptance.",
+    "Execution begins only after ARCH-MIG-014 is complete and human–AI production-readiness review agrees migration is finished.",
+    "No implementation, source relocation, new public API, provider or dependency is authorized by this roadmap.",
+    "Physics remains a separate post-migration roadmap.",
+    "RAPIDS-informed work remains separately governed; reuse evidence without duplication.",
+    "Inventory individual developer portfolios before relevance filtering."
+  ],
+  "targets": [
+    {
+      "name": "CesiumGS",
+      "url": "https://github.com/CesiumGS",
+      "focus": [
+        "CesiumJS",
+        "Cesium Native",
+        "3D Tiles",
+        "geospatial formats",
+        "math/geometry ownership",
+        "streaming",
+        "async execution",
+        "JS/C++ portability"
+      ]
+    },
+    {
+      "name": "TensorFlow",
+      "url": "https://github.com/tensorflow",
+      "focus": [
+        "TensorFlow core",
+        "TensorFlow.js",
+        "tensor semantics",
+        "CPU/WebGL/WASM/WebGPU/Node backends",
+        "model conversion",
+        "device abstraction",
+        "interoperability"
+      ]
+    },
+    {
+      "name": "mljs",
+      "url": "https://github.com/mljs",
+      "focus": [
+        "organization repository inventory",
+        "matrix/PCA/ML",
+        "optimization",
+        "signal processing",
+        "browser/Node modularity",
+        "maintenance"
+      ]
+    },
+    {
+      "name": "Eduardo Leão",
+      "url": "https://github.com/eduardoleao052",
+      "focus": [
+        "complete public repository inventory first",
+        "relevance filtering",
+        "architecture and portability examples"
+      ]
+    },
+    {
+      "name": "Felipe Carrillo",
+      "url": "https://github.com/felipecarrillo100?tab=repositories",
+      "focus": [
+        "complete public repository inventory first",
+        "wrappers and platform bridges",
+        "React/UI integration",
+        "standards-based data and symbols"
+      ]
+    },
+    {
+      "name": "luciadria-react-app",
+      "url": "https://github.com/jslegers/luciadria-react-app",
+      "focus": [
+        "source and declarations",
+        "React integration",
+        "dependency/build setup",
+        "runtime compatibility assumptions"
+      ]
+    },
+    {
+      "name": "Hugging Face",
+      "url": "https://github.com/huggingface",
+      "focus": [
+        "full public org inventory",
+        "Transformers and Transformers.js",
+        "Diffusers",
+        "Datasets",
+        "Tokenizers",
+        "Safetensors",
+        "Hub and Xet",
+        "Accelerate",
+        "Optimum",
+        "PEFT",
+        "Kernels",
+        "inference providers",
+        "evaluation",
+        "serving",
+        "Spaces/Gradio",
+        "CI/docs/security/provenance"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "ECO-POST-001",
+      "title": "Establish target inventory and evidence register",
+      "depends_on": [
+        "ARCH-MIG-014"
+      ],
+      "acceptance": [
+        "Inventory repositories and record pinned refs, languages, licenses, maintenance, build/release systems and runtime targets.",
+        "Filter individual portfolios by evidenced relevance.",
+        "Record inclusion/exclusion rationale and source links."
+      ]
+    },
+    {
+      "id": "ECO-POST-002",
+      "title": "Complete target-specific architecture and portability audits",
+      "depends_on": [
+        "ECO-POST-001"
+      ],
+      "acceptance": [
+        "Map public responsibilities, module boundaries, platform support, dependencies, provider semantics, lifecycle, failure modes, CI, tests, docs, security and licenses.",
+        "Separate verified behavior from claims and unknowns."
+      ]
+    },
+    {
+      "id": "ECO-POST-003",
+      "title": "Cross-target contract and interoperability synthesis",
+      "depends_on": [
+        "ECO-POST-002"
+      ],
+      "acceptance": [
+        "Produce capability matrices and candidate contracts for arrays, tensors, tables, geometry/CRS, artifacts, datasets, tokenization, execution, memory, streaming, serialization and errors.",
+        "Preserve meaningful semantic differences."
+      ]
+    },
+    {
+      "id": "ECO-POST-004",
+      "title": "Map findings onto CrossJS layers and resolve architectural choices",
+      "depends_on": [
+        "ECO-POST-003"
+      ],
+      "acceptance": [
+        "Assign each finding to a layer and record adopt/adapt/reject decisions with evidence, trade-offs and risks.",
+        "Preserve independent internals, JS baseline and optional-provider policy."
+      ]
+    },
+    {
+      "id": "ECO-POST-005",
+      "title": "Produce prioritized domain/ecosystem roadmaps",
+      "depends_on": [
+        "ECO-POST-004"
+      ],
+      "acceptance": [
+        "Create independent proposals with scope, contracts, milestones, conformance, benchmarks, provenance, risks and acceptance criteria.",
+        "No implementation implied."
+      ]
+    },
+    {
+      "id": "ECO-POST-006",
+      "title": "Human–AI review and research closeout",
+      "depends_on": [
+        "ECO-POST-005"
+      ],
+      "acceptance": [
+        "Resolve or defer conflicts and unknowns; validate sources and limitations.",
+        "Require explicit human approval before implementation work is registered."
+      ]
+    }
+  ],
+  "huggingface_review_dimensions": [
+    "Model and dataset repository contracts, immutable revisions, provenance, cards and access controls",
+    "Large artifact storage, Git LFS compatibility, Xet chunking/deduplication, resumable transfer, cache and integrity",
+    "Arrow/Parquet, tokenizer assets, tensor layout/dtype, Safetensors, sharding and conversion loss",
+    "Model/task APIs, preprocessing, tokenization, multimodal inputs, generation and streaming",
+    "CPU/GPU/accelerator execution, provider capabilities, export/compilation, batching, memory and fallback",
+    "Python/JavaScript/browser/Node/WASM/mobile/edge/native portability",
+    "Safe loading, serialization security, remote code opt-ins, supply chain, licenses and data/model restrictions",
+    "Backend conformance, golden fixtures, numerical tolerances, performance, reproducible CI and docs traceability"
+  ],
+  "decision_criteria": [
+    "correctness",
+    "semantic clarity",
+    "portability",
+    "interoperability",
+    "performance including transfer costs",
+    "memory ownership and lifecycle",
+    "layer fit",
+    "extensibility",
+    "maintainability",
+    "security and provenance",
+    "license compatibility",
+    "implementation cost and migration risk",
+    "measurable user value"
+  ],
+  "deliverables": [
+    "repository inventory and evidence register",
+    "individual target audit reports",
+    "machine-readable capability/runtime matrices",
+    "cross-target interoperability contract proposal",
+    "architecture decision records",
+    "prioritized independent implementation roadmaps",
+    "conformance and benchmark proposals",
+    "limitations, risks and unresolved-questions report"
+  ],
+  "registry_note": "Register ECO-POST-001 in docs/ROADMAP-WORK-REGISTRY.json after active documentation/registry claims are released; do not overwrite currently claimed scope."
+}
