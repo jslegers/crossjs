@@ -109,7 +109,7 @@ Visualization should consume the same logical arrays and geometry buffers used b
 
 Rendering APIs remain responsible for graphics resources and synchronization; numerical APIs remain responsible for logical values and operation semantics. Their bridge must make resource lifetime, formats and transfer behavior explicit.
 
-The four layers are cross-cutting responsibilities, not separate packages. They share logical datasets and storage wherever possible; adapters translate ecosystem-specific APIs and semantics onto provider-neutral contracts. Shared implementations belong primarily under `src/util`, with browser- and Node-specific bindings in `src/web` and `src/node`.
+The six layers are cross-cutting responsibilities, not separate packages. They share logical datasets and storage wherever possible; adapters translate ecosystem-specific APIs and semantics onto provider-neutral contracts. The shared root remains layer-independent. Legacy source paths are not normative layer boundaries; module ownership and physical migration are governed by the [core architecture](docs/CORE-ARCHITECTURE.md) and [migration plan](docs/ARCHITECTURE-MIGRATION-PLAN.md).
 
 #### Roadmap and implementation status
 
