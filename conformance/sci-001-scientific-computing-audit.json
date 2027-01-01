@@ -3,7 +3,7 @@
   "id": "SCI-001",
   "title": "Scientific computing foundations and SciPy-family capability audit",
   "status": "first-draft-evidence-backed",
-  "scope": "Audits the current NDArray, numeric dtype/storage, Column, number and random surfaces. Tensor/compute/ML modules are intentionally excluded because they are owned by the parallel ML-001 workstream.",
+  "scope": "Audits NDArray, numeric dtype/storage, Column, general array utilities, scalar number and secure random surfaces. Tensor/Compute and other ML framework internals remain excluded and are owned by ML-001.",
   "principles": [
     "Separate storage and array-layout contracts from numerical algorithm semantics.",
     "Treat dtype promotion, precision, overflow and reduction behavior as observable compatibility semantics.",
@@ -93,6 +93,41 @@
       }
     },
     {
+      "id": "array-utilities",
+      "paths": [
+        "src/util/array.cjs",
+        "src/util/array.mjs"
+      ],
+      "implemented": [
+        "Generic array/iterable helpers including groupBy, zip, zipToObject, first/last, unique, compact, chunkBy, flatten/flatMap, sortBy, selection, movement, mapping, filtering and lookup.",
+        "Basic descriptive statistics over arrays and typed arrays: sum, mean, min, max, median, mode, variance and standardDeviation.",
+        "Normalization/rescaling and sequence generation helpers.",
+        "XY helpers for validation, sorting, uniqueness, closest/filter/max and covariance.",
+        "ECMAScript Array proposal algorithms exposed through an internal __polyfillMethods bridge reused by compat installers."
+      ],
+      "limits": [
+        "The module mixes generic array utilities, numerical/statistical helpers and ECMAScript compatibility algorithms in one public source file.",
+        "It contains no FFT/Fourier, convolution or spectral transform implementation; no such module or symbol was found in the audited src/util/array or src/util/ml source paths.",
+        "Statistics are a small eager array helper subset, not a SciPy.stats distribution or hypothesis-testing suite.",
+        "The internal __polyfillMethods bridge is a compatibility seam and should not force compat to depend on domain statistical helpers.",
+        "No dedicated FFT or broad numerical algorithm test suite is present."
+      ],
+      "architecture_candidates": {
+        "shared": [
+          "pure generic array/iterable helpers with no numerical/domain assumptions"
+        ],
+        "compat": [
+          "ECMAScript Array proposal algorithms and their internal polyfill bridge"
+        ],
+        "domain": [
+          "statistical, normalization and XY/numerical helpers"
+        ],
+        "package_entry": [
+          "preserve the existing public util/array subpath as a facade over separated implementations"
+        ]
+      }
+    },
+    {
       "id": "number-utilities",
       "paths": [
         "src/util/number.cjs",
@@ -167,6 +202,23 @@
           "null/missing distinctions",
           "read-only and shared storage views"
         ]
+      },
+      {
+        "path": "test/util/array-ml-dojo.test.mjs",
+        "coverage": [
+          "array/typed-array statistics including variance and standard deviation",
+          "normalization, rescaling and sequence generation",
+          "array-like adapters and callback context",
+          "aligned XY helpers and stable ordering"
+        ]
+      },
+      {
+        "path": "test/util/array-es-implementations.test.mjs",
+        "coverage": [
+          "non-mutating Array proposal methods",
+          "sparse-array and receiver semantics",
+          "ES installers and Web facade reuse of shared algorithms"
+        ]
       }
     ],
     "missing_test_coverage": [
@@ -202,7 +254,7 @@
     },
     {
       "target": "SciPy stats",
-      "fit": "Basic sum/average/median and NDArray sum/mean/min/max exist; distributions, statistical tests, variance, covariance and broader descriptive statistics are absent."
+      "fit": "Basic sum/mean/min/max/median/mode/variance/standardDeviation and XY covariance helpers exist in src/util/array; distributions, statistical tests and broader probability/statistics APIs are absent."
     },
     {
       "target": "SciPy integrate / optimize / linalg",
@@ -218,7 +270,8 @@
     "How are complex numbers represented if a NumPy/SciPy complex subset is prioritized?",
     "How are host/shared storage domains separated from CPU/GPU/WebGPU/WASM execution providers?",
     "What is the seedable PRNG and reproducibility contract for numerical random generation?",
-    "Which SciPy families are selected by actual GIS/ML workflows, and what differential fixtures will define compatibility?"
+    "Which SciPy families are selected by actual GIS/ML workflows, and what differential fixtures will define compatibility?",
+    "How should the mixed src/util/array module split generic helpers (shared), ECMAScript proposal algorithms (compat) and numerical/statistical helpers (domain) while preserving the public util/array subpath?"
   ],
   "migration_recommendations": [
     "Treat DATA-001 dtype and DATA-002 shape/indexing audits as prerequisite foundation evidence.",
@@ -227,7 +280,8 @@
     "Create SciPy profiles per submodule with pinned reference versions and differential tests; do not claim suite-wide parity.",
     "Implement missing algorithm families as independent pure-JavaScript candidates first; if multiple implementations are plausible, compare smoke correctness, interoperability and benchmarks before selecting.",
     "Do not conflate the secure identifier random utility with a numerical random API.",
-    "Do not relocate source until the top-down contracts and the bottom-up array/tensor/table audits converge."
+    "Do not relocate source until the top-down contracts and the bottom-up array/tensor/table audits converge.",
+    "Split mixed array utilities by responsibility: generic pure helpers to shared, ECMAScript Array algorithms to compat, and numerical/statistical/XY operations to domain; preserve the existing public subpath through a compatibility barrel."
   ],
   "evidence_paths": [
     "src/util/nd-array.cjs",
@@ -247,6 +301,10 @@
     "test/util/storage-column.test.mjs",
     "docs/DATA-001-DTYPE-AUDIT.md",
     "docs/DATA-002-SHAPE-INDEXING-AUDIT.md",
-    "package.json"
+    "package.json",
+    "src/util/array.cjs",
+    "src/util/array.mjs",
+    "test/util/array-ml-dojo.test.mjs",
+    "test/util/array-es-implementations.test.mjs"
   ]
 }
