@@ -63,7 +63,7 @@ jobs:
                 'This pull request is automatically created when the shared development branch receives new work and no development PR is currently open.',
                 '',
                 'Review the current CI and test status before merging. Humans may merge this PR into `main` at their discretion; subsequent pushes will open a fresh PR.'
-              ].join('\\n')
+              ].join('\n')
             });
 
             core.info('Created development PR #' + pull.number + ': ' + pull.html_url);
