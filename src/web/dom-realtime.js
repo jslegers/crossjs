@@ -10,7 +10,7 @@
  * @publicApi
  */
 
-const REALDOM_MODULE = '../../vendor/node_modules/@webqit/realdom/src/index.js';
+const REALDOM_MODULE = './vendor/@webqit/realdom/src/index.js';
 
 /**
  * Reports whether the target has the real DOM primitives required by RealDOM.
@@ -37,7 +37,7 @@ export function realDOMSupport(target = globalThis) {
 }
 
 /**
- * Loads the internalized RealDOM module without initializing it.
+ * Loads the source-internalized RealDOM module without initializing it.
  * The optional importer exists for deterministic tests and custom bundlers.
  *
  * @function loadRealDOM
@@ -48,7 +48,7 @@ export async function loadRealDOM(options = {}) {
   const importer = options.importer || ((specifier) => import(specifier));
   const module = await importer(REALDOM_MODULE);
   if (typeof module?.default !== 'function') {
-    throw new TypeError('The internalized RealDOM module has no initializer');
+    throw new TypeError('The internalized RealDOM source module has no initializer');
   }
   return module;
 }
