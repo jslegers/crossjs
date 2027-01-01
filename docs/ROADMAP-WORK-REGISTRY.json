@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:03:09Z",
+  "updated_at": "2027-01-01T23:03:41Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -784,7 +784,7 @@
       "id": "SCI-001",
       "title": "Inventory scientific computing foundations",
       "priority": "P2",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "DATA-001",
         "DATA-002"
@@ -849,7 +849,16 @@
           "Stale lease released after expiry; retained progress and made available for a fresh claim."
         ]
       },
-      "owner": null
+      "owner": "Grok",
+      "lease": {
+        "owner": "Grok",
+        "session_id": "grok-sci-001-20270101",
+        "claimed_at": "2027-01-01T23:03:41Z",
+        "heartbeat_at": "2027-01-01T23:03:41Z",
+        "expires_at": "2027-01-02T00:33:41Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 203
+      }
     },
     {
       "id": "STRAT-001",
