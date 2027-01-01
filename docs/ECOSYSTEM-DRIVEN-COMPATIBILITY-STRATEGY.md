@@ -450,7 +450,7 @@ The recommended initial sequence is:
 2. Define the common target-record schema, scoring rubric and evidence provenance format.
 3. Build the first ecosystem landscape across GIS, data science, ML, visualization and data infrastructure.
 4. Select an initial top-five shortlist per category, expanding only where evidence justifies it.
-5. Build compatibility profiles for the highest-leverage targets, beginning with NumPy, pandas, CesiumJS, LuciadRIA and key ML/visualization ecosystems.
+5. Build compatibility profiles for the highest-leverage targets, beginning with NumPy, pandas, CesiumJS and key ML/visualization ecosystems.
 6. Create API/behavior inventories and contract coverage maps for those targets.
 7. Continue the primitive and bottom-up audit in parallel, but keep primitive decisions provisional until they are tested against top-down requirements.
 8. Reconcile the first shared data, compute and geospatial middle layers and record ADRs.
@@ -466,3 +466,18 @@ CrossJS succeeds when users can adopt familiar interfaces with minimal migration
 The guiding rule is:
 
 **Match what users can observe. Independently engineer everything they cannot—and never sacrifice correctness or interoperability merely to imitate an upstream implementation.**
+
+
+## 15. Evidence-backed ecosystem compatibility contracts
+
+The proposed [ecosystem compatibility contract](ECOSYSTEM-COMPATIBILITY-CONTRACT.md) refines Gate G2 into a version- and platform-scoped profile: target baseline, included/excluded public surface, layer and semantic ownership, upstream API/type mappings, atomic compatibility claims, reproducible conformance cases, evidence and implementation provenance. Its machine-readable adoption record is [`conformance/ecosystem-compatibility-contract.json`](../conformance/ecosystem-compatibility-contract.json).
+
+A compatibility claim is not established by an API name, TypeScript declaration, package installation, source resemblance or architecture document. Record observable inputs, calls, outputs/errors and side effects; distinguish official documentation, source review, black-box observations, CrossJS tests, design decisions, license review and benchmarks. Keep profile status separate from per-claim verification. Unverified behavior is not a pass.
+
+The contract follows the normative six-layer ownership model: ecosystem facades in `ecosystems`, canonical semantics in `domain`, formats and bridges in `interoperability`, and runtime/hardware providers in `env`. No external JavaScript production dependency is permitted. Source reuse is evaluated per component with file-level license, provenance, notice, integrity, dependency and architectural-fit evidence.
+
+The [adoption roadmap](ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md) proposes schema/validator hardening, documentation registration, a pinned RAPIDS/cuDF profile, a narrow CPU-side cuDF/Arrow conformance slice, later cross-domain composition, and only then optional provider evaluation. This sequence is an addendum, not a second work registry; the shared work registry remains authoritative for ownership, leases and status.
+
+The draft's multi-domain vector-to-inference workflow remains a useful eventual integration test, but is deferred as the first conformance pilot because it couples too many upstream contracts. Begin with a narrow target-specific slice and compose it after the constituent semantics are independently evidenced. The RAPIDS candidate scores remain low-confidence local research signals, not an ecosystem-wide ranking.
+
+The proposal remains provisional until its runtime validator is hardened, its TypeScript contract is compiled with pinned tooling, its generated publication is registered, and target-specific conformance evidence exists. These gates do not change the existing release or maintainer-approval requirements.
