@@ -186,5 +186,25 @@
     "failOnSharedDependency": false,
     "failOnUnclassified": false,
     "failOnVendorReview": false
-  }
+  },
+  "computedLoaderMappings": [
+    {
+      "from": "src/web/http-adapters.js",
+      "expression": "undiciSpecifier",
+      "to": "vendor/node_modules/undici/index.js",
+      "kind": "computed-dynamic-import",
+      "evidence": "manual-source-inspection",
+      "reason": "The module defines undiciSpecifier as ../../vendor/node_modules/undici/index.js and passes it to import()."
+    }
+  ],
+  "packageImportOverrides": [
+    {
+      "fromPrefix": "src/util/io/gltf/upstream/",
+      "package": "@cesium/core",
+      "resolution": "build-time-alias-to-local-source",
+      "resolvedTo": "src/util/io/gltf/core.mjs",
+      "buildScript": "scripts/build-gltf.mjs",
+      "evidence": "The esbuild aliasCore plugin resolves @cesium/core to the local CrossJS compatibility subset before generating CJS/ESM bundles."
+    }
+  ]
 }
