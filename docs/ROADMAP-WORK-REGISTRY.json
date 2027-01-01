@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:20:00.000Z",
+  "updated_at": "2027-01-01T04:25:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -84,8 +84,8 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-ts022-20270101-0410",
         "claimed_at": "2027-01-01T04:10:00.000Z",
-        "heartbeat_at": "2027-01-01T04:10:00.000Z",
-        "expires_at": "2027-01-01T05:40:00.000Z",
+        "heartbeat_at": "2027-01-01T04:25:00.000Z",
+        "expires_at": "2027-01-01T05:55:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
@@ -102,7 +102,8 @@
           "Root runtime comparison confirms CommonJS-only lazy Web helpers loadWeb(), installWeb() and ensureWeb() are not declared on the shared root type; ESM instead exports the Web namespace and named Web helpers. TS-024 owns the conditional declaration/runtime parity decision.",
           "Root uninstall() differs: CommonJS returns undefined while ESM returns { removed: [] }. The current shared declaration is void, which is compatible with ignoring the ESM result but under-describes it; preserve the distinction for TS-024.",
           "Series arithmetic runtime uses native JavaScript operators over generic values, while declarations currently constrain Series operands to Series<number> and return Series<number>. BigInt and string cases require the TS-025 operand/result matrix before changing the declaration.",
-          "types/web.d.ts contains broad any-based interoperability signatures; this is a policy and targeted-safety audit item for TS-023, not grounds for blanket replacement."
+          "types/web.d.ts contains broad any-based interoperability signatures; this is a policy and targeted-safety audit item for TS-023, not grounds for blanket replacement.",
+          "F-ARCH-025: NDArray.reverse(axis = 0) is present in runtime but absent from types/util.d.ts. Added reverse(axis?: number): NDArray and a positive TypeScript fixture; existing runtime tests already cover negative-stride reverse views and shared storage."
         ],
         "changed_paths": [
           "types/index.d.ts",
@@ -111,9 +112,13 @@
           "conformance/typescript-contracts/util.mts",
           "scripts/test-typescript-contracts.cjs",
           "test/lazy-root.test.cjs",
-          "test/util/series.test.mjs"
+          "test/util/series.test.mjs",
+          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+          "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+          "docs/TEST-RUN-LEDGER.md",
+          "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "The root capabilities and Series dtype-option changes were included in exact-head full CI run 53077539924 and API accuracy run 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. This pass used GitHub source inspection only; no local commands were executed. Runtime and declaration differences that require separate contract decisions are assigned to TS-023/024/025.",
+        "verification": "Root capabilities and Series dtype-option corrections passed exact-head full CI run 53077539924 and API accuracy run 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. F-ARCH-025 declaration and fixture changes are newer and pending exact-head CI. Source/docs were fetched back and inspected; no local commands were executed.",
         "remaining": [
           "Finish source-to-declaration mapping for remaining public root and utility signatures not covered by TS-023/024/025.",
           "Add or refine positive/negative fixtures for any additional confirmed signature gaps.",
