@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:48:00.000Z",
+  "updated_at": "2027-01-01T18:43:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1139,7 +1139,7 @@
       "id": "ARCH-MIG-003",
       "title": "Audit JavaScript internalization and non-JavaScript providers",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "ARCH-MIG-001",
         "GRAPH-001"
@@ -1157,7 +1157,19 @@
         "Every vendored JS source is classified as dev-only staging, internalized first-party code or policy violation.",
         "Every native dependency is optional and classified as impossible-in-JS or performance accelerator with fallback where required.",
         "Binary/source distribution, integrity, platform and security posture are recorded."
-      ]
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-archmig003-20270101-1843",
+        "claimed_at": "2027-01-01T18:43:00.000Z",
+        "heartbeat_at": "2027-01-01T18:43:00.000Z",
+        "expires_at": "2027-01-01T20:13:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197
+      },
+      "progress": {
+        "summary": "Claimed for the next migration pass. Scope is limited to dependency provenance, runtime reachability, staged-vendor boundaries and non-JavaScript provider policy; no source relocation or production dependency changes will occur before evidence and tests justify them."
+      }
     },
     {
       "id": "ARCH-MIG-004",
