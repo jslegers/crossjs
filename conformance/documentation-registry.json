@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:31:53.247Z",
+  "updated_at": "2027-01-02T00:58:00Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -793,7 +793,14 @@
         "conformance/earth/geometry-contracts.d.ts",
         "conformance/earth/geometry-decisions.json",
         "conformance/earth/scene-terrain-decisions.json",
-        "scripts/test-earth-typescript-contracts.cjs"
+        "scripts/test-earth-typescript-contracts.cjs",
+        "conformance/earth/ecosystem-interoperability-contracts.d.ts",
+        "conformance/earth/ecosystem-interoperability-contracts.mts",
+        "conformance/earth/scene-terrain-contracts.d.ts",
+        "conformance/earth/scene-terrain-contracts.mts",
+        "conformance/earth/ecosystem-adapter-profiles.d.ts",
+        "conformance/earth/tessellation-contracts.d.ts",
+        "conformance/earth/spatial-contracts.d.ts"
       ],
       "output_paths": [
         "docs/EARTH-*-CONTRACTS.md",
@@ -804,7 +811,10 @@
         "Documentation inventory coverage",
         "node scripts/test-earth-typescript-contracts.cjs",
         "JSON parse validation for conformance/earth/*.json",
-        "Strict TypeScript declaration and usage check for Earth discretization contracts"
+        "Strict TypeScript declaration and usage check for Earth discretization contracts",
+        "node scripts/test-earth-ecosystem-contracts.cjs",
+        "node scripts/test-earth-scene-terrain-contracts.cjs",
+        "node scripts/test-earth-adapter-profiles.cjs"
       ],
       "update_trigger": "Review when Earth component boundaries, TypeScript contracts, accepted decisions or implementation status change."
     }
