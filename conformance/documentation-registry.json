@@ -195,7 +195,7 @@
       "title": "ECMAScript and Web-platform compatibility inventories",
       "authority": "source_and_generated_inventory",
       "source_paths": [
-        "conformance/compatibility.json",
+        "conformance/compatibility-targets.json",
         "conformance/**",
         "src/es/**",
         "src/web/**",
