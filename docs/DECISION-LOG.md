@@ -243,3 +243,13 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Consequences: setItem/removeItem/clear remain synchronous mutations; writes are queued in mutation order; callers can await flush; persistence failures are surfaced by flush; memory storage has a no-op flush.
 - Revisit when: storage persistence is replaced by a transactional/atomic backend or a broader durability contract is defined.
 - Evidence: Node 18 first-attempt failure in CI run 53158201820 and inspection of src/web/storage-persist.js.
+
+
+## DEC-ARCH-001 — Normative layered core architecture and AI-first research mission
+- Status: accepted.
+- Decision: adopt the six-layer logical architecture `env` → `compat` → `foundation` → `domain` → `interoperability` → `ecosystems`, plus a layerless `shared` root. Native components from any language belong in `compat`; environment/hardware/OS/runtime providers and binaries belong in `env`. External JavaScript production dependencies are prohibited; non-JavaScript dependencies are permitted only as optional impossible-in-JavaScript capabilities or significant accelerators with a complete pure-JavaScript fallback. CrossJS is both an enterprise-quality library and a research project into safe ChatGPT-first development through GitHub integration with minimal routine human involvement.
+- Motivation: establish one coherent architecture for all roadmap milestones while improving both product quality and the repeatability of AI-first engineering.
+- Alternatives: retain the earlier four-component model; place hardware providers in compatibility; permit third-party JavaScript runtime dependencies; optimize automation without quality constraints; allow unrestricted shared dependencies.
+- Evidence: maintainer-approved architecture discussion; `docs/CORE-ARCHITECTURE.md`; `docs/CHATGPT-CORE-ARCHITECTURE.md`; `conformance/core-architecture.json`; `docs/AI-FIRST-DEVELOPMENT-RESEARCH.md`.
+- Consequences: every milestone records layer ownership, dependency direction, provider/dependency eligibility, compatibility and evidence. Architectural changes follow the synchronized top-down/bottom-up evolution protocol. Source migration requires inventory and an incremental plan. JavaScript production code is internalized; non-JavaScript providers are optional and provenance-controlled. AI workflow experiments measure throughput and human involvement without weakening correctness, security or evidence.
+- Revisit when: implementation evidence shows a layer boundary prevents a materially better design; runtime/hardware/distribution constraints invalidate dependency assumptions; measured workflow evidence supports changing the AI-first operating model; or the maintainer explicitly revises project mission or invariants.

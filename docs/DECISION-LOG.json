@@ -607,6 +607,41 @@
         "CI run 53158201820 Node 18 first-attempt persistence timeout",
         "src/web/storage-persist.js unawaited independent fs.writeFile calls"
       ]
+    },
+    {
+      "id": "DEC-ARCH-001",
+      "title": "Normative layered core architecture and AI-first research mission",
+      "status": "accepted",
+      "decision": "Adopt the six-layer env → compat → foundation → domain → interoperability → ecosystems logical architecture plus a layerless shared root. Include native components from any language in compat; place hardware/OS/runtime-specific providers and binaries in env. Prohibit external JavaScript production dependencies and permit only optional non-JavaScript dependencies for impossible-in-JavaScript capabilities or significant acceleration with a complete pure-JavaScript fallback. Treat CrossJS as both an enterprise-quality library and an empirical research project into safe ChatGPT-first development through GitHub integration with minimal routine human involvement.",
+      "motivation": "Provide coherent responsibility and dependency boundaries for all roadmap work while optimizing both software quality and the development process itself.",
+      "alternatives": [
+        "Retain the earlier four-component es/node/web/util conceptual model",
+        "Treat hardware and native providers as part of language compatibility",
+        "Permit general third-party JavaScript production dependencies",
+        "Optimize AI automation for speed without a quality/evidence constraint",
+        "Use a layerless shared root with no dependency restrictions"
+      ],
+      "evidence": [
+        "Maintainer direction in the architecture discussion and explicit request to document the resulting architecture as the core for every roadmap milestone",
+        "docs/CORE-ARCHITECTURE.md",
+        "docs/CHATGPT-CORE-ARCHITECTURE.md",
+        "conformance/core-architecture.json",
+        "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
+      ],
+      "consequences": [
+        "Every roadmap milestone must identify affected layers, owning contracts, dependency direction, provider eligibility, compatibility and validation evidence.",
+        "All architectural additions and modifications follow the synchronized top-down/bottom-up RFC and evolution procedure.",
+        "Source-tree migration is not implied; inventory and incremental migration planning are required first.",
+        "Production JavaScript functionality must be internalized; vendor is development-only staging.",
+        "Optional non-JavaScript providers require provenance, licensing, platform and feature-parity records.",
+        "AI-first workflow experiments must measure throughput and human involvement without weakening correctness, security or evidence."
+      ],
+      "revisit_when": [
+        "A concrete implementation or workload demonstrates that a layer boundary prevents a materially better architecture",
+        "New runtime, hardware, language or distribution constraints invalidate a dependency-policy assumption",
+        "Measured AI-first workflow evidence supports a change to the development operating model",
+        "The maintainer explicitly revises the project mission or architectural invariants"
+      ]
     }
   ]
 }
