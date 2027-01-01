@@ -35,14 +35,18 @@
       "review_threads_archived": 1,
       "review_endpoint_prs_not_yet_checked": 0,
       "complete_review_history": true,
-      "review_verification": "Submitted-review endpoints were queried for all 197 archived PRs; only PR #120 returned one submitted review. The complete repository-wide inline review-comment endpoint contains one comment, which belongs to PR #120; its single review thread was fetched directly. No other PR has inline review comments or a review thread at capture."
+      "review_verification": "Submitted-review endpoints were queried for all 197 archived PRs; only PR #120 returned one submitted review. The complete repository-wide inline review-comment endpoint contains one comment, which belongs to PR #120; its single review thread was fetched directly. No other PR has inline review comments or a review thread at capture.",
+      "review_endpoint_inventory_records": 197,
+      "review_endpoint_inventory_unique_prs": 197,
+      "review_endpoint_inventory_complete": true
     },
     "limitations": [
       "Issue comments include both ordinary issue and pull-request conversation comments.",
       "Inline review comments are separate from issue comments and are archived independently.",
       "Submitted pull-request review records and review-thread resolution state require per-PR review inventory; they are not represented by these two global comment endpoints.",
       "This is a point-in-time review snapshot; future reviews/comments must be appended in a later refresh."
-    ]
+    ],
+    "review_inventory_captured_at": "2027-01-01T18:52:29Z"
   },
   "issue_comments": [
     {
