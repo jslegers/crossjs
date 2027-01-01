@@ -16,14 +16,28 @@ Use the generated [API reference](API.md) and [feature registry](../FEATURES.md)
 
 ## Platform and package architecture
 
-CrossJS retains four source-level components:
+The current source tree still uses four legacy implementation directories. They are a historical organization, not the target architecture and must not be interpreted as layer ownership:
 
-| Component | Responsibility | Main source |
+| Legacy source root | Current broad responsibility | Migration interpretation |
 |---|---|---|
-| ECMAScript | ECMAScript compatibility and selected polyfills | `src/es` |
-| Node | Node API adapters, native-first facades and browser fallbacks | `src/node` |
-| Web | Browser and Web-platform APIs | `src/web` |
-| Util | Cross-platform data, numerical, I/O, runtime and domain foundations | `src/util` |
+| `src/es/` | ECMAScript compatibility and selected polyfills | Candidate for `compat`, subject to host/provider splits and per-module review |
+| `src/node/` | Node API adapters, native-first facades and browser fallbacks | Primarily `compat`; host bindings, native providers and platform-specific code may belong in `env` |
+| `src/web/` | Browser and Web-platform APIs | Primarily `compat`; host bindings and hardware/runtime providers may belong in `env` |
+| `src/util/` | Mixed data, numerical, I/O, runtime and domain functionality | Deliberately unclassified until module-level ownership and dependency contracts are established |
+
+The normative target is the six-layer architecture defined in [CORE-ARCHITECTURE.md](CORE-ARCHITECTURE.md):
+
+| Target area | Intended ownership |
+|---|---|
+| `env` | OS, runtime, hardware, native binaries and environment-specific providers |
+| `compat` | Public compatibility surfaces for language/runtime/library ecosystems, including native components from any language |
+| `foundation` | Domain-neutral types, errors, dtype metadata, memory/storage, collections, lifecycle and capabilities |
+| `domain` | CrossJS-owned numerical, array, table, tensor, geometry, geospatial and visualization semantics |
+| `interoperability` | Format, protocol, model and service adapters that translate to/from CrossJS contracts |
+| `ecosystems` | Selected external ecosystem APIs and workflows mapped onto CrossJS-owned contracts |
+| `shared` (layerless) | Small, host-independent utilities and private helpers available to every layer; imports no layer |
+
+These are logical ownership boundaries, not a requirement for separate npm packages. No wholesale source move is implied. The active [architecture migration plan](ARCHITECTURE-MIGRATION-PLAN.md) requires evidence-backed module ownership and contract reconciliation before relocation.
 
 The package has conditional package exports for CommonJS, ESM, browser and type declarations. The root installer is selective and native-first; importing the package does not automatically patch globals. The CommonJS and ESM surfaces are validated separately. See `package.json`, `src/index.cjs`, `src/index.mjs`, `compatibility.json`, and the generated API audit.
 
