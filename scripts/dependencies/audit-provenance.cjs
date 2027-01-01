@@ -74,14 +74,14 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
   for (const [index, record] of packages.entries()) {
     for (const field of ['name', 'version', 'license', 'upstream', 'status', 'notes']) {
       if (typeof record[field] !== 'string' || record[field].trim() === '') {
-        structuralErrors.push(\`vendor/manifest.json packages[\${index}] is missing \${field}\`);
+        structuralErrors.push('vendor/manifest.json packages[' + index + '] is missing ' + field);
       }
     }
     if (!Array.isArray(record.usedBy) && !(record.packageName && /vendored-npm/i.test(record.status || ''))) {
       structuralErrors.push(\`vendor/manifest.json packages[\${index}].usedBy must be an array\`);
     }
     if (record.upstreamCommit !== undefined && !/^[0-9a-f]{40}$/i.test(record.upstreamCommit)) {
-      structuralErrors.push(\`vendor/manifest.json packages[\${index}].upstreamCommit must be a full Git commit SHA\`);
+      structuralErrors.push('vendor/manifest.json packages[' + index + '].upstreamCommit must be a full Git commit SHA');
     }
   }
 
