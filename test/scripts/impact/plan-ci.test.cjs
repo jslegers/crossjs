@@ -260,3 +260,11 @@ test('focused utility selection fails closed for mixed changes and unsupported t
   assert.equal(mixedTests.mode, 'full-matrix');
   assert.ok(mixedTests.executionJobs.includes('node'));
 });
+
+test('source markdown files cannot enter documentation-only mode', () => {
+  const plan = buildPlan(['src/util/README.md'], { catalog, ...impactMetadata });
+  assert.equal(plan.mode, 'full-matrix');
+  assert.equal(plan.safeToNarrow, false);
+  assert.ok(plan.executionJobs.includes('node'));
+  assert.ok(plan.fallback, 'unclassified source markdown must fail closed');
+});
