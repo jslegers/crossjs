@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T23:01:56.345Z",
+  "generatedAt": "2027-01-01T23:03:41.755Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -10,10 +10,10 @@
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Every JS/TS and native implementation source is included in runtimeModules; documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1220,
-    "runtimeModules": 1020,
-    "jsTsModules": 973,
+    "runtimeModules": 1017,
+    "jsTsModules": 970,
     "nativeModules": 47,
-    "supportingArtifacts": 200
+    "supportingArtifacts": 203
   },
   "columns": [
     "path",
@@ -362,7 +362,24 @@
       "bytes": 237329,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "es"
+      "currentRoot": "es",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides the generated core-js 3.51.0 ECMAScript compatibility bundle selected by the CrossJS ES adapter.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/es/core-js.bundle.js",
+        "src/es/core-js.LICENSE",
+        "src/es/core-js.cjs",
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated core-js-builder bundle from core-js 3.51.0 source; wrappers are separate CrossJS modules.",
+      "note": "Third-party MIT bundle; preserve core-js attribution and the explicit opt-in/realm-limited install policy."
     },
     {
       "path": "src/es/core-js.cjs",
@@ -911,7 +928,25 @@
       "bytes": 15383,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "index.cjs"
+      "currentRoot": "index.cjs",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the root CommonJS CrossJS API, feature registry/runtime, capability reporting, explicit installation and version metadata.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/index.cjs",
+        "src/util/runtime/feature-loader.cjs",
+        "src/util/runtime/feature-registry.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS root entrypoint; root ESM entry is maintained separately.",
+      "note": "Foundation public entrypoint; importing must remain side-effect-free and installation opt-in."
     },
     {
       "path": "src/node/assert.cjs",
@@ -1126,14 +1161,6 @@
       ],
       "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
       "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
-    },
-    {
-      "path": "src/node/canvas/build.cjs",
-      "blobSha": "070c034a7939307444aeaa8780814f814b0bab29",
-      "bytes": 1218,
-      "extension": "cjs",
-      "kind": "js-ts",
-      "currentRoot": "node"
     },
     {
       "path": "src/node/canvas/src/Backends.h",
@@ -1902,22 +1929,6 @@
         "src/node/canvas/src/CanvasRenderingContext2d.cc"
       ],
       "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
-    },
-    {
-      "path": "src/node/canvas/util/has_lib.js",
-      "blobSha": "02d709064b41f747331f997bf5c127d079adfbc4",
-      "bytes": 2855,
-      "extension": "js",
-      "kind": "js-ts",
-      "currentRoot": "node"
-    },
-    {
-      "path": "src/node/canvas/util/win_jpeg_lookup.js",
-      "blobSha": "79815f65019e1c6fbc92d84ea3e982c4465cf49e",
-      "bytes": 360,
-      "extension": "js",
-      "kind": "js-ts",
-      "currentRoot": "node"
     },
     {
       "path": "src/node/child_process-browser.cjs",
@@ -17693,7 +17704,24 @@
       "bytes": 25525,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements a dependency-free software Canvas 2D renderer subset for paths, solid fills/strokes, transforms, clipping, pixel data and PNG output.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas-2d.js",
+        "src/web/canvas-color.js",
+        "src/web/canvas-png.js",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "First-party CrossJS renderer implementation.",
+      "note": "Documented subset only: text, images, gradients, patterns, shadows, filters and most compositing are unsupported."
     },
     {
       "path": "src/web/canvas-color.js",
@@ -17701,7 +17729,23 @@
       "bytes": 4773,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements CSS color parsing and serialization for the software Canvas 2D renderer.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas-color.js",
+        "src/web/canvas-2d.js",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "First-party CrossJS Canvas helper.",
+      "note": "Keep color parsing scope aligned with the documented renderer subset."
     },
     {
       "path": "src/web/canvas-png.js",
@@ -17709,7 +17753,23 @@
       "bytes": 2270,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements a synchronous PNG encoder for 8-bit RGBA using CRC-32 and stored DEFLATE blocks.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas-png.js",
+        "src/web/canvas-2d.js",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "First-party CrossJS Canvas helper.",
+      "note": "No third-party compression provider is required by this minimal encoder."
     },
     {
       "path": "src/web/canvas.js",
@@ -17717,7 +17777,25 @@
       "bytes": 5082,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Selects native browser Canvas first, optional Node/Cairo canvas second and the dependency-free software renderer as the final fallback.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas.js",
+        "src/web/canvas/node/index.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/LICENSE",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained host/provider selector; Node provider is loaded lazily through a variable dynamic import.",
+      "note": "Provider selection is capability-based; native Canvas wins and the software renderer is explicitly partial."
     },
     {
       "path": "src/web/canvas/DOMMatrix.js",
@@ -17725,7 +17803,24 @@
       "bytes": 19700,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides the Node Canvas DOMMatrix/DOMPoint implementation used by the native Canvas provider and build-generated browser geometry module.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas/DOMMatrix.js",
+        "src/web/geometry.js",
+        "scripts/build-canvas.cjs",
+        "src/node/canvas/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Canonical node-canvas DOMMatrix source; scripts/build-canvas.cjs emits src/web/geometry.js.",
+      "note": "Upstream node-canvas MIT source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b."
     },
     {
       "path": "src/web/canvas/node/index.js",
@@ -17733,7 +17828,26 @@
       "bytes": 2891,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Aggregates the Node Canvas native bindings, Canvas/Image/context constructors, image loading, font registration and PNG/PDF/JPEG streams.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas/node/index.js",
+        "src/web/canvas/node/index.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/init.cc",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
     },
     {
       "path": "src/web/canvas/node/lib/bindings.js",
@@ -17741,7 +17855,26 @@
       "bytes": 1452,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Loads the platform-prebuilt or locally built Node-API Canvas addon and applies DOM tag/string compatibility patches.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/init.cc",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
     },
     {
       "path": "src/web/canvas/node/lib/canvas.js",
@@ -17749,7 +17882,26 @@
       "bytes": 3264,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides the node-canvas Canvas constructor, 2D context creation, image encoding streams and drawing API facade.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas/node/lib/canvas.js",
+        "src/web/canvas/node/index.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/init.cc",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
     },
     {
       "path": "src/web/canvas/node/lib/context2d.js",
@@ -17757,7 +17909,26 @@
       "bytes": 205,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Exposes the native Cairo/Pango CanvasRenderingContext2D binding through the node-canvas API.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas/node/lib/context2d.js",
+        "src/web/canvas/node/index.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/init.cc",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
     },
     {
       "path": "src/web/canvas/node/lib/DOMMatrix.js",
@@ -17765,7 +17936,26 @@
       "bytes": 19700,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements node-canvas DOMMatrix and DOMPoint geometry classes for native Canvas transforms.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas/node/lib/DOMMatrix.js",
+        "src/web/canvas/node/index.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/init.cc",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
     },
     {
       "path": "src/web/canvas/node/lib/image.js",
@@ -17773,7 +17963,26 @@
       "bytes": 2647,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides node-canvas Image source loading, decoding and error/event behavior over the native image binding.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas/node/lib/image.js",
+        "src/web/canvas/node/index.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/init.cc",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
     },
     {
       "path": "src/web/canvas/node/lib/jpegstream.js",
@@ -17781,7 +17990,26 @@
       "bytes": 874,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Adapts native synchronous JPEG encoding callbacks to a Node Readable stream.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas/node/lib/jpegstream.js",
+        "src/web/canvas/node/index.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/init.cc",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
     },
     {
       "path": "src/web/canvas/node/lib/pattern.js",
@@ -17789,7 +18017,26 @@
       "bytes": 292,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Exposes the native CanvasPattern binding with Canvas-compatible string tagging.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas/node/lib/pattern.js",
+        "src/web/canvas/node/index.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/init.cc",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
     },
     {
       "path": "src/web/canvas/node/lib/pdfstream.js",
@@ -17797,7 +18044,26 @@
       "bytes": 679,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Adapts native PDF surface encoding callbacks to a Node Readable stream.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas/node/lib/pdfstream.js",
+        "src/web/canvas/node/index.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/init.cc",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
     },
     {
       "path": "src/web/canvas/node/lib/pngstream.js",
@@ -17805,7 +18071,26 @@
       "bytes": 940,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Adapts native PNG encoding callbacks and palette validation to a Node Readable stream.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/canvas/node/lib/pngstream.js",
+        "src/web/canvas/node/index.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/init.cc",
+        "test/web/canvas"
+      ],
+      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
     },
     {
       "path": "src/web/cjs/abort.cjs",
@@ -19063,7 +19348,24 @@
       "bytes": 405,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides the legacy Web core-js compatibility entry by delegating ECMAScript polyfills to the ES domain and exposing detect/install/version.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/core-js.cjs",
+        "src/es/core-js.cjs",
+        "src/es/core-js.LICENSE",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS compatibility facade over the ES core-js bundle.",
+      "note": "Web API polyfills are not bundled here; preserve separation between ES compatibility and native-first Web APIs."
     },
     {
       "path": "src/web/core-js.mjs",
@@ -19071,7 +19373,24 @@
       "bytes": 410,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides the ESM legacy Web core-js compatibility entry by delegating ECMAScript polyfills to the ES domain.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/core-js.mjs",
+        "src/es/core-js.mjs",
+        "src/es/core-js.LICENSE",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained ESM compatibility facade over the ES core-js bundle.",
+      "note": "Preserve async install semantics and keep Web APIs outside core-js."
     },
     {
       "path": "src/web/core.js",
@@ -19079,7 +19398,24 @@
       "bytes": 1034,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the lightweight ESM Web core entry aggregating opt-in installers and common pure-JavaScript Web APIs.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/core.js",
+        "src/web/install.js",
+        "src/web/api-manifest.js",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained ESM namespace aggregator.",
+      "note": "Foundation-facing Web entrypoint; importing does not mutate host globals."
     },
     {
       "path": "src/web/custom-elements.js",
@@ -19113,7 +19449,23 @@
       "bytes": 12895,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements a minimal pure-JavaScript DOM Document/Element/Text/Comment/DocumentFragment subset for SSR and tests.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/dom-min.js",
+        "src/web/dom-traversal.js",
+        "test/web/dom"
+      ],
+      "generatedSourceOutputRelationship": "First-party CrossJS implementation informed by linkedom; no upstream code is claimed.",
+      "note": "Not a browser engine: no layout, CSSOM, canvas, WebGL or full HTML parser conformance."
     },
     {
       "path": "src/web/dom-parser.js",
@@ -19147,7 +19499,26 @@
       "bytes": 4632,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides an opt-in reactive DOM adapter over the source-internalized RealDOM 2.1.40 runtime with capability checks, polyfill controls and destroy lifecycle.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/dom-realtime.js",
+        "src/web/vendor/@webqit/realdom/UPSTREAM.json",
+        "src/web/vendor/@webqit/realdom/LICENSE",
+        "src/web/vendor/@webqit/observer/UPSTREAM.json",
+        "src/web/vendor/@webqit/util/UPSTREAM.json",
+        "test/web/dom-realtime.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS adapter over the internalized RealDOM/observer/util source closure.",
+      "note": "RealDOM import is source-local under src/web/vendor/@webqit; no production path to top-level vendor/node_modules remains."
     },
     {
       "path": "src/web/dom-traversal.js",
@@ -19155,7 +19526,23 @@
       "bytes": 2210,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides safe opt-in matches, closest and querySelectorAll compatibility helpers without replacing native DOM implementations.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/dom-traversal.js",
+        "src/web/dom-min.js",
+        "test/web/dom"
+      ],
+      "generatedSourceOutputRelationship": "First-party CrossJS DOM helper.",
+      "note": "Preserve native-first behavior and explicit unsupported-selector errors."
     },
     {
       "path": "src/web/edge/worker.mjs",
@@ -19163,7 +19550,24 @@
       "bytes": 904,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides a minimal Cloudflare/edge Worker fetch-handler smoke entry that installs core Abort, Encoding and Headers primitives and reports host capabilities.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/edge/worker.mjs",
+        "src/web/abort.js",
+        "src/web/encoding.js",
+        "src/web/headers.js"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained edge runtime entrypoint.",
+      "note": "Edge-specific provider entry; do not import the full Node/native provider graph."
     },
     {
       "path": "src/web/encoding.js",
@@ -19197,7 +19601,24 @@
       "bytes": 2659,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Selects native Event and CustomEvent where available and otherwise exposes the internalized event-target-shim Event/EventTarget implementation and helper APIs.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/events.js",
+        "src/web/events/upstream.mjs",
+        "src/web/events/LICENSE",
+        "test/web/events"
+      ],
+      "generatedSourceOutputRelationship": "First-party native-first adapter over event-target-shim@6.0.2.",
+      "note": "Keep EventTarget shim behavior and native Event/CustomEvent selection distinct."
     },
     {
       "path": "src/web/events/upstream.cjs",
@@ -19205,7 +19626,23 @@
       "bytes": 38272,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements the event-target-shim@6.0.2 EventTarget, Event attribute and error/warning handler semantics.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/events/upstream.cjs",
+        "src/web/events.js",
+        "src/web/events/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized event-target-shim@6.0.2 source; CJS and ESM copies are maintained as upstream format variants.",
+      "note": "MIT licensed upstream source; preserve attribution and keep both module formats behaviorally aligned."
     },
     {
       "path": "src/web/events/upstream.mjs",
@@ -19213,7 +19650,23 @@
       "bytes": 38139,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements the event-target-shim@6.0.2 EventTarget, Event attribute and error/warning handler semantics.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/events/upstream.mjs",
+        "src/web/events.js",
+        "src/web/events/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized event-target-shim@6.0.2 source; CJS and ESM copies are maintained as upstream format variants.",
+      "note": "MIT licensed upstream source; preserve attribution and keep both module formats behaviorally aligned."
     },
     {
       "path": "src/web/eventsource.js",
@@ -19328,7 +19781,24 @@
       "bytes": 20029,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides the browser-compatible DOMMatrix and DOMPoint geometry API generated from the node-canvas implementation.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/geometry.js",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "src/node/canvas/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Generated from src/web/canvas/DOMMatrix.js by scripts/build-canvas.cjs.",
+      "note": "Preserve node-canvas MIT attribution and verify browser geometry behavior."
     },
     {
       "path": "src/web/headers.js",
@@ -19389,7 +19859,24 @@
       "bytes": 564,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the CommonJS asynchronous bridge to the native ESM Web API namespace, exposing load/installAll/ensurePlatform.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/index.cjs",
+        "src/web/index.mjs",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge; it returns Promise-based ESM API results.",
+      "note": "Interop contract is asynchronous; do not claim synchronous CommonJS parity."
     },
     {
       "path": "src/web/index.mjs",
@@ -19397,7 +19884,24 @@
       "bytes": 91,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Aggregates the browser-oriented Web API surface from browser-apis.js as the canonical ESM entrypoint.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/index.mjs",
+        "src/web/browser-apis.js",
+        "package.json",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained ESM public namespace aggregator.",
+      "note": "Keep the Web public export map and browser-safe dependency graph synchronized."
     },
     {
       "path": "src/web/indexeddb.js",
@@ -19848,7 +20352,24 @@
       "bytes": 6096,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements opt-in native-first Web API installers and feature reporting for DOM, Canvas, Streams, URLPattern, storage, messaging and observers.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/install.js",
+        "src/web/api-manifest.js",
+        "src/web/core.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "First-party CrossJS Web compatibility installer.",
+      "note": "Importing is side-effect-free; only explicit install calls may mutate the target realm."
     },
     {
       "path": "src/web/internal/storage-write-queue.js",
@@ -19936,7 +20457,24 @@
       "bytes": 2539,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Detects Node runtime and exposes normalized global/constructor adapters for browser-oriented Web polyfill modules.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/node-adapters.js",
+        "src/node/process.mjs",
+        "src/node/worker_threads.mjs",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "First-party Node host adapter.",
+      "note": "Keep Node-specific globals behind this environment boundary."
     },
     {
       "path": "src/web/observers.js",
@@ -20685,7 +21223,23 @@
       "bytes": 772,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements requestAnimationFrame/cancelAnimationFrame fallback using a cancellable approximately 16ms timer.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/request-animation-frame.js",
+        "src/web/install.js",
+        "test/web"
+      ],
+      "generatedSourceOutputRelationship": "First-party CrossJS compatibility fallback.",
+      "note": "Native requestAnimationFrame wins; timer fallback is approximate and not a rendering scheduler."
     },
     {
       "path": "src/web/resolver-cache.js",
@@ -20774,7 +21328,23 @@
       "bytes": 6490,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Implements a minimal WHATWG-inspired ReadableStream/WritableStream/TransformStream subset and queuing strategies.",
+      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
+      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/web/streams-min.js",
+        "src/web/install.js",
+        "test/web/streams"
+      ],
+      "generatedSourceOutputRelationship": "First-party CrossJS minimal stream implementation.",
+      "note": "Prefer platform streams; this is a documented zero-dependency subset, not full Streams Standard parity."
     },
     {
       "path": "src/web/streams.js",
@@ -25490,6 +26060,18 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/node/canvas/build.cjs",
+      "blobSha": "070c034a7939307444aeaa8780814f814b0bab29",
+      "bytes": 1218,
+      "extension": "cjs",
+      "kind": "other",
+      "currentRoot": "node",
+      "artifactRole": "native-build-configuration",
+      "responsibility": "Builds and optionally stages the node-canvas native addon using node-gyp.",
+      "evidenceStatus": "native-build-tooling-role-reviewed",
+      "confidence": "High. These files are invoked by the native build configuration and are not production runtime modules."
+    },
+    {
       "path": "src/node/canvas/LICENSE",
       "blobSha": "0c340fc201b1c86e1b586151ec37b2260207ed53",
       "bytes": 1304,
@@ -25524,6 +26106,30 @@
       "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/node/canvas/util/has_lib.js",
+      "blobSha": "02d709064b41f747331f997bf5c127d079adfbc4",
+      "bytes": 2855,
+      "extension": "js",
+      "kind": "other",
+      "currentRoot": "node",
+      "artifactRole": "native-build-configuration",
+      "responsibility": "Detects system Cairo/Pango/FreeType/PNG/JPEG/GIF/RSVG development libraries for the native Canvas build.",
+      "evidenceStatus": "native-build-tooling-role-reviewed",
+      "confidence": "High. These files are invoked by the native build configuration and are not production runtime modules."
+    },
+    {
+      "path": "src/node/canvas/util/win_jpeg_lookup.js",
+      "blobSha": "79815f65019e1c6fbc92d84ea3e982c4465cf49e",
+      "bytes": 360,
+      "extension": "js",
+      "kind": "other",
+      "currentRoot": "node",
+      "artifactRole": "native-build-configuration",
+      "responsibility": "Locates the Windows libjpeg-turbo installation for the node-canvas native build.",
+      "evidenceStatus": "native-build-tooling-role-reviewed",
+      "confidence": "High. These files are invoked by the native build configuration and are not production runtime modules."
     },
     {
       "path": "src/node/docs/API.md",
@@ -27836,12 +28442,12 @@
       "limitations": "Native modules were assigned provisional env provider ownership from source and build-boundary evidence. Per-file dependency closure, native ABI/platform matrix, provenance notices, packaging and fallback behavior remain ARCH-MIG-003 acceptance work."
     },
     "supportingArtifactReview": {
-      "reviewed": 200,
+      "reviewed": 203,
       "roles": {
         "license-notice": 25,
         "documentation": 48,
         "example": 33,
-        "native-build-configuration": 4,
+        "native-build-configuration": 7,
         "package-or-provenance-metadata": 55,
         "test-or-build-tooling": 5,
         "cli-tooling": 2,
@@ -28075,6 +28681,17 @@
       },
       "upstream": "urlpattern-polyfill@10.1.0 (MIT) plus separately licensed path-to-regexp-derived parser",
       "limitations": "AbortController, Blob/File, Fetch, FormData, Streams, TextEncoder/Decoder, URL/URLSearchParams and URLPattern are selected compatibility subsets. Native APIs remain preferred; full WPT parity is not claimed."
+    },
+    "webPlatformAndCanvasReview": {
+      "reviewed": 34,
+      "owners": {
+        "foundation": 2,
+        "compat": 15,
+        "interop": 3,
+        "env": 14
+      },
+      "supportingArtifactsReclassified": 3,
+      "limitations": "Canvas native wrappers and build helpers are separated from the first-party software Canvas subset; DOM, EventTarget, Web API installers and edge/Node adapters have explicit owners. Software Canvas and minimal DOM/Streams are deliberately partial compatibility subsets."
     }
   }
 }
