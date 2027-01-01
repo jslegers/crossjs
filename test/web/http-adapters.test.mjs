@@ -146,3 +146,15 @@ test("EventSource decodes streamed UTF-8 across chunk and CRLF boundaries", asyn
   }
   assert.equal(source.readyState, 2);
 });
+
+test("default Undici loader resolves only the declared optional peer and tolerates its absence", async () => {
+  const adapters = await import("../../src/web/http-adapters.js");
+  const result = await adapters.loadExternalUndici();
+  if (result.module) {
+    assert.equal(result.source, "optional-undici-peer");
+    assert.equal(typeof result.module.fetch, "function");
+  } else {
+    assert.match(result.error, /undici/i);
+  }
+  adapters.resetExternalUndiciCache();
+});
