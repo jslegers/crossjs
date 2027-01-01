@@ -40,7 +40,7 @@ test('confirmed Undici loader remains a visible production-boundary finding', ()
   assert.equal(report.summary.undiciOptionalPeerUndeclared, true);
 });
 
-test('RealDOM vendor loader is tracked as a runtime dependency but lacks a provenance record', () => {
+test('RealDOM vendor loader is tracked as a runtime dependency with provenance', () => {
   const report = buildReport(root);
   const realdom = report.runtime.vendorNodeModulesReferences.find(reference =>
     reference.path === 'src/web/dom-realtime.js'
@@ -54,7 +54,7 @@ test('RealDOM vendor loader is tracked as a runtime dependency but lacks a prove
   assert.equal(realdom.lockVersion, '2.1.40');
   assert.equal(realdom.packageLicense, 'MIT');
   assert.equal(report.summary.unregisteredVendorRuntimeReferences, 0);
-  assert.deepEqual(report.runtime.unregisteredVendorReferences.map(reference => reference.packageName), ['@webqit/realdom']);
+  assert.deepEqual(report.runtime.unregisteredVendorReferences, []);
 });
 
 test('RealDOM transitive runtime closure is reconciled against the vendor provenance manifest', () => {
@@ -109,7 +109,7 @@ test('TypeScript source files are included in literal vendor-loader scans', () =
 });
 
 test('generated provenance snapshot is current and the CLI check succeeds', () => {
-  const expected = JSON.stringify(buildReport(root), null, 2) + '\\n';
+  const expected = JSON.stringify(buildReport(root), null, 2) + '\n';
   const actual = fs.readFileSync(path.join(root, 'conformance/dependency-provenance.json'), 'utf8');
   let offset = 0;
   while (offset < expected.length && offset < actual.length && expected[offset] === actual[offset]) offset += 1;
