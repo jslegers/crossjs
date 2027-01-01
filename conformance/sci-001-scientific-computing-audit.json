@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "id": "SCI-001",
+  "title": "Scientific computing foundations and SciPy-family capability audit",
+  "status": "first-draft-evidence-backed",
+  "scope": "Audits the current NDArray, numeric dtype/storage, Column, number and random surfaces. Tensor/compute/ML modules are intentionally excluded because they are owned by the parallel ML-001 workstream.",
+  "principles": [
+    "Separate storage and array-layout contracts from numerical algorithm semantics.",
+    "Treat dtype promotion, precision, overflow and reduction behavior as observable compatibility semantics.",
+    "Keep storage location and execution provider as separate concepts.",
+    "Do not infer SciPy-family compatibility from a generic NDArray or a spatial index."
+  ],
+  "modules": [
+    {
+      "id": "ndarray-core",
+      "paths": [
+        "src/util/nd-array.cjs",
+        "src/util/nd-array.mjs",
+        "types/util.d.ts"
+      ],
+      "implemented": [
+        "Explicit-shape NDArray construction with nine typed numeric dtypes inherited from NumericStorage.",
+        "Shape, rank, strides, storage offset, contiguity, readonly, ownership and memoryDomain metadata.",
+        "Zero-copy view, transpose, basic slice, reverse, broadcastTo and contiguous reshape operations.",
+        "Materializing copy, astype, take and takeAlongAxis operations.",
+        "Elementwise add/subtract/multiply/divide with broadcasting over strided views.",
+        "Generic map/reduce and named sum/mean/min/max reductions, including axis and keepdims support.",
+        "Two-dimensional matrix multiplication over arbitrary supported strides."
+      ],
+      "limits": [
+        "NDArray.from requires the caller to provide shape; nested input shape is not inferred as NumPy does.",
+        "Elementwise operations accept number scalars or NDArray operands; BigInt operands and complex numbers are not supported.",
+        "Elementwise output defaults to float64 unless dtype:'promote' is explicitly requested; this is not NumPy's default promotion behavior.",
+        "matmul accepts only two rank-2 arrays and always produces float64; no batched matmul, dot, vdot, einsum or decompositions.",
+        "No complex, object, structured, string, date or BigInt typed NDArray dtype.",
+        "No broad ufunc dispatch, comparison/mask operators, concatenate/stack/split, argmin/argmax, variance, standard deviation, quantile, histogram, cumulative operations or advanced boolean indexing.",
+        "No FFT, sparse arrays, signal processing, interpolation, numerical integration or optimization modules are present in the audited source surface.",
+        "No SIMD/BLAS acceleration or automatic device execution is evidenced in this NDArray implementation."
+      ],
+      "architecture_candidates": {
+        "foundation": [
+          "shape/stride/offset and view descriptors",
+          "dtype and storage contracts",
+          "readonly/ownership/memory-domain semantics"
+        ],
+        "domain": [
+          "elementwise arithmetic, reductions and matrix multiplication"
+        ],
+        "env": [
+          "future CPU/WASM/WebGPU/native execution providers, selected explicitly"
+        ],
+        "ecosystems": [
+          "NumPy-compatible API facade, with compatibility gaps tracked per operation"
+        ]
+      }
+    },
+    {
+      "id": "numeric-storage-and-dtypes",
+      "paths": [
+        "src/util/dtype.cjs",
+        "src/util/dtype.mjs",
+        "src/util/storage.cjs",
+        "src/util/storage.mjs",
+        "src/util/column.cjs",
+        "src/util/column.mjs",
+        "types/util.d.ts"
+      ],
+      "implemented": [
+        "Nine NumericStorage typed-array dtypes: float64, float32, int32, uint32, int16, uint16, int8, uint8 and uint8clamped.",
+        "Additional DTYPE_INFO metadata for bigint, string, boolean, date and mixed values, separate from NumericStorage's numeric typed-array support.",
+        "Explicit dtype inference, promotion, cast validation and conversion helpers.",
+        "NumericStorage ownership states owned/borrowed/shared, readonly state, host/shared memoryDomain, views, cloning and transferable descriptors.",
+        "Column bridges NDArray and numeric storage while tracking nullCount and missingCount."
+      ],
+      "limits": [
+        "BigInt appears in dtype metadata and higher-level ValueColumn/Table values but is not a NumericStorage or NDArray typed-array dtype.",
+        "NumericStorage supports host and SharedArrayBuffer memory domains only; no device-memory abstraction.",
+        "A storage descriptor records a transfer boundary, not a general remote/device memory contract.",
+        "Promotion behavior is explicit and must not be assumed identical to NumPy across every dtype pair."
+      ],
+      "architecture_candidates": {
+        "foundation": [
+          "dtype registry and numeric storage",
+          "Column/ValueColumn structural contract",
+          "memory ownership, aliasing and transfer descriptors"
+        ],
+        "interoperability": [
+          "typed storage transfer and buffer adapters"
+        ],
+        "env": [
+          "device/provider-specific memory only when a distinct provider contract exists"
+        ]
+      }
+    },
+    {
+      "id": "number-utilities",
+      "paths": [
+        "src/util/number.cjs",
+        "src/util/number.mjs"
+      ],
+      "implemented": [
+        "Scalar helpers: clamp, inRange, toFloat, toInt, round, lerp and percentage.",
+        "Simple iterable helpers: sum, average and median.",
+        "randomInt with an injectable random callback and Math.random as the default."
+      ],
+      "limits": [
+        "No descriptive-statistics suite beyond sum/average/median; no variance, standard deviation, quantile, covariance, correlation, distribution or hypothesis-test APIs.",
+        "No dedicated number-utility test file is present in the audited test tree.",
+        "randomInt has no seedable generator contract and is not a cryptographic random API."
+      ],
+      "architecture_candidates": {
+        "shared": [
+          "only scalar helpers proven independent of numeric storage and domain semantics"
+        ],
+        "domain": [
+          "statistics and numerical algorithms when they become substantive domain operations"
+        ]
+      }
+    },
+    {
+      "id": "random-utilities",
+      "paths": [
+        "src/util/random.cjs",
+        "src/util/random.mjs"
+      ],
+      "implemented": [
+        "Secure byte generation through Web Crypto or Node crypto.",
+        "customRandom/customAlphabet and nanoid-style identifier generation with rejection sampling."
+      ],
+      "limits": [
+        "This is secure identifier/random-byte utility behavior, not a NumPy-style seeded numerical random generator.",
+        "No distribution samplers, random array generation, generator state, reproducibility or statistical stream semantics are evidenced.",
+        "No dedicated random-utility test file is present in the audited test tree."
+      ],
+      "architecture_candidates": {
+        "shared": [
+          "secure random-byte and identifier primitives if they remain domain-neutral"
+        ],
+        "domain": [
+          "seeded numerical PRNG and distribution semantics, if later implemented"
+        ]
+      }
+    }
+  ],
+  "test_evidence": {
+    "suites": [
+      {
+        "path": "test/util/nd-array.test.mjs",
+        "coverage": [
+          "typed storage and multidimensional indexing",
+          "views, transpose, slice and reshape",
+          "broadcasting and readonly semantics",
+          "zero-sized shapes and safe strides",
+          "negative strides and reverse slicing",
+          "take/takeAlongAxis",
+          "axis reductions and keepdims",
+          "matrix multiplication on transposed/sliced views",
+          "alias versus copy behavior"
+        ]
+      },
+      {
+        "path": "test/util/storage-column.test.mjs",
+        "coverage": [
+          "numeric dtype/storage behavior",
+          "dtype promotion and casting",
+          "Column and Arrow-compatible storage behavior",
+          "null/missing distinctions",
+          "read-only and shared storage views"
+        ]
+      },
+      {
+        "path": "test/util/series.test.mjs",
+        "coverage": [
+          "higher-level Table/Series behavior; not a direct numerical algorithm suite"
+        ]
+      }
+    ],
+    "missing_test_coverage": [
+      "No dedicated test/util/number.test.mjs",
+      "No dedicated test/util/random.test.mjs"
+    ],
+    "caveat": "DATA-001 and DATA-002 already provide focused dtype and shape/indexing audits. This SCI-001 record avoids duplicating those decisions and focuses on the current algorithm surface and missing SciPy families."
+  },
+  "target_alignment": [
+    {
+      "target": "NumPy",
+      "fit": "A meaningful NDArray core exists for shape/stride views, broadcasting, reductions and 2D matmul. Broad NumPy parity is not established; dtype promotion, shape inference, complex types, ufuncs, advanced indexing and many operations differ or are absent."
+    },
+    {
+      "target": "SciPy spatial",
+      "fit": "CrossJS has generic 2D RTree/Quadtree/PackedRTree primitives audited separately in GIS-001, but no KDTree/cKDTree, Delaunay, Voronoi, ConvexHull or SciPy API facade."
+    },
+    {
+      "target": "SciPy sparse",
+      "fit": "No sparse matrix/array storage or sparse linear algebra implementation is present in the audited source surface."
+    },
+    {
+      "target": "SciPy signal",
+      "fit": "No signal processing, filtering, convolution, spectral analysis or signal resampling module is present."
+    },
+    {
+      "target": "SciPy fft",
+      "fit": "No FFT implementation or FFT backend/provider contract is present."
+    },
+    {
+      "target": "SciPy interpolate",
+      "fit": "Only scalar lerp is present in number utilities; no multidimensional interpolation, spline, grid or scattered-data interpolation API is present."
+    },
+    {
+      "target": "SciPy stats",
+      "fit": "Basic sum/average/median and NDArray sum/mean/min/max exist; distributions, statistical tests, variance, covariance and broader descriptive statistics are absent."
+    },
+    {
+      "target": "SciPy integrate / optimize / linalg",
+      "fit": "No numerical integration or optimization suite is present; linear algebra is limited to 2D matmul without solver or decomposition APIs."
+    }
+  ],
+  "contract_questions": [
+    "What is the default dtype-promotion contract for each elementwise operation, and when is float64 output intentional?",
+    "Should BigInt be supported in NDArray, remain a higher-level ValueColumn type, or be a distinct logical dtype with separate storage?",
+    "What are overflow, rounding, saturation and precision guarantees for each dtype conversion and operation?",
+    "What are empty-axis and NaN semantics for each reduction, including keepdims?",
+    "Should matmul remain rank-2 only or should batched and vector semantics be separate operations?",
+    "How are complex numbers represented if a NumPy/SciPy complex subset is prioritized?",
+    "How are host/shared storage domains separated from CPU/GPU/WebGPU/WASM execution providers?",
+    "What is the seedable PRNG and reproducibility contract for numerical random generation?",
+    "Which SciPy families are selected by actual GIS/ML workflows, and what differential fixtures will define compatibility?"
+  ],
+  "migration_recommendations": [
+    "Treat DATA-001 dtype and DATA-002 shape/indexing audits as prerequisite foundation evidence.",
+    "Keep NumericStorage, dtype metadata, shape/stride/view descriptors and ownership contracts in foundation.",
+    "Keep NDArray arithmetic, reductions and linear algebra in domain; keep hardware-specific kernels/providers in env behind explicit dispatch contracts.",
+    "Create SciPy profiles per submodule with pinned reference versions and differential tests; do not claim suite-wide parity.",
+    "Implement missing algorithm families as independent pure-JavaScript candidates first; if multiple implementations are plausible, compare smoke correctness, interoperability and benchmarks before selecting.",
+    "Do not conflate the secure identifier random utility with a numerical random API.",
+    "Do not relocate source until the top-down contracts and the bottom-up array/tensor/table audits converge."
+  ],
+  "evidence_paths": [
+    "src/util/nd-array.cjs",
+    "src/util/nd-array.mjs",
+    "src/util/dtype.cjs",
+    "src/util/dtype.mjs",
+    "src/util/storage.cjs",
+    "src/util/storage.mjs",
+    "src/util/column.cjs",
+    "src/util/column.mjs",
+    "src/util/number.cjs",
+    "src/util/number.mjs",
+    "src/util/random.cjs",
+    "src/util/random.mjs",
+    "types/util.d.ts",
+    "test/util/nd-array.test.mjs",
+    "test/util/storage-column.test.mjs",
+    "docs/DATA-001-DTYPE-AUDIT.md",
+    "docs/DATA-002-SHAPE-INDEXING-AUDIT.md",
+    "package.json"
+  ]
+}
