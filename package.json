@@ -618,7 +618,7 @@
         "types": "./types/util-browser.d.ts",
         "default": "./src/util/index-browser.mjs"
       },
-      "types": "./types/util.d.ts",
+      "types": "./types/util-root.d.ts",
       "node": {
         "import": "./src/util/index.mjs",
         "require": "./src/util/index.cjs"
