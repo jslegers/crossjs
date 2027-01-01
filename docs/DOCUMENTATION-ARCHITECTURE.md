@@ -41,6 +41,7 @@ This registry makes documentation ownership explicit. Machine-readable records a
 | DOC-ECO-CONTRACT-001 | Ecosystem compatibility contract and adoption roadmap | human_authored_with_machine_references | human_authored_summary | conformance/ecosystem-compatibility-contract.json<br>conformance/ecosystem-contract-roadmap.json | docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md<br>docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md | — |
 | DOC-ECO-POST-001 | Post-migration ecosystem research roadmap | human_authored_with_machine_references | human_authored_summary | docs/POST-MIGRATION-ECOSYSTEM-RESEARCH-ROADMAP.md | docs/POST-MIGRATION-ECOSYSTEM-RESEARCH-ROADMAP.md | — |
 | DOC-ECO-CONTRACT-REVIEW-001 | Ecosystem compatibility contract full source-draft review | human_authored_with_machine_references | human_authored_summary | drafts/session-33a1e866/ecosystem-contract/**<br>conformance/ecosystem-compatibility-contract.json<br>docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md | conformance/ecosystem-contract-full-review.json<br>docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md | — |
+| DOC-GEN-IMAGE-001 | Generative image ecosystem policy | human_authored_with_machine_references | human_authored_summary | docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md<br>docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md<br>conformance/compatibility-targets.json | docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md | — |
 
 ## Required update lifecycle
 
