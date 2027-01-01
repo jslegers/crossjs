@@ -13,7 +13,7 @@ Work AI-first: inspect, plan, implement, test, self-correct, and report. Do not 
 ## Mandatory repository workflow
 
 - Read `CONTRIBUTING.md`, `docs/AI-DEVELOPMENT.md` and `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` before roadmap or compatibility work.
-- Use only the active shared development branch and its single open PR into `main`. The current lane is `dev/architecture-audit-quality` / PR #195. Never create a feature branch, worktree branch, fork PR, or competing PR for normal work.
+- Use only the active shared development branch and its single open PR into `main`. Inspect the active development PR to identify the current shared branch; the branch name and PR number may change after a merge. Never create a feature branch, worktree branch, fork PR, or competing PR for normal work.
 - Inspect the current branch, PR, working tree, recent commits, and relevant files before editing. Preserve all unrelated and in-progress changes.
 - Coordinate overlapping work on the shared branch. Make focused, logically grouped commits with descriptive messages.
 - Never rewrite shared history, force-push, reset away others' work, or overwrite unrelated edits.
