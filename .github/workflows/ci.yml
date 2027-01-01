@@ -232,7 +232,7 @@ jobs:
               files.some(file => !/^test\/util\/.+\.test\.(?:cjs|mjs)$/.test(file) || !fs.existsSync(file))) {
             throw new Error('Focused test plan is empty, malformed, unsupported or references a missing file.');
           }
-          const result = spawnSync(process.execPath, ['--test', ...files], { stdio: 'inherit' });
+          const result = spawnSync(process.execPath, ['scripts/run-util-tests.cjs', ...files], { stdio: 'inherit' });
           if (result.error) throw result.error;
           process.exitCode = result.status === null ? 1 : result.status;
           NODE
