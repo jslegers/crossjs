@@ -4,8 +4,8 @@
 
 ## Coverage summary
 
-- Documentation-like artifacts inspected: 231
-- Owned by a registry entry: 216
+- Documentation-like artifacts inspected: 233
+- Owned by a registry entry: 218
 - Explicitly excluded by policy: 15
 - Unowned artifacts: 0
 
