@@ -384,7 +384,10 @@
         "package.json",
         "src/**",
         "types/**",
-        "test/**"
+        "test/**",
+        "bench/**",
+        "binaries/**",
+        "browser-tests/**"
       ],
       "output_paths": [
         "docs/COMPONENTS.md",
@@ -503,7 +506,7 @@
     "The AI-first research Markdown remains partly manually authored despite having a machine-readable companion.",
     "Commit and PR archive refresh is not yet automated on every development-branch update.",
     "Full branch, tag, release, issue-comment and PR-review archival is not yet certified complete.",
-    "Documentation registry coverage itself must be audited against the complete repository tree."
+    "The first-pass inventory covers Markdown, JSON and YAML under docs, conformance, .github, source documentation folders and selected repository READMEs; source comments and generated API surfaces require separate inventories."
   ],
   "coverage_exclusions": [
     {
@@ -513,6 +516,10 @@
     {
       "path_pattern": "docs/*-API-SYMBOL-INVENTORY.md",
       "reason": "Internal adapter-specific symbol inventories are retained as implementation evidence but intentionally excluded from the public documentation inventory."
+    },
+    {
+      "path_pattern": "vendor/**",
+      "reason": "Vendored staging documentation is retained for provenance and license review, not treated as CrossJS-authored documentation."
     }
   ]
 }
