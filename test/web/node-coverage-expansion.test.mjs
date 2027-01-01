@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 import { createMemoryStoragePersist, createFileStorage, installStorage } from '../../src/web/storage-persist.js';
+import { createSerialWriteQueue } from '../../src/web/storage-write-queue.js';
 import { createBlob, createFile, createFileReader, installBlob } from '../../src/web/blob.js';
 import { getFetch, createFetchAdapter, resolveFetch, resolveFetchWithHeaders } from '../../src/web/fetch.js';
 import { wasmSupport, getWebAssembly, compileWasm, instantiateWasm, instantiateStreaming, createWasiContext } from '../../src/web/wasm.js';
@@ -13,6 +14,67 @@ import { installMinimalStreams, ReadableStream as FallbackReadableStream, Writab
 
 const tick = () => new Promise(resolve => setTimeout(resolve, 10));
 const readPersistedJson = async file => JSON.parse(await fs.readFile(file, 'utf8'));
+
+const deferred = () => {
+  let resolve;
+  let reject;
+  const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
+  return { promise, resolve, reject };
+};
+
+test('serial persistence queue isolates flush barriers and preserves write order', async () => {
+  const first = deferred();
+  const second = deferred();
+  const firstStarted = deferred();
+  const secondStarted = deferred();
+  const started = [];
+  const queue = createSerialWriteQueue(async snapshot => {
+    started.push(snapshot);
+    if (snapshot === 'first') {
+      firstStarted.resolve();
+      await first.promise;
+      return;
+    }
+    secondStarted.resolve();
+    await second.promise;
+  });
+
+  queue.enqueue('first');
+  const firstFlush = queue.flush();
+  await firstStarted.promise;
+
+  queue.enqueue('second');
+  const secondFlush = queue.flush();
+
+  first.resolve();
+  await secondStarted.promise;
+  second.reject(new Error('later write failed'));
+
+  // The first barrier must not observe a failure from the later write.
+  await firstFlush;
+  await assert.rejects(secondFlush, /later write failed/);
+  assert.deepEqual(started, ['first', 'second']);
+  await queue.flush();
+});
+
+test('concurrent flush barriers independently observe the writes they captured', async () => {
+  const failure = deferred();
+  const started = deferred();
+  const queue = createSerialWriteQueue(async () => {
+    started.resolve();
+    await failure.promise;
+  });
+
+  queue.enqueue('will-fail');
+  const firstFlush = queue.flush();
+  const secondFlush = queue.flush();
+  await started.promise;
+  failure.reject(new Error('persistence failed'));
+
+  await assert.rejects(firstFlush, /persistence failed/);
+  await assert.rejects(secondFlush, /persistence failed/);
+  await queue.flush();
+});
 
 test('memory and file storage cover key, coercion, reload and persistence paths', async t => {
   const memory = createMemoryStoragePersist();
