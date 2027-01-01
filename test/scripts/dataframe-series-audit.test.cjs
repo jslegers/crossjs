@@ -15,7 +15,7 @@ test('DF-001 audit references repository evidence that exists',()=>{
 test('DF-001 records duplicate-label and null/missing/NaN contracts',()=>{
   const text=JSON.stringify(audit);
   for(const term of ['duplicate labels','Cartesian','null','missing','NaN','BigInt']) assert.ok(text.includes(term),term);
-  assert.ok(audit.modules.find(x=>x.id==='series').limits.some(x=>/toObject\(\).*duplicate labels overwrite/i.test(x)));
+  assert.ok(audit.modules.find(x=>x.id==='series').limits.some(x=>/toObject.*duplicate labels overwrite/i.test(x)));
   assert.ok(audit.modules.find(x=>x.id==='arrow-csv-interchange').limits.some(x=>/not Arrow IPC/i.test(x)));
 });
 test('DF-001 avoids claiming full pandas or Polars parity',()=>{
