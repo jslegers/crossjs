@@ -228,7 +228,7 @@
       "id": "DATA-005",
       "title": "Audit temporal and high-precision timestamp contracts",
       "priority": "P2",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
       "scope": "Inventory Date, Arrow timestamps, timezone handling, units, precision, duration and future high-precision semantic type requirements without prematurely adding a public API.",
       "file_scope": [
@@ -242,8 +242,16 @@
         "No silent precision or timezone loss is permitted.",
         "Any future Timestamp proposal remains separate from JavaScript Date until independently designed."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "session_id": "chatgpt-data005-20270101-1515",
+        "claimed_at": "2027-01-01T15:15:00.000Z",
+        "heartbeat_at": "2027-01-01T15:15:00.000Z",
+        "expires_at": "2027-01-01T16:45:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "owner": "ChatGPT"
     },
     {
       "id": "DF-001",
