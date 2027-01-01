@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:45:17.194Z",
+  "updated_at": "2027-01-01T21:20:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2298,7 +2298,8 @@
         "docs/DOCUMENTATION-INVENTORY.md",
         "docs/ROADMAP-WORK-REGISTRY.json",
         "conformance/ecosystem-contract-roadmap.json",
-        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md"
+        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+        ".github/workflows/documentation-governance.yml"
       ],
       "acceptance": [
         "All ecosystem contract and roadmap Markdown/JSON artifacts have exactly one appropriate documentation owner.",
@@ -2311,14 +2312,14 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-eco-contract-doc-20270101",
         "claimed_at": "2027-01-01T19:45:17.194Z",
-        "heartbeat_at": "2027-01-01T19:45:17.194Z",
-        "expires_at": "2027-01-01T21:15:17.195Z",
+        "heartbeat_at": "2027-01-01T21:20:00Z",
+        "expires_at": "2027-01-01T22:50:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Integrating ownership and generated documentation; scheduling a complete line-by-line source-draft review as the immediate next work item.",
+        "summary": "Ecosystem contract and roadmap are registered. Added a distinct ownership record for the newly discovered post-migration ecosystem research roadmap so the generated inventory remains exhaustive without conflating separate workstreams. Refreshing generated architecture/inventory and workflow path filters.",
         "changed_paths": [
           "conformance/documentation-registry.json",
           "docs/DOCUMENTATION-ARCHITECTURE.md",
@@ -2326,7 +2327,8 @@
           "docs/DOCUMENTATION-INVENTORY.md",
           "docs/ROADMAP-WORK-REGISTRY.json",
           "conformance/ecosystem-contract-roadmap.json",
-          "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md"
+          "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+          ".github/workflows/documentation-governance.yml"
         ],
         "verification": "Pending exact-head generated-document and CI validation."
       }
