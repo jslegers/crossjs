@@ -2,7 +2,7 @@
 
 **Status:** evidence-backed implementation draft; not a 1.0.0 API freeze.
 **Work item:** ML-001
-**Branch / PR:** `dev/architecture-audit-quality` / [PR #196](https://github.com/jslegers/crossjs/pull/196)
+**Branch / PR:** `dev/architecture-audit-quality` / [PR #197](https://github.com/jslegers/crossjs/pull/197)
 
 ## Scope and method
 
