@@ -117,6 +117,7 @@ export type EarthLayerContent =
   | { readonly kind: 'features'; readonly source: EarthFeatureSource }
   | { readonly kind: 'raster'; readonly source: EarthRasterSource }
   | { readonly kind: 'elevation'; readonly source: EarthElevationSource }
+  | { readonly kind: 'terrain'; readonly source: EarthTerrainSource }
   | { readonly kind: 'tiles'; readonly source: EarthTileSource }
   | { readonly kind: 'map-image'; readonly source: EarthMapImageSource }
   | { readonly kind: 'scene-tiles'; readonly source: EarthSceneTileSource }
@@ -127,7 +128,7 @@ export interface EarthLayerState { readonly id: EarthLayerId; readonly visible: 
 export interface EarthLayerCollection { list(options?: EarthPageRequest): Promise<EarthPage<EarthLayerDescriptor>>; get(id: EarthLayerId): Promise<EarthLayerDescriptor | undefined>; }
 export interface EarthDataCatalog { list(options?: EarthPageRequest): Promise<EarthPage<EarthResourceMetadata>>; get(id: EarthResourceId, options?: { readonly signal?: AbortSignal }): Promise<EarthResourceMetadata | undefined>; }
 
-export type EarthServiceBindingKind = 'features' | 'raster' | 'elevation' | 'tiles' | 'map-image' | 'scene-tiles' | 'point-cloud' | 'metadata';
+export type EarthServiceBindingKind = 'features' | 'raster' | 'elevation' | 'terrain' | 'tiles' | 'map-image' | 'scene-tiles' | 'point-cloud' | 'metadata';
 export interface EarthServiceBinding { readonly kind: EarthServiceBindingKind; readonly resourceId: EarthResourceId; readonly mediaTypes: readonly string[]; readonly links: readonly EarthResourceLink[]; }
 export interface EarthServiceDescription extends EarthResourceMetadata { readonly bindings: readonly EarthServiceBinding[]; readonly conformsTo: readonly string[]; }
 /** Optional protocol bridge; deliberately excludes server deployment and administration. */
@@ -137,6 +138,7 @@ export interface EarthDataProvider {
   openFeatureSource?(binding: EarthServiceBinding): Promise<EarthFeatureSource>;
   openRasterSource?(binding: EarthServiceBinding): Promise<EarthRasterSource>;
   openElevationSource?(binding: EarthServiceBinding): Promise<EarthElevationSource>;
+  openTerrainSource?(binding: EarthServiceBinding): Promise<EarthTerrainSource>;
   openTileSource?(binding: EarthServiceBinding): Promise<EarthTileSource>;
   openMapImageSource?(binding: EarthServiceBinding): Promise<EarthMapImageSource>;
   openSceneTileSource?(binding: EarthServiceBinding): Promise<EarthSceneTileSource>;
