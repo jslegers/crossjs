@@ -2,7 +2,7 @@ import {
   NDArray, NDArrayNestedArray, NumericStorage, Column, TableColumn, TableIndex, Table, Series,
   canCastNumericDType, parseCSV, readBytes
 } from '../../types/util';
-import { createProjection, geodeticToGeocentric } from '../../types/util-geodesy';
+import { createProjection, createTransformPipeline, geodeticToGeocentric } from '../../types/util-geodesy';
 import { Quadtree, RTree, PackedRTree } from '../../types/util-spatial';
 import { PersistentVirtualFS, normalizePath } from '../../types/runtime';
 
@@ -40,6 +40,8 @@ const castAllowed: boolean = canCastNumericDType('int32', 'float32', 'safe');
 const rows = parseCSV<{ value: string }>('value\n1');
 const bytes: Promise<Uint8Array> = readBytes(new Uint8Array([1, 2]));
 const projected = createProjection({ method: 'equirectangular' });
+const pipeline = createTransformPipeline([projected]);
+const pipelineStepResult: number[] = pipeline.steps[0].forward([1, 2]);
 const xyz: [number, number, number] = geodeticToGeocentric([0, 0, 0]);
 const quad = new Quadtree<number>([0, 0, 10, 10]);
 const tree = new RTree<number>();
