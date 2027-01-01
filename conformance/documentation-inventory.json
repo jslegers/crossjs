@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 224,
-  "owned_count": 209,
+  "candidate_count": 225,
+  "owned_count": 210,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -615,6 +615,13 @@
       "path": "conformance/web-platform-inventory.json",
       "owners": [
         "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/AGENT-OPERATING-LOOP.md",
+      "owners": [
+        "DOC-AI-GUIDANCE-001"
       ],
       "disposition": "owned"
     },
