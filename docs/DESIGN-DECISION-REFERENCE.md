@@ -157,15 +157,15 @@
 - **Consequences:** Agents inspect current head and registry before writing.; Claims must be renewed and released or completed.; No force updates or unverified success claims.
 - **Revisit when:** The registry becomes a bottleneck or a more reliable coordination mechanism is adopted.
 
-## HIST-DEC-015 — Six-layer implementation architecture migration
+## HIST-DEC-015 — Normative six-layer logical architecture; incremental physical migration
 
-- **Status:** under-review
-- **Attribution:** agent-proposed
-- **Decision:** Migrate the legacy four-directory source layout towards a six-layer architecture: L0 environment/providers, L1 compatibility, a layerless shared root, L2 foundation, L3 domain engines, L4 interoperability and L5 ecosystem compatibility.
-- **Motivation:** Separate host mechanics, language/platform compatibility, domain-neutral primitives, canonical domain semantics, format/service adapters and ecosystem-specific compatibility while preserving public facades.
+- **Status:** adopted
+- **Attribution:** maintainer-explicit
+- **Decision:** Adopt the six-layer env → compat → foundation → domain → interoperability → ecosystems logical architecture plus a layerless shared root. The physical source-tree migration remains incremental and evidence-gated.
+- **Motivation:** Provide coherent responsibility and dependency boundaries for all roadmap work while avoiding premature source relocation or public API changes.
 - **Alternatives:** Retain legacy four-directory layout; Physically reorganize without semantic ownership changes; Incremental evidence-led migration with report-only boundary auditing and facade preservation
-- **Evidence:** pull-request — PR #197: Draft migration plan and report-only auditor; no production migration or API change claimed. | repository-file — conformance/architecture-migration-plan.json: Fourteen milestones with dependencies and exit criteria.
-- **Consequences:** Do not claim migration complete while modules remain unclassified.; Preserve public exports and declarations through facades.; Architecture enforcement should ratchet only after classification and evidence improve.
+- **Evidence:** pull-request — PR #197: Draft migration plan and report-only auditor; no production migration or API change claimed. | repository-file — conformance/architecture-migration-plan.json: Fourteen milestones with dependencies and exit criteria. | accepted-decision — docs/DECISION-LOG.json#DEC-ARCH-001: The current decision log explicitly marks the six-layer logical architecture and AI-first research mission accepted.
+- **Consequences:** Do not claim migration complete while modules remain unclassified.; Preserve public exports and declarations through facades.; Architecture enforcement should ratchet only after classification and evidence improve.; Distinguish adoption of the logical architecture from completion of physical source migration.
 - **Revisit when:** Module inventory reveals a better separation or a migration milestone fails its evidence-based exit criteria.
 
 ## HIST-DEC-016 — Research AI-first development as a measurable engineering discipline
