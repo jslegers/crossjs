@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:58:00.000Z",
+  "updated_at": "2027-01-01T22:59:30.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2799,8 +2799,8 @@
         "owner": "ChatGPT",
         "session_id": "earth-core-geodesy-contracts-20270101",
         "claimed_at": "2027-01-01T22:56:00Z",
-        "heartbeat_at": "2027-01-01T22:57:30Z",
-        "expires_at": "2027-01-02T00:27:30Z",
+        "heartbeat_at": "2027-01-01T22:59:30Z",
+        "expires_at": "2027-01-02T00:29:30Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 203
       },
@@ -2846,17 +2846,23 @@
         "owner": "ChatGPT",
         "session_id": "earth-geometry-contracts-20270101",
         "claimed_at": "2027-01-01T22:58:00Z",
-        "heartbeat_at": "2027-01-01T22:58:00Z",
-        "expires_at": "2027-01-02T00:28:00Z",
+        "heartbeat_at": "2027-01-01T22:59:30Z",
+        "expires_at": "2027-01-02T00:29:30Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 203
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Claimed geometry contract refinement after confirming no existing EARTH-002 registry item. Geometry declaration and decision files already exist and will be refined in place.",
-        "changed_paths": [],
-        "verification": "In progress."
+        "summary": "Refined the design-only geometry declarations and decision record. Geometry contracts now cover CRS/dimension consistency, explicit ring structure, distinct structural/topological validity, measurement-unit distinctions, wrapped bounds, atomic transformations, and factories for every declared geometry type. The strict TypeScript harness now includes the Earth Core/Geodesy and Geometry declaration files.",
+        "changed_paths": [
+          "docs/EARTH-GEOMETRY-CONTRACTS.md",
+          "conformance/earth/geometry-contracts.d.ts",
+          "conformance/earth/geometry-decisions.json",
+          "scripts/test-typescript-contracts.cjs",
+          "test/scripts/typescript-contracts.test.cjs"
+        ],
+        "verification": "TypeScript compiler integration is committed. No CI or TypeScript compiler pass is claimed yet: no test workflow run was returned for latest head 119bc53fe1492794cf5df1a70915f036a532069c. The earlier Development lane policy run on 0e5d286096ab27612e09d5597c44f9dd6772cd20 completed successfully, with the separate policy job skipped."
       }
     }
   ]
