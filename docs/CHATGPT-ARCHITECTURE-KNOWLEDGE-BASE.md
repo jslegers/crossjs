@@ -502,3 +502,11 @@ The runtime `PackedRTree` class implements `kNearest(x, y, k, maxDistance?)`, an
 The runtime `NDArray.toArray()` recursively materializes values according to the array rank: rank-zero arrays return a number, while rank-one and higher arrays return nested arrays. The declaration returned only `number | number[]`, which did not model rank-two or higher results. Added the recursive `NDArrayNestedArray` type and changed the return type to that alias. Added a positive TypeScript fixture assigning a rank-two array's result to the recursive type. No runtime change was made.
 
 **Verification:** Runtime implementation and declaration/fixture changes were inspected from the shared branch. Exact-head TypeScript/CI is pending; no passing result is claimed.
+
+### F-ARCH-028 — TransformPipeline.steps omitted runtime operations
+
+**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+
+The runtime `createTransformPipeline()` exposes normalized `steps` whose entries contain `name`, `forward()` and `inverse()` methods. The public `TransformPipeline` declaration described each step as `{ name: string }`, hiding callable operations that are part of the returned runtime object. Added `TransformPipelineStep` with the two coordinate-transform methods and updated `TransformPipeline.steps`; added a TypeScript fixture invoking a step's `forward()` method. No runtime change was made.
+
+**Verification:** Runtime implementation and updated declaration/fixture were inspected from the shared branch. Exact-head TypeScript/CI remains pending; no passing result is claimed.
