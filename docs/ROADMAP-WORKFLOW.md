@@ -2,12 +2,18 @@
 
 This protocol lets agents in separate sessions coordinate work on one roadmap without duplicating milestones or creating competing development lanes.
 
+## Strategic compatibility protocol
+
+All ecosystem research, target prioritization, upstream compatibility profiling, implementation-independence rules, intermediate-representation convergence and 1.0.0 scope selection follow the [ecosystem-driven compatibility strategy](ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md).
+
+Agents must treat upstream libraries as specifications of their public, observable behavior—not as templates for private implementation. Compatibility research may inspect upstream source to resolve behavior, but CrossJS internals must be independently designed and may differ radically where that improves performance, interoperability, portability or maintainability without violating the declared contract.
+
 ## Canonical coordination state
 
 - Work items and leases: `docs/ROADMAP-WORK-REGISTRY.json`.
 - Human-readable sequence and findings: `docs/CHATGPT-ENGINEERING-ROADMAP.md`.
 - Verification evidence: `docs/TEST-RUN-LEDGER.md`.
-- Integration target: `dev/architecture-audit-quality`, PR #195 into `main`.
+- Integration target: the active shared development branch and its single open PR into `main`; inspect the current repository state before every task.
 
 The JSON registry is the source of truth for claims. A prose mention in a chat, PR comment or local note is not a claim.
 
@@ -60,4 +66,4 @@ Every completed item records:
 - exact CI run(s) for that SHA, or explicit `NOT RUN`;
 - unresolved risks and follow-up IDs.
 
-No item is marked done solely because code was written or a CI workflow was queued. Never merge PR #195 or create another branch/PR as part of this protocol.
+No item is marked done solely because code was written or a CI workflow was queued. Never merge the active development PR or create another branch/PR unless the maintainer explicitly authorizes it.
