@@ -1,7 +1,7 @@
 /**
  * @module xhr
  */
-/** XMLHttpRequest on top of fetch (native or vendored undici) */
+/** XMLHttpRequest on top of host-native Fetch */
 export function createXMLHttpRequest(fetchImpl) {
   const getFetch = async () => {
     if (fetchImpl) return fetchImpl;
