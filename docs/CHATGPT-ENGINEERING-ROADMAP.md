@@ -225,3 +225,6 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 - The focused utility job was skipped as intended because the cumulative diff included planner/workflow/docs changes; full Node jobs ran instead.
 - The focused-only path remains unverified at workflow execution level. Candidate historical utility-test-only commits were inspected, but their exact-head CI runs were cancelled/incomplete, so they are excluded from successful historical replay evidence.
 - Independent AI review failed due policy denial and did not produce a report.
+
+
+**Focused runner parity correction:** The focused CI path now delegates to `scripts/run-util-tests.cjs` rather than calling `node --test` directly. This preserves the repository's existing serial per-file execution, timeout and open-handle isolation. The runner accepts only existing flat utility test paths; nested/missing/unsupported inputs fail closed. Added impact-planner and runner validation tests. Exact-head CI for this correction is pending.
