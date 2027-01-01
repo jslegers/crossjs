@@ -315,6 +315,34 @@
       ],
       "note": "Not a pass; rerun required on a later exact head."
     },
-    "latestRefinement": "External package import edges, optional peer imports and shared-root external imports are now included in the auditor; exact-head CI pending."
-  }
+    "latestRefinement": "External package import edges, optional peer imports and shared-root external imports are now included in the auditor; exact-head CI pending.",
+    "refinedAudit": {
+      "head": "e6301ff6f3842288efc5aa5b12720ad9b8236b09",
+      "runId": 53171089614,
+      "result": "passed",
+      "summary": {
+        "runtimeSourceFiles": 903,
+        "classifiedFiles": 493,
+        "unclassifiedFiles": 406,
+        "vendorFiles": 242,
+        "upwardDependencies": 0,
+        "unclassifiedDependencyEdges": 612,
+        "cycles": 7,
+        "unresolvedLoaderSites": 101,
+        "externalPackageImports": 181,
+        "publishedSourcePackageImports": 53,
+        "publishedVendorPackageImports": 78,
+        "developmentPackageImports": 50,
+        "productionVendorBoundaryEdges": 1
+      },
+      "packageBoundary": {
+        "includesSrc": true,
+        "includesVendor": true,
+        "vendorStagingTrackedFiles": 336
+      },
+      "confirmedBlocker": "src/web/http-adapters.js computed dynamic import of vendor/node_modules/undici/index.js; vendor/ is included in root package files allowlist.",
+      "interpretation": "Counts are source/import-edge observations. They are not unique dependency counts or proof of runtime reachability; 17 @cesium/core imports are build-time aliased to local source."
+    }
+  },
+  "dependencyInternalizationPlan": "docs/DEPENDENCY-INTERNALIZATION-PLAN.md"
 }
