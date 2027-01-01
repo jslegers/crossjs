@@ -330,7 +330,7 @@
       "priority": "P2",
       "status": "done",
       "depends_on": [],
-      "scope": "Inspect geodesy, projections, spatial indexes, glTF and tests for geometry/CRS primitives; map capabilities to GIS requirements without claiming LuciadRIA/Cesium parity.",
+      "scope": "Inspect geodesy, projections, spatial indexes, glTF and tests for geometry/CRS primitives; map capabilities to GIS requirements without claiming vendor-specific web GIS SDK/Cesium parity.",
       "file_scope": [
         "src/util/geodesy.*",
         "src/util/*tree*",
@@ -1483,7 +1483,7 @@
         "ARCH-MIG-009",
         "ARCH-MIG-010"
       ],
-      "scope": "Organize selected NumPy, pandas, PyTorch, Transformers.js, CesiumJS, LuciadRIA and other ecosystem APIs/workflows.",
+      "scope": "Organize selected NumPy, pandas, PyTorch, Transformers.js, CesiumJS, vendor-specific web GIS SDK and other ecosystem APIs/workflows.",
       "file_scope": [
         "src/ecosystems/**",
         "test/ecosystems/**",
@@ -1767,14 +1767,14 @@
       "depends_on": [
         "ECO-001"
       ],
-      "scope": "Translate the new target review into explicit machine-readable ecosystem and compatibility profiles. Keep LuciadFusion and LuciadLightspeed distinct from LuciadRIA/CesiumJS; decompose broad scientific/ML targets into bounded, evidence-testable workflows; record Rust, Julia, R, C++ and Java candidates as interoperability/reference targets rather than blanket API parity commitments.",
+      "scope": "Translate the new target review into explicit machine-readable ecosystem and compatibility profiles. Keep vendor-specific geospatial server and vendor-specific desktop GIS SDK distinct from vendor-specific web GIS SDK/CesiumJS; decompose broad scientific/ML targets into bounded, evidence-testable workflows; record Rust, Julia, R, C++ and Java candidates as interoperability/reference targets rather than blanket API parity commitments.",
       "file_scope": [
         "conformance/compatibility-targets.json",
         "conformance/ecosystem-landscape.json",
         "test/scripts/compatibility-targets.test.cjs"
       ],
       "acceptance": [
-        "LuciadFusion and LuciadLightspeed are separate profiles with product-specific workflows and licensing/host risks.",
+        "vendor-specific geospatial server and vendor-specific desktop GIS SDK are separate profiles with product-specific workflows and licensing/host risks.",
         "SciPy is scoped by selected submodules; TensorFlow, Keras and JAX remain distinct profiles.",
         "Shapely, Rasterio and xarray have explicit bounded profiles; DuckDB and web visualization targets are separately represented.",
         "Rust, Julia, R, C++ and Java candidates are explicitly framed as interoperability/reference paths where API cloning is not justified.",
@@ -1783,7 +1783,7 @@
       "lease": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Expanded the target registry from 21 to 41 profiles and ecosystem landscape from 13 to 15 categories. Added distinct LuciadFusion server and LuciadLightspeed desktop targets; bounded SciPy submodules; Shapely, Rasterio and xarray; separate TensorFlow, Keras and JAX; DuckDB, deck.gl, Turf.js and D3-geo; Julia Tables, R stars, Rust ndarray/geo, Java JTS and C++ Eigen/xtensor. Updated the geospatial and ecosystem strategy docs to state product/workflow boundaries and the interoperability-first treatment of non-JS language ecosystems.",
+        "summary": "Expanded the target registry from 21 to 41 profiles and ecosystem landscape from 13 to 15 categories. Added distinct vendor-specific geospatial server server and vendor-specific desktop GIS SDK desktop targets; bounded SciPy submodules; Shapely, Rasterio and xarray; separate TensorFlow, Keras and JAX; DuckDB, deck.gl, Turf.js and D3-geo; Julia Tables, R stars, Rust ndarray/geo, Java JTS and C++ Eigen/xtensor. Updated the geospatial and ecosystem strategy docs to state product/workflow boundaries and the interoperability-first treatment of non-JS language ecosystems.",
         "changed_paths": [
           "conformance/compatibility-targets.json",
           "conformance/ecosystem-landscape.json",
@@ -1798,7 +1798,7 @@
         "commit_sha": "8d9e8d1bcd1f0415d64510d538deec8ca20df92b",
         "verified_on": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
         "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53174937876",
-        "result": "Added 20 bounded compatibility profiles and expanded the ecosystem landscape to 15 categories. LuciadFusion and LuciadLightspeed are distinct server and desktop profiles; SciPy is scoped to six named submodules; TensorFlow, Keras and JAX remain separate; Shapely, Rasterio, xarray, DuckDB, deck.gl, Turf.js and D3-geo are explicit; Julia/R/Rust/C++/Java profiles are framed as interoperability/reference work. Added product-specific geospatial and overall strategy documentation. Unique-ID/metadata/scope tests and documentation governance CI passed. No parity or popularity ranking is asserted."
+        "result": "Added 20 bounded compatibility profiles and expanded the ecosystem landscape to 15 categories. vendor-specific geospatial server and vendor-specific desktop GIS SDK are distinct server and desktop profiles; SciPy is scoped to six named submodules; TensorFlow, Keras and JAX remain separate; Shapely, Rasterio, xarray, DuckDB, deck.gl, Turf.js and D3-geo are explicit; Julia/R/Rust/C++/Java profiles are framed as interoperability/reference work. Added product-specific geospatial and overall strategy documentation. Unique-ID/metadata/scope tests and documentation governance CI passed. No parity or popularity ranking is asserted."
       }
     },
     {
