@@ -81,7 +81,8 @@ function run() {
     path.join(root, 'conformance/typescript-contracts/node.mts'),
     path.join(root, 'conformance/typescript-contracts/root.mts'),
     path.join(root, 'conformance/earth/core-geodesy-contracts.d.ts'),
-    path.join(root, 'conformance/earth/geometry-contracts.d.ts')];
+    path.join(root, 'conformance/earth/geometry-contracts.d.ts'),
+    path.join(root, 'conformance/earth/contracts.mts')];
   const result = spawnSync(command, args, { cwd: root, encoding: 'utf8', shell: process.platform === 'win32' });
   if (result.stdout) process.stdout.write(result.stdout);
   if (result.stderr) process.stderr.write(result.stderr);
