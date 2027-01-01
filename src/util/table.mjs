@@ -10,7 +10,7 @@ const { NumericStorage } = ____storage;
 const { NUMERIC_DTYPES, getDTypeInfo } = ____dtype;
 
 const DATE_GET_TIME = Date.prototype.getTime;
-function isDate(value) { try { DATE_GET_TIME.call(value); return true; } catch { return false; } }
+function isDate(value) { if (value === null || typeof value !== 'object') return false; try { DATE_GET_TIME.call(value); return true; } catch { return false; } }
 function dateMilliseconds(value, message = 'Date values must be valid') {
   const time = DATE_GET_TIME.call(value);
   if (!Number.isFinite(time)) throw new TypeError(message);
