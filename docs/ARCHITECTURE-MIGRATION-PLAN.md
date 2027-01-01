@@ -114,3 +114,28 @@ The detailed source-backed findings, trade-offs and limitations are recorded in 
 - Do not infer browser/WASM portability from a C++/Python API or a language binding. Separate algorithm portability from codecs, native I/O, host APIs, hardware execution and distribution constraints.
 
 The Copilot review material recovered during this task is documented with explicit acceptance and caveats in the research document. The exact `drafts/session-33a1e866/ecosystem-contract/` directory was not present in the current branch tree or other repository branch at review time; the recovered pasted Markdown is related ecosystem-contract material but is not proven to be that exact session draft. A line-by-line review of the named folder remains pending until that folder is restored or supplied.
+
+
+## PeculiarVentures ecosystem audit milestones
+
+The organisation-wide repository census, recommendations, layer ownership, licensing and portability findings are recorded in [PeculiarVentures ecosystem audit](PECULIARVENTURES-ECOSYSTEM-AUDIT.md). Fifteen candidate compatibility profiles were added to `conformance/compatibility-targets.json`; these are behavioral targets, not approvals to import upstream source.
+
+| ID | Milestone | Dependencies | Exit criteria |
+|---|---|---|---|
+| PV-BINARY-001 | Byte-stream and primitive codec conformance | ARCH-MIG-004/007/008 | Audit current CrossJS byte/stream primitives; compare ByteStream.js and @peculiar/utils; specify bounds, offsets, endianness, integer/BigInt, encoding, ownership, mutation and error semantics; implement pure-JS baseline; provenance/license-audit any source reuse. |
+| PV-FONT-001 | TrueType font format feasibility and bounded implementation | PV-BINARY-001, ARCH-MIG-010 | Decide font support scope; define table profile and explicit exclusions; test malformed and valid fonts; implement independent parser/writer/subsetter for selected tables; deterministic round trips and resource limits. |
+| PV-PDF-001 | PDF format scope and independent implementation feasibility | PV-BINARY-001, PV-PKI-001, PV-FONT-001, ARCH-MIG-010 | Separate inspect/parse/create/edit/repair/render/forms/sign/encrypt workflows; document PDF object/xref/stream/incremental update contracts; avoid AGPL-3.0 source reuse absent explicit legal approval; differential fixtures and adversarial input limits. |
+| PV-PKI-001 | ASN.1, X.509 and PKI interoperability foundation | PV-BINARY-001, ARCH-MIG-010 | Define bounded BER/DER and canonical DER; implement selected ASN.1/X.509/CSR/CRL/CMS/OCSP/TSP profiles; separate parsing, signature verification, path building, trust and revocation; crypto via provider contracts; differential fixtures. |
+| PV-CRYPTO-001 | WebCrypto compatibility and crypto provider conformance | ARCH-MIG-003/005/006 | Define WebCrypto-compatible public surface and provider capabilities; qualify browser and Node providers with algorithm/key/error vectors; treat @peculiar/webcrypto as research-only until independent review; custom crypto requires current vectors and security review. |
+| PV-HARDWARE-001 | Optional PKCS#11, smart-card, HSM and local-service providers | PV-CRYPTO-001, PV-PKI-001, ARCH-MIG-005 | Define provider contracts; keep PKCS#11/PCSC/HID/USB/NFC/BLE/native addons/local agents in env; explicit session, consent, key-handle and failure semantics; no direct browser/WASM hardware claim; emulator and real-device qualification. |
+| PV-CV-001 | GammaCV vision-kernel portability study | GPU-MEM-001, ARCH-MIG-009/010 | Select overlapping image kernels; define numerical tolerances; compare pure JS, WASM SIMD and optional WebGPU; benchmark end-to-end including transfers and warmup; no-GPU fallback and shader provenance. |
+
+### Accepted design constraints from the audit
+
+- Keep `shared` limited to small host-independent primitives; byte cursor and bitstream abstractions must not bypass existing foundation memory/stream contracts.
+- Keep ASN.1, PDF, font, X.509, CMS, XMLDSIG, SSH, ACME, COSE/CBOR, Protobuf, PIV/SCP/CTAP and barcode wire formats in interoperability. Domain owns higher-level document/text/vision semantics only if those domains are explicitly accepted.
+- WebCrypto and PKCS#11 familiar public surfaces may be compat facades; browser/Node crypto, native PKCS#11 modules, PC/SC, smart-card readers, Fortify/local agents and WebGL/WebGPU are env providers.
+- Pure JavaScript remains the baseline for portable algorithms. WASM is optional and does not make crypto automatically secure or constant-time. Browser APIs cannot directly replace host HSM, PKCS#11 or smart-card access.
+- No production external JS dependency. Any reused JS dependencies must be internalized with exact source provenance, notices, license and generated-code review.
+- Peculiar PDF and ACME TypeScript source is AGPL-3.0; no source reuse without an explicit legal/product licensing decision. Standards-based independent implementations remain possible.
+- Do not use the historical asmcrypto.js as the default cryptographic provider; prefer platform crypto APIs and independently audited providers.
