@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:16:00.000Z",
+  "updated_at": "2027-01-01T15:40:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -331,7 +331,12 @@
       "file_scope": [
         "scripts/ci/**",
         "docs/SOURCE-LAYOUT.md",
-        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+        "package.json",
+        "test/scripts/dependency-graph.test.cjs",
+        ".github/workflows/ci.yml",
+        "reports/dependency-graph.json",
+        "reports/dependency-graph.md"
       ],
       "acceptance": [
         "Graph generation is reproducible.",
@@ -342,20 +347,33 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-graph001-20270101-1616",
         "claimed_at": "2027-01-01T15:16:00.000Z",
-        "heartbeat_at": "2027-01-01T15:16:00.000Z",
-        "expires_at": "2027-01-01T16:46:00.000Z",
+        "heartbeat_at": "2027-01-01T15:40:00.000Z",
+        "expires_at": "2027-01-01T17:10:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 196
       },
       "completion": null,
       "progress": {
-        "summary": "Claimed for reproducible source dependency graph extraction. Will inventory static CJS/ESM imports and re-exports, dynamic/computed edges, generated/optional/vendor boundaries, and source-verify cycles/platform leaks. Existing DATA-005 scope is disjoint.",
+        "summary": "Implemented the first reproducible source dependency graph generator and fixture tests. It uses esbuild metafile imports for static/re-export/literal dynamic edges, a lexical scan for computed loader sites, manifest-aware external classification, generated/vendor/platform labels, relative target resolution, SCC detection and platform-boundary candidates. Wired into test:traceability and the documentation CI artifact. Exact-head CI is pending; no graph totals or architecture conclusions are claimed yet.",
         "changed_paths": [
-          "scripts/ci/**",
+          "scripts/ci/generate-dependency-graph.cjs",
+          "test/scripts/dependency-graph.test.cjs",
+          "package.json",
+          ".github/workflows/ci.yml",
           "docs/SOURCE-LAYOUT.md",
-          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "reports/dependency-graph.json",
+          "reports/dependency-graph.md"
         ],
-        "verification": "No graph extraction or dependency claims have yet been made; source inspection and generated artifact verification are pending."
+        "verification": "Source files and configuration were fetched back from the shared branch. Fixture tests have not yet executed in this session. The graph generator's esbuild build path and full repository scan are awaiting exact-head GitHub Actions validation. Any syntax, parsing or runtime issues will be repaired from CI evidence.",
+        "remaining": [
+          "Run and inspect the first generated graph artifact; verify esbuild metafile behavior and file coverage.",
+          "Resolve or explicitly classify every unresolved relative/generated edge and computed loader site.",
+          "Source-verify cycles and platform-boundary candidates before recording architectural findings.",
+          "Add additional tests or scanner handling for any real constructs discovered in the full repository.",
+          "Update architecture evidence and close only after reproducibility and exact-head CI pass."
+        ]
       }
     },
     {
