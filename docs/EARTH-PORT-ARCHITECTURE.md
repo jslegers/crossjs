@@ -4,7 +4,7 @@
 
 Earth is a modular geospatial engine for JavaScript environments. Its public contracts describe observable behaviour and data exchange independently of internal algorithms or execution backends.
 
-This document is a design baseline, not a claim that the listed components are implemented. The TypeScript contract draft in `conformance/earth/typescript-contracts.d.ts` is the machine-readable companion.
+This document is a design baseline, not a claim that the listed components are implemented. The TypeScript contract draft in `conformance/earth/typescript-contracts.d.ts` and the component decision record in `conformance/earth/component-architecture.json` are the machine-readable companions.
 
 ## Design goals
 
