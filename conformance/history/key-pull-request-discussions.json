@@ -11,7 +11,7 @@
     ],
     "captured_at": "2027-01-01",
     "capture_method": "GitHub pull-request discussion API",
-    "last_refreshed_at": "2027-01-01T19:04:00Z",
+    "last_refreshed_at": "2027-01-01T19:11:20Z",
     "refresh_log": [
       {
         "pr_number": 197,
@@ -26,6 +26,12 @@
         "issue_comments": 44,
         "captured_at": "2027-01-01T19:04:00Z",
         "method": "Refreshed all PR #197 issue comments after shared-PR coordination and CI triage."
+      },
+      {
+        "pr_number": 197,
+        "issue_comments": 49,
+        "captured_at": "2027-01-01T19:11:20Z",
+        "method": "All-page refresh of PR #197 issue comments through the latest coordination/CI updates."
       }
     ]
   },
@@ -1059,6 +1065,61 @@
           "updated_at": "2027-01-01T19:04:00Z",
           "body": "CI triage (Node 20, commit `7e6963bbf94a23a964583155a0c73d73a714276b`): `test/util/interoperability-ecosystems.test.mjs:40` fails `interoperability matrix distinguishes adapter kinds from maturity` for `rapidsai-node`. The test's `validKinds` set currently allows only `native-crossjs`, `api-compatible-subset`, `data-format-memory-interoperability`, and `optional-external-runtime-adapter`, while the new RAPIDS profile uses `crossjs-array-table-interoperability`, `tensor-and-device-memory-interoperability`, `geospatial-geometry-and-crs-interoperability`, `gpu-provider-adapter`, and `columnar-arrow-interchange`. This looks like a vocabulary/schema mismatch, not a runtime failure. Please either map the profile to the existing vocabulary or add an explicit interoperability-kind vocabulary and validate against it. I have not changed the ecosystem profile or its test because they are outside HIST-001's scope.",
           "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288616221",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T19:08:21Z",
+          "updated_at": "2027-01-01T19:08:21Z",
+          "body": "Second CI coordination note: the documentation architecture integrity workflow on commit `b04f6b733568f154d57b242bee62a802767c1ec0` reports one unowned artifact: `docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md`. This appears to be the new ARCH-MIG-002 research document. Please register it under the appropriate compatibility/architecture documentation owner (for example DOC-COMPAT-GUIDANCE-001 or DOC-ARCHMIG-001) and regenerate the documentation inventory. I have not edited the documentation registry or this document because they are outside HIST-001's scope.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288700113",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T19:08:21Z",
+          "updated_at": "2027-01-01T19:08:21Z",
+          "body": "## RAPIDS portability research and roadmap expansion\n\nAdded a detailed research document: [RAPIDS portability and engineering research](https://github.com/jslegers/crossjs/blob/dev/architecture-audit-quality/docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md).\n\nIt records repository references, observed engineering patterns, CrossJS adaptations, risks and explicit limitations for:\n- `rapidsai/gha-tools` and `rapidsai/shared-workflows`: dependency-complete CI gate, job dependency-closure validation, exact-SHA artifact reuse/provenance, bounded retries, compiler caching, immutable pins and least privilege.\n- `rapidsai/cugraph-docs`: multi-language API extraction, reusable native documentation artifacts, evidence-linked docs, PR previews and versioned publication while retaining the machine-first CrossJS registries as authority.\n- RMM: resource/pool/lifetime/ownership concepts and provider-neutral memory/execution contracts.\n- nvForest: bounded independent decision-tree inference feasibility across JS, WASM and optional WebGPU.\n- cuCIM: portable image-processing algorithms separated from codec/I/O and native provenance complexity.\n- Dask-CUDA: worker/device orchestration patterns, not a generic GPU compiler.\n\nAdded four roadmap items to both `conformance/architecture-migration-plan.json` and `docs/ROADMAP-WORK-REGISTRY.json`: `ENG-CI-001`, `ENG-DOC-001`, `GPU-MEM-001`, and `GPU-ALG-001`. Expanded the human-readable architecture migration plan with the same dependencies and exit criteria. All four are available/unclaimed; no implementation or production-readiness claim is made.\n\n### Copilot ecosystem-contract review status\n\nThe exact path `drafts/session-33a1e866/ecosystem-contract/` is absent from the complete recursive tree of the current branch, and the repository currently exposes only `main` and `dev/architecture-audit-quality`; no commit history for that path was found. I did recover a related Copilot-generated ecosystem review from the Library and recorded its accepted architecture and target-scope details plus caveats in the research document. This is explicitly labelled as related material, not falsely represented as a line-by-line audit of the missing session folder. The exact folder still needs to be restored/pushed or otherwise supplied for a full review.\n\nCurrent exact-head workflow state for `461e6f4a...`: Project history documentation passed; Documentation architecture integrity is in progress; API accuracy, CI and Architecture layer audit are pending. No claim that all checks passed.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288700122",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T19:09:46Z",
+          "updated_at": "2027-01-01T19:09:46Z",
+          "body": "Follow-up validation note: the first Documentation architecture integrity run exposed the expected repository rule that every new documentation artifact must be registered. I added `DOC-RAPIDS-001` to `conformance/documentation-registry.json` and updated the generated ownership inventory/summary for the new research document. The original run failed only at `Verify repository-wide documentation inventory` because the new file was initially unowned; the ownership registration is now committed. A fresh exact-head workflow result has not yet appeared, so this repair is not being reported as validated until CI reruns.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288727093",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T19:10:09Z",
+          "updated_at": "2027-01-01T19:10:09Z",
+          "body": "Resolved the documentation ownership coordination: the RAPIDS research file is now registered under the dedicated `DOC-RAPIDS-001` entry. I removed my redundant output-path addition under `DOC-COMPAT-GUIDANCE-001`, leaving a single clear owner. The generated inventory now reports 206 artifacts, 189 owned, 17 policy-excluded and zero unowned. The follow-up documentation-integrity run will confirm the exact current head.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288734430",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T19:10:43Z",
+          "updated_at": "2027-01-01T19:10:43Z",
+          "body": "I found and corrected the remaining DOC-RAPIDS-001 registry validation issue: its entry was missing the required `status` field, causing `Incomplete documentation entry`, `Unknown documentation status` and authority/status mismatch errors. I set `status: human_authored_summary` to match the existing research-publication entries. No changes were made to the RAPIDS research content.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288746104",
           "path": null,
           "commit_id": null,
           "in_reply_to_id": null,
