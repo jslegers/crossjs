@@ -241,7 +241,7 @@
     }
   ],
   "verification": {
-    "status": "focused-tests-pending",
+    "status": "focused-tests-passed",
     "focused_tests": [
       "test/util/ml-compute.test.mjs",
       "test/util/ml-tensor-worker.test.mjs",
@@ -250,7 +250,9 @@
       "test/util/ml-transformersjs-runtime.test.mjs",
       "test/util/tensor-interoperability-conformance.test.mjs"
     ],
-    "full_ci": "pending",
-    "api_accuracy": "pending"
+    "full_ci": "in-progress",
+    "api_accuracy": "pending",
+    "verified_commit": "33a137255011340dc8c437be52c433b3a1a6ec14",
+    "workflow_run": 53176995717
   }
 }
