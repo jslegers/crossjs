@@ -111,20 +111,37 @@ function loadDependencyGraph(rootDir) {
 }
 
 function areasFromGraphDependants(file, graph, metadata, output) {
-  if (!graph || !graph.reverse) return;
-  const dependants = graph.reverse.get(normalizePath(file));
-  if (!dependants) return;
-  for (const dep of dependants) {
-    // Map a dependant source path onto known API-test areas when possible.
-    const key = sourceModuleKey(dep).replace(/^src\//, '').replace(/\//g, '.');
-    addArea(key, metadata, output);
-    // Also try util.* shorthand for common util modules
-    if (dep.startsWith('src/util/')) {
-      const utilKey = 'util.' + sourceModuleKey(dep).slice('src/util/'.length).replace(/\//g, '.');
-      addArea(utilKey, metadata, output);
+  if (!graph || !graph.reverse) return [];
+  const root = normalizePath(file);
+  const visited = new Set([root]);
+  const queue = [root];
+  const dependants = new Set();
+
+  // Traverse importer -> importer recursively. A changed dependency can affect
+  // a public module several layers away, not only its direct importers.
+  while (queue.length) {
+    const target = queue.shift();
+    for (const rawDep of graph.reverse.get(target) || []) {
+      const dep = normalizePath(rawDep);
+      if (!dep.startsWith('src/') || visited.has(dep)) continue;
+      visited.add(dep);
+      dependants.add(dep);
+
+      // Map a dependant source path onto known API-test areas when possible.
+      const key = sourceModuleKey(dep).replace(/^src\//, '').replace(/\//g, '.');
+      addArea(key, metadata, output);
+      // Also try util.* shorthand for common util modules.
+      if (dep.startsWith('src/util/')) {
+        const utilKey = 'util.' + sourceModuleKey(dep).slice('src/util/'.length).replace(/\//g, '.');
+        addArea(utilKey, metadata, output);
+      }
+      queue.push(dep);
     }
   }
-  output.dependencyRules.add('graph-reverse-edges');
+
+  if (dependants.size) output.dependencyRules.add('graph-reverse-edges');
+  for (const dep of dependants) output.graphDependants.add(dep);
+  return Array.from(dependants).sort();
 }
 
 function normalizePath(value) {
@@ -223,7 +240,8 @@ function resolveTestImpact(file, exportTargets, metadata = {}) {
     tests: new Set(),
     contractFixtures: new Set(),
     conformanceFixtures: new Set(),
-    dependencyRules: new Set()
+    dependencyRules: new Set(),
+    graphDependants: new Set()
   };
   if (file.startsWith('test/')) output.tests.add(file);
   if (file.startsWith('conformance/typescript-contracts/')) output.contractFixtures.add(file);
@@ -258,7 +276,8 @@ function resolveTestImpact(file, exportTargets, metadata = {}) {
     focusedTests: Array.from(output.tests).sort(),
     contractFixtures: Array.from(output.contractFixtures).sort(),
     conformanceFixtures: Array.from(output.conformanceFixtures).sort(),
-    dependencyRules: Array.from(output.dependencyRules).sort()
+    dependencyRules: Array.from(output.dependencyRules).sort(),
+    dependencyGraphDependants: Array.from(output.graphDependants).sort()
   };
 }
 
@@ -401,6 +420,7 @@ function buildPlan(changedFiles, options = {}) {
   const conformanceFixtures = new Set();
   const affectedAreas = new Set();
   const dependencyRules = new Set();
+  const dependencyGraphDependants = new Set();
   let tier = 'T0';
   const rank = { T0: 0, T1: 1, T2: 2, T3: 3 };
 
@@ -427,6 +447,7 @@ function buildPlan(changedFiles, options = {}) {
     for (const value of decision.conformanceFixtures) conformanceFixtures.add(value);
     for (const value of decision.affectedAreas) affectedAreas.add(value);
     for (const value of decision.dependencyRules) dependencyRules.add(value);
+    for (const value of decision.dependencyGraphDependants || []) dependencyGraphDependants.add(value);
     decisions.push(decision);
     if (rank[decision.tier] > rank[tier]) tier = decision.tier;
     addJobs(jobs, decision.jobs);
@@ -481,6 +502,7 @@ function buildPlan(changedFiles, options = {}) {
     conformanceFixtures: Array.from(conformanceFixtures).sort(),
     affectedAreas: Array.from(affectedAreas).sort(),
     dependencyRules: Array.from(dependencyRules).sort(),
+    dependencyGraphDependants: Array.from(dependencyGraphDependants).sort(),
     decisions,
     fallback: fallbackReasons.length > 0,
     fallbackReasons,
