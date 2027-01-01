@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:57:00Z",
+  "updated_at": "2027-01-02T00:58:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2945,6 +2945,91 @@
           "package.json"
         ],
         "verification": "The dedicated Earth type-check script is already included in npm run test:types. The existing strict contract script additionally compiles Core/Geodesy, Geometry, Discretization and the usage fixture without --skipLibCheck. No successful compiler or CI run has yet been observed. Documentation inventory currently reports 235 candidates, 220 owned, 15 excluded and 0 unowned. Release metadata remains experimental at 0.1.0-0.dev.0 and reflects 63 work items (26 done, 37 incomplete)."
+      }
+    },
+    {
+      "id": "EARTH-SCENE-001",
+      "title": "Scene and terrain contract implementation and conformance",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "EARTH-001",
+        "EARTH-002"
+      ],
+      "scope": [
+        "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md",
+        "conformance/earth/scene-terrain-contracts.d.ts",
+        "conformance/earth/scene-terrain-contracts.mts",
+        "conformance/earth/scene-terrain-decisions.json",
+        "conformance/earth/ecosystem-interoperability-contracts.d.ts",
+        "conformance/earth/ecosystem-interoperability-contracts.mts",
+        "src/earth/**",
+        "test/earth/**"
+      ],
+      "file_scope": [
+        "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md",
+        "conformance/earth/scene-terrain-contracts.d.ts",
+        "conformance/earth/scene-terrain-contracts.mts",
+        "conformance/earth/scene-terrain-decisions.json",
+        "conformance/earth/ecosystem-interoperability-contracts.d.ts",
+        "conformance/earth/ecosystem-interoperability-contracts.mts",
+        "src/earth/**",
+        "test/earth/**"
+      ],
+      "acceptance": [
+        "Strict TypeScript validation covers scene, terrain and interoperability declarations and fixtures.",
+        "Pure-JavaScript scene/terrain baseline behaviour is implemented behind portable contracts.",
+        "Tests cover CRS/vertical reference, no-data, sampling order, layer lifecycle, snapshots and cancellation.",
+        "Provider/runtime availability is not confused with host API availability."
+      ],
+      "lease": null,
+      "owner": null,
+      "progress": {
+        "summary": "Scene, terrain and shared data-provider contracts plus typed fixtures have been drafted. Runtime implementation and behaviour-level conformance remain pending.",
+        "changed_paths": [],
+        "verification": "Contract drafts and fixtures exist; implementation/conformance verification is pending."
+      }
+    },
+    {
+      "id": "EARTH-ECO-001",
+      "title": "First ecosystem adapter compatibility and OGC 3D Tiles conformance",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "EARTH-SCENE-001"
+      ],
+      "scope": [
+        "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+        "docs/EARTH-ECOSYSTEM-COMPATIBILITY.md",
+        "conformance/earth/ecosystem-adapter-profiles.json",
+        "conformance/earth/ecosystem-adapter-profiles.d.ts",
+        "conformance/earth/ecosystem-adapter-profiles.mts",
+        "conformance/earth/ecosystem-compatibility-decisions.json",
+        "test/earth/**",
+        "src/earth/adapters/**"
+      ],
+      "file_scope": [
+        "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+        "docs/EARTH-ECOSYSTEM-COMPATIBILITY.md",
+        "conformance/earth/ecosystem-adapter-profiles.json",
+        "conformance/earth/ecosystem-adapter-profiles.d.ts",
+        "conformance/earth/ecosystem-adapter-profiles.mts",
+        "conformance/earth/ecosystem-compatibility-decisions.json",
+        "test/earth/**",
+        "src/earth/adapters/**"
+      ],
+      "acceptance": [
+        "Each ecosystem mapping is pinned to a declared product/API version and evidence source.",
+        "OGC 3D Tiles 1.1 known gaps have explicit neutral contract decisions or documented unsupported status.",
+        "Conformance cases distinguish planned, observed, tested and implemented evidence stages.",
+        "At least one adapter path has independent fixtures and passing conformance tests before any compatibility claim."
+      ],
+      "lease": null,
+      "owner": null,
+      "progress": {
+        "summary": "Four candidate ecosystem profiles and a shared OGC 3D Tiles 1.1 mapping are drafted. Ten conformance cases remain planned; no adapter compatibility claim is made.",
+        "changed_paths": [],
+        "verification": "Contract drafts and fixtures exist; implementation/conformance verification is pending."
       }
     }
   ]
