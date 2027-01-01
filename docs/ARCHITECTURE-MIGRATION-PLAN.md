@@ -64,3 +64,14 @@ Introduce layer roots gradually; separate npm packages are not required. Move mo
 ## Overall definition of done
 
 Every runtime/native module has an evidence-backed owner; dependencies flow downward; shared imports no layer; production JS imports no external JS package or staged vendor code; every non-JS provider is optional and policy-compliant; public exports and runtime conditions are preserved or explicitly versioned; tests/conformance/interoperability/platform/security/license/benchmark evidence support claims; CI enforces only verified invariants; and the human–AI delivery protocol has been followed.
+
+
+## ARCH-MIG-001 first-draft evidence
+
+- The report-only auditor and its initial regression suite passed on commit `3f0d5980c9364de22ceeb82470a0ed8c549d0aff`.
+- API accuracy passed on draft head `4b2a592ae45d1c78118e8b1a6a7d78be9554a551`.
+- The architecture audit workflow passed and published [the report artifact](https://github.com/jslegers/crossjs/actions/runs/53168278917/artifacts/18413231560).
+- Initial report: **903** runtime/native source files; **493** classified by provisional rules; **406** unclassified; **242** vendor/provenance-review files; **0** upward dependency observations among currently classified modules.
+- This is not a compliance claim: the mixed legacy `src/util/` tree and other modules remain unclassified. Static import edges do not prove runtime reachability.
+- Full CI on the first PR head was cancelled before all Node matrix jobs completed (Node 18, 20 and 24 were cancelled); this is not a pass. A fresh exact-head run is required before the first draft is considered broadly validated.
+- The auditor has since been extended to enumerate external package import edges (including optional peers and dev-dependency leakage); that refinement awaits its own CI result.
