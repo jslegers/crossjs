@@ -1,7 +1,7 @@
 # CrossJS architecture knowledge base
 
 **Status:** Initial evidence-based baseline  
-**Reviewed ref:** `dev/architecture-audit-quality`  
+**Reviewed ref:** `dev/architecture-audit-quality` / PR #196  
 **Reviewed source:** repository files fetched from GitHub; see evidence index below.
 
 This document distinguishes implemented and documented behavior from architectural direction. It is an index and synthesis, not a replacement for the detailed contracts linked below.
@@ -113,7 +113,7 @@ No test command was executed as part of this initial remote file inspection. The
 
 ## 7. Documentation consistency status
 
-The earlier PR #193 reference in the audit strategy was corrected. The current strategy identifies PR #195 and the shared branch dev/architecture-audit-quality as the sole active development lane. This knowledge base is a living record and must be refreshed when branch state or evidence changes.
+The earlier PR #193 reference in the audit strategy was corrected. The current strategy identifies PR #196 and the shared branch dev/architecture-audit-quality as the sole active development lane. This knowledge base is a living record and must be refreshed when branch state or evidence changes.
 
 ## 8. Evidence index
 
@@ -513,3 +513,11 @@ The runtime `NDArray.toArray()` recursively materializes values according to the
 The runtime `createTransformPipeline()` exposes normalized `steps` whose entries contain `name`, `forward()` and `inverse()` methods. The public `TransformPipeline` declaration described each step as `{ name: string }`, hiding callable operations that are part of the returned runtime object. Added `TransformPipelineStep` with the two coordinate-transform methods and updated `TransformPipeline.steps`; added a TypeScript fixture invoking a step's `forward()` method. No runtime change was made.
 
 **Verification:** Runtime implementation and updated declaration/fixture were inspected from the shared branch. Exact-head TypeScript/CI remains pending; no passing result is claimed.
+
+## 10. Dependency graph audit (GRAPH-001)
+
+A reproducible graph generator is being added at `scripts/ci/generate-dependency-graph.cjs`. It inventories tracked JavaScript modules (`.js`, `.cjs`, `.mjs`) across runtime source, package entry points, tooling, tests, conformance, benchmarks and vendored code. `esbuild` supplies syntax-aware static import/re-export, literal dynamic-import and literal `require()` records; a separate lexical scan flags computed `require()`, `module.require()`, `require.resolve()` and `import()` sites for review rather than inventing targets.
+
+The graph classifies module platform, generated-file markers and known generated outputs, vendor boundaries, Node built-ins, required/optional manifest dependencies, package import-map specifiers and unresolved relative targets. It computes strongly connected components and reports potential platform-boundary crossings. These are observations, not defects: conditional branches, runtime guards, generated outputs and entry-point conditions must be checked before remediation.
+
+The documentation CI job runs the graph audit through `npm run test:traceability` and publishes `reports/dependency-graph.json` plus `reports/dependency-graph.md` as a 14-day artifact. The initial implementation and its fixture tests are committed on the shared branch; exact-head CI evidence is pending. Until the graph is generated and inspected, no cycle count, unresolved-edge count or platform-leak conclusion is asserted.
