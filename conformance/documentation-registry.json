@@ -547,8 +547,7 @@
       ],
       "output_paths": [
         "CONTRIBUTING.md",
-        "FEATURES.md",
-        "README.md"
+        "FEATURES.md"
       ],
       "generator": null,
       "validation": [
