@@ -1,7 +1,5 @@
 name: Architecture layer audit
 on:
-  push:
-    branches: [main, dev/architecture-audit-quality]
   pull_request:
     branches: [main]
   workflow_dispatch:
