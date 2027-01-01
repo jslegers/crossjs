@@ -119,5 +119,50 @@
       "raster and vector data"
     ],
     "scopeRule": "Use Fusion to inform portable client-consumable data and streaming contracts; server product operations remain lower priority."
-  }
+  },
+  "decisions": [
+    {
+      "id": "EARTH-ECO-001",
+      "title": "Ecosystem-neutral Earth core",
+      "decision": "Keep vendor/product class hierarchies outside Earth core. Implement portable geospatial semantics and map concrete ecosystems through explicit adapters.",
+      "rationale": "CrossJS must work across browser, Node.js, workers, desktop and other supported JavaScript hosts; compatibility must not dictate internal architecture."
+    },
+    {
+      "id": "EARTH-ECO-002",
+      "title": "Clean-room restrictions for Luciad products",
+      "decision": "Use LuciadRIA, LuciadLightspeed and LuciadFusion public documentation and independently observed black-box behaviour only. Do not copy, adapt, import or translate implementation code, examples or proprietary assets.",
+      "rationale": "Respect the project owner's stated licensing boundary while still authoring compatible interfaces, contracts and tests."
+    },
+    {
+      "id": "EARTH-ECO-003",
+      "title": "License-aware CesiumJS reference use",
+      "decision": "CesiumJS implementation code may be studied or reused only within the applicable CesiumJS, dependency and asset licenses, with required notices and attribution.",
+      "rationale": "Avoid treating the primary project license as automatically covering every dependency or asset."
+    },
+    {
+      "id": "EARTH-ECO-004",
+      "title": "Fusion shared-capability priority",
+      "decision": "Prioritize LuciadFusion only where its capabilities are shared with or interoperable with CesiumJS, LuciadRIA and/or LuciadLightspeed. Keep deployment, administration, orchestration and server-only configuration lower priority.",
+      "rationale": "Fusion is a useful source of client-consumable data and service contracts, not a reason to make CrossJS Earth server-centric."
+    },
+    {
+      "id": "EARTH-ECO-005",
+      "title": "Portable resource and data-source contracts",
+      "decision": "Model features, raster, elevation, tile, rendered map image, scene-tile and point-cloud access as environment-neutral source contracts with explicit CRS, metadata, availability, cancellation and streaming semantics.",
+      "rationale": "The same contracts should support local, in-memory and remote sources across supported hosts."
+    },
+    {
+      "id": "EARTH-ECO-006",
+      "title": "Lazy scene-tile traversal",
+      "decision": "Expose scene-tile root metadata separately from child traversal and tile-content retrieval.",
+      "rationale": "Large hierarchical datasets must be traversable incrementally without eagerly materializing their complete metadata tree or content."
+    },
+    {
+      "id": "EARTH-ECO-007",
+      "title": "Evidence-to-implementation separation",
+      "decision": "Track public source evidence, black-box observation, inferred contract, CrossJS contract, compatibility profile and independent implementation as separate stages.",
+      "rationale": "This prevents documented capabilities or hypotheses from being misrepresented as verified compatibility or completed implementation."
+    }
+  ],
+  "provenanceAccessDate": "2027-01-02"
 }
