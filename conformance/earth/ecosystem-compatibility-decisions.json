@@ -87,7 +87,8 @@
       "tile matrices, LOD and streaming",
       "scene tiles, point clouds and mesh payload interoperability",
       "resource metadata, attribution and availability",
-      "portable layer composition and service discovery"
+      "portable layer composition and service discovery",
+      "camera and view transforms, scene and layer composition, terrain tile sources"
     ],
     "P1": [
       "catalogue discovery and metadata query",
@@ -168,6 +169,12 @@
       "title": "Evidence-to-implementation separation",
       "decision": "Track public source evidence, black-box observation, inferred contract, CrossJS contract, compatibility profile and independent implementation as separate stages.",
       "rationale": "This prevents documented capabilities or hypotheses from being misrepresented as verified compatibility or completed implementation."
+    },
+    {
+      "id": "EARTH-ECO-008",
+      "title": "Portable scene, view and terrain contracts",
+      "decision": "Define camera/view transforms, scene/layer composition and terrain tile sources as host-neutral contracts, independent of DOM and graphics APIs.",
+      "rationale": "These capabilities are shared by geospatial clients and are directly relevant to CesiumJS, LuciadRIA and LuciadLightspeed; Fusion contributes only reusable data-delivery contracts."
     }
   ],
   "provenanceAccessDate": "2027-01-02",
@@ -230,5 +237,11 @@
         "I3S"
       ]
     }
-  ]
+  ],
+  "relatedContractArtifacts": {
+    "ecosystem": "conformance/earth/ecosystem-interoperability-contracts.d.ts",
+    "sceneAndTerrain": "conformance/earth/scene-terrain-contracts.d.ts",
+    "sceneAndTerrainDecisions": "conformance/earth/scene-terrain-decisions.json",
+    "sceneAndTerrainDocumentation": "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md"
+  }
 }
