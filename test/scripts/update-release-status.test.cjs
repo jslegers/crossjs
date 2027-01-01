@@ -66,6 +66,14 @@ test('release candidate requires explicit approval and every scoped milestone do
   assert.equal(approved.version, '0.1.0-rc.0');
 });
 
+test('approved release candidate remains blocked until its declared scope is complete', () => {
+  const result = deriveRelease(policy({ maturity_gates: {
+    ...policy().maturity_gates,
+    'release-candidate': { maintainer_approved: true, required_work_items: ['CORE-1'] }
+  } }), roadmap([{ id: 'CORE-1', priority: 'P1', status: 'claimed' }]));
+  assert.equal(result.status, 'experimental');
+});
+
 test('stable requires explicit stable approval after the release-candidate gate', () => {
   const items = roadmap([{ id: 'CORE-1', priority: 'P1', status: 'done' }]);
   const result = deriveRelease(policy({ maturity_gates: {
@@ -75,6 +83,15 @@ test('stable requires explicit stable approval after the release-candidate gate'
   } }), items);
   assert.equal(result.status, 'stable');
   assert.equal(result.version, '0.1.0');
+});
+
+test('stable approval without a non-empty completed scope cannot promote release status', () => {
+  const result = deriveRelease(policy({ maturity_gates: {
+    ...policy().maturity_gates,
+    'release-candidate': { maintainer_approved: true, required_work_items: ['CORE-1'] },
+    stable: { maintainer_approved: true, required_work_items: [] }
+  } }), roadmap([{ id: 'CORE-1', priority: 'P1', status: 'done' }]));
+  assert.equal(result.status, 'release-candidate');
 });
 
 test('README status replacement requires exactly one marker pair', () => {
