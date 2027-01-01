@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "status": "profile-seed-draft",
+  "targets": [
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "numerical-array",
+      "baseline": "TBD: pin stable release",
+      "languages": [
+        "Python"
+      ],
+      "platforms": [
+        "CPython",
+        "native numerical libraries"
+      ],
+      "priority": "candidate-high",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "array construction",
+        "shape/dimensions",
+        "dtype/casting",
+        "indexing/slicing",
+        "views/copies",
+        "broadcasting",
+        "ufuncs/reductions",
+        "linear algebra",
+        "random",
+        "FFT",
+        "errors/warnings"
+      ],
+      "risks": [
+        "Behavior varies by release and dtype",
+        "Python buffer/object semantics require explicit bridge boundaries"
+      ]
+    },
+    {
+      "id": "pandas",
+      "name": "pandas",
+      "category": "tabular-dataframe",
+      "baseline": "TBD",
+      "languages": [
+        "Python"
+      ],
+      "platforms": [
+        "CPython"
+      ],
+      "priority": "candidate-high",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "Series",
+        "DataFrame",
+        "Index",
+        "alignment",
+        "duplicate labels",
+        "nullable dtypes",
+        "groupby",
+        "joins",
+        "reshape",
+        "time series",
+        "IO"
+      ],
+      "risks": [
+        "Index alignment is semantic, not storage detail",
+        "Missing-value behavior varies by operation"
+      ]
+    },
+    {
+      "id": "polars",
+      "name": "Polars",
+      "category": "tabular-query",
+      "baseline": "TBD",
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "platforms": [
+        "native",
+        "Python"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "Series/DataFrame",
+        "lazy query",
+        "expressions",
+        "columnar execution",
+        "streaming",
+        "null semantics",
+        "joins",
+        "grouping",
+        "IO"
+      ],
+      "risks": [
+        "Lazy execution differs from eager pandas"
+      ]
+    },
+    {
+      "id": "cesiumjs",
+      "name": "CesiumJS",
+      "category": "web-geospatial-3d",
+      "baseline": "TBD: pin package and reference snapshot",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "platforms": [
+        "browser",
+        "Node tooling"
+      ],
+      "priority": "candidate-high",
+      "status": "domain-inventory-only",
+      "existing_refs": [
+        "conformance/geospatial-compatibility-targets.json"
+      ],
+      "families": [
+        "Cartesian/Cartographic",
+        "Ellipsoid",
+        "Geometry",
+        "Bounding volumes",
+        "Scene/camera",
+        "Entity/Primitive",
+        "terrain/imagery",
+        "3D Tiles",
+        "DataSource",
+        "time-dynamic properties",
+        "picking"
+      ],
+      "risks": [
+        "Browser graphics and async lifecycle are core semantics",
+        "Do not flatten vendor rendering APIs"
+      ]
+    },
+    {
+      "id": "luciad-ria",
+      "name": "LuciadRIA",
+      "category": "enterprise-web-gis",
+      "baseline": "2026.1.05 existing inventory; recheck current baseline",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "platforms": [
+        "browser"
+      ],
+      "priority": "candidate-high",
+      "status": "domain-inventory-only",
+      "existing_refs": [
+        "conformance/geospatial-compatibility-targets.json",
+        "conformance/luciad-api-inventory.json"
+      ],
+      "families": [
+        "MVC",
+        "models/stores/features",
+        "geometry",
+        "CRS",
+        "views/maps",
+        "layers",
+        "painters/styles",
+        "raster/elevation/tiles",
+        "controllers/events",
+        "editing/query"
+      ],
+      "risks": [
+        "Commercial docs/license constraints",
+        "Public symbols not yet enumerated"
+      ]
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "machine-learning-framework",
+      "baseline": "TBD",
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "accelerators"
+      ],
+      "priority": "candidate-high",
+      "status": "interoperability-planned",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "tensor metadata",
+        "dtype/device",
+        "strides/storage offset",
+        "views/aliasing",
+        "operator semantics",
+        "autograd boundaries",
+        "serialization",
+        "stream/synchronization"
+      ],
+      "risks": [
+        "Full framework parity requires separate decision",
+        "Device transfer and stream semantics are nontrivial"
+      ]
+    },
+    {
+      "id": "transformers-js",
+      "name": "Transformers.js",
+      "category": "javascript-ml-inference",
+      "baseline": "TBD",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "platforms": [
+        "browser",
+        "Node.js",
+        "WebGPU"
+      ],
+      "priority": "candidate-high",
+      "status": "partial-interoperability-baseline",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "tensor IO",
+        "tokenizer boundaries",
+        "model IO",
+        "inference integration",
+        "CPU/GPU residency"
+      ],
+      "risks": [
+        "Adapter is not model-zoo/API clone scope",
+        "Optional runtime and accelerator support vary"
+      ]
+    },
+    {
+      "id": "arrow",
+      "name": "Apache Arrow",
+      "category": "columnar-interchange",
+      "baseline": "TBD: pin format and C Data Interface revisions",
+      "languages": [
+        "C",
+        "C++",
+        "JavaScript",
+        "Python",
+        "Rust",
+        "Java",
+        "PHP"
+      ],
+      "platforms": [
+        "native",
+        "browser",
+        "Node.js"
+      ],
+      "priority": "candidate-high",
+      "status": "partial-existing-contracts",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "logical/physical types",
+        "validity bitmap",
+        "buffers/offsets",
+        "schema metadata",
+        "record batches",
+        "C Data Interface",
+        "JS vectors/tables"
+      ],
+      "risks": [
+        "One validity bitmap cannot encode every CrossJS missing-value distinction",
+        "Zero-copy depends on layout and lifetime"
+      ]
+    },
+    {
+      "id": "maplibre-gl-js",
+      "name": "MapLibre GL JS",
+      "category": "web-mapping-rendering",
+      "baseline": "TBD",
+      "languages": [
+        "TypeScript"
+      ],
+      "platforms": [
+        "browser"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "Map lifecycle",
+        "style specification",
+        "sources/layers",
+        "camera",
+        "events",
+        "expressions",
+        "vector tiles",
+        "rendering"
+      ],
+      "risks": [
+        "Rendering backend and style-spec compatibility need separate boundaries"
+      ]
+    },
+    {
+      "id": "openlayers",
+      "name": "OpenLayers",
+      "category": "web-mapping",
+      "baseline": "TBD",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "platforms": [
+        "browser"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "Map/View",
+        "Layer/Source",
+        "Projection",
+        "Feature/Geometry",
+        "formats",
+        "interactions",
+        "controls",
+        "renderers"
+      ],
+      "risks": [
+        "Broad mature API; scope should be workflow weighted"
+      ]
+    },
+    {
+      "id": "geopandas",
+      "name": "GeoPandas",
+      "category": "python-geospatial-data",
+      "baseline": "TBD",
+      "languages": [
+        "Python"
+      ],
+      "platforms": [
+        "CPython"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "GeoDataFrame",
+        "GeoSeries",
+        "geometry column",
+        "CRS",
+        "spatial joins",
+        "overlay",
+        "IO",
+        "pandas integration"
+      ],
+      "risks": [
+        "Depends on pandas/Shapely/pyproj/Arrow/GDAL ecosystem"
+      ]
+    },
+    {
+      "id": "scikit-learn",
+      "name": "scikit-learn",
+      "category": "classical-machine-learning",
+      "baseline": "TBD",
+      "languages": [
+        "Python"
+      ],
+      "platforms": [
+        "CPython",
+        "native extensions"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "estimators",
+        "fit/predict",
+        "transformers",
+        "pipelines",
+        "preprocessing",
+        "metrics",
+        "model selection",
+        "serialization"
+      ],
+      "risks": [
+        "Estimator conventions and validation matter"
+      ]
+    },
+    {
+      "id": "arquero",
+      "name": "Arquero",
+      "category": "javascript-tabular-data",
+      "baseline": "TBD",
+      "languages": [
+        "JavaScript"
+      ],
+      "platforms": [
+        "browser",
+        "Node.js"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "table",
+        "verbs",
+        "expressions",
+        "grouping",
+        "joins",
+        "columns",
+        "Arrow interop"
+      ],
+      "risks": [
+        "Functional transform semantics differ from pandas"
+      ]
+    },
+    {
+      "id": "vtk",
+      "name": "VTK",
+      "category": "scientific-visualization",
+      "baseline": "TBD",
+      "languages": [
+        "C++",
+        "Python"
+      ],
+      "platforms": [
+        "native",
+        "web/WASM"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "datasets",
+        "mesh topology",
+        "filters",
+        "pipeline",
+        "rendering",
+        "volume visualization",
+        "IO"
+      ],
+      "risks": [
+        "Large scope; prioritize interoperable data and pipeline contracts"
+      ]
+    },
+    {
+      "id": "postgis",
+      "name": "PostGIS",
+      "category": "spatial-database",
+      "baseline": "TBD",
+      "languages": [
+        "SQL",
+        "C"
+      ],
+      "platforms": [
+        "PostgreSQL"
+      ],
+      "priority": "candidate-high",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "geometry/geography",
+        "spatial predicates",
+        "measurements",
+        "indexes",
+        "raster",
+        "SQL operators",
+        "EWKB/WKB/GeoJSON"
+      ],
+      "risks": [
+        "Database semantics differ from in-memory API compatibility"
+      ]
+    }
+  ],
+  "status_vocabulary": [
+    "not-inventoried",
+    "inventoried",
+    "draft",
+    "implemented-unverified",
+    "partially-verified",
+    "verified-subset",
+    "deferred",
+    "unsupported",
+    "superseded"
+  ],
+  "note": "Candidates only; not approved top-five/top-ten rankings."
+}

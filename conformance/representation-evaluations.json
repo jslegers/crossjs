@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "status": "initial-alternatives-draft",
+  "evaluation_dimensions": [
+    "semantic expressiveness",
+    "composability",
+    "memory efficiency",
+    "ownership/aliasing/lifetime",
+    "layout flexibility",
+    "nullability/validity",
+    "streaming",
+    "serialization/interchange",
+    "runtime portability",
+    "accelerator compatibility",
+    "performance",
+    "complexity",
+    "maintenance",
+    "compatibility leverage"
+  ],
+  "principles": [
+    "A representation may be a protocol or descriptor, not a concrete class.",
+    "Logical values, physical storage, layout and execution placement are separate concerns.",
+    "Do not select a representation because an upstream library uses it.",
+    "Prototype disputed choices before freezing them."
+  ],
+  "candidates": [
+    {
+      "id": "REP-001",
+      "name": "Option/Result/Variant",
+      "role": "value semantics",
+      "status": "draft",
+      "questions": [
+        "How represent absence, failure and tagged alternatives in JS/TS?",
+        "What ergonomic/allocation costs arise?"
+      ],
+      "pros": [
+        "Explicit state and failure channels"
+      ],
+      "cons": [
+        "Allocation/boxing overhead",
+        "May duplicate native JS idioms"
+      ],
+      "prototype": true
+    },
+    {
+      "id": "REP-002",
+      "name": "Byte spans and typed byte views",
+      "role": "memory descriptor",
+      "status": "draft",
+      "questions": [
+        "How express offset/length, alignment, mutability, owner and lifetime?",
+        "How represent shared/transferred/detached buffers?"
+      ],
+      "pros": [
+        "Interop with ArrayBuffer, SharedArrayBuffer and DataView",
+        "Potential zero-copy"
+      ],
+      "cons": [
+        "JS cannot statically enforce borrow lifetime",
+        "Detached/shared memory races"
+      ],
+      "prototype": true
+    },
+    {
+      "id": "REP-003",
+      "name": "Validity bitmaps and bitsets",
+      "role": "validity representation",
+      "status": "draft",
+      "questions": [
+        "One or multiple validity dimensions?",
+        "How distinguish null, missing, NaN and invalid?",
+        "Bit-packed vs byte mask?"
+      ],
+      "pros": [
+        "Compact columnar validity",
+        "Arrow interoperability"
+      ],
+      "cons": [
+        "Bit update cost",
+        "One bitmap may not encode all semantic states"
+      ],
+      "prototype": true
+    },
+    {
+      "id": "REP-004",
+      "name": "Ranges and slices",
+      "role": "index descriptor",
+      "status": "draft",
+      "questions": [
+        "Inclusive/exclusive bounds and negative steps?",
+        "Clamping vs error?",
+        "How normalize ellipsis/newaxis and advanced indices?"
+      ],
+      "pros": [
+        "Composable descriptors",
+        "Avoid eager index arrays"
+      ],
+      "cons": [
+        "Semantics vary by API",
+        "Normalization complexity"
+      ],
+      "prototype": true
+    },
+    {
+      "id": "REP-005",
+      "name": "Numeric limits and checked arithmetic",
+      "role": "numeric semantics",
+      "status": "draft",
+      "questions": [
+        "How expose overflow/underflow and precision per dtype?",
+        "Throw, wrap, saturate or promote?"
+      ],
+      "pros": [
+        "Explicit cross-runtime behavior"
+      ],
+      "cons": [
+        "Policy varies by operation",
+        "Fast paths may diverge"
+      ],
+      "prototype": true
+    },
+    {
+      "id": "REP-006",
+      "name": "Record and ordered collection protocols",
+      "role": "structural collection",
+      "status": "draft",
+      "questions": [
+        "Object, Map, tuple, record array or columnar table?",
+        "Key order, duplicate keys and schema?"
+      ],
+      "pros": [
+        "Flexible metadata",
+        "JS-native interoperability"
+      ],
+      "cons": [
+        "Object-shape trade-offs",
+        "Map/object ambiguity"
+      ],
+      "prototype": true
+    },
+    {
+      "id": "REP-007",
+      "name": "NDArray/tensor descriptor",
+      "role": "multidimensional layout",
+      "status": "existing-implementation-under-audit",
+      "questions": [
+        "Logical vs physical metadata?",
+        "Separate storage location and execution target?",
+        "Strides, offset, readonly, overlap and negative strides?"
+      ],
+      "pros": [
+        "Shared shape/layout vocabulary",
+        "Multiple storage providers"
+      ],
+      "cons": [
+        "Universal tensor model may overreach",
+        "Device semantics cannot be erased"
+      ],
+      "prototype": true
+    },
+    {
+      "id": "REP-008",
+      "name": "LogicalColumn structural protocol",
+      "role": "tabular abstraction",
+      "status": "proposal",
+      "questions": [
+        "Can Column and ValueColumn share behavior but expose optional physical capabilities?",
+        "How surface null/missing/NaN?"
+      ],
+      "pros": [
+        "Common consumer contract without forced homogeneous storage",
+        "Structural TS typing"
+      ],
+      "cons": [
+        "May hide representation/performance differences"
+      ],
+      "prototype": true
+    },
+    {
+      "id": "REP-009",
+      "name": "Geometry/Feature/Raster/Mesh/PointCloud values",
+      "role": "domain representations",
+      "status": "draft",
+      "questions": [
+        "Metadata ownership?",
+        "CRS and precision ownership?",
+        "Chunked/streaming forms?"
+      ],
+      "pros": [
+        "Explicit domain semantics"
+      ],
+      "cons": [
+        "Universal data object overreach"
+      ],
+      "prototype": true
+    },
+    {
+      "id": "REP-010",
+      "name": "Operation specification and provider capabilities",
+      "role": "execution contract",
+      "status": "draft",
+      "questions": [
+        "Provider-independent operation meaning?",
+        "Capability matching?",
+        "Safe fallback rules?"
+      ],
+      "pros": [
+        "Provider-neutral semantics",
+        "CPU/WASM/WebGPU/native alternatives"
+      ],
+      "cons": [
+        "Over-generalized operation DSL",
+        "Retry can alter errors/side effects"
+      ],
+      "prototype": true
+    },
+    {
+      "id": "REP-011",
+      "name": "Dataset/stream abstraction",
+      "role": "out-of-core IO",
+      "status": "draft",
+      "questions": [
+        "Pull/push/async iteration?",
+        "Chunk/schema/cancellation?",
+        "Backpressure/partial failure?"
+      ],
+      "pros": [
+        "Beyond in-memory data",
+        "Common path for raster/tables/ML batches"
+      ],
+      "cons": [
+        "Async lifecycle complexity",
+        "Domain-specific chunking"
+      ],
+      "prototype": true
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "Q-REP-001",
+      "question": "Separate logical dtype, physical storage type and serialization type?",
+      "evidence": [
+        "DATA-001",
+        "Arrow/NumPy fixtures"
+      ]
+    },
+    {
+      "id": "Q-REP-002",
+      "question": "How do null, missing, NaN and invalid compose across arrays and columns?",
+      "evidence": [
+        "DATA-004",
+        "DF-001"
+      ]
+    },
+    {
+      "id": "Q-REP-003",
+      "question": "Separate storage location host/shared/device from execution target CPU/WebGPU/provider?",
+      "evidence": [
+        "DATA-003",
+        "ML-001"
+      ]
+    },
+    {
+      "id": "Q-REP-004",
+      "question": "Which view/slice descriptors are common and which remain domain-specific?",
+      "evidence": [
+        "DATA-002",
+        "GIS-001",
+        "DF-001"
+      ]
+    },
+    {
+      "id": "Q-REP-005",
+      "question": "Minimal ownership/borrow/copy/transfer protocol?",
+      "evidence": [
+        "DATA-003",
+        "Arrow C Data Interface"
+      ]
+    }
+  ],
+  "note": "No universal intermediate representation is selected. These are hypotheses, not normative contracts."
+}

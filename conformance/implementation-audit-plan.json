@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "status": "first-draft",
+  "lifecycle": [
+    {
+      "id": "F-01",
+      "name": "Contract/task traceability",
+      "exit": "Every requirement maps to a contract and evidence."
+    },
+    {
+      "id": "F-02",
+      "name": "Smallest useful vertical slice",
+      "exit": "An end-to-end workflow can be exercised with limitations documented."
+    },
+    {
+      "id": "F-03",
+      "name": "Behavior and type conformance",
+      "exit": "Pinned reference fixtures and positive/negative type tests pass or differences are classified."
+    },
+    {
+      "id": "F-04",
+      "name": "Interoperability/platform qualification",
+      "exit": "Round-trips, ownership/copy behavior and platform claims match actual runs."
+    },
+    {
+      "id": "F-05",
+      "name": "Performance/resource evaluation",
+      "exit": "Comparable measurements include correctness, allocations, copies and transfers."
+    },
+    {
+      "id": "F-06",
+      "name": "Independent review/decision update",
+      "exit": "No unresolved critical/high findings; records and implementation agree."
+    }
+  ],
+  "audits": [
+    {
+      "id": "AUD-API",
+      "name": "API/signature",
+      "methods": [
+        "export inventory",
+        "signature/overload diff",
+        "runtime/declaration parity"
+      ],
+      "blocking": [
+        "missing required symbol",
+        "incorrect signature/export"
+      ]
+    },
+    {
+      "id": "AUD-BEHAVIOR",
+      "name": "Differential behavior",
+      "methods": [
+        "pinned upstream fixtures",
+        "property tests",
+        "workflow tests"
+      ],
+      "blocking": [
+        "common workflow mismatch",
+        "unexplained output/error divergence"
+      ]
+    },
+    {
+      "id": "AUD-SEMANTICS",
+      "name": "Semantic edge cases",
+      "methods": [
+        "dtype/casting",
+        "null/missing/NaN",
+        "indexing/aliasing/errors/lifecycle"
+      ],
+      "blocking": [
+        "silent data loss",
+        "incorrect precision/ownership"
+      ]
+    },
+    {
+      "id": "AUD-TYPES",
+      "name": "TypeScript contract",
+      "methods": [
+        "positive/negative fixtures",
+        "inference/overloads"
+      ],
+      "blocking": [
+        "declaration contradicts runtime contract"
+      ]
+    },
+    {
+      "id": "AUD-INTEROP",
+      "name": "Interoperability",
+      "methods": [
+        "format round-trips",
+        "cross-runtime fixtures",
+        "copy/zero-copy/transfer verification"
+      ],
+      "blocking": [
+        "undocumented lossy conversion",
+        "false zero-copy claim"
+      ]
+    },
+    {
+      "id": "AUD-PLATFORM",
+      "name": "Runtime/platform",
+      "methods": [
+        "Node",
+        "browser",
+        "workers",
+        "CJS/ESM",
+        "optional providers"
+      ],
+      "blocking": [
+        "unsupported environment advertised"
+      ]
+    },
+    {
+      "id": "AUD-PERF",
+      "name": "Performance/memory",
+      "methods": [
+        "end-to-end benchmarks",
+        "allocation/copy/transfer metrics",
+        "variance/regressions"
+      ],
+      "blocking": [
+        "performance claim without comparable evidence"
+      ]
+    },
+    {
+      "id": "AUD-SEC",
+      "name": "Security/licensing/dependencies",
+      "methods": [
+        "resource abuse tests",
+        "license/dependency review",
+        "vulnerability review"
+      ],
+      "blocking": [
+        "critical security/license issue"
+      ]
+    },
+    {
+      "id": "AUD-DOC",
+      "name": "Documentation/migration",
+      "methods": [
+        "examples",
+        "migration fixtures",
+        "known-difference review"
+      ],
+      "blocking": [
+        "misleading compatibility claim"
+      ]
+    },
+    {
+      "id": "AUD-DECISION",
+      "name": "Decision-record consistency",
+      "methods": [
+        "JSON schema",
+        "unique IDs",
+        "cross-reference/status checks"
+      ],
+      "blocking": [
+        "material human/machine disagreement"
+      ]
+    }
+  ],
+  "finding_fields": [
+    "id",
+    "audit_id",
+    "target_id",
+    "contract_id",
+    "severity",
+    "summary",
+    "evidence",
+    "reproduction",
+    "impact",
+    "owner",
+    "status",
+    "resolution",
+    "verified_by"
+  ],
+  "severities": [
+    "critical",
+    "high",
+    "medium",
+    "low",
+    "info"
+  ],
+  "statuses": [
+    "open",
+    "in-progress",
+    "resolved",
+    "accepted-risk",
+    "deferred",
+    "not-reproducible"
+  ],
+  "metrics": [
+    "api-symbol-coverage",
+    "behavioral-coverage",
+    "semantic-coverage",
+    "workflow-coverage",
+    "platform-coverage",
+    "interoperability-coverage",
+    "performance-results"
+  ],
+  "completion_rule": "No audit passes without exact commit, command/workflow, platform, result and evidence. Unknown, unrun and skipped are not pass."
+}

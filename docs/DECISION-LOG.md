@@ -1,0 +1,70 @@
+# CrossJS design decision log
+
+Human-readable companion to DECISION-LOG.json. Stable IDs are shared across records, contracts, work items, tests and PR discussions. Statuses: proposed, trial, accepted, rejected, superseded. Preserve superseded history; accepted decisions remain revisitable when their trigger occurs.
+
+## DEC-STRAT-001 — Observable compatibility, implementation independence
+- Status: proposed foundational principle.
+- Decision: reproduce selected upstream public interfaces and observable behavior/semantics; do not copy private internals. CrossJS internals may be fundamentally different and should optimize performance, interoperability, portability, composability and maintainability.
+- Motivation: familiar UX and low migration cost must coexist with an independently engineered platform.
+- Alternatives: clone upstream architecture; CrossJS-only APIs; compatibility facades over an independent shared foundation.
+- Rationale: facades preserve familiarity without inheriting accidental internal constraints.
+- Evidence: maintainer direction and existing compatibility strategy; validate with conformance tests and workload benchmarks.
+- Consequences: target profiles separate observable requirements from implementation choices.
+- Revisit when: behavior appears to mandate an internal detail, or optimization changes timing, precision, errors or lifecycle.
+
+## DEC-STRAT-002 — Implementation-led incremental design
+- Status: proposed process principle.
+- Decision: build a meaningful working draft early, then refine through implementation, tests, observed behavior, benchmarks and review.
+- Motivation: design consequences often become clear only after implementation and real workflows exist.
+- Alternatives: exhaustive pre-design; unstructured code-first development; bounded draft-first iteration with synchronized decisions.
+- Rationale: reduce speculative lock-in while retaining explicit contracts.
+- Evidence: maintainer instruction and PRIM-001 draft-first request.
+- Consequences: draft status is explicit; implementation evidence may revise earlier assumptions.
+- Revisit when: draft-first work causes avoidable rework or record overhead exceeds its value.
+
+## DEC-STRAT-003 — Dual human/machine decision records
+- Status: proposed.
+- Decision: record consequential decisions in Markdown and machine-readable JSON with stable IDs and consistency checks.
+- Motivation: human review, agent handoffs, automation and later reassessment.
+- Alternatives: Markdown only; JSON only; dual linked records.
+- Consequences: update both records together; JSON does not replace rationale.
+- Revisit when: a generated single-source approach removes drift without reducing readability.
+
+## DEC-STRAT-004 — Ecosystem-driven target selection
+- Status: proposed.
+- Decision: assess targets across languages/platforms historically, currently and prospectively before final ranking.
+- Motivation: avoid current implementation bias and popularity-only decisions.
+- Alternatives: code-led selection; popularity-only ranking; multidimensional evidence-backed assessment.
+- Consequences: provenance and uncertainty are mandatory; no final ranking until independent review.
+- Revisit when: category scope or ecosystem shifts materially.
+
+## DEC-STRAT-005 — Top-down and bottom-up convergence
+- Status: proposed.
+- Decision: reconcile consumer requirements with source-backed lower-layer guarantees before middle-layer contracts become normative.
+- Motivation: avoid infeasible abstractions and low-level designs that lose user-visible semantics.
+- Alternatives: top-down only; bottom-up only; parallel passes with explicit convergence.
+- Consequences: record both evidence directions; unresolved seams remain provisional.
+- Revisit when: a domain proves dual-pass overhead without benefit.
+
+## DEC-STRAT-006 — Separate compatibility, native and extension surfaces
+- Status: proposed.
+- Decision: distinguish upstream compatibility facades, CrossJS-native APIs and explicit CrossJS extensions.
+- Motivation: allow improvement without silently changing upstream observable semantics.
+- Alternatives: blended API; compatibility-only API; distinct interoperable surfaces.
+- Consequences: document surface ownership and expose non-equivalent optimizations explicitly.
+- Revisit when: user evidence shows separation harms discoverability.
+
+## DEC-STRAT-007 — Target-specific multidimensional compatibility
+- Status: proposed.
+- Decision: report API, behavior, semantics, workflows, platforms and interoperability independently per target/version; report performance separately.
+- Motivation: symbol counts do not predict drop-in migration success.
+- Alternatives: one aggregate percentage; unweighted checklist; weighted evidence-backed scorecards.
+- Consequences: 90% claims require representative migration workflows; performance claims require comparable benchmarks.
+- Revisit when: a validated metric predicts migration success better.
+
+## DEC-STRAT-008 — Maintainer approval for 1.0.0 promises
+- Status: proposed governance rule.
+- Decision: agents may research and propose; stable public promises and release scope require explicit maintainer approval.
+- Motivation: compatibility commitments are consequential and costly to reverse.
+- Consequences: candidate scope is nonbinding; experimental/deferred/unsupported states remain visible.
+- Revisit when: project governance changes through explicit maintainer direction.

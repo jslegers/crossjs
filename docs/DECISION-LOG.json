@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "status_vocabulary": [
+    "proposed",
+    "trial",
+    "accepted",
+    "rejected",
+    "superseded"
+  ],
+  "records": [
+    {
+      "id": "DEC-STRAT-001",
+      "title": "Observable compatibility, implementation independence",
+      "status": "proposed",
+      "decision": "Reproduce selected upstream public interfaces and observable behavior; independently design internals and do not copy private implementation details.",
+      "motivation": "Preserve familiarity and migration ease while enabling superior performance and interoperability.",
+      "alternatives": [
+        "Clone upstream architecture",
+        "CrossJS-only APIs",
+        "Compatibility facades over an independent foundation"
+      ],
+      "evidence": [
+        "Maintainer direction in PR #196",
+        "Ecosystem compatibility strategy"
+      ],
+      "consequences": [
+        "Separate observable contract from implementation notes",
+        "Keep compatibility/native/extension surfaces distinct"
+      ],
+      "revisit_when": [
+        "Observable behavior appears to require an internal detail",
+        "An optimization changes observable timing, precision, errors or lifecycle"
+      ]
+    },
+    {
+      "id": "DEC-STRAT-002",
+      "title": "Implementation-led incremental design",
+      "status": "proposed",
+      "decision": "Build meaningful working drafts early and refine using implementation, tests, observed behavior, benchmarks and review.",
+      "motivation": "Design consequences are often unclear before implementation.",
+      "alternatives": [
+        "Exhaustive pre-design",
+        "Unstructured code-first development",
+        "Bounded draft-first iteration with explicit contracts"
+      ],
+      "evidence": [
+        "Maintainer instruction in PR #196",
+        "PRIM-001 draft-first request"
+      ],
+      "consequences": [
+        "Draft decisions remain provisional",
+        "Implementation evidence can revise assumptions"
+      ],
+      "revisit_when": [
+        "Draft-first repeatedly causes avoidable rework",
+        "Record keeping becomes disproportionate"
+      ]
+    },
+    {
+      "id": "DEC-STRAT-003",
+      "title": "Dual human/machine decision records",
+      "status": "proposed",
+      "decision": "Maintain linked Markdown and JSON decision records with stable IDs.",
+      "motivation": "Support human review, agent collaboration, automation and reassessment.",
+      "alternatives": [
+        "Markdown only",
+        "JSON only",
+        "Dual linked records"
+      ],
+      "evidence": [
+        "Maintainer instruction in PR #196"
+      ],
+      "consequences": [
+        "Update both records together",
+        "Validate IDs and statuses"
+      ],
+      "revisit_when": [
+        "A generated single-source approach removes drift without reducing readability"
+      ]
+    },
+    {
+      "id": "DEC-STRAT-004",
+      "title": "Ecosystem-driven target selection",
+      "status": "proposed",
+      "decision": "Assess cross-language candidates historically, currently and prospectively before final ranking.",
+      "motivation": "Optimize for user demand and interoperability rather than current implementation bias.",
+      "alternatives": [
+        "Current-code-led selection",
+        "Popularity-only ranking",
+        "Evidence-backed multidimensional assessment"
+      ],
+      "evidence": [
+        "Existing interoperability ecosystem matrix",
+        "Existing geospatial target registry"
+      ],
+      "consequences": [
+        "Record provenance and uncertainty",
+        "Do not publish unverified rankings"
+      ],
+      "revisit_when": [
+        "Category taxonomy or ecosystem landscape changes materially"
+      ]
+    },
+    {
+      "id": "DEC-STRAT-005",
+      "title": "Top-down and bottom-up convergence",
+      "status": "proposed",
+      "decision": "Reconcile consumer requirements with source-backed lower-layer guarantees before middle-layer contracts become normative.",
+      "motivation": "Avoid infeasible abstractions and low-level designs that lose user-visible semantics.",
+      "alternatives": [
+        "Top-down only",
+        "Bottom-up only",
+        "Parallel passes with explicit convergence"
+      ],
+      "evidence": [
+        "Contract design procedure",
+        "DATA and MID work items"
+      ],
+      "consequences": [
+        "Record both evidence directions",
+        "Keep unresolved seams provisional"
+      ],
+      "revisit_when": [
+        "A domain demonstrates dual-pass overhead without benefit"
+      ]
+    },
+    {
+      "id": "DEC-STRAT-006",
+      "title": "Separate compatibility, native and extension surfaces",
+      "status": "proposed",
+      "decision": "Keep upstream compatibility facades, CrossJS-native APIs and CrossJS extensions distinguishable.",
+      "motivation": "Enable improvements without silently changing upstream observable semantics.",
+      "alternatives": [
+        "Blended API",
+        "Compatibility-only API",
+        "Distinct interoperable surfaces"
+      ],
+      "evidence": [
+        "Maintainer direction",
+        "Ecosystem strategy"
+      ],
+      "consequences": [
+        "Document surface ownership",
+        "Expose non-equivalent optimizations explicitly"
+      ],
+      "revisit_when": [
+        "User evidence demonstrates separation harms discoverability"
+      ]
+    },
+    {
+      "id": "DEC-STRAT-007",
+      "title": "Target-specific multidimensional compatibility",
+      "status": "proposed",
+      "decision": "Report API, behavior, semantics, workflows, platforms and interoperability separately per target/version; performance separately.",
+      "motivation": "Symbol coverage alone does not predict drop-in migration success.",
+      "alternatives": [
+        "Single percentage",
+        "Unweighted checklist",
+        "Weighted multidimensional scorecards"
+      ],
+      "evidence": [
+        "Ecosystem strategy"
+      ],
+      "consequences": [
+        "90% claims require representative workflows",
+        "Performance claims need comparable benchmarks"
+      ],
+      "revisit_when": [
+        "A validated metric better predicts migration success"
+      ]
+    },
+    {
+      "id": "DEC-STRAT-008",
+      "title": "Maintainer approval for 1.0.0 promises",
+      "status": "proposed",
+      "decision": "Agents may research and propose; stable promises and release scope require explicit maintainer approval.",
+      "motivation": "Public compatibility commitments are consequential and costly to reverse.",
+      "alternatives": [
+        "Agent-selected release scope",
+        "Maintainer approval gate"
+      ],
+      "evidence": [
+        "Repository autonomy policy"
+      ],
+      "consequences": [
+        "Candidate scope remains nonbinding",
+        "Experimental and deferred capabilities remain explicit"
+      ],
+      "revisit_when": [
+        "Maintainer changes project governance"
+      ]
+    }
+  ]
+}
