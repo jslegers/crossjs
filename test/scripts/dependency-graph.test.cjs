@@ -161,6 +161,8 @@ test('external package edges are separated from builtins and self references by 
     optionalDependencies:{},peerDependencies:{}
   }});
   assert.equal(graph.externalPackageEdges.length,6);
+  assert.deepEqual(graph.externalPackageSummary.runtimeUniquePackageNames,['esbuild','lodash']);
+  assert.deepEqual(graph.externalPackageSummary.uniquePackageNames,['esbuild','lodash','proof']);
   assert.equal(graph.externalPackageSummary.bySourceRole.runtime,2);
   assert.equal(graph.externalPackageSummary.bySourceRole['generated-runtime'],1);
   assert.equal(graph.externalPackageSummary.bySourceRole.test,1);
