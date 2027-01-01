@@ -54,6 +54,10 @@
     {
       "path": "test/util/storage-column.test.mjs",
       "kind": "tests"
+    },
+    {
+      "path": "src/util/storage.mjs",
+      "kind": "generated-esm-runtime"
     }
   ],
   "numeric_storage_dtypes": [
@@ -178,6 +182,6 @@
     "tests": [
       "node --test test/util/storage-column.test.mjs"
     ],
-    "full_ci": "pending"
+    "full_ci": "Pending rerun after generated ESM parity fix."
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T14:52:00.000Z",
+  "updated_at": "2027-01-01T14:43:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -74,9 +74,10 @@
           "docs/DATA-001-DTYPE-AUDIT.md",
           "conformance/data-001-dtype-audit.json",
           "docs/DECISION-LOG.md",
-          "docs/DECISION-LOG.json"
+          "docs/DECISION-LOG.json",
+          "src/util/storage.mjs"
         ],
-        "verification": "Pending targeted test and full CI on the committed draft."
+        "verification": "Initial CI identified src/util/storage.mjs as stale after the CJS fix; generated ESM counterpart is now synchronized. Full CI rerun pending."
       }
     },
     {
