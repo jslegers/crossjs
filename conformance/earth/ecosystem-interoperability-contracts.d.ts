@@ -129,3 +129,62 @@ export interface EarthDataProvider {
   openElevationSource?(binding: EarthServiceBinding): Promise<EarthElevationSource>;
   openTileSource?(binding: EarthServiceBinding): Promise<EarthTileSource>;
 }
+
+/** Portable spatial volume variants for streamed scene content. */
+export type EarthSpatialVolume =
+  | { readonly kind: 'bounds'; readonly bounds: EarthGeometryBounds }
+  | { readonly kind: 'sphere'; readonly center: readonly [number, number, number]; readonly radius: number }
+  | { readonly kind: 'oriented-box'; readonly center: readonly [number, number, number]; readonly halfAxes: readonly [number, number, number, number, number, number, number, number, number] };
+
+export type EarthTileRefinement = 'replace' | 'add';
+export interface EarthSceneTileDescriptor {
+  readonly id: string;
+  readonly volume: EarthSpatialVolume;
+  readonly geometricError: number;
+  readonly refinement: EarthTileRefinement;
+  readonly contentMediaTypes: readonly string[];
+  readonly children?: readonly EarthSceneTileDescriptor[];
+}
+export interface EarthSceneTilePayload {
+  readonly tileId: string;
+  readonly mediaType: string;
+  readonly data: ArrayBuffer | ArrayBufferView;
+  readonly bounds?: EarthSpatialVolume;
+}
+export interface EarthSceneTileSource {
+  readonly root: EarthSceneTileDescriptor;
+  getContent(tileId: string, options?: { readonly signal?: AbortSignal }): Promise<readonly EarthSceneTilePayload[]>;
+}
+
+export interface EarthPointCloudAttribute {
+  readonly name: string;
+  readonly semantic: 'position' | 'color' | 'intensity' | 'classification' | 'normal' | 'time' | 'custom';
+  readonly valueType: 'uint8' | 'int8' | 'uint16' | 'int16' | 'uint32' | 'int32' | 'float32' | 'float64';
+  readonly components: number;
+  readonly unit?: string;
+}
+export interface EarthPointCloudDescriptor extends EarthResourceMetadata {
+  readonly kind: 'point-cloud';
+  readonly crs: EarthCRSDefinition;
+  readonly attributes: readonly EarthPointCloudAttribute[];
+  readonly pointCount?: number;
+  readonly extent: EarthSpatialExtent;
+  readonly availability: EarthDataAvailability;
+}
+export interface EarthPointCloudQuery {
+  readonly bounds?: EarthGeometryBounds;
+  readonly attributes?: readonly string[];
+  readonly limit?: number;
+  readonly signal?: AbortSignal;
+}
+export interface EarthPointCloudChunk {
+  readonly pointCount: number;
+  readonly positions: Float32Array | Float64Array;
+  readonly attributes: Readonly<Record<string, ArrayBufferView>>;
+  readonly crs: EarthCRSDefinition;
+  readonly bounds: EarthGeometryBounds;
+}
+export interface EarthPointCloudSource {
+  describe(options?: { readonly signal?: AbortSignal }): Promise<EarthPointCloudDescriptor>;
+  query(request?: EarthPointCloudQuery): AsyncIterable<EarthPointCloudChunk>;
+}
