@@ -1,11 +1,12 @@
-import type { EarthEcosystemAdapterProfileSet } from './ecosystem-adapter-profiles.js';
-import profiles from './ecosystem-adapter-profiles.json' with { type: 'json' };
+import type { EarthAdapterCapability, EarthEcosystemAdapterProfileSet } from './ecosystem-adapter-profiles.js';
 
-// JSON profile data is validated against the neutral profile schema by the
-// repository's JSON schema/type checks; this fixture checks the public shape.
 declare const profileSet: EarthEcosystemAdapterProfileSet;
 const ecosystemCount: number = profileSet.profiles.length;
 const cesium = profileSet.profiles.find(profile => profile.ecosystem === 'cesiumjs');
 const cleanRoomOnly = profileSet.profiles
   .filter(profile => profile.implementationPolicy === 'clean-room-public-api-only');
-void [profiles, ecosystemCount, cesium, cleanRoomOnly];
+const capabilities: readonly EarthAdapterCapability[] =
+  profileSet.profiles.flatMap(profile => profile.mappings.map(mapping => mapping.capability));
+// @ts-expect-error an unrecognized ecosystem must not enter the profile contract
+const invalidEcosystem: EarthEcosystemAdapterProfileSet['profiles'][number]['ecosystem'] = 'luciad-cpp';
+void [ecosystemCount, cesium, cleanRoomOnly, capabilities, invalidEcosystem];
