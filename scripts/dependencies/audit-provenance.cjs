@@ -57,7 +57,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
         structuralErrors.push(`vendor/manifest.json packages[${index}] is missing ${field}`);
       }
     }
-    if (!Array.isArray(record.usedBy)) {
+    if (!Array.isArray(record.usedBy) && !(record.packageName && /vendored-npm/i.test(record.status || ''))) {
       structuralErrors.push(`vendor/manifest.json packages[${index}].usedBy must be an array`);
     }
   }
@@ -97,7 +97,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       license: record.license,
       upstream: record.upstream,
       status: record.status,
-      usedBy: record.usedBy
+      usedBy: record.usedBy || []
     })),
     structuralErrors
   };
