@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:46:22.723Z",
+  "updated_at": "2027-01-01T22:56:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2769,6 +2769,45 @@
         "verified_on": "8182d783998d48727401353c38c6e0cd95a1d7fe",
         "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53205207144",
         "result": "Canonical interoperability classifications are consistent across all ecosystem profiles. The candidate maturity assertion and full Node 18/20/22/24 regression suite pass on the final verified PR #202 head."
+      }
+    },
+    {
+      "id": "EARTH-001",
+      "title": "Core and geodesy TypeScript contract refinement",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Refine the proposed Core and Geodesy contracts for CRS-bound coordinates, axis/unit semantics, dimensional policy, ellipsoid definitions, transformation behaviour, projection domains and stable error codes. Keep all declarations design-only until implementations and conformance tests exist.",
+      "file_scope": [
+        "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
+        "conformance/earth/core-geodesy-contract-decisions.json",
+        "conformance/earth/core-geodesy-contracts.d.ts",
+        "docs/EARTH-PORT-ARCHITECTURE.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "TypeScript contracts encode CRS axes, units and dimensions without implicit axis inference.",
+        "Ellipsoid definitions are validated and non-ambiguous.",
+        "Transformation dimension, failure and batch semantics are explicit.",
+        "Projection forward/inverse/domain behaviour is explicit.",
+        "Human-readable and machine-readable decisions agree.",
+        "Focused type checks and contract tests are run where repository tooling permits."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "earth-core-geodesy-contracts-20270101",
+        "claimed_at": "2027-01-01T22:56:00Z",
+        "heartbeat_at": "2027-01-01T22:56:00Z",
+        "expires_at": "2027-01-02T00:26:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 203
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Claimed the first focused Earth contract refinement after confirming no existing EARTH work item and no active lease overlap. Existing architecture and broad TypeScript draft are preserved.",
+        "changed_paths": [],
+        "verification": "In progress."
       }
     }
   ]
