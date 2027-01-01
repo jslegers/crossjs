@@ -7,7 +7,7 @@
 CrossJS is organized around four components: ECMAScript standards, Node.js standards, Web-platform standards, and reusable cross-platform utilities. It prefers native platform behavior, provides selective compatibility installers, and keeps imports side-effect-free.
 
 <!-- crossjs:release-status:start -->
-> **Experimental · `0.1.0-dev.0`**
+> **Experimental · `0.1.0-0.dev.0`**
 >
 > Release maturity is derived from the [roadmap work registry](docs/ROADMAP-WORK-REGISTRY.json) using the [release policy](conformance/release-policy.json).
 <!-- crossjs:release-status:end -->
