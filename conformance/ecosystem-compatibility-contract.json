@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "ECOSYSTEM-CONTRACT-001",
+  "status": "proposed-first-draft",
+  "sourceDraft": {
+    "id": "ECOSYSTEM-CONTRACT-DRAFT-001",
+    "branch": "main",
+    "path": "drafts/session-33a1e866/ecosystem-contract",
+    "reviewedAt": "2027-01-01"
+  },
+  "authority": {
+    "normativeArchitecture": "docs/CORE-ARCHITECTURE.md",
+    "strategy": "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+    "humanReadable": "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md",
+    "roadmap": "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+    "note": "This record proposes a profile and evidence contract; it does not assert target compatibility or authorize production source reuse."
+  },
+  "architecture": {
+    "orderedLayers": [
+      "env",
+      "compat",
+      "foundation",
+      "domain",
+      "interoperability",
+      "ecosystems"
+    ],
+    "sharedRoot": {
+      "id": "shared",
+      "mayBeImportedByAllLayers": true,
+      "mayImportLayers": false
+    },
+    "ownershipRules": [
+      "Ecosystem public API facades are owned by ecosystems.",
+      "Canonical CrossJS behavior is owned by the relevant domain contract.",
+      "Format translation and service bridges are owned by interoperability.",
+      "Runtime, hardware and native provider mechanics are owned by env.",
+      "Language and platform compatibility is owned by compat.",
+      "Layer dependencies flow downward; same-layer dependencies are explicit and acyclic."
+    ]
+  },
+  "profile": {
+    "requiredSections": [
+      "target identity, exact version and immutable source baseline",
+      "included and excluded public surface",
+      "runtime, module format, OS, architecture and provider matrix",
+      "component ownership, layer and semantic owner",
+      "upstream API/type to CrossJS runtime/type mappings",
+      "atomic compatibility claims",
+      "reproducible conformance cases and fixture digests",
+      "version/platform-scoped evidence references",
+      "implementation mode and per-source-unit provenance"
+    ],
+    "claimStatuses": [
+      "MUST_MATCH",
+      "DOCUMENTED_DIFFERENCE",
+      "CROSSJS_EXTENSION",
+      "UNSUPPORTED",
+      "UNVERIFIED"
+    ],
+    "verificationStates": [
+      "not-tested",
+      "reference-observed",
+      "crossjs-tested",
+      "differentially-verified",
+      "blocked"
+    ],
+    "implementationModes": [
+      "clean-room",
+      "licensed-source",
+      "hybrid"
+    ],
+    "evidenceKinds": [
+      "official-doc",
+      "black-box-run",
+      "reference-fixture",
+      "crossjs-test",
+      "design-decision",
+      "source-review",
+      "license-review",
+      "benchmark"
+    ],
+    "comparisonPolicies": [
+      "exact",
+      "numeric-with-explicit-tolerances",
+      "unordered-with-stable-key",
+      "custom-with-rationale"
+    ]
+  },
+  "evidenceRules": [
+    "Every observation records exact target version and platform, fixture identity and digest, invocation sequence, raw result or error, observable effects, capture date, reproduction procedure and comparison policy.",
+    "Documentation, source review, black-box observations, CrossJS tests, design decisions, license reviews and benchmarks support different kinds of claims and are not interchangeable.",
+    "A profile status is separate from individual claim verification state.",
+    "UNVERIFIED claims are never counted as compatibility passes.",
+    "A differential claim requires reference and CrossJS evidence for the same declared case and comparison policy."
+  ],
+  "reuseRules": [
+    "Select clean-room, licensed-source or hybrid implementation per component or source unit.",
+    "No external JavaScript production dependency.",
+    "Source reuse requires exact source and copied paths, immutable upstream revision, file-level license review, provenance, notices, dependency closure, generated-code status, integrity digests and architectural-fit review.",
+    "Repository-level license metadata alone is not reuse clearance.",
+    "Native and accelerator providers are optional; preserve the required portable baseline and make capability absence explicit."
+  ],
+  "targetDisposition": {
+    "id": "rapidsai-node",
+    "status": "candidate-research-only",
+    "confidence": "low",
+    "notes": [
+      "The Node binding surface is selective and must not be equated with complete RAPIDS API parity.",
+      "CUDA/native runtime requirements are provider constraints, not portable domain semantics.",
+      "Apache-2.0 package metadata does not establish file-level or transitive-dependency reuse permission."
+    ],
+    "firstSlice": "Pinned cuDF public API and Arrow interchange profile, CPU-only CrossJS baseline, narrow selected operations."
+  },
+  "pilotDisposition": {
+    "vectorToInference": "Retain as a later integration scenario, not the first conformance pilot.",
+    "rationale": "It combines multiple domains and upstream targets, making failures difficult to attribute.",
+    "alternative": "First validate target-specific slices independently, then compose the cross-domain workflow."
+  },
+  "validatorAudit": {
+    "status": "prototype-needs-hardening",
+    "requiredCorrections": [
+      "Resolve fixture references and reject duplicate/dangling fixture IDs.",
+      "Validate usesShared and normalized component dependency graph.",
+      "Require reasons for unsupported claims.",
+      "Align evidence requirements with claim topic and verification state.",
+      "Require design-decision and runtime-test evidence for CrossJS extensions.",
+      "Record source dependency closure, generated status and redistribution review.",
+      "Compile/typecheck the TypeScript contract with pinned tooling.",
+      "Validate profile identifiers, claim/case ownership, tolerance boundaries, array metadata and invocation/resource lifecycle references."
+    ]
+  },
+  "acceptance": [
+    "Profile schema and validator have deterministic positive and negative tests.",
+    "TypeScript contract compiles with pinned repository tooling.",
+    "All references resolve and evidence is version/platform scoped.",
+    "Layer and semantic ownership are consistent with normative architecture.",
+    "Generated Markdown is reproducible and registered in documentation architecture.",
+    "A narrow target profile has reference observations and CrossJS conformance evidence.",
+    "Source reuse, if any, has complete legal/provenance/security review.",
+    "Claims are explicitly bounded to tested target versions, platforms and surfaces."
+  ],
+  "reservations": [
+    {
+      "id": "ECO-RES-001",
+      "subject": "Cross-domain vector-to-inference as first pilot",
+      "reason": "Too many upstream contracts and semantic owners are coupled in one first experiment.",
+      "alternative": "Start with a narrow cuDF/Arrow target slice; compose later."
+    },
+    {
+      "id": "ECO-RES-002",
+      "subject": "Current runtime validator as production-ready",
+      "reason": "It does not yet resolve all fixture references, fully validate component dependency semantics or enforce all claim-specific evidence requirements.",
+      "alternative": "Harden validation and add mutation tests before canonical adoption."
+    },
+    {
+      "id": "ECO-RES-003",
+      "subject": "RAPIDS priority scores as ecosystem ranking",
+      "reason": "Scores are explicitly low-confidence and use a non-comparable interim rubric.",
+      "alternative": "Retain only as local research signals until a shared ranking rubric is applied."
+    }
+  ]
+}
