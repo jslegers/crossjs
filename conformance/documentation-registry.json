@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:12:00.000Z",
+  "updated_at": "2027-01-01T20:30:00.000Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -658,6 +658,27 @@
       ],
       "notes": "Research first draft. Upstream versions, exact commits, platform matrices and per-component licensing must be pinned before implementation; Copilot session folder not present at review time.",
       "status": "human_authored_summary"
+    },
+    {
+      "id": "DOC-PV-001",
+      "title": "PeculiarVentures ecosystem audit",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "conformance/architecture-migration-plan.json"
+      ],
+      "output_paths": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md"
+      ],
+      "generator": "Evidence-backed repository census and portability synthesis; candidate profiles and roadmap milestones are machine-readable in conformance/compatibility-targets.json and conformance/architecture-migration-plan.json",
+      "update_trigger": "Update when audited upstream repositories, licenses, package versions, CrossJS architecture decisions or accepted portability milestones change.",
+      "validation": [
+        "Documentation inventory coverage",
+        "Documentation architecture integrity workflow"
+      ],
+      "notes": "79-repository public organization search census; selected READMEs, package manifests, licenses and monorepo package docs inspected. Research first draft, not a full source/security audit."
     }
   ],
   "known_gaps": [
