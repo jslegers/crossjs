@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:18:08.180Z",
+  "updated_at": "2027-01-01T21:19:38.525Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -20,9 +20,23 @@
       "Renew heartbeat and expires_at at least every 30 minutes using a freshly fetched blob SHA.",
       "Before coding, inspect recent commits and the current PR head; avoid duplicating work already completed by another session.",
       "Commit only within the shared branch. Coordinate overlapping file changes and serialize branch writes; do not create another branch or PR.",
-      "On completion set status=done, record commit_sha and evidence. On pause set available or blocked and clear the lease. Do not leave an abandoned claim active."
+      "On completion set status=done, record commit_sha and evidence. On pause set available or blocked and clear the lease. Do not leave an abandoned claim active.",
+      "For a user-authorized force-claim, follow force_claim_policy: archive the previous lease in takeover_history, record the override reason and replace the lease using the latest registry blob SHA."
     ],
-    "concurrent_write_rule": "The registry blob SHA is an optimistic concurrency token for claim updates. GitHub contents updates using a stale blob SHA should conflict rather than silently overwrite another claim. Agents must refetch and retry; never force-update the registry."
+    "concurrent_write_rule": "The registry blob SHA is an optimistic concurrency token for claim updates. GitHub contents updates using a stale blob SHA should conflict rather than silently overwrite another claim. Agents must refetch and retry; never force-update the registry.",
+    "force_claim_policy": {
+      "enabled": true,
+      "authorization": "A direct, explicit repository-owner instruction in the current conversation authorizes a force-claim of the named work item(s), including an unexpired lease. No additional approval from the displaced claimant is required.",
+      "safeguards": [
+        "Fetch the latest registry blob and preserve the displaced lease verbatim in takeover_history before replacing it.",
+        "Record takeover actor, UTC timestamp, reason, previous owner/session/expiry, new owner/session, branch and PR.",
+        "Immediately inspect recent commits, PR comments, changed paths and current worktree/branch state before editing; preserve and build on existing work rather than reverting it.",
+        "Do not overwrite or delete uncommitted work that cannot be observed through GitHub; announce takeover in the shared PR and request the displaced claimant stop work.",
+        "Keep the existing file_scope and shared-branch serialization rules; force-claim changes ownership only and does not authorize unrelated scope expansion.",
+        "If the registry update conflicts, refetch and reapply without losing another claimant's updates."
+      ],
+      "default_ttl_minutes": 90
+    }
   },
   "status_values": [
     "available",
