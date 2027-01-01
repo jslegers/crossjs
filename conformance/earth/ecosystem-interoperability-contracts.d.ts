@@ -148,6 +148,7 @@ export type EarthTileRefinement = 'replace' | 'add';
 export interface EarthSceneTileDescriptor {
   readonly id: string;
   readonly volume: EarthSpatialVolume;
+  /** Geometric error is measured in the scene source CRS linear unit. */
   readonly geometricError: number;
   readonly refinement: EarthTileRefinement;
   readonly contentMediaTypes: readonly string[];
@@ -160,6 +161,7 @@ export interface EarthSceneTilePayload {
   readonly bounds?: EarthSpatialVolume;
 }
 export interface EarthSceneTileSource {
+  readonly crs: EarthCRSDefinition;
   readonly root: EarthSceneTileDescriptor;
   getContent(tileId: string, options?: { readonly signal?: AbortSignal }): Promise<readonly EarthSceneTilePayload[]>;
 }
@@ -189,6 +191,7 @@ export interface EarthPointCloudChunk {
   /** Positions contain exactly pointCount triples; each named attribute contains pointCount items. */
   readonly pointCount: number;
   readonly positions: Float32Array | Float64Array;
+  /** Attribute buffers contain pointCount records and do not duplicate positions. */
   readonly attributes: Readonly<Record<string, ArrayBufferView>>;
   readonly crs: EarthCRSDefinition;
   readonly bounds: EarthGeometryBounds;
