@@ -53,6 +53,12 @@ on:
       - "test/scripts/documentation-architecture.test.cjs"
       - "test/scripts/documentation-inventory.test.cjs"
       - ".github/workflows/documentation-governance.yml"
+      - "docs/ROADMAP-WORK-REGISTRY.json"
+      - "docs/POST-MIGRATION-ECOSYSTEM-RESEARCH-ROADMAP.md"
+      - "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md"
+      - "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md"
+      - "conformance/ecosystem-contract-roadmap.json"
+      - "conformance/ecosystem-compatibility-contract.json"
   push:
     branches: [main, "dev/**"]
     paths:
@@ -106,6 +112,12 @@ on:
       - "test/scripts/documentation-architecture.test.cjs"
       - "test/scripts/documentation-inventory.test.cjs"
       - ".github/workflows/documentation-governance.yml"
+      - "docs/ROADMAP-WORK-REGISTRY.json"
+      - "docs/POST-MIGRATION-ECOSYSTEM-RESEARCH-ROADMAP.md"
+      - "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md"
+      - "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md"
+      - "conformance/ecosystem-contract-roadmap.json"
+      - "conformance/ecosystem-compatibility-contract.json"
   workflow_dispatch:
 permissions:
   contents: read
