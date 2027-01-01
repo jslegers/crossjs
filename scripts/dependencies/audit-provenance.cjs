@@ -20,11 +20,12 @@ function walk(directory, root, output = []) {
 function findVendorRuntimeReferences(root) {
   const references = [];
   for (const file of walk(path.join(root, 'src'), root)) {
-    const lines = fs.readFileSync(file.absolute, 'utf8').split(/\\r?\\n/);
+    const lines = fs.readFileSync(file.absolute, 'utf8').split(/\r?\n/);
     lines.forEach((line, index) => {
       if (!line.includes('vendor/node_modules')) return;
-      const match = line.match(/["']([^"']*vendor\\/node_modules\\/[^"']+)["']/);
-      const specifier = match ? match[1] : null;
+      const quoted = line.match(/["'][^"']*["']/g) || [];
+      const specifier = quoted.map(value => value.slice(1, -1))
+        .find(value => value.includes('vendor/node_modules')) || null;
       const absoluteTarget = specifier ? path.resolve(path.dirname(file.absolute), specifier) : null;
       references.push({
         path: file.relative,
