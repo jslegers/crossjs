@@ -231,3 +231,32 @@ test('mixed or runtime source changes retain the full CI matrix', () => {
   assert.equal(plan.safeToNarrow, false);
   assert.deepEqual(plan.executionJobs, JOBS);
 });
+
+test('isolated utility test changes replace the full Node suite with the focused Node matrix', () => {
+  const plan = buildPlan(['test/util/series.test.mjs'], { catalog, ...impactMetadata });
+  assert.equal(plan.mode, 'selective-focused-node-tests');
+  assert.equal(plan.safeToNarrow, true);
+  assert.equal(plan.safeToRunFocusedNodeTests, true);
+  assert.deepEqual(plan.focusedNodeTests, ['test/util/series.test.mjs']);
+  assert.ok(plan.selectedJobs.includes('node'), 'impact inventory still identifies the Node test domain');
+  assert.ok(plan.executionJobs.includes('focused-node'));
+  assert.ok(!plan.executionJobs.includes('node'), 'the full Node suite is replaced, not silently dropped');
+  assert.ok(plan.executionJobs.includes('runtimes'), 'alternate runtime validation remains selected for utility tests');
+  assert.deepEqual(plan.replacedJobs.map(item => [item.job, item.replacement]), [['node', 'focused-node']]);
+});
+
+test('focused utility selection fails closed for mixed changes and unsupported test paths', () => {
+  const mixed = buildPlan(['test/util/series.test.mjs', 'src/util/series.cjs'], { catalog, ...impactMetadata });
+  assert.equal(mixed.mode, 'full-matrix');
+  assert.ok(mixed.executionJobs.includes('node'));
+  assert.ok(!mixed.executionJobs.includes('focused-node'));
+
+  const unsupported = buildPlan(['test/web/dom.test.mjs'], { catalog, ...impactMetadata });
+  assert.equal(unsupported.mode, 'full-matrix');
+  assert.ok(unsupported.executionJobs.includes('node'));
+  assert.ok(unsupported.executionJobs.includes('browsers'));
+
+  const mixedTests = buildPlan(['test/util/series.test.mjs', 'test/web/dom.test.mjs'], { catalog, ...impactMetadata });
+  assert.equal(mixedTests.mode, 'full-matrix');
+  assert.ok(mixedTests.executionJobs.includes('node'));
+});
