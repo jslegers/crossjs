@@ -328,7 +328,7 @@ function classifyPath(input, catalog, packageJson) {
 }
 
 function isFocusedNodeTestPath(file) {
-  return /^test\/util\/.+\.test\.(?:cjs|mjs)$/.test(file);
+  return /^test\/util\/[^/]+\.test\.(?:cjs|mjs)$/.test(file);
 }
 
 function buildPlan(changedFiles, options = {}) {
