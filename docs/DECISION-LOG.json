@@ -367,6 +367,52 @@
       "evidence": [
         "DATA-001 promotion composition analysis"
       ]
+    },
+    {
+      "id": "DEC-DATA-004",
+      "title": "Keep generated strides safe for empty shapes",
+      "status": "trial",
+      "decision": "When a zero-sized shape has an overflowing suffix stride product, reset that product to zero while preserving safe suffix strides.",
+      "motivation": "No element is reachable in a zero-sized array, so an unaddressable suffix product must not make an otherwise valid shape fail.",
+      "alternatives": [
+        "Reject such shapes",
+        "Use all-zero strides for every empty shape",
+        "Preserve safe suffix strides and reset only overflowing products"
+      ],
+      "evidence": [
+        "DATA-002 shape and indexing audit",
+        "ESM/CommonJS zero-size shape regression tests"
+      ],
+      "consequences": [
+        "Valid empty shapes remain constructible",
+        "Every exposed stride is a safe integer",
+        "Empty arrays remain contiguous by definition"
+      ],
+      "revisit_when": [
+        "A stable external layout contract requires a different canonical empty-stride representation"
+      ]
+    },
+    {
+      "id": "DEC-DATA-005",
+      "title": "Keep low-level NDArray view offsets storage-relative provisionally",
+      "status": "proposed",
+      "decision": "Retain current view() offsets relative to shared NumericStorage and document that they are not confined to the source view's reachable span.",
+      "motivation": "Current behavior supports explicit low-level layout views, but the method name may imply parent-span confinement.",
+      "alternatives": [
+        "Constrain to the source view span",
+        "Retain storage-relative offsets",
+        "Split parent-bounded view and storage-view APIs"
+      ],
+      "evidence": [
+        "DATA-002 source inspection of NDArray.view() and constructor bounds validation"
+      ],
+      "consequences": [
+        "No observable behavior change",
+        "Middle-layer consumers must choose intended view semantics explicitly"
+      ],
+      "revisit_when": [
+        "MID-001 identifies a consumer requiring parent-view confinement or a separate storage-view API"
+      ]
     }
   ]
 }

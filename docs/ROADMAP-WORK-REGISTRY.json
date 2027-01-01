@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T14:48:00.000Z",
+  "updated_at": "2027-01-01T15:00:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -90,7 +90,12 @@
         "src/util/nd-array.*",
         "src/util/storage.*",
         "types/util*.d.ts",
-        "test/util/nd-array.test.mjs"
+        "test/util/nd-array.test.mjs",
+        "docs/DATA-002-SHAPE-INDEXING-AUDIT.md",
+        "conformance/data-002-shape-indexing-audit.json",
+        "docs/DATA-MEMORY-CONTRACT.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
       ],
       "acceptance": [
         "Shape/indexing contract is documented from runtime evidence.",
@@ -106,7 +111,21 @@
         "pr": 196
       },
       "completion": null,
-      "owner": "ChatGPT"
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed source-backed shape/layout/indexing audit. Fixed makeStrides so valid zero-sized shapes with leading empty axes and oversized trailing dimensions do not expose unsafe strides. Added ESM/CJS regression coverage for empty shape construction/reshape and direct alias-vs-copy assertions for views, copy, take and takeAlongAxis. Documented storage-relative view semantics and read-only alias limitations as provisional contracts.",
+        "changed_paths": [
+          "src/util/nd-array.cjs",
+          "src/util/nd-array.mjs",
+          "test/util/nd-array.test.mjs",
+          "docs/DATA-MEMORY-CONTRACT.md",
+          "docs/DATA-002-SHAPE-INDEXING-AUDIT.md",
+          "conformance/data-002-shape-indexing-audit.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "Pending targeted tests and full CI."
+      }
     },
     {
       "id": "DATA-003",

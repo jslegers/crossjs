@@ -27,6 +27,15 @@ The shared contract distinguishes:
 
 `NumericStorage`, `NDArray` and numeric `Column` expose memory-domain and ownership metadata. A `ValueColumn` stores JavaScript values and reports host/owned storage; it is not a typed numeric view.
 
+## NDArray shape, layout and view semantics
+
+- Shape dimensions are non-negative safe integers. A non-empty shape must have a safe-integer element count. Any shape containing a zero-length axis has size zero, even when the product of its other dimensions would exceed the safe-integer range.
+- Strides are measured in elements, not bytes; offset is an element offset into the shared NumericStorage. Reachable storage bounds are validated, including negative strides.
+- Transpose, slice, reverse, broadcast, view and contiguous reshape create storage-sharing views. Negative-step slicing is supported. A reshape requires contiguous layout; it does not silently materialize.
+- Broadcast views use zero strides where an axis is expanded and are marked read-only for high-level mutation. The underlying data remains a mutable JavaScript typed-array alias; read-only is not physical immutability.
+- copy, take and takeAlongAxis materialize independent storage. astype materializes unless the requested dtype is unchanged and copy:false is supplied, in which case it returns the same instance.
+- Empty arrays are contiguous by definition. Their strides must remain safe integers, but no element is reachable and consumers must not infer a physical allocation from stride products.
+
 ## Interchange rules
 
 - Views preserve dtype and share storage unless an operation explicitly requests a copy.

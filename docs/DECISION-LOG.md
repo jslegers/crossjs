@@ -142,3 +142,22 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Evidence: DATA-001 example `promote(int16,uint16)=int32`, `promote(int32,float32)=float64`, while `promote(int16,uint16,float32)=float32`.
 - Consequences: no implicit API change; MID-001/OperationSpec must define operation-level semantics before stable promotion promises.
 - Revisit when: chained arithmetic conformance or real workloads require a defined composition guarantee.
+
+
+## DEC-DATA-004 — Keep generated strides safe for empty shapes
+- Status: trial.
+- Decision: when a zero-sized shape has an overflowing suffix stride product, reset that product to zero while preserving safe suffix strides.
+- Motivation: no element is reachable in a zero-sized array, so an unaddressable suffix product must not make an otherwise valid shape fail.
+- Alternatives: reject such shapes; use all-zero strides for every empty shape; preserve safe suffix strides and reset only overflowing products.
+- Evidence: DATA-002 audit and ESM/CommonJS regression tests for leading-zero shapes with large trailing dimensions.
+- Consequences: valid empty shapes remain constructible; every exposed stride is a safe integer; empty arrays remain contiguous by definition.
+- Revisit when: a stable external layout contract requires a different canonical empty-stride representation.
+
+## DEC-DATA-005 — Keep low-level NDArray view offsets storage-relative provisionally
+- Status: proposed.
+- Decision: retain current `view()` offsets relative to the shared NumericStorage and document that they are not confined to the source view's reachable span.
+- Motivation: current behavior supports explicit low-level layout views, but the method name may imply parent-span confinement.
+- Alternatives: constrain to the source view; retain storage-relative offsets; split parent-bounded and storage-view APIs.
+- Evidence: DATA-002 source inspection of `NDArray.view()` and constructor bounds validation.
+- Consequences: no observable behavior change; middle-layer consumers must choose intended view semantics explicitly.
+- Revisit when: MID-001 identifies a consumer requiring parent-view confinement or a separate storage-view API.
