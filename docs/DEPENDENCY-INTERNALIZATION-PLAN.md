@@ -77,3 +77,18 @@ The root manifest currently lists optional peer dependencies `gpu.js` and `index
 - Native providers remain optional, integrity-checked and covered by supported-platform and absence tests.
 - Host-native and internalized alternatives pass the same contract tests before selection.
 - Consumer install, CJS/ESM, Node/browser/worker, API accuracy and package tarball tests pass on the exact candidate commit.
+
+
+## 5. Report-only audit evidence
+
+The dedicated report-only audit passed on PR head `e6301ff6f3842288efc5aa5b12720ad9b8236b09` (workflow run [53171089614](https://github.com/jslegers/crossjs/actions/runs/53171089614); artifact [18414546669](https://github.com/jslegers/crossjs/actions/runs/53170961276/artifacts/18414546669) is the prior successful report snapshot with the same audited source classification and package-boundary logic).
+
+The report confirms:
+- Root package publication includes both `src/` and `vendor/`; the tracked staging tree has **336 files**.
+- One confirmed computed loader mapping imports Undici from `vendor/node_modules` via `src/web/http-adapters.js`.
+- **181** package-import edges split into **53** from source under `src/`, **78** from top-level vendor staging, and **50** from development/tooling paths. These are import-edge counts, not unique dependency counts or proof of runtime reachability.
+- Of the source-side package imports, **17** `@cesium/core` references in the glTF upstream source are build-time aliased to local `src/util/io/gltf/core.mjs` by `scripts/build-gltf.mjs`; they are not evidence of an external production package requirement.
+- Other bare imports in `src/util/bigeasy` include `cadence`, `mkdirp`, `staccato`, `rimraf`, `restrictor` and `signal`. Several occur in the legacy `b-tree/efcb` subtree, CLI, tests or build files. Their reachability and public exposure must be determined before removal or internalization.
+- The package allowlist currently publishes 78 package-import edges originating inside the vendor staging tree. This reinforces the need to remove top-level `vendor/` from published artifacts after the Undici runtime dependency is resolved.
+
+The report's **one** production vendor boundary is manually mapped because the dependency graph correctly marks the variable-based dynamic import as unresolved. The manual mapping is evidence-backed and intentionally remains visible as a blocker until the implementation changes.
