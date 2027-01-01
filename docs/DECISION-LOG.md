@@ -287,6 +287,6 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Motivation: the former `1.0.0-rc.21` label overstated readiness and drifted from the actual roadmap.
 - Alternatives: manually maintained labels; aggregate completion percentages; explicit priority gates plus maintainer-approved release gates.
 - Rationale: milestone priority and completion state provide actionable evidence, while aggregate percentages can be distorted by low-priority research. RC/stable status remains a maintainer decision.
-- Consequences: P0/P1 incomplete means experimental; P0/P1 complete permits alpha; P0/P1/P2 complete permits beta. RC requires explicit approval and a non-empty completed milestone scope; stable requires explicit approval after RC. Patch/minor/major increments are explicit release actions, never task counters.
+- Consequences: P0/P1 incomplete means experimental; P0/P1 complete permits alpha; P0/P1/P2 complete permits beta. RC requires explicit approval and a non-empty completed milestone scope; stable requires explicit approval and a non-empty completed stable milestone scope after RC. Patch/minor/major increments are explicit release actions, never task counters.
 - Evidence: maintainer direction and `docs/ROADMAP-WORK-REGISTRY.json`.
 - Revisit when: roadmap priority taxonomy or versioning convention changes.
