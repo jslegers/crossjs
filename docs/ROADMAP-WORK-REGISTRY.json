@@ -130,7 +130,7 @@
       "id": "DATA-003",
       "title": "Audit ownership, mutability, memory domains and transfer",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
       "scope": "Trace owned/borrowed/shared memory, readonly enforcement, exposed backing buffers, detachment, transfer descriptors, lifetime and compute-device boundaries.",
       "file_scope": [
@@ -146,8 +146,16 @@
         "Raw-memory escape hatches and transfer lifetime are tested/documented.",
         "Storage and compute memory-domain vocabularies are reconciled or intentionally distinguished."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "session_id": "chatgpt-data003-20270101-1455",
+        "claimed_at": "2027-01-01T14:55:00.000Z",
+        "heartbeat_at": "2027-01-01T14:55:00.000Z",
+        "expires_at": "2027-01-01T16:25:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "owner": "ChatGPT"
     },
     {
       "id": "DATA-004",
