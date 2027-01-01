@@ -1,5 +1,5 @@
 import type {
-  EarthCameraPose, EarthMapToScreenResult, EarthSceneModel, EarthSceneOperation,
+  EarthCameraPose, EarthLayerDescriptor, EarthMapToScreenResult, EarthSceneModel, EarthSceneOperation,
   EarthScreenPoint, EarthTerrainSource, EarthViewState, EarthViewTransform
 } from './scene-terrain-contracts.js';
 
@@ -21,3 +21,10 @@ async function readTerrain(): Promise<void> {
   if (tile) await terrain.getTile({ matrixSetId: descriptor.tileMatrixSet.id, matrixId: tile.id, column: 0, row: 0 });
 }
 void [projected, inverse, snapshot, current, readTerrain];
+
+declare const layerDescriptor: EarthLayerDescriptor;
+// @ts-expect-error view mode is a closed portable contract
+const invalidMode: EarthViewState['mode'] = '4d';
+// @ts-expect-error scene layer identity comes from its descriptor
+const invalidAdd: EarthSceneOperation = { kind: 'add-layer', descriptor: layerDescriptor, state: { id: 'other' } };
+void [invalidMode, invalidAdd];
