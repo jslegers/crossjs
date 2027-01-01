@@ -28,6 +28,6 @@
     "patch": "Advance only for an explicitly prepared maintenance release; never derive patch numbers from task counts or commit counts.",
     "minor": "Advance only for a maintainer-approved pre-1.0 feature release with a recorded milestone scope.",
     "major": "1.0.0 requires an explicitly approved stable compatibility scope and stable release gate.",
-    "prerelease": "Use the maturity stage as the SemVer prerelease identifier; prerelease_number changes only through an explicit release preparation."
+    "prerelease": "Use SemVer-ordered identifiers (dev, alpha, beta, rc) for experimental, alpha, beta and release-candidate maturity; prerelease_number changes only through explicit release preparation."
   }
 }
