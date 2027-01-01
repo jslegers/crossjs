@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:54:29.723Z",
+  "updated_at": "2027-01-01T17:00:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1443,8 +1443,10 @@
         "conformance/project-history.json",
         "conformance/project-decisions.json",
         "conformance/ai-development-research.json",
+        "conformance/history/**",
         "scripts/docs/project-history/**",
-        "test/scripts/project-history/**",
+        "test/scripts/project-history.test.cjs",
+        ".github/workflows/project-history.yml",
         "docs/ROADMAP-WORK-REGISTRY.json"
       ],
       "acceptance": [
@@ -1461,17 +1463,33 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-hist001-20270101",
         "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T16:50:00.000Z",
-        "expires_at": "2027-01-01T18:20:00.000Z",
+        "heartbeat_at": "2027-01-01T17:00:00.000Z",
+        "expires_at": "2027-01-01T18:30:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Registered as a non-overlapping historical research and documentation architecture workstream alongside ARCH-MIG-001 on PR #197. Initial evidence inventory and repository history analysis underway.",
-        "changed_paths": [],
-        "verification": "Pending complete history and PR inventory."
+        "summary": "Captured all 4,328 commit records on the main-branch baseline with full commit messages, parent SHAs and Git author/committer metadata; archived all 197 PR descriptions and metadata; captured 48 discussion/review records from five high-value PRs. Added a 10-phase historical outline, 16 curated historical decision records, machine-readable AI-first research, a 46 KB generated research paper, architecture evolution and decision-reference documents, a deterministic generator/validator, unit tests and a dedicated GitHub Actions verification workflow. Corrected the six-layer architecture record to distinguish the accepted logical architecture (DEC-ARCH-001) from the still-in-progress physical source migration.",
+        "changed_paths": [
+          "conformance/history/commit-history-main-001.json",
+          "conformance/history/commit-history-main-002.json",
+          "conformance/history/commit-history-main-003.json",
+          "conformance/history/pull-request-history.json",
+          "conformance/history/key-pull-request-discussions.json",
+          "conformance/project-history.json",
+          "conformance/project-decisions.json",
+          "conformance/ai-development-research.json",
+          "scripts/docs/project-history/generate.cjs",
+          "test/scripts/project-history.test.cjs",
+          ".github/workflows/project-history.yml",
+          "docs/PROJECT-HISTORY-RESEARCH.md",
+          "docs/ARCHITECTURE-EVOLUTION-HISTORY.md",
+          "docs/DESIGN-DECISION-REFERENCE.md",
+          "docs/HISTORICAL-RESEARCH-METHODOLOGY.md"
+        ],
+        "verification": "Archive record counts and uniqueness were computed during capture (4,328 unique commits; 197 PRs). Generator validation and generated-doc drift tests are implemented but have not yet been executed in GitHub Actions. Remaining work: full PR discussion/branch/tag/release archive, commit-level decision mapping, merge/consolidate the existing 26-record decision log, and CI integration/validation."
       }
     }
   ]
