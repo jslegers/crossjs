@@ -82,3 +82,12 @@ Every runtime/native module has an evidence-backed owner; dependencies flow down
 A separate [dependency internalization plan](DEPENDENCY-INTERNALIZATION-PLAN.md) records the first concrete production-boundary findings. In particular, root `package.json` includes `vendor/` in its published files allowlist, and `src/web/http-adapters.js` dynamically loads Undici 6.21.3 from `vendor/node_modules`. This is a confirmed policy blocker, not merely an unverified package candidate. The top-level vendor tree currently contains 336 tracked files and includes staging-only npm packages and research snapshots.
 
 Do not remove `vendor/` from package publication until the Undici runtime path has been replaced by host-native capabilities or internalized under CrossJS ownership, all other runtime references are checked, and package tarball/consumer tests prove that the staging tree is unnecessary. The same audit identifies already-internalized GPU.js and IndexedDB implementations, internalized WebGPU/WebRTC wrappers with native binary providers, and a build-time Cesium glTF alias to a local compatibility subset.
+
+
+## Refined ARCH-MIG-001 audit report
+
+The report-only auditor now separates package import edges by source scope and records manually verified computed-loader mappings and build-time aliases. On PR head `e6301ff6f3842288efc5aa5b12720ad9b8236b09`, the dedicated architecture audit workflow passed (run [53171089614](https://github.com/jslegers/crossjs/actions/runs/53171089614)).
+
+The refined report records 903 runtime/native source files, 493 provisionally classified, 406 unclassified, 242 vendor/provenance-review files, 7 cycles, 101 unresolved/computed loader sites and 612 edges touching unclassified modules. It reports no upward edges among currently classified modules, which is not a compliance claim. It also distinguishes 53 package-import edges from source under `src/`, 78 from top-level vendor staging and 50 from development/tooling paths. One manually verified computed runtime import from `src/web/http-adapters.js` into `vendor/node_modules/undici` is confirmed. See [Dependency internalization plan](DEPENDENCY-INTERNALIZATION-PLAN.md).
+
+The next meaningful migration work is therefore not a wholesale directory move. It is the bottom-up module ownership inventory (ARCH-MIG-002) and a focused production dependency/vendor audit (ARCH-MIG-003), with particular attention to the Undici runtime path and the fact that `vendor/` is currently included in the package allowlist.
