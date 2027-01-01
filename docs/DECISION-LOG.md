@@ -279,3 +279,14 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Consequences: checkout cannot remove the generated ledger, and the gate and artifact upload consume the same file. A successful gate and artifact upload directly verify the ordering.
 - Evidence: `.github/workflows/ci.yml`; CI run `53205207144`, ledger job `164762568403`; artifact `18428126215` (`test-run-ledger-53205207144-1`).
 - Revisit when: the ledger moves to a dedicated producer job or the CI workspace lifecycle changes.
+
+
+## DEC-REL-001 — Roadmap-derived release maturity and version metadata
+- Status: accepted.
+- Decision: derive release maturity from explicit roadmap milestone states and priority gates; generate package version/release metadata and the README status block deterministically. Begin at `0.1.0-experimental.0`.
+- Motivation: the former `1.0.0-rc.21` label overstated readiness and drifted from the actual roadmap.
+- Alternatives: manually maintained labels; aggregate completion percentages; explicit priority gates plus maintainer-approved release gates.
+- Rationale: milestone priority and completion state provide actionable evidence, while aggregate percentages can be distorted by low-priority research. RC/stable status remains a maintainer decision.
+- Consequences: P0/P1 incomplete means experimental; P0/P1 complete permits alpha; P0/P1/P2 complete permits beta. RC requires explicit approval and a non-empty completed milestone scope; stable requires explicit approval after RC. Patch/minor/major increments are explicit release actions, never task counters.
+- Evidence: maintainer direction and `docs/ROADMAP-WORK-REGISTRY.json`.
+- Revisit when: roadmap priority taxonomy or versioning convention changes.
