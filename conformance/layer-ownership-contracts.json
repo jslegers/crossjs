@@ -669,6 +669,10 @@
   ],
   "current_evidence_and_gaps": [
     {
+      "evidence": "ARCH-MIG-001 report-only artifact (workflow run 53177710322; artifact 18416654007)",
+      "observation": "904 runtime/native files; 494 provisionally classified; 406 unclassified; 629 dependency edges involving unclassified modules; 7 vendor-only cycles; 101 unresolved loader sites; 1 manually confirmed computed Undici-to-vendor boundary. The report is non-enforcing; zero upward/shared violations apply only to the classified graph and are not a full compliance claim."
+    },
+    {
       "evidence": "GIS-001",
       "observation": "Geodesy/projection semantics are domain candidates; WKT and glTF parsing are interoperability candidates; spatial indexes are 2D planar algorithms; Cesium helper facade is not full CesiumJS."
     },
