@@ -934,7 +934,20 @@ File-backed localStorage for Node (zero deps, node:fs)
 #### createMemoryStoragePersist
 
 ```
-File-backed localStorage for Node (zero deps, node:fs) */
+Create an in-memory Storage-compatible fallback.
+Its flush() method resolves immediately because no disk writes are pending.
+@returns {Storage & { flush(): Promise<void> }}
+```
+
+#### createFileStorage
+
+```
+Create a file-backed Storage-compatible adapter for Node.
+Mutations snapshot the current map and serialize writes in mutation order.
+flush() awaits the writes queued before it is called and rejects with the
+first failure in that captured batch.
+@param {string} filePath
+@returns {Promise<Storage & { flush(): Promise<void> }}>
 ```
 
 ### `storage.js` (storage)
