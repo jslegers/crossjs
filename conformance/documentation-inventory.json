@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 197,
-  "owned_count": 180,
+  "candidate_count": 199,
+  "owned_count": 182,
   "excluded_count": 17,
   "unowned_count": 0,
   "records": [
@@ -247,6 +247,14 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/df-001-dataframe-series-index-audit.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-DF-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/documentation-inventory.json",
       "owners": [
         "DOC-STANDARDS-001",
@@ -422,7 +430,8 @@
     {
       "path": "conformance/pandas-series-alignment/reference-fixtures.json",
       "owners": [
-        "DOC-STANDARDS-001"
+        "DOC-STANDARDS-001",
+        "DOC-DF-001"
       ],
       "disposition": "owned"
     },
@@ -705,6 +714,13 @@
       "path": "docs/DESIGN-DECISION-REFERENCE.md",
       "owners": [
         "DOC-HIST-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DF-001-DATAFRAME-SERIES-INDEX-AUDIT.md",
+      "owners": [
+        "DOC-DF-001"
       ],
       "disposition": "owned"
     },
