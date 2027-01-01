@@ -756,19 +756,19 @@
       "authority": "machine_registry",
       "source_paths": [
         "conformance/release-policy.json",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "README.md"
       ],
       "output_paths": [
         "package.json",
-        "package-lock.json",
-        "README.md"
+        "package-lock.json"
       ],
       "generator": "scripts/update-release-status.cjs",
       "validation": [
         "npm run release:status:check",
         "node --test test/scripts/update-release-status.test.cjs"
       ],
-      "status": "generated_release_metadata",
+      "status": "machine_source_manual_markdown_sync",
       "update_trigger": "Regenerate release metadata whenever the roadmap work registry, release policy, package version, or release-status README block changes."
     }
   ],
