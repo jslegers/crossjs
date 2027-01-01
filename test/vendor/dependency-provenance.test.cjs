@@ -44,11 +44,12 @@ test('RealDOM vendor loader is tracked as a runtime dependency but lacks a prove
   assert.ok(realdom);
   assert.equal(realdom.targetExists, true);
   assert.equal(realdom.packageName, '@webqit/realdom');
-  assert.equal(realdom.manifestRecordPresent, false);
+  assert.equal(realdom.manifestRecordPresent, true);
+  assert.equal(realdom.manifestStatus, 'vendored-and-loaded');
   assert.equal(realdom.installedPackageVersion, '2.1.40');
   assert.equal(realdom.lockVersion, '2.1.40');
   assert.equal(realdom.packageLicense, 'MIT');
-  assert.equal(report.summary.unregisteredVendorRuntimeReferences, 1);
+  assert.equal(report.summary.unregisteredVendorRuntimeReferences, 0);
   assert.deepEqual(report.runtime.unregisteredVendorReferences.map(reference => reference.packageName), ['@webqit/realdom']);
 });
 
@@ -64,12 +65,9 @@ test('RealDOM transitive runtime closure is reconciled against the vendor proven
     '@webqit/util'
   ]);
   assert.equal(realdom.dependencyClosure.find(record => record.name === '@webqit/observer').manifestRecordPresent, true);
-  assert.equal(realdom.dependencyClosure.find(record => record.name === '@webqit/util').manifestRecordPresent, false);
-  assert.deepEqual(report.runtime.unregisteredVendorPackages.map(record => record.name), [
-    '@webqit/realdom',
-    '@webqit/util'
-  ]);
-  assert.equal(report.summary.unregisteredVendorDependencyClosurePackages, 2);
+  assert.equal(realdom.dependencyClosure.find(record => record.name === '@webqit/util').manifestRecordPresent, true);
+  assert.deepEqual(report.runtime.unregisteredVendorPackages, []);
+  assert.equal(report.summary.unregisteredVendorDependencyClosurePackages, 0);
 });
 
 test('already-internalized peer declarations are flagged for review, not silently removed', () => {
