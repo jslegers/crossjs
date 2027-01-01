@@ -1,0 +1,180 @@
+# CrossJS Design Decision Reference
+
+**Generated from:** conformance/project-decisions.json.
+
+## HIST-DEC-001 — Observable compatibility with implementation independence
+
+- **Status:** adopted
+- **Attribution:** maintainer-explicit
+- **Decision:** Reproduce selected upstream public interfaces and observable behavior while independently designing internal implementations; do not copy private implementation details unless the compatibility contract requires it.
+- **Motivation:** Preserve migration familiarity and relied-upon semantics while allowing CrossJS to optimize performance, portability, interoperability and maintainability.
+- **Alternatives:** Copy upstream internal architectures; Expose only CrossJS-native APIs; Provide compatibility surfaces over independent internals
+- **Evidence:** pull-request — PR #196: Merged strategy establishes behavioral/API/semantic compatibility as the public promise and implementation independence as a positive design requirement.
+- **Consequences:** Separate observable compatibility requirements from internal implementation notes.; Keep upstream compatibility, CrossJS-native APIs and extensions distinguishable.; Use differential and workflow-level evidence rather than relying on symbol presence.
+- **Revisit when:** A compatibility requirement appears to depend on an internal detail.; Internal optimization changes observable timing, precision, errors, lifecycle or resource behavior.
+
+## HIST-DEC-002 — Implementation-led incremental design
+
+- **Status:** adopted
+- **Attribution:** maintainer-explicit
+- **Decision:** Prefer building a meaningful working draft early and refining it through implementation, tests, observed behavior and review rather than over-engineering a pre-draft specification when consequences remain unclear.
+- **Motivation:** Real implementation evidence often exposes design trade-offs that cannot be resolved reliably through extensive up-front specification alone.
+- **Alternatives:** Exhaustive pre-design before implementation; Unstructured code-first development; Bounded draft-first implementation with explicit contracts and evidence
+- **Evidence:** pull-request-comment — PR #196 comment 2027-01-01T04:25:39Z: Maintainer explicitly requested this as a first principle of human–AI collaboration.
+- **Consequences:** Draft decisions remain provisional until qualified.; Record motivation, alternatives, evidence, status and revisit conditions in machine-readable and human-readable form.; Human review generally follows a working first draft and evidence, not every intermediate action.
+- **Revisit when:** Draft-first repeatedly causes avoidable rework or risk.; Documentation overhead outweighs decision traceability.
+
+## HIST-DEC-003 — Dual human-readable and machine-readable decision records
+
+- **Status:** adopted
+- **Attribution:** maintainer-explicit
+- **Decision:** Every consequential design decision and its motivation must be recorded in both machine-readable JSON/YAML and human-readable Markdown, with stable IDs and consistency checks.
+- **Motivation:** Enable human review, AI-agent retrieval, automation, collaboration and later reconsideration without depending on chat or commit history.
+- **Alternatives:** Markdown-only records; JSON-only records; Linked dual representation; One machine source with generated Markdown
+- **Evidence:** pull-request-comment — PR #196 comment 2027-01-01T04:25:39Z: Maintainer explicitly requested paired records. | pull-request — PR #196: The current strategy includes synchronized decision log artifacts.
+- **Consequences:** Avoid independent manual duplication where generation can safely provide Markdown.; Validate stable IDs and source/evidence references.; Preserve history and status transitions.
+- **Revisit when:** A generated single-source approach can eliminate drift without reducing human readability or reviewability.
+
+## HIST-DEC-004 — Ecosystem-driven compatibility target selection
+
+- **Status:** adopted
+- **Attribution:** repository-evidence
+- **Decision:** Select compatibility targets through evidence-backed assessment of historical, current and prospective ecosystem relevance, rather than choosing targets solely from current implementation coverage or popularity anecdotes.
+- **Motivation:** Align CrossJS with real user workflows and durable interoperability demand across languages, platforms and domains.
+- **Alternatives:** Current-code-led selection; Popularity-only ranking; Multidimensional evidence-backed assessment
+- **Evidence:** pull-request — PR #196: Establishes repeatable ecosystem research, evidence quality and candidate scoring.
+- **Consequences:** Preserve provenance, dates, confidence and non-comparable metrics.; Separate target categories and workflow profiles.; Do not publish unverified rankings or blend incompatible evidence.
+- **Revisit when:** The ecosystem taxonomy or evidence landscape changes materially.
+
+## HIST-DEC-005 — Top-down and bottom-up contract convergence
+
+- **Status:** adopted
+- **Attribution:** repository-evidence
+- **Decision:** Reconcile consumer-facing requirements with source-backed lower-layer guarantees before making intermediate representations and shared contracts normative.
+- **Motivation:** Avoid abstractions that are theoretically attractive but infeasible, and low-level designs that discard user-visible semantics.
+- **Alternatives:** Top-down design only; Bottom-up implementation inventory only; Parallel passes with explicit convergence
+- **Evidence:** pull-request — PR #196: Strategy defines top-down and bottom-up intermediate-representation convergence. | roadmap — MID-001: Contract reconciliation work depends on data, dataframe, ML and GIS audits.
+- **Consequences:** Record both consumer and implementation evidence.; Keep unresolved seams provisional.; Require one semantic owner per shared contract.
+- **Revisit when:** A domain demonstrates that dual-pass reconciliation adds cost without meaningful correctness or interoperability benefit.
+
+## HIST-DEC-006 — Separate compatibility, native and extension API surfaces
+
+- **Status:** adopted
+- **Attribution:** repository-evidence
+- **Decision:** Distinguish upstream-compatible APIs, CrossJS-native APIs and CrossJS extensions rather than blending them into an ambiguous surface.
+- **Motivation:** Allow CrossJS improvements without silently changing upstream observable semantics or overstating compatibility.
+- **Alternatives:** Blended API surface; Compatibility-only API surface; Distinct but interoperable surfaces
+- **Evidence:** pull-request — PR #196: Defines explicit compatibility surfaces and status vocabulary.
+- **Consequences:** Document surface ownership and compatibility target/version.; Expose non-equivalent optimizations explicitly.; Keep compatibility claims feature-scoped.
+- **Revisit when:** User evidence demonstrates that the separation materially harms discoverability or adoption.
+
+## HIST-DEC-007 — Multidimensional compatibility claims
+
+- **Status:** adopted
+- **Attribution:** repository-evidence
+- **Decision:** Report API, behavior, semantics, workflows, platforms and interoperability separately for each target/version; report performance separately.
+- **Motivation:** Symbol coverage alone does not establish migration success or drop-in compatibility.
+- **Alternatives:** Single API coverage percentage; Unweighted checklist; Target-specific multidimensional scorecards
+- **Evidence:** pull-request — PR #196: Defines target-specific compatibility profiles and criteria for any 90% drop-in claim. | pull-request — PR #193: Audit catalog documents the scope and non-proofs of each audit.
+- **Consequences:** Require representative workflows for broad compatibility claims.; Benchmark performance separately with reproducible workloads.; State what every audit does not prove.
+- **Revisit when:** Validated evidence demonstrates a simpler metric predicts migration outcomes more accurately.
+
+## HIST-DEC-008 — Four-layer shared data and compute architecture
+
+- **Status:** superseded
+- **Attribution:** repository-evidence
+- **Decision:** Organize shared capabilities into data/memory, numerical compute, ML interoperability and domain adapters, with vendor-neutral representations and explicit zero-copy conditions.
+- **Motivation:** Unify data science, machine learning, geospatial, visualization and graphics without binding canonical semantics to one vendor framework.
+- **Alternatives:** Separate domain-specific storage and compute stacks; Vendor-framework-centered architecture; Shared four-layer foundation
+- **Evidence:** pull-request — PR #137: Introduces cross-cutting data and compute foundation. | pull-request — PR #145: Broadens GIS alignment into a vendor-neutral four-layer architecture. | pull-request — PR #147: Aligns README to the four-layer architecture.
+- **Consequences:** Shared storage, dtype, ownership and execution contracts.; Zero-copy only where operation-level constraints permit.; Preserve domain/vendor semantics at adapter boundaries.
+- **Revisit when:** The six-layer architecture migration is rejected or materially revised.
+- **Superseded by:** HIST-DEC-015
+
+## HIST-DEC-009 — Zero-copy is an explicit per-operation guarantee
+
+- **Status:** adopted
+- **Attribution:** repository-evidence
+- **Decision:** Promise zero-copy only when dtype/layout, memory domain, mutability, ownership and lifetime actually permit sharing; make copies, transfers and readbacks explicit.
+- **Motivation:** Prevent vague zero-copy claims from hiding allocations, semantic conversions or lifetime hazards.
+- **Alternatives:** Treat zero-copy as a global feature claim; Allow implicit fallback copies; Specify sharing/copy behavior per operation
+- **Evidence:** pull-request — PR #137: Defines explicit memory-domain and transfer behavior. | pull-request — PR #145: States zero-copy as a per-operation guarantee. | pull-request-comment — PR #155: Records detailed worker-boundary, offset, ownership and view conformance.
+- **Consequences:** Test backing-buffer identity, aliasing, detachment and offsets.; Represent copy/borrow/transfer semantics in descriptors and declarations.; Do not silently fallback between memory domains.
+- **Revisit when:** A new runtime provides a stronger portable sharing contract.
+
+## HIST-DEC-010 — Standards-derived ECMAScript and Web-platform inventories
+
+- **Status:** adopted
+- **Attribution:** repository-evidence
+- **Decision:** Maintain specification-to-implementation inventories tied to normative standards and external conformance suites such as Test262 and WPT.
+- **Motivation:** Replace broad or informal completeness claims with granular, standards-traceable coverage and explicit limitations.
+- **Alternatives:** Manual feature lists; Vendor implementation metadata alone; Standards-derived registries with generated documentation and test mapping
+- **Evidence:** pull-request — PR #128: Introduces ECMAScript completeness inventory and Test262 mapping. | pull-request — PR #129: Establishes Web-platform inventory and WPT harness improvements.
+- **Consequences:** Machine-readable registry is canonical.; Generated documentation and stale-output checks.; Distinguish planned, partial, implemented and verified behavior.
+- **Revisit when:** Standards or conformance harnesses change materially.
+
+## HIST-DEC-011 — Native-first runtime facades and explicit unsupported operations
+
+- **Status:** adopted
+- **Attribution:** repository-evidence
+- **Decision:** Prefer native passthrough where the host provides the target API, with explicit portable facades and explicit unsupported operations where host behavior cannot be reproduced.
+- **Motivation:** Avoid unnecessary reimplementation and avoid pretending browser/worker environments provide Node-only facilities.
+- **Alternatives:** Always reimplement runtime APIs; Unconditional native passthrough; Native-first with capability-aware facades
+- **Evidence:** pull-request — PR #129: Native-first behavior remains default and fallbacks are opt-in. | pull-request — PR #189: Adds explicit unavailable operations to browser HTTP/TLS facades.
+- **Consequences:** Document runtime/platform conditions.; Test CJS/ESM and browser/worker parity.; Represent unsupported operations explicitly.
+- **Revisit when:** A portable implementation becomes feasible and compatibility requirements justify it.
+
+## HIST-DEC-012 — Audit integrity and explicit limits of evidence
+
+- **Status:** adopted
+- **Attribution:** repository-evidence
+- **Decision:** Treat audits as scoped evidence with explicit does-not-prove boundaries, and audit the audit catalog itself for wiring and evidence integrity.
+- **Motivation:** Prevent automated checks from being mistaken for stronger guarantees than they establish.
+- **Alternatives:** Unqualified green CI as a general correctness claim; Ad hoc audit descriptions; Machine-readable audit catalog plus meta-audit
+- **Evidence:** pull-request — PR #193: Adds audit catalog, integrity script and tests. | pull-request — PR #143: Introduces public API traceability.
+- **Consequences:** Every audit declares scope and limitations.; Validate command, script, test, docs and CI references.; Keep API parity, behavioral parity and assertion coverage distinct.
+- **Revisit when:** Audit architecture changes or evidence classes become obsolete.
+
+## HIST-DEC-013 — Single shared development branch and integration PR
+
+- **Status:** adopted
+- **Attribution:** maintainer-explicit
+- **Decision:** For the active development cycle, all agent work must be coordinated on one development branch and one open integration PR; agents must claim non-overlapping file scopes and serialize shared registry writes.
+- **Motivation:** Reduce merge conflicts, duplicate integration lanes and fragmented review/validation state.
+- **Alternatives:** Independent branches and PRs per agent; One shared branch/PR with explicit ownership and concurrency controls
+- **Evidence:** pull-request — PR #193: Establishes one development lane. | pull-request — PR #196: Continues independent non-overlapping work items on the shared branch. | pull-request — PR #197: Architecture migration remains on the existing branch and PR.
+- **Consequences:** Use roadmap leases and exact blob SHA optimistic concurrency.; Avoid overlapping file scopes.; Batch commits while CI matrix is running to avoid cancellation churn.
+- **Revisit when:** Maintainer explicitly changes repository integration policy.
+
+## HIST-DEC-014 — Machine-readable roadmap and leased work coordination
+
+- **Status:** adopted
+- **Attribution:** repository-evidence
+- **Decision:** Use a repository-native machine-readable work registry with stable work IDs, dependencies, explicit file scopes, statuses, leases and completion evidence to coordinate autonomous agents.
+- **Motivation:** Allow agents to discover and claim work without relying on ephemeral chat context, while reducing collisions and abandoned ownership.
+- **Alternatives:** Chat-only task assignment; Issue-only tracking; Machine-readable repository work registry with optimistic concurrency
+- **Evidence:** pull-request — PR #196: Connects strategy to contract design and roadmap coordination. | repository-file — docs/ROADMAP-WORK-REGISTRY.json: Defines claim protocol, lease expiry and stale-blob conflict handling.
+- **Consequences:** Agents inspect current head and registry before writing.; Claims must be renewed and released or completed.; No force updates or unverified success claims.
+- **Revisit when:** The registry becomes a bottleneck or a more reliable coordination mechanism is adopted.
+
+## HIST-DEC-015 — Six-layer implementation architecture migration
+
+- **Status:** under-review
+- **Attribution:** agent-proposed
+- **Decision:** Migrate the legacy four-directory source layout towards a six-layer architecture: L0 environment/providers, L1 compatibility, a layerless shared root, L2 foundation, L3 domain engines, L4 interoperability and L5 ecosystem compatibility.
+- **Motivation:** Separate host mechanics, language/platform compatibility, domain-neutral primitives, canonical domain semantics, format/service adapters and ecosystem-specific compatibility while preserving public facades.
+- **Alternatives:** Retain legacy four-directory layout; Physically reorganize without semantic ownership changes; Incremental evidence-led migration with report-only boundary auditing and facade preservation
+- **Evidence:** pull-request — PR #197: Draft migration plan and report-only auditor; no production migration or API change claimed. | repository-file — conformance/architecture-migration-plan.json: Fourteen milestones with dependencies and exit criteria.
+- **Consequences:** Do not claim migration complete while modules remain unclassified.; Preserve public exports and declarations through facades.; Architecture enforcement should ratchet only after classification and evidence improve.
+- **Revisit when:** Module inventory reveals a better separation or a migration milestone fails its evidence-based exit criteria.
+
+## HIST-DEC-016 — Research AI-first development as a measurable engineering discipline
+
+- **Status:** adopted
+- **Attribution:** maintainer-explicit
+- **Decision:** Treat CrossJS as both a software library and a research environment for highly automated ChatGPT-first development through GitHub, measuring quality-adjusted throughput, human involvement, collision rate, rework and evidence quality.
+- **Motivation:** Discover reproducible ways to build complex software with minimal routine human intervention without sacrificing correctness, security or maintainability.
+- **Alternatives:** Treat agent usage as an informal productivity aid; Optimize only for code output or elapsed time; Run controlled workflow experiments with quality as a hard constraint
+- **Evidence:** repository-file — docs/AI-FIRST-DEVELOPMENT-RESEARCH.md: Defines mission, research questions, experimental method and candidate metrics. | pull-request — PR #196: Connects agent protocol, research methodology and evidence-based compatibility strategy.
+- **Consequences:** Record baselines and limitations before claiming process improvements.; Keep humans in control of consequential public promises, merge/release and external side effects.; Prefer durable repository artifacts over chat-only context.
+- **Revisit when:** Measured outcomes show that the workflow increases defects, rework or reviewer burden.
