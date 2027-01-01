@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:38:02.319Z",
+  "generatedAt": "2027-01-01T22:38:13.912Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "bfe56b8c1dc36dd849df012fc04ca535e5b5226e",
@@ -952,7 +952,24 @@
       "bytes": 2616,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides a focused Node assert compatibility subset, including assertion errors, equality, deep equality and sync/async exception assertions.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/assert.mjs",
+        "src/node/util.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained ESM compatibility implementation; no generated CJS sibling is present.",
+      "note": "Provisional compat ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/async_hooks-browser.cjs",
@@ -1010,7 +1027,23 @@
       "bytes": 199,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node async_hooks API; browser/worker consumers use the explicit unavailable conditional facade.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/async_hooks.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native host passthrough; no cross-runtime emulation is claimed.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/buffer.cjs",
@@ -1959,7 +1992,23 @@
       "bytes": 264,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node cluster API; browser/worker consumers use the explicit unavailable conditional facade.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/cluster.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native host passthrough; no cross-runtime emulation is claimed.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/compat/deno-bootstrap.cjs",
@@ -2026,7 +2075,23 @@
       "bytes": 273,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node console API while browser consumers use host-console forwarding and explicit unsupported class APIs.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/console.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native Node host adapter; browser conditional implementation is separately owned.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/constants-browser.cjs",
@@ -2087,15 +2152,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat surface delegated to env native Node provider | compat facade over env native Node crypto provider",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Directly re-exports Node crypto unchanged and points cross-runtime Web Crypto users to a provider-neutral adapter. | Direct native Node crypto passthrough; module comments explicitly direct cross-runtime Web Crypto to separate utility/WebCrypto APIs.",
-      "confidence": "High. Keep native Node crypto parity separate from provider-neutral crypto contracts. | High. Keep Node crypto's native return types, callbacks, errors and constants distinct from foundation crypto contracts and Web Crypto compatibility.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Native Node.js crypto API passthrough preserving the host provider's complete API and behavior.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2111,7 +2175,14 @@
           "summary": "Direct native Node crypto passthrough; module comments explicitly direct cross-runtime Web Crypto to separate utility/WebCrypto APIs.",
           "confidence": "High. Keep Node crypto's native return types, callbacks, errors and constants distinct from foundation crypto contracts and Web Crypto compatibility."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/crypto.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling from this source.",
+      "note": "Provisional env ownership. Preserve the native passthrough or compatibility facade boundary and keep generated ESM parity enforced."
     },
     {
       "path": "src/node/crypto.mjs",
@@ -2119,7 +2190,25 @@
       "bytes": 183,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Native Node.js crypto API passthrough preserving the host provider's complete API and behavior.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/crypto.cjs",
+        "src/node/crypto.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the adjacent CommonJS implementation by scripts/generate-esm.cjs; CJS is canonical.",
+      "note": "Ownership follows the individually reviewed CJS source through the explicit generator mapping."
     },
     {
       "path": "src/node/dgram-browser.cjs",
@@ -2172,15 +2261,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat public Node API surfaces over env native providers",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Inspected CJS entries directly require the matching node: builtin (including subpaths such as node:stream/web and node:sqlite).",
-      "confidence": "High for the inspected CJS passthroughs. Runtime version support, builtin availability and ESM export shape are environment-dependent; do not imply browser availability. A direct passthrough is a compatibility entrypoint, not a CrossJS-owned implementation of the Node subsystem.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node UDP datagram API; browser/worker consumers use an explicit unavailable facade.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2189,7 +2277,14 @@
           "summary": "Inspected CJS entries directly require the matching node: builtin (including subpaths such as node:stream/web and node:sqlite).",
           "confidence": "High for the inspected CJS passthroughs. Runtime version support, builtin availability and ESM export shape are environment-dependent; do not imply browser availability. A direct passthrough is a compatibility entrypoint, not a CrossJS-owned implemen"
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/dgram.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native host passthrough; no browser datagram provider is claimed.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/diagnostics-channel.cjs",
@@ -2342,15 +2437,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat surfaces over env network/socket/DNS providers",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Inspected Node CJS modules delegate to native builtins; browser counterparts for selected APIs fail explicitly.",
-      "confidence": "High. These are host-only network capabilities; don't move sockets, DNS or TLS into shared/foundation. Validate which families have complete browser stubs and which are absent from browser export conditions.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node DNS API; browser/worker consumers use an explicit unavailable facade.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2359,7 +2453,14 @@
           "summary": "Inspected Node CJS modules delegate to native builtins; browser counterparts for selected APIs fail explicitly.",
           "confidence": "High. These are host-only network capabilities; don't move sockets, DNS or TLS into shared/foundation. Validate which families have complete browser stubs and which are absent from browser export conditions."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/dns.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native host passthrough; DNS resolution remains an OS/runtime provider.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/domain-browser.cjs",
@@ -2483,7 +2584,23 @@
       "bytes": 272,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node fs/promises API; browser/worker consumers use the explicit unavailable facade.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/fs-promises.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native filesystem host provider; distinct from the CrossJS VirtualFS adapter in fs.mjs.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/fs.cjs",
@@ -2525,7 +2642,24 @@
       "bytes": 10548,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides a Node-style filesystem API over a CrossJS VirtualFS instance, including sync/async methods, encoding conversion and stream adaptation.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/fs.mjs",
+        "src/node/stream-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained virtual filesystem compatibility adapter; distinct from native fs/promises passthrough.",
+      "note": "Provisional compat ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/http-browser.cjs",
@@ -2594,7 +2728,23 @@
       "bytes": 246,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node HTTP server/client API; browser/worker consumers use an explicit unavailable facade.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/http.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native Node network host provider; distinct from the cross-runtime Web Fetch adapter.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/http2-browser.cjs",
@@ -2626,7 +2776,23 @@
       "bytes": 252,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node HTTP/2 API; browser/worker consumers use an explicit unavailable facade.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/http2.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native Node network host provider.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/https-browser.cjs",
@@ -2658,7 +2824,23 @@
       "bytes": 252,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node HTTPS API; browser/worker consumers use an explicit unavailable facade.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/https.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native Node network host provider.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/inspector-browser.cjs",
@@ -2805,7 +2987,23 @@
       "bytes": 240,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node TCP/IP networking API; browser/worker consumers use an explicit unavailable facade.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/net.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native Node network host provider.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/os-browser.cjs",
@@ -2831,15 +3029,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat surface delegated to env native OS provider | Split: Node OS facade in compat over env; browser placeholders in compat",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Directly re-exports node:os and explicitly avoids synthesizing machine information. | Node passthrough returns actual host OS facts; browser module returns neutral sentinels (unknown arch, empty host, zero memory/CPU, fixed browser platform).",
-      "confidence": "High. Host facts and OS capabilities must originate from the actual host. | High. Browser sentinels are deliberately non-factual; APIs consuming them must not mistake them for real OS telemetry or hardware capability.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Native Node.js operating-system adapter exposing host OS facts without synthesizing machine information.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2855,7 +3052,14 @@
           "summary": "Node passthrough returns actual host OS facts; browser module returns neutral sentinels (unknown arch, empty host, zero memory/CPU, fixed browser platform).",
           "confidence": "High. Browser sentinels are deliberately non-factual; APIs consuming them must not mistake them for real OS telemetry or hardware capability."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/os.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling from this source.",
+      "note": "Provisional env ownership. Preserve the native passthrough or compatibility facade boundary and keep generated ESM parity enforced."
     },
     {
       "path": "src/node/os.mjs",
@@ -2864,21 +3068,24 @@
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "node",
-      "targetOwnerDecision": "compat surface delegated to env native OS provider | Split: Node OS facade in compat over env; browser placeholders in compat",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Directly re-exports node:os and explicitly avoids synthesizing machine information. | Node passthrough returns actual host OS facts; browser module returns neutral sentinels (unknown arch, empty host, zero memory/CPU, fixed browser platform).",
-      "confidence": "High. Host facts and OS capabilities must originate from the actual host. | High. Browser sentinels are deliberately non-factual; APIs consuming them must not mistake them for real OS telemetry or hardware capability.",
+      "targetLayer": "env",
+      "responsibility": "Native Node.js operating-system adapter exposing host OS facts without synthesizing machine information.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
       "sourceEvidence": [
-        "scripts/generate-esm.cjs"
+        "src/node/os.cjs",
+        "src/node/os.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
-      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the adjacent CommonJS implementation by scripts/generate-esm.cjs; CJS is canonical.",
+      "note": "Ownership follows the individually reviewed CJS source through the explicit generator mapping."
     },
     {
       "path": "src/node/path-browser.cjs",
@@ -2904,15 +3111,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat | Split: Node path facade in compat over env; browser POSIX subset in compat",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Delegates complete platform-aware Node path semantics, including posix and win32, to the host implementation. | Node entrypoint delegates to node:path; browser entrypoint owns a pure-JS POSIX path implementation.",
-      "confidence": "Medium. Path semantics are compatibility behavior, while platform selection/native resolution is environment-dependent. | High for the split. Browser path is not win32 or host-platform path semantics; test normalization, resolve and edge cases against the declared POSIX subset.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Native Node.js platform-aware path adapter exposing host posix and win32 semantics.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2928,7 +3134,14 @@
           "summary": "Node entrypoint delegates to node:path; browser entrypoint owns a pure-JS POSIX path implementation.",
           "confidence": "High for the split. Browser path is not win32 or host-platform path semantics; test normalization, resolve and edge cases against the declared POSIX subset."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/path.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling from this source.",
+      "note": "Provisional env ownership. Preserve the native passthrough or compatibility facade boundary and keep generated ESM parity enforced."
     },
     {
       "path": "src/node/path.mjs",
@@ -2936,7 +3149,25 @@
       "bytes": 172,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Native Node.js platform-aware path adapter exposing host posix and win32 semantics.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/path.cjs",
+        "src/node/path.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the adjacent CommonJS implementation by scripts/generate-esm.cjs; CJS is canonical.",
+      "note": "Ownership follows the individually reviewed CJS source through the explicit generator mapping."
     },
     {
       "path": "src/node/perf_hooks-browser.cjs",
@@ -2994,15 +3225,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Split: compat facade, env host process | Split: compat process facade contract, env host process and scheduling/clock providers",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "compat",
-        "env"
+        "compat"
       ],
-      "targetLayer": null,
-      "responsibility": "Delegates to native process when present; otherwise creates a constrained browser/worker process facade. | Uses native globalThis.process when present; otherwise creates a constrained browser/worker facade with FIFO nextTick, event state and host clock/scheduling.",
-      "confidence": "High. The facade must not imply emulation of an OS process. | High. The facade is not an OS process and must not invent PID, environment, filesystem or process lifecycle facts. Verify ESM/CJS factory parity and browser scheduling semantics.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "compat",
+      "responsibility": "Node process compatibility adapter: preserve host process when present and create a constrained process facade in browser/worker realms.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3018,7 +3248,14 @@
           "summary": "Uses native globalThis.process when present; otherwise creates a constrained browser/worker facade with FIFO nextTick, event state and host clock/scheduling.",
           "confidence": "High. The facade is not an OS process and must not invent PID, environment, filesystem or process lifecycle facts. Verify ESM/CJS factory parity and browser scheduling semantics."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/process.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling from this source.",
+      "note": "Provisional compat ownership. Preserve the native passthrough or compatibility facade boundary and keep generated ESM parity enforced."
     },
     {
       "path": "src/node/process.mjs",
@@ -3026,7 +3263,25 @@
       "bytes": 825,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Node process compatibility adapter: preserve host process when present and create a constrained process facade in browser/worker realms.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/process.cjs",
+        "src/node/process.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the adjacent CommonJS implementation by scripts/generate-esm.cjs; CJS is canonical.",
+      "note": "Ownership follows the individually reviewed CJS source through the explicit generator mapping."
     },
     {
       "path": "src/node/punycode-browser.cjs",
@@ -3421,7 +3676,24 @@
       "bytes": 271,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node stream API; browser consumers resolve the portable stream fallback through package conditions.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/stream.mjs",
+        "src/node/stream-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native Node host provider; portable browser stream implementation is a separate conditional module.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/string-decoder.cjs",
@@ -3594,15 +3866,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Split: compat Node timers API, env host scheduler/clock",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "compat",
-        "env"
+        "compat"
       ],
-      "targetLayer": null,
-      "responsibility": "Uses global host timers, maps immediate scheduling to timeout where unavailable, and supplies abortable promise delay/interval helpers.",
-      "confidence": "Medium. Browser handles do not support Node ref/unref/refresh semantics; scheduling order, abort races and ESM/CJS parity require conformance.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "compat",
+      "responsibility": "Node-compatible timers adapter with host scheduling, browser fallbacks, abortable promise helpers and async interval iteration.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3611,7 +3882,14 @@
           "summary": "Uses global host timers, maps immediate scheduling to timeout where unavailable, and supplies abortable promise delay/interval helpers.",
           "confidence": "Medium. Browser handles do not support Node ref/unref/refresh semantics; scheduling order, abort races and ESM/CJS parity require conformance."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/timers.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling from this source.",
+      "note": "Provisional compat ownership. Preserve the native passthrough or compatibility facade boundary and keep generated ESM parity enforced."
     },
     {
       "path": "src/node/timers.mjs",
@@ -3620,21 +3898,24 @@
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "node",
-      "targetOwnerDecision": "Split: compat Node timers API, env host scheduler/clock",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "compat",
-        "env"
+        "compat"
       ],
-      "targetLayer": null,
-      "responsibility": "Uses global host timers, maps immediate scheduling to timeout where unavailable, and supplies abortable promise delay/interval helpers.",
-      "confidence": "Medium. Browser handles do not support Node ref/unref/refresh semantics; scheduling order, abort races and ESM/CJS parity require conformance.",
+      "targetLayer": "compat",
+      "responsibility": "Node-compatible timers adapter with host scheduling, browser fallbacks, abortable promise helpers and async interval iteration.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
       "sourceEvidence": [
-        "scripts/generate-esm.cjs"
+        "src/node/timers.cjs",
+        "src/node/timers.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
-      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the adjacent CommonJS implementation by scripts/generate-esm.cjs; CJS is canonical.",
+      "note": "Ownership follows the individually reviewed CJS source through the explicit generator mapping."
     },
     {
       "path": "src/node/tls-browser.cjs",
@@ -3852,15 +4133,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat, with narrowly generic helpers potentially in shared",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "shared",
         "compat"
       ],
-      "targetLayer": null,
-      "responsibility": "Node util facade combines CrossJS-owned format/deep-equality/type helpers with additional utility, parseArgs and MIME modules. util/mime.ts is Deno-derived and depends on Deno __bootstrap/primordials/internal error facilities.",
-      "confidence": "Medium. This is a mixed-provenance aggregate, not a single portable implementation. Trace each submodule's upstream source/license and remove Deno bootstrap assumptions from any adapted portable implementation.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "compat",
+      "responsibility": "Node util compatibility layer for inspection, formatting, predicates, callback adapters, argument parsing and MIME helpers.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3869,7 +4149,14 @@
           "summary": "Node util facade combines CrossJS-owned format/deep-equality/type helpers with additional utility, parseArgs and MIME modules. util/mime.ts is Deno-derived and depends on Deno __bootstrap/primordials/internal error facilities.",
           "confidence": "Medium. This is a mixed-provenance aggregate, not a single portable implementation. Trace each submodule's upstream source/license and remove Deno bootstrap assumptions from any adapted portable implementation."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/util.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling from this source.",
+      "note": "Provisional compat ownership. Preserve the native passthrough or compatibility facade boundary and keep generated ESM parity enforced."
     },
     {
       "path": "src/node/util.mjs",
@@ -3877,7 +4164,25 @@
       "bytes": 19534,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Node util compatibility layer for inspection, formatting, predicates, callback adapters, argument parsing and MIME helpers.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/util.cjs",
+        "src/node/util.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling from the adjacent CommonJS implementation by scripts/generate-esm.cjs; CJS is canonical.",
+      "note": "Ownership follows the individually reviewed CJS source through the explicit generator mapping."
     },
     {
       "path": "src/node/util/compat.ts",
@@ -4060,7 +4365,23 @@
       "bytes": 185,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node WASI runtime API.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/wasi.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native Node WASI host provider; does not implement a portable WASI runtime.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/worker_threads-browser.cjs",
@@ -4118,7 +4439,23 @@
       "bytes": 303,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node worker_threads API; browser/worker consumers resolve the portable Web Worker facade.",
+      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
+      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/worker_threads.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Native Node host provider; browser Worker compatibility facade is separate.",
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
     },
     {
       "path": "src/node/zlib-browser.cjs",
@@ -16504,10 +16841,10 @@
       "limitations": "EARTH-000 is a pure-JavaScript scaffold and capability probe, not a complete geospatial domain implementation; the ESM bridge is hand-maintained and currently Node-specific."
     },
     "nodeApiBoundaryReview": {
-      "reviewed": 0,
+      "reviewed": 27,
       "owners": {
-        "env": 0,
-        "compat": 0
+        "env": 19,
+        "compat": 8
       },
       "generator": "scripts/generate-esm.cjs",
       "limitations": "Native Node built-in passthroughs are assigned to env; portable Node API adapters are assigned to compat. CJS/ESM pairs are mapped only where the generator rule is explicit. Focused API parity, error semantics and browser conditional behavior remain separate test acceptance."
