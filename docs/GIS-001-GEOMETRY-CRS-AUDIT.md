@@ -59,7 +59,7 @@ Public entry point: `crossjs/util/io/gltf`. The current runtime surface includes
 - glTF 1.0, 2.0 and 2.1 schema types and generated extension types, including selected 3D Tiles and geospatial CRS extension schemas.
 - A small Cesium-core helper subset: Cartesian3/4, Quaternion, Matrix3/4, component datatypes, WebGL constants, clone and binary/string helpers.
 
-The upstream provenance is Cesium `@cesium/gltf` 0.2.1 under Apache-2.0. Its `@cesium/core` dependency is mapped by [scripts/build-gltf.mjs](../scripts/build-gltf.mjs) to the local [core.mjs](../src/util/io/gltf/core.mjs) implementation. The upstream staging sources and generated runtime bundle must remain distinguishable.
+The upstream provenance is Cesium `@cesium/gltf` 0.2.1 under Apache-2.0. Its `@cesium/core` dependency is mapped by [scripts/build-gltf.mjs](../scripts/build-gltf.mjs) to the local [core.mjs](../src/util/io/gltf/core.mjs) implementation. The upstream staging sources and generated runtime bundle must remain distinguishable. The exact non-publishing npm pack dry-run included 83 files from `src/util/io/gltf/upstream/` in a 1,602-file package set. The public declaration imports schema types from that subtree, so excluding it requires first relocating or otherwise preserving those declarations. Package inclusion is not, by itself, proof that the upstream files are loaded at runtime.
 
 **Do not overread the generated types:** extension declarations do not prove runtime conformance for every glTF or 3D Tiles extension. This helper subset is not the full CesiumJS renderer, globe, scene, resource-loading or tileset lifecycle.
 
