@@ -20,6 +20,7 @@ The snapshot spans 2026-12-29T00:55:47Z to 2027-01-01T16:20:57Z. Git author meta
 - Complete PR descriptions and metadata: conformance/history/pull-request-history.json (197 records).
 - Selected discussions: conformance/history/key-pull-request-discussions.json (48 records across 5 PRs).
 - Curated synthesis: conformance/project-history.json, conformance/project-decisions.json and conformance/ai-development-research.json.
+- Baseline snapshots of the existing decision log and audit catalog: conformance/history/decision-log-snapshot-2027-01-01.json and conformance/history/audit-catalog-snapshot-2027-01-01.json.
 
 This is a snapshot, not yet a complete archive of every branch, tag, release, issue discussion or PR review.
 
@@ -156,6 +157,8 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 
 **Consequences.** Separate observable compatibility requirements from internal implementation notes. Keep upstream compatibility, CrossJS-native APIs and extensions distinguishable. Use differential and workflow-level evidence rather than relying on symbol presence.
 
+**Related decisions:** DEC-STRAT-001.
+
 ### HIST-DEC-002 — Implementation-led incremental design
 
 **Status:** adopted. **Attribution:** maintainer-explicit.
@@ -169,6 +172,8 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 **Evidence.** pull-request-comment: PR #196 comment 2027-01-01T04:25:39Z — Maintainer explicitly requested this as a first principle of human–AI collaboration.
 
 **Consequences.** Draft decisions remain provisional until qualified. Record motivation, alternatives, evidence, status and revisit conditions in machine-readable and human-readable form. Human review generally follows a working first draft and evidence, not every intermediate action.
+
+**Related decisions:** DEC-STRAT-002.
 
 ### HIST-DEC-003 — Dual human-readable and machine-readable decision records
 
@@ -184,6 +189,8 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 
 **Consequences.** Avoid independent manual duplication where generation can safely provide Markdown. Validate stable IDs and source/evidence references. Preserve history and status transitions.
 
+**Related decisions:** DEC-STRAT-003.
+
 ### HIST-DEC-004 — Ecosystem-driven compatibility target selection
 
 **Status:** adopted. **Attribution:** repository-evidence.
@@ -197,6 +204,8 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 **Evidence.** pull-request: PR #196 — Establishes repeatable ecosystem research, evidence quality and candidate scoring.
 
 **Consequences.** Preserve provenance, dates, confidence and non-comparable metrics. Separate target categories and workflow profiles. Do not publish unverified rankings or blend incompatible evidence.
+
+**Related decisions:** DEC-STRAT-004.
 
 ### HIST-DEC-005 — Top-down and bottom-up contract convergence
 
@@ -212,6 +221,8 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 
 **Consequences.** Record both consumer and implementation evidence. Keep unresolved seams provisional. Require one semantic owner per shared contract.
 
+**Related decisions:** DEC-STRAT-005.
+
 ### HIST-DEC-006 — Separate compatibility, native and extension API surfaces
 
 **Status:** adopted. **Attribution:** repository-evidence.
@@ -225,6 +236,8 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 **Evidence.** pull-request: PR #196 — Defines explicit compatibility surfaces and status vocabulary.
 
 **Consequences.** Document surface ownership and compatibility target/version. Expose non-equivalent optimizations explicitly. Keep compatibility claims feature-scoped.
+
+**Related decisions:** DEC-STRAT-006.
 
 ### HIST-DEC-007 — Multidimensional compatibility claims
 
@@ -240,6 +253,8 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 
 **Consequences.** Require representative workflows for broad compatibility claims. Benchmark performance separately with reproducible workloads. State what every audit does not prove.
 
+**Related decisions:** DEC-STRAT-007.
+
 ### HIST-DEC-008 — Four-layer shared data and compute architecture
 
 **Status:** superseded. **Attribution:** repository-evidence.
@@ -254,7 +269,9 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 
 **Consequences.** Shared storage, dtype, ownership and execution contracts. Zero-copy only where operation-level constraints permit. Preserve domain/vendor semantics at adapter boundaries.
 
-**Successor:** HIST-DEC-015.
+**Related decisions:** DEC-ARCH-001.
+
+**Successor:** DEC-ARCH-001.
 
 ### HIST-DEC-009 — Zero-copy is an explicit per-operation guarantee
 
@@ -354,6 +371,8 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 
 **Consequences.** Do not claim migration complete while modules remain unclassified. Preserve public exports and declarations through facades. Architecture enforcement should ratchet only after classification and evidence improve. Distinguish adoption of the logical architecture from completion of physical source migration.
 
+**Related decisions:** DEC-ARCH-001.
+
 ### HIST-DEC-016 — Research AI-first development as a measurable engineering discipline
 
 **Status:** adopted. **Attribution:** maintainer-explicit.
@@ -367,6 +386,8 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 **Evidence.** repository-file: docs/AI-FIRST-DEVELOPMENT-RESEARCH.md — Defines mission, research questions, experimental method and candidate metrics. pull-request: PR #196 — Connects agent protocol, research methodology and evidence-based compatibility strategy.
 
 **Consequences.** Record baselines and limitations before claiming process improvements. Keep humans in control of consequential public promises, merge/release and external side effects. Prefer durable repository artifacts over chat-only context.
+
+**Related decisions:** DEC-ARCH-001.
 
 ## 5. Selected pull-request milestones
 
