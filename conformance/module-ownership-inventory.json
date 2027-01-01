@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T23:07:32.221Z",
+  "generatedAt": "2027-01-01T23:08:28.207Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
@@ -1138,7 +1138,7 @@
       "targetLayer": "compat",
       "responsibility": "Implements Node Buffer construction, encodings, numeric accessors and Buffer-specific behavior over typed arrays and shared byte helpers.",
       "confidence": "High. Keep Node Buffer observable semantics distinct from foundation storage semantics.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -1147,7 +1147,11 @@
           "summary": "Implements Node Buffer construction, encodings, numeric accessors and Buffer-specific behavior over typed arrays and shared byte helpers.",
           "confidence": "High. Keep Node Buffer observable semantics distinct from foundation storage semantics."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/buffer.cjs"
+      ],
+      "reviewedSourceBlobSha": "497d77dd5e4afeceb7a974a470d3ca925287b52b"
     },
     {
       "path": "src/node/buffer.mjs",
@@ -2118,7 +2122,7 @@
       "targetLayer": null,
       "responsibility": "Native Node passthrough; browser module exports unavailable methods and inert process-state placeholders.",
       "confidence": "High. Browser values such as isPrimary=false are shape placeholders, not actual cluster state.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2127,7 +2131,11 @@
           "summary": "Native Node passthrough; browser module exports unavailable methods and inert process-state placeholders.",
           "confidence": "High. Browser values such as isPrimary=false are shape placeholders, not actual cluster state."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/cluster.cjs"
+      ],
+      "reviewedSourceBlobSha": "b49ab1b70801cefc8fbd5979e572c38aef9152ed"
     },
     {
       "path": "src/node/cluster.mjs",
@@ -2269,7 +2277,7 @@
       "targetLayer": null,
       "responsibility": "Node passthrough; browser module binds available global console methods and supplies no-op or unavailable fallbacks for missing methods/constructors.",
       "confidence": "Medium. Missing-method no-ops can mask capability absence; preserve the distinction between forwarding and full Node Console construction/context behavior.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2278,7 +2286,11 @@
           "summary": "Node passthrough; browser module binds available global console methods and supplies no-op or unavailable fallbacks for missing methods/constructors.",
           "confidence": "Medium. Missing-method no-ops can mask capability absence; preserve the distinction between forwarding and full Node Console construction/context behavior."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/console.cjs"
+      ],
+      "reviewedSourceBlobSha": "11275f569003d0f127a430870119d17a1e2a647f"
     },
     {
       "path": "src/node/console.mjs",
@@ -2370,7 +2382,7 @@
       "targetLayer": null,
       "responsibility": "Direct node:constants re-export.",
       "confidence": "High. Values are platform/build-specific and must never be copied into a cross-runtime constants table as universal facts.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2379,7 +2391,11 @@
           "summary": "Direct node:constants re-export.",
           "confidence": "High. Values are platform/build-specific and must never be copied into a cross-runtime constants table as universal facts."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/constants.cjs"
+      ],
+      "reviewedSourceBlobSha": "453c090f5edcee189a2af0569767b197626e6e3b"
     },
     {
       "path": "src/node/constants.mjs",
@@ -2538,7 +2554,7 @@
       "targetLayer": null,
       "responsibility": "Inspected CJS entries directly require the matching node: builtin (including subpaths such as node:stream/web and node:sqlite).",
       "confidence": "High for the inspected CJS passthroughs. Runtime version support, builtin availability and ESM export shape are environment-dependent; do not imply browser availability. A direct passthrough is a compatibility entrypoint, not a CrossJS-owned implementation of the Node subsystem.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2547,7 +2563,11 @@
           "summary": "Inspected CJS entries directly require the matching node: builtin (including subpaths such as node:stream/web and node:sqlite).",
           "confidence": "High for the inspected CJS passthroughs. Runtime version support, builtin availability and ESM export shape are environment-dependent; do not imply browser availability. A direct passthrough is a compatibility entrypoint, not a CrossJS-owned implemen"
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/dgram.cjs"
+      ],
+      "reviewedSourceBlobSha": "5f2bc98f12ee2c738726f029f7a9135d0d904171"
     },
     {
       "path": "src/node/dgram.mjs",
@@ -3247,7 +3267,7 @@
       "targetLayer": "compat",
       "responsibility": "Browser variants expose stable ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors for process, server, filesystem-promise and compression operations.",
       "confidence": "High. These are explicit unsupported surfaces, not polyfills. Check export names against each Node release and keep browser import safe.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3256,7 +3276,11 @@
           "summary": "Browser variants expose stable ERR_FEATURE_UNAVAILABLE_ON_PLATFORM errors for process, server, filesystem-promise and compression operations.",
           "confidence": "High. These are explicit unsupported surfaces, not polyfills. Check export names against each Node release and keep browser import safe."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/http-browser.cjs"
+      ],
+      "reviewedSourceBlobSha": "a10dab915c89079023a889c8e855474931956036"
     },
     {
       "path": "src/node/http-browser.mjs",
@@ -3299,7 +3323,7 @@
       "targetLayer": null,
       "responsibility": "Directly re-exports node:http.",
       "confidence": "High. Preserve native Node behavior; no browser networking emulation is implied.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3308,7 +3332,11 @@
           "summary": "Directly re-exports node:http.",
           "confidence": "High. Preserve native Node behavior; no browser networking emulation is implied."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/http.cjs"
+      ],
+      "reviewedSourceBlobSha": "2bf99db1841d18478b90eff21a8919b318d1754b"
     },
     {
       "path": "src/node/http.mjs",
@@ -3900,7 +3928,7 @@
       "targetLayer": null,
       "responsibility": "Directly re-exports node:net.",
       "confidence": "High. Socket access is host capability, not a portable foundation contract.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3909,7 +3937,11 @@
           "summary": "Directly re-exports node:net.",
           "confidence": "High. Socket access is host capability, not a portable foundation contract."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/net.cjs"
+      ],
+      "reviewedSourceBlobSha": "ef72dafeb6fce30998337c3aceeffb9d6c8c20e6"
     },
     {
       "path": "src/node/net.mjs",
@@ -4565,7 +4597,7 @@
       "targetLayer": "compat",
       "responsibility": "CrossJS-owned Node-style parse/stringify subset with custom separators, decoding hooks, maxKeys and repeated-key arrays.",
       "confidence": "High. Not equivalent to URLSearchParams; malformed escape and coercion edge cases need Node-version conformance tests.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -4574,7 +4606,11 @@
           "summary": "CrossJS-owned Node-style parse/stringify subset with custom separators, decoding hooks, maxKeys and repeated-key arrays.",
           "confidence": "High. Not equivalent to URLSearchParams; malformed escape and coercion edge cases need Node-version conformance tests."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/querystring.cjs"
+      ],
+      "reviewedSourceBlobSha": "ab632c4df9c1175732a3185c1242bacf036be5e3"
     },
     {
       "path": "src/node/querystring.mjs",
@@ -5378,7 +5414,7 @@
       "targetLayer": null,
       "responsibility": "Directly re-exports node:stream; browser-conditioned fallback is separate.",
       "confidence": "High. Node streams and WHATWG Web Streams are distinct compatibility contracts.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -5387,7 +5423,11 @@
           "summary": "Directly re-exports node:stream; browser-conditioned fallback is separate.",
           "confidence": "High. Node streams and WHATWG Web Streams are distinct compatibility contracts."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/stream.cjs"
+      ],
+      "reviewedSourceBlobSha": "a6c5d83fa94127895c10e3fc8a185ce830fabb9a"
     },
     {
       "path": "src/node/stream.mjs",
@@ -6971,8 +7011,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Throws ERR_FEATURE_UNAVAILABLE_ON_PLATFORM; it does not provide a browser WASI runtime.",
-      "confidence": "",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "confidence": "High; the module only throws ERR_FEATURE_UNAVAILABLE_ON_PLATFORM and contains no browser WASI runtime.",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -6981,7 +7021,11 @@
           "summary": "Throws ERR_FEATURE_UNAVAILABLE_ON_PLATFORM; it does not provide a browser WASI runtime.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/wasi-browser.cjs"
+      ],
+      "reviewedSourceBlobSha": "88bdd4fddfcd2579fc2eba95199f8373bb7dbe67"
     },
     {
       "path": "src/node/wasi-browser.mjs",
@@ -7023,8 +7067,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Directly re-export node:wasi; this is native host API compatibility, not the CrossJS JavaScript WASI subset.",
-      "confidence": "",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "confidence": "High; the module directly re-exports the native node:wasi provider.",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -7033,7 +7077,11 @@
           "summary": "Directly re-export node:wasi; this is native host API compatibility, not the CrossJS JavaScript WASI subset.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/wasi.cjs"
+      ],
+      "reviewedSourceBlobSha": "ec56c71355b26487921ff2975e0d424ba4e1a1be"
     },
     {
       "path": "src/node/wasi.mjs",
@@ -7286,7 +7334,7 @@
       "targetLayer": "shared",
       "responsibility": "Provides generic iterable/array helpers and depends on the generic collections module.",
       "confidence": "Medium. Keep generic helpers out of numerical array semantics; review exported names for domain-specific behavior.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -7295,7 +7343,11 @@
           "summary": "Provides generic iterable/array helpers and depends on the generic collections module.",
           "confidence": "Medium. Keep generic helpers out of numerical array semantics; review exported names for domain-specific behavior."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/array.cjs"
+      ],
+      "reviewedSourceBlobSha": "0e20330894450d36edb436b13c2cbfcfef813be2"
     },
     {
       "path": "src/util/array.mjs",
@@ -7334,7 +7386,7 @@
       "targetLayer": "shared",
       "responsibility": "Provides generic promise aggregation, sleep, retry and timeout helpers.",
       "confidence": "Medium. Timer and AbortSignal behavior are host capabilities; helpers should accept/inject them without importing a platform layer.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -7343,7 +7395,11 @@
           "summary": "Provides generic promise aggregation, sleep, retry and timeout helpers.",
           "confidence": "Medium. Timer and AbortSignal behavior are host capabilities; helpers should accept/inject them without importing a platform layer."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/async.cjs"
+      ],
+      "reviewedSourceBlobSha": "ba6acb948d918596197e9ba9ec45eb1552c35cc1"
     },
     {
       "path": "src/util/async.mjs",
@@ -9730,7 +9786,7 @@
       "targetLayer": "shared",
       "responsibility": "Implements a bounded LRU cache using Map insertion order and a generic eviction callback.",
       "confidence": "High. Confirm the shared error dependency remains layerless.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -9739,7 +9795,11 @@
           "summary": "Implements a bounded LRU cache using Map insertion order and a generic eviction callback.",
           "confidence": "High. Confirm the shared error dependency remains layerless."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/cache.cjs"
+      ],
+      "reviewedSourceBlobSha": "b1dadfaf9fe928b890e896a6a356039de45c2a0d"
     },
     {
       "path": "src/util/cache.mjs",
@@ -9778,7 +9838,7 @@
       "targetLayer": "shared",
       "responsibility": "Provides generic ArrayList/Map/Set-style collection abstractions without domain semantics.",
       "confidence": "Medium. Reconcile with the planned HAMT/RRB-tree/trie collection contracts; avoid prematurely freezing public structure.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -9787,7 +9847,11 @@
           "summary": "Provides generic ArrayList/Map/Set-style collection abstractions without domain semantics.",
           "confidence": "Medium. Reconcile with the planned HAMT/RRB-tree/trie collection contracts; avoid prematurely freezing public structure."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/collections.cjs"
+      ],
+      "reviewedSourceBlobSha": "aae65978f11b0815511b7ac57427d844295185b9"
     },
     {
       "path": "src/util/collections.mjs",
@@ -9826,7 +9890,7 @@
       "targetLayer": "domain",
       "responsibility": "Implements nullable/missing-aware typed column behavior and composes NumericStorage, NDArray and dtype.",
       "confidence": "High. Preserve separate logical null/missing semantics and physical storage.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -9835,7 +9899,11 @@
           "summary": "Implements nullable/missing-aware typed column behavior and composes NumericStorage, NDArray and dtype.",
           "confidence": "High. Preserve separate logical null/missing semantics and physical storage."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/column.cjs"
+      ],
+      "reviewedSourceBlobSha": "85a38973ec4259d002732331a28fe9ef70406b5f"
     },
     {
       "path": "src/util/column.mjs",
@@ -9933,7 +10001,7 @@
       "targetLayer": "shared",
       "responsibility": "Provides generic Date coercion, comparison, day/week boundaries and calendar helpers.",
       "confidence": "Medium. Clarify timezone/local-calendar semantics and avoid domain-specific temporal types.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -9942,7 +10010,11 @@
           "summary": "Provides generic Date coercion, comparison, day/week boundaries and calendar helpers.",
           "confidence": "Medium. Clarify timezone/local-calendar semantics and avoid domain-specific temporal types."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/date.cjs"
+      ],
+      "reviewedSourceBlobSha": "e01f452399379eb306dcae249d323202e923294d"
     },
     {
       "path": "src/util/date.mjs",
@@ -10030,7 +10102,7 @@
       "targetLayer": "foundation",
       "responsibility": "Defines numeric and logical dtype metadata, typed-array recognition, promotion and casting primitives consumed by storage and arrays.",
       "confidence": "High. Reconcile all ESM/generated variants and declarations before migration.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -10039,7 +10111,11 @@
           "summary": "Defines numeric and logical dtype metadata, typed-array recognition, promotion and casting primitives consumed by storage and arrays.",
           "confidence": "High. Reconcile all ESM/generated variants and declarations before migration."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/dtype.cjs"
+      ],
+      "reviewedSourceBlobSha": "573624443b7d51d4018971c1dd51621ca7a4c638"
     },
     {
       "path": "src/util/dtype.mjs",
@@ -10078,7 +10154,7 @@
       "targetLayer": "shared",
       "responsibility": "Defines structured CrossJS error classes and stable codes used across public utilities.",
       "confidence": "Medium. Decide which error taxonomy is universal shared vocabulary versus foundation/domain-specific errors.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -10087,7 +10163,11 @@
           "summary": "Defines structured CrossJS error classes and stable codes used across public utilities.",
           "confidence": "Medium. Decide which error taxonomy is universal shared vocabulary versus foundation/domain-specific errors."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/errors.cjs"
+      ],
+      "reviewedSourceBlobSha": "59130e6fd4db69227ed0268af6703f78c06bce9d"
     },
     {
       "path": "src/util/errors.mjs",
@@ -10150,7 +10230,7 @@
       "targetLayer": "shared",
       "responsibility": "Implements host-neutral function helpers (identity, curry, memoization and related utilities).",
       "confidence": "High for layerless placement; review dependencies such as LRUCache for any cross-layer leakage.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -10159,7 +10239,11 @@
           "summary": "Implements host-neutral function helpers (identity, curry, memoization and related utilities).",
           "confidence": "High for layerless placement; review dependencies such as LRUCache for any cross-layer leakage."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/function.cjs"
+      ],
+      "reviewedSourceBlobSha": "c8cdbef680c09c1435cc1073c628d2f5a8819863"
     },
     {
       "path": "src/util/function.mjs",
@@ -10198,7 +10282,7 @@
       "targetLayer": "domain",
       "responsibility": "Defines ellipsoid, coordinate-reference metadata, geodesy/projection and WKT semantics without external runtime dependency.",
       "confidence": "High. Existing CRS/projection coverage remains limited; do not infer full GIS compatibility.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -10207,7 +10291,11 @@
           "summary": "Defines ellipsoid, coordinate-reference metadata, geodesy/projection and WKT semantics without external runtime dependency.",
           "confidence": "High. Existing CRS/projection coverage remains limited; do not infer full GIS compatibility."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/geodesy.cjs"
+      ],
+      "reviewedSourceBlobSha": "d6b919216d9b6b28bc1a2826bad12b12e255d867"
     },
     {
       "path": "src/util/geodesy.mjs",
@@ -10288,8 +10376,8 @@
       "targetLayers": [],
       "targetLayer": null,
       "responsibility": "Generated ESM wrapper; not an independent implementation.",
-      "confidence": "",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "confidence": "High; the file identifies itself as generated from src/util/gpu.cjs by scripts/generate-esm.cjs, so ownership follows the reviewed interop facade.",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -10298,7 +10386,13 @@
           "summary": "Generated ESM wrapper; not an independent implementation.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/gpu.mjs",
+        "src/util/gpu.cjs",
+        "scripts/generate-esm.cjs"
+      ],
+      "reviewedSourceBlobSha": "81ef1b4a773e6a53b60425e0cd02169df1f2719f"
     },
     {
       "path": "src/util/gpu/vendor.js",
@@ -10431,7 +10525,7 @@
       "targetLayer": "interoperability",
       "responsibility": "Contains a Bzip2 decompression implementation explicitly adapted from SheetJS/bz2 under MIT.",
       "confidence": "High. Preserve provenance/license notices and audit source-level internalization; this is not a dependency-free authorship claim.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -10440,7 +10534,11 @@
           "summary": "Contains a Bzip2 decompression implementation explicitly adapted from SheetJS/bz2 under MIT.",
           "confidence": "High. Preserve provenance/license notices and audit source-level internalization; this is not a dependency-free authorship claim."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/io/bzip2.cjs"
+      ],
+      "reviewedSourceBlobSha": "a05082763865b6d6dbbffb0ee72c4d6daca03da4"
     },
     {
       "path": "src/util/io/bzip2.mjs",
@@ -12734,7 +12832,7 @@
       "targetLayer": null,
       "responsibility": "Provides UTF-8 encoding/decoding, portable serialization/CSV and byte-oriented I/O helpers.",
       "confidence": "Medium. Split protocol/format semantics from host-neutral byte helpers; validate encoding provider requirements.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12743,7 +12841,11 @@
           "summary": "Provides UTF-8 encoding/decoding, portable serialization/CSV and byte-oriented I/O helpers.",
           "confidence": "Medium. Split protocol/format semantics from host-neutral byte helpers; validate encoding provider requirements."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/io/portable.cjs"
+      ],
+      "reviewedSourceBlobSha": "641fcf995bab39fd05af5f0bedaf3ab310f5765c"
     },
     {
       "path": "src/util/io/portable.mjs",
@@ -12785,7 +12887,7 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements ZIP record layout, CRC-32, streaming/container parsing and compression composition.",
       "confidence": "High. Keep archive format semantics in interoperability and compression execution behind explicit provider contracts.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12794,7 +12896,11 @@
           "summary": "Implements ZIP record layout, CRC-32, streaming/container parsing and compression composition.",
           "confidence": "High. Keep archive format semantics in interoperability and compression execution behind explicit provider contracts."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/io/zip.cjs"
+      ],
+      "reviewedSourceBlobSha": "d7311f2a6af3c3ed676dc45e1be537ecef93bc0d"
     },
     {
       "path": "src/util/io/zip.mjs",
@@ -12960,7 +13066,7 @@
       "targetLayer": null,
       "responsibility": "ComputeRegistry validates provider kinds/capabilities and deterministically selects compatible operation handlers.",
       "confidence": "Medium. Registry selection is not itself a hardware provider; split contracts from provider implementations and keep operation semantics provider-independent.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12969,7 +13075,11 @@
           "summary": "ComputeRegistry validates provider kinds/capabilities and deterministically selects compatible operation handlers.",
           "confidence": "Medium. Registry selection is not itself a hardware provider; split contracts from provider implementations and keep operation semantics provider-independent."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/ml/compute.cjs"
+      ],
+      "reviewedSourceBlobSha": "2c75cb93422cde7a4069470ca6ccb2f4a7cbf2b5"
     },
     {
       "path": "src/util/ml/compute.mjs",
@@ -13064,7 +13174,7 @@
       "targetLayer": "domain",
       "responsibility": "Implements vector distance and regression metric semantics over numerical inputs.",
       "confidence": "High. Distinguish metric semantics from tensor/array storage and external ML ecosystem facades.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -13073,7 +13183,11 @@
           "summary": "Implements vector distance and regression metric semantics over numerical inputs.",
           "confidence": "High. Distinguish metric semantics from tensor/array storage and external ML ecosystem facades."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/ml/metrics.cjs"
+      ],
+      "reviewedSourceBlobSha": "ab662c193d45f983a3c3547fe82bead8a1405994"
     },
     {
       "path": "src/util/ml/metrics.mjs",
@@ -13116,7 +13230,7 @@
       "targetLayer": "domain",
       "responsibility": "Tensor is explicitly an ML-oriented facade over NDArray/NumericStorage; current contract states CPU-only storage.",
       "confidence": "High. No device-resident tensor semantics established.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -13125,7 +13239,11 @@
           "summary": "Tensor is explicitly an ML-oriented facade over NDArray/NumericStorage; current contract states CPU-only storage.",
           "confidence": "High. No device-resident tensor semantics established."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/ml/tensor.cjs"
+      ],
+      "reviewedSourceBlobSha": "19a4f498d7d750290f51d3d3b8a057ab3f0f9e17"
     },
     {
       "path": "src/util/ml/tensor.mjs",
@@ -13426,7 +13544,7 @@
       "targetLayer": "domain",
       "responsibility": "Implements shape, strides, offsets, views, indexing and broadcasting over NumericStorage and dtype contracts.",
       "confidence": "High. Foundation owns storage mechanics; array semantics remain domain-owned.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -13435,7 +13553,11 @@
           "summary": "Implements shape, strides, offsets, views, indexing and broadcasting over NumericStorage and dtype contracts.",
           "confidence": "High. Foundation owns storage mechanics; array semantics remain domain-owned."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/nd-array.cjs"
+      ],
+      "reviewedSourceBlobSha": "dbf61ae0302113687efe3367056d5b5bcd961062"
     },
     {
       "path": "src/util/nd-array.mjs",
@@ -13474,7 +13596,7 @@
       "targetLayer": "shared",
       "responsibility": "Provides generic scalar-number helpers independent of NDArray/storage.",
       "confidence": "Medium. Confirm it remains general-purpose and does not become a second numerical-domain contract.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -13483,7 +13605,11 @@
           "summary": "Provides generic scalar-number helpers independent of NDArray/storage.",
           "confidence": "Medium. Confirm it remains general-purpose and does not become a second numerical-domain contract."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/number.cjs"
+      ],
+      "reviewedSourceBlobSha": "ea3544c69dc4c2c86169f95a12c77b7ced4b3799"
     },
     {
       "path": "src/util/number.mjs",
@@ -13522,7 +13648,7 @@
       "targetLayer": "shared",
       "responsibility": "Provides generic object path, pick/omit and immutable update helpers.",
       "confidence": "High. Keep generic object utilities independent of domain records.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -13531,7 +13657,11 @@
           "summary": "Provides generic object path, pick/omit and immutable update helpers.",
           "confidence": "High. Keep generic object utilities independent of domain records."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/object.cjs"
+      ],
+      "reviewedSourceBlobSha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b"
     },
     {
       "path": "src/util/object.mjs",
@@ -16365,7 +16495,7 @@
       "targetLayer": "domain",
       "responsibility": "Implements bounded two-dimensional point quadtree semantics and queries.",
       "confidence": "High. 2D and coordinate-system agnostic; spatial semantics belong to domain.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -16374,7 +16504,11 @@
           "summary": "Implements bounded two-dimensional point quadtree semantics and queries.",
           "confidence": "High. 2D and coordinate-system agnostic; spatial semantics belong to domain."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/quadtree.cjs"
+      ],
+      "reviewedSourceBlobSha": "fd97615f88402b21d7eb2c2b903761d80cea7d9a"
     },
     {
       "path": "src/util/quadtree.mjs",
@@ -16439,7 +16573,7 @@
       "targetLayer": null,
       "responsibility": "Provides random helpers and resolves secure bytes from Web Crypto or Node crypto.",
       "confidence": "Medium. Separate seeded/pseudo-random algorithms from secure entropy acquisition; never silently downgrade secure randomness.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -16448,7 +16582,11 @@
           "summary": "Provides random helpers and resolves secure bytes from Web Crypto or Node crypto.",
           "confidence": "Medium. Separate seeded/pseudo-random algorithms from secure entropy acquisition; never silently downgrade secure randomness."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/random.cjs"
+      ],
+      "reviewedSourceBlobSha": "0b2e07c592e6c0149a473d698c9b17291a7dde66"
     },
     {
       "path": "src/util/random.js",
@@ -16677,7 +16815,7 @@
       "targetLayer": null,
       "responsibility": "Runtime feature loader resolves optional capabilities and load paths for runtime-specific facilities.",
       "confidence": "Medium. Audit the paired registry, generated variants and loader call sites; avoid making arbitrary dynamic loading a lower-layer dependency.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -16686,7 +16824,11 @@
           "summary": "Runtime feature loader resolves optional capabilities and load paths for runtime-specific facilities.",
           "confidence": "Medium. Audit the paired registry, generated variants and loader call sites; avoid making arbitrary dynamic loading a lower-layer dependency."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/runtime/feature-loader.cjs"
+      ],
+      "reviewedSourceBlobSha": "8a0ed4192b50f71cb44e712e1d1c4883a6426713"
     },
     {
       "path": "src/util/runtime/feature-loader.mjs",
@@ -16755,7 +16897,7 @@
       "targetLayer": "foundation",
       "responsibility": "Maintains feature registration and capability metadata independent of a particular feature implementation.",
       "confidence": "Medium. Confirm no platform-specific provider logic leaks through registered values.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -16764,7 +16906,11 @@
           "summary": "Maintains feature registration and capability metadata independent of a particular feature implementation.",
           "confidence": "Medium. Confirm no platform-specific provider logic leaks through registered values."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/runtime/feature-registry.cjs"
+      ],
+      "reviewedSourceBlobSha": "57df7e88b24042f7e56017e5fe849ad0c7616195"
     },
     {
       "path": "src/util/runtime/feature-registry.mjs",
@@ -17119,7 +17265,7 @@
       "targetLayer": "domain",
       "responsibility": "Implements labeled one-dimensional Series and index-aligned operations using Table and dtype contracts.",
       "confidence": "High. Keep label alignment semantics out of foundation.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17128,7 +17274,11 @@
           "summary": "Implements labeled one-dimensional Series and index-aligned operations using Table and dtype contracts.",
           "confidence": "High. Keep label alignment semantics out of foundation."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/series.cjs"
+      ],
+      "reviewedSourceBlobSha": "35f7c832d0bbca5f3d038e9b16c811021c3f6490"
     },
     {
       "path": "src/util/series.mjs",
@@ -17167,7 +17317,7 @@
       "targetLayer": "foundation",
       "responsibility": "Owns typed numerical buffers, copy/borrow, ownership and transfer descriptors; imports dtype primitives.",
       "confidence": "High. Host/shared memory and future device storage need explicit provider contracts; do not imply device support.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17176,7 +17326,11 @@
           "summary": "Owns typed numerical buffers, copy/borrow, ownership and transfer descriptors; imports dtype primitives.",
           "confidence": "High. Host/shared memory and future device storage need explicit provider contracts; do not imply device support."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/storage.cjs"
+      ],
+      "reviewedSourceBlobSha": "0ed118add72157f7008ffeacedabb2b70f754e0e"
     },
     {
       "path": "src/util/storage.mjs",
@@ -17267,7 +17421,7 @@
       "targetLayer": "domain",
       "responsibility": "Implements TableIndex, ValueColumn and Table behavior over columns/storage, including labels and table operations.",
       "confidence": "High. Review Arrow projection boundaries independently in interoperability.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17276,7 +17430,11 @@
           "summary": "Implements TableIndex, ValueColumn and Table behavior over columns/storage, including labels and table operations.",
           "confidence": "High. Review Arrow projection boundaries independently in interoperability."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/table.cjs"
+      ],
+      "reviewedSourceBlobSha": "19d32af918d26789f5221ed0694cebc73eed8c59"
     },
     {
       "path": "src/util/table.mjs",
@@ -17454,8 +17612,8 @@
       "targetLayers": [],
       "targetLayer": null,
       "responsibility": "Generated by scripts/generate-esm.cjs; source-of-truth is src/util/webgpu.cjs.",
-      "confidence": "",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "confidence": "High; the file identifies itself as generated from src/util/webgpu.cjs by scripts/generate-esm.cjs, so ownership follows the reviewed environment provider adapter.",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17464,7 +17622,13 @@
           "summary": "Generated by scripts/generate-esm.cjs; source-of-truth is src/util/webgpu.cjs.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/webgpu.mjs",
+        "src/util/webgpu.cjs",
+        "scripts/generate-esm.cjs"
+      ],
+      "reviewedSourceBlobSha": "91b0ff419e5dd7552847ec2c0a1c234aa2b19e58"
     },
     {
       "path": "src/util/when.cjs",
@@ -17534,7 +17698,7 @@
       "targetLayer": null,
       "responsibility": "Exposes AbortController/AbortSignal capability checks, a pure-JS signal/controller subset and timeout helpers, preferring native installation.",
       "confidence": "Medium. DOMException fidelity, listener options, signal composition and timer injection need conformance review; this is not a full native AbortSignal implementation.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17543,7 +17707,11 @@
           "summary": "Exposes AbortController/AbortSignal capability checks, a pure-JS signal/controller subset and timeout helpers, preferring native installation.",
           "confidence": "Medium. DOMException fidelity, listener options, signal composition and timer injection need conformance review; this is not a full native AbortSignal implementation."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/abort.js"
+      ],
+      "reviewedSourceBlobSha": "0209741df7aca41d51c0a46eb97657ea0dab6892"
     },
     {
       "path": "src/web/api-manifest.js",
@@ -17597,7 +17765,7 @@
       "targetLayer": null,
       "responsibility": "Re-exports non-mutating Array algorithms from src/util/array.mjs as a browser-facing API.",
       "confidence": "High for facade ownership. Keep generic algorithms layerless only where they have no domain-specific numerical semantics; inspect CJS/export parity.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17606,7 +17774,11 @@
           "summary": "Re-exports non-mutating Array algorithms from src/util/array.mjs as a browser-facing API.",
           "confidence": "High for facade ownership. Keep generic algorithms layerless only where they have no domain-specific numerical semantics; inspect CJS/export parity."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/array.js"
+      ],
+      "reviewedSourceBlobSha": "8dd3ceb4df9edd439f81aea61c6ead578b7a0991"
     },
     {
       "path": "src/web/base64.js",
@@ -17624,7 +17796,7 @@
       "targetLayer": null,
       "responsibility": "Implements atob/btoa-compatible conversion and installation using src/util/bytes.mjs.",
       "confidence": "High. Validate exact whitespace, padding, exception and Latin-1 behavior against the relevant Web specification.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17633,7 +17805,11 @@
           "summary": "Implements atob/btoa-compatible conversion and installation using src/util/bytes.mjs.",
           "confidence": "High. Validate exact whitespace, padding, exception and Latin-1 behavior against the relevant Web specification."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/base64.js"
+      ],
+      "reviewedSourceBlobSha": "6afc1baa2e53a3682d828727273bb724703a2775"
     },
     {
       "path": "src/web/blob.js",
@@ -17650,7 +17826,7 @@
       "targetLayer": "compat",
       "responsibility": "Provides a portable Blob/File/FileReader-style API using byte primitives and available text encoding.",
       "confidence": "Medium. Confirm conformance against WHATWG behavior and distinguish pure-JS implementation from native host Blob delegation.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17659,7 +17835,11 @@
           "summary": "Provides a portable Blob/File/FileReader-style API using byte primitives and available text encoding.",
           "confidence": "Medium. Confirm conformance against WHATWG behavior and distinguish pure-JS implementation from native host Blob delegation."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/blob.js"
+      ],
+      "reviewedSourceBlobSha": "24d67b800887d2f181d1f1c1ed5fcb26ffca0a6b"
     },
     {
       "path": "src/web/broadcast-channel.js",
@@ -17677,7 +17857,7 @@
       "targetLayer": null,
       "responsibility": "Uses an in-memory Map/Set bus and queued delivery among channels in the same realm.",
       "confidence": "High. This is not cross-tab, cross-worker, cross-process or durable BroadcastChannel behavior; never advertise it as equivalent.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17686,7 +17866,11 @@
           "summary": "Uses an in-memory Map/Set bus and queued delivery among channels in the same realm.",
           "confidence": "High. This is not cross-tab, cross-worker, cross-process or durable BroadcastChannel behavior; never advertise it as equivalent."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/broadcast-channel.js"
+      ],
+      "reviewedSourceBlobSha": "e5ab3f8c119044568bdfeabf4ac02000318bcd53"
     },
     {
       "path": "src/web/browser-apis.js",
@@ -17703,7 +17887,7 @@
       "targetLayer": "compat",
       "responsibility": "Re-exports the Web API modules and adapters as one browser-facing surface.",
       "confidence": "High. It is an entry/aggregation module, not an owner of underlying semantics; trace exports and conditional package entries separately.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17712,7 +17896,11 @@
           "summary": "Re-exports the Web API modules and adapters as one browser-facing surface.",
           "confidence": "High. It is an entry/aggregation module, not an owner of underlying semantics; trace exports and conditional package entries separately."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/browser-apis.js"
+      ],
+      "reviewedSourceBlobSha": "2ce9e902c02c613f7a46edac14624b945221426e"
     },
     {
       "path": "src/web/cache.js",
@@ -17730,7 +17918,7 @@
       "targetLayer": null,
       "responsibility": "Wraps a supplied Cache object and CacheStorage.open; throws when the provider is absent rather than emulating HTTP cache semantics.",
       "confidence": "High. Cache implementation, persistence and quota are provider-owned; preserve explicit absence behavior.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17739,7 +17927,11 @@
           "summary": "Wraps a supplied Cache object and CacheStorage.open; throws when the provider is absent rather than emulating HTTP cache semantics.",
           "confidence": "High. Cache implementation, persistence and quota are provider-owned; preserve explicit absence behavior."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/cache.js"
+      ],
+      "reviewedSourceBlobSha": "2b347655b29bedf77f098c4347a8c76e34828285"
     },
     {
       "path": "src/web/canvas-2d.js",
@@ -19475,7 +19667,7 @@
       "targetLayer": "compat",
       "responsibility": "Provides an in-memory custom-element registry and minimal shadow-root-like object without layout.",
       "confidence": "High. This is not a DOM lifecycle, HTML parser, style/layout or full Shadow DOM implementation; native browser behavior remains authoritative.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19484,7 +19676,11 @@
           "summary": "Provides an in-memory custom-element registry and minimal shadow-root-like object without layout.",
           "confidence": "High. This is not a DOM lifecycle, HTML parser, style/layout or full Shadow DOM implementation; native browser behavior remains authoritative."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/custom-elements.js"
+      ],
+      "reviewedSourceBlobSha": "a9318b82fbc0cb43adc332edd3fae5e853edaada"
     },
     {
       "path": "src/web/dom-min.js",
@@ -19525,7 +19721,7 @@
       "targetLayer": "compat",
       "responsibility": "Implements DOMParser-like construction using dom-min.js; XML content types are routed through the same HTML parser.",
       "confidence": "High. XML parsing is not implemented despite accepting XML-like MIME types; document as HTML-only/best-effort rather than standards parity.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19534,7 +19730,11 @@
           "summary": "Implements DOMParser-like construction using dom-min.js; XML content types are routed through the same HTML parser.",
           "confidence": "High. XML parsing is not implemented despite accepting XML-like MIME types; document as HTML-only/best-effort rather than standards parity."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/dom-parser.js"
+      ],
+      "reviewedSourceBlobSha": "7a83febe108aecfeaef21d608af05ac50193594c"
     },
     {
       "path": "src/web/dom-realtime.js",
@@ -19627,7 +19827,7 @@
       "targetLayer": "compat",
       "responsibility": "Prefers native TextEncoder/TextDecoder and falls back to an in-package UTF-8 polyfill.",
       "confidence": "High. The polyfill is intentionally UTF-8 scoped; preserve explicit encoding limitations.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19636,7 +19836,11 @@
           "summary": "Prefers native TextEncoder/TextDecoder and falls back to an in-package UTF-8 polyfill.",
           "confidence": "High. The polyfill is intentionally UTF-8 scoped; preserve explicit encoding limitations."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/encoding.js"
+      ],
+      "reviewedSourceBlobSha": "31ca17583eced0127e12b30780073240844b3570"
     },
     {
       "path": "src/web/events.js",
@@ -19727,7 +19931,7 @@
       "targetLayer": null,
       "responsibility": "Implements SSE parsing, event dispatch, Last-Event-ID and reconnection using Fetch/AbortController and timers.",
       "confidence": "Medium. Check WHATWG EventSource edge cases, credentials, retry parsing, event target semantics and cancellation races; no independent transport provider is implemented here.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19736,7 +19940,11 @@
           "summary": "Implements SSE parsing, event dispatch, Last-Event-ID and reconnection using Fetch/AbortController and timers.",
           "confidence": "Medium. Check WHATWG EventSource edge cases, credentials, retry parsing, event target semantics and cancellation races; no independent transport provider is implemented here."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/eventsource.js"
+      ],
+      "reviewedSourceBlobSha": "7443de1ae610d723ee49a4b730d836d8efdc8f06"
     },
     {
       "path": "src/web/fetch-http.js",
@@ -19754,7 +19962,7 @@
       "targetLayer": null,
       "responsibility": "Resolves host-native Fetch first, then calls the Undici adapter on Node; installs compatible Headers and exposes Request/Response/FormData/WebSocket provider values.",
       "confidence": "Medium. Its current Undici fallback path imports a file under vendor/node_modules; this is a runtime dependency boundary requiring explicit internalization, licensing, package-tarball and no-vendor-runtime review.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19763,7 +19971,11 @@
           "summary": "Resolves host-native Fetch first, then calls the Undici adapter on Node; installs compatible Headers and exposes Request/Response/FormData/WebSocket provider values.",
           "confidence": "Medium. Its current Undici fallback path imports a file under vendor/node_modules; this is a runtime dependency boundary requiring explicit internalization, licensing, package-tarball and no-vendor-runtime review."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/fetch-http.js"
+      ],
+      "reviewedSourceBlobSha": "ba8cdc1bc718a962dd65fd02c10c160bbc100bb3"
     },
     {
       "path": "src/web/fetch.js",
@@ -19781,7 +19993,7 @@
       "targetLayer": null,
       "responsibility": "Prefers a supplied host global Fetch and fails explicitly when absent; it does not implement a full HTTP stack.",
       "confidence": "High. No embedded network stack or CORS reimplementation is established.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19790,7 +20002,11 @@
           "summary": "Prefers a supplied host global Fetch and fails explicitly when absent; it does not implement a full HTTP stack.",
           "confidence": "High. No embedded network stack or CORS reimplementation is established."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/fetch.js"
+      ],
+      "reviewedSourceBlobSha": "7dd49bc7fd236b14298537a33a5f240c5be0403d"
     },
     {
       "path": "src/web/formdata.js",
@@ -19807,7 +20023,7 @@
       "targetLayer": "compat",
       "responsibility": "Implements a pure-JS FormData subset, including entries/iteration and multipart serialization via TextEncoder and the local Blob helper.",
       "confidence": "Medium. Validate Blob/File brand handling, filename normalization, duplicate-field order, multipart escaping and native parity; do not imply complete WHATWG FormData conformance.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19816,7 +20032,11 @@
           "summary": "Implements a pure-JS FormData subset, including entries/iteration and multipart serialization via TextEncoder and the local Blob helper.",
           "confidence": "Medium. Validate Blob/File brand handling, filename normalization, duplicate-field order, multipart escaping and native parity; do not imply complete WHATWG FormData conformance."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/formdata.js"
+      ],
+      "reviewedSourceBlobSha": "75a40a8314b9fb072286b6732e71a42e5eadcbb8"
     },
     {
       "path": "src/web/geometry.js",
@@ -19858,7 +20078,7 @@
       "targetLayer": "compat",
       "responsibility": "Implements Fetch Headers normalization, validation and multivalue behavior in pure JavaScript, preferring native Headers when present.",
       "confidence": "High. Validate against WHATWG Fetch behavior and avoid treating this as a full Fetch stack.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19867,7 +20087,11 @@
           "summary": "Implements Fetch Headers normalization, validation and multivalue behavior in pure JavaScript, preferring native Headers when present.",
           "confidence": "High. Validate against WHATWG Fetch behavior and avoid treating this as a full Fetch stack."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/headers.js"
+      ],
+      "reviewedSourceBlobSha": "339591741476c4d876be06c804c57343f2469661"
     },
     {
       "path": "src/web/http-adapters.js",
@@ -19885,7 +20109,7 @@
       "targetLayer": null,
       "responsibility": "Uses Node detection and an optional loader to dynamically import ../../vendor/node_modules/undici/index.js; exports Fetch and WebSocket provider adapters.",
       "confidence": "High confidence in the boundary finding. vendor/manifest.json claims Undici 6.21.3 is vendored-and-loaded, but vendor/package.json and vendor/package-lock.json do not declare or lock Undici, and the tracked vendor/node_modules tree has no Undici package. The referenced runtime path is therefore unresolved by the checked-in vendor installation contract; verify/fix before claiming the fallback works.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19894,7 +20118,11 @@
           "summary": "Uses Node detection and an optional loader to dynamically import ../../vendor/node_modules/undici/index.js; exports Fetch and WebSocket provider adapters.",
           "confidence": "High confidence in the boundary finding. vendor/manifest.json claims Undici 6.21.3 is vendored-and-loaded, but vendor/package.json and vendor/package-lock.json do not declare or lock Undici, and the tracked vendor/node_modules tree has no Undici pack"
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/http-adapters.js"
+      ],
+      "reviewedSourceBlobSha": "9133a0c2c94ee873a326816af75ebd1f9ee503d7"
     },
     {
       "path": "src/web/index.cjs",
@@ -19962,7 +20190,7 @@
       "targetLayer": null,
       "responsibility": "Implements request/transaction promise helpers and opens a supplied IndexedDB provider.",
       "confidence": "Medium. The browser IndexedDB binding and opt-in Node persistence backend need explicit environment contracts.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19971,7 +20199,11 @@
           "summary": "Implements request/transaction promise helpers and opens a supplied IndexedDB provider.",
           "confidence": "Medium. The browser IndexedDB binding and opt-in Node persistence backend need explicit environment contracts."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/indexeddb.js"
+      ],
+      "reviewedSourceBlobSha": "85258e898dbacd4240f6970892670451dadd98b2"
     },
     {
       "path": "src/web/indexeddb/compare.js",
@@ -20429,7 +20661,7 @@
       "targetLayer": "shared",
       "responsibility": "Implements a generic ordered asynchronous write queue with stable flush barriers and retained failure acknowledgement.",
       "confidence": "Medium. It is currently scoped under Web internals; move only after confirming it has no storage/Web semantics or host assumptions and defining whether it is public or private shared utility.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20438,7 +20670,11 @@
           "summary": "Implements a generic ordered asynchronous write queue with stable flush barriers and retained failure acknowledgement.",
           "confidence": "Medium. It is currently scoped under Web internals; move only after confirming it has no storage/Web semantics or host assumptions and defining whether it is public or private shared utility."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/internal/storage-write-queue.js"
+      ],
+      "reviewedSourceBlobSha": "abfe36bcc1d073e8244948c4dc8c96915426dd15"
     },
     {
       "path": "src/web/locks.js",
@@ -20456,7 +20692,7 @@
       "targetLayer": null,
       "responsibility": "Implements an in-memory exclusive lock queue and a minimal navigator.locks facade.",
       "confidence": "High. It is same-realm only, does not implement shared/exclusive read semantics, abort/signal options or cross-agent locking; classify as a bounded subset.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20465,7 +20701,11 @@
           "summary": "Implements an in-memory exclusive lock queue and a minimal navigator.locks facade.",
           "confidence": "High. It is same-realm only, does not implement shared/exclusive read semantics, abort/signal options or cross-agent locking; classify as a bounded subset."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/locks.js"
+      ],
+      "reviewedSourceBlobSha": "f54c523ebe5760fcdaa12b79295fdaa739c490dd"
     },
     {
       "path": "src/web/message-channel.js",
@@ -20483,7 +20723,7 @@
       "targetLayer": null,
       "responsibility": "Creates paired in-memory ports and dispatches messages through queueMicrotask.",
       "confidence": "High. No structured clone, transferables, entanglement lifecycle or worker/process transport is provided; do not conflate with native MessageChannel.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20492,7 +20732,11 @@
           "summary": "Creates paired in-memory ports and dispatches messages through queueMicrotask.",
           "confidence": "High. No structured clone, transferables, entanglement lifecycle or worker/process transport is provided; do not conflate with native MessageChannel."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/message-channel.js"
+      ],
+      "reviewedSourceBlobSha": "b8dcbe2a5fbdb408b1bec0f86b3b00a4ef1c61b4"
     },
     {
       "path": "src/web/node-adapters.js",
@@ -20534,7 +20778,7 @@
       "targetLayer": "compat",
       "responsibility": "Supplies manually notified MutationObserver and deterministic zero-size/always-intersecting Resize/Intersection subsets, plus no-op PerformanceObserver.",
       "confidence": "High. These implementations do not observe layout, visibility or arbitrary DOM mutations; classify as explicit stubs and prevent capability reports from overstating support.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20543,7 +20787,11 @@
           "summary": "Supplies manually notified MutationObserver and deterministic zero-size/always-intersecting Resize/Intersection subsets, plus no-op PerformanceObserver.",
           "confidence": "High. These implementations do not observe layout, visibility or arbitrary DOM mutations; classify as explicit stubs and prevent capability reports from overstating support."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/observers.js"
+      ],
+      "reviewedSourceBlobSha": "94260b0268a7a36aee8ff58d44b6768fe2dc2b99"
     },
     {
       "path": "src/web/performance-api.js",
@@ -20561,7 +20809,7 @@
       "targetLayer": null,
       "responsibility": "Provides a small performance.now/mark/measure facade based on Date.now.",
       "confidence": "High. It lacks monotonic clock guarantees, timeOrigin and performance entry buffers; the host clock must be an injected environment capability if generalized.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20570,7 +20818,11 @@
           "summary": "Provides a small performance.now/mark/measure facade based on Date.now.",
           "confidence": "High. It lacks monotonic clock guarantees, timeOrigin and performance entry buffers; the host clock must be an injected environment capability if generalized."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/performance-api.js"
+      ],
+      "reviewedSourceBlobSha": "12a5f9aed4ffd6a7796bd1093431c687643adf33"
     },
     {
       "path": "src/web/permissions-stub.js",
@@ -20588,7 +20840,7 @@
       "targetLayer": null,
       "responsibility": "Returns prompt-state permission placeholders and a Notification constructor whose requestPermission resolves denied; explicitly notes WebRTC is not polyfilled.",
       "confidence": "High. These are placeholders, not actual permission or notification providers; keep feature detection distinct from emulated API shape.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20597,7 +20849,11 @@
           "summary": "Returns prompt-state permission placeholders and a Notification constructor whose requestPermission resolves denied; explicitly notes WebRTC is not polyfilled.",
           "confidence": "High. These are placeholders, not actual permission or notification providers; keep feature detection distinct from emulated API shape."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/permissions-stub.js"
+      ],
+      "reviewedSourceBlobSha": "54cd3ff3729867f1a77640c94517eed33ea31cfa"
     },
     {
       "path": "src/web/platform.js",
@@ -20615,7 +20871,7 @@
       "targetLayer": null,
       "responsibility": "Coordinates runtime detection, HTTP, WebSocket, WASI, streams, WebGPU, DOM helpers and global installation.",
       "confidence": "Medium. This is a cross-provider composition root; avoid letting it become a dependency of lower layers. Its final ownership may require splitting capability orchestration from public installation API.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20624,7 +20880,11 @@
           "summary": "Coordinates runtime detection, HTTP, WebSocket, WASI, streams, WebGPU, DOM helpers and global installation.",
           "confidence": "Medium. This is a cross-provider composition root; avoid letting it become a dependency of lower layers. Its final ownership may require splitting capability orchestration from public installation API."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/platform.js"
+      ],
+      "reviewedSourceBlobSha": "ede755982bb393688842f7b225c1c984ce85764e"
     },
     {
       "path": "src/web/polyfills/abort-controller.cjs",
@@ -21249,7 +21509,7 @@
       "targetLayer": null,
       "responsibility": "Uses native queueMicrotask, otherwise Promise jobs with timer-based error rethrow, then setTimeout fallback.",
       "confidence": "Medium. Scheduling order and exception reporting differ across fallbacks; make scheduler injection explicit and test observable differences.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21258,7 +21518,11 @@
           "summary": "Uses native queueMicrotask, otherwise Promise jobs with timer-based error rethrow, then setTimeout fallback.",
           "confidence": "Medium. Scheduling order and exception reporting differ across fallbacks; make scheduler injection explicit and test observable differences."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/queue-microtask.js"
+      ],
+      "reviewedSourceBlobSha": "3998727dce28c3512dc45034b43b9f2996dac474"
     },
     {
       "path": "src/web/request-animation-frame.js",
@@ -21299,7 +21563,7 @@
       "targetLayer": "shared",
       "responsibility": "Caches per-target resolver results in a WeakMap and uses generic LRUCache for bounded keys and in-flight promise sharing.",
       "confidence": "High. Confirm the cache utility remains layerless and avoid leaking runtime-specific provider objects into shared policy.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21308,7 +21572,11 @@
           "summary": "Caches per-target resolver results in a WeakMap and uses generic LRUCache for bounded keys and in-flight promise sharing.",
           "confidence": "High. Confirm the cache utility remains layerless and avoid leaking runtime-specific provider objects into shared policy."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/resolver-cache.js"
+      ],
+      "reviewedSourceBlobSha": "1f169ea8463e27c92ba577231ab668f389e5616e"
     },
     {
       "path": "src/web/storage-persist.js",
@@ -21327,7 +21595,7 @@
       "targetLayer": null,
       "responsibility": "Implements memory and Node file-backed Storage; dynamically imports node:fs/promises and serializes snapshots with an internal write queue.",
       "confidence": "High. File persistence is Node-specific and must be capability-gated; the write queue is a layerless candidate only if it stays generic and host-independent.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21336,7 +21604,11 @@
           "summary": "Implements memory and Node file-backed Storage; dynamically imports node:fs/promises and serializes snapshots with an internal write queue.",
           "confidence": "High. File persistence is Node-specific and must be capability-gated; the write queue is a layerless candidate only if it stays generic and host-independent."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/storage-persist.js"
+      ],
+      "reviewedSourceBlobSha": "e1897326451b353b85a47fda0aa8bdf952a9edd1"
     },
     {
       "path": "src/web/storage.js",
@@ -21354,7 +21626,7 @@
       "targetLayer": null,
       "responsibility": "Adapts supplied synchronous Storage to promise methods and provides an in-memory Storage-shaped implementation.",
       "confidence": "High. Keep browser storage semantics, memory fallback policy, quota/security failures and persistence distinct; memory storage is not durable localStorage.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21363,7 +21635,11 @@
           "summary": "Adapts supplied synchronous Storage to promise methods and provides an in-memory Storage-shaped implementation.",
           "confidence": "High. Keep browser storage semantics, memory fallback policy, quota/security failures and persistence distinct; memory storage is not durable localStorage."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/storage.js"
+      ],
+      "reviewedSourceBlobSha": "0acf3ea2b92235000b1317714aac3924b1317c78"
     },
     {
       "path": "src/web/streams-min.js",
@@ -21404,7 +21680,7 @@
       "targetLayer": "compat",
       "responsibility": "Provides helpers over native WHATWG streams and explicitly declines to embed a full streams engine.",
       "confidence": "High. Keep Node streams as a separate compatibility surface.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21413,7 +21689,11 @@
           "summary": "Provides helpers over native WHATWG streams and explicitly declines to embed a full streams engine.",
           "confidence": "High. Keep Node streams as a separate compatibility surface."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/streams.js"
+      ],
+      "reviewedSourceBlobSha": "f7b43d91c89db5738e0b7ccfc36eda3601f3d7d4"
     },
     {
       "path": "src/web/structured-clone.js",
@@ -21431,7 +21711,7 @@
       "targetLayer": null,
       "responsibility": "Prefers native structuredClone and provides a synchronous subset fallback; transfer lists and host objects require native support.",
       "confidence": "High. Do not silently emulate transfer semantics or host objects.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21440,7 +21720,11 @@
           "summary": "Prefers native structuredClone and provides a synchronous subset fallback; transfer lists and host objects require native support.",
           "confidence": "High. Do not silently emulate transfer semantics or host objects."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/structured-clone.js"
+      ],
+      "reviewedSourceBlobSha": "d385f43304722462d9e4d520218df5b314b410b0"
     },
     {
       "path": "src/web/undici-vendor.js",
@@ -21457,7 +21741,7 @@
       "targetLayer": "compat",
       "responsibility": "Re-exports historical Undici adapter names from http-adapters.js.",
       "confidence": "High. Preserve deprecated aliases only as required by public API; this does not remove the runtime vendor import in the underlying adapter.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21466,7 +21750,11 @@
           "summary": "Re-exports historical Undici adapter names from http-adapters.js.",
           "confidence": "High. Preserve deprecated aliases only as required by public API; this does not remove the runtime vendor import in the underlying adapter."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/undici-vendor.js"
+      ],
+      "reviewedSourceBlobSha": "45d2f3f4a79da9b8588acce4590c994ba2c76403"
     },
     {
       "path": "src/web/url.js",
@@ -21483,7 +21771,7 @@
       "targetLayer": "compat",
       "responsibility": "Uses target-native URL/URLSearchParams and falls back to the local URLPattern implementation.",
       "confidence": "High. URL/URLSearchParams are not polyfilled by this module; constructor absence is explicit. Audit URLPattern spec coverage and package variants separately.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21492,7 +21780,11 @@
           "summary": "Uses target-native URL/URLSearchParams and falls back to the local URLPattern implementation.",
           "confidence": "High. URL/URLSearchParams are not polyfilled by this module; constructor absence is explicit. Audit URLPattern spec coverage and package variants separately."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/url.js"
+      ],
+      "reviewedSourceBlobSha": "3b1ec80e3a595636e189ba4de00d19480723641d"
     },
     {
       "path": "src/web/urlpattern-full.js",
@@ -21509,7 +21801,7 @@
       "targetLayer": "compat",
       "responsibility": "Exposes a standards-oriented URLPattern implementation from src/web/polyfills/urlpattern/dist/urlpattern.js and installs it only when native support is absent.",
       "confidence": "Medium. Trace generator/upstream provenance, license and generated status for the entire polyfill subtree; do not assume the dist directory is authored source.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21518,7 +21810,11 @@
           "summary": "Exposes a standards-oriented URLPattern implementation from src/web/polyfills/urlpattern/dist/urlpattern.js and installs it only when native support is absent.",
           "confidence": "Medium. Trace generator/upstream provenance, license and generated status for the entire polyfill subtree; do not assume the dist directory is authored source."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/urlpattern-full.js"
+      ],
+      "reviewedSourceBlobSha": "a56c60c3fbe4c5707c1476ce5f07265bd48d947f"
     },
     {
       "path": "src/web/vendor/@webqit/observer/src/actors.js",
@@ -24526,7 +24822,7 @@
       "targetLayer": null,
       "responsibility": "Exposes Web Crypto capability and provider adapters, explicitly without pure-JS cryptographic primitives.",
       "confidence": "High. Keep provider selection and capability discovery in env; preserve Web Crypto observable behavior in compat.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24535,7 +24831,11 @@
           "summary": "Exposes Web Crypto capability and provider adapters, explicitly without pure-JS cryptographic primitives.",
           "confidence": "High. Keep provider selection and capability discovery in env; preserve Web Crypto observable behavior in compat."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/webcrypto.js"
+      ],
+      "reviewedSourceBlobSha": "202177d3b570126c127f1d617ffd168b662c00d6"
     },
     {
       "path": "src/web/webgl.js",
@@ -24629,8 +24929,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Patches Dawn's native binding prototype; it is not a portable WebGPU semantic contract and should remain isolated behind the provider adapter.",
-      "confidence": "",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "confidence": "High; it patches a Dawn GPUDevice native binding lifecycle and is only loaded by the Node provider adapter.",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24639,7 +24939,11 @@
           "summary": "Patches Dawn's native binding prototype; it is not a portable WebGPU semantic contract and should remain isolated behind the provider adapter.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/webgpu/device-unmap.mjs"
+      ],
+      "reviewedSourceBlobSha": "c6894b5f08deb219f8e252186c301b8d969c665b"
     },
     {
       "path": "src/web/webgpu/node.mjs",
@@ -24687,14 +24991,12 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat declaration surface",
-      "targetLayers": [
-        "compat"
-      ],
-      "targetLayer": "compat",
-      "responsibility": "Imports @webgpu/types and declares the Dawn adapter exports. Declaration dependency and package availability must be checked against the public package export map.",
-      "confidence": "",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetOwnerDecision": "public declaration metadata; not a runtime implementation",
+      "targetLayers": [],
+      "targetLayer": null,
+      "responsibility": "Declares the public type surface for the Node Dawn adapter and references the external WebGPU type definitions; it is declaration metadata, not executable runtime code.",
+      "confidence": "High for classification as declaration metadata rather than runtime implementation; the declaration describes the Dawn adapter and imports the external @webgpu/types declaration package.",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24703,7 +25005,11 @@
           "summary": "Imports @webgpu/types and declares the Dawn adapter exports. Declaration dependency and package availability must be checked against the public package export map.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/webgpu/types.d.ts"
+      ],
+      "reviewedSourceBlobSha": "bf07571868a239d59581716e43f25d3240341bdf"
     },
     {
       "path": "src/web/webrtc.js",
@@ -26004,7 +26310,7 @@
       "targetLayer": null,
       "responsibility": "Creates a Node worker via dynamic import of node:worker_threads and adapts message/error/terminate methods.",
       "confidence": "High. It is an async factory and deliberately not a synchronous Worker constructor; no SharedWorker equivalence is implied.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26013,7 +26319,11 @@
           "summary": "Creates a Node worker via dynamic import of node:worker_threads and adapts message/error/terminate methods.",
           "confidence": "High. It is an async factory and deliberately not a synchronous Worker constructor; no SharedWorker equivalence is implied."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/worker-node.js"
+      ],
+      "reviewedSourceBlobSha": "dcf85d6ac96f0161548f323714b3aeac604a8c03"
     },
     {
       "path": "src/web/xhr.js",
@@ -26031,7 +26341,7 @@
       "targetLayer": null,
       "responsibility": "Implements a limited XMLHttpRequest facade using an injected Fetch, native global Fetch or resolveHttpFetch.",
       "confidence": "Medium. Current implementation covers a narrow request/response lifecycle and must be tested for readyState ordering, abort, response types, credentials, progress and header restrictions before parity claims.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26040,7 +26350,11 @@
           "summary": "Implements a limited XMLHttpRequest facade using an injected Fetch, native global Fetch or resolveHttpFetch.",
           "confidence": "Medium. Current implementation covers a narrow request/response lifecycle and must be tested for readyState ordering, abort, response types, credentials, progress and header restrictions before parity claims."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/xhr.js"
+      ],
+      "reviewedSourceBlobSha": "d7ed545944be71e14c19085d2b8ee0e9b6d2d663"
     }
   ],
   "supportingArtifacts": [
@@ -28774,6 +29088,11 @@
       "reviewed": 16,
       "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
       "limitations": "The 16 records whose ownership/responsibility fields had concatenated alternatives were re-read from their tracked source and assigned one canonical owner or explicit layer split. Other records with missing sourceEvidence or confidence remain provisional and are not claimed as fully audited."
+    },
+    "sourceFileEvidenceReview": {
+      "reviewed": 78,
+      "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
+      "limitations": "All previously missing sourceEvidence fields now point to the exact tracked module file whose blob SHA is recorded in the inventory. Generated ESM entries additionally cite their canonical CJS source and explicit generator. This verifies source-path identity and records a source review; it does not replace consumer/public exposure, platform matrix, generated parity, license/provenance or behavioral conformance evidence."
     }
   },
   "topDownBottomUpConflicts": [
