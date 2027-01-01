@@ -40,11 +40,12 @@ export declare function some<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:
 export declare function indexOf<T>(values:Iterable<T>|ArrayLike<T>,value:T,fromIndex?:number):number;
 export declare function lastIndexOf<T>(values:Iterable<T>|ArrayLike<T>,value:T,fromIndex?:number):number;
 export declare function contains<T>(values:Iterable<T>|ArrayLike<T>,value:T):boolean;
-export interface XYSeries<X=number,Y=number>{x:X[]|ArrayLike<X>;y:Y[]|ArrayLike<Y>}
-export declare function sortXY<X,Y>(series:XYSeries<X,Y>):XYSeries<X,Y>;
-export declare function uniqueXY<X,Y>(series:XYSeries<X,Y>,options?:{keep?:'first'|'last'}):XYSeries<X,Y>;
+export interface XYSeries<X=number,Y=number>{x:Iterable<X>|ArrayLike<X>;y:Iterable<Y>|ArrayLike<Y>}
+export interface XYSeriesResult<X=number,Y=number>{x:X[];y:Y[]}
+export declare function sortXY<X,Y>(series:XYSeries<X,Y>):XYSeriesResult<X,Y>;
+export declare function uniqueXY<X,Y>(series:XYSeries<X,Y>,options?:{keep?:'first'|'last'}):XYSeriesResult<X,Y>;
 export declare function closestXY<X extends number,Y>(series:XYSeries<X,Y>,target:number):{x:X;y:Y;index:number}|null;
-export declare function filterXY<X,Y>(series:XYSeries<X,Y>,predicate:(x:X,y:Y,index:number)=>unknown):XYSeries<X,Y>;
+export declare function filterXY<X,Y>(series:XYSeries<X,Y>,predicate:(x:X,y:Y,index:number)=>unknown):XYSeriesResult<X,Y>;
 export declare function maxXY<X,Y extends number>(series:XYSeries<X,Y>):{x:X;y:Y;index:number}|null;
 export declare function covarianceXY(series:XYSeries<number,number>,options?:{sample?:boolean}):number|null;
 export declare function numSort(a:number,b:number):number;
