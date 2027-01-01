@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   trackedJavaScriptFiles, platformOf, isVendor, generatedMarker,
-  resolveRelative, tokenizeForDynamicLoads, computedLoadSites,
+  resolveRelative, tokenizeForDynamicLoads, reExportSpecifiers, computedLoadSites,
   stronglyConnectedComponents, classifySpecifier, buildGraph, renderMarkdown
 } = require('../../scripts/ci/generate-dependency-graph.cjs');
 
@@ -48,6 +48,11 @@ test('relative resolver handles extensionless indexes and known generated output
   const packageMetadata = new Map([['src/pkg/dep/package.json', { main: 'main' }]]);
   assert.equal(resolveRelative('src/pkg/consumer.cjs', './dep', packageFiles, packageMetadata).target, 'src/pkg/dep/main.js');
   assert.equal(resolveRelative('src/a.cjs', './**/*.cjs', files).status, 'glob-pattern');
+});
+
+test('ESM re-export scanner distinguishes re-exports from ordinary imports', () => {
+  const specifiers = reExportSpecifiers("export { value } from './value.mjs';\\nexport * from './all.mjs';\\nimport item from './ordinary.mjs';");
+  assert.deepEqual([...specifiers].sort(), ['./all.mjs', './value.mjs']);
 });
 
 test('computed loader scan ignores comments, strings and regular expressions', () => {
@@ -95,7 +100,7 @@ test('graph records generated, vendor, platform and computed boundaries', () => 
     'src/util/vendor/v.cjs', 'src/util/io/bridge.cjs'
   ];
   const sources = new Map([
-    ['src/web/a.js', "require('../node/b.cjs');"],
+    ['src/web/a.js', "require('../node/b.cjs'); export { adapter } from './adapter.js';"],
     ['src/node/b.cjs', "require('../web/a.js');"],
     ['src/util/bridge.cjs', "require('./vendor/v.cjs'); require('../web/a.js');"],
     ['src/util/vendor/v.cjs', '// GENERATED from vendor source\nmodule.exports = {};'],
@@ -115,6 +120,8 @@ test('graph records generated, vendor, platform and computed boundaries', () => 
   assert.equal(graph.summary.files, 8);
   assert.equal(graph.cycles.length, 1);
   assert.equal(graph.platformBoundaryCandidates.length, 2);
+  assert.equal(graph.summary.reExports, 1);
+  assert.ok(graph.edges.some(edge => edge.from === 'src/web/a.js' && edge.kind === 're-export'));
   assert.equal(graph.platformAdapterEdges.length, 1);
   assert.equal(graph.platformBoundaryCandidates.some(edge => edge.from === 'src/web/a.js' && edge.to === 'src/web/adapter.js'), false);
   assert.equal(graph.summary.globPatterns, 1);
