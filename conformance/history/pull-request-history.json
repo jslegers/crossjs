@@ -9,7 +9,7 @@
       "per_page": 100
     },
     "captured_at": "2027-01-01",
-    "last_refreshed_at": "2027-01-01T18:52:29Z",
+    "last_refreshed_at": "2027-01-01T18:55:02Z",
     "refresh_log": [
       {
         "pr_number": 197,
@@ -35,6 +35,11 @@
         "pr_number": 197,
         "refreshed_at": "2027-01-01T18:52:29Z",
         "reason": "Record complete all-PR submitted-review endpoint coverage and the single PR #120 review thread; preserve prior body revisions."
+      },
+      {
+        "pr_number": 197,
+        "refreshed_at": "2027-01-01T18:55:02Z",
+        "reason": "Refresh the current PR head metadata after the latest shared-branch checkpoint; description body is unchanged."
       }
     ]
   },
@@ -46,12 +51,12 @@
       "state": "open",
       "draft": true,
       "created_at": "2027-01-01T16:45:37Z",
-      "updated_at": "2027-01-01T18:52:29Z",
+      "updated_at": "2027-01-01T18:55:02Z",
       "closed_at": null,
       "merged_at": null,
       "head": {
         "ref": "dev/architecture-audit-quality",
-        "sha": "159a9b0c27c92ab0612a5cf134e7a3933ed067d6"
+        "sha": "1554b449991a8138c958657d8409d76c5ffbc0b2"
       },
       "base": {
         "ref": "main",
