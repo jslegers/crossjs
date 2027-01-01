@@ -948,7 +948,7 @@ Mutations snapshot the current map and serialize writes in mutation order.
 flush() awaits the writes queued before it is called and rejects with the
 first failure in that captured batch.
 @param {string} filePath
-@returns {Promise<Storage & { flush(): Promise<void> }}>
+@returns {Promise<Storage & { flush(): Promise<void> }>}
 /
 ```
 
