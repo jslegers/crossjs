@@ -25,7 +25,7 @@ test('unfinished P0/P1 roadmap work keeps the project experimental', () => {
     { id: 'RESEARCH-1', priority: 'P3', status: 'done' }
   ]));
   assert.equal(result.status, 'experimental');
-  assert.equal(result.version, '0.1.0-dev.0');
+  assert.equal(result.version, '0.1.0-0.dev.0');
   assert.deepEqual(result.blockingWorkItems, ['CORE-1']);
 });
 
@@ -79,11 +79,11 @@ test('stable requires explicit stable approval after the release-candidate gate'
 
 test('README status replacement requires exactly one marker pair', () => {
   const readme = '# Project\n\n<!-- crossjs:release-status:start -->\nold status\n<!-- crossjs:release-status:end -->\n\nMore text\n';
-  const output = updateReadme(readme, { status: 'experimental', version: '0.1.0-dev.0' });
+  const output = updateReadme(readme, { status: 'experimental', version: '0.1.0-0.dev.0' });
   assert.match(output, /Experimental/);
   assert.match(output, /0\.1\.0-experimental\.0/);
   assert.match(output, /\n\nMore text/);
-  assert.throws(() => updateReadme('# Missing markers', { status: 'experimental', version: '0.1.0-dev.0' }), /marker pair/);
+  assert.throws(() => updateReadme('# Missing markers', { status: 'experimental', version: '0.1.0-0.dev.0' }), /marker pair/);
 });
 
 test('unknown roadmap statuses and duplicate milestone IDs are rejected', () => {
