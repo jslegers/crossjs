@@ -315,6 +315,7 @@
     {
       "path": "conformance/earth/component-architecture.json",
       "owners": [
+        "DOC-STANDARDS-001",
         "DOC-EARTH-CONTRACTS-001"
       ],
       "disposition": "owned"
@@ -322,6 +323,7 @@
     {
       "path": "conformance/earth/core-geodesy-decisions.json",
       "owners": [
+        "DOC-STANDARDS-001",
         "DOC-EARTH-CONTRACTS-001"
       ],
       "disposition": "owned"
@@ -329,6 +331,7 @@
     {
       "path": "conformance/earth/geometry-decisions.json",
       "owners": [
+        "DOC-STANDARDS-001",
         "DOC-EARTH-CONTRACTS-001"
       ],
       "disposition": "owned"
