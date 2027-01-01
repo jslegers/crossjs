@@ -61,6 +61,11 @@ Priority 3 work remains eligible for a later optional adapter or integration pac
 The same data-source contract should be usable with a local file, in-memory source, browser request, Node.js transport, desktop host or remote service where the environment supplies the relevant provider. Core contracts must not assume a browser window, DOM, WebGL, WebGPU, Node filesystem APIs or a particular server runtime.
 
 
+
+## Adapter profile records
+
+The first versioned ecosystem mappings are maintained in [Earth ecosystem adapter compatibility profiles](EARTH-ECOSYSTEM-ADAPTER-PROFILES.md) and `conformance/earth/ecosystem-adapter-profiles.json`. These profiles map documented capabilities to the neutral TypeScript contracts and record version, provenance, clean-room/license policy, scope exclusions and evidence maturity. All mappings remain candidates until black-box observation and independent conformance tests exist.
+
 ## Standards versus product-specific protocols
 
 Prefer standards-based compatibility profiles for shared interchange: OGC 3D Tiles, I3S, WMS, WFS, WCS, WMTS, CSW, GeoPackage and other independently specified formats/protocols. Keep protocol details in adapters; core contracts expose normalized feature, raster, imagery, elevation, tile, scene-tile and catalogue semantics.
