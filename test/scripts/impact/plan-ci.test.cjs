@@ -382,6 +382,12 @@ test('graph reverse-edge expansion follows transitive dependants and terminates 
 test('generated graph snapshot expands real transitive storage dependants when available', t => {
   const graph = loadDependencyGraph(process.cwd());
   if (!graph) {
+    // CI must generate the dependency graph before this test. Only ad-hoc local
+    // unit runs may omit the generated report; never let CI silently skip the
+    // real graph-to-impact integration check.
+    if (process.env.CI) {
+      assert.fail('CI must generate reports/dependency-graph.json before impact planner tests.');
+    }
     t.skip('The CI impact-plan preflight generates the graph; local unit runs may not have it.');
     return;
   }
