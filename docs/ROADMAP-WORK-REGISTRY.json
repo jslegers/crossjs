@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:10:00.000Z",
+  "updated_at": "2027-01-01T20:25:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1983,6 +1983,271 @@
           "conformance/architecture-migration-plan.json"
         ],
         "verification": "Documentation-only roadmap entry; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-BINARY-001",
+      "title": "Peculiar byte-stream and primitive codec conformance",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008"
+      ],
+      "scope": "Audit existing byte/stream primitives against ByteStream.js and @peculiar/utils; define bounds, integer, encoding, ownership and mutation semantics; implement independently in pure JS.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-FONT-001",
+      "title": "Peculiar Font.js TrueType format feasibility and bounded implementation",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "PV-BINARY-001",
+        "ARCH-MIG-010"
+      ],
+      "scope": "Decide font support scope and implement selected TrueType table parsing/subsetting/writing with fixtures, deterministic round trips and explicit format exclusions.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-PDF-001",
+      "title": "PDF format scope and independent implementation feasibility",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "PV-BINARY-001",
+        "PV-PKI-001",
+        "PV-FONT-001",
+        "ARCH-MIG-010"
+      ],
+      "scope": "Define CrossJS PDF workflows and format contracts; evaluate an independent bounded parser/serializer; do not copy AGPL-3.0 source absent explicit legal approval.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-PKI-001",
+      "title": "Peculiar ASN.1, X.509 and PKI interoperability foundation",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "PV-BINARY-001",
+        "ARCH-MIG-010"
+      ],
+      "scope": "Define BER/DER limits and implement selected ASN.1, X.509, CSR, CRL, CMS, OCSP and TSP profiles against pinned standards and differential fixtures.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-CRYPTO-001",
+      "title": "WebCrypto compatibility and cryptographic provider conformance",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-003",
+        "ARCH-MIG-005",
+        "ARCH-MIG-006"
+      ],
+      "scope": "Define WebCrypto-compatible API and provider capability matrix; qualify browser and Node providers with algorithm/key/error vectors; require independent review for custom cryptography.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-HARDWARE-001",
+      "title": "Optional PKCS#11, smart-card, HSM and local-service provider adapters",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "PV-CRYPTO-001",
+        "PV-PKI-001",
+        "ARCH-MIG-005"
+      ],
+      "scope": "Define optional native/device provider contracts for PKCS#11, PC/SC, HID, smart cards, HSMs and Fortify-style local agents, with explicit session, consent and key-lifecycle security.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-CV-001",
+      "title": "Peculiar GammaCV vision-kernel comparison and portability study",
+      "priority": "P3",
+      "status": "available",
+      "depends_on": [
+        "GPU-MEM-001",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010"
+      ],
+      "scope": "Compare selected image/vision kernels against CrossJS and qualify pure JS, WASM SIMD and optional WebGPU with end-to-end benchmarks and no-GPU fallback.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "bench/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
       }
     }
   ]
