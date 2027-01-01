@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:05:00.000Z",
+  "updated_at": "2027-01-01T17:10:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1447,7 +1447,9 @@
         "scripts/docs/project-history/**",
         "test/scripts/project-history.test.cjs",
         ".github/workflows/project-history.yml",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "README.md",
+        "docs/RESEARCH-INDEX.md"
       ],
       "acceptance": [
         "Capture complete repository commit metadata and full commit messages with stable SHA references and pagination/completeness evidence.",
@@ -1463,8 +1465,8 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-hist001-20270101",
         "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T17:05:00.000Z",
-        "expires_at": "2027-01-01T18:35:00.000Z",
+        "heartbeat_at": "2027-01-01T17:10:00.000Z",
+        "expires_at": "2027-01-01T18:40:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
@@ -1485,9 +1487,11 @@
           "conformance/history/**",
           "scripts/docs/project-history/generate.cjs",
           "test/scripts/project-history.test.cjs",
-          ".github/workflows/project-history.yml"
+          ".github/workflows/project-history.yml",
+          "docs/RESEARCH-INDEX.md",
+          "README.md"
         ],
-        "verification": "Project history workflow run 53170159930 passed both archive/generated-document validation and focused tests on the exact workflow head. Complete archive count and unique SHA checks passed. Remaining: full branch/tag/release and all-PR discussion capture, deeper commit-level decision mapping, integration into the general docs/CI pipeline and final reconciliation of historical source records."
+        "verification": "Project history workflow run 53170159930 passed both archive/generated-document validation and focused tests on the exact workflow head. It validated 4,328 unique commit records, 197 PR records, the 26-record decision-log snapshot and ten-audit catalog snapshot; all four generated publications matched their machine-readable sources. README and research index now link the accepted six-layer architecture and historical research. Full branch/tag/release and all-PR discussion capture remains incomplete."
       }
     }
   ]
