@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "ECO-CONTRACT-ROADMAP-001",
+  "status": "proposed-addendum",
+  "authority": {
+    "architecture": "docs/CORE-ARCHITECTURE.md",
+    "strategy": "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+    "workRegistry": "docs/ROADMAP-WORK-REGISTRY.json",
+    "humanReadable": "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md"
+  },
+  "integration": {
+    "branch": "dev/architecture-audit-quality",
+    "pullRequest": 197,
+    "policy": "Use the existing shared development branch and PR; no feature branch or parallel development PR.",
+    "coordination": "The shared work registry remains authoritative. Check active leases and file-scope overlap before claiming or editing."
+  },
+  "principles": [
+    "Evidence-producing incremental delivery.",
+    "Preserve six-layer architecture, observable public behavior and implementation independence.",
+    "No physical source relocation or public API change is implied.",
+    "No external JavaScript production dependency.",
+    "Provider-specific acceleration remains optional and cannot define domain semantics.",
+    "Do not promote unverified claims or repository-level license metadata into proof."
+  ],
+  "milestones": [
+    {
+      "id": "ECO-CONTRACT-001",
+      "title": "Reconcile schema and claim vocabulary",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Review schema fields and claim/evidence matrix.",
+        "Define version/platform scope and API/type traceability.",
+        "Record open questions and decisions in Markdown and JSON."
+      ]
+    },
+    {
+      "id": "ECO-CONTRACT-002",
+      "title": "Harden runtime validator and TypeScript contract",
+      "depends_on": [
+        "ECO-CONTRACT-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Deterministic positive and negative tests cover references, layer graph, claim states, fixture integrity, platform scope, lifecycle and source provenance.",
+        "TypeScript contract compiles with repository-pinned tooling.",
+        "Validator and type contract have consistency tests."
+      ]
+    },
+    {
+      "id": "ECO-CONTRACT-003",
+      "title": "Register generated documentation",
+      "depends_on": [
+        "ECO-CONTRACT-001",
+        "ECO-CONTRACT-002"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Canonical source/output ownership is registered.",
+        "Generator output is deterministic and drift-checked.",
+        "Documentation registry and tests identify source, output and generator."
+      ]
+    },
+    {
+      "id": "ECO-PROFILE-001",
+      "title": "Create pinned RAPIDS/cuDF research profile",
+      "depends_on": [
+        "ECO-CONTRACT-001",
+        "ECO-CONTRACT-002",
+        "ECO-CONTRACT-003"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Exact versions and commits and platform matrix are pinned.",
+        "Scoped public API/type map and exclusions are explicit.",
+        "Reference observations are reproducible and evidence-linked."
+      ]
+    },
+    {
+      "id": "ECO-CONFORMANCE-001",
+      "title": "Implement narrow CPU-side cuDF/Arrow conformance slice",
+      "depends_on": [
+        "ECO-PROFILE-001",
+        "DF-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Selected operations have ordinary, null/NaN, dtype, order, error and mutation/copy fixtures.",
+        "Arrow/interchange boundaries are tested.",
+        "Claims are bounded to the observed target version, platform and surface.",
+        "No CUDA or RAPIDS production dependency is required."
+      ]
+    },
+    {
+      "id": "ECO-COMPOSE-001",
+      "title": "Compose cross-domain vector-to-inference workflow",
+      "depends_on": [
+        "ECO-CONFORMANCE-001",
+        "GIS-001",
+        "ML-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Stable feature identity and ordering are preserved.",
+        "CRS, dtype, null/missing/NaN and array layout policies are explicit.",
+        "Deterministic CPU inference and result mapping are tested.",
+        "Each constituent contract remains independently attributable."
+      ]
+    },
+    {
+      "id": "ECO-PROVIDER-001",
+      "title": "Evaluate optional RAPIDS/CUDA provider integration",
+      "depends_on": [
+        "ECO-CONFORMANCE-001",
+        "ARCH-MIG-005"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Capability, lifecycle, error and fallback matrix is tested.",
+        "End-to-end benchmarks include setup, transfer and synchronization costs.",
+        "Portable baseline remains complete and native provider remains optional."
+      ]
+    }
+  ],
+  "sequencing": {
+    "firstExecutableSlice": "Schema/validator hardening and tests.",
+    "firstEcosystemSlice": "Pinned cuDF public API and Arrow interchange profile with CPU-only CrossJS baseline.",
+    "laterComposition": "Vector-to-inference scenario after constituent contracts are stable.",
+    "gpuProvider": "Deferred until CPU semantics and environment/provider lifecycle contracts are verified."
+  },
+  "reservations": [
+    {
+      "id": "ECO-RES-001",
+      "subject": "Cross-domain vector-to-inference as first pilot",
+      "alternative": "Split into target-specific conformance slices, then compose."
+    },
+    {
+      "id": "ECO-RES-002",
+      "subject": "Treating interim RAPIDS scores as ecosystem-wide rankings",
+      "alternative": "Use a shared evidence rubric before cross-target ranking."
+    }
+  ]
+}
