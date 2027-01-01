@@ -72,7 +72,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: crossjs-package-content-${{ github.sha }}
-          path: "$RUNNER_TEMP/crossjs-pack-dry-run.json"
+          path: "${{ runner.temp }}/crossjs-pack-dry-run.json"
           if-no-files-found: error
           retention-days: 14
       - name: Validate registry and generated publication
