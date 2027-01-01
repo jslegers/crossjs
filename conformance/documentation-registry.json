@@ -543,8 +543,7 @@
         "FEATURES.md",
         "README.md",
         "src/**",
-        "test/**",
-        "examples/**"
+        "test/**"
       ],
       "output_paths": [
         "CONTRIBUTING.md",
