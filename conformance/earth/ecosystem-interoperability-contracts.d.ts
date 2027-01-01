@@ -163,6 +163,8 @@ export interface EarthSceneTilePayload {
 export interface EarthSceneTileSource {
   readonly crs: EarthCRSDefinition;
   readonly root: EarthSceneTileDescriptor;
+  /** Child descriptors may be fetched lazily to avoid materializing a complete hierarchy. */
+  getChildren(tileId: string, options?: { readonly signal?: AbortSignal }): Promise<readonly EarthSceneTileDescriptor[]>;
   getContent(tileId: string, options?: { readonly signal?: AbortSignal }): Promise<readonly EarthSceneTilePayload[]>;
 }
 
