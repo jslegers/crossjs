@@ -90,6 +90,22 @@ function run() {
     process.exitCode = result.status || 1;
     return;
   }
+  // Declaration files are skipped by the package-wide --skipLibCheck pass.
+  // Compile the design-only Earth declarations separately with full checking.
+  const earthArgs = ['--yes', '--package', 'typescript@5.9.3', '--', 'tsc',
+    '--noEmit', '--strict', '--target', 'ES2022',
+    '--module', 'ESNext', '--moduleResolution', 'Bundler',
+    '--lib', 'ES2022,DOM,DOM.Iterable',
+    path.join(root, 'conformance/earth/core-geodesy-contracts.d.ts'),
+    path.join(root, 'conformance/earth/geometry-contracts.d.ts')];
+  const earthResult = spawnSync(command, earthArgs, { cwd: root, encoding: 'utf8', shell: process.platform === 'win32' });
+  if (earthResult.stdout) process.stdout.write(earthResult.stdout);
+  if (earthResult.stderr) process.stderr.write(earthResult.stderr);
+  if (earthResult.error) throw earthResult.error;
+  if (earthResult.status !== 0) {
+    process.exitCode = earthResult.status || 1;
+    return;
+  }
   const summary = {
     schemaVersion: 1,
     compiler: 'TypeScript 5.9.3',
@@ -97,7 +113,8 @@ function run() {
     declarationTargets: inventory.declarations.length,
     explicitContractFiles: ['conformance/typescript-contracts/util.mts', 'conformance/typescript-contracts/polyfills.mts', 'conformance/typescript-contracts/node.mts', 'conformance/typescript-contracts/root.mts'],
     designContractFiles: ['conformance/earth/core-geodesy-contracts.d.ts', 'conformance/earth/geometry-contracts.d.ts'],
-    status: 'passed'
+    status: 'passed',
+    earthDesignDeclarations: 'strict-check-passed'
   };
   fs.writeFileSync(path.join(reports, 'typescript-contracts.json'), JSON.stringify(summary, null, 2) + '\n');
   console.log('TypeScript public contracts: PASS (' + summary.scopedPackageExports + ' scoped exports; ' + summary.declarationTargets + ' declaration targets).');
