@@ -33,6 +33,7 @@ test('Undici is an explicit lazy optional peer, not a missing vendor loader', ()
   assert.equal(report.undici.presentInVendorLock, false);
   assert.equal(report.undici.trackedEntryExists, false);
   assert.equal(report.undici.optionalPeerDeclared, true);
+  assert.equal(report.peerDependencies.find(item => item.name === 'undici').range, '^6.21.3');
   assert.deepEqual(report.undici.fallbackCallSites, ['src/web/fetch-http.js', 'src/web/websocket.js']);
   assert.equal(report.summary.undiciManifestMismatch, false);
   assert.equal(report.summary.undiciLoaderTargetMissing, false);
