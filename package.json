@@ -1348,6 +1348,8 @@
         "EARTH-001",
         "EARTH-002",
         "EARTH-DISC-001",
+        "EARTH-ECO-001",
+        "EARTH-SCENE-001",
         "ENG-CI-001",
         "ENG-DOC-001",
         "GPU-MEM-001",
@@ -1362,11 +1364,11 @@
         "TS-025"
       ],
       "counts": {
-        "total": 63,
+        "total": 65,
         "done": 28,
-        "incomplete": 35,
+        "incomplete": 37,
         "byStatus": {
-          "available": 29,
+          "available": 31,
           "claimed": 6,
           "blocked": 0,
           "done": 28
@@ -1391,6 +1393,8 @@
           "EARTH-001",
           "EARTH-002",
           "EARTH-DISC-001",
+          "EARTH-ECO-001",
+          "EARTH-SCENE-001",
           "ENG-CI-001",
           "ENG-DOC-001",
           "GPU-MEM-001",
