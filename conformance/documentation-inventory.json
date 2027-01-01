@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 225,
-  "owned_count": 210,
+  "candidate_count": 226,
+  "owned_count": 211,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -1028,6 +1028,13 @@
       "path": "docs/NODE-COMPATIBILITY.md",
       "owners": [
         "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/OWNERSHIP-AND-ROLES.md",
+      "owners": [
+        "DOC-REPOSITORY-GOV-001"
       ],
       "disposition": "owned"
     },
