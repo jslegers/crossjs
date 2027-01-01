@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:00:08.938Z",
+  "updated_at": "2027-01-01T18:00:36.404Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1193,11 +1193,11 @@
         "pr": 197
       },
       "progress": {
-        "summary": "Expanded the implementation inventory with the completed GRAPH-001 JavaScript source-role baseline: 1,281 JS modules partitioned into 449 runtime, 92 generated-runtime, 444 vendor-staging, 178 test, 49 build-tooling, 28 example, 18 conformance, 9 package-entry, 8 benchmark and 6 support/other. Recorded root-level distribution, external package/builtin/self-reference counts, unresolved/computed loader counts, vendor-only cycles and platform boundary candidates. Explicitly states graph scope excludes other source languages/types and that directory/role counts do not constitute target-layer ownership. Initial core semantic ownership map remains provisional. ARCH-MIG-002 is still in progress: a complete module-by-module owner/evidence inventory, including native/TS and generated provenance, is not yet complete. Added the first reviewed module-level ownership sample for 20 src/util production-role modules, with implementation evidence, provisional target owners, confidence and explicit unresolved boundaries. The sample separates domain semantics (NDArray, columns, Series/Table, Tensor, geospatial indexes), foundation primitives (dtype/storage), split compute contracts/providers, environment acquisition (WebGPU), compatibility/provenance review (GPU.js wrapper), and conditional layerless shared utilities. This is a sample only: the full runtime/native/generated module inventory remains incomplete.",
+        "summary": "Expanded the implementation inventory with the completed GRAPH-001 JavaScript source-role baseline: 1,281 JS modules partitioned into 449 runtime, 92 generated-runtime, 444 vendor-staging, 178 test, 49 build-tooling, 28 example, 18 conformance, 9 package-entry, 8 benchmark and 6 support/other. Recorded root-level distribution, external package/builtin/self-reference counts, unresolved/computed loader counts, vendor-only cycles and platform boundary candidates. Explicitly states graph scope excludes other source languages/types and that directory/role counts do not constitute target-layer ownership. Initial core semantic ownership map remains provisional. ARCH-MIG-002 is still in progress: a complete module-by-module owner/evidence inventory, including native/TS and generated provenance, is not yet complete. Added the first reviewed module-level ownership sample for 20 src/util production-role modules, with implementation evidence, provisional target owners, confidence and explicit unresolved boundaries. The sample separates domain semantics (NDArray, columns, Series/Table, Tensor, geospatial indexes), foundation primitives (dtype/storage), split compute contracts/providers, environment acquisition (WebGPU), compatibility/provenance review (GPU.js wrapper), and conditional layerless shared utilities. This is a sample only: the full runtime/native/generated module inventory remains incomplete. Added a second reviewed module-level sample covering representative Node, Web and ECMAScript compatibility modules. Recorded compat-versus-env splits for native Node passthroughs, process/filesystem adapters, Fetch, Web Crypto, WebGPU and IndexedDB, plus ECMAScript fallback semantics. Explicitly retained the need to inspect CJS/ESM and browser-conditioned siblings independently; the sample does not imply full sibling parity or complete classification.",
         "changed_paths": [
           "docs/IMPLEMENTATION-INVENTORY.md"
         ],
-        "verification": "Documentation-only update committed as 8150d22dad0219c39824ae9cb775e806f8e9f432. No source relocation or public API changes. Full CI/API-accuracy status not yet verified for this head."
+        "verification": "Documentation-only update committed as 17259a117b93d7098efe8506e80bf7872acaa5dc. No source relocation or public API changes. CI/API-accuracy status for the current branch head remains unverified."
       }
     },
     {
