@@ -12,7 +12,7 @@
  */
 'use strict';
 
-var version = '1.0.0-rc.21';
+var version = '0.1.0-0.dev.0';
 var featureRuntime = require('./util/runtime/feature-loader.cjs').createFeatureRuntime();
 var registry = featureRuntime.registry;
 
