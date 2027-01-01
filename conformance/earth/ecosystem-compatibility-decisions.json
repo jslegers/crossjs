@@ -60,7 +60,23 @@
       "desktop",
       "other-supported-hosts"
     ],
-    "serverSpecificFeatures": "Optional integrations only; must not be required by or dictate Earth core."
+    "serverSpecificFeatures": "Optional integrations only; must not be required by or dictate Earth core.",
+    "adapterBoundary": {
+      "layer": "outer interoperability boundary",
+      "mayDependOn": [
+        "core",
+        "geodesy",
+        "geometry",
+        "spatial",
+        "scene",
+        "terrain",
+        "io",
+        "runtime"
+      ],
+      "coreMayDependOnAdapters": false,
+      "vendorSdkDependenciesOptional": true,
+      "responsibility": "Map versioned ecosystem public capabilities to neutral Earth contracts; preserve explicit lossy mappings, unsupported semantics and provenance."
+    }
   },
   "evidenceStages": [
     "source-evidence",
@@ -194,6 +210,12 @@
       "title": "Evidence-led ecosystem adapter profiles",
       "decision": "Maintain versioned, machine-readable profiles that map each ecosystem's documented capabilities to neutral Earth contract groups and explicitly track evidence stage, readiness, license policy and scope exclusions.",
       "rationale": "Compatibility must be demonstrated incrementally. Public documentation is candidate evidence, not proof of equivalent behaviour, conformance or implementation."
+    },
+    {
+      "id": "EARTH-ECO-011",
+      "title": "Adapters sit above the portable Earth component model",
+      "decision": "Implement ecosystem adapters as an outer interoperability layer that depends on Earth contracts but is never a dependency of core geodesy, geometry, scene, terrain or rendering contracts.",
+      "rationale": "Vendor-specific API translation, protocol handling and compatibility gaps must not leak into or constrain the cross-platform core. The same Earth contracts must remain usable without any ecosystem SDK installed."
     }
   ],
   "provenanceAccessDate": "2027-01-02",
