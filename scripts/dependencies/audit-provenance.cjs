@@ -83,7 +83,7 @@ function dependencyClosureFor(root, packageName, manifestPackages, vendorLock) {
 function findUndiciFallbackCallSites(root) {
   const paths = new Set();
   for (const file of walk(path.join(root, 'src'), root)) {
-    if (file.relative === 'src/web/http-adapters.js') continue;
+    if (file.relative === 'src/web/http-adapters.js' || file.relative === 'src/web/undici-vendor.js') continue;
     const source = fs.readFileSync(file.absolute, 'utf8');
     if (source.includes('getExternalUndiciFetch') || source.includes('getExternalUndiciWebSocket')) {
       paths.add(file.relative);
@@ -147,7 +147,13 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       packageLicense: installedPackage?.license || null,
       packageRepository: installedPackage?.repository?.url || null,
       lockVersion: lockRecord?.version || null,
-      dependencyClosure: dependencyClosureFor(root, packageName, packages, vendorLock)
+      dependencyClosure: dependencyClosureFor(root, packageName, packages, vendorLock),
+      provenanceComplete: Boolean(manifestRecord) && dependencyClosureFor(root, packageName, packages, vendorLock).every(record =>
+        record.manifestRecordPresent && Boolean(record.version) && Boolean(record.license) && Boolean(record.lockIntegrity)
+      ),
+      policyStatus: reference.targetExists === false
+        ? 'unresolved-loader-target'
+        : 'production-policy-violation-vendor-staging-runtime-reference'
     };
   });
   const unregisteredVendorReferences = runtimeReferences.filter(reference =>
@@ -192,7 +198,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       sourceScanRoot: 'src/',
       sourceFileExtensions: [...SOURCE_EXTENSIONS].sort(),
       tarballEvidence: null,
-      tarballEvidenceRequired: 'npm pack --dry-run --ignore-scripts --json'
+      tarballEvidenceRequired: 'npm pack --dry-run --json with normal lifecycle scripts, followed by consumer-install smoke tests'
     },
     summary: {
       vendorManifestRecords: packages.length,
@@ -200,6 +206,8 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       unregisteredVendorRuntimeReferences: unregisteredVendorReferences.length,
       unregisteredVendorDependencyClosurePackages: unregisteredVendorPackages.length,
       brokenVendorLoaderTargets: runtimeReferences.filter(item => item.targetExists === false).length,
+      vendorRuntimePolicyFindings: runtimeReferences.length,
+      provenanceCompleteVendorRuntimeReferences: runtimeReferences.filter(item => item.provenanceComplete).length,
       undiciManifestMismatch: undici.manifestStatus === 'vendored-and-loaded' &&
         !undici.declaredInVendorPackage && !undici.presentInVendorLock && !undici.trackedEntryExists,
       undiciLoaderTargetMissing: !undici.trackedEntryExists,
@@ -212,6 +220,8 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     publication: {
       vendorIncludedByPackageAllowlist: vendorAllowlisted,
       tarballInclusionVerified: false,
+      policyCompliant: !vendorAllowlisted,
+      policyStatus: vendorAllowlisted ? 'vendor-staging-included-by-package-allowlist' : 'vendor-staging-excluded-by-package-allowlist',
       note: 'The files allowlist is not tarball evidence. Verify with npm pack --dry-run and a consumer-install test.'
     },
     runtime: {
