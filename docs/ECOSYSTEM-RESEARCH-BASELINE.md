@@ -89,3 +89,39 @@ These are 2–3 year hypotheses, not predictions. A five-year forecast needs add
 - Packagist: https://packagist.org/packages/itamair/geophp ; https://packagist.org/packages/brick/geo
 
 **Caveat:** the sources have different populations, methods and dates. They must not be summed into a unified popularity index. This report is a dated research baseline, not a release decision.
+
+
+## Evidence pass 2 — R, Julia, native C/C++, PHP and ML
+
+This pass broadens the evidence beyond the Python/JavaScript/GIS baseline. It adds several useful signals, but does not support a single cross-ecosystem ranking.
+
+1. **R and Julia reach:** the 2026 Stack Overflow survey records R at 4.5% and Julia at 1.5% of respondents reporting extensive work in the prior year (n=14,099). These figures are broad developer-survey reach, not specialist adoption or production footprint.
+2. **R package concentration:** R Observatory reports that the top 1% of CRAN packages account for 73.8% of downloads in its rolling 30-day view; the median package has 496 downloads. Its measurement is from one widely used CRAN mirror and includes automated and mirror traffic. This is evidence of a highly skewed observed distribution, not a count of users or package quality.
+3. **Native C++ libraries and dependency reality:** the JetBrains State of C++ 2025 survey (1,800 respondents) reports Boost 32%, Qt 28%, OpenCV 24%, OpenSSL 20%, zlib 17%, libcurl 15% and TensorFlow 15% among libraries used. For dependency acquisition, 36% use a system package manager and 35% include source in their build; only 11% report vcpkg and 6% Conan. Registry-only package metrics therefore materially undercount native-library usage. The survey has potential JetBrains-user skew and multiple selections.
+4. **PHP workload profile:** the 2026 PhpStorm/PHP Foundation survey of approximately 6,500 PHP developers reports application logic (76%), API/service integration (68%), providing APIs/services (65%), libraries/frameworks (44%) and data processing/analytics (25%). This refines the earlier PHP hypothesis: PHP is not merely a format adapter ecosystem; API/service integration is a major practical interoperability route, while its numerical/data-science library footprint still needs separate evidence.
+5. **Computer-vision ML frameworks:** the Edge AI and Vision Alliance 2026 survey chart reports PyTorch 67%, TensorFlow 46%, Ultralytics YOLO 25%, Hugging Face 22%, Keras 19%, OpenCV DNN 17% and JAX 4% for designing, training or fine-tuning neural networks. This is a specialized computer-vision/physical-AI product-developer population, not the whole ML market; the chart extract does not expose its denominator.
+
+### Updated interpretation
+
+- R deserves a distinct compatibility profile for statistical computing and data-frame workflows despite lower general-survey reach than JavaScript/Python.
+- Julia is a plausible specialist numerical-computing target, but current evidence is too thin to rank its package ecosystem or forecast adoption. Do not equate its 1.5% general survey reach with its value in numerical/HPC niches.
+- Native C/C++ integration should be assessed through system package managers, source-vendoring, compiler/build matrices, bindings and downstream products—not just Conan/vcpkg counts.
+- PHP interoperability should emphasize JSON/HTTP APIs, database and service boundaries, serialization and shared geospatial/data formats; investigate numerical packages separately before asserting low value.
+- ML compatibility priorities should be workflow-specific: tensor interchange, model formats, preprocessing, inference and computer-vision pipelines are more realistic comparison units than treating frameworks as interchangeable APIs.
+
+### Remaining evidence gaps after pass 2
+
+- Julia package registry activity, dependency graph health, release cadence and downstream use.
+- CRAN evidence across additional mirrors and production deployment/use beyond download counts.
+- Native C/C++ production footprint across Linux distributions, Homebrew, vcpkg, Conan, system images and vendored source.
+- Broader ML adoption evidence across research, enterprise training, inference, edge deployment and model interchange.
+- Production GIS deployment evidence, historical project-health timelines, commercial GIS adoption and real production WebGPU/WASM usage.
+
+### Additional sources
+
+- Stack Overflow Developer Survey 2026 language data: https://survey.stackoverflow.co/2026/technology/data
+- R Observatory CRAN usage view: https://observe.rstats.dev/insights/use?channel=cran&eco=cran
+- JetBrains, State of C++ 2025 (n=1,800): https://lp.jetbrains.com/the-state-of-cpp-2025/
+- JetBrains / The PHP Foundation, State of PHP 2026 (approximately 6,500 respondents): https://lp.jetbrains.com/the-state-of-php-2026/
+- Edge AI and Vision Alliance, Computer Vision and Physical AI Developer Survey 2026: https://www.edge-ai-vision.com/wp-content/uploads/2026/12/Edge_AI_and_Vision_Alliance_Member_Briefing_20261201_FINAL.pdf
+

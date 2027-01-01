@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "partial-evidence-baseline",
   "as_of": "2027-01-01",
-  "scope": "Initial evidence pass for A/B; not a comprehensive census or final ranking.",
+  "scope": "Evidence pass 2 adds R/Julia reach, CRAN concentration, native C++ dependency practices, PHP workload profile and computer-vision ML framework use; still not a comprehensive census or final ranking.",
   "metric_policy": {
     "never_combine": [
       "developer-survey percentages",
@@ -239,15 +239,172 @@
         "Dependents are not users",
         "Automation/transitive installs affect downloads"
       ]
+    },
+    {
+      "id": "EVID-009",
+      "area": "language-reach",
+      "status": "source-backed",
+      "metric": "developer-reported extensive work",
+      "window": "2026 survey",
+      "population": "Stack Overflow Developer Survey respondents",
+      "denominator": 14099,
+      "values": {
+        "R": 4.5,
+        "Julia": 1.5
+      },
+      "unit": "percent",
+      "source": "https://survey.stackoverflow.co/2026/technology/data",
+      "publisher": "Stack Overflow",
+      "published_at": "2026",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium",
+      "caveats": [
+        "Self-selected survey; not production usage",
+        "R and Julia appear in a multi-language question; not a measure of specialist community size"
+      ]
+    },
+    {
+      "id": "EVID-010",
+      "area": "r-ecosystem",
+      "status": "source-backed",
+      "metric": "CRAN package download concentration and median",
+      "window": "rolling 30 days; snapshot retrieved 2027-01-01",
+      "population": "Downloads recorded by the cloud.r-project.org CRAN mirror",
+      "denominator": null,
+      "values": {
+        "top_one_percent_share_percent": 73.8,
+        "median_package_downloads": 496,
+        "top_packages_over_one_million_downloads": 31
+      },
+      "unit": "percent and downloads",
+      "source": "https://observe.rstats.dev/insights/use?channel=cran&eco=cran",
+      "publisher": "R Observatory",
+      "published_at": null,
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium",
+      "caveats": [
+        "One widely used mirror, not all CRAN",
+        "Includes automated and mirror traffic",
+        "Concentration is a property of observed downloads, not unique users or package quality"
+      ]
+    },
+    {
+      "id": "EVID-011",
+      "area": "native-cpp-ecosystem",
+      "status": "source-backed",
+      "metric": "C++ library use and dependency acquisition practices",
+      "window": "2025 survey",
+      "population": "C++ developer survey respondents",
+      "denominator": 1800,
+      "values": {
+        "library_use_percent": {
+          "Boost": 32,
+          "Qt": 28,
+          "OpenCV": 24,
+          "OpenSSL": 20,
+          "zlib": 17,
+          "libcurl": 15,
+          "TensorFlow": 15
+        },
+        "dependency_acquisition_percent": {
+          "system_package_manager": 36,
+          "source_in_build": 35,
+          "compile_separately": 24,
+          "prebuilt_download": 22,
+          "vcpkg": 11,
+          "Conan": 6
+        },
+        "build_system_use_percent": {
+          "CMake": 59,
+          "Visual_Studio_projects": 34,
+          "Makefiles": 27
+        }
+      },
+      "unit": "percent; multiple selections",
+      "source": "https://lp.jetbrains.com/the-state-of-cpp-2025/",
+      "publisher": "JetBrains",
+      "published_at": "2025",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium",
+      "caveats": [
+        "Survey may have some JetBrains-user skew",
+        "Multiple selections possible",
+        "Acquisition percentages overlap and do not sum to 100",
+        "System package managers and vendored source mean registry-only metrics miss substantial use"
+      ]
+    },
+    {
+      "id": "EVID-012",
+      "area": "php-ecosystem",
+      "status": "source-backed",
+      "metric": "PHP application and integration workload profile",
+      "window": "June–October 2026 survey",
+      "population": "PHP developers surveyed by PhpStorm and The PHP Foundation",
+      "denominator": 6500,
+      "values": {
+        "application_logic_percent": 76,
+        "api_service_integration_percent": 68,
+        "providing_apis_services_percent": 65,
+        "libraries_frameworks_percent": 44,
+        "data_processing_analytics_percent": 25,
+        "ai_integration_percent": 21,
+        "frameworks_percent": {
+          "Laravel": 62,
+          "Symfony": 30,
+          "WordPress": 23
+        }
+      },
+      "unit": "percent; multiple selections",
+      "source": "https://lp.jetbrains.com/the-state-of-php-2026/",
+      "publisher": "JetBrains / The PHP Foundation",
+      "published_at": "2026",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium",
+      "caveats": [
+        "Survey population is PHP developers, not all developers",
+        "Regional weighting and response-quality filtering are described by publisher",
+        "Workload shares are multiple-selection responses"
+      ]
+    },
+    {
+      "id": "EVID-013",
+      "area": "computer-vision-ml",
+      "status": "source-backed",
+      "metric": "frameworks used for designing, training or fine-tuning neural networks",
+      "window": "2026 survey",
+      "population": "Computer vision and physical AI product developers",
+      "denominator": null,
+      "values": {
+        "PyTorch": 67,
+        "TensorFlow": 46,
+        "Ultralytics_YOLO": 25,
+        "custom_in_house": 25,
+        "Hugging_Face": 22,
+        "Keras": 19,
+        "OpenCV_DNN": 17,
+        "JAX": 4
+      },
+      "unit": "percent of respondents",
+      "source": "https://www.edge-ai-vision.com/wp-content/uploads/2026/12/Edge_AI_and_Vision_Alliance_Member_Briefing_20261201_FINAL.pdf",
+      "publisher": "Edge AI and Vision Alliance",
+      "published_at": "2026-12",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium-low",
+      "caveats": [
+        "Specialized computer-vision/physical-AI product-developer population, not all ML practitioners",
+        "Denominator not exposed in the indexed chart extract",
+        "Multiple framework selections likely; do not sum percentages"
+      ]
     }
   ],
   "gaps": [
-    "Native C/C++ distribution evidence via Conan/vcpkg/system package managers",
-    "R and Julia ecosystem measurements",
     "Production GIS deployment evidence",
     "Historical release/maintenance/governance timelines",
     "Commercial GIS adoption evidence",
-    "Real production WebGPU/WASM usage"
+    "Real production WebGPU/WASM usage",
+    "Julia-specific package ecosystem adoption and dependency health; R evidence currently covers one CRAN mirror only",
+    "Native C/C++ production dependency footprints and system-package-manager usage by operating system remain incomplete",
+    "ML framework evidence remains domain-specific; broader enterprise, research and inference deployment measurements are needed"
   ],
   "hypotheses": [
     {

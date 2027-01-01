@@ -108,3 +108,9 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Evidence: existing src/util/traits.cjs structural contract API; current adapter boundaries; joint contract vocabulary that separates provider capability from operation meaning.
 - Consequences: no competing capability model is introduced; adapters retain explicit lossless/lossy/materializing/transfer semantics where relevant; future common abstractions require consumer evidence.
 - Revisit when: MID-001 or concrete adapter consumers identify stable cross-domain semantics that cannot be represented cleanly by existing traits and adapter contracts.
+
+
+## DEC-STRAT-009 — Evidence pass 2: preserve measurement context
+- Evidence update: Stack Overflow 2026 reports R 4.5% and Julia 1.5% of respondents (n=14,099); R Observatory reports a 73.8% share for the top 1% of CRAN packages and a median of 496 downloads in its one-mirror rolling 30-day view; JetBrains State of C++ 2025 (n=1,800) shows substantial system-package-manager and vendored-source use; the 2026 PHP survey (approximately 6,500 PHP developers) identifies API/service integration as a major workload; Edge AI and Vision Alliance 2026 gives a domain-specific ML framework mix.
+- Interpretation: these sources strengthen the case for R, native C/C++, PHP service boundaries and workflow-specific ML profiles, but do not support a unified ranking. In particular, one-mirror CRAN downloads, specialist CV survey responses and C++ dependency-acquisition practices must retain their own denominators and caveats.
+- Sources: https://survey.stackoverflow.co/2026/technology/data ; https://observe.rstats.dev/insights/use?channel=cran&eco=cran ; https://lp.jetbrains.com/the-state-of-cpp-2025/ ; https://lp.jetbrains.com/the-state-of-php-2026/ ; https://www.edge-ai-vision.com/wp-content/uploads/2026/12/Edge_AI_and_Vision_Alliance_Member_Briefing_20261201_FINAL.pdf

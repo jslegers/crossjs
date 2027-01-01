@@ -206,13 +206,20 @@
         "GitHub Octoverse 2025",
         "GDAL 2025 user survey",
         "PyPI 2026 download-count correction",
-        "Python Packaging User Guide"
+        "Python Packaging User Guide",
+        "Stack Overflow Developer Survey 2026 R/Julia language data",
+        "R Observatory CRAN mirror usage methodology",
+        "JetBrains State of C++ 2025 (n=1,800)",
+        "JetBrains / The PHP Foundation State of PHP 2026 (approximately 6,500 respondents)",
+        "Edge AI and Vision Alliance Computer Vision and Physical AI Developer Survey 2026"
       ],
       "consequences": [
         "Candidate rankings remain multidimensional",
         "Split PyPI series at 2026-08-24",
         "Do not treat missing evidence as zero",
-        "Collect native C/C++ and PHP through their own channels"
+        "Collect native C/C++ and PHP through their own channels",
+        "Native C/C++ use must include system package managers and vendored source, not only registries",
+        "Specialist and domain-specific survey populations must not be generalized to all developers"
       ],
       "revisit_when": [
         "A validated cross-platform metric with a defensible shared population becomes available"
