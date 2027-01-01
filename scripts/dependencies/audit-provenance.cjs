@@ -79,6 +79,19 @@ function dependencyClosureFor(root, packageName, manifestPackages, vendorLock) {
   return closure;
 }
 
+
+function findUndiciFallbackCallSites(root) {
+  const paths = new Set();
+  for (const file of walk(path.join(root, 'src'), root)) {
+    if (file.relative === 'src/web/http-adapters.js') continue;
+    const source = fs.readFileSync(file.absolute, 'utf8');
+    if (source.includes('getExternalUndiciFetch') || source.includes('getExternalUndiciWebSocket')) {
+      paths.add(file.relative);
+    }
+  }
+  return [...paths].sort();
+}
+
 function buildReport(root = path.resolve(__dirname, '../..')) {
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const vendorManifest = JSON.parse(fs.readFileSync(path.join(root, 'vendor/manifest.json'), 'utf8'));
@@ -90,7 +103,10 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     manifestStatus: undiciRecord?.status || 'not-recorded',
     declaredInVendorPackage: Object.hasOwn(vendorPackage.dependencies || {}, 'undici'),
     presentInVendorLock: Boolean(vendorLock.packages?.['node_modules/undici']),
-    trackedEntryExists: fs.existsSync(path.join(root, 'vendor/node_modules/undici/index.js'))
+    trackedEntryExists: fs.existsSync(path.join(root, 'vendor/node_modules/undici/index.js')),
+    optionalPeerDeclared: Object.hasOwn(packageJson.peerDependencies || {}, 'undici') &&
+      packageJson.peerDependenciesMeta?.undici?.optional === true,
+    fallbackCallSites: findUndiciFallbackCallSites(root)
   };
   const peerDependencies = packageJson.peerDependencies || {};
   const peerCandidates = Object.entries(peerDependencies).map(([name, range]) => {
@@ -186,6 +202,8 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       brokenVendorLoaderTargets: runtimeReferences.filter(item => item.targetExists === false).length,
       undiciManifestMismatch: undici.manifestStatus === 'vendored-and-loaded' &&
         !undici.declaredInVendorPackage && !undici.presentInVendorLock && !undici.trackedEntryExists,
+      undiciLoaderTargetMissing: !undici.trackedEntryExists,
+      undiciOptionalPeerUndeclared: !undici.optionalPeerDeclared,
       externalPeerDependencies: Object.keys(peerDependencies).length,
       internalizedPeerCandidates: peerCandidates.filter(item => item.internalizedCandidate).length,
       vendorIncludedByPackageAllowlist: vendorAllowlisted,
