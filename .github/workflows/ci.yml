@@ -1,7 +1,7 @@
 name: CI
 on:
-  # Run the full validation matrix at integration points, not on every branch push.
-  # Pull requests validate the latest proposed change; main is authoritative after merge.
+  # Use the conservative impact plan for pull requests and main updates.
+  # Unknown, mixed, source, tooling and integration changes retain the full matrix.
   push:
     branches: [main]
   pull_request:
@@ -16,7 +16,7 @@ permissions:
   contents: read
 jobs:
   impact-plan:
-    name: Impact-aware plan and safe docs/type selection
+    name: Impact-aware plan and safe selective validation
     outputs:
       execution_jobs: ${{ steps.plan.outputs.execution_jobs }}
       focused_tests: ${{ steps.plan.outputs.focused_tests }}
