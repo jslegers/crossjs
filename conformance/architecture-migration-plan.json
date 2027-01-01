@@ -282,7 +282,11 @@
     "preserve exports and runtime behavior",
     "no wholesale directory moves",
     "tests/evidence accompany every move",
-    "ordinary human review follows first draft except early escalation cases"
+    "ordinary human review follows first draft except early escalation cases",
+    "Physics is a first-class domain capability, not a GIS or visualization submodule.",
+    "Physics models and solvers are independent of rendering, wall-clock scheduling, input devices and host providers.",
+    "Numerical units, coordinate frames, simulation time, integration and determinism are explicit contracts.",
+    "Optional accelerated physics providers never change model semantics and have a portable baseline."
   ],
   "firstDraftEvidence": {
     "auditTest": {
@@ -545,6 +549,26 @@
         "Implement or reuse a pure-JS reference and compare optional WASM SIMD/WebGPU providers.",
         "Measure upload/transfer, compilation, warmup and end-to-end latency across image sizes; do not assume GPU wins.",
         "Review bundled shader/third-party provenance and preserve a no-WebGL/no-WebGPU baseline."
+      ]
+    },
+    {
+      "id": "PHYS-001",
+      "title": "Physics domain contracts, solver taxonomy and engine conformance",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Establish physics as a first-class L3 domain that composes with, but is not owned by, GIS or visualization.",
+        "Define independent contracts for units/dimensions, coordinate frames, time stepping, state, forces/fields, constraints, collision/contact, integration and solver capabilities.",
+        "Separate model semantics from renderer, scheduler, input devices, environment providers and execution backends.",
+        "Specify determinism, numerical tolerances, stability, precision, reproducibility, serialization and error/resource limits.",
+        "Use Matter.js as a 2D rigid-body behavioral target; use pSEngine as an educational simulation/workflow reference only.",
+        "Resolve pSEngine GPL-3.0 LICENSE versus MIT package.json conflict before any source reuse; no external JavaScript runtime dependency.",
+        "Implement pure-JS reference kernels and shared conformance fixtures before considering WASM SIMD/WebGPU/native acceleration.",
+        "Demonstrate cross-domain composition with geospatial coordinates/terrain and visualization adapters without upward dependencies."
       ]
     }
   ]
