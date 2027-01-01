@@ -328,6 +328,10 @@ function classifyPath(input, catalog, packageJson) {
   return { ...result, tier: 'T3', jobs: JOBS, reason: 'No impact rule matched; fail closed to the full CI matrix.' };
 }
 
+function isFocusedNodeTestPath(file) {
+  return /^test\/util\/.+\.test\.(?:cjs|mjs)$/.test(file);
+}
+
 function buildPlan(changedFiles, options = {}) {
   const catalog = options.catalog || { audits: [] };
   const jobs = new Set(ALWAYS);
@@ -387,13 +391,29 @@ function buildPlan(changedFiles, options = {}) {
       /^(?:README|CHANGELOG|CONTRIBUTING|AGENTS)(?:\.[^/]*)?$/.test(decision.file) ||
       /\.(?:md|mdx|rst|txt)$/i.test(decision.file)
     );
-  const executionJobs = safeDocsTypesOnly ? selectedJobs : JOBS.slice();
+  const focusedNodeTests = Array.from(focusedTests).filter(isFocusedNodeTestPath).sort();
+  const safeToRunFocusedNodeTests = decisions.length > 0 &&
+    fallbackReasons.length === 0 &&
+    decisions.every(decision => isFocusedNodeTestPath(decision.file)) &&
+    focusedNodeTests.length > 0 &&
+    focusedNodeTests.length === focusedTests.size;
+  const focusedExecutionJobs = selectedJobs.map(job => job === 'node' ? 'focused-node' : job);
+  const executionJobs = safeDocsTypesOnly
+    ? selectedJobs
+    : safeToRunFocusedNodeTests
+      ? focusedExecutionJobs
+      : JOBS.slice();
   return {
     schemaVersion: 1,
     planner: 'crossjs-impact-planner',
     tier,
-    mode: safeDocsTypesOnly ? 'selective-docs-types' : 'full-matrix',
-    safeToNarrow: safeDocsTypesOnly,
+    mode: safeDocsTypesOnly ? 'selective-docs-types' : safeToRunFocusedNodeTests ? 'selective-focused-node-tests' : 'full-matrix',
+    safeToNarrow: safeDocsTypesOnly || safeToRunFocusedNodeTests,
+    safeToRunFocusedNodeTests,
+    focusedNodeTests,
+    replacedJobs: safeToRunFocusedNodeTests
+      ? [{ job: 'node', replacement: 'focused-node', reason: 'All changed paths and mapped tests are isolated test/util Node test files; the focused job runs them on Node 18, 20, 22 and 24.' }]
+      : [],
     changedFiles: decisions.map(item => item.file).sort(),
     selectedJobs,
     executionJobs,
