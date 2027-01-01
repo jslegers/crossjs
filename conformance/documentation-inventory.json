@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 240,
-  "owned_count": 225,
+  "candidate_count": 241,
+  "owned_count": 226,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -943,6 +943,13 @@
       "path": "docs/EARTH-ROADMAP.md",
       "owners": [
         "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
       ],
       "disposition": "owned"
     },
