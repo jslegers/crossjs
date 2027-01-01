@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:20:00.000Z",
+  "updated_at": "2027-01-01T17:25:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1466,8 +1466,8 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-hist001-20270101",
         "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T17:20:00.000Z",
-        "expires_at": "2027-01-01T18:50:00.000Z",
+        "heartbeat_at": "2027-01-01T17:25:00.000Z",
+        "expires_at": "2027-01-01T18:55:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
@@ -1492,7 +1492,7 @@
           "conformance/history/commit-history-dev-after-main-2027-01-01.json",
           "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
         ],
-        "verification": "Project history workflow run 53170800141 passed archive/generated-document validation and focused tests on branch head 1fcf162abe4fe455a16bee1905273f3a7dbff41d. The architecture layer audit also passed on that head (run 53170800042). The main archive contains 4,328 unique commits; the captured development delta contains 79 non-overlapping commits (4,407 known unique commits at that checkpoint); all 197 PR records, 26 decision-log snapshot records and ten audit-catalog records validate. The development archive intentionally excludes its own creation commit and subsequent commits; other branches, tags, releases and remaining PR discussions are not yet certified complete."
+        "verification": "Project history workflow run 53170996359 passed both archive/generated-document validation and focused tests on head d4f53b4670ef2106004239594b0775206e9a9417, including the 4,328-record main baseline, 79-record development delta, 197 PR records, legacy decision/audit snapshots, cross-references and generated Markdown drift. Earlier project-history run 53170661118 also passed. Full CI/API checks and complete all-branch archival remain separate outstanding work."
       }
     }
   ]
