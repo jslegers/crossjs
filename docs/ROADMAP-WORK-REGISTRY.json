@@ -1592,7 +1592,8 @@
         "test/scripts/documentation-inventory.test.cjs",
         "conformance/documentation-inventory.json",
         "docs/DOCUMENTATION-INVENTORY.md",
-        "conformance/documentation-registry.json"
+        "conformance/documentation-registry.json",
+        "docs/DOCUMENTATION-ARCHITECTURE.md"
       ],
       "acceptance": [
         "Capture complete repository commit metadata and full commit messages with stable SHA references and pagination/completeness evidence.",
@@ -1608,15 +1609,15 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-hist001-20270101",
         "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T19:09:00Z",
-        "expires_at": "2027-01-01T19:39:00Z",
+        "heartbeat_at": "2027-01-01T19:21:30Z",
+        "expires_at": "2027-01-01T19:51:30Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. All 103 repository issue comments and the complete current PR review inventory are archived: one inline review comment, one submitted review and one review thread (PR #120). Submitted-review endpoints were checked for all 197 PRs. Commit-level provenance maps 21 exact source commits across 13 of 16 curated decisions. Remaining work includes the full thematic review of 4,681 messages, broader source/test linkage and future history refreshes. Extended HIST-001's non-overlapping documentation-validation scope to fix a CI-discovered inventory defect: generated `dist/` build outputs were incorrectly treated as authored documentation. The candidate scanner now excludes generated distribution trees, with regression tests; the generated inventory remains focused on canonical repository sources. Expanded the documentation-ownership sub-scope to register the new ARCH-MIG-002 RAPIDS research publication under the existing compatibility-guidance owner, preventing unowned research artifacts without taking ownership of the other agent's content.",
+        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. The global discussion archive captures 112 repository issue comments; the curated five-PR set contains 97 comments. Submitted-review endpoints were checked for all 197 PRs; one inline review comment, one submitted review and one review thread were found on PR #120. Commit provenance maps 21 exact source commits across 13 of 16 curated decisions. Documentation ownership inventory now covers 206 artifacts (189 owned, 17 policy-excluded, zero unowned); generated dist output is excluded from authored-document discovery, and the RAPIDS research publication has a dedicated DOC-RAPIDS-001 owner.",
         "changed_paths": [
           "README.md",
           "docs/RESEARCH-INDEX.md",
@@ -1634,7 +1635,7 @@
           "conformance/history/commit-history-dev-after-main-2027-01-01.json",
           "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
         ],
-        "verification": "Project history workflow run 53183818894 passed archive validation, generated-document drift check and focused tests on commit ba9f4801527347d5b05b4ed95a07c625af4e15f0. The validator enforces: main/development commit counts; development captured-tip, pagination, first-parent continuity and baseline boundary; repository-ref counts; global discussion collection counts and unique IDs; a review endpoint record for every one of 197 PRs; exact submitted-review/thread counts; and decision commit evidence membership in the captured commit archives. Full CI/API verification for the final shared-branch head remains separate."
+        "verification": "On commit d6040faaf1f3db7b2e7b587817b64620fb0dfcce, project-history documentation (run 53186624219), documentation architecture integrity (run 53186624078), architecture layer audit (run 53186624232) and API accuracy including Chromium/Firefox/WebKit parity (run 53186624114) passed. Full CI (run 53186624145) completed with four Node jobs failing only `interoperability matrix distinguishes adapter kinds from maturity` for `rapidsai-node`; all other 11 jobs passed. The RAPIDS profile's five interoperability identifiers do not match the test's four-item allowed-kind vocabulary; this is assigned to the parallel compatibility workstream and has been reported on PR #197. HIST-001's own project-history, generated-doc and documentation-inventory checks pass."
       }
     },
     {
