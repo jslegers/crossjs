@@ -86,6 +86,9 @@ test('specifier classification distinguishes optional packages, builtins and pac
   const pkg = { dependencies: { required: '1' }, optionalDependencies: { optional: '1' } };
   const files = new Set();
   assert.equal(classifySpecifier('src/a.cjs', 'node:fs', files, pkg).status, 'builtin');
+  assert.equal(classifySpecifier('src/a.cjs', 'fs', files, pkg).status, 'builtin');
+  assert.equal(classifySpecifier('src/a.cjs', 'path', files, pkg).status, 'builtin');
+  assert.equal(classifySpecifier('src/a.cjs', 'crossjs/util/storage', files, { ...pkg, name: 'crossjs' }).status, 'package-self-reference');
   assert.equal(classifySpecifier('src/a.cjs', 'optional/subpath', files, pkg).status, 'optional-package');
   assert.equal(classifySpecifier('src/a.cjs', 'required', files, pkg).status, 'dependency');
   assert.equal(classifySpecifier('src/a.cjs', '#internal', files, pkg).status, 'package-import-map');
@@ -132,4 +135,42 @@ test('graph records generated, vendor, platform and computed boundaries', () => 
   assert.ok(graph.unresolved.some(site => site.kind === 'computed-require'));
   assert.equal(graph.files.find(file => file.path === 'src/util/vendor/v.cjs').generated, true);
   assert.match(renderMarkdown(graph), /Interpretation limits/);
+});
+
+test('external package edges are separated from builtins and self references by source role',()=>{
+  const files=['src/runtime.cjs','src/generated-output.mjs','test/example.test.cjs','vendor/lib/index.js','scripts/build.cjs'];
+  const sources=new Map([
+    ['src/runtime.cjs',"require('lodash'); require('esbuild'); require('node:fs'); require('crossjs/util/storage'); require('path');"],
+    ['src/generated-output.mjs',"// GENERATED from a source template. Do not edit.\\nrequire('lodash');"],
+    ['test/example.test.cjs',"require('proof');"],
+    ['vendor/lib/index.js',"require('lodash');"],
+    ['scripts/build.cjs',"require('esbuild');"]
+  ]);
+  const metafile={inputs:{
+    'src/runtime.cjs':{imports:[
+      {path:'lodash',kind:'require-call'},{path:'esbuild',kind:'require-call'},
+      {path:'node:fs',kind:'require-call'},{path:'crossjs/util/storage',kind:'require-call'},
+      {path:'path',kind:'require-call'}]},
+    'src/generated-output.mjs':{imports:[{path:'lodash',kind:'require-call'}]},
+    'test/example.test.cjs':{imports:[{path:'proof',kind:'require-call'}]},
+    'vendor/lib/index.js':{imports:[{path:'lodash',kind:'require-call'}]},
+    'scripts/build.cjs':{imports:[{path:'esbuild',kind:'require-call'}]}
+  }};
+  const graph=buildGraph({files,metafile,sources,packageJson:{
+    name:'crossjs',dependencies:{lodash:'1'},devDependencies:{esbuild:'1',proof:'1'},
+    optionalDependencies:{},peerDependencies:{}
+  }});
+  assert.equal(graph.externalPackageEdges.length,5);
+  assert.equal(graph.externalPackageSummary.bySourceRole.runtime,2);
+  assert.equal(graph.externalPackageSummary.bySourceRole['generated-runtime'],1);
+  assert.equal(graph.externalPackageSummary.bySourceRole.test,1);
+  assert.equal(graph.externalPackageSummary.bySourceRole['vendor-staging'],1);
+  assert.equal(graph.externalPackageSummary.bySourceRole['build-tooling'],1);
+  assert.equal(graph.runtimeDevDependencyLeakCandidates.length,1);
+  assert.equal(graph.packageSelfReferences.length,1);
+  assert.equal(graph.builtinEdges.length,2);
+  assert.ok(graph.externalPackageEdges.every(edge=>edge.category==='package'&&edge.external));
+  assert.equal(graph.files.find(x=>x.path==='src/generated-output.mjs').sourceRole,'generated-runtime');
+  assert.equal(graph.cycles.length,0);
+  assert.match(renderMarkdown(graph),/External package imports by source role/);
 });
