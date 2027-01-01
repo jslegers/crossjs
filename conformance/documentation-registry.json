@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:35:00.000Z",
+  "updated_at": "2027-01-01T20:12:00.000Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -637,6 +637,25 @@
         "npm run audit:dependency-graph"
       ],
       "notes": "First-draft ownership contracts. It does not authorize source relocation, package splitting or a breaking API change; MID-001 through MID-005 require top-down/bottom-up reconciliation."
+    },
+    {
+      "id": "DOC-RAPIDS-001",
+      "title": "RAPIDS engineering and portable ecosystem research",
+      "authority": "human_authored_with_machine_references",
+      "source_paths": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+        "conformance/architecture-migration-plan.json"
+      ],
+      "output_paths": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md"
+      ],
+      "generator": "Evidence-backed research synthesis; roadmap milestones are machine-readable in conformance/architecture-migration-plan.json",
+      "update_trigger": "Update when upstream RAPIDS workflow, documentation, memory or GPU portability evidence changes, or when accepted roadmap milestones progress.",
+      "validation": [
+        "Documentation inventory coverage",
+        "Documentation architecture integrity workflow"
+      ],
+      "notes": "Research first draft. Upstream versions, exact commits, platform matrices and per-component licensing must be pinned before implementation; Copilot session folder not present at review time."
     }
   ],
   "known_gaps": [
