@@ -39,7 +39,7 @@ function globToRegExp(pattern) {
       else out += '.*';
     } else if (c === '*') out += '[^/]*';
     else if (c === '?') out += '[^/]';
-    else out += c.replace(/[|\\{}()[\]^$+?.]/g, '\\\\$&');
+    else out += c.replace(/[|\\{}()[\]^$+?.]/g, '\\$&');
   }
   return new RegExp(out + '$');
 }
