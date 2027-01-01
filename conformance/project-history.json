@@ -44,7 +44,12 @@
         "labels",
         "URL"
       ],
-      "limitation": "PR descriptions are archived; full discussion timelines are captured only for selected key PRs in key-pull-request-discussions.json. Other review threads and comments remain to be inventoried."
+      "limitation": "PR descriptions are archived; full discussion timelines are captured only for selected key PRs in key-pull-request-discussions.json. Other review threads and comments remain to be inventoried.",
+      "status_counts": {
+        "merged": 0,
+        "open": 1,
+        "closed_unmerged": 0
+      }
     },
     "key_discussions": {
       "file": "conformance/history/key-pull-request-discussions.json",
@@ -74,6 +79,91 @@
         "conformance/module-architecture.json"
       ],
       "note": "These artifacts represent different points in the project's evolution. Their current content must be distinguished from historical snapshots and prior states."
+    },
+    "commit_analysis": {
+      "unique_commit_records": 4328,
+      "subject_prefix_counts": {
+        "other": 416,
+        "docs": 991,
+        "chore": 59,
+        "fix": 547,
+        "test": 667,
+        "perf": 17,
+        "build": 402,
+        "feat": 610,
+        "types": 160,
+        "ci": 90,
+        "refactor": 127,
+        "roadmap": 5,
+        "audit": 4,
+        "merge": 7,
+        "revert": 1,
+        "conformance": 1,
+        "rebase": 14,
+        "bench": 8,
+        "vendor": 71,
+        "compat": 2,
+        "api": 1,
+        "meta": 2,
+        "web": 106,
+        "deps": 4,
+        "webgpu": 6,
+        "undici": 1,
+        "examples": 1,
+        "report": 8
+      },
+      "keyword_incidence": {
+        "docs": 1058,
+        "test": 831,
+        "fix": 680,
+        "feat": 788,
+        "build": 450,
+        "audit": 125,
+        "architecture": 53,
+        "roadmap": 71,
+        "strategy": 27,
+        "contract": 141,
+        "traceability": 63,
+        "quality": 44,
+        "research": 13,
+        "vendor": 246,
+        "compatibility": 348,
+        "node": 821,
+        "web": 429,
+        "data": 212,
+        "numpy": 23,
+        "pandas": 21,
+        "arrow": 77,
+        "geospatial": 16,
+        "benchmark": 7,
+        "typescript": 83,
+        "ecmascript": 41,
+        "buffer": 72,
+        "series": 56,
+        "tensor": 93,
+        "runtime": 274,
+        "coverage": 135
+      },
+      "git_author_identity_counts": {
+        "John Slegers": 4327,
+        "github-actions[bot]": 1
+      },
+      "attribution_warning": "All but one captured commit record use the same recorded Git author name. This is Git metadata only and must not be interpreted as proof that the maintainer personally authored every change or that AI-agent authorship can be inferred."
+    },
+    "existing_decision_log": {
+      "file": "docs/DECISION-LOG.json",
+      "records": 26,
+      "status_counts": {
+        "proposed": 15,
+        "trial": 10,
+        "accepted": 1
+      },
+      "note": "Existing decision log is preserved as a separate source pending a deliberate consolidation/migration. It must not be silently replaced by the historical synthesis registry."
+    },
+    "audit_catalog": {
+      "file": "conformance/audit-catalog.json",
+      "audits": 10,
+      "note": "The audit catalog records audit scope and does-not-prove boundaries; it is a key source for the research methodology."
     }
   },
   "interpretation_policy": {
