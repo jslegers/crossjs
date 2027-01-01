@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 199,
-  "owned_count": 182,
+  "candidate_count": 201,
+  "owned_count": 184,
   "excluded_count": 17,
   "unowned_count": 0,
   "records": [
@@ -466,6 +466,14 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/sci-001-scientific-computing-audit.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-SCI-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/strategy-records.schema.json",
       "owners": [
         "DOC-STANDARDS-001"
@@ -650,14 +658,16 @@
     {
       "path": "docs/DATA-001-DTYPE-AUDIT.md",
       "owners": [
-        "DOC-AUDIT-001"
+        "DOC-AUDIT-001",
+        "DOC-SCI-001"
       ],
       "disposition": "owned"
     },
     {
       "path": "docs/DATA-002-SHAPE-INDEXING-AUDIT.md",
       "owners": [
-        "DOC-AUDIT-001"
+        "DOC-AUDIT-001",
+        "DOC-SCI-001"
       ],
       "disposition": "owned"
     },
@@ -904,6 +914,13 @@
       "path": "docs/ROADMAP-WORKFLOW.md",
       "owners": [
         "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md",
+      "owners": [
+        "DOC-SCI-001"
       ],
       "disposition": "owned"
     },
