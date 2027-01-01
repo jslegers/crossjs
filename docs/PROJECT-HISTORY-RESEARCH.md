@@ -599,7 +599,7 @@ The four-layer architecture (data/memory, numerical compute, ML interoperability
 
 ## 10. Research limitations and confidence
 
-- The main-branch commit archive is complete for the captured 4,328-record baseline. A 342-record development-branch delta is captured through the recorded tip, but its own archive-creation commit and later commits are not included. Other branches, tags and releases are not yet archived.
+- The main-branch commit archive is complete for the captured 4,328-record baseline. A 342-record development-branch delta is captured through 3803fa60bb6a0887949afb2296fd96a1dab4bde9 (2027-01-01T18:34:45Z); its own archive-creation commit and later commits are not included. Other branches, tags and releases are not yet archived.
 - All 197 PR descriptions are archived; complete discussion timelines are currently captured only for selected PRs #196, #195, #193, #155 and #197.
 - Historical phases are a first-pass synthesis. Commit-level attribution and decision mapping remain to be completed.
 - A merged PR proves integration, not that every proposal in its body became a permanent architectural rule.
