@@ -431,11 +431,17 @@
       "source_paths": [
         ".github/workflows/**",
         ".github/ai-development-policy.json",
-        "AGENTS.md"
+        "AGENTS.md",
+        ".github/workflows/ci-failure-queue.yml",
+        "conformance/ci/failure-queue.json",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        ".github/prompts/ci-failure-diagnosis.prompt.yml",
+        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md"
       ],
       "output_paths": [
         "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
-        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md"
+        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
+        "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md"
       ],
       "generator": null,
       "validation": [
