@@ -77,14 +77,14 @@ test('graph records generated, vendor, platform and computed boundaries', () => 
   const sources = new Map([
     ['src/web/a.js', "require('../node/b.cjs');"],
     ['src/node/b.cjs', "require('../web/a.js');"],
-    ['src/util/bridge.cjs', "require('./vendor/v.cjs');"],
+    ['src/util/bridge.cjs', "require('./vendor/v.cjs'); require('../web/a.js');"],
     ['src/util/vendor/v.cjs', '// GENERATED from vendor source\nmodule.exports = {};'],
     ['src/util/io/bridge.cjs', "require('./gltf/index.cjs'); require(loaderName);"]
   ]);
   const metafile = { inputs: {
     'src/web/a.js': { imports: [{ path: '../node/b.cjs', kind: 'require-call' }] },
     'src/node/b.cjs': { imports: [{ path: '../web/a.js', kind: 'require-call' }] },
-    'src/util/bridge.cjs': { imports: [{ path: './vendor/v.cjs', kind: 'require-call' }] },
+    'src/util/bridge.cjs': { imports: [{ path: './vendor/v.cjs', kind: 'require-call' }, { path: '../web/a.js', kind: 'require-call' }] },
     'src/util/io/bridge.cjs': { imports: [{ path: './gltf/index.cjs', kind: 'require-call' }] }
   } };
   const graph = buildGraph({ files, metafile, sources,
