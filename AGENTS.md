@@ -20,6 +20,12 @@ Work AI-first: inspect, plan, implement, test, self-correct, and report. Do not 
 - Do not commit directly to `main`. Follow the emergency-hotfix exception in `CONTRIBUTING.md` only when explicitly authorized by the maintainer.
 - Do not merge, publish, deploy, release, change repository settings, or alter secrets/permissions unless explicitly authorized and the required tool permissions are available.
 
+## Draft-first incremental design and decision traceability
+
+Prefer a working, testable draft followed by iterative refinement over exhaustive speculative pre-design. Establish the minimum observable contract, safety boundaries and acceptance criteria needed for a meaningful first implementation. Let tests, real workloads, interoperability experiments and benchmarks refine provisional assumptions; do not use draft-first as permission for undocumented behavior or skipped safety analysis.
+
+Record consequential decisions in docs/DECISION-LOG.md and docs/DECISION-LOG.json with stable IDs, motivation, alternatives, evidence, status, consequences and revisit triggers. Keep both records synchronized. Draft choices are provisional and may change when implementation evidence warrants it. Follow docs/STRATEGY-EXECUTION-PROTOCOL.md for workstreams A–F.
+
 ## Task contract and Definition of Done
 
 For each task, establish a written task specification before implementation. Use `.github/ai-development-policy.json` as the machine-readable source of required fields and completion gates.
