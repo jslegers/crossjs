@@ -215,4 +215,4 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 - Verification for this milestone is pending exact-head CI. No focused-runner or workflow success is claimed until that run completes.
 
 
-**Planner safety correction:** Removed the extension-only Markdown shortcut from both path classification and selective docs/type eligibility. Only files under `docs/` and explicitly recognized root documentation files qualify for the docs-only path; Markdown files under source or other paths now fail closed. Added a regression test for `src/util/README.md`.
+**Planner safety correction:** Removed the extension-only Markdown shortcut from both path classification and selective docs/type eligibility. Only files under `docs/` and explicitly recognized root documentation files (extensionless or `.md`) qualify for the docs-only path; source-path Markdown and root lookalikes such as `README.cjs` fail closed. Added regression tests for both cases.
