@@ -696,6 +696,31 @@
       "revisit_when": [
         "The maintainer approves a new cross-ecosystem interoperability classification with a clear semantic definition and corresponding schema/test update."
       ]
+    },
+    {
+      "id": "DEC-CI-LEDGER-001",
+      "title": "Check out the repository before generating the CI test-run ledger",
+      "status": "accepted",
+      "decision": "The test-ledger job checks out the repository before generating reports/test-run-ledger.json, then passes that generated file to the dependency-complete gate and uploads the same file as an artifact.",
+      "motivation": "actions/checkout cleans the working tree. Generating an untracked ledger before checkout allows checkout to delete it, leaving the gate with a missing file. Checkout-first ordering guarantees the ledger is created in the job workspace after cleanup and is the exact file validated and published.",
+      "alternatives": [
+        "Generate the ledger before checkout and attempt to preserve it across checkout cleanup",
+        "Generate the ledger in a separate job and transfer it as an artifact",
+        "Check out first, generate once, validate and upload the same ledger file"
+      ],
+      "evidence": [
+        ".github/workflows/ci.yml",
+        "CI workflow run 53205207144, ledger job 164762568403",
+        "Ledger artifact 18428126215 (test-run-ledger-53205207144-1)"
+      ],
+      "consequences": [
+        "The checkout step cannot remove the generated ledger.",
+        "The dependency-complete gate and artifact upload consume the same reports/test-run-ledger.json file.",
+        "A successful gate and artifact upload provide direct evidence that ledger generation and ordering are correct."
+      ],
+      "revisit_when": [
+        "The ledger moves to a dedicated producer job or the CI workspace lifecycle changes."
+      ]
     }
   ]
 }
