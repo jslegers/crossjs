@@ -111,13 +111,15 @@ export type EarthLayerContent =
   | { readonly kind: 'features'; readonly source: EarthFeatureSource }
   | { readonly kind: 'raster'; readonly source: EarthRasterSource }
   | { readonly kind: 'elevation'; readonly source: EarthElevationSource }
-  | { readonly kind: 'tiles'; readonly source: EarthTileSource };
+  | { readonly kind: 'tiles'; readonly source: EarthTileSource }
+  | { readonly kind: 'scene-tiles'; readonly source: EarthSceneTileSource }
+  | { readonly kind: 'point-cloud'; readonly source: EarthPointCloudSource };
 export interface EarthLayerDescriptor { readonly id: EarthLayerId; readonly title: string; readonly visibleByDefault: boolean; readonly content: EarthLayerContent; readonly attribution?: readonly EarthAttribution[]; }
 export interface EarthLayerState { readonly id: EarthLayerId; readonly visible: boolean; readonly opacity: number; readonly order: number; }
 export interface EarthLayerCollection { list(options?: EarthPageRequest): Promise<EarthPage<EarthLayerDescriptor>>; get(id: EarthLayerId): Promise<EarthLayerDescriptor | undefined>; }
 export interface EarthDataCatalog { list(options?: EarthPageRequest): Promise<EarthPage<EarthResourceMetadata>>; get(id: EarthResourceId, options?: { readonly signal?: AbortSignal }): Promise<EarthResourceMetadata | undefined>; }
 
-export type EarthServiceBindingKind = 'features' | 'raster' | 'elevation' | 'tiles' | 'metadata';
+export type EarthServiceBindingKind = 'features' | 'raster' | 'elevation' | 'tiles' | 'scene-tiles' | 'point-cloud' | 'metadata';
 export interface EarthServiceBinding { readonly kind: EarthServiceBindingKind; readonly resourceId: EarthResourceId; readonly mediaTypes: readonly string[]; readonly links: readonly EarthResourceLink[]; }
 export interface EarthServiceDescription extends EarthResourceMetadata { readonly bindings: readonly EarthServiceBinding[]; readonly conformsTo: readonly string[]; }
 /** Optional protocol bridge; deliberately excludes server deployment and administration. */
@@ -128,6 +130,8 @@ export interface EarthDataProvider {
   openRasterSource?(binding: EarthServiceBinding): Promise<EarthRasterSource>;
   openElevationSource?(binding: EarthServiceBinding): Promise<EarthElevationSource>;
   openTileSource?(binding: EarthServiceBinding): Promise<EarthTileSource>;
+  openSceneTileSource?(binding: EarthServiceBinding): Promise<EarthSceneTileSource>;
+  openPointCloudSource?(binding: EarthServiceBinding): Promise<EarthPointCloudSource>;
 }
 
 /** Portable spatial volume variants for streamed scene content. */
