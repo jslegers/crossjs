@@ -1603,15 +1603,15 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-hist001-20270101",
         "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T18:47:30Z",
-        "expires_at": "2027-01-01T19:17:30Z",
+        "heartbeat_at": "2027-01-01T18:54:52Z",
+        "expires_at": "2027-01-01T19:24:52Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. All 103 repository issue comments, one inline review comment, one submitted review and one review thread are archived; 88 comments are also retained in the curated five-PR discussion set. Review/thread endpoints were checked for nine PRs; 188 PRs remain unqueried. Commit-level provenance has been added for 21 source commits across 13 of 16 curated decisions. Generated docs and focused tests passed on the latest HIST-001 validation checkpoint.",
+        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. All 103 repository issue comments and the complete current PR review inventory are archived: one inline review comment, one submitted review and one review thread (PR #120). Submitted-review endpoints were checked for all 197 PRs. Commit-level provenance maps 21 exact source commits across 13 of 16 curated decisions. Remaining work includes the full thematic review of 4,681 messages, broader source/test linkage and future history refreshes.",
         "changed_paths": [
           "README.md",
           "docs/RESEARCH-INDEX.md",
@@ -1629,7 +1629,7 @@
           "conformance/history/commit-history-dev-after-main-2027-01-01.json",
           "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
         ],
-        "verification": "Project history workflow run 53182930145 passed archive validation, generated-document drift check and focused tests on commit 6add589f67b1262d51a266fbda9117cad5880f85. The validator checks main/development commit counts, development captured-tip and pagination evidence, first-parent continuity, baseline boundary, repository-ref inventory, discussion archive counts/unique IDs, decision references and commit evidence presence in the captured commit archives. Full CI/API verification for the final shared-branch head remains separate."
+        "verification": "Project history workflow run 53183818894 passed archive validation, generated-document drift check and focused tests on commit ba9f4801527347d5b05b4ed95a07c625af4e15f0. The validator enforces: main/development commit counts; development captured-tip, pagination, first-parent continuity and baseline boundary; repository-ref counts; global discussion collection counts and unique IDs; a review endpoint record for every one of 197 PRs; exact submitted-review/thread counts; and decision commit evidence membership in the captured commit archives. Full CI/API verification for the final shared-branch head remains separate."
       }
     },
     {
