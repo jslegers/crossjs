@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 import { createMemoryStoragePersist, createFileStorage, installStorage } from '../../src/web/storage-persist.js';
-import { createSerialWriteQueue } from '../../src/web/storage-write-queue.js';
+import { createSerialWriteQueue } from '../../src/web/internal/storage-write-queue.js';
 import { createBlob, createFile, createFileReader, installBlob } from '../../src/web/blob.js';
 import { getFetch, createFetchAdapter, resolveFetch, resolveFetchWithHeaders } from '../../src/web/fetch.js';
 import { wasmSupport, getWebAssembly, compileWasm, instantiateWasm, instantiateStreaming, createWasiContext } from '../../src/web/wasm.js';
