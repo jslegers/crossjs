@@ -64,7 +64,7 @@ test('loadRealDOM is lazy and supports an injected importer', async () => {
     }
   });
   assert.equal(loaded, module);
-  assert.match(requested, /vendor\/node_modules\/@webqit\/realdom\/src\/index\.js$/);
+  assert.equal(requested, './vendor/@webqit/realdom/src/index.js');
 });
 
 test('installRealDOM loads the source-internalized package without patching host prototypes', async () => {
