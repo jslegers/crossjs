@@ -21,6 +21,20 @@ function validateSnapshot(data) {
   if (commits.length !== data.history.capture.commit_history.total_records) errors.push('Commit archive count mismatch.');
   const devCommits = data.developmentArchive.records || [];
   if (devCommits.length !== data.history.capture.development_branch_delta.total_records) errors.push('Development branch delta count mismatch.');
+  if (devCommits.length) {
+    const source = data.developmentArchive.source || {};
+    const completeness = source.completeness || {};
+    if (source.captured_ref_sha !== devCommits[0].sha) errors.push('Development archive captured tip does not match its first record.');
+    if (completeness.complete_through_captured_tip !== true) errors.push('Development archive is not marked complete through its captured tip.');
+    if (completeness.records !== devCommits.length) errors.push('Development archive completeness record count mismatch.');
+    if (completeness.unique_shas !== new Set(devCommits.map((x) => x.sha)).size) errors.push('Development archive unique SHA count mismatch.');
+    if (completeness.parent_chain_contiguous !== true) errors.push('Development archive parent chain is not verified.');
+    if (!source.pages || !Number.isInteger(source.pages.first) || !Number.isInteger(source.pages.last) || !Number.isInteger(source.pages.per_page)) errors.push('Development archive pagination evidence is incomplete.');
+    for (let i = 0; i < devCommits.length - 1; i++) {
+      if (!(devCommits[i].parents || []).includes(devCommits[i + 1].sha)) errors.push('Development archive parent-chain break at ' + devCommits[i].sha);
+    }
+    if (!source.base_commit || !(devCommits[devCommits.length - 1].parents || []).includes(source.base_commit)) errors.push('Development archive does not terminate at its declared baseline.');
+  }
   const mainShas = new Set(commits.map((x) => x.sha));
   for (const x of devCommits) {
     if (mainShas.has(x.sha)) errors.push('Development delta duplicates main commit: ' + x.sha);
