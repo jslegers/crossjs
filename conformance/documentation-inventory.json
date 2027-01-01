@@ -1,0 +1,913 @@
+{
+  "schema_version": 1,
+  "generated_from": "conformance/documentation-registry.json",
+  "candidate_count": 123,
+  "owned_count": 121,
+  "excluded_count": 2,
+  "unowned_count": 0,
+  "records": [
+    {
+      "path": ".github/ai-development-policy.json",
+      "owners": [
+        "DOC-AI-GUIDANCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/prompts/ci-failure-diagnosis.prompt.yml",
+      "owners": [
+        "DOC-AI-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/prompts/pr-review.prompt.yml",
+      "owners": [
+        "DOC-AI-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/api-accuracy.yml",
+      "owners": [
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/architecture-audit.yml",
+      "owners": [
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "owners": [
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/development-lane.yml",
+      "owners": [
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/documentation-governance.yml",
+      "owners": [
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/native-canvas.yml",
+      "owners": [
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/project-history.yml",
+      "owners": [
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/wpt-full.yml",
+      "owners": [
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "owners": [
+        "DOC-CHANGELOG-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "owners": [
+        "DOC-PROJECT-GUIDES-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "FEATURES.md",
+      "owners": [
+        "DOC-PROJECT-GUIDES-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "README.md",
+      "owners": [
+        "DOC-README-001",
+        "DOC-PROJECT-GUIDES-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/README.md",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/ai-development-research.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-AI-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/api-test-map.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/architecture-migration-plan.json",
+      "owners": [
+        "DOC-ARCHMIG-001",
+        "DOC-STANDARDS-001",
+        "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/audit-catalog.json",
+      "owners": [
+        "DOC-AUDIT-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/compatibility-targets.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/core-architecture.json",
+      "owners": [
+        "DOC-ARCH-001",
+        "DOC-STANDARDS-001",
+        "DOC-README-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/data-001-dtype-audit.json",
+      "owners": [
+        "DOC-AUDIT-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/data-002-shape-indexing-audit.json",
+      "owners": [
+        "DOC-AUDIT-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/data-003-memory-ownership-audit.json",
+      "owners": [
+        "DOC-AUDIT-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/data-004-null-semantics-audit.json",
+      "owners": [
+        "DOC-AUDIT-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/data-005-temporal-audit.json",
+      "owners": [
+        "DOC-AUDIT-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/documentation-inventory.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-GOV-002"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/documentation-registry.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-RESEARCH-INDEX-001",
+        "DOC-GOV-001",
+        "DOC-GOV-002"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/ecosystem-evidence.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/ecosystem-landscape.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/geospatial-compatibility-targets.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/history/audit-catalog-snapshot-2027-01-01.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/history/commit-history-dev-after-main-2027-01-01.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/history/commit-history-main-001.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/history/commit-history-main-002.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/history/commit-history-main-003.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/history/decision-log-snapshot-2027-01-01.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/history/key-pull-request-discussions.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/history/pull-request-history.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/impact-history.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/implementation-audit-plan.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/interoperability-ecosystems.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/luciad-api-inventory.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/luciad-api-symbol-inventory.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/ml-001-tensor-compute-audit.json",
+      "owners": [
+        "DOC-AUDIT-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/module-architecture.json",
+      "owners": [
+        "DOC-ARCHMIG-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/numeric-casting/reference-fixtures.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/pandas-series-alignment/reference-fixtures.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/project-decisions.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/project-history.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/public-api-overrides.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/representation-evaluations.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/strategy-records.schema.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/suites.lock.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/tensor-interchange/README.md",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/tensor-interchange/reference-fixtures.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/thresholds.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/v1-scope-candidates.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/web-platform-inventory.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/AI-DEVELOPMENT.md",
+      "owners": [
+        "DOC-AI-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md",
+      "owners": [
+        "DOC-AI-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ALMOSTNODE-COMPATIBILITY.md",
+      "owners": [
+        "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+      "owners": [
+        "DOC-API-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/API.md",
+      "owners": [
+        "DOC-API-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ARCHITECTURE-EVOLUTION-HISTORY.md",
+      "owners": [
+        "DOC-HIST-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
+      "owners": [
+        "DOC-ARCHMIG-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+      "owners": [
+        "DOC-ARCHMIG-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ARROW-INTEROPERABILITY.md",
+      "owners": [
+        "DOC-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/AUDIT-AND-TESTING-STRATEGY.md",
+      "owners": [
+        "DOC-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+      "owners": [
+        "DOC-ROADMAP-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/CHATGPT-CORE-ARCHITECTURE.md",
+      "owners": [
+        "DOC-AI-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+      "owners": [
+        "DOC-ROADMAP-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/CHATGPT-QUALITY-FRAMEWORK.md",
+      "owners": [
+        "DOC-AI-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/COMPONENTS.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/CONTRACT-DESIGN-PROCEDURE.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/CORE-ARCHITECTURE.md",
+      "owners": [
+        "DOC-ARCH-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/CRYPTO.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DATA-001-DTYPE-AUDIT.md",
+      "owners": [
+        "DOC-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DATA-002-SHAPE-INDEXING-AUDIT.md",
+      "owners": [
+        "DOC-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DATA-003-MEMORY-OWNERSHIP-AUDIT.md",
+      "owners": [
+        "DOC-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DATA-004-NULL-MISSING-NAN-AUDIT.md",
+      "owners": [
+        "DOC-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DATA-005-TEMPORAL-AUDIT.md",
+      "owners": [
+        "DOC-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DATA-MEMORY-CONTRACT.md",
+      "owners": [
+        "DOC-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DECISION-LOG.json",
+      "owners": [
+        "DOC-DECISION-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DECISION-LOG.md",
+      "owners": [
+        "DOC-DECISION-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
+      "owners": [
+        "DOC-ARCHMIG-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DESIGN-DECISION-REFERENCE.md",
+      "owners": [
+        "DOC-HIST-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DOCUMENTATION-ARCHITECTURE.md",
+      "owners": [
+        "DOC-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DOCUMENTATION-INVENTORY.md",
+      "owners": [
+        "DOC-GOV-002"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ECMASCRIPT-COMPATIBILITY.md",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+      "owners": [
+        "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ECOSYSTEM-RESEARCH-BASELINE.md",
+      "owners": [
+        "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ES-SHIMS.md",
+      "owners": [
+        "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EXAMPLES.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+      "owners": [
+        "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
+      "owners": [
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/HISTORICAL-RESEARCH-METHODOLOGY.md",
+      "owners": [
+        "DOC-HIST-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
+      "owners": [
+        "DOC-ARCHMIG-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/IMPLEMENTATION-INVENTORY.md",
+      "owners": [
+        "DOC-API-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/LIMITATIONS.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ML-001-TENSOR-COMPUTE-AUDIT.md",
+      "owners": [
+        "DOC-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/NODE-COMPATIBILITY.md",
+      "owners": [
+        "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/PACKAGE-RUNTIME-CONTRACTS.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/PERFORMANCE.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/PROJECT-HISTORY-RESEARCH.md",
+      "owners": [
+        "DOC-HIST-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/QUALITY-ROADMAP.md",
+      "owners": [
+        "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/REPORTS.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/RESEARCH-INDEX.md",
+      "owners": [
+        "DOC-RESEARCH-INDEX-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ROADMAP-WORK-REGISTRY.json",
+      "owners": [
+        "DOC-ROADMAP-001",
+        "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ROADMAP-WORKFLOW.md",
+      "owners": [
+        "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/SOURCE-LAYOUT.md",
+      "owners": [
+        "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/STRATEGY-EXECUTION-PROTOCOL.md",
+      "owners": [
+        "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/TEST-RUN-LEDGER.md",
+      "owners": [
+        "DOC-TESTEVIDENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md",
+      "owners": [
+        "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/UTIL-EXPANSION-ROADMAP.md",
+      "owners": [
+        "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/WEB-PLATFORM-COMPATIBILITY.md",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/internalization/protobufjs-gltf.md",
+      "owners": [
+        "DOC-ARCHMIG-001"
+      ],
+      "disposition": "owned"
+    }
+  ],
+  "exclusions": [
+    {
+      "path_pattern": "docs/*-API-COMPATIBILITY.md",
+      "reason": "Internal adapter-specific compatibility research is retained as implementation evidence but intentionally excluded from the public documentation inventory.",
+      "matched_count": 1
+    },
+    {
+      "path_pattern": "docs/*-API-SYMBOL-INVENTORY.md",
+      "reason": "Internal adapter-specific symbol inventories are retained as implementation evidence but intentionally excluded from the public documentation inventory.",
+      "matched_count": 1
+    }
+  ]
+}

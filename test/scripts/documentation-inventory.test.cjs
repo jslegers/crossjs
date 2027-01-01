@@ -11,20 +11,20 @@ test('every documentation-like artifact has one or more owners or an explicit po
   assert.ok(report.candidate_count>0);
   assert.equal(report.unowned_count,0);
   assert.equal(report.owned_count+report.excluded_count,report.candidate_count);
+  assert.ok(report.exclusions.every(x=>x.matched_count>0));
+  assert.ok(report.records.every(x=>x.disposition==='owned'));
 });
 test('new unowned documentation artifacts fail coverage validation',()=>{
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'crossjs-doc-inventory-'));
   try {
     fs.mkdirSync(path.join(temp,'docs'),{recursive:true});
     fs.mkdirSync(path.join(temp,'conformance'),{recursive:true});
-    fs.mkdirSync(path.join(temp,'scripts/docs'),{recursive:true});
     fs.writeFileSync(path.join(temp,'conformance/documentation-registry.json'),JSON.stringify({
       entries:[{id:'DOC-TEST',source_paths:['conformance/documentation-registry.json'],output_paths:['docs/owned.md']}],
       coverage_exclusions:[]
     }));
     fs.writeFileSync(path.join(temp,'docs/owned.md'),'owned');
     fs.writeFileSync(path.join(temp,'docs/unowned.md'),'unowned');
-    fs.writeFileSync(path.join(temp,'scripts/docs/generate-documentation-architecture.cjs'),'');
     assert.throws(()=>audit(temp),/Unowned documentation artifacts/);
   } finally { fs.rmSync(temp,{recursive:true,force:true}); }
 });

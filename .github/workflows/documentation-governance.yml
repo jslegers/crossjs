@@ -2,18 +2,30 @@ name: Documentation architecture integrity
 on:
   pull_request:
     paths:
-      - "conformance/documentation-registry.json"\n      - "conformance/documentation-inventory.json"
-      - "scripts/docs/generate-documentation-architecture.cjs"\n      - "scripts/docs/documentation-inventory.cjs"
-      - "docs/DOCUMENTATION-ARCHITECTURE.md"\n      - "docs/DOCUMENTATION-INVENTORY.md"
-      - "test/scripts/documentation-architecture.test.cjs"\n      - "test/scripts/documentation-inventory.test.cjs"
+      - "conformance/documentation-registry.json"
+      - "conformance/documentation-inventory.json"
+      - "conformance/documentation-inventory.json"
+      - "scripts/docs/generate-documentation-architecture.cjs"
+      - "scripts/docs/documentation-inventory.cjs"
+      - "scripts/docs/documentation-inventory.cjs"
+      - "docs/DOCUMENTATION-ARCHITECTURE.md"
+      - "docs/DOCUMENTATION-INVENTORY.md"
+      - "docs/DOCUMENTATION-INVENTORY.md"
+      - "test/scripts/documentation-architecture.test.cjs"
+      - "test/scripts/documentation-inventory.test.cjs"
+      - "test/scripts/documentation-inventory.test.cjs"
       - ".github/workflows/documentation-governance.yml"
   push:
     branches: [main, "dev/**"]
     paths:
-      - "conformance/documentation-registry.json"\n      - "conformance/documentation-inventory.json"
-      - "scripts/docs/generate-documentation-architecture.cjs"\n      - "scripts/docs/documentation-inventory.cjs"
-      - "docs/DOCUMENTATION-ARCHITECTURE.md"\n      - "docs/DOCUMENTATION-INVENTORY.md"
-      - "test/scripts/documentation-architecture.test.cjs"\n      - "test/scripts/documentation-inventory.test.cjs"
+      - "conformance/documentation-registry.json"
+      - "conformance/documentation-inventory.json"
+      - "scripts/docs/generate-documentation-architecture.cjs"
+      - "scripts/docs/documentation-inventory.cjs"
+      - "docs/DOCUMENTATION-ARCHITECTURE.md"
+      - "docs/DOCUMENTATION-INVENTORY.md"
+      - "test/scripts/documentation-architecture.test.cjs"
+      - "test/scripts/documentation-inventory.test.cjs"
       - ".github/workflows/documentation-governance.yml"
   workflow_dispatch:
 permissions:
@@ -33,5 +45,7 @@ jobs:
           node-version: "24"
       - name: Validate registry and generated publication
         run: node scripts/docs/generate-documentation-architecture.cjs --check
-      - name: Run documentation architecture tests
-        run: node --test test/scripts/documentation-architecture.test.cjs
+      - name: Verify repository-wide documentation inventory
+        run: node scripts/docs/documentation-inventory.cjs --check
+      - name: Run documentation governance tests
+        run: node --test test/scripts/documentation-architecture.test.cjs test/scripts/documentation-inventory.test.cjs
