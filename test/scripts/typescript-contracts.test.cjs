@@ -81,3 +81,12 @@ test('generates package self-reference imports as well as declaration-file impor
   assert.match(output, /from "crossjs\/node\/process"/);
   assert.match(output, /from "..\/types\/util"/);
 });
+
+
+test('includes design-only Earth declarations in the strict TypeScript compiler input', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-typescript-contracts.cjs'), 'utf8');
+  assert.match(script, /conformance\/earth\/core-geodesy-contracts\.d\.ts/);
+  assert.match(script, /conformance\/earth\/geometry-contracts\.d\.ts/);
+});
