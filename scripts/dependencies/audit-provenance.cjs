@@ -58,7 +58,7 @@ function dependencyClosureFor(root, packageName, manifestPackages, vendorLock) {
   const visit = name => {
     if (visited.has(name)) return;
     visited.add(name);
-    const lockRecord = vendorLock.packages?.[\`node_modules/\${name}\`] || null;
+    const lockRecord = vendorLock.packages?.['node_modules/' + name] || null;
     const packageManifest = readVendorPackage(root, name);
     const manifestRecord = manifestPackages.find(item =>
       item.name === name || item.packageName === name
