@@ -2,7 +2,6 @@
 
 /**
  * CrossJS Earth — geospatial domain adapter (pure JS reference; optional WASM/WebGPU later).
- * Renamed product surface for the Photon-class port: public names use `earth`, not photon/luciad.
  * @publicApi
  * @module earth
  */
