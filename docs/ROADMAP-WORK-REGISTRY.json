@@ -1609,15 +1609,15 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-hist001-20270101",
         "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T19:21:30Z",
-        "expires_at": "2027-01-01T19:51:30Z",
+        "heartbeat_at": "2027-01-01T19:25:00Z",
+        "expires_at": "2027-01-01T19:55:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. The global discussion archive captures 112 repository issue comments; the curated five-PR set contains 97 comments. Submitted-review endpoints were checked for all 197 PRs; one inline review comment, one submitted review and one review thread were found on PR #120. Commit provenance maps 21 exact source commits across 13 of 16 curated decisions. Documentation ownership inventory now covers 206 artifacts (189 owned, 17 policy-excluded, zero unowned); generated dist output is excluded from authored-document discovery, and the RAPIDS research publication has a dedicated DOC-RAPIDS-001 owner.",
+        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. The global discussion archive captures 112 repository issue comments; the curated five-PR set contains 97 comments. Submitted-review endpoints were checked for all 197 PRs; one inline review comment, one submitted review and one review thread were found on PR #120. Commit provenance maps 21 exact source commits across 13 of 16 curated decisions. Documentation ownership inventory covers 207 artifacts (190 owned, 17 policy-excluded, zero unowned); generated dist output is excluded from authored-document discovery. RAPIDS and Peculiar Ventures research publications are registered under dedicated compatibility/research ownership entries.",
         "changed_paths": [
           "README.md",
           "docs/RESEARCH-INDEX.md",
@@ -1635,7 +1635,7 @@
           "conformance/history/commit-history-dev-after-main-2027-01-01.json",
           "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
         ],
-        "verification": "On commit d6040faaf1f3db7b2e7b587817b64620fb0dfcce, project-history documentation (run 53186624219), documentation architecture integrity (run 53186624078), architecture layer audit (run 53186624232) and API accuracy including Chromium/Firefox/WebKit parity (run 53186624114) passed. Full CI (run 53186624145) completed with four Node jobs failing only `interoperability matrix distinguishes adapter kinds from maturity` for `rapidsai-node`; all other 11 jobs passed. The RAPIDS profile's five interoperability identifiers do not match the test's four-item allowed-kind vocabulary; this is assigned to the parallel compatibility workstream and has been reported on PR #197. HIST-001's own project-history, generated-doc and documentation-inventory checks pass."
+        "verification": "Project-history documentation and documentation-inventory checks pass on the current shared branch; the latest documentation-architecture run passes registry validation, generated publication and repository-wide inventory, then fails only in the compatibility-target test for `rapidsai-node`. The test's hard-coded four-item interoperability-kind vocabulary does not include the five identifiers used by the new RAPIDS profile. Full CI on d6040faaf1f3db7b2e7b587817b64620fb0dfcce completed with Node 18/20/22/24 failing that same single test; all other 11 CI jobs passed. The parallel compatibility workstream has been notified on PR #197. HIST-001 archive, project-history and inventory checks are passing."
       }
     },
     {
