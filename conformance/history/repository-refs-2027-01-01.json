@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "jslegers/crossjs",
+    "captured_at": "2027-01-01T18:39:30Z",
+    "methods": [
+      "GitHub branches search, all pages exhausted",
+      "Git refs tags endpoint",
+      "GitHub releases endpoint"
+    ]
+  },
+  "branches": {
+    "complete": true,
+    "count": 2,
+    "records": [
+      {
+        "name": "main",
+        "head_sha": "274564dbd6dc171899c7d264cd399b1ac2641abc",
+        "head_commit_date": "2027-01-01T16:20:57Z"
+      },
+      {
+        "name": "dev/architecture-audit-quality",
+        "head_sha": "b82816358a965665682bcdc5f1be7b7b1356c0f9",
+        "head_commit_date": "2027-01-01T18:39:02Z"
+      }
+    ],
+    "pagination": {
+      "page_size": 100,
+      "first_page_count": 2,
+      "continuation_cursor_exhausted": true
+    }
+  },
+  "tags": {
+    "complete": true,
+    "count": 0,
+    "records": [],
+    "endpoint": "GET /repos/jslegers/crossjs/git/matching-refs/tags/"
+  },
+  "releases": {
+    "complete": true,
+    "count": 0,
+    "records": [],
+    "endpoint": "GET /repos/jslegers/crossjs/releases"
+  },
+  "limitations": [
+    "This is a point-in-time inventory of currently advertised refs, not a reconstruction of deleted branches or tags.",
+    "The main commit archive and development delta are separate snapshots; the development delta is pinned to its own immutable checkpoint.",
+    "No repository deletion or destructive cleanup is authorized by this inventory."
+  ]
+}
