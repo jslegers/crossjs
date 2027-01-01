@@ -3,7 +3,7 @@
   "source": {
     "repository": "jslegers/crossjs",
     "ref": "dev/architecture-audit-quality",
-    "captured_ref_sha": "3803fa60bb6a0887949afb2296fd96a1dab4bde9",
+    "captured_ref_sha": "d700c3f233664a128ec2f071ebd5c54f1aa9367d",
     "base_commit": "274564dbd6dc171899c7d264cd399b1ac2641abc",
     "pages": {
       "first": 1,
@@ -11,7 +11,7 @@
       "per_page": 100,
       "records_fetched": 600,
       "baseline_page": 4,
-      "baseline_index_zero_based": 42,
+      "baseline_index_zero_based": 53,
       "verification_pages": [
         5,
         6
@@ -22,19 +22,195 @@
     "meaning": "All commits on the shared development branch newer than the captured main baseline; excludes the baseline commit and its ancestors, which are preserved in the main snapshot.",
     "completeness": {
       "complete_through_captured_tip": true,
-      "records": 342,
-      "unique_shas": 342,
+      "records": 353,
+      "unique_shas": 353,
       "parent_chain_contiguous": true,
       "baseline_found": true,
       "additional_pages_verified": true,
-      "verification": "The archive was fetched against immutable tip 3803fa60bb6a0887949afb2296fd96a1dab4bde9. The baseline occurs at zero-based index 42 of page 4; pages 5 and 6 were fetched to verify older history beyond the baseline. Every archived commit's first parent matches the next archived commit, and the final archived commit's parent is the baseline."
+      "verification": "The archive was fetched against immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d. The baseline occurs at zero-based index 53 of page 4; pages 5 and 6 were fetched to verify older history beyond the baseline. Every archived commit's first parent matches the next archived commit, and the final archived commit's parent is the baseline."
     },
-    "captured_tip": "3803fa60bb6a0887949afb2296fd96a1dab4bde9",
-    "captured_tip_date": "2027-01-01T18:34:45Z",
+    "captured_tip": "d700c3f233664a128ec2f071ebd5c54f1aa9367d",
+    "captured_tip_date": "2027-01-01T18:36:19Z",
     "oldest_archived_commit": "f14db20c90b76753f8d630e0475d3c189bc34cee",
     "oldest_archived_date": "2027-01-01T16:41:45Z"
   },
   "records": [
+    {
+      "sha": "d700c3f233664a128ec2f071ebd5c54f1aa9367d",
+      "parents": [
+        "a6c1715062f47b6b2db944d8d408b881f9c2f28d"
+      ],
+      "author": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:36:19Z"
+      },
+      "committer": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:36:19Z"
+      },
+      "message": "docs(history): align snapshot limitation with archive tip",
+      "html_url": "https://github.com/jslegers/crossjs/commit/d700c3f233664a128ec2f071ebd5c54f1aa9367d"
+    },
+    {
+      "sha": "a6c1715062f47b6b2db944d8d408b881f9c2f28d",
+      "parents": [
+        "a36eeab5552812036fe3a9050cf385d2d51b6f78"
+      ],
+      "author": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:36:11Z"
+      },
+      "committer": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:36:11Z"
+      },
+      "message": "docs(history): derive development snapshot claims from archive",
+      "html_url": "https://github.com/jslegers/crossjs/commit/a6c1715062f47b6b2db944d8d408b881f9c2f28d"
+    },
+    {
+      "sha": "a36eeab5552812036fe3a9050cf385d2d51b6f78",
+      "parents": [
+        "a35c4a396462db43ca6590115df7f2d291ffd78e"
+      ],
+      "author": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:36:00Z"
+      },
+      "committer": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:36:00Z"
+      },
+      "message": "chore(roadmap): record Web entrypoint inventory progress",
+      "html_url": "https://github.com/jslegers/crossjs/commit/a36eeab5552812036fe3a9050cf385d2d51b6f78"
+    },
+    {
+      "sha": "a35c4a396462db43ca6590115df7f2d291ffd78e",
+      "parents": [
+        "1a1f86657e5f99edb92eedce021263a138c024e2"
+      ],
+      "author": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:57Z"
+      },
+      "committer": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:57Z"
+      },
+      "message": "docs(history): document verified development archive capture",
+      "html_url": "https://github.com/jslegers/crossjs/commit/a35c4a396462db43ca6590115df7f2d291ffd78e"
+    },
+    {
+      "sha": "1a1f86657e5f99edb92eedce021263a138c024e2",
+      "parents": [
+        "17508da74e489f20f121c9386b024ff6c5398127"
+      ],
+      "author": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:49Z"
+      },
+      "committer": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:49Z"
+      },
+      "message": "docs(architecture): inventory Web entrypoint and generated boundaries",
+      "html_url": "https://github.com/jslegers/crossjs/commit/1a1f86657e5f99edb92eedce021263a138c024e2"
+    },
+    {
+      "sha": "17508da74e489f20f121c9386b024ff6c5398127",
+      "parents": [
+        "3bb82a7337d7d5d0ddd79b446db0b0c07da95b62"
+      ],
+      "author": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:45Z"
+      },
+      "committer": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:45Z"
+      },
+      "message": "docs(history): refresh project history publication",
+      "html_url": "https://github.com/jslegers/crossjs/commit/17508da74e489f20f121c9386b024ff6c5398127"
+    },
+    {
+      "sha": "3bb82a7337d7d5d0ddd79b446db0b0c07da95b62",
+      "parents": [
+        "c8ee05ac6349e257a805a546282f311657c3369f"
+      ],
+      "author": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:35Z"
+      },
+      "committer": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:35Z"
+      },
+      "message": "docs(history): correct captured development tip timestamp",
+      "html_url": "https://github.com/jslegers/crossjs/commit/3bb82a7337d7d5d0ddd79b446db0b0c07da95b62"
+    },
+    {
+      "sha": "c8ee05ac6349e257a805a546282f311657c3369f",
+      "parents": [
+        "6f920bbc03558c5be06434d0fbc81472baa0fc77"
+      ],
+      "author": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:31Z"
+      },
+      "committer": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:31Z"
+      },
+      "message": "test(history): cover development archive completeness checks",
+      "html_url": "https://github.com/jslegers/crossjs/commit/c8ee05ac6349e257a805a546282f311657c3369f"
+    },
+    {
+      "sha": "6f920bbc03558c5be06434d0fbc81472baa0fc77",
+      "parents": [
+        "b04e24f144b6bc4f4f1020228408aa71b832a4c2"
+      ],
+      "author": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:27Z"
+      },
+      "committer": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:27Z"
+      },
+      "message": "test(history): validate paginated development archive integrity",
+      "html_url": "https://github.com/jslegers/crossjs/commit/6f920bbc03558c5be06434d0fbc81472baa0fc77"
+    },
+    {
+      "sha": "b04e24f144b6bc4f4f1020228408aa71b832a4c2",
+      "parents": [
+        "ce0fcf82ec4c52e6fc375e45150a8a917e437042"
+      ],
+      "author": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:13Z"
+      },
+      "committer": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:13Z"
+      },
+      "message": "docs(history): record verified development archive boundary",
+      "html_url": "https://github.com/jslegers/crossjs/commit/b04e24f144b6bc4f4f1020228408aa71b832a4c2"
+    },
+    {
+      "sha": "ce0fcf82ec4c52e6fc375e45150a8a917e437042",
+      "parents": [
+        "3803fa60bb6a0887949afb2296fd96a1dab4bde9"
+      ],
+      "author": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:07Z"
+      },
+      "committer": {
+        "name": "John Slegers",
+        "date": "2027-01-01T18:35:07Z"
+      },
+      "message": "docs(history): capture complete paginated development delta",
+      "html_url": "https://github.com/jslegers/crossjs/commit/ce0fcf82ec4c52e6fc375e45150a8a917e437042"
+    },
     {
       "sha": "3803fa60bb6a0887949afb2296fd96a1dab4bde9",
       "parents": [
