@@ -14,7 +14,7 @@ This document records the status of the two parallel workstreams on the shared d
 | Policy | One shared development branch and one open development PR |
 | Registry | `docs/ROADMAP-WORK-REGISTRY.json` |
 
-Work-item counts at report time: **22 done · 7 claimed · 1 blocked · 26 available**.
+Work-item counts at original report time: **22 done · 7 claimed · 1 blocked · 26 available**.
 
 ## Architecture migration track (ARCH-MIG)
 
@@ -24,10 +24,10 @@ Work-item counts at report time: **22 done · 7 claimed · 1 blocked · 26 avail
 - **GRAPH-001** — Deterministic tracked-file JavaScript dependency graph with source-role classification.
 - First inventory baseline: ~1 281 JS modules; ~449 runtime; hundreds still unclassified (especially legacy `util`).
 
-### In progress (claimed at report time)
+### In progress (active claims)
 
-- **ARCH-MIG-002** — Bottom-up module ownership inventory (expanding the GRAPH-001 baseline).
-- **ARCH-MIG-003** — JavaScript internalization and non-JavaScript provider / provenance audit (executable report-only auditor started).
+- **ARCH-MIG-002** — Bottom-up module ownership inventory (expanding the GRAPH-001 baseline). Claim active under ChatGPT session through ~22:15 UTC.
+- **ARCH-MIG-003** — JavaScript internalization and non-JavaScript provider / provenance audit (executable report-only auditor started; Undici-from-vendor production path confirmed as a policy blocker). Claim active under ChatGPT session through ~22:20 UTC.
 
 ### Available but gated
 
@@ -64,19 +64,21 @@ ARCH-MIG-004 through ARCH-MIG-014 remain available. They correctly depend on com
 
 Entry points: [Research index](RESEARCH-INDEX.md), [Project history research](PROJECT-HISTORY-RESEARCH.md), `conformance/project-history.json`, HIST-001 in the work registry.
 
-## Coordination notes
+## Coordination notes and actions taken
 
-- Several leases (HIST-001, TS-022, WEB-001, SCI-001 and others) were expired or near expiry at report time. Expired claims may be reclaimed after fetching the latest registry blob SHA and confirming no active heartbeat, per the registry protocol.
-- Parallel claimed work must keep file scopes disjoint. The registry claim protocol is the concurrency control.
-- Full project CI and API-accuracy status are not yet established for the current PR head; only targeted suites for the auditor and history tooling have been exercised so far.
+- **Grok session (2027-01-01 ~21:05 UTC):** Reclaimed the expired **HIST-001** lease for continued historical documentation work (session `grok-hist001-20270101-2105`). Prior HIST-001 progress and archives are retained.
+- **Stale claims identified:** SCI-001, TS-022, and WEB-001 leases were past expiry with no recent heartbeat. They should be treated as available for reclaim; prior progress notes remain in the registry for the next owner. Registry write for those three releases is recommended on the next registry-touching commit to avoid optimistic-concurrency conflicts with active ARCH-MIG/QA claims.
+- **Active non-history claims (do not disturb):** QA-001, ARCH-MIG-002, ARCH-MIG-003, DOC-PUBLIC-BOUNDARY-001.
+- Parallel claimed work must keep file scopes disjoint. The registry claim protocol remains the concurrency control.
+- Full project CI and API-accuracy status are not yet established for every PR head; targeted suites for the auditor and history tooling have passed on multiple heads.
 
 ## Ordered next steps
 
 ### Immediate
 
-1. Reclaim or finish **HIST-001** — close remaining in-scope completeness gaps (discussion coverage metrics, decision provenance alignment, generator/test consistency) while retaining the explicit incompleteness warning.
-2. Advance **ARCH-MIG-002** — finish the bottom-up ownership inventory so ARCH-MIG-004 can start.
-3. Advance **ARCH-MIG-003** — complete the first provenance / internalization report so non-JS provider boundaries are evidence-backed.
+1. **HIST-001 (Grok)** — close remaining in-scope completeness gaps (discussion coverage metrics, decision provenance alignment, generator/test consistency) while retaining the explicit incompleteness warning; keep machine-readable and generated publications synchronized.
+2. **ARCH-MIG-002** (active claim) — finish the bottom-up ownership inventory so ARCH-MIG-004 can start.
+3. **ARCH-MIG-003** (active claim) — complete the first provenance / internalization report, with explicit handling of the Undici vendor runtime path and `vendor/` package-allowlist policy blocker.
 
 ### Short horizon (after 002 + 003)
 
@@ -104,3 +106,4 @@ Entry points: [Research index](RESEARCH-INDEX.md), [Project history research](PR
 - [Research index](RESEARCH-INDEX.md)
 - [Core architecture](CORE-ARCHITECTURE.md)
 - [Architecture evolution protocol](ARCHITECTURE-EVOLUTION-PROTOCOL.md)
+- [Dependency internalization plan](DEPENDENCY-INTERNALIZATION-PLAN.md)
