@@ -18,6 +18,9 @@ on:
     branches: [main, "dev/**"]
     paths:
       - "conformance/documentation-registry.json"
+      - "conformance/compatibility-targets.json"
+      - "conformance/ecosystem-landscape.json"
+      - "test/scripts/compatibility-targets.test.cjs"
       - "conformance/documentation-inventory.json"
       - "scripts/docs/generate-documentation-architecture.cjs"
       - "scripts/docs/documentation-inventory.cjs"
