@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T23:15:42.738Z",
+  "generatedAt": "2027-01-01T23:17:46.685Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
@@ -26337,8 +26337,8 @@
     },
     {
       "path": "src/web/xhr.js",
-      "blobSha": "d7ed545944be71e14c19085d2b8ee0e9b6d2d663",
-      "bytes": 2645,
+      "blobSha": "6f646c2320ad25565994f2f8af813dbefd56b438",
+      "bytes": 2629,
       "extension": "js",
       "kind": "js-ts",
       "currentRoot": "web",
@@ -26351,7 +26351,7 @@
       "targetLayer": null,
       "responsibility": "Implements a limited XMLHttpRequest facade using an injected Fetch, native global Fetch or resolveHttpFetch.",
       "confidence": "Medium. Current implementation covers a narrow request/response lifecycle and must be tested for readyState ordering, abort, response types, credentials, progress and header restrictions before parity claims.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "evidenceStatus": "current-source-reviewed-after-inventory-baseline",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26362,9 +26362,11 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/xhr.js"
+        "src/web/xhr.js",
+        "src/web/fetch-http.js",
+        "src/web/websocket.js"
       ],
-      "reviewedSourceBlobSha": "d7ed545944be71e14c19085d2b8ee0e9b6d2d663"
+      "reviewedSourceBlobSha": "6f646c2320ad25565994f2f8af813dbefd56b438"
     }
   ],
   "supportingArtifacts": [
@@ -29220,9 +29222,10 @@
         "src/web/http-adapters.js",
         "src/web/fetch-http.js",
         "src/web/websocket.js",
-        "src/web/undici-vendor.js"
+        "src/web/undici-vendor.js",
+        "src/web/xhr.js"
       ],
-      "note": "Source files modified after sourceHead; per-file blobSha and byte counts updated from current branch content. Original complete recursive tree baseline remains sourceHead/sourceTreeSha."
+      "note": "Source files modified after sourceHead; per-file blob SHA and byte counts refreshed from current branch content, including the subsequent XHR documentation correction. Original complete recursive tree baseline remains sourceHead/sourceTreeSha."
     }
   ]
 }
