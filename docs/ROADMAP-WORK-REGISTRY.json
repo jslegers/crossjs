@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:34:40.273Z",
+  "updated_at": "2027-01-01T16:05:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -460,7 +460,7 @@
       "id": "ML-001",
       "title": "Audit tensor and compute execution contracts",
       "priority": "P2",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "DATA-001",
         "DATA-002",
@@ -469,16 +469,30 @@
       "scope": "Trace Tensor, adapters, compute registry, device execution, synchronization, copies, dtypes and backend errors against ML interoperability needs.",
       "file_scope": [
         "src/util/ml/**",
-        "types/**",
-        "test/util/ml-*.test.mjs"
+        "test/util/ml-*.test.mjs",
+        "docs/ML-001-TENSOR-COMPUTE-AUDIT.md",
+        "conformance/ml-001-tensor-compute-audit.json"
       ],
       "acceptance": [
         "Execution vs storage domain semantics are clear.",
         "Copy/sync/lifetime behavior is tested.",
         "Backend capabilities and limitations are accurately typed and documented."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "session": "chatgpt-ml001-20270101-1705",
+        "claimed_at": "2027-01-01T16:05:00.000Z",
+        "heartbeat_at": "2027-01-01T16:05:00.000Z",
+        "expires": "2027-01-01T17:35:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Claimed a disjoint first-draft scope for runtime tensor/compute audit. Type declarations are deferred because DF-001/TS-022 may own overlapping declaration files; this draft will record declaration gaps without editing those files.",
+        "changed_paths": [],
+        "verification": "Pending source and test audit."
+      }
     },
     {
       "id": "PKG-001",
