@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 195,
-  "owned_count": 178,
+  "candidate_count": 197,
+  "owned_count": 180,
   "excluded_count": 17,
   "unowned_count": 0,
   "records": [
@@ -285,6 +285,14 @@
       "owners": [
         "DOC-STANDARDS-001",
         "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/gis-001-geometry-crs-audit.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-GIS-001"
       ],
       "disposition": "owned"
     },
@@ -757,6 +765,13 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/GIS-001-GEOMETRY-CRS-AUDIT.md",
+      "owners": [
+        "DOC-GIS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
       "owners": [
         "DOC-REPOSITORY-GOV-001"
@@ -1087,7 +1102,8 @@
       "owners": [
         "DOC-API-001",
         "DOC-REFERENCE-001",
-        "DOC-PROJECT-GUIDES-001"
+        "DOC-PROJECT-GUIDES-001",
+        "DOC-GIS-001"
       ],
       "disposition": "owned"
     },
