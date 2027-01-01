@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:35:00.000Z",
+  "updated_at": "2027-01-01T04:10:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -59,7 +59,7 @@
       "id": "TS-022",
       "title": "Complete declaration-to-runtime signature audit",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "TS-021"
       ],
@@ -80,10 +80,18 @@
         "Positive and negative fixtures cover corrected signatures.",
         "No runtime behavior is changed solely to satisfy declarations."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-ts022-20270101-0410",
+        "claimed_at": "2027-01-01T04:10:00.000Z",
+        "heartbeat_at": "2027-01-01T04:10:00.000Z",
+        "expires_at": "2027-01-01T05:40:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 195
+      },
       "completion": null,
       "progress": {
-        "summary": "Audited root capabilities() across CJS/ESM and corrected its declaration; added root positive/negative type fixture and runtime shape regression. Audited Series arithmetic and added missing dtype options to all four declarations with TypeScript and ESM/CJS regression coverage.",
+        "summary": "Resumed declaration-to-runtime audit after reconciling expired lease. Prior findings and changed paths retained; next pass will verify root and utility declarations against current runtime exports and exact CI evidence.",
         "findings": [
           "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
           "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
@@ -409,7 +417,7 @@
       "id": "QA-001",
       "title": "Build impact-aware test planning and conservative CI job selection",
       "priority": "P1",
-      "status": "claimed",
+      "status": "available",
       "depends_on": [],
       "scope": "Create a deterministic, explainable test-impact planner using changed paths, package exports, generated-artifact relationships, static/dynamic dependency edges, API-to-test traceability and audit metadata. Classify validation tiers, validate plans against historical changes and full-suite evidence, then wire conservative job selection into CI.",
       "file_scope": [
@@ -431,18 +439,10 @@
         "CI only skips a job when the planner proves it is outside the impact set; broad integration and release checkpoints retain full-matrix validation.",
         "The ledger records exact SHA, selected tier, plan, executed/skipped jobs and reasons."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-qa001-20270101-0013",
-        "claimed_at": "2027-01-01T00:15:00.000Z",
-        "heartbeat_at": "2027-01-01T02:35:00.000Z",
-        "expires_at": "2027-01-01T04:05:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 195
-      },
+      "lease": null,
       "completion": null,
       "progress": {
-        "summary": "QA-001 full CI passed on 37ac958. Focused runner was hardened to reuse scripts/run-util-tests.cjs (serial execution, 60s per-file timeout, open-handle isolation); only existing flat test/util test files are accepted. New regression tests are pending exact-head CI.",
+        "summary": "Exact-head full CI and API accuracy passed on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. Focused runner safety correction is validated; remaining acceptance gaps are a demonstrated focused-only run and further historical replay evidence. Prior lease expired and was reconciled; no work is lost.",
         "findings": [
           "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
@@ -474,12 +474,10 @@
           "scripts/run-util-tests.cjs",
           "test/scripts/impact/run-util-tests.test.cjs"
         ],
-        "verification": "Prior exact-head full CI and API accuracy passed on 37ac958. Focused runner parity correction and new tests are pending exact-head CI. No local execution claimed.",
+        "verification": "Full CI run 53077539924 and API accuracy run 53077539992 passed on exact head da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. Focused utility matrix skipped by conservative full-matrix fallback. QA-001 remains open and available for a future isolated focused-run demonstration and dependency graph integration.",
         "remaining": [
-          "Verify planner and focused-runner validation tests on exact-head CI.",
-          "Confirm full CI fallback remains green for runner/workflow changes.",
-          "Demonstrate the focused-node matrix on an eligible isolated utility-test change; current cumulative PR diff requires full validation.",
-          "Find additional successful historical utility-test-only CI evidence; cancelled/incomplete runs are not replay evidence.",
+          "Demonstrate the focused-node matrix on an eligible isolated utility-test change without creating another branch or PR.",
+          "Find additional successful historical utility-test-only CI evidence if available.",
           "Integrate GRAPH-001 dependency evidence."
         ]
       }
