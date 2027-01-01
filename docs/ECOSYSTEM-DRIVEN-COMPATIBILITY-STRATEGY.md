@@ -14,6 +14,12 @@ This strategy complements, rather than replaces:
 
 When documents disagree, domain semantic ownership remains with the relevant architecture document; task claims remain governed by the registry; this document governs the overall research-to-compatibility workflow.
 
+## Operating principle: implementation-led incremental design
+
+Prefer a useful working draft followed by evidence-driven refinement over exhaustive speculative pre-design. Define enough observable behavior, safety boundaries and acceptance criteria to implement a meaningful slice; use implementation, tests, benchmarks, interoperability experiments and review to expose the next design questions. This prevents undocumented improvisation without requiring every future abstraction to be settled before a first draft exists.
+
+Consequential decisions must be recorded with motivation, alternatives, evidence, status, consequences and revisit triggers in both [DECISION-LOG.md](DECISION-LOG.md) and [DECISION-LOG.json](DECISION-LOG.json). Draft decisions remain provisional; implementation evidence may revise or supersede them. The step-by-step A–F draft is [STRATEGY-EXECUTION-PROTOCOL.md](STRATEGY-EXECUTION-PROTOCOL.md), supported by machine-readable records under conformance/. Initial candidate lists and scope matrices are research seeds, not validated rankings or 1.0.0 commitments.
+
 ## 1. Mission
 
 CrossJS aims to become a vendor-neutral, cross-platform interoperability foundation that offers familiar, high-value interfaces for established ecosystems in numerical computing, data science, machine learning, geospatial processing, visualization, graphics and related domains.
