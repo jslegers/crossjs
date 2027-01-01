@@ -72,7 +72,7 @@ function renderDecisionReference(d) {
 function renderMethodology(h,r) {
   return '# Historical Research Methodology\n\n**Generated from:** conformance/project-history.json and conformance/ai-development-research.json.\n\n## Evidence hierarchy\n\n1. Direct maintainer instructions and explicit decisions.\n2. Review comments and PR discussions.\n3. Merged PR descriptions and linked implementation evidence.\n4. Commit messages and parent relationships.\n5. Source code, tests, conformance fixtures, audit reports and CI results.\n6. Retrospective interpretation, clearly labelled as inference.\n\n## Attribution rules\n\nGit author/committer metadata records a Git identity, not the cognitive origin of a change. Do not infer human or AI authorship from the account name alone. Attribute maintainer direction only when supported by a direct statement. Label proposals as agent-proposed only where evidence identifies that origin; otherwise use unknown or repository-evidence.\n\n## Decision reconstruction\n\nFor each candidate decision, record stable ID, status, attribution, decision text, motivation, alternatives, evidence, consequences, dependencies, revisit conditions and successor decisions. Preserve prior status and chronology. Never retroactively describe a proposal as accepted merely because related code later appeared.\n\n## Snapshot completeness\n\nThe initial commit archive contains '+h.capture.commit_history.total_records+' commits across '+h.capture.commit_history.pages+' pages. The PR archive contains '+h.capture.pull_request_history.total_records+' records. The key discussion archive is partial. Branches, tags, releases, issue discussions and remaining PR reviews are not yet certified complete.\n\n## AI-first experiment method\n\n'+r.experimental_protocol.map((s,i)=>(i+1)+'. '+s).join('\n')+'\n\n## Metrics and limitations\n\n'+r.metrics.map(m=>'- **'+m.id+'** ('+m.unit+'): '+m.caveat).join('\n')+'\n\nNo causal productivity claim should be made from isolated anecdotes. Record sample sizes, task mix, confounders and missing data.\n';
 }
-function generate(root=ROOT) {
+function generate(root=ROOT, checkOnly=false) {
   const history=readJson(root,'conformance/project-history.json');
   const decisions=readJson(root,'conformance/project-decisions.json');
   const research=readJson(root,'conformance/ai-development-research.json');
@@ -88,11 +88,11 @@ function generate(root=ROOT) {
     ['docs/DESIGN-DECISION-REFERENCE.md',renderDecisionReference(decisions)],
     ['docs/HISTORICAL-RESEARCH-METHODOLOGY.md',renderMethodology(history,research)]
   ]);
-  for(const [p,content] of outputs) { const full=path.join(root,p); fs.mkdirSync(path.dirname(full),{recursive:true}); fs.writeFileSync(full,content); }
+  for(const [p,content] of outputs) { const full=path.join(root,p); if(checkOnly) { if(!fs.existsSync(full) || fs.readFileSync(full,'utf8')!==content) throw new Error('Generated documentation is stale: '+p); } else { fs.mkdirSync(path.dirname(full),{recursive:true}); fs.writeFileSync(full,content); } }
   return {...result,outputs:Array.from(outputs.keys())};
 }
 if(require.main===module) {
-  try { process.stdout.write(JSON.stringify(generate(process.argv[2]?path.resolve(process.argv[2]):ROOT),null,2)+'\n'); }
+  try { process.stdout.write(JSON.stringify(generate(process.argv[2] && process.argv[2]!=='--check'?path.resolve(process.argv[2]):ROOT,process.argv.includes('--check')),null,2)+'\n'); }
   catch(e) { process.stderr.write(e.stack+'\n'); process.exitCode=1; }
 }
 module.exports={validateSnapshot,renderResearch,renderArchitecture,renderDecisionReference,renderMethodology,generate};
