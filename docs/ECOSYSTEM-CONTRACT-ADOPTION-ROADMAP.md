@@ -52,3 +52,31 @@ The required immediate follow-on, `ECO-CONTRACT-REVIEW-001`, has been completed.
 The review records 16 findings, concrete alternatives, accepted/modified/deferred/rejected dispositions and six unresolved design questions. The source-draft generator tests, profile-validator tests and TypeScript compilation were inspected but **not executed**; the review does not claim they passed.
 
 **Sequencing clarification:** The shared work-registry item `ECO-CONTRACT-003` is complete for documentation ownership integration. The broader roadmap milestone `ECO-CONTRACT-003` remains proposed until `ECO-CONTRACT-001` and `ECO-CONTRACT-002` are completed. The next implementation gate is therefore schema/claim reconciliation, followed by validator and TypeScript hardening—not a RAPIDS profile or provider implementation.
+
+## Post-migration handoff: resume contract adoption
+
+**Status: blocked pending completion of `ARCH-MIG-004`.** This is an intentional sequencing gate, not abandoned work. The next agent should resume `ECO-CONTRACT-001` after the shared work registry marks `ARCH-MIG-004` done and the six-layer module ownership map and migration order are available.
+
+### Pickup instructions
+
+1. Check the latest `docs/ROADMAP-WORK-REGISTRY.json`, confirm `ARCH-MIG-004` is complete, and claim `ECO-CONTRACT-001` before editing.
+2. Read the adopted contract and schema, the full review report and JSON record, and the completed architecture module map. Reconcile the schema, claim/evidence vocabulary, version/platform scope and API/type traceability against the architecture evidence.
+3. Resolve or explicitly disposition the six open questions and 16 findings in the full review. Record every material decision and its motivation in both Markdown and machine-readable form.
+4. Complete `ECO-CONTRACT-001` before starting `ECO-CONTRACT-002` (validator and TypeScript hardening). Continue the existing dependency order; do not jump ahead to the RAPIDS profile, conformance or provider work.
+
+### Required starting material
+
+- [Adopted contract](ECOSYSTEM-COMPATIBILITY-CONTRACT.md) and [machine-readable contract](../conformance/ecosystem-compatibility-contract.json)
+- [Full source-draft review](ECOSYSTEM-CONTRACT-FULL-REVIEW.md) and [machine-readable review](../conformance/ecosystem-contract-full-review.json)
+- [Architecture module map](ARCHITECTURE-MODULE-MAP.md) and [machine-readable ownership map](../conformance/module-architecture.json)
+- [Core architecture](CORE-ARCHITECTURE.md)
+
+### Guardrails
+
+- Preserve behavioural compatibility with implementation independence; distinguish compatibility requirements, documented extensions and invisible internal optimizations.
+- Do not approve source reuse from package-level license metadata alone. Require file-level provenance, licensing and redistribution evidence.
+- Keep the CPU/portable baseline independent of optional GPU providers and bound compatibility claims to the tested version, platform and surface.
+- Do not add public references to the previously excluded adapter brand.
+- Continue on `dev/architecture-audit-quality` and PR #197. Respect the shared work registry, active leases and file-scope boundaries; do not create another branch or PR.
+
+The machine-readable handoff is recorded alongside `ECO-CONTRACT-001` in `conformance/ecosystem-contract-roadmap.json`. The shared work registry remains authoritative for assignment and lease coordination; its corresponding pickup item must be registered or refreshed when its currently active registry editor releases that scope.
