@@ -188,6 +188,12 @@
       "title": "Separate open standards from product-specific service protocols",
       "decision": "Use OGC and independently specified formats/protocols as shared interoperability profiles; keep LTS, HSPC, ECWP and panoramic service protocols optional adapter candidates.",
       "rationale": "Cross-platform core contracts should represent reusable geospatial capabilities rather than inherit a product-specific server protocol."
+    },
+    {
+      "id": "EARTH-ECO-010",
+      "title": "Evidence-led ecosystem adapter profiles",
+      "decision": "Maintain versioned, machine-readable profiles that map each ecosystem's documented capabilities to neutral Earth contract groups and explicitly track evidence stage, readiness, license policy and scope exclusions.",
+      "rationale": "Compatibility must be demonstrated incrementally. Public documentation is candidate evidence, not proof of equivalent behaviour, conformance or implementation."
     }
   ],
   "provenanceAccessDate": "2027-01-02",
@@ -259,7 +265,13 @@
     "ecosystem": "conformance/earth/ecosystem-interoperability-contracts.d.ts",
     "sceneAndTerrain": "conformance/earth/scene-terrain-contracts.d.ts",
     "sceneAndTerrainDecisions": "conformance/earth/scene-terrain-decisions.json",
-    "sceneAndTerrainDocumentation": "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md"
+    "sceneAndTerrainDocumentation": "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md",
+    "adapterProfiles": {
+      "types": "conformance/earth/ecosystem-adapter-profiles.d.ts",
+      "fixture": "conformance/earth/ecosystem-adapter-profiles.mts",
+      "machineProfiles": "conformance/earth/ecosystem-adapter-profiles.json",
+      "documentation": "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md"
+    }
   },
   "compatibilityVerificationStatus": "draft-contracts-only; no ecosystem adapter conformance claim"
 }
