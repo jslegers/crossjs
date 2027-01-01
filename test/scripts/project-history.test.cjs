@@ -8,7 +8,7 @@ const { validateSnapshot } = require('../../scripts/docs/project-history/generat
 function fixture() {
   return {
     history: {
-      capture: { commit_history: { total_records: 1, pages: 1, total_unique_known_at_delta_capture: 1 }, pull_request_history: { total_records: 1 }, existing_decision_log: { records: 1 }, audit_catalog: { audits: 1 }, development_branch_delta: { total_records: 0 }, discussion_comments: { issue_comments: 0, inline_review_comments: 0, submitted_reviews: 0, review_threads: 0, review_endpoints_checked_for_prs: 0 } },
+      capture: { commit_history: { total_records: 1, pages: 1, total_unique_known_at_delta_capture: 1 }, pull_request_history: { total_records: 1 }, existing_decision_log: { records: 1 }, audit_catalog: { audits: 1 }, development_branch_delta: { total_records: 0 }, discussion_comments: { issue_comments: 0, inline_review_comments: 0, submitted_reviews: 0, review_threads: 0, review_endpoints_checked_for_prs: 1, review_endpoint_prs_not_yet_checked: 0, complete_review_history: true } },
       historical_phases: [{ id: 'P1', title: 'Phase', evidence: ['PR #1'] }]
     },
     decisions: {
@@ -20,7 +20,7 @@ function fixture() {
     commitArchives: [{ records: [{ sha: 'abc', message: 'feat: add X', author: { date: '2027-01-01' } }] }],
     developmentArchive: { records: [] },
     repositoryRefsArchive: { branches: { complete: true, count: 1, records: [{ name: 'main', head_sha: 'abc' }] }, tags: { complete: true, count: 0, records: [] }, releases: { complete: true, count: 0, records: [] } },
-    discussionCommentsArchive: { issue_comments: [], inline_review_comments: [], submitted_reviews: [], review_threads: [] },
+    discussionCommentsArchive: { issue_comments: [], inline_review_comments: [], submitted_reviews: [], review_threads: [], pr_review_inventory: [{ pr_number: 1, submitted_reviews: 0, review_threads: 0, review_endpoint_checked: true }] },
     pullRequestArchive: { records: [{ number: 1 }] },
     decisionLogSnapshot: { snapshot: { records: [{ id: 'LEGACY1' }] } },
     auditCatalogSnapshot: { snapshot: { audits: [{ id: 'AUDIT1' }] } }
@@ -58,6 +58,13 @@ test('rejects decision commit evidence that is not present in the captured commi
   data.decisions.records[0].evidence.push({ kind: 'commit', ref: 'f'.repeat(40), detail: 'not captured' });
   const result = validateSnapshot(data);
   assert.ok(result.errors.some((e) => e.includes('Commit evidence is not present in the captured archives')));
+});
+
+test('requires a review-endpoint result for every archived pull request', () => {
+  const data = fixture();
+  data.discussionCommentsArchive.pr_review_inventory = [];
+  const result = validateSnapshot(data);
+  assert.ok(result.errors.some((e) => e.includes('PR review endpoint inventory does not cover every archived PR')));
 });
 
 test('rejects duplicate or mismatched repository discussion comment archives', () => {
