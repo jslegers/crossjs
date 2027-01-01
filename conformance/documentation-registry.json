@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:45:17.194Z",
+  "updated_at": "2027-01-01T20:55:52.053Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -764,6 +764,28 @@
       ],
       "update_trigger": "Any change to the original source-draft files, adopted ecosystem compatibility contract, or the review's findings, dispositions, reservations and alternatives.",
       "notes": "Complete file-by-file static review of all seven files in drafts/session-33a1e866/ecosystem-contract on main at 9da03de46fd0f42472e78da33de65b70e48383d2. The report distinguishes inspected from executed tests and does not approve compatibility or source reuse."
+    },
+    {
+      "id": "DOC-GEN-IMAGE-001",
+      "title": "Generative image ecosystem policy",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md",
+        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+        "conformance/compatibility-targets.json"
+      ],
+      "output_paths": [
+        "docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage",
+        "Documentation architecture integrity workflow",
+        "Policy source/provenance and license-scope review"
+      ],
+      "update_trigger": "Changes to generative-image ecosystem candidates, source provenance, license constraints, runtime isolation, security boundaries or compatibility claim vocabulary.",
+      "notes": "Policy-only document. It does not assert upstream compatibility, approve source reuse or authorize implementation."
     }
   ],
   "known_gaps": [
