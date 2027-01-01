@@ -674,14 +674,14 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-qa001-resume-20270101-2028",
         "claimed_at": "2027-01-01T20:28:00.000Z",
-        "heartbeat_at": "2027-01-01T20:28:00.000Z",
-        "expires_at": "2027-01-01T21:58:00.000Z",
+        "heartbeat_at": "2027-01-01T20:42:00.000Z",
+        "expires_at": "2027-01-01T22:12:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "progress": {
-        "summary": "Exact-head full CI and API accuracy passed on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. Focused runner safety correction is validated; remaining acceptance gaps are a demonstrated focused-only run and further historical replay evidence. Prior lease expired and was reconciled; no work is lost.",
+        "summary": "Graph-backed impact planning is implemented and its unit/CI preflight checks pass when the generated graph is available. The planner now traverses reverse dependency edges transitively, reports affected dependant paths, and retains manual rules plus fail-closed full-matrix behavior when graph generation is unavailable. A real isolated utility-test change was planned in focused mode; Node 18, 20 and 24 focused jobs passed, with Node 22 rerun still outstanding. Five successful full-CI historical cases are recorded, including an isolated utility-test-only commit. Current graph preflight is blocked by a syntax error in the separately leased ARCH-MIG-003 provenance-audit script; the CI impact-plan job fails and forces the full matrix rather than skipping validation.",
         "findings": [
           "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
@@ -700,7 +700,15 @@
           "The focused utility matrix was skipped on the cumulative PR diff, and the full Node matrix ran successfully. This confirms conservative fallback but does not demonstrate focused-only execution.",
           "Inspected historical utility-test-only candidates 1ba7ce0, bf00748, d38b9d8 and b2af884; available exact-head push runs were cancelled or failed/incomplete, so none qualify for successful historical replay evidence.",
           "Source inspection found that the first focused CI implementation bypassed scripts/run-util-tests.cjs, which serializes files and applies a 60-second per-file timeout. The focused job now delegates to the existing runner to preserve those semantics.",
-          "Focused runner validates flat test/util/*.test.cjs and *.test.mjs paths, file existence and containment; nested/missing/unsupported paths fail closed. Added runner validation tests and planner nested-path fallback coverage."
+          "Focused runner validates flat test/util/*.test.cjs and *.test.mjs paths, file existence and containment; nested/missing/unsupported paths fail closed. Added runner validation tests and planner nested-path fallback coverage.",
+          "Documentation inventory was refreshed and its ordering aligned with the generator's code-unit sort; the repository-wide inventory check passed on subsequent CI runs (217 candidates, 200 owned, 17 excluded, 0 unowned).",
+          "Extended compatibility-target validation to accept the existing candidate-low priority and reference-only status values; the documentation workflow's combined compatibility/dependency test step then passed on exact head afca8ea99e43608933d681669eecb15f8edd16de.",
+          "CI now installs locked graph-generation tooling and runs scripts/ci/generate-dependency-graph.cjs before impact planning. The generator successfully produced a 1,298-module, 3,292-edge graph in documentation workflow run 53196284572.",
+          "The impact planner now traverses reverse dependency edges transitively, handles cycles, records dependencyGraphDependants in per-file and top-level plan output, and has fixture-based transitive regression coverage.",
+          "An integration regression test loads the real generated graph when present and verifies storage-to-column/series/Tensor dependant closure; local runs without the generated artifact skip this optional integration test.",
+          "Added a fifth historical impact case: isolated utility-test-only commit 17de30ad277afd6b10068e2df880fd2e9ac120e1, base b93966b46d0e7a5a96d4a2e0f43459bd6b2b4cf3, successful full CI run 53008726986, all required job categories observed.",
+          "An isolated utility-test commit 84b1bd1558ed65dbaca99ccea45e239133511ac4 generated a selective-focused-node-tests plan with test/util/primitives.test.mjs as the only changed path. Focused Node 18, 20 and 24 runs passed; Node 22 remains to be rerun.",
+          "Current graph preflight run 53196642618 failed before planner tests because esbuild found a syntax error at scripts/dependencies/audit-provenance.cjs:61:46. This file is in the active ARCH-MIG-003 lease scope; no edits were made there. The failed impact-plan job correctly triggers the full matrix."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
@@ -711,13 +719,18 @@
           "docs/TEST-RUN-LEDGER.md",
           "docs/ROADMAP-WORK-REGISTRY.json",
           "scripts/run-util-tests.cjs",
-          "test/scripts/impact/run-util-tests.test.cjs"
+          "test/scripts/impact/run-util-tests.test.cjs",
+          "conformance/impact-history.json",
+          "scripts/impact/replay-history.cjs",
+          "test/scripts/compatibility-targets.test.cjs",
+          "conformance/documentation-inventory.json"
         ],
-        "verification": "Full CI run 53077539924 and API accuracy run 53077539992 passed on exact head da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. Focused utility matrix skipped by conservative full-matrix fallback. QA-001 remains open and available for a future isolated focused-run demonstration and dependency graph integration.",
+        "verification": "Graph generation, planner regression tests and historical replay passed in CI impact-plan run 53196462049 on exact head ff314f0941ca930230da06d34b6c77d7d09134b3; the later run 53196642618 failed at graph generation due the separately leased ARCH-MIG-003 syntax error before planner tests could run. Documentation inventory check and compatibility/dependency graph tests passed on head afca8ea99e43608933d681669eecb15f8edd16de. Focused utility tests passed on Node 18, 20 and 24 for exact utility-only change 84b1bd1558ed65dbaca99ccea45e239133511ac4; Node 22 rerun remains pending. Five historical cases are recorded but the updated five-entry replay has not yet been verified.",
         "remaining": [
-          "Demonstrate the focused-node matrix on an eligible isolated utility-test change without creating another branch or PR.",
-          "Find additional successful historical utility-test-only CI evidence if available.",
-          "Integrate GRAPH-001 dependency evidence."
+          "Wait for ARCH-MIG-003 to resolve scripts/dependencies/audit-provenance.cjs syntax error, then verify graph generation and real-graph integration tests on the exact current head.",
+          "Complete focused utility Node 22 rerun and confirm Node 18/20/22/24 focused matrix evidence.",
+          "Verify five-entry historical replay with graph-derived dependant reporting.",
+          "Run and inspect full current-head CI after concurrent workstreams settle; update test-run ledger evidence and close QA-001 only when acceptance criteria are met."
         ]
       },
       "owner": "ChatGPT"
