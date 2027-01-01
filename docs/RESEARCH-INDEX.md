@@ -4,6 +4,7 @@ This index separates normative architecture, historical research, machine-readab
 
 ## Start here
 
+- [Migration and documentation track status](MIGRATION-AND-DOCUMENTATION-STATUS.md) — point-in-time status of the architecture migration (ARCH-MIG) and historical research/documentation (HIST-001) tracks on PR #197, including next steps.
 - [Project history and design research](PROJECT-HISTORY-RESEARCH.md) — chronological research paper covering the captured repository history, major architectural decisions, evidence and unresolved questions.
 - [Core architecture](CORE-ARCHITECTURE.md) — current normative logical architecture.
 - [Architecture evolution history](ARCHITECTURE-EVOLUTION-HISTORY.md) — how the architecture evolved and why earlier models were changed.
