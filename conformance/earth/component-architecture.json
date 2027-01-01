@@ -172,6 +172,61 @@
     "tessellationDecisions": "conformance/earth/tessellation-decisions.json",
     "spatialContracts": "docs/EARTH-SPATIAL-CONTRACTS.md",
     "spatialTypescript": "conformance/earth/spatial-contracts.d.ts",
-    "spatialDecisions": "conformance/earth/spatial-decisions.json"
+    "spatialDecisions": "conformance/earth/spatial-decisions.json",
+    "coreGeodesyContracts": "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
+    "coreGeodesyTypes": "conformance/earth/core-geodesy-contracts.d.ts",
+    "coreGeodesyDecisions": "conformance/earth/core-geodesy-decisions.json",
+    "geometryContracts": "docs/EARTH-GEOMETRY-CONTRACTS.md",
+    "geometryTypes": "conformance/earth/geometry-contracts.d.ts",
+    "geometryDecisions": "conformance/earth/geometry-decisions.json",
+    "ecosystemCompatibility": "docs/EARTH-ECOSYSTEM-COMPATIBILITY.md",
+    "ecosystemInteroperabilityTypes": "conformance/earth/ecosystem-interoperability-contracts.d.ts",
+    "sceneTerrainContracts": "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md",
+    "sceneTerrainTypes": "conformance/earth/scene-terrain-contracts.d.ts",
+    "sceneTerrainFixture": "conformance/earth/scene-terrain-contracts.mts",
+    "sceneTerrainDecisions": "conformance/earth/scene-terrain-decisions.json",
+    "adapterProfiles": "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+    "adapterProfileTypes": "conformance/earth/ecosystem-adapter-profiles.d.ts",
+    "adapterProfileFixture": "conformance/earth/ecosystem-adapter-profiles.mts",
+    "adapterProfileRegistry": "conformance/earth/ecosystem-adapter-profiles.json"
+  },
+  "integrationBoundaries": {
+    "adapterBoundary": {
+      "position": "outside-earth-core",
+      "dependsOn": [
+        "portable-earth-contracts"
+      ],
+      "coreDependsOnAdapters": false,
+      "responsibilities": [
+        "ecosystem-specific translation",
+        "provider lifecycle isolation",
+        "version-pinned conformance"
+      ],
+      "compatibilityEvidence": "Public documentation establishes candidate capability only; observed and tested claims require independent evidence.",
+      "candidateEcosystems": [
+        "cesiumjs",
+        "luciad-ria",
+        "luciad-lightspeed",
+        "luciad-fusion"
+      ],
+      "fusionPriority": "Shared client-consumable data delivery, catalogue and service semantics first; server administration, deployment and orchestration lower priority.",
+      "licensing": "CesiumJS implementation references only within applicable licenses; Luciad products public-documentation and black-box analysis only."
+    },
+    "sharedStandards": [
+      {
+        "id": "EARTH-SHARED-3DTILES-001",
+        "standard": "OGC 3D Tiles 1.1",
+        "profile": "conformance/earth/ecosystem-adapter-profiles.json",
+        "status": "draft",
+        "plannedConformanceCases": 10,
+        "knownGapIds": [
+          "3DTILES-GAP-001",
+          "3DTILES-GAP-002",
+          "3DTILES-GAP-003",
+          "3DTILES-GAP-004",
+          "3DTILES-GAP-005"
+        ]
+      }
+    ]
   }
 }
