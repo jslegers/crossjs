@@ -235,7 +235,7 @@ export declare class NDArray {
   get(...indices: number[]): number; set(value: number, ...indices: number[]): this;
   view(shape: number[], options?: { offset?: number; strides?: number[] }): NDArray;
   reshape(shape: number[]): NDArray; transpose(axes?: number[]): NDArray;
-  slice(axis: number, start?: number, end?: number, step?: number): NDArray;
+  slice(axis: number, start?: number, end?: number, step?: number): NDArray; reverse(axis?: number): NDArray;
   /** NumPy-style indexed extraction; axis omitted means flatten first. */
   take(indices: number | ArrayLike<number> | NDArrayIndexInput, axis?: number): NDArray;
   /** Gather one value per output coordinate using an index array of matching rank. */
