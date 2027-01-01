@@ -88,8 +88,8 @@ function updateReadme(readme, release) {
 
 function updateVersionSource(source, version, format) {
   const pattern = format === 'cjs'
-    ? /(\\bvar version = )'[^']+';/
-    : /(\\bexport const version = )'[^']+';/;
+    ? /(\bvar version = )'[^']+';/
+    : /(\bexport const version = )'[^']+';/;
   const matches = source.match(new RegExp(pattern.source, 'g')) || [];
   if (matches.length !== 1) throw new Error('Expected exactly one ' + format + ' package version declaration.');
   return source.replace(pattern, '$1' + String.fromCharCode(39) + version + String.fromCharCode(39) + ';');
