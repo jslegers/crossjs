@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 test('Earth ecosystem contracts keep portable data capabilities separate from server operations', () => {
-  const declaration = fs.readFileSync(path.join(__dirname, '../../conformance/earth/ecosystem-interoperability-contracts.d.ts'), 'utf8');
+  const declaration = fs.readFileSync(path.join(__dirname, '../../conformance/earth/ecosystem-interoperability-contracts.d.ts'), 'utf8') + fs.readFileSync(path.join(__dirname, '../../conformance/earth/scene-terrain-contracts.d.ts'), 'utf8');
   for (const name of ['EarthFeatureSource', 'EarthRasterSource', 'EarthMapImageSource', 'EarthElevationSource', 'EarthTileSource', 'EarthSceneTileSource', 'EarthPointCloudSource', 'EarthDataCatalog', 'EarthServiceCatalog', 'EarthDataProvider']) {
     assert.match(declaration, new RegExp('interface ' + name + '\\b'));
   }
