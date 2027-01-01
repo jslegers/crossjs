@@ -38,7 +38,7 @@ async function verifyPortableSources(): Promise<void> {
   const rasterInfo = await raster.describe();
   const block = await raster.read({ x: 0, y: 0, width: 1, height: 1 });
   const elevationInfo = await elevation.describe();
-  const samples = await elevation.sample([{ x: 0, y: 0 }]);
+  const samples = await elevation.sample([]);
   const tile = await tiles.getTile({ matrixSetId: 'world', matrixId: '0', column: 0, row: 0 });
   const sceneContent = await sceneTiles.getContent(sceneTiles.root.id);
   const pointCloudInfo = await pointCloud.describe();
