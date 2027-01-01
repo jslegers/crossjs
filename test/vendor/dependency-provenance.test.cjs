@@ -23,21 +23,18 @@ test('dependency provenance audit distinguishes staging, runtime and publication
   assert.ok(report.runtime.limitations.length >= 3);
 });
 
-test('Undici is an explicit lazy optional peer, not a missing vendor loader', () => {
+test('Undici has no production runtime loader or external peer dependency', () => {
   const report = buildReport(root);
-  assert.equal(report.runtime.vendorNodeModulesReferences.some(reference =>
-    reference.path === 'src/web/http-adapters.js'
-  ), false);
-  assert.equal(report.undici.manifestStatus, 'optional-peer-provider');
+  assert.equal(report.undici.manifestStatus, 'not-used; external-runtime-fallback-removed');
   assert.equal(report.undici.declaredInVendorPackage, false);
   assert.equal(report.undici.presentInVendorLock, false);
   assert.equal(report.undici.trackedEntryExists, false);
-  assert.equal(report.undici.optionalPeerDeclared, true);
-  assert.equal(report.peerDependencies.find(item => item.name === 'undici').range, '^6.21.3');
-  assert.deepEqual(report.undici.fallbackCallSites, ['src/web/fetch-http.js', 'src/web/websocket.js']);
+  assert.equal(report.undici.optionalPeerDeclared, false);
+  assert.deepEqual(report.undici.fallbackCallSites, []);
   assert.equal(report.summary.undiciManifestMismatch, false);
   assert.equal(report.summary.undiciLoaderTargetMissing, false);
   assert.equal(report.summary.undiciOptionalPeerUndeclared, false);
+  assert.equal(report.summary.undiciFallbackRemoved, true);
 });
 
 test('RealDOM runtime closure is source-internalized with upstream licenses and integrity records', () => {
