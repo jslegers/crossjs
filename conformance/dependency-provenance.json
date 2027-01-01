@@ -240,12 +240,12 @@
       "license": "MIT",
       "upstream": "https://github.com/ConvergentMachines/delta-api",
       "upstreamCommit": "c06c3fad1c46606b88decb6412ffdb54330a97e0",
-      "status": "source-internalized-runtime-closure; staging-copy-retained",
+      "status": "source-internalized-runtime-closure; dev-staging-copy-excluded-from-package",
       "usedBy": [
         "src/web/vendor/@webqit/observer/**",
         "src/web/vendor/@webqit/realdom/src/realtime/DOMLiveResult.js"
       ],
-      "notes": "The runtime source closure required by internalized RealDOM 2.1.40 is copied under src/web/vendor/@webqit/observer with its MIT license and exact npm tarball integrity recorded in UPSTREAM.json. The vendor/node_modules package remains staging-only; its package provenance record retains the historical upstream commit."
+      "notes": "The runtime source closure required by internalized RealDOM 2.1.40 is copied under src/web/vendor/@webqit/observer with its MIT license and exact npm tarball integrity recorded in UPSTREAM.json. The vendor/node_modules package remains development provenance only and is explicitly excluded from the published package."
     },
     {
       "name": "reflex-js",
@@ -276,12 +276,12 @@
       "license": "MIT",
       "upstream": "https://github.com/webqit/realdom",
       "upstreamCommit": null,
-      "status": "source-internalized; staging-copy-retained",
+      "status": "source-internalized; dev-staging-copy-excluded-from-package",
       "usedBy": [
         "src/web/dom-realtime.js",
         "src/web/vendor/@webqit/realdom/**"
       ],
-      "notes": "RealDOM 2.1.40 runtime source is internalized under src/web/vendor/@webqit/realdom with its observer/util source closure, upstream MIT license, CROSSJS-PATCHES.md and exact npm tarball integrity recorded in UPSTREAM.json. src/web/dom-realtime.js imports the CrossJS-owned source path. The original npm package remains in vendor/node_modules only as a staging copy; it is not a production loader target."
+      "notes": "RealDOM 2.1.40 runtime source is internalized under src/web/vendor/@webqit/realdom with its observer/util source closure, upstream MIT license, CROSSJS-PATCHES.md and exact npm tarball integrity recorded in UPSTREAM.json. src/web/dom-realtime.js imports the CrossJS-owned source path. The original npm package remains in vendor/node_modules for development provenance only and is explicitly excluded from the published package."
     },
     {
       "name": "util",
@@ -290,13 +290,13 @@
       "license": "MIT",
       "upstream": "https://github.com/webqit/util",
       "upstreamCommit": null,
-      "status": "source-internalized-runtime-closure; staging-copy-retained",
+      "status": "source-internalized-runtime-closure; dev-staging-copy-excluded-from-package",
       "usedBy": [
         "src/web/vendor/@webqit/util/arr/**",
         "src/web/vendor/@webqit/util/js/**",
         "src/web/vendor/@webqit/util/obj/**"
       ],
-      "notes": "The arr, js and obj source directories required by internalized RealDOM 2.1.40 and its observer closure are copied under src/web/vendor/@webqit/util with the MIT license and exact npm tarball integrity recorded in UPSTREAM.json. The vendor/node_modules package remains staging-only."
+      "notes": "The arr, js and obj source directories required by internalized RealDOM 2.1.40 and its observer closure are copied under src/web/vendor/@webqit/util with the MIT license and exact npm tarball integrity recorded in UPSTREAM.json. The vendor/node_modules package remains development provenance only and is explicitly excluded from the published package."
     },
     {
       "name": "js-pytorch",
