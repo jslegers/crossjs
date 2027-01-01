@@ -21,7 +21,8 @@
       "required_work_items": []
     },
     "stable": {
-      "maintainer_approved": false
+      "maintainer_approved": false,
+      "required_work_items": []
     }
   },
   "version_policy": {
