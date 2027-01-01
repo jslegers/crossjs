@@ -96,7 +96,7 @@ test('graph records generated, vendor, platform and computed boundaries', () => 
     ['src/util/io/bridge.cjs', "require('./gltf/index.cjs'); require(loaderName);"]
   ]);
   const metafile = { inputs: {
-    'src/web/a.js': { imports: [{ path: '../node/b.cjs', kind: 'require-call' }] },
+    'src/web/a.js': { imports: [{ path: '../node/b.cjs', kind: 'require-call' }, { path: '/browser.mjs', kind: 'dynamic-import' }, { path: './**/*.cjs', kind: 'require-call' }] },
     'src/node/b.cjs': { imports: [{ path: '../web/a.js', kind: 'require-call' }] },
     'src/util/bridge.cjs': { imports: [{ path: './vendor/v.cjs', kind: 'require-call' }, { path: '../web/a.js', kind: 'require-call' }] },
     'src/util/io/bridge.cjs': { imports: [{ path: './gltf/index.cjs', kind: 'require-call' }] }
@@ -106,6 +106,9 @@ test('graph records generated, vendor, platform and computed boundaries', () => 
   assert.equal(graph.summary.files, 6);
   assert.equal(graph.cycles.length, 1);
   assert.equal(graph.platformBoundaryCandidates.length, 2);
+  assert.equal(graph.summary.globPatterns, 1);
+  assert.equal(graph.summary.rootRelativeUrls, 1);
+  assert.equal(graph.unresolved.some(site => site.specifier === '/browser.mjs' || site.specifier === './**/*.cjs'), false);
   assert.ok(graph.edges.some(edge => edge.status === 'generated-target' && edge.generatedBoundary));
   assert.ok(graph.edges.some(edge => edge.vendorBoundary));
   assert.ok(graph.unresolved.some(site => site.kind === 'computed-require'));
