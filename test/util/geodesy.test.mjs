@@ -116,6 +116,7 @@ test('coordinate transform pipelines compose forward and inverse steps', () => {
   assert.ok(Math.abs(restored[0] - 4) < 1e-8);
   assert.ok(Math.abs(restored[1] - 50) < 1e-8);
   assert.throws(() => geodesy.createTransformPipeline([]), TypeError);
+  assert.throws(() => geodesy.createTransformPipeline([{ name: 'incomplete' }]), TypeError);
   assert.throws(() => geodesy.transformWithPipeline([0, 0], pipeline, { direction: 'sideways' }), TypeError);
 });
 
