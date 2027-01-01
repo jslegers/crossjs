@@ -14,7 +14,7 @@ test('SCI-001 audit references repository evidence that exists',()=>{
 });
 test('SCI-001 distinguishes typed storage from logical dtype metadata',()=>{
   const storage=audit.modules.find(x=>x.id==='numeric-storage-and-dtypes');
-  assert.ok(storage.implemented.some(x=>/nine NumericStorage typed-array dtypes/.test(x)));
+  assert.ok(storage.implemented.some(x=>/nine NumericStorage typed-array dtypes/i.test(x)));
   assert.ok(storage.limits.some(x=>/BigInt.*not a NumericStorage or NDArray typed-array dtype/.test(x)));
 });
 test('SCI-001 records concrete NumPy and SciPy capability gaps',()=>{
