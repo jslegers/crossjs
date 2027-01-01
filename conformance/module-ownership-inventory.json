@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T23:08:28.207Z",
+  "generatedAt": "2027-01-01T23:10:35.968Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
@@ -19948,8 +19948,8 @@
     },
     {
       "path": "src/web/fetch-http.js",
-      "blobSha": "ba8cdc1bc718a962dd65fd02c10c160bbc100bb3",
-      "bytes": 2250,
+      "blobSha": "a43fb9511e70a86908f90206f3ab0fa98bb5a502",
+      "bytes": 1949,
       "extension": "js",
       "kind": "js-ts",
       "currentRoot": "web",
@@ -19962,7 +19962,7 @@
       "targetLayer": null,
       "responsibility": "Resolves host-native Fetch first, then calls the Undici adapter on Node; installs compatible Headers and exposes Request/Response/FormData/WebSocket provider values.",
       "confidence": "Medium. Its current Undici fallback path imports a file under vendor/node_modules; this is a runtime dependency boundary requiring explicit internalization, licensing, package-tarball and no-vendor-runtime review.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "evidenceStatus": "current-source-reviewed-after-inventory-baseline",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19973,9 +19973,12 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/fetch-http.js"
+        "src/web/fetch-http.js",
+        "src/web/fetch-http.js",
+        "src/web/websocket.js",
+        "src/web/http-adapters.js"
       ],
-      "reviewedSourceBlobSha": "ba8cdc1bc718a962dd65fd02c10c160bbc100bb3"
+      "reviewedSourceBlobSha": "a43fb9511e70a86908f90206f3ab0fa98bb5a502"
     },
     {
       "path": "src/web/fetch.js",
@@ -20095,8 +20098,8 @@
     },
     {
       "path": "src/web/http-adapters.js",
-      "blobSha": "9133a0c2c94ee873a326816af75ebd1f9ee503d7",
-      "bytes": 1616,
+      "blobSha": "6089f26144bd5dc7a4f49cf076d3db2db2f84805",
+      "bytes": 806,
       "extension": "js",
       "kind": "js-ts",
       "currentRoot": "web",
@@ -20109,7 +20112,7 @@
       "targetLayer": null,
       "responsibility": "Uses Node detection and an optional loader to dynamically import ../../vendor/node_modules/undici/index.js; exports Fetch and WebSocket provider adapters.",
       "confidence": "High confidence in the boundary finding. vendor/manifest.json claims Undici 6.21.3 is vendored-and-loaded, but vendor/package.json and vendor/package-lock.json do not declare or lock Undici, and the tracked vendor/node_modules tree has no Undici package. The referenced runtime path is therefore unresolved by the checked-in vendor installation contract; verify/fix before claiming the fallback works.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "evidenceStatus": "current-source-reviewed-after-inventory-baseline",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20120,9 +20123,12 @@
         }
       ],
       "sourceEvidence": [
+        "src/web/http-adapters.js",
+        "src/web/fetch-http.js",
+        "src/web/websocket.js",
         "src/web/http-adapters.js"
       ],
-      "reviewedSourceBlobSha": "9133a0c2c94ee873a326816af75ebd1f9ee503d7"
+      "reviewedSourceBlobSha": "6089f26144bd5dc7a4f49cf076d3db2db2f84805"
     },
     {
       "path": "src/web/index.cjs",
@@ -21728,8 +21734,8 @@
     },
     {
       "path": "src/web/undici-vendor.js",
-      "blobSha": "45d2f3f4a79da9b8588acce4590c994ba2c76403",
-      "bytes": 382,
+      "blobSha": "95dd077a5384d056e9c2a4e74b69e0960943871f",
+      "bytes": 376,
       "extension": "js",
       "kind": "js-ts",
       "currentRoot": "web",
@@ -21741,7 +21747,7 @@
       "targetLayer": "compat",
       "responsibility": "Re-exports historical Undici adapter names from http-adapters.js.",
       "confidence": "High. Preserve deprecated aliases only as required by public API; this does not remove the runtime vendor import in the underlying adapter.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "evidenceStatus": "current-source-reviewed-after-inventory-baseline",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21752,9 +21758,12 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/undici-vendor.js"
+        "src/web/undici-vendor.js",
+        "src/web/fetch-http.js",
+        "src/web/websocket.js",
+        "src/web/http-adapters.js"
       ],
-      "reviewedSourceBlobSha": "45d2f3f4a79da9b8588acce4590c994ba2c76403"
+      "reviewedSourceBlobSha": "95dd077a5384d056e9c2a4e74b69e0960943871f"
     },
     {
       "path": "src/web/url.js",
@@ -26271,8 +26280,8 @@
     },
     {
       "path": "src/web/websocket.js",
-      "blobSha": "ffd7e9fccd3c213a5de5cb22e1dbc76242bdff83",
-      "bytes": 1523,
+      "blobSha": "414120cbf7190bc79bd311c572de9e6a9263f9d7",
+      "bytes": 1166,
       "extension": "js",
       "kind": "js-ts",
       "currentRoot": "web",
@@ -26284,15 +26293,16 @@
       "targetLayer": "env",
       "responsibility": "Resolves host-native WebSocket first and uses the explicitly declared optional Undici peer only when Node lacks a native WebSocket provider.",
       "confidence": "Medium. Host selection order and provider import boundary are explicit; peer-present/absent and platform behavior still require exact-head CI evidence.",
-      "evidenceStatus": "web-provider-facade-source-reviewed",
+      "evidenceStatus": "current-source-reviewed-after-inventory-baseline",
       "sourceEvidence": [
         "src/web/websocket.js",
-        "src/web/http-adapters.js",
-        "package.json",
-        "test/web"
+        "src/web/fetch-http.js",
+        "src/web/websocket.js",
+        "src/web/http-adapters.js"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained host/provider resolver; no generated source relationship is claimed.",
-      "note": "Host provider boundary; Undici is optional and consumer-supplied, not bundled or loaded from vendor/node_modules."
+      "note": "Host provider boundary; Undici is optional and consumer-supplied, not bundled or loaded from vendor/node_modules.",
+      "reviewedSourceBlobSha": "414120cbf7190bc79bd311c572de9e6a9263f9d7"
     },
     {
       "path": "src/web/worker-node.js",
@@ -29196,6 +29206,18 @@
       ],
       "resolution": "Protocol Buffers and glTF format readers/types are interop contracts; their upstream source and licenses remain explicitly recorded.",
       "status": "reconciled"
+    }
+  ],
+  "sourceDeltas": [
+    {
+      "head": "75ba16b6ec2617ab81645e6965ce341b4c2943e8",
+      "paths": [
+        "src/web/http-adapters.js",
+        "src/web/fetch-http.js",
+        "src/web/websocket.js",
+        "src/web/undici-vendor.js"
+      ],
+      "note": "Source files modified after sourceHead; per-file blobSha and byte counts updated from current branch content. Original complete recursive tree baseline remains sourceHead/sourceTreeSha."
     }
   ]
 }
