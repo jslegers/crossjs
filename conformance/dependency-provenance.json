@@ -31,22 +31,22 @@
     "unregisteredVendorRuntimeReferences": 0,
     "unregisteredVendorDependencyClosurePackages": 0,
     "brokenVendorLoaderTargets": 1,
+    "vendorRuntimePolicyFindings": 2,
+    "provenanceCompleteVendorRuntimeReferences": 1,
     "undiciManifestMismatch": false,
     "undiciLoaderTargetMissing": true,
     "undiciOptionalPeerUndeclared": true,
     "externalPeerDependencies": 2,
     "internalizedPeerCandidates": 2,
     "vendorIncludedByPackageAllowlist": true,
-    "structuralErrors": 0,
-    "vendorRuntimePolicyFindings": 2,
-    "provenanceCompleteVendorRuntimeReferences": 1
+    "structuralErrors": 0
   },
   "publication": {
     "vendorIncludedByPackageAllowlist": true,
     "tarballInclusionVerified": false,
-    "note": "The files allowlist is not tarball evidence. Verify with npm pack --dry-run and a consumer-install test.",
     "policyCompliant": false,
-    "policyStatus": "vendor-staging-included-by-package-allowlist"
+    "policyStatus": "vendor-staging-included-by-package-allowlist",
+    "note": "The files allowlist is not tarball evidence. Verify with npm pack --dry-run and a consumer-install test."
   },
   "runtime": {
     "vendorNodeModulesReferences": [
