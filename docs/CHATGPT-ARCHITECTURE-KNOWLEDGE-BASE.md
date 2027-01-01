@@ -481,38 +481,38 @@ Do not patch this by simply widening everything to any or by narrowing runtime b
 
 ### F-ARCH-025 — NDArray.reverse() missing from TypeScript declarations
 
-**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+**Status:** Corrected declaration and positive fixture passed exact-head CI and API accuracy in merged PR #195.
 
 The runtime NDArray class exposes `reverse(axis = 0)`, implemented as a negative-stride slice view. The public `types/util.d.ts` declaration covered `slice()` but omitted `reverse()`, so a supported runtime method was unavailable to TypeScript consumers. Added `reverse(axis?: number): NDArray` and a positive package-contract fixture assigning `array.reverse(1)` to NDArray. Existing runtime regression coverage already verifies reverse views, negative strides, values and shared-storage behavior; no runtime implementation change was made.
 
-**Verification:** Declaration and fixture were committed on the shared branch and fetched back for inspection. The exact-head TypeScript and full CI gates are pending; no test pass is claimed for this change.
+**Verification:** Exact-head full CI run 53083191980 and API accuracy run 53083191937 passed on `125797c338a2e5118ef4f4da664c28dde4d42039`.
 
 ### F-ARCH-026 — PackedRTree.kNearest() missing from TypeScript declarations
 
-**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+**Status:** Corrected declaration and positive fixture passed exact-head CI and API accuracy in merged PR #195.
 
 The runtime `PackedRTree` class implements `kNearest(x, y, k, maxDistance?)`, and the existing spatial regression suite exercises ordering, zero and oversized k values, max-distance filtering, and invalid arguments in both ESM and CommonJS. The public `types/util-spatial.d.ts` declaration exposed `nearest()` but omitted `kNearest()`. Added the matching generic return signature and a positive TypeScript fixture. No runtime implementation change was made.
 
-**Verification:** Declaration and fixture were fetched back from the shared branch. TypeScript compilation and exact-head CI are pending; no passing result is claimed.
+**Verification:** The initial TypeScript run correctly caught the misplaced declaration; the corrected PackedRTree signature and fixture passed exact-head full CI run 53083191980 and API accuracy run 53083191937 on `125797c338a2e5118ef4f4da664c28dde4d42039`.
 
-**CI correction:** The first fixture run exposed that the initial declaration edit had not inserted `kNearest()` in the `PackedRTree` class (the existing RTree declaration already contained that method). The exact class section has now been corrected. The failing run is retained as evidence; the corrected declaration awaits a new exact-head CI run.
+**CI correction:** The first fixture run exposed that the initial declaration edit had not inserted `kNearest()` in the `PackedRTree` class (the existing RTree declaration already contained that method). The class-specific correction passed the later exact-head CI and API accuracy runs listed above.
 
 
 ### F-ARCH-027 — NDArray.toArray() declaration flattened multidimensional results
 
-**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+**Status:** Corrected declaration and positive fixture passed exact-head CI and API accuracy in merged PR #195.
 
 The runtime `NDArray.toArray()` recursively materializes values according to the array rank: rank-zero arrays return a number, while rank-one and higher arrays return nested arrays. The declaration returned only `number | number[]`, which did not model rank-two or higher results. Added the recursive `NDArrayNestedArray` type and changed the return type to that alias. Added a positive TypeScript fixture assigning a rank-two array's result to the recursive type. No runtime change was made.
 
-**Verification:** Runtime implementation and declaration/fixture changes were inspected from the shared branch. Exact-head TypeScript/CI is pending; no passing result is claimed.
+**Verification:** Runtime implementation and declaration/fixture changes passed exact-head full CI run 53083191980 and API accuracy run 53083191937 on `125797c338a2e5118ef4f4da664c28dde4d42039`.
 
 ### F-ARCH-028 — TransformPipeline.steps omitted runtime operations
 
-**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+**Status:** Corrected declaration and positive fixture passed exact-head CI and API accuracy in merged PR #195.
 
 The runtime `createTransformPipeline()` exposes normalized `steps` whose entries contain `name`, `forward()` and `inverse()` methods. The public `TransformPipeline` declaration described each step as `{ name: string }`, hiding callable operations that are part of the returned runtime object. Added `TransformPipelineStep` with the two coordinate-transform methods and updated `TransformPipeline.steps`; added a TypeScript fixture invoking a step's `forward()` method. No runtime change was made.
 
-**Verification:** Runtime implementation and updated declaration/fixture were inspected from the shared branch. Exact-head TypeScript/CI remains pending; no passing result is claimed.
+**Verification:** Runtime implementation and updated declaration/fixture passed exact-head full CI run 53083191980 and API accuracy run 53083191937 on `125797c338a2e5118ef4f4da664c28dde4d42039`.
 
 ## 10. Dependency graph audit (GRAPH-001)
 
@@ -520,4 +520,6 @@ A reproducible graph generator is being added at `scripts/ci/generate-dependency
 
 The graph classifies module platform, generated-file markers and known generated outputs, vendor boundaries, Node built-ins, required/optional manifest dependencies, package import-map specifiers and unresolved relative targets. It computes strongly connected components and reports potential platform-boundary crossings. These are observations, not defects: conditional branches, runtime guards, generated outputs and entry-point conditions must be checked before remediation.
 
-The documentation CI job runs the graph audit through `npm run test:traceability` and publishes `reports/dependency-graph.json` plus `reports/dependency-graph.md` as a 14-day artifact. The initial implementation and its fixture tests are committed on the shared branch; exact-head CI evidence is pending. Until the graph is generated and inspected, no cycle count, unresolved-edge count or platform-leak conclusion is asserted.
+The documentation CI job runs the graph audit through `npm run test:traceability` and publishes `reports/dependency-graph.json` plus `reports/dependency-graph.md` as a 14-day artifact. The first corrected exact-head run (CI 53158201820; API accuracy 53158201784) passed, generated the artifact and inventoried 1,244 modules with 3,181 edges. The initial unrefined scan reported 169 unresolved/computed sites, 7 cycles and 142 platform-boundary candidates. These are provisional: the unresolved set mixes computed loaders, glob patterns, root-relative browser URLs, generated outputs and non-JavaScript targets; the platform count includes examples, tests, vendor code and platform-specific adapters. Initial cycle inspection found six components under vendored `@webqit` modules and one in `src/util/protobufjs/upstream`, which is upstream vendored code. A sample of dynamic runtime loaders was source-checked and found guarded by Node/feature checks or exposed through explicit importer injection (portable zlib, Dawn/WebGPU, canvas, Undici, IndexedDB, Wasmtime, headless GL, WebRTC, Web Crypto and worker_threads). No unguarded CrossJS platform leak or CrossJS-owned cycle is established by this first pass. Resolver and boundary classification refinement is the next step; the first artifact is linked in the test ledger.
+
+PR #195 was merged after its exact-head CI and API accuracy passed; PR #196 is now the sole open development PR on the same shared branch.
