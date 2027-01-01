@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-01T17:43:00.000Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -498,6 +498,44 @@
       "generator_paths": [
         "scripts/docs/documentation-inventory.cjs"
       ]
+    },
+    {
+      "id": "DOC-GIS-001",
+      "title": "GIS geometry, CRS and spatial capability audit",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "src/util/geodesy.cjs",
+        "src/util/geodesy.mjs",
+        "types/util-geodesy.d.ts",
+        "src/util/rtree.cjs",
+        "src/util/quadtree.cjs",
+        "src/util/packed-rtree.cjs",
+        "types/util-spatial.d.ts",
+        "src/util/io/gltf/index.d.ts",
+        "src/util/io/gltf/core.mjs",
+        "src/util/io/gltf/upstream/**",
+        "scripts/build-gltf.mjs",
+        "package.json",
+        "test/util/geodesy.test.mjs",
+        "test/util/rtree.test.mjs",
+        "test/util/quadtree.test.mjs",
+        "test/util/packed-rtree.test.mjs",
+        "test/io/gltf-compat.test.mjs",
+        "test/io/gltf-core.test.mjs",
+        "test/scripts/gis-geometry-audit.test.cjs"
+      ],
+      "output_paths": [
+        "conformance/gis-001-geometry-crs-audit.json",
+        "docs/GIS-001-GEOMETRY-CRS-AUDIT.md"
+      ],
+      "generator": "Evidence-backed manual synthesis; structured audit JSON is the machine-readable record",
+      "update_trigger": "Update when audited geodesy, CRS, spatial-index or glTF exports, declarations, upstream provenance, tests or target-layer contracts change.",
+      "validation": [
+        "node --test test/scripts/gis-geometry-audit.test.cjs",
+        "npm run test:traceability"
+      ],
+      "notes": "First-draft inventory only. The audit separates implemented behavior from gaps and proposes layer ownership without authorizing source relocation or broad GIS parity claims."
     }
   ],
   "known_gaps": [
