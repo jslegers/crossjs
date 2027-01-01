@@ -1,17 +1,15 @@
 name: CI
 on:
-  # Use the conservative impact plan for pull requests and main updates.
-  # Unknown, mixed, source, tooling and integration changes retain the full matrix.
+  # Push CI is reserved for main. Feature branches are validated by their PR workflow
+  # to avoid duplicate push/PR matrices; unknown, mixed, source and tooling changes
+  # still retain the full matrix through the conservative impact planner.
   push:
-    branches: [main, dev/architecture-audit-quality]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
-# Keep push and pull_request events separate: push plans analyse the last
-# pushed commit, while pull_request plans analyse the cumulative branch diff.
-# Let an in-flight push finish so a later agent commit cannot cancel its evidence;
-# newer PR updates still supersede older cumulative-diff runs. GitHub retains only
-# one pending run per group, so repeated pushes do not build an unbounded queue.
+# Pull-request runs analyse the cumulative branch diff. A new PR update supersedes
+# an older PR run; feature-branch push events are intentionally disabled above.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
