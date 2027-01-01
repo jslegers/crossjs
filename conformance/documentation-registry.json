@@ -415,7 +415,8 @@
         "docs/ROADMAP-WORKFLOW.md",
         "docs/STRATEGY-EXECUTION-PROTOCOL.md",
         "docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md",
-        "docs/UTIL-EXPANSION-ROADMAP.md"
+        "docs/UTIL-EXPANSION-ROADMAP.md",
+        "docs/EARTH-ROADMAP.md"
       ],
       "generator": null,
       "validation": [
@@ -460,7 +461,8 @@
         "docs/GIS-001-GEOMETRY-CRS-AUDIT.md"
       ],
       "output_paths": [
-        "docs/GIS-001-GEOMETRY-CRS-AUDIT.md"
+        "docs/GIS-001-GEOMETRY-CRS-AUDIT.md",
+        "docs/EARTH-PORT-ARCHITECTURE.md"
       ],
       "generator": null,
       "validation": [
