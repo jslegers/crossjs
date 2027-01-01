@@ -63,6 +63,33 @@ TypeScript declarations are part of the supported public contract, not optional 
 | Numerical utilities | ML math, vector distances, regression metrics, FFT, tensor shape/stride and broadcasting helpers | `src/util/ml`, `src/util/array` and their focused tests. The existence of numerical helpers does not imply a complete NumPy or SciPy API. |
 | Compute registry | Deterministic capability matching for registered operations, dtypes and memory domains | `src/util/ml` and compute-registry tests. It is not yet a self-initializing adaptive execution planner. |
 
+### Tracked JavaScript source-role inventory
+
+The completed `GRAPH-001` dependency graph provides a reproducible baseline for JavaScript module ownership. Its scope is all tracked `.js`, `.cjs` and `.mjs` modules, with all tracked files available for relative-target resolution. It is not a complete inventory of native, TypeScript, declaration, data, binary or non-JavaScript source files.
+
+| Graph source role | Modules | Migration treatment |
+|---|---:|---|
+| Runtime | 449 | Primary module-by-module ownership candidates |
+| Generated runtime | 92 | Keep generation provenance and source-of-truth separate from generated output; classify the generated artifact's runtime owner |
+| Vendor staging | 444 | Exclude from CrossJS-owned layer inventory; retain provenance and internalization status |
+| Test | 178 | Test infrastructure, fixtures and conformance evidence, not production-layer modules |
+| Build tooling | 49 | Tooling plane; do not assign to a production runtime layer |
+| Example | 28 | Examples/documentation plane; classify only if promoted to a supported runtime surface |
+| Package entry | 9 | Public routing/entrypoint surfaces; map to their delegated implementation rather than treating as a semantic layer |
+| Conformance | 18 | Validation and evidence infrastructure |
+| Benchmark | 8 | Performance evidence infrastructure |
+| Support / other | 6 | Review individually; do not silently classify as runtime |
+
+The graph contains 1,281 JavaScript modules in total. The 449 runtime and 92 generated-runtime modules are not interchangeable: generated output must be traced to its generator and canonical source before migration. The 444 vendor-staging modules are also distinct from the 449 CrossJS runtime modules even when they reside under `src/util` or `src/web`; directory location alone is not ownership evidence.
+
+The runtime-role modules are concentrated in `src/node` (190), `src/web` (138), `src/util` (101), and `src/es` (19), with one root-level source entry. Generated-runtime modules are concentrated in `src/util` (46), `src/node` (22), `src/es` (17), and `src/web` (7). This is a useful first partition, not a layer mapping: for example, `src/util` contains both domain semantics and platform-specific runtime facilities, while parts of `src/node` and `src/web` may need to split between `compat` and `env`.
+
+The graph reports 3,232 dependency edges, 993 Node-builtin edges, 23 package self-reference edges and 120 external-package edges. Those 120 external-package edges originate only in build tooling, conformance, tests and vendor staging in this graph; no direct runtime external-package edge is currently observed. The graph also records 101 unresolved/computed loader sites, including 16 unresolved relative edges and 81 computed loader sites. These require explicit source-level review before any claim of complete dependency closure. Seven dependency cycles are vendor-only; no CrossJS-owned cycle is reported by this graph.
+
+Platform boundary candidates are especially important to the migration: the current graph identifies shared-to-Node and shared-to-Web imports under `src/util`, plus a Web-to-Node re-export under `src/web`. These are concrete candidates for environment-neutral contract extraction and host-specific provider separation. The build-time `@cesium/core` aliases are not production runtime dependencies and must remain distinguished from package imports.
+
+**Inventory limitations:** the graph's module scope does not include every tracked source type. The tracked tree also contains TypeScript source, C/C++ headers and sources, protobuf schemas, generated bundles, package metadata and binaries. Those require separate provenance and ownership passes. The graph report is generated evidence, not an architecture decision; preserve its source-role classifications and unresolved sites in the eventual machine-readable module map.
+
 ### Provisional ownership observations from completed audits
 
 The following mappings are the first bottom-up observations supported by existing source and behavior audits. They are candidate ownership decisions for ARCH-MIG-004, not authorization to move files. The table is deliberately limited to audited core surfaces; it is not the complete module inventory.
