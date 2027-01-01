@@ -53,6 +53,17 @@ test('ByteSpan.slice clamps negative bounds and retains borrowed-view semantics'
   bytes[2] = 9;
   assert.equal(slice.toUint8Array()[0], 9);
 });
+test('ByteSpan.slice clamps out-of-range and inverted bounds to empty borrowed views',()=>{
+  const span = p.ByteSpan.from(new Uint8Array([0,1,2,3,4]));
+  const pastEnd = span.slice(9, 12);
+  assert.equal(pastEnd.byteLength, 0);
+  assert.equal(pastEnd.byteOffset, 5);
+  assert.equal(pastEnd.ownership, 'borrowed');
+  const inverted = span.slice(4, 2);
+  assert.equal(inverted.byteLength, 0);
+  assert.equal(inverted.byteOffset, 4);
+  assert.equal(inverted.ownership, 'borrowed');
+});
 test('BitSet.clone creates an independent snapshot',()=>{
   const source = p.BitSet.allocate(34).set(1).set(33);
   const clone = source.clone();
