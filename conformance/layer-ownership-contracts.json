@@ -704,7 +704,44 @@
       "evidence": [
         "DF-001"
       ],
-      "candidate_resolution": "Keep generic ordered label/equality/serialization primitives in foundation; keep alignment and relational semantics in domain."
+      "candidate_resolution": "Keep generic ordered label/equality/serialization primitives in foundation; keep alignment and relational semantics in domain.",
+      "alternatives": [
+        {
+          "id": "A",
+          "proposal": "Place the complete TableIndex implementation in foundation.",
+          "advantages": [
+            "One reusable label-axis implementation for every domain.",
+            "Makes duplicate/equality/serialization primitives available below Table/Series."
+          ],
+          "tradeoffs": [
+            "Risks importing table-specific label and alignment semantics into foundation.",
+            "Could make foundation depend on higher-level tabular concepts."
+          ]
+        },
+        {
+          "id": "B",
+          "proposal": "Place the complete TableIndex implementation in domain.",
+          "advantages": [
+            "Keeps pandas-like index semantics close to Table and Series.",
+            "Avoids overloading foundation with a specialized abstraction."
+          ],
+          "tradeoffs": [
+            "Other domains may duplicate ordered-label behavior.",
+            "Generic label identity and serialization would not be shared."
+          ]
+        },
+        {
+          "id": "C",
+          "proposal": "Split generic ordered-label primitives into foundation and TableIndex alignment/relational semantics into domain.",
+          "advantages": [
+            "Preserves reusable equality, ordering and serialization primitives.",
+            "Keeps table-specific alignment, duplicate joins and loc semantics in domain."
+          ],
+          "tradeoffs": [
+            "Requires a clear structural interface and may initially retain a facade over existing code."
+          ]
+        }
+      ]
     },
     {
       "id": "MID-002",
@@ -713,7 +750,44 @@
         "ML-001",
         "SCI-001"
       ],
-      "candidate_resolution": "Foundation owns provider capability/result contract types; env owns provider discovery/selection and lifecycle; domain owns operation semantics. Replace or supplement memoryDomains with explicit executionTargets while storage memoryLocation remains separate."
+      "candidate_resolution": "Foundation owns provider capability/result contract types; env owns provider discovery/selection and lifecycle; domain owns operation semantics. Replace or supplement memoryDomains with explicit executionTargets while storage memoryLocation remains separate.",
+      "alternatives": [
+        {
+          "id": "A",
+          "proposal": "Place the entire ComputeRegistry in env.",
+          "advantages": [
+            "Provider discovery, dispatch and lifecycle are colocated.",
+            "No higher layer needs to understand provider selection internals."
+          ],
+          "tradeoffs": [
+            "Generic operation capability/result contracts become host-specific.",
+            "Domain operation semantics risk leaking into env."
+          ]
+        },
+        {
+          "id": "B",
+          "proposal": "Place the entire ComputeRegistry in foundation.",
+          "advantages": [
+            "A reusable registry is available to every domain.",
+            "Capability selection is centralized."
+          ],
+          "tradeoffs": [
+            "Foundation would own host/provider selection details despite being host-neutral.",
+            "The current memoryDomains field conflates execution placement with storage location."
+          ]
+        },
+        {
+          "id": "C",
+          "proposal": "Split generic capability/result contracts into foundation, provider discovery/selection/lifecycle into env, and operation semantics into domain.",
+          "advantages": [
+            "Preserves the layer dependency direction.",
+            "Separates provider capability from operation meaning and storage location."
+          ],
+          "tradeoffs": [
+            "Requires a narrow adapter between env provider descriptors and foundation capability contracts."
+          ]
+        }
+      ]
     },
     {
       "id": "MID-003",
@@ -722,7 +796,44 @@
         "ML-001",
         "SCI-001"
       ],
-      "candidate_resolution": "Foundation owns storage/view primitives; domain owns tensor semantics; ecosystem adapters own PyTorch/Transformers.js/TensorFlow public facade behavior."
+      "candidate_resolution": "Foundation owns storage/view primitives; domain owns tensor semantics; ecosystem adapters own PyTorch/Transformers.js/TensorFlow public facade behavior.",
+      "alternatives": [
+        {
+          "id": "A",
+          "proposal": "Place Tensor entirely in foundation.",
+          "advantages": [
+            "Tensor storage and shape abstractions are broadly reusable.",
+            "Makes low-level tensor types available to all domains."
+          ],
+          "tradeoffs": [
+            "Foundation would absorb operation semantics and possibly ML-specific concepts.",
+            "Could conflate Tensor with NDArray and storage primitives."
+          ]
+        },
+        {
+          "id": "B",
+          "proposal": "Place Tensor entirely in ecosystems as a PyTorch/Transformers.js facade.",
+          "advantages": [
+            "Keeps ML framework compatibility close to target APIs.",
+            "Avoids claiming a generic tensor domain prematurely."
+          ],
+          "tradeoffs": [
+            "Cross-framework tensor semantics would be fragmented.",
+            "Domain operations and storage contracts would become ecosystem-specific."
+          ]
+        },
+        {
+          "id": "C",
+          "proposal": "Keep storage/view primitives in foundation, CrossJS Tensor semantics in domain, and PyTorch/Transformers.js/TensorFlow adapters in ecosystems.",
+          "advantages": [
+            "Separates data representation, tensor semantics and framework compatibility.",
+            "Supports multiple ecosystem facades over one provider-independent domain."
+          ],
+          "tradeoffs": [
+            "Requires explicit interchange and provider contracts before GPU integration."
+          ]
+        }
+      ]
     },
     {
       "id": "MID-004",
@@ -730,7 +841,44 @@
       "evidence": [
         "GIS-001"
       ],
-      "candidate_resolution": "Interoperability owns glTF/GLB schemas and format translation; ecosystems owns the explicit Cesium-compatible helper facade; env owns any future renderer/GPU providers."
+      "candidate_resolution": "Interoperability owns glTF/GLB schemas and format translation; ecosystems owns the explicit Cesium-compatible helper facade; env owns any future renderer/GPU providers.",
+      "alternatives": [
+        {
+          "id": "A",
+          "proposal": "Place all glTF/3D Tiles code in interoperability.",
+          "advantages": [
+            "Format parsing and schema ownership are centralized.",
+            "No ecosystem-specific helper is mixed with the parser."
+          ],
+          "tradeoffs": [
+            "A Cesium-compatible public helper facade becomes difficult to version independently.",
+            "Renderer and scene lifecycle semantics do not belong in format code."
+          ]
+        },
+        {
+          "id": "B",
+          "proposal": "Place all glTF/3D Tiles code in ecosystems under CesiumJS.",
+          "advantages": [
+            "Keeps the implementation near its upstream API origin.",
+            "Makes Cesium compatibility profile boundaries visible."
+          ],
+          "tradeoffs": [
+            "Format adapters become unnecessarily coupled to one ecosystem.",
+            "Other consumers would duplicate glTF/3D Tiles interchange logic."
+          ]
+        },
+        {
+          "id": "C",
+          "proposal": "Put glTF/GLB schemas and parsing in interoperability, the Cesium-compatible helper facade in ecosystems, and renderer/GPU providers in env.",
+          "advantages": [
+            "Separates format semantics, public API behavior and host execution.",
+            "Allows non-Cesium consumers to reuse format adapters."
+          ],
+          "tradeoffs": [
+            "Requires provenance and declaration staging to be handled separately from the facade."
+          ]
+        }
+      ]
     },
     {
       "id": "MID-005",
@@ -738,7 +886,44 @@
       "evidence": [
         "GIS-001"
       ],
-      "candidate_resolution": "Domain owns CRS and coordinate-operation semantics; interoperability owns WKT syntax and format conversion; foundation owns only generic unit/coordinate value primitives where cross-domain reuse is demonstrated."
+      "candidate_resolution": "Domain owns CRS and coordinate-operation semantics; interoperability owns WKT syntax and format conversion; foundation owns only generic unit/coordinate value primitives where cross-domain reuse is demonstrated.",
+      "alternatives": [
+        {
+          "id": "A",
+          "proposal": "Place all CRS types and WKT parsing in foundation.",
+          "advantages": [
+            "A shared CRS type is available to all domains.",
+            "Avoids multiple CRS descriptor implementations."
+          ],
+          "tradeoffs": [
+            "CRS datum/projection/coordinate-operation semantics are domain-specific.",
+            "WKT grammar and serialization rules are format-specific."
+          ]
+        },
+        {
+          "id": "B",
+          "proposal": "Place all CRS and WKT behavior in domain.",
+          "advantages": [
+            "Keeps geospatial meaning close to geodesy and geometry.",
+            "Simplifies a first GIS implementation."
+          ],
+          "tradeoffs": [
+            "Format syntax and schema versions become coupled to domain semantics.",
+            "Generic units/coordinate primitives may be duplicated."
+          ]
+        },
+        {
+          "id": "C",
+          "proposal": "Keep generic coordinate/unit primitives in foundation, CRS and coordinate-operation semantics in domain, and WKT syntax/translation in interoperability.",
+          "advantages": [
+            "Separates generic values, geospatial meaning and external representation.",
+            "Supports explicit datum/axis/unit/accuracy rules and independent WKT versions."
+          ],
+          "tradeoffs": [
+            "Requires a precise mapping from WKT syntax trees to canonical CRS models."
+          ]
+        }
+      ]
     }
   ],
   "maturity_states": [
