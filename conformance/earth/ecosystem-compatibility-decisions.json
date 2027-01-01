@@ -204,7 +204,8 @@
         "terrain and imagery",
         "vectors and geometry",
         "time-dynamic visualization"
-      ]
+      ],
+      "evidenceStatus": "public-documentation candidate evidence only; behaviour and compatibility not yet independently verified"
     },
     {
       "ecosystem": "luciad-ria",
@@ -219,7 +220,8 @@
         "imagery and elevation rasters",
         "3D Tiles",
         "point clouds and mesh layers"
-      ]
+      ],
+      "evidenceStatus": "public-documentation candidate evidence only; behaviour and compatibility not yet independently verified"
     },
     {
       "ecosystem": "luciad-lightspeed",
@@ -233,7 +235,8 @@
         "terrain",
         "point clouds and reality meshes",
         "3D Tiles and I3S"
-      ]
+      ],
+      "evidenceStatus": "public-documentation candidate evidence only; behaviour and compatibility not yet independently verified"
     },
     {
       "ecosystem": "luciad-fusion",
@@ -248,7 +251,8 @@
         "catalogues and metadata",
         "3D Tiles, point clouds and reality meshes",
         "I3S"
-      ]
+      ],
+      "evidenceStatus": "public-documentation candidate evidence only; behaviour and compatibility not yet independently verified"
     }
   ],
   "relatedContractArtifacts": {
@@ -256,5 +260,6 @@
     "sceneAndTerrain": "conformance/earth/scene-terrain-contracts.d.ts",
     "sceneAndTerrainDecisions": "conformance/earth/scene-terrain-decisions.json",
     "sceneAndTerrainDocumentation": "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md"
-  }
+  },
+  "compatibilityVerificationStatus": "draft-contracts-only; no ecosystem adapter conformance claim"
 }
