@@ -1346,6 +1346,9 @@
         "ARCH-MIG-013",
         "ARCH-MIG-014",
         "ARCH-MIG-015",
+        "EARTH-001",
+        "EARTH-002",
+        "EARTH-DISC-001",
         "ENG-CI-001",
         "ENG-DOC-001",
         "GPU-MEM-001",
@@ -1361,12 +1364,12 @@
         "WEB-001"
       ],
       "counts": {
-        "total": 60,
+        "total": 63,
         "done": 26,
-        "incomplete": 34,
+        "incomplete": 37,
         "byStatus": {
           "available": 30,
-          "claimed": 3,
+          "claimed": 6,
           "blocked": 1,
           "done": 26
         }
@@ -1387,6 +1390,9 @@
           "ARCH-MIG-013",
           "ARCH-MIG-014",
           "ARCH-MIG-015",
+          "EARTH-001",
+          "EARTH-002",
+          "EARTH-DISC-001",
           "ENG-CI-001",
           "ENG-DOC-001",
           "GPU-MEM-001",
