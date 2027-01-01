@@ -144,7 +144,8 @@
         "This is a glTF parsing/transformation helper surface, not the full CesiumJS renderer, globe, scene, data-source or 3D Tiles runtime.",
         "Generated schema types do not by themselves prove runtime support for every declared glTF or 3D Tiles extension.",
         "No full glTF validation, tile traversal, tileset lifecycle, rendering, resource loading or raster IO API is evidenced by the audited exports.",
-        "Upstream staging provenance is Cesium @cesium/gltf 0.2.1, Apache-2.0; staging source and generated production bundle must remain distinct in packaging and architecture."
+        "Upstream staging provenance is Cesium @cesium/gltf 0.2.1, Apache-2.0; staging source and generated production bundle must remain distinct in packaging and architecture.",
+        "The exact npm pack dry-run includes 83 files from src/util/io/gltf/upstream in the published file set; package inclusion is confirmed, not runtime reachability. Do not exclude this subtree until the public declarations' SchemaTypes references are relocated or otherwise preserved."
       ],
       "architecture_candidates": {
         "interoperability": [
@@ -301,5 +302,14 @@
     "test/io/gltf-compat.test.mjs",
     "test/io/gltf-core.test.mjs",
     "package.json"
-  ]
+  ],
+  "package_distribution_evidence": {
+    "workflow_run": 53174446019,
+    "artifact_id": 18415980721,
+    "package_file_count": 1602,
+    "vendor_file_count": 328,
+    "gltf_upstream_file_count": 83,
+    "includes_http_adapters": true,
+    "interpretation": "Tarball inclusion is distinct from runtime reachability. The upstream glTF schema declarations currently reference files in the upstream subtree."
+  }
 }
