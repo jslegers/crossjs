@@ -29,15 +29,15 @@
     "vendorManifestRecords": 24,
     "vendorRuntimeReferences": 2,
     "unregisteredVendorRuntimeReferences": 0,
+    "unregisteredVendorDependencyClosurePackages": 0,
     "brokenVendorLoaderTargets": 1,
     "undiciManifestMismatch": false,
+    "undiciLoaderTargetMissing": true,
+    "undiciOptionalPeerUndeclared": true,
     "externalPeerDependencies": 2,
     "internalizedPeerCandidates": 2,
     "vendorIncludedByPackageAllowlist": true,
-    "structuralErrors": 0,
-    "unregisteredVendorDependencyClosurePackages": 0,
-    "undiciLoaderTargetMissing": true,
-    "undiciOptionalPeerUndeclared": true
+    "structuralErrors": 0
   },
   "publication": {
     "vendorIncludedByPackageAllowlist": true,
@@ -99,7 +99,7 @@
         "excerpt": "const undiciSpecifier = \"../../vendor/node_modules/undici/index.js\";",
         "packageName": "undici",
         "manifestRecordPresent": true,
-        "manifestStatus": "vendored-and-loaded",
+        "manifestStatus": "unresolved-loader-target",
         "installedPackageVersion": null,
         "packageLicense": null,
         "packageRepository": null,
@@ -112,19 +112,19 @@
             "repository": null,
             "lockIntegrity": null,
             "manifestRecordPresent": true,
-            "manifestStatus": "vendored-and-loaded"
+            "manifestStatus": "unresolved-loader-target"
           }
         ]
       }
     ],
     "unregisteredVendorReferences": [],
+    "unregisteredVendorPackages": [],
     "status": "unresolved-loader-targets-present",
     "limitations": [
       "The scan finds literal vendor/node_modules text in JavaScript and TypeScript source; it does not prove runtime reachability.",
       "Computed loaders without a literal path require separate dependency-graph or manual evidence.",
       "A clean scan is not proof that no external JavaScript runtime dependency exists."
-    ],
-    "unregisteredVendorPackages": []
+    ]
   },
   "undici": {
     "manifestStatus": "unresolved-loader-target",
