@@ -4,8 +4,8 @@
 
 ## Coverage summary
 
-- Documentation-like artifacts inspected: 237
-- Owned by a registry entry: 222
+- Documentation-like artifacts inspected: 239
+- Owned by a registry entry: 224
 - Explicitly excluded by policy: 15
 - Unowned artifacts: 0
 
@@ -47,7 +47,7 @@
 | DOC-ROADMAP-001 | 3 |
 | DOC-ROADMAP-GUIDANCE-001 | 9 |
 | DOC-SCI-001 | 2 |
-| DOC-STANDARDS-001 | 92 |
+| DOC-STANDARDS-001 | 95 |
 | DOC-TESTEVIDENCE-001 | 10 |
 | DOC-WEBXR-001 | 3 |
 
