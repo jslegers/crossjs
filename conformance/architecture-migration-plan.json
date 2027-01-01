@@ -423,6 +423,129 @@
         "A separate cuCIM-inspired image-processing feasibility study distinguishes algorithms from codecs/I/O and records format, license and provenance limits.",
         "No CUDA, proprietary SDK or optional native provider is required for baseline functionality."
       ]
+    },
+    {
+      "id": "PV-BINARY-001",
+      "title": "Peculiar byte-stream and primitive codec conformance",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Inventory current CrossJS byte buffers, streams, bit readers/writers, integer codecs and encoding helpers before designing new APIs.",
+        "Compare ByteStream.js 3.0.0, pvutils and @peculiar/utils 4.2.0 behavior with exact version/commit fixtures.",
+        "Specify bounds, offset, endian, signed integer, BigInt, encoding, view/copy, mutation and error semantics.",
+        "Implement an independent pure-JS baseline; selectively internalize only audited BSD/MIT code with full provenance if this is better than a clean implementation.",
+        "Add differential/property tests for boundary values, malformed input, aliasing and large buffers.",
+        "No external JavaScript production dependency is introduced."
+      ]
+    },
+    {
+      "id": "PV-FONT-001",
+      "title": "Peculiar Font.js TrueType format feasibility and bounded implementation",
+      "depends_on": [
+        "PV-BINARY-001",
+        "ARCH-MIG-010"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Decide and document whether font parsing/editing/subsetting is in CrossJS product scope.",
+        "Define supported TrueType table profile and explicit exclusions (CFF, WOFF/WOFF2, variable fonts, shaping, rasterization).",
+        "Create font fixture corpus covering valid, malformed, composite glyph, cmap and metrics cases with redistribution review.",
+        "Implement independent JS parser/writer and subset operations for selected tables; BSD-3-Clause source reuse only after provenance review.",
+        "Verify deterministic output, bounds/resource limits and round-trip semantics."
+      ]
+    },
+    {
+      "id": "PV-PDF-001",
+      "title": "PDF format scope and independent implementation feasibility",
+      "depends_on": [
+        "PV-BINARY-001",
+        "PV-PKI-001",
+        "PV-FONT-001",
+        "ARCH-MIG-010"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Gather concrete PDF workflows and prioritize inspect/parse/create/edit/repair/render/forms/sign/encrypt separately.",
+        "Document PDF object, stream, xref, incremental update, filter, font and encryption contracts with adversarial input limits.",
+        "Do not reuse AGPL-3.0 Peculiar PDF source unless a separate legal/product decision explicitly approves it.",
+        "Prototype an independent bounded parser/serializer and differential-test against trusted fixtures, including malformed and signed PDFs.",
+        "Define PDF signature validation as a composition of PDF byte ranges, CMS/PKI and trust-policy contracts.",
+        "Browser and Node resource behavior and optional rendering providers are explicit."
+      ]
+    },
+    {
+      "id": "PV-PKI-001",
+      "title": "Peculiar ASN.1, X.509 and PKI interoperability foundation",
+      "depends_on": [
+        "PV-BINARY-001",
+        "ARCH-MIG-010"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Define bounded BER/DER support, canonical DER rules, parser resource limits and malformed-input behavior.",
+        "Implement required ASN.1 types and schemas independently for selected X.509/CSR/CRL/CMS workflows.",
+        "Specify X.509 parsing, signature verification, path building, trust anchors, revocation and time validity as distinct operations.",
+        "Implement selected PKCS#10, X.509, CRL, CMS, OCSP and TSP profiles only with pinned RFC versions and fixtures.",
+        "Use CrossJS crypto provider contracts for all cryptographic operations; no bespoke crypto implementation is implied.",
+        "Differential tests include independent implementations, malformed ASN.1 and certificate chain fixtures; source reuse requires BSD license/provenance audit and JS dependency internalization."
+      ]
+    },
+    {
+      "id": "PV-CRYPTO-001",
+      "title": "WebCrypto compatibility and cryptographic provider conformance",
+      "depends_on": [
+        "ARCH-MIG-003",
+        "ARCH-MIG-005",
+        "ARCH-MIG-006"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Define CrossJS WebCrypto-compatible public surface and provider capability negotiation without binding to one implementation.",
+        "Create algorithm, key import/export, key usage, extractability, error and subtle-operation conformance matrices for browser and Node providers.",
+        "Use browser WebCrypto and Node native crypto as baseline providers where supported.",
+        "Treat @peculiar/webcrypto as research reference only until independent security review; treat webcrypto-liner/node-webcrypto-ossl as legacy.",
+        "Do not use asmcrypto.js as default provider; any primitive requires current vectors, constant-time analysis, side-channel and independent security review.",
+        "WASM providers are optional and do not receive a security exemption; cryptographic random generation must use secure host entropy."
+      ]
+    },
+    {
+      "id": "PV-HARDWARE-001",
+      "title": "Optional PKCS#11, smart-card, HSM and local-service provider adapters",
+      "depends_on": [
+        "PV-CRYPTO-001",
+        "PV-PKI-001",
+        "ARCH-MIG-005"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Define provider-neutral capabilities for slots, sessions, key handles, signing, certificate storage, attestation and device discovery.",
+        "Keep PKCS#11, PC/SC, HID, USB, NFC, BLE, native addons and Fortify/local-agent integration in env providers.",
+        "Implement protocol/API facades only where a public compatibility target is justified; preserve provider-specific handle/session lifecycle.",
+        "No direct browser/WASM access to host PKCS#11 or physical devices is claimed; local service security, origin policy, user consent and authentication are explicit.",
+        "Hardware keys are non-exportable unless provider policy explicitly says otherwise; no silent software fallback.",
+        "Qualify with emulators and a documented real-device matrix; vendor-specific security claims are separately validated."
+      ]
+    },
+    {
+      "id": "PV-CV-001",
+      "title": "Peculiar GammaCV vision-kernel comparison and portability study",
+      "depends_on": [
+        "GPU-MEM-001",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Inventory overlapping CrossJS image/array kernels and GammaCV operations before implementing anything.",
+        "Select a small workload with reproducible fixtures (e.g. blur, edge detection, histogram or HOG) and define numeric tolerances.",
+        "Implement or reuse a pure-JS reference and compare optional WASM SIMD/WebGPU providers.",
+        "Measure upload/transfer, compilation, warmup and end-to-end latency across image sizes; do not assume GPU wins.",
+        "Review bundled shader/third-party provenance and preserve a no-WebGL/no-WebGPU baseline."
+      ]
     }
   ]
 }
