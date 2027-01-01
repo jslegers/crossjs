@@ -11,6 +11,15 @@ Agent-owned implementation track on the shared development lane. Production inte
 - No native C++ runtime or source is part of the package.
 - Runtime feature detection alone does not establish that an Earth provider is implemented or available.
 
+## Ecosystem and licensing policy
+
+- CesiumJS, LuciadRIA, LuciadLightspeed and LuciadFusion are first-class compatibility candidates.
+- CesiumJS implementation references may be used only within the applicable licenses and notices.
+- LuciadRIA, LuciadLightspeed and LuciadFusion are public-documentation and black-box clean-room references only. Do not copy, adapt, translate or import their implementation code, samples or proprietary assets.
+- Prioritize capabilities shared by CesiumJS, LuciadRIA and/or LuciadLightspeed. Treat LuciadFusion primarily as a client-consumable data-delivery, catalogue and service source; server administration, deployment and orchestration are lower priority.
+- Keep adapters outside Earth core. Adapters depend on portable Earth contracts; core contracts never depend on vendor SDKs.
+- Public documentation is candidate evidence only. Compatibility requires independently observed semantics and version-pinned conformance tests.
+
 ## Milestones
 
 ### EARTH-000 — Contract and package foundation
@@ -41,10 +50,21 @@ Agent-owned implementation track on the shared development lane. Production inte
 - [ ] Spatial-index query and update contracts.
 
 ### EARTH-010 — Scene model
-- [ ] Camera and view contracts.
-- [ ] Layer and feature lifecycle.
-- [ ] Visibility and coordinate-space semantics.
-- [ ] Scene composition tests independent of graphics APIs.
+- [x] Draft camera, view, projection and map/screen transformation contracts.
+- [x] Draft layer descriptors, layer presentation state and feature/layer lifecycle boundaries.
+- [x] Draft atomic scene operations and versioned snapshots.
+- [x] Add strict TypeScript usage fixtures for host-neutral scene contracts.
+- [ ] Resolve remaining camera-frame, surface-intersection and temporal/scale-range semantics through focused examples.
+- [ ] Implement the pure-JavaScript scene model and observable-behaviour tests independently of graphics APIs.
+
+### EARTH-040 — Ecosystem compatibility profiles
+- [x] Define neutral, versioned profile types and machine-readable profiles for CesiumJS, LuciadRIA, LuciadLightspeed and LuciadFusion.
+- [x] Record the distinct CesiumJS license-permitted and Luciad clean-room policies.
+- [x] Map OGC 3D Tiles 1.1 hierarchy, geometric error, refinement, bounding volumes and content payloads across the four ecosystems.
+- [x] Record explicit gaps for tile transforms, viewer request volumes, implicit-tile availability, feature metadata and view-dependent refinement.
+- [ ] Perform permitted black-box observations and pin exact API/product versions for each mapping.
+- [ ] Add independent conformance fixtures for shared capabilities before implementing vendor adapters.
+- [ ] Implement the highest-value shared client adapters first; keep Fusion server-only operations deferred.
 
 ### EARTH-020 — Rendering contracts
 - [ ] Backend-neutral render data and resource ownership.
@@ -53,10 +73,11 @@ Agent-owned implementation track on the shared development lane. Production inte
 - [ ] WebGPU provider only after the backend-neutral contract is stable.
 
 ### EARTH-030 — Terrain and IO
-- [ ] Elevation sample and vertical-reference contracts.
-- [ ] Tile addressing and level-of-detail contracts.
-- [ ] Streaming source and cancellation contracts.
-- [ ] Initial independently testable format adapters.
+- [x] Draft terrain source and height-grid contracts with explicit CRS, vertical units, no-data and sample order.
+- [x] Reuse shared tile addressing and tile-matrix contracts.
+- [x] Include cancellation and host-neutral streaming boundaries in source contracts.
+- [ ] Define terrain sampling, tile availability and view-dependent selection semantics.
+- [ ] Implement pure-JavaScript terrain sampling and independently testable format adapters.
 
 ## Definition of done
 
