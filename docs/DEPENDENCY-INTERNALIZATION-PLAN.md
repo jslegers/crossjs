@@ -164,3 +164,15 @@ The expanded source scan found a second direct production loader in \`src/web/do
 This is distinct from the broken Undici loader: RealDOM's target currently exists, but it is an unregistered vendor runtime dependency. The generated report now records package name, installed package version/license/repository, lockfile version, manifest-record presence and the lockfile dependency closure for every literal loader. It confirms the RealDOM and util provenance records while keeping their vendored runtime status distinct from source internalization.
 
 Do not remove the loader or vendor package as part of this audit-only change. The next provenance step is to reconcile the RealDOM package and its transitive closure with the authoritative vendor manifest, verify package reachability and tarball contents, and then choose between internalization and a separately justified host-provider boundary.
+
+
+## 8. Undici fallback is unresolved, not vendored
+
+The earlier \`vendored-and-loaded\` status was inaccurate. The literal target \`vendor/node_modules/undici/index.js\` does not exist in the tracked tree, \`vendor/package.json\` or \`vendor/package-lock.json\`. The source nevertheless uses this loader:
+
+- \`src/web/fetch-http.js\` calls the Undici Fetch fallback when the host has no Fetch.
+- \`src/web/websocket.js\` calls the Undici WebSocket fallback when the host has no native WebSocket.
+- The root package manifest does not declare \`undici\` as an optional peer, despite the runtime error suggesting that consumers install it.
+- Node 18 has host Fetch but does not provide the native WebSocket global; the current WebSocket fallback therefore has no working vendored target on that runtime. The same issue applies to any supported runtime without native WebSocket.
+
+The manifest status is now \`unresolved-loader-target\`, and the generated report separates the missing target from the undeclared optional peer. Do not silently add an external dependency or remove the fallback. The next design decision must preserve the supported Node/browser behavior while respecting CrossJS's no-external-JavaScript-runtime-dependency policy; likely options include an independently implemented host adapter or internalizing the required WebSocket implementation and its audited dependency closure.
