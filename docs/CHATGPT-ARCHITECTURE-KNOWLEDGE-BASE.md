@@ -495,6 +495,9 @@ The runtime `PackedRTree` class implements `kNearest(x, y, k, maxDistance?)`, an
 
 **Verification:** Declaration and fixture were fetched back from the shared branch. TypeScript compilation and exact-head CI are pending; no passing result is claimed.
 
+**CI correction:** The first fixture run exposed that the initial declaration edit had not inserted `kNearest()` in the `PackedRTree` class (the existing RTree declaration already contained that method). The exact class section has now been corrected. The failing run is retained as evidence; the corrected declaration awaits a new exact-head CI run.
+
+
 ### F-ARCH-027 — NDArray.toArray() declaration flattened multidimensional results
 
 **Status:** Declaration and positive fixture coverage added; exact-head CI pending.
