@@ -85,7 +85,8 @@
         "owns": [
           "canonical domain models",
           "domain operation semantics",
-          "domain engines"
+          "domain engines",
+          "physical and simulation model semantics"
         ],
         "examples": [
           "numerical",
@@ -95,7 +96,8 @@
           "geometry",
           "geospatial",
           "spatial",
-          "visualization"
+          "visualization",
+          "physics"
         ]
       },
       {
