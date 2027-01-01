@@ -46,6 +46,8 @@ This registry makes documentation ownership explicit. Machine-readable records a
 | DOC-HYPARAM-001 | Hyparam ecosystem research | human_authored_with_machine_references | human_authored_summary | docs/HYPARAM-ECOSYSTEM-RESEARCH.md<br>docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md<br>conformance/compatibility-targets.json | docs/HYPARAM-ECOSYSTEM-RESEARCH.md | — |
 | DOC-WEBXR-001 | WebXR and 3D ecosystem research | human_authored_with_machine_references | human_authored_summary | docs/WEBXR-ECOSYSTEM-RESEARCH.md<br>docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md<br>conformance/compatibility-targets.json | docs/WEBXR-ECOSYSTEM-RESEARCH.md | — |
 
+| DOC-REL-STATUS-001 | Roadmap-derived release version and maturity metadata | machine_registry | machine_source_manual_markdown_sync | conformance/release-policy.json<br>docs/ROADMAP-WORK-REGISTRY.json<br>README.md | package.json<br>package-lock.json | scripts/update-release-status.cjs |
+
 ## Required update lifecycle
 
 1. Identify the canonical source record before editing documentation.
@@ -78,4 +80,3 @@ A commit cannot contain its own final Git metadata. Archive snapshots therefore 
 ## Validation
 
 Run node scripts/docs/generate-documentation-architecture.cjs --check and node --test test/scripts/documentation-architecture.test.cjs. The dedicated workflow validates registry integrity and generated-document freshness.
-| DOC-REL-STATUS-001 | Roadmap-derived release version and maturity metadata | machine_registry | machine_source_manual_markdown_sync | conformance/release-policy.json<br>docs/ROADMAP-WORK-REGISTRY.json<br>README.md | package.json<br>package-lock.json | scripts/update-release-status.cjs |
