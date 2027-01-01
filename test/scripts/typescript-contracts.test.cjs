@@ -90,3 +90,12 @@ test('includes design-only Earth declarations in the strict TypeScript compiler 
   assert.match(script, /conformance\/earth\/core-geodesy-contracts\.d\.ts/);
   assert.match(script, /conformance\/earth\/geometry-contracts\.d\.ts/);
 });
+
+
+test('checks Earth design declarations without skipLibCheck', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-typescript-contracts.cjs'), 'utf8');
+  assert.match(script, /const earthArgs =/);
+  assert.match(script, /earthDesignDeclarations: 'strict-check-passed'/);
+});
