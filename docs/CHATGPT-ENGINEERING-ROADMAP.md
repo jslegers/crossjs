@@ -256,3 +256,13 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 - Added a positive TypeScript fixture invoking a pipeline step. No runtime change; exact-head CI is pending.
 
 **F-ARCH-026 verification correction:** The first TypeScript gate correctly failed because `kNearest()` had not actually been inserted into the `PackedRTree` declaration. The method is now present in the correct class. The failure is retained in the test ledger and a new exact-head CI run is pending.
+
+
+## Post-migration ecosystem research — WebXR and Hyparam
+
+**Timing:** Deferred until the CrossJS migration is complete. These are investigation tasks, not commitments to add dependencies or expand core scope.
+
+- **WEBXR-001:** Continue the native WebXR and WebXR Layers ecosystem investigation documented in [WEBXR-ECOSYSTEM-RESEARCH.md](WEBXR-ECOSYSTEM-RESEARCH.md). Revalidate browser/runtime support, session lifecycle, WebGL/WebGPU binding differences, compositor layer types, and adapter boundaries before designing APIs.
+- **ECO-002:** Investigate Hyparam's browser-first data infrastructure documented in [HYPARAM-ECOSYSTEM-RESEARCH.md](HYPARAM-ECOSYSTEM-RESEARCH.md). Prioritize range-backed asynchronous byte sources, streaming/cancellation contracts, optional codecs/WASM, and interoperability with CrossJS tabular/data contracts.
+
+The Hyparam review found no direct WebXR/rendering implementation. Its potential contribution is complementary infrastructure for large assets and datasets. Keep all candidates optional; require source-level, license, compatibility, security and benchmark evidence before adoption. The detailed research documents are discovery notes, not normative architecture decisions.
