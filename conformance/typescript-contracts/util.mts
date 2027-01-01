@@ -1,5 +1,5 @@
 import {
-  NDArray, NumericStorage, Column, TableColumn, TableIndex, Table, Series,
+  NDArray, NDArrayNestedArray, NumericStorage, Column, TableColumn, TableIndex, Table, Series,
   canCastNumericDType, parseCSV, readBytes
 } from '../../types/util';
 import { createProjection, geodeticToGeocentric } from '../../types/util-geodesy';
@@ -8,6 +8,7 @@ import { PersistentVirtualFS, normalizePath } from '../../types/runtime';
 
 const array: NDArray = NDArray.from([1, 2, 3, 4], [2, 2], { dtype: 'float32' });
 const reversedArray: NDArray = array.reverse(1);
+const nestedArray: NDArrayNestedArray = array.toArray();
 const transposed: NDArray = array.transpose();
 const gathered: NDArray = array.take([0, 1], 0);
 const storage: NumericStorage = NumericStorage.allocate(4, { dtype: 'float32', ownership: 'shared', readonly: true });
