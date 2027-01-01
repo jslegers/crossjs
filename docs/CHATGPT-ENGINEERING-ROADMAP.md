@@ -1,7 +1,11 @@
 # CrossJS engineering roadmap — evidence-driven quality and architecture
 
 **Status:** Proposed working sequence, not a release commitment  
-**Integration lane:** dev/architecture-audit-quality → PR #195 → main
+**Integration lane:** dev/architecture-audit-quality → PR #196 → main
+
+## Governing architecture
+
+All roadmap milestones are subordinate to the normative [CrossJS core architecture](CORE-ARCHITECTURE.md), its [ChatGPT agent instructions](CHATGPT-CORE-ARCHITECTURE.md), and the [architecture evolution protocol](ARCHITECTURE-EVOLUTION-PROTOCOL.md). Every milestone must identify its layer ownership, dependency direction, shared-root usage, JavaScript internalization/non-JavaScript provider eligibility, compatibility implications, security/licensing constraints and validation evidence. Architectural additions or changes must follow the synchronized top-down/bottom-up process; do not reorganize source trees before inventory and migration planning.
 
 ## Objective
 
@@ -128,7 +132,7 @@ Acceptance:
 
 ## Operating constraints
 
-- Keep all work on the existing shared development branch and PR #195.
+- Keep all work on the existing shared development branch and PR #196.
 - Do not create a feature branch or another PR.
 - Do not merge or mark the PR ready merely because documentation milestones are complete.
 - Run tests where an execution environment is available; otherwise report NOT RUN.
