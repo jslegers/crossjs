@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:59:30.000Z",
+  "updated_at": "2027-01-01T23:01:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2799,8 +2799,8 @@
         "owner": "ChatGPT",
         "session_id": "earth-core-geodesy-contracts-20270101",
         "claimed_at": "2027-01-01T22:56:00Z",
-        "heartbeat_at": "2027-01-01T22:59:30Z",
-        "expires_at": "2027-01-02T00:29:30Z",
+        "heartbeat_at": "2027-01-01T23:01:00Z",
+        "expires_at": "2027-01-02T00:31:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 203
       },
@@ -2815,7 +2815,7 @@
           "scripts/test-typescript-contracts.cjs",
           "test/scripts/typescript-contracts.test.cjs"
         ],
-        "verification": "The declaration compiler integration is committed. A push-triggered Development lane policy workflow is in progress on head 0e5d286096ab27612e09d5597c44f9dd6772cd20. No TypeScript compiler result or full CI result is claimed yet; PR-event workflow query returned no runs."
+        "verification": "The focused declarations are included in a strict compiler pass without --skipLibCheck via npm run test:types. Awaiting workflow execution; no compiler or full CI pass is claimed."
       }
     },
     {
@@ -2846,8 +2846,8 @@
         "owner": "ChatGPT",
         "session_id": "earth-geometry-contracts-20270101",
         "claimed_at": "2027-01-01T22:58:00Z",
-        "heartbeat_at": "2027-01-01T22:59:30Z",
-        "expires_at": "2027-01-02T00:29:30Z",
+        "heartbeat_at": "2027-01-01T23:01:00Z",
+        "expires_at": "2027-01-02T00:31:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 203
       },
@@ -2862,7 +2862,7 @@
           "scripts/test-typescript-contracts.cjs",
           "test/scripts/typescript-contracts.test.cjs"
         ],
-        "verification": "TypeScript compiler integration is committed. No CI or TypeScript compiler pass is claimed yet: no test workflow run was returned for latest head 119bc53fe1492794cf5df1a70915f036a532069c. The earlier Development lane policy run on 0e5d286096ab27612e09d5597c44f9dd6772cd20 completed successfully, with the separate policy job skipped."
+        "verification": "The strict TypeScript harness now invokes a second TypeScript 5.9.3 compiler pass without --skipLibCheck for both Earth design declaration files. The focused test asserts that this full-check pass is present. No compiler or CI pass is claimed until the workflow executes."
       }
     }
   ]
