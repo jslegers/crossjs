@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:30:00.000Z",
+  "updated_at": "2027-01-01T18:28:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1116,7 +1116,7 @@
       "id": "ARCH-MIG-001",
       "title": "Report-only architecture inventory and boundary auditor",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Build deterministic module classification and dependency-boundary audit, initial classification config, regression fixtures and report-only CI workflow.",
       "file_scope": [
@@ -1141,18 +1141,10 @@
         "No source moves, production dependency changes or public API changes.",
         "Roadmap and human–AI protocol synchronized with work registry."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-architecture-migration-20270101",
-        "claimed_at": "2027-01-01T16:44:02.479Z",
-        "heartbeat_at": "2027-01-01T16:54:29.723Z",
-        "expires_at": "2027-01-01T18:24:29.723Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
-      },
+      "lease": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Implemented the first executable report-only architecture audit, provisional layer registry, regression tests and dedicated CI artifact workflow. Two fixture defects were found and corrected from CI evidence. The auditor now also enumerates external package import edges, optional peers, dev-dependency leakage candidates and shared-root external imports.",
+        "summary": "Completed the first report-only architecture inventory and boundary auditor. It reuses the dependency graph and normative layer registry, drives sourceExtensions/excludedPathSegments from config, separates source/package scopes, distinguishes vendor-only cycles, reports package inclusion separately from runtime reachability, and records the manually confirmed computed Undici-to-vendor boundary. The 406 unclassified modules and 629 edges involving them remain deliberate inventory work for ARCH-MIG-002, not a compliance pass.",
         "changed_paths": [
           "scripts/architecture/audit-layer-boundaries.cjs",
           "test/scripts/architecture/audit-layer-boundaries.test.cjs",
@@ -1162,7 +1154,13 @@
           "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
           "conformance/architecture-migration-plan.json"
         ],
-        "verification": "Initial auditor tests passed; API accuracy passed on 4b2a592ae45d1c78118e8b1a6a7d78be9554a551; architecture audit workflow 53168278917 passed and published artifact 18413231560. Full CI 53168278716 was cancelled for Node 18/20/24 and is not counted as passing. External package edge refinement is awaiting exact-head CI."
+        "verification": "Architecture layer audit workflow run 53177710322 passed on exact head 0dfa33e9ef87147d13d1a0be8526bec3de3bee37 and published deterministic artifact 18416654007. Regression tests cover config-driven classification, upward/shared violations, unclassified edges, vendor/package scopes, optional peer candidates, and the Undici loader mapping. No source relocation or production dependency change was performed."
+      },
+      "completion": {
+        "commit_sha": "0dfa33e9ef87147d13d1a0be8526bec3de3bee37",
+        "verified_on": "0dfa33e9ef87147d13d1a0be8526bec3de3bee37",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53177710322",
+        "result": "First report-only auditor and provisional classification registry completed. This is not a full module ownership inventory or production conformance verdict; 406 files remain unclassified and the audit remains non-enforcing."
       }
     },
     {
