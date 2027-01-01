@@ -243,6 +243,14 @@
       "complete_issue_comment_collection": true,
       "complete_review_history": false,
       "limitation": "All 103 repository issue comments and the single inline review comment are archived. Submitted review and thread endpoints were checked for the nine PRs with issue comments; only PR #120 returned one submitted review and one unresolved thread. The other 188 PRs have not yet been queried for review records or thread state."
+    },
+    "decision_commit_mapping": {
+      "curated_decisions": 16,
+      "decisions_with_commit_evidence": 13,
+      "commit_evidence_records": 21,
+      "source_commit_records": 4681,
+      "status": "partial",
+      "limitation": "This is a first provenance pass based on exact commit subjects and repository evidence. The full 4,681-message thematic review and complete mapping of every significant decision to source commits, PR comments, modules and tests remain open."
     }
   },
   "interpretation_policy": {
