@@ -89,6 +89,11 @@ test('specifier classification distinguishes optional packages, builtins and pac
   assert.equal(classifySpecifier('src/a.cjs', 'fs', files, pkg).status, 'builtin');
   assert.equal(classifySpecifier('src/a.cjs', 'path', files, pkg).status, 'builtin');
   assert.equal(classifySpecifier('src/a.cjs', 'crossjs/util/storage', files, { ...pkg, name: 'crossjs' }).status, 'package-self-reference');
+  assert.equal(classifySpecifier('src/a.cjs', '<runtime>', files, pkg).status, 'bundler-runtime');
+  const alias = classifySpecifier('src/util/io/gltf/upstream/index.js', '@cesium/core', files, pkg);
+  assert.equal(alias.status, 'build-time-alias');
+  assert.equal(alias.target, 'src/util/io/gltf/core.mjs');
+  assert.equal(classifySpecifier('src/other/index.js', '@cesium/core', files, pkg).status, 'undeclared-or-unclassified-package');
   assert.equal(classifySpecifier('src/a.cjs', 'optional/subpath', files, pkg).status, 'optional-package');
   assert.equal(classifySpecifier('src/a.cjs', 'required', files, pkg).status, 'dependency');
   assert.equal(classifySpecifier('src/a.cjs', '#internal', files, pkg).status, 'package-import-map');
