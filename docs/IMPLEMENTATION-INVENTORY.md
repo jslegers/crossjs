@@ -479,3 +479,28 @@ The WebAssembly/WASI and GPU paths expose several distinct architectural roles; 
 - No WebAssembly interpreter, Wasmtime runtime, WASI filesystem, or pure-JS WebGPU provider should be inferred from these facades.
 
 This sample also identified implementation correctness and declaration mismatches that must be carried into ARCH-MIG-004. No runtime source, public export, declaration, or binary was changed in this inventory pass.
+
+
+## Tenth reviewed module sample: WebGL and GPU packaging reconciliation
+
+| Module / artifact | Provisional target owner | Evidence and boundary |
+|---|---|---|
+| `src/web/webgl.js` | `compat` WebGL facade over `env` context providers | Exposes capability hints, context resolution, create/destroy and probing. Browser paths use host canvas/OffscreenCanvas contexts; Node can dynamically load the optional `gl` package (headless-gl). No software WebGL engine is implemented. |
+| Browser canvas / WebGL context | `env` native provider | Supplied host canvas and `getContext("webgl"|"webgl2")` are authoritative. Capability hints are not a successful context probe; `probeWebGL` creates and then attempts to destroy a real context. |
+| Node `gl` / headless-gl integration | `env` optional native provider, with unresolved external-JS boundary | `loadHeadlessGL` dynamically imports the separately installed `gl` package and calls its JS factory. The root package does not declare `gl` as an optional peer/dependency. Because CrossJS policy disallows external JS runtime code, the native addon may qualify for the optional native dependency exception, but its JS loader/glue must be internalized or explicitly bounded and reviewed. |
+| `src/util/gpu.cjs` | Split `foundation` compute-provider selection contract / `env` provider integration; final ownership unresolved | Exposes capability inspection and compute backend resolution, and wraps bundled GPU.js plus a deterministic CPU mock. The backend-selection contract must be reconciled with the separate ComputeRegistry and provider/capability contracts; do not assume the utility is already the canonical execution registry. |
+| `src/util/gpu/vendor.js` | Generated/vendor-derived runtime JS, provenance-sensitive | Bundled GPU.js 2.24.2 implementation. Its own MIT license file is present. The root package also declares optional peer `gpu.js@^2.24.1`; determine whether this is only ecosystem compatibility metadata or creates unwanted package-manager/runtime coupling, because the wrapper itself loads the bundled source. |
+| `binaries/webgpu/index.cjs` and `manifest.json` | `env` native loader and artifact manifest | Manifest pins Dawn node-webgpu 0.6.2 and records five target artifacts (macOS universal, Linux x64/arm64, Windows x64/arm64), each with expected byte size and SHA-256. |
+| `binaries/webgpu/dist/*.dawn.node` | `env` native binary artifacts | Materialized by `prepack` from the pinned upstream release and checksum/size verified; not present as ordinary source modules in the current repository tree. The README says packed distributions include the artifacts and runtime never downloads or compiles them. |
+| `src/web/webgpu/node.mjs` | `env` Node adapter | Loads the local loader and installs the Dawn-specific GPUDevice unmap patch. No browser path should import this Node-only adapter. |
+| `types/web.d.ts`, `src/web/api-manifest.js` | Public declaration and conformance metadata | WebGL symbols are enumerated in the API manifest. Their presence does not imply a WebGL software implementation or guaranteed host context. |
+
+### Additional reconciliation findings
+
+1. **WebGL is native-first, not a polyfill.** Browser WebGL is the host implementation; Node headless GL is an optional native-provider path. CrossJS owns the resolver/facade and lifecycle convenience methods, not shader compilation or the WebGL rendering semantics.
+2. **The optional Node `gl` loader is not represented in root dependency metadata.** Its dynamic import is an explicit runtime integration point, but there is no declared optional dependency/peer contract in `package.json`. This is a package reproducibility and external-JS policy decision for ARCH-MIG-003/004.
+3. **Dawn artifact support is more specific than the generic capability report.** The checked-in manifest pins five OS/architecture targets with byte sizes and SHA-256 values; its README describes prepack-time materialization and no runtime downloads. Actual prepack reproducibility, binary signatures/provenance, license obligations, and npm tarball contents still require execution against the package artifact.
+4. **GPU.js's optional peer metadata needs explanation.** The runtime wrapper loads `src/util/gpu/vendor.js`, while root metadata also advertises optional peer `gpu.js`. This should be clarified so consumers do not mistake the peer for the source of the bundled runtime or create unnecessary dependency installation.
+5. **The GPU backend selector is not yet a stable cross-layer contract.** Its current public API should be compared with ComputeRegistry, operation specs, memory-domain semantics, provider capabilities and failure behavior before any move into foundation or env.
+
+No runtime source, public exports, dependency metadata, declarations or native binaries were changed in this inventory pass.
