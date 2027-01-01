@@ -25,6 +25,7 @@ This index separates normative architecture, historical research, machine-readab
 | `conformance/history/key-pull-request-discussions.json` | 97 selected issue comments across five high-value PRs; review threads/reviews checked for PR #197 and none found |
 | `conformance/history/repository-discussion-comments-2027-01-01.json` | All 112 repository issue comments, one inline review comment, one submitted review and one review thread; review endpoints checked across all 197 PRs |
 | `docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md` | Evidence-backed research on RAPIDS portability, CI workflows, memory/resource contracts and optional GPU integration; not an implementation claim |
+| `docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md` | Research audit of Peculiar Ventures ecosystem integration, provenance and compatibility considerations |
 | `conformance/history/repository-refs-2027-01-01.json` | Point-in-time inventory of two current branches, zero tags and zero releases |
 | `conformance/history/decision-log-snapshot-2027-01-01.json` | Exact 26-record baseline snapshot of the existing decision log |
 | `conformance/history/audit-catalog-snapshot-2027-01-01.json` | Exact 10-audit baseline snapshot with scope and non-proof boundaries |
