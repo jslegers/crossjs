@@ -236,7 +236,7 @@ function classifyPath(input, catalog, packageJson) {
   if (
     file.startsWith('docs/') ||
     /^(?:README|CHANGELOG|CONTRIBUTING|AGENTS)(?:\.[^/]*)?$/.test(file) ||
-    /\.(?:md|mdx|rst|txt)$/i.test(file)
+    false
   ) {
     return { ...result, tier: 'T0', jobs: ALWAYS, reason: 'Documentation-only change; retain generated-documentation and audit checks.' };
   }
@@ -389,7 +389,7 @@ function buildPlan(changedFiles, options = {}) {
       decision.file.startsWith('types/') ||
       decision.file.startsWith('conformance/typescript-contracts/') ||
       /^(?:README|CHANGELOG|CONTRIBUTING|AGENTS)(?:\.[^/]*)?$/.test(decision.file) ||
-      /\.(?:md|mdx|rst|txt)$/i.test(decision.file)
+      false
     );
   const focusedNodeTests = Array.from(focusedTests).filter(isFocusedNodeTestPath).sort();
   const safeToRunFocusedNodeTests = decisions.length > 0 &&
