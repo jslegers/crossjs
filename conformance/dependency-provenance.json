@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/dependencies/audit-provenance.cjs",
+  "sourceInputs": [
+    "package.json",
+    "vendor/manifest.json",
+    "vendor/package.json",
+    "vendor/package-lock.json",
+    "src/**/*.{js,mjs,cjs,ts,mts,cts}"
+  ],
+  "evidence": {
+    "packageManifest": "package.json",
+    "provenanceManifest": "vendor/manifest.json",
+    "vendorPackageManifest": "vendor/package.json",
+    "vendorPackageLock": "vendor/package-lock.json",
+    "sourceScanRoot": "src/",
+    "sourceFileExtensions": [
+      ".cjs",
+      ".cts",
+      ".js",
+      ".mjs",
+      ".mts",
+      ".ts"
+    ],
+    "tarballEvidence": null,
+    "tarballEvidenceRequired": "npm pack --dry-run --ignore-scripts --json"
+  },
+  "summary": {
+    "vendorManifestRecords": 22,
+    "vendorRuntimeReferences": 1,
+    "brokenVendorLoaderTargets": 1,
+    "undiciManifestMismatch": true,
+    "externalPeerDependencies": 2,
+    "internalizedPeerCandidates": 2,
+    "vendorIncludedByPackageAllowlist": true,
+    "structuralErrors": 0
+  },
+  "publication": {
+    "vendorIncludedByPackageAllowlist": true,
+    "tarballInclusionVerified": false,
+    "note": "The files allowlist is not tarball evidence. Verify with npm pack --dry-run and a consumer-install test."
+  },
+  "runtime": {
+    "vendorNodeModulesReferences": [
+      {
+        "path": "src/web/http-adapters.js",
+        "line": 8,
+        "specifier": "../../vendor/node_modules/undici/index.js",
+        "targetPath": "vendor/node_modules/undici/index.js",
+        "targetExists": false,
+        "excerpt": "const undiciSpecifier = \"../../vendor/node_modules/undici/index.js\";"
+      }
+    ],
+    "status": "unresolved-loader-targets-present",
+    "limitations": [
+      "The scan finds literal vendor/node_modules text in JavaScript and TypeScript source; it does not prove runtime reachability.",
+      "Computed loaders without a literal path require separate dependency-graph or manual evidence.",
+      "A clean scan is not proof that no external JavaScript runtime dependency exists."
+    ]
+  },
+  "undici": {
+    "manifestStatus": "vendored-and-loaded",
+    "declaredInVendorPackage": false,
+    "presentInVendorLock": false,
+    "trackedEntryExists": false
+  },
+  "peerDependencies": [
+    {
+      "name": "gpu.js",
+      "range": "^2.24.1",
+      "manifestStatus": "internalized",
+      "internalizedCandidate": true,
+      "disposition": "review-for-obsolete-peer-declaration"
+    },
+    {
+      "name": "indexeddb",
+      "range": "0.0.1",
+      "manifestStatus": "internalized",
+      "internalizedCandidate": true,
+      "disposition": "review-for-obsolete-peer-declaration"
+    }
+  ],
+  "vendorPackages": [
+    {
+      "name": "undici",
+      "packageName": null,
+      "version": "6.21.3",
+      "license": "MIT",
+      "upstream": "https://github.com/nodejs/undici",
+      "upstreamCommit": null,
+      "status": "vendored-and-loaded",
+      "usedBy": [
+        "src/web/http-adapters.js"
+      ],
+      "notes": "Vendored JavaScript and embedded llhttp WASM are loaded directly from vendor/node_modules/undici; Node native fetch remains preferred. No external Undici package is required."
+    },
+    {
+      "name": "webgpu",
+      "packageName": null,
+      "version": "0.6.2",
+      "license": "BSD-3-Clause",
+      "upstream": "https://github.com/dawn-gpu/node-webgpu",
+      "upstreamCommit": null,
+      "status": "wrapper-internalized; native-binaries-packaged",
+      "usedBy": [
+        "src/web/webgpu/node.mjs",
+        "src/web/webgpu.js"
+      ],
+      "notes": "The Dawn JavaScript wrapper and GPUDevice buffer-unmapping patch now live in src/web/webgpu/node.mjs. The adapter resolves only CrossJS's local binaries/webgpu artifacts; native artifacts are fetched and hash-verified during packaging/CI, never installation or runtime."
+    },
+    {
+      "name": "gpu.js",
+      "packageName": null,
+      "version": "2.24.2",
+      "license": "MIT",
+      "upstream": "https://github.com/gpujs/gpu.js",
+      "upstreamCommit": null,
+      "status": "internalized",
+      "usedBy": [
+        "src/util/gpu.cjs",
+        "src/util/gpu/vendor.js"
+      ],
+      "notes": "GPU.js 2.24.2 is bundled under src/util/gpu and loaded lazily from the local source; no consumer-installed package is required."
+    },
+    {
+      "name": "indexeddb",
+      "packageName": null,
+      "version": "0.0.1",
+      "license": "MIT",
+      "upstream": "https://github.com/bigeasy/indexeddb",
+      "upstreamCommit": null,
+      "status": "internalized",
+      "usedBy": [
+        "src/web/indexeddb/**"
+      ],
+      "notes": "The IndexedDB implementation lives under src/web/indexeddb. Its Avenue, Memento, Turnstile, Rescue and Destructible dependencies now resolve from the self-contained src/util/bigeasy namespace; non-Bigeasy support such as event-target-shim is internalized under src/web/events/."
+    },
+    {
+      "name": "destructible",
+      "packageName": null,
+      "version": "7.0.0-alpha.72",
+      "license": "MIT",
+      "upstream": "https://github.com/bigeasy/destructible",
+      "upstreamCommit": null,
+      "status": "public-api",
+      "usedBy": [
+        "src/util/bigeasy/destructible/**",
+        "src/util/destructible.cjs",
+        "src/web/indexeddb.js"
+      ],
+      "notes": "Destructible and its helper closure now live under src/util/bigeasy/destructible and are exposed through the Node-only ./util/bigeasy namespace. The legacy ./util/destructible subpath remains a compatibility alias. Its formerly private helper sources are deduplicated against canonical vendored modules (interrupt, perhaps, extant, nop, keyify, sprintf-js, stacktrace-parser); the vendor destructible package remains a local compatibility bridge for legacy package imports."
+    },
+    {
+      "name": "node-addon-api",
+      "packageName": null,
+      "version": "^7.0.0",
+      "license": "MIT",
+      "upstream": "https://github.com/nodejs/node-addon-api",
+      "upstreamCommit": null,
+      "status": "build-time-only",
+      "usedBy": [
+        "src/node/canvas/binding.gyp"
+      ],
+      "notes": "Already a development dependency for compiling the optional Canvas native addon; it should not be a production peer dependency."
+    },
+    {
+      "name": "gpu-mock.js",
+      "packageName": null,
+      "version": "1.4.1",
+      "license": "MIT",
+      "upstream": "https://github.com/gpujs/gpu-mock.js",
+      "upstreamCommit": null,
+      "status": "internalized",
+      "usedBy": [
+        "src/util/gpu.cjs"
+      ],
+      "notes": "The upstream CPU mock kernel implementation is incorporated into src/util/gpu.cjs and exported through the util API."
+    },
+    {
+      "name": "b-tree",
+      "packageName": null,
+      "version": "2.0.0-alpha.128",
+      "license": "MIT",
+      "upstream": "https://github.com/bigeasy/strata",
+      "upstreamCommit": null,
+      "status": "public-api",
+      "usedBy": [
+        "src/util/bigeasy/index.cjs"
+      ],
+      "notes": "Node-only B-tree storage engine exposed as bigeasy.bTree through crossjs/util/bigeasy. Its 14 direct runtime dependencies are resolved from CrossJS's local vendor tree; this is a filesystem/storage API, not a browser utility. The historical nested efcb 1.x source snapshot is not exported separately because it is unused and has an incomplete dependency closure."
+    },
+    {
+      "name": "@webrtc-node/webrtc",
+      "packageName": null,
+      "version": "1.1.0",
+      "license": "MPL-2.0",
+      "upstream": "https://github.com/webrtc-node/webrtc",
+      "upstreamCommit": null,
+      "status": "source-internalized; native-binaries-packaged",
+      "usedBy": [
+        "src/web/webrtc.js",
+        "src/web/webrtc/upstream/**",
+        "binaries/webrtc/**"
+      ],
+      "notes": "Pinned upstream TypeScript sources are kept under src/web/webrtc/upstream and compiled into local CommonJS during pretest/prepack. Eight Node-API v8 native binaries are fetched and SHA-256 verified during package preparation; no install-time or runtime downloads. Node 20+ only; upstream supports peer connections and data channels, not media tracks."
+    },
+    {
+      "name": "bigeasy",
+      "packageName": null,
+      "version": "multiple pinned upstream versions",
+      "license": "MIT (Alan Gutierrez modules); helper licenses are recorded in src/util/bigeasy/manifest.json",
+      "upstream": "https://github.com/bigeasy",
+      "upstreamCommit": null,
+      "status": "public-api",
+      "usedBy": [
+        "src/util/bigeasy/index.cjs",
+        "src/util/bigeasy/index.mjs"
+      ],
+      "notes": "Public Node-only namespace for 35 direct Alan Gutierrez modules. Individual versions, export names, source paths and license metadata are tracked in src/util/bigeasy/manifest.json. Includes separately licensed helper components and retains vendored runtime dependency closure."
+    },
+    {
+      "name": "delta-api",
+      "packageName": "@webqit/observer",
+      "version": "3.8.22",
+      "license": "MIT",
+      "upstream": "https://github.com/ConvergentMachines/delta-api",
+      "upstreamCommit": "c06c3fad1c46606b88decb6412ffdb54330a97e0",
+      "status": "vendored-npm",
+      "usedBy": [],
+      "notes": "Installed under vendor/node_modules as an npm package; upstream commit c06c3fad1c46606b88decb6412ffdb54330a97e0 is pinned in this manifest. Runtime dependency closure is recorded in vendor/package-lock.json. Kept as a dependency for incremental internalization; remove the npm package only after its source and required dependency closure have been internalized and tested."
+    },
+    {
+      "name": "reflex-js",
+      "packageName": "@webqit/use-live",
+      "version": "0.5.50",
+      "license": "MIT",
+      "upstream": "https://github.com/ConvergentMachines/reflex-js",
+      "upstreamCommit": "e936c0e7f3711545ab819927e43223f4e0ca5488",
+      "status": "vendored-npm",
+      "usedBy": [],
+      "notes": "Installed under vendor/node_modules as an npm package; upstream commit e936c0e7f3711545ab819927e43223f4e0ca5488 is pinned in this manifest. Runtime dependency closure is recorded in vendor/package-lock.json. Kept as a dependency for incremental internalization; remove the npm package only after its source and required dependency closure have been internalized and tested."
+    },
+    {
+      "name": "linked-dom",
+      "packageName": "@webqit/oohtml",
+      "version": "5.0.17",
+      "license": "MIT",
+      "upstream": "https://github.com/ConvergentMachines/linked-dom",
+      "upstreamCommit": "4e90f1a3b79a9ee4af7107355267628c290b9ff5",
+      "status": "vendored-npm",
+      "usedBy": [],
+      "notes": "Installed under vendor/node_modules as an npm package; upstream commit 4e90f1a3b79a9ee4af7107355267628c290b9ff5 is pinned in this manifest. Runtime dependency closure is recorded in vendor/package-lock.json. Kept as a dependency for incremental internalization; remove the npm package only after its source and required dependency closure have been internalized and tested."
+    },
+    {
+      "name": "js-pytorch",
+      "packageName": null,
+      "version": "0.7.2",
+      "license": "MIT",
+      "upstream": "https://github.com/eduardoleao052/js-pytorch",
+      "upstreamCommit": null,
+      "status": "source-staged-not-integrated",
+      "usedBy": [
+        "vendor/js-pytorch/src/**"
+      ],
+      "notes": "Pinned source snapshot and license staged for audit. No npm package or dependency tree installed. Upstream declares @eduardoleao052/gpu; integration must instead use CrossJS's already-internalized GPU.js 2.24.2 through src/util/gpu.cjs. Keep upstream GPU require untouched in the staging snapshot; adapt only in CrossJS-owned integration code. layers.ts imports Node fs for save/load and must be split behind a Node-only adapter before shared util exposure."
+    },
+    {
+      "name": "d3-array",
+      "packageName": "d3-array",
+      "version": "3.2.4",
+      "license": "ISC",
+      "upstream": "https://github.com/d3/d3-array",
+      "upstreamCommit": null,
+      "status": "vendored-npm-staged",
+      "usedBy": [],
+      "notes": "Pinned in vendor/package.json for source/API investigation. Array aggregation, grouping, bins, quantiles, bisectors and tick generation. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "ml-matrix",
+      "packageName": "ml-matrix",
+      "version": "6.15.1",
+      "license": "MIT",
+      "upstream": "https://github.com/mljs/matrix",
+      "upstreamCommit": null,
+      "status": "vendored-npm-staged",
+      "usedBy": [],
+      "notes": "Pinned in vendor/package.json for source/API investigation. Matrix operations, decompositions, factorizations and linear-system solvers. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "robust-predicates",
+      "packageName": "robust-predicates",
+      "version": "3.0.3",
+      "license": "Unlicense",
+      "upstream": "https://github.com/mourner/robust-predicates",
+      "upstreamCommit": null,
+      "status": "vendored-npm-staged",
+      "usedBy": [],
+      "notes": "Pinned in vendor/package.json for source/API investigation. Numerically robust 2D/3D orientation and incircle/insphere predicates. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "d3-geo",
+      "packageName": "d3-geo",
+      "version": "3.1.2",
+      "license": "ISC",
+      "upstream": "https://github.com/d3/d3-geo",
+      "upstreamCommit": null,
+      "status": "vendored-npm-staged",
+      "usedBy": [],
+      "notes": "Pinned in vendor/package.json for source/API investigation. GeoJSON spherical geometry, projections, clipping and geographic measurements. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "rbush",
+      "packageName": "rbush",
+      "version": "4.0.1",
+      "license": "MIT",
+      "upstream": "https://github.com/mourner/rbush",
+      "upstreamCommit": null,
+      "status": "vendored-npm-staged",
+      "usedBy": [],
+      "notes": "Pinned in vendor/package.json for source/API investigation. Dynamic R-tree spatial index for points and rectangles. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "flatbush",
+      "packageName": "flatbush",
+      "version": "4.10.0",
+      "license": "ISC",
+      "upstream": "https://github.com/mourner/flatbush",
+      "upstreamCommit": null,
+      "status": "vendored-npm-staged",
+      "usedBy": [],
+      "notes": "Pinned in vendor/package.json for source/API investigation. Static packed Hilbert R-tree spatial index with transferable array-buffer storage. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "martinez-polygon-clipping",
+      "packageName": "martinez-polygon-clipping",
+      "version": "0.9.1",
+      "license": "MIT",
+      "upstream": "https://github.com/w8r/martinez",
+      "upstreamCommit": null,
+      "status": "vendored-npm-staged",
+      "usedBy": [],
+      "notes": "Pinned in vendor/package.json for source/API investigation. Polygon boolean operations: intersection, union, difference and xor. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "geographiclib-geodesic",
+      "packageName": "geographiclib-geodesic",
+      "version": "2.2.0",
+      "license": "MIT",
+      "upstream": "https://github.com/geographiclib/geographiclib-js",
+      "upstreamCommit": null,
+      "status": "vendored-npm-staged",
+      "usedBy": [],
+      "notes": "Pinned in vendor/package.json for source/API investigation. Ellipsoidal geodesic direct/inverse calculations and accurate distance/azimuth. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    }
+  ],
+  "structuralErrors": []
+}
