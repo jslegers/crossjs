@@ -788,6 +788,128 @@
           "accessedOn": "2027-01-02",
           "evidenceStage": "public-documentation"
         }
+      ],
+      "conformancePlan": [
+        {
+          "id": "3DTILES-TEST-001",
+          "title": "Tile hierarchy and lazy child discovery",
+          "status": "planned",
+          "participatingEcosystems": [
+            "cesiumjs",
+            "luciad-ria",
+            "luciad-lightspeed",
+            "luciad-fusion"
+          ],
+          "intent": "Verify explicit child traversal, stable tile identity and inherited refinement semantics."
+        },
+        {
+          "id": "3DTILES-TEST-002",
+          "title": "Geometric error units",
+          "status": "planned",
+          "participatingEcosystems": [
+            "cesiumjs",
+            "luciad-ria",
+            "luciad-lightspeed",
+            "luciad-fusion"
+          ],
+          "intent": "Verify source geometric error is non-negative and expressed in metres; keep screen-space thresholds separate."
+        },
+        {
+          "id": "3DTILES-TEST-003",
+          "title": "Refinement modes",
+          "status": "planned",
+          "participatingEcosystems": [
+            "cesiumjs",
+            "luciad-ria",
+            "luciad-lightspeed",
+            "luciad-fusion"
+          ],
+          "intent": "Verify ADD and REPLACE mapping, including omitted child values inheriting parent refinement."
+        },
+        {
+          "id": "3DTILES-TEST-004",
+          "title": "Bounding-volume conversion",
+          "status": "planned",
+          "participatingEcosystems": [
+            "cesiumjs",
+            "luciad-ria",
+            "luciad-lightspeed",
+            "luciad-fusion"
+          ],
+          "intent": "Verify region, box and sphere conversions preserve CRS, axis order, radians, vertical units and conservative bounds."
+        },
+        {
+          "id": "3DTILES-TEST-005",
+          "title": "Multiple content resources",
+          "status": "planned",
+          "participatingEcosystems": [
+            "cesiumjs",
+            "luciad-ria",
+            "luciad-lightspeed",
+            "luciad-fusion"
+          ],
+          "intent": "Verify each tile content is exposed independently with its media type and content-specific bounds."
+        },
+        {
+          "id": "3DTILES-TEST-006",
+          "title": "Tile transform composition",
+          "status": "planned",
+          "participatingEcosystems": [
+            "cesiumjs",
+            "luciad-ria",
+            "luciad-lightspeed",
+            "luciad-fusion"
+          ],
+          "intent": "Observe root and nested tile transforms and define an explicit matrix convention before mapping."
+        },
+        {
+          "id": "3DTILES-TEST-007",
+          "title": "Viewer request volume",
+          "status": "planned",
+          "participatingEcosystems": [
+            "cesiumjs",
+            "luciad-ria",
+            "luciad-lightspeed",
+            "luciad-fusion"
+          ],
+          "intent": "Observe request gating and document its interaction with tile selection and cancellation."
+        },
+        {
+          "id": "3DTILES-TEST-008",
+          "title": "Implicit tiling and availability",
+          "status": "planned",
+          "participatingEcosystems": [
+            "cesiumjs",
+            "luciad-ria",
+            "luciad-lightspeed",
+            "luciad-fusion"
+          ],
+          "intent": "Verify quadtree/octree addressing, subtree boundaries and tile/content availability for sparse datasets."
+        },
+        {
+          "id": "3DTILES-TEST-009",
+          "title": "Metadata and feature identity",
+          "status": "planned",
+          "participatingEcosystems": [
+            "cesiumjs",
+            "luciad-ria",
+            "luciad-lightspeed",
+            "luciad-fusion"
+          ],
+          "intent": "Verify metadata class/property access, feature identifiers and stable identity across content loads."
+        },
+        {
+          "id": "3DTILES-TEST-010",
+          "title": "View-dependent refinement",
+          "status": "planned",
+          "participatingEcosystems": [
+            "cesiumjs",
+            "luciad-ria",
+            "luciad-lightspeed",
+            "luciad-fusion"
+          ],
+          "intent": "Compare geometric error, camera distance, viewport and screen-space-error decisions without assuming identical vendor algorithms."
+        }
       ]
     }
   ]
