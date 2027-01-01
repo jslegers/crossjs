@@ -937,6 +937,7 @@ File-backed localStorage for Node (zero deps, node:fs)
 Create an in-memory Storage-compatible fallback.
 Its flush() method resolves immediately because no disk writes are pending.
 @returns {Storage & { flush(): Promise<void> }}
+/
 ```
 
 #### createFileStorage
@@ -948,6 +949,7 @@ flush() awaits the writes queued before it is called and rejects with the
 first failure in that captured batch.
 @param {string} filePath
 @returns {Promise<Storage & { flush(): Promise<void> }}>
+/
 ```
 
 ### `storage.js` (storage)
