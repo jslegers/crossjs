@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T05:35:00.000Z",
+  "updated_at": "2027-01-01T11:33:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -343,7 +343,7 @@
       "id": "PRIM-001",
       "title": "Language-neutral primitive types and core operations",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
       "coordination_dependencies": [
         "DATA-001",
@@ -366,7 +366,15 @@
         "No fake placeholder implementations for provider-dependent types.",
         "Review findings from DATA-001 through DATA-004 and MID-001 are reflected before stable contract promotion."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-prim001-20270101-1133",
+        "claimed_at": "2027-01-01T11:33:00.000Z",
+        "heartbeat_at": "2027-01-01T11:33:00.000Z",
+        "expires_at": "2027-01-01T13:03:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
       "completion": null,
       "note": "Available for an exploratory draft in parallel with bottom-up audits. Coordination dependencies are mandatory reconciliation inputs, not claim-blocking prerequisites; no normative 1.0 contract may be frozen before joint review."
     },
