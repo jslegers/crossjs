@@ -202,3 +202,14 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 
 | F-ARCH-023 | Fixed in declarations; exact-head CI pending | Series arithmetic accepted a dtype options argument at runtime but declarations omitted it | Added optional dtype options to add/subtract/multiply/divide and regression coverage |
 | F-ARCH-024 | Open | Series arithmetic return declarations always said Series<number> although runtime can preserve BigInt and string values in supported operations | Audit operator/result semantics and design honest generic overloads or a bounded escape hatch (TS-025) |
+
+
+### QA-001 implementation status — focused utility test execution
+
+- The planner now recognizes a deliberately narrow case: all changed paths are isolated `test/util/*.test.cjs` or `test/util/*.test.mjs` files, and all mapped focused tests are within that same supported path class.
+- For that case, the execution plan replaces the full Node suite with a focused Node test job across Node 18, 20, 22 and 24. It retains all other impact-selected jobs, including alternate-runtime and relevant interoperability checks.
+- The focused job installs locked dependencies, builds URLPattern/protobuf/GLTF generated prerequisites, validates every planner-provided path, and executes only the selected test files through Node's test runner.
+- Mixed changes, implementation changes, browser/I/O/script/conformance tests, unknown paths, missing files, malformed metadata and planner failures continue to fail closed to the full matrix.
+- Added planner regression tests for the eligible utility-only case and mixed/unsupported fallback cases.
+- The full Node matrix is skipped only for the narrowly eligible case; this is not yet a general source-change selector. Full integration/release checkpoints remain full-matrix.
+- Verification for this milestone is pending exact-head CI. No focused-runner or workflow success is claimed until that run completes.
