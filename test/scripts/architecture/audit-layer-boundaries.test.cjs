@@ -33,7 +33,10 @@ test('upward, shared, unclassified, vendor and package observations are reported
  assert.equal(r.summary.unresolvedLoaderSites,1);assert.match(renderMarkdown(r),/Interpretation limits/);
 });
 test('layer ordering comes from normative architecture registry',()=>{
- const altered=JSON.parse(JSON.stringify(architecture));altered.dependency_model.ordered_layers.reverse();
+ const altered=JSON.parse(JSON.stringify(architecture));
+ const layers=altered.dependency_model.ordered_layers;
+ const compat=layers.find(layer=>layer.id==='compat'),domain=layers.find(layer=>layer.id==='domain');
+ [compat.order,domain.order]=[domain.order,compat.order];
  const graph={files:[{path:'src/compat/a.mjs'},{path:'src/domain/b.mjs'}],edges:[{from:'src/compat/a.mjs',to:'src/domain/b.mjs',kind:'import-statement'}],cycles:[],unresolved:[]};
  const r=auditArchitecture({graph,allPaths:graph.files.map(f=>f.path),config,architecture:altered,packageJson:{dependencies:{},optionalDependencies:{},peerDependencies:{}}});
  assert.equal(r.upwardDependencies.length,0);
