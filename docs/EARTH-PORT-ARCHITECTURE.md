@@ -127,6 +127,8 @@ The first focused contracts are maintained separately so they can be refined wit
 - [Core and geodesy contracts](EARTH-CORE-GEODESY-CONTRACTS.md) — CRS-bound coordinates, axis and unit semantics, ellipsoids, transformations and projections.
 - [Geometry contracts](EARTH-GEOMETRY-CONTRACTS.md) — geometry models, structural/topological validity, ring semantics, measurements and transformations.
 - [Discretization contracts](EARTH-DISCRETIZATION-CONTRACTS.md) — explicit error budgets, segment constraints, discontinuity handling and incomplete-result semantics.
+- [Tessellation contracts](EARTH-TESSELLATION-CONTRACTS.md) — polygon fill, winding, typed mesh layout, precision, degeneracy and atomic failure.
+- [Spatial contracts](EARTH-SPATIAL-CONTRACTS.md) — conservative bounds, broad-/narrow-phase queries, index snapshots, ordering and completeness.
 
 Their TypeScript declarations and machine-readable decision records live under `conformance/earth/`. These are design artifacts only; they are not exported by the package and are not yet supported public API.
 
@@ -134,8 +136,8 @@ Their TypeScript declarations and machine-readable decision records live under `
 
 1. Finalise the shared core and geodesy contracts.
 2. Implement and test the pure-JavaScript geodesy and geometry baseline.
-3. Add discretization and tessellation contracts and reference implementations.
-4. Add spatial indexes and query semantics.
+3. Add discretization, tessellation and spatial contracts.
+4. Implement the pure-JavaScript tessellation and spatial baselines against those contracts.
 5. Compose scene and terrain models.
 6. Define backend-neutral rendering contracts and only then implement optional GPU providers.
 7. Add format-specific IO providers as independent milestones.
