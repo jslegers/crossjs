@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:52:00.000Z",
+  "updated_at": "2027-01-01T14:38:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -35,7 +35,7 @@
       "id": "DATA-001",
       "title": "Audit dtype taxonomy and numeric promotion",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
       "scope": "Trace dtype definitions, casting, promotion, overflow, integer precision, BigInt, float, complex-number support and mixed logical dtypes across storage, arrays, columns, tables and declarations.",
       "file_scope": [
@@ -52,8 +52,16 @@
         "Runtime and declarations agree on supported dtypes and failure modes.",
         "Boundary tests cover precision and overflow."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "session_id": "chatgpt-data001-20270101-1438",
+        "claimed_at": "2027-01-01T14:38:00.000Z",
+        "heartbeat_at": "2027-01-01T14:38:00.000Z",
+        "expires_at": "2027-01-01T16:08:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "owner": "ChatGPT"
     },
     {
       "id": "DATA-002",
