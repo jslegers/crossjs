@@ -102,6 +102,16 @@ jobs:
         run: npm run build:urlpattern-polyfill
       - name: Verify audit catalog and API-to-test traceability
         run: npm run test:traceability
+      - name: Publish source dependency graph
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: crossjs-dependency-graph-${{ github.sha }}
+          path: |
+            reports/dependency-graph.json
+            reports/dependency-graph.md
+          if-no-files-found: warn
+          retention-days: 14
   apache-arrow-runtime:
     needs: [impact-plan, documentation]
     if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'apache-arrow-runtime')) }}
