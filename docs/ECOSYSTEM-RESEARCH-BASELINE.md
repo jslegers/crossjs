@@ -125,3 +125,42 @@ This pass broadens the evidence beyond the Python/JavaScript/GIS baseline. It ad
 - JetBrains / The PHP Foundation, State of PHP 2026 (approximately 6,500 respondents): https://lp.jetbrains.com/the-state-of-php-2026/
 - Edge AI and Vision Alliance, Computer Vision and Physical AI Developer Survey 2026: https://www.edge-ai-vision.com/wp-content/uploads/2026/12/Edge_AI_and_Vision_Alliance_Member_Briefing_20261201_FINAL.pdf
 
+
+
+## Evidence pass 3 — Julia, native distribution, production GIS and ML inference
+
+This pass adds ecosystem infrastructure and documented deployment evidence. These sources answer different questions and must remain distinct from survey reach or package-download counts.
+
+1. **Julia package ecosystem breadth:** the Julia project reports more than 12,000 registered packages and more than 100 million cumulative Julia downloads. These are official project headline figures, not unique users, active installations or package health. More importantly, Julia package-server maintainers describe public daily telemetry rollups by package UUID, client type, region, date, resource type and status, covering the previous year. This offers a better path for a future package-activity analysis, subject to checking log recency and interpreting requests cautiously.
+2. **Native C/C++ registry coverage:** Microsoft's vcpkg May 2026 registry snapshot lists 2,824 curated ports and 521 port updates in that month, with 85 community contributors. Tested triplets include Windows, macOS, Linux and Android configurations. These are registry breadth and maintenance signals, not installs or total C/C++ usage. They complement—not replace—evidence about system package managers, source vendoring, Conan, Spack and platform repositories.
+3. **Production GIS:** the PostGIS project's public-record catalogue lists 716 documented deployment entries across 92 countries. Its examples span transport, commerce, infrastructure, agriculture, national mapping, public administration, emergency response and science. The catalogue links each entry to a public source, but it is curated evidence rather than a representative market survey.
+4. **Enterprise AI hosting and consumption:** the 2025 CNCF Annual Survey (report published January 2026) reports, for Q39 (n=497), managed inference endpoint APIs at 37%, self-hosting in cloud at 27%, on-premises self-hosting at 25%, local/edge deployment at 13%, and no generative-AI inference at 34%. Q40 (n=482) reports that 52% do not build or train generative-AI models. The differing denominators and multiple-selection hosting answers matter. This supports investigating consumption, serving and model interchange—not only training.
+5. **ML inference tools:** the 2026 Edge AI and Vision Alliance survey reports ONNX Runtime use for neural-network inference deployment rising from 32% (2024) to 40% (2026) in its specialist computer-vision/physical-AI sample. TensorFlow is 40% in 2026; TensorRT/TensorRT-LLM is 31%. The survey denominator is not exposed in the chart extract, so treat this as directional specialist evidence, not a general-market ranking.
+6. **Production serving case:** Grab's 2025 engineering account describes a platform with hundreds of ML models and online deployments, progressively consolidating inference engines behind NVIDIA Triton, with ONNX as the first migration phase. More than half of online deployments had migrated at the time described. This is a concrete production case, not an industry adoption estimate.
+
+### Updated interpretation
+
+- **Julia:** retain as a serious numerical/scientific compatibility candidate. Its package breadth is substantial, and its own telemetry infrastructure makes more rigorous package-level activity research feasible. Do not rank it using cumulative downloads.
+- **C/C++:** registry catalogues are useful but incomplete. CrossJS should assess native interoperability through system repositories, vendored code, build systems, ABI/compiler combinations, binary artifacts and downstream bindings.
+- **GIS:** the PostGIS catalogue strengthens the production relevance of database, spatial SQL and service boundaries. The strategic target set should not be restricted to client-side geometry and map rendering APIs.
+- **ML:** separate model authoring/training from model consumption, interchange and inference. ONNX, model metadata, tensor semantics, preprocessing, runtime capability negotiation and serving lifecycle may offer greater cross-framework leverage than emulating each training framework wholesale.
+- **Evidence discipline:** official project counts, package-server request logs, registry port counts, public deployment catalogues, surveys and individual engineering case studies must remain separate measures.
+
+### Remaining evidence gaps after pass 3
+
+- Current Julia package-server telemetry extraction, dependency graph health, release cadence and downstream production use.
+- Native C/C++ production dependency footprints across Linux distributions, Homebrew, Spack, Conan, vcpkg, vendored source and embedded toolchains.
+- Comparative GIS adoption across open-source and commercial systems, with independent production deployment data.
+- Enterprise AI serving/interchange patterns outside cloud-native survey populations, especially regulated and edge deployments.
+- Broad ML inference runtime adoption and independently reproducible performance/compatibility benchmarks.
+
+### Additional sources
+
+- Julia project ecosystem overview: https://www.julialang.org/
+- Julia package-server download statistics methodology: https://discourse.julialang.org/t/announcing-package-download-stats/69073
+- Microsoft vcpkg May 2026 registry snapshot: https://devblogs.microsoft.com/cppblog/whats-new-in-vcpkg-may-2026/
+- PostGIS public deployment catalogue: https://www.postgis.net/casestudy/
+- CNCF Annual Cloud Native Survey 2025 (published January 2026): https://www.linuxfoundation.org/hubfs/Research%20Reports/CNCF_Annual_Survey_Report_1.15.26.pdf
+- Edge AI and Vision Alliance Computer Vision and Physical AI Developer Survey 2026: https://www.edge-ai-vision.com/wp-content/uploads/2026/12/Edge_AI_and_Vision_Alliance_Member_Briefing_20261201_FINAL.pdf
+- Grab Engineering, model-serving platform migration (2025-10-21): https://engineering.grab.com/modernising-grab-model-serving-platform
+

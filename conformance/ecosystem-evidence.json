@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "partial-evidence-baseline",
   "as_of": "2027-01-01",
-  "scope": "Evidence pass 2 adds R/Julia reach, CRAN concentration, native C++ dependency practices, PHP workload profile and computer-vision ML framework use; still not a comprehensive census or final ranking.",
+  "scope": "Evidence pass 3 adds official Julia package breadth and telemetry methodology, a dated vcpkg registry snapshot, documented production PostGIS deployments, enterprise AI hosting/training patterns, and neural-network inference usage. Metrics remain separated by population and measurement type.",
   "metric_policy": {
     "never_combine": [
       "developer-survey percentages",
@@ -395,16 +395,257 @@
         "Denominator not exposed in the indexed chart extract",
         "Multiple framework selections likely; do not sum percentages"
       ]
+    },
+    {
+      "id": "EVID-014",
+      "area": "julia-ecosystem",
+      "status": "official-project-stated",
+      "metric": "registered package count and cumulative Julia downloads",
+      "window": "current project website snapshot retrieved 2027-01-01; cumulative downloads have no published start/end window here",
+      "population": "Julia language distribution and General/community package ecosystem",
+      "denominator": null,
+      "values": {
+        "registered_packages": ">12000",
+        "cumulative_downloads": ">100000000"
+      },
+      "unit": "packages and downloads",
+      "source": "https://www.julialang.org/",
+      "publisher": "Julia project",
+      "published_at": null,
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium",
+      "caveats": [
+        "Official project headline, not an independently audited adoption measure",
+        "Cumulative downloads are not unique installations or active users",
+        "Package count is breadth, not package quality, maintenance health or usage distribution"
+      ]
+    },
+    {
+      "id": "EVID-015",
+      "area": "julia-ecosystem",
+      "status": "official-measurement-method",
+      "metric": "published package-server request telemetry dimensions and cadence",
+      "window": "daily aggregates over rolling prior year, as described in 2021 announcement",
+      "population": "Julia package-server requests",
+      "denominator": null,
+      "values": {
+        "dimensions": [
+          "package UUID",
+          "client type",
+          "region",
+          "date",
+          "resource type",
+          "status",
+          "Julia system",
+          "Julia version"
+        ],
+        "aggregation_cadence": "daily",
+        "history_window": "past year"
+      },
+      "unit": "telemetry dimensions and cadence",
+      "source": "https://discourse.julialang.org/t/announcing-package-download-stats/69073",
+      "publisher": "Julia package-server maintainers",
+      "published_at": "2021-10-01",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium",
+      "caveats": [
+        "Announcement documents published methodology, not a current extraction of the underlying series",
+        "Package-server requests are not equivalent to unique users or successful downstream production use",
+        "Current log recency should be checked before computing trends"
+      ]
+    },
+    {
+      "id": "EVID-016",
+      "area": "native-cpp-ecosystem",
+      "status": "official-registry-snapshot",
+      "metric": "curated registry port breadth and validated triplet coverage",
+      "window": "vcpkg registry release 2026.05.25; blog published 2026-06-04",
+      "population": "Microsoft vcpkg curated registry",
+      "denominator": 2824,
+      "values": {
+        "total_ports": 2824,
+        "ports_by_tested_triplet": {
+          "x86-windows": 2596,
+          "x64-windows": 2726,
+          "x64-windows-release": 2722,
+          "x64-windows-static": 2603,
+          "x64-windows-static-md": 2662,
+          "arm64-windows": 2400,
+          "arm64-windows-static-md": 2384,
+          "arm64-osx": 2543,
+          "x64-linux": 2626,
+          "arm64-linux": 2245,
+          "arm-neon-android": 2179,
+          "x64-android": 2239,
+          "arm64-android": 2204
+        },
+        "may_updates": 521,
+        "community_contributors": 85
+      },
+      "unit": "ports, updated ports, contributors",
+      "source": "https://devblogs.microsoft.com/cppblog/whats-new-in-vcpkg-may-2026/",
+      "publisher": "Microsoft C++ Team",
+      "published_at": "2026-06-04",
+      "retrieved_at": "2027-01-01",
+      "confidence": "high",
+      "caveats": [
+        "Port count is registry catalogue breadth, not install counts or active usage",
+        "Triplet counts overlap and represent validated configurations, not disjoint package totals",
+        "vcpkg is one of several native dependency distribution channels"
+      ]
+    },
+    {
+      "id": "EVID-017",
+      "area": "production-gis",
+      "status": "public-record-case-catalogue",
+      "metric": "documented PostGIS deployment entries",
+      "window": "catalogue snapshot retrieved 2027-01-01; individual cases span multiple years",
+      "population": "Publicly documented PostGIS uses with a linked source",
+      "denominator": null,
+      "values": {
+        "documented_entries": 716,
+        "countries": 92,
+        "sectors": [
+          "transport",
+          "commerce",
+          "infrastructure",
+          "agriculture",
+          "national mapping",
+          "public administration",
+          "emergencies",
+          "science",
+          "geospatial intelligence",
+          "open data"
+        ]
+      },
+      "unit": "cases and countries",
+      "source": "https://www.postgis.net/casestudy/",
+      "publisher": "PostGIS project",
+      "published_at": null,
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium",
+      "caveats": [
+        "Curated public-record catalogue, not a representative survey or census",
+        "Entry count depends on documentation and catalogue maintenance",
+        "Does not measure market share or relative adoption of PostGIS versus commercial GIS platforms"
+      ]
+    },
+    {
+      "id": "EVID-018",
+      "area": "enterprise-ai-deployment",
+      "status": "source-backed",
+      "metric": "organizational generative AI model consumption, hosting and training patterns",
+      "window": "2025 CNCF Annual Survey, report published 2026-01",
+      "population": "Surveyed cloud-native organizations",
+      "denominator": 497,
+      "values": {
+        "inference_hosting_percent": {
+          "managed_endpoint_api": 37,
+          "self_hosted_cloud": 27,
+          "self_hosted_on_premises": 25,
+          "local_edge_devices": 13,
+          "no_generative_ai_inference": 34
+        },
+        "organizations_not_building_or_training_models_percent": 52
+      },
+      "unit": "percent; multiple selections for hosting",
+      "source": "https://www.linuxfoundation.org/hubfs/Research%20Reports/CNCF_Annual_Survey_Report_1.15.26.pdf",
+      "publisher": "CNCF / Linux Foundation",
+      "published_at": "2026-01",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium",
+      "caveats": [
+        "Survey is cloud-native focused, not representative of all organizations",
+        "Q39 inference hosting sample size 497; Q40 training sample size 482, so the 52% figure has a different denominator",
+        "Hosting options are multiple-selection; percentages do not sum to 100"
+      ]
+    },
+    {
+      "id": "EVID-019",
+      "area": "ml-inference",
+      "status": "source-backed",
+      "metric": "frameworks and libraries used for neural-network inference deployment",
+      "window": "2024-2026 survey trend, 2026 report",
+      "population": "Computer vision and physical AI product developers",
+      "denominator": null,
+      "values": {
+        "ONNX_Runtime": {
+          "2024": 32,
+          "2025": 38,
+          "2026": 40
+        },
+        "TensorFlow": {
+          "2024": 44,
+          "2025": 35,
+          "2026": 40
+        },
+        "TensorRT_TensorRT_LLM": {
+          "2024": 37,
+          "2025": 36,
+          "2026": 31
+        },
+        "OpenCV_DNN": {
+          "2024": 18,
+          "2025": 17,
+          "2026": 20
+        },
+        "OpenVINO": {
+          "2024": 14,
+          "2025": 15,
+          "2026": 14
+        }
+      },
+      "unit": "percent of respondents",
+      "source": "https://www.edge-ai-vision.com/wp-content/uploads/2026/12/Edge_AI_and_Vision_Alliance_Member_Briefing_20261201_FINAL.pdf",
+      "publisher": "Edge AI and Vision Alliance",
+      "published_at": "2026-12",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium-low",
+      "caveats": [
+        "Specialist computer-vision/physical-AI product-developer sample, not the overall ML market",
+        "Denominator not exposed in the indexed chart extract",
+        "Answer option wording changed in 2025 for some options"
+      ]
+    },
+    {
+      "id": "EVID-020",
+      "area": "production-ml-inference",
+      "status": "documented-production-case",
+      "metric": "online model deployments migrated to a unified Triton inference engine",
+      "window": "Grab engineering case study published 2025-10-21",
+      "population": "Grab Catwalk model-serving platform",
+      "denominator": null,
+      "values": {
+        "online_deployments_migrated_percent": ">50",
+        "models_and_online_deployments": "hundreds",
+        "initial_interchange_runtime": "ONNX",
+        "target_inference_server": "NVIDIA Triton"
+      },
+      "unit": "percent of online deployments and qualitative scale",
+      "source": "https://engineering.grab.com/modernising-grab-model-serving-platform",
+      "publisher": "Grab Engineering",
+      "published_at": "2025-10-21",
+      "retrieved_at": "2027-01-01",
+      "confidence": "medium",
+      "caveats": [
+        "Single-company case study, not industry prevalence",
+        "Migration percentage is a platform-specific implementation result",
+        "Demonstrates multi-framework serving/interchange needs, not direct equivalence of framework APIs"
+      ]
     }
   ],
   "gaps": [
-    "Production GIS deployment evidence",
     "Historical release/maintenance/governance timelines",
     "Commercial GIS adoption evidence",
     "Real production WebGPU/WASM usage",
     "Julia-specific package ecosystem adoption and dependency health; R evidence currently covers one CRAN mirror only",
     "Native C/C++ production dependency footprints and system-package-manager usage by operating system remain incomplete",
-    "ML framework evidence remains domain-specific; broader enterprise, research and inference deployment measurements are needed"
+    "ML framework evidence remains domain-specific; broader enterprise, research and inference deployment measurements are needed",
+    "Julia package-server telemetry needs a current extraction and longitudinal analysis; counts and cumulative downloads alone do not establish active use or package health",
+    "Native C/C++ production footprint remains incomplete beyond vcpkg, Conan and survey evidence; add Linux distribution repositories, Homebrew, Spack, vendored source and embedded toolchains",
+    "PostGIS case catalogue demonstrates public production uses but does not measure GIS market share or compare open-source and commercial GIS deployments",
+    "Enterprise AI evidence is cloud-native focused; validate inference and interchange patterns in non-cloud-native organizations and regulated/edge environments",
+    "ML inference survey is computer-vision/physical-AI focused; broader enterprise serving evidence and independent runtime benchmarks remain needed"
   ],
   "hypotheses": [
     {
@@ -444,6 +685,9 @@
         "EVID-007"
       ],
       "horizon_years": 3
-    }
+    },
+    "Julia should be retained as a meaningful numerical/scientific compatibility candidate, with package-level telemetry and cross-language interop investigated before ranking its priority.",
+    "ONNX/model interchange and serving interfaces are likely higher-leverage cross-framework compatibility targets than framework-specific training APIs alone.",
+    "PostGIS has broad public production evidence across multiple sectors; GIS compatibility prioritization should include database and service contracts alongside geometry APIs."
   ]
 }
