@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-01T23:52:25.974Z",
+  "generatedAt": "2027-01-01T23:52:48.817Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
@@ -14354,16 +14354,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements Protocol Buffers runtime helper or declaration for debug.browser.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/debug.browser.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Generated browser ESM bundle from the named upstream entrypoint by scripts/build-protobufjs.mjs; generated output is tracked and verified by test:generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/debug as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/debug; selected by the browser export condition.",
+      "hostPlatform": "Browser-compatible ESM bundle generated from upstream CommonJS entrypoint by scripts/build-protobufjs.mjs; Node fs is replaced with a browser stub.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/debug.cjs",
@@ -14380,16 +14383,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements debugging and diagnostic helpers for protobuf reflection.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/debug.cjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS conditional entrypoint that delegates to the internalized upstream implementation; not generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/debug as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/debug; selected by the CommonJS require condition.",
+      "hostPlatform": "Node.js CommonJS entrypoint; delegates to internalized protobuf.js upstream source.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/debug.mjs",
@@ -14406,16 +14412,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements debugging and diagnostic helpers for protobuf reflection.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/debug.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained Node ESM facade over the corresponding CommonJS entrypoint using createRequire; not generated by scripts/generate-esm.cjs.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/debug as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/debug; selected by the Node ESM import condition.",
+      "hostPlatform": "Node.js ESM facade; delegates through node:module createRequire to the canonical CommonJS entrypoint.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/descriptor.browser.mjs",
@@ -14432,16 +14441,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements Protocol Buffers runtime helper or declaration for descriptor.browser.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/descriptor.browser.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Generated browser ESM bundle from the named upstream entrypoint by scripts/build-protobufjs.mjs; generated output is tracked and verified by test:generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/descriptor as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/descriptor; selected by the browser export condition.",
+      "hostPlatform": "Browser-compatible ESM bundle generated from upstream CommonJS entrypoint by scripts/build-protobufjs.mjs; Node fs is replaced with a browser stub.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/descriptor.cjs",
@@ -14458,16 +14470,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements FileDescriptorSet and descriptor-based reflection extensions.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/descriptor.cjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS conditional entrypoint that delegates to the internalized upstream implementation; not generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/descriptor as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/descriptor; selected by the CommonJS require condition.",
+      "hostPlatform": "Node.js CommonJS entrypoint; delegates to internalized protobuf.js upstream source.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/descriptor.mjs",
@@ -14484,16 +14499,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements FileDescriptorSet and descriptor-based reflection extensions.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/descriptor.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained Node ESM facade over the corresponding CommonJS entrypoint using createRequire; not generated by scripts/generate-esm.cjs.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/descriptor as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/descriptor; selected by the Node ESM import condition.",
+      "hostPlatform": "Node.js ESM facade; delegates through node:module createRequire to the canonical CommonJS entrypoint.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/index.browser.mjs",
@@ -14510,16 +14528,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements browser build entrypoint for full protobuf.js runtime.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/index.browser.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Generated browser ESM bundle from the named upstream entrypoint by scripts/build-protobufjs.mjs; generated output is tracked and verified by test:generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs; selected by the browser export condition.",
+      "hostPlatform": "Browser-compatible ESM bundle generated from upstream CommonJS entrypoint by scripts/build-protobufjs.mjs; Node fs is replaced with a browser stub.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/index.cjs",
@@ -14536,16 +14557,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS public protobuf.js interop entrypoint by re-exporting the pinned upstream runtime.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/index.cjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS conditional entrypoint that delegates to the internalized upstream implementation; not generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs; selected by the CommonJS require condition.",
+      "hostPlatform": "Node.js CommonJS entrypoint; delegates to internalized protobuf.js upstream source.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/index.mjs",
@@ -14562,16 +14586,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements full reflection, parsing, encoding, decoding and service API aggregation.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/index.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained Node ESM bridge using createRequire to load the CommonJS upstream package entrypoint.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained Node ESM facade over the corresponding CommonJS entrypoint using createRequire; not generated by scripts/generate-esm.cjs.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs; selected by the Node ESM import condition.",
+      "hostPlatform": "Node.js ESM facade; delegates through node:module createRequire to the canonical CommonJS entrypoint.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/light.browser.mjs",
@@ -14588,16 +14615,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements Protocol Buffers runtime helper or declaration for light.browser.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/light.browser.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Generated browser ESM bundle from the named upstream entrypoint by scripts/build-protobufjs.mjs; generated output is tracked and verified by test:generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/light as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/light; selected by the browser export condition.",
+      "hostPlatform": "Browser-compatible ESM bundle generated from upstream CommonJS entrypoint by scripts/build-protobufjs.mjs; Node fs is replaced with a browser stub.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/light.cjs",
@@ -14614,16 +14644,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements light browser protobuf.js runtime bundle.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/light.cjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS conditional entrypoint that delegates to the internalized upstream implementation; not generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/light as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/light; selected by the CommonJS require condition.",
+      "hostPlatform": "Node.js CommonJS entrypoint; delegates to internalized protobuf.js upstream source.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/light.mjs",
@@ -14640,16 +14673,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements light browser protobuf.js runtime bundle.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/light.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained Node ESM facade over the corresponding CommonJS entrypoint using createRequire; not generated by scripts/generate-esm.cjs.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/light as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/light; selected by the Node ESM import condition.",
+      "hostPlatform": "Node.js ESM facade; delegates through node:module createRequire to the canonical CommonJS entrypoint.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/minimal.browser.mjs",
@@ -14666,16 +14702,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements Protocol Buffers runtime helper or declaration for minimal.browser.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/minimal.browser.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Generated browser ESM bundle from the named upstream entrypoint by scripts/build-protobufjs.mjs; generated output is tracked and verified by test:generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/minimal as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/minimal; selected by the browser export condition.",
+      "hostPlatform": "Browser-compatible ESM bundle generated from upstream CommonJS entrypoint by scripts/build-protobufjs.mjs; Node fs is replaced with a browser stub.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/minimal.cjs",
@@ -14692,16 +14731,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements minimal browser protobuf.js runtime bundle.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/minimal.cjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS conditional entrypoint that delegates to the internalized upstream implementation; not generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/minimal as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/minimal; selected by the CommonJS require condition.",
+      "hostPlatform": "Node.js CommonJS entrypoint; delegates to internalized protobuf.js upstream source.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/minimal.mjs",
@@ -14718,16 +14760,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements minimal browser protobuf.js runtime bundle.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/minimal.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained Node ESM facade over the corresponding CommonJS entrypoint using createRequire; not generated by scripts/generate-esm.cjs.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/minimal as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/minimal; selected by the Node ESM import condition.",
+      "hostPlatform": "Node.js ESM facade; delegates through node:module createRequire to the canonical CommonJS entrypoint.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/protojson.browser.mjs",
@@ -14744,17 +14789,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements Protocol Buffers runtime helper or declaration for protojson.browser.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/protojson.browser.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
         "package.json",
-        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Generated browser ESM bundle from the named upstream entrypoint by scripts/build-protobufjs.mjs; generated output is tracked and verified by test:generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/protojson as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/protojson; selected by the browser export condition.",
+      "hostPlatform": "Browser-compatible ESM bundle generated from upstream CommonJS entrypoint by scripts/build-protobufjs.mjs; Node fs is replaced with a browser stub.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/protojson.cjs",
@@ -14771,17 +14818,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements JSON representation and conversion for Protocol Buffers messages.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/protojson.cjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
         "package.json",
-        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS conditional entrypoint that delegates to the internalized upstream implementation; not generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/protojson as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/protojson; selected by the CommonJS require condition.",
+      "hostPlatform": "Node.js CommonJS entrypoint; delegates to internalized protobuf.js upstream source.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/protojson.mjs",
@@ -14798,17 +14847,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements JSON representation and conversion for Protocol Buffers messages.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/protojson.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
         "package.json",
-        "src/util/protobufjs/upstream/ext/protojson.LICENSE"
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained Node ESM facade over the corresponding CommonJS entrypoint using createRequire; not generated by scripts/generate-esm.cjs.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/protojson as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/protojson; selected by the Node ESM import condition.",
+      "hostPlatform": "Node.js ESM facade; delegates through node:module createRequire to the canonical CommonJS entrypoint.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/textformat.browser.mjs",
@@ -14825,16 +14876,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements Protocol Buffers runtime helper or declaration for textformat.browser.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/textformat.browser.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Browser-specific ESM entrypoint or bundle; it selects the browser-safe upstream build and avoids Node createRequire.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Generated browser ESM bundle from the named upstream entrypoint by scripts/build-protobufjs.mjs; generated output is tracked and verified by test:generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/textformat as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/textformat; selected by the browser export condition.",
+      "hostPlatform": "Browser-compatible ESM bundle generated from upstream CommonJS entrypoint by scripts/build-protobufjs.mjs; Node fs is replaced with a browser stub.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/textformat.cjs",
@@ -14851,16 +14905,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements human-readable text format parser/serializer for Protocol Buffers messages.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/textformat.cjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS conditional entrypoint that delegates to the internalized upstream implementation; not generated.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/textformat as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/textformat; selected by the CommonJS require condition.",
+      "hostPlatform": "Node.js CommonJS entrypoint; delegates to internalized protobuf.js upstream source.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/textformat.mjs",
@@ -14877,16 +14934,19 @@
       "targetLayer": "interoperability",
       "responsibility": "Implements human-readable text format parser/serializer for Protocol Buffers messages.",
       "confidence": "Medium for interop ownership from the explicit Protocol Buffers source path and public facade; Low for exact upstream version provenance because the internalized snapshot has no package.json/UPSTREAM version record.",
-      "evidenceStatus": "protobufjs-source-and-license-boundary-reviewed",
+      "evidenceStatus": "protobufjs-public-conditional-export-and-build-boundary-reviewed",
       "sourceEvidence": [
         "src/util/protobufjs/textformat.mjs",
-        "src/util/protobufjs/upstream/README.md",
-        "src/util/protobufjs/upstream/LICENSE",
-        "src/util/protobufjs/index.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-protobufjs.mjs",
+        "src/util/protobufjs/upstream/LICENSE"
       ],
-      "generatedSourceOutputRelationship": "Upstream protobuf.js source or declaration retained without CrossJS code generation; no generated output relationship is claimed.",
-      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge."
+      "generatedSourceOutputRelationship": "Hand-maintained Node ESM facade over the corresponding CommonJS entrypoint using createRequire; not generated by scripts/generate-esm.cjs.",
+      "note": "Internalized protobuf.js Protocol Buffers runtime/extension source. Core, Long and protojson have separate license notices in the tree. Exact upstream tag/commit and complete package closure remain provenance acceptance work; do not infer a version from the moving README badge.",
+      "consumers": "Public package export ./util/protobufjs/ext/textformat as declared in package.json; this wrapper/bundle selects the corresponding internalized protobuf.js upstream entrypoint or extension.",
+      "publicExposure": "Public conditional export ./util/protobufjs/ext/textformat; selected by the Node ESM import condition.",
+      "hostPlatform": "Node.js ESM facade; delegates through node:module createRequire to the canonical CommonJS entrypoint.",
+      "vendorProvenanceLicense": "CrossJS-owned conditional wrapper/bundle for protobuf.js upstream source; upstream implementation is BSD-3-Clause under src/util/protobufjs/upstream/LICENSE. Exact upstream tag/version/commit remains unresolved; do not infer it."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/debug/index.js",
@@ -30132,7 +30192,7 @@
       ],
       "limitations": "The full Protocol Buffers reflection/encode/decode/descriptor/JSON/text-format source closure is classified as interop. Exact upstream source tag/commit, package version, dependency closure and complete per-file tests remain unresolved provenance evidence.",
       "fieldReconciliation": {
-        "reviewed": 75,
+        "reviewed": 97,
         "fields": [
           "consumers",
           "publicExposure",
@@ -30146,7 +30206,7 @@
           "src/util/protobufjs/upstream/LICENSE",
           "scripts/build-protobufjs.mjs"
         ],
-        "limitations": "The source is classified as private upstream implementation behind the public CrossJS protobuf.js namespace. BSD-3-Clause licensing is recorded, but exact upstream release tag/version/commit remains unresolved; browser outputs are generated as entrypoint bundles, not per-file siblings."
+        "limitations": "All 97 executable runtime files in the protobuf.js integration are now reconciled at source, public conditional-export, host and license boundary level. Exact upstream tag/version/commit remains unresolved; direct intra-upstream import edges and format-specific conformance remain separate acceptance."
       }
     },
     "mlModuleReview": {
