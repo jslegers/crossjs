@@ -198,5 +198,6 @@ This first focused-execution boundary deliberately excludes:
 - mixed documentation, declaration, source or test changes;
 - `test/web`, `test/io`, `test/scripts`, conformance and unclassified test paths;
 - missing or malformed test plans, missing files, unresolved metadata, planner errors or unknown paths.
+- Markdown files outside `docs/` and the explicitly recognized root documentation files (for example a README under `src/`) are not documentation-only changes and retain broad validation.
 
 All excluded cases retain the full matrix. The focused job validates the selected utility test files across the supported Node versions; it does not claim full-suite coverage. Full integration and release checkpoints continue to run the full matrix. Eligibility can expand only after focused execution is proven by exact-head CI and additional historical replay evidence.
