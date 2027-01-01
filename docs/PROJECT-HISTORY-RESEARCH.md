@@ -6,7 +6,7 @@
 
 ## Abstract
 
-This paper reconstructs the evolution of CrossJS from its repository history, pull-request records, selected review discussions and existing machine-readable audits. It treats CrossJS as both a software library and a research environment for AI-first engineering. The captured baseline contains **4,328 main-branch commits plus 353 development-branch commits (4,681 total)**, **197 pull requests** (185 merged, 1 open at capture), and 92 comments/review records across selected high-value PR discussions. Complete commit messages and PR descriptions are preserved in machine-readable archives so a future repository reset does not erase their contents.
+This paper reconstructs the evolution of CrossJS from its repository history, pull-request records, selected review discussions and existing machine-readable audits. It treats CrossJS as both a software library and a research environment for AI-first engineering. The captured baseline contains **4,328 main-branch commits plus 353 development-branch commits (4,681 total)**, **197 pull requests** (185 merged, 1 open at capture), and 97 comments/review records across selected high-value PR discussions. Complete commit messages and PR descriptions are preserved in machine-readable archives so a future repository reset does not erase their contents.
 
 ## 1. Scope and evidence
 
@@ -20,8 +20,8 @@ The snapshot spans 2026-12-29T00:55:47Z to 2027-01-01T18:36:19Z. The development
 - Shared development branch delta: conformance/history/commit-history-dev-after-main-2027-01-01.json (353 additional records after the main baseline).
 - Current repository refs: conformance/history/repository-refs-2027-01-01.json (2 branches, 0 tags, 0 releases at capture).
 - Complete PR descriptions and metadata: conformance/history/pull-request-history.json (197 records).
-- Selected discussions: conformance/history/key-pull-request-discussions.json (92 records across 5 PRs).
-- Repository-wide discussion comments: conformance/history/repository-discussion-comments-2027-01-01.json (107 issue comments, 1 inline review comments, 1 submitted reviews and 1 review threads).
+- Selected discussions: conformance/history/key-pull-request-discussions.json (97 records across 5 PRs).
+- Repository-wide discussion comments: conformance/history/repository-discussion-comments-2027-01-01.json (112 issue comments, 1 inline review comments, 1 submitted reviews and 1 review threads).
 - Curated synthesis: conformance/project-history.json, conformance/project-decisions.json and conformance/ai-development-research.json.
 - Baseline snapshots of the existing decision log and audit catalog: conformance/history/decision-log-snapshot-2027-01-01.json and conformance/history/audit-catalog-snapshot-2027-01-01.json.
 
@@ -602,7 +602,7 @@ The four-layer architecture (data/memory, numerical compute, ML interoperability
 ## 10. Research limitations and confidence
 
 - The main-branch commit archive is complete for the captured 4,328-record baseline. A 353-record development-branch delta is captured through d700c3f233664a128ec2f071ebd5c54f1aa9367d (2027-01-01T18:36:19Z); its own archive-creation commit and later commits are not included. The current-ref snapshot records 2 branches, 0 tags and 0 releases; deleted or abandoned refs are not recoverable from that point-in-time inventory.
-- All 197 PR descriptions and all 107 repository issue comments are archived, along with 1 inline review comment, 1 submitted review and 1 review thread. Review endpoints were checked for 197 PRs; only PR #120 returned a submitted review and review thread.
+- All 197 PR descriptions and all 112 repository issue comments are archived, along with 1 inline review comment, 1 submitted review and 1 review thread. Review endpoints were checked for 197 PRs; only PR #120 returned a submitted review and review thread.
 - Historical phases are a first-pass synthesis. Exact commit evidence is mapped for 13 of 16 curated decisions (21 commit references); full thematic review across all captured messages remains outstanding.
 - A merged PR proves integration, not that every proposal in its body became a permanent architectural rule.
 - Git identity does not establish whether an AI agent or a human authored a commit.
