@@ -646,6 +646,30 @@
         "Measured AI-first workflow evidence supports a change to the development operating model",
         "The maintainer explicitly revises the project mission or architectural invariants"
       ]
+    },
+    {
+      "id": "DEC-PUB-001",
+      "title": "Keep unapproved adapter details out of public compatibility documentation",
+      "status": "accepted",
+      "decision": "Unapproved or user-designated-undocumented adapters may remain in internal source code and internal tests, but must not be named or exposed through public documentation, package manifests, conformance target registries, generated inventories or published compatibility claims until explicit maintainer approval.",
+      "motivation": "Prevent accidental public support claims and preserve roadmap discretion while distinguishing internal implementation experiments from the committed compatibility surface.",
+      "alternatives": [
+        "Publish every discovered adapter as a planned compatibility target",
+        "Remove the underlying adapter implementation",
+        "Retain internal implementation and tests while withholding public documentation and metadata until approval"
+      ],
+      "consequences": [
+        "Public documentation, package contents and conformance registries must not advertise unapproved adapters.",
+        "Internal implementation and internal tests remain unaffected unless separately directed.",
+        "Any future publication requires explicit maintainer approval and a corresponding decision record."
+      ],
+      "revisit_when": [
+        "The maintainer explicitly approves public support and compatibility claims for a previously undocumented adapter."
+      ],
+      "evidence": [
+        "Explicit maintainer instruction to keep future adapter support undocumented until approved",
+        "Documentation and conformance publication-boundary cleanup on PR #197"
+      ]
     }
   ]
 }
