@@ -1,5 +1,6 @@
 /** File-backed localStorage for Node (zero deps, node:fs) */
 import { isNode } from "./node-adapters.js";
+import { createSerialWriteQueue } from "./storage-write-queue.js";
 
 export function createMemoryStoragePersist() {
   const map = new Map();
@@ -37,23 +38,9 @@ export async function createFileStorage(filePath) {
   } catch {
     /* new file */
   }
-  let writeQueue = Promise.resolve();
-  let writeError;
-  const persist = () => {
-    const snapshot = JSON.stringify(Object.fromEntries(map));
-    writeQueue = writeQueue.then(() => fs.writeFile(filePath, snapshot, "utf8")).catch(error => {
-      if (writeError === undefined) writeError = error;
-    });
-  };
-  const flush = async () => {
-    const pending = writeQueue;
-    await pending;
-    if (writeError !== undefined) {
-      const error = writeError;
-      writeError = undefined;
-      throw error;
-    }
-  };
+  const writes = createSerialWriteQueue(snapshot => fs.writeFile(filePath, snapshot, "utf8"));
+  const persist = () => writes.enqueue(JSON.stringify(Object.fromEntries(map)));
+  const flush = writes.flush;
   return {
     get length() {
       return map.size;
