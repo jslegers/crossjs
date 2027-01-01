@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T23:04:33.094Z",
+  "generatedAt": "2027-01-01T23:07:32.221Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
@@ -956,14 +956,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat | compat",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
         "compat"
       ],
       "targetLayer": "compat",
-      "responsibility": "Implements a Node assert subset using CrossJS deep-equality utilities. | CrossJS-owned assertion helpers; delegates deep equality to the local util implementation.",
-      "confidence": "Medium. Explicitly document and test subset coverage; do not imply complete Node assert parity. | High. Both are explicitly focused subsets, not the complete Node assert API; parity of formatting, diff output, call-site metadata and strict assertion variants remains open.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "responsibility": "Implements a CrossJS-owned Node assert subset using local deep-equality utilities; it does not delegate to Node's native assert provider.",
+      "confidence": "High for compatibility ownership; Node assert parity is intentionally partial and formatting/diff/call-site semantics remain a separate conformance concern.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -979,7 +979,12 @@
           "summary": "CrossJS-owned assertion helpers; delegates deep equality to the local util implementation.",
           "confidence": "High. Both are explicitly focused subsets, not the complete Node assert API; parity of formatting, diff output, call-site metadata and strict assertion variants remains open."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/assert.cjs"
+      ],
+      "reviewedSourceBlobSha": "839e22302fa79037267baee7b0da5ea453ada9f1",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/node/assert.mjs",
@@ -1064,15 +1069,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat surface delegated to env native async-context provider | compat facade over env Node async-hooks provider",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Directly re-exports node:async_hooks. | Node entrypoints directly re-export node:async_hooks; browser entrypoints expose constructors/functions that throw a stable unavailable-platform error.",
-      "confidence": "High. No browser emulation or equivalent async-local semantics should be inferred. | High. No browser AsyncLocalStorage emulation is claimed. Preserve explicit unavailability instead of fabricating async context propagation.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Directly re-exports the native node:async_hooks API as a Node host capability; no browser async-context emulation is provided.",
+      "confidence": "High; this is a native Node runtime passthrough, not a portable async-context implementation.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -1088,7 +1092,12 @@
           "summary": "Node entrypoints directly re-export node:async_hooks; browser entrypoints expose constructors/functions that throw a stable unavailable-platform error.",
           "confidence": "High. No browser AsyncLocalStorage emulation is claimed. Preserve explicit unavailability instead of fabricating async context propagation."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/async_hooks.cjs"
+      ],
+      "reviewedSourceBlobSha": "0352fecbf72e528107ddc006240e8fe0d39ceb04",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/node/async_hooks.mjs",
@@ -1988,15 +1997,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat surface delegated to env process-spawning provider | Node: compat over env OS process provider; browser: explicit unavailable surface",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Directly re-exports node:child_process; browser/worker surfaces explicitly reject unsupported operations. | Node passthrough; browser methods throw and documentation explicitly rejects shell/package-code emulation.",
-      "confidence": "High. Process creation is an OS capability, not a portable fallback contract. | High. Preserve security boundary: no browser shell or downloaded code execution fallback.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Directly re-exports node:child_process; browser and worker surfaces are separate explicit-unavailable compatibility facades.",
+      "confidence": "High; process creation and shell execution are OS host capabilities and must not be emulated in shared/browser layers.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2012,7 +2020,12 @@
           "summary": "Node passthrough; browser methods throw and documentation explicitly rejects shell/package-code emulation.",
           "confidence": "High. Preserve security boundary: no browser shell or downloaded code execution fallback."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/child_process.cjs"
+      ],
+      "reviewedSourceBlobSha": "e562bbb436a78aed82974da37aad54f7d86fdb38",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/node/child_process.mjs",
@@ -2820,15 +2833,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat surface delegated to env native DNS provider | compat surfaces over env network/socket/DNS providers",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Directly re-exports node:dns. | Inspected Node CJS modules delegate to native builtins; browser counterparts for selected APIs fail explicitly.",
-      "confidence": "High. DNS resolution is a host/network provider capability. | High. These are host-only network capabilities; don't move sockets, DNS or TLS into shared/foundation. Validate which families have complete browser stubs and which are absent from browser export conditions.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Directly re-exports node:dns as a Node network/OS provider capability.",
+      "confidence": "High; DNS resolution is host-specific and not a portable compatibility implementation.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2844,7 +2856,12 @@
           "summary": "Inspected Node CJS modules delegate to native builtins; browser counterparts for selected APIs fail explicitly.",
           "confidence": "High. These are host-only network capabilities; don't move sockets, DNS or TLS into shared/foundation. Validate which families have complete browser stubs and which are absent from browser export conditions."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/dns.cjs"
+      ],
+      "reviewedSourceBlobSha": "300e61c18d8188e1866d910d1c5adf43e0bf74cc",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/node/dns.mjs",
@@ -3098,15 +3115,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat surface delegated to env native Node provider | Node: compat over env native filesystem; browser: explicit unavailable compatibility surface",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Directly re-exports node:fs/promises and documents explicit unavailability in browser/worker contexts. | Node CJS re-exports node:fs/promises; browser module exports named unsupported functions.",
-      "confidence": "High. Native provider should be resolved through explicit host boundary and browser condition must fail clearly. | High. Do not conflate this native Node API with the custom VirtualFS-backed fs.cjs implementation; their contract relationship is unresolved.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Directly re-exports node:fs/promises; browser/worker variants expose explicit unavailable-operation surfaces.",
+      "confidence": "High; this native filesystem API is distinct from the CrossJS VirtualFS adapter in src/node/fs.cjs.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3122,7 +3138,12 @@
           "summary": "Node CJS re-exports node:fs/promises; browser module exports named unsupported functions.",
           "confidence": "High. Do not conflate this native Node API with the custom VirtualFS-backed fs.cjs implementation; their contract relationship is unresolved."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/fs-promises.cjs"
+      ],
+      "reviewedSourceBlobSha": "536b54224c8a5d03122b2dc6ff1d5679e566f67c",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/node/fs-promises.mjs",
@@ -3156,15 +3177,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat adapter over an env filesystem provider | Split: compat Node fs surface over a CrossJS VirtualFS provider; provider implementation belongs in env or the owning storage subsystem",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "compat",
-        "env"
+        "compat"
       ],
-      "targetLayer": null,
-      "responsibility": "Exposes Node-style filesystem methods over VirtualFS and limits operations to backend capabilities. | CJS implementation adapts a VirtualFS instance, explicitly exposing only backend-supported operations and selecting stream behavior according to the backend.",
-      "confidence": "High. Keep filesystem semantics and host persistence/provider capabilities explicit; this is not native OS filesystem access. | Medium. This is not a native Node fs passthrough. Define VirtualFS contract ownership, sync/async semantics, descriptor guarantees, error codes, permissions and stream backpressure before final placement.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "compat",
+      "responsibility": "Implements a Node-style filesystem API adapter over an injected VirtualFS backend and exposes only operations supported by that backend.",
+      "confidence": "High for compat adapter ownership; VirtualFS backend persistence and capability ownership remain with the injected provider and are not implemented by this module.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3180,7 +3200,12 @@
           "summary": "CJS implementation adapts a VirtualFS instance, explicitly exposing only backend-supported operations and selecting stream behavior according to the backend.",
           "confidence": "Medium. This is not a native Node fs passthrough. Define VirtualFS contract ownership, sync/async semantics, descriptor guarantees, error codes, permissions and stream backpressure before final placement."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/fs.cjs"
+      ],
+      "reviewedSourceBlobSha": "5df3aced9129cb2f79ad02908fe1daa505db151d",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/node/fs.mjs",
@@ -7092,15 +7117,14 @@
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat surface delegated to env native worker provider | Split: compat Worker/worker_threads facade, env Node worker_threads and Web Worker providers",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Directly re-exports node:worker_threads, with a distinct Web Worker facade for browser contexts. | Node passthrough; browser module adapts Web Worker scope, parentPort-like events, MessageChannel and limited thread-local metadata.",
-      "confidence": "High. Node worker_threads and Web Workers must remain separate compatibility contracts over different environment providers. | Medium. The browser adapter explicitly does not emulate shared process state, thread addressing or VM contexts. Audit transfer lists, event ordering, worker construction and API gaps.",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Directly re-exports the native node:worker_threads API; browser Web Worker adaptation is implemented by separate modules.",
+      "confidence": "High; Node worker threads are a host runtime capability and must remain distinct from browser Worker semantics.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -7116,7 +7140,12 @@
           "summary": "Node passthrough; browser module adapts Web Worker scope, parentPort-like events, MessageChannel and limited thread-local metadata.",
           "confidence": "Medium. The browser adapter explicitly does not emulate shared process state, thread addressing or VM contexts. Audit transfer lists, event ordering, worker construction and API gaps."
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/node/worker_threads.cjs"
+      ],
+      "reviewedSourceBlobSha": "e303e8b24aa4875b6a75ba9d698734a75ccdf6e6",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/node/worker_threads.mjs",
@@ -10210,17 +10239,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat candidate with env provider boundary | compat / interoperability integration, provenance-sensitive | Split foundation compute-provider selection contract / env provider integration; final ownership unresolved",
+      "targetOwnerDecision": "interop",
       "targetLayers": [
-        "compat",
-        "env",
-        "interoperability",
-        "foundation"
+        "interop"
       ],
-      "targetLayer": null,
-      "responsibility": "Public GPU.js-oriented integration wraps GPU.js behavior and embeds an upstream gpu-mock implementation in source. | CrossJS wraps and isolates the vendored GPU.js 2.24.2 implementation and exposes a deterministic CPU mock. GPU.js itself is vendored JS and therefore must satisfy the no-external-JS-runtime policy through internalization; the upstream license/attribution must remain attached. | Exposes capability inspection and compute backend resolution, and wraps bundled GPU.js plus a deterministic CPU mock. The backend-selection contract must be reconciled with the separate ComputeRegistry and provider/capability contracts; do not assume the utility is already the canonical execution registry.",
-      "confidence": "Medium. Provenance/license and internalization review required; no third-party runtime dependency or vendor-staging assumption is acceptable in production. |  | ",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "interop",
+      "responsibility": "Provides a CrossJS integration facade over the internally bundled GPU.js 2.24.2 runtime and deterministic gpu-mock implementation.",
+      "confidence": "High for ecosystem interoperability ownership; GPU.js source provenance/license and optional backend capabilities remain separately audited.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -10243,7 +10269,12 @@
           "summary": "Exposes capability inspection and compute backend resolution, and wraps bundled GPU.js plus a deterministic CPU mock. The backend-selection contract must be reconciled with the separate ComputeRegistry and provider/capability contracts; do not assume the utility is already the canonical execution registry.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/gpu.cjs"
+      ],
+      "reviewedSourceBlobSha": "a38f556361457c782b19c4116b3ad77d0fc3c940",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/util/gpu.mjs",
@@ -10277,15 +10308,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat / interoperability integration, provenance-sensitive | Generated/vendor-derived runtime JS, provenance-sensitive",
+      "targetOwnerDecision": "interop",
       "targetLayers": [
-        "compat",
-        "interoperability"
+        "interop"
       ],
-      "targetLayer": null,
-      "responsibility": "CrossJS wraps and isolates the vendored GPU.js 2.24.2 implementation and exposes a deterministic CPU mock. GPU.js itself is vendored JS and therefore must satisfy the no-external-JS-runtime policy through internalization; the upstream license/attribution must remain attached. | Bundled GPU.js 2.24.2 implementation. Its own MIT license file is present. The root package also declares optional peer gpu.js@^2.24.1; determine whether this is only ecosystem compatibility metadata or creates unwanted package-manager/runtime coupling, because the wrapper itself loads the bundled source.",
-      "confidence": " | ",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "interop",
+      "responsibility": "Contains the internally bundled upstream GPU.js 2.24.2 runtime implementation used by the CrossJS GPU.js interoperability facade.",
+      "confidence": "High; this is upstream ecosystem implementation source, not a CrossJS foundation compute-provider contract.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -10301,7 +10331,12 @@
           "summary": "Bundled GPU.js 2.24.2 implementation. Its own MIT license file is present. The root package also declares optional peer gpu.js@^2.24.1; determine whether this is only ecosystem compatibility metadata or creates unwanted package-manager/runtime coupling, because the wrapper itself loads the bundled source.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/gpu/vendor.js"
+      ],
+      "reviewedSourceBlobSha": "6955be49395a0720acc50e0b4f487ea511303346",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/util/index-browser.mjs",
@@ -17377,16 +17412,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env adapter surface (public facade may remain in compat) | Split: foundation capability/device contracts; env provider loading",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "compat",
-        "env",
-        "foundation"
+        "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Detects navigator.gpu and requests GPU adapters/devices from a supplied host target. | Exposes capability detection and adapter/device requests, and lazily imports the CrossJS Node adapter. It should not own GPU execution semantics or become a generic hardware provider registry without a separate contract.",
-      "confidence": "Medium. Separate WebGPU host binding/capability acquisition from any cross-platform compute contract. | ",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "targetLayer": "env",
+      "responsibility": "Resolves browser-native navigator.gpu and lazily loads the CrossJS-packaged Node Dawn binding as an environment-specific WebGPU provider adapter.",
+      "confidence": "High for environment/provider ownership; WebGPU semantic compatibility remains in the public web facade and native provider coverage is platform-dependent.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17402,7 +17435,12 @@
           "summary": "Exposes capability detection and adapter/device requests, and lazily imports the CrossJS Node adapter. It should not own GPU execution semantics or become a generic hardware provider registry without a separate contract.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/util/webgpu.cjs"
+      ],
+      "reviewedSourceBlobSha": "2d57649fef251b1bbaf6718c136d920195b96181",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/util/webgpu.mjs",
@@ -17515,12 +17553,12 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "API/conformance metadata and declarations | Public declaration and conformance metadata",
+      "targetOwnerDecision": "build-test-metadata",
       "targetLayers": [],
       "targetLayer": null,
-      "responsibility": "Manifest explicitly lists resolveWasmEngine, createWasiContext, runWasiModule, and wasmtimeSupport, while missing-feature metadata disclaims full WASI Preview 1/2, embedded Wasmtime, and embedded Dawn/wgpu binaries. Declaration signatures must be checked against implementation signatures, not assumed accurate. | WebGL symbols are enumerated in the API manifest. Their presence does not imply a WebGL software implementation or guaranteed host context.",
-      "confidence": " | ",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "responsibility": "Defines the canonical public API symbol list and intentionally missing-feature metadata consumed by documentation and conformance tooling; it is not a production runtime implementation.",
+      "confidence": "High; this module is validation/documentation metadata and should remain outside production layer migration.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -17536,7 +17574,12 @@
           "summary": "WebGL symbols are enumerated in the API manifest. Their presence does not imply a WebGL software implementation or guaranteed host context.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/api-manifest.js"
+      ],
+      "reviewedSourceBlobSha": "9f0f8348a47c90a949163ce19bda7175823a242d",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/web/array.js",
@@ -24389,15 +24432,16 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Split: compat WebAssembly facade, env native engine and WASI host capabilities | compat facade over env WebAssembly engine; WASI subset is a CrossJS-owned compatibility implementation | Composition / adapter boundary",
+      "targetOwnerDecision": "Split: compat WebAssembly API facade, interop WASI subset, env host engine and host capabilities",
       "targetLayers": [
         "compat",
+        "interop",
         "env"
       ],
       "targetLayer": null,
-      "responsibility": "Resolves native WebAssembly, compiles/instantiates modules and provides a bounded WASI Preview 1-like context with host I/O/time/random hooks. | wasmSupport, getWebAssembly, compile/instantiate and streaming helpers delegate to the host WebAssembly object. The support report explicitly says softwareInterpreter: false. createWasiContext supplies a limited WASI Preview 1-shaped import object in JavaScript; it is not a full WASI runtime. | runWasiModule supplies wasi_snapshot_preview1 and wasi_unstable imports to the host engine, then invokes _start or _initialize. It is a command-style convenience adapter, not Wasmtime parity.",
-      "confidence": "Medium. The software interpreter is explicitly absent; WASI support is a subset, not full Preview1/Preview2. Host clocks, entropy and file descriptors are environment providers. |  | ",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "responsibility": "Wraps the host WebAssembly engine, exposes a bounded WebAssembly API facade, and supplies a CrossJS-owned WASI Preview 1-like import-object subset using injected host I/O, clock and entropy capabilities.",
+      "confidence": "High for the split: host compilation/instantiation belongs to env, Web API-facing compatibility belongs to compat, and WASI protocol adaptation belongs to interop; this is not a software interpreter or full WASI runtime.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24420,7 +24464,12 @@
           "summary": "runWasiModule supplies wasi_snapshot_preview1 and wasi_unstable imports to the host engine, then invokes _start or _initialize. It is a command-style convenience adapter, not Wasmtime parity.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/wasm.js"
+      ],
+      "reviewedSourceBlobSha": "f26b47021aeaa4685abb21c7ed7cb5bf85134c2d",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/web/wasmtime-bridge.js",
@@ -24430,15 +24479,15 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability adapter / env native runtime integration; final ownership split unresolved | Composition / adapter boundary",
+      "targetOwnerDecision": "interop adapter over env host WebAssembly and optional native Wasmtime runtime",
       "targetLayers": [
-        "env",
-        "interoperability"
+        "interop",
+        "env"
       ],
       "targetLayer": null,
-      "responsibility": "Uses host WebAssembly plus the CrossJS WASI context. It does not embed Wasmtime. tryLoadWasmtime dynamically probes external wasmtime and @bytecodealliance/wasmtime packages; this is a policy-sensitive boundary because native Rust runtime dependencies may be permitted, but external JavaScript wrapper code must still be internalized. | runWasiModule supplies wasi_snapshot_preview1 and wasi_unstable imports to the host engine, then invokes _start or _initialize. It is a command-style convenience adapter, not Wasmtime parity.",
-      "confidence": " | ",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "responsibility": "Adapts CrossJS WASI imports and host WebAssembly execution to command-style module invocation; it does not embed Wasmtime and any external native runtime probe remains an optional environment integration boundary.",
+      "confidence": "High for the adapter/provider split; no Wasmtime parity or embedded runtime is claimed.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24454,7 +24503,12 @@
           "summary": "runWasiModule supplies wasi_snapshot_preview1 and wasi_unstable imports to the host engine, then invokes _start or _initialize. It is a command-style convenience adapter, not Wasmtime parity.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/wasmtime-bridge.js"
+      ],
+      "reviewedSourceBlobSha": "edc773dc2bada366519c63cc64ca9ec3896da3ee",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/web/webcrypto.js",
@@ -24491,15 +24545,15 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Split: compat context-resolution facade, env canvas/GPU providers | compat WebGL facade over env context providers",
+      "targetOwnerDecision": "Split: compat WebGL context-resolution facade, env browser and optional Node headless-GL providers",
       "targetLayers": [
         "compat",
         "env"
       ],
       "targetLayer": null,
-      "responsibility": "Uses browser canvas/OffscreenCanvas or optionally imports the Node gl package; does not initialize a backend at import time. | Exposes capability hints, context resolution, create/destroy and probing. Browser paths use host canvas/OffscreenCanvas contexts; Node can dynamically load the optional gl package (headless-gl). No software WebGL engine is implemented.",
-      "confidence": "High. Node gl is an optional external native provider and has no pure-JS equivalent fallback; document as optional host capability, not a mandatory dependency. | ",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "responsibility": "Exposes WebGL capability/context resolution over browser canvas providers and an optional separately installed Node headless-gl native provider.",
+      "confidence": "High for the split; the Node native addon is an optional environment capability and no software WebGL implementation is included.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24515,7 +24569,12 @@
           "summary": "Exposes capability hints, context resolution, create/destroy and probing. Browser paths use host canvas/OffscreenCanvas contexts; Node can dynamically load the optional gl package (headless-gl). No software WebGL engine is implemented.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/webgl.js"
+      ],
+      "reviewedSourceBlobSha": "775935c5857283e58bbcd11ca7be6e03ebb08e2c",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/web/webgpu.js",
@@ -24525,15 +24584,15 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Split: compat facade, env GPU providers | compat WebGPU facade / provider resolver",
+      "targetOwnerDecision": "Split: compat WebGPU facade, env browser-native and packaged Node Dawn providers",
       "targetLayers": [
         "compat",
         "env"
       ],
       "targetLayer": null,
-      "responsibility": "Reports native WebGPU capability and loads supported Dawn/native bindings without claiming a pure-JS polyfill. | Public WebGPU-facing capability and install/resolve API; it selects a native browser provider or the CrossJS-packaged Node Dawn adapter. No pure-JS WebGPU implementation is claimed.",
-      "confidence": "High. Native C++/Rust provider artifacts and host binding belong in env; compatibility wrapper must not imply universal availability. | ",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "responsibility": "Exposes the public WebGPU capability and installation facade while selecting browser navigator.gpu or the locally packaged Node Dawn provider.",
+      "confidence": "High; browser API semantics and host/native provider loading are separate responsibilities, and no pure-JavaScript WebGPU implementation is claimed.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24549,7 +24608,12 @@
           "summary": "Public WebGPU-facing capability and install/resolve API; it selects a native browser provider or the CrossJS-packaged Node Dawn adapter. No pure-JS WebGPU implementation is claimed.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/webgpu.js"
+      ],
+      "reviewedSourceBlobSha": "2448f6abce17e72a20771ff55a40537880fcd68a",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/web/webgpu/device-unmap.mjs",
@@ -24585,14 +24649,14 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env Node-native provider adapter | env Node adapter",
+      "targetOwnerDecision": "env",
       "targetLayers": [
         "env"
       ],
       "targetLayer": "env",
-      "responsibility": "Uses node:module createRequire, loads binaries/webgpu/index.cjs, and installs a Dawn GPUDevice.destroy() unmap patch. Host-specific native integration. | Loads the local loader and installs the Dawn-specific GPUDevice unmap patch. No browser path should import this Node-only adapter.",
-      "confidence": " | ",
-      "evidenceStatus": "implementation-inventory-reviewed-sample",
+      "responsibility": "Loads the CrossJS-packaged Node Dawn binding through node:module and installs the provider-specific GPUDevice unmap workaround.",
+      "confidence": "High; this is Node-only native provider glue and must not be imported by browser entrypoints.",
+      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24608,7 +24672,12 @@
           "summary": "Loads the local loader and installs the Dawn-specific GPUDevice unmap patch. No browser path should import this Node-only adapter.",
           "confidence": ""
         }
-      ]
+      ],
+      "sourceEvidence": [
+        "src/web/webgpu/node.mjs"
+      ],
+      "reviewedSourceBlobSha": "d107cbf5020eb45ea44a8cd7a07f9ad0ea0b9edc",
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
     },
     {
       "path": "src/web/webgpu/types.d.ts",
@@ -28700,6 +28769,11 @@
       "supportingArtifacts": 203,
       "topDownBottomUpConflicts": 8,
       "reconciledConflicts": 8
+    },
+    "conflictingSampleReconciliation": {
+      "reviewed": 16,
+      "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
+      "limitations": "The 16 records whose ownership/responsibility fields had concatenated alternatives were re-read from their tracked source and assigned one canonical owner or explicit layer split. Other records with missing sourceEvidence or confidence remain provisional and are not claimed as fully audited."
     }
   },
   "topDownBottomUpConflicts": [
