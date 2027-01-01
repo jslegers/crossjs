@@ -145,3 +145,7 @@ boundaries explicit:
 
 These remain deferred until independent fixtures and executable reference
 implementations establish their observable behaviour.
+
+## Contract type-check
+
+The draft declarations are type-checked through `node scripts/test-earth-typescript-contracts.cjs`; this check is included in `npm run test:types`. It validates representative CRS, coordinate, ellipsoid and geometry assignments, including negative compile-time cases. Passing this check does not imply runtime implementation or behavioural conformance.
