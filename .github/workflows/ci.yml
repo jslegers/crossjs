@@ -164,6 +164,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
+      - name: Build generated prerequisites used by runtime tests
+        run: npm run build:urlpattern-polyfill
       - name: Build the pinned WebRTC JavaScript backend
         run: node scripts/build-webrtc.cjs
       - name: Fetch and verify the host Dawn binary
