@@ -299,6 +299,40 @@ These are deliberately open. The proposed resolutions below are starting hypothe
 | MID-004 | How should glTF/3D Tiles schemas and Cesium helper behavior split? | Interoperability owns glTF/GLB schemas and format translation; ecosystems owns the explicit Cesium-compatible facade; env owns future renderer/GPU providers. |
 | MID-005 | Where do CRS descriptors and WKT parsing belong? | Domain owns CRS and coordinate-operation semantics; interoperability owns WKT syntax/format conversion; foundation owns only generic coordinate/unit primitives where reuse is demonstrated. |
 
+### 7.1 Alternatives and trade-offs
+
+These are deliberately competing designs. The provisional recommendation is option C in each case; none is a human-approved final decision.
+
+**MID-001 — TableIndex**
+
+- **A: all in foundation.** Reusable across domains, but risks placing table-specific alignment semantics in a lower layer.
+- **B: all in domain.** Keeps pandas-like behavior near Table/Series, but may duplicate generic ordered-label primitives.
+- **C: split.** Foundation owns generic ordered-label/equality/serialization primitives; domain owns TableIndex alignment, duplicate joins and loc semantics. This is the current recommendation because it preserves reuse without leaking table semantics downward.
+
+**MID-002 — ComputeRegistry**
+
+- **A: all in env.** Provider selection and lifecycle are colocated, but generic operation contracts become host-specific.
+- **B: all in foundation.** Reusable registry semantics are centralized, but host/provider selection details leak into a host-neutral layer.
+- **C: split.** Foundation owns capability/result contract types; env owns provider discovery, selection and lifecycle; domain owns operation semantics. Rename or supplement memoryDomains with executionTargets while storage memoryLocation remains separate.
+
+**MID-003 — Tensor**
+
+- **A: all in foundation.** Reusable tensor types are available everywhere, but foundation risks absorbing ML semantics.
+- **B: all in ecosystems.** Framework facades stay close to PyTorch/Transformers.js, but cross-framework tensor semantics fragment.
+- **C: split.** Foundation owns storage/view primitives; domain owns CrossJS Tensor semantics; ecosystem adapters own PyTorch/Transformers.js/TensorFlow public behavior. This is the current recommendation.
+
+**MID-004 — glTF and 3D Tiles**
+
+- **A: all in interoperability.** Format ownership is centralized, but Cesium API behavior and renderer lifecycle become awkward.
+- **B: all in ecosystems.** Cesium compatibility is visible, but non-Cesium consumers would duplicate format adapters.
+- **C: split.** Interoperability owns glTF/GLB schemas and parsing; ecosystems owns the explicit Cesium-compatible helper facade; env owns future renderer/GPU providers. This also makes upstream type staging and package inclusion a separate migration concern.
+
+**MID-005 — CRS and WKT**
+
+- **A: all in foundation.** A shared CRS type is available everywhere, but datum/projection semantics and WKT grammar are not generic foundations.
+- **B: all in domain.** Geospatial meaning stays together, but format syntax/versioning becomes coupled to the domain model.
+- **C: split.** Foundation owns generic coordinate/unit primitives; domain owns CRS and coordinate-operation semantics; interoperability owns WKT syntax and translation. This is the current recommendation.
+
 ## 8. Required contract record
 
 Every concrete contract should record:
