@@ -81,6 +81,7 @@ The first design-only contract file is conformance/earth/ecosystem-interoperabil
 - paged catalogues and cancellable feature queries;
 - feature schemas, property definitions, geometry and filtering;
 - raster grid georeferencing, bands, no-data values and window reads;
+- protocol-neutral rendered map-image requests and payloads, including spatial extent, output dimensions and attribution;
 - elevation descriptors, vertical references and explicit no-data/out-of-coverage samples;
 - tile matrix sets, addresses, payloads and expiry/ETag metadata;
 - lazily traversable scene-tile hierarchies with spatial volumes, geometric error, refinement semantics and separately retrievable content;
