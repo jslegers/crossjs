@@ -26,6 +26,9 @@ function generatedOutputFor(file) {
   if (/^src\/util\/protobufjs\/browser\/chunk-[\w-]+\.mjs$/.test(file)) return 'scripts/build-protobufjs.mjs';
   return null;
 }
+const BUILD_TIME_ALIASES = new Map([
+  ['@cesium/core', { fromPrefix: 'src/util/io/gltf/upstream/', target: 'src/util/io/gltf/core.mjs', generator: 'scripts/build-gltf.mjs' }]
+]);
 const BUILTINS = new Set(builtinModules.flatMap(name => [name, name.replace(/^node:/, ''), 'node:' + name.replace(/^node:/, '')]));
 
 function trackedPaths(root = ROOT) {
@@ -268,6 +271,9 @@ function classifySpecifier(from, specifier, files, packageJson, packageMetadata)
   if (specifier.startsWith('#')) return { target: null, status: 'package-import-map', category: 'package-internal', external: true };
   if (specifier.startsWith('node:') || BUILTINS.has(specifier))
     return { target: null, status: 'builtin', category: 'builtin', external: true, platform: 'node' };
+  if (specifier === '<runtime>') return { target: null, status: 'bundler-runtime', category: 'bundler-runtime', external: false };
+  const alias = BUILD_TIME_ALIASES.get(specifier);
+  if (alias && from.startsWith(alias.fromPrefix)) return { target: alias.target, status: 'build-time-alias', category: 'build-time-alias', external: false, generator: alias.generator };
   const name = packageName(specifier);
   if (packageJson.name && name === packageJson.name) return { target: null, status: 'package-self-reference', category: 'self-reference', external: false, package: name };
   const optional = Object.prototype.hasOwnProperty.call(packageJson.optionalDependencies || {}, name) ||
@@ -321,6 +327,8 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
     internalEdges: localEdges.filter(edge => component.includes(edge.from) && component.includes(edge.to))
       .map(edge => ({ from: edge.from, to: edge.to, kind: edge.kind }))
   }));
+  const buildTimeAliasEdges = edges.filter(edge => edge.status === 'build-time-alias');
+  const bundlerRuntimeEdges = edges.filter(edge => edge.status === 'bundler-runtime');
   const externalPackageEdges = edges.filter(edge => edge.category === 'package' && edge.external);
   const packageSelfReferences = edges.filter(edge => edge.status === 'package-self-reference');
   const builtinEdges = edges.filter(edge => edge.category === 'builtin');
@@ -370,6 +378,7 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
     scope: 'all tracked JavaScript modules (.js, .cjs, .mjs), with all tracked files used for relative target resolution',
     files: nodes.sort((a, b) => a.path.localeCompare(b.path)), edges, unresolved, patterns, rootRelativeUrls, cycles,
     externalPackageEdges, externalPackageSummary, packageSelfReferences, builtinEdges,
+    buildTimeAliasEdges, bundlerRuntimeEdges,
     runtimeDevDependencyLeakCandidates, runtimeOptionalDependencyEdges,
     platformBoundaryCandidates, platformAdapterEdges,
     summary: { files: nodes.length, edges: edges.length,
@@ -392,6 +401,7 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
       runtimeDevDependencyLeakCandidates: runtimeDevDependencyLeakCandidates.length,
       runtimeOptionalDependencyEdges: runtimeOptionalDependencyEdges.length,
       packageSelfReferenceEdges: packageSelfReferences.length, builtinEdges: builtinEdges.length,
+      buildTimeAliasEdges: buildTimeAliasEdges.length, bundlerRuntimeEdges: bundlerRuntimeEdges.length,
       platformBoundaryCandidates: platformBoundaryCandidates.length, platformAdapterEdges: platformAdapterEdges.length,
       generatedFiles: nodes.filter(node => node.generated).length, vendorFiles: nodes.filter(node => node.vendor).length } };
 }
@@ -434,6 +444,9 @@ function renderMarkdown(graph) {
     '- Runtime optional-package edges: ' + graph.externalPackageSummary.runtimeOptionalDependencyEdges,
     '- Package self-references (excluded from external package counts): ' + graph.externalPackageSummary.packageSelfReferenceEdges,
     '- Node builtin edges (reported separately): ' + graph.externalPackageSummary.builtinEdges,
+    '', '## Build-time aliases and bundler runtime helpers', '',
+    '- Build-time alias edges: ' + graph.buildTimeAliasEdges.length,
+    '- Bundler runtime helper edges (not external packages): ' + graph.bundlerRuntimeEdges.length,
     '', '## Strongly connected components', '',
     ...(graph.cycles.length ? graph.cycles.map((item, index) => (index + 1) + '. ' +
       (item.vendorOnly ? '**vendor-only:** ' : '**contains CrossJS-owned modules:** ') +
