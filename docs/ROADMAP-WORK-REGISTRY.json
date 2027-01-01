@@ -2638,6 +2638,38 @@
         ],
         "verification": "Roadmap registration only. No runtime source, dependency or package behavior changed."
       }
+    },
+    {
+      "id": "ECO-002",
+      "title": "Investigate Hyparam data infrastructure and CrossJS interoperability",
+      "priority": "P3",
+      "status": "available",
+      "depends_on": [],
+      "scope": "After the CrossJS migration is complete, perform a source- and package-level review of Hyparam's hyparquet, hyparquet-writer, hyparquet-compressors, hysnappy, hyllama, squirreling, icebird and hightable projects. Compare range-backed byte sources, streaming/cancellation, lazy data access, codecs/WASM and tabular interoperability with CrossJS contracts. Do not assume dependency adoption.",
+      "file_scope": [
+        "docs/HYPARAM-ECOSYSTEM-RESEARCH.md",
+        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Current package manifests, versions, exports, licenses, release/CI status and transitive dependencies are verified.",
+        "Async byte-source and streaming data-source contracts are compared against CrossJS resource, storage and tabular APIs.",
+        "Any candidate adapter is prototyped outside core and measured for latency, memory, cancellation and compatibility.",
+        "BigInt, timestamp, null/missing, ownership and browser/WASM constraints are explicitly tested or classified.",
+        "A written decision records adoption, optional adapter, deferral or rejection with evidence; no dependency is added without demonstrated benefit."
+      ],
+      "lease": null,
+      "completion": null,
+      "owner": null,
+      "progress": {
+        "summary": "Initial README and repository-portfolio review documented in docs/HYPARAM-ECOSYSTEM-RESEARCH.md. Detailed source, package, license, maintenance and compatibility audit is deferred until migration completion.",
+        "changed_paths": [
+          "docs/HYPARAM-ECOSYSTEM-RESEARCH.md",
+          "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "Documentation-only research; no runtime changes or dependency additions."
+      }
     }
   ]
 }
