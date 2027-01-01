@@ -64,6 +64,11 @@ test('ByteSpan.slice clamps out-of-range and inverted bounds to empty borrowed v
   assert.equal(inverted.byteOffset, 4);
   assert.equal(inverted.ownership, 'borrowed');
 });
+test('ByteSpan.slice rejects non-integer bounds',()=>{
+  const span = p.ByteSpan.from(new Uint8Array([0,1,2]));
+  assert.throws(()=>span.slice(0.5, 2), TypeError);
+  assert.throws(()=>span.slice(0, 1.5), TypeError);
+});
 test('BitSet.clone creates an independent snapshot',()=>{
   const source = p.BitSet.allocate(34).set(1).set(33);
   const clone = source.clone();
