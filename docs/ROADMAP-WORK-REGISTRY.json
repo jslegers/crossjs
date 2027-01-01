@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:45:00.000Z",
+  "updated_at": "2027-01-01T18:40:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -717,7 +717,7 @@
       "id": "SCI-001",
       "title": "Inventory scientific computing foundations",
       "priority": "P2",
-      "status": "done",
+      "status": "claimed",
       "depends_on": [
         "DATA-001",
         "DATA-002"
@@ -742,14 +742,26 @@
         "test/util/random.test.mjs",
         "test/util/number.test.mjs",
         "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md",
-        "conformance/sci-001-scientific-computing-audit.json"
+        "conformance/sci-001-scientific-computing-audit.json",
+        "src/util/array.cjs",
+        "src/util/array.mjs",
+        "test/util/array-ml-dojo.test.mjs",
+        "test/util/array-es-implementations.test.mjs"
       ],
       "acceptance": [
         "Existing capability inventory cites implementation and tests.",
         "Missing capabilities are prioritized by dependencies.",
         "No SciPy parity claim without conformance evidence."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-sci001-array-revision-20270101-1840",
+        "claimed_at": "2027-01-01T18:40:00.000Z",
+        "heartbeat_at": "2027-01-01T18:40:00.000Z",
+        "expires_at": "2027-01-01T20:10:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197
+      },
       "completion": {
         "commit_sha": "90ed4f79353c60d8c1fee26a2d8866d86ac77e90",
         "verified_on": "90ed4f79353c60d8c1fee26a2d8866d86ac77e90",
@@ -757,7 +769,7 @@
         "result": "Completed an evidence-backed audit of NDArray, numeric dtype/storage, scalar number helpers and secure random utilities. Added machine-readable and human-readable reports and a test validating evidence paths and capability gaps. The report distinguishes the nine NumericStorage typed-array dtypes from logical BigInt/table values, records float64-default elementwise semantics and rank-2 matmul, and identifies missing FFT/sparse/signal/interpolation/integration/optimization/statistics families. It deliberately excludes Tensor/Compute modules owned by ML-001."
       },
       "progress": {
-        "summary": "Completed SCI-001. NDArray supports explicit shape/strides/views/broadcasting, reductions and 2D matmul; it is not broad NumPy parity. NumericStorage supports nine typed numeric dtypes with host/shared domains, while BigInt is higher-level metadata/value support rather than NDArray storage. Scalar number helpers are basic; random utilities are secure ID generation, not seeded scientific PRNG. SciPy should be split into submodule profiles.",
+        "summary": "Reopened SCI-001 after the implementation inventory surfaced a mixed src/util/array module. Expanded the audit to cover generic array helpers, statistical/XY helpers and ECMAScript Array proposal algorithms. This is a responsibility-splitting finding, not a claim that FFT exists; source inspection found no FFT/Fourier/convolution implementation in the audited array or ML paths.",
         "changed_paths": [
           "conformance/sci-001-scientific-computing-audit.json",
           "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md",
@@ -767,9 +779,13 @@
           "docs/DOCUMENTATION-ARCHITECTURE.md",
           "docs/DOCUMENTATION-INVENTORY.md",
           "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
-          ".github/workflows/documentation-governance.yml"
+          ".github/workflows/documentation-governance.yml",
+          "src/util/array.cjs",
+          "src/util/array.mjs",
+          "test/util/array-ml-dojo.test.mjs",
+          "test/util/array-es-implementations.test.mjs"
         ],
-        "verification": "Documentation architecture integrity workflow run 53176334843 passed on exact head 90ed4f79353c60d8c1fee26a2d8866d86ac77e90, including SCI-001 evidence validation, docs registry/inventory checks, target tests, dependency graph generation and package-content audit."
+        "verification": "Pending exact-head rerun of array utility tests and documentation governance after audit scope expansion."
       }
     },
     {
