@@ -1,16 +1,16 @@
 /**
- * Vendored Node HTTP adapters.
+ * Optional Node HTTP adapters.
  * CrossJS owns its Web API behavior. Network transports are host-native first;
- * Undici is loaded from CrossJS's vendored source.
+ * Undici is loaded as an optional peer provider.
  */
 import { isNode } from "./node-adapters.js";
 import { createOptionalLoader } from "../util/optional-import.mjs";
-const undiciSpecifier = "../../vendor/node_modules/undici/index.js";
+const undiciSpecifier = "undici";
 const importUndici = () => import(undiciSpecifier);
-const undici = createOptionalLoader(module => ({ module, source: "vendored-undici" }));
+const undici = createOptionalLoader(module => ({ module, source: "optional-undici-peer" }));
 
 export async function loadExternalUndici(importer = importUndici) {
-  if (!isNode()) return { module: null, source: null, error: "Vendored Undici is Node-only" };
+  if (!isNode()) return { module: null, source: null, error: "Undici peer provider is Node-only" };
   return undici.load(importer);
 }
 export async function getExternalUndiciFetch(importer = importUndici) {
