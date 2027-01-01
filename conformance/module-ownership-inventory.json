@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T21:21:18.087Z",
+  "generatedAt": "2027-01-01T22:15:57.625Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "52a627722ec2bf617a1307400ccd2405e1c0c386",
@@ -524,7 +524,23 @@
       "bytes": 193,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Declares native rendering backend interfaces used by the Node Canvas provider.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/Canvas.cc",
@@ -532,7 +548,23 @@
       "bytes": 31345,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements the native Node-API Canvas object and Cairo-backed surface lifecycle, serialization and font registration.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/Canvas.h",
@@ -540,7 +572,23 @@
       "bytes": 3793,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements the native Node-API Canvas object and Cairo-backed surface lifecycle, serialization and font registration.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/CanvasError.h",
@@ -548,7 +596,23 @@
       "bytes": 977,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Declares native Canvas error types and error-boundary support.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/CanvasGradient.cc",
@@ -556,7 +620,23 @@
       "bytes": 2832,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native CanvasGradient state and gradient rendering bindings.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/CanvasGradient.h",
@@ -564,7 +644,23 @@
       "bytes": 477,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native CanvasGradient state and gradient rendering bindings.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/CanvasPattern.cc",
@@ -572,7 +668,23 @@
       "bytes": 3707,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native CanvasPattern state and pattern rendering bindings.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/CanvasPattern.h",
@@ -580,7 +692,23 @@
       "bytes": 866,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native CanvasPattern state and pattern rendering bindings.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/CanvasRenderingContext2d.cc",
@@ -588,7 +716,23 @@
       "bytes": 103047,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements the native Node-API 2D rendering context over Cairo/Pango and image primitives.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/CanvasRenderingContext2d.h",
@@ -596,7 +740,23 @@
       "bytes": 10672,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements the native Node-API 2D rendering context over Cairo/Pango and image primitives.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/CharData.h",
@@ -604,7 +764,23 @@
       "bytes": 14124,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Declares shared character-data structures used by the native Canvas implementation.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/FontParser.cc",
@@ -612,7 +788,23 @@
       "bytes": 14560,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native font-string parsing and font-description conversion.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/FontParser.h",
@@ -620,7 +812,23 @@
       "bytes": 2515,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native font-string parsing and font-description conversion.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/Image.cc",
@@ -628,7 +836,23 @@
       "bytes": 45637,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native image loading, decoding and pixel/surface access for Canvas.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/Image.h",
@@ -636,7 +860,23 @@
       "bytes": 4798,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native image loading, decoding and pixel/surface access for Canvas.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/ImageData.cc",
@@ -644,7 +884,23 @@
       "bytes": 4156,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native ImageData storage and pixel-buffer access.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/ImageData.h",
@@ -652,7 +908,23 @@
       "bytes": 707,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native ImageData storage and pixel-buffer access.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/InstanceData.h",
@@ -660,7 +932,23 @@
       "bytes": 370,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Stores per-Node-environment native Canvas constructor and callback state.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/JPEGStream.h",
@@ -668,7 +956,23 @@
       "bytes": 4614,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides native JPEG stream encoding support when the optional JPEG library is available.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/PNG.h",
@@ -676,7 +980,23 @@
       "bytes": 9422,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides native PNG encoding/decoding support for Canvas image surfaces.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/Point.h",
@@ -684,7 +1004,23 @@
       "bytes": 248,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Declares geometry helper types used by the native Canvas renderer.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/Util.h",
@@ -692,7 +1028,23 @@
       "bytes": 282,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides native Canvas utility helpers and host binding conversions.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/bmp/BMPParser.cc",
@@ -700,7 +1052,23 @@
       "bytes": 12530,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements BMP image parsing for the native Canvas provider.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/bmp/BMPParser.h",
@@ -708,7 +1076,23 @@
       "bytes": 1364,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements BMP image parsing for the native Canvas provider.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/closure.cc",
@@ -716,7 +1100,23 @@
       "bytes": 1577,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native callback/closure lifetime handling for Canvas bindings.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/closure.h",
@@ -724,7 +1124,23 @@
       "bytes": 2424,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native callback/closure lifetime handling for Canvas bindings.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/color.cc",
@@ -732,7 +1148,23 @@
       "bytes": 17596,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native color parsing and conversion for Canvas.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/color.h",
@@ -740,7 +1172,23 @@
       "bytes": 449,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native color parsing and conversion for Canvas.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/dll_visibility.h",
@@ -748,7 +1196,23 @@
       "bytes": 420,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Defines platform-specific native symbol visibility for Canvas builds.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/init.cc",
@@ -756,7 +1220,23 @@
       "bytes": 3281,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Registers the Canvas Node-API addon and exposes native Canvas, image and rendering-context constructors.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/register_font.cc",
@@ -764,7 +1244,23 @@
       "bytes": 9840,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native font registration and deregistration against the Cairo/Pango provider.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/src/register_font.h",
@@ -772,7 +1268,23 @@
       "bytes": 207,
       "extension": "h",
       "kind": "native-source",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native font registration and deregistration against the Cairo/Pango provider.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/node/canvas/util/has_lib.js",
@@ -9286,7 +9798,23 @@
       "bytes": 8149,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Registers the Node-API WebRTC native addon and exposes certificate, peer-connection and data-channel provider operations.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/binding.ts",
@@ -9302,7 +9830,23 @@
       "bytes": 9186,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native WebRTC certificate/key generation and certificate material handling through OpenSSL.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/certificate.hpp",
@@ -9310,7 +9854,23 @@
       "bytes": 992,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native WebRTC certificate/key generation and certificate material handling through OpenSSL.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/certificate_pool.hpp",
@@ -9318,7 +9878,23 @@
       "bytes": 3490,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements the native pool of pre-generated WebRTC certificate material.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/channel_backlog.hpp",
@@ -9326,7 +9902,23 @@
       "bytes": 3792,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Declares native data-channel backlog and buffered-message coordination state.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/channel_binding.hpp",
@@ -9334,7 +9926,23 @@
       "bytes": 21330,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements Node-API bindings for WebRTC data-channel operations and lifecycle.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/environment.hpp",
@@ -9342,7 +9950,23 @@
       "bytes": 2186,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Declares per-environment state and native WebRTC worker/certificate resources.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/event_dispatcher.hpp",
@@ -9350,7 +9974,23 @@
       "bytes": 11392,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native event dispatch and callback coordination for WebRTC bindings.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/ice_udp_mux.hpp",
@@ -9358,7 +9998,23 @@
       "bytes": 7804,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native ICE/UDP multiplexing support for the WebRTC provider.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/load.ts",
@@ -9374,7 +10030,23 @@
       "bytes": 886,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Manages native module lifetime pinning while asynchronous WebRTC work is active.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/peer_binding.hpp",
@@ -9382,7 +10054,23 @@
       "bytes": 31962,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements Node-API peer-connection bindings over the native libdatachannel WebRTC engine.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/peer_teardown.hpp",
@@ -9390,7 +10078,23 @@
       "bytes": 3723,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements safe native peer-connection teardown and asynchronous resource cleanup.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/send_queue.hpp",
@@ -9398,7 +10102,23 @@
       "bytes": 4725,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Implements native outbound data-channel send queue handling.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/target.ts",
@@ -9414,7 +10134,23 @@
       "bytes": 6097,
       "extension": "hpp",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Declares/implements deferred native teardown tasks for WebRTC resources.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/win_delay_load.cc",
@@ -9422,7 +10158,23 @@
       "bytes": 532,
       "extension": "cc",
       "kind": "native-source",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides Windows delay-load handling for native WebRTC dependencies.",
+      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
+      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "sourceEvidence": [
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
     },
     {
       "path": "src/web/webrtc/upstream/src/nonstandard.ts",
@@ -11077,6 +11829,22 @@
     "tableRows": 140,
     "matchedRuntimeModules": 117,
     "remainingUnresolvedRuntimeModules": 787,
-    "limitations": "Only exact or wildcard paths explicitly present in reviewed module sample tables are promoted. This does not imply CJS/ESM parity or generated sibling review unless each file path is covered."
+    "limitations": "Only exact or wildcard paths explicitly present in reviewed module sample tables are promoted. This does not imply CJS/ESM parity or generated sibling review unless each file path is covered.",
+    "nativeProviderReview": {
+      "reviewed": 47,
+      "canvas": 32,
+      "webrtc": 15,
+      "evidence": [
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/src/init.cc",
+        "src/node/canvas/src/Canvas.cc",
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/web/webrtc/upstream/package.json",
+        "src/web/webrtc/upstream/src/native/addon.cc",
+        "src/web/webrtc/upstream/src/native/certificate.cc",
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+      ],
+      "limitations": "Native modules were assigned provisional env provider ownership from source and build-boundary evidence. Per-file dependency closure, native ABI/platform matrix, provenance notices, packaging and fallback behavior remain ARCH-MIG-003 acceptance work."
+    }
   }
 }
