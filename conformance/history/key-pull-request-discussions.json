@@ -11,7 +11,7 @@
     ],
     "captured_at": "2027-01-01",
     "capture_method": "GitHub pull-request discussion API",
-    "last_refreshed_at": "2027-01-01T18:37:34Z",
+    "last_refreshed_at": "2027-01-01T19:04:00Z",
     "refresh_log": [
       {
         "pr_number": 197,
@@ -20,6 +20,12 @@
         "reviews": 0,
         "captured_at": "2027-01-01T18:37:34Z",
         "method": "All-page GitHub issue-comment retrieval; PR review-thread and review APIs also checked and returned zero."
+      },
+      {
+        "pr_number": 197,
+        "issue_comments": 44,
+        "captured_at": "2027-01-01T19:04:00Z",
+        "method": "Refreshed all PR #197 issue comments after shared-PR coordination and CI triage."
       }
     ]
   },
@@ -1009,6 +1015,50 @@
           "updated_at": "2027-01-01T18:37:34Z",
           "body": "ARCH-MIG-002 eighth reviewed inventory sample committed on the shared branch (`4a4277b`, registry/lease refresh `65321a4`). Added Canvas source-backed ownership boundaries: host browser Canvas, optional Node/Cairo native addon, dependency-free software 2D subset, generated DOMMatrix/DOMPoint output, C++ Node-API build inputs and cross-directory native binary resolution. The inventory records explicit software-renderer limitations, native provider/environment ownership, provenance/generator obligations and test surfaces. Native ABI/dependency/prebuild matrix and tarball verification remain open. No source relocation or public API changes.",
           "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288107906",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:42:31Z",
+          "updated_at": "2027-01-01T18:42:31Z",
+          "body": "ARCH-MIG-002 inventory update: added the ninth reviewed module sample for WebAssembly/WASI and WebGPU/GPU.js. This records host WebAssembly vs the CrossJS WASI subset vs Node's native node:wasi API, and WebGPU facade vs env-native Dawn provider vs GPU.js. It also captures actionable ARCH-MIG-004 findings: insecure Math.random fallback in WASI random_get, memory attachment after instantiation (start-section ordering), ignored WASI clock IDs, unimplemented filesystem/path syscalls, and a runWasiModule declaration/implementation mismatch. Inventory only; no runtime source/API changes. Latest inventory commit: d4aa6fd; registry/lease refresh: cafb672. Exact-head status: no workflow runs. Combined status entries: 0.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288202542",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:43:47Z",
+          "updated_at": "2027-01-01T18:43:47Z",
+          "body": "ARCH-MIG-002 continued with two more reviewed samples in `docs/IMPLEMENTATION-INVENTORY.md`: WebAssembly/WASI/WebGPU and WebGL/GPU.js/Dawn packaging. New evidence includes the limited WASI subset and its concrete security/lifecycle/declaration risks, native-first WebGL provider resolution, optional headless-gl loader policy boundary, GPU.js bundled-vs-peer metadata, and the pinned five-platform Dawn binary manifest. Inventory only; no runtime/API/dependency changes. Latest inventory commit: `c36e2e4`; registry/lease refresh: `82338af`. PR remains open; exact-head workflows/status checks are still empty/pending.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288226645",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T18:50:56Z",
+          "updated_at": "2027-01-01T18:50:56Z",
+          "body": "Scope expansion added and documented: `rapidsai/node` (RAPIDS.ai Node) is now a broad optional GPU data-science/geospatial ecosystem target; `PeculiarVentures/pvtsutils` (current package `@peculiar/utils` 4.2.0) is now a focused byte/encoding/integer/converter/PEM primitives target. Updated `conformance/compatibility-targets.json` (41 → 43 profiles), `conformance/interoperability-ecosystems.json` (12 → 14 ecosystems), and `docs/IMPLEMENTATION-INVENTORY.md`, then refreshed ARCH-MIG-002 registry/lease. Key distinction recorded: RAPIDS JS/TS is primarily a binding layer over optional C++/CUDA native providers and has partial binding coverage; pvtsutils is MIT TypeScript with no runtime dependencies but v4 is ESM-only and has a newer package identity. Selective source reuse is a candidate subject to per-file license/dependency/provenance and behavioral review; no code was copied. Commits: `9112e35`, `4bb3b1b`, `c179ebe`, `7185b50`. Both targets remain candidates, not implemented compatibility claims.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288366030",
+          "path": null,
+          "commit_id": null,
+          "in_reply_to_id": null,
+          "state": null
+        },
+        {
+          "author": "jslegers",
+          "created_at": "2027-01-01T19:04:00Z",
+          "updated_at": "2027-01-01T19:04:00Z",
+          "body": "CI triage (Node 20, commit `7e6963bbf94a23a964583155a0c73d73a714276b`): `test/util/interoperability-ecosystems.test.mjs:40` fails `interoperability matrix distinguishes adapter kinds from maturity` for `rapidsai-node`. The test's `validKinds` set currently allows only `native-crossjs`, `api-compatible-subset`, `data-format-memory-interoperability`, and `optional-external-runtime-adapter`, while the new RAPIDS profile uses `crossjs-array-table-interoperability`, `tensor-and-device-memory-interoperability`, `geospatial-geometry-and-crs-interoperability`, `gpu-provider-adapter`, and `columnar-arrow-interchange`. This looks like a vocabulary/schema mismatch, not a runtime failure. Please either map the profile to the existing vocabulary or add an explicit interoperability-kind vocabulary and validate against it. I have not changed the ecosystem profile or its test because they are outside HIST-001's scope.",
+          "html_url": "https://github.com/jslegers/crossjs/pull/197#issuecomment-8288616221",
           "path": null,
           "commit_id": null,
           "in_reply_to_id": null,
