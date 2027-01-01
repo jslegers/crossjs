@@ -38,6 +38,8 @@ This registry makes documentation ownership explicit. Machine-readable records a
 | DOC-RAPIDS-001 | RAPIDS engineering and portable ecosystem research | human_authored_with_machine_references | human_authored_summary | docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md<br>conformance/architecture-migration-plan.json | docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md | Evidence-backed research synthesis; roadmap milestones are machine-readable in conformance/architecture-migration-plan.json |
 | DOC-PV-001 | PeculiarVentures ecosystem audit | human_authored_with_machine_references | human_authored_summary | docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md<br>conformance/compatibility-targets.json<br>conformance/architecture-migration-plan.json | docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md | Evidence-backed repository census and portability synthesis; candidate profiles and roadmap milestones are machine-readable in conformance/compatibility-targets.json and conformance/architecture-migration-plan.json |
 
+| DOC-PHYS-001 | Physics domain architecture and engine research | human_authored_with_machine_references | human_authored_summary | conformance/compatibility-targets.json<br>conformance/architecture-migration-plan.json<br>docs/ROADMAP-WORK-REGISTRY.json | docs/PHYSICS-ARCHITECTURE-RESEARCH.md | — |
+
 ## Required update lifecycle
 
 1. Identify the canonical source record before editing documentation.
