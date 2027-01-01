@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:35:00.000Z",
+  "updated_at": "2027-01-01T17:23:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1540,12 +1540,13 @@
       }
     },
     {
-      "id": "DOC-GOV-002",
-      "title": "Harden repository-wide documentation authority and generation automation",
+      "id": "DOC-GOV-003",
+      "title": "Harden documentation registry validation and coverage automation",
       "priority": "P1",
       "status": "claimed",
       "depends_on": [
-        "DOC-GOV-001"
+        "DOC-GOV-001",
+        "DOC-GOV-002"
       ],
       "scope": "Turn the initial documentation registry into a trustworthy repository-wide authority and generation system. Audit registry coverage against the actual repository tree; make path/glob and generator validation real; validate schema, ownership, authority/status consistency, source/output collisions and generated drift; establish deterministic generators and focused tests for the highest-value machine-source/manual-publication pairs without overwriting narrative authorities.",
       "file_scope": [
@@ -1575,9 +1576,19 @@
       },
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Claimed follow-up to the completed initial documentation governance draft. First inspect the full repository's documentation-like files and strengthen validation before converting additional publications. Avoid DOC-GOV-001's already completed first-draft scope assumptions.",
-        "changed_paths": [],
-        "verification": "Pending repository inventory and executable validation tests."
+        "summary": "Hardened the initial registry validator with repository-root path checks, recursive glob expansion, non-empty match validation, generator-path existence checks, authority/status validation, output ownership and controlled source/output overlap. Added negative tests for glob, path traversal, duplicate ownership, generator and authority failures. Coordinated with the parallel inventory workstream, repaired malformed registry JSON, expanded the inventory to source documentation and repository READMEs, added explicit vendor exclusions, synchronized generated outputs and repaired the documentation workflow. The exact-head documentation governance workflow now passes all three steps.",
+        "changed_paths": [
+          "scripts/docs/generate-documentation-architecture.cjs",
+          "test/scripts/documentation-architecture.test.cjs",
+          "scripts/docs/documentation-inventory.cjs",
+          "test/scripts/documentation-inventory.test.cjs",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          ".github/workflows/documentation-governance.yml"
+        ],
+        "verification": "Documentation architecture integrity workflow run 53172614648 passed registry/generated-publication validation, repository-wide inventory check and both focused test files. Current inventory: 195 candidate artifacts, 178 owned, 17 explicitly excluded, 0 unowned. Full CI/API accuracy for the exact latest PR head remain separate."
       }
     }
   ]
