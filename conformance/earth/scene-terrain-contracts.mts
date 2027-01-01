@@ -11,7 +11,7 @@ declare const camera: EarthCameraPose;
 declare const operations: readonly EarthSceneOperation[];
 declare const screen: EarthScreenPoint;
 
-const projected: EarthMapToScreenResult = transform.mapToScreen(camera.position);
+const projected: EarthMapToScreenResult = transform.mapToScreen(camera.position, 'css-pixel');
 const inverse = transform.screenToMap(screen, view.crs);
 const snapshot = scene.apply(operations);
 const current = scene.snapshot();
