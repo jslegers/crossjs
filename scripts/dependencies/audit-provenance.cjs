@@ -78,7 +78,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       }
     }
     if (!Array.isArray(record.usedBy) && !(record.packageName && /vendored-npm/i.test(record.status || ''))) {
-      structuralErrors.push(\`vendor/manifest.json packages[\${index}].usedBy must be an array\`);
+      structuralErrors.push('vendor/manifest.json packages[' + index + '].usedBy must be an array');
     }
     if (record.upstreamCommit !== undefined && !/^[0-9a-f]{40}$/i.test(record.upstreamCommit)) {
       structuralErrors.push('vendor/manifest.json packages[' + index + '].upstreamCommit must be a full Git commit SHA');
@@ -173,18 +173,18 @@ if (require.main === module) {
   const report = buildReport(root);
   if (process.argv.includes('--write')) {
     writeReport(root);
-    process.stdout.write(\`Wrote \${REPORT_PATH}\n\`);
+    process.stdout.write('Wrote ' + REPORT_PATH + '\n');
     if (report.structuralErrors.length) process.exitCode = 1;
   } else if (process.argv.includes('--check')) {
     const result = checkReport(root);
     if (!result.valid) {
-      process.stderr.write(\`Generated dependency provenance report is \${result.reason}: \${REPORT_PATH}\n\`);
+      process.stderr.write('Generated dependency provenance report is ' + result.reason + ': ' + REPORT_PATH + '\n');
       process.exitCode = 1;
     } else if (report.structuralErrors.length) {
       process.stderr.write(report.structuralErrors.join('\n') + '\n');
       process.exitCode = 1;
     } else {
-      process.stdout.write(\`Generated dependency provenance report is current: \${REPORT_PATH}\n\`);
+      process.stdout.write('Generated dependency provenance report is current: ' + REPORT_PATH + '\n');
     }
   } else if (process.argv.includes('--strict') && report.structuralErrors.length) {
     process.stderr.write(report.structuralErrors.join('\n') + '\n');
