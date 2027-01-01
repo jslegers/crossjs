@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:35:00.000Z",
+  "updated_at": "2027-01-01T04:50:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -84,8 +84,8 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-ts022-20270101-0410",
         "claimed_at": "2027-01-01T04:10:00.000Z",
-        "heartbeat_at": "2027-01-01T04:35:00.000Z",
-        "expires_at": "2027-01-01T06:05:00.000Z",
+        "heartbeat_at": "2027-01-01T04:50:00.000Z",
+        "expires_at": "2027-01-01T06:20:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
@@ -104,7 +104,8 @@
           "Series arithmetic runtime uses native JavaScript operators over generic values, while declarations currently constrain Series operands to Series<number> and return Series<number>. BigInt and string cases require the TS-025 operand/result matrix before changing the declaration.",
           "types/web.d.ts contains broad any-based interoperability signatures; this is a policy and targeted-safety audit item for TS-023, not grounds for blanket replacement.",
           "F-ARCH-025: NDArray.reverse(axis = 0) is present in runtime but absent from types/util.d.ts. Added reverse(axis?: number): NDArray and a positive TypeScript fixture; existing runtime tests already cover negative-stride reverse views and shared storage.",
-          "F-ARCH-026: PackedRTree.kNearest(x, y, k, maxDistance?) is implemented and covered by ESM/CommonJS runtime tests but missing from types/util-spatial.d.ts. Added the matching generic declaration and positive TypeScript fixture."
+          "F-ARCH-026: PackedRTree.kNearest(x, y, k, maxDistance?) is implemented and covered by ESM/CommonJS runtime tests but missing from types/util-spatial.d.ts. Added the matching generic declaration and positive TypeScript fixture.",
+          "F-ARCH-027: NDArray.toArray() returns a scalar for rank zero and recursively nested arrays for higher ranks, but its declaration was number | number[]. Added recursive NDArrayNestedArray and corrected the return type; positive rank-two TypeScript fixture added."
         ],
         "changed_paths": [
           "types/index.d.ts",
@@ -120,7 +121,7 @@
           "docs/ROADMAP-WORK-REGISTRY.json",
           "types/util-spatial.d.ts"
         ],
-        "verification": "The earlier root/Series corrections passed exact-head CI 53077539924 and API accuracy 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. F-ARCH-025 and F-ARCH-026 declaration/fixture updates are newer and await exact-head CI. Existing runtime tests for reverse views and PackedRTree kNearest were source-inspected; no local commands were executed.",
+        "verification": "Root capabilities and Series dtype-option corrections passed exact-head CI 53077539924 and API accuracy 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. F-ARCH-025/026/027 declaration and fixture changes are newer and await exact-head CI. Existing runtime tests/source behavior were inspected; no local commands were executed.",
         "remaining": [
           "Finish source-to-declaration mapping for remaining public root and utility signatures not covered by TS-023/024/025.",
           "Add or refine positive/negative fixtures for any additional confirmed signature gaps.",
