@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:31:06.117Z",
+  "updated_at": "2027-01-01T21:32:08.599Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1958,7 +1958,8 @@
         ".github/workflows/**",
         "scripts/ci/**",
         "test/ci/**",
-        "conformance/ci/**"
+        "conformance/ci/**",
+        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md"
       ],
       "acceptance": [
         "Research evidence and constraints are documented before implementation.",
