@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:25:00.000Z",
+  "updated_at": "2027-01-01T17:14:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1499,7 +1499,7 @@
       "id": "DOC-GOV-001",
       "title": "Establish machine-first documentation authority and generation governance",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Create a repository-wide machine-readable inventory of documentation authority, source-to-output relationships, generation status, validation, update triggers and migration gaps. Establish deterministic validation and a human-readable generated documentation architecture. Keep this work disjoint from source-tree architecture migration and the HIST-001 historical archive implementation.",
       "file_scope": [
@@ -1518,21 +1518,25 @@
         "A dedicated least-privilege CI workflow validates registry integrity and generated output.",
         "Known migration gaps are explicit; the initial inventory does not falsely claim complete repository coverage."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-doc-gov-001-20270101",
-        "claimed_at": "2027-01-01T17:25:00.000Z",
-        "heartbeat_at": "2027-01-01T17:25:00.000Z",
-        "expires_at": "2027-01-01T18:55:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
+      "lease": null,
+      "completion": {
+        "commit_sha": "3c05e263365f12cab883512fc378fcb4d5ee7c85",
+        "verified_on": "3c05e263365f12cab883512fc378fcb4d5ee7c85",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53171576718",
+        "result": "Initial documentation authority registry, deterministic Markdown generator, integrity tests and dedicated CI workflow completed. Registry and generated output checks passed; focused tests passed."
       },
-      "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Claimed. Initial design drafted; implementation not yet committed.",
-        "changed_paths": [],
-        "verification": "Not yet run."
+        "summary": "Created a 14-entry initial documentation authority/generation inventory covering historical research, decisions, architecture, roadmap, AI research, audits, migration, API traceability, standards inventories, test evidence, README, changelog and navigation. Added deterministic generated documentation, validation for unique IDs/output ownership/required fields/status/path existence, negative tests and a least-privilege CI workflow. Explicitly recorded remaining migration gaps and the Git commit self-reference limitation.",
+        "changed_paths": [
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "scripts/docs/generate-documentation-architecture.cjs",
+          "test/scripts/documentation-architecture.test.cjs",
+          ".github/workflows/documentation-governance.yml",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "Passed Documentation architecture integrity workflow run 53171576718 on exact head 3c05e263365f12cab883512fc378fcb4d5ee7c85. Registry validation and generated-publication freshness passed; all focused tests passed."
       }
     }
   ]
