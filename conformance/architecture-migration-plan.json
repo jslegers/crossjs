@@ -283,5 +283,38 @@
     "no wholesale directory moves",
     "tests/evidence accompany every move",
     "ordinary human review follows first draft except early escalation cases"
-  ]
+  ],
+  "firstDraftEvidence": {
+    "auditTest": {
+      "commit": "3f0d5980c9364de22ceeb82470a0ed8c549d0aff",
+      "result": "passed"
+    },
+    "apiAccuracy": {
+      "commit": "4b2a592ae45d1c78118e8b1a6a7d78be9554a551",
+      "result": "passed"
+    },
+    "architectureAudit": {
+      "runId": 53168278917,
+      "result": "passed",
+      "artifact": "https://github.com/jslegers/crossjs/actions/runs/53168278917/artifacts/18413231560",
+      "summary": {
+        "runtimeSourceFiles": 903,
+        "classifiedFiles": 493,
+        "unclassifiedFiles": 406,
+        "vendorFiles": 242,
+        "upwardDependencies": 0
+      }
+    },
+    "fullCi": {
+      "runId": 53168278716,
+      "result": "cancelled",
+      "cancelledMatrix": [
+        "node (18)",
+        "node (20)",
+        "node (24)"
+      ],
+      "note": "Not a pass; rerun required on a later exact head."
+    },
+    "latestRefinement": "External package import edges, optional peer imports and shared-root external imports are now included in the auditor; exact-head CI pending."
+  }
 }
