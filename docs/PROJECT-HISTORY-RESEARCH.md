@@ -615,7 +615,7 @@ Before deleting or replacing the repository, verify that the archive includes ev
 1. Finish commit-level thematic and decision mapping across the 4,328 main-baseline messages and 79 captured development-branch messages.
 2. Capture the development archive creation commit and subsequent commits, then archive all remaining branches, tags, releases and PR discussions.
 3. Link every significant decision to exact commits, PR comments, source modules and tests.
-4. Establish deterministic generation and drift checks in CI.
+4. Integrate incremental history capture and documentation synchronization into the every-commit CI pipeline.
 5. Measure AI-first workflow baselines and compare process experiments.
 6. Update this research whenever architecture, roadmap or workflow decisions change.
 
