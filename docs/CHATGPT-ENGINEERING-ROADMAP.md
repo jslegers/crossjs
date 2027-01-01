@@ -240,3 +240,8 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 - Added the missing generic `PackedRTree.kNearest(x, y, k, maxDistance?)` declaration and a positive TypeScript fixture.
 - Existing runtime tests already validate k-nearest ordering and edge cases for ESM and CommonJS.
 - No runtime change; exact-head TypeScript/CI verification is pending.
+
+### NDArray result-shape declaration audit — F-ARCH-027
+
+- Corrected `NDArray.toArray()` from `number | number[]` to the recursive `NDArrayNestedArray` contract, matching runtime rank-based nested output.
+- Added a positive TypeScript fixture using a rank-two array. No runtime behavior changed; exact-head CI is pending.
