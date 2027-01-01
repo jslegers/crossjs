@@ -178,7 +178,8 @@
         "DOC-ARCHMIG-001",
         "DOC-STANDARDS-001",
         "DOC-ROADMAP-GUIDANCE-001",
-        "DOC-RAPIDS-001"
+        "DOC-RAPIDS-001",
+        "DOC-PV-001"
       ],
       "disposition": "owned"
     },
@@ -194,7 +195,8 @@
       "path": "conformance/compatibility-targets.json",
       "owners": [
         "DOC-STANDARDS-001",
-        "DOC-COMPAT-GUIDANCE-001"
+        "DOC-COMPAT-GUIDANCE-001",
+        "DOC-PV-001"
       ],
       "disposition": "owned"
     },
