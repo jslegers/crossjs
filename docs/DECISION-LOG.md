@@ -77,3 +77,14 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Evidence: Stack Overflow Developer Survey 2026; GitHub Octoverse 2025; GDAL 2025 user survey; PyPI's 2026 download-count correction; Python Packaging User Guide.
 - Consequences: rankings remain multidimensional; split PyPI series at 2026-08-24; do not treat missing evidence as zero; collect native C/C++ and PHP through their own channels.
 - Revisit when: a validated cross-platform metric with a defensible shared population becomes available.
+
+
+## DEC-PRIM-001 — Additive language-neutral primitive draft
+- Status: trial; exploratory implementation, not a stable 1.0.0 commitment.
+- Decision: add algebraic Option/Result/Variant values, ByteSpan, BitSet, Range/Slice/Interval, checked numeric operations and lazy iterator helpers as additive primitives.
+- Motivation: provide small composable building blocks for future data, compute and adapter layers without duplicating JavaScript or existing CrossJS abstractions.
+- Alternatives: adopt a broad foreign-language runtime model; add wrappers for native Map/records; wait for a complete middle-layer design; prototype a bounded additive set.
+- Rationale: a bounded working slice tests the semantics while leaving room for implementation evidence to change the design.
+- Evidence: current bytes/dtype/collections/NDArray/Column implementation and tests; PRIM-001 exploratory draft.
+- Consequences: Range is half-open and separate from existing inclusive range(); BitSet does not replace Column masks; checked operations are opt-in and do not alter NDArray promotion; ByteSpan borrowing is explicit and copying is opt-in.
+- Revisit when: DATA-001 through DATA-004 or MID-001 identify conflicting lower-layer guarantees; consumer tests reveal missing semantics; CJS/ESM/type parity or performance evidence suggests changes.

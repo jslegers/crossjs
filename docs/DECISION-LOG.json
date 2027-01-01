@@ -217,6 +217,34 @@
       "revisit_when": [
         "A validated cross-platform metric with a defensible shared population becomes available"
       ]
+    },
+    {
+      "id": "DEC-PRIM-001",
+      "title": "Additive language-neutral primitive draft",
+      "status": "trial",
+      "decision": "Add an exploratory additive set of algebraic values, byte spans, bitsets, range descriptors, checked numeric operations and lazy iterator helpers.",
+      "motivation": "Provide composable building blocks for higher data, compute and adapter layers without duplicating native JavaScript or existing CrossJS abstractions.",
+      "alternatives": [
+        "Adopt a broad foreign-language runtime model",
+        "Wrap native Map and records with new classes",
+        "Wait for complete middle-layer design",
+        "Prototype a bounded additive primitive set"
+      ],
+      "evidence": [
+        "Existing CrossJS bytes, dtype, collections, NDArray and Column source/tests",
+        "PRIM-001 exploratory draft"
+      ],
+      "consequences": [
+        "Range is half-open and does not change existing inclusive range()",
+        "BitSet does not replace Column masks",
+        "Checked arithmetic is opt-in and does not change NDArray promotion",
+        "ByteSpan borrowing is default and copying is explicit"
+      ],
+      "revisit_when": [
+        "DATA-001 through DATA-004 or MID-001 identify conflicting guarantees",
+        "Consumer tests reveal missing semantics",
+        "CJS/ESM/type parity or performance evidence suggests changes"
+      ]
     }
   ]
 }
