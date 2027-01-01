@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:33:00.000Z",
+  "updated_at": "2027-01-01T11:35:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -352,11 +352,19 @@
         "DATA-004",
         "MID-001"
       ],
-      "scope": "Exploratory draft of language-neutral primitive types and core operations: algebraic values, memory spans/byte views, bitsets/validity maps, ranges/slices, checked numeric operations, ordered records/collections and structural iteration/conversion/capability protocols. Draft-first; not a v1.0.0 freeze. Provider-dependent types without a sound representation or consumer remain documented proposals rather than placeholders. Reconcile with bottom-up DATA audits and MID-001 before promoting any contract to stable.",
+      "scope": "Exploratory draft of language-neutral primitive types and core operations: algebraic values, memory spans/byte views, bitsets/validity maps, ranges/slices, checked numeric operations, ordered records/collections and structural iteration/conversion/capability protocols. Draft-first; not a v1.0.0 freeze. Provider-dependent types without a sound representation or consumer remain documented proposals rather than placeholders. Reconcile with bottom-up DATA audits and MID-001 before promoting any contract to stable. Include generated CJS/ESM utility export integration and the linked Markdown/JSON decision log; declarations remain separately coordinated with TS-022.",
       "file_scope": [
         "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
         "src/util/primitives/**",
-        "test/util/primitives/**"
+        "test/util/primitives/**",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "src/util/modules.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "scripts/generate-esm.cjs",
+        "src/util/export-map.cjs",
+        "src/util/primitives/index.mjs",
+        "package.json"
       ],
       "acceptance": [
         "Working draft implementation with focused tests; TypeScript declaration and export integration are separately scoped after TS-022 releases or narrows its types/** claim.",
