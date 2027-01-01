@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "EARTH-ECOSYSTEM-COMPATIBILITY-001",
+  "status": "draft",
+  "product": "earth",
+  "decision": "Keep Earth core cross-platform and ecosystem-neutral; use ecosystem references to derive independently authored compatibility contracts and boundary adapters.",
+  "context": [
+    "CrossJS is first and foremost a cross-platform implementation.",
+    "LuciadFusion capabilities should be prioritized when shared with or interoperable with CesiumJS, LuciadRIA and/or LuciadLightspeed.",
+    "Server-specific Fusion operations are lower priority and must not shape Earth core."
+  ],
+  "ecosystems": [
+    {
+      "id": "cesiumjs",
+      "role": "first-class compatibility and implementation reference",
+      "referencePolicy": "Implementation code may be studied or reused only within the applicable project, dependency and asset licenses; preserve required notices and attribution.",
+      "documentation": "https://cesium.com/learn/cesiumjs/ref-doc/",
+      "versionPolicy": "Pin exact package/API version per compatibility profile."
+    },
+    {
+      "id": "luciad-ria",
+      "role": "first-class compatibility candidate",
+      "referencePolicy": "Public documentation and black-box observations only. Independently author contracts and tests. Do not use, copy, adapt, import or translate implementation code, examples or proprietary assets.",
+      "documentation": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/index.html",
+      "observedDocumentationVersion": "2026.1.05"
+    },
+    {
+      "id": "luciad-lightspeed",
+      "role": "first-class compatibility candidate",
+      "referencePolicy": "Public documentation and black-box observations only. Independently author contracts and tests. Do not use, copy, adapt, import or translate implementation code, examples or proprietary assets.",
+      "documentation": "https://dev.luciad.com/portal/reference/LuciadLightspeed/index.html",
+      "observedDocumentationStream": "2026.1",
+      "exactApiVersion": "to-be-verified-per-profile"
+    },
+    {
+      "id": "luciad-fusion",
+      "role": "first-class compatibility candidate scoped to shared capabilities",
+      "referencePolicy": "Public documentation and black-box observations only. Independently author contracts and tests. Do not use, copy, adapt, import or translate implementation code, examples or proprietary assets.",
+      "documentation": "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/",
+      "observedDocumentationStream": "2026.1",
+      "exactApiVersion": "to-be-verified-per-profile",
+      "priorityPolicy": {
+        "high": "Portable geospatial data, metadata, features, geometry, raster, elevation, tiling, LOD, service interoperability and client-consumable resource contracts.",
+        "lower": "Server deployment, administration, operational monitoring, product-specific orchestration and server-only security configuration."
+      }
+    }
+  ],
+  "architecture": {
+    "core": "Portable, environment-neutral geospatial values and data semantics.",
+    "adapters": "Ecosystem-specific mappings at explicit boundaries; no vendor class hierarchy leakage into core.",
+    "environmentProviders": [
+      "browser",
+      "node",
+      "worker",
+      "desktop",
+      "other-supported-hosts"
+    ],
+    "serverSpecificFeatures": "Optional integrations only; must not be required by or dictate Earth core."
+  },
+  "evidenceStages": [
+    "source-evidence",
+    "black-box-observation",
+    "inferred-contract",
+    "crossjs-contract",
+    "compatibility-profile",
+    "independent-implementation"
+  ],
+  "contractArtifact": "conformance/earth/ecosystem-interoperability-contracts.d.ts",
+  "humanReadableArtifact": "docs/EARTH-ECOSYSTEM-COMPATIBILITY.md",
+  "nonGoals": [
+    "Mechanically translate Luciad Java APIs into TypeScript.",
+    "Use Luciad implementation code, examples, proprietary assets or codebase.",
+    "Make Earth core depend on a server runtime.",
+    "Treat host API availability as proof that an Earth provider is implemented.",
+    "Claim proposed contracts are implemented or compatibility verified."
+  ]
+}
