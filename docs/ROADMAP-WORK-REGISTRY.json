@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:03:41Z",
+  "updated_at": "2027-01-01T23:04:38Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -784,7 +784,7 @@
       "id": "SCI-001",
       "title": "Inventory scientific computing foundations",
       "priority": "P2",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "DATA-001",
         "DATA-002"
@@ -821,44 +821,26 @@
         "No SciPy parity claim without conformance evidence."
       ],
       "lease": null,
-      "completion": {
-        "commit_sha": "90ed4f79353c60d8c1fee26a2d8866d86ac77e90",
-        "verified_on": "90ed4f79353c60d8c1fee26a2d8866d86ac77e90",
-        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53176334843",
-        "result": "Completed an evidence-backed audit of NDArray, numeric dtype/storage, scalar number helpers and secure random utilities. Added machine-readable and human-readable reports and a test validating evidence paths and capability gaps. The report distinguishes the nine NumericStorage typed-array dtypes from logical BigInt/table values, records float64-default elementwise semantics and rank-2 matmul, and identifies missing FFT/sparse/signal/interpolation/integration/optimization/statistics families. It deliberately excludes Tensor/Compute modules owned by ML-001."
-      },
-      "progress": {
-        "summary": "Reopened SCI-001 after the implementation inventory surfaced a mixed src/util/array module. Expanded the audit to cover generic array helpers, statistical/XY helpers and ECMAScript Array proposal algorithms. This is a responsibility-splitting finding, not a claim that FFT exists; source inspection found no FFT/Fourier/convolution implementation in the audited array or ML paths.",
-        "changed_paths": [
-          "conformance/sci-001-scientific-computing-audit.json",
-          "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md",
-          "test/scripts/scientific-computing-audit.test.cjs",
-          "conformance/documentation-registry.json",
-          "conformance/documentation-inventory.json",
-          "docs/DOCUMENTATION-ARCHITECTURE.md",
-          "docs/DOCUMENTATION-INVENTORY.md",
-          "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
-          ".github/workflows/documentation-governance.yml",
-          "src/util/array.cjs",
-          "src/util/array.mjs",
-          "test/util/array-ml-dojo.test.mjs",
-          "test/util/array-es-implementations.test.mjs"
+      "completion":       {
+        "commit_sha": "7cb6ba9362f82f4e1fd49f299997b277f49dfac3",
+        "verified_on": "7cb6ba9362f82f4e1fd49f299997b277f49dfac3",
+        "tests": [
+          {
+            "command": "node --test test/scripts/scientific-computing-audit.test.cjs test/util/array-ml-dojo.test.mjs test/util/array-es-implementations.test.mjs test/util/nd-array.test.mjs",
+            "result": "pass",
+            "detail": "31 passed, 0 failed on Node v22.24.0: SCI-001 audit evidence, array proposal/statistics/XY helpers, and NDArray behavior."
+          },
+          {
+            "command": "node --test test/util/storage-column.test.mjs",
+            "result": "NOT RUN",
+            "detail": "The suite failed to load before any assertion because generated src/util/protobufjs/browser/full.mjs is absent until the protobuf build runs. This is not a scientific-capability assertion failure. esbuild was installed locally only to attempt the glTF prerequisite and was not committed."
+          }
         ],
-        "verification": "Pending exact-head rerun of array utility tests and documentation governance after audit scope expansion.",
-        "findings": [
-          "Stale lease released after expiry; retained progress and made available for a fresh claim."
-        ]
+        "ci_run": "NOT RUN",
+        "documentation_governance": "NOT RUN",
+        "result": "The reopened array-utility expansion is already recorded in the human and machine-readable SCI-001 audit and is enforced by test/scripts/scientific-computing-audit.test.cjs. Cited array and NDArray tests passed at this SHA. The inventory cites implementation and tests, prioritizes missing SciPy families, and does not claim NumPy or SciPy parity. Full CI and documentation governance were not run."
       },
-      "owner": "Grok",
-      "lease": {
-        "owner": "Grok",
-        "session_id": "grok-sci-001-20270101",
-        "claimed_at": "2027-01-01T23:03:41Z",
-        "heartbeat_at": "2027-01-01T23:03:41Z",
-        "expires_at": "2027-01-02T00:33:41Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 203
-      }
+      "lease": null
     },
     {
       "id": "STRAT-001",
