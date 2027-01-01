@@ -71,3 +71,10 @@ test('rejects duplicate output ownership after glob expansion', () => {
     assert.ok(validate(temp, data).some(x => x.includes('multiple owners')));
   } finally { fs.rmSync(temp, { recursive: true, force: true }); }
 });
+
+test('rejects authority and status combinations that contradict ownership', () => {
+  const data = structuredClone(require('../../conformance/documentation-registry.json'));
+  data.entries[0].status = 'human_authored_release_record';
+  const errors = validate(root, data);
+  assert.ok(errors.some(x => x.includes('authority/status mismatch')));
+});
