@@ -675,14 +675,14 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-qa001-resume-20270101-2028",
         "claimed_at": "2027-01-01T20:28:00.000Z",
-        "heartbeat_at": "2027-01-01T21:05:00.000Z",
-        "expires_at": "2027-01-01T22:35:00.000Z",
+        "heartbeat_at": "2027-01-01T21:15:00.000Z",
+        "expires_at": "2027-01-01T22:45:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "progress": {
-        "summary": "Integrated and hardened dependency-graph impact closure; 42 planner tests and five historical replay cases pass on PR run 53198260627. CI concurrency and focused-job dependency changes are in place, but the isolated push run was cancelled before jobs were created, so the Node 18/20/22/24 focused matrix remains unverified. Documentation/API generation failures remain separate blockers.",
+        "summary": "Graph-backed impact planning is integrated with transitive dependency closure, strict graph validation and fail-closed fallback. The generated graph integration and five-entry historical replay pass. A genuine isolated utility-test push demonstration now has all four focused Node jobs (18/20/22/24) passing; the additional runtimes job was cancelled by subsequent branch activity. Current-head full CI/API checkpoint remains pending.",
         "findings": [
           "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
@@ -719,7 +719,12 @@
           "PR CI run 53198260627 for fd68a1d1ac1889495685e2db654c7c0b55877563 used base 9da03de46fd0f42472e78da33de65b70e48383d2 and therefore evaluated a cumulative broad diff, not the one-file push. Its impact-plan job passed, documentation failed at generated source/API documentation verification, and focused-node was skipped; the remaining broad jobs were cancelled. Do not treat this PR run as a focused-matrix attempt.",
           "Run 53198260627 generated and validated the dependency graph, passed all 42 impact-planner tests with zero skips, and passed the historical replay step. Artifact ci-impact-plan-53198260627 (artifact 18424188141) contains a passing five-entry replay report: F-ARCH-017-018, F-ARCH-020-021, QA-001 v1, QA-001 v2, and isolated utility-test series 17de30a. Every entry reports passed=true, with no missing selected jobs, no omitted failed jobs, and no problems.",
           "Historical replay qualification is now five cases, including the successful isolated utility-test evidence from commit 17de30ad277afd6b10068e2df880fd2e9ac120e1 / base b93966b46d0e7a5a96d4a2e0f43459bd6b2b4cf3 / full CI run 53008726986. This does not substitute for the still-required focused-node execution on the current workflow.",
-          "Re-qualified all five historical replay manifest entries against their exact expected commit SHAs and workflow run IDs. fetch_commit_workflow_runs returned each expected run for its recorded head; fetch_workflow_run_jobs confirmed every required job completed successfully for runs 53037867988, 53040353458, 53043003113, 53043579969 and 53008726986. The first four include the full matrix plus report and ledger publication; the isolated utility-test historical run 53008726986 includes documentation, Node 18/20/22/24, all browser engines, Arrow JS, PyArrow, Transformers.js, alternate runtimes and Cloudflare Worker, all successful."
+          "Re-qualified all five historical replay manifest entries against their exact expected commit SHAs and workflow run IDs. fetch_commit_workflow_runs returned each expected run for its recorded head; fetch_workflow_run_jobs confirmed every required job completed successfully for runs 53037867988, 53040353458, 53043003113, 53043579969 and 53008726986. The first four include the full matrix plus report and ledger publication; the isolated utility-test historical run 53008726986 includes documentation, Node 18/20/22/24, all browser engines, Arrow JS, PyArrow, Transformers.js, alternate runtimes and Cloudflare Worker, all successful.",
+          "Correction to earlier focused-run status: after the queued isolated push workflow was rerun sequentially, Node 18, Node 20, Node 22 and Node 24 focused jobs all completed successfully for exact one-file utility-test commit 84b1bd1558ed65dbaca99ccea45e239133511ac4 in workflow run 53195405855. The separate runtimes job remained cancelled by later branch activity.",
+          "Graph-backed planner, generated dependency snapshot integration, all 42 planner tests and five-entry historical replay passed on exact head adc30b9fd9d102c86f83de271efb52cc05c12d78 in run 53196749078; the replay artifact contained five passing cases with no missing selected jobs or omitted failed jobs.",
+          "Public documentation boundary cleanup removed dedicated adapter docs and conformance inventories, removed related profiles from public registries, removed package file entries, and removed the corresponding section/dependency from scripts/audit-public-api.cjs. Internal adapter implementation was not changed.",
+          "Documentation architecture integrity passed on head 70cff0a80c1e93ce201ea513f7324938d1b9beff: package dry-run, registry validation, repository-wide inventory, compatibility-target tests, dependency-graph tests and graph publication all succeeded. Inventory: 214 candidates, 199 owned, 15 excluded, 0 unowned.",
+          "Project-history documentation workflow passed on head 70cff0a80c1e93ce201ea513f7324938d1b9beff after sanitizing historical publication text while retaining commit/PR evidence identifiers."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
@@ -735,14 +740,22 @@
           "scripts/impact/replay-history.cjs",
           "test/scripts/compatibility-targets.test.cjs",
           "conformance/documentation-inventory.json",
-          "test/util/primitives.test.mjs"
+          "test/util/primitives.test.mjs",
+          "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json",
+          "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+          "conformance/geospatial-compatibility-targets.json",
+          "conformance/documentation-registry.json",
+          "package.json",
+          "scripts/audit-public-api.cjs"
         ],
-        "verification": "Run 53198260627 on exact PR head fd68a1d1ac1889495685e2db654c7c0b55877563: dependency graph generation passed; all 42 impact-planner tests passed (0 skipped); five historical replay entries passed; artifact ci-impact-plan-53198260627 (18424188141) published. The PR documentation job failed at generated source/API documentation verification and focused-node was skipped because this was a cumulative PR diff. Push CI run 53198255381 for the isolated utility-test commit was cancelled before job creation (jobs=[]); no focused Node 18/20/22/24 result. Push API accuracy run 53198255389 failed at documentation generation; test:api and API traceability skipped; WebKit/Firefox/Chromium browser API parity jobs passed. Independent replay-evidence recheck: all five manifest head SHAs resolve to the recorded expected workflow runs, and every observed job in each run completed with conclusion=success; no missing or failed job evidence found.",
+        "verification": "CI run 53196749078 on exact head adc30b9fd9d102c86f83de271efb52cc05c12d78: graph generation and all planner tests passed; five-entry replay artifact passed. Focused Node 18/20/22/24 jobs all passed in rerun attempt 5 of push workflow 53195405855 for exact isolated utility-test commit 84b1bd1558ed65dbaca99ccea45e239133511ac4. Documentation architecture integrity run 53198992467 on head 70cff0a80c1e93ce201ea513f7324938d1b9beff passed package dry-run, registry/inventory checks, compatibility-target tests, graph tests and graph publication; project history documentation run 53198997950 passed. Public API accuracy after removing the obsolete audit dependency is pending on the subsequent head.",
         "remaining": [
-          "Obtain a genuine push event whose changed-file diff is exactly one eligible test/util/*.test.cjs or *.test.mjs path, and verify focused-node runs independently of documentation status with Node 18/20/22/24 results.",
-          "Keep historical replay qualification expanding against exact successful full-CI evidence; retain the five currently passing cases and add cases only when parent/head and observed CI job evidence are verified.",
-          "Resolve the unrelated generated documentation/API inventory path mismatch with its owning documentation workstream; do not broaden QA-001 scope or bypass the owner.",
-          "Record a stable exact-head full CI and API accuracy checkpoint after concurrent architecture migration commits settle."
+          "Verify the revised public API audit generator and generated documentation on the exact current head after removal of the obsolete inventory dependency.",
+          "Verify full current-head CI and API accuracy after the concurrent documentation and architecture changes settle.",
+          "Complete or explicitly record the cancellation of the separate runtimes job from the isolated focused-run demonstration; do not confuse it with the passing Node 18/20/22/24 focused matrix.",
+          "Close QA-001 only after stable current-head CI/API evidence and ledger publication are confirmed."
         ]
       },
       "owner": "ChatGPT"
@@ -1776,14 +1789,14 @@
       "depends_on": [
         "ECO-001"
       ],
-      "scope": "Translate the new target review into explicit machine-readable ecosystem and compatibility profiles. Keep vendor-specific geospatial server and vendor-specific desktop GIS SDK distinct from vendor-specific web GIS SDK/CesiumJS; decompose broad scientific/ML targets into bounded, evidence-testable workflows; record Rust, Julia, R, C++ and Java candidates as interoperability/reference targets rather than blanket API parity commitments.",
+      "scope": "Translate ecosystem research into explicit machine-readable compatibility profiles while keeping server, desktop GIS and browser-mapping product classes distinct. Decompose broad scientific/ML targets into bounded, evidence-testable workflows; record non-JS language ecosystems as interoperability/reference targets rather than blanket API parity commitments. Do not publish unapproved adapter-specific profiles.",
       "file_scope": [
         "conformance/compatibility-targets.json",
         "conformance/ecosystem-landscape.json",
         "test/scripts/compatibility-targets.test.cjs"
       ],
       "acceptance": [
-        "vendor-specific geospatial server and vendor-specific desktop GIS SDK are separate profiles with product-specific workflows and licensing/host risks.",
+        "Geospatial server, desktop GIS and browser-mapping product classes are kept distinct; no unapproved adapter-specific profile is published.",
         "SciPy is scoped by selected submodules; TensorFlow, Keras and JAX remain distinct profiles.",
         "Shapely, Rasterio and xarray have explicit bounded profiles; DuckDB and web visualization targets are separately represented.",
         "Rust, Julia, R, C++ and Java candidates are explicitly framed as interoperability/reference paths where API cloning is not justified.",
@@ -1792,22 +1805,29 @@
       "lease": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Expanded the target registry from 21 to 41 profiles and ecosystem landscape from 13 to 15 categories. Added distinct vendor-specific geospatial server server and vendor-specific desktop GIS SDK desktop targets; bounded SciPy submodules; Shapely, Rasterio and xarray; separate TensorFlow, Keras and JAX; DuckDB, deck.gl, Turf.js and D3-geo; Julia Tables, R stars, Rust ndarray/geo, Java JTS and C++ Eigen/xtensor. Updated the geospatial and ecosystem strategy docs to state product/workflow boundaries and the interoperability-first treatment of non-JS language ecosystems.",
+        "summary": "Expanded the target registry from 21 to 38 public profiles and the ecosystem landscape from 13 to 16 categories. Added bounded scientific/ML, data, visualization and language-interoperability profiles. Three unapproved vendor-specific GIS profiles and their public documentation/inventory artifacts were subsequently removed under DEC-PUB-001; the internal adapter implementation was left unchanged.",
         "changed_paths": [
           "conformance/compatibility-targets.json",
           "conformance/ecosystem-landscape.json",
           "test/scripts/compatibility-targets.test.cjs",
           "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
           "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
-          ".github/workflows/documentation-governance.yml"
+          ".github/workflows/documentation-governance.yml",
+          "conformance/geospatial-compatibility-targets.json",
+          "docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md",
+          "conformance/documentation-registry.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json",
+          "package.json",
+          "scripts/audit-public-api.cjs"
         ],
-        "verification": "Compatibility target profile tests passed as part of Documentation architecture integrity workflow run 53174937876 on exact head b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81."
+        "verification": "The public compatibility-target and ecosystem-landscape tests passed in Documentation architecture integrity workflow run 53198992467 on exact head 70cff0a80c1e93ce201ea513f7324938d1b9beff. The package-content audit found 1,599 package files and no removed adapter-specific documentation paths. Documentation inventory check passed with 214 candidates, 199 owned, 15 explicitly excluded and 0 unowned. API accuracy verification of the public API audit script is pending on the subsequent exact head."
       },
       "completion": {
         "commit_sha": "8d9e8d1bcd1f0415d64510d538deec8ca20df92b",
         "verified_on": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
         "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53174937876",
-        "result": "Added 20 bounded compatibility profiles and expanded the ecosystem landscape to 15 categories. vendor-specific geospatial server and vendor-specific desktop GIS SDK are distinct server and desktop profiles; SciPy is scoped to six named submodules; TensorFlow, Keras and JAX remain separate; Shapely, Rasterio, xarray, DuckDB, deck.gl, Turf.js and D3-geo are explicit; Julia/R/Rust/C++/Java profiles are framed as interoperability/reference work. Added product-specific geospatial and overall strategy documentation. Unique-ID/metadata/scope tests and documentation governance CI passed. No parity or popularity ranking is asserted."
+        "result": "Published target registry now contains 38 bounded profiles across 16 ecosystem categories. Unapproved vendor-specific GIS profiles and their dedicated public documentation/inventory artifacts were removed under DEC-PUB-001; internal adapter implementation was not changed. The package dry-run and documentation inventory pass."
       }
     },
     {
@@ -2433,6 +2453,61 @@
         ],
         "result": "All seven source-draft files were read in full; proposal.json parsed; generated Markdown was confirmed to embed contract.ts and profile-validation.mjs; ten generator tests and twelve profile-validator tests were inspected. Documentation registry/generated architecture and repository inventory checks passed on the same registry/output state (216 candidates, 199 owned, 17 excluded, zero unowned). The combined governance test step failed on the unrelated gammacv compatibility-target profile metadata test. Source-draft tests and TypeScript compilation were not executed and are not claimed as passing."
       }
+    },
+    {
+      "id": "DOC-PUBLIC-BOUNDARY-001",
+      "title": "Keep internal adapter details outside public documentation and package metadata",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [
+        "ECO-002"
+      ],
+      "scope": "Apply the maintainer-directed publication boundary for unapproved adapters: remove adapter-specific public documentation, conformance profiles, generated inventory sections and package references while preserving the underlying internal implementation.",
+      "file_scope": [
+        "docs/**",
+        "conformance/**",
+        "package.json",
+        "scripts/audit-public-api.cjs",
+        "test/scripts/compatibility-targets.test.cjs",
+        "test/util/geospatial-compatibility-targets.test.mjs"
+      ],
+      "acceptance": [
+        "No unapproved adapter-specific names or inventories remain in current public documentation, package metadata or conformance target registries.",
+        "Dedicated adapter documentation and conformance inventory artifacts are removed from the public publication surface.",
+        "Public API audit generation no longer depends on unpublished adapter inventory files or emits adapter-specific sections.",
+        "Internal adapter implementation is not removed or disabled.",
+        "Documentation registry and generated inventory are consistent, with zero unowned documentation candidates.",
+        "Package dry-run contains no removed adapter-specific documentation or inventory paths."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-public-boundary-20270101-2115",
+        "claimed_at": "2027-01-01T21:15:00.000Z",
+        "heartbeat_at": "2027-01-01T21:15:00.000Z",
+        "expires_at": "2027-01-01T22:45:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Removed dedicated adapter compatibility documents and conformance inventories, removed related profiles from public compatibility registries, scrubbed current architecture/research documentation and public work records, removed package file entries, and added DEC-PUB-001. Internal adapter implementation remains unchanged. Documentation inventory is regenerated and package-content audit passes; API accuracy verification of the revised audit script is pending.",
+        "changed_paths": [
+          "docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md",
+          "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "conformance/compatibility-targets.json",
+          "conformance/ecosystem-landscape.json",
+          "conformance/geospatial-compatibility-targets.json",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "package.json",
+          "scripts/audit-public-api.cjs"
+        ],
+        "verification": "Documentation architecture integrity run 53198992467 passed registry validation, package dry-run, documentation inventory, compatibility-target tests, dependency-graph tests and graph publication. Package audit artifact 18423994031 contains 1,599 files and no removed adapter-specific paths. Project history documentation run 53198997950 passed after historical publication text was redacted. API accuracy check on earlier head failed because the audit script still required the removed inventory; script dependency has since been removed and awaits rerun."
+      },
+      "completion": null
     }
   ]
 }
