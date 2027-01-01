@@ -1,0 +1,52 @@
+# CrossJS Research and Documentation Index
+
+This index separates normative architecture, historical research, machine-readable project knowledge and implementation evidence.
+
+## Start here
+
+- [Project history and design research](PROJECT-HISTORY-RESEARCH.md) — chronological research paper covering the captured repository history, major architectural decisions, evidence and unresolved questions.
+- [Core architecture](CORE-ARCHITECTURE.md) — current normative logical architecture.
+- [Architecture evolution history](ARCHITECTURE-EVOLUTION-HISTORY.md) — how the architecture evolved and why earlier models were changed.
+- [Design decision reference](DESIGN-DECISION-REFERENCE.md) — stable decision IDs, motivations, alternatives, evidence and consequences.
+- [Historical research methodology](HISTORICAL-RESEARCH-METHODOLOGY.md) — evidence hierarchy, attribution rules, completeness boundaries and reproducibility.
+- [AI-first development research](AI-FIRST-DEVELOPMENT-RESEARCH.md) — research mission, hypotheses, experimental method and candidate metrics.
+- [Audit and testing strategy](AUDIT-AND-TESTING-STRATEGY.md) — scope and limits of current audits and validation.
+
+## Machine-readable sources
+
+| Source | Purpose |
+|---|---|
+| `conformance/project-history.json` | Historical phases, archive manifest, completeness and commit-message analysis |
+| `conformance/project-decisions.json` | Curated historical decisions and their provenance |
+| `conformance/ai-development-research.json` | AI-first research questions, principles, methods and metrics |
+| `conformance/history/commit-history-main-*.json` | Complete captured main-branch commit metadata and full messages |
+| `conformance/history/pull-request-history.json` | Complete captured PR descriptions and metadata |
+| `conformance/history/key-pull-request-discussions.json` | Selected high-value PR discussion records |
+| `docs/DECISION-LOG.json` | Existing decision log; retained separately pending deliberate consolidation |
+| `conformance/audit-catalog.json` | Machine-readable audit scope and evidence limitations |
+| `docs/ROADMAP-WORK-REGISTRY.json` | Current work ownership, dependencies, leases and completion evidence |
+
+## Generation and verification
+
+Regenerate the historical publications:
+
+```sh
+node scripts/docs/project-history/generate.cjs
+```
+
+Verify that generated documents are current:
+
+```sh
+node scripts/docs/project-history/generate.cjs --check
+node --test test/scripts/project-history.test.cjs
+```
+
+The dedicated GitHub Actions workflow runs these checks when the historical research sources or generated publications change.
+
+## Important status distinction
+
+The six-layer logical architecture is accepted. Physical source-tree migration is a separate, incremental activity and must not be described as complete until its milestones and evidence qualify it. Historical records preserve earlier architectures as historical decisions rather than deleting or rewriting them.
+
+## Completeness warning
+
+The current archive captures 4,328 main-branch commits and all 197 PR descriptions as observed on 2027-01-01. It does not yet certify complete capture of every branch, tag, release, issue discussion or PR review. Do not delete the original repository until those evidence families have been reconciled and independently verified.
