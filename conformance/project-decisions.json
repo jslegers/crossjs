@@ -42,6 +42,9 @@
       "revisit_when": [
         "A compatibility requirement appears to depend on an internal detail.",
         "Internal optimization changes observable timing, precision, errors, lifecycle or resource behavior."
+      ],
+      "related_decision_ids": [
+        "DEC-STRAT-001"
       ]
     },
     {
@@ -71,6 +74,9 @@
       "revisit_when": [
         "Draft-first repeatedly causes avoidable rework or risk.",
         "Documentation overhead outweighs decision traceability."
+      ],
+      "related_decision_ids": [
+        "DEC-STRAT-002"
       ]
     },
     {
@@ -105,6 +111,9 @@
       ],
       "revisit_when": [
         "A generated single-source approach can eliminate drift without reducing human readability or reviewability."
+      ],
+      "related_decision_ids": [
+        "DEC-STRAT-003"
       ]
     },
     {
@@ -133,6 +142,9 @@
       ],
       "revisit_when": [
         "The ecosystem taxonomy or evidence landscape changes materially."
+      ],
+      "related_decision_ids": [
+        "DEC-STRAT-004"
       ]
     },
     {
@@ -166,6 +178,9 @@
       ],
       "revisit_when": [
         "A domain demonstrates that dual-pass reconciliation adds cost without meaningful correctness or interoperability benefit."
+      ],
+      "related_decision_ids": [
+        "DEC-STRAT-005"
       ]
     },
     {
@@ -194,6 +209,9 @@
       ],
       "revisit_when": [
         "User evidence demonstrates that the separation materially harms discoverability or adoption."
+      ],
+      "related_decision_ids": [
+        "DEC-STRAT-006"
       ]
     },
     {
@@ -227,6 +245,9 @@
       ],
       "revisit_when": [
         "Validated evidence demonstrates a simpler metric predicts migration outcomes more accurately."
+      ],
+      "related_decision_ids": [
+        "DEC-STRAT-007"
       ]
     },
     {
@@ -263,9 +284,12 @@
         "Zero-copy only where operation-level constraints permit.",
         "Preserve domain/vendor semantics at adapter boundaries."
       ],
-      "superseded_by": "HIST-DEC-015",
+      "superseded_by": "DEC-ARCH-001",
       "revisit_when": [
         "The six-layer architecture migration is rejected or materially revised."
+      ],
+      "related_decision_ids": [
+        "DEC-ARCH-001"
       ]
     },
     {
@@ -548,6 +572,9 @@
       ],
       "revisit_when": [
         "Measured outcomes show that the workflow increases defects, rework or reviewer burden."
+      ],
+      "related_decision_ids": [
+        "DEC-ARCH-001"
       ]
     }
   ]
