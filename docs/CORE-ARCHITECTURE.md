@@ -271,3 +271,12 @@ This document is the core logical architecture. Domain documents remain authorit
 - [Compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) governs data, memory, compute and provider semantics.
 - [Geospatial compatibility architecture](GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md) governs geospatial semantics.
 - `conformance/core-architecture.json` is the machine-readable architecture registry. Update it with approved architectural changes.
+
+
+## Physics as a first-class domain
+
+Physics belongs in L3 domain as an independent simulation domain, alongside and interoperable with numerical computing, geometry, geospatial and visualization. It is not a submodule of GIS or rendering. It may consume foundation quantities, dtypes, storage, collections, numerical primitives, lifecycle and compute capabilities; it may compose with geometry/geospatial coordinates and visualization through explicit contracts. Those domains must not become prerequisites for the physics core.
+
+Keep physical model semantics independent from environment clocks, browser animation frames, input devices, renderers, WebGPU/CUDA/WASM providers and native engines. Define explicit contracts for dimensions/units, coordinate frames, simulation time, state, force/field models, integration, constraints, collision/contact and solver capabilities. A physics world should be runnable headlessly and reproducibly; renderers subscribe to state or snapshots rather than owning simulation state.
+
+Treat rigid-body mechanics, particle systems, field-based models, ordinary differential equation solvers, fluid/continuum mechanics and finite-element methods as distinct capability families. Do not promise one monolithic engine or imply that a 2D collision engine covers general scientific physics. Cross-domain integrations must state coordinate transforms, unit conversions, time bases, numerical tolerances and ownership explicitly.
