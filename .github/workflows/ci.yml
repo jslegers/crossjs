@@ -256,6 +256,22 @@ jobs:
           if (result.error) throw result.error;
           process.exitCode = result.status === null ? 1 : result.status;
           NODE
+  vendor-provenance:
+    name: Vendor dependency provenance (Node 22)
+    # Keep ARCH-MIG-003's deterministic provenance checks independent of docs/API docs.
+    needs: impact-plan
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Build generated prerequisites used by vendor tests
+        run: npm run build:gltf
+      - name: Run dependency provenance audit tests
+        run: node --test test/vendor/dependency-provenance.test.cjs
   browsers:
     needs: [impact-plan, documentation]
     if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'browsers')) }}
@@ -412,6 +428,7 @@ jobs:
       - pyarrow-runtime
       - node
       - focused-node
+      - vendor-provenance
       - browsers
       - transformersjs-runtime
       - runtimes
