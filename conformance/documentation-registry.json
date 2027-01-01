@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:19:06.083Z",
+  "updated_at": "2027-01-01T23:25:50.590Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -792,12 +792,8 @@
         "conformance/earth/discretization-decisions.json"
       ],
       "output_paths": [
-        "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
-        "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
-        "docs/EARTH-ECOSYSTEM-COMPATIBILITY.md",
-        "docs/EARTH-GEOMETRY-CONTRACTS.md",
-        "docs/EARTH-SPATIAL-CONTRACTS.md",
-        "docs/EARTH-TESSELLATION-CONTRACTS.md"
+        "docs/EARTH-*-CONTRACTS.md",
+        "docs/EARTH-ECOSYSTEM-COMPATIBILITY.md"
       ],
       "generator": null,
       "validation": [
