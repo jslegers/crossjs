@@ -1,0 +1,79 @@
+# CrossJS dependency internalization and production-boundary plan
+
+**Status:** Initial evidence-backed draft for ARCH-MIG-003.  
+**Authority:** [Core architecture](CORE-ARCHITECTURE.md), especially its no-external-JavaScript production rule.  
+**Migration context:** [Layered architecture migration plan](ARCHITECTURE-MIGRATION-PLAN.md).
+
+## 1. Policy
+
+- JavaScript used by production code must be internalized into CrossJS-owned source, with upstream license/provenance notices preserved.
+- The top-level `vendor/` directory is development-only staging. It must not be required by production code or included in production package artifacts.
+- External JavaScript packages are not acceptable production dependencies, including optional peer dependencies.
+- Non-JavaScript providers are permitted only as optional impossible-in-JavaScript capabilities or significant accelerators with a complete pure-JavaScript fallback. Prefer supplied binaries; otherwise provide source when licensing permits.
+- Development/build tooling may use external JavaScript packages, but must be demonstrably isolated from published runtime artifacts.
+
+## 2. Initial repository findings
+
+### 2.1 Package publication boundary
+
+The current root `package.json` `files` allowlist includes all three of:
+- `src/`
+- `vendor/`
+- `binaries/`
+
+The top-level `vendor/` tree currently contains **336 tracked files**, including a `vendor/node_modules/` tree with approximately 293 files under `@webqit`, a staged `js-pytorch` source snapshot, lockfiles, manifests and other research packages.
+
+The `vendor/README.md` describes this material as temporary compatibility/research dependencies and states that the long-term target is to remove generic `vendor/node_modules`. Nevertheless, the root package allowlist currently includes `vendor/`, so the staging tree is included in the npm package candidate. This is a distribution-boundary violation to resolve; do not remove it until runtime references have been migrated and pack/consumer tests prove safety.
+
+### 2.2 Confirmed production path into staging
+
+- `src/web/http-adapters.js` constructs a dynamic import of `../../vendor/node_modules/undici/index.js`.
+- `vendor/manifest.json` records Undici 6.21.3 as `vendored-and-loaded`, used by `src/web/http-adapters.js`.
+- The same adapter prefers host-native Node Fetch behavior where available but exposes optional Undici-backed Fetch/Request/Response/Headers/FormData/WebSocket/EventSource helpers.
+
+This is a concrete runtime dependency on development staging and therefore the first internalization/removal candidate. Two implementation strategies should be compared behind the existing adapter contract:
+1. Prefer Node-native Web APIs wherever the supported Node version provides equivalent behavior; report unsupported optional surfaces explicitly.
+2. Internalize the required Undici implementation and its required dependency closure under a CrossJS-owned Node environment/provider path, preserving notices and source provenance.
+
+Do not simply delete the import or remove `vendor/` from the package allowlist: first establish all call sites, observable behavior, supported Node versions, WebSocket/EventSource expectations and regression coverage.
+
+### 2.3 Other recorded vendor states
+
+| Upstream component | Current recorded state | Migration disposition |
+|---|---|---|
+| Undici 6.21.3 | Vendored and loaded by `src/web/http-adapters.js` | **P0 blocker:** replace with host-native capability or internalize required source under CrossJS ownership; remove runtime path to top-level vendor. |
+| WebGPU / Dawn wrapper | JS wrapper internalized under `src/web/webgpu`; native binaries under `binaries/` | Retain as an optional environment provider; validate binary manifest, hashes, supported OS/architecture and absence path. |
+| GPU.js 2.24.2 | Internalized under `src/util/gpu`; loaded lazily; CPU mock implementation also internalized | Preserve the internalized implementation; verify API provenance/license and benchmark/provider fallback semantics. |
+| IndexedDB 0.0.1 | Implementation internalized under `src/web/indexeddb`; helper closure under `src/util/bigeasy` | Retain internalized implementation; verify no runtime package lookup remains. Its optional root peer declaration appears potentially obsolete. |
+| WebRTC 1.1.0 | Source internalized under `src/web/webrtc/upstream`; native binaries packaged | Treat native binaries as an optional non-JS provider; verify capability/absence behavior, Node-API version, integrity and platform coverage. |
+| node-canvas | Native C/C++ implementation under `src/node/canvas`; `node-addon-api` recorded build-time-only | Audit as an optional native provider; keep JS build tooling out of runtime dependency metadata. |
+| js-pytorch 0.7.2 | Source-only staging snapshot under `vendor/js-pytorch`; not integrated | Keep staging-only; do not install upstream GPU dependency. If selected later, adapt to CrossJS's internal GPU implementation and separate Node filesystem persistence. |
+| @webqit packages | Staged npm packages under `vendor/node_modules`; documented as pending internalization | Do not expose or require them in production. Internalize only selected, licensed behavior; otherwise keep staging-only and exclude from published tarballs. |
+| d3, ml-matrix, rbush, flatbush, etc. | Research-only packages staged under `vendor/node_modules` | Research references only; implement selected behavior internally or independently after API/license/performance evaluation. Never add them to production runtime dependencies. |
+| core-js bundle | Vendored bundle under `src/es/core-js.bundle.js` | Already inside the source tree, but still requires provenance/license, generated-source, feature ownership and bundle reachability audit. "In src" alone does not prove complete internalization. |
+| ProtobufJS | Upstream source under `src/util/protobufjs/upstream`; local browser bundles generated by a build script | Treat as internalized source/build pipeline; verify license notices, generated reproducibility and no consumer package resolution. |
+| Cesium glTF source | Upstream source imports `@cesium/core`; `scripts/build-gltf.mjs` aliases that specifier to local `src/util/io/gltf/core.mjs` and bundles CJS/ESM outputs | Record as a build-time alias, not an external production package dependency; test that emitted bundles contain no unresolved `@cesium/core` import. |
+
+The root manifest currently lists optional peer dependencies `gpu.js` and `indexeddb`, while the vendor manifest records both implementations as internalized. Verify all compatibility entry points and consumer contracts, then remove obsolete external peer declarations if they are no longer required. Optional peer status does not make an external JavaScript dependency compliant with the production policy.
+
+## 3. Required audit and migration sequence
+
+1. **Reachability inventory:** map every runtime import, dynamic import, loader, build alias, package export, prepack/build step and generated output to its source.
+2. **Provenance inventory:** record upstream URL, exact version/commit, license, notices, local patches, generation method, transitive closure and whether the code is first-party, internalized, staging-only or native.
+3. **Production packaging inventory:** run `npm pack --dry-run` and inspect the actual tarball file list; do not rely only on the manifest allowlist. Include CJS/ESM/browser entry resolution and runtime imports in the assessment.
+4. **Undici prototype:** compare host-native Node Web APIs against a locally internalized Undici adapter behind the existing interface. Test supported Node versions and missing-capability behavior. Keep the alternative until evidence establishes the preferred path.
+5. **Vendor isolation:** once no production source or published entry imports top-level `vendor/`, remove `vendor/` from the root package `files` allowlist. Keep `vendor/package.json` and lockfiles for development-only staging if useful; they must not be part of the published package.
+6. **Peer cleanup:** remove external JS peer declarations for already-internalized components when consumer compatibility tests prove they are unnecessary.
+7. **Production verification:** scan packed artifacts and runtime import graphs for top-level vendor paths and external JS packages. Test package installation without `vendor/`, all supported conditional exports, and optional native-provider absence.
+8. **Enforcement:** make the package-boundary check blocking only after it accurately distinguishes production code, generated/internalized source, development tooling and staging.
+
+## 4. Acceptance criteria
+
+- No production entry point imports or dynamically loads code from top-level `vendor/`.
+- Published npm tarballs do not include top-level staging `vendor/` or its `node_modules` tree.
+- No external JavaScript runtime dependency remains in dependencies, optionalDependencies, peerDependencies or runtime import resolution.
+- Build/test tooling may use staging dependencies only in development and cannot leak them into published output.
+- Every internalized source retains required license/provenance notices and reproducible generation instructions.
+- Native providers remain optional, integrity-checked and covered by supported-platform and absence tests.
+- Host-native and internalized alternatives pass the same contract tests before selection.
+- Consumer install, CJS/ESM, Node/browser/worker, API accuracy and package tarball tests pass on the exact candidate commit.
