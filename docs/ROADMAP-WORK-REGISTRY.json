@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:04:38Z",
+  "updated_at": "2027-01-01T23:05:26Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -469,7 +469,7 @@
       "id": "MID-001",
       "title": "Jointly reconcile data, operation and provider middle-layer contracts",
       "priority": "P1",
-      "status": "blocked",
+      "status": "available",
       "depends_on": [
         "DATA-001",
         "DATA-002",
@@ -482,7 +482,7 @@
       "file_scope": [
         "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
       ],
-      "blocker": "Waiting for the bottom-up source/test audits of dtype, storage, NDArray, null/missing semantics, dataframe/index behavior and Tensor/ComputeRegistry to be completed and recorded. Resume when all listed dependencies are done or explicitly narrowed by joint agreement.",
+      "blocker": null,
       "acceptance": [
         "A convergence matrix maps each consumer requirement to a source-backed lower-layer guarantee and limitation.",
         "Canonical semantic ownership is assigned for dtype, value validity, storage, layout, domain abstractions, operations and provider execution.",
@@ -820,7 +820,15 @@
         "Missing capabilities are prioritized by dependencies.",
         "No SciPy parity claim without conformance evidence."
       ],
+      "owner": "Grok",
       "lease": null,
+      "progress": {
+        "summary": "Closed the reopened array-utility audit. The human and machine-readable inventory already covered generic array helpers, statistics/XY helpers and ECMAScript Array proposal algorithms, and the audit test enforces those statements. Focused array and NDArray tests passed. Storage-column, documentation governance and full CI were not run.",
+        "changed_paths": [
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "node --test on the SCI-001 audit, array utility and NDArray suites passed at 7cb6ba9362f82f4e1fd49f299997b277f49dfac3. Storage-column did not load without generated protobuf output. Documentation governance and full CI were not run."
+      },
       "completion":       {
         "commit_sha": "7cb6ba9362f82f4e1fd49f299997b277f49dfac3",
         "verified_on": "7cb6ba9362f82f4e1fd49f299997b277f49dfac3",
