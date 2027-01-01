@@ -126,6 +126,7 @@ The first focused contracts are maintained separately so they can be refined wit
 
 - [Core and geodesy contracts](EARTH-CORE-GEODESY-CONTRACTS.md) — CRS-bound coordinates, axis and unit semantics, ellipsoids, transformations and projections.
 - [Geometry contracts](EARTH-GEOMETRY-CONTRACTS.md) — geometry models, structural/topological validity, ring semantics, measurements and transformations.
+- [Discretization contracts](EARTH-DISCRETIZATION-CONTRACTS.md) — explicit error budgets, segment constraints, discontinuity handling and incomplete-result semantics.
 
 Their TypeScript declarations and machine-readable decision records live under `conformance/earth/`. These are design artifacts only; they are not exported by the package and are not yet supported public API.
 
