@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:06:00.000Z",
+  "updated_at": "2027-01-01T23:07:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2866,7 +2866,7 @@
       }
     },
     {
-      "id": "EARTH-003",
+      "id": "EARTH-DISC-001",
       "title": "Discretization TypeScript contract draft",
       "priority": "P1",
       "status": "claimed",
