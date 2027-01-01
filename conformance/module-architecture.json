@@ -206,5 +206,19 @@
       "buildScript": "scripts/build-gltf.mjs",
       "evidence": "The esbuild aliasCore plugin resolves @cesium/core to the local CrossJS compatibility subset before generating CJS/ESM bundles."
     }
-  ]
+  ],
+  "moduleInventory": {
+    "path": "conformance/module-ownership-inventory.json",
+    "sourceHead": "52a627722ec2bf617a1307400ccd2405e1c0c386",
+    "sourceTreeSha": "ca9a63c3aa7f3512cd6e32b620674ba7b332c26c",
+    "counts": {
+      "trackedSrcFiles": 1088,
+      "runtimeModules": 904,
+      "jsTsModules": 857,
+      "nativeModules": 47,
+      "supportingArtifacts": 184
+    },
+    "classificationStatus": "coverage-complete-ownership-unresolved",
+    "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted."
+  }
 }
