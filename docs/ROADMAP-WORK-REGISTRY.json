@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:00:00.000Z",
+  "updated_at": "2027-01-01T14:55:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -83,7 +83,7 @@
       "id": "DATA-002",
       "title": "Audit shape, strides, views and indexing semantics",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Trace shape validation, zero-size dimensions, strides, transpose, reshape, slicing, views, broadcasting, advanced indexing and aliasing.",
       "file_scope": [
@@ -102,15 +102,14 @@
         "View/copy and aliasing behavior is tested.",
         "Declarations match accepted index forms and return semantics."
       ],
-      "lease": {
-        "session_id": "chatgpt-data002-20270101-1448",
-        "claimed_at": "2027-01-01T14:48:00.000Z",
-        "heartbeat_at": "2027-01-01T14:48:00.000Z",
-        "expires_at": "2027-01-01T16:18:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
+      "lease": null,
+      "completion": {
+        "commit_sha": "42b7062d9b45e00e6e76780d87fb7bc696bcab30",
+        "verified_on": "e3b3f064238bd6646844d3a27abcd517b4f8fd87",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53154320889",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53154320879",
+        "result": "DATA-002 shape/layout/indexing audit first draft and zero-sized shape stride fix complete; full CI and API accuracy passed. Storage-relative view offset semantics remain provisional for MID-001 reconciliation."
       },
-      "completion": null,
       "owner": "ChatGPT",
       "progress": {
         "summary": "Completed source-backed shape/layout/indexing audit. Fixed makeStrides so valid zero-sized shapes with leading empty axes and oversized trailing dimensions do not expose unsafe strides. Added ESM/CJS regression coverage for empty shape construction/reshape and direct alias-vs-copy assertions for views, copy, take and takeAlongAxis. Documented storage-relative view semantics and read-only alias limitations as provisional contracts.",
@@ -124,7 +123,7 @@
           "docs/DECISION-LOG.md",
           "docs/DECISION-LOG.json"
         ],
-        "verification": "Pending targeted tests and full CI."
+        "verification": "Passed CI run 53154320889 on PR merge commit e3b3f064238bd6646844d3a27abcd517b4f8fd87: generated source/docs and TypeScript contracts; API-to-test traceability; full Node 18/20/22/24 tests and coverage; Chromium/Firefox/WebKit/Edge browser jobs; Node runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration. API accuracy run 53154320879 passed. Test-run ledger artifact test-run-ledger-53154320889-1 published."
       }
     },
     {

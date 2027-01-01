@@ -2,7 +2,7 @@
   "schema_version": 1,
   "audit_id": "DATA-002",
   "title": "Shape, strides, views and indexing audit",
-  "status": "first-draft",
+  "status": "verified-first-draft",
   "branch": "dev/architecture-audit-quality",
   "pr": 196,
   "scope": [
@@ -111,10 +111,33 @@
     }
   ],
   "verification": {
-    "status": "pending",
+    "status": "passed",
+    "implementation_commit": "42b7062d9b45e00e6e76780d87fb7bc696bcab30",
+    "verified_merge_commit": "e3b3f064238bd6646844d3a27abcd517b4f8fd87",
+    "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53154320889",
+    "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53154320879",
+    "test_run_ledger_artifact": "test-run-ledger-53154320889-1",
     "tests": [
-      "node --test test/util/nd-array.test.mjs"
+      "test/util/nd-array.test.mjs within full test suite",
+      "generated source and API documentation verification",
+      "TypeScript public contracts",
+      "API-to-test traceability"
     ],
-    "full_ci": "pending"
+    "matrix": [
+      "Node 18",
+      "Node 20",
+      "Node 22",
+      "Node 24",
+      "Chromium",
+      "Firefox",
+      "WebKit",
+      "Edge",
+      "Apache Arrow JS",
+      "PyArrow",
+      "Transformers.js",
+      "Cloudflare Workers",
+      "Node runtime integration"
+    ],
+    "note": "The CI impact plan selected test/util/nd-array.test.mjs and the full runtime matrix; all jobs passed."
   }
 }

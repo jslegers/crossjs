@@ -74,4 +74,4 @@ Broadcast views are marked read-only and high-level mutators reject writes. Thei
 - `test/util/nd-array.test.mjs`: ESM/CJS tests for shape, views, negative strides, broadcasting, indexing and aliasing.
 - `test/util/storage-column.test.mjs`: additional CommonJS, table and storage integration checks.
 
-The targeted regression tests and generated ESM counterpart are included in this draft. Full CI evidence will be recorded after verification.
+The targeted regression tests and generated ESM counterpart are included in this draft. Full CI passed on PR merge commit `e3b3f064238bd6646844d3a27abcd517b4f8fd87`: Node 18/20/22/24 full tests and coverage, generated source/API documentation, TypeScript contracts, browser jobs on Chromium/Firefox/WebKit/Edge, Node/runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration. API accuracy also passed.
