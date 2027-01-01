@@ -11,7 +11,7 @@ CrossJS is organized around four components: ECMAScript standards, Node.js stand
 >
 > Release maturity is derived from the [roadmap work registry](docs/ROADMAP-WORK-REGISTRY.json) using the [release policy](conformance/release-policy.json).
 <!-- crossjs:release-status:end -->
->
+
 > Most compatibility APIs implement a tested subset, not complete standards conformance. Check the [feature registry](FEATURES.md), [support matrix](#support-and-limitations), and [limitations](docs/LIMITATIONS.md) before depending on an API.
 
 ## Install
