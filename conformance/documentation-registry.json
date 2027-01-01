@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:56:45.903Z",
+  "updated_at": "2027-01-01T21:06:44.890Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -786,6 +786,29 @@
       ],
       "update_trigger": "Changes to generative-image ecosystem candidates, source provenance, license constraints, runtime isolation, security boundaries or compatibility claim vocabulary.",
       "notes": "Policy-only document. It does not assert upstream compatibility, approve source reuse or authorize implementation."
+    },
+    {
+      "id": "DOC-MIGRATION-STATUS-001",
+      "title": "Migration and documentation status report",
+      "authority": "human_authored_summary",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md"
+      ],
+      "output_paths": [
+        "docs/MIGRATION-AND-DOCUMENTATION-STATUS.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage",
+        "Documentation architecture integrity workflow",
+        "Periodic review against the work registry and current PR state"
+      ],
+      "update_trigger": "After major migration milestones, documentation governance changes, roadmap state changes or material verification results.",
+      "notes": "Point-in-time human-authored status summary. It is not an authoritative substitute for the machine-readable work registry or generated conformance records."
     }
   ],
   "known_gaps": [
