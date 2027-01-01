@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:46:19.462Z",
+  "generatedAt": "2027-01-01T22:47:29.717Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -3228,7 +3228,24 @@
       "bytes": 2052,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node HTTP client/server classes and methods; the cross-runtime HTTP path is provided separately by the Web Fetch adapter.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/http-browser.mjs",
+        "src/web/fetch-http.js",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained ESM unavailable facade.",
+      "note": "Preserve explicit unsupported behavior; do not conflate Node HTTP servers with Fetch-based cross-runtime requests."
     },
     {
       "path": "src/node/http.cjs",
@@ -3587,7 +3604,24 @@
       "bytes": 183,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node promise-based inspector API.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/inspector-promises.cjs",
+        "src/node/inspector-promises.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native Node builtin passthrough pair.",
+      "note": "Node host-only diagnostics provider; no browser inspector implementation is claimed."
     },
     {
       "path": "src/node/inspector-promises.mjs",
@@ -3595,7 +3629,24 @@
       "bytes": 243,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Passes through the native Node promise-based inspector API.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/inspector-promises.mjs",
+        "src/node/inspector-promises.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native Node builtin passthrough pair.",
+      "note": "Node host-only diagnostics provider; no browser inspector implementation is claimed."
     },
     {
       "path": "src/node/inspector.cjs",
@@ -4190,7 +4241,25 @@
       "bytes": 7149,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Creates the constrained browser/worker process facade with monotonic clock, nextTick queue, environment/event shims and explicit unavailable host operations.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/process-facade.cjs",
+        "src/node/process.cjs",
+        "src/node/process.mjs",
+        "scripts/generate-esm.cjs",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS process facade factory; ESM sibling is generated by scripts/generate-esm.cjs.",
+      "note": "Compatibility facade over browser/worker globals; not a full Node process emulator."
     },
     {
       "path": "src/node/process-facade.mjs",
@@ -4198,7 +4267,25 @@
       "bytes": 7345,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Creates the constrained browser/worker process facade with monotonic clock, nextTick queue, environment/event shims and explicit unavailable host operations.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/process-facade.mjs",
+        "src/node/process.cjs",
+        "src/node/process.mjs",
+        "scripts/generate-esm.cjs",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of process-facade.cjs by scripts/generate-esm.cjs.",
+      "note": "Compatibility facade over browser/worker globals; not a full Node process emulator."
     },
     {
       "path": "src/node/process.cjs",
@@ -4272,7 +4359,25 @@
       "bytes": 141,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Exposes the CrossJS-owned RFC 3492 Punycode API in browser/worker conditions without relying on deprecated node:punycode.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/punycode-browser.cjs",
+        "src/node/punycode-core.cjs",
+        "src/node/punycode-core.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained browser CJS/ESM facades over the corresponding CrossJS-owned Punycode core.",
+      "note": "Preserve the same algorithmic contract across Node and browser package conditions."
     },
     {
       "path": "src/node/punycode-browser.mjs",
@@ -4280,7 +4385,25 @@
       "bytes": 451,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Exposes the CrossJS-owned RFC 3492 Punycode API in browser/worker conditions without relying on deprecated node:punycode.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/punycode-browser.mjs",
+        "src/node/punycode-core.cjs",
+        "src/node/punycode-core.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained browser CJS/ESM facades over the corresponding CrossJS-owned Punycode core.",
+      "note": "Preserve the same algorithmic contract across Node and browser package conditions."
     },
     {
       "path": "src/node/punycode-core.cjs",
@@ -5009,7 +5132,24 @@
       "bytes": 466,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node stream/promises helpers.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/stream-promises-browser.cjs",
+        "src/node/stream-promises-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/stream-promises-browser.mjs",
@@ -5017,7 +5157,24 @@
       "bytes": 482,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node stream/promises helpers.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/stream-promises-browser.mjs",
+        "src/node/stream-promises-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/stream-promises.cjs",
@@ -5075,7 +5232,24 @@
       "bytes": 1090,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Exposes the host browser/worker Web Streams constructors and strategies without replacing host stream implementations.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/stream-web-browser.cjs",
+        "src/node/stream-web-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/stream-web-browser.mjs",
@@ -5083,7 +5257,24 @@
       "bytes": 2231,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Exposes the host browser/worker Web Streams constructors and strategies without replacing host stream implementations.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/stream-web-browser.mjs",
+        "src/node/stream-web-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/stream-web.cjs",
@@ -5254,7 +5445,24 @@
       "bytes": 879,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for the deprecated Node sys alias.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/sys-browser.cjs",
+        "src/node/sys-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/sys-browser.mjs",
@@ -5262,7 +5470,24 @@
       "bytes": 749,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for the deprecated Node sys alias.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/sys-browser.mjs",
+        "src/node/sys-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/sys.cjs",
@@ -5320,7 +5545,24 @@
       "bytes": 1240,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for the Node test runner API.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/test-browser.cjs",
+        "src/node/test-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/test-browser.mjs",
@@ -5328,7 +5570,24 @@
       "bytes": 1256,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for the Node test runner API.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/test-browser.mjs",
+        "src/node/test-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/test-reporters-browser.cjs",
@@ -5336,7 +5595,24 @@
       "bytes": 550,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node test reporter APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/test-reporters-browser.cjs",
+        "src/node/test-reporters-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/test-reporters-browser.mjs",
@@ -5344,7 +5620,24 @@
       "bytes": 586,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node test reporter APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/test-reporters-browser.mjs",
+        "src/node/test-reporters-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/test-reporters.cjs",
@@ -5452,7 +5745,24 @@
       "bytes": 644,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node timers/promises and scheduler APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/timers-promises-browser.cjs",
+        "src/node/timers-promises-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/timers-promises-browser.mjs",
@@ -5460,7 +5770,24 @@
       "bytes": 731,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node timers/promises and scheduler APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/timers-promises-browser.mjs",
+        "src/node/timers-promises-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/timers-promises.cjs",
@@ -5577,7 +5904,24 @@
       "bytes": 1481,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node TLS socket, server and secure-context APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/tls-browser.cjs",
+        "src/node/tls-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/tls-browser.mjs",
@@ -5585,7 +5929,24 @@
       "bytes": 2033,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node TLS socket, server and secure-context APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/tls-browser.mjs",
+        "src/node/tls-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/tls.cjs",
@@ -5643,7 +6004,24 @@
       "bytes": 420,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node tracing categories and tracing-session APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/trace_events-browser.cjs",
+        "src/node/trace_events-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/trace_events-browser.mjs",
@@ -5651,7 +6029,24 @@
       "bytes": 435,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node tracing categories and tracing-session APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/trace_events-browser.mjs",
+        "src/node/trace_events-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/trace_events.cjs",
@@ -5709,7 +6104,24 @@
       "bytes": 768,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for terminal TTY streams and keypress APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/tty-browser.cjs",
+        "src/node/tty-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/tty-browser.mjs",
@@ -5717,7 +6129,24 @@
       "bytes": 887,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for terminal TTY streams and keypress APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/tty-browser.mjs",
+        "src/node/tty-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/tty.cjs",
@@ -5775,7 +6204,24 @@
       "bytes": 1249,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Exposes host WHATWG URL/URLSearchParams and CrossJS Punycode domain conversion while explicitly rejecting legacy Node Url parse/resolve APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/url-browser.cjs",
+        "src/node/url-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/url-browser.mjs",
@@ -5783,7 +6229,24 @@
       "bytes": 1355,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Exposes host WHATWG URL/URLSearchParams and CrossJS Punycode domain conversion while explicitly rejecting legacy Node Url parse/resolve APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/url-browser.mjs",
+        "src/node/url-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/url.cjs",
@@ -5994,7 +6457,24 @@
       "bytes": 2444,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for V8-backed Node util/types predicates.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/util-types-browser.cjs",
+        "src/node/util-types-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/util-types-browser.mjs",
@@ -6002,7 +6482,24 @@
       "bytes": 3606,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for V8-backed Node util/types predicates.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/util-types-browser.mjs",
+        "src/node/util-types-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/util-types.cjs",
@@ -6230,7 +6727,24 @@
       "bytes": 956,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for V8 engine diagnostics, serialization and snapshot APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/v8-browser.cjs",
+        "src/node/v8-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/v8-browser.mjs",
@@ -6238,7 +6752,24 @@
       "bytes": 1874,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for V8 engine diagnostics, serialization and snapshot APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/v8-browser.mjs",
+        "src/node/v8-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/v8.cjs",
@@ -6296,7 +6827,24 @@
       "bytes": 1038,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node VM contexts and code execution.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/vm-browser.cjs",
+        "src/node/vm-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/vm-browser.mjs",
@@ -6304,7 +6852,24 @@
       "bytes": 1284,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node VM contexts and code execution.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/vm-browser.mjs",
+        "src/node/vm-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/vm.cjs",
@@ -6388,7 +6953,24 @@
       "bytes": 287,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines an explicit unavailable browser/worker facade for the Node WASI runtime API.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/wasi-browser.mjs",
+        "src/node/wasi.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained ESM unavailable facade.",
+      "note": "WASI remains a Node host provider; no portable browser WASI runtime is claimed."
     },
     {
       "path": "src/node/wasi.cjs",
@@ -6447,7 +7029,24 @@
       "bytes": 3713,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides a limited Web Worker/MessageChannel-backed facade for selected worker_threads operations without claiming shared process state or Node thread semantics.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/worker_threads-browser.cjs",
+        "src/node/worker_threads-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/worker_threads-browser.mjs",
@@ -6455,7 +7054,24 @@
       "bytes": 4102,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides a limited Web Worker/MessageChannel-backed facade for selected worker_threads operations without claiming shared process state or Node thread semantics.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/worker_threads-browser.mjs",
+        "src/node/worker_threads-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/worker_threads.cjs",
@@ -6521,7 +7137,24 @@
       "bytes": 1431,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node zlib compression and decompression APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/zlib-browser.cjs",
+        "src/node/zlib-browser.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/zlib-browser.mjs",
@@ -6529,7 +7162,24 @@
       "bytes": 3545,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines explicit unavailable browser/worker facades for Node zlib compression and decompression APIs.",
+      "confidence": "Medium. Source explicitly defines the host or compatibility boundary and package conditions expose the intended runtime surface; full behavior parity is not claimed for unsupported APIs or portable subsets.",
+      "evidenceStatus": "browser-host-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/node/zlib-browser.mjs",
+        "src/node/zlib-browser.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM browser/worker facade pair; no generator mapping is claimed.",
+      "note": "Preserve explicit platform-unavailable errors or documented host-global/Worker capability boundaries; do not invent unsupported native Node behavior."
     },
     {
       "path": "src/node/zlib.cjs",
@@ -18942,12 +19592,12 @@
       "limitations": "Native Node built-in passthroughs are assigned to env; portable Node API adapters are assigned to compat. CJS/ESM pairs are mapped only where the generator rule is explicit. Focused API parity, error semantics and browser conditional behavior remain separate test acceptance."
     },
     "nodeBrowserFacadeReview": {
-      "reviewed": 54,
+      "reviewed": 92,
       "owners": {
-        "compat": 52,
-        "env": 2
+        "compat": 84,
+        "env": 8
       },
-      "limitations": "Browser/worker facades explicitly reject Node-only host operations or provide bounded portable compatibility subsets. They are not full Node runtime implementations."
+      "limitations": "Browser/worker facades either reject Node-only host operations or provide narrowly documented host-global/Worker bridges. They are not full Node runtime implementations."
     },
     "nodeNativePassthroughReview": {
       "reviewed": 50,
