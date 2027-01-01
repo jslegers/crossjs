@@ -408,7 +408,8 @@
       "path": "conformance/ml-001-tensor-compute-audit.json",
       "owners": [
         "DOC-AUDIT-001",
-        "DOC-STANDARDS-001"
+        "DOC-STANDARDS-001",
+        "DOC-ML-001"
       ],
       "disposition": "owned"
     },
@@ -849,7 +850,8 @@
     {
       "path": "docs/ML-001-TENSOR-COMPUTE-AUDIT.md",
       "owners": [
-        "DOC-AUDIT-001"
+        "DOC-AUDIT-001",
+        "DOC-ML-001"
       ],
       "disposition": "owned"
     },
