@@ -102,10 +102,10 @@ export interface EarthElevationSource {
 }
 
 export interface EarthTileMatrix {
-  /** Origin ordinates follow the matrix-set CRS axis order. */
   readonly id: string; readonly scaleDenominator: number; readonly cellSize: number; readonly cellSizeUnit: EarthUnitId;
   readonly tileWidth: number; readonly tileHeight: number;
   readonly matrixWidth: number; readonly matrixHeight: number;
+  /** Origin ordinates follow the matrix-set CRS axis order. */
   readonly origin: readonly [number, number];
 }
 export interface EarthTileMatrixSet { readonly id: string; readonly crs: EarthCRSDefinition; readonly cornerOfOrigin: 'top-left' | 'bottom-left'; readonly matrices: readonly EarthTileMatrix[]; }
