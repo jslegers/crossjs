@@ -210,7 +210,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       provenanceCompleteVendorRuntimeReferences: runtimeReferences.filter(item => item.provenanceComplete).length,
       undiciManifestMismatch: undici.manifestStatus === 'vendored-and-loaded' &&
         !undici.declaredInVendorPackage && !undici.presentInVendorLock && !undici.trackedEntryExists,
-      undiciLoaderTargetMissing: !undici.trackedEntryExists,
+      undiciLoaderTargetMissing: !undici.trackedEntryExists && !undici.optionalPeerDeclared,
       undiciOptionalPeerUndeclared: !undici.optionalPeerDeclared,
       externalPeerDependencies: Object.keys(peerDependencies).length,
       internalizedPeerCandidates: peerCandidates.filter(item => item.internalizedCandidate).length,
