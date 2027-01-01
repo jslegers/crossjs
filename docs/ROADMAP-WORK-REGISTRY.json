@@ -485,7 +485,7 @@
       "id": "ML-001",
       "title": "Audit tensor and compute execution contracts",
       "priority": "P2",
-      "status": "claimed",
+      "status": "available",
       "depends_on": [
         "DATA-001",
         "DATA-002",
@@ -506,18 +506,11 @@
         "Copy/sync/lifetime behavior is tested.",
         "Backend capabilities and limitations are accurately typed and documented."
       ],
-      "lease": {
-        "session": "chatgpt-ml001-20270101-1705",
-        "claimed_at": "2027-01-01T16:05:00.000Z",
-        "heartbeat_at": "2027-01-01T16:13:30.000Z",
-        "expires": "2027-01-01T17:43:30.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
-      },
+      "lease": null,
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Completed runtime inventory and first draft findings. Fixed ESM/CommonJS Tensor composition with a shared brand and validated zero-copy NDArray view reconstruction; added bidirectional wrapping, alias/copy, add and matmul tests. Added draft audit and machine-readable decisions.",
+        "summary": "Completed runtime inventory and first draft findings. Fixed ESM/CommonJS Tensor composition with a shared brand and validated zero-copy NDArray view reconstruction; added bidirectional wrapping, alias/copy, add and matmul tests. Added draft audit and machine-readable decisions.\nLease reconciled: prior lease expired and referenced closed PR #196. Work and existing changes are preserved; item is available to be claimed on PR #197.",
         "changed_paths": [
           "src/util/ml/tensor.cjs",
           "src/util/ml/tensor.mjs",
@@ -1023,7 +1016,7 @@
       "id": "WEB-001",
       "title": "Serialize file-backed Storage persistence and expose flush",
       "priority": "P1",
-      "status": "claimed",
+      "status": "available",
       "depends_on": [],
       "scope": "Ensure file-backed Web Storage writes cannot overtake one another, expose a deterministic flush boundary, and surface asynchronous persistence failures.",
       "file_scope": [
@@ -1045,17 +1038,10 @@
         "Type declarations describe the persisted-storage and flush contracts accurately."
       ],
       "owner": "ChatGPT",
-      "lease": {
-        "session_id": "chatgpt-web001-20270101-1532",
-        "claimed_at": "2027-01-01T15:33:02.092Z",
-        "heartbeat_at": "2027-01-01T15:33:02.092Z",
-        "expires_at": "2027-01-01T17:02:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
-      },
+      "lease": null,
       "completion": null,
       "progress": {
-        "summary": "Implemented the first draft of serialized file-backed persistence: synchronous Storage mutations snapshot state into a single ordered write queue; flush() awaits queued writes and surfaces the first asynchronous write error; memory storage exposes a no-op flush(). Replaced timing-based polling in the persistence test with flush/read assertions and added write-failure recovery coverage.",
+        "summary": "Implemented the first draft of serialized file-backed persistence: synchronous Storage mutations snapshot state into a single ordered write queue; flush() awaits queued writes and surfaces the first asynchronous write error; memory storage exposes a no-op flush(). Replaced timing-based polling in the persistence test with flush/read assertions and added write-failure recovery coverage.\nLease reconciled: prior lease expired and referenced closed PR #196. Work and existing changes are preserved; item is available to be claimed on PR #197.",
         "changed_paths": [
           "src/web/storage-persist.js",
           "types/web.d.ts",
