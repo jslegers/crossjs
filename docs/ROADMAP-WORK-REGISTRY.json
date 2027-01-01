@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:37:00.000Z",
+  "updated_at": "2027-01-01T17:38:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -318,7 +318,7 @@
       "id": "GIS-001",
       "title": "Inventory GIS geometry and CRS capabilities against contracts",
       "priority": "P2",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
       "scope": "Inspect geodesy, projections, spatial indexes, glTF and tests for geometry/CRS primitives; map capabilities to GIS requirements without claiming LuciadRIA/Cesium parity.",
       "file_scope": [
@@ -327,15 +327,32 @@
         "src/util/io/gltf/**",
         "types/util-geodesy.d.ts",
         "types/util-spatial.d.ts",
-        "test/**"
+        "test/util/geodesy*",
+        "test/util/*tree*",
+        "test/util/io/gltf/**",
+        "docs/GIS-001-GEOMETRY-CRS-AUDIT.md",
+        "conformance/gis-001-geometry-crs-audit.json"
       ],
       "acceptance": [
         "Inventory is source/test-backed.",
         "Missing first-class geometry/CRS semantics are distinguished from absent implementation.",
         "No speculative public API is introduced."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-gis001-20270101-1738",
+        "claimed_at": "2027-01-01T17:38:00.000Z",
+        "heartbeat_at": "2027-01-01T17:38:00.000Z",
+        "expires_at": "2027-01-01T19:08:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197
+      },
+      "completion": null,
+      "progress": {
+        "summary": "Claimed the independent GIS-001 bottom-up audit after completing the dependency graph. Will inventory existing geometry/geodesy/spatial-index/glTF capabilities and tests, then map only evidenced behavior to the separate GIS target workflows; no broad compatibility claims or source relocation.",
+        "changed_paths": [],
+        "verification": "Pending source-backed inventory."
+      }
     },
     {
       "id": "GRAPH-001",
