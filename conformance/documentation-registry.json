@@ -787,17 +787,21 @@
         "conformance/earth/geometry-contracts.d.ts",
         "conformance/earth/geometry-decisions.json",
         "conformance/earth/contracts.mts",
-        "scripts/test-earth-typescript-contracts.cjs"
+        "scripts/test-earth-typescript-contracts.cjs",
+        "conformance/earth/discretization-contracts.d.ts",
+        "conformance/earth/discretization-decisions.json"
       ],
       "output_paths": [
         "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
-        "docs/EARTH-GEOMETRY-CONTRACTS.md"
+        "docs/EARTH-GEOMETRY-CONTRACTS.md",
+        "docs/EARTH-DISCRETIZATION-CONTRACTS.md"
       ],
       "generator": null,
       "validation": [
         "Documentation inventory coverage",
         "node scripts/test-earth-typescript-contracts.cjs",
-        "JSON parse validation for conformance/earth/*.json"
+        "JSON parse validation for conformance/earth/*.json",
+        "Strict TypeScript declaration and usage check for Earth discretization contracts"
       ],
       "update_trigger": "Review when Earth component boundaries, TypeScript contracts, accepted decisions or implementation status change."
     }
