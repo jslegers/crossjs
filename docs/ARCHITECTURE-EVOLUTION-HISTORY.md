@@ -111,31 +111,31 @@ Evidence: PR #197, conformance/architecture-migration-plan.json. Status: active 
 
 **superseded** — Organize shared capabilities into data/memory, numerical compute, ML interoperability and domain adapters, with vendor-neutral representations and explicit zero-copy conditions.
 
-Evidence: PR #137, PR #145, PR #147. Related decisions: DEC-ARCH-001.
+Evidence: PR #137, PR #145, PR #147, 775ffc03f4b1a3456b2103aef6def837e4cda130, 0a02b7cf88dd4a41e68feafc0d97db5af10a7261.
 
 ### HIST-DEC-009 — Zero-copy is an explicit per-operation guarantee
 
 **adopted** — Promise zero-copy only when dtype/layout, memory domain, mutability, ownership and lifetime actually permit sharing; make copies, transfers and readbacks explicit.
 
-Evidence: PR #137, PR #145, PR #155.
+Evidence: PR #137, PR #145, PR #155, 762c753922807fbf6adb35641882177503b150c9, 364083856c986d68accd1aba5c683e0b6aefba14.
 
 ### HIST-DEC-010 — Standards-derived ECMAScript and Web-platform inventories
 
 **adopted** — Maintain specification-to-implementation inventories tied to normative standards and external conformance suites such as Test262 and WPT.
 
-Evidence: PR #128, PR #129.
+Evidence: PR #128, PR #129, 803a681b0d1e0662ccfe2ce2d5d026e02e310a2b, c7949e4e0daebf1407525edcf813789bcb3d0a0a.
 
 ### HIST-DEC-011 — Native-first runtime facades and explicit unsupported operations
 
 **adopted** — Prefer native passthrough where the host provides the target API, with explicit portable facades and explicit unsupported operations where host behavior cannot be reproduced.
 
-Evidence: PR #129, PR #189.
+Evidence: PR #129, PR #189, e11270cdcb608d53c7ad3e99afed600bb10c1834, 765e42f5b377007c14edb50dba55d4311288f572.
 
 ### HIST-DEC-015 — Normative six-layer logical architecture; incremental physical migration
 
 **adopted** — Adopt the six-layer env → compat → foundation → domain → interoperability → ecosystems logical architecture plus a layerless shared root. The physical source-tree migration remains incremental and evidence-gated.
 
-Evidence: PR #197, conformance/architecture-migration-plan.json, docs/DECISION-LOG.json#DEC-ARCH-001. Related decisions: DEC-ARCH-001.
+Evidence: PR #197, conformance/architecture-migration-plan.json, docs/DECISION-LOG.json#DEC-ARCH-001, d2375f9d5208dfef1519674629c8774ac1793f85, c83df0d4146e9c38257bfd5f430b4020fbfd858d.
 
 ## Four-layer to layered transition
 
