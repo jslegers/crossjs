@@ -749,6 +749,27 @@
         "node scripts/docs/documentation-inventory.cjs --check"
       ],
       "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-REL-STATUS-001",
+      "title": "Roadmap-derived release version and maturity metadata",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/release-policy.json",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "output_paths": [
+        "package.json",
+        "package-lock.json",
+        "README.md"
+      ],
+      "generator": "scripts/update-release-status.cjs",
+      "validation": [
+        "npm run release:status:check",
+        "node --test test/scripts/update-release-status.test.cjs"
+      ],
+      "status": "generated_release_metadata",
+      "update_trigger": "Regenerate release metadata whenever the roadmap work registry, release policy, package version, or release-status README block changes."
     }
   ],
   "known_gaps": [],
