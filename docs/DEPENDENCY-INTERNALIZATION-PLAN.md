@@ -145,7 +145,7 @@ The provider packaging verifier is `scripts/verify-provider-packaging.cjs`. The 
 - The host Dawn binary exists, has the manifest-declared byte size and SHA-256, and is included in the package file list.
 - On Node 20+, the host WebRTC Node-API artifact exists, matches the manifest-declared size and SHA-256, and is included in the package file list.
 
-The verifier and CI wiring are committed, but acceptance requires a successful exact-head CI run. The manifests describe eight WebRTC targets and five Dawn targets; the current CI check verifies the host artifacts it downloads on the Linux Node matrix, not every platform artifact. Full matrix artifact presence/loadability and unsupported-platform absence behavior remain open.
+The verifier and CI wiring check that the Canvas binding configuration, native addon entrypoint and license are present; the WebRTC notice/upstream license/package metadata and Dawn Node adapter are present; and the downloaded host WebRTC/Dawn artifacts match manifest-declared byte size and SHA-256 and are in the package file list. Acceptance still requires a successful exact-head CI run. The manifests describe eight WebRTC targets and five Dawn targets; the current CI check verifies the host artifacts it downloads on the Linux Node matrix, not every platform artifact. Full matrix artifact presence/loadability and unsupported-platform absence behavior remain open.
 
 Node Canvas is different: its C++ Node-API addon links to system Cairo/Pango/FreeType/PNG and optional image/vector libraries. The packaging check must not imply that these system libraries are bundled or that every host can build the addon. Native ABI, build prerequisites, package inclusion and no-addon fallback behavior remain explicit acceptance evidence.
 
