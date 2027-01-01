@@ -384,7 +384,10 @@ async function main() {
     fs.writeFileSync(jsonPath, json); fs.writeFileSync(markdownPath, markdown);
   }
   console.log('Dependency graph: ' + graph.summary.files + ' files, ' + graph.summary.edges +
-    ' edges, ' + graph.summary.unresolvedSites + ' unresolved/computed sites, ' + graph.summary.cycles + ' cycles.');
+    ' edges, ' + graph.summary.unresolvedSites + ' unresolved/computed sites, ' + graph.summary.globPatterns +
+    ' glob patterns, ' + graph.summary.rootRelativeUrls + ' root-relative URLs, ' + graph.summary.cycles +
+    ' cycles (' + graph.summary.nonVendorCycles + ' non-vendor), ' + graph.summary.platformBoundaryCandidates +
+    ' platform-boundary candidates and ' + graph.summary.platformAdapterEdges + ' explicit adapter edges.');
 }
 if (require.main === module) main().catch(error => { console.error(error && error.stack || error); process.exitCode = 1; });
 module.exports = { trackedJavaScriptFiles, platformOf, isVendor, generatedMarker, resolveRelative,
