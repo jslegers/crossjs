@@ -72,6 +72,13 @@ function roleOf(file) {
   if (platform === 'tooling' || platform === 'test' || platform === 'conformance' || platform === 'benchmark' || platform === 'support') return platform;
   return file.startsWith('src/') ? 'runtime' : 'other';
 }
+function sourceRoleOf(file, generated = false) {
+  const role = roleOf(file);
+  if (role === 'vendor') return 'vendor-staging';
+  if (role === 'runtime' && generated) return 'generated-runtime';
+  if (role === 'tooling') return 'build-tooling';
+  return role;
+}
 function generatedMarker(source) { return /^\s*(?:\/\/|\/\*|\*)\s*GENERATED\b/m.test(source.slice(0, 1200)); }
 function packageName(specifier) {
   if (specifier.startsWith('@')) return specifier.split('/').slice(0, 2).join('/');
@@ -262,6 +269,7 @@ function classifySpecifier(from, specifier, files, packageJson, packageMetadata)
   if (specifier.startsWith('node:') || BUILTINS.has(specifier))
     return { target: null, status: 'builtin', category: 'builtin', external: true, platform: 'node' };
   const name = packageName(specifier);
+  if (packageJson.name && name === packageJson.name) return { target: null, status: 'package-self-reference', category: 'self-reference', external: false, package: name };
   const optional = Object.prototype.hasOwnProperty.call(packageJson.optionalDependencies || {}, name) ||
     packageJson.peerDependenciesMeta?.[name]?.optional === true;
   if (optional) return { target: null, status: 'optional-package', category: 'package', external: true, package: name };
@@ -275,8 +283,8 @@ function classifySpecifier(from, specifier, files, packageJson, packageMetadata)
 }
 function buildGraph({ files, allPaths = files, metafile, sources, packageJson, packageMetadata = new Map() }) {
   const fileSet = new Set(allPaths);
-  const nodes = files.map(file => ({ path: file, platform: platformOf(file), role: roleOf(file), vendor: isVendor(file),
-    generated: generatedMarker(sources.get(file) || '') || !!generatedOutputFor(file) }));
+  const nodes = files.map(file => { const generated = generatedMarker(sources.get(file) || '') || !!generatedOutputFor(file); return { path: file, platform: platformOf(file), role: roleOf(file), sourceRole: sourceRoleOf(file, generated), vendor: isVendor(file), generated }; });
+  const initialNodeByPath = new Map(nodes.map(node => [node.path, node]));
   const edges = [], unresolved = [], patterns = [], rootRelativeUrls = [];
   for (const [from, input] of Object.entries(metafile.inputs || {})) {
     const reExports = reExportSpecifiers(sources.get(from) || '');
@@ -284,9 +292,10 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
       const edgeKind = item.kind === 'import-statement' && reExports.has(item.path) ? 're-export' : item.kind;
       const result = classifySpecifier(from, item.path, fileSet, packageJson, packageMetadata);
       const edge = { from, specifier: item.path, kind: edgeKind, originalKind: edgeKind === item.kind ? undefined : item.kind, original: item.original || item.path,
-        status: result.status, category: result.category, to: result.target || undefined,
+        status: result.status, category: result.category, external: result.external === true, to: result.target || undefined,
         generator: result.generator, package: result.package, platform: result.platform,
-        fromPlatform: platformOf(from), fromRole: roleOf(from), toPlatform: result.target ? platformOf(result.target) : result.platform,
+        fromPlatform: platformOf(from), fromRole: roleOf(from), fromSourceRole: sourceRoleOf(from, initialNodeByPath.get(from)?.generated === true),
+        fromGenerated: initialNodeByPath.get(from)?.generated === true, toPlatform: result.target ? platformOf(result.target) : result.platform,
         optional: result.status === 'optional-package',
         vendorBoundary: isVendor(from) || (result.target ? isVendor(result.target) : false),
         generatedBoundary: nodes.find(node => node.path === from)?.generated === true ||
@@ -300,7 +309,7 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
   }
   for (const file of files) unresolved.push(...computedLoadSites(sources.get(file) || '', file));
   for (const edge of edges) if (edge.to && !nodes.some(node => node.path === edge.to)) {
-    nodes.push({ path: edge.to, platform: platformOf(edge.to), role: 'generated-output', vendor: isVendor(edge.to), generated: true, generator: edge.generator });
+    nodes.push({ path: edge.to, platform: platformOf(edge.to), role: 'generated-output', sourceRole: sourceRoleOf(edge.to, true), vendor: isVendor(edge.to), generated: true, generator: edge.generator });
   }
   const localEdges = edges.filter(edge => edge.to);
   const nodePaths = nodes.map(node => node.path);
@@ -308,9 +317,29 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
   const cycles = stronglyConnectedComponents(nodePaths, localEdges).map(component => ({
     members: component,
     vendorOnly: component.every(member => nodeByPath.get(member)?.vendor === true),
+    ownership: component.every(member => nodeByPath.get(member)?.vendor === true) ? 'vendor-only' : component.some(member => nodeByPath.get(member)?.vendor === true) ? 'mixed-vendor-and-crossjs' : 'crossjs-owned',
     internalEdges: localEdges.filter(edge => component.includes(edge.from) && component.includes(edge.to))
       .map(edge => ({ from: edge.from, to: edge.to, kind: edge.kind }))
   }));
+  const externalPackageEdges = edges.filter(edge => edge.category === 'package' && edge.external);
+  const packageSelfReferences = edges.filter(edge => edge.status === 'package-self-reference');
+  const builtinEdges = edges.filter(edge => edge.category === 'builtin');
+  const runtimeExternalPackageEdges = externalPackageEdges.filter(edge => ['runtime','generated-runtime'].includes(edge.fromSourceRole));
+  const runtimeDevDependencyLeakCandidates = runtimeExternalPackageEdges.filter(edge => edge.status === 'dev-dependency');
+  const runtimeOptionalDependencyEdges = runtimeExternalPackageEdges.filter(edge => edge.status === 'optional-package');
+  const countBy = (items, key) => Object.fromEntries([...items.reduce((counts, item) => {
+    const value = item[key] || 'unknown'; counts.set(value, (counts.get(value) || 0) + 1); return counts;
+  }, new Map())].sort((a,b)=>a[0].localeCompare(b[0])));
+  const externalPackageSummary = {
+    bySourceRole: countBy(externalPackageEdges, 'fromSourceRole'),
+    byStatus: countBy(externalPackageEdges, 'status'),
+    uniquePackageNames: [...new Set(externalPackageEdges.map(edge => edge.package).filter(Boolean))].sort(),
+    runtimeEdgeCount: runtimeExternalPackageEdges.length,
+    runtimeDevDependencyLeakCandidates: runtimeDevDependencyLeakCandidates.length,
+    runtimeOptionalDependencyEdges: runtimeOptionalDependencyEdges.length,
+    packageSelfReferenceEdges: packageSelfReferences.length,
+    builtinEdges: builtinEdges.length
+  };
   const platformBoundaryCandidates = edges.filter(edge => edge.fromRole === 'runtime' && !edge.vendorBoundary &&
     ((edge.fromPlatform === 'web' && edge.toPlatform === 'node') ||
       (edge.fromPlatform === 'ecmascript' && ['node', 'web'].includes(edge.toPlatform)) ||
@@ -331,6 +360,8 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
   return { schemaVersion: 1,
     scope: 'all tracked JavaScript modules (.js, .cjs, .mjs), with all tracked files used for relative target resolution',
     files: nodes.sort((a, b) => a.path.localeCompare(b.path)), edges, unresolved, patterns, rootRelativeUrls, cycles,
+    externalPackageEdges, externalPackageSummary, packageSelfReferences, builtinEdges,
+    runtimeDevDependencyLeakCandidates, runtimeOptionalDependencyEdges,
     platformBoundaryCandidates, platformAdapterEdges,
     summary: { files: nodes.length, edges: edges.length,
       staticImports: edges.filter(edge => edge.kind === 'import-statement').length,
@@ -343,6 +374,14 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
       templateLoaderReviewSites: unresolved.filter(item => item.kind === 'template-expression-review').length,
       globPatterns: patterns.length, rootRelativeUrls: rootRelativeUrls.length,
       cycles: cycles.length, nonVendorCycles: cycles.filter(item => !item.vendorOnly).length,
+      vendorOnlyCycles: cycles.filter(item => item.ownership === 'vendor-only').length,
+      mixedVendorCycles: cycles.filter(item => item.ownership === 'mixed-vendor-and-crossjs').length,
+      crossjsOwnedCycles: cycles.filter(item => item.ownership === 'crossjs-owned').length,
+      externalPackageEdges: externalPackageEdges.length, uniqueExternalPackages: externalPackageSummary.uniquePackageNames.length,
+      runtimeExternalPackageEdges: runtimeExternalPackageEdges.length,
+      runtimeDevDependencyLeakCandidates: runtimeDevDependencyLeakCandidates.length,
+      runtimeOptionalDependencyEdges: runtimeOptionalDependencyEdges.length,
+      packageSelfReferenceEdges: packageSelfReferences.length, builtinEdges: builtinEdges.length,
       platformBoundaryCandidates: platformBoundaryCandidates.length, platformAdapterEdges: platformAdapterEdges.length,
       generatedFiles: nodes.filter(node => node.generated).length, vendorFiles: nodes.filter(node => node.vendor).length } };
 }
@@ -376,6 +415,14 @@ function renderMarkdown(graph) {
     '', '## Root-relative browser URLs', '',
     ...(graph.rootRelativeUrls.length ? graph.rootRelativeUrls.map(item => '- ' + BT + item.from + BT + ' — ' + BT + item.kind + BT + ' ' + BT + item.specifier + BT)
       : ['- None detected.']),
+    '', '## External package imports by source role', '',
+    ...Object.entries(graph.externalPackageSummary.bySourceRole).map(([role, count]) => '- ' + role + ': ' + count + ' import edge(s)'),
+    '- Unique external package names: ' + graph.externalPackageSummary.uniquePackageNames.length,
+    '- Runtime/generated-runtime package edges: ' + graph.externalPackageSummary.runtimeEdgeCount,
+    '- Runtime devDependency leak candidates: ' + graph.externalPackageSummary.runtimeDevDependencyLeakCandidates,
+    '- Runtime optional-package edges: ' + graph.externalPackageSummary.runtimeOptionalDependencyEdges,
+    '- Package self-references (excluded from external package counts): ' + graph.externalPackageSummary.packageSelfReferenceEdges,
+    '- Node builtin edges (reported separately): ' + graph.externalPackageSummary.builtinEdges,
     '', '## Strongly connected components', '',
     ...(graph.cycles.length ? graph.cycles.map((item, index) => (index + 1) + '. ' +
       (item.vendorOnly ? '**vendor-only:** ' : '**contains CrossJS-owned modules:** ') +
