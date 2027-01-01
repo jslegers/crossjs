@@ -268,7 +268,7 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
         optional: result.status === 'optional-package',
         vendorBoundary: isVendor(from) || (result.target ? isVendor(result.target) : false),
         generatedBoundary: nodes.find(node => node.path === from)?.generated === true ||
-          (result.target ? generatedMarker(sources.get(result.target) || '') || GENERATED_TARGETS.has(result.target) : result.status === 'generated-target') };
+          (result.target ? generatedMarker(sources.get(result.target) || '') || !!generatedOutputFor(result.target) : result.status === 'generated-target') };
       edges.push(edge);
       if (result.status.startsWith('unresolved')) unresolved.push({ from, specifier: item.path, kind: item.kind,
         status: result.status, attempted: result.attempted });
@@ -301,6 +301,10 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
   edges.sort((a, b) => a.from.localeCompare(b.from) || a.specifier.localeCompare(b.specifier) || a.kind.localeCompare(b.kind));
   unresolved.sort((a, b) => a.from.localeCompare(b.from) || (a.line || 0) - (b.line || 0) ||
     String(a.specifier || '').localeCompare(String(b.specifier || '')));
+  patterns.sort((a, b) => a.from.localeCompare(b.from) || a.specifier.localeCompare(b.specifier));
+  rootRelativeUrls.sort((a, b) => a.from.localeCompare(b.from) || a.specifier.localeCompare(b.specifier));
+  platformBoundaryCandidates.sort((a, b) => a.from.localeCompare(b.from) || String(a.specifier).localeCompare(String(b.specifier)));
+  platformAdapterEdges.sort((a, b) => a.from.localeCompare(b.from) || String(a.specifier).localeCompare(String(b.specifier)));
   return { schemaVersion: 1,
     scope: 'all tracked JavaScript modules (.js, .cjs, .mjs), with all tracked files used for relative target resolution',
     files: nodes.sort((a, b) => a.path.localeCompare(b.path)), edges, unresolved, patterns, rootRelativeUrls, cycles,
