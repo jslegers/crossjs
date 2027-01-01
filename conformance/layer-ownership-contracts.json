@@ -672,7 +672,7 @@
   "current_evidence_and_gaps": [
     {
       "evidence": "ARCH-MIG-001 report-only artifact (workflow run 53177710322; artifact 18416654007)",
-      "observation": "904 runtime/native files; 494 provisionally classified; 406 unclassified; 629 dependency edges involving unclassified modules; 7 vendor-only cycles; 101 unresolved loader sites; 1 manually confirmed computed Undici-to-vendor boundary. The report is non-enforcing; zero upward/shared violations apply only to the classified graph and are not a full compliance claim."
+      "observation": "904 runtime/native files; 494 provisionally classified; 406 unclassified; 629 dependency edges involving unclassified modules; 7 vendor-only cycles; 101 unresolved loader sites; 1 computed Undici-to-vendor loader mapping. The report is non-enforcing; zero upward/shared violations apply only to the classified graph and are not a full compliance claim."
     },
     {
       "evidence": "GIS-001",
@@ -692,11 +692,19 @@
     },
     {
       "evidence": "npm pack dry-run artifact 18415980721 (workflow run 53174446019)",
-      "observation": "A non-publishing npm pack dry-run includes 328 files under vendor/ and 83 files under src/util/io/gltf/upstream/. Package inclusion is distinct from runtime reachability, but the normative policy forbids vendor staging in published artifacts."
+      "observation": "The non-publishing npm pack dry-run included 328 files under the root vendor/ tree and 83 files under src/util/io/gltf/upstream/ in a 1,602-file package set. Root vendor staging is forbidden from published artifacts. The glTF upstream subtree is under src and currently supplies public declaration types, so it needs provenance/type/runtime classification before any exclusion; package inclusion alone does not prove runtime reachability."
     },
     {
       "evidence": "Manual source review of src/web/http-adapters.js; architecture audit loader finding",
-      "observation": "src/web/http-adapters.js contains a computed loader into vendor/node_modules/undici/index.js; this is manually confirmed as a runtime-boundary candidate and must be removed or internalized before production qualification."
+      "observation": "src/web/http-adapters.js contains a computed loader expression that maps to vendor/node_modules/undici/index.js, but that target is absent from the tracked vendor tree and is not declared in vendor/package.json or its lockfile. Treat this as unresolved runtime resolution and a likely broken/fallback path, not a confirmed loadable Undici dependency; verify with a clean package install/pack and no-native-Fetch fallback test."
+    },
+    {
+      "evidence": "GRAPH-001 JavaScript source-role baseline",
+      "observation": "1,281 tracked JavaScript modules partitioned into 449 runtime, 92 generated-runtime, 444 vendor-staging, 178 test, 49 build-tooling, 28 example, 18 conformance, 9 package-entry, 8 benchmark and 6 support/other. This is a JS-only role inventory, not a six-layer ownership map and not the same scope as ARCH-MIG-001's runtime/native file count."
+    },
+    {
+      "evidence": "ARCH-MIG-002 module-level samples (in progress)",
+      "observation": "Representative Node, Web and ECMAScript samples distinguish compat facades from env host providers; src/util samples identify mixed ownership in array, Column/ValueColumn and ComputeRegistry. CJS/ESM/generated siblings and full native/TypeScript provenance remain incomplete; no source relocation is authorized."
     }
   ],
   "open_middle_layer_questions": [
