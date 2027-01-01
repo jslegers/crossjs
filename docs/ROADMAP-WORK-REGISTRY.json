@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:38:00.000Z",
+  "updated_at": "2027-01-01T17:47:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -318,7 +318,7 @@
       "id": "GIS-001",
       "title": "Inventory GIS geometry and CRS capabilities against contracts",
       "priority": "P2",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Inspect geodesy, projections, spatial indexes, glTF and tests for geometry/CRS primitives; map capabilities to GIS requirements without claiming LuciadRIA/Cesium parity.",
       "file_scope": [
@@ -338,20 +338,26 @@
         "Missing first-class geometry/CRS semantics are distinguished from absent implementation.",
         "No speculative public API is introduced."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-gis001-20270101-1738",
-        "claimed_at": "2027-01-01T17:38:00.000Z",
-        "heartbeat_at": "2027-01-01T17:38:00.000Z",
-        "expires_at": "2027-01-01T19:08:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
+      "lease": null,
+      "completion": {
+        "commit_sha": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "verified_on": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53174937876",
+        "result": "Completed an evidence-backed audit of geodesy/CRS, 2D spatial indexes and the internalized glTF/Cesium helper subset. Added machine-readable and human-readable reports, a test validating evidence paths and case counts, and documentation registry ownership. Captures 53 existing test cases and explicit capability gaps; no source relocation or broad GIS parity claim."
       },
-      "completion": null,
       "progress": {
-        "summary": "Claimed the independent GIS-001 bottom-up audit after completing the dependency graph. Will inventory existing geometry/geodesy/spatial-index/glTF capabilities and tests, then map only evidenced behavior to the separate GIS target workflows; no broad compatibility claims or source relocation.",
-        "changed_paths": [],
-        "verification": "Pending source-backed inventory."
+        "summary": "Completed GIS-001. Current geodesy supports geographic↔geocentric conversion and a small projection set, not a general CRS operation engine; RTree/Quadtree/PackedRTree are 2D CRS-agnostic planar indexes; glTF is a parsing/helper subset rather than full CesiumJS/3D Tiles. Added contract questions and proposed layer ownership. The package dry-run confirms 83 upstream glTF files are included, and the public declarations depend on the upstream SchemaTypes subtree.",
+        "changed_paths": [
+          "conformance/gis-001-geometry-crs-audit.json",
+          "docs/GIS-001-GEOMETRY-CRS-AUDIT.md",
+          "test/scripts/gis-geometry-audit.test.cjs",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md"
+        ],
+        "verification": "GIS-001 audit evidence test passed as part of Documentation architecture integrity workflow run 53174937876 on exact head b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81. The test verifies all referenced evidence files exist and the 53-case total reconciles."
       }
     },
     {
@@ -379,10 +385,10 @@
       ],
       "lease": null,
       "completion": {
-        "commit_sha": "464cf5db1834005dc518bcc69c42ef98b7fc5ed5",
-        "verified_on": "464cf5db1834005dc518bcc69c42ef98b7fc5ed5",
-        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53173694615",
-        "result": "Completed a deterministic tracked-file JavaScript dependency graph with static imports, re-exports, literal dynamic loads, computed loader sites, generated targets, vendor/platform roles, source-role-aware package import classification, Node builtins, package self-references, bundler runtime helpers, explicit build-time aliases, package candidates by role, and SCC ownership categories. Focused graph tests passed and the generated JSON/Markdown report was published as a CI artifact. The report contains 1,279 JS modules and 3,227 edges; 101 unresolved/computed sites remain explicitly reported, not guessed."
+        "commit_sha": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "verified_on": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53174937876",
+        "result": "Completed a deterministic tracked-file JavaScript dependency graph with source-role-aware package import classification, builtins, self-references, bundler runtime helpers, explicit build-time aliases, runtime-only package candidates, and cycle ownership categories. The latest artifact records 1,281 JS modules, 3,232 edges, 101 unresolved sites (81 computed), 7 vendor-only cycles, 0 statically resolved runtime external-package edges, and 1 separately classified manually confirmed computed Undici loader into vendor staging. Focused graph tests passed and the report was published as a CI artifact."
       },
       "progress": {
         "summary": "Completed the tracked-file graph generator and report. Source roles are separated (runtime, generated-runtime, build-tooling, test, conformance, vendor-staging, etc.). Node builtins and esbuild '<runtime>' helpers are not counted as external packages; package self-references are separate; the 17 @cesium/core imports in the upstream glTF source are mapped to the existing build-time alias in scripts/build-gltf.mjs. External package counts are split by source role and runtime-only unique packages. Cycles are categorized as vendor-only, mixed or CrossJS-owned.",
@@ -392,7 +398,7 @@
           ".github/workflows/documentation-governance.yml",
           "docs/SOURCE-LAYOUT.md"
         ],
-        "verification": "Documentation architecture integrity workflow run 53173694615 passed documentation registry/inventory checks, compatibility-target tests, dependency-graph tests and dependency graph generation/publication on exact head 464cf5db1834005dc518bcc69c42ef98b7fc5ed5. Artifact 18414084179 contains the generated JSON and Markdown graph.",
+        "verification": "Documentation architecture integrity workflow run 53174937876 passed on exact head b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81, including graph tests, graph generation and artifact publication. Latest graph artifact is from this run.",
         "remaining": [
           "Run and inspect the first generated graph artifact; verify esbuild metafile behavior and file coverage.",
           "Resolve or explicitly classify every unresolved relative/generated edge and computed loader site.",
@@ -1589,12 +1595,12 @@
           "docs/DOCUMENTATION-INVENTORY.md",
           ".github/workflows/documentation-governance.yml"
         ],
-        "verification": "Passed Documentation architecture integrity workflow run 53172685789 on exact head 2e2d1e7e10b6545711a73d4a254f28ad71e1cbaf: registry/generated-publication validation, repository-wide inventory check and both focused test files."
+        "verification": "Documentation architecture integrity workflow run 53174937876 passed on exact head b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81, including registry/generated publication, repository-wide inventory, target and graph tests, graph generation and package-content audit."
       },
       "completion": {
         "commit_sha": "2e2d1e7e10b6545711a73d4a254f28ad71e1cbaf",
-        "verified_on": "2e2d1e7e10b6545711a73d4a254f28ad71e1cbaf",
-        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53172685789",
+        "verified_on": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53174937876",
         "result": "First hardening draft complete. Recursive glob/path validation, authority/status consistency, generator existence and output ownership checks are implemented with negative tests. The repository documentation inventory is synchronized at 195 candidates, 178 owned, 17 explicitly excluded and zero unowned. Documentation governance CI passed. This is a validated first draft; broader source-comment/API-documentation coverage and conversion of manual JSON/Markdown pairs remain separate work."
       }
     },
@@ -1631,12 +1637,12 @@
           "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
           ".github/workflows/documentation-governance.yml"
         ],
-        "verification": "Documentation architecture integrity workflow run 53173044895 passed on exact head 8d9e8d1bcd1f0415d64510d538deec8ca20df92b, including registry validation, repository-wide documentation inventory freshness, documentation tests and the new compatibility-target profile tests."
+        "verification": "Compatibility target profile tests passed as part of Documentation architecture integrity workflow run 53174937876 on exact head b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81."
       },
       "completion": {
         "commit_sha": "8d9e8d1bcd1f0415d64510d538deec8ca20df92b",
-        "verified_on": "8d9e8d1bcd1f0415d64510d538deec8ca20df92b",
-        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53173044895",
+        "verified_on": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53174937876",
         "result": "Added 20 bounded compatibility profiles and expanded the ecosystem landscape to 15 categories. LuciadFusion and LuciadLightspeed are distinct server and desktop profiles; SciPy is scoped to six named submodules; TensorFlow, Keras and JAX remain separate; Shapely, Rasterio, xarray, DuckDB, deck.gl, Turf.js and D3-geo are explicit; Julia/R/Rust/C++/Java profiles are framed as interoperability/reference work. Added product-specific geospatial and overall strategy documentation. Unique-ID/metadata/scope tests and documentation governance CI passed. No parity or popularity ranking is asserted."
       }
     }
