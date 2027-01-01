@@ -435,6 +435,79 @@
         "GeoJSON versus ESRI/vendor formats",
         "geometry buffers and device resources"
       ]
+    },
+    {
+      "id": "rapidsai-node",
+      "name": "RAPIDS.ai Node (node-rapids)",
+      "category": "gpu-data-science-and-geospatial",
+      "reference": "https://github.com/rapidsai/node",
+      "focus": [
+        "GPU-accelerated columnar data and dataframe workflows via cuDF",
+        "GPU memory/resource management via RMM",
+        "machine-learning and graph analytics via cuML and cuGraph",
+        "geospatial analytics via cuSpatial",
+        "CUDA device integration and GPU/CPU data interchange",
+        "Node/Electron visualization and WebGL/deck.gl integration"
+      ],
+      "interoperability": [
+        "crossjs-array-table-interoperability",
+        "tensor-and-device-memory-interoperability",
+        "geospatial-geometry-and-crs-interoperability",
+        "gpu-provider-adapter",
+        "columnar-arrow-interchange"
+      ],
+      "maturity": "candidate",
+      "runtimePolicy": "Treat node-rapids as an optional NVIDIA/CUDA ecosystem adapter and differential API/workflow target. CrossJS core remains vendor-neutral; CUDA, RAPIDS native libraries and their N-API bindings must be optional env providers. Reuse/port TypeScript and JavaScript portions only after dependency, provenance, generated-code and license review; do not assume C++/CUDA internals can be ported to JavaScript.",
+      "criticalBoundaries": [
+        "cuDF/cuSpatial data and geometry semantics versus CrossJS-owned Table/NDArray/geometry contracts",
+        "device memory allocation, allocator lifetime, ownership and deallocation",
+        "CPU/GPU transfer, zero-copy and Arrow/DLPack/buffer interoperability",
+        "CUDA streams, synchronization, asynchronous errors and device context lifetime",
+        "dtype, null/NaN, categorical and nested column semantics",
+        "RAPIDS release, CUDA toolkit, driver, GPU architecture, N-API and OS compatibility matrix",
+        "partial binding coverage documented in BINDINGS.md; no assumption of complete upstream API parity",
+        "native dependency installation and Docker-based distribution constraints"
+      ],
+      "validation": "Pinned RAPIDS/node commit and version matrix; BINDINGS.md API coverage map; differential tests for selected cuDF/cuSpatial workflows; optional GPU integration jobs gated on compatible CUDA hardware.",
+      "testedSurface": [
+        "Profiled as an ecosystem-level integration and differential target only; no CrossJS RAPIDS adapter or conformance tests are claimed yet."
+      ]
+    },
+    {
+      "id": "pvtsutils",
+      "name": "Peculiar Ventures TypeScript Utilities (@peculiar/utils; formerly pvtsutils)",
+      "category": "cross-cutting-byte-encoding-and-utility-primitives",
+      "reference": "https://github.com/PeculiarVentures/pvtsutils",
+      "focus": [
+        "byte-sequence search, comparison, concatenation and slicing",
+        "base64, base64url, hex, UTF-8, UTF-16 and binary encodings",
+        "signed/unsigned integer byte codecs and BigInt handling",
+        "extensible converter registry and transcoding",
+        "generic PEM encoding/decoding and formatting",
+        "legacy pvtsutils Convert API compatibility"
+      ],
+      "interoperability": [
+        "shared-byte-primitives",
+        "foundation-integer-and-buffer-interoperability",
+        "interoperability-codec-adapters",
+        "legacy-javascript-library-compatibility"
+      ],
+      "maturity": "candidate",
+      "runtimePolicy": "Use the current @peculiar/utils API (repository formerly pvtsutils) as a focused behavior/reference target for reusable primitives. Candidate helpers may be independently implemented or selectively ported under MIT with attribution; assign each primitive to shared, foundation or interoperability according to semantics rather than importing the package wholesale. Do not make its Node engine or ESM packaging requirements CrossJS-wide requirements.",
+      "criticalBoundaries": [
+        "byte indexing, offsets, aliasing, copying and typed-array view semantics",
+        "base64/base64url padding, malformed-input and canonicalization behavior",
+        "hex parser accepted syntax, formatting options and normalization",
+        "UTF encoding replacement/error behavior and runtime TextEncoder/TextDecoder assumptions",
+        "signed/unsigned integer endianness, width, two's-complement and safe-number/BigInt boundaries",
+        "converter registry precedence, custom converter registration and error behavior",
+        "PEM labels, whitespace, line wrapping and generic parsing scope",
+        "v4 ESM-only package exports and Node.js engine floor versus CrossJS CJS/browser support requirements"
+      ],
+      "validation": "Pin @peculiar/utils 4.2.0 and repository commit; build focused golden fixtures and differential tests per helper family; retain license notices for any ported source.",
+      "testedSurface": [
+        "Profiled as a primitive behavior and selective source-reuse candidate only; no CrossJS port or conformance tests are claimed yet."
+      ]
     }
   ],
   "crossEcosystemContracts": [
