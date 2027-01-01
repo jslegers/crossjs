@@ -31,6 +31,17 @@ function verifySha256(relativePath, expectedSize, expectedSha256) {
   if (packedFile.size !== bytes.length) throw new Error('Packed provider artifact size mismatch: ' + relativePath);
 }
 
+const forbiddenStagingPrefixes = [
+  'vendor/node_modules/@webqit/realdom/',
+  'vendor/node_modules/@webqit/observer/',
+  'vendor/node_modules/@webqit/util/'
+];
+for (const filePath of packed.keys()) {
+  if (forbiddenStagingPrefixes.some(prefix => filePath.startsWith(prefix))) {
+    throw new Error('Development-only RealDOM staging package leaked into the published tarball: ' + filePath);
+  }
+}
+
 for (const file of [
   'src/web/vendor/@webqit/realdom/src/index.js',
   'src/web/vendor/@webqit/realdom/LICENSE',
