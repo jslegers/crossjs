@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { deriveRelease, updateReadme } = require('../../scripts/update-release-status.cjs');
+const { deriveRelease, updateReadme, updateVersionSource } = require('../../scripts/update-release-status.cjs');
 
 function roadmap(items) {
   return { status_values: ['available', 'claimed', 'blocked', 'done'],
@@ -106,4 +106,13 @@ test('README status replacement requires exactly one marker pair', () => {
 test('unknown roadmap statuses and duplicate milestone IDs are rejected', () => {
   assert.throws(() => deriveRelease(policy(), roadmap([{ id: 'X', status: 'pending' }])), /Invalid roadmap/);
   assert.throws(() => deriveRelease(policy(), roadmap([{ id: 'X' }, { id: 'X' }])), /unique/);
+});
+
+test('release status keeps CommonJS and ESM package entry versions synchronized', () => {
+  assert.equal(updateVersionSource("var version = '1.0.0-rc.21';", '0.1.0-0.dev.0', 'cjs'),
+    "var version = '0.1.0-0.dev.0';");
+  assert.equal(updateVersionSource("export const version = '1.0.0-rc.21';", '0.1.0-0.dev.0', 'esm'),
+    "export const version = '0.1.0-0.dev.0';");
+  assert.throws(() => updateVersionSource("var version = 'old'; var version = 'older';", '0.1.0', 'cjs'),
+    /exactly one/);
 });
