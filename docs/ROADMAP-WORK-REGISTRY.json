@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:32:08.599Z",
+  "updated_at": "2027-01-01T21:47:11.722Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2670,6 +2670,41 @@
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
         "verification": "Documentation-only research; no runtime changes or dependency additions."
+      }
+    },
+    {
+      "id": "ECO-INTEROP-001",
+      "title": "Normalize ecosystem interoperability classification vocabulary",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Keep interoperability profile classifications within the canonical vocabulary while preserving profile-specific capability detail and keeping maturity states independent.",
+      "file_scope": [
+        "conformance/interoperability-ecosystems.json",
+        "test/util/interoperability-ecosystems.test.mjs",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "All ecosystem interoperability classifications use the four canonical values validated by the interoperability matrix test.",
+        "RAPIDS.ai Node remains a candidate and its optional GPU-provider and memory/data interoperability are represented by canonical classifications.",
+        "Peculiar Ventures TypeScript Utilities uses canonical classifications while preserving its detailed primitive focus and boundaries.",
+        "The candidate maturity state is accepted independently from interoperability classification.",
+        "The decision and motivation are recorded in Markdown and JSON."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-eco-interop-20270101",
+        "claimed_at": "2027-01-01T21:47:11.722Z",
+        "heartbeat_at": "2027-01-01T21:47:11.722Z",
+        "expires_at": "2027-01-01T22:17:11.726Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 202
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Normalized the RAPIDS and pvtsutils profile classification values and recorded DEC-INTEROP-001. Focused matrix and full Node validation are pending."
       }
     }
   ]
