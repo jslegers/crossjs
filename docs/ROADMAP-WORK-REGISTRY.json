@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:02:00.000Z",
+  "updated_at": "2027-01-01T21:05:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -675,8 +675,8 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-qa001-resume-20270101-2028",
         "claimed_at": "2027-01-01T20:28:00.000Z",
-        "heartbeat_at": "2027-01-01T21:02:00.000Z",
-        "expires_at": "2027-01-01T22:32:00.000Z",
+        "heartbeat_at": "2027-01-01T21:05:00.000Z",
+        "expires_at": "2027-01-01T22:35:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
@@ -718,7 +718,8 @@
           "The associated push API accuracy run 53198255389 failed at 'Generate and verify API documentation before validation'; npm run test:api and public API traceability were skipped. Browser API parity (WebKit, Firefox and Chromium) jobs passed. This is an independent documentation/API-generation gate failure, not evidence about the focused utility test.",
           "PR CI run 53198260627 for fd68a1d1ac1889495685e2db654c7c0b55877563 used base 9da03de46fd0f42472e78da33de65b70e48383d2 and therefore evaluated a cumulative broad diff, not the one-file push. Its impact-plan job passed, documentation failed at generated source/API documentation verification, and focused-node was skipped; the remaining broad jobs were cancelled. Do not treat this PR run as a focused-matrix attempt.",
           "Run 53198260627 generated and validated the dependency graph, passed all 42 impact-planner tests with zero skips, and passed the historical replay step. Artifact ci-impact-plan-53198260627 (artifact 18424188141) contains a passing five-entry replay report: F-ARCH-017-018, F-ARCH-020-021, QA-001 v1, QA-001 v2, and isolated utility-test series 17de30a. Every entry reports passed=true, with no missing selected jobs, no omitted failed jobs, and no problems.",
-          "Historical replay qualification is now five cases, including the successful isolated utility-test evidence from commit 17de30ad277afd6b10068e2df880fd2e9ac120e1 / base b93966b46d0e7a5a96d4a2e0f43459bd6b2b4cf3 / full CI run 53008726986. This does not substitute for the still-required focused-node execution on the current workflow."
+          "Historical replay qualification is now five cases, including the successful isolated utility-test evidence from commit 17de30ad277afd6b10068e2df880fd2e9ac120e1 / base b93966b46d0e7a5a96d4a2e0f43459bd6b2b4cf3 / full CI run 53008726986. This does not substitute for the still-required focused-node execution on the current workflow.",
+          "Re-qualified all five historical replay manifest entries against their exact expected commit SHAs and workflow run IDs. fetch_commit_workflow_runs returned each expected run for its recorded head; fetch_workflow_run_jobs confirmed every required job completed successfully for runs 53037867988, 53040353458, 53043003113, 53043579969 and 53008726986. The first four include the full matrix plus report and ledger publication; the isolated utility-test historical run 53008726986 includes documentation, Node 18/20/22/24, all browser engines, Arrow JS, PyArrow, Transformers.js, alternate runtimes and Cloudflare Worker, all successful."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
@@ -736,7 +737,7 @@
           "conformance/documentation-inventory.json",
           "test/util/primitives.test.mjs"
         ],
-        "verification": "Run 53198260627 on exact PR head fd68a1d1ac1889495685e2db654c7c0b55877563: dependency graph generation passed; all 42 impact-planner tests passed (0 skipped); five historical replay entries passed; artifact ci-impact-plan-53198260627 (18424188141) published. The PR documentation job failed at generated source/API documentation verification and focused-node was skipped because this was a cumulative PR diff. Push CI run 53198255381 for the isolated utility-test commit was cancelled before job creation (jobs=[]); no focused Node 18/20/22/24 result. Push API accuracy run 53198255389 failed at documentation generation; test:api and API traceability skipped; WebKit/Firefox/Chromium browser API parity jobs passed.",
+        "verification": "Run 53198260627 on exact PR head fd68a1d1ac1889495685e2db654c7c0b55877563: dependency graph generation passed; all 42 impact-planner tests passed (0 skipped); five historical replay entries passed; artifact ci-impact-plan-53198260627 (18424188141) published. The PR documentation job failed at generated source/API documentation verification and focused-node was skipped because this was a cumulative PR diff. Push CI run 53198255381 for the isolated utility-test commit was cancelled before job creation (jobs=[]); no focused Node 18/20/22/24 result. Push API accuracy run 53198255389 failed at documentation generation; test:api and API traceability skipped; WebKit/Firefox/Chromium browser API parity jobs passed. Independent replay-evidence recheck: all five manifest head SHAs resolve to the recorded expected workflow runs, and every observed job in each run completed with conclusion=success; no missing or failed job evidence found.",
         "remaining": [
           "Obtain a genuine push event whose changed-file diff is exactly one eligible test/util/*.test.cjs or *.test.mjs path, and verify focused-node runs independently of documentation status with Node 18/20/22/24 results.",
           "Keep historical replay qualification expanding against exact successful full-CI evidence; retain the five currently passing cases and add cases only when parent/head and observed CI job evidence are verified.",
