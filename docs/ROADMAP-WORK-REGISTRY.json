@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:47:00.000Z",
+  "updated_at": "2027-01-01T17:48:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -286,10 +286,13 @@
       ],
       "scope": "Map Table, Series and TableIndex behavior to pandas/Polars concepts; audit alignment, duplicate labels, categorical and hierarchical index gaps.",
       "file_scope": [
-        "src/util/table.*",
-        "src/util/series.*",
-        "types/util*.d.ts",
-        "test/util/**",
+        "src/util/table.cjs",
+        "src/util/table.mjs",
+        "src/util/series.cjs",
+        "src/util/series.mjs",
+        "types/util.d.ts",
+        "test/util/series.test.mjs",
+        "test/util/storage-column.test.mjs",
         "docs/DF-001-DATAFRAME-SERIES-INDEX-AUDIT.md",
         "conformance/df-001-dataframe-series-index-audit.json"
       ],
@@ -299,17 +302,18 @@
         "No broad pandas/Polars parity claim."
       ],
       "lease": {
-        "session_id": "chatgpt-df001-20270101-1540",
-        "claimed_at": "2027-01-01T15:40:00.000Z",
-        "heartbeat_at": "2027-01-01T15:40:00.000Z",
-        "expires_at": "2027-01-01T17:10:00.000Z",
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-df001-reclaim-20270101-1748",
+        "claimed_at": "2027-01-01T17:48:00.000Z",
+        "heartbeat_at": "2027-01-01T17:48:00.000Z",
+        "expires_at": "2027-01-01T19:18:00.000Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 196
+        "pr": 197
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Beginning source-backed inventory of Table, Series and TableIndex semantics, including alignment, duplicate labels, index operations, categorical/hierarchical gaps and compatibility mapping to pandas/Polars. Will add ESM/CJS tests for any behavior gaps found and keep draft decisions in a dedicated Markdown/JSON audit while the shared decision log is owned by WEB-001.",
+        "summary": "Reclaimed the stale DF-001 lease after the prior lease expired at 17:10Z and checked that no DataFrame/Series commits followed the 15:40Z work. Scope narrowed to the actual table/series modules, declarations and focused tests to avoid overlapping other bottom-up work.",
         "changed_paths": [],
         "verification": "Pending source and test audit."
       }
