@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 223,
-  "owned_count": 208,
+  "candidate_count": 224,
+  "owned_count": 209,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -126,7 +126,8 @@
       "path": "README.md",
       "owners": [
         "DOC-README-001",
-        "DOC-PROJECT-GUIDES-001"
+        "DOC-PROJECT-GUIDES-001",
+        "DOC-REL-STATUS-001"
       ],
       "disposition": "owned"
     },
@@ -542,6 +543,13 @@
       "path": "conformance/public-api-overrides.json",
       "owners": [
         "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/release-policy.json",
+      "owners": [
+        "DOC-REL-STATUS-001"
       ],
       "disposition": "owned"
     },
@@ -1092,7 +1100,8 @@
         "DOC-ROADMAP-GUIDANCE-001",
         "DOC-REPOSITORY-GOV-001",
         "DOC-PHYS-001",
-        "DOC-MIGRATION-STATUS-001"
+        "DOC-MIGRATION-STATUS-001",
+        "DOC-REL-STATUS-001"
       ],
       "disposition": "owned"
     },
