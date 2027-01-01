@@ -10,7 +10,8 @@ const args = [
   '--target', 'ES2022', '--module', 'ESNext',
   '--moduleResolution', 'Bundler',
   '--lib', 'ES2022,DOM,DOM.Iterable',
-  path.join(root, 'conformance/earth/contracts.mts')
+  path.join(root, 'conformance/earth/contracts.mts'),
+  path.join(root, 'conformance/earth/tessellation-spatial-contracts.mts')
 ];
 const result = spawnSync(command, args, {
   cwd: root,
