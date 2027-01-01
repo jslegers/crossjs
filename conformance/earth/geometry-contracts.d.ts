@@ -6,7 +6,6 @@ import type {
   EarthCRSDefinition,
   EarthCoordinateValue,
   EarthOrdinateTuple,
-  EarthDimensionPolicy,
   EarthTransformOptions,
   EarthCoordinateTransform,
   EarthUnitId
@@ -54,8 +53,10 @@ export interface EarthMultiPolygon extends EarthGeometryBase {
 }
 export interface EarthGeometryCollection extends EarthGeometryBase {
   readonly type: 'GeometryCollection';
+  /** Members must share this collection's CRS and coordinate dimension. */
   readonly geometries: readonly EarthGeometry[];
 }
+
 export type EarthGeometry =
   | EarthPoint | EarthMultiPoint
   | EarthLineString | EarthMultiLineString
@@ -78,6 +79,7 @@ export interface EarthGeometryValidityIssue {
 export interface EarthGeometryValidationOptions {
   readonly structural?: boolean;
   readonly topological?: boolean;
+  /** Compared in the declared coordinate space and toleranceUnit. */
   readonly closureTolerance?: number;
   readonly toleranceUnit?: EarthUnitId;
   readonly signal?: AbortSignal;
@@ -85,18 +87,31 @@ export interface EarthGeometryValidationOptions {
 
 export interface EarthGeometryValidation {
   readonly structurallyValid: boolean;
+  /** null means the topological check was not requested or is unsupported. */
   readonly topologicallyValid: boolean | null;
   readonly issues: readonly EarthGeometryValidityIssue[];
 }
 
+export type EarthAreaUnit = 'square-metre' | 'square-kilometre' | 'square-foot';
+export type EarthMeasurementUnit = EarthUnitId | EarthAreaUnit;
+
 export type EarthMeasurementModel =
-  | { readonly kind: 'planar'; readonly unit: EarthUnitId }
-  | { readonly kind: 'geodesic'; readonly ellipsoidId: string; readonly unit: string }
-  | { readonly kind: 'projected'; readonly unit: string; readonly expectedError?: number };
+  | { readonly kind: 'planar'; readonly unit: EarthMeasurementUnit }
+  | {
+      readonly kind: 'geodesic';
+      readonly ellipsoidId: string;
+      readonly unit: EarthMeasurementUnit;
+    }
+  | {
+      readonly kind: 'projected';
+      readonly unit: EarthMeasurementUnit;
+      readonly expectedError?: number;
+      readonly errorUnit?: EarthUnitId;
+    };
 
 export interface EarthGeometryMeasurement {
   readonly value: number;
-  readonly unit: string;
+  readonly unit: EarthMeasurementUnit;
   readonly model: EarthMeasurementModel['kind'];
   readonly estimatedError?: number;
 }
@@ -105,11 +120,11 @@ export interface EarthGeometryBounds {
   readonly minimum: EarthOrdinateTuple;
   readonly maximum: EarthOrdinateTuple;
   readonly crs: EarthCRSDefinition;
+  /** Axis indexes whose intervals cross a declared wrap discontinuity. */
+  readonly wrapsAxes?: readonly number[];
 }
 
-export interface EarthGeometryTransformOptions extends EarthTransformOptions {
-  readonly dimensionPolicy?: EarthDimensionPolicy;
-}
+export interface EarthGeometryTransformOptions extends EarthTransformOptions {}
 
 export interface EarthGeometryComponent {
   validate(
@@ -125,12 +140,18 @@ export interface EarthGeometryComponent {
     geometry: EarthPolygon | EarthMultiPolygon,
     model: EarthMeasurementModel
   ): EarthGeometryMeasurement;
-  transform(
-    geometry: EarthGeometry,
+  /** Returns a new value; failure must not expose a partially transformed geometry. */
+  transform<T extends EarthGeometry>(
+    geometry: T,
     transform: EarthCoordinateTransform,
     options?: EarthGeometryTransformOptions
-  ): EarthGeometry;
+  ): T;
   createPoint(coordinate: EarthCoordinateValue): EarthPoint;
+  createMultiPoint(coordinates: readonly EarthCoordinateValue[]): EarthMultiPoint;
   createLineString(coordinates: readonly EarthCoordinateValue[]): EarthLineString;
+  createMultiLineString(lines: readonly (readonly EarthCoordinateValue[])[]): EarthMultiLineString;
+  createLinearRing(coordinates: readonly EarthCoordinateValue[]): EarthLinearRing;
   createPolygon(rings: readonly EarthLinearRing[], crs: EarthCRSDefinition): EarthPolygon;
+  createMultiPolygon(polygons: readonly (readonly EarthLinearRing[])[], crs: EarthCRSDefinition): EarthMultiPolygon;
+  createCollection(geometries: readonly EarthGeometry[], crs: EarthCRSDefinition): EarthGeometryCollection;
 }
