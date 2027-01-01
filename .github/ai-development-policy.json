@@ -4,9 +4,11 @@
   "status": "adopted_as_project_policy",
   "enforcement": {
     "current": "agent_instructions_and_pull_request_process",
-    "automated": "Copilot-dependent AI workflows are disabled; review and CI-failure diagnosis use ChatGPT manually. Autonomous code repair and repository writes are not enabled.",
+    "automated": "CI failure-queue events are published automatically on tracked workflow failure. Code repair and shared-branch pushes remain agent-owned. Copilot-dependent AI workflows stay disabled; independent review remains manual.",
     "note": "This file defines the task contract and completion gates. It does not itself execute checks or create GitHub status checks.",
-    "automatedWorkflows": []
+    "automatedWorkflows": [
+      ".github/workflows/ci-failure-queue.yml"
+    ]
   },
   "workflow": {
     "productionBranch": "main",
@@ -18,7 +20,21 @@
     "commitStyle": "small_focused_descriptive_commits",
     "preserveUnrelatedWork": true,
     "forcePushSharedBranch": false,
-    "directPushToProduction": false
+    "directPushToProduction": false,
+    "parallelAgents": {
+      "coordinationArtifact": "docs/ROADMAP-WORK-REGISTRY.json",
+      "failureQueueArtifact": "conformance/ci/failure-queue.json",
+      "policyDoc": "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+      "rules": [
+        "One shared development branch and one open development PR.",
+        "Claim-before-edit with optimistic concurrency on the registry blob SHA.
+",
+        "Non-overlapping file_scope for concurrent claims; serialize writes on shared paths.",
+        "Respect unexpired leases unless force_claim_policy is explicitly authorized.",
+        "Before claiming a new roadmap milestone, inspect the CI failure queue and open failure-queue PR comments.",
+        "Open CI failures outrank new P0/P1 roadmap claims that depend on green validation."
+      ]
+    }
   },
   "taskSpecification": {
     "required": [
@@ -62,7 +78,8 @@
       "independent_review_completed",
       "no_unresolved_critical_or_high_findings",
       "pr_description_contains_validation_evidence",
-      "change_integrated_on_shared_development_branch"
+      "change_integrated_on_shared_development_branch",
+      "no_open_blocking_ci_failure_queue_entries_for_acceptance_jobs"
     ],
     "validationCommands": [
       {
@@ -154,7 +171,8 @@
     "afterEachRepair": [
       "rerun_failed_checks",
       "rerun_affected_regression_tests",
-      "request_independent_re_review"
+      "request_independent_re_review",
+      "resolve_or_update_ci_failure_queue_entry"
     ],
     "stopAndEscalateWhen": [
       "acceptance_criteria_are_ambiguous",
@@ -165,7 +183,7 @@
       "production_data_or_external_side_effects_are_at_risk"
     ],
     "automated": false,
-    "automationBoundary": "CI failures are diagnosed manually with ChatGPT; code edits, commits, and shared-branch pushes remain with the normal development agent."
+    "automationBoundary": "Failure-queue events are published automatically. Diagnosis and code repair remain with development agents using the failure queue and ci-failure-diagnosis prompt; shared-branch pushes stay agent-owned."
   },
   "security": {
     "leastPrivilege": true,
@@ -186,11 +204,15 @@
     "routineImplementationAndBugFixingShouldRemainAgentOwned": true
   },
   "failureDiagnosis": {
-    "automatedWorkflow": null,
-    "trigger": "manual ChatGPT-assisted diagnosis when a CI workflow fails",
-    "output": "diagnostic findings recorded in the pull-request discussion",
+    "automatedWorkflow": ".github/workflows/ci-failure-queue.yml",
+    "trigger": "Tracked workflow conclusion failure, timed_out, or cancelled publishes a failure-queue event (PR comment + queue artifact policy). Agents diagnose with the CI failure prompt and claim the entry before new milestones.",
+    "queueArtifact": "conformance/ci/failure-queue.json",
+    "policyDoc": "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+    "diagnosticPrompt": ".github/prompts/ci-failure-diagnosis.prompt.yml",
+    "output": "Structured PR comment with marker crossjs-ci-failure-queue; agents update failure-queue.json claim/resolve state; diagnostic findings in PR discussion",
     "modifiesRepository": false,
-    "treatsLogsAsUntrustedData": true
+    "treatsLogsAsUntrustedData": true,
+    "agentObligation": "Before claiming a new roadmap milestone, inspect open failure-queue entries and either claim/repair them or record an explicit non-blocking reason."
   },
   "autonomy": {
     "schemaVersion": 1,
@@ -220,7 +242,8 @@
       "never-weaken-tests-or-quality-gates-to-obtain-a-pass",
       "never-report-unexecuted-or-incomplete-validation-as-passed",
       "preserve-unrelated-work-and-record-evidence",
-      "stop-and-escalate-for-consequential-ambiguity-or-unresolved-high-risk"
+      "stop-and-escalate-for-consequential-ambiguity-or-unresolved-high-risk",
+      "drain-or-claim-open-ci-failure-queue-before-new-p0-p1-milestones"
     ],
     "adaptiveReview": {
       "enabled": true,
@@ -230,6 +253,7 @@
         "scope-expansion-and-risk-calibration",
         "verification-effectiveness",
         "repair-loop-effectiveness",
+        "failure-queue-pickup-effectiveness",
         "whether-permissions-or-thresholds-should-change"
       ],
       "policyChangesRequireMaintainerApproval": true
