@@ -29,6 +29,12 @@ test('unfinished P0/P1 roadmap work keeps the project experimental', () => {
   assert.deepEqual(result.blockingWorkItems, ['CORE-1']);
 });
 
+test('unprioritized incomplete roadmap work blocks promotion conservatively', () => {
+  const result = deriveRelease(policy(), roadmap([{ id: 'UNPRIORITIZED', status: 'available' }]));
+  assert.equal(result.status, 'experimental');
+  assert.deepEqual(result.blockingWorkItems, ['UNPRIORITIZED']);
+});
+
 test('completing P0/P1 but not P2 promotes only to alpha', () => {
   const result = deriveRelease(policy(), roadmap([
     { id: 'CORE-1', priority: 'P1', status: 'done' },
