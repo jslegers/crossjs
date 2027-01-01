@@ -721,6 +721,33 @@
       "revisit_when": [
         "The ledger moves to a dedicated producer job or the CI workspace lifecycle changes."
       ]
+    },
+    {
+      "id": "DEC-REL-001",
+      "title": "Roadmap-derived release maturity and version metadata",
+      "status": "accepted",
+      "decision": "Derive the package release status from explicit roadmap milestone states and priority gates. Generate package.json version/release metadata and the matching README status block from the same deterministic process. Start at 0.1.0-experimental.0; do not infer patch increments from task counts, commits or arbitrary counters.",
+      "motivation": "The former 1.0.0-rc.21 label overstated release readiness and drifted from the roadmap. Consumers need one consistent, evidence-based statement of project maturity.",
+      "alternatives": [
+        "Manually maintain version and README badges",
+        "Infer readiness from overall task-completion percentage",
+        "Use explicit priority-based milestone gates and maintainer-approved release gates"
+      ],
+      "evidence": [
+        "Maintainer direction on 2027-01-01",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "consequences": [
+        "P0/P1 incomplete work keeps the project experimental; completion of P0/P1 permits alpha; completion of P0/P1/P2 permits beta.",
+        "Release-candidate status requires explicit maintainer approval and completion of a non-empty declared milestone scope.",
+        "Stable status requires explicit maintainer approval after the release-candidate gate.",
+        "Patch/minor/major version changes require explicit release preparation; task counts never generate version numbers.",
+        "package.json and package-lock.json remain synchronized; README status is generated from package metadata."
+      ],
+      "revisit_when": [
+        "The roadmap priority taxonomy or milestone schema changes",
+        "A release scope or versioning convention is explicitly approved by maintainers"
+      ]
     }
   ]
 }
