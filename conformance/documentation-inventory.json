@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 214,
-  "owned_count": 199,
+  "candidate_count": 215,
+  "owned_count": 200,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -634,7 +634,8 @@
     {
       "path": "docs/ARCHITECTURE-MIGRATION-PLAN.md",
       "owners": [
-        "DOC-ARCHMIG-001"
+        "DOC-ARCHMIG-001",
+        "DOC-MIGRATION-STATUS-001"
       ],
       "disposition": "owned"
     },
@@ -648,7 +649,8 @@
     {
       "path": "docs/AUDIT-AND-TESTING-STRATEGY.md",
       "owners": [
-        "DOC-AUDIT-001"
+        "DOC-AUDIT-001",
+        "DOC-MIGRATION-STATUS-001"
       ],
       "disposition": "owned"
     },
@@ -828,7 +830,8 @@
     {
       "path": "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
       "owners": [
-        "DOC-ECO-CONTRACT-001"
+        "DOC-ECO-CONTRACT-001",
+        "DOC-MIGRATION-STATUS-001"
       ],
       "disposition": "owned"
     },
@@ -946,6 +949,13 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/MIGRATION-AND-DOCUMENTATION-STATUS.md",
+      "owners": [
+        "DOC-MIGRATION-STATUS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/ML-001-TENSOR-COMPUTE-AUDIT.md",
       "owners": [
         "DOC-AUDIT-001"
@@ -1034,7 +1044,8 @@
       "owners": [
         "DOC-ROADMAP-001",
         "DOC-ROADMAP-GUIDANCE-001",
-        "DOC-PHYS-001"
+        "DOC-PHYS-001",
+        "DOC-MIGRATION-STATUS-001"
       ],
       "disposition": "owned"
     },
