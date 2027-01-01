@@ -2,6 +2,11 @@
 import { isNode } from "./node-adapters.js";
 import { createSerialWriteQueue } from "./storage-write-queue.js";
 
+/**
+ * Create an in-memory Storage-compatible fallback.
+ * Its flush() method resolves immediately because no disk writes are pending.
+ * @returns {Storage & { flush(): Promise<void> }}
+ */
 export function createMemoryStoragePersist() {
   const map = new Map();
   return {
@@ -27,6 +32,14 @@ export function createMemoryStoragePersist() {
   };
 }
 
+/**
+ * Create a file-backed Storage-compatible adapter for Node.
+ * Mutations snapshot the current map and serialize writes in mutation order.
+ * flush() awaits the writes queued before it is called and rejects with the
+ * first failure in that captured batch.
+ * @param {string} filePath
+ * @returns {Promise<Storage & { flush(): Promise<void> }>}
+ */
 export async function createFileStorage(filePath) {
   if (!isNode()) return createMemoryStoragePersist();
   const fs = await import("node:fs/promises");
