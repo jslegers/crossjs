@@ -262,3 +262,11 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Rationale: retaining internal implementation preserves future engineering options without creating an unintended public support commitment.
 - Consequences: public documentation, package contents and conformance registries must not advertise unapproved adapters; internal implementation and tests remain unaffected unless separately directed; future publication requires explicit maintainer approval and a corresponding decision record.
 - Revisit when: the maintainer explicitly approves public support and compatibility claims for a previously undocumented adapter.
+
+## DEC-INTEROP-001 — Keep interoperability profile classifications within a canonical vocabulary
+- Status: accepted.
+- Decision: the `interoperability` field in ecosystem profiles uses only the canonical classifications `native-crossjs`, `api-compatible-subset`, `data-format-memory-interoperability`, and `optional-external-runtime-adapter`. Profile-specific capabilities and integration contracts remain in `focus`, `criticalBoundaries`, and `testedSurface` rather than becoming ad hoc classification values.
+- Motivation: a stable classification vocabulary keeps maturity independent from interoperability type, preserves meaningful matrix validation, and allows ecosystem-specific capabilities to evolve without fragmenting the taxonomy.
+- Alternatives: expand the classification vocabulary with every ecosystem-specific capability label; remove detailed capability information from ecosystem profiles; or normalize classifications while preserving capability detail in descriptive fields.
+- Consequences: RAPIDS.ai Node is classified as an API-compatible subset, data-format/memory interoperability target, and optional external runtime adapter. Peculiar Ventures TypeScript Utilities is classified as an API-compatible subset and data-format/memory interoperability target. Profile-specific details remain in their descriptive fields. The `candidate` maturity state remains valid and is tested independently.
+- Revisit when: the maintainer approves a new cross-ecosystem interoperability classification with a clear semantic definition and corresponding schema/test update.
