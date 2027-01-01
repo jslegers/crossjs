@@ -21,7 +21,8 @@ export function createMemoryStoragePersist() {
     },
     clear() {
       map.clear();
-    }
+    },
+    async flush() {}
   };
 }
 
@@ -36,9 +37,22 @@ export async function createFileStorage(filePath) {
   } catch {
     /* new file */
   }
-  const persist = async () => {
-    const obj = Object.fromEntries(map);
-    await fs.writeFile(filePath, JSON.stringify(obj), "utf8");
+  let writeQueue = Promise.resolve();
+  let writeError;
+  const persist = () => {
+    const snapshot = JSON.stringify(Object.fromEntries(map));
+    writeQueue = writeQueue.then(() => fs.writeFile(filePath, snapshot, "utf8")).catch(error => {
+      if (writeError === undefined) writeError = error;
+    });
+  };
+  const flush = async () => {
+    const pending = writeQueue;
+    await pending;
+    if (writeError !== undefined) {
+      const error = writeError;
+      writeError = undefined;
+      throw error;
+    }
   };
   return {
     get length() {
@@ -61,7 +75,8 @@ export async function createFileStorage(filePath) {
     clear() {
       map.clear();
       persist();
-    }
+    },
+    flush
   };
 }
 
