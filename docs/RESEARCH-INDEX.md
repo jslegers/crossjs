@@ -20,10 +20,10 @@ This index separates normative architecture, historical research, machine-readab
 | `conformance/project-decisions.json` | Curated historical decisions and their provenance |
 | `conformance/ai-development-research.json` | AI-first research questions, principles, methods and metrics |
 | `conformance/history/commit-history-main-*.json` | Complete captured main-branch commit metadata and full messages (4,328 records) |
-| `conformance/history/commit-history-dev-after-main-2027-01-01.json` | 79-record shared development-branch delta after the captured main baseline |
-| `conformance/history/pull-request-history.json` | Complete captured PR descriptions and metadata |
-| `conformance/history/key-pull-request-discussions.json` | Selected high-value PR discussion records |
-| `conformance/history/decision-log-snapshot-2027-01-01.json` | Exact 26-record baseline snapshot of the existing decision log |
+| `conformance/history/commit-history-dev-after-main-2027-01-01.json` | 353-record shared development-branch checkpoint after the captured main baseline |
+| `conformance/history/pull-request-history.json` | Complete captured PR descriptions and metadata, with PR #197's original and refreshed descriptions preserved |
+| `conformance/history/key-pull-request-discussions.json` | 88 selected issue comments across five high-value PRs; review threads/reviews checked for PR #197 and none found |
+| `conformance/history/repository-refs-2027-01-01.json` | Point-in-time inventory of two current branches, zero tags and zero releases |\n| `conformance/history/decision-log-snapshot-2027-01-01.json` | Exact 26-record baseline snapshot of the existing decision log |
 | `conformance/history/audit-catalog-snapshot-2027-01-01.json` | Exact 10-audit baseline snapshot with scope and non-proof boundaries |
 | `docs/DECISION-LOG.json` | Existing decision log; retained separately pending deliberate consolidation |
 | `conformance/audit-catalog.json` | Machine-readable audit scope and evidence limitations |
@@ -52,4 +52,4 @@ The six-layer logical architecture is accepted. Physical source-tree migration i
 
 ## Completeness warning
 
-The current archive captures 4,328 main-branch commits and all 197 PR descriptions as observed on 2027-01-01. It does not yet certify complete capture of every branch, tag, release, issue discussion or PR review. Do not delete the original repository until those evidence families have been reconciled and independently verified.
+The current archive captures 4,328 main-branch commits, a 353-commit development-branch checkpoint, all 197 PR descriptions and a point-in-time inventory of two current branches, zero tags and zero releases. The archive does not recover deleted/abandoned refs or certify every PR discussion/review. Do not delete the original repository until remaining discussion history, historical refs and all required evidence families have been reconciled and independently verified.
