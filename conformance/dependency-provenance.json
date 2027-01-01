@@ -36,11 +36,11 @@
     "undiciManifestMismatch": false,
     "undiciLoaderTargetMissing": false,
     "undiciOptionalPeerUndeclared": false,
+    "undiciFallbackRemoved": true,
     "externalPeerDependencies": 2,
     "internalizedPeerCandidates": 2,
     "vendorIncludedByPackageAllowlist": true,
-    "structuralErrors": 0,
-    "undiciFallbackRemoved": true
+    "structuralErrors": 0
   },
   "publication": {
     "vendorIncludedByPackageAllowlist": true,
