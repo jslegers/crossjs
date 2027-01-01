@@ -440,7 +440,8 @@
       "output_paths": [
         "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
         "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
-        "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md"
+        "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+        "docs/OWNERSHIP-AND-ROLES.md"
       ],
       "generator": null,
       "validation": [
