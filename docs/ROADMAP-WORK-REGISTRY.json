@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:25:00.000Z",
+  "updated_at": "2027-01-01T17:27:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1593,7 +1593,7 @@
       "id": "ECO-002",
       "title": "Expand compatibility profiles from geospatial, scientific and ML target review",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "ECO-001"
       ],
@@ -1610,20 +1610,25 @@
         "Rust, Julia, R, C++ and Java candidates are explicitly framed as interoperability/reference paths where API cloning is not justified.",
         "No target is presented as an approved parity promise or popularity ranking; unique IDs and required metadata are validated by tests."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-eco002-20270101-1725",
-        "claimed_at": "2027-01-01T17:25:00.000Z",
-        "heartbeat_at": "2027-01-01T17:25:00.000Z",
-        "expires_at": "2027-01-01T18:55:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
-      },
+      "lease": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Claimed the follow-up target-profile work after reviewing the pasted Copilot insights and the current 21-profile registry. Existing landscape records already include SciPy, Shapely, Rasterio, xarray, TensorFlow, DuckDB, deck.gl, Turf.js and D3-geo, but most lack bounded compatibility profiles; LuciadFusion and LuciadLightspeed are absent.",
-        "changed_paths": [],
-        "verification": "Pending profile expansion and schema tests."
+        "summary": "Expanded the target registry from 21 to 41 profiles and ecosystem landscape from 13 to 15 categories. Added distinct LuciadFusion server and LuciadLightspeed desktop targets; bounded SciPy submodules; Shapely, Rasterio and xarray; separate TensorFlow, Keras and JAX; DuckDB, deck.gl, Turf.js and D3-geo; Julia Tables, R stars, Rust ndarray/geo, Java JTS and C++ Eigen/xtensor. Updated the geospatial and ecosystem strategy docs to state product/workflow boundaries and the interoperability-first treatment of non-JS language ecosystems.",
+        "changed_paths": [
+          "conformance/compatibility-targets.json",
+          "conformance/ecosystem-landscape.json",
+          "test/scripts/compatibility-targets.test.cjs",
+          "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+          "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+          ".github/workflows/documentation-governance.yml"
+        ],
+        "verification": "Documentation architecture integrity workflow run 53173044895 passed on exact head 8d9e8d1bcd1f0415d64510d538deec8ca20df92b, including registry validation, repository-wide documentation inventory freshness, documentation tests and the new compatibility-target profile tests."
+      },
+      "completion": {
+        "commit_sha": "8d9e8d1bcd1f0415d64510d538deec8ca20df92b",
+        "verified_on": "8d9e8d1bcd1f0415d64510d538deec8ca20df92b",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53173044895",
+        "result": "Added 20 bounded compatibility profiles and expanded the ecosystem landscape to 15 categories. LuciadFusion and LuciadLightspeed are distinct server and desktop profiles; SciPy is scoped to six named submodules; TensorFlow, Keras and JAX remain separate; Shapely, Rasterio, xarray, DuckDB, deck.gl, Turf.js and D3-geo are explicit; Julia/R/Rust/C++/Java profiles are framed as interoperability/reference work. Added product-specific geospatial and overall strategy documentation. Unique-ID/metadata/scope tests and documentation governance CI passed. No parity or popularity ranking is asserted."
       }
     }
   ]
