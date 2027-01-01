@@ -486,3 +486,11 @@ Do not patch this by simply widening everything to any or by narrowing runtime b
 The runtime NDArray class exposes `reverse(axis = 0)`, implemented as a negative-stride slice view. The public `types/util.d.ts` declaration covered `slice()` but omitted `reverse()`, so a supported runtime method was unavailable to TypeScript consumers. Added `reverse(axis?: number): NDArray` and a positive package-contract fixture assigning `array.reverse(1)` to NDArray. Existing runtime regression coverage already verifies reverse views, negative strides, values and shared-storage behavior; no runtime implementation change was made.
 
 **Verification:** Declaration and fixture were committed on the shared branch and fetched back for inspection. The exact-head TypeScript and full CI gates are pending; no test pass is claimed for this change.
+
+### F-ARCH-026 — PackedRTree.kNearest() missing from TypeScript declarations
+
+**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+
+The runtime `PackedRTree` class implements `kNearest(x, y, k, maxDistance?)`, and the existing spatial regression suite exercises ordering, zero and oversized k values, max-distance filtering, and invalid arguments in both ESM and CommonJS. The public `types/util-spatial.d.ts` declaration exposed `nearest()` but omitted `kNearest()`. Added the matching generic return signature and a positive TypeScript fixture. No runtime implementation change was made.
+
+**Verification:** Declaration and fixture were fetched back from the shared branch. TypeScript compilation and exact-head CI are pending; no passing result is claimed.
