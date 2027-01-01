@@ -339,8 +339,8 @@
     {
       "path": "conformance/earth/ecosystem-compatibility-decisions.json",
       "owners": [
-        "DOC-EARTH-CONTRACTS-001",
-        "DOC-STANDARDS-001"
+        "DOC-STANDARDS-001",
+        "DOC-EARTH-CONTRACTS-001"
       ],
       "disposition": "owned"
     },
@@ -355,8 +355,8 @@
     {
       "path": "conformance/earth/scene-terrain-decisions.json",
       "owners": [
-        "DOC-EARTH-CONTRACTS-001",
-        "DOC-STANDARDS-001"
+        "DOC-STANDARDS-001",
+        "DOC-EARTH-CONTRACTS-001"
       ],
       "disposition": "owned"
     },
