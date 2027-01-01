@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-test("vendored Undici adapter caches successful imports", async () => {
+test("optional Undici peer adapter caches successful imports", async () => {
   const adapters = await import("../../src/web/http-adapters.js");
   let calls = 0;
   const fake = {
@@ -20,11 +20,11 @@ test("vendored Undici adapter caches successful imports", async () => {
   ]);
   assert.equal(first, second);
   assert.equal(first.module, fake);
-  assert.equal(first.source, "vendored-undici");
+  assert.equal(first.source, "optional-undici-peer");
   assert.equal(calls, 1);
 
   const fetchApi = await adapters.getExternalUndiciFetch(importer);
-  assert.equal(fetchApi.source, "vendored-undici");
+  assert.equal(fetchApi.source, "optional-undici-peer");
   assert.equal(typeof fetchApi.fetch, "function");
   assert.equal(fetchApi.Request, fake.Request);
   assert.equal(fetchApi.FormData, fake.FormData);
@@ -34,7 +34,7 @@ test("vendored Undici adapter caches successful imports", async () => {
   adapters.resetExternalUndiciCache(importer);
 });
 
-test("vendored Undici adapter retries failed imports and validates exports", async () => {
+test("optional Undici peer adapter retries failed imports and validates exports", async () => {
   const adapters = await import("../../src/web/http-adapters.js");
   let attempts = 0;
   const importer = async () => {
@@ -47,7 +47,7 @@ test("vendored Undici adapter retries failed imports and validates exports", asy
   assert.equal(failed.module, null);
   assert.match(failed.error, /not installed/);
   const succeeded = await adapters.loadExternalUndici(importer);
-  assert.equal(succeeded.source, "vendored-undici");
+  assert.equal(succeeded.source, "optional-undici-peer");
   await assert.rejects(adapters.getExternalUndiciWebSocket(importer), /WebSocket/);
   adapters.resetExternalUndiciCache(importer);
 });
