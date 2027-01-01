@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:45:54.562Z",
+  "updated_at": "2027-01-01T16:50:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1418,6 +1418,52 @@
         "Limitations and residual risks documented.",
         "Human and AI explicitly agree production-ready; merge/release remain separate gates."
       ]
+    },
+    {
+      "id": "HIST-001",
+      "title": "Reconstruct project design history and establish machine-first documentation architecture",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Preserve and analyze the complete CrossJS Git commit history, pull-request metadata and discussions, existing audit artifacts, machine-readable decisions, roadmap evolution and other repository evidence. Reconstruct significant human/AI design choices with provenance and status; define a machine-first historical research schema and generate a detailed human-readable wiki/research paper. Establish deterministic validation and generation so commit/PR metadata and decision history remain recoverable independently of Git history. Do not modify source architecture or overlap the active architecture migration implementation.",
+      "file_scope": [
+        "docs/PROJECT-HISTORY-RESEARCH.md",
+        "docs/ARCHITECTURE-EVOLUTION-HISTORY.md",
+        "docs/DESIGN-DECISION-REFERENCE.md",
+        "docs/HISTORICAL-RESEARCH-METHODOLOGY.md",
+        "conformance/project-history.json",
+        "conformance/project-decisions.json",
+        "conformance/ai-development-research.json",
+        "scripts/docs/project-history/**",
+        "test/scripts/project-history/**",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Capture complete repository commit metadata and full commit messages with stable SHA references and pagination/completeness evidence.",
+        "Inventory all pull requests and recover relevant descriptions, review discussions and design rationale without inventing attribution.",
+        "Separate current normative decisions from historical, superseded, rejected, provisional and unresolved decisions.",
+        "Represent design decisions, evidence, provenance, consequences, dependencies and evolution in validated machine-readable records.",
+        "Generate detailed human-readable research/wiki documents from authoritative machine-readable sources.",
+        "Provide deterministic checks for missing history, duplicate IDs, broken evidence links, invalid decision transitions and generated-document drift.",
+        "Document the historical research methodology, limitations, completeness status and exact source baseline.",
+        "Keep file scope disjoint from ARCH-MIG-001 and other active work except the shared registry coordination file."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-hist001-20270101",
+        "claimed_at": "2027-01-01T16:50:00.000Z",
+        "heartbeat_at": "2027-01-01T16:50:00.000Z",
+        "expires_at": "2027-01-01T18:20:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Registered as a non-overlapping historical research and documentation architecture workstream alongside ARCH-MIG-001 on PR #197. Initial evidence inventory and repository history analysis underway.",
+        "changed_paths": [],
+        "verification": "Pending complete history and PR inventory."
+      }
     }
   ]
 }
