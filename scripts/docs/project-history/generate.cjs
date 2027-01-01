@@ -1,0 +1,98 @@
+#!/usr/bin/env node
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const ROOT = path.resolve(__dirname, '../../..');
+const ARCHIVE_FILES = [
+  'conformance/history/commit-history-main-001.json',
+  'conformance/history/commit-history-main-002.json',
+  'conformance/history/commit-history-main-003.json'
+];
+function readJson(root, p) { return JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')); }
+function validateSnapshot(data) {
+  const errors = [];
+  const commits = data.commitArchives.flatMap((a) => a.records || []);
+  const seen = new Set();
+  for (const c of commits) {
+    if (!c.sha || typeof c.message !== 'string') errors.push('Commit missing SHA or full message.');
+    if (seen.has(c.sha)) errors.push('Duplicate commit SHA: ' + c.sha);
+    seen.add(c.sha);
+  }
+  if (commits.length !== data.history.capture.commit_history.total_records) errors.push('Commit archive count mismatch.');
+  if (data.pullRequestArchive.records.length !== data.history.capture.pull_request_history.total_records) errors.push('PR archive count mismatch.');
+  const ids = new Set();
+  for (const d of data.decisions.records) {
+    if (!d.id || ids.has(d.id)) errors.push('Missing or duplicate decision ID: ' + d.id);
+    ids.add(d.id);
+    if (!d.title || !d.decision || !d.motivation || !d.evidence || !d.evidence.length) errors.push('Decision incomplete: ' + d.id);
+    if (!data.decisions.status_vocabulary.includes(d.status)) errors.push('Invalid decision status: ' + d.id);
+    if (!data.decisions.attribution_vocabulary.includes(d.attribution)) errors.push('Invalid attribution: ' + d.id);
+  }
+  for (const d of data.decisions.records) if (d.superseded_by && !ids.has(d.superseded_by)) errors.push('Unknown successor: ' + d.superseded_by);
+  for (const p of data.history.historical_phases) if (!p.id || !p.title || !p.evidence.length) errors.push('Incomplete historical phase.');
+  for (const p of data.research.principles) if (p.decision_ref && !ids.has(p.decision_ref)) errors.push('Unknown decision reference: ' + p.decision_ref);
+  return { errors, commitCount: commits.length, uniqueCommitCount: seen.size, pullRequestCount: data.pullRequestArchive.records.length };
+}
+function mdTable(rows) {
+  return rows.map((r) => '| ' + r.map((v) => String(v == null ? '' : v).replace(/\|/g, '\\|').replace(/\n/g, ' ')).join(' | ') + ' |').join('\n');
+}
+function renderResearch(data) {
+  const h=data.history, d=data.decisions, r=data.research, commits=data.commitArchives.flatMap(a=>a.records||[]), prs=data.pullRequestArchive.records, disc=data.discussions;
+  const sorted=commits.slice().sort((a,b)=>(a.author.date||'').localeCompare(b.author.date||''));
+  const merged=prs.filter(p=>p.merged_at).length, open=prs.filter(p=>p.state==='open').length;
+  const commentCount=disc.discussions.reduce((n,x)=>n+x.comments.length,0);
+  const milestonePrs=prs.filter(p=>/architecture|audit|roadmap|strategy|contract|traceability|quality|research|vendor|compatibility|data|compute|ml|geospatial|series|ai|autonom|layer|interoperab|runtime|web platform|ecmascript|node/i.test(p.title)).sort((a,b)=>a.number-b.number);
+  const phaseText=h.historical_phases.map(p=>'### '+p.id+' — '+p.title+'\n\n'+p.themes.map(t=>'- '+t).join('\n')+'\n\n**Evidence:** '+p.evidence.join(', ')+'.  \n**Status:** '+p.status+'.').join('\n\n');
+  const decisionText=d.records.map(x=>'### '+x.id+' — '+x.title+'\n\n**Status:** '+x.status+'. **Attribution:** '+x.attribution+'.\n\n**Decision.** '+x.decision+'\n\n**Motivation.** '+x.motivation+'\n\n**Alternatives.** '+x.alternatives.join('; ')+'\n\n**Evidence.** '+x.evidence.map(e=>e.kind+': '+e.ref+' — '+e.detail).join(' ')+'\n\n**Consequences.** '+x.consequences.join(' ')+(x.superseded_by?'\n\n**Successor:** '+x.superseded_by+'.':'')).join('\n\n');
+  const prRows=milestonePrs.map(p=>['[#'+p.number+']('+p.html_url+')',p.title,p.merged_at?'merged':p.state,p.head&&p.head.ref||'',p.changed_files||'']);
+  return [
+'# CrossJS: Project History, Architectural Decisions and AI-First Engineering Research',
+'**Research status:** first comprehensive draft; evidence snapshot captured 2027-01-01.  \n**Repository:** [jslegers/crossjs](https://github.com/jslegers/crossjs)  \n**Principle:** preserve historical truth, current truth and unresolved interpretation as separate things.',
+'## Abstract\n\nThis paper reconstructs the evolution of CrossJS from its repository history, pull-request records, selected review discussions and existing machine-readable audits. It treats CrossJS as both a software library and a research environment for AI-first engineering. The captured baseline contains **'+commits.length.toLocaleString('en-US')+' commits**, **'+prs.length+' pull requests** ('+merged+' merged, '+open+' open at capture), and '+commentCount+' comments/review records across selected high-value PR discussions. Complete commit messages and PR descriptions are preserved in machine-readable archives so a future repository reset does not erase their contents.',
+'## 1. Scope and evidence\n\nThe research combines Git commit metadata and full messages, PR metadata and descriptions, selected PR discussion timelines, current architecture/decision/audit/roadmap records, and source-backed implementation, test, conformance and CI evidence.\n\nThe snapshot spans '+(sorted[0]&&sorted[0].author.date)+' to '+(sorted[sorted.length-1]&&sorted[sorted.length-1].author.date)+'. Git author metadata is not proof of human versus AI authorship. Attribution is made only where a direct instruction or explicit record supports it.',
+'### Evidence archive\n\n- Complete commit messages: conformance/history/commit-history-main-001.json, commit-history-main-002.json and commit-history-main-003.json ('+commits.length+' records).\n- Complete PR descriptions and metadata: conformance/history/pull-request-history.json ('+prs.length+' records).\n- Selected discussions: conformance/history/key-pull-request-discussions.json ('+commentCount+' records across '+disc.discussions.length+' PRs).\n- Curated synthesis: conformance/project-history.json, conformance/project-decisions.json and conformance/ai-development-research.json.\n\nThis is a snapshot, not yet a complete archive of every branch, tag, release, issue discussion or PR review.',
+'## 2. Historical evolution\n\n'+phaseText,
+'## 3. Architectural design choices\n\n'+decisionText,
+'## 4. Selected pull-request milestones\n\n'+mdTable([['PR','Title','State','Head branch','Changed files'],...prRows]),
+'## 5. AI-first development as a research program\n\nCrossJS treats highly automated ChatGPT-first development through GitHub as a research objective. The hypothesis is that repository-native context, bounded work claims, deterministic tests, independent verification and durable evidence can reduce routine human intervention while preserving engineering quality. This is not a claim that the workflow is already fully autonomous or proven superior.\n\n'+r.principles.map(p=>'- **'+p.title+':** '+p.statement).join('\n')+'\n\nCandidate metrics include verified throughput, cycle time, human interventions, tool friction, collision rate, escaped defects, verification completeness, rework and evidence quality. No measured baseline is yet claimed.',
+'## 6. Current architecture transition\n\nThe four-layer architecture (data/memory, numerical compute, ML interoperability and domain adapters) was a major consolidation step, not an eternal constraint. The current draft migration proposes a more explicit layered model separating environment/providers, compatibility, shared root, foundation, domain engines, interoperability and ecosystem compatibility. The migration remains draft/in-progress. Its report-only auditor and provisional classifications must not be interpreted as proof of compliance. See conformance/architecture-migration-plan.json and PR #197.',
+'## 7. Research limitations and confidence\n\n- The commit archive is complete for the captured main snapshot (4,328 records), but not for all branches, tags or commits created after capture.\n- All 197 PR descriptions are archived; complete discussion timelines are currently captured only for selected PRs #196, #195, #193, #155 and #197.\n- Historical phases are a first-pass synthesis. Commit-level attribution and decision mapping remain to be completed.\n- A merged PR proves integration, not that every proposal in its body became a permanent architectural rule.\n- Git identity does not establish whether an AI agent or a human authored a commit.\n- CI success is evidence only for the exact commit, workflow and checks actually run; skipped and continue-on-error checks are not equivalent to passes.',
+'## 8. Repository reset preservation checklist\n\nBefore deleting or replacing the repository, verify that the archive includes every relevant branch and tag; full commit messages and parent relationships; PR descriptions, reviews, inline comments and issue comments; releases and tags; decision histories and status transitions; audit outputs and CI evidence; and external references needed to interpret decisions. Verify counts, unique identifiers, checksums and cross-references. The present snapshot is a strong first draft but is **not yet sufficient to certify a complete repository deletion**.',
+'## 9. Next research work\n\n1. Finish commit-level thematic and decision mapping across all 4,328 messages.\n2. Archive branch and tag histories and remaining PR discussions.\n3. Link every significant decision to exact commits, PR comments, source modules and tests.\n4. Establish deterministic generation and drift checks in CI.\n5. Measure AI-first workflow baselines and compare process experiments.\n6. Update this research whenever architecture, roadmap or workflow decisions change.',
+'## Appendix A. Machine-readable source of truth\n\nThe JSON registries under conformance/ are canonical structured research sources. This Markdown paper is generated from them. Commit and PR archives preserve original source records; the decision registry contains curated interpretation and provenance.'
+].join('\n\n')+'\n';
+}
+function renderArchitecture(h,d) {
+  const records=d.records.filter(x=>/architecture|zero-copy|native-first|compatibility surface|standards-derived/i.test(x.title));
+  return '# CrossJS Architecture Evolution History\n\n**Generated from:** conformance/project-history.json and conformance/project-decisions.json.\n\n## Evolution timeline\n\n'+h.historical_phases.map(p=>'### '+p.id+' — '+p.title+'\n\n'+p.themes.map(t=>'- '+t).join('\n')+'\n\nEvidence: '+p.evidence.join(', ')+'. Status: '+p.status+'.').join('\n\n')+'\n\n## Architecture decisions\n\n'+records.map(x=>'### '+x.id+' — '+x.title+'\n\n**'+x.status+'** — '+x.decision+'\n\nEvidence: '+x.evidence.map(e=>e.ref).join(', ')+'.').join('\n\n')+'\n\n## Four-layer to layered transition\n\nThe four-layer model established a shared data and compute foundation with vendor-neutral domain adapters. The later migration draft makes environment/provider boundaries, language/platform compatibility, shared primitives, canonical domain semantics, interoperability formats and ecosystem compatibility independently visible. This is a proposed migration, not a completed source-tree transition. Existing public exports and declarations must be preserved through facades unless an explicit breaking-change decision is made.\n';
+}
+function renderDecisionReference(d) {
+  return '# CrossJS Design Decision Reference\n\n**Generated from:** conformance/project-decisions.json.\n\n'+d.records.map(x=>'## '+x.id+' — '+x.title+'\n\n- **Status:** '+x.status+'\n- **Attribution:** '+x.attribution+'\n- **Decision:** '+x.decision+'\n- **Motivation:** '+x.motivation+'\n- **Alternatives:** '+x.alternatives.join('; ')+'\n- **Evidence:** '+x.evidence.map(e=>e.kind+' — '+e.ref+': '+e.detail).join(' | ')+'\n- **Consequences:** '+x.consequences.join('; ')+(x.revisit_when&&x.revisit_when.length?'\n- **Revisit when:** '+x.revisit_when.join('; '):'')+(x.superseded_by?'\n- **Superseded by:** '+x.superseded_by:'')).join('\n\n')+'\n';
+}
+function renderMethodology(h,r) {
+  return '# Historical Research Methodology\n\n**Generated from:** conformance/project-history.json and conformance/ai-development-research.json.\n\n## Evidence hierarchy\n\n1. Direct maintainer instructions and explicit decisions.\n2. Review comments and PR discussions.\n3. Merged PR descriptions and linked implementation evidence.\n4. Commit messages and parent relationships.\n5. Source code, tests, conformance fixtures, audit reports and CI results.\n6. Retrospective interpretation, clearly labelled as inference.\n\n## Attribution rules\n\nGit author/committer metadata records a Git identity, not the cognitive origin of a change. Do not infer human or AI authorship from the account name alone. Attribute maintainer direction only when supported by a direct statement. Label proposals as agent-proposed only where evidence identifies that origin; otherwise use unknown or repository-evidence.\n\n## Decision reconstruction\n\nFor each candidate decision, record stable ID, status, attribution, decision text, motivation, alternatives, evidence, consequences, dependencies, revisit conditions and successor decisions. Preserve prior status and chronology. Never retroactively describe a proposal as accepted merely because related code later appeared.\n\n## Snapshot completeness\n\nThe initial commit archive contains '+h.capture.commit_history.total_records+' commits across '+h.capture.commit_history.pages+' pages. The PR archive contains '+h.capture.pull_request_history.total_records+' records. The key discussion archive is partial. Branches, tags, releases, issue discussions and remaining PR reviews are not yet certified complete.\n\n## AI-first experiment method\n\n'+r.experimental_protocol.map((s,i)=>(i+1)+'. '+s).join('\n')+'\n\n## Metrics and limitations\n\n'+r.metrics.map(m=>'- **'+m.id+'** ('+m.unit+'): '+m.caveat).join('\n')+'\n\nNo causal productivity claim should be made from isolated anecdotes. Record sample sizes, task mix, confounders and missing data.\n';
+}
+function generate(root=ROOT) {
+  const history=readJson(root,'conformance/project-history.json');
+  const decisions=readJson(root,'conformance/project-decisions.json');
+  const research=readJson(root,'conformance/ai-development-research.json');
+  const commitArchives=ARCHIVE_FILES.map(p=>readJson(root,p));
+  const pullRequestArchive=readJson(root,'conformance/history/pull-request-history.json');
+  const discussions=readJson(root,'conformance/history/key-pull-request-discussions.json');
+  const data={history,decisions,research,commitArchives,pullRequestArchive,discussions};
+  const result=validateSnapshot(data);
+  if(result.errors.length) throw new Error(result.errors.join('\n'));
+  const outputs=new Map([
+    ['docs/PROJECT-HISTORY-RESEARCH.md',renderResearch(data)],
+    ['docs/ARCHITECTURE-EVOLUTION-HISTORY.md',renderArchitecture(history,decisions)],
+    ['docs/DESIGN-DECISION-REFERENCE.md',renderDecisionReference(decisions)],
+    ['docs/HISTORICAL-RESEARCH-METHODOLOGY.md',renderMethodology(history,research)]
+  ]);
+  for(const [p,content] of outputs) { const full=path.join(root,p); fs.mkdirSync(path.dirname(full),{recursive:true}); fs.writeFileSync(full,content); }
+  return {...result,outputs:Array.from(outputs.keys())};
+}
+if(require.main===module) {
+  try { process.stdout.write(JSON.stringify(generate(process.argv[2]?path.resolve(process.argv[2]):ROOT),null,2)+'\n'); }
+  catch(e) { process.stderr.write(e.stack+'\n'); process.exitCode=1; }
+}
+module.exports={validateSnapshot,renderResearch,renderArchitecture,renderDecisionReference,renderMethodology,generate};
