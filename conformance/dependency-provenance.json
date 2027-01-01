@@ -87,7 +87,7 @@
     },
     {
       "name": "undici",
-      "range": "^5.28.5",
+      "range": "^6.21.3",
       "manifestStatus": "optional-peer-provider",
       "internalizedCandidate": false,
       "disposition": "retain-pending-contract-review"
