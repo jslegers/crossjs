@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:15:57.625Z",
+  "generatedAt": "2027-01-01T22:16:41.179Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "52a627722ec2bf617a1307400ccd2405e1c0c386",
@@ -10350,7 +10350,11 @@
       "bytes": 1134,
       "extension": "LICENSE",
       "kind": "other",
-      "currentRoot": "es"
+      "currentRoot": "es",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/es/docs/API.md",
@@ -10358,7 +10362,11 @@
       "bytes": 2852,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "es"
+      "currentRoot": "es",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/es/docs/GUIDE.md",
@@ -10366,7 +10374,11 @@
       "bytes": 3480,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "es"
+      "currentRoot": "es",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/es/docs/README.md",
@@ -10374,7 +10386,11 @@
       "bytes": 2016,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "es"
+      "currentRoot": "es",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/es/examples/01-polyfills.mjs",
@@ -10382,7 +10398,11 @@
       "bytes": 730,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "es"
+      "currentRoot": "es",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/es/examples/README.md",
@@ -10390,7 +10410,11 @@
       "bytes": 512,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "es"
+      "currentRoot": "es",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/node/canvas/LICENSE",
@@ -10398,7 +10422,11 @@
       "bytes": 1304,
       "extension": "<none>",
       "kind": "other",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/node/canvas/README.md",
@@ -10406,7 +10434,11 @@
       "bytes": 964,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/node/canvas/binding.gyp",
@@ -10414,7 +10446,11 @@
       "bytes": 7572,
       "extension": "gyp",
       "kind": "other",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "artifactRole": "native-build-configuration",
+      "responsibility": "Native build configuration or dependency declaration for an optional provider; belongs to the build/provider plane, not a JS runtime layer.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/node/canvas/src/bmp/LICENSE.md",
@@ -10422,7 +10458,11 @@
       "bytes": 1209,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/node/docs/API.md",
@@ -10430,7 +10470,11 @@
       "bytes": 11287,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/node/docs/GUIDE.md",
@@ -10438,7 +10482,11 @@
       "bytes": 4325,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/node/docs/README.md",
@@ -10446,7 +10494,11 @@
       "bytes": 1510,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/node/examples/02-node-apis.mjs",
@@ -10454,7 +10506,11 @@
       "bytes": 772,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/node/examples/README.md",
@@ -10462,7 +10518,11 @@
       "bytes": 554,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/node/licenses/almostnode-LICENSE",
@@ -10470,7 +10530,11 @@
       "bytes": 1080,
       "extension": "<none>",
       "kind": "other",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/node/licenses/deno-LICENSE.md",
@@ -10478,7 +10542,11 @@
       "bytes": 1074,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "node"
+      "currentRoot": "node",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/README.md",
@@ -10486,7 +10554,11 @@
       "bytes": 17778,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/LICENSE",
@@ -10494,7 +10566,11 @@
       "bytes": 3962,
       "extension": "<none>",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/README.md",
@@ -10502,7 +10578,11 @@
       "bytes": 5101,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/manifest.json",
@@ -10510,7 +10590,11 @@
       "bytes": 14940,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/amalgamate/package.json",
@@ -10518,7 +10602,11 @@
       "bytes": 2823,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/ascension/package.json",
@@ -10526,7 +10614,11 @@
       "bytes": 876,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/avenue/package.json",
@@ -10534,7 +10626,11 @@
       "bytes": 854,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/efcb/package.json",
@@ -10542,7 +10638,11 @@
       "bytes": 2144,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/package.json",
@@ -10550,7 +10650,11 @@
       "bytes": 2458,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/constrain/package.json",
@@ -10558,7 +10662,11 @@
       "bytes": 1253,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/designate/package.json",
@@ -10566,7 +10674,11 @@
       "bytes": 1330,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/destructible/package.json",
@@ -10574,7 +10686,11 @@
       "bytes": 202,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/dilute/package.json",
@@ -10582,7 +10698,11 @@
       "bytes": 1089,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/eject/package.json",
@@ -10590,7 +10710,11 @@
       "bytes": 889,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/errno/package.json",
@@ -10598,7 +10722,11 @@
       "bytes": 629,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/extant/package.json",
@@ -10606,7 +10734,11 @@
       "bytes": 905,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/fracture/package.json",
@@ -10614,7 +10746,11 @@
       "bytes": 1480,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/hash.fnv/package.json",
@@ -10622,7 +10758,11 @@
       "bytes": 971,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/homogenize/package.json",
@@ -10630,7 +10770,11 @@
       "bytes": 1364,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/interrupt/identifier.json",
@@ -10638,7 +10782,11 @@
       "bytes": 18782,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "supporting-data",
+      "responsibility": "Supporting data or build/reference artifact; retain its relationship to the associated component and do not infer a production layer from its directory.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/interrupt/package.json",
@@ -10646,7 +10794,11 @@
       "bytes": 1266,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/journalist/package.json",
@@ -10654,7 +10806,11 @@
       "bytes": 1404,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/keyify/package.json",
@@ -10662,7 +10818,11 @@
       "bytes": 997,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/magazine/package.json",
@@ -10670,7 +10830,11 @@
       "bytes": 1017,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/memento/package.json",
@@ -10678,7 +10842,11 @@
       "bytes": 2112,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/memento/sketch.js.txt",
@@ -10686,7 +10854,11 @@
       "bytes": 1697,
       "extension": "txt",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "reference-or-source-fragment",
+      "responsibility": "Textual source fragment, historical sketch or reference artifact; not a directly loaded production module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/mvcc/package.json",
@@ -10694,7 +10866,11 @@
       "bytes": 1096,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/nop/package.json",
@@ -10702,7 +10878,11 @@
       "bytes": 579,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/operation/package.json",
@@ -10710,7 +10890,11 @@
       "bytes": 1138,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/perhaps/package.json",
@@ -10718,7 +10902,11 @@
       "bytes": 872,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/prr/package.json",
@@ -10726,7 +10914,11 @@
       "bytes": 67,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/reciprocate/package.json",
@@ -10734,7 +10926,11 @@
       "bytes": 1036,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/rescue/package.json",
@@ -10742,7 +10938,11 @@
       "bytes": 1071,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/riffle/package.json",
@@ -10750,7 +10950,11 @@
       "bytes": 1594,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/satiate/package.json",
@@ -10758,7 +10962,11 @@
       "bytes": 1138,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/semblance/package.json",
@@ -10766,7 +10974,11 @@
       "bytes": 900,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/sequester/package.json",
@@ -10774,7 +10986,11 @@
       "bytes": 1050,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/skip/package.json",
@@ -10782,7 +10998,11 @@
       "bytes": 1628,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/splice/package.json",
@@ -10790,7 +11010,11 @@
       "bytes": 1771,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/sprintf-js/bower.json",
@@ -10798,7 +11022,11 @@
       "bytes": 505,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/sprintf-js/package.json",
@@ -10806,7 +11034,11 @@
       "bytes": 818,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/stacktrace-parser/package.json",
@@ -10814,7 +11046,11 @@
       "bytes": 83,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/transcript/package.json",
@@ -10822,7 +11058,11 @@
       "bytes": 944,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/turnstile/package.json",
@@ -10830,7 +11070,11 @@
       "bytes": 1254,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/twiddle/package.json",
@@ -10838,7 +11082,11 @@
       "bytes": 1076,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/verbatim/ordered.js.txt",
@@ -10846,7 +11094,11 @@
       "bytes": 884,
       "extension": "txt",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "reference-or-source-fragment",
+      "responsibility": "Textual source fragment, historical sketch or reference artifact; not a directly loaded production module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/verbatim/package.json",
@@ -10854,7 +11106,11 @@
       "bytes": 923,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/vivifyer/package.json",
@@ -10862,7 +11118,11 @@
       "bytes": 877,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/whittle/package.json",
@@ -10870,7 +11130,11 @@
       "bytes": 888,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/bigeasy/packages/writeahead/package.json",
@@ -10878,7 +11142,11 @@
       "bytes": 1804,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/docs/API.md",
@@ -10886,7 +11154,11 @@
       "bytes": 48333,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/docs/GUIDE.md",
@@ -10894,7 +11166,11 @@
       "bytes": 20765,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/docs/README.md",
@@ -10902,7 +11178,11 @@
       "bytes": 4311,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/01-selective-install.mjs",
@@ -10910,7 +11190,11 @@
       "bytes": 324,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/02-virtual-fs.mjs",
@@ -10918,7 +11202,11 @@
       "bytes": 567,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/03-persistent-snapshot.mjs",
@@ -10926,7 +11214,11 @@
       "bytes": 566,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/04-package-install.mjs",
@@ -10934,7 +11226,11 @@
       "bytes": 711,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/05-cli-runner.mjs",
@@ -10942,7 +11238,11 @@
       "bytes": 889,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/06-crypto-and-compression.mjs",
@@ -10950,7 +11250,11 @@
       "bytes": 782,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/07-version-ranges.mjs",
@@ -10958,7 +11262,11 @@
       "bytes": 319,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/08-virtual-fs-links-and-metadata.mjs",
@@ -10966,7 +11274,11 @@
       "bytes": 1304,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/09-virtual-fs-descriptors-and-watchers.mjs",
@@ -10974,7 +11286,11 @@
       "bytes": 855,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/10-fs-adapter.mjs",
@@ -10982,7 +11298,11 @@
       "bytes": 548,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/11-runtime-helpers.mjs",
@@ -10990,7 +11310,11 @@
       "bytes": 572,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/README.md",
@@ -10998,7 +11322,11 @@
       "bytes": 4588,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/bigeasy-errors.mjs",
@@ -11006,7 +11334,11 @@
       "bytes": 387,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/bigeasy-list.mjs",
@@ -11014,7 +11346,11 @@
       "bytes": 340,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/bigeasy-queue.mjs",
@@ -11022,7 +11358,11 @@
       "bytes": 618,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/bigeasy.mjs",
@@ -11030,7 +11370,11 @@
       "bytes": 631,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/collections.mjs",
@@ -11038,7 +11382,11 @@
       "bytes": 573,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/foundation.mjs",
@@ -11046,7 +11394,11 @@
       "bytes": 939,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/geodesy.mjs",
@@ -11054,7 +11406,11 @@
       "bytes": 1137,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/manifest.json",
@@ -11062,7 +11418,11 @@
       "bytes": 1590,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/nd-array.mjs",
@@ -11070,7 +11430,11 @@
       "bytes": 358,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/examples/table.mjs",
@@ -11078,7 +11442,11 @@
       "bytes": 1064,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/gpu/LICENSE.gpu-mock",
@@ -11086,7 +11454,11 @@
       "bytes": 1057,
       "extension": "gpu-mock",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/gpu/LICENSE.gpu.txt",
@@ -11094,7 +11466,11 @@
       "bytes": 1072,
       "extension": "txt",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/io/gltf/upstream/LICENSE.md",
@@ -11102,7 +11478,11 @@
       "bytes": 55679,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/io/gltf/upstream/README.md",
@@ -11110,7 +11490,11 @@
       "bytes": 4617,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/io/gltf/upstream/UPSTREAM_PACKAGE.json",
@@ -11118,7 +11502,11 @@
       "bytes": 1347,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/io/licenses/UPSTREAM.md",
@@ -11126,7 +11514,11 @@
       "bytes": 1297,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/io/licenses/sheetjs-bz2-MIT.txt",
@@ -11134,7 +11526,11 @@
       "bytes": 1051,
       "extension": "txt",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "reference-or-source-fragment",
+      "responsibility": "Textual source fragment, historical sketch or reference artifact; not a directly loaded production module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/licenses/UPSTREAM.md",
@@ -11142,7 +11538,11 @@
       "bytes": 2300,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/licenses/javascript.util-MIT.txt",
@@ -11150,7 +11550,11 @@
       "bytes": 1282,
       "extension": "txt",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "reference-or-source-fragment",
+      "responsibility": "Textual source fragment, historical sketch or reference artifact; not a directly loaded production module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/licenses/tfjs-apache-2.0.txt",
@@ -11158,7 +11562,11 @@
       "bytes": 11358,
       "extension": "txt",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "reference-or-source-fragment",
+      "responsibility": "Textual source fragment, historical sketch or reference artifact; not a directly loaded production module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/licenses/transformers-apache-2.0.txt",
@@ -11166,7 +11574,11 @@
       "bytes": 11358,
       "extension": "txt",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "reference-or-source-fragment",
+      "responsibility": "Textual source fragment, historical sketch or reference artifact; not a directly loaded production module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/LICENSE",
@@ -11174,7 +11586,11 @@
       "bytes": 1937,
       "extension": "<none>",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/README.md",
@@ -11182,7 +11598,11 @@
       "bytes": 19644,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/README.md",
@@ -11190,7 +11610,11 @@
       "bytes": 3665,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/debug/README.md",
@@ -11198,7 +11622,11 @@
       "bytes": 82,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/descriptor/README.md",
@@ -11206,7 +11634,11 @@
       "bytes": 255,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/ext/protojson.LICENSE",
@@ -11214,7 +11646,11 @@
       "bytes": 11357,
       "extension": "LICENSE",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/LICENSE",
@@ -11222,7 +11658,11 @@
       "bytes": 1476,
       "extension": "<none>",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/README.md",
@@ -11230,7 +11670,11 @@
       "bytes": 190,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/api/annotations.json",
@@ -11238,7 +11682,11 @@
       "bytes": 2076,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "generated-schema-descriptor",
+      "responsibility": "JSON descriptor/fixture corresponding to the adjacent Protocol Buffer schema; preserve schema-generation provenance.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/api/annotations.proto",
@@ -11246,7 +11694,11 @@
       "bytes": 188,
       "extension": "proto",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "protocol-schema",
+      "responsibility": "Protocol Buffer source schema used by the internalized protobuf implementation.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/api/http.json",
@@ -11254,7 +11706,11 @@
       "bytes": 2141,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "generated-schema-descriptor",
+      "responsibility": "JSON descriptor/fixture corresponding to the adjacent Protocol Buffer schema; preserve schema-generation provenance.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/api/http.proto",
@@ -11262,7 +11718,11 @@
       "bytes": 474,
       "extension": "proto",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "protocol-schema",
+      "responsibility": "Protocol Buffer source schema used by the internalized protobuf implementation.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/api.json",
@@ -11270,7 +11730,11 @@
       "bytes": 3252,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "generated-schema-descriptor",
+      "responsibility": "JSON descriptor/fixture corresponding to the adjacent Protocol Buffer schema; preserve schema-generation provenance.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/api.proto",
@@ -11278,7 +11742,11 @@
       "bytes": 642,
       "extension": "proto",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "protocol-schema",
+      "responsibility": "Protocol Buffer source schema used by the internalized protobuf implementation.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/compiler/plugin.json",
@@ -11286,7 +11754,11 @@
       "bytes": 3975,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "generated-schema-descriptor",
+      "responsibility": "JSON descriptor/fixture corresponding to the adjacent Protocol Buffer schema; preserve schema-generation provenance.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/compiler/plugin.proto",
@@ -11294,7 +11766,11 @@
       "bytes": 1216,
       "extension": "proto",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "protocol-schema",
+      "responsibility": "Protocol Buffer source schema used by the internalized protobuf implementation.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/descriptor.json",
@@ -11302,7 +11778,11 @@
       "bytes": 46661,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "generated-schema-descriptor",
+      "responsibility": "JSON descriptor/fixture corresponding to the adjacent Protocol Buffer schema; preserve schema-generation provenance.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/descriptor.proto",
@@ -11310,7 +11790,11 @@
       "bytes": 14500,
       "extension": "proto",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "protocol-schema",
+      "responsibility": "Protocol Buffer source schema used by the internalized protobuf implementation.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/json_enumvalue_options.json",
@@ -11318,7 +11802,11 @@
       "bytes": 1250,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "generated-schema-descriptor",
+      "responsibility": "JSON descriptor/fixture corresponding to the adjacent Protocol Buffer schema; preserve schema-generation provenance.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/json_enumvalue_options.proto",
@@ -11326,7 +11814,11 @@
       "bytes": 841,
       "extension": "proto",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "protocol-schema",
+      "responsibility": "Protocol Buffer source schema used by the internalized protobuf implementation.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/source_context.json",
@@ -11334,7 +11826,11 @@
       "bytes": 376,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "generated-schema-descriptor",
+      "responsibility": "JSON descriptor/fixture corresponding to the adjacent Protocol Buffer schema; preserve schema-generation provenance.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/source_context.proto",
@@ -11342,7 +11838,11 @@
       "bytes": 98,
       "extension": "proto",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "protocol-schema",
+      "responsibility": "Protocol Buffer source schema used by the internalized protobuf implementation.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/type.json",
@@ -11350,7 +11850,11 @@
       "bytes": 5793,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "generated-schema-descriptor",
+      "responsibility": "JSON descriptor/fixture corresponding to the adjacent Protocol Buffer schema; preserve schema-generation provenance.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/google/protobuf/type.proto",
@@ -11358,7 +11862,11 @@
       "bytes": 1675,
       "extension": "proto",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "protocol-schema",
+      "responsibility": "Protocol Buffer source schema used by the internalized protobuf implementation.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/protobufjs/upstream/long.LICENSE",
@@ -11366,7 +11874,11 @@
       "bytes": 11358,
       "extension": "LICENSE",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/runtime/docs/BENCHMARKING.md",
@@ -11374,7 +11886,11 @@
       "bytes": 689,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/runtime/docs/FEATURE-RESOLUTION.md",
@@ -11382,7 +11898,11 @@
       "bytes": 2121,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/runtime/docs/RC13-BOUNDARIES.md",
@@ -11390,7 +11910,11 @@
       "bytes": 3128,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/runtime/docs/README.md",
@@ -11398,7 +11922,11 @@
       "bytes": 4539,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/runtime/docs/SECURITY.md",
@@ -11406,7 +11934,11 @@
       "bytes": 1560,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/runtime/docs/VIRTUAL-FS.md",
@@ -11414,7 +11946,11 @@
       "bytes": 5711,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/util/runtime/feature-registry.json",
@@ -11422,7 +11958,11 @@
       "bytes": 10790,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/canvas/node/package.json",
@@ -11430,7 +11970,11 @@
       "bytes": 119,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/API.md",
@@ -11438,7 +11982,11 @@
       "bytes": 41382,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/ARCHITECTURE.md",
@@ -11446,7 +11994,11 @@
       "bytes": 3450,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/CHANGELOG-upstream.md",
@@ -11454,7 +12006,11 @@
       "bytes": 451,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/CI.md",
@@ -11462,7 +12018,11 @@
       "bytes": 1239,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/COMPATIBILITY.md",
@@ -11470,7 +12030,11 @@
       "bytes": 4732,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/DOM.md",
@@ -11478,7 +12042,11 @@
       "bytes": 3302,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/GUIDE.md",
@@ -11486,7 +12054,11 @@
       "bytes": 4227,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/README.md",
@@ -11494,7 +12066,11 @@
       "bytes": 990,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/STRATEGY.md",
@@ -11502,7 +12078,11 @@
       "bytes": 3409,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/THIRD_PARTY.md",
@@ -11510,7 +12090,11 @@
       "bytes": 6847,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.1.0.md",
@@ -11518,7 +12102,11 @@
       "bytes": 2158,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.1.1.md",
@@ -11526,7 +12114,11 @@
       "bytes": 1538,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.10.0.md",
@@ -11534,7 +12126,11 @@
       "bytes": 862,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.2.0.md",
@@ -11542,7 +12138,11 @@
       "bytes": 1598,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.3.0.md",
@@ -11550,7 +12150,11 @@
       "bytes": 1161,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.4.0.md",
@@ -11558,7 +12162,11 @@
       "bytes": 1178,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.5.0.md",
@@ -11566,7 +12174,11 @@
       "bytes": 2087,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.6.0.md",
@@ -11574,7 +12186,11 @@
       "bytes": 1638,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.7.0.md",
@@ -11582,7 +12198,11 @@
       "bytes": 841,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.8.0.md",
@@ -11590,7 +12210,11 @@
       "bytes": 784,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.9.0.md",
@@ -11598,7 +12222,11 @@
       "bytes": 306,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/events/LICENSE",
@@ -11606,7 +12234,11 @@
       "bytes": 1082,
       "extension": "<none>",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/events/README.md",
@@ -11614,7 +12246,11 @@
       "bytes": 1234,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/events/upstream.json",
@@ -11622,7 +12258,11 @@
       "bytes": 248,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/examples/01-install-all.mjs",
@@ -11630,7 +12270,11 @@
       "bytes": 652,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/examples/02-fetch-and-xhr.mjs",
@@ -11638,7 +12282,11 @@
       "bytes": 855,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/examples/03-dom-min.mjs",
@@ -11646,7 +12294,11 @@
       "bytes": 836,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/examples/04-streams-formdata.mjs",
@@ -11654,7 +12306,11 @@
       "bytes": 836,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/examples/05-wasm-wasi.mjs",
@@ -11662,7 +12318,11 @@
       "bytes": 688,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/examples/06-broadcast-locks.mjs",
@@ -11670,7 +12330,11 @@
       "bytes": 513,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/examples/README.md",
@@ -11678,7 +12342,11 @@
       "bytes": 1214,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "example",
+      "responsibility": "Non-production usage example or example catalog; it documents a supported usage path and is not a production-layer module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/indexeddb/LICENSE",
@@ -11686,7 +12354,11 @@
       "bytes": 1080,
       "extension": "<none>",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/indexeddb/README.md",
@@ -11694,7 +12366,11 @@
       "bytes": 728,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/indexeddb/package.json",
@@ -11702,7 +12378,11 @@
       "bytes": 114,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/indexeddb/rollback.js.txt",
@@ -11710,7 +12390,11 @@
       "bytes": 1359,
       "extension": "txt",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "reference-or-source-fragment",
+      "responsibility": "Textual source fragment, historical sketch or reference artifact; not a directly loaded production module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/package.json",
@@ -11718,7 +12402,11 @@
       "bytes": 18,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/polyfills/urlpattern/LICENSE",
@@ -11726,7 +12414,11 @@
       "bytes": 1056,
       "extension": "<none>",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
@@ -11734,7 +12426,11 @@
       "bytes": 1103,
       "extension": "path-to-regex",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/polyfills/urlpattern/UPSTREAM.md",
@@ -11742,7 +12438,11 @@
       "bytes": 1323,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/webgpu/LICENSE.dawn",
@@ -11750,7 +12450,11 @@
       "bytes": 1488,
       "extension": "dawn",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/webrtc/NOTICE.md",
@@ -11758,7 +12462,11 @@
       "bytes": 1000,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "supporting-data",
+      "responsibility": "Supporting data or build/reference artifact; retain its relationship to the associated component and do not infer a production layer from its directory.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/webrtc/upstream/CMakeLists.txt",
@@ -11766,7 +12474,11 @@
       "bytes": 6579,
       "extension": "txt",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "native-build-configuration",
+      "responsibility": "Native build configuration or dependency declaration for an optional provider; belongs to the build/provider plane, not a JS runtime layer.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/webrtc/upstream/LICENSE",
@@ -11774,7 +12486,11 @@
       "bytes": 16726,
       "extension": "<none>",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "license-notice",
+      "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/webrtc/upstream/README.md",
@@ -11782,7 +12498,11 @@
       "bytes": 899,
       "extension": "md",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "documentation",
+      "responsibility": "Component documentation, upstream release notes or user guidance; not a runtime implementation module.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/webrtc/upstream/package.json",
@@ -11790,7 +12510,11 @@
       "bytes": 109,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/verify-libdatachannel.cmake",
@@ -11798,7 +12522,11 @@
       "bytes": 2016,
       "extension": "cmake",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "native-build-configuration",
+      "responsibility": "Native build configuration or dependency declaration for an optional provider; belongs to the build/provider plane, not a JS runtime layer.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/webrtc/upstream/vcpkg.json",
@@ -11806,7 +12534,11 @@
       "bytes": 233,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "native-build-configuration",
+      "responsibility": "Native build configuration or dependency declaration for an optional provider; belongs to the build/provider plane, not a JS runtime layer.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
       "path": "src/web/webrtc/vendor/package.json",
@@ -11814,7 +12546,11 @@
       "bytes": 150,
       "extension": "json",
       "kind": "other",
-      "currentRoot": "web"
+      "currentRoot": "web",
+      "artifactRole": "package-or-provenance-metadata",
+      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
+      "evidenceStatus": "tracked-path-and-component-context-reviewed",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     }
   ],
   "reconciliation": {
@@ -11845,6 +12581,21 @@
         "src/web/webrtc/upstream/src/native/peer_binding.hpp"
       ],
       "limitations": "Native modules were assigned provisional env provider ownership from source and build-boundary evidence. Per-file dependency closure, native ABI/platform matrix, provenance notices, packaging and fallback behavior remain ARCH-MIG-003 acceptance work."
+    },
+    "supportingArtifactReview": {
+      "reviewed": 184,
+      "roles": {
+        "license-notice": 22,
+        "documentation": 48,
+        "example": 33,
+        "native-build-configuration": 4,
+        "package-or-provenance-metadata": 52,
+        "supporting-data": 2,
+        "reference-or-source-fragment": 7,
+        "generated-schema-descriptor": 8,
+        "protocol-schema": 8
+      },
+      "limitations": "All 184 supporting artifacts now have explicit artifact-role and relationship descriptions. This is not a production-layer assignment; generated-source provenance and license completeness remain validated in their owning component audits."
     }
   }
 }
