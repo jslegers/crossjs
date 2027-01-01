@@ -549,6 +549,7 @@
     {
       "path": "conformance/release-policy.json",
       "owners": [
+        "DOC-STANDARDS-001",
         "DOC-REL-STATUS-001"
       ],
       "disposition": "owned"
