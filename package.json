@@ -134,7 +134,7 @@
     "test:api:browser:webkit": "node browser-tests/api-export-parity.mjs webkit",
     "audit:integrity": "node scripts/audit-audit-integrity.cjs",
     "test:external-runtime": "node --test test/util/ml-transformersjs-runtime.test.mjs test/util/arrow-apache-arrow-runtime.test.mjs test/util/tensor-interoperability-conformance.test.mjs",
-    "test:types": "node --test test/scripts/typescript-contracts.test.cjs && node scripts/test-typescript-contracts.cjs",
+    "test:types": "node --test test/scripts/typescript-contracts.test.cjs && node scripts/test-typescript-contracts.cjs && node scripts/test-earth-typescript-contracts.cjs",
     "audit:dependency-graph": "node scripts/ci/generate-dependency-graph.cjs",
     "test:dependency-graph": "node --test test/scripts/dependency-graph.test.cjs",
     "release:status": "node scripts/update-release-status.cjs",
