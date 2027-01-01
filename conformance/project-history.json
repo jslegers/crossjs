@@ -193,7 +193,7 @@
       "file": "conformance/history/commit-history-dev-after-main-2027-01-01.json",
       "total_records": 79,
       "captured_tip": "f8c807b47e010f5804c3ba865bea4dcc14dc5ea7",
-      "captured_tip_date": "2027-01-01T17:??:??Z",
+      "captured_tip_date": "2027-01-01T17:04:13Z",
       "completeness": "All commits newer than the main baseline observed in the first 100-commit API page at capture; the baseline commit itself is excluded.",
       "self_reference_limitation": "This archive file's own creation commit and subsequent commits cannot be embedded in the same commit tree without creating another uncaptured commit. A later checkpoint or final external export must include this commit and all subsequent history."
     }
