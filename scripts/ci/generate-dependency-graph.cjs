@@ -26,6 +26,15 @@ function generatedOutputFor(file) {
   if (/^src\/util\/protobufjs\/browser\/chunk-[\w-]+\.mjs$/.test(file)) return 'scripts/build-protobufjs.mjs';
   return null;
 }
+const MANUALLY_REVIEWED_LOADERS = [
+  {
+    from: 'src/web/http-adapters.js',
+    expression: 'undiciSpecifier',
+    target: 'vendor/node_modules/undici/index.js',
+    status: 'manually-confirmed-vendor-runtime-candidate',
+    evidence: 'Manual review of src/web/http-adapters.js: the computed import resolves to the vendored Undici entry point.'
+  }
+];
 const BUILD_TIME_ALIASES = new Map([
   ['@cesium/core', { fromPrefix: 'src/util/io/gltf/upstream/', target: 'src/util/io/gltf/core.mjs', generator: 'scripts/build-gltf.mjs' }]
 ]);
@@ -378,7 +387,7 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
     scope: 'all tracked JavaScript modules (.js, .cjs, .mjs), with all tracked files used for relative target resolution',
     files: nodes.sort((a, b) => a.path.localeCompare(b.path)), edges, unresolved, patterns, rootRelativeUrls, cycles,
     externalPackageEdges, externalPackageSummary, packageSelfReferences, builtinEdges,
-    buildTimeAliasEdges, bundlerRuntimeEdges,
+    buildTimeAliasEdges, bundlerRuntimeEdges, manualLoaderObservations,
     runtimeDevDependencyLeakCandidates, runtimeOptionalDependencyEdges,
     platformBoundaryCandidates, platformAdapterEdges,
     summary: { files: nodes.length, edges: edges.length,
@@ -402,6 +411,8 @@ function buildGraph({ files, allPaths = files, metafile, sources, packageJson, p
       runtimeOptionalDependencyEdges: runtimeOptionalDependencyEdges.length,
       packageSelfReferenceEdges: packageSelfReferences.length, builtinEdges: builtinEdges.length,
       buildTimeAliasEdges: buildTimeAliasEdges.length, bundlerRuntimeEdges: bundlerRuntimeEdges.length,
+      manualLoaderObservations: manualLoaderObservations.length,
+      manuallyConfirmedVendorRuntimeCandidates: manualLoaderObservations.filter(item => item.status === 'manually-confirmed-vendor-runtime-candidate').length,
       platformBoundaryCandidates: platformBoundaryCandidates.length, platformAdapterEdges: platformAdapterEdges.length,
       generatedFiles: nodes.filter(node => node.generated).length, vendorFiles: nodes.filter(node => node.vendor).length } };
 }
@@ -447,6 +458,8 @@ function renderMarkdown(graph) {
     '', '## Build-time aliases and bundler runtime helpers', '',
     '- Build-time alias edges: ' + graph.buildTimeAliasEdges.length,
     '- Bundler runtime helper edges (not external packages): ' + graph.bundlerRuntimeEdges.length,
+    '', '## Manually reviewed loader observations', '',
+    ...graph.manualLoaderObservations.map(item => '- ' + item.from + ' (' + item.fromSourceRole + ') → ' + item.target + ' (' + item.targetSourceRole + '): ' + item.status + '. ' + item.evidence),
     '', '## Strongly connected components', '',
     ...(graph.cycles.length ? graph.cycles.map((item, index) => (index + 1) + '. ' +
       (item.vendorOnly ? '**vendor-only:** ' : '**contains CrossJS-owned modules:** ') +
