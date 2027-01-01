@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:55:52.053Z",
+  "updated_at": "2027-01-01T20:56:45.903Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -798,14 +798,6 @@
     "A small number of internal adapter-specific documentation artifacts are intentionally excluded from the public inventory by narrow, reasoned path patterns."
   ],
   "coverage_exclusions": [
-    {
-      "path_pattern": "docs/*-API-COMPATIBILITY.md",
-      "reason": "Internal adapter-specific compatibility research is retained as implementation evidence but intentionally excluded from the public documentation inventory."
-    },
-    {
-      "path_pattern": "docs/*-API-SYMBOL-INVENTORY.md",
-      "reason": "Internal adapter-specific symbol inventories are retained as implementation evidence but intentionally excluded from the public documentation inventory."
-    },
     {
       "path_pattern": "vendor/**",
       "reason": "Vendored staging documentation is retained for provenance and license review, not treated as CrossJS-authored documentation."
