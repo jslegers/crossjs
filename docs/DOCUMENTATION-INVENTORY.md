@@ -4,8 +4,8 @@
 
 ## Coverage summary
 
-- Documentation-like artifacts inspected: 206
-- Owned by a registry entry: 189
+- Documentation-like artifacts inspected: 207
+- Owned by a registry entry: 190
 - Explicitly excluded by policy: 17
 - Unowned artifacts: 0
 
@@ -21,7 +21,7 @@
 | DOC-ARCHMIG-001 | 7 |
 | DOC-AUDIT-001 | 16 |
 | DOC-CHANGELOG-001 | 1 |
-| DOC-COMPAT-GUIDANCE-001 | 44 |
+| DOC-COMPAT-GUIDANCE-001 | 45 |
 | DOC-DECISION-001 | 2 |
 | DOC-DF-001 | 3 |
 | DOC-GIS-001 | 3 |
