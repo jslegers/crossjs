@@ -298,6 +298,7 @@ These are deliberately open. The proposed resolutions below are starting hypothe
 | MID-003 | Where does Tensor live relative to NDArray and ecosystems? | Foundation owns storage/view primitives; domain owns tensor semantics; ecosystem adapters own PyTorch/Transformers.js/TensorFlow public facade behavior. |
 | MID-004 | How should glTF/3D Tiles schemas and Cesium helper behavior split? | Interoperability owns glTF/GLB schemas and format translation; ecosystems owns the explicit Cesium-compatible facade; env owns future renderer/GPU providers. |
 | MID-005 | Where do CRS descriptors and WKT parsing belong? | Domain owns CRS and coordinate-operation semantics; interoperability owns WKT syntax/format conversion; foundation owns only generic coordinate/unit primitives where reuse is demonstrated. |
+| MID-006 | How should mixed src/util/array.cjs responsibilities split? | Shared owns pure generic helpers; compat owns ECMAScript Array proposal algorithms; domain owns numerical/statistical/XY helpers; preserve util/array as a public facade. |
 
 ### 7.1 Alternatives and trade-offs
 
@@ -333,6 +334,12 @@ These are deliberately competing designs. The provisional recommendation is opti
 - **B: all in domain.** Geospatial meaning stays together, but format syntax/versioning becomes coupled to the domain model.
 - **C: split.** Foundation owns generic coordinate/unit primitives; domain owns CRS and coordinate-operation semantics; interoperability owns WKT syntax and translation. This is the current recommendation.
 
+**MID-006 — Mixed array utility module**
+
+- **A: keep the entire module in shared.** This is simple and preserves reuse, but it puts statistical and XY domain semantics into the layerless root.
+- **B: keep the entire module in domain.** This keeps numerical helpers together, but ECMAScript compatibility installers would depend upward on domain and generic array helpers would not be layerless.
+- **C: split shared, compat and domain implementations behind the existing public util/array subpath.** This matches the actual responsibilities and keeps the public entrypoint stable, but requires careful export/declaration preservation and a temporary facade. This is the current recommendation.
+
 ## 8. Required contract record
 
 Every concrete contract should record:
@@ -364,7 +371,7 @@ No source relocation begins until:
 - Every module has an agreed owner layer and contract.
 - The dependency graph and package/runtime reachability are classified with known false positives understood.
 - Public exports, declarations, tests and package inclusion consequences are mapped.
-- MID-001 through MID-005 are resolved or explicitly deferred with non-overlapping interfaces.
+- MID-001 through MID-006 are resolved or explicitly deferred with non-overlapping interfaces.
 - A reversible file-by-file migration plan and gradual CI ratchet are approved.
 
 This contract draft is ready for human–AI dialogue. It does not authorize wholesale source movement, a new package split, a breaking API change, merge or release.
