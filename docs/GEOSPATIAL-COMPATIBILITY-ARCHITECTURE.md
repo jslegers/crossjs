@@ -16,8 +16,10 @@ The machine-readable target/capability matrix is [`conformance/geospatial-compat
 | **CesiumJS** | Co-primary globe and 3D geospatial engine | Ellipsoid/cartographic math, globe and scene, entities/primitives/data sources, terrain/imagery, 3D Tiles, camera and time-dynamic visualization |
 | **ArcGIS Maps SDK for JavaScript** | Additional enterprise GIS framework | Map and layer model, MapView/SceneView, FeatureLayer and services, spatial references, query/edit/analysis, raster/vector/OGC/3D layers |
 | **D3-geo** | Focused spherical geometry and projection ecosystem | Spherical GeoJSON, projections, adaptive resampling, clipping, streams, geoPath, spherical measurements |
+| **LuciadFusion** | Server-side geospatial data management and publication platform | Data catalogues, conversion/ingestion, publication pipelines and service delivery; evaluate client/service adapters before promising API-subset compatibility |
+| **LuciadLightspeed** | Java desktop/native GIS SDK and high-performance visualization platform | Desktop map/view lifecycle, layers/models, geometry/CRS, editing and rendering; evaluate a distinct desktop compatibility surface rather than treating it as LuciadRIA |
 
-These are intentionally different targets. Cesium Entity/Primitive/DataSource semantics must not be rewritten as Luciad FeatureLayer semantics; ArcGIS Map is a layer container while MapView/SceneView render and handle interaction; D3-geo is not a map framework at all. The adapters should preserve those distinctions.
+These are intentionally different targets. Cesium Entity/Primitive/DataSource semantics must not be rewritten as Luciad FeatureLayer semantics; ArcGIS Map is a layer container while MapView/SceneView render and handle interaction; D3-geo is not a map framework at all. The adapters should preserve those distinctions. LuciadFusion is a server-side data-management/publication workflow, while LuciadLightspeed is a Java desktop SDK; neither is a direct equivalent of the browser-oriented LuciadRIA/CesiumJS targets. Their commercial API scope, licensing, host lifecycle and specialist fixtures make them qualification candidates rather than automatic broad-parity commitments.
 
 ## Architecture: one core, multiple native facades
 
