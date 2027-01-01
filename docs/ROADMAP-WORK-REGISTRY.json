@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:18:00.000Z",
+  "updated_at": "2027-01-01T21:17:16.591Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1612,7 +1612,7 @@
       "id": "HIST-001",
       "title": "Reconstruct project design history and establish machine-first documentation architecture",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Preserve and analyze the complete CrossJS Git commit history, pull-request metadata and discussions, existing audit artifacts, machine-readable decisions, roadmap evolution and other repository evidence. Reconstruct significant human/AI design choices with provenance and status; define a machine-first historical research schema and generate a detailed human-readable wiki/research paper. Establish deterministic validation and generation so commit/PR metadata and decision history remain recoverable independently of Git history. Do not modify source architecture or overlap the active architecture migration implementation.",
       "file_scope": [
@@ -1648,19 +1648,17 @@
         "Document the historical research methodology, limitations, completeness status and exact source baseline.",
         "Keep file scope disjoint from ARCH-MIG-001 and other active work except the shared registry coordination file."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-hist001-20270101",
-        "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T21:15:07.841Z",
-        "expires_at": "2027-01-01T22:45:07.841Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
+      "lease": null,
+      "completion": {
+        "completed_at": "2027-01-01T21:17:16.591Z",
+        "commit_sha": "b95cca355cce4f1b2a66433af8b94eaad41e822e",
+        "verified_on": "b95cca355cce4f1b2a66433af8b94eaad41e822e",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53200889463",
+        "result": "Historical research architecture, source archives, decision provenance, generated publications and deterministic project-history validation are complete. The project-history workflow and tests pass; the repository-wide documentation inventory has zero unowned artifacts."
       },
-      "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. The global discussion archive captures 112 repository issue comments; the curated five-PR set contains 97 comments. Submitted-review endpoints were checked for all 197 PRs; one inline review comment, one submitted review and one review thread were found on PR #120. Commit provenance maps 21 exact source commits across 13 of 16 curated decisions. Documentation ownership inventory covers 215 artifacts (200 owned, 15 policy-excluded, zero unowned); generated dist output is excluded from authored-document discovery. RAPIDS and Peculiar Ventures research publications are registered under dedicated compatibility/research ownership entries.",
+        "summary": "Machine-first historical research architecture and four generated publications are complete. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. The global discussion archive captures 112 repository issue comments; the curated five-PR set contains 97 comments. Submitted-review endpoints were checked for all 197 PRs; one inline review comment, one submitted review and one review thread were found on PR #120. Commit provenance maps 21 exact source commits across 13 of 16 curated decisions. Documentation ownership inventory covers 215 artifacts (200 owned, 15 policy-excluded, zero unowned); generated dist output is excluded from authored-document discovery. RAPIDS and Peculiar Ventures research publications are registered under dedicated compatibility/research ownership entries.",
         "changed_paths": [
           "README.md",
           "docs/RESEARCH-INDEX.md",
@@ -1678,7 +1676,7 @@
           "conformance/history/commit-history-dev-after-main-2027-01-01.json",
           "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
         ],
-        "verification": "On commit 6ac488403b42cf26f3fad1dc0534fe519a20b245, project-history documentation (run 53187894749) and the repository-wide documentation inventory (run 53187894995) passed; documentation architecture registry validation and generated publication passed, with its remaining compatibility-target test failing only for `rapidsai-node`. Full CI (run 53187894717) completed with Node 18/20/22/24 failing the same single `interoperability matrix distinguishes adapter kinds from maturity` assertion; all 11 other jobs passed. The RAPIDS profile's five interoperability identifiers do not match the test's four-item allowed-kind vocabulary; the parallel compatibility workstream has been notified on PR #197. HIST-001 archive, project-history and inventory checks pass."
+        "verification": "Project history documentation workflow run 53200889463 passed on exact head b95cca355cce4f1b2a66433af8b94eaad41e822e: archive validation, generated documentation freshness and all project-history tests passed. Documentation inventory and architecture checks passed on prior exact head d5cac19fd899ba5896e4003236b37ce898da8d21 (215 candidates, 200 owned, 15 excluded, 0 unowned). Historical snapshot boundaries, source pagination and evidence mappings remain explicitly recorded."
       }
     },
     {
