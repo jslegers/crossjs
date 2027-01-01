@@ -160,6 +160,14 @@
       "title": "Metrics edge behavior and coverage are narrow",
       "evidence": "Finite vector validation, null edge results and zero-vector cosine behavior are encoded in metrics.cjs; tests cover common cases but not every edge.",
       "recommendation": "Add focused edge/overflow tests if these functions become compatibility targets."
+    },
+    {
+      "id": "ML001-F08",
+      "severity": "medium",
+      "status": "documented",
+      "title": "Compute handler results are not validated against operation contracts",
+      "evidence": "ComputeRegistry.execute selects a handler and returns its result without checking result dtype, shape, memory domain, ownership, or operation-specific postconditions.",
+      "recommendation": "Define operation-level input/output/effect schemas and validate provider results at the boundary before integrating dispatch with Tensor."
     }
   ],
   "draft_decisions": [
