@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:53:38.094Z",
+  "generatedAt": "2027-01-01T22:54:48.018Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -12931,7 +12931,25 @@
       "bytes": 5887,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Implements the deterministic ComputeRegistry for explicit numerical/ML backend registration, capability matching and operation dispatch.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/compute.mjs",
+        "src/util/ml/compute.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of compute.cjs; the CommonJS implementation is canonical.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/index.cjs",
@@ -12939,7 +12957,25 @@
       "bytes": 411,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Aggregates CrossJS numerical helpers, TensorFlow.js-derived tensor operations, metrics, CrossJS Tensor and compute registry into the public util.ml API.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/index.cjs",
+        "src/util/ml/metrics.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS ML utility aggregator; ESM entry aggregates the matching modules.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/index.mjs",
@@ -12947,7 +12983,25 @@
       "bytes": 1656,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Provides the ESM public util.ml aggregator over CrossJS math, tensor operations, metrics, runtime Tensor and compute registry.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/index.mjs",
+        "src/util/ml/index.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained ESM aggregation of the same modules as index.cjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/metrics.cjs",
@@ -12981,7 +13035,25 @@
       "bytes": 3710,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Provides vector distance, similarity and regression metric functions for util.ml.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/metrics.mjs",
+        "src/util/ml/metrics.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of metrics.cjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/tensor.cjs",
@@ -13015,7 +13087,25 @@
       "bytes": 9786,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "domain",
+      "targetLayers": [
+        "domain"
+      ],
+      "targetLayer": "domain",
+      "responsibility": "Implements the CrossJS ML Tensor facade over NDArray and NumericStorage, including tensor branding, validation, reshape and dtype operations.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/tensor.mjs",
+        "src/util/ml/tensor.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of tensor.cjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/transformers/ops/array_ops_util.ts",
@@ -13023,7 +13113,25 @@
       "bytes": 4941,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides TensorFlow.js array/tensor shape, byte and indexing helpers required by the internalized transformer tensor operation bundle.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/transformers/ops/array_ops_util.ts",
+        "src/util/ml/transformers/tensor.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/transformers/ops/axis_util.ts",
@@ -13031,7 +13139,25 @@
       "bytes": 3284,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides TensorFlow.js reduction-axis, permutation and coordinate mapping helpers for tensor operations.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/transformers/ops/axis_util.ts",
+        "src/util/ml/transformers/tensor.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/transformers/ops/broadcast_util.ts",
@@ -13039,7 +13165,25 @@
       "bytes": 2645,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides TensorFlow.js broadcast-shape and broadcast-dimension compatibility helpers.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/transformers/ops/broadcast_util.ts",
+        "src/util/ml/transformers/tensor.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/transformers/ops/concat_util.ts",
@@ -13047,7 +13191,25 @@
       "bytes": 1841,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides TensorFlow.js tensor concatenation shape validation and output-layout helpers.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/transformers/ops/concat_util.ts",
+        "src/util/ml/transformers/tensor.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/transformers/ops/selu_util.ts",
@@ -13055,7 +13217,25 @@
       "bytes": 831,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides TensorFlow.js SELU activation constants and helpers for tensor operations.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/transformers/ops/selu_util.ts",
+        "src/util/ml/transformers/tensor.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/transformers/tensor.cjs",
@@ -13063,7 +13243,25 @@
       "bytes": 18201,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the bundled TensorFlow.js tensor operation compatibility implementation including broadcasting, reduction, reshape, concat and dtype utilities.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/transformers/tensor.cjs",
+        "src/util/ml/transformers/ops/axis_util.ts",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Generated CJS bundle from src/util/ml/transformers TypeScript sources by scripts/build-util-vendor.cjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/transformers/tensor.mjs",
@@ -13071,7 +13269,25 @@
       "bytes": 16316,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the ESM TensorFlow.js tensor operation compatibility bundle with the same operation surface as the CJS bundle.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/transformers/tensor.mjs",
+        "src/util/ml/transformers/ops/axis_util.ts",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM bundle by scripts/build-util-vendor.cjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/transformers/types.ts",
@@ -13079,7 +13295,25 @@
       "bytes": 7874,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Declares TensorFlow.js tensor shapes, typed-array data types, backend values and tensor-like contracts used by the internalized operation subset.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/transformers/types.ts",
+        "src/util/ml/transformers/tensor.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Upstream TypeScript type source; no independent runtime output is claimed.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/ml/transformers/util_base.ts",
@@ -13087,7 +13321,25 @@
       "bytes": 20808,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides TensorFlow.js core tensor utility functions for shape inference, typed-array allocation, validation and axis operations.",
+      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
+      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/ml/transformers/util_base.ts",
+        "src/util/ml/transformers/tensor.cjs",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
     },
     {
       "path": "src/util/modules.cjs",
@@ -25142,6 +25394,15 @@
         "protojson extension license"
       ],
       "limitations": "The full Protocol Buffers reflection/encode/decode/descriptor/JSON/text-format source closure is classified as interop. Exact upstream source tag/commit, package version, dependency closure and complete per-file tests remain unresolved provenance evidence."
+    },
+    "mlModuleReview": {
+      "reviewed": 14,
+      "owners": {
+        "domain": 5,
+        "interop": 9
+      },
+      "upstream": "TensorFlow.js selected tensor operations (Apache-2.0)",
+      "limitations": "CrossJS Tensor/compute facades are distinguished from the selected TensorFlow.js operation source/bundles. Full backend provider implementation and upstream version/commit provenance remain separate acceptance."
     }
   }
 }
