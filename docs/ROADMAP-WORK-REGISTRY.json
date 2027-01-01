@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:10:00.000Z",
+  "updated_at": "2027-01-01T17:15:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1449,7 +1449,8 @@
         ".github/workflows/project-history.yml",
         "docs/ROADMAP-WORK-REGISTRY.json",
         "README.md",
-        "docs/RESEARCH-INDEX.md"
+        "docs/RESEARCH-INDEX.md",
+        "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
       ],
       "acceptance": [
         "Capture complete repository commit metadata and full commit messages with stable SHA references and pagination/completeness evidence.",
@@ -1465,15 +1466,15 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-hist001-20270101",
         "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T17:10:00.000Z",
-        "expires_at": "2027-01-01T18:40:00.000Z",
+        "heartbeat_at": "2027-01-01T17:15:00.000Z",
+        "expires_at": "2027-01-01T18:45:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Captured the complete 4,328-record main-branch commit snapshot (full messages, parent SHAs and Git identities), all 197 PR descriptions/metadata (185 merged, 11 closed unmerged, one open), and 48 discussion records across five key PRs. Added a ten-phase historical outline, 16 curated historical decision records linked to the existing 26-record decision log, exact snapshots of the decision log and ten-audit catalog, AI-first research registry, generated wiki/research publications, deterministic validator/generator, tests and a dedicated CI workflow. Correctly distinguishes the accepted six-layer logical architecture from the still-in-progress physical source migration.",
+        "summary": "First draft now captures 4,328 main-branch commits plus a 79-record shared development-branch delta (4,407 known unique commits at the delta snapshot), all 197 PR descriptions/metadata (185 merged, 11 closed unmerged, one open), and 48 discussion records across five key PRs. It includes a ten-phase historical outline, 16 curated historical decision records cross-linked to the existing 26-record decision log, exact snapshots of the decision log and ten-audit catalog, AI-first research registry, four generated research publications, a research index, README architecture alignment, deterministic generator/validator, tests and a dedicated CI workflow.",
         "changed_paths": [
           "README.md",
           "docs/RESEARCH-INDEX.md",
@@ -1488,10 +1489,10 @@
           "scripts/docs/project-history/generate.cjs",
           "test/scripts/project-history.test.cjs",
           ".github/workflows/project-history.yml",
-          "docs/RESEARCH-INDEX.md",
-          "README.md"
+          "conformance/history/commit-history-dev-after-main-2027-01-01.json",
+          "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
         ],
-        "verification": "Project history workflow run 53170159930 passed both archive/generated-document validation and focused tests on the exact workflow head. It validated 4,328 unique commit records, 197 PR records, the 26-record decision-log snapshot and ten-audit catalog snapshot; all four generated publications matched their machine-readable sources. README and research index now link the accepted six-layer architecture and historical research. Full branch/tag/release and all-PR discussion capture remains incomplete."
+        "verification": "Project history workflow run 53170661118 passed both archive/generated-document validation and focused tests. The main archive count and unique SHAs, development delta count and non-overlap, PR count, decision snapshot and audit snapshot counts, cross-decision references and generated Markdown drift checks passed. The captured dev delta ends at f8c807b... on 2027-01-01T17:04:13Z; the archive-creation commit and later commits are explicitly excluded due to self-reference and require a subsequent checkpoint/final export."
       }
     }
   ]
