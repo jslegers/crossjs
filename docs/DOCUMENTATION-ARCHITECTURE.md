@@ -78,3 +78,4 @@ A commit cannot contain its own final Git metadata. Archive snapshots therefore 
 ## Validation
 
 Run node scripts/docs/generate-documentation-architecture.cjs --check and node --test test/scripts/documentation-architecture.test.cjs. The dedicated workflow validates registry integrity and generated-document freshness.
+| DOC-REL-STATUS-001 | Roadmap-derived release version and maturity metadata | machine_registry | machine_source_manual_markdown_sync | conformance/release-policy.json<br>docs/ROADMAP-WORK-REGISTRY.json<br>README.md | package.json<br>package-lock.json | scripts/update-release-status.cjs |
