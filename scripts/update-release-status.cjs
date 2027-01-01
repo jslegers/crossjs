@@ -95,7 +95,7 @@ function buildOutputs() {
   if (lock.packages && lock.packages['']) lock.packages[''].version = release.version;
   return { release, packageJson: JSON.stringify(pkg, null, 2) + '\n',
     packageLock: JSON.stringify(lock, null, 2) + '\n',
-    readme: updateReadme(fs.readFileSync(README_PATH, 'utf8'), release) };
+    readme: updateReadme(fs.readFileSync(README_PATH, 'utf8'), { status: pkg.crossjs.release.status, version: pkg.version }) };
 }
 
 function main() {
