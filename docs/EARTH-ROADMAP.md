@@ -1,60 +1,68 @@
-# Earth roadmap (development lane)
+# Earth roadmap
 
-Agent-owned implementation track. Humans approve scope and production merge.
+Agent-owned implementation track on the shared development lane. Production integration remains subject to the repository's normal review process.
 
-## Naming
+## Product and backend policy
 
-- Internal / public product name: **earth**
-- Do not export `photon` or `luciad` identifiers
-
-## Backend policy
-
-1. Pure JavaScript reference (required)
-2. WebAssembly optional accelerator (same tests)
-3. WebGPU optional paint/compute (feature-detected)
-
-No C++ runtime in CrossJS packages.
+- Product name: **earth**.
+- Pure JavaScript is the required correctness baseline.
+- WebAssembly may be added as an optional CPU accelerator.
+- WebGPU may be added as an optional rendering/compute provider.
+- No native C++ runtime or source is part of the package.
+- Runtime feature detection alone does not establish that an Earth provider is implemented or available.
 
 ## Milestones
 
-### EARTH-000 — Scaffold
-- [ ] `src/earth` CJS+ESM entry
-- [ ] Capability probe
-- [ ] Types stub
-- [ ] Smoke test
-- [ ] Docs linked from research index if required by doc ownership rules
+### EARTH-000 — Contract and package foundation
+- [ ] Component architecture draft reviewed for internal consistency.
+- [ ] TypeScript contracts cover core, geodesy, geometry, discretization, tessellation, spatial, scene, rendering, terrain, IO and runtime.
+- [ ] Runtime capability reporting distinguishes host support from registered providers.
+- [ ] CJS and ESM entry points expose matching implemented functionality.
+- [ ] Focused contract and runtime tests.
 
-### EARTH-001 — Geodesy core
-- [ ] Ellipsoid parameters + geodetic/geocentric helpers aligned with CrossJS util where possible
-- [ ] Projection interface + initial set (Mercator, eqcylindrical, azimuthal equidistant, … as needed by discretizer tests)
-- [ ] Tests for round-trip tolerances and domain rejection
+### EARTH-001 — Core and geodesy
+- [ ] Core coordinate, bounds, precision and error primitives.
+- [ ] Ellipsoid and CRS contracts.
+- [ ] Geodetic/cartesian conversion with explicit units and axis conventions.
+- [ ] Initial projection set selected from concrete use cases.
+- [ ] Round-trip, domain and numerical-tolerance tests.
 
-### EARTH-002 — Discretize
-- [ ] Interpolator contract
-- [ ] Anti-meridian split
-- [ ] Projection border binary search
-- [ ] Discontinuity ratio detection
-- [ ] Pure-JS tests with generated fixtures
+### EARTH-002 — Geometry and discretization
+- [ ] Geometry model and validity contracts.
+- [ ] Curve and ring interpolation contracts.
+- [ ] Error-bounded subdivision.
+- [ ] Anti-meridian and projection-domain discontinuity handling.
+- [ ] Independently generated test fixtures.
 
-### EARTH-003 — Tessellate
-- [ ] Policy matrix (closed / extruded / line / fill)
-- [ ] Polygon triangulation reference
-- [ ] Extrude helper
+### EARTH-003 — Tessellation and spatial
+- [ ] Polygon triangulation contract and baseline implementation.
+- [ ] Hole, winding and degenerate-input policies.
+- [ ] Bounds and intersection predicates.
+- [ ] Spatial-index query and update contracts.
 
-### EARTH-010..012 — WebGPU paint
-- [ ] Device/adapter bootstrap
-- [ ] Line technique
-- [ ] Area/mesh/icon techniques
-- [ ] Skip-when-no-GPU CI pattern
+### EARTH-010 — Scene model
+- [ ] Camera and view contracts.
+- [ ] Layer and feature lifecycle.
+- [ ] Visibility and coordinate-space semantics.
+- [ ] Scene composition tests independent of graphics APIs.
 
-### EARTH-020+ — Map / terrain / IO
-- [ ] Camera and layer order
-- [ ] Terrain/tiles as optional
-- [ ] IO adapters via CrossJS bytes/image paths
+### EARTH-020 — Rendering contracts
+- [ ] Backend-neutral render data and resource ownership.
+- [ ] Provider registration and capability resolution.
+- [ ] JavaScript fallback and deterministic unavailable-provider behaviour.
+- [ ] WebGPU provider only after the backend-neutral contract is stable.
 
-## Definition of done (per milestone)
+### EARTH-030 — Terrain and IO
+- [ ] Elevation sample and vertical-reference contracts.
+- [ ] Tile addressing and level-of-detail contracts.
+- [ ] Streaming source and cancellation contracts.
+- [ ] Initial independently testable format adapters.
 
-- Observable acceptance tests on the shared branch
-- No weakened tests
-- Explicit non-claims (no LuciadRIA compatibility)
-- Registry/lease hygiene when working in parallel
+## Definition of done
+
+- Public contracts are explicit about units, CRS, precision, ownership, errors and cancellation.
+- Runtime declarations match implemented providers, not merely host APIs.
+- Focused tests cover observable behaviour and edge cases.
+- Optional backends pass the same applicable contract tests as the JavaScript baseline.
+- Documentation distinguishes proposed, implemented and verified functionality.
+- Work registry and parallel file-scope rules are respected.
