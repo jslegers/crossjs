@@ -41,6 +41,44 @@ function findVendorRuntimeReferences(root) {
   return references;
 }
 
+
+function readVendorPackage(root, packageName) {
+  const packagePath = path.join(root, 'vendor/node_modules', packageName, 'package.json');
+  if (!fs.existsSync(packagePath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(packagePath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function dependencyClosureFor(root, packageName, manifestPackages, vendorLock) {
+  const closure = [];
+  const visited = new Set();
+  const visit = name => {
+    if (visited.has(name)) return;
+    visited.add(name);
+    const lockRecord = vendorLock.packages?.[\`node_modules/\${name}\`] || null;
+    const packageManifest = readVendorPackage(root, name);
+    const manifestRecord = manifestPackages.find(item =>
+      item.name === name || item.packageName === name
+    );
+    closure.push({
+      name,
+      version: lockRecord?.version || packageManifest?.version || null,
+      license: packageManifest?.license || lockRecord?.license || null,
+      repository: packageManifest?.repository?.url || null,
+      lockIntegrity: lockRecord?.integrity || null,
+      manifestRecordPresent: Boolean(manifestRecord),
+      manifestStatus: manifestRecord?.status || null
+    });
+    const dependencies = Object.keys(lockRecord?.dependencies || packageManifest?.dependencies || {}).sort();
+    for (const dependency of dependencies) visit(dependency);
+  };
+  if (packageName) visit(packageName);
+  return closure;
+}
+
 function buildReport(root = path.resolve(__dirname, '../..')) {
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const vendorManifest = JSON.parse(fs.readFileSync(path.join(root, 'vendor/manifest.json'), 'utf8'));
@@ -92,12 +130,18 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       installedPackageVersion: installedPackage?.version || null,
       packageLicense: installedPackage?.license || null,
       packageRepository: installedPackage?.repository?.url || null,
-      lockVersion: lockRecord?.version || null
+      lockVersion: lockRecord?.version || null,
+      dependencyClosure: dependencyClosureFor(root, packageName, packages, vendorLock)
     };
   });
   const unregisteredVendorReferences = runtimeReferences.filter(reference =>
     reference.packageName && !reference.manifestRecordPresent
   );
+  const unregisteredVendorPackages = [...new Map(runtimeReferences
+    .flatMap(reference => reference.dependencyClosure)
+    .filter(record => !record.manifestRecordPresent)
+    .map(record => [record.name, record])).values()]
+    .sort((a, b) => a.name.localeCompare(b.name));
   const vendorAllowlisted = (packageJson.files || []).some(entry => entry === 'vendor' || entry === 'vendor/');
   const structuralErrors = [];
   for (const [index, record] of packages.entries()) {
@@ -138,6 +182,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       vendorManifestRecords: packages.length,
       vendorRuntimeReferences: runtimeReferences.length,
       unregisteredVendorRuntimeReferences: unregisteredVendorReferences.length,
+      unregisteredVendorDependencyClosurePackages: unregisteredVendorPackages.length,
       brokenVendorLoaderTargets: runtimeReferences.filter(item => item.targetExists === false).length,
       undiciManifestMismatch: undici.manifestStatus === 'vendored-and-loaded' &&
         !undici.declaredInVendorPackage && !undici.presentInVendorLock && !undici.trackedEntryExists,
@@ -154,6 +199,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     runtime: {
       vendorNodeModulesReferences: runtimeReferences,
       unregisteredVendorReferences,
+      unregisteredVendorPackages,
       status: runtimeReferences.some(item => item.targetExists === false)
         ? 'unresolved-loader-targets-present'
         : runtimeReferences.length ? 'loader-targets-present-needs-reachability-review' : 'no-static-text-matches',
