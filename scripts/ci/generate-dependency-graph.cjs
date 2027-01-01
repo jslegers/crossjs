@@ -10,15 +10,38 @@ const ROOT = path.resolve(__dirname, '../..');
 const BT = String.fromCharCode(96);
 const GENERATED_TARGETS = new Map([
   ['src/util/io/gltf/index.cjs', 'scripts/build-gltf.mjs'],
-  ['src/util/io/gltf/index.mjs', 'scripts/build-gltf.mjs']
+  ['src/util/io/gltf/index.mjs', 'scripts/build-gltf.mjs'],
+  ['src/util/protobufjs/browser/full.mjs', 'scripts/build-protobufjs.mjs'],
+  ['src/util/protobufjs/browser/light.mjs', 'scripts/build-protobufjs.mjs'],
+  ['src/util/protobufjs/browser/minimal.mjs', 'scripts/build-protobufjs.mjs'],
+  ['src/util/protobufjs/browser/descriptor.mjs', 'scripts/build-protobufjs.mjs'],
+  ['src/util/protobufjs/browser/protojson.mjs', 'scripts/build-protobufjs.mjs'],
+  ['src/util/protobufjs/browser/textformat.mjs', 'scripts/build-protobufjs.mjs'],
+  ['src/util/protobufjs/browser/debug.mjs', 'scripts/build-protobufjs.mjs'],
+  ['src/web/polyfills/urlpattern/dist/urlpattern.js', 'scripts/build-urlpattern-polyfill.mjs'],
+  ['src/web/polyfills/urlpattern/dist/urlpattern.cjs', 'scripts/build-urlpattern-polyfill.mjs']
 ]);
+function generatedOutputFor(file) {
+  if (GENERATED_TARGETS.has(file)) return GENERATED_TARGETS.get(file);
+  if (/^src\/util\/protobufjs\/browser\/chunk-[\w-]+\.mjs$/.test(file)) return 'scripts/build-protobufjs.mjs';
+  return null;
+}
 const BUILTINS = new Set(builtinModules.flatMap(name => [name, name.replace(/^node:/, ''), 'node:' + name.replace(/^node:/, '')]));
 
-function trackedJavaScriptFiles(root = ROOT) {
+function trackedPaths(root = ROOT) {
   return execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
-    .split('\0').filter(Boolean).filter(file => /\.(?:cjs|mjs|js)$/.test(file)).sort();
+    .split('\0').filter(Boolean).sort();
+}
+function trackedJavaScriptFiles(root = ROOT) {
+  return trackedPaths(root).filter(file => /\.(?:cjs|mjs|js)$/.test(file));
 }
 function platformOf(file) {
+  if (/^src\/(?:es|node|web|util)\/examples\//.test(file)) return 'example';
+  if (/^src\/web\/(?:canvas\/node\/|indexeddb\/)|^src\/web\/(?:worker-node\.js|webgpu\/node\.mjs)$/.test(file)) return 'node';
+  if (/^src\/util\/(?:bigeasy\/|destructible\.)/.test(file)) return 'node';
+  if (/^src\/util\/protobufjs\/.*\.browser\.mjs$/.test(file) || /^src\/util\/protobufjs\/browser\//.test(file)) return 'web';
+  if (/^src\/util\/protobufjs\//.test(file)) return 'node';
+  if (/^src\/web\/(?:platform\.js|storage-persist\.js|webcrypto\.js|http-adapters\.js|wasmtime-bridge\.js|webrtc\.js|indexeddb\.js|canvas\.js|webgl\.js|polyfills\/fetch\.(?:cjs|mjs))$/.test(file)) return 'platform-adapter';
   if (/^src\/es\//.test(file)) return 'ecmascript';
   if (/^src\/node\//.test(file)) return 'node';
   if (/^src\/web\//.test(file)) return 'web';
@@ -31,23 +54,52 @@ function platformOf(file) {
   if (/^(?:vendor|binaries|sandbox)\//.test(file)) return 'support';
   return 'other';
 }
-function isVendor(file) { return /(?:^|\/)vendor(?:\/|$)/.test(file); }
+function isVendor(file) {
+  return /(?:^|\/)vendor(?:\/|$)/.test(file) ||
+    /^src\/util\/bigeasy\//.test(file) ||
+    /^src\/util\/protobufjs\//.test(file) ||
+    /^src\/web\/canvas\//.test(file) ||
+    /^src\/web\/polyfills\/urlpattern\/dist\//.test(file) ||
+    file === 'src/es/core-js.bundle.js';
+}
+function roleOf(file) {
+  if (isVendor(file)) return 'vendor';
+  const platform = platformOf(file);
+  if (platform === 'example') return 'example';
+  if (platform === 'package-entry') return 'package-entry';
+  if (platform === 'tooling' || platform === 'test' || platform === 'conformance' || platform === 'benchmark' || platform === 'support') return platform;
+  return file.startsWith('src/') ? 'runtime' : 'other';
+}
 function generatedMarker(source) { return /^\s*(?:\/\/|\/\*|\*)\s*GENERATED\b/m.test(source.slice(0, 1200)); }
 function packageName(specifier) {
   if (specifier.startsWith('@')) return specifier.split('/').slice(0, 2).join('/');
   return specifier.split('/')[0];
 }
-function resolveRelative(from, specifier, files) {
+function resolveRelative(from, specifier, files, packageMetadata = new Map()) {
+  if (specifier.startsWith('/')) return { target: null, status: 'root-relative-url', category: 'url' };
+  if (/[?*]|\{[^}]*\}/.test(specifier)) return { target: null, status: 'glob-pattern', pattern: specifier };
   const clean = specifier.split(/[?#]/, 1)[0];
   const base = path.posix.normalize(path.posix.join(path.posix.dirname(from), clean));
   const candidates = [base];
-  if (!path.posix.extname(base)) candidates.push(base + '.js', base + '.cjs', base + '.mjs', base + '.json',
-    path.posix.join(base, 'index.js'), path.posix.join(base, 'index.cjs'),
-    path.posix.join(base, 'index.mjs'), path.posix.join(base, 'index.json'));
+  if (!path.posix.extname(base)) {
+    const packageInfo = packageMetadata.get(path.posix.join(base, 'package.json'));
+    for (const field of ['main', 'module', 'browser']) {
+      if (typeof packageInfo?.[field] === 'string') {
+        const mainPath = path.posix.normalize(path.posix.join(base, packageInfo[field]));
+        candidates.push(mainPath);
+        if (!path.posix.extname(mainPath)) candidates.push(mainPath + '.js', mainPath + '.cjs', mainPath + '.mjs', mainPath + '.json');
+      }
+    }
+    candidates.push(base + '.js', base + '.cjs', base + '.mjs', base + '.json',
+      path.posix.join(base, 'index.js'), path.posix.join(base, 'index.cjs'),
+      path.posix.join(base, 'index.mjs'), path.posix.join(base, 'index.json'));
+  }
   for (const candidate of candidates) if (files.has(candidate)) return { target: candidate, status: 'resolved' };
-  for (const candidate of candidates) if (GENERATED_TARGETS.has(candidate))
-    return { target: candidate, status: 'generated-target', generator: GENERATED_TARGETS.get(candidate) };
-  return { target: null, status: 'unresolved-relative', attempted: candidates };
+  for (const candidate of candidates) {
+    const generator = generatedOutputFor(candidate);
+    if (generator) return { target: candidate, status: 'generated-target', generator };
+  }
+  return { target: null, status: 'unresolved-relative', attempted: [...new Set(candidates)] };
 }
 function skipQuoted(source, start, quote) {
   let index = start + 1;
@@ -173,37 +225,40 @@ function stronglyConnectedComponents(nodes, edges) {
   for (const node of nodes) if (!indices.has(node)) visit(node);
   return components.sort((a, b) => a[0].localeCompare(b[0]));
 }
-function classifySpecifier(from, specifier, files, packageJson) {
-  if (specifier.startsWith('.') || specifier.startsWith('/')) {
-    const result = resolveRelative(from, specifier, files);
-    return { ...result, category: 'relative', external: false };
+function classifySpecifier(from, specifier, files, packageJson, packageMetadata) {
+  if (specifier.startsWith('.')) {
+    const result = resolveRelative(from, specifier, files, packageMetadata);
+    return { ...result, category: result.category || (result.status === 'glob-pattern' ? 'relative-pattern' : 'relative'), external: false };
   }
+  if (specifier.startsWith('/')) return { target: null, status: 'root-relative-url', category: 'url', external: true };
+  if (/^(?:https?:|data:|file:)/.test(specifier)) return { target: null, status: 'url', category: 'url', external: true };
   if (specifier.startsWith('#')) return { target: null, status: 'package-import-map', category: 'package-internal', external: true };
   if (specifier.startsWith('node:') || BUILTINS.has(specifier))
     return { target: null, status: 'builtin', category: 'builtin', external: true, platform: 'node' };
   const name = packageName(specifier);
   const optional = Object.prototype.hasOwnProperty.call(packageJson.optionalDependencies || {}, name) ||
     packageJson.peerDependenciesMeta?.[name]?.optional === true;
-  const declared = Object.prototype.hasOwnProperty.call(packageJson.dependencies || {}, name) ||
-    Object.prototype.hasOwnProperty.call(packageJson.devDependencies || {}, name) ||
-    Object.prototype.hasOwnProperty.call(packageJson.peerDependencies || {}, name) || optional;
-  return { target: null, status: declared ? (optional ? 'optional-package' : 'declared-package') : 'undeclared-or-unclassified-package',
-    category: 'package', external: true, package: name };
+  if (optional) return { target: null, status: 'optional-package', category: 'package', external: true, package: name };
+  if (Object.prototype.hasOwnProperty.call(packageJson.dependencies || {}, name))
+    return { target: null, status: 'dependency', category: 'package', external: true, package: name };
+  if (Object.prototype.hasOwnProperty.call(packageJson.peerDependencies || {}, name))
+    return { target: null, status: 'peer-package', category: 'package', external: true, package: name };
+  if (Object.prototype.hasOwnProperty.call(packageJson.devDependencies || {}, name))
+    return { target: null, status: 'dev-dependency', category: 'package', external: true, package: name };
+  return { target: null, status: 'undeclared-or-unclassified-package', category: 'package', external: true, package: name };
 }
-function buildGraph({ files, metafile, sources, packageJson }) {
-  const fileSet = new Set(files);
-  const nodes = files.map(file => ({ path: file, platform: platformOf(file), vendor: isVendor(file),
-    generated: generatedMarker(sources.get(file) || '') || GENERATED_TARGETS.has(file) }));
-  for (const [file, generator] of GENERATED_TARGETS) if (!fileSet.has(file))
-    nodes.push({ path: file, platform: platformOf(file), vendor: isVendor(file), generated: true, generator });
-  const edges = [], unresolved = [];
+function buildGraph({ files, allPaths = files, metafile, sources, packageJson, packageMetadata = new Map() }) {
+  const fileSet = new Set(allPaths);
+  const nodes = files.map(file => ({ path: file, platform: platformOf(file), role: roleOf(file), vendor: isVendor(file),
+    generated: generatedMarker(sources.get(file) || '') || !!generatedOutputFor(file) }));
+  const edges = [], unresolved = [], patterns = [], rootRelativeUrls = [];
   for (const [from, input] of Object.entries(metafile.inputs || {})) {
     for (const item of input.imports || []) {
-      const result = classifySpecifier(from, item.path, fileSet, packageJson);
+      const result = classifySpecifier(from, item.path, fileSet, packageJson, packageMetadata);
       const edge = { from, specifier: item.path, kind: item.kind, original: item.original || item.path,
         status: result.status, category: result.category, to: result.target || undefined,
         generator: result.generator, package: result.package, platform: result.platform,
-        fromPlatform: platformOf(from), toPlatform: result.target ? platformOf(result.target) : result.platform,
+        fromPlatform: platformOf(from), fromRole: roleOf(from), toPlatform: result.target ? platformOf(result.target) : result.platform,
         optional: result.status === 'optional-package',
         vendorBoundary: isVendor(from) || (result.target ? isVendor(result.target) : false),
         generatedBoundary: nodes.find(node => node.path === from)?.generated === true ||
@@ -211,44 +266,66 @@ function buildGraph({ files, metafile, sources, packageJson }) {
       edges.push(edge);
       if (result.status.startsWith('unresolved')) unresolved.push({ from, specifier: item.path, kind: item.kind,
         status: result.status, attempted: result.attempted });
+      if (result.status === 'glob-pattern') patterns.push({ from, specifier: item.path, kind: item.kind });
+      if (result.status === 'root-relative-url') rootRelativeUrls.push({ from, specifier: item.path, kind: item.kind });
     }
   }
   for (const file of files) unresolved.push(...computedLoadSites(sources.get(file) || '', file));
+  for (const edge of edges) if (edge.to && !nodes.some(node => node.path === edge.to)) {
+    nodes.push({ path: edge.to, platform: platformOf(edge.to), role: 'generated-output', vendor: isVendor(edge.to), generated: true, generator: edge.generator });
+  }
   const localEdges = edges.filter(edge => edge.to);
-  const cycles = stronglyConnectedComponents(files, localEdges).map(component => ({
+  const nodePaths = nodes.map(node => node.path);
+  const nodeByPath = new Map(nodes.map(node => [node.path, node]));
+  const cycles = stronglyConnectedComponents(nodePaths, localEdges).map(component => ({
     members: component,
+    vendorOnly: component.every(member => nodeByPath.get(member)?.vendor === true),
     internalEdges: localEdges.filter(edge => component.includes(edge.from) && component.includes(edge.to))
       .map(edge => ({ from: edge.from, to: edge.to, kind: edge.kind }))
   }));
-  const platformBoundaryCandidates = edges.filter(edge =>
-    (edge.fromPlatform === 'web' && (edge.toPlatform === 'node' || edge.platform === 'node')) ||
-    (edge.fromPlatform === 'ecmascript' && (edge.toPlatform === 'node' || edge.toPlatform === 'web')) ||
-    (edge.fromPlatform === 'shared' && (edge.toPlatform === 'node' || edge.toPlatform === 'web')))
+  const platformBoundaryCandidates = edges.filter(edge => edge.fromRole === 'runtime' && !edge.vendorBoundary &&
+    ['web', 'shared', 'ecmascript'].includes(edge.fromPlatform) &&
+    (edge.toPlatform === 'node' || edge.toPlatform === 'web'))
+    .map(edge => ({ from: edge.from, to: edge.to, specifier: edge.specifier, kind: edge.kind,
+      fromPlatform: edge.fromPlatform, toPlatform: edge.toPlatform, status: edge.status }));
+  const platformAdapterEdges = edges.filter(edge => edge.fromPlatform === 'platform-adapter' &&
+    (edge.toPlatform === 'node' || edge.toPlatform === 'web'))
     .map(edge => ({ from: edge.from, to: edge.to, specifier: edge.specifier, kind: edge.kind,
       fromPlatform: edge.fromPlatform, toPlatform: edge.toPlatform, status: edge.status }));
   edges.sort((a, b) => a.from.localeCompare(b.from) || a.specifier.localeCompare(b.specifier) || a.kind.localeCompare(b.kind));
   unresolved.sort((a, b) => a.from.localeCompare(b.from) || (a.line || 0) - (b.line || 0) ||
     String(a.specifier || '').localeCompare(String(b.specifier || '')));
   return { schemaVersion: 1,
-    scope: 'all tracked JavaScript modules (.js, .cjs, .mjs), including runtime, package-entry, tooling, test, conformance, benchmark and vendored code',
-    files: nodes.sort((a, b) => a.path.localeCompare(b.path)), edges, unresolved, cycles, platformBoundaryCandidates,
+    scope: 'all tracked JavaScript modules (.js, .cjs, .mjs), with all tracked files used for relative target resolution',
+    files: nodes.sort((a, b) => a.path.localeCompare(b.path)), edges, unresolved, patterns, rootRelativeUrls, cycles,
+    platformBoundaryCandidates, platformAdapterEdges,
     summary: { files: nodes.length, edges: edges.length,
       staticImports: edges.filter(edge => edge.kind === 'import-statement').length,
       requireCalls: edges.filter(edge => edge.kind === 'require-call').length,
       dynamicImports: edges.filter(edge => edge.kind === 'dynamic-import').length,
-      unresolvedSites: unresolved.length, cycles: cycles.length,
-      platformBoundaryCandidates: platformBoundaryCandidates.length,
+      unresolvedSites: unresolved.length,
+      unresolvedRelativeEdges: unresolved.filter(item => item.status === 'unresolved-relative').length,
+      computedLoaderSites: unresolved.filter(item => String(item.kind || '').startsWith('computed-')).length,
+      templateLoaderReviewSites: unresolved.filter(item => item.kind === 'template-expression-review').length,
+      globPatterns: patterns.length, rootRelativeUrls: rootRelativeUrls.length,
+      cycles: cycles.length, nonVendorCycles: cycles.filter(item => !item.vendorOnly).length,
+      platformBoundaryCandidates: platformBoundaryCandidates.length, platformAdapterEdges: platformAdapterEdges.length,
       generatedFiles: nodes.filter(node => node.generated).length, vendorFiles: nodes.filter(node => node.vendor).length } };
 }
 async function generate(root = ROOT) {
-  const files = trackedJavaScriptFiles(root);
+  const allPaths = trackedPaths(root);
+  const files = allPaths.filter(file => /\.(?:cjs|mjs|js)$/.test(file));
   const sources = new Map(files.map(file => [file, fs.readFileSync(path.join(root, file), 'utf8')]));
+  const packageMetadata = new Map();
+  for (const file of allPaths.filter(file => file.endsWith('/package.json'))) {
+    try { packageMetadata.set(file, JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'))); } catch {}
+  }
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const entryPoints = Object.fromEntries(files.map((file, index) => ['entry-' + index, path.join(root, file)]));
   const result = await esbuild.build({ absWorkingDir: root, entryPoints, bundle: true, external: ['*'],
     outdir: path.join(os.tmpdir(), 'crossjs-dependency-graph'), write: false, metafile: true,
     platform: 'neutral', format: 'esm', logLevel: 'silent', legalComments: 'none' });
-  return buildGraph({ files, metafile: result.metafile, sources, packageJson });
+  return buildGraph({ files, allPaths, metafile: result.metafile, sources, packageJson, packageMetadata });
 }
 function renderMarkdown(graph) {
   const rows = ['# CrossJS dependency graph', '', '**Generated by:** ' + BT + 'node scripts/ci/generate-dependency-graph.cjs' + BT, '',
