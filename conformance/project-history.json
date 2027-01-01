@@ -90,7 +90,8 @@
         "conformance/module-architecture.json",
         "conformance/history/decision-log-snapshot-2027-01-01.json",
         "conformance/history/audit-catalog-snapshot-2027-01-01.json",
-        "conformance/history/repository-refs-2027-01-01.json"
+        "conformance/history/repository-refs-2027-01-01.json",
+        "conformance/history/repository-discussion-comments-2027-01-01.json"
       ],
       "note": "These artifacts represent different points in the project's evolution. Their current content must be distinguished from historical snapshots and prior states."
     },
@@ -427,7 +428,7 @@
   ],
   "open_research_gaps": [
     "Review every commit message for decisions not represented in PR bodies or current decision logs.",
-    "Archive complete discussions and review threads for all PRs, or document a principled selection and completeness boundary.",
+    "Complete submitted PR review records and review-thread resolution state for the remaining 188 PRs, or document a principled selection and completeness boundary.",
     "Preserve the complete current branch/ref inventory and investigate deleted or abandoned branch/tag history where GitHub exposes it; the captured current-ref inventory contains two branches, zero tags and zero releases.",
     "Map every significant decision to source commits, PRs, tests, audit outputs and successor decisions.",
     "Distinguish maintainers' explicit instructions from agent-generated proposals and implementation-derived decisions.",
