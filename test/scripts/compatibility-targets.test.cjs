@@ -15,7 +15,7 @@ test('compatibility target profiles have unique IDs and complete metadata',()=>{
     assert.ok(Array.isArray(item.families)&&item.families.length,item.id);
     assert.ok(Array.isArray(item.risks)&&item.risks.length,item.id);
     assert.ok(['candidate-high','candidate-medium','candidate-low'].includes(item.priority),item.id);
-    assert.ok(['not-inventoried','domain-inventory-only','interoperability-planned','partial-interoperability-baseline','partial-existing-contracts'].includes(item.status),item.id);
+    assert.ok(['not-inventoried','domain-inventory-only','interoperability-planned','partial-interoperability-baseline','partial-existing-contracts','reference-only'].includes(item.status),item.id);
   }
 });
 
