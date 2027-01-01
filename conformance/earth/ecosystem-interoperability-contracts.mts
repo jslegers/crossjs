@@ -1,6 +1,6 @@
 import type {
   EarthDataCatalog, EarthDataProvider, EarthElevationSource, EarthFeature,
-  EarthFeatureSource, EarthLayerDescriptor, EarthPointCloudSource, EarthRasterSource,
+  EarthFeatureSource, EarthLayerDescriptor, EarthMapImageSource, EarthPointCloudSource, EarthRasterSource,
   EarthSceneTileSource, EarthServiceCatalog, EarthTileSource
 } from './ecosystem-interoperability-contracts.js';
 
@@ -9,6 +9,7 @@ declare const provider: EarthDataProvider;
 declare const services: EarthServiceCatalog;
 declare const features: EarthFeatureSource;
 declare const raster: EarthRasterSource;
+declare const mapImages: EarthMapImageSource;
 declare const elevation: EarthElevationSource;
 declare const tiles: EarthTileSource;
 declare const sceneTiles: EarthSceneTileSource;
@@ -26,6 +27,7 @@ async function verifyPortableSources(): Promise<void> {
       if (binding.kind === 'raster') await provider.openRasterSource?.(binding);
       if (binding.kind === 'elevation') await provider.openElevationSource?.(binding);
       if (binding.kind === 'tiles') await provider.openTileSource?.(binding);
+      if (binding.kind === 'map-image') await provider.openMapImageSource?.(binding);
       if (binding.kind === 'scene-tiles') await provider.openSceneTileSource?.(binding);
       if (binding.kind === 'point-cloud') await provider.openPointCloudSource?.(binding);
     }
@@ -36,6 +38,7 @@ async function verifyPortableSources(): Promise<void> {
     void id;
   }
   const rasterInfo = await raster.describe();
+  const mapImage = await mapImages.render({ bounds: rasterInfo.extent.bounds, width: 256, height: 256 });
   const block = await raster.read({ x: 0, y: 0, width: 1, height: 1 });
   const elevationInfo = await elevation.describe();
   const samples = await elevation.sample([]);
@@ -44,7 +47,7 @@ async function verifyPortableSources(): Promise<void> {
   const sceneContent = await sceneTiles.getContent(sceneTiles.root.id);
   const pointCloudInfo = await pointCloud.describe();
   for await (const chunk of pointCloud.query({ limit: 100 })) void chunk.pointCount;
-  void [rasterInfo, block, elevationInfo, samples, tile, sceneChildren, sceneContent, pointCloudInfo, layer.content];
+  void [rasterInfo, block, mapImage, elevationInfo, samples, tile, sceneChildren, sceneContent, pointCloudInfo, layer.content];
 }
 
 declare const feature: EarthFeature;
