@@ -1,6 +1,7 @@
 /** Public declarations for crossjs/util/array. */
 export declare function groupBy<T,K>(values:Iterable<T>,keyOf:(value:T,index:number)=>K):Map<K,T[]>;
 export type ZipRow<T extends readonly Iterable<unknown>[]> = { [K in keyof T]: T[K] extends Iterable<infer Value> ? Value : never };
+type ArrayInputValue<S> = S extends Iterable<infer Value> ? Value : S extends ArrayLike<infer Value> ? Value : never;
 export declare function zip<T extends readonly Iterable<unknown>[]>(...values:T):Array<ZipRow<T>>;
 export declare function zipToObject<K extends PropertyKey,V>(keys:Iterable<K>,values:readonly V[]):Record<K,V|undefined>;
 export declare function zipToObject<K extends PropertyKey,V>(keys:Iterable<K>,values:V|((key:K,index:number)=>V)):Record<K,V>;
@@ -31,10 +32,10 @@ export declare function rescale(values:Iterable<number>,lower?:number,upper?:num
 export declare function sequentialFill(length:number,start?:number,step?:number):number[];
 export declare function toArray<T>(value:Iterable<T>|ArrayLike<T>,offset?:number):T[];
 export declare function isArrayLike(value:unknown):value is ArrayLike<unknown>;
-export declare function forEach<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:Iterable<T>|ArrayLike<T>)=>void,thisArg?:unknown):Iterable<T>|ArrayLike<T>;
-export declare function map<T,U>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:Iterable<T>|ArrayLike<T>)=>U,thisArg?:unknown):U[];
-export declare function filter<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:Iterable<T>|ArrayLike<T>)=>unknown,thisArg?:unknown):T[];
-export declare function every<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:Iterable<T>|ArrayLike<T>)=>unknown,thisArg?:unknown):boolean;
+export declare function forEach<S extends Iterable<unknown>|ArrayLike<unknown>>(values:S,callback:(value:ArrayInputValue<S>,index:number,source:S)=>void,thisArg?:unknown):S;
+export declare function map<S extends Iterable<unknown>|ArrayLike<unknown>,U>(values:S,callback:(value:ArrayInputValue<S>,index:number,source:S)=>U,thisArg?:unknown):U[];
+export declare function filter<S extends Iterable<unknown>|ArrayLike<unknown>>(values:S,callback:(value:ArrayInputValue<S>,index:number,source:S)=>unknown,thisArg?:unknown):ArrayInputValue<S>[];
+export declare function every<S extends Iterable<unknown>|ArrayLike<unknown>>(values:S,callback:(value:ArrayInputValue<S>,index:number,source:S)=>unknown,thisArg?:unknown):boolean;
 export declare function some<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:unknown)=>unknown,thisArg?:unknown):boolean;
 export declare function indexOf<T>(values:Iterable<T>|ArrayLike<T>,value:T,fromIndex?:number):number;
 export declare function lastIndexOf<T>(values:Iterable<T>|ArrayLike<T>,value:T,fromIndex?:number):number;
