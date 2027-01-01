@@ -12,7 +12,7 @@ Work AI-first: inspect, plan, implement, test, self-correct, and report. Do not 
 
 ## Mandatory repository workflow
 
-- Read `CONTRIBUTING.md`, `docs/AI-DEVELOPMENT.md` and `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` before roadmap or compatibility work.
+- Read `CONTRIBUTING.md`, `docs/AI-DEVELOPMENT.md`, `docs/CORE-ARCHITECTURE.md`, `docs/CHATGPT-CORE-ARCHITECTURE.md`, `docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md` and `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` before roadmap or compatibility work. The core architecture is the governing foundation for every roadmap milestone.
 - Use only the active shared development branch and its single open PR into `main`. Inspect the active development PR to identify the current shared branch; the branch name and PR number may change after a merge. Never create a feature branch, worktree branch, fork PR, or competing PR for normal work.
 - Inspect the current branch, PR, working tree, recent commits, and relevant files before editing. Preserve all unrelated and in-progress changes.
 - Coordinate overlapping work on the shared branch. Make focused, logically grouped commits with descriptive messages.
@@ -64,6 +64,13 @@ Use Node.js 18 or newer and npm. The following commands are defined in the root 
 Choose the narrowest relevant tests during iteration, then run broader gates appropriate to the change. For cross-cutting changes, run `npm test` when the environment and time budget permit. Many scripts build generated/vendor artifacts; inspect generated diffs and retain only intentional, reproducible outputs. Do not claim a command passed unless it was actually executed and its exit status was successful.
 
 ## Implementation and architecture rules
+
+- Follow `docs/CORE-ARCHITECTURE.md` and `conformance/core-architecture.json` as the normative cross-project architecture. Every roadmap milestone must identify its layer ownership, dependency direction, provider/dependency policy and contract impact.
+- Treat `src/shared` as a layerless independent root only: shared modules may be imported by any layer but must not import any layer. Do not use shared as a dumping ground or dependency-rule escape hatch.
+- `env` is below `compat`; hardware, OS, runtime, native binary and accelerator providers belong in `env`, while language-native components from any language belong in `compat`.
+- Never introduce an external JavaScript production/runtime dependency. JavaScript code used in production must be internalized; `vendor/` is development-only staging and must never be imported or required by production artifacts.
+- Non-JavaScript dependencies must be optional and either impossible to implement in JavaScript or significant accelerators with a complete pure-JavaScript fallback. Prefer supplied binaries; otherwise supply source when licensing permits. Record provenance, license, platform support and feature parity.
+- Follow `docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md` for every architectural addition or modification; synchronize human-readable, agent-oriented and machine-readable artifacts.
 
 - Inspect the canonical implementation and both runtime entry points before changing shared behavior.
 - Keep CommonJS and ESM behavior aligned where the package exposes both.
