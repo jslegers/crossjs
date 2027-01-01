@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "updated_at": "2027-01-01",
+  "title": "CrossJS documentation authority and generation registry",
+  "policy": {
+    "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
+    "principles": [
+      "Every document has one explicitly identified authority: source code, a machine-readable registry, an archived evidence snapshot, or an explicitly owned human-authored source.",
+      "Generated documents are never edited manually; edit their authoritative source and rerun the declared generator.",
+      "Current state and historical state are separate records. Historical snapshots are immutable evidence, not current specifications.",
+      "Every consequential design or roadmap change updates its machine-readable authority and generated publications in the same integration change.",
+      "Validation detects missing sources, missing outputs, duplicate ownership, broken generator references and generated-document drift.",
+      "Unknown, provisional and unverified states remain explicit; absence of evidence is not a pass.",
+      "Documentation automation must not weaken code, compatibility, security or release validation."
+    ],
+    "change_protocol": [
+      "Identify the canonical source record before editing documentation.",
+      "Update the machine-readable source or source code, including provenance and status where relevant.",
+      "Run the declared generator and all relevant documentation integrity checks.",
+      "Commit source and generated outputs together.",
+      "Verify the exact PR head and record CI evidence.",
+      "If a decision is superseded, preserve the prior record and add a successor link rather than rewriting history."
+    ],
+    "archive_policy": {
+      "principle": "A commit cannot contain its own final Git metadata. Archive snapshots therefore capture substantive commits through a subsequent synchronization checkpoint.",
+      "reserved_commit_subject_prefix": "docs(history): archive sync",
+      "required_before_repository_reset": "Export and verify the complete reachable commit graph, all relevant refs and tags, PR discussions, releases and external evidence. Never treat a partial snapshot as deletion-safe.",
+      "automation_status": "design_required_not_yet_enforced"
+    }
+  },
+  "entries": [
+    {
+      "id": "DOC-HIST-001",
+      "title": "Project history and design research",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/project-history.json",
+        "conformance/project-decisions.json",
+        "conformance/ai-development-research.json",
+        "conformance/history/**"
+      ],
+      "output_paths": [
+        "docs/PROJECT-HISTORY-RESEARCH.md",
+        "docs/ARCHITECTURE-EVOLUTION-HISTORY.md",
+        "docs/DESIGN-DECISION-REFERENCE.md",
+        "docs/HISTORICAL-RESEARCH-METHODOLOGY.md"
+      ],
+      "generator": "scripts/docs/project-history/generate.cjs",
+      "validation": [
+        "node scripts/docs/project-history/generate.cjs --check",
+        "node --test test/scripts/project-history.test.cjs"
+      ],
+      "status": "generated_and_validated",
+      "update_trigger": "Every new historical evidence capture, design decision, architecture transition or AI research update."
+    },
+    {
+      "id": "DOC-DECISION-001",
+      "title": "Legacy/current decision log",
+      "authority": "machine_registry",
+      "source_paths": [
+        "docs/DECISION-LOG.json"
+      ],
+      "output_paths": [
+        "docs/DECISION-LOG.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Existing decision-log consistency checks"
+      ],
+      "status": "machine_source_manual_markdown_sync",
+      "update_trigger": "Every decision status, rationale, evidence or successor change.",
+      "migration_target": "Integrate into a single versioned decision registry without losing the original snapshot or status semantics."
+    },
+    {
+      "id": "DOC-ARCH-001",
+      "title": "Normative logical architecture",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/core-architecture.json"
+      ],
+      "output_paths": [
+        "docs/CORE-ARCHITECTURE.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Architecture audit and architecture contract tests"
+      ],
+      "status": "machine_source_manual_markdown_sync",
+      "update_trigger": "Any normative layer, dependency, boundary or architectural principle change.",
+      "migration_target": "Generate normative Markdown from JSON and validate every layer/boundary reference."
+    },
+    {
+      "id": "DOC-ROADMAP-001",
+      "title": "Roadmap and work coordination",
+      "authority": "machine_registry",
+      "source_paths": [
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "output_paths": [
+        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Roadmap registry schema and lease-integrity checks"
+      ],
+      "status": "machine_registry_with_manual_publications",
+      "update_trigger": "Every milestone, dependency, status, ownership, lease or architecture-roadmap change.",
+      "migration_target": "Generate current-state summaries from the registry; retain authored rationale only in structured research records."
+    },
+    {
+      "id": "DOC-AI-001",
+      "title": "AI-first development research",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/ai-development-research.json"
+      ],
+      "output_paths": [
+        "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Research schema, evidence and metric validation"
+      ],
+      "status": "machine_source_with_manual_narrative",
+      "update_trigger": "Every new workflow principle, research question, experiment, observation or metric.",
+      "migration_target": "Move durable principles, hypotheses, experiments, observations and results into JSON; generate the complete Markdown paper."
+    },
+    {
+      "id": "DOC-AUDIT-001",
+      "title": "Audit catalogue and testing strategy",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/audit-catalog.json"
+      ],
+      "output_paths": [
+        "docs/AUDIT-AND-TESTING-STRATEGY.md"
+      ],
+      "generator": null,
+      "validation": [
+        "npm run audit:integrity",
+        "npm run test:traceability"
+      ],
+      "status": "machine_source_manual_markdown_sync",
+      "update_trigger": "Every audit scope, command, test, CI mapping or does-not-prove change.",
+      "migration_target": "Generate audit summaries from the catalog and link exact evidence artifacts."
+    },
+    {
+      "id": "DOC-ARCHMIG-001",
+      "title": "Architecture migration plan and module classification",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/architecture-migration-plan.json",
+        "conformance/module-architecture.json"
+      ],
+      "output_paths": [
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Architecture audit workflow",
+        "Architecture migration plan validation"
+      ],
+      "status": "machine_source_manual_markdown_sync",
+      "update_trigger": "Every migration milestone, module classification, boundary or migration evidence change.",
+      "migration_target": "Generate status and milestone tables from machine-readable plans; retain rationale in structured decisions."
+    },
+    {
+      "id": "DOC-API-001",
+      "title": "Public API and implementation traceability",
+      "authority": "source_and_generated_inventory",
+      "source_paths": [
+        "package.json",
+        "src/**",
+        "types/**",
+        "test/**"
+      ],
+      "output_paths": [
+        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/API.md"
+      ],
+      "generator": "scripts/audit-public-api.cjs and existing documentation generators",
+      "validation": [
+        "npm run test:api",
+        "npm run test:traceability",
+        "npm run test:types",
+        "npm run test:generated"
+      ],
+      "status": "partially_generated_and_audited",
+      "update_trigger": "Every package export, implementation, declaration, test mapping or public API status change."
+    },
+    {
+      "id": "DOC-STANDARDS-001",
+      "title": "ECMAScript and Web-platform compatibility inventories",
+      "authority": "source_and_generated_inventory",
+      "source_paths": [
+        "conformance/compatibility.json",
+        "conformance/**",
+        "src/es/**",
+        "src/web/**",
+        "test/**"
+      ],
+      "output_paths": [
+        "docs/ECMASCRIPT-COMPATIBILITY.md",
+        "docs/WEB-PLATFORM-COMPATIBILITY.md"
+      ],
+      "generator": "conformance/generate-ecmascript-inventory.cjs and conformance/generate-web-platform-inventory.cjs",
+      "validation": [
+        "npm run test:generated",
+        "npm run test:compat",
+        "npm run test:web"
+      ],
+      "status": "generated_and_validated",
+      "update_trigger": "Every compatibility target, implementation, support status or conformance evidence change."
+    },
+    {
+      "id": "DOC-TESTEVIDENCE-001",
+      "title": "Test execution and quality evidence",
+      "authority": "machine_registry_and_ci",
+      "source_paths": [
+        "docs/TEST-RUN-LEDGER.md",
+        ".github/workflows/**",
+        "reports/**"
+      ],
+      "output_paths": [
+        "docs/TEST-RUN-LEDGER.md",
+        "reports/**"
+      ],
+      "generator": "CI evidence publication and existing report generators",
+      "validation": [
+        "CI workflow result and artifact integrity"
+      ],
+      "status": "mixed_machine_and_ci_evidence",
+      "update_trigger": "Every exact-head CI run, audit run, skipped check or material validation failure."
+    },
+    {
+      "id": "DOC-README-001",
+      "title": "Public project overview",
+      "authority": "human_authored_with_machine_references",
+      "source_paths": [
+        "README.md",
+        "conformance/core-architecture.json",
+        "package.json"
+      ],
+      "output_paths": [
+        "README.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation link checks",
+        "README architecture cross-reference review"
+      ],
+      "status": "human_authored_summary",
+      "update_trigger": "Every public positioning, install, architecture overview, compatibility promise or release-policy change.",
+      "migration_target": "Keep concise narrative, but derive factual status tables and compatibility claims from machine-readable registries."
+    },
+    {
+      "id": "DOC-CHANGELOG-001",
+      "title": "Release and change summary",
+      "authority": "human_authored_release_record",
+      "source_paths": [
+        "CHANGELOG.md",
+        "package.json"
+      ],
+      "output_paths": [
+        "CHANGELOG.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Release validation"
+      ],
+      "status": "human_authored_release_record",
+      "update_trigger": "Every release and user-visible change.",
+      "migration_target": "Generate categorized change entries from structured PR/commit metadata, with release curation retained as an explicit review step."
+    },
+    {
+      "id": "DOC-RESEARCH-INDEX-001",
+      "title": "Research and documentation navigation",
+      "authority": "human_authored_navigation",
+      "source_paths": [
+        "docs/RESEARCH-INDEX.md",
+        "conformance/documentation-registry.json"
+      ],
+      "output_paths": [
+        "docs/RESEARCH-INDEX.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation link checks"
+      ],
+      "status": "manual_navigation",
+      "update_trigger": "Every addition, relocation or retirement of a canonical research artifact.",
+      "migration_target": "Generate document catalog links and descriptions from this registry."
+    }
+  ],
+  "known_gaps": [
+    "This is an initial inventory, not yet a complete inventory of every Markdown, JSON, YAML, code-comment and generated artifact in the repository.",
+    "Several JSON-to-Markdown pairs are still manually synchronized and must be converted to deterministic generation.",
+    "The AI-first research Markdown remains partly manually authored despite having a machine-readable companion.",
+    "Commit and PR archive refresh is not yet automated on every development-branch update.",
+    "Full branch, tag, release, issue-comment and PR-review archival is not yet certified complete.",
+    "Documentation registry coverage itself must be audited against the complete repository tree."
+  ]
+}

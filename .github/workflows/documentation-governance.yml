@@ -1,0 +1,37 @@
+name: Documentation architecture integrity
+on:
+  pull_request:
+    paths:
+      - "conformance/documentation-registry.json"
+      - "scripts/docs/generate-documentation-architecture.cjs"
+      - "docs/DOCUMENTATION-ARCHITECTURE.md"
+      - "test/scripts/documentation-architecture.test.cjs"
+      - ".github/workflows/documentation-governance.yml"
+  push:
+    branches: [main, "dev/**"]
+    paths:
+      - "conformance/documentation-registry.json"
+      - "scripts/docs/generate-documentation-architecture.cjs"
+      - "docs/DOCUMENTATION-ARCHITECTURE.md"
+      - "test/scripts/documentation-architecture.test.cjs"
+      - ".github/workflows/documentation-governance.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: documentation-governance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate registry and generated publication
+        run: node scripts/docs/generate-documentation-architecture.cjs --check
+      - name: Run documentation architecture tests
+        run: node --test test/scripts/documentation-architecture.test.cjs
