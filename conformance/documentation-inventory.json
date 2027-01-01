@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 231,
-  "owned_count": 216,
+  "candidate_count": 233,
+  "owned_count": 218,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -860,6 +860,20 @@
       "path": "docs/DOCUMENTATION-INVENTORY.md",
       "owners": [
         "DOC-GOV-002"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-GEOMETRY-CONTRACTS.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
       ],
       "disposition": "owned"
     },
