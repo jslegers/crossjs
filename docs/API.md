@@ -2957,6 +2957,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/fs/promises` | browser > types: `./types/node-fs-promises-browser.d.ts`<br>browser > require: `./src/node/fs-promises-browser.cjs`<br>browser > import: `./src/node/fs-promises-browser.mjs`<br>types: `./types/node-fs-promises.d.ts`<br>require: `./src/node/fs-promises.cjs`<br>import: `./src/node/fs-promises.mjs` |
 | `./node/dns/promises` | browser > types: `./types/node-dns-promises-browser.d.ts`<br>browser > require: `./src/node/dns-promises-browser.cjs`<br>browser > import: `./src/node/dns-promises-browser.mjs`<br>types: `./types/node-dns-promises.d.ts`<br>require: `./src/node/dns-promises.cjs`<br>import: `./src/node/dns-promises.mjs` |
 | `./util/series` | types: `./types/util.d.ts`<br>require: `./src/util/series.cjs`<br>import: `./src/util/series.mjs` |
+| `./util/primitives` | types: `./src/util/primitives/index.d.ts`<br>require: `./src/util/primitives/index.cjs`<br>import: `./src/util/primitives/index.mjs` |
 
 ## External compatibility inventories
 

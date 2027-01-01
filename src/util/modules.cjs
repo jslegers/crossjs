@@ -24,6 +24,7 @@ module.exports = Object.freeze([
   "bytes",
   "protobufjs",
   "io/index",
+  "primitives/index",
   "collections",
   "traits",
   "webgpu",

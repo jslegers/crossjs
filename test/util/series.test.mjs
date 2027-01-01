@@ -13,6 +13,19 @@ const require = createRequire(import.meta.url);
 const { Series: CjsSeries } = require('../../src/util/series.cjs');
 const { Series: PackageCjsSeries } = require('crossjs/util/series');
 const commonjsUtil = require('../../src/util/index.cjs');
+const { Column: commonjsColumn } = require('../../src/util/column.cjs');
+
+test('Series arithmetic interoperates across ESM and CommonJS module copies', () => {
+  const esm = new Series([1, 2], { index: ['a', 'b'], dtype: 'float64' });
+  const cjs = new CjsSeries([10, 20], { index: ['a', 'b'], dtype: 'float64' });
+  assert.deepEqual(esm.add(cjs).toArray(), [11, 22]);
+  assert.deepEqual(cjs.add(esm).toArray(), [11, 22]);
+  assert.equal(esm.index.equals(cjs.index), true);
+
+  const cjsColumn = commonjsColumn.from([4, 5], { name: 'score' });
+  const fromForeignColumn = new Series(cjsColumn, { index: ['a', 'b'] });
+  assert.deepEqual(fromForeignColumn.toArray(), [4, 5]);
+});
 
 test('Series is exported consistently from ESM, browser and CommonJS utility namespaces', () => {
   assert.equal(PackageSeries, Series);
@@ -71,6 +84,29 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
     assert.equal(series.nullCount, 1);
     assert.equal(series.missingCount, 1);
     assert.deepEqual(series.map(value => typeof value === 'string' ? value.toUpperCase() : value).toArray(), ['ALPHA', null, undefined]);
+  });
+
+  test(label + ': Series arithmetic gives missing precedence over null', () => {
+    const left = new SeriesClass([null, undefined, NaN], { index: ['a', 'b', 'c'], dtype: 'float64' });
+    const right = new SeriesClass([undefined, null, 1], { index: ['a', 'b', 'c'], dtype: 'float64' });
+    const result = left.add(right);
+    assert.deepEqual(result.toArray().slice(0, 2), [undefined, undefined]);
+    assert.ok(Number.isNaN(result.getAt(2)));
+    assert.equal(result.nullCount, 0);
+    assert.equal(result.missingCount, 2);
+  });
+
+  test(label + ': Series JSON round-trip preserves null, missing, NaN and infinities', () => {
+    const source = new SeriesClass([null, undefined, NaN, Infinity, -Infinity], {
+      name: 'states', index: ['null', 'missing', 'nan', 'positive', 'negative'], dtype: 'float64'
+    });
+    const restored = SeriesClass.fromJSON(JSON.parse(JSON.stringify(source.toJSON())));
+    assert.equal(restored.nullCount, 1);
+    assert.equal(restored.missingCount, 1);
+    assert.deepEqual(restored.toArray().slice(0, 2), [null, undefined]);
+    assert.ok(Number.isNaN(restored.getAt(2)));
+    assert.equal(restored.getAt(3), Infinity);
+    assert.equal(restored.getAt(4), -Infinity);
   });
 
   test(label + ': Series scalar arithmetic and JSON round-trip retain schema', () => {

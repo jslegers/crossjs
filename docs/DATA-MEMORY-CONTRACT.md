@@ -27,6 +27,37 @@ The shared contract distinguishes:
 
 `NumericStorage`, `NDArray` and numeric `Column` expose memory-domain and ownership metadata. A `ValueColumn` stores JavaScript values and reports host/owned storage; it is not a typed numeric view.
 
+## Temporal and timestamp semantics
+
+- The current logical date type is JavaScript Date, which represents an epoch-millisecond instant. It has millisecond precision and no retained IANA timezone or original local-zone identity; ISO JSON serialization is UTC.
+- Date values are held in ValueColumn rather than NumericStorage. Valid Date inputs are snapshotted on construction and set, and Date values returned through get/toArray are cloned. Invalid Date values are rejected. Raw public value arrays remain mutable aliases; read-only is not deep immutability. TableIndex.labels is frozen structurally but its Date elements remain mutable through direct property access; getAt/toArray return clones.
+- TableIndex snapshots Date labels and compares them by epoch milliseconds.
+- Arrow timestamp interchange is restricted to timezone-null/naive millisecond timestamps. Import rejects other units, timezone metadata and values outside the JavaScript Date range; export writes the Date epoch milliseconds. No microsecond/nanosecond precision or timezone identity is preserved or claimed.
+- The date DTypeInfo entry is a logical timestamp descriptor, not a NumericStorage typed-array dtype. Duration, time-of-day, timezone-aware zoned timestamps and high-precision timestamps remain separate future types; they must not be silently coerced to Date.
+
+## Ownership and transfer lifecycle
+
+- `owned` describes storage allocated by CrossJS; `borrowed` describes a wrapper over an externally supplied allocation; `shared` describes a SharedArrayBuffer-backed allocation. These are provenance/relationship labels, not exclusive ownership, reference counts or disposal guarantees. Views retain the source allocation's ownership label.
+- NumericStorage wraps same-realm typed arrays and raw ArrayBuffers without copying by default; raw ArrayBuffer and typed-array imports are borrowed unless copied. A cross-realm typed array is normalized into a local typed-array allocation and is therefore owned. SharedArrayBuffer inputs are shared by default.
+- `NumericStorage.clone()` creates independent owned storage. `view()` creates a shared subspan and preserves ownership and read-only metadata.
+- `toTransferable()` copies by default. With `{ copy: false }`, an ordinary ArrayBuffer is placed in the transfer list; when the caller performs the transfer, the original buffer and every alias to it are detached. The sender-side NumericStorage wrapper does not provide a separate disposal or detached-state API. Callers must not use detached storage as if it still contained its original values.
+- SharedArrayBuffer is never placed in a transfer list. With `{ copy: false }`, the descriptor shares the same allocation; synchronization and race prevention remain the caller's responsibility.
+- `fromTransferable()` validates the versioned descriptor and restores non-shared buffers as borrowed storage and SharedArrayBuffer-backed data as shared storage. The descriptor preserves read-only metadata; tensor interchange additionally preserves shape, strides, offset and view layout.
+- Read-only is a high-level access guard only. Public typed-array and buffer aliases remain mutable, so callers requiring isolation must copy and avoid exposing raw aliases.
+
+## Storage memory domains versus compute placement
+
+`NumericStorage.memoryDomain` is an allocation property with the values `host` (ArrayBuffer) and `shared` (SharedArrayBuffer). `Tensor.device` currently reports `cpu`. By contrast, `ComputeRegistry.capabilities.memoryDomains` and its selection option are provider execution-placement labels, currently used with values such as `cpu` and `webgpu`. These vocabularies are not interchangeable: a CPU kernel may consume host or shared storage, and a future GPU provider may require an explicit upload from host storage. Adapters must map storage allocation domain to provider execution capability explicitly rather than comparing the strings directly.
+
+## NDArray shape, layout and view semantics
+
+- Shape dimensions are non-negative safe integers. A non-empty shape must have a safe-integer element count. Any shape containing a zero-length axis has size zero, even when the product of its other dimensions would exceed the safe-integer range.
+- Strides are measured in elements, not bytes; offset is an element offset into the shared NumericStorage. Reachable storage bounds are validated, including negative strides.
+- Transpose, slice, reverse, broadcast, view and contiguous reshape create storage-sharing views. Negative-step slicing is supported. A reshape requires contiguous layout; it does not silently materialize.
+- Broadcast views use zero strides where an axis is expanded and are marked read-only for high-level mutation. The underlying data remains a mutable JavaScript typed-array alias; read-only is not physical immutability.
+- copy, take and takeAlongAxis materialize independent storage. astype materializes unless the requested dtype is unchanged and copy:false is supplied, in which case it returns the same instance.
+- Empty arrays are contiguous by definition. Their strides must remain safe integers, but no element is reachable and consumers must not infer a physical allocation from stride products.
+
 ## Interchange rules
 
 - Views preserve dtype and share storage unless an operation explicitly requests a copy.
@@ -80,6 +111,25 @@ A numeric column containing null or missing values cannot be converted to an `ND
 
 Numeric casting policies are additionally checked against independent NumPy `can_cast` reference cases in `conformance/numeric-casting/reference-fixtures.json`. This is a targeted dtype-level conformance set, not a claim of complete NumPy casting parity.
 
+
+### Operation behavior matrix
+
+| Operation | null | undefined (missing) | NaN |
+|---|---|---|---|
+| Numeric Column | Null mask; counted in nullCount | Missing mask; counted in missingCount | Valid numeric payload |
+| NDArray conversion | Requires explicit nulls: 'zero' normalization | Same explicit fill policy | Remains NaN |
+| Series arithmetic | Propagates null unless either operand is missing | Missing propagates and takes precedence over null | Arithmetic NaN propagates |
+| Table groupBy / distinct | Separate key category | Separate key category | Separate valid numeric key category |
+| Table join key | Never matches another null key | Never matches another missing key | NaN keys match NaN keys under current CrossJS token semantics |
+| Table aggregate | Excluded from count/sum/mean/min/max | Excluded from count/sum/mean/min/max | Counted as valid; sum/mean/min/max propagate NaN |
+| Table sort | Shared nullish bucket | Shared nullish bucket, stable source order | After ordinary non-null values; stable among NaNs |
+| JSON (primitive/numeric values) | Preserved | Preserved with explicit marker | Preserved with explicit marker |
+| Arrow primitive buffers | Represented by validity bit clear | Export rejected; no separate Arrow missing state | Valid payload, validity bit set |
+| Table CSV | Written as empty field; reads back as null | Written as empty field; reads back as null | Written as text NaN; type is not restored |
+
+Table.toCSV() / Table.fromCSV() are a text projection, not a lossless typed interchange. Empty strings also become null on import; non-empty values return as strings; single-column blank records may be discarded as empty lines. Use versioned Table JSON or Arrow buffers when their respective contracts fit.
+
+**Open JSON edge case:** mixed ValueColumn and Series values may contain ordinary objects. The current JSON decoder reserves marker-shaped objects such as { __crossjsMissing: true }, { __crossjsNumber: 'NaN' } and { __crossjsDate: '...' }. A user object with one of those shapes can be mistaken for an encoded special value. A versioned escape/envelope contract is needed before claiming lossless JSON round-trips for arbitrary object-valued mixed cells.
 
 ## Table row indexes and label semantics
 

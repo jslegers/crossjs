@@ -12,19 +12,7 @@ import { createEventSource, installEventSource } from '../../src/web/eventsource
 import { installMinimalStreams, ReadableStream as FallbackReadableStream, WritableStream as FallbackWritableStream, TransformStream as FallbackTransformStream, CountQueuingStrategy, ByteLengthQueuingStrategy } from '../../src/web/streams-min.js';
 
 const tick = () => new Promise(resolve => setTimeout(resolve, 10));
-const waitForJson = async (file, expected) => {
-  const serialized = JSON.stringify(expected);
-  for (let attempt = 0; attempt < 100; attempt++) {
-    try {
-      const actual = await fs.readFile(file, 'utf8');
-      if (JSON.stringify(JSON.parse(actual)) === serialized) return;
-    } catch {
-      // The persistence writer may still be replacing the file.
-    }
-    await new Promise(resolve => setTimeout(resolve, 5));
-  }
-  assert.fail(`Timed out waiting for persisted JSON: ${serialized}`);
-};
+const readPersistedJson = async file => JSON.parse(await fs.readFile(file, 'utf8'));
 
 test('memory and file storage cover key, coercion, reload and persistence paths', async t => {
   const memory = createMemoryStoragePersist();
@@ -39,6 +27,7 @@ test('memory and file storage cover key, coercion, reload and persistence paths'
   memory.setItem('a', 'b');
   memory.clear();
   assert.equal(memory.length, 0);
+  await memory.flush();
 
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'crossjs-storage-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
@@ -46,20 +35,32 @@ test('memory and file storage cover key, coercion, reload and persistence paths'
   const storage = await createFileStorage(file);
   assert.equal(storage.getItem('missing'), null);
   storage.setItem('number', 42);
-  await waitForJson(file, { number: '42' });
+  await storage.flush();
+  assert.deepEqual(await readPersistedJson(file), { number: '42' });
   storage.setItem('second', 'value');
-  await waitForJson(file, { number: '42', second: 'value' });
-  assert.equal(storage.key(1), 'second');
   storage.removeItem('number');
-  await waitForJson(file, { second: 'value' });
+  await storage.flush();
+  assert.equal(storage.key(0), 'second');
+  assert.deepEqual(await readPersistedJson(file), { second: 'value' });
   storage.clear();
-  await waitForJson(file, {});
+  await storage.flush();
+  assert.deepEqual(await readPersistedJson(file), {});
 
   await fs.writeFile(file, '{invalid json');
   const recovered = await createFileStorage(file);
   assert.equal(recovered.length, 0);
   recovered.setItem('recovered', 'yes');
-  await waitForJson(file, { recovered: 'yes' });
+  await recovered.flush();
+  assert.deepEqual(await readPersistedJson(file), { recovered: 'yes' });
+
+  const failedPath = path.join(dir, 'missing', 'storage.json');
+  const failed = await createFileStorage(failedPath);
+  failed.setItem('pending', 'yes');
+  await assert.rejects(failed.flush(), error => error?.code === 'ENOENT');
+  await fs.mkdir(path.dirname(failedPath), { recursive: true });
+  failed.setItem('recovered', 'yes');
+  await failed.flush();
+  assert.deepEqual(await readPersistedJson(failedPath), { pending: 'yes', recovered: 'yes' });
 
   const target = {};
   assert.deepEqual(installStorage(target).installed, ['localStorage', 'sessionStorage']);

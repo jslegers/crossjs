@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T05:20:00.000Z",
+  "updated_at": "2027-01-01T16:13:30.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 195,
+    "pull_request": 196,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -32,133 +32,10 @@
   ],
   "work_items": [
     {
-      "id": "TS-021",
-      "title": "Align heterogeneous Table TypeScript declarations with runtime",
-      "priority": "P1",
-      "status": "done",
-      "depends_on": [],
-      "scope": "Model heterogeneous Table rows and columns through a structural TableColumn contract and logical TableDType vocabulary without exporting runtime-private ValueColumn.",
-      "file_scope": [
-        "types/util.d.ts",
-        "conformance/typescript-contracts/util.mts"
-      ],
-      "acceptance": [
-        "Table declarations represent existing heterogeneous runtime behavior.",
-        "Positive TypeScript fixtures cover string, boolean, BigInt and Date values.",
-        "Exact-head CI TypeScript/traceability gate passes."
-      ],
-      "lease": null,
-      "completion": {
-        "commit_sha": "c90f064de94a45bdbddc5fba88197c6da1a9a02d",
-        "verified_on": "624e079d864f9aaa7ade77a41ca444579e95bf3b",
-        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53040353458",
-        "result": "PASS"
-      }
-    },
-    {
-      "id": "TS-022",
-      "title": "Complete declaration-to-runtime signature audit",
-      "priority": "P1",
-      "status": "claimed",
-      "depends_on": [
-        "TS-021"
-      ],
-      "scope": "Compare runtime exports, overloads, generics, callback shapes, option objects, return values and thrown errors with declarations. Classify each gap as fix, intentional any/unknown, or unsupported.",
-      "file_scope": [
-        "types/**",
-        "conformance/typescript-contracts/**",
-        "scripts/ci/**",
-        "test/lazy-root.test.cjs",
-        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
-        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
-        "docs/TEST-RUN-LEDGER.md",
-        "docs/ROADMAP-WORK-REGISTRY.json",
-        "test/util/series.test.mjs"
-      ],
-      "acceptance": [
-        "Every audited declaration has source evidence and a runtime behavior reference.",
-        "Positive and negative fixtures cover corrected signatures.",
-        "No runtime behavior is changed solely to satisfy declarations."
-      ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-ts022-20270101-0410",
-        "claimed_at": "2027-01-01T04:10:00.000Z",
-        "heartbeat_at": "2027-01-01T05:20:00.000Z",
-        "expires_at": "2027-01-01T06:50:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 195
-      },
-      "completion": null,
-      "progress": {
-        "summary": "Completed a further source-backed pass over root and Series declaration signatures. The prior root capabilities and Series dtype-option corrections are included in exact-head full CI and API accuracy passes. Remaining root module-format differences, dynamic Series result typing and broad any cleanup are explicitly partitioned to TS-024, TS-025 and TS-023 rather than being papered over in a shared declaration.",
-        "findings": [
-          "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
-          "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
-          "F-ARCH-024 remains open: Series arithmetic result types are not accurate for BigInt and some string operations; TS-025 tracks semantic audit.",
-          "Root install options/results and CJS-only lazy Web helpers remain module-format-specific; TS-024 tracks conditional declarations or runtime-parity decision.",
-          "Exact-head CI run 53077539924 and API accuracy run 53077539992 passed on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a; the documentation job includes the TypeScript contract gate.",
-          "Root runtime comparison confirms ESM install() accepts mode polyfill/native-first/both/web and returns mode, while CommonJS install() uses the legacy feature/group options and returns only global/installed. Do not add mode to the shared root declaration without conditional module declarations.",
-          "Root runtime comparison confirms CommonJS-only lazy Web helpers loadWeb(), installWeb() and ensureWeb() are not declared on the shared root type; ESM instead exports the Web namespace and named Web helpers. TS-024 owns the conditional declaration/runtime parity decision.",
-          "Root uninstall() differs: CommonJS returns undefined while ESM returns { removed: [] }. The current shared declaration is void, which is compatible with ignoring the ESM result but under-describes it; preserve the distinction for TS-024.",
-          "Series arithmetic runtime uses native JavaScript operators over generic values, while declarations currently constrain Series operands to Series<number> and return Series<number>. BigInt and string cases require the TS-025 operand/result matrix before changing the declaration.",
-          "types/web.d.ts contains broad any-based interoperability signatures; this is a policy and targeted-safety audit item for TS-023, not grounds for blanket replacement.",
-          "F-ARCH-025: NDArray.reverse(axis = 0) is present in runtime but absent from types/util.d.ts. Added reverse(axis?: number): NDArray and a positive TypeScript fixture; existing runtime tests already cover negative-stride reverse views and shared storage.",
-          "F-ARCH-026: PackedRTree.kNearest(x, y, k, maxDistance?) is implemented and covered by ESM/CommonJS runtime tests but missing from types/util-spatial.d.ts. Added the matching generic declaration and positive TypeScript fixture.",
-          "F-ARCH-027: NDArray.toArray() returns a scalar for rank zero and recursively nested arrays for higher ranks, but its declaration was number | number[]. Added recursive NDArrayNestedArray and corrected the return type; positive rank-two TypeScript fixture added.",
-          "F-ARCH-028: TransformPipeline.steps exposed runtime step objects with name/forward/inverse, while the declaration exposed only { name }. Added TransformPipelineStep and a positive TypeScript fixture invoking a step's forward().",
-          "CI checkpoint on 3b6fa276e29e79baa2ba86ef5da5ef66102390b7: documentation/type gate failed with TS2551 because the first F-ARCH-026 edit had not inserted kNearest into PackedRTree (it was already present on RTree). Corrected the PackedRTree class specifically in 7e1c1e77d733b9f2ba4a3fe6ac97d1ef954cb636; a new exact-head CI run is pending. Failure recorded in the ledger."
-        ],
-        "changed_paths": [
-          "types/index.d.ts",
-          "types/util.d.ts",
-          "conformance/typescript-contracts/root.mts",
-          "conformance/typescript-contracts/util.mts",
-          "scripts/test-typescript-contracts.cjs",
-          "test/lazy-root.test.cjs",
-          "test/util/series.test.mjs",
-          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
-          "docs/CHATGPT-ENGINEERING-ROADMAP.md",
-          "docs/TEST-RUN-LEDGER.md",
-          "docs/ROADMAP-WORK-REGISTRY.json",
-          "types/util-spatial.d.ts",
-          "types/util-geodesy.d.ts"
-        ],
-        "verification": "Root capabilities and Series dtype-option corrections passed exact-head CI 53077539924 and API accuracy 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. F-ARCH-025/027/028 remain pending exact-head CI. F-ARCH-026 first failed at the TypeScript gate on 3b6fa276 due to the missing PackedRTree member; corrected declaration is committed and awaits rerun. No runtime behavior changed.",
-        "remaining": [
-          "Finish source-to-declaration mapping for remaining public root and utility signatures not covered by TS-023/024/025.",
-          "Add or refine positive/negative fixtures for any additional confirmed signature gaps.",
-          "Re-run exact-head CI after any declaration or fixture changes and record the exact SHA."
-        ]
-      }
-    },
-    {
-      "id": "TS-023",
-      "title": "Define TypeScript escape-hatch and unknown/any policy",
-      "priority": "P1",
-      "status": "available",
-      "depends_on": [
-        "TS-022"
-      ],
-      "scope": "Define when to use unknown, generics, structural interfaces, conditional types and any; audit current public any usage; distinguish deliberate interoperability escape hatches from accidental loss of type safety.",
-      "file_scope": [
-        "types/**",
-        "conformance/typescript-contracts/**",
-        "docs/TYPE-SAFETY-POLICY.md"
-      ],
-      "acceptance": [
-        "Policy includes examples and review rules.",
-        "Public any occurrences are inventoried and justified or replaced where safe.",
-        "Fixtures prove intended inference and escape-hatch behavior."
-      ],
-      "lease": null,
-      "completion": null
-    },
-    {
       "id": "DATA-001",
       "title": "Audit dtype taxonomy and numeric promotion",
       "priority": "P1",
-      "status": "available",
+      "status": "done",
       "depends_on": [],
       "scope": "Trace dtype definitions, casting, promotion, overflow, integer precision, BigInt, float, complex-number support and mixed logical dtypes across storage, arrays, columns, tables and declarations.",
       "file_scope": [
@@ -168,7 +45,11 @@
         "src/util/nd-array.*",
         "src/util/column.*",
         "types/util*.d.ts",
-        "test/util/**"
+        "test/util/**",
+        "docs/DATA-001-DTYPE-AUDIT.md",
+        "conformance/data-001-dtype-audit.json",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
       ],
       "acceptance": [
         "Promotion/casting matrix is evidence-backed.",
@@ -176,20 +57,45 @@
         "Boundary tests cover precision and overflow."
       ],
       "lease": null,
-      "completion": null
+      "completion": {
+        "commit_sha": "a05726d31b3d40c260b293846f646f76af84ebd6",
+        "verified_on": "321643d6fd811f796d66c2b33369abd3a6c2328e",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53153541262",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53153535662",
+        "result": "DATA-001 first audit draft and targeted fix complete; full CI and API accuracy passed. Remaining descriptor and promotion questions are explicitly provisional and assigned to middle-layer contract reconciliation."
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed source-backed dtype audit and fixed NumericStorage's inherited-property dtype whitelist defect. Added ESM/CJS regression tests and exhaustive pairwise promotion commutativity/domain-coverage tests across all nine numeric dtypes. Recorded logical BigInt/Date width metadata, float signedness metadata and staged promotion composition as provisional open questions in synchronized Markdown/JSON decisions.",
+        "changed_paths": [
+          "src/util/storage.cjs",
+          "test/util/storage-column.test.mjs",
+          "docs/DATA-001-DTYPE-AUDIT.md",
+          "conformance/data-001-dtype-audit.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json",
+          "src/util/storage.mjs"
+        ],
+        "verification": "Passed CI run 53153541262 on PR merge commit 321643d6fd811f796d66c2b33369abd3a6c2328e: generated source/docs and TypeScript contracts; API-to-test traceability; full Node 18/20/22/24 tests and coverage; Chromium/Firefox/WebKit/Edge browser jobs; Node runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration. API accuracy run 53153535662 passed. Test-run ledger artifact test-run-ledger-53153541262-1 published."
+      }
     },
     {
       "id": "DATA-002",
       "title": "Audit shape, strides, views and indexing semantics",
       "priority": "P1",
-      "status": "available",
+      "status": "done",
       "depends_on": [],
       "scope": "Trace shape validation, zero-size dimensions, strides, transpose, reshape, slicing, views, broadcasting, advanced indexing and aliasing.",
       "file_scope": [
         "src/util/nd-array.*",
         "src/util/storage.*",
         "types/util*.d.ts",
-        "test/util/nd-array.test.mjs"
+        "test/util/nd-array.test.mjs",
+        "docs/DATA-002-SHAPE-INDEXING-AUDIT.md",
+        "conformance/data-002-shape-indexing-audit.json",
+        "docs/DATA-MEMORY-CONTRACT.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
       ],
       "acceptance": [
         "Shape/indexing contract is documented from runtime evidence.",
@@ -197,13 +103,34 @@
         "Declarations match accepted index forms and return semantics."
       ],
       "lease": null,
-      "completion": null
+      "completion": {
+        "commit_sha": "42b7062d9b45e00e6e76780d87fb7bc696bcab30",
+        "verified_on": "e3b3f064238bd6646844d3a27abcd517b4f8fd87",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53154320889",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53154320879",
+        "result": "DATA-002 shape/layout/indexing audit first draft and zero-sized shape stride fix complete; full CI and API accuracy passed. Storage-relative view offset semantics remain provisional for MID-001 reconciliation."
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed source-backed shape/layout/indexing audit. Fixed makeStrides so valid zero-sized shapes with leading empty axes and oversized trailing dimensions do not expose unsafe strides. Added ESM/CJS regression coverage for empty shape construction/reshape and direct alias-vs-copy assertions for views, copy, take and takeAlongAxis. Documented storage-relative view semantics and read-only alias limitations as provisional contracts.",
+        "changed_paths": [
+          "src/util/nd-array.cjs",
+          "src/util/nd-array.mjs",
+          "test/util/nd-array.test.mjs",
+          "docs/DATA-MEMORY-CONTRACT.md",
+          "docs/DATA-002-SHAPE-INDEXING-AUDIT.md",
+          "conformance/data-002-shape-indexing-audit.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "Passed CI run 53154320889 on PR merge commit e3b3f064238bd6646844d3a27abcd517b4f8fd87: generated source/docs and TypeScript contracts; API-to-test traceability; full Node 18/20/22/24 tests and coverage; Chromium/Firefox/WebKit/Edge browser jobs; Node runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration. API accuracy run 53154320879 passed. Test-run ledger artifact test-run-ledger-53154320889-1 published."
+      }
     },
     {
       "id": "DATA-003",
       "title": "Audit ownership, mutability, memory domains and transfer",
       "priority": "P1",
-      "status": "available",
+      "status": "done",
       "depends_on": [],
       "scope": "Trace owned/borrowed/shared memory, readonly enforcement, exposed backing buffers, detachment, transfer descriptors, lifetime and compute-device boundaries.",
       "file_scope": [
@@ -212,7 +139,12 @@
         "src/util/column.*",
         "src/util/ml/**",
         "types/util*.d.ts",
-        "test/util/**"
+        "test/util/**",
+        "docs/DATA-003-MEMORY-OWNERSHIP-AUDIT.md",
+        "conformance/data-003-memory-ownership-audit.json",
+        "docs/DATA-MEMORY-CONTRACT.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
       ],
       "acceptance": [
         "Ownership and mutation state transitions are explicit.",
@@ -220,13 +152,34 @@
         "Storage and compute memory-domain vocabularies are reconciled or intentionally distinguished."
       ],
       "lease": null,
-      "completion": null
+      "completion": {
+        "commit_sha": "eb315d0a5aca1184d31f58af24727bc22f037830",
+        "verified_on": "94bf980adc10f71fc1093e6590f455756522a231",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53155178295",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53155178329",
+        "result": "DATA-003 ownership/transfer audit first draft and runtime validation fixes complete; full CI and API accuracy passed. Storage-versus-execution domain vocabulary and lifetime/ownership semantics remain documented for MID-001 reconciliation."
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed source-backed ownership/transfer audit. Hardened NumericStorage length, byteOffset, ownership and transferable-descriptor validation; added intrinsic brand recognition for cross-realm ArrayBuffer and SharedArrayBuffer; added ESM/CJS tests for invalid options, cross-realm buffers, destructive zero-copy ArrayBuffer transfer/detachment and non-transferable shared memory. Documented storage-vs-compute domain vocabulary and raw-alias/lifetime limitations.",
+        "changed_paths": [
+          "src/util/storage.cjs",
+          "src/util/storage.mjs",
+          "test/util/storage-column.test.mjs",
+          "docs/DATA-MEMORY-CONTRACT.md",
+          "docs/DATA-003-MEMORY-OWNERSHIP-AUDIT.md",
+          "conformance/data-003-memory-ownership-audit.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "Passed CI run 53155178295 on PR merge commit 94bf980adc10f71fc1093e6590f455756522a231: generated source/docs and TypeScript contracts; API-to-test traceability; full Node 18/20/22/24 tests and coverage; Chromium/Firefox/WebKit/Edge browser jobs; Node runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration. API accuracy run 53155178329 passed. Test-run ledger artifact test-run-ledger-53155178295-1 published."
+      }
     },
     {
       "id": "DATA-004",
       "title": "Audit null, missing, NaN and nullable-value semantics",
       "priority": "P1",
-      "status": "available",
+      "status": "done",
       "depends_on": [],
       "scope": "Trace null, undefined, NaN, masks, nullCount/missingCount, arithmetic, joins, sorting, aggregation, JSON and Arrow conversion.",
       "file_scope": [
@@ -235,7 +188,13 @@
         "src/util/series.*",
         "src/util/io/**",
         "types/util*.d.ts",
-        "test/util/**"
+        "test/util/**",
+        "docs/DATA-004-NULL-MISSING-NAN-AUDIT.md",
+        "conformance/data-004-null-semantics-audit.json",
+        "docs/DATA-MEMORY-CONTRACT.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "test/util/series.test.mjs"
       ],
       "acceptance": [
         "A behavior matrix defines each missing-value category by operation.",
@@ -243,20 +202,47 @@
         "Declarations expose nullable values without collapsing distinct states."
       ],
       "lease": null,
-      "completion": null
+      "completion": {
+        "commit_sha": "734fdb0fbd2f7de38c8bc50e29cc4dc143cd1854",
+        "verified_on": "451f89b2a4b4cee9b1337e183f42ca03a950d380",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53156246128",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53156246102",
+        "result": "DATA-004 null/missing/NaN audit first draft and behavior tests complete; full CI and API accuracy passed. The mixed-object JSON marker collision remains explicitly open for a versioned serialization design; Table CSV is documented as lossy."
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed source-backed null/missing/NaN behavior audit. Added ESM/CJS tests for distinct groupBy/distinct categories, nullish join-key behavior versus NaN keys, NaN aggregation, lossy Table CSV semantics, mixed primitive JSON round-trips, Series missing precedence and Series JSON preservation. Documented operation matrix, Arrow's missing-value rejection, CSV lossiness and the open marker-shaped mixed-object JSON collision.",
+        "changed_paths": [
+          "test/util/storage-column.test.mjs",
+          "test/util/series.test.mjs",
+          "docs/DATA-MEMORY-CONTRACT.md",
+          "docs/DATA-004-NULL-MISSING-NAN-AUDIT.md",
+          "conformance/data-004-null-semantics-audit.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "Passed CI run 53156246128 on PR merge commit 451f89b2a4b4cee9b1337e183f42ca03a950d380: full focused utility test suite including storage-column and series; generated source/docs and TypeScript contracts; full Node 18/20/22/24 tests and coverage; Chromium/Firefox/WebKit/Edge browser jobs; Node runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration. API accuracy run 53156246102 passed. Test-run ledger artifact test-run-ledger-53156246128-1 published."
+      }
     },
     {
       "id": "DATA-005",
       "title": "Audit temporal and high-precision timestamp contracts",
       "priority": "P2",
-      "status": "available",
+      "status": "done",
       "depends_on": [],
       "scope": "Inventory Date, Arrow timestamps, timezone handling, units, precision, duration and future high-precision semantic type requirements without prematurely adding a public API.",
       "file_scope": [
         "src/util/**",
         "types/**",
         "test/util/**",
-        "docs/ARROW-INTEROPERABILITY.md"
+        "docs/ARROW-INTEROPERABILITY.md",
+        "docs/DATA-005-TEMPORAL-AUDIT.md",
+        "conformance/data-005-temporal-audit.json",
+        "docs/DATA-MEMORY-CONTRACT.md",
+        "docs/ARROW-INTEROPERABILITY.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "test/util/storage-column.test.mjs"
       ],
       "acceptance": [
         "Existing temporal behavior and unsupported cases are explicit.",
@@ -264,27 +250,69 @@
         "Any future Timestamp proposal remains separate from JavaScript Date until independently designed."
       ],
       "lease": null,
-      "completion": null
+      "completion": {
+        "commit_sha": "b4ede45a0c1681d3dff131645e42bc2de26fd587",
+        "verified_on": "134ce28d4716bee76f9a41fd9187b2362c554709",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53158201820",
+        "ci_run_attempt": 2,
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53158201784",
+        "test_run_ledger_artifact": "test-run-ledger-53158201820-2",
+        "result": "DATA-005 temporal audit first draft and Date snapshot/validation implementation complete; full CI and API accuracy passed after Node 18 retry. High-precision and timezone-aware temporal types remain deferred."
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed source-backed temporal audit. Added intrinsic Date brand recognition, valid-Date snapshotting on ValueColumn construction/set, cloned Date values from get/toArray, and invalid Date rejection. Added ESM/CJS tests for external/get/toArray mutation isolation, invalid Date rejection and cross-realm Date support. Documented Date millisecond/UTC semantics, strict Arrow timestamp boundaries, absent temporal types and the Arrow declaration input/output nuance.",
+        "changed_paths": [
+          "src/util/table.cjs",
+          "src/util/table.mjs",
+          "test/util/storage-column.test.mjs",
+          "docs/DATA-MEMORY-CONTRACT.md",
+          "docs/ARROW-INTEROPERABILITY.md",
+          "docs/DATA-005-TEMPORAL-AUDIT.md",
+          "conformance/data-005-temporal-audit.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "Passed CI run 53158201820 attempt 2 on PR head 134ce28d4716bee76f9a41fd9187b2362c554709 (merge commit 4a4ddd50fb1c2b97d89a6c8ca0b6da775d28c153): Node 18/20/22/24, Chromium/Firefox/WebKit/Edge, Node runtime, Cloudflare Worker, Apache Arrow JS, PyArrow, Transformers.js, documentation and traceability. API accuracy run 53158201784 passed. The full Node suite includes test/util/storage-column.test.mjs. Ledger artifact test-run-ledger-53158201820-2 (18408239379). Node 18 attempt 1 failed a separate file-storage persistence test; retry attempt 2 passed. Follow-up WEB-001 tracks the underlying write-order issue."
+      }
     },
     {
-      "id": "GRAPH-001",
-      "title": "Generate complete static and dynamic dependency graph",
-      "priority": "P1",
-      "status": "available",
-      "depends_on": [],
-      "scope": "Extract CJS/ESM imports, re-exports, dynamic imports and computed require sites; label platform, generated, optional and vendor boundaries.",
+      "id": "DF-001",
+      "title": "Inventory DataFrame/Series/index semantics",
+      "priority": "P2",
+      "status": "claimed",
+      "depends_on": [
+        "DATA-004"
+      ],
+      "scope": "Map Table, Series and TableIndex behavior to pandas/Polars concepts; audit alignment, duplicate labels, categorical and hierarchical index gaps.",
       "file_scope": [
-        "scripts/ci/**",
-        "docs/SOURCE-LAYOUT.md",
-        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+        "src/util/table.*",
+        "src/util/series.*",
+        "types/util*.d.ts",
+        "test/util/**",
+        "docs/DF-001-DATAFRAME-SERIES-INDEX-AUDIT.md",
+        "conformance/df-001-dataframe-series-index-audit.json"
       ],
       "acceptance": [
-        "Graph generation is reproducible.",
-        "Unresolved/dynamic edges are represented separately.",
-        "Cycles and platform leaks are source-verified before remediation."
+        "Existing behavior and tested non-parity boundaries are listed.",
+        "Candidate contract gaps have concrete source/test evidence.",
+        "No broad pandas/Polars parity claim."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "session_id": "chatgpt-df001-20270101-1540",
+        "claimed_at": "2027-01-01T15:40:00.000Z",
+        "heartbeat_at": "2027-01-01T15:40:00.000Z",
+        "expires_at": "2027-01-01T17:10:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Beginning source-backed inventory of Table, Series and TableIndex semantics, including alignment, duplicate labels, index operations, categorical/hierarchical gaps and compatibility mapping to pandas/Polars. Will add ESM/CJS tests for any behavior gaps found and keep draft decisions in a dedicated Markdown/JSON audit while the shared decision log is owned by WEB-001.",
+        "changed_paths": [],
+        "verification": "Pending source and test audit."
+      }
     },
     {
       "id": "GIS-001",
@@ -310,47 +338,120 @@
       "completion": null
     },
     {
-      "id": "DF-001",
-      "title": "Inventory DataFrame/Series/index semantics",
-      "priority": "P2",
-      "status": "available",
-      "depends_on": [
-        "DATA-004"
-      ],
-      "scope": "Map Table, Series and TableIndex behavior to pandas/Polars concepts; audit alignment, duplicate labels, categorical and hierarchical index gaps.",
+      "id": "GRAPH-001",
+      "title": "Generate complete static and dynamic dependency graph",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Extract CJS/ESM imports, re-exports, dynamic imports and computed require sites; label platform, generated, optional and vendor boundaries.",
       "file_scope": [
-        "src/util/table.*",
-        "src/util/series.*",
-        "types/util*.d.ts",
-        "test/util/**"
+        "scripts/ci/**",
+        "docs/SOURCE-LAYOUT.md",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+        "package.json",
+        "test/scripts/dependency-graph.test.cjs",
+        ".github/workflows/ci.yml",
+        "reports/dependency-graph.json",
+        "reports/dependency-graph.md",
+        "docs/TEST-RUN-LEDGER.md"
       ],
       "acceptance": [
-        "Existing behavior and tested non-parity boundaries are listed.",
-        "Candidate contract gaps have concrete source/test evidence.",
-        "No broad pandas/Polars parity claim."
+        "Graph generation is reproducible.",
+        "Unresolved/dynamic edges are represented separately.",
+        "Cycles and platform leaks are source-verified before remediation."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-graph001-20270101-1616",
+        "claimed_at": "2027-01-01T15:16:00.000Z",
+        "heartbeat_at": "2027-01-01T15:45:00.000Z",
+        "expires_at": "2027-01-01T17:15:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "progress": {
+        "summary": "Implemented the first reproducible source dependency graph generator and fixture tests. It uses esbuild metafile imports for static/re-export/literal dynamic edges, a lexical scan for computed loader sites, manifest-aware external classification, generated/vendor/platform labels, relative target resolution, SCC detection and platform-boundary candidates. Wired into test:traceability and the documentation CI artifact. Exact-head CI is pending; no graph totals or architecture conclusions are claimed yet.",
+        "changed_paths": [
+          "scripts/ci/generate-dependency-graph.cjs",
+          "test/scripts/dependency-graph.test.cjs",
+          "package.json",
+          ".github/workflows/ci.yml",
+          "docs/SOURCE-LAYOUT.md",
+          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "reports/dependency-graph.json",
+          "reports/dependency-graph.md"
+        ],
+        "verification": "Initial exact-head CI run 53158021556 on 89bf12d4a8c6b22b57f303370abc1e226650b1e6 failed one scanner fixture: module.require() was double-counted as generic require(). Corrected generic require detection in e0e809c46ac5efa71a95368e4965d2fd6241517d; run 53158129669 is pending. The initial failure is recorded in docs/TEST-RUN-LEDGER.md. No graph totals are claimed yet.",
+        "remaining": [
+          "Run and inspect the first generated graph artifact; verify esbuild metafile behavior and file coverage.",
+          "Resolve or explicitly classify every unresolved relative/generated edge and computed loader site.",
+          "Source-verify cycles and platform-boundary candidates before recording architectural findings.",
+          "Add additional tests or scanner handling for any real constructs discovered in the full repository.",
+          "Update architecture evidence and close only after reproducibility and exact-head CI pass."
+        ]
+      }
     },
     {
-      "id": "SCI-001",
-      "title": "Inventory scientific computing foundations",
-      "priority": "P2",
-      "status": "available",
-      "depends_on": [
-        "DATA-001",
-        "DATA-002"
-      ],
-      "scope": "Inventory numerical algorithms, linear algebra, FFT, sparse structures, optimization, integration and statistics against SciPy/NumPy concepts.",
+      "id": "LIB-001",
+      "title": "Specify library-level component responsibilities and dependency boundaries",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [],
+      "scope": "Top-down contract pass for Level 0: define the four CrossJS components' ownership, public promises, dependency direction, native-first/fallback responsibilities, and cross-component invariants. Documentation/specification only; do not redefine lower-level storage, dtype, array, operation or provider semantics owned by the bottom-up pass.",
       "file_scope": [
-        "src/util/**",
-        "types/**",
-        "test/**"
+        "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md"
       ],
       "acceptance": [
-        "Existing capability inventory cites implementation and tests.",
-        "Missing capabilities are prioritized by dependencies.",
-        "No SciPy parity claim without conformance evidence."
+        "Each of the four components has explicit responsibilities, non-goals and externally visible promises.",
+        "Cross-component dependency direction and ownership of shared semantics are explicit.",
+        "The specification references lower-level contracts rather than duplicating or pre-empting them.",
+        "Middle-layer hand-off points and unresolved decisions are documented for joint reconciliation."
+      ],
+      "lease": null,
+      "completion": {
+        "commit_sha": "efbef57b94e34b44394b5b0cd69193dc59853868",
+        "verified_on": "5af54cd2834a6236b72dcbd80ee0a2bd1b30fb4b",
+        "ci_run": null,
+        "result": "DRAFT COMPLETE; runtime tests NOT RUN (documentation-only). Joint semantic review and source/package dependency audit remain follow-up work."
+      },
+      "progress": {
+        "summary": "Drafted the Level 0 library boundary specification and linked it from the contract design procedure. Defined ownership, promises, non-goals and dependency direction for all four components; added cross-component invariants, compatibility claim vocabulary, change-review questions and explicit hand-off points for bottom-up reconciliation.",
+        "changed_paths": [
+          "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
+          "docs/CONTRACT-DESIGN-PROCEDURE.md"
+        ],
+        "verification": "Fetched both documents back from the shared branch and checked the four component sections and bottom-up hand-off are present. Markdown link targets are existing architecture documents. No runtime tests run: documentation-only contract draft. Joint bottom-up review and source/package dependency audit remain pending."
+      }
+    },
+    {
+      "id": "MID-001",
+      "title": "Jointly reconcile data, operation and provider middle-layer contracts",
+      "priority": "P1",
+      "status": "blocked",
+      "depends_on": [
+        "DATA-001",
+        "DATA-002",
+        "DATA-003",
+        "DATA-004",
+        "DF-001",
+        "ML-001"
+      ],
+      "scope": "Joint top-down/bottom-up synthesis of the middle contracts connecting dtype/value validity, storage, NDArray layout, LogicalColumn/ValueColumn, TableIndex/Table/Series, Tensor, OperationSpec and ProviderCapabilities. Use source-backed lower guarantees and consumer requirements; prefer structural contracts; do not introduce runtime classes or change semantics until ownership, conversions, failure behavior and composition tests are agreed.",
+      "file_scope": [
+        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
+      ],
+      "blocker": "Waiting for the bottom-up source/test audits of dtype, storage, NDArray, null/missing semantics, dataframe/index behavior and Tensor/ComputeRegistry to be completed and recorded. Resume when all listed dependencies are done or explicitly narrowed by joint agreement.",
+      "acceptance": [
+        "A convergence matrix maps each consumer requirement to a source-backed lower-layer guarantee and limitation.",
+        "Canonical semantic ownership is assigned for dtype, value validity, storage, layout, domain abstractions, operations and provider execution.",
+        "The design distinguishes logical dtype from physical storage, storage location from execution target, and logical layout from physical strides.",
+        "LogicalColumn and TensorView are accepted as structural contracts or rejected with rationale; no unnecessary concrete classes are introduced.",
+        "Lossless, lossy-with-opt-in, materializing and unsupported conversions are explicit.",
+        "Operation/provider boundaries define capability checks, async completion, synchronization, fallback and failure behavior.",
+        "Composition tests prove that higher abstractions preserve lower-layer guarantees."
       ],
       "lease": null,
       "completion": null
@@ -359,7 +460,7 @@
       "id": "ML-001",
       "title": "Audit tensor and compute execution contracts",
       "priority": "P2",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "DATA-001",
         "DATA-002",
@@ -368,72 +469,156 @@
       "scope": "Trace Tensor, adapters, compute registry, device execution, synchronization, copies, dtypes and backend errors against ML interoperability needs.",
       "file_scope": [
         "src/util/ml/**",
-        "types/**",
-        "test/util/ml-*.test.mjs"
+        "test/util/ml-*.test.mjs",
+        "docs/ML-001-TENSOR-COMPUTE-AUDIT.md",
+        "conformance/ml-001-tensor-compute-audit.json",
+        "src/util/ml/tensor.cjs",
+        "src/util/ml/tensor.mjs",
+        "test/util/ml-tensor.test.mjs"
       ],
       "acceptance": [
         "Execution vs storage domain semantics are clear.",
         "Copy/sync/lifetime behavior is tested.",
         "Backend capabilities and limitations are accurately typed and documented."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "session": "chatgpt-ml001-20270101-1705",
+        "claimed_at": "2027-01-01T16:05:00.000Z",
+        "heartbeat_at": "2027-01-01T16:13:30.000Z",
+        "expires": "2027-01-01T17:43:30.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed runtime inventory and first draft findings. Fixed ESM/CommonJS Tensor composition with a shared brand and validated zero-copy NDArray view reconstruction; added bidirectional wrapping, alias/copy, add and matmul tests. Added draft audit and machine-readable decisions.",
+        "changed_paths": [
+          "src/util/ml/tensor.cjs",
+          "src/util/ml/tensor.mjs",
+          "test/util/ml-tensor.test.mjs",
+          "docs/ML-001-TENSOR-COMPUTE-AUDIT.md",
+          "conformance/ml-001-tensor-compute-audit.json"
+        ],
+        "verification": "Pending focused tests and full CI."
+      }
     },
     {
-      "id": "TS-024",
-      "title": "Resolve CommonJS and ESM root declaration differences",
+      "id": "PKG-001",
+      "title": "Specify package, module and runtime-entry contracts",
       "priority": "P1",
-      "status": "available",
+      "status": "done",
       "depends_on": [
-        "TS-022"
+        "LIB-001"
       ],
-      "scope": "Audit the package root CommonJS and ESM exports and signatures, including install option modes and return shapes, lazy Web helper exports, default export behavior and capabilities report. Decide whether to use conditional .d.cts/.d.mts declarations or align runtime exports only where compatibility-safe.",
+      "scope": "Top-down Level 1 specification of package export resolution, CJS/ESM entry parity, Node/browser/worker conditions, import side effects, native-first/fallback entry behavior, optional providers and unsupported-host reporting. Specification-first; verify package.json and entry points before making any implementation change.",
       "file_scope": [
-        "package.json",
-        "types/index.d.ts",
-        "types/index.d.cts",
-        "types/index.d.mts",
-        "index.cjs",
-        "index.mjs",
-        "src/index.cjs",
-        "conformance/typescript-contracts/root.mts",
-        "test/lazy-root.test.cjs"
+        "docs/PACKAGE-RUNTIME-CONTRACTS.md",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md"
       ],
       "acceptance": [
-        "Every CJS and ESM root export and signature is mapped to the correct declaration condition.",
-        "No declaration claims an export unavailable in its module format.",
-        "No valid runtime contract is changed solely for declaration convenience.",
-        "Positive and negative TypeScript fixtures cover import and require consumers.",
-        "Runtime tests prove any intentional CJS/ESM differences."
+        "The package root, exact/wildcard export families and representative runtime conditions are described from package.json and actual entry points.",
+        "Condition order, legacy metadata and intended resolver behavior are explicit, with observed discrepancies recorded as open audit findings.",
+        "Import-time side effects are distinguished from explicit installer/resource effects.",
+        "CJS/ESM and browser/Node differences are documented only where source evidence establishes them.",
+        "Resolver, declaration, import-side-effect and tarball evidence requirements are specified without claiming unrun validation."
       ],
       "lease": null,
-      "completion": null
+      "completion": {
+        "commit_sha": "cf77958e1fdd17ddbf2278c869f3ff6fb0caa54a",
+        "verified_on": "cf77958e1fdd17ddbf2278c869f3ff6fb0caa54a",
+        "ci_run": null,
+        "result": "LEVEL 1 CONTRACT DRAFT COMPLETE; package resolver, browser bundler, TypeScript, npm pack and runtime tests NOT RUN. Findings remain proposed pending dedicated audit."
+      },
+      "progress": {
+        "summary": "Drafted the Level 1 package/module/runtime-entry contract from the current manifest and source entry points. Recorded root export conditions, Node minimum, module extensions, browser/node utility conditions, optional peers, sideEffects metadata, root CJS/ESM differences, browser-entry split, Web CJS bridge, and tarball/resolver evidence requirements. Added the document to the contract-design procedure.",
+        "changed_paths": [
+          "docs/PACKAGE-RUNTIME-CONTRACTS.md",
+          "docs/CONTRACT-DESIGN-PROCEDURE.md"
+        ],
+        "findings": [
+          "Root CJS and ESM surfaces are observably different; TS-024 is the existing audit owner and remains untouched.",
+          "exports.browser.import selects index.browser.mjs while legacy browser field points to browser.mjs, which re-exports index.mjs; bundler resolution needs direct verification.",
+          "The ./web CommonJS bridge is asynchronous and not a synchronous named-export mirror of the ESM entry.",
+          "Package sideEffects:false is metadata, not proof; fresh-process import tests are required.",
+          "The source tree is not a substitute for npm pack tarball consumer tests."
+        ],
+        "verification": "Fetched package.json, root CJS/ESM/browser entry files, Web entry files, utility root files and root declarations from the current branch. Static source inspection only. No Node resolver, TypeScript, browser bundler, npm pack or runtime tests were run."
+      }
     },
     {
-      "id": "TS-025",
-      "title": "Audit Series arithmetic generic result types and BigInt semantics",
+      "id": "PRIM-001",
+      "title": "Language-neutral primitive types and core operations",
       "priority": "P1",
-      "status": "available",
-      "depends_on": [
-        "TS-022"
+      "status": "done",
+      "depends_on": [],
+      "coordination_dependencies": [
+        "DATA-001",
+        "DATA-002",
+        "DATA-003",
+        "DATA-004",
+        "MID-001"
       ],
-      "scope": "Map Series add/subtract/multiply/divide runtime behavior for number, BigInt, string and heterogeneous values; verify dtype inference, options.dtype, missing values and thrown errors in CJS/ESM. Design declarations that accurately preserve useful inference without falsely claiming Series<number> for every result.",
+      "scope": "Exploratory draft of language-neutral primitive types and core operations: algebraic values, memory spans/byte views, bitsets/validity maps, ranges/slices, checked numeric operations and iteration. Audit/reuse native records, existing collections, structural traits and adapter-specific conversion/capability contracts; defer generic conversion/capability runtime abstractions until a concrete consumer and MID-001 ownership contract justify them. Draft-first; not a v1.0.0 freeze. Provider-dependent types without a sound representation or consumer remain documented proposals rather than placeholders. Reconcile with bottom-up DATA audits and MID-001 before promoting any contract to stable. Includes generated CJS/ESM/browser utility export integration, package subpath exports and synchronized Markdown/JSON decisions. Root declarations were added only after the stale TS-022 lease was safely released.",
       "file_scope": [
-        "src/util/series.*",
-        "src/util/table.*",
+        "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
+        "src/util/primitives/**",
+        "test/util/primitives/**",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "src/util/modules.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "scripts/generate-esm.cjs",
+        "src/util/export-map.cjs",
+        "src/util/primitives/index.mjs",
+        "package.json",
+        "test/util/primitives.test.mjs",
+        "docs/API.md",
         "types/util.d.ts",
         "conformance/typescript-contracts/util.mts",
-        "test/util/series.test.mjs",
-        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+        "src/util/index-browser.mjs",
+        "types/util-browser.d.ts",
+        "src/util/index.mjs"
       ],
       "acceptance": [
-        "Operand/result matrix is backed by runtime tests for CJS and ESM.",
-        "BigInt and string behavior and failure combinations are explicit.",
-        "Declarations preserve useful inference for common numeric cases and accurately model dynamic cases.",
-        "Positive and negative TypeScript fixtures cover each supported overload or escape hatch."
+        "Working draft implementation with focused tests; TypeScript declaration and export integration are separately scoped after TS-022 releases or narrows its types/** claim.",
+        "Each primitive distinguishes observable guarantees from implementation freedom.",
+        "Alternatives, motivation, evidence, provisional status and revisit triggers are logged in both decision records.",
+        "No overlap with active TS-022 types/** scope; the expired lease was released under the registry protocol before declaration edits.",
+        "No fake placeholder implementations for provider-dependent types.",
+        "Review findings from DATA-001 through DATA-004 and MID-001 are reflected before stable contract promotion."
       ],
       "lease": null,
-      "completion": null
+      "completion": {
+        "commit_sha": "895532ee121bc41c80bc97b248838437efa5be46",
+        "verified_on": "895532ee121bc41c80bc97b248838437efa5be46",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53134046129",
+        "result": "FIRST IMPLEMENTATION DRAFT COMPLETE. Full CI passed: Node 18/20/22/24 full test suites and per-version coverage; generated source/API documentation; TypeScript public contracts; browser API parity (Chromium, Firefox, WebKit); browser/runtime, Node, Arrow JS, PyArrow, Transformers.js and Cloudflare Worker integration jobs. API accuracy workflow also passed. This remains an exploratory draft; DATA-001..004 and MID-001 reconciliation is required before stable contract promotion."
+      },
+      "note": "The prior TS-022 lease expired at 2027-01-01T06:50:00Z without renewal and was safely released before shared declaration edits. TS-022 remains available; no completion is implied. Generic conversion/capability abstractions are deliberately deferred pending MID-001 and concrete consumer evidence.",
+      "progress": {
+        "summary": "Implemented the additive first draft of Option/Result/Variant, ByteSpan, BitSet, Range/Slice/Interval, checked numeric operations and lazy enumerate/zip iterator helpers. Wired CJS, ESM and browser utility aggregate exports plus the crossjs/util/primitives package subpath; added root and browser TypeScript declarations; wrote runtime and type-contract tests; documented deferred families and dual-format design decisions.",
+        "changed_paths": [
+          "src/util/primitives/index.cjs",
+          "src/util/primitives/index.mjs",
+          "src/util/primitives/index.d.ts",
+          "test/util/primitives.test.mjs",
+          "src/util/modules.cjs",
+          "src/util/export-map.cjs",
+          "src/util/index.mjs",
+          "src/util/index-browser.mjs",
+          "scripts/generate-esm.cjs",
+          "package.json",
+          "types/util.d.ts",
+          "types/util-browser.d.ts",
+          "conformance/typescript-contracts/util.mts",
+          "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
+          "docs/API.md",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "GitHub Actions CI passed on commit 895532ee121bc41c80bc97b248838437efa5be46 (run 53134046129): generated source and API documentation verification; npm run test:api; npm run test:traceability; TypeScript public contracts (128 scoped exports, 145 declaration targets); complete test suites and per-version coverage on Node 18, 20, 22 and 24; browser API parity on Chromium, Firefox and WebKit; CI browser jobs on Chromium, Firefox, WebKit and Edge; Node/runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration. API accuracy workflow 53134046100 passed."
+      }
     },
     {
       "id": "QA-001",
@@ -505,110 +690,355 @@
       }
     },
     {
-      "id": "LIB-001",
-      "title": "Specify library-level component responsibilities and dependency boundaries",
-      "priority": "P1",
-      "status": "done",
-      "depends_on": [],
-      "scope": "Top-down contract pass for Level 0: define the four CrossJS components' ownership, public promises, dependency direction, native-first/fallback responsibilities, and cross-component invariants. Documentation/specification only; do not redefine lower-level storage, dtype, array, operation or provider semantics owned by the bottom-up pass.",
-      "file_scope": [
-        "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
-        "docs/CONTRACT-DESIGN-PROCEDURE.md"
-      ],
-      "acceptance": [
-        "Each of the four components has explicit responsibilities, non-goals and externally visible promises.",
-        "Cross-component dependency direction and ownership of shared semantics are explicit.",
-        "The specification references lower-level contracts rather than duplicating or pre-empting them.",
-        "Middle-layer hand-off points and unresolved decisions are documented for joint reconciliation."
-      ],
-      "lease": null,
-      "completion": {
-        "commit_sha": "efbef57b94e34b44394b5b0cd69193dc59853868",
-        "verified_on": "5af54cd2834a6236b72dcbd80ee0a2bd1b30fb4b",
-        "ci_run": null,
-        "result": "DRAFT COMPLETE; runtime tests NOT RUN (documentation-only). Joint semantic review and source/package dependency audit remain follow-up work."
-      },
-      "progress": {
-        "summary": "Drafted the Level 0 library boundary specification and linked it from the contract design procedure. Defined ownership, promises, non-goals and dependency direction for all four components; added cross-component invariants, compatibility claim vocabulary, change-review questions and explicit hand-off points for bottom-up reconciliation.",
-        "changed_paths": [
-          "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
-          "docs/CONTRACT-DESIGN-PROCEDURE.md"
-        ],
-        "verification": "Fetched both documents back from the shared branch and checked the four component sections and bottom-up hand-off are present. Markdown link targets are existing architecture documents. No runtime tests run: documentation-only contract draft. Joint bottom-up review and source/package dependency audit remain pending."
-      }
-    },
-    {
-      "id": "PKG-001",
-      "title": "Specify package, module and runtime-entry contracts",
-      "priority": "P1",
-      "status": "done",
-      "depends_on": [
-        "LIB-001"
-      ],
-      "scope": "Top-down Level 1 specification of package export resolution, CJS/ESM entry parity, Node/browser/worker conditions, import side effects, native-first/fallback entry behavior, optional providers and unsupported-host reporting. Specification-first; verify package.json and entry points before making any implementation change.",
-      "file_scope": [
-        "docs/PACKAGE-RUNTIME-CONTRACTS.md",
-        "docs/CONTRACT-DESIGN-PROCEDURE.md"
-      ],
-      "acceptance": [
-        "The package root, exact/wildcard export families and representative runtime conditions are described from package.json and actual entry points.",
-        "Condition order, legacy metadata and intended resolver behavior are explicit, with observed discrepancies recorded as open audit findings.",
-        "Import-time side effects are distinguished from explicit installer/resource effects.",
-        "CJS/ESM and browser/Node differences are documented only where source evidence establishes them.",
-        "Resolver, declaration, import-side-effect and tarball evidence requirements are specified without claiming unrun validation."
-      ],
-      "lease": null,
-      "completion": {
-        "commit_sha": "cf77958e1fdd17ddbf2278c869f3ff6fb0caa54a",
-        "verified_on": "cf77958e1fdd17ddbf2278c869f3ff6fb0caa54a",
-        "ci_run": null,
-        "result": "LEVEL 1 CONTRACT DRAFT COMPLETE; package resolver, browser bundler, TypeScript, npm pack and runtime tests NOT RUN. Findings remain proposed pending dedicated audit."
-      },
-      "progress": {
-        "summary": "Drafted the Level 1 package/module/runtime-entry contract from the current manifest and source entry points. Recorded root export conditions, Node minimum, module extensions, browser/node utility conditions, optional peers, sideEffects metadata, root CJS/ESM differences, browser-entry split, Web CJS bridge, and tarball/resolver evidence requirements. Added the document to the contract-design procedure.",
-        "changed_paths": [
-          "docs/PACKAGE-RUNTIME-CONTRACTS.md",
-          "docs/CONTRACT-DESIGN-PROCEDURE.md"
-        ],
-        "findings": [
-          "Root CJS and ESM surfaces are observably different; TS-024 is the existing audit owner and remains untouched.",
-          "exports.browser.import selects index.browser.mjs while legacy browser field points to browser.mjs, which re-exports index.mjs; bundler resolution needs direct verification.",
-          "The ./web CommonJS bridge is asynchronous and not a synchronous named-export mirror of the ESM entry.",
-          "Package sideEffects:false is metadata, not proof; fresh-process import tests are required.",
-          "The source tree is not a substitute for npm pack tarball consumer tests."
-        ],
-        "verification": "Fetched package.json, root CJS/ESM/browser entry files, Web entry files, utility root files and root declarations from the current branch. Static source inspection only. No Node resolver, TypeScript, browser bundler, npm pack or runtime tests were run."
-      }
-    },
-    {
-      "id": "MID-001",
-      "title": "Jointly reconcile data, operation and provider middle-layer contracts",
-      "priority": "P1",
-      "status": "blocked",
+      "id": "SCI-001",
+      "title": "Inventory scientific computing foundations",
+      "priority": "P2",
+      "status": "available",
       "depends_on": [
         "DATA-001",
-        "DATA-002",
-        "DATA-003",
-        "DATA-004",
-        "DF-001",
-        "ML-001"
+        "DATA-002"
       ],
-      "scope": "Joint top-down/bottom-up synthesis of the middle contracts connecting dtype/value validity, storage, NDArray layout, LogicalColumn/ValueColumn, TableIndex/Table/Series, Tensor, OperationSpec and ProviderCapabilities. Use source-backed lower guarantees and consumer requirements; prefer structural contracts; do not introduce runtime classes or change semantics until ownership, conversions, failure behavior and composition tests are agreed.",
+      "scope": "Inventory numerical algorithms, linear algebra, FFT, sparse structures, optimization, integration and statistics against SciPy/NumPy concepts.",
       "file_scope": [
-        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
+        "src/util/**",
+        "types/**",
+        "test/**"
       ],
-      "blocker": "Waiting for the bottom-up source/test audits of dtype, storage, NDArray, null/missing semantics, dataframe/index behavior and Tensor/ComputeRegistry to be completed and recorded. Resume when all listed dependencies are done or explicitly narrowed by joint agreement.",
       "acceptance": [
-        "A convergence matrix maps each consumer requirement to a source-backed lower-layer guarantee and limitation.",
-        "Canonical semantic ownership is assigned for dtype, value validity, storage, layout, domain abstractions, operations and provider execution.",
-        "The design distinguishes logical dtype from physical storage, storage location from execution target, and logical layout from physical strides.",
-        "LogicalColumn and TensorView are accepted as structural contracts or rejected with rationale; no unnecessary concrete classes are introduced.",
-        "Lossless, lossy-with-opt-in, materializing and unsupported conversions are explicit.",
-        "Operation/provider boundaries define capability checks, async completion, synchronization, fallback and failure behavior.",
-        "Composition tests prove that higher abstractions preserve lower-layer guarantees."
+        "Existing capability inventory cites implementation and tests.",
+        "Missing capabilities are prioritized by dependencies.",
+        "No SciPy parity claim without conformance evidence."
       ],
       "lease": null,
       "completion": null
+    },
+    {
+      "id": "STRAT-001",
+      "title": "Establish ecosystem-driven behavioral compatibility strategy and agent protocol",
+      "priority": "P0",
+      "status": "done",
+      "depends_on": [],
+      "scope": "Document the end-to-end CrossJS strategy for ecosystem research, evidence-based target selection, observable API/behavioral/semantic contracts, implementation independence, intermediate representation evaluation, 1.0.0 scope decisions, contract-first implementation, conformance audits, compatibility scoring and multi-agent coordination. This is strategy/protocol documentation only; do not modify PRIM-001 implementation files or decide its primitive design.",
+      "file_scope": [
+        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md",
+        "docs/ROADMAP-WORKFLOW.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "docs/AI-DEVELOPMENT.md",
+        "docs/STRATEGY-EXECUTION-PROTOCOL.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "conformance/ecosystem-landscape.json",
+        "conformance/compatibility-targets.json",
+        "conformance/representation-evaluations.json",
+        "conformance/v1-scope-candidates.json",
+        "conformance/implementation-audit-plan.json",
+        "conformance/strategy-records.schema.json"
+      ],
+      "acceptance": [
+        "Strategy explicitly separates observable compatibility from implementation independence and makes the latter a positive design requirement.",
+        "Defines reproducible ecosystem research, historical/current/future relevance scoring and evidence quality.",
+        "Defines compatibility target profiles and versioned TypeScript/runtime behavioral contracts.",
+        "Defines intermediate representation evaluation and top-down/bottom-up reconciliation with documented decision gates.",
+        "Defines 1.0.0 scope selection, implementation sequencing, compatibility scoring and audit/conformance evidence.",
+        "Defines multi-agent work decomposition, registry claims, file-scope isolation, independent review and merge discipline.",
+        "Links from existing contract and roadmap workflow documents without duplicating their canonical responsibilities.",
+        "Documentation consistency checks pass; all other unrun checks are explicitly recorded.",
+        "Repository agent/contributor instructions reference the new strategy and accurately describe the current manual ChatGPT review/diagnosis process; stale PR #195 references are removed.",
+        "First drafts of workstreams A–F exist in Markdown and machine-readable records.",
+        "Consequential decisions use synchronized Markdown/JSON records with stable IDs.",
+        "Candidate rankings and 1.0.0 scope are clearly provisional.",
+        "Active PR number and shared branch are current."
+      ],
+      "lease": null,
+      "completion": {
+        "commit_sha": "d80b6e8a54811ec8c2b2fa4256ebfe35797f63da",
+        "verified_on": "d80b6e8a54811ec8c2b2fa4256ebfe35797f63da",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53089256710",
+        "result": "FIRST DRAFT A–F COMPLETE. Eight JSON files parsed and read back; decision IDs are unique; protocol contains all six workstreams; current PR/branch registry metadata reconciled. Exact-head CI and API accuracy workflows were pending at verification time. No runtime suite was run directly in this session. Candidate rankings, forecasts, TypeScript inventories, representation decisions and 1.0.0 scope remain provisional."
+      },
+      "progress": {
+        "summary": "Completed first draft of all six strategy workstreams, dual Markdown/JSON decision log, candidate inventories, representation alternatives, provisional 1.0.0 capability matrix and audit lifecycle. Added implementation-led incremental design to strategy and contributor guidance. Registered PRIM-001 as available for an exploratory draft with DATA/MID coordination inputs and protected TS-022 declaration scope.",
+        "changed_paths": [
+          "docs/STRATEGY-EXECUTION-PROTOCOL.md",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json",
+          "conformance/ecosystem-landscape.json",
+          "conformance/compatibility-targets.json",
+          "conformance/representation-evaluations.json",
+          "conformance/v1-scope-candidates.json",
+          "conformance/implementation-audit-plan.json",
+          "conformance/strategy-records.schema.json",
+          "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "AGENTS.md",
+          "CONTRIBUTING.md",
+          "docs/AI-DEVELOPMENT.md"
+        ],
+        "verification": "Fetched all eight JSON files from GitHub and parsed them; checked eight unique decision IDs, 15 target profiles, 11 representation candidates, 10 v1 scope candidates, 10 audit families, eight ecosystem categories, PR #196 integration metadata and PRIM-001 availability. Exact-head GitHub Actions CI and API accuracy were pending; no local runtime tests executed."
+      }
+    },
+    {
+      "id": "TS-021",
+      "title": "Align heterogeneous Table TypeScript declarations with runtime",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [],
+      "scope": "Model heterogeneous Table rows and columns through a structural TableColumn contract and logical TableDType vocabulary without exporting runtime-private ValueColumn.",
+      "file_scope": [
+        "types/util.d.ts",
+        "conformance/typescript-contracts/util.mts"
+      ],
+      "acceptance": [
+        "Table declarations represent existing heterogeneous runtime behavior.",
+        "Positive TypeScript fixtures cover string, boolean, BigInt and Date values.",
+        "Exact-head CI TypeScript/traceability gate passes."
+      ],
+      "lease": null,
+      "completion": {
+        "commit_sha": "c90f064de94a45bdbddc5fba88197c6da1a9a02d",
+        "verified_on": "624e079d864f9aaa7ade77a41ca444579e95bf3b",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53040353458",
+        "result": "PASS"
+      }
+    },
+    {
+      "id": "TS-022",
+      "title": "Complete declaration-to-runtime signature audit",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "TS-021"
+      ],
+      "scope": "Compare runtime exports, overloads, generics, callback shapes, option objects, return values and thrown errors with declarations. Classify each gap as fix, intentional any/unknown, or unsupported.",
+      "file_scope": [
+        "types/**",
+        "conformance/typescript-contracts/**",
+        "scripts/ci/**",
+        "test/lazy-root.test.cjs",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+        "docs/TEST-RUN-LEDGER.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "test/util/series.test.mjs"
+      ],
+      "acceptance": [
+        "Every audited declaration has source evidence and a runtime behavior reference.",
+        "Positive and negative fixtures cover corrected signatures.",
+        "No runtime behavior is changed solely to satisfy declarations."
+      ],
+      "lease": null,
+      "completion": null,
+      "progress": {
+        "summary": "Completed a further source-backed pass over root and Series declaration signatures. The prior root capabilities and Series dtype-option corrections are included in exact-head full CI and API accuracy passes. Remaining root module-format differences, dynamic Series result typing and broad any cleanup are explicitly partitioned to TS-024, TS-025 and TS-023 rather than being papered over in a shared declaration.",
+        "findings": [
+          "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
+          "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
+          "F-ARCH-024 remains open: Series arithmetic result types are not accurate for BigInt and some string operations; TS-025 tracks semantic audit.",
+          "Root install options/results and CJS-only lazy Web helpers remain module-format-specific; TS-024 tracks conditional declarations or runtime-parity decision.",
+          "Exact-head CI run 53077539924 and API accuracy run 53077539992 passed on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a; the documentation job includes the TypeScript contract gate.",
+          "Root runtime comparison confirms ESM install() accepts mode polyfill/native-first/both/web and returns mode, while CommonJS install() uses the legacy feature/group options and returns only global/installed. Do not add mode to the shared root declaration without conditional module declarations.",
+          "Root runtime comparison confirms CommonJS-only lazy Web helpers loadWeb(), installWeb() and ensureWeb() are not declared on the shared root type; ESM instead exports the Web namespace and named Web helpers. TS-024 owns the conditional declaration/runtime parity decision.",
+          "Root uninstall() differs: CommonJS returns undefined while ESM returns { removed: [] }. The current shared declaration is void, which is compatible with ignoring the ESM result but under-describes it; preserve the distinction for TS-024.",
+          "Series arithmetic runtime uses native JavaScript operators over generic values, while declarations currently constrain Series operands to Series<number> and return Series<number>. BigInt and string cases require the TS-025 operand/result matrix before changing the declaration.",
+          "types/web.d.ts contains broad any-based interoperability signatures; this is a policy and targeted-safety audit item for TS-023, not grounds for blanket replacement.",
+          "F-ARCH-025: NDArray.reverse(axis = 0) is present in runtime but absent from types/util.d.ts. Added reverse(axis?: number): NDArray and a positive TypeScript fixture; existing runtime tests already cover negative-stride reverse views and shared storage.",
+          "F-ARCH-026: PackedRTree.kNearest(x, y, k, maxDistance?) is implemented and covered by ESM/CommonJS runtime tests but missing from types/util-spatial.d.ts. Added the matching generic declaration and positive TypeScript fixture.",
+          "F-ARCH-027: NDArray.toArray() returns a scalar for rank zero and recursively nested arrays for higher ranks, but its declaration was number | number[]. Added recursive NDArrayNestedArray and corrected the return type; positive rank-two TypeScript fixture added.",
+          "F-ARCH-028: TransformPipeline.steps exposed runtime step objects with name/forward/inverse, while the declaration exposed only { name }. Added TransformPipelineStep and a positive TypeScript fixture invoking a step's forward().",
+          "CI checkpoint on 3b6fa276e29e79baa2ba86ef5da5ef66102390b7: documentation/type gate failed with TS2551 because the first F-ARCH-026 edit had not inserted kNearest into PackedRTree (it was already present on RTree). Corrected the PackedRTree class specifically in 7e1c1e77d733b9f2ba4a3fe6ac97d1ef954cb636; a new exact-head CI run is pending. Failure recorded in the ledger."
+        ],
+        "changed_paths": [
+          "types/index.d.ts",
+          "types/util.d.ts",
+          "conformance/typescript-contracts/root.mts",
+          "conformance/typescript-contracts/util.mts",
+          "scripts/test-typescript-contracts.cjs",
+          "test/lazy-root.test.cjs",
+          "test/util/series.test.mjs",
+          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+          "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+          "docs/TEST-RUN-LEDGER.md",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "types/util-spatial.d.ts",
+          "types/util-geodesy.d.ts"
+        ],
+        "verification": "Root capabilities and Series dtype-option corrections passed exact-head CI 53077539924 and API accuracy 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. F-ARCH-025/027/028 remain pending exact-head CI. F-ARCH-026 first failed at the TypeScript gate on 3b6fa276 due to the missing PackedRTree member; corrected declaration is committed and awaits rerun. No runtime behavior changed.",
+        "remaining": [
+          "Finish source-to-declaration mapping for remaining public root and utility signatures not covered by TS-023/024/025.",
+          "Add or refine positive/negative fixtures for any additional confirmed signature gaps.",
+          "Re-run exact-head CI after any declaration or fixture changes and record the exact SHA."
+        ]
+      },
+      "note": "Previous lease expired at 2027-01-01T06:50:00Z without renewal; released for safe re-claim under ROADMAP-WORKFLOW.md. No completion is implied."
+    },
+    {
+      "id": "TS-023",
+      "title": "Define TypeScript escape-hatch and unknown/any policy",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "TS-022"
+      ],
+      "scope": "Define when to use unknown, generics, structural interfaces, conditional types and any; audit current public any usage; distinguish deliberate interoperability escape hatches from accidental loss of type safety.",
+      "file_scope": [
+        "types/**",
+        "conformance/typescript-contracts/**",
+        "docs/TYPE-SAFETY-POLICY.md"
+      ],
+      "acceptance": [
+        "Policy includes examples and review rules.",
+        "Public any occurrences are inventoried and justified or replaced where safe.",
+        "Fixtures prove intended inference and escape-hatch behavior."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "TS-024",
+      "title": "Resolve CommonJS and ESM root declaration differences",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "TS-022"
+      ],
+      "scope": "Audit the package root CommonJS and ESM exports and signatures, including install option modes and return shapes, lazy Web helper exports, default export behavior and capabilities report. Decide whether to use conditional .d.cts/.d.mts declarations or align runtime exports only where compatibility-safe.",
+      "file_scope": [
+        "package.json",
+        "types/index.d.ts",
+        "types/index.d.cts",
+        "types/index.d.mts",
+        "index.cjs",
+        "index.mjs",
+        "src/index.cjs",
+        "conformance/typescript-contracts/root.mts",
+        "test/lazy-root.test.cjs"
+      ],
+      "acceptance": [
+        "Every CJS and ESM root export and signature is mapped to the correct declaration condition.",
+        "No declaration claims an export unavailable in its module format.",
+        "No valid runtime contract is changed solely for declaration convenience.",
+        "Positive and negative TypeScript fixtures cover import and require consumers.",
+        "Runtime tests prove any intentional CJS/ESM differences."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "TS-025",
+      "title": "Audit Series arithmetic generic result types and BigInt semantics",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "TS-022"
+      ],
+      "scope": "Map Series add/subtract/multiply/divide runtime behavior for number, BigInt, string and heterogeneous values; verify dtype inference, options.dtype, missing values and thrown errors in CJS/ESM. Design declarations that accurately preserve useful inference without falsely claiming Series<number> for every result.",
+      "file_scope": [
+        "src/util/series.*",
+        "src/util/table.*",
+        "types/util.d.ts",
+        "conformance/typescript-contracts/util.mts",
+        "test/util/series.test.mjs",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+      ],
+      "acceptance": [
+        "Operand/result matrix is backed by runtime tests for CJS and ESM.",
+        "BigInt and string behavior and failure combinations are explicit.",
+        "Declarations preserve useful inference for common numeric cases and accurately model dynamic cases.",
+        "Positive and negative TypeScript fixtures cover each supported overload or escape hatch."
+      ],
+      "lease": null,
+      "completion": null
+    },
+    {
+      "id": "ECO-001",
+      "title": "Expand ecosystem and compatibility target inventory across Julia, R, native C/C++ and ML inference",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [
+        "STRAT-001"
+      ],
+      "scope": "Extend the candidate landscape and target profiles using source-backed evidence. Separate libraries/frameworks, standards/formats, runtimes, databases/services and build/deployment infrastructure. Include Julia and R ecosystems, native C/C++ distribution/build systems, and ONNX Runtime as an inference runtime; retain provisional status and avoid cross-metric popularity scores.",
+      "file_scope": [
+        "conformance/ecosystem-landscape.json",
+        "conformance/compatibility-targets.json"
+      ],
+      "acceptance": [
+        "Landscape categories distinguish public APIs/libraries from standards/formats, runtimes, databases/services and deployment/build infrastructure.",
+        "Julia and R candidates are represented with official project/documentation sources and explicit language/platform roles.",
+        "Native C/C++ dependency distribution/build infrastructure is represented without treating registry breadth as adoption.",
+        "ONNX and ONNX Runtime are separate targets with model-format versus execution-runtime responsibilities.",
+        "Target profiles describe public workflow families, boundaries and risks; all rankings remain provisional.",
+        "Both JSON files parse and read back with unique target/category identifiers and valid source URLs."
+      ],
+      "lease": null,
+      "completion": {
+        "commit_sha": "a60954e824b0355cfbc3d3b71440453049091616",
+        "verified_on": "a60954e824b0355cfbc3d3b71440453049091616",
+        "ci_run": null,
+        "result": "Expanded the ecosystem seed into 13 typed categories and compatibility targets from 15 to 21. Added Julia DataFrames.jl, R data.table/sf/terra, and distinct ONNX format and ONNX Runtime execution targets; separated runtime/platform APIs, interchange formats, databases/services, and native build/deployment infrastructure. JSON read-back passed; category and target IDs are unique; 13 target source URLs are HTTPS. No adoption ranking or cross-metric popularity score was introduced. CI status is pending/unchecked."
+      },
+      "progress": {
+        "summary": "Completed ECO-001 source-backed target inventory expansion while preserving all candidate rankings as provisional.",
+        "changed_paths": [
+          "conformance/ecosystem-landscape.json",
+          "conformance/compatibility-targets.json"
+        ],
+        "verification": "Both files fetched from the shared branch and parsed as JSON. 13 ecosystem categories and 21 compatibility target IDs are unique. Newly added target profiles carry official documentation/CRAN sources and target-specific workflow families and risks. Exact commit: a60954e824b0355cfbc3d3b71440453049091616.",
+        "remaining": [
+          "Audit native package-manager dependency/build matrices and downstream dependency footprints.",
+          "Collect comparable Julia/R package-level activity and production evidence before any ranking.",
+          "Pin exact ONNX IR/opset and ONNX Runtime release/provider baselines before conformance fixtures."
+        ]
+      }
+    },
+    {
+      "id": "WEB-001",
+      "title": "Serialize file-backed Storage persistence and expose flush",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Ensure file-backed Web Storage writes cannot overtake one another, expose a deterministic flush boundary, and surface asynchronous persistence failures.",
+      "file_scope": [
+        "src/web/storage-persist.js",
+        "types/web.d.ts",
+        "test/web/node-coverage-expansion.test.mjs",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "CHANGELOG.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "docs/API.md",
+        "src/web/docs/API.md"
+      ],
+      "acceptance": [
+        "File-backed setItem/removeItem/clear mutations enqueue snapshots in order; an older write cannot overwrite a later state.",
+        "A public flush() awaits all writes queued before it is called and surfaces any persistence error from those writes.",
+        "The memory-storage fallback exposes a no-op flush() with matching declaration shape.",
+        "Tests deterministically verify sequential and batched mutations, reload persistence, and write failures without timing-based polling.",
+        "Type declarations describe the persisted-storage and flush contracts accurately."
+      ],
+      "owner": "ChatGPT",
+      "lease": {
+        "session_id": "chatgpt-web001-20270101-1532",
+        "claimed_at": "2027-01-01T15:33:02.092Z",
+        "heartbeat_at": "2027-01-01T15:33:02.092Z",
+        "expires_at": "2027-01-01T17:02:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "progress": {
+        "summary": "Implemented the first draft of serialized file-backed persistence: synchronous Storage mutations snapshot state into a single ordered write queue; flush() awaits queued writes and surfaces the first asynchronous write error; memory storage exposes a no-op flush(). Replaced timing-based polling in the persistence test with flush/read assertions and added write-failure recovery coverage.",
+        "changed_paths": [
+          "src/web/storage-persist.js",
+          "types/web.d.ts",
+          "test/web/node-coverage-expansion.test.mjs",
+          "CHANGELOG.md"
+        ],
+        "verification": "Targeted and full CI pending."
+      }
     }
   ]
 }

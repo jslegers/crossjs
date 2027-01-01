@@ -12,13 +12,19 @@ Work AI-first: inspect, plan, implement, test, self-correct, and report. Do not 
 
 ## Mandatory repository workflow
 
-- Read `CONTRIBUTING.md` and `docs/AI-DEVELOPMENT.md` before making changes.
-- Use only the active shared development branch and its single open PR into `main`. The current lane is `dev/architecture-audit-quality` / PR #195. Never create a feature branch, worktree branch, fork PR, or competing PR for normal work.
+- Read `CONTRIBUTING.md`, `docs/AI-DEVELOPMENT.md`, `docs/CORE-ARCHITECTURE.md`, `docs/CHATGPT-CORE-ARCHITECTURE.md`, `docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md` and `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` before roadmap or compatibility work. The core architecture is the governing foundation for every roadmap milestone.
+- Use only the active shared development branch and its single open PR into `main`. Inspect the active development PR to identify the current shared branch; the branch name and PR number may change after a merge. Never create a feature branch, worktree branch, fork PR, or competing PR for normal work.
 - Inspect the current branch, PR, working tree, recent commits, and relevant files before editing. Preserve all unrelated and in-progress changes.
 - Coordinate overlapping work on the shared branch. Make focused, logically grouped commits with descriptive messages.
 - Never rewrite shared history, force-push, reset away others' work, or overwrite unrelated edits.
 - Do not commit directly to `main`. Follow the emergency-hotfix exception in `CONTRIBUTING.md` only when explicitly authorized by the maintainer.
 - Do not merge, publish, deploy, release, change repository settings, or alter secrets/permissions unless explicitly authorized and the required tool permissions are available.
+
+## Draft-first incremental design and decision traceability
+
+Prefer a working, testable draft followed by iterative refinement over exhaustive speculative pre-design. Establish the minimum observable contract, safety boundaries and acceptance criteria needed for a meaningful first implementation. Let tests, real workloads, interoperability experiments and benchmarks refine provisional assumptions; do not use draft-first as permission for undocumented behavior or skipped safety analysis.
+
+Record consequential decisions in docs/DECISION-LOG.md and docs/DECISION-LOG.json with stable IDs, motivation, alternatives, evidence, status, consequences and revisit triggers. Keep both records synchronized. Draft choices are provisional and may change when implementation evidence warrants it. Follow docs/STRATEGY-EXECUTION-PROTOCOL.md for workstreams A–F.
 
 ## Task contract and Definition of Done
 
@@ -58,6 +64,13 @@ Use Node.js 18 or newer and npm. The following commands are defined in the root 
 Choose the narrowest relevant tests during iteration, then run broader gates appropriate to the change. For cross-cutting changes, run `npm test` when the environment and time budget permit. Many scripts build generated/vendor artifacts; inspect generated diffs and retain only intentional, reproducible outputs. Do not claim a command passed unless it was actually executed and its exit status was successful.
 
 ## Implementation and architecture rules
+
+- Follow `docs/CORE-ARCHITECTURE.md` and `conformance/core-architecture.json` as the normative cross-project architecture. Every roadmap milestone must identify its layer ownership, dependency direction, provider/dependency policy and contract impact.
+- Treat `src/shared` as a layerless independent root only: shared modules may be imported by any layer but must not import any layer. Do not use shared as a dumping ground or dependency-rule escape hatch.
+- `env` is below `compat`; hardware, OS, runtime, native binary and accelerator providers belong in `env`, while language-native components from any language belong in `compat`.
+- Never introduce an external JavaScript production/runtime dependency. JavaScript code used in production must be internalized; `vendor/` is development-only staging and must never be imported or required by production artifacts.
+- Non-JavaScript dependencies must be optional and either impossible to implement in JavaScript or significant accelerators with a complete pure-JavaScript fallback. Prefer supplied binaries; otherwise supply source when licensing permits. Record provenance, license, platform support and feature parity.
+- Follow `docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md` for every architectural addition or modification; synchronize human-readable, agent-oriented and machine-readable artifacts.
 
 - Inspect the canonical implementation and both runtime entry points before changing shared behavior.
 - Keep CommonJS and ESM behavior aligned where the package exposes both.
@@ -111,7 +124,7 @@ Keep the report concise and evidence-based.
 
 ## Multi-agent roadmap coordination
 
-- Before starting roadmap implementation, read `docs/ROADMAP-WORKFLOW.md` and `docs/ROADMAP-WORK-REGISTRY.json`.
+- Before starting roadmap implementation, read `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md`, `docs/ROADMAP-WORKFLOW.md` and `docs/ROADMAP-WORK-REGISTRY.json`.
 - Claim exactly one available work item in the registry before editing. The registry claim is valid only after the GitHub update succeeds using the latest fetched blob SHA.
 - Respect dependencies, file scopes, lease expiry and heartbeat rules. A stale claim must be checked against recent commits and the current PR diff before being reclaimed.
 - Keep parallel implementation scopes disjoint. If a scope expands or overlaps another claim, stop and coordinate before editing.
@@ -122,3 +135,10 @@ Keep the report concise and evidence-based.
 ## Autonomy policy
 
 Before selecting or expanding work, read `.github/ai-development-policy.json` and follow its `autonomy` section. The current operating level is L2 (proactive), with bounded scope, low risk tolerance and strict evidence requirements. Routine dependency-ready work may be selected and completed without repeated maintainer prompts. The explicit approval gates in the policy always apply; the autonomy level does not grant permissions or authorize merges, releases, deployments, breaking API changes, security-policy changes or repository administration. Review autonomy calibration at each milestone; recommend changes, but do not silently increase permissions or thresholds.
+
+## Ecosystem compatibility strategy
+
+- Treat selected upstream libraries as specifications of public, observable APIs and behavior. Reproduce the declared interfaces and semantics; do not copy private properties, internal classes, data structures, memory layouts or algorithms merely to imitate upstream internals.
+- Independently design CrossJS internals for performance, interoperability, portability, composability and maintainability. Compatibility constraints apply at the public boundary, not to private implementation choices.
+- Keep compatibility surfaces, CrossJS-native APIs and CrossJS extensions distinguishable. A claimed optimization must preserve the observable contract or be exposed as an explicit extension/option.
+- Follow `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` for target research, compatibility profiles, representation evaluation, 1.0.0 scope and audits.

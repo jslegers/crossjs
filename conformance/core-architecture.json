@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "status": "normative",
+  "authority": {
+    "human_readable": "docs/CORE-ARCHITECTURE.md",
+    "agent_instructions": "docs/CHATGPT-CORE-ARCHITECTURE.md",
+    "evolution_protocol": "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
+    "ai_first_research": "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
+  },
+  "mission": {
+    "product": "A high-end, enterprise-quality, cross-platform compatibility and interoperability library.",
+    "research": "An empirical research project into safe, highly automated ChatGPT-first software development using GitHub integration, with minimal routine human involvement.",
+    "invariant": "Improve engineering throughput only when correctness, security, evidence quality, maintainability and human approval boundaries are preserved."
+  },
+  "dependency_model": {
+    "ordered_layers": [
+      {
+        "id": "env",
+        "order": 0,
+        "name": "Environment and execution providers",
+        "owns": [
+          "runtime and OS detection",
+          "CPU and GPU capabilities",
+          "hardware-specific implementations",
+          "native binaries and bindings",
+          "provider loading and dispatch"
+        ],
+        "examples": [
+          "linux",
+          "windows",
+          "macos",
+          "android",
+          "cpu-simd",
+          "cuda",
+          "webgpu"
+        ]
+      },
+      {
+        "id": "compat",
+        "order": 1,
+        "name": "Language and platform compatibility",
+        "owns": [
+          "native language components",
+          "language builtins and standard-library compatibility",
+          "platform APIs and conventions"
+        ],
+        "examples": [
+          "ecmascript",
+          "node",
+          "web",
+          "python",
+          "php",
+          "clojure",
+          "cpp",
+          "rust"
+        ]
+      },
+      {
+        "id": "foundation",
+        "order": 2,
+        "name": "Shared technical foundations",
+        "owns": [
+          "types",
+          "errors",
+          "dtype metadata",
+          "memory and storage abstractions",
+          "collections",
+          "resource lifecycle",
+          "capability contracts"
+        ],
+        "examples": [
+          "types",
+          "memory",
+          "storage",
+          "collections",
+          "capabilities"
+        ]
+      },
+      {
+        "id": "domain",
+        "order": 3,
+        "name": "CrossJS-owned semantic engines",
+        "owns": [
+          "canonical domain models",
+          "domain operation semantics",
+          "domain engines"
+        ],
+        "examples": [
+          "numerical",
+          "arrays",
+          "tables",
+          "tensors",
+          "geometry",
+          "geospatial",
+          "spatial",
+          "visualization"
+        ]
+      },
+      {
+        "id": "interoperability",
+        "order": 4,
+        "name": "Formats and integration bridges",
+        "owns": [
+          "format adapters",
+          "external runtime and service bridges",
+          "translation to/from CrossJS contracts"
+        ],
+        "examples": [
+          "arrow",
+          "onnx",
+          "geojson",
+          "wkb-wkt",
+          "parquet",
+          "external-providers"
+        ]
+      },
+      {
+        "id": "ecosystems",
+        "order": 5,
+        "name": "Ecosystem-facing compatibility",
+        "owns": [
+          "selected upstream public APIs",
+          "observable behavior and developer workflows",
+          "versioned compatibility profiles"
+        ],
+        "examples": [
+          "numpy",
+          "pandas",
+          "pytorch",
+          "transformersjs",
+          "cesiumjs",
+          "luciad ria",
+          "openlayers",
+          "polars"
+        ]
+      }
+    ],
+    "allowed_dependencies": {
+      "lower_layers": true,
+      "same_layer": "Allowed only with explicit ownership and acyclic dependency graph.",
+      "shared": "Allowed; shared is a layerless independent root.",
+      "higher_layers": false
+    },
+    "shared": {
+      "classification": "layerless",
+      "may_be_imported_by": "all layers",
+      "may_import": [],
+      "areas": [
+        "public general-purpose utilities",
+        "private generic helpers"
+      ],
+      "examples": [
+        "functional curry/compose/pipe",
+        "generic assertions",
+        "generic iteration and primitive helpers"
+      ],
+      "constraints": [
+        "no layer imports",
+        "no runtime-specific assumptions",
+        "no domain or ecosystem types",
+        "not a dependency-rule escape hatch"
+      ]
+    }
+  },
+  "dependency_policy": {
+    "javascript_production": {
+      "external_dependencies_allowed": false,
+      "internalization_required": true,
+      "vendor_policy": "Development-only staging; forbidden from production imports, runtime dependency graph, bundles and published artifacts.",
+      "development_tooling": "May use JavaScript packages as development dependencies provided they cannot leak into production runtime artifacts."
+    },
+    "non_javascript": {
+      "allowed_categories": [
+        {
+          "id": "impossible-capability",
+          "optional": true,
+          "pure_javascript_fallback": false,
+          "criterion": "Capability cannot be implemented in JavaScript under supported environments."
+        },
+        {
+          "id": "performance-accelerator",
+          "optional": true,
+          "pure_javascript_fallback": true,
+          "criterion": "Complete JavaScript feature implementation exists and the alternative offers a significant evidence-backed performance advantage."
+        }
+      ],
+      "distribution_preference": [
+        "prebuilt-binaries",
+        "source-when-license-permits"
+      ],
+      "multiple_implementations_allowed": true,
+      "required_metadata": [
+        "language",
+        "version",
+        "source",
+        "license",
+        "provenance",
+        "artifact-integrity",
+        "supported-platforms",
+        "build-details",
+        "feature-parity",
+        "fallback-policy",
+        "security-review"
+      ]
+    },
+    "selection": {
+      "candidates": [
+        "pure-javascript",
+        "webassembly",
+        "webgpu",
+        "cuda",
+        "native-platform-provider",
+        "other-optional-native"
+      ],
+      "factors": [
+        "workload",
+        "shape",
+        "dtype",
+        "precision",
+        "data-residency",
+        "transfer-cost",
+        "dispatch-cost",
+        "startup-cost",
+        "hardware",
+        "runtime",
+        "operating-system",
+        "memory-pressure",
+        "synchronization",
+        "measured-performance"
+      ],
+      "preserve_semantics": true,
+      "accelerator_assumed_faster": false
+    }
+  },
+  "architecture_evolution": {
+    "required_process": [
+      "classify",
+      "draft-rfc",
+      "top-down-contract-design",
+      "bottom-up-source-audit",
+      "reconcile",
+      "evaluate-alternatives",
+      "record-decision",
+      "synchronize-human-agent-machine-docs",
+      "implement-incrementally",
+      "validate",
+      "independent-review",
+      "update-roadmap-and-evidence"
+    ],
+    "synchronized_artifacts": [
+      "docs/CORE-ARCHITECTURE.md",
+      "docs/CHATGPT-CORE-ARCHITECTURE.md",
+      "conformance/core-architecture.json",
+      "docs/DECISION-LOG.md",
+      "docs/DECISION-LOG.json",
+      "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+    ],
+    "enforcement": "Start report-only where inventory/resolution is immature; ratchet to blocking CI after false positives and exceptions are understood.",
+    "source_tree_reorganization": "Requires bottom-up inventory and an incremental migration plan; not implied by logical layer definitions."
+  },
+  "roadmap_mandate": {
+    "every_milestone_must_record": [
+      "affected_layers",
+      "owning_contracts",
+      "dependency_direction",
+      "reuse_vs_duplicate_assessment",
+      "javascript_internalization_assessment",
+      "non_javascript_provider_category",
+      "platform_and_hardware_matrix",
+      "tests_and_conformance",
+      "benchmarks_when_performance_claimed",
+      "security_and_licensing",
+      "migration_and_public_api_impact",
+      "evidence_and_residual_risks"
+    ]
+  },
+  "ai_first_research": {
+    "program": "AI-FIRST-DEVELOPMENT-RESEARCH.md",
+    "primary_interface": "ChatGPT agents using GitHub integration/plugin and repository-native artifacts",
+    "optimization_goal": "Reduce routine human intervention and coordination overhead while maintaining or improving correctness, security, evidence quality and maintainability.",
+    "methods": [
+      "baseline-and-measure",
+      "small-reversible-experiments",
+      "multi-agent-file-scope-coordination",
+      "deterministic-validation",
+      "independent-review",
+      "bounded-repair-loops",
+      "workflow-retrospectives"
+    ],
+    "approval_required_for": [
+      "merge",
+      "release",
+      "deployment",
+      "breaking-public-contract",
+      "core-architecture-or-dependency-policy-change",
+      "repository-administration",
+      "secrets-or-permissions",
+      "irreversible-external-side-effects",
+      "accepting-critical-or-high-residual-risk"
+    ]
+  }
+}

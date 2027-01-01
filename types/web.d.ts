@@ -59,7 +59,9 @@ export function createWebCryptoAdapter(target?: typeof globalThis, provider?: Cr
 export function ensureWebCrypto(target?: typeof globalThis, provider?: Crypto): Promise<{ source: 'native' | 'injected'; crypto: Crypto }>;
 export function tryLoadDawn(...args: any[]): Promise<any>;
 export function createNodeWorker(...args: any[]): Promise<any>;
-export function createFileStorage(...args: any[]): any;
+export interface PersistableStorage extends Storage { flush(): Promise<void>; }
+export function createMemoryStoragePersist(): PersistableStorage;
+export function createFileStorage(filePath: string): Promise<PersistableStorage>;
 export function createIndexedDB(options?: { target?: typeof globalThis; directory?: string; backend?: 'auto' | 'native' | 'node'; destructible?: any; importer?: (specifier: string) => Promise<any> }): Promise<{ indexedDB: any; close(): Promise<void> }>;
 export function createCustomElementRegistry(...args: any[]): any;
 export function attachShadow(...args: any[]): any;

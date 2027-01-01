@@ -12,19 +12,23 @@ The purpose is to keep integration centralized, make the complete in-flight chan
 - **One shared development branch — integration lane.** All normal development is committed to the same shared branch. The current branch is identified in the active development PR. Do not create a separate branch for an individual feature, fix, audit, test suite, or documentation task.
 - **One development PR — review and merge lane.** Keep one open PR from the shared development branch into `main`. It is the single place for review discussion, CI results, validation evidence, and the complete proposed change set. Do not open parallel development PRs.
 
-The branch name may evolve when the project enters a new milestone, but there must be only one active shared development branch and one open development PR at a time.
+The branch name may evolve when the project enters a new milestone, but there must be only one active shared development branch and at most one open development PR at a time. After a PR is merged, continue on the same branch and open the next PR only when new changes are ready.
 
 ### AI-first task execution
 
-CrossJS uses an AI-first execution model for routine development. The repository-wide agent contract is in [`AGENTS.md`](AGENTS.md), the task lifecycle and escalation policy are in [`docs/AI-DEVELOPMENT.md`](docs/AI-DEVELOPMENT.md), and the machine-readable Definition of Done is in [`.github/ai-development-policy.json`](.github/ai-development-policy.json).
+CrossJS uses an AI-first execution model for routine development. The repository-wide agent contract is in [`AGENTS.md`](AGENTS.md), the task lifecycle and escalation policy are in [`docs/AI-DEVELOPMENT.md`](docs/AI-DEVELOPMENT.md), the ecosystem compatibility strategy is in [`docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md`](docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md), and the machine-readable Definition of Done is in [`.github/ai-development-policy.json`](.github/ai-development-policy.json).
 
-AI agents are expected to perform repository investigation, planning, implementation, regression-test authoring, validation, routine repair, and an independent review pass. Every task must have observable acceptance criteria and recorded validation evidence. Failed checks and review findings should be returned to the implementation agent for repair, with a bounded retry loop.
+AI agents are expected to perform repository investigation, ecosystem research, planning, implementation, regression-test authoring, validation, routine repair, and an independent review pass. Compatibility work follows the ecosystem-driven strategy and preserves implementation independence. Every task must have observable acceptance criteria and recorded validation evidence. Failed checks and review findings should be returned to the implementation agent for repair, with a bounded retry loop.
 
 Human input is reserved for consequential ambiguity, breaking API or architecture decisions, unresolved critical/high risk, repository permissions or secrets, and production release/deployment authorization. AI confidence is not evidence; tests and independent verification remain mandatory. Until a dedicated reviewer workflow is implemented, an agent-assisted review must not be represented as a GitHub approval or required status check.
 
 ### AI quality assurance
 
-Pull requests are additionally checked by the independent AI review workflow and existing deterministic CI. AI review findings are evidence to investigate, not automatic truth. Critical/high findings block the AI review check until corrected or resolved through the established process. Failed CI runs on the shared development branch receive an automated AI diagnosis artifact. The diagnosis workflow is read-only and does not push code.
+Deterministic CI remains the automated verification gate. Copilot-dependent AI review and CI-diagnosis workflows are disabled. Use a manual, independent ChatGPT-assisted review and diagnosis when appropriate; record findings and evidence in the PR discussion. This manual assessment is not a GitHub approval or an enforced status check. AI review findings are evidence to investigate, not automatic truth. Critical/high findings block task completion until corrected or explicitly resolved by the maintainer.
+
+### Draft-first design and decision records
+
+Prefer a useful working draft and incremental evidence-driven refinement over speculative pre-design. Maintain explicit observable contracts and safety boundaries, but allow implementation and tests to change provisional assumptions. Consequential decisions must be logged in docs/DECISION-LOG.md and docs/DECISION-LOG.json with stable IDs, motivation, alternatives, evidence, status and revisit conditions. See docs/STRATEGY-EXECUTION-PROTOCOL.md.
 
 ### Day-to-day workflow
 

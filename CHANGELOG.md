@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — Vendor and native-binary consolidation
+- Serialize file-backed Web Storage writes in mutation order and expose `flush()` to await queued snapshots and surface persistence failures; the memory fallback provides a no-op flush.
 - Internalize `event-target-shim` 6.0.2 under `src/web/events/`; preserve the existing ESM/CommonJS entry points and add WHATWG Event, EventTarget and CustomEvent support with `once`, `passive`, `signal`, listener objects and event attributes.
 - Prefer host-native Event/EventTarget/CustomEvent constructors where available; install only missing constructors, and route IndexedDB's event classes through the internalized shim.
 - Adapt upstream dispatch wrapping so passive listeners cannot cancel the original native Event and malformed dispatch arguments are rejected even when no listeners are registered.

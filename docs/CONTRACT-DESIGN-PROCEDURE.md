@@ -15,6 +15,16 @@ It applies to all four CrossJS components:
 
 For data, numerical compute and interoperability, this procedure is subordinate to the [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md), which remains canonical for dtype, memory, backend and execution semantics. Geospatial contracts additionally follow the [geospatial compatibility architecture](GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md). This document supplies the common method; it must not become a competing source of domain semantics.
 
+## Strategy relationship: ecosystem compatibility and implementation independence
+
+The [ecosystem-driven compatibility strategy](ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md) governs target research, upstream compatibility profiles, historical/current/future relevance assessment, target prioritization, 1.0.0 scope selection, compatibility scorecards and the multi-agent research-to-implementation lifecycle.
+
+For contracts derived from external libraries, standards or frameworks, the upstream public interface and observable behavior are the compatibility specification—not its private implementation. CrossJS must reproduce the declared observable contract while independently designing its internal representations, algorithms, memory layouts and execution model. Implementation independence is a positive requirement: copying private structures or internal architecture is discouraged unless an observable compatibility requirement demonstrably necessitates it.
+
+Each target contract must distinguish required parity, documented differences, CrossJS extensions, unsupported behavior and unverified behavior. TypeScript signatures are one part of the contract; runtime, semantic, interoperability and platform evidence are also required. Compatibility claims must be versioned and bounded to the tested subset.
+
+The strategy does not replace the hierarchy below. It determines which external behaviors need contracts and how targets are prioritized; this procedure defines how those contracts are specified and verified; domain architecture documents remain authoritative for CrossJS-owned semantics.
+
 ## 1. What a contract is
 
 A contract is a version-conscious, testable statement of externally observable behavior or an internal guarantee on which another layer may rely.

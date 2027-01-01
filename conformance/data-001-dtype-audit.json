@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "audit_id": "DATA-001",
+  "title": "Dtype and numeric-promotion audit",
+  "status": "verified-first-draft",
+  "branch": "dev/architecture-audit-quality",
+  "pr": 196,
+  "scope": [
+    "canonical dtype registry",
+    "NumericStorage",
+    "NDArray",
+    "numeric Column",
+    "Table logical ValueColumn",
+    "Arrow dtype mapping",
+    "Series arithmetic",
+    "TypeScript declarations",
+    "casting and promotion tests"
+  ],
+  "evidence": [
+    {
+      "path": "src/util/dtype.cjs",
+      "sha": "573624443b7d51d4018971c1dd51621ca7a4c638",
+      "kind": "runtime"
+    },
+    {
+      "path": "src/util/storage.cjs",
+      "sha": "ccfcc2a172e7d222f3f23c87ef720de718544ffa",
+      "kind": "runtime"
+    },
+    {
+      "path": "src/util/nd-array.cjs",
+      "kind": "runtime"
+    },
+    {
+      "path": "src/util/column.cjs",
+      "kind": "runtime"
+    },
+    {
+      "path": "src/util/table.cjs",
+      "kind": "runtime"
+    },
+    {
+      "path": "src/util/series.cjs",
+      "kind": "runtime"
+    },
+    {
+      "path": "types/util.d.ts",
+      "kind": "declarations"
+    },
+    {
+      "path": "conformance/numeric-casting/reference-fixtures.json",
+      "reference": "NumPy 2.3.5"
+    },
+    {
+      "path": "test/util/storage-column.test.mjs",
+      "kind": "tests"
+    },
+    {
+      "path": "src/util/storage.mjs",
+      "kind": "generated-esm-runtime"
+    }
+  ],
+  "numeric_storage_dtypes": [
+    "float64",
+    "float32",
+    "int32",
+    "uint32",
+    "int16",
+    "uint16",
+    "int8",
+    "uint8",
+    "uint8clamped"
+  ],
+  "logical_table_dtypes": [
+    "bigint",
+    "string",
+    "boolean",
+    "date",
+    "mixed"
+  ],
+  "findings": [
+    {
+      "id": "D001-F01",
+      "severity": "high",
+      "status": "fixed-in-draft",
+      "title": "NumericStorage accepts inherited object-property names as dtype values",
+      "evidence": "dtypeOf used truthiness lookup on an ordinary object instead of an own-property predicate.",
+      "change": "Use isNumericDType and test constructor/toString/valueOf/hasOwnProperty/__proto__ in ESM and CommonJS."
+    },
+    {
+      "id": "D001-F02",
+      "severity": "medium",
+      "status": "open",
+      "title": "Logical dtype width metadata needs a clearer representation contract",
+      "evidence": "bigint reports 64 bits/8 bytes although Table ValueColumn stores arbitrary-precision JS BigInt; Arrow is fixed-width. date also reports 64 bits/8 bytes while ValueColumn stores Date objects.",
+      "recommendation": "Separate logical identity from representation-specific width or define the width fields precisely."
+    },
+    {
+      "id": "D001-F03",
+      "severity": "medium",
+      "status": "open",
+      "title": "Floating-point signed metadata is ambiguous",
+      "evidence": "float descriptors currently report signed:false because the field is derived from name.startsWith('int').",
+      "recommendation": "Define signed as integer-only and use null for floats, or restructure the field before adapter use."
+    },
+    {
+      "id": "D001-F04",
+      "severity": "medium",
+      "status": "open",
+      "title": "Promotion has no documented staged-composition guarantee",
+      "evidence": "promote(int16,uint16)=int32; promote(int32,float32)=float64; promote(int16,uint16,float32)=float32.",
+      "recommendation": "Specify operation-level promotion in MID-001/OperationSpec; do not change without chained-operation evidence."
+    },
+    {
+      "id": "D001-F05",
+      "severity": "low",
+      "status": "partially-strengthened",
+      "title": "Casting conformance remains representative rather than exhaustive",
+      "evidence": "Pinned NumPy 2.3.5 fixture covers representative dtype-level cases; new exhaustive pairwise promotion checks cover all nine CrossJS numeric dtypes.",
+      "recommendation": "Expand casting matrix only where a consumer or reference behavior requires it; no claim of full NumPy parity."
+    }
+  ],
+  "draft_decisions": [
+    {
+      "id": "DEC-DATA-001",
+      "status": "trial",
+      "decision": "Use the canonical own-property dtype predicate in NumericStorage and retain the nine-dtype NumericStorage/NDArray numeric set.",
+      "motivation": "Inherited Object properties must never pass a closed dtype whitelist; runtime and declarations must share one canonical supported set.",
+      "alternatives": [
+        "Keep truthiness lookup",
+        "Add local hasOwnProperty checks",
+        "Reuse isNumericDType as the single validator"
+      ],
+      "consequences": [
+        "Invalid prototype names throw the documented TypeError",
+        "ESM and CommonJS behavior is tested",
+        "No public dtype set changes"
+      ],
+      "revisit_when": [
+        "A future dtype registry changes representation or lookup semantics"
+      ]
+    },
+    {
+      "id": "DEC-DATA-002",
+      "status": "proposed",
+      "decision": "Defer logical BigInt/Date width metadata changes until width is defined as logical, in-memory, or interchange representation.",
+      "motivation": "ValueColumn logical values and Arrow wire encodings have different physical representations.",
+      "alternatives": [
+        "Keep current width fields undocumented",
+        "Set BigInt width to null immediately",
+        "Separate logical descriptors from representation descriptors"
+      ],
+      "consequences": [
+        "Current metadata remains observable for compatibility during the draft",
+        "Adapters must not assume ValueColumn uses fixed-width typed storage"
+      ],
+      "revisit_when": [
+        "MID-001 defines representation ownership or an adapter consumes these fields"
+      ]
+    },
+    {
+      "id": "DEC-DATA-003",
+      "status": "proposed",
+      "decision": "Keep current CrossJS promotion behavior while explicitly leaving staged-composition semantics open.",
+      "motivation": "Variadic promotion and promotion of an intermediate result dtype can differ because the intermediate dtype has a wider domain than the original operand set.",
+      "alternatives": [
+        "Require associativity and change variadic behavior",
+        "Keep current policy and document no associativity guarantee",
+        "Use operation-specific promotion descriptors"
+      ],
+      "consequences": [
+        "No implicit API behavior change",
+        "MID-001/OperationSpec must decide the operation contract"
+      ],
+      "revisit_when": [
+        "Chained arithmetic conformance or user workflows require a defined composition guarantee"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "implementation_commit": "a05726d31b3d40c260b293846f646f76af84ebd6",
+    "verified_merge_commit": "321643d6fd811f796d66c2b33369abd3a6c2328e",
+    "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53153541262",
+    "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53153535662",
+    "test_run_ledger_artifact": "test-run-ledger-53153541262-1",
+    "tests": [
+      "test/util/storage-column.test.mjs within full test suite",
+      "generated source and API documentation verification",
+      "TypeScript public contracts",
+      "API-to-test traceability",
+      "browser API parity"
+    ],
+    "matrix": [
+      "Node 18",
+      "Node 20",
+      "Node 22",
+      "Node 24",
+      "Chromium",
+      "Firefox",
+      "WebKit",
+      "Edge",
+      "Apache Arrow JS",
+      "PyArrow",
+      "Transformers.js",
+      "Cloudflare Workers",
+      "Node runtime integration"
+    ],
+    "note": "The first CI attempt correctly exposed the stale generated src/util/storage.mjs counterpart; the generated ESM file was synchronized in a follow-up commit and the full CI run above passed."
+  }
+}

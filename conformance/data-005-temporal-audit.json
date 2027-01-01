@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "audit_id": "DATA-005",
+  "title": "Temporal and high-precision timestamp audit",
+  "status": "verified-first-draft",
+  "branch": "dev/architecture-audit-quality",
+  "pr": 196,
+  "contract": {
+    "logical_type": "JavaScript Date",
+    "meaning": "Epoch-millisecond instant",
+    "precision": "Milliseconds",
+    "timezone": "No retained timezone identity; ISO serialization is UTC",
+    "range_ms": {
+      "min": -8640000000000000,
+      "max": 8640000000000000
+    },
+    "storage": "ValueColumn object values; not NumericStorage typed-array storage",
+    "table_index": "Date labels are cloned and compared by epoch milliseconds"
+  },
+  "arrow": {
+    "export": "Timezone-null millisecond timestamp from Date epoch milliseconds",
+    "import": "Only timezone-null/omitted millisecond timestamps; safe integer and Date range validated",
+    "rejected": [
+      "MICROSECOND",
+      "NANOSECOND",
+      "timezone-bearing timestamp descriptors",
+      "values outside JavaScript Date range"
+    ],
+    "not_claimed": [
+      "timezone identity preservation",
+      "sub-millisecond precision",
+      "Arrow IPC/Flight timestamp completeness"
+    ]
+  },
+  "future_types": [
+    "Timestamp with higher precision",
+    "Timezone-aware/zoned timestamp",
+    "Duration",
+    "Time of day",
+    "Calendar-aware date"
+  ],
+  "findings": [
+    {
+      "id": "D005-F01",
+      "severity": "medium",
+      "status": "fixed-in-draft",
+      "title": "ValueColumn Date values were mutable aliases and invalid dates were accepted",
+      "evidence": "ValueColumn stored Date references directly and returned them from get/toArray; invalid Date could fail only later in JSON/Arrow serialization.",
+      "change": "Snapshot valid Date inputs on construction/set, clone Date values from get/toArray, reject invalid Date and recognize cross-realm Date by intrinsic getTime brand."
+    },
+    {
+      "id": "D005-F02",
+      "severity": "high",
+      "status": "documented-tested",
+      "title": "Date and Arrow timestamp precision/timezone boundaries are explicit",
+      "evidence": "Arrow importer accepts only millisecond timezone-null timestamps and checks JavaScript Date range; tests reject microsecond/timezone-bearing descriptors and out-of-range values.",
+      "recommendation": "Preserve strict rejection; never truncate precision or silently discard timezone metadata."
+    },
+    {
+      "id": "D005-F03",
+      "severity": "roadmap-gap",
+      "status": "deferred",
+      "title": "Temporal types beyond Date are absent",
+      "evidence": "No duration, time-of-day, timezone-aware, calendar-aware or sub-millisecond runtime type exists.",
+      "recommendation": "Keep future types separate from Date and design representation/conversion before implementation."
+    },
+    {
+      "id": "D005-F04",
+      "severity": "low",
+      "status": "documented",
+      "title": "Arrow timestamp declaration is canonical-output shaped",
+      "evidence": "Runtime importer accepts timezone omitted or null; declared descriptor shape requires timezone:null; exporter always emits timezone:null.",
+      "recommendation": "Record permissive-input versus canonical-output distinction for TS-022."
+    },
+    {
+      "id": "D005-F05",
+      "severity": "low",
+      "status": "documented-open",
+      "title": "Public raw arrays remain shallow Date aliases",
+      "evidence": "ValueColumn.values is a public raw array; TableIndex.labels is a frozen array but its Date elements remain mutable. Safe get/toArray/getAt accessors clone Date values.",
+      "recommendation": "Document raw arrays as low-level escape hatches; evaluate encapsulation only with compatibility/versioning review."
+    }
+  ],
+  "draft_decisions": [
+    {
+      "id": "DEC-DATA-011",
+      "status": "trial",
+      "decision": "Keep Date as a millisecond instant and snapshot/validate Date values in ValueColumn.",
+      "motivation": "Date is mutable and invalid instances can defer failure to serialization; snapshots prevent accidental external mutation through common access paths.",
+      "alternatives": [
+        "Store Date references directly",
+        "Convert all dates to numeric epoch values",
+        "Clone valid Date inputs and outputs"
+      ],
+      "consequences": [
+        "Valid dates remain ValueColumn objects",
+        "get/toArray no longer expose internal Date references",
+        "raw public values remains a shallow alias"
+      ],
+      "revisit_when": [
+        "A broader immutable mixed-value representation is designed"
+      ]
+    },
+    {
+      "id": "DEC-DATA-012",
+      "status": "trial",
+      "decision": "Keep Arrow timestamp support restricted to timezone-null milliseconds and reject unsupported precision/timezone descriptors.",
+      "motivation": "JavaScript Date cannot represent sub-millisecond precision or retain timezone identity.",
+      "alternatives": [
+        "Truncate high-precision values",
+        "Ignore timezone metadata",
+        "Reject unsupported descriptors and define future types separately"
+      ],
+      "consequences": [
+        "No silent precision/timezone loss",
+        "Arrow interoperability subset remains narrow and explicit"
+      ],
+      "revisit_when": [
+        "A dedicated high-precision/zoned timestamp representation is designed"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "implementation_commit": "b4ede45a0c1681d3dff131645e42bc2de26fd587",
+    "verified_pr_head": "134ce28d4716bee76f9a41fd9187b2362c554709",
+    "ci_merge_commit": "4a4ddd50fb1c2b97d89a6c8ca0b6da775d28c153",
+    "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53158201820",
+    "ci_run_attempt": 2,
+    "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53158201784",
+    "test_run_ledger": {
+      "artifact_id": 18408239379,
+      "name": "test-run-ledger-53158201820-2",
+      "run_attempt": 2
+    },
+    "node_versions": [
+      18,
+      20,
+      22,
+      24
+    ],
+    "browsers": [
+      "Chromium",
+      "Firefox",
+      "WebKit",
+      "Edge"
+    ],
+    "integrations": [
+      "Node runtime",
+      "Cloudflare Worker",
+      "Apache Arrow JS",
+      "PyArrow",
+      "Transformers.js"
+    ],
+    "focused_test": "test/util/storage-column.test.mjs",
+    "focused_test_execution": "Included in full Node 18/20/22/24 unit suites; separate focused-only job skipped because source changes retained the full matrix.",
+    "notes": [
+      "Node 18 first attempt had an unrelated intermittent file-backed storage persistence timeout; retry in CI attempt 2 passed.",
+      "Follow-up WEB-001 tracks the independent persistence write-order issue."
+    ]
+  }
+}

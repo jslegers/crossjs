@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "status": "proposal-not-approved",
+  "selection_dimensions": [
+    "user value",
+    "target leverage",
+    "dependency centrality",
+    "feasibility",
+    "performance opportunity",
+    "interoperability value",
+    "testability",
+    "maintenance cost",
+    "security/licensing/runtime constraints"
+  ],
+  "maturity_buckets": [
+    "stable-core",
+    "stable-compatibility-subset",
+    "optional-adapter",
+    "experimental",
+    "deferred",
+    "explicitly-unsupported"
+  ],
+  "candidates": [
+    {
+      "id": "V1-001",
+      "name": "Portable primitive/value and memory contracts",
+      "targets": [
+        "numpy",
+        "pandas",
+        "pytorch",
+        "arrow",
+        "cesiumjs",
+        "luciad-ria"
+      ],
+      "status": "candidate",
+      "proposal": "Foundational; implement a useful draft and refine after evidence.",
+      "dependencies": [
+        "PRIM-001",
+        "DATA-001",
+        "DATA-003",
+        "DATA-004"
+      ]
+    },
+    {
+      "id": "V1-002",
+      "name": "NDArray and selected NumPy subset",
+      "targets": [
+        "numpy",
+        "pytorch",
+        "transformers-js"
+      ],
+      "status": "candidate",
+      "proposal": "Construction, dtype, shape, views, slicing, broadcasting and core reductions where verified.",
+      "dependencies": [
+        "DATA-001",
+        "DATA-002",
+        "SCI-001"
+      ]
+    },
+    {
+      "id": "V1-003",
+      "name": "Column/Series/Table and dataframe semantics",
+      "targets": [
+        "pandas",
+        "polars",
+        "arquero",
+        "arrow"
+      ],
+      "status": "candidate",
+      "proposal": "Missing distinctions, alignment, joins, interchange and explicit conversions.",
+      "dependencies": [
+        "DATA-004",
+        "DF-001"
+      ]
+    },
+    {
+      "id": "V1-004",
+      "name": "Arrow and common data interchange",
+      "targets": [
+        "arrow",
+        "numpy",
+        "pandas",
+        "polars",
+        "geopandas"
+      ],
+      "status": "candidate",
+      "proposal": "Schema, buffers, offsets, validity, ownership, zero-copy/copy and round-trip behavior.",
+      "dependencies": [
+        "DATA-001",
+        "DATA-003",
+        "DATA-004"
+      ]
+    },
+    {
+      "id": "V1-005",
+      "name": "Geometry, CRS and geodesy core",
+      "targets": [
+        "cesiumjs",
+        "luciad-ria",
+        "geopandas",
+        "postgis",
+        "d3-geo"
+      ],
+      "status": "candidate",
+      "proposal": "Robust geometry/CRS semantics and common formats before broad map/scene APIs.",
+      "dependencies": [
+        "GIS-001"
+      ]
+    },
+    {
+      "id": "V1-006",
+      "name": "Feature, GeoJSON and spatial query foundations",
+      "targets": [
+        "luciad-ria",
+        "cesiumjs",
+        "geopandas",
+        "postgis"
+      ],
+      "status": "candidate",
+      "proposal": "Feature identity/properties/geometry, collections, codecs and spatial operations.",
+      "dependencies": [
+        "V1-005",
+        "DATA-004"
+      ]
+    },
+    {
+      "id": "V1-007",
+      "name": "Tensor and optional ML inference interoperability",
+      "targets": [
+        "pytorch",
+        "transformers-js",
+        "onnx-runtime"
+      ],
+      "status": "candidate",
+      "proposal": "Tensor interchange and adapters, not full training framework/model zoo parity.",
+      "dependencies": [
+        "DATA-001",
+        "DATA-002",
+        "DATA-003",
+        "ML-001"
+      ]
+    },
+    {
+      "id": "V1-008",
+      "name": "CesiumJS compatibility slice",
+      "targets": [
+        "cesiumjs"
+      ],
+      "status": "candidate",
+      "proposal": "One end-to-end globe/geometry/data-source/scene workflow after inventory and feasibility study.",
+      "dependencies": [
+        "V1-005"
+      ]
+    },
+    {
+      "id": "V1-009",
+      "name": "LuciadRIA compatibility slice",
+      "targets": [
+        "luciad-ria"
+      ],
+      "status": "candidate",
+      "proposal": "One model/feature/layer/view workflow preserving Luciad observable semantics.",
+      "dependencies": [
+        "V1-005",
+        "V1-006"
+      ]
+    },
+    {
+      "id": "V1-010",
+      "name": "Browser/Node portability and module parity",
+      "targets": [
+        "ECMAScript",
+        "Node.js",
+        "Web APIs"
+      ],
+      "status": "candidate",
+      "proposal": "Native-first behavior, side-effect-free imports and platform capability boundaries.",
+      "dependencies": [
+        "existing runtime contracts and test matrix"
+      ]
+    }
+  ],
+  "hard_constraints": [
+    "No stable API commitment without maintainer approval",
+    "No false 90% claims",
+    "No mandatory optional provider without approval",
+    "No silent lossy conversion",
+    "No copied proprietary implementation code",
+    "No performance claim without comparable benchmarks"
+  ],
+  "approval": "Candidate register only; no capability is approved for 1.0.0 by its presence here."
+}

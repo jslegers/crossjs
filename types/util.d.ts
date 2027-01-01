@@ -436,3 +436,6 @@ export declare class Series<T = unknown> {
   divide(other: Series<number> | number | bigint, options?: { dtype?: SeriesDType }): Series<number>;
   toJSON(): { type: 'crossjs.series'; version: 1; name: string | null; dtype: string; index: TableIndexJSON; values: unknown[] };
 }
+
+// Additive language-neutral primitives; implementation and contract live together.
+export * from '../src/util/primitives/index.js';

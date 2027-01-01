@@ -1,7 +1,7 @@
 # CrossJS architecture knowledge base
 
 **Status:** Initial evidence-based baseline  
-**Reviewed ref:** `dev/architecture-audit-quality`  
+**Reviewed ref:** `dev/architecture-audit-quality` / PR #196  
 **Reviewed source:** repository files fetched from GitHub; see evidence index below.
 
 This document distinguishes implemented and documented behavior from architectural direction. It is an index and synthesis, not a replacement for the detailed contracts linked below.
@@ -12,7 +12,7 @@ CrossJS is a JavaScript compatibility and utility library organized around ECMAS
 
 - Production branch: `main`
 - Shared development branch: `dev/architecture-audit-quality`
-- Sole open development PR: #195
+- Sole open development PR: #196
 - Repository workflow: one shared development branch and one open development PR; no parallel feature branches or competing PRs.
 - Runtime baseline declared by package metadata: Node.js >=18.
 
@@ -113,7 +113,7 @@ No test command was executed as part of this initial remote file inspection. The
 
 ## 7. Documentation consistency status
 
-The earlier PR #193 reference in the audit strategy was corrected. The current strategy identifies PR #195 and the shared branch dev/architecture-audit-quality as the sole active development lane. This knowledge base is a living record and must be refreshed when branch state or evidence changes.
+The earlier PR #193 reference in the audit strategy was corrected. The current strategy identifies PR #196 and the shared branch dev/architecture-audit-quality as the sole active development lane. This knowledge base is a living record and must be refreshed when branch state or evidence changes.
 
 ## 8. Evidence index
 
@@ -481,35 +481,58 @@ Do not patch this by simply widening everything to any or by narrowing runtime b
 
 ### F-ARCH-025 — NDArray.reverse() missing from TypeScript declarations
 
-**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+**Status:** Corrected declaration and positive fixture passed exact-head CI and API accuracy in merged PR #195.
 
 The runtime NDArray class exposes `reverse(axis = 0)`, implemented as a negative-stride slice view. The public `types/util.d.ts` declaration covered `slice()` but omitted `reverse()`, so a supported runtime method was unavailable to TypeScript consumers. Added `reverse(axis?: number): NDArray` and a positive package-contract fixture assigning `array.reverse(1)` to NDArray. Existing runtime regression coverage already verifies reverse views, negative strides, values and shared-storage behavior; no runtime implementation change was made.
 
-**Verification:** Declaration and fixture were committed on the shared branch and fetched back for inspection. The exact-head TypeScript and full CI gates are pending; no test pass is claimed for this change.
+**Verification:** Exact-head full CI run 53083191980 and API accuracy run 53083191937 passed on `125797c338a2e5118ef4f4da664c28dde4d42039`.
 
 ### F-ARCH-026 — PackedRTree.kNearest() missing from TypeScript declarations
 
-**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+**Status:** Corrected declaration and positive fixture passed exact-head CI and API accuracy in merged PR #195.
 
 The runtime `PackedRTree` class implements `kNearest(x, y, k, maxDistance?)`, and the existing spatial regression suite exercises ordering, zero and oversized k values, max-distance filtering, and invalid arguments in both ESM and CommonJS. The public `types/util-spatial.d.ts` declaration exposed `nearest()` but omitted `kNearest()`. Added the matching generic return signature and a positive TypeScript fixture. No runtime implementation change was made.
 
-**Verification:** Declaration and fixture were fetched back from the shared branch. TypeScript compilation and exact-head CI are pending; no passing result is claimed.
+**Verification:** The initial TypeScript run correctly caught the misplaced declaration; the corrected PackedRTree signature and fixture passed exact-head full CI run 53083191980 and API accuracy run 53083191937 on `125797c338a2e5118ef4f4da664c28dde4d42039`.
 
-**CI correction:** The first fixture run exposed that the initial declaration edit had not inserted `kNearest()` in the `PackedRTree` class (the existing RTree declaration already contained that method). The exact class section has now been corrected. The failing run is retained as evidence; the corrected declaration awaits a new exact-head CI run.
+**CI correction:** The first fixture run exposed that the initial declaration edit had not inserted `kNearest()` in the `PackedRTree` class (the existing RTree declaration already contained that method). The class-specific correction passed the later exact-head CI and API accuracy runs listed above.
 
 
 ### F-ARCH-027 — NDArray.toArray() declaration flattened multidimensional results
 
-**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+**Status:** Corrected declaration and positive fixture passed exact-head CI and API accuracy in merged PR #195.
 
 The runtime `NDArray.toArray()` recursively materializes values according to the array rank: rank-zero arrays return a number, while rank-one and higher arrays return nested arrays. The declaration returned only `number | number[]`, which did not model rank-two or higher results. Added the recursive `NDArrayNestedArray` type and changed the return type to that alias. Added a positive TypeScript fixture assigning a rank-two array's result to the recursive type. No runtime change was made.
 
-**Verification:** Runtime implementation and declaration/fixture changes were inspected from the shared branch. Exact-head TypeScript/CI is pending; no passing result is claimed.
+**Verification:** Runtime implementation and declaration/fixture changes passed exact-head full CI run 53083191980 and API accuracy run 53083191937 on `125797c338a2e5118ef4f4da664c28dde4d42039`.
 
 ### F-ARCH-028 — TransformPipeline.steps omitted runtime operations
 
-**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+**Status:** Corrected declaration and positive fixture passed exact-head CI and API accuracy in merged PR #195.
 
 The runtime `createTransformPipeline()` exposes normalized `steps` whose entries contain `name`, `forward()` and `inverse()` methods. The public `TransformPipeline` declaration described each step as `{ name: string }`, hiding callable operations that are part of the returned runtime object. Added `TransformPipelineStep` with the two coordinate-transform methods and updated `TransformPipeline.steps`; added a TypeScript fixture invoking a step's `forward()` method. No runtime change was made.
 
-**Verification:** Runtime implementation and updated declaration/fixture were inspected from the shared branch. Exact-head TypeScript/CI remains pending; no passing result is claimed.
+**Verification:** Runtime implementation and updated declaration/fixture passed exact-head full CI run 53083191980 and API accuracy run 53083191937 on `125797c338a2e5118ef4f4da664c28dde4d42039`.
+
+## 10. Dependency graph audit (GRAPH-001)
+
+A reproducible graph generator is being added at `scripts/ci/generate-dependency-graph.cjs`. It inventories tracked JavaScript modules (`.js`, `.cjs`, `.mjs`) across runtime source, package entry points, tooling, tests, conformance, benchmarks and vendored code. `esbuild` supplies syntax-aware static import/re-export, literal dynamic-import and literal `require()` records; a separate lexical scan flags computed `require()`, `module.require()`, `require.resolve()` and `import()` sites for review rather than inventing targets.
+
+The graph classifies module platform, generated-file markers and known generated outputs, vendor boundaries, Node built-ins, required/optional manifest dependencies, package import-map specifiers and unresolved relative targets. It computes strongly connected components and reports potential platform-boundary crossings. These are observations, not defects: conditional branches, runtime guards, generated outputs and entry-point conditions must be checked before remediation.
+
+The documentation CI job runs the graph audit through `npm run test:traceability` and publishes `reports/dependency-graph.json` plus `reports/dependency-graph.md` as a 14-day artifact. The first corrected exact-head run (CI 53158201820; API accuracy 53158201784) passed, generated the artifact and inventoried 1,244 modules with 3,181 edges. The initial unrefined scan reported 169 unresolved/computed sites, 7 cycles and 142 platform-boundary candidates. These are provisional: the unresolved set mixes computed loaders, glob patterns, root-relative browser URLs, generated outputs and non-JavaScript targets; the platform count includes examples, tests, vendor code and platform-specific adapters. Initial cycle inspection found six components under vendored `@webqit` modules and one in `src/util/protobufjs/upstream`, which is upstream vendored code. A sample of dynamic runtime loaders was source-checked and found guarded by Node/feature checks or exposed through explicit importer injection (portable zlib, Dawn/WebGPU, canvas, Undici, IndexedDB, Wasmtime, headless GL, WebRTC, Web Crypto and worker_threads). No unguarded CrossJS platform leak or CrossJS-owned cycle is established by this first pass. Resolver and boundary classification refinement is the next step; the first artifact is linked in the test ledger.
+
+PR #195 was merged after its exact-head CI and API accuracy passed; PR #196 is now the sole open development PR on the same shared branch.
+
+
+## 10. Governing core architecture and AI-first research
+
+The repository now has a normative cross-project architecture in [CORE-ARCHITECTURE.md](CORE-ARCHITECTURE.md), an agent-oriented execution summary in [CHATGPT-CORE-ARCHITECTURE.md](CHATGPT-CORE-ARCHITECTURE.md), a machine-readable registry in [../conformance/core-architecture.json](../conformance/core-architecture.json), and a mandatory evolution procedure in [ARCHITECTURE-EVOLUTION-PROTOCOL.md](ARCHITECTURE-EVOLUTION-PROTOCOL.md).
+
+The logical dependency order is L0 `env` → L1 `compat` → L2 `foundation` → L3 `domain` → L4 `interoperability` → L5 `ecosystems`. Dependencies flow downward only; same-layer edges must be acyclic. A separate layerless `shared` root may be consumed by every layer but must not depend on any layer. `compat` includes native components from any programming language. Hardware/OS/runtime providers and native binaries belong in `env`.
+
+Production JavaScript dependencies are prohibited: JavaScript used in production must be internalized, and `vendor/` is development-only staging. Non-JavaScript dependencies are allowed only as optional providers for impossible-in-JavaScript capabilities or significant accelerators with a complete pure-JavaScript fallback. Prefer supplied binaries, or source when licensing permits; preserve provenance and parity evidence.
+
+CrossJS is also an AI-first development research project. [AI-FIRST-DEVELOPMENT-RESEARCH.md](AI-FIRST-DEVELOPMENT-RESEARCH.md) defines the empirical program for improving ChatGPT-first development through GitHub integration, repository-native contracts/registries, safe multi-agent coordination, deterministic CI, independent review and measurable reductions in routine human involvement without sacrificing quality or safety.
+
+These documents supersede older descriptions of the canonical architecture as only four components (`es`, `node`, `web`, `util`) or as a fixed four-level data/compute model. Those descriptions remain useful as historical or implementation-state inventories, but not as the governing target architecture. The new logical model does not itself authorize a source-tree migration; inventory and plan first.

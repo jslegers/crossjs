@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "audit_id": "DATA-004",
+  "title": "Null, missing and NaN semantics audit",
+  "status": "verified-first-draft",
+  "branch": "dev/architecture-audit-quality",
+  "pr": 196,
+  "states": [
+    {
+      "id": "null",
+      "meaning": "Explicit absence",
+      "numeric_column": "nullMask",
+      "count": "nullCount",
+      "ndarray": "requires explicit fill",
+      "arrow": "validity bit clear"
+    },
+    {
+      "id": "missing",
+      "meaning": "Undefined / absent field",
+      "numeric_column": "missingMask",
+      "count": "missingCount",
+      "ndarray": "requires explicit fill",
+      "arrow": "export rejected"
+    },
+    {
+      "id": "nan",
+      "meaning": "Valid IEEE floating-point payload",
+      "numeric_column": "data payload",
+      "count": "neither nullCount nor missingCount",
+      "ndarray": "preserved",
+      "arrow": "validity bit set; NaN payload"
+    }
+  ],
+  "behavior": {
+    "column": "get/slice/cast/JSON preserve null, missing and NaN; a position cannot be both null and missing.",
+    "series_arithmetic": "missing takes precedence over null; NaN participates in numeric arithmetic.",
+    "table_groupby_distinct": "null, missing and NaN remain separate key categories.",
+    "table_join": "null and missing keys do not match; NaN keys match NaN under current value tokenization.",
+    "table_sort": "null and missing share a stable nullish bucket; NaN follows ordinary values.",
+    "aggregate": "null and missing excluded; NaN counted as valid and propagates through sum/mean/min/max.",
+    "json": "primitive/numeric states round-trip; marker-shaped object values can collide with reserved markers.",
+    "arrow": "null uses validity bitmap; missing export is rejected; NaN remains valid.",
+    "table_csv": "lossy text projection; null/missing/empty string collapse; non-empty values import as strings."
+  },
+  "findings": [
+    {
+      "id": "D004-F01",
+      "severity": "medium",
+      "status": "documented",
+      "title": "Table CSV is lossy for nullish and typed values",
+      "evidence": "toCSV writes null and undefined as empty; fromCSV maps empty to null; empty string also maps to null; non-empty values return as strings; single-field empty rows are filtered.",
+      "recommendation": "Keep as text projection and define marker/type/blank-row policy before redesign."
+    },
+    {
+      "id": "D004-F02",
+      "severity": "medium",
+      "status": "open",
+      "title": "Marker-shaped mixed objects can collide with JSON special-value markers",
+      "evidence": "ValueColumn/Series permit mixed object values, while Table/Series decoders interpret reserved marker-shaped objects as missing, NaN/Infinity, BigInt or Date.",
+      "recommendation": "Design a versioned tagged-value envelope or object escaping scheme, preserve legacy readers and add adversarial round-trip tests."
+    },
+    {
+      "id": "D004-F03",
+      "severity": "high",
+      "status": "intentional-tested",
+      "title": "Arrow cannot preserve missing separately from null",
+      "evidence": "Arrow primitive validity has one invalid state; export rejects missing; import produces null masks; NaN remains valid.",
+      "recommendation": "Keep rejection until a reversible extension or explicit normalization exists."
+    },
+    {
+      "id": "D004-F04",
+      "severity": "low",
+      "status": "documented-strengthened",
+      "title": "Operation semantics are intentionally not uniform",
+      "evidence": "Series arithmetic gives missing precedence; Table aggregates exclude null/missing; sort shares nullish bucket; groupBy/distinct separate categories; nullish join keys do not match.",
+      "recommendation": "Keep an explicit operation matrix in the contract and tests."
+    }
+  ],
+  "draft_decisions": [
+    {
+      "id": "DEC-DATA-009",
+      "status": "trial",
+      "decision": "Keep null, missing and NaN as three distinct logical states across numeric columns and table operations.",
+      "motivation": "Null and missing encode different absence states while NaN is a valid numeric payload; collapsing them changes filtering, aggregation, sorting and interchange.",
+      "alternatives": [
+        "Collapse undefined into null",
+        "Treat NaN as missing",
+        "Keep independent states"
+      ],
+      "consequences": [
+        "Separate masks/counts remain canonical",
+        "NDArray conversion requires explicit fill",
+        "Arrow missing export remains rejected"
+      ],
+      "revisit_when": [
+        "A consumer requires a deliberate normalization adapter"
+      ]
+    },
+    {
+      "id": "DEC-DATA-010",
+      "status": "proposed",
+      "decision": "Treat Table CSV as lossy text projection and defer marker-safe mixed-object JSON to a versioned serialization contract.",
+      "motivation": "CSV has no universal null/missing/empty-string representation, and current JSON marker objects can collide with ordinary mixed object values.",
+      "alternatives": [
+        "Introduce CSV null/missing/type markers now",
+        "Version a JSON tagged-value envelope immediately",
+        "Document current limitations and design a focused serialization version"
+      ],
+      "consequences": [
+        "No implicit wire-format changes in this draft",
+        "JSON marker collision remains an explicit open defect",
+        "CSV is not promoted as a lossless interchange"
+      ],
+      "revisit_when": [
+        "A versioned Table/Series serialization milestone is scheduled"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "implementation_commit": "734fdb0fbd2f7de38c8bc50e29cc4dc143cd1854",
+    "verified_merge_commit": "451f89b2a4b4cee9b1337e183f42ca03a950d380",
+    "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53156246128",
+    "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53156246102",
+    "test_run_ledger_artifact": "test-run-ledger-53156246128-1",
+    "focused_tests": [
+      "test/util/storage-column.test.mjs",
+      "test/util/series.test.mjs",
+      "test/util/nd-array.test.mjs",
+      "test/util/primitives.test.mjs",
+      "test/util/ml-compute.test.mjs",
+      "test/util/ml-tensor.test.mjs",
+      "test/util/tensor.test.mjs",
+      "test/util/collections.test.mjs",
+      "test/util/foundation.test.mjs",
+      "test/util/traits.test.mjs",
+      "test/util/when.test.mjs",
+      "test/util/timing.test.mjs",
+      "test/util/lazy-aggregate.test.mjs",
+      "test/util/cache-timing-errors.test.mjs",
+      "test/util/cjs-entrypoints-coverage.test.mjs"
+    ],
+    "matrix": [
+      "Node 18",
+      "Node 20",
+      "Node 22",
+      "Node 24",
+      "Chromium",
+      "Firefox",
+      "WebKit",
+      "Edge",
+      "Apache Arrow JS",
+      "PyArrow",
+      "Transformers.js",
+      "Cloudflare Workers",
+      "Node runtime integration"
+    ],
+    "note": "The impact-aware plan selected the full focused utility test suite, including storage-column and series tests; all CI jobs passed."
+  }
+}

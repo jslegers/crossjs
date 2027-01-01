@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "audit_id": "DATA-002",
+  "title": "Shape, strides, views and indexing audit",
+  "status": "verified-first-draft",
+  "branch": "dev/architecture-audit-quality",
+  "pr": 196,
+  "scope": [
+    "NDArray shape validation",
+    "zero-size dimensions",
+    "element strides and offsets",
+    "transpose and reshape",
+    "slice and reverse",
+    "broadcasting",
+    "advanced indexing",
+    "view/copy/aliasing",
+    "TypeScript declarations"
+  ],
+  "verified_contract": {
+    "shape": "Non-negative safe-integer dimensions; non-empty total size must be safe; any zero axis gives size zero.",
+    "layout": "Strides are element-based and offset is relative to NumericStorage.",
+    "bounds": "Complete reachable storage span is validated, including negative strides.",
+    "views": [
+      "view",
+      "transpose",
+      "slice",
+      "reverse",
+      "broadcastTo",
+      "contiguous reshape"
+    ],
+    "materializing": [
+      "copy",
+      "take",
+      "takeAlongAxis",
+      "astype except same dtype with copy:false"
+    ],
+    "broadcast": "Trailing-axis alignment; zero strides for expanded singleton dimensions; high-level readonly guard.",
+    "indexing": "Negative indices normalize from the end; index values must be safe integers; take and takeAlongAxis return copies."
+  },
+  "findings": [
+    {
+      "id": "D002-F01",
+      "severity": "high",
+      "status": "fixed-in-draft",
+      "title": "Empty shapes with leading zero axes can overflow generated strides",
+      "evidence": "normalizeShape accepts any shape with a zero dimension, but makeStrides multiplied suffix dimensions unconditionally and could emit unsafe strides.",
+      "change": "Reset an overflowing suffix stride to zero; test [0, MAX_SAFE_INTEGER, MAX_SAFE_INTEGER] and longer suffix products in ESM/CJS."
+    },
+    {
+      "id": "D002-F02",
+      "severity": "low",
+      "status": "strengthened",
+      "title": "View and materialization boundaries needed direct aliasing assertions",
+      "evidence": "Existing tests cover transpose/slice aliasing and negative strides, but did not directly assert independence of copy and advanced-index outputs.",
+      "change": "Add ESM/CJS assertions that view writes reach source and copy/take/takeAlongAxis writes do not."
+    },
+    {
+      "id": "D002-F03",
+      "severity": "medium",
+      "status": "open",
+      "title": "Low-level view offsets are storage-relative, not constrained to source view span",
+      "evidence": "view() passes the same NumericStorage and optional offset/strides to NDArray constructor; constructor validates backing storage bounds, not parent-view span.",
+      "recommendation": "Retain only with explicit contract wording, or introduce separately named storage-view semantics; do not silently constrain existing offsets."
+    },
+    {
+      "id": "D002-F04",
+      "severity": "medium",
+      "status": "documented",
+      "title": "Read-only views are access guards, not immutable aliases",
+      "evidence": "broadcastTo returns readonly NDArray, but public data and writable aliases can mutate shared typed-array storage.",
+      "recommendation": "Keep readonly semantics explicit and document raw alias behavior; do not imply physical immutability."
+    }
+  ],
+  "draft_decisions": [
+    {
+      "id": "DEC-DATA-004",
+      "status": "trial",
+      "decision": "Keep generated NDArray strides within the safe-integer range for zero-sized shapes by resetting overflowing suffix stride products to zero.",
+      "motivation": "A shape containing a zero dimension has no reachable elements even when other dimensions have an unsafe product; it must not fail solely because unobservable stride products overflow.",
+      "alternatives": [
+        "Reject shapes whose nonzero suffix product overflows",
+        "Use all-zero strides for every empty array",
+        "Preserve safe suffix strides and reset only overflowing products"
+      ],
+      "consequences": [
+        "Valid empty shapes remain constructible",
+        "Existing safe suffix stride values are preserved",
+        "Empty arrays remain contiguous by definition"
+      ],
+      "revisit_when": [
+        "A stable external layout contract requires a different canonical empty-stride representation"
+      ]
+    },
+    {
+      "id": "DEC-DATA-005",
+      "status": "proposed",
+      "decision": "Keep view offsets storage-relative for the exploratory draft and explicitly document the behavior pending consumer review.",
+      "motivation": "The current method permits low-level layout views over the shared NumericStorage, but the name may imply parent-span confinement.",
+      "alternatives": [
+        "Constrain view to the source view span",
+        "Retain storage-relative offsets",
+        "Split parent-bounded view and storage-view APIs"
+      ],
+      "consequences": [
+        "No observable behavior change",
+        "Middle-layer consumers must choose the intended view semantics explicitly"
+      ],
+      "revisit_when": [
+        "MID-001 identifies a consumer requiring parent-view confinement or a separate storage-view API"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "implementation_commit": "42b7062d9b45e00e6e76780d87fb7bc696bcab30",
+    "verified_merge_commit": "e3b3f064238bd6646844d3a27abcd517b4f8fd87",
+    "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53154320889",
+    "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53154320879",
+    "test_run_ledger_artifact": "test-run-ledger-53154320889-1",
+    "tests": [
+      "test/util/nd-array.test.mjs within full test suite",
+      "generated source and API documentation verification",
+      "TypeScript public contracts",
+      "API-to-test traceability"
+    ],
+    "matrix": [
+      "Node 18",
+      "Node 20",
+      "Node 22",
+      "Node 24",
+      "Chromium",
+      "Firefox",
+      "WebKit",
+      "Edge",
+      "Apache Arrow JS",
+      "PyArrow",
+      "Transformers.js",
+      "Cloudflare Workers",
+      "Node runtime integration"
+    ],
+    "note": "The CI impact plan selected test/util/nd-array.test.mjs and the full runtime matrix; all jobs passed."
+  }
+}

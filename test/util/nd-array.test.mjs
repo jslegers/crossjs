@@ -94,6 +94,50 @@ test('zero-sized shapes do not overflow while normalizing later zero axes', () =
   assert.deepEqual(empty.shape, [Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, 0]);
 });
 
+test('zero-sized arrays with leading empty axes keep every generated stride safe', () => {
+  for (const [label, ArrayType] of [['ESM', NDArray], ['CJS', CjsNDArray]]) {
+    const shape = [0, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER];
+    const empty = ArrayType.zeros(shape);
+    assert.deepEqual(empty.shape, shape, label);
+    assert.deepEqual(empty.strides, [0, Number.MAX_SAFE_INTEGER, 1], label);
+    assert.equal(empty.size, 0, label);
+    assert.equal(empty.isContiguous(), true, label);
+    assert.deepEqual(empty.toArray(), [], label);
+
+    const wider = ArrayType.zeros([0, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER]);
+    assert.deepEqual(wider.strides, [0, 0, Number.MAX_SAFE_INTEGER, 1], label);
+    assert.ok(wider.strides.every(Number.isSafeInteger), label);
+
+    const reshaped = ArrayType.zeros([0]).reshape(shape);
+    assert.deepEqual(reshaped.strides, [0, Number.MAX_SAFE_INTEGER, 1], label);
+  }
+});
+
+test('views alias source storage while copy and advanced indexing materialize independent storage', () => {
+  for (const [label, ArrayType] of [['ESM', NDArray], ['CJS', CjsNDArray]]) {
+    const source = ArrayType.from([[1, 2], [3, 4]], [2, 2]);
+    const transposed = source.transpose();
+    assert.equal(transposed.storage, source.storage, label);
+    transposed.set(20, 0, 1);
+    assert.equal(source.get(1, 0), 20, label);
+
+    const copied = transposed.copy();
+    assert.notEqual(copied.storage, source.storage, label);
+    copied.set(99, 0, 1);
+    assert.equal(transposed.get(0, 1), 20, label);
+
+    const gathered = source.take([0, 2]);
+    assert.notEqual(gathered.storage, source.storage, label);
+    gathered.set(88, 0);
+    assert.equal(source.get(0, 0), 1, label);
+
+    const along = source.takeAlongAxis([[0, 1], [1, 0]], 1);
+    assert.notEqual(along.storage, source.storage, label);
+    along.set(77, 0, 0);
+    assert.equal(source.get(0, 0), 1, label);
+  }
+});
+
 
 test('reshape rejects shapes that do not preserve a view element count', () => {
   const storage = new Float32Array([1, 2, 3, 4, 5, 6]);

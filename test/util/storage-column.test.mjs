@@ -50,6 +50,52 @@ test('canonical dtype registry is shared by storage and NDArray', () => {
   assert.deepEqual(Array.from(foreignStorage.data), [7, 8]);
 });
 
+test('NumericStorage rejects inherited object properties as dtype names in ESM and CommonJS', () => {
+  for (const dtype of ['constructor', 'toString', 'valueOf', 'hasOwnProperty', '__proto__']) {
+    assert.throws(
+      () => new NumericStorage([1], { dtype }),
+      { name: 'TypeError', message: 'unsupported dtype: ' + dtype }
+    );
+    assert.throws(
+      () => new commonjsStorage.NumericStorage([1], { dtype }),
+      { name: 'TypeError', message: 'unsupported dtype: ' + dtype }
+    );
+  }
+});
+
+test('numeric dtype promotion is commutative and covers every operand dtype domain', () => {
+  const dtypes = Object.keys(NUMERIC_DTYPES);
+  const domain = (dtype) => {
+    const info = DTYPE_INFO[dtype];
+    if (info.kind === 'float') return { kind: 'float', precision: info.bits === 32 ? 24 : 53 };
+    const signed = info.signed === true;
+    return {
+      kind: 'integer',
+      min: signed ? -(2 ** (info.bits - 1)) : 0,
+      max: signed ? (2 ** (info.bits - 1)) - 1 : (2 ** info.bits) - 1
+    };
+  };
+  for (const left of dtypes) {
+    for (const right of dtypes) {
+      const promoted = promoteNumericDTypes(left, right);
+      assert.equal(promoted, promoteNumericDTypes(right, left), left + ' + ' + right);
+      const output = domain(promoted);
+      for (const source of [left, right]) {
+        const input = domain(source);
+        if (output.kind === 'float') {
+          const requiredPrecision = input.kind === 'float'
+            ? input.precision
+            : Math.ceil(Math.log2(Math.max(Math.abs(input.min), Math.abs(input.max)) + 1));
+          assert.ok(output.precision >= requiredPrecision, promoted + ' must cover ' + source);
+        } else {
+          assert.equal(input.kind, 'integer');
+          assert.ok(output.min <= input.min && output.max >= input.max, promoted + ' must cover ' + source);
+        }
+      }
+    }
+  }
+});
+
 test('storage, NDArray and columns expose consistent memory-domain and ownership metadata', () => {
   const buffer = new SharedArrayBuffer(16);
   const storage = new NumericStorage(buffer, { dtype: 'float32' });
@@ -83,6 +129,67 @@ test('NumericStorage honors copy for raw buffers and reports ownership accuratel
   assert.equal(borrowed.ownership, 'borrowed');
   assert.equal(copied.ownership, 'owned');
   assert.equal(copied.data[0], 4);
+});
+
+test('NumericStorage validates explicit lengths, byte offsets and ownership values', () => {
+  for (const Storage of [NumericStorage, commonjsStorage.NumericStorage]) {
+    assert.throws(() => Storage.allocate(NaN), RangeError);
+    assert.throws(() => Storage.allocate(null), RangeError);
+    assert.throws(() => Storage.allocate(undefined), RangeError);
+    assert.throws(() => new Storage(null, { dtype: 'float32', length: NaN }), RangeError);
+    assert.throws(() => new Storage(new ArrayBuffer(8), { dtype: 'float32', byteOffset: NaN, length: 1 }), RangeError);
+    assert.throws(() => new Storage(new ArrayBuffer(8), { dtype: 'float32', byteOffset: null, length: 1 }), RangeError);
+    assert.throws(() => new Storage(new Float32Array([1]), { ownership: '' }), TypeError);
+    assert.throws(() => Storage.allocate(1, { ownership: null }), TypeError);
+  }
+});
+
+test('NumericStorage accepts genuine cross-realm ArrayBuffer and SharedArrayBuffer inputs', () => {
+  const foreignBuffer = runInNewContext('(() => { const buffer = new ArrayBuffer(4); new Int32Array(buffer)[0] = 37; return buffer; })()');
+  assert.equal(foreignBuffer instanceof ArrayBuffer, false);
+  for (const Storage of [NumericStorage, commonjsStorage.NumericStorage]) {
+    const ordinary = new Storage(foreignBuffer, { dtype: 'int32' });
+    assert.equal(ordinary.memoryDomain, 'host');
+    assert.equal(ordinary.ownership, 'borrowed');
+    assert.equal(ordinary.data[0], 37);
+  }
+  if (typeof SharedArrayBuffer === 'function') {
+    const foreignShared = runInNewContext('(() => { const buffer = new SharedArrayBuffer(4); new Int32Array(buffer)[0] = 41; return buffer; })()');
+    for (const Storage of [NumericStorage, commonjsStorage.NumericStorage]) {
+      const shared = new Storage(foreignShared, { dtype: 'int32' });
+      assert.equal(shared.memoryDomain, 'shared');
+      assert.equal(shared.ownership, 'shared');
+      assert.equal(shared.data[0], 41);
+    }
+  }
+});
+
+test('zero-copy transferable storage detaches ArrayBuffer aliases and preserves shared memory', () => {
+  const backing = new Float32Array([10, 20, 30, 40]);
+  const storage = new NumericStorage(backing.subarray(1, 3));
+  const transfer = storage.toTransferable({ copy: false });
+  assert.equal(transfer.descriptor.buffer, backing.buffer);
+  assert.equal(transfer.descriptor.byteOffset, Float32Array.BYTES_PER_ELEMENT);
+  assert.deepEqual(transfer.transferList, [backing.buffer]);
+  const received = structuredClone(transfer.descriptor, { transfer: transfer.transferList });
+  assert.equal(storage.length, 0);
+  assert.equal(backing.length, 0);
+  const restored = NumericStorage.fromTransferable(received);
+  assert.deepEqual(Array.from(restored.data), [20, 30]);
+  assert.equal(restored.ownership, 'borrowed');
+
+  if (typeof SharedArrayBuffer === 'function') {
+    const sharedBuffer = new SharedArrayBuffer(4);
+    new Int32Array(sharedBuffer)[0] = 7;
+    const shared = new NumericStorage(sharedBuffer, { dtype: 'int32' });
+    const sharedTransfer = shared.toTransferable({ copy: false });
+    assert.equal(sharedTransfer.descriptor.buffer, sharedBuffer);
+    assert.deepEqual(sharedTransfer.transferList, []);
+    const sharedRestored = NumericStorage.fromTransferable(sharedTransfer.descriptor);
+    sharedRestored.data[0] = 9;
+    assert.equal(shared.data[0], 9);
+    assert.equal(sharedRestored.ownership, 'shared');
+  }
 });
 
 test('NumericStorage wraps typed arrays without copying and clones explicitly',()=>{
@@ -221,6 +328,72 @@ test(label + ': Table preserves row counts for empty schemas',()=>{
  assert.deepEqual(table.toRows(),[{},{}]);
 });
 
+
+test(label + ': Table grouping and distinct keep null, missing and NaN distinct; joins do not match nullish keys', () => {
+  const category = value => value === null ? 'null' : value === undefined ? 'missing' : Number.isNaN(value) ? 'nan' : value;
+  const table = Table.fromRows([
+    { key: null }, { key: undefined }, { key: NaN },
+    { key: null }, { key: undefined }, { key: NaN }
+  ], { dtypes: { key: 'float64' } });
+  assert.deepEqual(table.groupBy('key').map(group => category(group.key)), ['null', 'missing', 'nan']);
+  assert.deepEqual(table.distinct('key').column('key').toArray().map(category), ['null', 'missing', 'nan']);
+
+  const left = Table.fromRows([
+    { id: null, left: 'null-left' },
+    { id: undefined, left: 'missing-left' },
+    { id: NaN, left: 'nan-left' }
+  ], { dtypes: { id: 'float64' } });
+  const right = Table.fromRows([
+    { id: null, right: 'null-right' },
+    { id: undefined, right: 'missing-right' },
+    { id: NaN, right: 'nan-right' }
+  ], { dtypes: { id: 'float64' } });
+  const inner = left.join(right, { on: 'id' });
+  assert.equal(inner.rowCount, 1);
+  assert.ok(Number.isNaN(inner.get(0, 'id')));
+});
+
+test(label + ': Table aggregation counts NaN as valid and propagates it through numeric reductions', () => {
+  const table = Table.fromRows([
+    { value: null }, { value: undefined }, { value: NaN }, { value: 2 }
+  ], { dtypes: { value: 'float64' } });
+  const row = table.aggregate({
+    count: { column: 'value', op: 'count' },
+    sum: { column: 'value', op: 'sum' },
+    mean: { column: 'value', op: 'mean' },
+    min: { column: 'value', op: 'min' },
+    max: { column: 'value', op: 'max' }
+  }).toRows()[0];
+  assert.equal(row.count, 2);
+  for (const key of ['sum', 'mean', 'min', 'max']) assert.ok(Number.isNaN(row[key]), key);
+});
+
+test(label + ': Table CSV is a lossy text projection for nullish and numeric values', () => {
+  const table = Table.fromRows([
+    { value: null, kind: 'null' },
+    { value: undefined, kind: 'missing' },
+    { value: '', kind: 'empty' },
+    { value: NaN, kind: 'nan' }
+  ]);
+  const restored = Table.fromCSV(table.toCSV());
+  assert.equal(restored.rowCount, 4);
+  assert.deepEqual(restored.column('value').toArray(), [null, null, null, 'NaN']);
+});
+
+test(label + ': Table JSON round-trips mixed primitive null, missing and non-finite values', () => {
+  const date = new Date('2024-01-02T03:04:05.000Z');
+  const table = Table.fromRows([
+    { value: 'text' }, { value: null }, { value: undefined }, { value: NaN },
+    { value: Infinity }, { value: 42n }, { value: date }
+  ]);
+  const restored = Table.fromJSON(JSON.parse(JSON.stringify(table.toJSON())));
+  const values = restored.column('value').toArray();
+  assert.deepEqual(values.slice(0, 3), ['text', null, undefined]);
+  assert.ok(Number.isNaN(values[3]));
+  assert.equal(values[4], Infinity);
+  assert.equal(values[5], 42n);
+  assert.equal(values[6].toISOString(), date.toISOString());
+});
 
 test(label + ': Table sorting treats null and missing as stable nullish values and orders NaN consistently', () => {
  const table = Table.fromRows([
@@ -488,6 +661,33 @@ test('Arrow buffer tables preserve primitive schemas, nulls and UTF-8 values in 
       '2024-01-02T03:04:05.000Z', null, '2025-06-07T08:09:10.000Z'
     ], label);
     assert.deepEqual(restored.column('big').toArray(), [-9n, null, 12n], label);
+  }
+});
+
+test('Date ValueColumn values are valid snapshots across construction, get and toArray in ESM and CJS', () => {
+  for (const T of [Table, commonjsTable]) {
+    const expected = new Date('2024-01-02T03:04:05.000Z').getTime();
+    const input = new Date(expected);
+    const table = T.fromRows([{ when: input }]);
+    input.setTime(0);
+    assert.equal(table.column('when').dtype, 'date');
+    assert.equal(table.get(0, 'when').getTime(), expected);
+
+    const returned = table.get(0, 'when');
+    returned.setTime(1);
+    assert.equal(table.get(0, 'when').getTime(), expected);
+
+    const values = table.column('when').toArray();
+    values[0].setTime(2);
+    assert.equal(table.get(0, 'when').getTime(), expected);
+
+    assert.throws(() => T.fromRows([{ when: new Date(NaN) }]), /Date column values must be valid/);
+    assert.throws(() => table.column('when').set(0, new Date(NaN)), /Date column values must be valid/);
+
+    const foreignDate = runInNewContext("new Date('2024-01-02T03:04:05.000Z')");
+    const foreignTable = T.fromRows([{ when: foreignDate }]);
+    assert.equal(foreignTable.column('when').dtype, 'date');
+    assert.equal(foreignTable.get(0, 'when').getTime(), expected);
   }
 });
 
@@ -1076,6 +1276,33 @@ test('Table preserves null, missing and NaN independently and rejects lossy Arro
   }
 });
 
+
+test('Table, Column, ValueColumn and TableIndex interoperate across ESM and CommonJS module copies', () => {
+  const esmIndex = new TableIndex(['a', 'b'], { name: 'row' });
+  const cjsIndex = new commonjsTableIndex(['a', 'b'], { name: 'row' });
+  assert.equal(esmIndex.equals(cjsIndex), true);
+  assert.equal(cjsIndex.equals(esmIndex), true);
+  assert.equal(esmIndex.equals(new TableIndex(['a', 'c'])), false);
+
+  const cjsIndexed = Table.fromRows([{ value: 1 }, { value: 2 }], { index: cjsIndex });
+  assert.equal(cjsIndexed.index, cjsIndex);
+
+  const esmColumn = Column.from([1, 2], { name: 'value' });
+  const cjsFromEsmColumn = commonjsTable.fromColumns({ value: esmColumn });
+  assert.deepEqual(cjsFromEsmColumn.column('value').toArray(), [1, 2]);
+
+  const cjsColumn = commonjsColumn.from([3, 4], { name: 'value' });
+  const esmFromCjsColumn = Table.fromColumns({ value: cjsColumn });
+  assert.deepEqual(esmFromCjsColumn.column('value').toArray(), [3, 4]);
+
+  const esmValueColumn = Table.fromRows([{ value: 'x' }, { value: 'y' }]).column('value');
+  const cjsFromEsmValueColumn = commonjsTable.fromColumns({ value: esmValueColumn });
+  assert.deepEqual(cjsFromEsmValueColumn.column('value').toArray(), ['x', 'y']);
+
+  const left = Table.fromRows([{ id: 1, left: 'L' }]);
+  const right = commonjsTable.fromRows([{ id: 1, right: 'R' }]);
+  assert.deepEqual(left.join(right, { on: 'id' }).toRows(), [{ id: 1, left: 'L', right: 'R' }]);
+});
 
 test('TableIndex preserves duplicate labels and Table label selection across operations', () => {
   for (const [T, I] of [[Table, TableIndex], [commonjsTable, commonjsTableIndex]]) {

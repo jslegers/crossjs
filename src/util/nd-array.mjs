@@ -23,8 +23,12 @@ function makeStrides(shape) {
   const strides = new Array(shape.length);
   let stride = 1;
   for (let i = shape.length - 1; i >= 0; i--) {
+    // A zero-sized shape can have arbitrarily large dimensions after its
+    // empty axis. Their suffix products are not addressable, so keep every
+    // exposed stride within the safe-integer range.
+    if (!Number.isSafeInteger(stride)) stride = 0;
     strides[i] = stride;
-    stride *= shape[i];
+    stride = shape[i] === 0 ? 0 : stride * shape[i];
   }
   return strides;
 }
