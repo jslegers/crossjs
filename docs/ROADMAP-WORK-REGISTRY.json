@@ -1180,11 +1180,11 @@
         "pr": 197
       },
       "progress": {
-        "summary": "Started the bottom-up ownership inventory by correcting the implementation inventory's architecture framing: legacy src/es, src/node, src/web and src/util directories are explicitly distinguished from the normative six-layer target; target responsibilities and layerless shared are described without implying source moves. The remaining module-by-module ownership evidence still needs to be assembled from the dependency graph and source audits.",
+        "summary": "Updated the implementation inventory to distinguish the legacy four-directory layout from the normative six-layer target and added a bounded first-pass ownership map for audited core contracts: dtype/storage → foundation; NDArray and tabular/tensor/spatial semantics → domain; provider contracts split between foundation and env; external formats → interoperability; runtime compatibility → compat with host mechanics in env. Every mapping is explicitly provisional and evidence-linked; this is not yet a complete per-module inventory.",
         "changed_paths": [
           "docs/IMPLEMENTATION-INVENTORY.md"
         ],
-        "verification": "Documentation-only update committed as f7bbd7cb12fa91f88b8f16a864ea7b51f532860f; exact-head CI run 53176286811 is pending. No source relocation or public API change."
+        "verification": "Commits f7bbd7cb12fa91f88b8f16a864ea7b51f532860f and 61e85584ae3e4e45cafee9af7516d18b07201a45. Exact-head full CI is being queued/running; no source files moved and no public API changed."
       }
     },
     {
