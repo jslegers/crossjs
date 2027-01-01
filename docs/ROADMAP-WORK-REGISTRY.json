@@ -83,7 +83,7 @@
       "id": "DATA-002",
       "title": "Audit shape, strides, views and indexing semantics",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
       "scope": "Trace shape validation, zero-size dimensions, strides, transpose, reshape, slicing, views, broadcasting, advanced indexing and aliasing.",
       "file_scope": [
@@ -97,8 +97,16 @@
         "View/copy and aliasing behavior is tested.",
         "Declarations match accepted index forms and return semantics."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "session_id": "chatgpt-data002-20270101-1448",
+        "claimed_at": "2027-01-01T14:48:00.000Z",
+        "heartbeat_at": "2027-01-01T14:48:00.000Z",
+        "expires_at": "2027-01-01T16:18:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 196
+      },
+      "completion": null,
+      "owner": "ChatGPT"
     },
     {
       "id": "DATA-003",
