@@ -40,7 +40,7 @@ function deriveRelease(policy, roadmap) {
 
   const rcGate = policy.maturity_gates && policy.maturity_gates['release-candidate'];
   const rcIds = rcGate && Array.isArray(rcGate.required_work_items) ? rcGate.required_work_items : [];
-  const rcReady = Boolean(rcGate && rcGate.maintainer_approved === true && rcIds.length > 0 &&
+  const rcReady = Boolean(gateReady('alpha') && rcGate && rcGate.maintainer_approved === true && rcIds.length > 0 &&
     rcIds.every(id => byId.has(id) && byId.get(id).status === 'done'));
   if (rcReady) status = 'release-candidate';
   const stableGate = policy.maturity_gates && policy.maturity_gates.stable;
