@@ -34,7 +34,6 @@ const ellipsoid: EarthEllipsoidDefinition = {
 };
 
 const geographicPosition: EarthGeographicPosition = {
-  crs: geographicCRS,
   longitude: 4.35,
   latitude: 50.85,
   angularUnit: 'degree'
@@ -55,7 +54,7 @@ const validation: EarthGeometryValidation = {
 
 const projectionFailure: EarthProjectionResult<never> = {
   ok: false,
-  reason: 'outside-domain'
+  code: 'EARTH_OUTSIDE_DOMAIN'
 };
 
 // @ts-expect-error An ellipsoid must not specify both alternative shape parameters.
@@ -64,7 +63,7 @@ const ambiguousEllipsoid: EarthEllipsoidDefinition = {
   name: 'Ambiguous ellipsoid',
   semiMajorAxis: 1,
   linearUnit: 'metre',
-  inverseFlattening: 300,
+  shape: { kind: 'inverseFlattening', inverseFlattening: 300 },
   semiMinorAxis: 0.99
 };
 
@@ -73,7 +72,9 @@ const incompleteEllipsoid: EarthEllipsoidDefinition = {
   id: 'incomplete',
   name: 'Incomplete ellipsoid',
   semiMajorAxis: 1,
-  linearUnit: 'metre'
+  linearUnit: 'metre',
+  // @ts-expect-error A shape discriminant is required.
+  shape: undefined
 };
 
 void ellipsoid;
