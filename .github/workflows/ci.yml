@@ -171,6 +171,12 @@ jobs:
       - name: Fetch the bundled WebRTC binary on supported Node versions
         if: ${{ matrix.node != '18' }}
         run: node scripts/fetch-webrtc-binaries.cjs --target=linux-x64-glibc
+      - name: Verify native provider and internalized source package contents
+        env:
+          CROSSJS_NODE_VERSION: ${{ matrix.node }}
+        run: |
+          npm pack --dry-run --json --ignore-scripts > /tmp/crossjs-pack.json
+          node scripts/verify-provider-packaging.cjs /tmp/crossjs-pack.json
       - run: npm run test:api
       - run: rm -rf reports/coverage/node-${{ matrix.node }}
       - run: npm run test:bundle
