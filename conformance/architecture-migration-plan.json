@@ -263,6 +263,27 @@
         "Limitations and risks documented.",
         "Human and AI agree production-ready; merge/release separate gates."
       ]
+    },
+    {
+      "id": "ARCH-MIG-015",
+      "title": "Post-reconciliation technical remediation and provider qualification",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "status": "available",
+      "scope": "After ARCH-MIG-004 reconciles ownership and migration order, resolve the outstanding technical findings surfaced by ARCH-MIG-002/003 without widening or destabilizing those audit milestones. Remediate production JS/vendor loading and packaging, classify and qualify native providers, close computed-loader/package-import reachability gaps, and address cross-layer contract defects explicitly assigned by the reconciliation.",
+      "acceptance": [
+        "Every ARCH-MIG-002/003 unresolved finding is mapped to a reconciled owner, disposition (fix, accepted limitation, or explicitly deferred item), severity, dependency and evidence link.",
+        "Undici's unresolved loader target is either removed/replaced by host-native capabilities or independently internalized under CrossJS ownership; Node-version behavior and fallback/error semantics are tested.",
+        "RealDOM and its dependency closure are either internalized with provenance, notices and behavior tests, or removed/replaced; no production path relies on vendor staging.",
+        "Computed loaders and external package imports are reconciled against package exports and production reachability; every remaining edge is evidenced as production, build, test, development or unresolved.",
+        "Actual npm pack lifecycle output and consumer-install smoke tests prove vendor staging is excluded while all required generated/runtime assets remain available.",
+        "Dawn/WebGPU, WebRTC, Canvas, WebGL/headless-gl, Wasmtime and other native/provider paths have source/binary provenance, license, integrity, supported platform/ABI matrix, optionality, capability detection, absence/failure semantics and fallback behavior documented and tested.",
+        "Provider categories distinguish impossible-in-JS host functionality from performance accelerators; pure-JS baseline is retained where required and no silent semantic fallback is introduced.",
+        "WASI and other cross-layer contract defects identified during inventory are resolved or explicitly dispositioned, including secure random fallback, memory availability during instantiation, clock semantics, filesystem stubs and declaration/runtime signature parity.",
+        "Focused tests run independently of unrelated documentation gates; generated provenance snapshots are current and exact-head CI evidence is recorded.",
+        "No remediation changes public exports or observable behavior without an approved compatibility/facade and rollback plan."
+      ]
     }
   ],
   "sequencingRules": [
