@@ -43,6 +43,7 @@ const xyz: [number, number, number] = geodeticToGeocentric([0, 0, 0]);
 const quad = new Quadtree<number>([0, 0, 10, 10]);
 const tree = new RTree<number>();
 const packed = new PackedRTree<number>([]);
+const packedNearest = packed.kNearest(0, 0, 3);
 const fs: Promise<PersistentVirtualFS> = PersistentVirtualFS.open();
 const normalized: string = normalizePath('/a/../b');
 
