@@ -468,7 +468,8 @@
         "AGENTS.md"
       ],
       "output_paths": [
-        "docs/GITHUB-REPOSITORY-ENFORCEMENT.md"
+        "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
+        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md"
       ],
       "generator": null,
       "validation": [
