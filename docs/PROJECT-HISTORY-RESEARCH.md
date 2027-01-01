@@ -38,6 +38,8 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 - package and module structure
 - language/runtime compatibility
 - build and test foundations
+- Undici/Fetch behavioral coverage and restoration of Node runtime coverage baselines
+- Node 18/20/22/24 and browser-matrix CI stabilization
 
 **Evidence:** commit-history-main-003.json, pull-request-history.json.  
 **Status:** needs-commit-level thematic review.
@@ -389,7 +391,55 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 
 **Related decisions:** DEC-ARCH-001.
 
-## 5. Selected pull-request milestones
+## 5. Existing decision-log baseline
+
+The original decision log is preserved as an exact baseline snapshot. The following records remain separately authoritative in docs/DECISION-LOG.json pending a deliberate consolidation; they are not silently replaced by the historical synthesis above.
+
+| ID | Title | Status |
+| DEC-STRAT-001 | Observable compatibility, implementation independence | proposed |
+| DEC-STRAT-002 | Implementation-led incremental design | proposed |
+| DEC-STRAT-003 | Dual human/machine decision records | proposed |
+| DEC-STRAT-004 | Ecosystem-driven target selection | proposed |
+| DEC-STRAT-005 | Top-down and bottom-up convergence | proposed |
+| DEC-STRAT-006 | Separate compatibility, native and extension surfaces | proposed |
+| DEC-STRAT-007 | Target-specific multidimensional compatibility | proposed |
+| DEC-STRAT-008 | Maintainer approval for 1.0.0 promises | proposed |
+| DEC-STRAT-009 | Separate ecosystem adoption metrics and preserve provenance | proposed |
+| DEC-PRIM-001 | Additive language-neutral primitive draft | trial |
+| DEC-PRIM-002 | Namespace algebraic values to preserve existing utility names | trial |
+| DEC-PRIM-003 | Defer generic conversion and capability runtime abstractions | trial |
+| DEC-DATA-001 | DEC-DATA-001 | trial |
+| DEC-DATA-002 | DEC-DATA-002 | proposed |
+| DEC-DATA-003 | DEC-DATA-003 | proposed |
+| DEC-DATA-004 | Keep generated strides safe for empty shapes | trial |
+| DEC-DATA-005 | Keep low-level NDArray view offsets storage-relative provisionally | proposed |
+| DEC-DATA-006 | DEC-DATA-006 | trial |
+| DEC-DATA-007 | DEC-DATA-007 | trial |
+| DEC-DATA-008 | DEC-DATA-008 | proposed |
+| DEC-DATA-009 | DEC-DATA-009 | trial |
+| DEC-DATA-010 | DEC-DATA-010 | proposed |
+| DEC-DATA-011 | DEC-DATA-011 | trial |
+| DEC-DATA-012 | DEC-DATA-012 | trial |
+| DEC-WEB-001 | Serialize file-backed Storage writes and expose flush | proposed |
+| DEC-ARCH-001 | Normative layered core architecture and AI-first research mission | accepted |
+
+## 6. Audit catalog and evidence boundaries
+
+The audit catalog makes each check's scope and non-proofs explicit. These are audit definitions, not claims that every check passed at the current head.
+
+| Audit ID | Name | Command | Does not prove |
+| public-api-surface | Public package API and export-target audit | audit:api | Behavioral correctness of every export; Assertion-level coverage of every symbol; Complete Node or browser standard conformance |
+| runtime-export-symbol-parity | Runtime export-symbol parity | audit:exports | Behavioral equivalence; Synchronous require compatibility for Promise-returning CJS bridges; Real browser execution of browser-conditioned targets; DOM, worker, graphics or security-context compatibility; Whether the currently reported CJS/ESM export-name differences are intentional; they require explicit review. |
+| declaration-runtime-parity | Declaration/runtime export parity | audit:declarations | TypeScript signature or overload correctness; Generic/type-level compatibility; Parity for every package subpath or runtime |
+| api-test-file-traceability | API-area-to-test-file traceability | test:traceability | That mapped tests assert every mapped API; That a test passes on every supported runtime; That the test mapping is complete or semantically precise |
+| generated-artifact-and-doc-drift | Generated source and documentation drift | test:generated | Correctness of manually maintained prose; Behavioral correctness of generated runtime code; Completeness of upstream API compatibility |
+| node-runtime-matrix | Node runtime and coverage matrix | test:node | Behavior on every Node patch release; Native addon behavior on every OS/architecture; Full parity for all Node APIs |
+| browser-and-web-platform | Browser and Web-platform validation | test:web:browser:matrix | Complete WPT conformance; Every browser version or device; All browser tests are blocking: selected smoke/WPT/performance steps are explicitly continue-on-error |
+| external-runtime-conformance | Optional external-runtime interoperability | test:external-runtime | Full ecosystem API parity; Arrow IPC/Flight/C Data Interface or nested-type support; PyTorch/NumPy runtime bridges or GPU tensor interoperability |
+| audit-integrity-meta-audit | Audit catalog integrity | audit:integrity | That an audit's algorithm is correct; That evidence is sufficient for every claim; That an existing test is meaningful beyond its reviewed assertions |
+| typescript-public-contracts | TypeScript public API contract coverage | test:types | Behavioral correctness of runtime implementations; Complete Node.js behavioral parity or full Web-platform type parity beyond the inventoried declaration surfaces; Complete upstream ECMAScript, Fetch, Streams, URL or utility ecosystem API parity; Correctness of declarations that are not exercised by explicit positive or negative contract assertions |
+
+## 7. Selected pull-request milestones
 
 | PR | Title | State | Head branch | Changed files |
 | [#1](https://github.com/jslegers/crossjs/pull/1) | Restore vendored Undici coverage and add behavioural tests | merged | fix/node22-coverage-vendor-exclusion |  |
@@ -528,7 +578,7 @@ The existing decision log contains 26 records (proposed=15, trial=10, accepted=1
 | [#196](https://github.com/jslegers/crossjs/pull/196) | docs: establish ecosystem-driven compatibility strategy | merged | dev/architecture-audit-quality |  |
 | [#197](https://github.com/jslegers/crossjs/pull/197) | Draft: layered architecture migration and AI-first delivery protocol | open | dev/architecture-audit-quality |  |
 
-## 6. AI-first development as a research program
+## 8. AI-first development as a research program
 
 CrossJS treats highly automated ChatGPT-first development through GitHub as a research objective. The hypothesis is that repository-native context, bounded work claims, deterministic tests, independent verification and durable evidence can reduce routine human intervention while preserving engineering quality. This is not a claim that the workflow is already fully autonomous or proven superior.
 
@@ -542,11 +592,13 @@ CrossJS treats highly automated ChatGPT-first development through GitHub as a re
 
 Candidate metrics include verified throughput, cycle time, human interventions, tool friction, collision rate, escaped defects, verification completeness, rework and evidence quality. No measured baseline is yet claimed.
 
-## 7. Current architecture transition
+## 9. Current architecture transition
 
 The four-layer architecture (data/memory, numerical compute, ML interoperability and domain adapters) was a major consolidation step, not an eternal constraint. The six-layer env → compat → foundation → domain → interoperability → ecosystems logical architecture plus a layerless shared root is now accepted in DEC-ARCH-001. The physical source-tree migration remains incremental and evidence-gated; the current PR #197 is a draft migration plan, not proof that source relocation is complete. Its report-only auditor and provisional classifications must not be interpreted as proof of compliance.
 
-## 8. Research limitations and confidence
+The initial report-only baseline inventoried 903 runtime/native source files, provisionally classified 493, left 406 unclassified, identified 242 vendor/provenance review files and detected zero upward edges among currently classified modules. This is not a compliance claim because the legacy util component remained unclassified. The artifact and exact source commit are recorded in conformance/project-history.json.
+
+## 10. Research limitations and confidence
 
 - The commit archive is complete for the captured main snapshot (4,328 records), but not for all branches, tags or commits created after capture.
 - All 197 PR descriptions are archived; complete discussion timelines are currently captured only for selected PRs #196, #195, #193, #155 and #197.
@@ -555,11 +607,11 @@ The four-layer architecture (data/memory, numerical compute, ML interoperability
 - Git identity does not establish whether an AI agent or a human authored a commit.
 - CI success is evidence only for the exact commit, workflow and checks actually run; skipped and continue-on-error checks are not equivalent to passes.
 
-## 9. Repository reset preservation checklist
+## 11. Repository reset preservation checklist
 
 Before deleting or replacing the repository, verify that the archive includes every relevant branch and tag; full commit messages and parent relationships; PR descriptions, reviews, inline comments and issue comments; releases and tags; decision histories and status transitions; audit outputs and CI evidence; and external references needed to interpret decisions. Verify counts, unique identifiers, checksums and cross-references. The present snapshot is a strong first draft but is **not yet sufficient to certify a complete repository deletion**.
 
-## 10. Next research work
+## 12. Next research work
 
 1. Finish commit-level thematic and decision mapping across all 4,328 messages.
 2. Archive branch and tag histories and remaining PR discussions.
