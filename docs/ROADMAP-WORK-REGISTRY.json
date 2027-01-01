@@ -1180,9 +1180,11 @@
         "pr": 197
       },
       "progress": {
-        "summary": "Claimed bottom-up ownership inventory. Starting with an evidence-backed classification schema and deterministic source inventory; no source relocation until ARCH-MIG-004 reconciliation.",
-        "changed_paths": [],
-        "verification": "Pending."
+        "summary": "Started the bottom-up ownership inventory by correcting the implementation inventory's architecture framing: legacy src/es, src/node, src/web and src/util directories are explicitly distinguished from the normative six-layer target; target responsibilities and layerless shared are described without implying source moves. The remaining module-by-module ownership evidence still needs to be assembled from the dependency graph and source audits.",
+        "changed_paths": [
+          "docs/IMPLEMENTATION-INVENTORY.md"
+        ],
+        "verification": "Documentation-only update committed as f7bbd7cb12fa91f88b8f16a864ea7b51f532860f; exact-head CI run 53176286811 is pending. No source relocation or public API change."
       }
     },
     {
