@@ -1,6 +1,6 @@
 /**
  * @module websocket
- * WebSocket resolution — native first, optional Undici peer fallback when supplied.
+ * WebSocket resolution — host-native provider only.
  */
 import { cached } from "./resolver-cache.js";
 
@@ -25,5 +25,5 @@ export function getWebSocket(target = globalThis) {
 }
 export function installWebSocket(target = globalThis) {
   if (typeof target.WebSocket === "function") return { installed: [] };
-  return { installed: [], note: "Use ensurePlatform() or resolveWebSocket(); Node fallback requires optional 'undici'." };
+  return { installed: [], note: "Use ensurePlatform() or resolveWebSocket(); No external Undici fallback is bundled or loaded." };
 }
