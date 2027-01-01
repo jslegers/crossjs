@@ -78,8 +78,8 @@ const invalidBroadPhase: EarthSpatialQuery = {
   kind: 'geometry',
   crs,
   geometry: polygon,
-  // @ts-expect-error Disjoint is not a conservative broad-phase relation.
   relation: 'disjoint',
+  // @ts-expect-error Disjoint is not a conservative broad-phase relation.
   precision: 'broad-phase'
 };
 
