@@ -1,7 +1,9 @@
 /** Public declarations for crossjs/util/array. */
 export declare function groupBy<T,K>(values:Iterable<T>,keyOf:(value:T,index:number)=>K):Map<K,T[]>;
-export declare function zip<T extends readonly Iterable<unknown>[]>(...values:T):unknown[][];
-export declare function zipToObject<K extends PropertyKey,V>(keys:Iterable<K>,values:Iterable<V>|V|((key:K,index:number)=>V)):Record<K,V>;
+export type ZipRow<T extends readonly Iterable<unknown>[]> = { [K in keyof T]: T[K] extends Iterable<infer Value> ? Value : never };
+export declare function zip<T extends readonly Iterable<unknown>[]>(...values:T):Array<ZipRow<T>>;
+export declare function zipToObject<K extends PropertyKey,V>(keys:Iterable<K>,values:readonly V[]):Record<K,V|undefined>;
+export declare function zipToObject<K extends PropertyKey,V>(keys:Iterable<K>,values:V|((key:K,index:number)=>V)):Record<K,V>;
 export declare function sum(values:Iterable<number>,selector?:(value:number,index:number)=>number):number;
 export declare function mean(values:Iterable<number>):number|null;
 export declare function first<T>(values:Iterable<T>,fallback?:T):T|undefined;
@@ -29,14 +31,14 @@ export declare function rescale(values:Iterable<number>,lower?:number,upper?:num
 export declare function sequentialFill(length:number,start?:number,step?:number):number[];
 export declare function toArray<T>(value:Iterable<T>|ArrayLike<T>,offset?:number):T[];
 export declare function isArrayLike(value:unknown):value is ArrayLike<unknown>;
-export declare function forEach<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:unknown)=>void,thisArg?:unknown):unknown;
-export declare function map<T,U>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:unknown)=>U,thisArg?:unknown):U[];
-export declare function filter<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:unknown)=>unknown,thisArg?:unknown):T[];
-export declare function every<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:unknown)=>unknown,thisArg?:unknown):boolean;
+export declare function forEach<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:Iterable<T>|ArrayLike<T>)=>void,thisArg?:unknown):Iterable<T>|ArrayLike<T>;
+export declare function map<T,U>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:Iterable<T>|ArrayLike<T>)=>U,thisArg?:unknown):U[];
+export declare function filter<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:Iterable<T>|ArrayLike<T>)=>unknown,thisArg?:unknown):T[];
+export declare function every<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:Iterable<T>|ArrayLike<T>)=>unknown,thisArg?:unknown):boolean;
 export declare function some<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:unknown)=>unknown,thisArg?:unknown):boolean;
-export declare function indexOf<T>(values:Iterable<T>,value:T,fromIndex?:number):number;
-export declare function lastIndexOf<T>(values:Iterable<T>,value:T,fromIndex?:number):number;
-export declare function contains<T>(values:Iterable<T>,value:T):boolean;
+export declare function indexOf<T>(values:Iterable<T>|ArrayLike<T>,value:T,fromIndex?:number):number;
+export declare function lastIndexOf<T>(values:Iterable<T>|ArrayLike<T>,value:T,fromIndex?:number):number;
+export declare function contains<T>(values:Iterable<T>|ArrayLike<T>,value:T):boolean;
 export interface XYSeries<X=number,Y=number>{x:X[]|ArrayLike<X>;y:Y[]|ArrayLike<Y>}
 export declare function sortXY<X,Y>(series:XYSeries<X,Y>):XYSeries<X,Y>;
 export declare function uniqueXY<X,Y>(series:XYSeries<X,Y>,options?:{keep?:'first'|'last'}):XYSeries<X,Y>;
@@ -48,6 +50,7 @@ export declare function numSort(a:number,b:number):number;
 
 export declare class Arrays {
   static sort<T>(array:T[], comparator?:((a:T,b:T)=>number)|{compare(a:T,b:T):number}):T[];
+  static sort<T>(array:T[], fromIndex:number, comparator?:((a:T,b:T)=>number)|{compare(a:T,b:T):number}):T[];
   static sort<T>(array:T[], fromIndex:number, toIndex?:number, comparator?:((a:T,b:T)=>number)|{compare(a:T,b:T):number}):T[];
   static asList<T>(values:Iterable<T>): import('./util.d.ts').ArrayList<T>;
 }

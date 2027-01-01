@@ -878,7 +878,8 @@
         "conformance/typescript-contracts/**",
         "scripts/ci/**",
         "test/lazy-root.test.cjs",
-        "test/util/series.test.mjs"
+        "test/util/series.test.mjs",
+        "test/util/arrays.test.mjs"
       ],
       "acceptance": [
         "Every audited declaration has source evidence and a runtime behavior reference.",
@@ -896,7 +897,7 @@
       },
       "completion": null,
       "progress": {
-        "summary": "Resumed TS-022 in a non-overlapping implementation scope. Focused work will stay within declaration, TypeScript fixture and runtime-contract test files; shared roadmap/knowledge-base documentation is deferred while ARCH-MIG work is active.",
+        "summary": "Expanded declaration/runtime audit to array utility contracts. Corrected tuple inference for zip, property-key and missing-value semantics for zipToObject, iterable-or-array-like input declarations, callback source/return typing, and the Arrays.sort comparator overload supported by runtime. Added strict TypeScript fixtures and runtime regression coverage.",
         "findings": [
           "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
           "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
@@ -912,7 +913,11 @@
           "F-ARCH-026: PackedRTree.kNearest(x, y, k, maxDistance?) is implemented and covered by ESM/CommonJS runtime tests but missing from types/util-spatial.d.ts. Added the matching generic declaration and positive TypeScript fixture.",
           "F-ARCH-027: NDArray.toArray() returns a scalar for rank zero and recursively nested arrays for higher ranks, but its declaration was number | number[]. Added recursive NDArrayNestedArray and corrected the return type; positive rank-two TypeScript fixture added.",
           "F-ARCH-028: TransformPipeline.steps exposed runtime step objects with name/forward/inverse, while the declaration exposed only { name }. Added TransformPipelineStep and a positive TypeScript fixture invoking a step's forward().",
-          "CI checkpoint on 3b6fa276e29e79baa2ba86ef5da5ef66102390b7: documentation/type gate failed with TS2551 because the first F-ARCH-026 edit had not inserted kNearest into PackedRTree (it was already present on RTree). Corrected the PackedRTree class specifically in 7e1c1e77d733b9f2ba4a3fe6ac97d1ef954cb636; a new exact-head CI run is pending. Failure recorded in the ledger."
+          "CI checkpoint on 3b6fa276e29e79baa2ba86ef5da5ef66102390b7: documentation/type gate failed with TS2551 because the first F-ARCH-026 edit had not inserted kNearest into PackedRTree (it was already present on RTree). Corrected the PackedRTree class specifically in 7e1c1e77d733b9f2ba4a3fe6ac97d1ef954cb636; a new exact-head CI run is pending. Failure recorded in the ledger.",
+          "F-ARCH-029: types/util-array.d.ts declared zip as unknown[][] despite runtime preserving positional values; added mapped tuple row type and strict inference fixtures.",
+          "F-ARCH-030: zipToObject accepted unconstrained keys and Iterable<V>, although runtime requires property keys and treats only arrays as positional value lists; added precise array/scalar/callback overloads including undefined for short arrays.",
+          "F-ARCH-031: indexOf, lastIndexOf and contains were declared Iterable-only although runtime uses Array.from and accepts array-like inputs; widened declarations and callback source types.",
+          "F-ARCH-032: Arrays.sort runtime accepts (array, fromIndex, comparator) but declarations omitted the comparator-as-third-argument overload; added overload in both utility declaration entry points."
         ],
         "changed_paths": [
           "types/index.d.ts",
@@ -927,7 +932,10 @@
           "docs/TEST-RUN-LEDGER.md",
           "docs/ROADMAP-WORK-REGISTRY.json",
           "types/util-spatial.d.ts",
-          "types/util-geodesy.d.ts"
+          "types/util-geodesy.d.ts",
+          "types/util-array.d.ts",
+          "types/util-foundation.d.ts",
+          "test/util/arrays.test.mjs"
         ],
         "verification": "Root capabilities and Series dtype-option corrections passed exact-head CI 53077539924 and API accuracy 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. F-ARCH-025/027/028 remain pending exact-head CI. F-ARCH-026 first failed at the TypeScript gate on 3b6fa276 due to the missing PackedRTree member; corrected declaration is committed and awaits rerun. No runtime behavior changed.",
         "remaining": [
