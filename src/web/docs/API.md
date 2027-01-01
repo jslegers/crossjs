@@ -1430,7 +1430,7 @@ Worker bridge for Node via worker_threads (not SharedWorker) */
 #### createXMLHttpRequest
 
 ```
-XMLHttpRequest on top of fetch (native or vendored undici) */
+XMLHttpRequest on top of host-native Fetch */
 ```
 
 
