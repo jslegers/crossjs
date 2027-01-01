@@ -43,7 +43,16 @@ function findVendorRuntimeReferences(root) {
 function buildReport(root = path.resolve(__dirname, '../..')) {
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const vendorManifest = JSON.parse(fs.readFileSync(path.join(root, 'vendor/manifest.json'), 'utf8'));
+  const vendorPackage = JSON.parse(fs.readFileSync(path.join(root, 'vendor/package.json'), 'utf8'));
+  const vendorLock = JSON.parse(fs.readFileSync(path.join(root, 'vendor/package-lock.json'), 'utf8'));
   const packages = vendorManifest.packages || [];
+  const undiciRecord = packages.find(item => item.name === 'undici');
+  const undici = {
+    manifestStatus: undiciRecord?.status || 'not-recorded',
+    declaredInVendorPackage: Object.hasOwn(vendorPackage.dependencies || {}, 'undici'),
+    presentInVendorLock: Boolean(vendorLock.packages?.['node_modules/undici']),
+    trackedEntryExists: fs.existsSync(path.join(root, 'vendor/node_modules/undici/index.js'))
+  };
   const peerDependencies = packageJson.peerDependencies || {};
   const peerCandidates = Object.entries(peerDependencies).map(([name, range]) => {
     const record = packages.find(item => item.name === name || item.packageName === name);
@@ -86,6 +95,8 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       vendorManifestRecords: packages.length,
       vendorRuntimeReferences: runtimeReferences.length,
       brokenVendorLoaderTargets: runtimeReferences.filter(item => item.targetExists === false).length,
+      undiciManifestMismatch: undici.manifestStatus === 'vendored-and-loaded' &&
+        !undici.declaredInVendorPackage && !undici.presentInVendorLock && !undici.trackedEntryExists,
       externalPeerDependencies: Object.keys(peerDependencies).length,
       internalizedPeerCandidates: peerCandidates.filter(item => item.internalizedCandidate).length,
       vendorIncludedByPackageAllowlist: vendorAllowlisted,
@@ -102,6 +113,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
         ? 'unresolved-loader-targets-present'
         : runtimeReferences.length ? 'loader-targets-present-needs-reachability-review' : 'no-static-text-matches'
     },
+    undici,
     peerDependencies: peerCandidates,
     vendorPackages: packages.map(record => ({
       name: record.name,
