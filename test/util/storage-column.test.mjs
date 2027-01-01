@@ -1291,7 +1291,7 @@ test('Table, Column, ValueColumn and TableIndex interoperate across ESM and Comm
   const cjsFromEsmColumn = commonjsTable.fromColumns({ value: esmColumn });
   assert.deepEqual(cjsFromEsmColumn.column('value').toArray(), [1, 2]);
 
-  const cjsColumn = commonjsUtilNamespace.Column.from([3, 4], { name: 'value' });
+  const cjsColumn = commonjsColumn.from([3, 4], { name: 'value' });
   const esmFromCjsColumn = Table.fromColumns({ value: cjsColumn });
   assert.deepEqual(esmFromCjsColumn.column('value').toArray(), [3, 4]);
 
