@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "EARTH-CORE-GEODESY-CONTRACTS-001",
+  "status": "draft",
+  "decisions": [
+    {
+      "id": "COORD-001",
+      "decision": "Every generic coordinate is bound to an explicit CRS; ordinate order follows the CRS axis list.",
+      "why": "Prevents silent axis swaps and ambiguous coordinate interpretation."
+    },
+    {
+      "id": "COORD-002",
+      "decision": "CRS axes own unit and axis-kind metadata; generic coordinate tuples do not repeat units.",
+      "why": "Avoids inconsistent per-coordinate unit declarations while keeping unit semantics inspectable."
+    },
+    {
+      "id": "COORD-003",
+      "decision": "Support 2D, 3D and 4D coordinate tuples.",
+      "why": "Allows spatial and time-aware coordinates without forcing time into every geometry."
+    },
+    {
+      "id": "COORD-004",
+      "decision": "Core validation checks finite ordinates and dimension; domain validity belongs to geodesy.",
+      "why": "Separates generic numeric validity from CRS-specific rules."
+    },
+    {
+      "id": "ELLIPSOID-001",
+      "decision": "An ellipsoid definition provides semi-major axis and either inverse flattening or semi-minor axis.",
+      "why": "Provides two standard parameterizations while allowing derived values to be centralized."
+    },
+    {
+      "id": "TRANSFORM-001",
+      "decision": "Transform definitions declare source, target and dimension policy.",
+      "why": "Makes dimensional loss or synthesis observable rather than implicit."
+    },
+    {
+      "id": "TRANSFORM-002",
+      "decision": "Single-coordinate transforms are synchronous; batch transforms are asynchronous and cancellable.",
+      "why": "Keeps the scalar primitive simple and allows future worker or accelerator execution for bulk workloads."
+    },
+    {
+      "id": "PROJ-001",
+      "decision": "Projection forward and inverse operations return discriminated success/failure results.",
+      "why": "Domain boundaries and singularities are expected mathematical outcomes, not opaque exceptions."
+    },
+    {
+      "id": "REGISTRY-001",
+      "decision": "CRS and ellipsoid registries are explicit services with removable registrations.",
+      "why": "Avoids hidden global assumptions and enables controlled extension."
+    }
+  ],
+  "openQuestions": [
+    "Choose the ergonomic public coordinate form after type-level and runtime examples.",
+    "Choose initial CRS authority subset and dynamic epoch behaviour.",
+    "Decide whether all-or-error is the initial batch transform rule.",
+    "Choose initial projections based on concrete workflows and independently authored acceptance fixtures."
+  ],
+  "acceptanceTests": [
+    "finite ordinate validation",
+    "coordinate/CRS dimension agreement",
+    "exact axis-order preservation",
+    "explicit angular and linear units",
+    "ellipsoid parameter validation and derivation",
+    "geodetic/cartesian round-trip tolerance",
+    "distinguishable unsupported-pair and projection-domain failures",
+    "dimension policy enforcement",
+    "batch order and cancellation",
+    "input immutability"
+  ],
+  "artifacts": {
+    "markdown": "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
+    "typescript": "conformance/earth/core-geodesy-contracts.d.ts",
+    "decisions": "conformance/earth/core-geodesy-decisions.json"
+  }
+}
