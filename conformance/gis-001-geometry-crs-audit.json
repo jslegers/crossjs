@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "id": "GIS-001",
+  "title": "Bottom-up geometry, CRS, geodesy, spatial-index and glTF interoperability audit",
+  "status": "first-draft-evidence-backed",
+  "scope": "Audits the existing public geodesy, spatial-index and glTF utility surfaces and their current tests. It does not claim full GIS compatibility or inspect every geometry/table/raster module in the repository.",
+  "principles": [
+    "Describe implemented behavior only where source, declarations or tests provide evidence.",
+    "Separate format/interoperability behavior from domain geometry and coordinate semantics.",
+    "Treat all spatial-index coordinates as caller-defined planar numbers unless a CRS-aware contract is explicitly added.",
+    "Do not infer CRS, datum operations, units or geodesic distance from coordinate values."
+  ],
+  "modules": [
+    {
+      "id": "geodesy",
+      "paths": [
+        "src/util/geodesy.cjs",
+        "src/util/geodesy.mjs",
+        "types/util-geodesy.d.ts"
+      ],
+      "public_exports": [
+        "ELLIPSOIDS",
+        "CRS",
+        "createEllipsoid",
+        "createGeographicCRS",
+        "createGeocentricCRS",
+        "geodeticToGeocentric",
+        "geocentricToGeodetic",
+        "parseWKT",
+        "serializeWKT",
+        "transformCoordinates",
+        "createProjection",
+        "createUTMProjection",
+        "createTransformPipeline",
+        "transformWithPipeline"
+      ],
+      "implemented": [
+        "WGS84, GRS80 and Airy 1830 ellipsoid definitions; custom ellipsoid metadata derives flattening and eccentricity.",
+        "Geographic and geocentric CRS descriptors, including explicit authority/code, datum, ellipsoid, angular/linear unit and axis-order metadata.",
+        "Geodetic-to-geocentric and geocentric-to-geodetic conversion with degree/radian support.",
+        "Generic WKT AST tokenization, parsing and serialization; tests exercise representative WKT1 GEOGCS and WKT2 GEOGCRS structures.",
+        "Mercator, equirectangular and ellipsoidal Transverse Mercator projection functions with forward/inverse aliases.",
+        "UTM projection construction for zones 1–60 and north/south hemispheres.",
+        "Composable forward/inverse transform pipelines."
+      ],
+      "limits": [
+        "The exported CoordinateReferenceSystem union contains only GeographicCRS and GeocentricCRS; no ProjectedCRS model or EPSG registry is implemented.",
+        "transformCoordinates supports identity and geographic↔geocentric conversion only; it rejects other CRS pairs.",
+        "Datum and ellipsoid transformations between differing definitions are not implemented; geocentric conversion requires metre units.",
+        "No grid-shift operation, coordinate-operation database, area-of-use selection, coordinate epoch or transformation-accuracy model is evidenced.",
+        "Projection support is limited to Mercator, equirectangular and Transverse Mercator/UTM; no general projection catalogue is present.",
+        "WKT parsing is a generic syntax tree, not evidence of full semantic interpretation or validation of every WKT1/WKT2 construct."
+      ],
+      "architecture_candidates": {
+        "domain": [
+          "ellipsoid/geodetic mathematics",
+          "CRS-aware coordinate operations",
+          "projection and transformation pipeline semantics"
+        ],
+        "interoperability": [
+          "WKT tokenization, parsing and serialization"
+        ],
+        "foundation": [
+          "shared CRS, axis-order, dimensionality and unit value contracts after reconciliation"
+        ]
+      }
+    },
+    {
+      "id": "spatial-indexes",
+      "paths": [
+        "src/util/rtree.cjs",
+        "src/util/quadtree.cjs",
+        "src/util/packed-rtree.cjs",
+        "types/util-spatial.d.ts"
+      ],
+      "public_exports": [
+        "RTree",
+        "Quadtree",
+        "PackedRTree"
+      ],
+      "implemented": [
+        "Quadtree: mutable fixed-extent two-dimensional point index with insertion, removal, rectangular query, nearest-point search and traversal.",
+        "RTree: mutable dynamic two-dimensional axis-aligned bounding-box index with insertion, iterative load, removal, search, collision, nearest and k-nearest queries.",
+        "PackedRTree: immutable Hilbert-packed static two-dimensional bounding-box index with search, collision, nearest and k-nearest queries.",
+        "RTree and PackedRTree nearest operations use Euclidean point-to-bounds distance in the supplied coordinate plane.",
+        "CommonJS and ESM entry points are tested for parity."
+      ],
+      "limits": [
+        "All three structures are two-dimensional and CRS-agnostic; callers own coordinate interpretation, units and projection.",
+        "Nearest/k-nearest semantics are Euclidean distance to points or bounding boxes, not geodesic distance on an ellipsoid.",
+        "No antimeridian/wrapped-longitude, polar, 3D, temporal, topology-aware or CRS-transforming index behavior is evidenced.",
+        "RTree.load currently inserts entries iteratively; it is not evidence of a dedicated packed bulk-loader.",
+        "Quadtree has a fixed root extent; PackedRTree is immutable; RTree removal is by exact entry handle. These lifecycle differences must remain explicit."
+      ],
+      "architecture_candidates": {
+        "domain": [
+          "spatial index algorithms and query semantics"
+        ],
+        "foundation": [
+          "bounds/coordinate primitive contracts only if independent of GIS meaning"
+        ],
+        "interoperability": [
+          "format-specific index adapters only where required"
+        ]
+      }
+    },
+    {
+      "id": "gltf-interoperability",
+      "paths": [
+        "src/util/io/gltf/index.d.ts",
+        "src/util/io/gltf/index.mjs",
+        "src/util/io/gltf/index.cjs",
+        "src/util/io/gltf/index.browser.mjs",
+        "src/util/io/gltf/core.mjs",
+        "src/util/io/gltf/upstream/README.md",
+        "src/util/io/gltf/upstream/UPSTREAM_PACKAGE.json",
+        "src/util/io/gltf/upstream/index.js",
+        "scripts/build-gltf.mjs"
+      ],
+      "public_exports": [
+        "addDefaults",
+        "addPipelineExtras",
+        "constructBoundingVolumeJson",
+        "forEachBuffer",
+        "getAccessorByteStride",
+        "getComponentReader",
+        "getNodeTransform",
+        "numberOfComponentsForType",
+        "parseGlb",
+        "removePipelineExtras",
+        "updateVersion",
+        "usesExtension",
+        "Gltf1",
+        "Gltf2"
+      ],
+      "implemented": [
+        "An internalized @cesium/gltf helper subset with matching ESM/CommonJS exports and a browser entry point.",
+        "glTF 1.0/2.0/2.1 schema types and generated extension types, including selected 3D Tiles and geospatial CRS extension schemas.",
+        "GLB v2 JSON-chunk parsing, accessor component readers/stride, buffer iteration, node transform extraction, version updates and extension helpers.",
+        "A small Cesium-core compatibility subset for Cartesian3/4, Quaternion, Matrix3/4, ComponentDatatype, WebGLConstants, clone and binary/string helpers.",
+        "The build script aliases @cesium/core to the local src/util/io/gltf/core.mjs implementation."
+      ],
+      "limits": [
+        "This is a glTF parsing/transformation helper surface, not the full CesiumJS renderer, globe, scene, data-source or 3D Tiles runtime.",
+        "Generated schema types do not by themselves prove runtime support for every declared glTF or 3D Tiles extension.",
+        "No full glTF validation, tile traversal, tileset lifecycle, rendering, resource loading or raster IO API is evidenced by the audited exports.",
+        "Upstream staging provenance is Cesium @cesium/gltf 0.2.1, Apache-2.0; staging source and generated production bundle must remain distinct in packaging and architecture."
+      ],
+      "architecture_candidates": {
+        "interoperability": [
+          "GLB parsing/serialization, schema and extension interchange"
+        ],
+        "ecosystems": [
+          "explicit @cesium/gltf-compatible helper facade and selected Cesium-core public behavior"
+        ],
+        "env": [
+          "provider/runtime-specific binary or GPU integrations only if later introduced"
+        ]
+      }
+    }
+  ],
+  "test_evidence": {
+    "suites": [
+      {
+        "path": "test/util/geodesy.test.mjs",
+        "cases": 15,
+        "coverage": [
+          "CJS/ESM API parity",
+          "ellipsoid and CRS metadata",
+          "geodetic/geocentric round trips",
+          "WKT1/WKT2 representative syntax",
+          "axis-order handling",
+          "projection round trips",
+          "UTM",
+          "transform pipelines"
+        ]
+      },
+      {
+        "path": "test/util/rtree.test.mjs",
+        "cases": 10,
+        "coverage": [
+          "CJS/ESM parity",
+          "bounds validation",
+          "splits/search/removal",
+          "load/clear",
+          "nearest and k-nearest against brute force"
+        ]
+      },
+      {
+        "path": "test/util/quadtree.test.mjs",
+        "cases": 10,
+        "coverage": [
+          "CJS/ESM parity",
+          "fixed extent",
+          "duplicate coordinates",
+          "query/removal",
+          "nearest radius",
+          "traversal and collapse"
+        ]
+      },
+      {
+        "path": "test/util/packed-rtree.test.mjs",
+        "cases": 8,
+        "coverage": [
+          "CJS/ESM parity",
+          "Hilbert-packed immutability",
+          "empty/degenerate/boundary boxes",
+          "nearest and k-nearest against brute force"
+        ]
+      },
+      {
+        "path": "test/io/gltf-compat.test.mjs",
+        "cases": 5,
+        "coverage": [
+          "published export surface",
+          "component readers",
+          "node transforms",
+          "GLB v2 parsing",
+          "error behavior"
+        ]
+      },
+      {
+        "path": "test/io/gltf-core.test.mjs",
+        "cases": 5,
+        "coverage": [
+          "Cesium-core utility subset",
+          "typed-array/datatype behavior",
+          "Cartesian/quaternion primitives",
+          "Matrix3/Matrix4 column-major behavior"
+        ]
+      }
+    ],
+    "total_cases": 53,
+    "caveat": "Counts are test declarations/case executions inferred from the current test files, not a coverage percentage or proof of exhaustive behavior."
+  },
+  "target_alignment": [
+    {
+      "target": "Shapely / GEOS",
+      "fit": "Partial foundational geometry-adjacent primitives only; the audited surface has no general geometry topology, validity, overlay or precision model."
+    },
+    {
+      "target": "Rasterio / GDAL",
+      "fit": "Not represented by the audited geodesy/index/glTF modules; raster dataset, band, mask, nodata, driver and windowed IO contracts remain separate work."
+    },
+    {
+      "target": "xarray",
+      "fit": "Not represented by the audited modules; labeled dimensions, coordinates, alignment and lazy/chunked array semantics require a separate table/array audit."
+    },
+    {
+      "target": "LuciadFusion",
+      "fit": "No server-side catalogue, conversion, publication or service-delivery workflow is evidenced."
+    },
+    {
+      "target": "LuciadLightspeed",
+      "fit": "No Java desktop GIS host, view/layer lifecycle or native visualization SDK workflow is evidenced."
+    },
+    {
+      "target": "LuciadRIA / CesiumJS",
+      "fit": "The glTF helper subset is useful interoperability/compatibility evidence but does not establish browser GIS or globe/scene API parity."
+    },
+    {
+      "target": "Turf.js / D3-geo",
+      "fit": "Some projection mathematics exists, but Turf-style geospatial operations and D3-geo spherical stream/projection semantics are not established."
+    }
+  ],
+  "contract_questions": [
+    "How are CRS identity, authority/code, datum, ellipsoid and axis order represented and compared?",
+    "Are coordinates always explicit about dimensionality, axis order and angular/linear units?",
+    "How are projected CRS definitions represented separately from projection functions?",
+    "How should missing datum grids, unavailable transformations and out-of-area operations fail?",
+    "How are geodesic versus planar measurements named and selected?",
+    "Are spatial-index bounds always planar and caller-projected, or will an explicit CRS-aware adapter exist?",
+    "What are boundary-touching, degenerate-box, duplicate-coordinate and tie-order guarantees?",
+    "Does WKT preservation promise syntax-tree round-trip only, or semantic normalization as well?",
+    "Which glTF versions/extensions have runtime conformance fixtures rather than generated type declarations only?"
+  ],
+  "migration_recommendations": [
+    "Keep the current source in place until the top-down contracts and bottom-up ownership inventory agree.",
+    "Separate CRS/coordinate/projection domain contracts from WKT interoperability parsing and serialization.",
+    "Keep spatial indexes CRS-agnostic unless a separately named CRS-aware adapter contract is approved.",
+    "Separate glTF format/schema interoperability from the explicit Cesium-compatible facade and internal core helper subset.",
+    "Add projected CRS and coordinate-operation semantics only after datum, axis, unit, accuracy, grid and error behavior are specified.",
+    "Do not claim Shapely, Rasterio, xarray, LuciadFusion, LuciadLightspeed, LuciadRIA or CesiumJS parity from these modules."
+  ],
+  "evidence_paths": [
+    "src/util/geodesy.cjs",
+    "types/util-geodesy.d.ts",
+    "test/util/geodesy.test.mjs",
+    "src/util/rtree.cjs",
+    "src/util/quadtree.cjs",
+    "src/util/packed-rtree.cjs",
+    "types/util-spatial.d.ts",
+    "test/util/rtree.test.mjs",
+    "test/util/quadtree.test.mjs",
+    "test/util/packed-rtree.test.mjs",
+    "src/util/io/gltf/index.d.ts",
+    "src/util/io/gltf/core.mjs",
+    "src/util/io/gltf/upstream/README.md",
+    "src/util/io/gltf/upstream/UPSTREAM_PACKAGE.json",
+    "scripts/build-gltf.mjs",
+    "test/io/gltf-compat.test.mjs",
+    "test/io/gltf-core.test.mjs",
+    "package.json"
+  ]
+}
