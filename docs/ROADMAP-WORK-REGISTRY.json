@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:24:00.000Z",
+  "updated_at": "2027-01-01T17:25:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1587,6 +1587,43 @@
         "verified_on": "2e2d1e7e10b6545711a73d4a254f28ad71e1cbaf",
         "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53172685789",
         "result": "First hardening draft complete. Recursive glob/path validation, authority/status consistency, generator existence and output ownership checks are implemented with negative tests. The repository documentation inventory is synchronized at 195 candidates, 178 owned, 17 explicitly excluded and zero unowned. Documentation governance CI passed. This is a validated first draft; broader source-comment/API-documentation coverage and conversion of manual JSON/Markdown pairs remain separate work."
+      }
+    },
+    {
+      "id": "ECO-002",
+      "title": "Expand compatibility profiles from geospatial, scientific and ML target review",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [
+        "ECO-001"
+      ],
+      "scope": "Translate the new target review into explicit machine-readable ecosystem and compatibility profiles. Keep LuciadFusion and LuciadLightspeed distinct from LuciadRIA/CesiumJS; decompose broad scientific/ML targets into bounded, evidence-testable workflows; record Rust, Julia, R, C++ and Java candidates as interoperability/reference targets rather than blanket API parity commitments.",
+      "file_scope": [
+        "conformance/compatibility-targets.json",
+        "conformance/ecosystem-landscape.json",
+        "test/scripts/compatibility-targets.test.cjs"
+      ],
+      "acceptance": [
+        "LuciadFusion and LuciadLightspeed are separate profiles with product-specific workflows and licensing/host risks.",
+        "SciPy is scoped by selected submodules; TensorFlow, Keras and JAX remain distinct profiles.",
+        "Shapely, Rasterio and xarray have explicit bounded profiles; DuckDB and web visualization targets are separately represented.",
+        "Rust, Julia, R, C++ and Java candidates are explicitly framed as interoperability/reference paths where API cloning is not justified.",
+        "No target is presented as an approved parity promise or popularity ranking; unique IDs and required metadata are validated by tests."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-eco002-20270101-1725",
+        "claimed_at": "2027-01-01T17:25:00.000Z",
+        "heartbeat_at": "2027-01-01T17:25:00.000Z",
+        "expires_at": "2027-01-01T18:55:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Claimed the follow-up target-profile work after reviewing the pasted Copilot insights and the current 21-profile registry. Existing landscape records already include SciPy, Shapely, Rasterio, xarray, TensorFlow, DuckDB, deck.gl, Turf.js and D3-geo, but most lack bounded compatibility profiles; LuciadFusion and LuciadLightspeed are absent.",
+        "changed_paths": [],
+        "verification": "Pending profile expansion and schema tests."
       }
     }
   ]
