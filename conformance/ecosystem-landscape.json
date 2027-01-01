@@ -3,7 +3,7 @@
   "status": "seed-draft",
   "reviewed_at": "2027-01-01",
   "purpose": "Cross-language candidate landscape for A/B research; not a validated popularity ranking.",
-  "evidence_status": "Candidate identities and broad roles are seed hypotheses. Adoption metrics, historical timelines and future forecasts require sourced verification.",
+  "evidence_status": "Candidate identities and roles are source-backed seeds where official links are supplied; adoption, dependency health, production usage and future forecasts remain unranked and require separately sourced verification.",
   "categories": [
     {
       "id": "gis-core",
@@ -69,7 +69,8 @@
           "Desktop GIS",
           "https://qgis.org/"
         ]
-      ]
+      ],
+      "kind": "library-ecosystem"
     },
     {
       "id": "web-mapping-3d",
@@ -123,7 +124,8 @@
           "Spherical geometry/projections",
           "https://d3js.org/d3-geo"
         ]
-      ]
+      ],
+      "kind": "library-ecosystem"
     },
     {
       "id": "numerical-science",
@@ -177,7 +179,8 @@
           "Labeled scientific datasets",
           "https://docs.xarray.dev/"
         ]
-      ]
+      ],
+      "kind": "library-ecosystem"
     },
     {
       "id": "data-science",
@@ -243,7 +246,8 @@
           "Chunked N-dimensional arrays",
           "https://zarr.dev/"
         ]
-      ]
+      ],
+      "kind": "library-ecosystem"
     },
     {
       "id": "machine-learning",
@@ -309,7 +313,8 @@
           "Model interchange",
           "https://onnx.ai/"
         ]
-      ]
+      ],
+      "kind": "library-ecosystem"
     },
     {
       "id": "visualization",
@@ -351,16 +356,17 @@
           "Computer vision/image processing",
           "https://docs.opencv.org/"
         ]
-      ]
+      ],
+      "kind": "library-ecosystem"
     },
     {
-      "id": "runtime-interchange",
-      "label": "Runtime/memory/interchange",
+      "id": "runtime-platforms",
+      "label": "Language and execution runtimes/platform APIs",
       "candidates": [
         [
           "ECMAScript",
           "JavaScript",
-          "Language standard",
+          "Language standard and runtime semantics",
           "https://tc39.es/ecma262/"
         ],
         [
@@ -378,46 +384,17 @@
         [
           "WebAssembly",
           "Multi-language",
-          "Portable compilation",
+          "Portable compilation and execution",
           "https://webassembly.org/"
         ],
         [
           "WebGPU",
           "JavaScript/native",
-          "GPU programming",
+          "GPU programming and execution API",
           "https://www.w3.org/TR/webgpu/"
-        ],
-        [
-          "Arrow C Data Interface",
-          "C/multi-language",
-          "Columnar memory interchange",
-          "https://arrow.apache.org/docs/format/CDataInterface.html"
-        ],
-        [
-          "FlatBuffers",
-          "C++/multi-language",
-          "Binary interchange",
-          "https://flatbuffers.dev/"
-        ],
-        [
-          "Protocol Buffers",
-          "Multi-language",
-          "Schema serialization",
-          "https://protobuf.dev/"
-        ],
-        [
-          "HDF5",
-          "C/C++/Python",
-          "Scientific storage",
-          "https://www.hdfgroup.org/solutions/hdf5/"
-        ],
-        [
-          "NetCDF",
-          "C/C++/Fortran/Python",
-          "Scientific format",
-          "https://www.unidata.ucar.edu/software/netcdf/"
         ]
-      ]
+      ],
+      "kind": "runtime-platform"
     },
     {
       "id": "php-integration",
@@ -453,6 +430,216 @@
           "Columnar interchange; PHP maturity to research",
           "https://arrow.apache.org/"
         ]
+      ],
+      "kind": "service-and-binding-ecosystem"
+    },
+    {
+      "id": "data-formats-interchange",
+      "label": "Standards, data formats and memory interchange",
+      "kind": "standard-format",
+      "candidates": [
+        [
+          "Apache Arrow format",
+          "Multi-language",
+          "Columnar data format and IPC",
+          "https://arrow.apache.org/docs/format/Columnar.html"
+        ],
+        [
+          "Arrow C Data Interface",
+          "C/multi-language",
+          "In-process columnar memory interchange",
+          "https://arrow.apache.org/docs/format/CDataInterface.html"
+        ],
+        [
+          "ONNX",
+          "Multi-language",
+          "Machine-learning model graph and tensor interchange format",
+          "https://onnx.ai/"
+        ],
+        [
+          "GeoJSON",
+          "Standard",
+          "Geographic feature interchange",
+          "https://www.rfc-editor.org/rfc/rfc7946"
+        ],
+        [
+          "Apache Parquet",
+          "Multi-language",
+          "Columnar file format",
+          "https://parquet.apache.org/"
+        ],
+        [
+          "Apache ORC",
+          "Multi-language",
+          "Columnar file format",
+          "https://orc.apache.org/"
+        ],
+        [
+          "Zarr",
+          "Multi-language",
+          "Chunked N-dimensional array storage",
+          "https://zarr.dev/"
+        ],
+        [
+          "FlatBuffers",
+          "C++/multi-language",
+          "Schema-based binary serialization",
+          "https://flatbuffers.dev/"
+        ],
+        [
+          "Protocol Buffers",
+          "Multi-language",
+          "Schema-based serialization",
+          "https://protobuf.dev/"
+        ],
+        [
+          "HDF5",
+          "C/C++/Python",
+          "Scientific data container format",
+          "https://www.hdfgroup.org/solutions/hdf5/"
+        ],
+        [
+          "NetCDF",
+          "C/C++/Fortran/Python",
+          "Scientific array-oriented data format",
+          "https://www.unidata.ucar.edu/software/netcdf/"
+        ]
+      ]
+    },
+    {
+      "id": "julia-ecosystem",
+      "label": "Julia numerical, scientific and data ecosystem",
+      "kind": "library-ecosystem",
+      "candidates": [
+        [
+          "DataFrames.jl",
+          "Julia",
+          "Tabular dataframes and data manipulation",
+          "https://dataframes.juliadata.org/stable/"
+        ],
+        [
+          "Tables.jl",
+          "Julia",
+          "Common tabular interface across packages",
+          "https://tables.juliadata.org/"
+        ],
+        [
+          "SciMLBase",
+          "Julia",
+          "Common interfaces for scientific machine learning and differential equation solvers",
+          "https://docs.sciml.ai/SciMLBase/stable/"
+        ],
+        [
+          "StaticArrays.jl",
+          "Julia",
+          "Statically sized arrays",
+          "https://github.com/JuliaArrays/StaticArrays.jl"
+        ],
+        [
+          "Arrow.jl",
+          "Julia",
+          "Arrow format interoperability",
+          "https://arrow.apache.org/julia/"
+        ]
+      ]
+    },
+    {
+      "id": "r-ecosystem",
+      "label": "R data science and geospatial ecosystem",
+      "kind": "library-ecosystem",
+      "candidates": [
+        [
+          "data.table",
+          "R",
+          "High-performance tabular aggregation, joins and IO",
+          "https://r-datatable.com/"
+        ],
+        [
+          "sf",
+          "R",
+          "Simple Features vector geospatial data and operations",
+          "https://r-spatial.github.io/sf/"
+        ],
+        [
+          "terra",
+          "R",
+          "Vector/raster spatial data analysis",
+          "https://rspatial.github.io/terra/"
+        ],
+        [
+          "stars",
+          "R",
+          "Spatiotemporal arrays and raster data",
+          "https://r-spatial.github.io/stars/"
+        ],
+        [
+          "dplyr",
+          "R",
+          "Grammar of data manipulation",
+          "https://dplyr.tidyverse.org/"
+        ]
+      ]
+    },
+    {
+      "id": "native-build-deployment",
+      "label": "Native C/C++ build, dependency and deployment infrastructure",
+      "kind": "build-deployment-infrastructure",
+      "candidates": [
+        [
+          "vcpkg",
+          "C/C++",
+          "Cross-platform C/C++ package manager and curated port registry",
+          "https://learn.microsoft.com/en-us/vcpkg/"
+        ],
+        [
+          "Conan",
+          "C/C++",
+          "C/C++ package and binary dependency manager",
+          "https://docs.conan.io/"
+        ],
+        [
+          "Spack",
+          "C/C++/Fortran",
+          "Configurable multi-version package manager for HPC and native software",
+          "https://spack.readthedocs.io/"
+        ],
+        [
+          "CMake",
+          "C/C++",
+          "Cross-platform build-system and dependency integration",
+          "https://cmake.org/cmake/help/latest/"
+        ]
+      ]
+    },
+    {
+      "id": "databases-services",
+      "label": "Databases and geospatial/data services",
+      "kind": "database-service",
+      "candidates": [
+        [
+          "PostGIS",
+          "SQL/C",
+          "Spatial database extension for PostgreSQL",
+          "https://postgis.net/documentation/"
+        ],
+        [
+          "DuckDB",
+          "SQL/C++",
+          "Embedded analytical database",
+          "https://duckdb.org/docs/"
+        ],
+        [
+          "GeoServer",
+          "Java",
+          "OGC geospatial data server",
+          "https://geoserver.org/"
+        ],
+        [
+          "GDAL/OGR",
+          "C/C++",
+          "Geospatial data access library and command-line services",
+          "https://gdal.org/"
+        ]
       ]
     }
   ],
@@ -466,15 +653,43 @@
     "Rust",
     "R",
     "Java",
-    "SQL"
+    "SQL",
+    "Julia",
+    "Fortran"
   ],
   "language_policy": "A language need not have a native top-five implementation for every category. Record service, binding, format and database integration paths rather than inventing parity.",
   "ranking_policy": "No ranks or scores in this seed draft. B adds dated evidence and assesses historical/current/future relevance before selecting shortlists.",
   "next_research": [
-    "verify package/repository identifiers and licenses",
-    "capture release and maintenance timelines",
-    "collect usage/dependency evidence with comparable definitions",
-    "identify omissions by language/category",
-    "review category overlap"
+    "verify package/repository identifiers, current releases and licenses for newly added candidates",
+    "measure dependency graph and production deployment evidence separately by ecosystem",
+    "audit native package-manager recipes, binary variants, ABI/compiler matrices and vendored dependencies",
+    "compare Julia Tables.jl and Arrow.jl interoperability with Arrow C Data and CrossJS table contracts",
+    "review category overlap and retain explicit entity kinds"
+  ],
+  "entity_kinds": [
+    {
+      "id": "library-ecosystem",
+      "description": "Reusable library or framework with a public API."
+    },
+    {
+      "id": "standard-format",
+      "description": "Published standard, file format, serialization or memory-interchange contract."
+    },
+    {
+      "id": "runtime-platform",
+      "description": "Language, host runtime or execution platform API."
+    },
+    {
+      "id": "database-service",
+      "description": "Database engine, server or externally deployed service."
+    },
+    {
+      "id": "build-deployment-infrastructure",
+      "description": "Build, dependency, binary distribution or deployment infrastructure."
+    },
+    {
+      "id": "service-and-binding-ecosystem",
+      "description": "Language integration, bindings and service-side interoperability path."
+    }
   ]
 }

@@ -474,6 +474,232 @@
       "risks": [
         "Database semantics differ from in-memory API compatibility"
       ]
+    },
+    {
+      "id": "julia-dataframes",
+      "name": "DataFrames.jl",
+      "category": "julia-tabular-dataframe",
+      "baseline": "1.8.0 in official stable documentation; re-pin release and docs snapshot before conformance",
+      "languages": [
+        "Julia"
+      ],
+      "platforms": [
+        "Julia runtime",
+        "native"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "DataFrame construction and column access",
+        "Tables.jl interoperability",
+        "grouping and aggregation",
+        "joins and duplicate column names",
+        "missing-value semantics",
+        "categorical data",
+        "reshape and pivot",
+        "CSV/Arrow/Parquet IO",
+        "copying and mutation"
+      ],
+      "risks": [
+        "Julia multiple dispatch and column eltypes differ from Python dataframe conventions",
+        "Tables.jl interface semantics are a separate interoperability boundary"
+      ],
+      "sources": [
+        "https://dataframes.juliadata.org/stable/",
+        "https://tables.juliadata.org/"
+      ]
+    },
+    {
+      "id": "r-data-table",
+      "name": "data.table",
+      "category": "r-tabular-dataframe",
+      "baseline": "1.18.6.1 (CRAN listing accessed 2027-01-01)",
+      "languages": [
+        "R"
+      ],
+      "platforms": [
+        "R runtime",
+        "native C"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "data.table and data.frame compatibility",
+        "by/grouped aggregation",
+        "keyed and ordered joins",
+        "reference semantics and in-place updates",
+        "secondary indices",
+        "fread/fwrite",
+        "list columns",
+        "NA and type coercion"
+      ],
+      "risks": [
+        "R copy-on-modify and reference mutation semantics must be modelled explicitly",
+        "High-performance native implementation is not a requirement to reproduce internals"
+      ],
+      "sources": [
+        "https://cran.r-project.org/web/packages/data.table/index.html",
+        "https://r-datatable.com/"
+      ]
+    },
+    {
+      "id": "r-sf",
+      "name": "sf",
+      "category": "r-geospatial-vector",
+      "baseline": "1.1-4 (CRAN listing accessed 2027-01-01)",
+      "languages": [
+        "R"
+      ],
+      "platforms": [
+        "R runtime",
+        "GDAL",
+        "GEOS",
+        "PROJ",
+        "s2"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "sf/sfc/sfg public classes and geometry list columns",
+        "simple-features geometry types and dimensions",
+        "CRS metadata and transformations",
+        "GEOS planar operations",
+        "s2 ellipsoidal operations",
+        "GDAL vector IO",
+        "WKB/WKT serialization",
+        "spatial joins and predicates"
+      ],
+      "risks": [
+        "R S3/S4 dispatch and list-column conventions are language-specific",
+        "GEOS planar versus s2 geodetic behavior must not be conflated"
+      ],
+      "sources": [
+        "https://r-spatial.github.io/sf/",
+        "https://cran.r-project.org/web/packages/sf/"
+      ]
+    },
+    {
+      "id": "r-terra",
+      "name": "terra",
+      "category": "r-geospatial-raster-vector",
+      "baseline": "1.9-67 (CRAN listing accessed 2027-01-01)",
+      "languages": [
+        "R",
+        "C++"
+      ],
+      "platforms": [
+        "R runtime",
+        "GDAL",
+        "GEOS",
+        "PROJ"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "SpatRaster and SpatVector",
+        "raster/vector IO and metadata",
+        "cell extraction and replacement",
+        "raster algebra and focal operations",
+        "zonal/global/local analysis",
+        "resampling and reprojection",
+        "large-file and chunked processing",
+        "model prediction and interpolation"
+      ],
+      "risks": [
+        "Raster block processing and external-file lifetimes are observable workflow concerns",
+        "Native dependencies and licensing need target-specific review"
+      ],
+      "sources": [
+        "https://rspatial.github.io/terra/",
+        "https://cran.r-project.org/web/packages/terra/"
+      ]
+    },
+    {
+      "id": "onnx",
+      "name": "ONNX",
+      "category": "ml-model-interchange-format",
+      "baseline": "Pin ONNX IR/opset version per fixture suite",
+      "languages": [
+        "Multi-language"
+      ],
+      "platforms": [
+        "model files",
+        "runtime-neutral"
+      ],
+      "priority": "candidate-high",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "IR and opset versioning",
+        "graph/node/value/tensor representation",
+        "type and shape metadata",
+        "operator schemas and domains",
+        "external tensor data",
+        "model metadata",
+        "validation and serialization"
+      ],
+      "risks": [
+        "Format compatibility does not imply every runtime implements every operator or opset",
+        "Model graph semantics and runtime execution behavior must be tested separately"
+      ],
+      "sources": [
+        "https://onnx.ai/",
+        "https://github.com/onnx/onnx/blob/main/docs/IR.md"
+      ]
+    },
+    {
+      "id": "onnx-runtime",
+      "name": "ONNX Runtime",
+      "category": "ml-inference-runtime",
+      "baseline": "TBD: pin runtime release and execution-provider matrix",
+      "languages": [
+        "C",
+        "C++",
+        "C#",
+        "Java",
+        "JavaScript",
+        "Python"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "Android",
+        "iOS",
+        "browser",
+        "CPU",
+        "GPU",
+        "edge accelerators"
+      ],
+      "priority": "candidate-high",
+      "status": "interoperability-planned",
+      "existing_refs": [],
+      "families": [
+        "session creation and model loading",
+        "input/output metadata and tensor values",
+        "operator/opset support",
+        "graph optimization and partitioning",
+        "execution-provider capability negotiation",
+        "provider priority and fallback",
+        "memory allocator and tensor residency",
+        "async execution and synchronization",
+        "language binding parity",
+        "serialization and custom operators"
+      ],
+      "risks": [
+        "Execution-provider coverage is build/runtime/device dependent",
+        "Partitioning may create heterogeneous execution and transfers; fallback must be observable",
+        "Inference runtime compatibility is not full training-framework compatibility"
+      ],
+      "sources": [
+        "https://onnxruntime.ai/docs/",
+        "https://onnxruntime.ai/docs/execution-providers/",
+        "https://onnxruntime.ai/docs/reference/high-level-design.html"
+      ]
     }
   ],
   "status_vocabulary": [
@@ -487,5 +713,27 @@
     "unsupported",
     "superseded"
   ],
-  "note": "Candidates only; not approved top-five/top-ten rankings."
+  "note": "Candidates only; not approved top-five/top-ten rankings. API libraries, standards/formats, runtimes, databases/services and build/deployment infrastructure are distinct target kinds. Popularity measures remain separate and uncombined.",
+  "target_kinds": [
+    {
+      "id": "library-api",
+      "description": "Public library/framework API and observable workflows."
+    },
+    {
+      "id": "standard-format",
+      "description": "Language-neutral data/model format or interchange standard."
+    },
+    {
+      "id": "runtime",
+      "description": "Execution runtime, host platform or provider API."
+    },
+    {
+      "id": "database-service",
+      "description": "Database or externally deployed service contract."
+    },
+    {
+      "id": "build-deployment-infrastructure",
+      "description": "Build, package, binary distribution or deployment infrastructure; inventoried separately from API compatibility targets."
+    }
+  ]
 }
