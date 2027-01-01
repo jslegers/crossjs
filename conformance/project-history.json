@@ -168,6 +168,17 @@
       "audits": 10,
       "note": "The audit catalog records audit scope and does-not-prove boundaries; it is a key source for the research methodology.",
       "snapshot": "conformance/history/audit-catalog-snapshot-2027-01-01.json"
+    },
+    "pull_request_category_incidence": {
+      "runtime/Node": 72,
+      "Web platform": 29,
+      "ECMAScript/standards": 24,
+      "data/compute/ML": 35,
+      "geospatial/spatial": 5,
+      "audits/docs/architecture": 28,
+      "vendor/dependencies": 29,
+      "types/quality/CI": 45,
+      "note": "Categories are keyword-based and overlapping; they are descriptive discovery aids, not mutually exclusive classification or quality scores."
     }
   },
   "interpretation_policy": {
@@ -189,7 +200,9 @@
         "initial repository bootstrap",
         "package and module structure",
         "language/runtime compatibility",
-        "build and test foundations"
+        "build and test foundations",
+        "Undici/Fetch behavioral coverage and restoration of Node runtime coverage baselines",
+        "Node 18/20/22/24 and browser-matrix CI stabilization"
       ],
       "status": "needs-commit-level thematic review"
     },
@@ -356,5 +369,19 @@
     "Map every significant decision to source commits, PRs, tests, audit outputs and successor decisions.",
     "Distinguish maintainers' explicit instructions from agent-generated proposals and implementation-derived decisions.",
     "Establish a repeatable update process for new commits, PRs, comments, audits and generated documentation."
-  ]
+  ],
+  "initial_architecture_audit_observation": {
+    "source": "PR #197 description and architecture-layer-audit artifact",
+    "source_commit": "3f0d5980c9364de22ceeb82470a0ed8c549d0aff",
+    "metrics": {
+      "runtime_native_source_files": 903,
+      "provisionally_classified": 493,
+      "unclassified": 406,
+      "vendor_provenance_review_files": 242,
+      "upward_edges_among_classified": 0
+    },
+    "interpretation": "Not an architecture-compliance claim. The legacy util component remained unclassified, so zero detected upward edges applies only to currently classified modules.",
+    "artifact": "https://github.com/jslegers/crossjs/actions/runs/53167996924/artifacts/18413600102",
+    "status": "initial report-only baseline; exact current-head rerun required"
+  }
 }
