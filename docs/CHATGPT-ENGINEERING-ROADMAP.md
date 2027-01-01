@@ -234,3 +234,9 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 - Added the missing `NDArray.reverse(axis?: number): NDArray` declaration for the existing negative-stride view operation.
 - Added a positive TypeScript contract fixture. Existing runtime tests already exercise reverse views and storage sharing.
 - No runtime behavior changed. Exact-head TypeScript/CI verification is pending.
+
+### Spatial TypeScript signature audit — F-ARCH-026
+
+- Added the missing generic `PackedRTree.kNearest(x, y, k, maxDistance?)` declaration and a positive TypeScript fixture.
+- Existing runtime tests already validate k-nearest ordering and edge cases for ESM and CommonJS.
+- No runtime change; exact-head TypeScript/CI verification is pending.
