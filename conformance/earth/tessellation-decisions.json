@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "EARTH-TESSELLATION-CONTRACTS-001",
+  "status": "draft",
+  "decisions": [
+    {
+      "id": "TESS-001",
+      "decision": "Tessellation returns backend-neutral typed mesh data and allocates no renderer resources.",
+      "why": "Geometry conversion must remain usable without a graphics API."
+    },
+    {
+      "id": "TESS-002",
+      "decision": "Ring roles and an explicit fill rule determine the filled region; input winding is not assumed normalized.",
+      "why": "Construction preserves source winding and must not infer polygon role from it."
+    },
+    {
+      "id": "TESS-003",
+      "decision": "Tessellation succeeds atomically or returns structured failure without partial mesh output.",
+      "why": "Partial geometry must not be mistaken for a complete surface."
+    },
+    {
+      "id": "TESS-004",
+      "decision": "Position precision, output dimension, index width and degeneracy policy are explicit.",
+      "why": "These choices affect correctness and downstream interoperability."
+    },
+    {
+      "id": "TESS-005",
+      "decision": "Identical inputs and options produce deterministic mesh ordering within the contract version.",
+      "why": "Stable output supports reproducible tests and caching."
+    }
+  ],
+  "acceptanceTests": [
+    "holes preserve declared fill semantics",
+    "winding does not determine ring role",
+    "indices are in range and triangle counts are consistent",
+    "repeated calls are deterministic",
+    "degeneracy follows explicit policy",
+    "limits and cancellation fail atomically",
+    "index-width overflow is rejected or automatically widened",
+    "source geometry is not mutated",
+    "output CRS, dimension and precision match options",
+    "unsupported members fail atomically"
+  ],
+  "openQuestions": [
+    "GeometryCollection output merge policy.",
+    "Numerical robustness for near-collinear vertices.",
+    "Cross-version determinism guarantee.",
+    "Policy for holes touching exterior rings."
+  ],
+  "artifacts": {
+    "markdown": "docs/EARTH-TESSELLATION-CONTRACTS.md",
+    "typescript": "conformance/earth/tessellation-contracts.d.ts",
+    "decisions": "conformance/earth/tessellation-decisions.json"
+  }
+}
