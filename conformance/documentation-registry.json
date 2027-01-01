@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:20:00.000Z",
+  "updated_at": "2027-01-01T19:45:17.194Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -698,6 +698,28 @@
       ],
       "status": "human_authored_summary",
       "update_trigger": "Every physics domain contract, solver taxonomy, target profile, license/provenance finding or milestone change."
+    },
+    {
+      "id": "DOC-ECO-CONTRACT-001",
+      "title": "Ecosystem compatibility contract and adoption roadmap",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "conformance/ecosystem-compatibility-contract.json",
+        "conformance/ecosystem-contract-roadmap.json"
+      ],
+      "output_paths": [
+        "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md",
+        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage",
+        "Documentation architecture integrity workflow",
+        "JSON parse and contract/roadmap consistency checks"
+      ],
+      "update_trigger": "Every change to ecosystem compatibility claim vocabulary, evidence requirements, architecture ownership, implementation/reuse policy, adoption sequencing or full source-draft review disposition.",
+      "notes": "Proposed first-draft contract and roadmap derived from drafts/session-33a1e866/ecosystem-contract on main. This entry does not assert upstream compatibility or approve source reuse."
     }
   ],
   "known_gaps": [
