@@ -9,34 +9,37 @@ export function createSerialWriteQueue(write) {
   if (typeof write !== 'function') throw new TypeError('write must be a function');
 
   let tail = Promise.resolve();
-  let writes = [];
+  let sequence = 0;
   let acknowledged = 0;
   let activeFlushes = 0;
+  let failures = [];
 
   const enqueue = snapshot => {
+    const writeSequence = ++sequence;
     const operation = tail.then(() => write(snapshot));
-    // Keep the chain usable after a failed write; the individual operation
-    // remains rejected and is observed by every flush barrier that includes it.
-    tail = operation.catch(() => undefined);
-    writes.push(operation);
+    // Keep the chain usable after failure, while retaining only failures that
+    // have not yet been acknowledged by a completed flush barrier.
+    tail = operation.catch(error => {
+      failures.push({ sequence: writeSequence, error });
+    });
   };
 
   const flush = async () => {
-    const end = writes.length;
-    const batch = writes.slice(acknowledged, end);
+    const target = sequence;
+    const pending = tail;
+    const start = acknowledged;
     activeFlushes += 1;
     try {
-      const results = await Promise.allSettled(batch);
-      acknowledged = Math.max(acknowledged, end);
-      const failure = results.find(result => result.status === 'rejected');
-      if (failure) throw failure.reason;
+      await pending;
+      const failure = failures.find(item => item.sequence > start && item.sequence <= target);
+      acknowledged = Math.max(acknowledged, target);
+      if (failure) throw failure.error;
     } finally {
       activeFlushes -= 1;
-      // Concurrent flushes each retain their own snapshot. Compact the shared
-      // queue only after the last in-flight barrier has observed its results.
-      if (activeFlushes === 0 && acknowledged > 0) {
-        writes = writes.slice(acknowledged);
-        acknowledged = 0;
+      // Concurrent barriers each inspect their own sequence range. Retain the
+      // failure log until all in-flight barriers have observed their results.
+      if (activeFlushes === 0) {
+        failures = failures.filter(item => item.sequence > acknowledged);
       }
     }
   };
