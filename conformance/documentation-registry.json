@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:20:00.000Z",
+  "updated_at": "2027-01-01T18:35:00.000Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -592,7 +592,11 @@
         "test/scripts/scientific-computing-audit.test.cjs",
         "docs/DATA-001-DTYPE-AUDIT.md",
         "docs/DATA-002-SHAPE-INDEXING-AUDIT.md",
-        "package.json"
+        "package.json",
+        "src/util/array.cjs",
+        "src/util/array.mjs",
+        "test/util/array-ml-dojo.test.mjs",
+        "test/util/array-es-implementations.test.mjs"
       ],
       "output_paths": [
         "conformance/sci-001-scientific-computing-audit.json",
