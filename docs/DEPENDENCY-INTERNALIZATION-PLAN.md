@@ -115,3 +115,5 @@ This is intentionally report-only. The source scan detects literal path referenc
 ### Validation status
 
 The new focused suite is wired into `test:vendor`; its result must be taken from CI on the exact current PR head. No production source, peer dependency, package allowlist, native binary or public API has been changed by this first draft.
+
+The report-only validator intentionally permits staging-only `vendored-npm` records to omit `usedBy`; it normalizes those records to an empty consumer list. This distinction is important: absence of a runtime consumer is meaningful only when the record is explicitly classified as staging and still carries its package name, version, upstream and license provenance.
