@@ -1,6 +1,8 @@
 import {
   NDArray, NDArrayNestedArray, NumericStorage, Column, TableColumn, TableIndex, Table, Series,
-  canCastNumericDType, parseCSV, readBytes
+  canCastNumericDType, parseCSV, readBytes,
+  Option, Result, Variant, ByteSpan, BitSet, Range, Slice, Interval,
+  checkedAdd, enumerate, zipIterables
 } from '../../types/util';
 import { createProjection, createTransformPipeline, geodeticToGeocentric } from '../../types/util-geodesy';
 import { Quadtree, RTree, PackedRTree } from '../../types/util-spatial';
@@ -58,4 +60,14 @@ NumericStorage.allocate(2, { ownership: 'unowned' });
 // @ts-expect-error arithmetic index labels must be declared label types
 new TableIndex([Symbol('not-a-supported-index-label')]);
 
-void [reversedArray, nestedArray, transposed, gathered, storage, readonlyStorage, transfer, transferReadonly, transferred, aligned, selected, labelColumn, labelValue, booleanValue, exactValue, heterogeneousRows, slicedLabels, heterogeneous, castAllowed, rows, bytes, projected, pipelineStepResult, xyz, quad, tree, packed, packedNearest, fs, normalized];
+const maybe: Option<number> = Option.some(3);
+const checked: Result<number, RangeError> = checkedAdd(1, 2, 'int8');
+const tagged: Variant<'point', number> = Variant.of('point', 2);
+const span: ByteSpan = ByteSpan.from(new Uint8Array([1, 2]));
+const bits: BitSet = BitSet.allocate(3).set(1);
+const range: Range = new Range(0, 3);
+const slice = new Slice(null, null, -1).normalize(3);
+const interval: Interval = new Interval(0, 1, { closed: 'left' });
+const indexed: IterableIterator<[number, string]> = enumerate(['x']);
+const zipped: IterableIterator<[number, string]> = zipIterables([1], ['x']);
+void [maybe, checked, tagged, span, bits, range, slice, interval, indexed, zipped, reversedArray, nestedArray, transposed, gathered, storage, readonlyStorage, transfer, transferReadonly, transferred, aligned, selected, labelColumn, labelValue, booleanValue, exactValue, heterogeneousRows, slicedLabels, heterogeneous, castAllowed, rows, bytes, projected, pipelineStepResult, xyz, quad, tree, packed, packedNearest, fs, normalized];
