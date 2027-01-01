@@ -23,7 +23,13 @@ The snapshot spans 2026-12-29T00:55:47Z to 2027-01-01T16:20:57Z. Git author meta
 
 This is a snapshot, not yet a complete archive of every branch, tag, release, issue discussion or PR review.
 
-## 2. Historical evolution
+## 2. Commit-message analysis
+
+The captured history has 4328 unique commit records. Subject prefixes: other=416, docs=991, chore=59, fix=547, test=667, perf=17, build=402, feat=610, types=160, ci=90, refactor=127, roadmap=5, audit=4, merge=7, revert=1, conformance=1, rebase=14, bench=8, vendor=71, compat=2, api=1, meta=2, web=106, deps=4, webgpu=6, undici=1, examples=1, report=8. Keyword incidence (non-exclusive): docs=1058, test=831, fix=680, feat=788, build=450, audit=125, architecture=53, roadmap=71, strategy=27, contract=141, traceability=63, quality=44, research=13, vendor=246, compatibility=348, node=821, web=429, data=212, numpy=23, pandas=21, arrow=77, geospatial=16, benchmark=7, typescript=83, ecmascript=41, buffer=72, series=56, tensor=93, runtime=274, coverage=135. These are descriptive counts, not measures of engineering value or authorship. Recorded Git identities: John Slegers=4327, github-actions[bot]=1. The repeated Git author identity does not establish who actually authored each change.
+
+The existing decision log contains 26 records (proposed=15, trial=10, accepted=1), while the audit catalog contains 10 registered audits. The historical synthesis registry is additive and does not silently replace those existing records.
+
+## 3. Historical evolution
 
 ### PHASE-01 — Initial repository and compatibility foundations
 
@@ -134,7 +140,7 @@ This is a snapshot, not yet a complete archive of every branch, tag, release, is
 **Evidence:** PR #197, conformance/architecture-migration-plan.json.  
 **Status:** active draft; no production migration claim.
 
-## 3. Architectural design choices
+## 4. Architectural design choices
 
 ### HIST-DEC-001 — Observable compatibility with implementation independence
 
@@ -334,19 +340,19 @@ This is a snapshot, not yet a complete archive of every branch, tag, release, is
 
 **Consequences.** Agents inspect current head and registry before writing. Claims must be renewed and released or completed. No force updates or unverified success claims.
 
-### HIST-DEC-015 — Six-layer implementation architecture migration
+### HIST-DEC-015 — Normative six-layer logical architecture; incremental physical migration
 
-**Status:** under-review. **Attribution:** agent-proposed.
+**Status:** adopted. **Attribution:** maintainer-explicit.
 
-**Decision.** Migrate the legacy four-directory source layout towards a six-layer architecture: L0 environment/providers, L1 compatibility, a layerless shared root, L2 foundation, L3 domain engines, L4 interoperability and L5 ecosystem compatibility.
+**Decision.** Adopt the six-layer env → compat → foundation → domain → interoperability → ecosystems logical architecture plus a layerless shared root. The physical source-tree migration remains incremental and evidence-gated.
 
-**Motivation.** Separate host mechanics, language/platform compatibility, domain-neutral primitives, canonical domain semantics, format/service adapters and ecosystem-specific compatibility while preserving public facades.
+**Motivation.** Provide coherent responsibility and dependency boundaries for all roadmap work while avoiding premature source relocation or public API changes.
 
 **Alternatives.** Retain legacy four-directory layout; Physically reorganize without semantic ownership changes; Incremental evidence-led migration with report-only boundary auditing and facade preservation
 
-**Evidence.** pull-request: PR #197 — Draft migration plan and report-only auditor; no production migration or API change claimed. repository-file: conformance/architecture-migration-plan.json — Fourteen milestones with dependencies and exit criteria.
+**Evidence.** pull-request: PR #197 — Draft migration plan and report-only auditor; no production migration or API change claimed. repository-file: conformance/architecture-migration-plan.json — Fourteen milestones with dependencies and exit criteria. accepted-decision: docs/DECISION-LOG.json#DEC-ARCH-001 — The current decision log explicitly marks the six-layer logical architecture and AI-first research mission accepted.
 
-**Consequences.** Do not claim migration complete while modules remain unclassified. Preserve public exports and declarations through facades. Architecture enforcement should ratchet only after classification and evidence improve.
+**Consequences.** Do not claim migration complete while modules remain unclassified. Preserve public exports and declarations through facades. Architecture enforcement should ratchet only after classification and evidence improve. Distinguish adoption of the logical architecture from completion of physical source migration.
 
 ### HIST-DEC-016 — Research AI-first development as a measurable engineering discipline
 
@@ -362,7 +368,7 @@ This is a snapshot, not yet a complete archive of every branch, tag, release, is
 
 **Consequences.** Record baselines and limitations before claiming process improvements. Keep humans in control of consequential public promises, merge/release and external side effects. Prefer durable repository artifacts over chat-only context.
 
-## 4. Selected pull-request milestones
+## 5. Selected pull-request milestones
 
 | PR | Title | State | Head branch | Changed files |
 | [#1](https://github.com/jslegers/crossjs/pull/1) | Restore vendored Undici coverage and add behavioural tests | merged | fix/node22-coverage-vendor-exclusion |  |
@@ -501,7 +507,7 @@ This is a snapshot, not yet a complete archive of every branch, tag, release, is
 | [#196](https://github.com/jslegers/crossjs/pull/196) | docs: establish ecosystem-driven compatibility strategy | merged | dev/architecture-audit-quality |  |
 | [#197](https://github.com/jslegers/crossjs/pull/197) | Draft: layered architecture migration and AI-first delivery protocol | open | dev/architecture-audit-quality |  |
 
-## 5. AI-first development as a research program
+## 6. AI-first development as a research program
 
 CrossJS treats highly automated ChatGPT-first development through GitHub as a research objective. The hypothesis is that repository-native context, bounded work claims, deterministic tests, independent verification and durable evidence can reduce routine human intervention while preserving engineering quality. This is not a claim that the workflow is already fully autonomous or proven superior.
 
@@ -515,11 +521,11 @@ CrossJS treats highly automated ChatGPT-first development through GitHub as a re
 
 Candidate metrics include verified throughput, cycle time, human interventions, tool friction, collision rate, escaped defects, verification completeness, rework and evidence quality. No measured baseline is yet claimed.
 
-## 6. Current architecture transition
+## 7. Current architecture transition
 
-The four-layer architecture (data/memory, numerical compute, ML interoperability and domain adapters) was a major consolidation step, not an eternal constraint. The current draft migration proposes a more explicit layered model separating environment/providers, compatibility, shared root, foundation, domain engines, interoperability and ecosystem compatibility. The migration remains draft/in-progress. Its report-only auditor and provisional classifications must not be interpreted as proof of compliance. See conformance/architecture-migration-plan.json and PR #197.
+The four-layer architecture (data/memory, numerical compute, ML interoperability and domain adapters) was a major consolidation step, not an eternal constraint. The six-layer env → compat → foundation → domain → interoperability → ecosystems logical architecture plus a layerless shared root is now accepted in DEC-ARCH-001. The physical source-tree migration remains incremental and evidence-gated; the current PR #197 is a draft migration plan, not proof that source relocation is complete. Its report-only auditor and provisional classifications must not be interpreted as proof of compliance.
 
-## 7. Research limitations and confidence
+## 8. Research limitations and confidence
 
 - The commit archive is complete for the captured main snapshot (4,328 records), but not for all branches, tags or commits created after capture.
 - All 197 PR descriptions are archived; complete discussion timelines are currently captured only for selected PRs #196, #195, #193, #155 and #197.
@@ -528,11 +534,11 @@ The four-layer architecture (data/memory, numerical compute, ML interoperability
 - Git identity does not establish whether an AI agent or a human authored a commit.
 - CI success is evidence only for the exact commit, workflow and checks actually run; skipped and continue-on-error checks are not equivalent to passes.
 
-## 8. Repository reset preservation checklist
+## 9. Repository reset preservation checklist
 
 Before deleting or replacing the repository, verify that the archive includes every relevant branch and tag; full commit messages and parent relationships; PR descriptions, reviews, inline comments and issue comments; releases and tags; decision histories and status transitions; audit outputs and CI evidence; and external references needed to interpret decisions. Verify counts, unique identifiers, checksums and cross-references. The present snapshot is a strong first draft but is **not yet sufficient to certify a complete repository deletion**.
 
-## 9. Next research work
+## 10. Next research work
 
 1. Finish commit-level thematic and decision mapping across all 4,328 messages.
 2. Archive branch and tag histories and remaining PR discussions.
