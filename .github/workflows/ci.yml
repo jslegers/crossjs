@@ -172,7 +172,7 @@ jobs:
         if: ${{ matrix.node != '18' }}
         run: node scripts/fetch-webrtc-binaries.cjs --target=linux-x64-glibc
       - run: npm run test:api
-      - run: rm -rf reports/*.json reports/coverage/node-${{ matrix.node }}
+      - run: rm -rf reports/coverage/node-${{ matrix.node }}
       - run: npm run test:bundle
       - name: Full test suite and per-version code coverage
         timeout-minutes: 20
