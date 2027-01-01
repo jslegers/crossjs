@@ -67,7 +67,8 @@
       "validation": [
         "Existing decision-log consistency checks"
       ],
-      "status": "machine_source_manual_markdown_sync"
+      "status": "machine_source_manual_markdown_sync",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-ARCH-001",
@@ -84,7 +85,8 @@
       "validation": [
         "Architecture audit and architecture contract tests"
       ],
-      "status": "human_authored_summary"
+      "status": "human_authored_summary",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-ROADMAP-001",
@@ -101,7 +103,8 @@
       "validation": [
         "Roadmap registry schema and lease-integrity checks"
       ],
-      "status": "machine_registry_with_manual_publications"
+      "status": "machine_registry_with_manual_publications",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-AI-001",
@@ -117,7 +120,8 @@
       "validation": [
         "Research schema, evidence and metric validation"
       ],
-      "status": "machine_source_with_manual_narrative"
+      "status": "machine_source_with_manual_narrative",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-AUDIT-001",
@@ -141,7 +145,8 @@
         "npm run audit:integrity",
         "npm run test:traceability"
       ],
-      "status": "machine_source_manual_markdown_sync"
+      "status": "machine_source_manual_markdown_sync",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-ARCHMIG-001",
@@ -163,7 +168,8 @@
         "Architecture audit workflow",
         "Architecture migration plan validation"
       ],
-      "status": "machine_source_manual_markdown_sync"
+      "status": "machine_source_manual_markdown_sync",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-API-001",
@@ -185,7 +191,8 @@
         "npm run test:api",
         "npm run test:traceability"
       ],
-      "status": "partially_generated_and_audited"
+      "status": "partially_generated_and_audited",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-STANDARDS-001",
@@ -207,7 +214,8 @@
         "npm run test:generated",
         "npm run test:compat"
       ],
-      "status": "generated_and_validated"
+      "status": "generated_and_validated",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-TESTEVIDENCE-001",
@@ -226,7 +234,8 @@
       "validation": [
         "CI workflow result and artifact integrity"
       ],
-      "status": "mixed_machine_and_ci_evidence"
+      "status": "mixed_machine_and_ci_evidence",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-README-001",
@@ -245,7 +254,8 @@
         "Documentation link checks",
         "README architecture cross-reference review"
       ],
-      "status": "human_authored_summary"
+      "status": "human_authored_summary",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-CHANGELOG-001",
@@ -262,7 +272,8 @@
       "validation": [
         "Release validation"
       ],
-      "status": "human_authored_release_record"
+      "status": "human_authored_release_record",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-RESEARCH-INDEX-001",
@@ -279,7 +290,8 @@
       "validation": [
         "Documentation link checks"
       ],
-      "status": "manual_navigation"
+      "status": "manual_navigation",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-GOV-001",
@@ -296,7 +308,8 @@
         "node scripts/docs/generate-documentation-architecture.cjs --check",
         "node --test test/scripts/documentation-architecture.test.cjs"
       ],
-      "status": "generated_and_validated"
+      "status": "generated_and_validated",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-AI-GUIDANCE-001",
@@ -319,7 +332,8 @@
       "validation": [
         "Documentation ownership review",
         "node scripts/docs/documentation-inventory.cjs --check"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-COMPAT-GUIDANCE-001",
@@ -347,7 +361,8 @@
       "validation": [
         "Documentation ownership review",
         "node scripts/docs/documentation-inventory.cjs --check"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-REFERENCE-001",
@@ -381,7 +396,8 @@
       "validation": [
         "Documentation ownership review",
         "node scripts/docs/documentation-inventory.cjs --check"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-ROADMAP-GUIDANCE-001",
@@ -404,7 +420,8 @@
       "validation": [
         "Documentation ownership review",
         "node scripts/docs/documentation-inventory.cjs --check"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-REPOSITORY-GOV-001",
@@ -424,7 +441,8 @@
       "validation": [
         "Documentation ownership review",
         "node scripts/docs/documentation-inventory.cjs --check"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-GIS-001",
@@ -441,7 +459,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-DF-001",
@@ -458,7 +477,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-SCI-001",
@@ -475,7 +495,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-ARCH-CONTRACT-001",
@@ -491,7 +512,8 @@
       "generator": null,
       "validation": [
         "Architecture contract tests"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-GOV-002",
@@ -532,7 +554,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-RAPIDS-001",
@@ -549,7 +572,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-PV-001",
@@ -567,7 +591,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-PHYS-001",
@@ -585,7 +610,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-ECO-CONTRACT-001",
@@ -603,7 +629,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-ECO-POST-001",
@@ -619,7 +646,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-ECO-CONTRACT-REVIEW-001",
@@ -638,7 +666,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-GEN-IMAGE-001",
@@ -656,7 +685,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-MIGRATION-STATUS-001",
@@ -675,7 +705,8 @@
       "generator": null,
       "validation": [
         "Documentation inventory coverage"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-HYPARAM-001",
@@ -694,7 +725,8 @@
       "validation": [
         "Documentation inventory coverage",
         "node scripts/docs/documentation-inventory.cjs --check"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-WEBXR-001",
@@ -713,7 +745,8 @@
       "validation": [
         "Documentation inventory coverage",
         "node scripts/docs/documentation-inventory.cjs --check"
-      ]
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     }
   ],
   "known_gaps": [],
