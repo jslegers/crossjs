@@ -21,7 +21,11 @@ test('confirmed Undici loader remains a visible production-boundary finding', ()
   assert.ok(report.runtime.vendorNodeModulesReferences.some(reference =>
     reference.path === 'src/web/http-adapters.js'
   ));
-  assert.equal(report.runtime.status, 'blocker-candidates-present');
+  assert.equal(report.runtime.status, 'unresolved-loader-targets-present');
+  const undici = report.runtime.vendorNodeModulesReferences.find(reference => reference.path === 'src/web/http-adapters.js');
+  assert.equal(undici.specifier, '../../vendor/node_modules/undici/index.js');
+  assert.equal(undici.targetPath, 'vendor/node_modules/undici/index.js');
+  assert.equal(undici.targetExists, false);
 });
 
 test('already-internalized peer declarations are flagged for review, not silently removed', () => {
