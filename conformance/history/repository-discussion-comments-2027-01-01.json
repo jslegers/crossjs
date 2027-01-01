@@ -29,12 +29,26 @@
           0
         ],
         "last_page_empty": true
-      }
+      },
+      "review_endpoints_checked_for_prs": [
+        35,
+        120,
+        150,
+        153,
+        155,
+        156,
+        195,
+        196,
+        197
+      ],
+      "submitted_reviews_archived": 1,
+      "review_threads_archived": 1
     },
     "limitations": [
       "Issue comments include both ordinary issue and pull-request conversation comments.",
       "Inline review comments are separate from issue comments and are archived independently.",
-      "Submitted pull-request review records and review-thread resolution state require per-PR review inventory; they are not represented by these two global comment endpoints."
+      "Submitted pull-request review records and review-thread resolution state require per-PR review inventory; they are not represented by these two global comment endpoints.",
+      "Review and thread endpoints were checked for the nine PRs with issue comments; only PR #120 returned one submitted review and one unresolved inline thread. The other 188 PRs have not yet been queried for submitted reviews or review-thread state."
     ]
   },
   "issue_comments": [
@@ -8394,6 +8408,102 @@
       "side": "RIGHT",
       "subject_type": "line",
       "is_copilot_code_review": false
+    }
+  ],
+  "pr_review_inventory": [
+    {
+      "pr_number": 35,
+      "issue_comments": 1,
+      "submitted_reviews": 0,
+      "review_threads": 0,
+      "coverage": "review and thread endpoints queried"
+    },
+    {
+      "pr_number": 120,
+      "issue_comments": 1,
+      "submitted_reviews": 1,
+      "review_threads": 1,
+      "coverage": "review and thread endpoints queried"
+    },
+    {
+      "pr_number": 150,
+      "issue_comments": 6,
+      "submitted_reviews": 0,
+      "review_threads": 0,
+      "coverage": "review and thread endpoints queried"
+    },
+    {
+      "pr_number": 153,
+      "issue_comments": 4,
+      "submitted_reviews": 0,
+      "review_threads": 0,
+      "coverage": "review and thread endpoints queried"
+    },
+    {
+      "pr_number": 155,
+      "issue_comments": 10,
+      "submitted_reviews": 0,
+      "review_threads": 0,
+      "coverage": "review and thread endpoints queried"
+    },
+    {
+      "pr_number": 156,
+      "issue_comments": 3,
+      "submitted_reviews": 0,
+      "review_threads": 0,
+      "coverage": "review and thread endpoints queried"
+    },
+    {
+      "pr_number": 195,
+      "issue_comments": 13,
+      "submitted_reviews": 0,
+      "review_threads": 0,
+      "coverage": "review and thread endpoints queried"
+    },
+    {
+      "pr_number": 196,
+      "issue_comments": 25,
+      "submitted_reviews": 0,
+      "review_threads": 0,
+      "coverage": "review and thread endpoints queried"
+    },
+    {
+      "pr_number": 197,
+      "issue_comments": 40,
+      "submitted_reviews": 0,
+      "review_threads": 0,
+      "coverage": "review and thread endpoints queried"
+    }
+  ],
+  "submitted_reviews": [
+    {
+      "id": "PRR_kwDOWlq2IM8AAAABh3cVpg",
+      "state": "APPROVED",
+      "body": "Moves the URLPattern polyfill source from `vendor/` into `src/web/polyfills/urlpattern/` and builds from there. Read from the code only; nothing was run.\n\n**Minor:** `src/web/polyfills/urlpattern/UPSTREAM.md` is the upstream README renamed, so it still says to install and import `urlpattern-polyfill` from npm. Replace it with the upstream version, source URL and local changes.\n\n**Minor:** `.github/workflows/ci.yml:168` still names the step \"Build vendored URLPattern polyfill\".\n\nLens: claims-first",
+      "submitted_at": "2026-12-30T23:13:32Z",
+      "author": "anhkhoi-unity"
+    }
+  ],
+  "review_threads": [
+    {
+      "id": "PRRT_kwDOWlq2IM7KqYns",
+      "is_resolved": false,
+      "is_outdated": false,
+      "head_sha": "cbc228abed58676405d66ddd66cf8303e68a13c6",
+      "path": "scripts/build.cjs",
+      "line": 25,
+      "original_line": 25,
+      "resolved_by": null,
+      "comments": [
+        {
+          "id": "PRRC_kwDOWlq2IM8AAAABMDmZFA",
+          "database_id": 5104048404,
+          "body": "**Minor:** dropping `copyURLPatternRuntime` also drops the URLPattern `LICENSE` from `dist/esm` and `dist/browser`. `copyTree` copies only `.js/.cjs/.mjs/.json`, so the minified MIT code now ships with no notice. Have `copyTree` also copy `LICENSE*` files, or copy `src/web/polyfills/urlpattern/LICENSE*` here.",
+          "created_at": "2026-12-30T23:12:15Z",
+          "updated_at": "2026-12-30T23:13:32Z",
+          "author": "anhkhoi-unity"
+        }
+      ]
     }
   ]
 }
