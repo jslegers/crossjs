@@ -107,3 +107,11 @@ test('includes Earth usage fixtures in the full declaration check', () => {
   const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-typescript-contracts.cjs'), 'utf8');
   assert.match(script, /conformance\/earth\/contracts\.mts/);
 });
+
+
+test('includes Earth discretization declarations in the full type check', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-typescript-contracts.cjs'), 'utf8');
+  assert.match(script, /conformance\/earth\/discretization-contracts\.d\.ts/);
+});
