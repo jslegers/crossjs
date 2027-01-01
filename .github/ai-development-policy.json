@@ -196,5 +196,48 @@
     "output": "short-lived diagnostic artifact and Actions job summary",
     "modifiesRepository": false,
     "treatsLogsAsUntrustedData": true
+  },
+  "autonomy": {
+    "schemaVersion": 1,
+    "level": 2,
+    "levelName": "proactive",
+    "initiative": "proactive",
+    "scope": "bounded",
+    "riskTolerance": "low",
+    "verification": "strict",
+    "selfHealing": true,
+    "maximumAutomaticRepairIterations": 3,
+    "automaticWorkSelection": true,
+    "automaticDependencyUnblocking": true,
+    "reporting": "milestone",
+    "approvalRequiredFor": [
+      "merge",
+      "release",
+      "deployment",
+      "breaking-api-change",
+      "security-policy-change",
+      "repository-administration-or-permission-change",
+      "major-architecture-decision",
+      "irreversible-external-side-effect"
+    ],
+    "nonNegotiableGuardrails": [
+      "one-shared-development-branch-and-one-open-development-pr",
+      "never-weaken-tests-or-quality-gates-to-obtain-a-pass",
+      "never-report-unexecuted-or-incomplete-validation-as-passed",
+      "preserve-unrelated-work-and-record-evidence",
+      "stop-and-escalate-for-consequential-ambiguity-or-unresolved-high-risk"
+    ],
+    "adaptiveReview": {
+      "enabled": true,
+      "cadence": "each-milestone",
+      "evaluate": [
+        "independent-decisions-and-their-evidence",
+        "scope-expansion-and-risk-calibration",
+        "verification-effectiveness",
+        "repair-loop-effectiveness",
+        "whether-permissions-or-thresholds-should-change"
+      ],
+      "policyChangesRequireMaintainerApproval": true
+    }
   }
 }
