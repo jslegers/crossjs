@@ -344,5 +344,85 @@
       "interpretation": "Counts are source/import-edge observations. They are not unique dependency counts or proof of runtime reachability; 17 @cesium/core imports are build-time aliased to local source."
     }
   },
-  "dependencyInternalizationPlan": "docs/DEPENDENCY-INTERNALIZATION-PLAN.md"
+  "dependencyInternalizationPlan": "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
+  "researchMilestones": [
+    {
+      "id": "ENG-CI-001",
+      "title": "RAPIDS-informed reusable CI, dependency-complete gate and artifact provenance",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Reusable workflow boundaries and ownership are documented without replacing the impact planner.",
+        "A stable final gate runs after all mandatory jobs and distinguishes intentional exclusions from unexpected skips.",
+        "A dependency-closure test proves every mandatory job is an ancestor of the gate.",
+        "Cross-PR artifacts are bound to exact source SHA, target, toolchain, ABI and configuration; mismatches are rejected.",
+        "Retries are bounded and limited to transient/idempotent operations; compiler cache keys and trust boundaries are validated.",
+        "Workflow/action refs are immutable reviewed pins; permissions are least privilege; fork secrets and cache poisoning are addressed.",
+        "Exact-head workflow tests and failure-injection tests cover failed, cancelled, skipped and missing jobs."
+      ]
+    },
+    {
+      "id": "ENG-DOC-001",
+      "title": "Multi-language documentation extraction, evidence linking and preview pipeline",
+      "depends_on": [
+        "DOC-GOV-001",
+        "DOC-GOV-003",
+        "ARCH-CONTRACT-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Existing canonical registries/contracts remain authoritative; no competing registry is introduced.",
+        "JS/TS, C/C++, Rust, WASM exports and JSON schemas have defined extractors and normalized metadata contracts.",
+        "Native API generation can be an independently cached artifact consumed by site assembly.",
+        "API and contract pages link to conformance tests and exact evidence.",
+        "Examples are executable or explicitly marked non-executable with platform/runtime requirements.",
+        "Link validation, PR previews, versioned publication and reproducible builds are tested.",
+        "Sphinx or another renderer is a presentation layer, not semantic authority."
+      ]
+    },
+    {
+      "id": "GPU-MEM-001",
+      "title": "RMM-informed provider-neutral memory-resource and execution-lifecycle contracts",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-008",
+        "DATA-003",
+        "ML-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Allocation/resource, pool, alignment, ownership, lifetime, accounting and release contracts are specified.",
+        "Storage location/domain is distinct from execution target/device.",
+        "CPU/JS, SharedArrayBuffer, WASM, WebGPU and optional CUDA provider capabilities are independently described.",
+        "Synchronization, queue/stream ordering, transfer, mapping and failure semantics are explicit.",
+        "No implicit copies, readbacks, synchronization or fallback are permitted unless contractually specified.",
+        "Pure JS baseline works without CUDA or other optional native providers.",
+        "Conformance tests cover lifetime, aliasing, exhaustion, alignment, ordering and provider capability mismatches."
+      ]
+    },
+    {
+      "id": "GPU-ALG-001",
+      "title": "Portable GPU algorithm feasibility: tree inference and image-processing primitives",
+      "depends_on": [
+        "GPU-MEM-001",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011"
+      ],
+      "status": "available",
+      "acceptance": [
+        "First bounded study implements independent tree-inference semantics with JS CPU reference and shared fixtures.",
+        "Model imports, missing-value/default-branch, categorical split, feature ordering, precision, output and version behavior are documented.",
+        "WASM CPU and optional WebGPU implementations pass the same differential conformance suite.",
+        "Benchmarks separate kernel time, transfer/upload, warmup, compilation and end-to-end latency across batch/model sizes.",
+        "GPU is selected only when measured workload/device thresholds justify it; CPU/WASM fallback is always available.",
+        "A separate cuCIM-inspired image-processing feasibility study distinguishes algorithms from codecs/I/O and records format, license and provenance limits.",
+        "No CUDA, proprietary SDK or optional native provider is required for baseline functionality."
+      ]
+    }
+  ]
 }
