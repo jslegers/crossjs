@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:16:00.000Z",
+  "updated_at": "2027-01-01T21:18:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1552,7 +1552,8 @@
         "ARCH-MIG-002",
         "ARCH-MIG-003",
         "ARCH-MIG-004",
-        "ARCH-MIG-012"
+        "ARCH-MIG-012",
+        "ARCH-MIG-015"
       ],
       "scope": "Move validated architecture checks from report-only to warnings and blocking CI with narrow temporary exceptions.",
       "file_scope": [
@@ -1587,7 +1588,8 @@
         "ARCH-MIG-010",
         "ARCH-MIG-011",
         "ARCH-MIG-012",
-        "ARCH-MIG-013"
+        "ARCH-MIG-013",
+        "ARCH-MIG-015"
       ],
       "scope": "Qualify architecture migration for compatibility, correctness, performance, security, licensing, platform support, documentation and maintainability.",
       "file_scope": [
