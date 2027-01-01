@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:49:49.198Z",
+  "generatedAt": "2027-01-01T22:50:25.769Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -21633,19 +21633,21 @@
       "limitations": "Native modules were assigned provisional env provider ownership from source and build-boundary evidence. Per-file dependency closure, native ABI/platform matrix, provenance notices, packaging and fallback behavior remain ARCH-MIG-003 acceptance work."
     },
     "supportingArtifactReview": {
-      "reviewed": 184,
+      "reviewed": 193,
       "roles": {
-        "license-notice": 22,
+        "license-notice": 25,
         "documentation": 48,
         "example": 33,
         "native-build-configuration": 4,
-        "package-or-provenance-metadata": 52,
+        "package-or-provenance-metadata": 55,
         "supporting-data": 2,
         "reference-or-source-fragment": 7,
         "generated-schema-descriptor": 8,
-        "protocol-schema": 8
+        "protocol-schema": 8,
+        "upstream-patch-record": 1,
+        "upstream-build-entrypoint": 2
       },
-      "limitations": "All 184 supporting artifacts now have explicit artifact-role and relationship descriptions. This is not a production-layer assignment; generated-source provenance and license completeness remain validated in their owning component audits."
+      "limitations": "All supporting artifacts have explicit artifact-role and relationship descriptions. This is not a production-layer assignment; generated-source provenance and license completeness remain validated in their owning component audits."
     },
     "ecmascriptCompatReview": {
       "reviewed": 36,
