@@ -347,6 +347,38 @@ test('resolveTestImpact records graph-reverse-edges when a graph is supplied', (
   assert.ok(impact.dependencyRules.includes('numeric-storage-dependants'));
 });
 
+test('graph reverse-edge expansion follows transitive dependants and terminates on cycles', () => {
+  const graph = {
+    reverse: new Map([
+      ['src/util/storage.cjs', new Set(['src/util/column.cjs'])],
+      ['src/util/column.cjs', new Set(['src/util/series.cjs'])],
+      ['src/util/series.cjs', new Set(['src/util/ml/tensor.cjs'])],
+      ['src/util/ml/tensor.cjs', new Set(['src/util/storage.cjs'])]
+    ])
+  };
+  const metadata = {
+    apiTestMap: {
+      'util.column': ['test/util/column.test.mjs'],
+      'util.series': ['test/util/series.test.mjs'],
+      'util.ml.tensor': ['test/util/tensor.test.mjs']
+    },
+    dependencyGraph: graph
+  };
+  const impact = resolveTestImpact('src/util/storage.cjs', [], metadata);
+  assert.deepEqual(impact.dependencyGraphDependants, [
+    'src/util/column.cjs',
+    'src/util/ml/tensor.cjs',
+    'src/util/series.cjs'
+  ]);
+  assert.ok(impact.dependencyRules.includes('graph-reverse-edges'));
+  assert.ok(impact.affectedAreas.includes('util.column'));
+  assert.ok(impact.affectedAreas.includes('util.series'));
+  assert.ok(impact.affectedAreas.includes('util.ml.tensor'));
+  assert.ok(impact.focusedTests.includes('test/util/column.test.mjs'));
+  assert.ok(impact.focusedTests.includes('test/util/series.test.mjs'));
+  assert.ok(impact.focusedTests.includes('test/util/tensor.test.mjs'));
+});
+
 test('buildPlan remains conservative when graph is absent', () => {
   const plan = buildPlan(['src/util/storage.cjs'], { catalog });
   assert.equal(plan.fallback, false);
