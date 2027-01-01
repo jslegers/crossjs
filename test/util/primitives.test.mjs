@@ -77,6 +77,15 @@ test('ByteSpan.slice offsets are relative to the borrowed span view',()=>{
   assert.equal(slice.byteOffset, 3);
   assert.equal(slice.ownership, 'borrowed');
 });
+test('ByteSpan.slice defaults to the span end and keeps the view borrowed',()=>{
+  const bytes = new Uint8Array([0,1,2,3]);
+  const span = p.ByteSpan.from(bytes.subarray(1, 4));
+  const slice = span.slice(1);
+  assert.deepEqual([...slice.toUint8Array()], [2,3]);
+  bytes[2] = 9;
+  assert.equal(slice.toUint8Array()[0], 9);
+  assert.equal(slice.ownership, 'borrowed');
+});
 test('BitSet.clone creates an independent snapshot',()=>{
   const source = p.BitSet.allocate(34).set(1).set(33);
   const clone = source.clone();
