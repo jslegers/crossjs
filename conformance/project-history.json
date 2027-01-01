@@ -385,7 +385,8 @@
     "Recover branch and tag history, including abandoned branches and unmerged work, before repository deletion.",
     "Map every significant decision to source commits, PRs, tests, audit outputs and successor decisions.",
     "Distinguish maintainers' explicit instructions from agent-generated proposals and implementation-derived decisions.",
-    "Establish a repeatable update process for new commits, PRs, comments, audits and generated documentation."
+    "Establish a repeatable update process for new commits, PRs, comments, audits and generated documentation.",
+    "Integrate incremental commit/PR/audit evidence capture and documentation regeneration into the normal every-commit CI lifecycle, with a safe policy for self-referential archival commits."
   ],
   "initial_architecture_audit_observation": {
     "source": "PR #197 description and architecture-layer-audit artifact",
