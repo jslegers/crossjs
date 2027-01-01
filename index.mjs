@@ -37,7 +37,7 @@ import blob from './src/web/polyfills/blob.mjs';
 import formData from './src/web/polyfills/form-data.mjs';
 import * as web from './src/web/index.mjs';
 
-export const version = '1.0.0-rc.21';
+export const version = '0.1.0-0.dev.0';
 
 export const Buffer = BufferCompat;
 export const { Readable, Writable, Duplex, Transform, PassThrough, Stream } = Streams;
