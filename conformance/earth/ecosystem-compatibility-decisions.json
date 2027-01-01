@@ -78,7 +78,7 @@
     "P0": [
       "CRS and transformations",
       "geometry and feature models",
-      "raster and elevation data",
+      "raster, rendered map imagery and elevation data",
       "tile matrices, LOD and streaming",
       "scene tiles, point clouds and mesh payload interoperability",
       "resource metadata, attribution and availability",
@@ -116,7 +116,8 @@
       "point clouds",
       "reality meshes",
       "I3S",
-      "raster and vector data"
+      "raster and vector data",
+      "rendered map imagery"
     ],
     "scopeRule": "Use Fusion to inform portable client-consumable data and streaming contracts; server product operations remain lower priority."
   },
