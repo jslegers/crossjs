@@ -47,13 +47,33 @@
       "id": "REGISTRY-001",
       "decision": "CRS and ellipsoid registries are explicit services with removable registrations.",
       "why": "Avoids hidden global assumptions and enables controlled extension."
+    },
+    {
+      "id": "ELLIPSOID-002",
+      "decision": "Use a discriminated ellipsoid shape with explicit sphere, inverse-flattening and semi-minor-axis variants.",
+      "why": "Optional independent parameters permit ambiguous definitions; a discriminant makes the defining shape unambiguous."
+    },
+    {
+      "id": "TRANSFORM-003",
+      "decision": "Use all-or-error semantics for the initial batch transform contract.",
+      "why": "Callers must not mistake partial output for a complete coordinate transformation."
+    },
+    {
+      "id": "PROJ-002",
+      "decision": "Projection results use stable machine-readable failure codes, with inverse availability exposed as a property.",
+      "why": "Domain failures and unsupported inverse operations must be distinguishable without parsing message text."
+    },
+    {
+      "id": "AXIS-001",
+      "decision": "Validate axis-kind and unit compatibility at CRS construction/registration boundaries.",
+      "why": "A type-level unit vocabulary alone cannot prevent a linear axis from being paired with angular units."
     }
   ],
   "openQuestions": [
     "Choose the ergonomic public coordinate form after type-level and runtime examples.",
     "Choose initial CRS authority subset and dynamic epoch behaviour.",
-    "Decide whether all-or-error is the initial batch transform rule.",
-    "Choose initial projections based on concrete workflows and independently authored acceptance fixtures."
+    "Choose initial projections based on concrete workflows and independently authored acceptance fixtures.",
+    "Choose the canonical typed failure taxonomy for transform and projection operations."
   ],
   "acceptanceTests": [
     "finite ordinate validation",
