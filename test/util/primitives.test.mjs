@@ -113,3 +113,15 @@ test('BitSet.clone creates an independent snapshot',()=>{
   assert.equal(clone.get(33), true);
   assert.equal(clone.count(), 2);
 });
+
+test('ByteSpan.slice clamps both negative and oversized bounds to the full span',()=>{
+  const bytes = new Uint8Array([0,1,2,3]);
+  const span = p.ByteSpan.from(bytes.subarray(1, 3));
+  const slice = span.slice(-20, 20);
+  assert.deepEqual([...slice.toUint8Array()], [1,2]);
+  assert.equal(slice.byteOffset, 1);
+  assert.equal(slice.byteLength, 2);
+  assert.equal(slice.ownership, 'borrowed');
+  bytes[1] = 9;
+  assert.equal(slice.toUint8Array()[0], 9);
+});
