@@ -6,7 +6,7 @@
 
 ## Executive finding
 
-CrossJS has a useful **NDArray and numeric-storage foundation**: typed numeric storage, explicit shape/strides/offsets, views, negative strides, broadcasting, axis reductions and 2D matrix multiplication. It also has small scalar number helpers and secure identifier-generation utilities.
+CrossJS has a useful **NDArray and numeric-storage foundation**: typed numeric storage, explicit shape/strides/offsets, views, negative strides, broadcasting, axis reductions and 2D matrix multiplication. It also has a mixed array utility module with generic algorithms, basic statistics and XY helpers, plus scalar number helpers and secure identifier-generation utilities.
 
 It does not yet have a broad numerical algorithm suite. In particular, the audited source contains no FFT, sparse arrays, signal processing, numerical integration, optimization, general interpolation or linear-algebra decomposition modules. The existing spatial indexes are separately audited in GIS-001 and are not SciPy.spatial compatibility.
 
@@ -54,13 +54,32 @@ NumericStorage has explicit owned/borrowed/shared ownership, readonly state, hos
 
 The existing DATA-001 and DATA-002 audits already document dtype promotion, storage and shape/indexing decisions. This SCI-001 report deliberately builds on those records instead of duplicating them.
 
-## 3. Number and random utilities
+## 3. General array utilities
+
+The public array utility module, src/util/array.cjs with its ESM wrapper, combines three different responsibilities:
+
+- **Generic helpers:** groupBy, zip/zipToObject, first/last, unique, compact, chunkBy, flatten/flatMap, sortBy, select/move/toggle, mapping/filtering and lookup.
+- **Numerical/statistical helpers:** sum, mean, min, max, median, mode, variance, standardDeviation, normed/rescale, sequence generation and XY/covariance helpers.
+- **ECMAScript compatibility algorithms:** Array proposal methods exposed through the internal __polyfillMethods bridge and reused by compatibility installers.
+
+The focused tests cover array/typed-array statistics, normalization, sequence generation, callback behavior, aligned XY helpers, non-mutating Array proposal methods and sparse-array/receiver semantics.
+
+This is a clear mixed-ownership module, not a reason to classify the entire file as shared or domain. The current top-down candidate split is:
+
+- **shared:** pure generic array/iterable helpers with no numerical or domain assumptions.
+- **compat:** ECMAScript Array proposal algorithms and their internal polyfill bridge.
+- **domain:** statistical, normalization and XY/numerical helpers.
+- **public entrypoint:** preserve the existing util/array subpath as a facade over the separated implementations.
+
+The current source has no FFT/Fourier, convolution or spectral transform implementation. The term FFT in the broader implementation inventory needs an exact source path and focused test before it is treated as an implemented capability.
+
+## 4. Number and random utilities
 
 The number module exposes scalar helpers: clamp, inRange, toFloat, toInt, round, lerp, percentage, sum, average, median and randomInt. It is a small general-purpose utility surface, not a statistical computing package. There is no dedicated number-utility test file in the current test tree.
 
 The random module provides secure bytes through Web Crypto or Node crypto, plus customRandom, customAlphabet and nanoid-style identifier generation. This is secure identifier/random-byte behavior, not a NumPy-style seeded numerical PRNG or distribution sampler. There is no dedicated random-utility test file in the current test tree.
 
-## 4. SciPy-family target fit
+## 5. SciPy-family target fit
 
 | Target family | Existing evidence | Missing behavior |
 |---|---|---|
@@ -77,7 +96,7 @@ The random module provides secure bytes through Web Crypto or Node crypto, plus 
 
 This is a strategic inventory, not a ranking. SciPy should remain decomposed into independently scoped submodules with pinned reference versions and differential fixtures. Do not promise suite-wide parity.
 
-## 5. Candidate ownership in the six-layer architecture
+## 6. Candidate ownership in the six-layer architecture
 
 This is a proposed mapping, not permission to move source yet.
 
@@ -90,7 +109,7 @@ This is a proposed mapping, not permission to move source yet.
 
 Storage location and execution target must remain separate: host/shared/device describes where data lives; CPU/WebGPU/provider describes where an operation executes. The current NumericStorage has only host/shared memory domains and should not be retroactively treated as a device tensor abstraction.
 
-## 6. Contract questions before implementation
+## 7. Contract questions before implementation
 
 1. What is the default dtype-promotion contract for each elementwise operation, and when is float64 output intentional?
 2. Should BigInt be supported in NDArray, remain a higher-level ValueColumn type, or be a distinct logical dtype with separate storage?
@@ -102,7 +121,7 @@ Storage location and execution target must remain separate: host/shared/device d
 8. What is the seedable PRNG and reproducibility contract for numerical random generation?
 9. Which SciPy families are selected by actual GIS/ML workloads, and what differential fixtures will define compatibility?
 
-## 7. Recommended migration sequence
+## 8. Recommended migration sequence
 
 1. Preserve the DATA-001 dtype and DATA-002 shape/indexing contracts as prerequisites.
 2. Keep dtype/storage and shape/stride/view primitives in foundation.
@@ -112,10 +131,10 @@ Storage location and execution target must remain separate: host/shared/device d
 6. Keep hardware-specific acceleration in env behind explicit provider/capability contracts and preserve a pure-JavaScript baseline.
 7. Do not relocate source until the top-down contracts and the bottom-up array/tensor/table audits converge.
 
-## Evidence files
+## 9. Evidence files
 
 - [NDArray](../src/util/nd-array.cjs), [dtype registry](../src/util/dtype.cjs), [NumericStorage](../src/util/storage.cjs), [Column](../src/util/column.cjs)
-- [Scalar number utilities](../src/util/number.cjs), [secure random/ID utilities](../src/util/random.cjs)
+- [General array utilities](../src/util/array.cjs), [scalar number utilities](../src/util/number.cjs), [secure random/ID utilities](../src/util/random.cjs)
 - [Public declarations](../types/util.d.ts)
-- [NDArray tests](../test/util/nd-array.test.mjs), [storage/column tests](../test/util/storage-column.test.mjs)
+- [NDArray tests](../test/util/nd-array.test.mjs), [storage/column tests](../test/util/storage-column.test.mjs), [array statistics/XY tests](../test/util/array-ml-dojo.test.mjs), [Array compatibility tests](../test/util/array-es-implementations.test.mjs)
 - [DATA-001 dtype audit](DATA-001-DTYPE-AUDIT.md), [DATA-002 shape/indexing audit](DATA-002-SHAPE-INDEXING-AUDIT.md)
