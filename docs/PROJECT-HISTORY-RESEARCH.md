@@ -6,7 +6,7 @@
 
 ## Abstract
 
-This paper reconstructs the evolution of CrossJS from its repository history, pull-request records, selected review discussions and existing machine-readable audits. It treats CrossJS as both a software library and a research environment for AI-first engineering. The captured baseline contains **4,328 main-branch commits plus 353 development-branch commits (4,681 total)**, **197 pull requests** (185 merged, 1 open at capture), and 48 comments/review records across selected high-value PR discussions. Complete commit messages and PR descriptions are preserved in machine-readable archives so a future repository reset does not erase their contents.
+This paper reconstructs the evolution of CrossJS from its repository history, pull-request records, selected review discussions and existing machine-readable audits. It treats CrossJS as both a software library and a research environment for AI-first engineering. The captured baseline contains **4,328 main-branch commits plus 353 development-branch commits (4,681 total)**, **197 pull requests** (185 merged, 1 open at capture), and 88 comments across selected high-value PR discussions. Complete commit messages and PR descriptions are preserved in machine-readable archives so a future repository reset does not erase their contents.
 
 ## 1. Scope and evidence
 
@@ -19,7 +19,7 @@ The snapshot spans 2026-12-29T00:55:47Z to 2027-01-01T18:36:19Z. The development
 - Complete main baseline commit messages: conformance/history/commit-history-main-001.json, commit-history-main-002.json and commit-history-main-003.json (4328 records).
 - Shared development branch delta: conformance/history/commit-history-dev-after-main-2027-01-01.json (353 additional records after the main baseline).
 - Complete PR descriptions and metadata: conformance/history/pull-request-history.json (197 records).
-- Selected discussions: conformance/history/key-pull-request-discussions.json (48 records across 5 PRs).
+- Selected discussions: conformance/history/key-pull-request-discussions.json (88 records across 5 PRs).
 - Curated synthesis: conformance/project-history.json, conformance/project-decisions.json and conformance/ai-development-research.json.
 - Baseline snapshots of the existing decision log and audit catalog: conformance/history/decision-log-snapshot-2027-01-01.json and conformance/history/audit-catalog-snapshot-2027-01-01.json.
 
