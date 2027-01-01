@@ -1,55 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-test("optional Undici peer adapter caches successful imports", async () => {
+test("deprecated Undici adapter aliases report that external loading is disabled", async () => {
   const adapters = await import("../../src/web/http-adapters.js");
-  let calls = 0;
-  const fake = {
-    fetch() {},
-    WebSocket: class WebSocket {},
-    Request: class Request {},
-    Response: class Response {},
-    Headers: class Headers {},
-    FormData: class FormData {}
-  };
-  const importer = async () => { calls++; return fake; };
-
-  const [first, second] = await Promise.all([
-    adapters.loadExternalUndici(importer),
-    adapters.loadExternalUndici(importer)
-  ]);
-  assert.equal(first, second);
-  assert.equal(first.module, fake);
-  assert.equal(first.source, "optional-undici-peer");
-  assert.equal(calls, 1);
-
-  const fetchApi = await adapters.getExternalUndiciFetch(importer);
-  assert.equal(fetchApi.source, "optional-undici-peer");
-  assert.equal(typeof fetchApi.fetch, "function");
-  assert.equal(fetchApi.Request, fake.Request);
-  assert.equal(fetchApi.FormData, fake.FormData);
-
-  const websocketApi = await adapters.getExternalUndiciWebSocket(importer);
-  assert.equal(websocketApi.WebSocket, fake.WebSocket);
-  adapters.resetExternalUndiciCache(importer);
-});
-
-test("optional Undici peer adapter retries failed imports and validates exports", async () => {
-  const adapters = await import("../../src/web/http-adapters.js");
-  let attempts = 0;
-  const importer = async () => {
-    attempts++;
-    if (attempts === 1) throw new Error("not installed");
-    return { fetch() {} };
-  };
-
-  const failed = await adapters.loadExternalUndici(importer);
-  assert.equal(failed.module, null);
-  assert.match(failed.error, /not installed/);
-  const succeeded = await adapters.loadExternalUndici(importer);
-  assert.equal(succeeded.source, "optional-undici-peer");
-  await assert.rejects(adapters.getExternalUndiciWebSocket(importer), /WebSocket/);
-  adapters.resetExternalUndiciCache(importer);
+  const result = await adapters.loadExternalUndici();
+  assert.equal(result.module, null);
+  assert.equal(result.source, null);
+  assert.match(result.error, /external Undici loading is disabled/i);
+  await assert.rejects(adapters.getExternalUndiciFetch(), /external Undici loading is disabled/i);
+  await assert.rejects(adapters.getExternalUndiciWebSocket(), /external Undici loading is disabled/i);
+  assert.equal(adapters.resetExternalUndiciCache(), undefined);
 });
 
 test("HTTP resolver prefers host Fetch without loading an external transport", async () => {
@@ -147,14 +107,9 @@ test("EventSource decodes streamed UTF-8 across chunk and CRLF boundaries", asyn
   assert.equal(source.readyState, 2);
 });
 
-test("default Undici loader resolves only the declared optional peer and tolerates its absence", async () => {
-  const adapters = await import("../../src/web/http-adapters.js");
-  const result = await adapters.loadExternalUndici();
-  if (result.module) {
-    assert.equal(result.source, "optional-undici-peer");
-    assert.equal(typeof result.module.fetch, "function");
-  } else {
-    assert.match(result.error, /undici/i);
-  }
-  adapters.resetExternalUndiciCache();
+test("HTTP and WebSocket resolvers report missing host-native APIs without external fallback", async () => {
+  const { resolveHttpFetch } = await import("../../src/web/fetch-http.js");
+  const { resolveWebSocket } = await import("../../src/web/websocket.js");
+  await assert.rejects(resolveHttpFetch({}), /host-native Fetch provider/);
+  await assert.rejects(resolveWebSocket({}), /host-native WebSocket provider/);
 });
