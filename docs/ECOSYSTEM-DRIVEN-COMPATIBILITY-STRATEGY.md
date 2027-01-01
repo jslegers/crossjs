@@ -85,6 +85,19 @@ Research languages and environments where they materially affect adoption or int
 
 Include libraries, frameworks, standards, file formats, protocols, databases, runtimes and services. A library may be important as a compatibility target, a source of semantic requirements, an adapter endpoint or an interchange dependency; those roles are not interchangeable.
 
+### 3.1 Target profile boundaries from the current ecosystem review
+
+The machine-readable candidate profiles in [compatibility-targets.json](../conformance/compatibility-targets.json) are research and conformance-planning records, not blanket parity promises or a popularity ranking.
+
+- **Geospatial products remain separate:** LuciadRIA is a browser GIS framework; LuciadFusion is a server-side data-management, conversion and publication platform; LuciadLightspeed is a Java desktop/native GIS SDK; CesiumJS is a globe/3D scene engine. Inventory concrete public workflows and host lifecycles independently before choosing API-subset compatibility, a client/service adapter or format interoperability.
+- **Scientific Python is decomposed:** NumPy remains a high-leverage array contract. SciPy is represented by bounded submodule candidates (spatial, sparse, signal, FFT, interpolation and statistics), not a suite-wide parity commitment. Shapely, Rasterio and xarray have distinct geometry, raster-IO and labeled multidimensional-data workflows.
+- **ML targets are not interchangeable:** PyTorch, TensorFlow, Keras, JAX, scikit-learn, ONNX and ONNX Runtime represent different model-authoring, tensor, preprocessing, interchange and inference contracts. Prefer shared tensor/model interoperability and selected inference/preprocessing slices before considering broad training-framework emulation.
+- **Analytical and visualization targets stay distinct:** pandas/Polars/Arquero/DuckDB differ in eager/lazy/query semantics; OpenLayers, MapLibre GL JS, deck.gl, Turf.js and D3-geo represent different mapping, GPU visualization, geometry utility and spherical projection workflows.
+- **Other language ecosystems initially emphasize boundaries:** Julia, R, Rust, C++ and Java candidates should first inform shared data/geometry/tensor contracts, native providers, format exchange and differential fixtures. Do not promise language-level API clones where ownership, lifetimes, host models or runtime semantics do not translate.
+
+The implementation order is a leverage and verification strategy, not an adoption ranking: establish shared data/geometry contracts and format interoperability; deepen existing JavaScript geospatial targets; add selected GeoPandas/Shapely/Rasterio/xarray and NumPy/SciPy workflows; then qualify ML inference/model interchange and commercial server/desktop GIS profiles against concrete user workflows.
+
+
 ## 4. Ecosystem research protocol
 
 Every target candidate receives a durable evidence record. A target record must include:
