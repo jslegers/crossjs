@@ -89,7 +89,8 @@
         "conformance/architecture-migration-plan.json",
         "conformance/module-architecture.json",
         "conformance/history/decision-log-snapshot-2027-01-01.json",
-        "conformance/history/audit-catalog-snapshot-2027-01-01.json"
+        "conformance/history/audit-catalog-snapshot-2027-01-01.json",
+        "conformance/history/repository-refs-2027-01-01.json"
       ],
       "note": "These artifacts represent different points in the project's evolution. Their current content must be distinguished from historical snapshots and prior states."
     },
@@ -218,6 +219,15 @@
         "first_parent_chain": "verified-contiguous",
         "unique_records": 353
       }
+    },
+    "repository_refs": {
+      "file": "conformance/history/repository-refs-2027-01-01.json",
+      "captured_at": "2027-01-01T18:39:30Z",
+      "branches": 2,
+      "tags": 0,
+      "releases": 0,
+      "complete_for_current_refs": true,
+      "limitation": "Point-in-time inventory only; does not recover deleted refs or prove that no external refs ever existed."
     }
   },
   "interpretation_policy": {
@@ -404,7 +414,7 @@
   "open_research_gaps": [
     "Review every commit message for decisions not represented in PR bodies or current decision logs.",
     "Archive complete discussions and review threads for all PRs, or document a principled selection and completeness boundary.",
-    "Recover branch and tag history, including abandoned branches and unmerged work, before repository deletion.",
+    "Preserve the complete current branch/ref inventory and investigate deleted or abandoned branch/tag history where GitHub exposes it; the captured current-ref inventory contains two branches, zero tags and zero releases.",
     "Map every significant decision to source commits, PRs, tests, audit outputs and successor decisions.",
     "Distinguish maintainers' explicit instructions from agent-generated proposals and implementation-derived decisions.",
     "Establish a repeatable update process for new commits, PRs, comments, audits and generated documentation.",
