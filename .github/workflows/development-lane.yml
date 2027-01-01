@@ -1,7 +1,7 @@
 name: Development lane policy
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, edited]
     branches: [main]
   schedule:
@@ -54,7 +54,7 @@ jobs:
               }
             }
 
-            if (context.eventName === 'pull_request_target') {
+            if (context.eventName === 'pull_request') {
               const current = context.payload.pull_request;
               if (current.base.ref !== base) {
                 violations.push(`This policy only permits PRs targeting ${base}.`);

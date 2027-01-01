@@ -34,7 +34,9 @@ test('interoperability matrix distinguishes adapter kinds from maturity', () => 
     'native-crossjs', 'api-compatible-subset', 'data-format-memory-interoperability',
     'optional-external-runtime-adapter'
   ]);
-  const validMaturity = new Set(['implemented', 'partial', 'experimental', 'planned']);
+  const validMaturity = new Set(['implemented', 'partial', 'experimental', 'planned', 'candidate']);
+  const rapids = inventory.ecosystems.find(target => target.id === 'rapidsai-node');
+  assert.equal(rapids.maturity, 'candidate');
   for (const target of inventory.ecosystems) {
     assert.ok(target.reference.startsWith('http') || target.reference.startsWith('../'));
     assert.ok(validMaturity.has(target.maturity), target.id);

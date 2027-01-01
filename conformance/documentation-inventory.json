@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 215,
-  "owned_count": 200,
+  "candidate_count": 223,
+  "owned_count": 208,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -17,7 +17,8 @@
     {
       "path": ".github/prompts/ci-failure-diagnosis.prompt.yml",
       "owners": [
-        "DOC-AI-GUIDANCE-001"
+        "DOC-AI-GUIDANCE-001",
+        "DOC-REPOSITORY-GOV-001"
       ],
       "disposition": "owned"
     },
@@ -38,6 +39,14 @@
     },
     {
       "path": ".github/workflows/architecture-audit.yml",
+      "owners": [
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/ci-failure-queue.yml",
       "owners": [
         "DOC-TESTEVIDENCE-001",
         "DOC-REPOSITORY-GOV-001"
@@ -193,13 +202,30 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/ci/dependency-complete-gate-policy.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/ci/failure-queue.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/compatibility-targets.json",
       "owners": [
         "DOC-STANDARDS-001",
         "DOC-COMPAT-GUIDANCE-001",
         "DOC-PV-001",
         "DOC-PHYS-001",
-        "DOC-GEN-IMAGE-001"
+        "DOC-GEN-IMAGE-001",
+        "DOC-HYPARAM-001",
+        "DOC-WEBXR-001"
       ],
       "disposition": "owned"
     },
@@ -208,8 +234,7 @@
       "owners": [
         "DOC-ARCH-001",
         "DOC-STANDARDS-001",
-        "DOC-README-001",
-        "DOC-ARCH-CONTRACT-001"
+        "DOC-README-001"
       ],
       "disposition": "owned"
     },
@@ -264,8 +289,7 @@
       "path": "conformance/df-001-dataframe-series-index-audit.json",
       "owners": [
         "DOC-STANDARDS-001",
-        "DOC-DF-001",
-        "DOC-ARCH-CONTRACT-001"
+        "DOC-DF-001"
       ],
       "disposition": "owned"
     },
@@ -340,8 +364,7 @@
       "path": "conformance/gis-001-geometry-crs-audit.json",
       "owners": [
         "DOC-STANDARDS-001",
-        "DOC-GIS-001",
-        "DOC-ARCH-CONTRACT-001"
+        "DOC-GIS-001"
       ],
       "disposition": "owned"
     },
@@ -459,8 +482,7 @@
       "path": "conformance/ml-001-tensor-compute-audit.json",
       "owners": [
         "DOC-AUDIT-001",
-        "DOC-STANDARDS-001",
-        "DOC-ARCH-CONTRACT-001"
+        "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
     },
@@ -468,6 +490,13 @@
       "path": "conformance/module-architecture.json",
       "owners": [
         "DOC-ARCHMIG-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/module-ownership-inventory.json",
+      "owners": [
         "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
@@ -482,8 +511,7 @@
     {
       "path": "conformance/pandas-series-alignment/reference-fixtures.json",
       "owners": [
-        "DOC-STANDARDS-001",
-        "DOC-DF-001"
+        "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
     },
@@ -528,8 +556,7 @@
       "path": "conformance/sci-001-scientific-computing-audit.json",
       "owners": [
         "DOC-STANDARDS-001",
-        "DOC-SCI-001",
-        "DOC-ARCH-CONTRACT-001"
+        "DOC-SCI-001"
       ],
       "disposition": "owned"
     },
@@ -579,6 +606,13 @@
       "path": "conformance/web-platform-inventory.json",
       "owners": [
         "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+      "owners": [
+        "DOC-REPOSITORY-GOV-001"
       ],
       "disposition": "owned"
     },
@@ -699,16 +733,14 @@
     {
       "path": "docs/CONTRACT-DESIGN-PROCEDURE.md",
       "owners": [
-        "DOC-REFERENCE-001",
-        "DOC-ARCH-CONTRACT-001"
+        "DOC-REFERENCE-001"
       ],
       "disposition": "owned"
     },
     {
       "path": "docs/CORE-ARCHITECTURE.md",
       "owners": [
-        "DOC-ARCH-001",
-        "DOC-ARCH-CONTRACT-001"
+        "DOC-ARCH-001"
       ],
       "disposition": "owned"
     },
@@ -722,16 +754,14 @@
     {
       "path": "docs/DATA-001-DTYPE-AUDIT.md",
       "owners": [
-        "DOC-AUDIT-001",
-        "DOC-SCI-001"
+        "DOC-AUDIT-001"
       ],
       "disposition": "owned"
     },
     {
       "path": "docs/DATA-002-SHAPE-INDEXING-AUDIT.md",
       "owners": [
-        "DOC-AUDIT-001",
-        "DOC-SCI-001"
+        "DOC-AUDIT-001"
       ],
       "disposition": "owned"
     },
@@ -846,7 +876,9 @@
       "path": "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
       "owners": [
         "DOC-COMPAT-GUIDANCE-001",
-        "DOC-GEN-IMAGE-001"
+        "DOC-GEN-IMAGE-001",
+        "DOC-HYPARAM-001",
+        "DOC-WEBXR-001"
       ],
       "disposition": "owned"
     },
@@ -854,6 +886,13 @@
       "path": "docs/ECOSYSTEM-RESEARCH-BASELINE.md",
       "owners": [
         "DOC-COMPAT-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
+      "owners": [
+        "DOC-REPOSITORY-GOV-001"
       ],
       "disposition": "owned"
     },
@@ -910,6 +949,13 @@
       "path": "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
       "owners": [
         "DOC-ARCHMIG-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/HYPARAM-ECOSYSTEM-RESEARCH.md",
+      "owners": [
+        "DOC-HYPARAM-001"
       ],
       "disposition": "owned"
     },
@@ -1044,6 +1090,7 @@
       "owners": [
         "DOC-ROADMAP-001",
         "DOC-ROADMAP-GUIDANCE-001",
+        "DOC-REPOSITORY-GOV-001",
         "DOC-PHYS-001",
         "DOC-MIGRATION-STATUS-001"
       ],
@@ -1102,6 +1149,13 @@
       "path": "docs/WEB-PLATFORM-COMPATIBILITY.md",
       "owners": [
         "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/WEBXR-ECOSYSTEM-RESEARCH.md",
+      "owners": [
+        "DOC-WEBXR-001"
       ],
       "disposition": "owned"
     },
@@ -1274,8 +1328,7 @@
       "owners": [
         "DOC-API-001",
         "DOC-REFERENCE-001",
-        "DOC-PROJECT-GUIDES-001",
-        "DOC-GIS-001"
+        "DOC-PROJECT-GUIDES-001"
       ],
       "disposition": "owned"
     },

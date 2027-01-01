@@ -670,6 +670,32 @@
         "Explicit maintainer instruction to keep future adapter support undocumented until approved",
         "Documentation and conformance publication-boundary cleanup on PR #197"
       ]
+    },
+    {
+      "id": "DEC-INTEROP-001",
+      "title": "Keep interoperability profile classifications within a canonical vocabulary",
+      "status": "accepted",
+      "decision": "The interoperability field in ecosystem profiles uses only the canonical classifications native-crossjs, api-compatible-subset, data-format-memory-interoperability and optional-external-runtime-adapter. Profile-specific capabilities and integration contracts remain in focus, criticalBoundaries and testedSurface rather than being added as ad hoc classification values.",
+      "motivation": "A stable classification vocabulary makes maturity independent from interoperability type, keeps matrix validation meaningful and allows detailed ecosystem-specific capabilities to evolve without fragmenting the classification taxonomy.",
+      "alternatives": [
+        "Expand the classification vocabulary with every ecosystem-specific capability label",
+        "Remove detailed capability information from ecosystem profiles",
+        "Normalize profile classifications to the four canonical kinds while preserving capability detail in the descriptive fields"
+      ],
+      "evidence": [
+        "conformance/interoperability-ecosystems.json",
+        "test/util/interoperability-ecosystems.test.mjs",
+        "PR #202 CI run 53204172958: Node test failure identifying non-canonical RAPIDS and pvtsutils interoperability labels"
+      ],
+      "consequences": [
+        "RAPIDS.ai Node is classified as an API-compatible subset, data-format/memory interoperability target and optional external runtime adapter.",
+        "Peculiar Ventures TypeScript Utilities is classified as an API-compatible subset and data-format/memory interoperability target.",
+        "Ecosystem-specific capability detail remains in focus and criticalBoundaries; no maturity state is inferred from classification.",
+        "The candidate maturity state remains valid and is asserted independently by the interoperability matrix test."
+      ],
+      "revisit_when": [
+        "The maintainer approves a new cross-ecosystem interoperability classification with a clear semantic definition and corresponding schema/test update."
+      ]
     }
   ]
 }

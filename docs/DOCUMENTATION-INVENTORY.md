@@ -4,8 +4,8 @@
 
 ## Coverage summary
 
-- Documentation-like artifacts inspected: 215
-- Owned by a registry entry: 200
+- Documentation-like artifacts inspected: 223
+- Owned by a registry entry: 208
 - Explicitly excluded by policy: 15
 - Unowned artifacts: 0
 
@@ -17,21 +17,22 @@
 | DOC-AI-GUIDANCE-001 | 6 |
 | DOC-API-001 | 56 |
 | DOC-ARCH-001 | 2 |
-| DOC-ARCH-CONTRACT-001 | 9 |
+| DOC-ARCH-CONTRACT-001 | 2 |
 | DOC-ARCHMIG-001 | 7 |
 | DOC-AUDIT-001 | 16 |
 | DOC-CHANGELOG-001 | 1 |
 | DOC-COMPAT-GUIDANCE-001 | 44 |
 | DOC-DECISION-001 | 2 |
-| DOC-DF-001 | 3 |
+| DOC-DF-001 | 2 |
 | DOC-ECO-CONTRACT-001 | 4 |
 | DOC-ECO-CONTRACT-REVIEW-001 | 4 |
 | DOC-ECO-POST-001 | 1 |
 | DOC-GEN-IMAGE-001 | 3 |
-| DOC-GIS-001 | 3 |
+| DOC-GIS-001 | 2 |
 | DOC-GOV-001 | 2 |
 | DOC-GOV-002 | 3 |
 | DOC-HIST-001 | 17 |
+| DOC-HYPARAM-001 | 3 |
 | DOC-MIGRATION-STATUS-001 | 5 |
 | DOC-PHYS-001 | 4 |
 | DOC-PROJECT-GUIDES-001 | 56 |
@@ -39,13 +40,14 @@
 | DOC-RAPIDS-001 | 2 |
 | DOC-README-001 | 2 |
 | DOC-REFERENCE-001 | 69 |
-| DOC-REPOSITORY-GOV-001 | 10 |
+| DOC-REPOSITORY-GOV-001 | 16 |
 | DOC-RESEARCH-INDEX-001 | 2 |
 | DOC-ROADMAP-001 | 3 |
 | DOC-ROADMAP-GUIDANCE-001 | 8 |
-| DOC-SCI-001 | 4 |
-| DOC-STANDARDS-001 | 85 |
-| DOC-TESTEVIDENCE-001 | 9 |
+| DOC-SCI-001 | 2 |
+| DOC-STANDARDS-001 | 88 |
+| DOC-TESTEVIDENCE-001 | 10 |
+| DOC-WEBXR-001 | 3 |
 
 ## Explicit exclusions
 

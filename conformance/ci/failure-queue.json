@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "crossjs-ci-failure-queue",
+  "title": "Open CI / test failures for agent pickup",
+  "updated_at": "2027-01-01T21:46:00.000Z",
+  "repository": "jslegers/crossjs",
+  "integration": {
+    "branch": "dev/architecture-audit-quality",
+    "pull_request": 197,
+    "base": "main"
+  },
+  "policy": {
+    "priority": "Agents must inspect this queue before claiming a new roadmap milestone. Open entries with status open or claimed outrank ordinary available work unless the claim protocol records an explicit non-blocking reason.",
+    "pickup_rule": "An available agent may claim at most one open failure at a time by setting status=claimed, owner, session_id, claimed_at and expires_at (TTL 90 minutes), then investigate and repair on the shared development branch.",
+    "resolution_rule": "Set status=resolved only when a new CI run on the shared branch covers the same failing jobs successfully, or when the failure is classified wontfix with maintainer acknowledgment recorded in notes.",
+    "stale_claim": "Claims older than expires_at may be reclaimed by another agent using the same optimistic rules as the roadmap registry."
+  },
+  "status_values": ["open", "claimed", "resolved", "wontfix", "duplicate"],
+  "entries": []
+}

@@ -4,7 +4,7 @@ import {
   Option, Result, Variant, ByteSpan, BitSet, Range, Slice, Interval,
   checkedAdd, enumerate, zipIterables
 } from '../../types/util-root';
-import { NumericStorage, Column, TableColumn, canCastNumericDType } from '../../types/util-foundation';
+import { NumericStorage, Column, TableColumn, canCastNumericDType } from '../../types/util';
 import { createProjection, createTransformPipeline, TransformPipelineStepInput, geodeticToGeocentric } from '../../types/util-geodesy';
 import { Quadtree, RTree, PackedRTree } from '../../types/util-spatial';
 import { PersistentVirtualFS, normalizePath } from '../../types/runtime';

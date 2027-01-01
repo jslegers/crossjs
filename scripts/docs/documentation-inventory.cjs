@@ -65,7 +65,12 @@ function generate(root=ROOT,check=false) {
   for (const [file,content] of [[JSON_OUTPUT,json],[MD_OUTPUT,markdown]]) {
     const target=path.join(root,file);
     if(check) {
-      if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==content) throw new Error('Generated documentation inventory is stale: '+file);
+      const actual=fs.existsSync(target)?fs.readFileSync(target,'utf8'):'';
+      if(actual!==content) {
+        let firstDifference=0;
+        while(firstDifference<actual.length&&firstDifference<content.length&&actual[firstDifference]===content[firstDifference]) firstDifference++;
+        throw new Error('Generated documentation inventory is stale: '+file+' (first difference '+firstDifference+'; actual length '+actual.length+'; expected length '+content.length+'; actual excerpt '+JSON.stringify(actual.slice(Math.max(0,firstDifference-80),firstDifference+160))+'; expected excerpt '+JSON.stringify(content.slice(Math.max(0,firstDifference-80),firstDifference+160))+')');
+      }
     } else {
       fs.mkdirSync(path.dirname(target),{recursive:true});
       fs.writeFileSync(target,content);
