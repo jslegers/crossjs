@@ -302,6 +302,33 @@ test('loadDependencyGraph ignores malformed JSON', () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('loadDependencyGraph rejects incomplete or inconsistent snapshots', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-graph-invalid-'));
+  fs.mkdirSync(path.join(dir, 'reports'));
+  const invalidArtifacts = [
+    {
+      schemaVersion: 1,
+      files: [{ path: 'src/util/storage.cjs' }],
+      edges: [{ from: 'src/util/column.cjs', to: 'src/util/storage.cjs' }],
+      summary: { files: 1, edges: 1 }
+    },
+    {
+      schemaVersion: 1,
+      files: [{ path: 'src/util/storage.cjs' }],
+      edges: [],
+      summary: { files: 0, edges: 0 }
+    }
+  ];
+  for (const artifact of invalidArtifacts) {
+    fs.writeFileSync(path.join(dir, 'reports', 'dependency-graph.json'), JSON.stringify(artifact));
+    assert.equal(loadDependencyGraph(dir), null);
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test('loadDependencyGraph builds reverse edges from a well-formed artifact', () => {
   const fs = require('node:fs');
   const os = require('node:os');
@@ -309,13 +336,19 @@ test('loadDependencyGraph builds reverse edges from a well-formed artifact', () 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-graph-'));
   fs.mkdirSync(path.join(dir, 'reports'));
   const artifact = {
+    schemaVersion: 1,
+    files: [
+      'src/util/column.cjs', 'src/util/table.cjs', 'src/util/storage.cjs',
+      'src/util/dtype.cjs', 'scripts/build.cjs', 'src/util/nd-array.cjs'
+    ].map(path => ({ path })),
     edges: [
       { from: 'src/util/column.cjs', to: 'src/util/storage.cjs' },
       { from: 'src/util/table.cjs', to: 'src/util/storage.cjs' },
       { from: 'src/util/column.cjs', to: 'src/util/dtype.cjs' },
       { from: 'scripts/build.cjs', to: 'src/util/storage.cjs' },
-      { from: 'src/util/nd-array.cjs', to: null }
-    ]
+      { from: 'src/util/nd-array.cjs' }
+    ],
+    summary: { files: 6, edges: 5 }
   };
   fs.writeFileSync(path.join(dir, 'reports', 'dependency-graph.json'), JSON.stringify(artifact));
   const graph = loadDependencyGraph(dir);
