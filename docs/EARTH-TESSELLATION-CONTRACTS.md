@@ -10,7 +10,7 @@ The first contract covers Polygon, MultiPolygon and explicitly supported Geometr
 
 ## Winding and fill rules
 
-Input winding is not assumed to be normalized. Output winding and fill rule (nonzero or even-odd) are explicit options. The selected fill rule determines interior classification. The output primitive is a triangle list, and every index addresses a vertex in the corresponding mesh. Identical input and options produce deterministic output within a contract version.
+Input winding is not assumed to be normalized. Output winding and fill rule (nonzero or even-odd) are explicit options. The selected fill rule determines interior classification. For the nonzero rule, ring orientation is interpreted according to the explicit exterior/hole roles; any orientation adjustment is internal to tessellation and never mutates source geometry. The output primitive is a triangle list, and every index addresses a vertex in the corresponding mesh. Identical input and options produce deterministic output within a contract version.
 
 ## Precision, dimensions and attributes
 
