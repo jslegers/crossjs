@@ -37,6 +37,7 @@ The main-branch baseline contains 1,087 tracked files under `src/`: 43 under `sr
 | ARCH-MIG-012 | Preserve package exports and declarations continuously | Incremental across 005–011 | Existing exports/conditions remain valid or have approved migration; CJS/ESM/browser/Node/worker/type tests pass. |
 | ARCH-MIG-013 | Ratchet architecture/dependency enforcement | 001–004, 012 | Verified layer/shared/cycle/platform/vendor/JS-dependency/provider rules become blocking only after report-only findings and false positives are understood; exceptions narrow, owned and expiring. |
 | ARCH-MIG-014 | Production qualification and closeout | 002–013 | Exact-head tests, compatibility, performance, security, licensing, platform, docs and independent review complete; no unresolved critical/high findings; human and AI agree production-ready. |
+| ARCH-MIG-015 | Post-reconciliation technical remediation and provider qualification | 004 | Resolve outstanding 002/003 findings after ownership reconciliation: JS/vendor loading, package/tarball boundaries, loader/import reachability, native provider provenance/failure semantics and cross-layer defects. Preserve exports and validate focused tests and exact-head CI. |
 
 ### Sequencing
 
@@ -158,3 +159,20 @@ pSEngine is useful as a reference for educational simulation authoring and prese
 | PHYS-001 | Physics domain contracts, solver taxonomy and engine conformance | ARCH-MIG-004, ARCH-MIG-008, ARCH-MIG-009 | Physics is independent L3 domain; units/dimensions, frames, simulation time, state, forces/fields, integration, constraints, collision/contact and solver capabilities are specified; model/render/scheduler/provider boundaries are explicit; Matter.js 2D rigid-body profile and pSEngine reference-only profile are bounded; deterministic pure-JS baselines and numerical fixtures exist; GIS/visualization composition is tested; license conflicts are resolved before any source reuse. |
 
 Do not begin with a wholesale Matter.js port. First agree the physics contracts and target capability tiers, then implement a small independent pure-JS reference core and compare it with Matter.js on a bounded 2D rigid-body suite. Add WASM SIMD/WebGPU/native backends only after correctness, determinism and end-to-end performance have been measured.
+
+
+## ARCH-MIG-015 — post-reconciliation technical remediation
+
+This is a deliberately deferred milestone. It **does not block completion of ARCH-MIG-002, ARCH-MIG-003 or ARCH-MIG-004**. Those milestones must finish the evidence inventories and reconcile ownership first; ARCH-MIG-015 then turns the resulting findings into owned remediation work.
+
+The current findings to carry forward include:
+
+- **Undici:** unresolved/missing loader target in the Web Fetch adapter, with Node-version and fallback behavior requiring an explicit tested contract.
+- **RealDOM:** production loading from vendor staging and its transitive `@webqit/observer` / `@webqit/util` closure; provenance completeness is not production-policy compliance.
+- **Package publication:** `vendor/` is in the package allowlist. Verify a real lifecycle-aware `npm pack --dry-run --json` and consumer install before changing the allowlist; prove required generated/runtime assets remain available.
+- **Reachability:** reconcile computed loaders and external package imports against exports and production entrypoints. Classify every remaining edge as production, build, test, development or unresolved with evidence.
+- **Native/provider qualification:** document and test Dawn/WebGPU, WebRTC, Canvas/Cairo, WebGL/headless-gl, Wasmtime and related providers for source/binary provenance, licenses, integrity, platform/ABI support, optionality, capability detection, missing-provider behavior and fallback semantics.
+- **Cross-layer contracts:** disposition the inventory findings around WASI secure randomness, memory availability during instantiation, clock IDs, filesystem stubs and runtime/declaration signature parity.
+- **Validation independence:** ensure focused vendor/provenance tests run independently of unrelated documentation jobs; regenerate snapshots and retain exact-head evidence.
+
+No source relocation, vendor deletion or behavior change is authorized by this milestone's creation. Each remediation requires an ARCH-MIG-004 ownership decision, a scoped change, regression evidence, and a facade/rollback plan where public behavior is affected. The milestone is a prerequisite for architecture enforcement and production closeout where its findings affect those gates.
