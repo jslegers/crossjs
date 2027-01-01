@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:31:00.000Z",
+  "updated_at": "2027-01-01T02:18:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -435,14 +435,14 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-qa001-20270101-0013",
         "claimed_at": "2027-01-01T00:15:00.000Z",
-        "heartbeat_at": "2027-01-01T00:31:00.000Z",
-        "expires_at": "2027-01-01T02:01:00.000Z",
+        "heartbeat_at": "2027-01-01T02:18:00.000Z",
+        "expires_at": "2027-01-01T03:48:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
       "completion": null,
       "progress": {
-        "summary": "Planner v7 adds conservative focused utility execution and closes docs-only lookalikes. Exact-head planner/replay tests pass 30/30 on 1a774c2; aggregate CI is not yet complete and focused-only execution remains unverified for this cumulative PR diff.",
+        "summary": "Exact-head CI and API accuracy passed on 37ac95886290d080e6d50399646b0d9456c8de1b. Full Node/browser/worker/runtime/Arrow/PyArrow/Transformers matrix ran; focused job correctly skipped because cumulative diff was not eligible. The actual focused-only execution remains to be demonstrated on a test/util-only diff.",
         "findings": [
           "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
@@ -467,12 +467,12 @@
           "docs/TEST-RUN-LEDGER.md",
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "30/30 planner and replay tests PASS on exact head 1a774c2eb251d9a6b271fb23af6f3be5acedc775 in CI run 53061170980. Generated documentation verification passed; API-to-test traceability was still in progress at the time of recording. Aggregate CI is NOT RUN/IN PROGRESS. Independent AI review failed; no successful review was produced.",
+        "verification": "PASS: CI run 53061290527 and API accuracy run 53061290621 on exact head 37ac95886290d080e6d50399646b0d9456c8de1b. CI jobs passed: impact plan, documentation, Node 18/20/22/24, Chromium/Firefox/WebKit/Edge, Cloudflare Worker, runtimes, Apache Arrow, PyArrow, Transformers.js, report and ledger publication. Focused utility matrix skipped by design because changed files include planner/workflow/docs. AI review run 53061290556 failed due policy access denial; no AI review report.",
         "remaining": [
-          "Complete exact-head CI and API accuracy checks for the latest ledger/registry documentation commit.",
-          "Validate a genuine focused-only execution on an isolated test/util-only diff after the baseline is integrated or through a controlled integration scenario.",
-          "Replay historical utility-test-only diffs against exact full-CI baselines before broadening selective execution.",
-          "Integrate GRAPH-001 dependency evidence; unresolved/dynamic edges must retain broad fallback."
+          "Demonstrate the focused-node job on an eligible isolated test/util/*.test.cjs or *.test.mjs-only change; this cumulative PR diff correctly selects the full matrix instead.",
+          "Replay historical utility-test-only diffs against exact full-CI baselines and compare selected jobs with observed test dependencies.",
+          "Integrate GRAPH-001 dependency evidence; unresolved/dynamic edges must retain broad fallback.",
+          "Once focused execution is validated, evaluate other isolated test classes without weakening fail-closed behavior."
         ]
       }
     },
