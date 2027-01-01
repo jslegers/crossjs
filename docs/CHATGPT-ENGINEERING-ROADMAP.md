@@ -245,3 +245,8 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 
 - Corrected `NDArray.toArray()` from `number | number[]` to the recursive `NDArrayNestedArray` contract, matching runtime rank-based nested output.
 - Added a positive TypeScript fixture using a rank-two array. No runtime behavior changed; exact-head CI is pending.
+
+### Geodesy declaration audit — F-ARCH-028
+
+- Added `TransformPipelineStep` to describe the runtime `name`, `forward()` and `inverse()` members exposed by `TransformPipeline.steps`.
+- Added a positive TypeScript fixture invoking a pipeline step. No runtime change; exact-head CI is pending.
