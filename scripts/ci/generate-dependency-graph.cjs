@@ -77,7 +77,7 @@ function packageName(specifier) {
 }
 function resolveRelative(from, specifier, files, packageMetadata = new Map()) {
   if (specifier.startsWith('/')) return { target: null, status: 'root-relative-url', category: 'url' };
-  if (/[?*]|\{[^}]*\}/.test(specifier)) return { target: null, status: 'glob-pattern', pattern: specifier };
+  if (/[*]|\{[^}]*\}/.test(specifier)) return { target: null, status: 'glob-pattern', pattern: specifier };
   const clean = specifier.split(/[?#]/, 1)[0];
   const base = path.posix.normalize(path.posix.join(path.posix.dirname(from), clean));
   const candidates = [base];
@@ -195,12 +195,18 @@ function computedLoadSites(source, file) {
     if (token.value === 'require' && !['.', '?.'].includes(tokens[index - 1]?.value) &&
         next?.value === '(' && after?.type !== 'string')
       sites.push({ from: file, kind: 'computed-require', line: token.line, expression: after?.value || 'unknown' });
-    if (token.value === 'require' && next?.value === '.' && after?.value === 'resolve' && tokens[index + 3]?.value === '(' &&
-        tokens[index + 4]?.type !== 'string')
-      sites.push({ from: file, kind: 'computed-require-resolve', line: token.line, expression: tokens[index + 4]?.value || 'unknown' });
-    if (token.value === 'module' && next?.value === '.' && after?.value === 'require' && tokens[index + 3]?.value === '(' &&
-        tokens[index + 4]?.type !== 'string')
-      sites.push({ from: file, kind: 'computed-module-require', line: token.line, expression: tokens[index + 4]?.value || 'unknown' });
+    if (token.value === 'require' && next?.value === '.' && after?.value === 'resolve' && tokens[index + 3]?.value === '(') {
+      const argument = tokens[index + 4];
+      sites.push({ from: file, kind: argument?.type === 'string' ? 'literal-require-resolve' : 'computed-require-resolve',
+        line: token.line, specifier: argument?.type === 'string' ? argument.value : undefined,
+        expression: argument?.value || 'unknown' });
+    }
+    if (token.value === 'module' && next?.value === '.' && after?.value === 'require' && tokens[index + 3]?.value === '(') {
+      const argument = tokens[index + 4];
+      sites.push({ from: file, kind: argument?.type === 'string' ? 'literal-module-require' : 'computed-module-require',
+        line: token.line, specifier: argument?.type === 'string' ? argument.value : undefined,
+        expression: argument?.value || 'unknown' });
+    }
   }
   return sites;
 }
