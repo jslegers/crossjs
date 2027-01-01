@@ -32,7 +32,17 @@
         "ML-001",
         "SCI-001"
       ],
-      "evidence_status": "top-down contract drafted; bottom-up provider inventory remains incomplete"
+      "evidence_status": "top-down contract drafted; bottom-up provider inventory remains incomplete",
+      "examples": [
+        "linux",
+        "windows",
+        "macos",
+        "android",
+        "cpu-simd",
+        "cuda",
+        "webgpu",
+        "native-platform-provider"
+      ]
     },
     {
       "id": "compat",
@@ -59,7 +69,17 @@
       "current_evidence": [
         "ARCH-MIG-001"
       ],
-      "evidence_status": "top-down contract drafted; full native-language and platform inventory remains incomplete"
+      "evidence_status": "top-down contract drafted; full native-language and platform inventory remains incomplete",
+      "examples": [
+        "ecmascript",
+        "node",
+        "web",
+        "python",
+        "php",
+        "clojure",
+        "cpp",
+        "rust"
+      ]
     },
     {
       "id": "foundation",
@@ -92,7 +112,17 @@
         "SCI-001",
         "ML-001"
       ],
-      "evidence_status": "partially evidenced by dtype/storage, TableIndex, NDArray and Tensor audits; ownership of TableIndex and ComputeRegistry needs reconciliation"
+      "evidence_status": "partially evidenced by dtype/storage, TableIndex, NDArray and Tensor audits; ownership of TableIndex and ComputeRegistry needs reconciliation",
+      "examples": [
+        "types",
+        "errors",
+        "dtype",
+        "memory",
+        "storage",
+        "collections",
+        "resource-lifecycle",
+        "capability-contracts"
+      ]
     },
     {
       "id": "domain",
@@ -125,7 +155,17 @@
         "SCI-001",
         "ML-001"
       ],
-      "evidence_status": "partially evidenced; geometry, table/series, NDArray and Tensor semantics have first-draft audits"
+      "evidence_status": "partially evidenced; geometry, table/series, NDArray and Tensor semantics have first-draft audits",
+      "examples": [
+        "arrays",
+        "tables",
+        "tensors",
+        "geometry",
+        "crs",
+        "geodesy",
+        "spatial-indexing",
+        "visualization"
+      ]
     },
     {
       "id": "interoperability",
@@ -157,7 +197,17 @@
         "DF-001",
         "ML-001"
       ],
-      "evidence_status": "partially evidenced by WKT, glTF, Arrow, CSV and tensor interchange"
+      "evidence_status": "partially evidenced by WKT, glTF, Arrow, CSV and tensor interchange",
+      "examples": [
+        "arrow",
+        "onnx",
+        "geojson",
+        "wkb-wkt",
+        "parquet",
+        "csv",
+        "gltf",
+        "external-services"
+      ]
     },
     {
       "id": "ecosystems",
@@ -192,7 +242,31 @@
         "SCI-001",
         "ML-001"
       ],
-      "evidence_status": "target profiles exist; behavioral compatibility remains profile- and version-specific"
+      "evidence_status": "target profiles exist; behavioral compatibility remains profile- and version-specific",
+      "examples": [
+        "numpy",
+        "pandas",
+        "scipy-submodules",
+        "pytorch",
+        "tensorflow",
+        "keras",
+        "jax",
+        "transformersjs",
+        "cesiumjs",
+        "luciad-ria",
+        "luciad-fusion",
+        "luciad-lightspeed",
+        "arcgis",
+        "openlayers",
+        "maplibre",
+        "deckgl",
+        "polars",
+        "duckdb",
+        "geopandas",
+        "shapely",
+        "rasterio",
+        "xarray"
+      ]
     }
   ],
   "shared": {
@@ -553,11 +627,11 @@
       "observation": "Tensor is CPU-only; ComputeRegistry is standalone; memoryDomains vocabulary conflates execution placement; provider result validation is missing; Tensor and provider ownership must be reconciled."
     },
     {
-      "evidence": "PACKAGE-001",
+      "evidence": "npm pack dry-run artifact 18415980721 (workflow run 53174446019)",
       "observation": "A non-publishing npm pack dry-run includes 328 files under vendor/ and 83 files under src/util/io/gltf/upstream/. Package inclusion is distinct from runtime reachability, but the normative policy forbids vendor staging in published artifacts."
     },
     {
-      "evidence": "LOADER-001",
+      "evidence": "Manual source review of src/web/http-adapters.js; architecture audit loader finding",
       "observation": "src/web/http-adapters.js contains a computed loader into vendor/node_modules/undici/index.js; this is manually confirmed as a runtime-boundary candidate and must be removed or internalized before production qualification."
     }
   ],
