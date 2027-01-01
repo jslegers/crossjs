@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T14:38:00.000Z",
+  "updated_at": "2027-01-01T14:52:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -45,7 +45,11 @@
         "src/util/nd-array.*",
         "src/util/column.*",
         "types/util*.d.ts",
-        "test/util/**"
+        "test/util/**",
+        "docs/DATA-001-DTYPE-AUDIT.md",
+        "conformance/data-001-dtype-audit.json",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
       ],
       "acceptance": [
         "Promotion/casting matrix is evidence-backed.",
@@ -61,7 +65,19 @@
         "pr": 196
       },
       "completion": null,
-      "owner": "ChatGPT"
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed source-backed dtype audit and fixed NumericStorage's inherited-property dtype whitelist defect. Added ESM/CJS regression tests and exhaustive pairwise promotion commutativity/domain-coverage tests across all nine numeric dtypes. Recorded logical BigInt/Date width metadata, float signedness metadata and staged promotion composition as provisional open questions in synchronized Markdown/JSON decisions.",
+        "changed_paths": [
+          "src/util/storage.cjs",
+          "test/util/storage-column.test.mjs",
+          "docs/DATA-001-DTYPE-AUDIT.md",
+          "conformance/data-001-dtype-audit.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "Pending targeted test and full CI on the committed draft."
+      }
     },
     {
       "id": "DATA-002",

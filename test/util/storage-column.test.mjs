@@ -50,6 +50,52 @@ test('canonical dtype registry is shared by storage and NDArray', () => {
   assert.deepEqual(Array.from(foreignStorage.data), [7, 8]);
 });
 
+test('NumericStorage rejects inherited object properties as dtype names in ESM and CommonJS', () => {
+  for (const dtype of ['constructor', 'toString', 'valueOf', 'hasOwnProperty', '__proto__']) {
+    assert.throws(
+      () => new NumericStorage([1], { dtype }),
+      { name: 'TypeError', message: 'unsupported dtype: ' + dtype }
+    );
+    assert.throws(
+      () => new commonjsStorage.NumericStorage([1], { dtype }),
+      { name: 'TypeError', message: 'unsupported dtype: ' + dtype }
+    );
+  }
+});
+
+test('numeric dtype promotion is commutative and covers every operand dtype domain', () => {
+  const dtypes = Object.keys(NUMERIC_DTYPES);
+  const domain = (dtype) => {
+    const info = DTYPE_INFO[dtype];
+    if (info.kind === 'float') return { kind: 'float', precision: info.bits === 32 ? 24 : 53 };
+    const signed = info.signed === true;
+    return {
+      kind: 'integer',
+      min: signed ? -(2 ** (info.bits - 1)) : 0,
+      max: signed ? (2 ** (info.bits - 1)) - 1 : (2 ** info.bits) - 1
+    };
+  };
+  for (const left of dtypes) {
+    for (const right of dtypes) {
+      const promoted = promoteNumericDTypes(left, right);
+      assert.equal(promoted, promoteNumericDTypes(right, left), left + ' + ' + right);
+      const output = domain(promoted);
+      for (const source of [left, right]) {
+        const input = domain(source);
+        if (output.kind === 'float') {
+          const requiredPrecision = input.kind === 'float'
+            ? input.precision
+            : Math.ceil(Math.log2(Math.max(Math.abs(input.min), Math.abs(input.max)) + 1));
+          assert.ok(output.precision >= requiredPrecision, promoted + ' must cover ' + source);
+        } else {
+          assert.equal(input.kind, 'integer');
+          assert.ok(output.min <= input.min && output.max >= input.max, promoted + ' must cover ' + source);
+        }
+      }
+    }
+  }
+});
+
 test('storage, NDArray and columns expose consistent memory-domain and ownership metadata', () => {
   const buffer = new SharedArrayBuffer(16);
   const storage = new NumericStorage(buffer, { dtype: 'float32' });

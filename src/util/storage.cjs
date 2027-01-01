@@ -9,7 +9,7 @@ const isShared = b => {
   try { SHARED_ARRAY_BUFFER_BYTE_LENGTH.call(b); return true; } catch { return false; }
 };
 function dtypeOf(value, dtype) {
-  if (dtype !== undefined) { if (!TYPES[dtype]) throw new TypeError('unsupported dtype: '+dtype); return dtype; }
+  if (dtype !== undefined) { if (!isNumericDType(dtype)) throw new TypeError('unsupported dtype: '+dtype); return dtype; }
   return inferNumericDType(value);
 }
 /**

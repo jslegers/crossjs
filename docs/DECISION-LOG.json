@@ -301,6 +301,72 @@
       "revisit_when": [
         "MID-001 or concrete adapter consumers identify stable cross-domain semantics not represented cleanly by existing traits and adapter contracts"
       ]
+    },
+    {
+      "id": "DEC-DATA-001",
+      "status": "trial",
+      "decision": "Use the canonical own-property dtype predicate in NumericStorage and retain the nine-dtype NumericStorage/NDArray numeric set.",
+      "motivation": "Inherited Object properties must never pass a closed dtype whitelist; runtime and declarations must share one canonical supported set.",
+      "alternatives": [
+        "Keep truthiness lookup",
+        "Add local hasOwnProperty checks",
+        "Reuse isNumericDType as the single validator"
+      ],
+      "consequences": [
+        "Invalid prototype names throw the documented TypeError",
+        "ESM and CommonJS behavior is tested",
+        "No public dtype set changes"
+      ],
+      "revisit_when": [
+        "A future dtype registry changes representation or lookup semantics"
+      ],
+      "evidence": [
+        "DATA-001 dtype audit",
+        "ESM and CommonJS regression tests"
+      ]
+    },
+    {
+      "id": "DEC-DATA-002",
+      "status": "proposed",
+      "decision": "Defer logical BigInt/Date width metadata changes until width is defined as logical, in-memory, or interchange representation.",
+      "motivation": "ValueColumn logical values and Arrow wire encodings have different physical representations.",
+      "alternatives": [
+        "Keep current width fields undocumented",
+        "Set BigInt width to null immediately",
+        "Separate logical descriptors from representation descriptors"
+      ],
+      "consequences": [
+        "Current metadata remains observable for compatibility during the draft",
+        "Adapters must not assume ValueColumn uses fixed-width typed storage"
+      ],
+      "revisit_when": [
+        "MID-001 defines representation ownership or an adapter consumes these fields"
+      ],
+      "evidence": [
+        "DATA-001 dtype audit",
+        "Table ValueColumn and Arrow representation inspection"
+      ]
+    },
+    {
+      "id": "DEC-DATA-003",
+      "status": "proposed",
+      "decision": "Keep current CrossJS promotion behavior while explicitly leaving staged-composition semantics open.",
+      "motivation": "Variadic promotion and promotion of an intermediate result dtype can differ because the intermediate dtype has a wider domain than the original operand set.",
+      "alternatives": [
+        "Require associativity and change variadic behavior",
+        "Keep current policy and document no associativity guarantee",
+        "Use operation-specific promotion descriptors"
+      ],
+      "consequences": [
+        "No implicit API behavior change",
+        "MID-001/OperationSpec must decide the operation contract"
+      ],
+      "revisit_when": [
+        "Chained arithmetic conformance or user workflows require a defined composition guarantee"
+      ],
+      "evidence": [
+        "DATA-001 promotion composition analysis"
+      ]
     }
   ]
 }

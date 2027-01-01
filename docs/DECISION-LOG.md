@@ -114,3 +114,31 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Evidence update: Stack Overflow 2026 reports R 4.5% and Julia 1.5% of respondents (n=14,099); R Observatory reports a 73.8% share for the top 1% of CRAN packages and a median of 496 downloads in its one-mirror rolling 30-day view; JetBrains State of C++ 2025 (n=1,800) shows substantial system-package-manager and vendored-source use; the 2026 PHP survey (approximately 6,500 PHP developers) identifies API/service integration as a major workload; Edge AI and Vision Alliance 2026 gives a domain-specific ML framework mix.
 - Interpretation: these sources strengthen the case for R, native C/C++, PHP service boundaries and workflow-specific ML profiles, but do not support a unified ranking. In particular, one-mirror CRAN downloads, specialist CV survey responses and C++ dependency-acquisition practices must retain their own denominators and caveats.
 - Sources: https://survey.stackoverflow.co/2026/technology/data ; https://observe.rstats.dev/insights/use?channel=cran&eco=cran ; https://lp.jetbrains.com/the-state-of-cpp-2025/ ; https://lp.jetbrains.com/the-state-of-php-2026/ ; https://www.edge-ai-vision.com/wp-content/uploads/2026/12/Edge_AI_and_Vision_Alliance_Member_Briefing_20261201_FINAL.pdf
+
+
+## DEC-DATA-001 — Use the canonical own-property dtype validator
+- Status: trial.
+- Decision: NumericStorage validates dtype names through the shared `isNumericDType()` predicate rather than truthiness lookup on the dtype map.
+- Motivation: inherited object properties must not pass a closed dtype whitelist or produce storage with a non-typed-array payload.
+- Alternatives: keep truthiness lookup; add local own-property checks; reuse the canonical validator.
+- Evidence: DATA-001 source audit; regression cases for `constructor`, `toString`, `valueOf`, `hasOwnProperty` and `__proto__` in ESM and CommonJS.
+- Consequences: unsupported inherited names consistently throw TypeError; the public dtype set is unchanged.
+- Revisit when: dtype registry representation or validation semantics change.
+
+## DEC-DATA-002 — Defer logical dtype width metadata changes
+- Status: proposed.
+- Decision: defer changing BigInt/Date width metadata until `bits` and `bytesPerElement` are explicitly defined as logical, in-memory or interchange representation.
+- Motivation: Table ValueColumn stores JavaScript BigInt and Date values, while Arrow maps them to fixed-width integer/timestamp encodings.
+- Alternatives: leave metadata undocumented; set logical widths to null; split logical and representation descriptors.
+- Evidence: DATA-001 source audit of `src/util/dtype.cjs`, `src/util/table.cjs` and Arrow boundary tests.
+- Consequences: existing metadata remains unchanged during the draft; adapters must not infer ValueColumn's physical storage from these fields.
+- Revisit when: MID-001 defines representation ownership or an adapter consumes these fields.
+
+## DEC-DATA-003 — Keep promotion grouping semantics provisional
+- Status: proposed.
+- Decision: retain current CrossJS promotion behavior while leaving staged-composition semantics open for the operation contract.
+- Motivation: promoting a variadic set of original dtypes can differ from promoting an intermediate result dtype whose representable domain is wider.
+- Alternatives: force associativity; retain current behavior without an associativity guarantee; use operation-specific promotion descriptors.
+- Evidence: DATA-001 example `promote(int16,uint16)=int32`, `promote(int32,float32)=float64`, while `promote(int16,uint16,float32)=float32`.
+- Consequences: no implicit API change; MID-001/OperationSpec must define operation-level semantics before stable promotion promises.
+- Revisit when: chained arithmetic conformance or real workloads require a defined composition guarantee.
