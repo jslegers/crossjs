@@ -60,3 +60,6 @@ It is a job-level record. For any job that tolerates step failures, inspect its 
 
 
 **Focused-only workflow evidence limitation:** The planner's isolated utility-test scenario is covered by regression tests, but no completed Actions run has yet exercised the `focused-node` matrix. Historical candidate test-only commits were checked; their associated exact-head runs were cancelled/incomplete and are not accepted as successful replay evidence. The latest full CI run correctly skipped `focused-node` and passed the full Node matrix instead.
+
+
+**Focused runner parity correction:** Changed the focused job to reuse `scripts/run-util-tests.cjs`, preserving serial execution and the existing per-file timeout/open-handle handling. Added validation tests for unsupported, missing and nested test paths and planner fail-closed coverage. New changes are pending exact-head CI.
