@@ -4,7 +4,7 @@
 
 This document establishes the architecture baseline for CrossJS geospatial work. It is a design and compatibility roadmap, **not a claim that the listed APIs are implemented**. Existing CrossJS capabilities remain described in the [compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) and the [utility data/math/geometry roadmap](UTIL-DATA-MATH-GEOMETRY-ROADMAP.md).
 
-CrossJS will have a vendor-neutral geospatial core with independent, explicit compatibility facades. **LuciadRIA and CesiumJS are co-primary compatibility targets.** ArcGIS Maps SDK for JavaScript is an additional full GIS target. D3-geo is a focused first-class target for spherical geometry, projections, streaming and geographic path generation.
+CrossJS will have a vendor-neutral geospatial core with independent, explicit compatibility facades. **CesiumJS and ArcGIS Maps SDK for JavaScript are the primary web-mapping targets.** D3-geo is a focused first-class target for spherical geometry, projections, streaming and geographic path generation.
 
 The machine-readable target/capability matrix is [`conformance/geospatial-compatibility-targets.json`](../conformance/geospatial-compatibility-targets.json).
 
@@ -12,14 +12,11 @@ The machine-readable target/capability matrix is [`conformance/geospatial-compat
 
 | Target | Architectural role | Compatibility emphasis |
 |---|---|---|
-| **LuciadRIA** | Co-primary GIS application framework | Feature/model/store/codec, layers and painters, MVC map/view/controller, raster/elevation/tiles, advanced visualization |
 | **CesiumJS** | Co-primary globe and 3D geospatial engine | Ellipsoid/cartographic math, globe and scene, entities/primitives/data sources, terrain/imagery, 3D Tiles, camera and time-dynamic visualization |
 | **ArcGIS Maps SDK for JavaScript** | Additional enterprise GIS framework | Map and layer model, MapView/SceneView, FeatureLayer and services, spatial references, query/edit/analysis, raster/vector/OGC/3D layers |
 | **D3-geo** | Focused spherical geometry and projection ecosystem | Spherical GeoJSON, projections, adaptive resampling, clipping, streams, geoPath, spherical measurements |
-| **LuciadFusion** | Server-side geospatial data management and publication platform | Data catalogues, conversion/ingestion, publication pipelines and service delivery; evaluate client/service adapters before promising API-subset compatibility |
-| **LuciadLightspeed** | Java desktop/native GIS SDK and high-performance visualization platform | Desktop map/view lifecycle, layers/models, geometry/CRS, editing and rendering; evaluate a distinct desktop compatibility surface rather than treating it as LuciadRIA |
 
-These are intentionally different targets. Cesium Entity/Primitive/DataSource semantics must not be rewritten as Luciad FeatureLayer semantics; ArcGIS Map is a layer container while MapView/SceneView render and handle interaction; D3-geo is not a map framework at all. The adapters should preserve those distinctions. LuciadFusion is a server-side data-management/publication workflow, while LuciadLightspeed is a Java desktop SDK; neither is a direct equivalent of the browser-oriented LuciadRIA/CesiumJS targets. Their commercial API scope, licensing, host lifecycle and specialist fixtures make them qualification candidates rather than automatic broad-parity commitments.
+These are intentionally different targets. Cesium Entity/Primitive/DataSource semantics must not be rewritten as ArcGIS FeatureLayer semantics; ArcGIS Map is a layer container while MapView/SceneView render and handle interaction; D3-geo is not a map framework at all. The adapters should preserve those distinctions. Server-side data-management workflows and desktop GIS SDKs are separate product classes, not direct equivalents of browser-oriented mapping APIs. Their commercial API scope, licensing, host lifecycle and specialist fixtures require independent qualification rather than automatic broad-parity commitments.
 
 ## Architecture: one core, multiple native facades
 
@@ -34,7 +31,7 @@ These are intentionally different targets. Cesium Entity/Primitive/DataSource se
                           |
        +------------------+-------------------+
        |                  |                   |
-   LuciadRIA           CesiumJS            ArcGIS Maps SDK
+   CesiumJS            ArcGIS Maps SDK      D3-geo
    MVC / Model         Scene / Globe        Map / View
    FeatureLayer        Entity / Primitive   FeatureLayer
    Painter / Controller Terrain / 3D Tiles   Services / Analysis
@@ -72,7 +69,7 @@ At minimum, support separate, named interchange profiles:
 - **RFC 7946 GeoJSON** — WGS 84 longitude/latitude coordinates and its defined planar coordinate interpretation and ring conventions.
 - **D3-geo spherical GeoJSON semantics** — geographic coordinates interpreted as spherical geometry, with D3's exterior/interior ring winding convention and spherical clipping/projection pipeline.
 - **ESRI geometry JSON** — geometry plus SpatialReference metadata such as WKID/WKT and ArcGIS-specific conventions.
-- **Vendor-native values** — Luciad shapes/references, Cesium Cartographic/Cartesian3 and ArcGIS geometry/SpatialReference objects.
+- **Vendor-native values** — Cesium Cartographic/Cartesian3 and ArcGIS geometry/SpatialReference objects.
 
 Do not silently treat these as byte-for-byte or semantic equivalents. D3 documentation explicitly warns that its spherical winding convention differs from RFC 7946; conversion must be deliberate and tested.
 
@@ -99,7 +96,7 @@ Implementation order should be dependency-driven:
 2. Geodesic and spherical primitives, robust geometry predicates and topology.
 3. Projection engine, D3-geo stream semantics, clipping, adaptive resampling and path generation.
 4. Feature/FeatureCollection, GeoJSON profiles, codecs, stores and query contracts.
-5. CesiumJS and LuciadRIA core compatibility facades in parallel where the core supports both.
+5. Implement the CesiumJS and ArcGIS Maps SDK facades independently where the shared core supports their overlapping semantics.
 6. ArcGIS geometry/spatial-reference/data facade and service interoperability.
 7. Renderer/provider-specific terrain, imagery, tiles, 3D, interaction and styling adapters.
 
@@ -107,13 +104,13 @@ This order makes the foundational geometry useful to all targets before framewor
 
 ## Symbol inventory expansion
 
-The existing LuciadRIA 2026.1.05 seed is the first vendor-specific inventory, not the whole GIS roadmap. The next audit pass should add a CesiumJS symbol inventory at the same level of detail, then ArcGIS Maps SDK for JavaScript, and a focused D3-geo inventory. For each target, capture exact exported names, signatures/overloads, lifecycle and inheritance, runtime requirements, CrossJS facade mappings, behavioral differences and focused tests. Keep each inventory independently versioned; do not compare raw symbol counts as a measure of equivalent capability.
+The next audit pass should establish versioned symbol inventories for the approved public targets: CesiumJS, ArcGIS Maps SDK for JavaScript and D3-geo. For each target, capture exact exported names, signatures/overloads, lifecycle and inheritance, runtime requirements, CrossJS facade mappings, behavioral differences and focused tests. Keep each inventory independently versioned; do not compare raw symbol counts as a measure of equivalent capability.
 
-For the implementation sequence, build shared CRS/geodesy/geometry first, then D3-compatible projection and stream primitives, while developing the CesiumJS and LuciadRIA facades in parallel wherever they consume the same core. Add ArcGIS service and view semantics as a separate facade rather than forcing them into either primary framework's model.
+For the implementation sequence, build shared CRS/geodesy/geometry first, then D3-compatible projection and stream primitives. Develop CesiumJS and ArcGIS Maps SDK facades independently wherever they consume the same core, preserving each framework's distinct model and view semantics.
 
 ## Test and conformance strategy
 
-Use shared numeric/property tests plus ecosystem-specific golden fixtures and facade tests. The fixture corpus must include RFC 7946, D3 spherical polygons and streams, ESRI JSON/WKID/WKT, Cesium Cartographic/Cartesian3/Ellipsoid, and Luciad CoordinateReference/Shape/Feature cases.
+Use shared numeric/property tests plus ecosystem-specific golden fixtures and facade tests. The fixture corpus must include RFC 7946, D3 spherical polygons and streams, ESRI JSON/WKID/WKT, and Cesium Cartographic/Cartesian3/Ellipsoid cases.
 
 Prioritize antimeridian and polar geometries, ring winding and holes, multipolygons, degenerate/near-collinear predicates, sphere-versus-ellipsoid deltas, axis/unit conversions, vertical coordinates, local tangent frames, projection clipping/resampling and stream event ordering.
 
@@ -123,7 +120,6 @@ Do not mark a compatibility symbol implemented until its signature, behavior, ru
 
 ## Official references
 
-- [LuciadRIA API reference](https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/index.html)
 - [CesiumJS API reference](https://cesium.com/learn/cesiumjs/ref-doc/)
 - [ArcGIS Maps SDK for JavaScript API reference](https://developers.arcgis.com/javascript/latest/api-reference/)
 - [D3-geo documentation](https://d3js.org/d3-geo)
