@@ -655,7 +655,8 @@
         "Documentation inventory coverage",
         "Documentation architecture integrity workflow"
       ],
-      "notes": "Research first draft. Upstream versions, exact commits, platform matrices and per-component licensing must be pinned before implementation; Copilot session folder not present at review time."
+      "notes": "Research first draft. Upstream versions, exact commits, platform matrices and per-component licensing must be pinned before implementation; Copilot session folder not present at review time.",
+      "status": "human_authored_summary"
     }
   ],
   "known_gaps": [
