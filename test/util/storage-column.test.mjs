@@ -222,6 +222,22 @@ test(label + ': Table preserves row counts for empty schemas',()=>{
 });
 
 
+test(label + ': Table sorting treats null and missing as stable nullish values and orders NaN consistently', () => {
+ const table = Table.fromRows([
+  { key: undefined, id: 'missing-a' },
+  { key: 2, id: 'two' },
+  { key: NaN, id: 'nan-a' },
+  { key: null, id: 'null' },
+  { key: 1, id: 'one' },
+  { key: NaN, id: 'nan-b' },
+  { key: undefined, id: 'missing-b' }
+ ], { dtypes: { key: 'float64' } });
+ const sorted = table.sortBy('key');
+ assert.deepEqual(sorted.column('id').toArray(), ['one', 'two', 'nan-a', 'nan-b', 'missing-a', 'null', 'missing-b']);
+ const nullFirst = table.sortBy({ column: 'key', nulls: 'first' });
+ assert.deepEqual(nullFirst.column('id').toArray(), ['missing-a', 'null', 'missing-b', 'one', 'two', 'nan-a', 'nan-b']);
+});
+ 
 test(label + ': Table grouping, null-aware aggregation, sorting and distinct preserve order',()=>{
  const table=Table.fromRows([{team:1,score:10},{team:2,score:null},{team:1,score:30},{team:2,score:20}]);
  assert.deepEqual(table.groupBy('team').map(group=>group.key),[1,2]);
@@ -232,6 +248,42 @@ test(label + ': Table grouping, null-aware aggregation, sorting and distinct pre
  assert.deepEqual(table.distinct('team').column('team').toArray(),[1,2]);
 });
 
+test(label + ': Table aggregation treats missing values as absent and supports BigInt sums/min/max', () => {
+ const table = Table.fromRows([
+  { group: 'a', value: 10 },
+  { group: 'a', value: undefined },
+  { group: 'a', value: null },
+  { group: 'a', value: 30 },
+  { group: 'b', value: undefined }
+ ], { dtypes: { value: 'float64' } });
+ const result = table.aggregate({
+  total: { column: 'value', op: 'sum' },
+  count: { column: 'value', op: 'count' },
+  mean: { column: 'value', op: 'mean' },
+  min: { column: 'value', op: 'min' },
+  max: { column: 'value', op: 'max' }
+ }, { by: 'group' }).toRows();
+ assert.deepEqual(result, [
+  { group: 'a', total: 40, count: 2, mean: 20, min: 10, max: 30 },
+  { group: 'b', total: 0, count: 0, mean: null, min: null, max: null }
+ ]);
+ const bigints = Table.fromRows([{ value: 9007199254740993n }, { value: 7n }, { value: null }]);
+ const big = bigints.aggregate({
+  total: { column: 'value', op: 'sum' },
+  min: { column: 'value', op: 'min' },
+  max: { column: 'value', op: 'max' },
+  count: { column: 'value', op: 'count' }
+ }).toRows()[0];
+ assert.equal(big.total, 9007199254741000n);
+ assert.equal(big.min, 7n);
+ assert.equal(big.max, 9007199254740993n);
+ assert.equal(big.count, 2);
+ assert.throws(() => bigints.aggregate({ mean: { column: 'value', op: 'mean' } }), /does not support bigint/);
+ const nanTable = Table.fromRows([{ value: 1 }, { value: NaN }]);
+ assert.ok(Number.isNaN(nanTable.aggregate({ min: { column: 'value', op: 'min' } }).toRows()[0].min));
+ assert.ok(Number.isNaN(nanTable.aggregate({ max: { column: 'value', op: 'max' } }).toRows()[0].max));
+});
+ 
 test(label + ': Table joins support inner, left and full outer matching with duplicate keys',()=>{
  const left=Table.fromRows([{id:1,a:10},{id:2,a:20},{id:2,a:21}]);
  const right=Table.fromRows([{id:2,b:200},{id:3,b:300}]);
@@ -241,6 +293,60 @@ test(label + ': Table joins support inner, left and full outer matching with dup
 });
 
 
+test(label + ': Table joins preserve source indexes across duplicate matches and outer rows',()=>{
+ const left=Table.fromRows([
+  {id:1,a:10},{id:2,a:20},{id:2,a:21},{id:4,a:40}
+ ],{index:['left-1','left-2','left-2','left-4'].map(String)});
+ const right=Table.fromRows([
+  {id:2,b:200},{id:2,b:201},{id:3,b:300}
+ ],{index:['right-2a','right-2b','right-3'],});
+ const inner=left.join(right,{on:'id'});
+ assert.deepEqual(inner.index.toArray(),['left-2','left-2','left-2','left-2']);
+ assert.deepEqual(inner.index.name,null);
+ const full=left.join(right,{on:'id',how:'full'});
+ assert.deepEqual(full.index.toArray(),['left-1','left-2','left-2','left-2','left-2','left-4','right-3']);
+ assert.deepEqual(full.toRows(),[
+  {id:1,a:10,b:null},
+  {id:2,a:20,b:200},{id:2,a:20,b:201},
+  {id:2,a:21,b:200},{id:2,a:21,b:201},
+  {id:4,a:40,b:null},
+  {id:3,a:null,b:300}
+ ]);
+ const rightJoin=left.join(right,{on:'id',how:'right'});
+ assert.deepEqual(rightJoin.index.toArray(),['left-2','left-2','left-2','left-2','right-3']);
+ assert.equal(rightJoin.rowCount,5);
+ const namedLeft=Table.fromRows([{id:1,a:1}],{index:new TableIndex(['L'],{name:'left-key'})});
+ const namedRight=Table.fromRows([{id:2,b:2}],{index:new TableIndex(['R'],{name:'right-key'})});
+ const fallback=Table.fromRows([{id:2,b:2}],{index:new TableIndex(['R'],{name:'right-key'})});
+ assert.equal(namedLeft.join(fallback,{on:'id',how:'full'}).index.name,'left-key');
+ assert.deepEqual(namedLeft.join(fallback,{on:'id',how:'full'}).index.toArray(),['L','R']);
+ const unnamedLeft=Table.fromRows([{id:1,a:1}]);
+ assert.equal(unnamedLeft.join(namedRight,{on:'id',how:'full'}).index.name,'right-key');
+ const empty=left.join(right,{on:'id',how:'inner'}).filter(()=>false);
+ assert.deepEqual(empty.index.toArray(),[]);
+});
+ 
+test(label + ': Table joins never match missing keys and preserve them in outer joins', () => {
+ const left = Table.fromRows([{ id: undefined, left: 'missing-left' }]);
+ const right = Table.fromRows([{ id: undefined, right: 'missing-right' }]);
+ const inner = left.join(right, { on: 'id' });
+ assert.equal(inner.rowCount, 0);
+ const full = left.join(right, { on: 'id', how: 'full' });
+ assert.equal(full.rowCount, 2);
+ assert.deepEqual(full.toRows(), [
+  { id: undefined, left: 'missing-left', right: null },
+  { id: undefined, left: null, right: 'missing-right' }
+ ]);
+});
+ 
+test(label + ': Table joins support bigint keys without JSON serialization errors', () => {
+ const left = Table.fromRows([{ id: 9007199254740993n, left: 'L' }]);
+ const right = Table.fromRows([{ id: 9007199254740993n, right: 'R' }]);
+ const joined = left.join(right, { on: 'id' });
+ assert.equal(joined.rowCount, 1);
+ assert.deepEqual(joined.toRows(), [{ id: 9007199254740993n, left: 'L', right: 'R' }]);
+});
+ 
 test(label + ': Table supports composite groups, null keys and right joins',()=>{
  const table=Table.fromRows([{a:1,b:2,v:10},{a:1,b:3,v:20},{a:null,b:2,v:30},{a:1,b:2,v:40}]);
  const groups=table.groupBy(['a','b']);
@@ -385,6 +491,56 @@ test('Arrow buffer tables preserve primitive schemas, nulls and UTF-8 values in 
   }
 });
 
+test('Arrow timestamps preserve JavaScript Date boundaries and reject unsupported precision or timezone in ESM and CJS', () => {
+  const minimum = new Date(-8640000000000000);
+  const maximum = new Date(8640000000000000);
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const source = T.fromRows([
+      { when: minimum }, { when: null }, { when: maximum }
+    ]);
+    const descriptor = source.toArrowBuffers();
+    assert.deepEqual(descriptor.schema.fields[0].type, {
+      name: 'timestamp', unit: 'MILLISECOND', timezone: null
+    }, label);
+    const restored = T.fromArrowBuffers(descriptor).column('when').toArray();
+    assert.deepEqual(restored.map(value => value?.getTime() ?? null), [
+      -8640000000000000, null, 8640000000000000
+    ], label);
+
+    const make = type => ({
+      format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 1,
+      schema: { fields: [{ name: 'when', nullable: false, type }] },
+      columns: [{
+        name: 'when', length: 1, offset: 0, nullCount: 0,
+        buffers: [null, new Uint8Array(new BigInt64Array([0n]).buffer)]
+      }]
+    });
+    assert.throws(() => T.fromArrowBuffers(make({
+      name: 'timestamp', unit: 'MICROSECOND', timezone: null
+    })), /only timezone-naive millisecond Arrow timestamps are supported/, label);
+    assert.throws(() => T.fromArrowBuffers(make({
+      name: 'timestamp', unit: 'MILLISECOND', timezone: 'UTC'
+    })), /only timezone-naive millisecond Arrow timestamps are supported/, label);
+  }
+});
+
+test('Arrow timestamps reject values outside the JavaScript Date range in ESM and CJS', () => {
+  const descriptor = {
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 1,
+    schema: { fields: [{
+      name: 'when', nullable: false,
+      type: { name: 'timestamp', unit: 'MILLISECOND', timezone: null }
+    }] },
+    columns: [{
+      name: 'when', length: 1, offset: 0, nullCount: 0,
+      buffers: [null, new Uint8Array(new BigInt64Array([8640000000000001n]).buffer)]
+    }]
+  };
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    assert.throws(() => T.fromArrowBuffers(descriptor), /Arrow timestamp is outside the JavaScript Date range/, label);
+  }
+});
+
 test('Arrow buffer export borrows contiguous numeric storage and materializes strided or copied data', () => {
   const source = Column.from([10, 20, 30, 40], { dtype: 'int32', name: 'value' });
   const table = Table.fromColumns({ value: source });
@@ -465,6 +621,28 @@ test('Arrow primitive integer and floating dtypes retain their widths and signed
   assert.deepEqual(Table.fromArrowBuffers(unsigned.toArrowBuffers()).column('value').toArray(), [0n, 18446744073709551615n]);
 });
 
+test('Arrow BigInt export rejects values outside signed and unsigned 64-bit ranges in ESM and CJS', () => {
+  const cases = [
+    [-(1n << 63n) - 1n],
+    [(1n << 64n)],
+    [-1n, (1n << 63n)]
+  ];
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    for (const values of cases) {
+      const source = T.fromRows(values.map(value => ({ value })));
+      assert.throws(
+        () => source.toArrowBuffers(),
+        /BigInt column values exceed the Arrow signed\/unsigned 64-bit range/,
+        label
+      );
+    }
+    const signed = T.fromRows([{ value: -(1n << 63n) }, { value: (1n << 63n) - 1n }]);
+    const unsigned = T.fromRows([{ value: 0n }, { value: (1n << 64n) - 1n }]);
+    assert.deepEqual(T.fromArrowBuffers(signed.toArrowBuffers()).column('value').toArray(), [-(1n << 63n), (1n << 63n) - 1n], label);
+    assert.deepEqual(T.fromArrowBuffers(unsigned.toArrowBuffers()).column('value').toArray(), [0n, (1n << 64n) - 1n], label);
+  }
+});
+
 test('Arrow boolean and UTF-8 imports honor sliced array offsets', () => {
   const boolean = {
     format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 2,
@@ -504,6 +682,27 @@ test('Arrow import rejects invalid nullability, boolean buffers, UTF-8 offsets a
     { name: 'x', nullable: false, type: { name: 'dictionary' } },
     { name: 'x', length: 1, offset: 0, nullCount: 0, buffers: [] }
   )), /unsupported Arrow type/);
+});
+
+test('Arrow import rejects malformed integer signedness and incompatible uint8clamped metadata in ESM and CJS', () => {
+  const make = (T, field, values = new Uint8Array([7, 0])) => T.fromArrowBuffers({
+    format: 'crossjs.arrow-buffer-table', version: 1, rowCount: 1,
+    schema: { fields: [field] },
+    columns: [{ name: 'value', length: 1, offset: 0, nullCount: 0, buffers: [null, values] }]
+  });
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    assert.throws(() => make(T, {
+      name: 'value', nullable: false, type: { name: 'int', bitWidth: 64 }
+    }), /integer signedness must be boolean/, label);
+    assert.throws(() => make(T, {
+      name: 'value', nullable: false, type: { name: 'int', bitWidth: 16, signed: true },
+      metadata: { 'crossjs.dtype': 'uint8clamped' }
+    }, new Uint8Array(new Int16Array([257]).buffer)), /uint8clamped metadata requires an unsigned 8-bit Arrow integer/, label);
+    assert.throws(() => make(T, {
+      name: 'value', nullable: false, type: { name: 'int', bitWidth: 8, signed: true },
+      metadata: { 'crossjs.dtype': 'uint8clamped' }
+    }, new Uint8Array([7])), /uint8clamped metadata requires an unsigned 8-bit Arrow integer/, label);
+  }
 });
 
 test('legacy logical Arrow projection remains available but is explicitly distinct from buffers', () => {
@@ -927,6 +1126,20 @@ test('TableIndex preserves duplicate labels and Table label selection across ope
   }
 });
 
+test('Table JSON round-trip preserves BigInt value columns exactly in ESM and CJS', () => {
+  for (const T of [Table, commonjsTable]) {
+    const source = T.fromRows([
+      { exact: 9007199254740993n, label: 'large' },
+      { exact: -9007199254740995n, label: 'negative' },
+      { exact: null, label: 'null' }
+    ]);
+    const json = JSON.stringify(source.toJSON());
+    const restored = T.fromJSON(JSON.parse(json));
+    assert.deepEqual(restored.column('exact').toArray(), [9007199254740993n, -9007199254740995n, null]);
+    assert.equal(restored.column('exact').dtype, 'bigint');
+  }
+});
+
 test('TableIndex JSON preserves missing, null, NaN, infinities, Date and BigInt labels', () => {
   for (const I of [TableIndex, commonjsTableIndex]) {
     const labels = new I([undefined, null, NaN, Infinity, -Infinity, new Date('2024-01-02T03:04:05.000Z'), 12n]);
@@ -946,4 +1159,37 @@ test('TableIndex is exported from Node, browser and CommonJS utility namespaces'
   assert.equal(utilNamespace.TableIndex, TableIndex);
   assert.equal(browserUtilNamespace.TableIndex, TableIndex);
   assert.equal(commonjsUtilNamespace.TableIndex, commonjsTableIndex);
+});
+
+test('Arrow-imported read-only value columns remain read-only after table slicing in ESM and CJS', () => {
+  for (const [label, T] of [['ESM', Table], ['CJS', commonjsTable]]) {
+    const source = T.fromRows([
+      { name: 'Ada', active: true },
+      { name: 'Grace', active: false }
+    ]);
+    const readonly = T.fromArrowBuffers(source.toArrowBuffers(), { readonly: true });
+    assert.equal(readonly.column('name').readonly, true, label);
+    assert.throws(() => readonly.column('name').set(0, 'changed'), /read-only/, label);
+
+    const sliced = readonly.slice(0, 1);
+    assert.equal(sliced.column('name').readonly, true, label);
+    assert.equal(sliced.column('active').readonly, true, label);
+    assert.equal(sliced.readonly, true, label);
+    assert.throws(() => sliced.column('name').set(0, 'changed'), /read-only/, label);
+    assert.throws(() => sliced.column('active').set(0, false), /read-only/, label);
+  }
+});
+
+test('NumericStorage transferable descriptors preserve read-only state in ESM and CJS', () => {
+  for (const [label, Storage] of [['ESM', NumericStorage], ['CJS', commonjsStorage.NumericStorage]]) {
+    const source = new Storage(new Uint16Array([5, 6, 7]), { readonly: true });
+    const { descriptor } = source.toTransferable();
+    assert.equal(descriptor.readonly, true, label);
+    const restored = Storage.fromTransferable(descriptor);
+    assert.equal(restored.readonly, true, label);
+    const ArrayType = label === 'ESM' ? NDArray : commonjsNDArray;
+    const array = new ArrayType(restored, [3]);
+    assert.throws(() => array.set(9, 0), /read-only/, label);
+    assert.deepEqual(Array.from(restored.data), [5, 6, 7], label);
+  }
 });

@@ -47,13 +47,13 @@ class NumericStorage {
   static from(source,options={}) { return source instanceof NumericStorage&&!Object.keys(options).length?source:new NumericStorage(source,options); }
   static fromTransferable(d) {
     if(!d||d.type!=='crossjs.numeric-storage'||d.version!==1) throw new TypeError('invalid storage descriptor');
-    return new NumericStorage(d.buffer,{dtype:d.dtype,byteOffset:d.byteOffset,length:d.length,ownership:isShared(d.buffer)?'shared':'borrowed'});
+    return new NumericStorage(d.buffer,{dtype:d.dtype,byteOffset:d.byteOffset,length:d.length,ownership:isShared(d.buffer)?'shared':'borrowed',readonly:d.readonly===true});
   }
   get length(){return this.data.length;} get byteLength(){return this.data.byteLength;} get byteOffset(){return this.data.byteOffset;} get buffer(){return this.data.buffer;} get shared(){return isShared(this.data.buffer);} get contiguous(){return true;} get alignment(){return this.data.byteOffset % this.data.BYTES_PER_ELEMENT === 0;}
   view(offset=0,length=this.length-offset) { if(!Number.isSafeInteger(offset)||!Number.isSafeInteger(length)||offset<0||length<0||offset+length>this.length) throw new RangeError('view out of bounds'); return new NumericStorage(this.data.subarray(offset,offset+length),{dtype:this.dtype,ownership:this.ownership,readonly:this.readonly}); }
   toTypedArray(options={}) { return options.copy?new this.data.constructor(this.data):this.data; }
   clone(){return new NumericStorage(this.data,{dtype:this.dtype,copy:true,ownership:'owned'});}
-  toTransferable(options={}) { const data=options.copy===false?this.data:new this.data.constructor(this.data); const descriptor=Object.freeze({type:'crossjs.numeric-storage',version:1,dtype:this.dtype,buffer:data.buffer,byteOffset:data.byteOffset,length:data.length}); return {descriptor,transferList:isShared(data.buffer)?[]:[data.buffer]}; }
+  toTransferable(options={}) { const data=options.copy===false?this.data:new this.data.constructor(this.data); const descriptor=Object.freeze({type:'crossjs.numeric-storage',version:1,dtype:this.dtype,buffer:data.buffer,byteOffset:data.byteOffset,length:data.length,readonly:this.readonly}); return {descriptor,transferList:isShared(data.buffer)?[]:[data.buffer]}; }
 }
 module.exports={NumericStorage,NUMERIC_STORAGE_DTYPES:TYPES,NUMERIC_DTYPES,DTYPE_INFO,getDTypeInfo,isNumericDType,dtypeForTypedArray,inferNumericDType,promoteNumericDTypes,canCastNumericDType,castNumericArray};
 })(module, module.exports);

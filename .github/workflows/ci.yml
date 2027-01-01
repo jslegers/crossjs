@@ -1,7 +1,7 @@
 name: CI
 on:
-  # Run the full validation matrix at integration points, not on every branch push.
-  # Pull requests validate the latest proposed change; main is authoritative after merge.
+  # Use the conservative impact plan for pull requests and main updates.
+  # Unknown, mixed, source, tooling and integration changes retain the full matrix.
   push:
     branches: [main]
   pull_request:
@@ -15,7 +15,81 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  impact-plan:
+    name: Impact-aware plan and safe selective validation
+    outputs:
+      execution_jobs: ${{ steps.plan.outputs.execution_jobs }}
+      focused_tests: ${{ steps.plan.outputs.focused_tests }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - name: Test impact planner
+        run: node --test test/scripts/impact/*.test.cjs
+      - name: Generate explainable CI impact plan
+        id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          mkdir -p reports
+          if [ -n "$BASE_SHA" ]; then
+            node scripts/impact/plan-ci.cjs --base "$BASE_SHA" --head "$HEAD_SHA" > reports/ci-impact-plan.json
+          else
+            node scripts/impact/plan-ci.cjs --files-from /dev/null > reports/ci-impact-plan.json
+          fi
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const plan = JSON.parse(fs.readFileSync('reports/ci-impact-plan.json', 'utf8'));
+          const lines = [
+            '## Impact-aware validation plan',
+            '',
+            '- Tier: **' + plan.tier + '**',
+            '- Mode: **' + plan.mode + '**',
+            '- Changed files: **' + plan.changedFiles.length + '**',
+            '- Conservative fallback: **' + (plan.fallback ? 'yes' : 'no') + '**',
+            '- Selected jobs: ' + plan.selectedJobs.join(', '),
+            '- Execution jobs: ' + plan.executionJobs.join(', '),
+            '- Jobs skipped by this plan: ' + (plan.safeToNarrow ? plan.omittedJobs.join(', ') : 'none (full matrix retained)'),
+            '',
+            '- Focused utility tests: ' + (plan.focusedNodeTests || []).join(', '),
+            'Selective execution is limited to documentation/type-only changes or isolated test/util Node tests; mixed, source, unknown and unsupported changes retain the full matrix.',
+            ''
+          ];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n'));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'execution_jobs=' + JSON.stringify(plan.executionJobs) + '\n');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'focused_tests=' + JSON.stringify(plan.focusedNodeTests || []) + '\n');
+          NODE
+      - name: Replay historical impact plans against full CI evidence
+        run: node scripts/impact/replay-history.cjs > reports/ci-impact-history-replay.json
+      - name: Summarize historical impact replay
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const report = JSON.parse(fs.readFileSync('reports/ci-impact-history-replay.json', 'utf8'));
+          const lines = [
+            '## Historical impact replay',
+            '',
+            '- Entries: **' + report.entries.length + '**',
+            '- Result: **' + (report.passed ? 'PASS' : 'FAIL') + '**',
+            ...report.entries.map(entry => '- ' + entry.id + ': ' + (entry.passed ? 'PASS' : 'FAIL') + ' (' + entry.changedFileCount + ' changed files; ' + entry.selectedJobs.length + ' selected jobs; ' + entry.focusedTests.length + ' focused tests)')
+          ];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ci-impact-plan-${{ github.run_id }}
+          path: |
+            reports/ci-impact-plan.json
+            reports/ci-impact-history-replay.json
+          if-no-files-found: error
+          retention-days: 14
   documentation:
+    needs: impact-plan
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'documentation')) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -29,7 +103,8 @@ jobs:
       - name: Verify audit catalog and API-to-test traceability
         run: npm run test:traceability
   apache-arrow-runtime:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'apache-arrow-runtime')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -42,7 +117,8 @@ jobs:
       - name: Validate CrossJS buffers against Apache Arrow JS vectors
         run: node --test test/util/arrow-apache-arrow-runtime.test.mjs
   pyarrow-runtime:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'pyarrow-runtime')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -57,7 +133,8 @@ jobs:
       - name: Validate CrossJS primitive, chunked and record-batch buffers against PyArrow
         run: python conformance/pyarrow-runtime/verify.py
   node:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'node')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -125,8 +202,43 @@ jobs:
           name: node-quality-${{ matrix.node }}
           path: reports/
           if-no-files-found: ignore
+  focused-node:
+    name: Focused utility tests (Node ${{ matrix.node }})
+    needs: [impact-plan, documentation]
+    if: ${{ needs.impact-plan.result == 'success' && contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'focused-node') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - name: Build generated prerequisites used by utility modules
+        run: npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf
+      - name: Run planner-selected utility regression tests
+        env:
+          FOCUSED_TESTS_JSON: ${{ needs.impact-plan.outputs.focused_tests }}
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const { spawnSync } = require('node:child_process');
+          const files = JSON.parse(process.env.FOCUSED_TESTS_JSON || '[]');
+          if (!Array.isArray(files) || files.length === 0 ||
+              files.some(file => !/^test\/util\/[^/]+\.test\.(?:cjs|mjs)$/.test(file) || !fs.existsSync(file))) {
+            throw new Error('Focused test plan is empty, malformed, unsupported or references a missing file.');
+          }
+          const result = spawnSync(process.execPath, ['scripts/run-util-tests.cjs', ...files], { stdio: 'inherit' });
+          if (result.error) throw result.error;
+          process.exitCode = result.status === null ? 1 : result.status;
+          NODE
   browsers:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'browsers')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
@@ -176,7 +288,8 @@ jobs:
           path: reports/
           if-no-files-found: ignore
   transformersjs-runtime:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'transformersjs-runtime')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -189,7 +302,8 @@ jobs:
       - name: Run real Transformers.js tensor interoperability tests
         run: node --test test/util/ml-transformersjs-runtime.test.mjs
   runtimes:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'runtimes')) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -202,7 +316,8 @@ jobs:
       - run: npm ci
       - run: npm run test:runtimes
   cloudflare-worker:
-    needs: documentation
+    needs: [impact-plan, documentation]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'cloudflare-worker')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -240,8 +355,8 @@ jobs:
           fi
           node -e "const r=require('/tmp/edge.json'); if(!r.ok||r.runtime!=='worker-or-edge'||!Number.isInteger(r.installed)) { console.error(r); process.exit(1) }"
   report:
-    needs: [node, browsers]
-    if: ${{ !cancelled() }}
+    needs: [impact-plan, node, browsers]
+    if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'report')) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -266,3 +381,72 @@ jobs:
       - name: Release gate
         if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
         run: npm run verify:release
+
+  test-ledger:
+    name: Publish test-run ledger
+    if: always()
+    needs:
+      - impact-plan
+      - documentation
+      - apache-arrow-runtime
+      - pyarrow-runtime
+      - node
+      - focused-node
+      - browsers
+      - transformersjs-runtime
+      - runtimes
+      - cloudflare-worker
+      - report
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Record exact run identity and job outcomes
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p reports
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const record = {
+            schemaVersion: 1,
+            repository: process.env.GITHUB_REPOSITORY,
+            commit: process.env.COMMIT_SHA,
+            workflow: 'CI',
+            runId: process.env.RUN_ID,
+            runAttempt: Number(process.env.RUN_ATTEMPT),
+            event: process.env.EVENT_NAME,
+            ref: process.env.REF_NAME,
+            recordedAt: new Date().toISOString(),
+            jobs: JSON.parse(process.env.NEEDS_JSON)
+          };
+          fs.writeFileSync('reports/test-run-ledger.json', JSON.stringify(record, null, 2) + '\n');
+          const rows = Object.entries(record.jobs).map(([name, job]) => '| ' + name + ' | ' + job.result + ' |').join('\n');
+          const summary = [
+            '# CrossJS test-run ledger',
+            '',
+            '- Commit: ' + record.commit,
+            '- Workflow run: ' + record.runId + ' (attempt ' + record.runAttempt + ')',
+            '- Event/ref: ' + record.event + ' / ' + record.ref,
+            '- Recorded: ' + record.recordedAt,
+            '',
+            '| CI job | Result |',
+            '|---|---|',
+            rows,
+            '',
+            'This is a job-level summary. Steps configured with continue-on-error remain visible in individual job logs and are not converted into job failures here.'
+          ].join('\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: test-run-ledger-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/test-run-ledger.json
+          if-no-files-found: error
+          retention-days: 90

@@ -49,3 +49,20 @@ test('lightweight CommonJS lazy entry exposes the same asynchronous resolver con
   assert.equal(typeof first.URL, 'function');
   assert.equal(lazy.featureStatus('web.url').status, 'implemented');
 });
+
+
+test('CommonJS and ESM root capability reports expose their declared module-specific fields', async () => {
+  const commonjs = require('../index.cjs').capabilities();
+  const esm = (await import('../index.mjs')).capabilities();
+
+  for (const report of [commonjs, esm]) {
+    assert.equal(typeof report.version, 'string');
+    assert.ok(['node', 'browser', 'unknown'].includes(report.environment));
+    assert.equal(typeof report.features, 'object');
+    assert.equal(typeof report.native, 'object');
+  }
+
+  assert.equal(Object.hasOwn(commonjs, 'web'), false);
+  assert.equal(Object.hasOwn(esm, 'web'), true);
+  assert.ok(esm.web === null || typeof esm.web === 'object');
+});

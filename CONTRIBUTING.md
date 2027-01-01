@@ -1,0 +1,66 @@
+# Contributing to CrossJS
+
+## Development branch and pull request protocol
+
+CrossJS uses one shared development integration branch and one development pull request into `main`. This is the project's default workflow for all ongoing development: features, bug fixes, refactors, tests, documentation, build changes, compatibility work, and release preparation.
+
+The purpose is to keep integration centralized, make the complete in-flight change set visible, and reduce merge conflicts caused by parallel feature branches and competing pull requests.
+
+### Branch roles
+
+- **`main` — production source of truth.** It contains the production-ready codebase. Changes reach `main` only through the agreed review and merge process, except for the narrowly defined emergency procedure below.
+- **One shared development branch — integration lane.** All normal development is committed to the same shared branch. The current branch is identified in the active development PR. Do not create a separate branch for an individual feature, fix, audit, test suite, or documentation task.
+- **One development PR — review and merge lane.** Keep one open PR from the shared development branch into `main`. It is the single place for review discussion, CI results, validation evidence, and the complete proposed change set. Do not open parallel development PRs.
+
+The branch name may evolve when the project enters a new milestone, but there must be only one active shared development branch and one open development PR at a time.
+
+### AI-first task execution
+
+CrossJS uses an AI-first execution model for routine development. The repository-wide agent contract is in [`AGENTS.md`](AGENTS.md), the task lifecycle and escalation policy are in [`docs/AI-DEVELOPMENT.md`](docs/AI-DEVELOPMENT.md), and the machine-readable Definition of Done is in [`.github/ai-development-policy.json`](.github/ai-development-policy.json).
+
+AI agents are expected to perform repository investigation, planning, implementation, regression-test authoring, validation, routine repair, and an independent review pass. Every task must have observable acceptance criteria and recorded validation evidence. Failed checks and review findings should be returned to the implementation agent for repair, with a bounded retry loop.
+
+Human input is reserved for consequential ambiguity, breaking API or architecture decisions, unresolved critical/high risk, repository permissions or secrets, and production release/deployment authorization. AI confidence is not evidence; tests and independent verification remain mandatory. Until a dedicated reviewer workflow is implemented, an agent-assisted review must not be represented as a GitHub approval or required status check.
+
+### AI quality assurance
+
+Pull requests are additionally checked by the independent AI review workflow and existing deterministic CI. AI review findings are evidence to investigate, not automatic truth. Critical/high findings block the AI review check until corrected or resolved through the established process. Failed CI runs on the shared development branch receive an automated AI diagnosis artifact. The diagnosis workflow is read-only and does not push code.
+
+### Day-to-day workflow
+
+1. **Check the integration lane first.** Before starting work, inspect the active development PR, its branch, latest commit, checks, review comments, and current relationship to `main`.
+2. **Work on the shared branch.** Add every normal change directly to the active shared development branch. Coordinate overlapping edits before committing; do not create side branches to work around coordination.
+3. **Keep commits focused.** Use small, logically grouped commits with descriptive messages. A single PR may contain many commits and workstreams; the one-branch/one-PR rule does not require one giant commit.
+4. **Preserve unrelated work.** Inspect the current diff before editing. Do not overwrite, revert, force-push over, or silently remove another contributor's changes. If a change conflicts with in-progress work, coordinate and resolve it on the shared branch.
+5. **Validate each meaningful change.** Run the relevant tests, checks, generators, and build steps. Record exact commands and outcomes in the PR. Clearly distinguish passed, failed, skipped, unavailable, and not-yet-run checks. Never describe a check as passing unless it was actually run and passed.
+6. **Keep the PR current.** Integrate updates from `main` into the shared branch regularly, resolve conflicts there, and rerun affected checks. Prefer normal fast-forward/integration updates; do not rewrite shared history or force-push as a routine workflow.
+7. **Review in the same PR.** Address review feedback by adding commits to the shared branch. Keep discussion, evidence, and follow-up fixes in the existing PR rather than opening another PR.
+8. **Merge deliberately.** Merge the development PR only when its required reviews and applicable checks pass, the diff is understood, and the release or milestone criteria are met. Do not merge merely to clear the PR queue.
+
+### Multiple workstreams and contributors
+
+Workstreams may proceed in parallel as tasks, but they must integrate into the same shared branch and be reviewed through the same PR. Coordinate file ownership and sequencing where changes overlap. Use commit boundaries, PR sections, task lists, labels, and clear commit messages to keep work reviewable without creating additional branches or PRs.
+
+Contributors who cannot push to the shared branch should submit patches or coordinate their changes with a maintainer for integration into that branch. A fork may be used where repository permissions require it, but it must not create a competing development PR; the maintainer integrates the contribution into the one active development lane.
+
+### Production and emergency changes
+
+Do not use `main` as a parallel development lane. Routine production changes must enter through the shared development PR.
+
+A narrowly scoped direct production hotfix is permitted only when waiting for the normal development PR would create an unacceptable production, security, or data-loss risk. The maintainer must document why the exception was necessary, validate the hotfix, and immediately bring the resulting `main` commit into the shared development branch. The exception must not become a second ongoing development lane or a reason to maintain another open development PR.
+
+### After a development PR is merged
+
+After merging, synchronize the shared development branch with the new `main` baseline. Continue using the same shared branch as the integration lane. Open the next development PR from that branch only when there are new changes to propose. At all times, maintain no more than one open development PR.
+
+### Non-negotiable project defaults
+
+- One production branch: `main`.
+- One shared development branch.
+- One open development PR into `main`.
+- No parallel feature branches or competing development PRs.
+- All normal code, tests, documentation, and build changes use the shared lane.
+- No unverified test, compatibility, or release claims.
+- No destructive history rewrites or overwriting collaborators' work.
+
+This protocol is the default for all future CrossJS development. Changing it requires an explicit maintainer decision and an update to this document.

@@ -27,6 +27,15 @@ CrossJS retains four source-level components:
 
 The package has conditional package exports for CommonJS, ESM, browser and type declarations. The root installer is selective and native-first; importing the package does not automatically patch globals. The CommonJS and ESM surfaces are validated separately. See `package.json`, `src/index.cjs`, `src/index.mjs`, `compatibility.json`, and the generated API audit.
 
+## TypeScript contracts and declaration coverage
+
+TypeScript declarations are part of the supported public contract, not optional documentation. The package's conditional exports must resolve to declarations that compile for each supported entry point and runtime condition.
+
+- `conformance/typescript-contracts/` contains explicit positive and negative compile-time contracts for the data/memory and numerical foundations, indexed tabular APIs, geospatial and spatial APIs, runtime filesystem helpers, ECMAScript shims and Web polyfills.
+- `npm run test:types` inventories every concrete `crossjs/es/*`, `crossjs/node/*`, `crossjs/web/polyfills/*` and `crossjs/util/*` package export, resolves direct, conditional and wildcard declaration targets, verifies target files exist, and compiles the declaration targets with pinned TypeScript 5.9.3.
+- The explicit fixtures verify selected generic, overload, value, null/missing, ownership, dtype and invalid-input contracts. A successful compile is type-contract evidence; it is not behavioral runtime conformance.
+- Node package subpaths and the broad Web API surface remain separate declaration work and must not be inferred as covered by this scoped audit.
+
 ## Data, memory and numerical foundations
 
 | Capability | Current implementation | Evidence and boundary |
@@ -35,8 +44,8 @@ The package has conditional package exports for CommonJS, ESM, browser and type 
 | Numeric storage | Typed-array storage, views, ownership metadata, transfer descriptors and explicit copy/borrow behavior | `src/util/storage.*`, `docs/DATA-MEMORY-CONTRACT.md`, `test/util/storage-column.test.mjs`. |
 | NDArray | Dense shape/stride/offset-aware arrays, views, slicing, broadcasting and indexed extraction | `src/util/nd-array.*`, `test/util/nd-array.test.mjs`, `test/util/tensor-interoperability-conformance.test.mjs`. Negative strides are supported by the current CrossJS NDArray implementation; this is not complete NumPy indexing parity. |
 | Tensor facade | ML-oriented tensor facade composed over NDArray and NumericStorage, including transferable/interchange descriptors | `src/util/ml/tensor.*`, `test/util/tensor-interoperability-conformance.test.mjs`, `conformance/tensor-interchange`. CPU-backed only; this is not DLPack or GPU tensor interchange. |
-| Column, Series and Table | Nullable numeric columns, indexed one-dimensional values, mixed-value tables, casting, views, transformations and JSON round-trips | `src/util/column.*`, `src/util/series.*`, `src/util/table.*`, `test/util/storage-column.test.mjs`, `test/util/series.test.mjs`. Series composes Column and TableIndex; duplicate labels are supported for selection, while arithmetic alignment is limited to unique indexes. Null, missing/undefined and valid NaN remain distinct in covered paths. |
-| TableIndex | Ordered labels with duplicate preservation and explicit label selection | `src/util/table.*`, `test/util/storage-column.test.mjs`. Full pandas index alignment, hierarchical indexes and index-preserving joins remain outside the current contract. |
+| Column, Series and Table | Nullable numeric columns, indexed one-dimensional values, mixed-value tables, casting, views, transformations and JSON round-trips | `src/util/column.*`, `src/util/series.*`, `src/util/table.*`, `test/util/storage-column.test.mjs`, `test/util/series.test.mjs`. Series composes Column and TableIndex; duplicate labels are supported for selection, identical duplicate indexes align positionally in arithmetic, and differing indexes use outer alignment with Cartesian duplicate matches. This is a tested pandas-inspired subset, not full pandas API parity. Null, missing/undefined and valid NaN remain distinct in covered paths. |
+| TableIndex | Ordered labels with duplicate preservation and explicit label selection | `src/util/table.*`, `test/util/storage-column.test.mjs`. Column-key Table.join preserves source-row labels through inner/left/right/full joins, including duplicate-key expansion; index-based join keys, hierarchical indexes and pandas merge-index parity remain outside the current contract. |
 | Numerical utilities | ML math, vector distances, regression metrics, FFT, tensor shape/stride and broadcasting helpers | `src/util/ml`, `src/util/array` and their focused tests. The existence of numerical helpers does not imply a complete NumPy or SciPy API. |
 | Compute registry | Deterministic capability matching for registered operations, dtypes and memory domains | `src/util/ml` and compute-registry tests. It is not yet a self-initializing adaptive execution planner. |
 

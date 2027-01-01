@@ -23,7 +23,13 @@ function arrowFieldType(column) {
   if (dtype === 'date') return { name: 'timestamp', unit: 'MILLISECOND', timezone: null };
   if (dtype === 'bigint') {
     const values = column.toArray().filter(value => value !== null);
-    return { name: 'int', bitWidth: 64, signed: values.some(value => value < 0n) };
+    const signed = values.some(value => value < 0n);
+    const minimum = signed ? -(1n << 63n) : 0n;
+    const maximum = signed ? (1n << 63n) - 1n : (1n << 64n) - 1n;
+    if (values.some(value => value < minimum || value > maximum)) {
+      throw new RangeError('BigInt column values exceed the Arrow signed/unsigned 64-bit range');
+    }
+    return { name: 'int', bitWidth: 64, signed };
   }
   throw new TypeError('Arrow buffer interchange does not support column dtype: ' + dtype);
 }
@@ -136,13 +142,19 @@ function arrowDecodeColumn(field, entry, options = {}) {
     } else if (type.name === 'timestamp') {
       if (type.unit !== 'MILLISECOND' || (type.timezone !== undefined && type.timezone !== null)) throw new TypeError('only timezone-naive millisecond Arrow timestamps are supported');
       dtype = 'date'; Type = BigInt64Array;
-    } else if (type.bitWidth === 64) {
-      dtype = type.signed ? 'bigint' : 'bigint'; Type = type.signed ? BigInt64Array : BigUint64Array;
-    } else {
-      const bits = type.bitWidth, signed = type.signed === true;
-      dtype = (signed ? 'int' : 'uint') + bits;
-      if (field.metadata?.['crossjs.dtype'] === 'uint8clamped') dtype = 'uint8clamped';
-      Type = ARROW_NUMERIC_DTYPES[dtype];
+    } else if (type.name === 'int') {
+      if (typeof type.signed !== 'boolean') throw new TypeError('Arrow integer signedness must be boolean');
+      if (type.bitWidth === 64) {
+        dtype = 'bigint'; Type = type.signed ? BigInt64Array : BigUint64Array;
+      } else {
+        const bits = type.bitWidth;
+        dtype = (type.signed ? 'int' : 'uint') + bits;
+        if (field.metadata?.['crossjs.dtype'] === 'uint8clamped') {
+          if (bits !== 8 || type.signed !== false) throw new TypeError('uint8clamped metadata requires an unsigned 8-bit Arrow integer');
+          dtype = 'uint8clamped';
+        }
+        Type = ARROW_NUMERIC_DTYPES[dtype];
+      }
     }
     if (!Type || !dtype) throw new TypeError('unsupported Arrow numeric type');
     const data = arrowBytes(entry.buffers[1]);
@@ -201,9 +213,13 @@ function arrowDTypeFromField(field) {
   } else if (type.name === 'timestamp') {
     if (type.unit === 'MILLISECOND' && (type.timezone === undefined || type.timezone === null)) return 'date';
   } else if (type.name === 'int') {
+    if (typeof type.signed !== 'boolean') throw new TypeError('Arrow integer signedness must be boolean');
     if (type.bitWidth === 64) return 'bigint';
-    const dtype = (type.signed === true ? 'int' : 'uint') + type.bitWidth;
-    if (field.metadata && field.metadata['crossjs.dtype'] === 'uint8clamped' && type.bitWidth === 8 && type.signed !== true) return 'uint8clamped';
+    if (field.metadata && field.metadata['crossjs.dtype'] === 'uint8clamped') {
+      if (type.bitWidth !== 8 || type.signed !== false) throw new TypeError('uint8clamped metadata requires an unsigned 8-bit Arrow integer');
+      return 'uint8clamped';
+    }
+    const dtype = (type.signed ? 'int' : 'uint') + type.bitWidth;
     if (Object.prototype.hasOwnProperty.call(ARROW_NUMERIC_DTYPES, dtype)) return dtype;
   } else if (type.name === 'bool') return 'boolean';
   else if (type.name === 'utf8') return 'string';
@@ -212,6 +228,7 @@ function arrowDTypeFromField(field) {
 
 function valueToken(value) {
   if (value === null) return ['null'];
+  if (typeof value === 'bigint') return ['bigint', value.toString()];
   if (Number.isNaN(value)) return ['nan'];
   if (value === Infinity) return ['infinity'];
   if (value === -Infinity) return ['-infinity'];
@@ -231,11 +248,11 @@ class ValueColumn {
   get(i) { if (!Number.isInteger(i)) throw new TypeError('index must be an integer'); const n=i<0?i+this.length:i; if(n<0||n>=this.length) throw new RangeError('index out of range'); return this.values[n]; }
   set(i,v) { if(this.readonly) throw new TypeError('column is read-only'); const n=i<0?i+this.length:i; if(n<0||n>=this.length) throw new RangeError('index out of range'); this.values[n]=v; return this; }
   toArray() { return this.values.slice(); }
-  slice(start=0,end=this.length,step=1) { if(![start,end,step].every(Number.isInteger)||step<=0) throw new RangeError('invalid slice'); start=start<0?Math.max(this.length+start,0):Math.min(start,this.length); end=end<0?Math.max(this.length+end,0):Math.min(end,this.length); const out=[]; for(let i=start;i<end;i+=step) out.push(this.values[i]); return new ValueColumn(out,{name:this.name,dtype:this.dtype}); }
+  slice(start=0,end=this.length,step=1) { if(![start,end,step].every(Number.isInteger)||step<=0) throw new RangeError('invalid slice'); start=start<0?Math.max(this.length+start,0):Math.min(start,this.length); end=end<0?Math.max(this.length+end,0):Math.min(end,this.length); const out=[]; for(let i=start;i<end;i+=step) out.push(this.values[i]); return new ValueColumn(out,{name:this.name,dtype:this.dtype,readonly:this.readonly}); }
   get nullCount() { return this.values.reduce((n,v)=>n+(v===null?1:0),0); }
   get missingCount() { return this.values.reduce((n,v)=>n+(v===undefined?1:0),0); }
 
-  toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>v instanceof Date?{__crossjsDate:v.toISOString()}:v===undefined?{__crossjsMissing:true}:typeof v==='number'&&!Number.isFinite(v)?{__crossjsNumber:String(v)}:v) }; }
+  toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>v instanceof Date?{__crossjsDate:v.toISOString()}:v===undefined?{__crossjsMissing:true}:typeof v==='number'&&!Number.isFinite(v)?{__crossjsNumber:String(v)}:typeof v==='bigint'?{__crossjsBigInt:String(v)}:v) }; }
 }
 function inferValueType(values) {
   const types = new Set(values.filter(v=>v!==null&&v!==undefined).map(v=>v instanceof Date?'date':typeof v));
@@ -401,7 +418,7 @@ class Table {
     for (const entry of value.columns) {
       if (!entry || typeof entry.name !== 'string' || columns.has(entry.name)) throw new TypeError('invalid table column entry');
       if (Array.isArray(entry.values)) {
-        const values = entry.values.map(v => v && v.__crossjsDate ? new Date(v.__crossjsDate) : v && v.__crossjsMissing === true ? undefined : v && v.__crossjsNumber ? Number(v.__crossjsNumber) : v);
+        const values = entry.values.map(v => v && v.__crossjsDate ? new Date(v.__crossjsDate) : v && v.__crossjsMissing === true ? undefined : v && v.__crossjsNumber ? Number(v.__crossjsNumber) : v && v.__crossjsBigInt ? BigInt(v.__crossjsBigInt) : v);
         if (Object.prototype.hasOwnProperty.call(NUMERIC_DTYPES, entry.dtype)) columns.set(entry.name, Column.fromJSON({ ...entry, values }, options));
         else columns.set(entry.name, new ValueColumn(values, { name: entry.name, dtype: entry.dtype }));
       } else columns.set(entry.name, Column.fromJSON(entry, options));
@@ -526,12 +543,16 @@ class Table {
       for (const [output, spec] of entries) {
         if (!spec || typeof spec !== 'object' || typeof spec.column !== 'string') throw new TypeError('aggregate ' + output + ' requires a column');
         const op = spec.op || 'sum', column = group.table.column(spec.column);
-        const values = column.toArray().filter((value) => value !== null);
+        const values = column.toArray().filter((value) => value != null);
         if (op === 'count') row[output] = values.length;
-        else if (op === 'sum') row[output] = values.reduce((sum, value) => sum + value, 0);
-        else if (op === 'mean') row[output] = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
-        else if (op === 'min') row[output] = values.length ? Math.min(...values) : null;
-        else if (op === 'max') row[output] = values.length ? Math.max(...values) : null;
+        else if (op === 'sum') {
+          const zero = column.dtype === 'bigint' ? 0n : 0;
+          row[output] = values.reduce((sum, value) => sum + value, zero);
+        } else if (op === 'mean') {
+          if (column.dtype === 'bigint') throw new TypeError('mean aggregation does not support bigint columns');
+          row[output] = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+        } else if (op === 'min') row[output] = values.length ? values.reduce((best, value) => Number.isNaN(best) || Number.isNaN(value) ? NaN : value < best ? value : best) : null;
+        else if (op === 'max') row[output] = values.length ? values.reduce((best, value) => Number.isNaN(best) || Number.isNaN(value) ? NaN : value > best ? value : best) : null;
         else throw new TypeError('unsupported aggregate operation: ' + op);
       }
       return row;
@@ -552,10 +573,16 @@ class Table {
     indices.sort((a, b) => {
       for (const spec of list) {
         const av = this.get(a, spec.column), bv = this.get(b, spec.column);
-        if (av === null || bv === null) {
-          if (av === bv) continue;
+        if (av == null || bv == null) {
+          if (av == null && bv == null) continue;
           const first = (spec.nulls || options.nulls || 'last') === 'first';
-          return av === null ? (first ? -1 : 1) : (first ? 1 : -1);
+          return av == null ? (first ? -1 : 1) : (first ? 1 : -1);
+        }
+        const aNaN = typeof av === 'number' && Number.isNaN(av);
+        const bNaN = typeof bv === 'number' && Number.isNaN(bv);
+        if (aNaN || bNaN) {
+          if (aNaN && bNaN) continue;
+          return aNaN ? 1 : -1;
         }
         if (av !== bv) { const result = av < bv ? -1 : 1; return spec.direction === 'desc' ? -result : result; }
       }
@@ -608,25 +635,41 @@ class Table {
     const leftRows = this.toRows(), rightRows = other.toRows(), buckets = new Map();
     const keyOf = (row) => JSON.stringify(keys.map((name) => valueToken(row[name])));
     rightRows.forEach((row, index) => {
-      if (keys.some((name) => row[name] === null)) return;
+      if (keys.some((name) => row[name] == null)) return;
       const token = keyOf(row);
       if (!buckets.has(token)) buckets.set(token, []);
       buckets.get(token).push(index);
     });
-    const matchedRight = new Set(), rows = [];
-    const append = (left, right) => {
+    const matchedRight = new Set(), rows = [], indexLabels = [];
+    const append = (left, right, leftPosition, rightPosition) => {
       const row = {};
       for (const name of this.names) row[name] = left ? left[name] : (keys.includes(name) && right ? right[name] : null);
       for (const name of rightNames) row[this.has(name) ? name + suffixes[1] : name] = right ? right[name] : null;
       rows.push(row);
+      // A joined row retains the label of its left source row. A right-only
+      // row retains its right source label. Duplicate matches may therefore
+      // intentionally repeat the same index label.
+      indexLabels.push(left ? this.index.getAt(leftPosition) : other.index.getAt(rightPosition));
     };
-    for (const left of leftRows) {
-      const matches = keys.some((name) => left[name] === null) ? [] : (buckets.get(keyOf(left)) || []);
-      if (!matches.length && (how === 'left' || how === 'full')) append(left, null);
-      for (const index of matches) { matchedRight.add(index); append(left, rightRows[index]); }
+    for (let leftPosition = 0; leftPosition < leftRows.length; leftPosition++) {
+      const left = leftRows[leftPosition];
+      const matches = keys.some((name) => left[name] == null) ? [] : (buckets.get(keyOf(left)) || []);
+      if (!matches.length && (how === 'left' || how === 'full')) append(left, null, leftPosition, -1);
+      for (const rightPosition of matches) {
+        matchedRight.add(rightPosition);
+        append(left, rightRows[rightPosition], leftPosition, rightPosition);
+      }
     }
-    if (how === 'right' || how === 'full') rightRows.forEach((right, index) => { if (!matchedRight.has(index)) append(null, right); });
-    return Table.fromRows(rows.map((row) => Object.fromEntries(outputNames.map((name) => [name, row[name]]))));
+    if (how === 'right' || how === 'full') {
+      rightRows.forEach((right, rightPosition) => {
+        if (!matchedRight.has(rightPosition)) append(null, right, -1, rightPosition);
+      });
+    }
+    const indexName = this.index.name == null ? other.index.name : this.index.name;
+    return Table.fromRows(
+      rows.map((row) => Object.fromEntries(outputNames.map((name) => [name, row[name]]))),
+      { index: new TableIndex(indexLabels, { name: indexName }) }
+    );
   }
 
 

@@ -21,7 +21,7 @@ The shared contract distinguishes:
 
 - **Memory domain:** `host` for ordinary `ArrayBuffer` storage and `shared` for `SharedArrayBuffer` storage.
 - **Ownership:** `owned`, `borrowed` or `shared`. This describes the CrossJS storage wrapper's relationship to its backing allocation; it is not a claim that external producers have no other references.
-- **Read-only state:** a CrossJS access contract. JavaScript typed arrays do not provide general immutable memory, so external mutation of a borrowed buffer remains possible.
+- **Read-only state:** a CrossJS access contract. JavaScript typed arrays do not provide general immutable memory, so external mutation of a borrowed buffer remains possible. High-level mutators such as NDArray.set() and Column.set() enforce the flag, but raw aliases remain an escape hatch: NumericStorage.data, NumericStorage.buffer, NumericStorage.toTypedArray() without { copy: true }, NDArray.data, Column.data and the public null/missing masks can be mutated directly. The flag is therefore not a guarantee of immutable backing memory; callers requiring isolation must copy the data and must not expose mutable aliases.
 - **Contiguity and alignment:** `NumericStorage` is a contiguous typed-array span; `alignment` reports whether its byte offset satisfies the element alignment. `NDArray` separately exposes shape, element strides and offset, and may be non-contiguous.
 - **Lifetime:** views retain their backing storage object, but CrossJS cannot revoke arbitrary external references or prevent a transferred `ArrayBuffer` from being detached. Callers must keep borrowed/shared buffers valid for the duration of their use.
 
@@ -32,7 +32,7 @@ The shared contract distinguishes:
 - Views preserve dtype and share storage unless an operation explicitly requests a copy.
 - Dtype changes require an explicit conversion or newly allocated storage; a dtype label never reinterprets an existing buffer.
 - Nullable numeric columns keep null validity separate from numeric payloads. A payload value such as `NaN` remains distinct from `null`.
-- Shared memory is reported as `shared`; it is not automatically thread-safe. Synchronization remains the caller's responsibility.
+- Shared memory is reported as `shared`; it is not automatically thread-safe. Synchronization remains the caller's responsibility. NumericStorage version-1 transferable descriptors include an optional `readonly` boolean; older descriptors without it remain readable and default to writable. Tensor descriptors also carry the array-level read-only flag.
 - Device memory (WebGPU, CUDA, etc.) is not represented as host storage. Future device adapters must expose transfers and synchronization explicitly rather than mislabeling device buffers as zero-copy host views.
 
 ## Compatibility and scope
@@ -71,7 +71,7 @@ This milestone centralizes the current CrossJS dtype vocabulary and host/shared 
 Numeric `Column` values use two independent validity masks:
 
 - `null` is an explicit null and contributes to `nullCount`.
-- `undefined` is a missing value and contributes to `missingCount`.
+- `undefined` is a missing value and contributes to `missingCount`. Table joins do not match rows whose join key is either `null` or `undefined`; outer joins retain those rows as unmatched records.
 - `NaN` is an ordinary, valid floating-point payload; it is neither null nor missing.
 
 `Column.get()`, `toArray()`, slicing, filtering, casting and JSON round-trips preserve these three states. `Column.astype()` converts only valid numeric payloads and carries both masks unchanged. Setting a cell to `null`, `undefined` or a number updates the corresponding validity state.
@@ -87,4 +87,20 @@ Numeric casting policies are additionally checked against independent NumPy `can
 
 Table row access remains positional: `row(position)` and `get(position, column)` do not become label-based. Use `Table.loc(label)` to select all rows matching a label; the result retains the matching labels, including duplicates. Slicing, filtering, sorting, taking, selecting, dropping, adding columns and renaming preserve the row index.
 
-Table JSON version 2 serializes the index (including Date, BigInt, missing and non-finite labels); version 1 input remains readable and receives a default integer index. The current CSV and Arrow primitive-buffer interchange formats intentionally omit the row index. Joins currently return a new default integer index rather than claiming pandas merge-index parity.
+Table JSON version 2 serializes the index (including Date, BigInt, missing and non-finite labels); version 1 input remains readable and receives a default integer index. The current CSV and Arrow primitive-buffer interchange formats intentionally omit the row index. Column-key joins preserve source row labels: matched and left-only rows retain the left label, while right-only rows in right/full joins retain the right label. Duplicate matches therefore repeat the left label. The output index name uses the left index name when present, otherwise the right index name. This is a CrossJS provenance-preserving policy, not a claim of pandas merge-index parity.
+
+
+### Aggregation semantics
+
+`Table.aggregate()` treats both `null` and `undefined` as absent values for count, sum, mean, min and max. NaN remains a numeric value and propagates through mean/min/max. BigInt columns support sum, min, max and count without Number coercion; mean rejects BigInt because converting it to Number can lose precision. Empty sums return the additive identity (`0` or `0n`); empty counts return zero; empty mean/min/max return null.
+
+
+### Sorting semantics
+
+`Table.sortBy()` treats `null` and `undefined` as one nullish bucket, ordered first or last according to the existing `nulls` option (default: last). NaN sorts after ordinary non-null values and is stable relative to other NaN values. Equal values retain source order.
+
+
+Table JSON value columns encode BigInt values with an explicit decimal-string marker and restore them as BigInt. This preserves values outside Number's safe-integer range across JSON.stringify/parse round-trips. Arrow primitive-buffer export is narrower: BigInt values must fit the selected signed or unsigned 64-bit domain; out-of-range values are rejected rather than wrapped.
+
+
+Arrow integer imports validate that signedness is an explicit boolean. The CrossJS `uint8clamped` metadata marker is valid only for unsigned 8-bit Arrow storage; incompatible metadata is rejected rather than reinterpreting a buffer with a different element width.

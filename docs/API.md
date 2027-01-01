@@ -2768,36 +2768,36 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./node/path` | browser > types: `./types/node-path-browser.d.ts`<br>browser > import: `./src/node/path-browser.mjs`<br>browser > require: `./src/node/path-browser.cjs`<br>types: `./types/node-path.d.ts`<br>require: `./src/node/path.cjs`<br>import: `./src/node/path.mjs` |
 | `./node/timers` | types: `./types/node-timers.d.ts`<br>require: `./src/node/timers.cjs`<br>import: `./src/node/timers.mjs` |
 | `./compatibility` | `./compatibility.json` |
-| `./es/array-at` | require: `./src/es/array-at.cjs`<br>import: `./src/es/array-at.mjs` |
-| `./es/object-has-own` | require: `./src/es/object-has-own.cjs`<br>import: `./src/es/object-has-own.mjs` |
-| `./es/string-replace-all` | require: `./src/es/string-replace-all.cjs`<br>import: `./src/es/string-replace-all.mjs` |
-| `./es/promise-with-resolvers` | require: `./src/es/promise-with-resolvers.cjs`<br>import: `./src/es/promise-with-resolvers.mjs` |
+| `./es/array-at` | types: `./types/es/array-at.d.ts`<br>require: `./src/es/array-at.cjs`<br>import: `./src/es/array-at.mjs` |
+| `./es/object-has-own` | types: `./types/es/object-has-own.d.ts`<br>require: `./src/es/object-has-own.cjs`<br>import: `./src/es/object-has-own.mjs` |
+| `./es/string-replace-all` | types: `./types/es/string-replace-all.d.ts`<br>require: `./src/es/string-replace-all.cjs`<br>import: `./src/es/string-replace-all.mjs` |
+| `./es/promise-with-resolvers` | types: `./types/es/promise-with-resolvers.d.ts`<br>require: `./src/es/promise-with-resolvers.cjs`<br>import: `./src/es/promise-with-resolvers.mjs` |
 | `./node/events` | types: `./types/node-events.d.ts`<br>require: `./src/node/events.cjs`<br>import: `./src/node/events.mjs` |
 | `./node/buffer` | types: `./types/node-buffer.d.ts`<br>require: `./src/node/buffer.cjs`<br>import: `./src/node/buffer.mjs` |
-| `./web/polyfills/text-encoding` | require: `./src/web/polyfills/text-encoding.cjs`<br>import: `./src/web/polyfills/text-encoding.mjs` |
+| `./web/polyfills/text-encoding` | types: `./types/web-polyfills/text-encoding.d.ts`<br>require: `./src/web/polyfills/text-encoding.cjs`<br>import: `./src/web/polyfills/text-encoding.mjs` |
 | `./node/stream` | browser > types: `./types/node-stream-browser.d.ts`<br>browser > require: `./src/node/stream-browser.cjs`<br>browser > import: `./src/node/stream-browser.mjs`<br>types: `./types/node-stream.d.ts`<br>require: `./src/node/stream.cjs`<br>import: `./src/node/stream.mjs` |
-| `./node/process` | require: `./src/node/process.cjs`<br>import: `./src/node/process.mjs` |
+| `./node/process` | types: `./types/node/process.d.ts`<br>require: `./src/node/process.cjs`<br>import: `./src/node/process.mjs` |
 | `./node/util` | types: `./types/node-util.d.ts`<br>require: `./src/node/util.cjs`<br>import: `./src/node/util.mjs` |
 | `./node/os` | browser > types: `./types/node-os-browser.d.ts`<br>browser > import: `./src/node/os-browser.mjs`<br>browser > require: `./src/node/os-browser.cjs`<br>types: `./types/node-os.d.ts`<br>require: `./src/node/os.cjs`<br>import: `./src/node/os.mjs` |
-| `./node/string-decoder` | require: `./src/node/string-decoder.cjs`<br>import: `./src/node/string-decoder.mjs` |
-| `./web/polyfills/abort-controller` | require: `./src/web/polyfills/abort-controller.cjs`<br>import: `./src/web/polyfills/abort-controller.mjs` |
-| `./web/polyfills/fetch` | require: `./src/web/polyfills/fetch.cjs`<br>import: `./src/web/polyfills/fetch.mjs` |
-| `./web/polyfills/streams` | require: `./src/web/polyfills/streams.cjs`<br>import: `./src/web/polyfills/streams.mjs` |
-| `./web/polyfills/url` | require: `./src/web/polyfills/url.cjs`<br>import: `./src/web/polyfills/url.mjs` |
-| `./web/polyfills/blob` | require: `./src/web/polyfills/blob.cjs`<br>import: `./src/web/polyfills/blob.mjs` |
-| `./web/polyfills/form-data` | require: `./src/web/polyfills/form-data.cjs`<br>import: `./src/web/polyfills/form-data.mjs` |
+| `./node/string-decoder` | types: `./types/node/string-decoder.d.ts`<br>require: `./src/node/string-decoder.cjs`<br>import: `./src/node/string-decoder.mjs` |
+| `./web/polyfills/abort-controller` | types: `./types/web-polyfills/abort-controller.d.ts`<br>require: `./src/web/polyfills/abort-controller.cjs`<br>import: `./src/web/polyfills/abort-controller.mjs` |
+| `./web/polyfills/fetch` | types: `./types/web-polyfills/fetch.d.ts`<br>require: `./src/web/polyfills/fetch.cjs`<br>import: `./src/web/polyfills/fetch.mjs` |
+| `./web/polyfills/streams` | types: `./types/web-polyfills/streams.d.ts`<br>require: `./src/web/polyfills/streams.cjs`<br>import: `./src/web/polyfills/streams.mjs` |
+| `./web/polyfills/url` | types: `./types/web-polyfills/url.d.ts`<br>require: `./src/web/polyfills/url.cjs`<br>import: `./src/web/polyfills/url.mjs` |
+| `./web/polyfills/blob` | types: `./types/web-polyfills/blob.d.ts`<br>require: `./src/web/polyfills/blob.cjs`<br>import: `./src/web/polyfills/blob.mjs` |
+| `./web/polyfills/form-data` | types: `./types/web-polyfills/form-data.d.ts`<br>require: `./src/web/polyfills/form-data.cjs`<br>import: `./src/web/polyfills/form-data.mjs` |
 | `./runtime` | types: `./types/runtime.d.ts`<br>require: `./runtime.cjs`<br>import: `./runtime.mjs` |
 | `./node/querystring` | types: `./types/node-querystring.d.ts`<br>require: `./src/node/querystring.cjs`<br>import: `./src/node/querystring.mjs` |
 | `./node/assert` | types: `./types/node-assert.d.ts`<br>require: `./src/node/assert.cjs`<br>import: `./src/node/assert.mjs` |
 | `./node/fs` | types: `./types/node-fs.d.ts`<br>require: `./src/node/fs.cjs`<br>import: `./src/node/fs.mjs` |
 | `./runtime/persistent-fs` | require: `./src/util/runtime/persistent-fs.cjs`<br>import: `./src/util/runtime/persistent-fs.mjs` |
-| `./es/array-to-reversed` | require: `./src/es/array-to-reversed.cjs`<br>import: `./src/es/array-to-reversed.mjs` |
-| `./es/array-to-sorted` | require: `./src/es/array-to-sorted.cjs`<br>import: `./src/es/array-to-sorted.mjs` |
-| `./es/array-to-spliced` | require: `./src/es/array-to-spliced.cjs`<br>import: `./src/es/array-to-spliced.mjs` |
-| `./es/array-with` | require: `./src/es/array-with.cjs`<br>import: `./src/es/array-with.mjs` |
-| `./es/object-group-by` | require: `./src/es/object-group-by.cjs`<br>import: `./src/es/object-group-by.mjs` |
-| `./es/map-group-by` | require: `./src/es/map-group-by.cjs`<br>import: `./src/es/map-group-by.mjs` |
-| `./es/promise-try` | require: `./src/es/promise-try.cjs`<br>import: `./src/es/promise-try.mjs` |
+| `./es/array-to-reversed` | types: `./types/es/array-to-reversed.d.ts`<br>require: `./src/es/array-to-reversed.cjs`<br>import: `./src/es/array-to-reversed.mjs` |
+| `./es/array-to-sorted` | types: `./types/es/array-to-sorted.d.ts`<br>require: `./src/es/array-to-sorted.cjs`<br>import: `./src/es/array-to-sorted.mjs` |
+| `./es/array-to-spliced` | types: `./types/es/array-to-spliced.d.ts`<br>require: `./src/es/array-to-spliced.cjs`<br>import: `./src/es/array-to-spliced.mjs` |
+| `./es/array-with` | types: `./types/es/array-with.d.ts`<br>require: `./src/es/array-with.cjs`<br>import: `./src/es/array-with.mjs` |
+| `./es/object-group-by` | types: `./types/es/object-group-by.d.ts`<br>require: `./src/es/object-group-by.cjs`<br>import: `./src/es/object-group-by.mjs` |
+| `./es/map-group-by` | types: `./types/es/map-group-by.d.ts`<br>require: `./src/es/map-group-by.cjs`<br>import: `./src/es/map-group-by.mjs` |
+| `./es/promise-try` | types: `./types/es/promise-try.d.ts`<br>require: `./src/es/promise-try.cjs`<br>import: `./src/es/promise-try.mjs` |
 | `./web` | types: `./types/web.d.ts`<br>import: `./src/web/index.mjs`<br>require: `./src/web/index.cjs` |
 | `./web/core` | import: `./src/web/core.js`<br>require: `./src/web/cjs/core.cjs` |
 | `./web/install` | import: `./src/web/install.js`<br>require: `./src/web/cjs/install.cjs` |
@@ -2849,9 +2849,9 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./es/iterator-helpers` | types: `./types/es-iterator-helpers.d.ts`<br>require: `./src/es/iterator-helpers.cjs`<br>import: `./src/es/iterator-helpers.mjs` |
 | `./node/readline` | types: `./types/node-readline.d.ts`<br>require: `./src/node/readline.cjs`<br>import: `./src/node/readline.mjs` |
 | `./node/readline/promises` | types: `./types/node-readline-promises.d.ts`<br>require: `./src/node/readline-promises.cjs`<br>import: `./src/node/readline-promises.mjs` |
-| `./es/core-js` | require: `./src/es/core-js.cjs`<br>import: `./src/es/core-js.mjs` |
+| `./es/core-js` | types: `./types/es/core-js.d.ts`<br>require: `./src/es/core-js.cjs`<br>import: `./src/es/core-js.mjs` |
 | `./web/core-js` | require: `./src/web/core-js.cjs`<br>import: `./src/web/core-js.mjs` |
-| `./node/diagnostics-channel` | require: `./src/node/diagnostics-channel.cjs`<br>import: `./src/node/diagnostics-channel.mjs` |
+| `./node/diagnostics-channel` | types: `./types/node/diagnostics-channel.d.ts`<br>require: `./src/node/diagnostics-channel.cjs`<br>import: `./src/node/diagnostics-channel.mjs` |
 | `./util/bytes` | types: `./types/util.d.ts`<br>require: `./src/util/bytes.cjs`<br>import: `./src/util/bytes.mjs` |
 | `./util/arrays` | types: `./types/util-array.d.ts`<br>require: `./src/util/array.cjs`<br>import: `./src/util/array.mjs` |
 | `./util/collections` | types: `./types/util.d.ts`<br>require: `./src/util/collections.cjs`<br>import: `./src/util/collections.mjs` |
@@ -2881,14 +2881,14 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 | `./io/bzip2` | types: `./types/io.d.ts`<br>require: `./src/util/io/bzip2.cjs`<br>import: `./src/util/io/bzip2.mjs` |
 | `./util/tensor` | types: `./types/util-ml.d.ts`<br>require: `./src/util/ml/index.cjs`<br>import: `./src/util/ml/index.mjs` |
 | `./util/ml` | types: `./types/util-ml.d.ts`<br>require: `./src/util/ml/index.cjs`<br>import: `./src/util/ml/index.mjs` |
-| `./es/*` | require: `./src/es/*.cjs`<br>import: `./src/es/*.mjs` |
-| `./node/*` | require: `./src/node/*.cjs`<br>import: `./src/node/*.mjs` |
-| `./web/polyfills/*` | require: `./src/web/polyfills/*.cjs`<br>import: `./src/web/polyfills/*.mjs` |
+| `./es/*` | types: `./types/es/*.d.ts`<br>require: `./src/es/*.cjs`<br>import: `./src/es/*.mjs` |
+| `./node/*` | types: `./types/node/*.d.ts`<br>require: `./src/node/*.cjs`<br>import: `./src/node/*.mjs` |
+| `./web/polyfills/*` | types: `./types/web-polyfills/*.d.ts`<br>require: `./src/web/polyfills/*.cjs`<br>import: `./src/web/polyfills/*.mjs` |
 | `./util/runtime` | types: `./types/runtime.d.ts`<br>require: `./src/util/runtime/index.cjs`<br>import: `./src/util/runtime/index.mjs` |
-| `./util/runtime/persistent-fs` | require: `./src/util/runtime/persistent-fs.cjs`<br>import: `./src/util/runtime/persistent-fs.mjs` |
+| `./util/runtime/persistent-fs` | types: `./types/runtime.d.ts`<br>require: `./src/util/runtime/persistent-fs.cjs`<br>import: `./src/util/runtime/persistent-fs.mjs` |
 | `./util/io/zip` | types: `./types/io.d.ts`<br>require: `./src/util/io/zip.cjs`<br>import: `./src/util/io/zip.mjs` |
 | `./util/io/bzip2` | types: `./types/io.d.ts`<br>require: `./src/util/io/bzip2.cjs`<br>import: `./src/util/io/bzip2.mjs` |
-| `./util/runtime/*` | require: `./src/util/runtime/*.cjs`<br>import: `./src/util/runtime/*.mjs` |
+| `./util/runtime/*` | types: `./types/runtime.d.ts`<br>require: `./src/util/runtime/*.cjs`<br>import: `./src/util/runtime/*.mjs` |
 | `./web/array` | types: `./types/web-array.d.ts`<br>import: `./src/web/array.js`<br>require: `./src/web/cjs/array.cjs` |
 | `./util/crypto` | types: `./types/util-crypto.d.ts`<br>require: `./src/util/crypto.cjs`<br>import: `./src/util/crypto.mjs` |
 | `./util/webgpu` | types: `./types/util-webgpu.d.ts`<br>require: `./src/util/webgpu.cjs`<br>import: `./src/util/webgpu.mjs` |

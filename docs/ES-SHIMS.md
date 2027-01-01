@@ -71,3 +71,7 @@ for asynchronous individual installers such as `es.core-js`.
 
 The ES2023 immutable Array helpers (`toReversed`, `toSorted`, `toSpliced` and `with`) are maintained as independent modules. Each fallback contains the required array-like conversion, index normalization and copying behavior directly; importing one does not pull in `crossjs/util/array` or another shared utility aggregate. CommonJS and ESM entry points are generated from the same maintained implementation, and standalone tests cover sparse arrays, coercions, realms, descriptors and function shape. This keeps individual shims usable in small bundles and prevents unrelated utility code from becoming a hidden dependency.
 
+
+## TypeScript contracts
+
+Every concrete ECMAScript shim subpath is required to resolve to a module declaration, including wildcard-resolved subpaths. The declarations describe each shim's named helper, detection and installation entry points, and default module object. `npm run test:types` compiles the declarations and checks representative generic, callback, and Promise signatures. A successful type check does not imply Test262 or runtime behavioral parity; those remain separate evidence gates.

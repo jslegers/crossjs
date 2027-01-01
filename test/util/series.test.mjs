@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { Series } from '../../src/util/series.mjs';
 import { Series as PackageSeries } from 'crossjs/util/series';
 import { Series as RootSeries } from 'crossjs/util';
@@ -59,7 +60,9 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
     const alignedNull = left.add(new SeriesClass([5, 6, 7], { index: ['a', 'b', 'c'], dtype: 'float32' }));
     assert.deepEqual(alignedNull.toArray(), [6, null, 10]);
     assert.equal(alignedNull.nullCount, 1);
-    assert.throws(() => new SeriesClass([1, 2], { index: ['x', 'x'] }).add(new SeriesClass([3], { index: ['x'] })), /unique labels/);
+    const duplicateAligned = new SeriesClass([1, 2], { index: ['x', 'x'] }).add(new SeriesClass([3], { index: ['x'] }));
+    assert.deepEqual(duplicateAligned.index.toArray(), ['x', 'x']);
+    assert.deepEqual(duplicateAligned.toArray(), [4, 5]);
   });
 
   test(label + ': Series supports primitive string and missing values', () => {
@@ -73,11 +76,35 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
   test(label + ': Series scalar arithmetic and JSON round-trip retain schema', () => {
     const series = new SeriesClass([1, null, 3], { name: 'n', index: ['i', 'j', 'k'], dtype: 'int32' });
     assert.deepEqual(series.multiply(2).toArray(), [2, null, 6]);
+    const explicitlyTyped = series.add(1, { dtype: 'float32' });
+    assert.equal(explicitlyTyped.dtype, 'float32');
+    assert.deepEqual(explicitlyTyped.toArray(), [2, null, 4]);
     assert.deepEqual(new SeriesClass([1, 2], { dtype: 'int32' }).divide(2).toArray(), [0.5, 1]);
     assert.equal(new SeriesClass([1, 2], { dtype: 'int32' }).divide(2).dtype, 'float64');
     const restored = SeriesClass.fromJSON(series.toJSON());
     assert.deepEqual(restored.toArray(), series.toArray());
     assert.equal(restored.name, 'n');
     assert.deepEqual(restored.index.toArray(), ['i', 'j', 'k']);
+  });
+}
+
+
+const pandasAlignmentFixtures = JSON.parse(readFileSync(
+  new URL('../../conformance/pandas-series-alignment/reference-fixtures.json', import.meta.url),
+  'utf8'
+));
+
+for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
+  test(label + ': duplicate-index arithmetic matches independent pandas fixtures', () => {
+    for (const fixture of pandasAlignmentFixtures.cases) {
+      const left = new SeriesClass(fixture.left.values, { index: fixture.left.index });
+      const right = new SeriesClass(fixture.right.values, { index: fixture.right.index });
+      const result = left.add(right);
+      const expected = fixture.expected.values.map(value =>
+        value && value.missing === true ? undefined : value
+      );
+      assert.deepEqual(result.index.toArray(), fixture.expected.index, fixture.name + ': index');
+      assert.deepEqual(result.toArray(), expected, fixture.name + ': values');
+    }
   });
 }

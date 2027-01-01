@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Historical regression evidence for the impact planner. Each run was checked against its exact head SHA and all CI jobs completed successfully.",
+  "entries": [
+    {
+      "id": "F-ARCH-017-018-arrow-boundaries",
+      "base": "18beb633e884a71e8d392ad66545d9fa9c481e06",
+      "head": "f3c91f16a6910dc2f874586cbf38208c1835b851",
+      "ciRun": 53037867988,
+      "ciConclusion": "success",
+      "observedJobs": [
+        "documentation",
+        "apache-arrow-runtime",
+        "pyarrow-runtime",
+        "node",
+        "browsers",
+        "transformersjs-runtime",
+        "runtimes",
+        "cloudflare-worker",
+        "report",
+        "test-ledger"
+      ],
+      "failedJobs": []
+    },
+    {
+      "id": "F-ARCH-020-021-typescript-and-table-contracts",
+      "base": "c90f064de94a45bdbddc5fba88197c6da1a9a02d",
+      "head": "624e079d864f9aaa7ade77a41ca444579e95bf3b",
+      "ciRun": 53040353458,
+      "ciConclusion": "success",
+      "observedJobs": [
+        "documentation",
+        "apache-arrow-runtime",
+        "pyarrow-runtime",
+        "node",
+        "browsers",
+        "transformersjs-runtime",
+        "runtimes",
+        "cloudflare-worker",
+        "report",
+        "test-ledger"
+      ],
+      "failedJobs": []
+    },
+    {
+      "id": "QA-001-impact-planner-v1",
+      "base": "29a3364249d488df561c74531d5d5a5231aa0547",
+      "head": "b02c6e39dc7aaeb1ea0005abceeb43024f505002",
+      "ciRun": 53043003113,
+      "ciConclusion": "success",
+      "observedJobs": [
+        "documentation",
+        "apache-arrow-runtime",
+        "pyarrow-runtime",
+        "node",
+        "browsers",
+        "transformersjs-runtime",
+        "runtimes",
+        "cloudflare-worker",
+        "report",
+        "test-ledger"
+      ],
+      "failedJobs": []
+    },
+    {
+      "id": "QA-001-impact-planner-v2",
+      "base": "0664e8f30a9dabc7c8670c85d6a71c3392e547f9",
+      "head": "982d353bfdf4c5c8a3e747e487d6504fb26bdbbc",
+      "ciRun": 53043579969,
+      "ciConclusion": "success",
+      "observedJobs": [
+        "documentation",
+        "apache-arrow-runtime",
+        "pyarrow-runtime",
+        "node",
+        "browsers",
+        "transformersjs-runtime",
+        "runtimes",
+        "cloudflare-worker",
+        "report",
+        "test-ledger"
+      ],
+      "failedJobs": []
+    }
+  ]
+}

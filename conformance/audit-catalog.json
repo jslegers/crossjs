@@ -215,6 +215,37 @@
         "That evidence is sufficient for every claim",
         "That an existing test is meaningful beyond its reviewed assertions"
       ]
+    },
+    {
+      "id": "typescript-public-contracts",
+      "name": "TypeScript public API contract coverage",
+      "command": "test:types",
+      "scriptFile": "scripts/test-typescript-contracts.cjs",
+      "testFiles": [
+        "test/scripts/typescript-contracts.test.cjs"
+      ],
+      "documentation": [
+        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/NODE-COMPATIBILITY.md"
+      ],
+      "ciJobs": [
+        "documentation",
+        "node"
+      ],
+      "scope": "Resolves declaration targets for every concrete crossjs/es/*, crossjs/node/*, crossjs/web/polyfills/* and crossjs/util/* package export, including conditional and wildcard export paths; compiles every distinct declaration target with pinned TypeScript 5.9.3 and checks explicit positive and negative contracts for utility data/memory, numerical, spatial, runtime, ECMAScript and Web polyfill APIs.",
+      "doesNotProve": [
+        "Behavioral correctness of runtime implementations",
+        "Complete Node.js behavioral parity or full Web-platform type parity beyond the inventoried declaration surfaces",
+        "Complete upstream ECMAScript, Fetch, Streams, URL or utility ecosystem API parity",
+        "Correctness of declarations that are not exercised by explicit positive or negative contract assertions"
+      ],
+      "contractFiles": [
+        "conformance/typescript-contracts/util.mts",
+        "conformance/typescript-contracts/polyfills.mts",
+        "conformance/typescript-contracts/node.mts"
+      ]
     }
   ]
 }

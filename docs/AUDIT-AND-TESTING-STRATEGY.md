@@ -11,7 +11,7 @@ The machine-readable [audit catalog](../conformance/audit-catalog.json) is the c
 All follow-on CrossJS changes for this workstream are kept on one development branch and one pull request:
 
 - Branch: `dev/architecture-audit-quality`
-- Pull request: [#193](https://github.com/jslegers/crossjs/pull/193), targeting `main`
+- Pull request: [#195](https://github.com/jslegers/crossjs/pull/195), targeting `main`
 - Do not open parallel implementation or documentation PRs for this workstream.
 - Before adding a milestone, synchronize the branch with `main` and verify the merge base; preserve one review history and one CI gate.
 - Keep the PR open until the combined scope is reviewed and all required checks pass for the exact latest head commit.
@@ -41,6 +41,47 @@ A green result at one layer does not imply the layers above it. For example, an 
 | Audit integrity (meta-audit) | `npm run audit:integrity` | Catalog IDs, command wiring, evidence-file existence, test-file structure and CI job references | Does not prove audit algorithms are correct or that referenced tests are sufficient |
 
 The audit catalog records each audit's `scope`, `doesNotProve`, source/test files and CI jobs. Update it whenever an audit is added, renamed, moved or materially changes scope.
+
+## Impact-aware test selection
+
+The long-term CI strategy is to select the smallest **complete evidence set** for each change, using both changed paths and their known impact relationships. This is intended to shorten routine feedback cycles without reducing required coverage.
+
+The selector must not infer impact from filenames alone. It should combine:
+
+1. Changed files and their classifications (runtime source, declarations, tests, generated output, package/export metadata, build scripts, audit/catalog data, documentation, workflows).
+2. The package export and generated-artifact relationships.
+3. Static and dynamic dependency edges, including platform-conditioned and generated bridges where known.
+4. The API-to-test traceability catalog and audit catalog.
+5. Explicit high-risk boundary rules for CJS/ESM parity, browser/Node separation, storage ownership, serialization, Arrow interoperability, and public declarations.
+
+### Validation tiers
+
+| Tier | Typical trigger | Required evidence |
+|---|---|---|
+| T0 — change hygiene | Documentation-only or isolated metadata edits | Formatting/lint or documentation checks appropriate to the changed files; generated-doc verification when generated inputs or outputs are touched |
+| T1 — focused regression | A localized implementation or test change | Direct tests for the changed behavior, relevant CJS/ESM counterpart, and tests for statically identified dependants |
+| T2 — contract and boundary | Public declarations, exports, shared foundations, serialization, memory/ownership, or cross-platform boundaries | T1 plus relevant API/export/declaration/traceability audits and affected runtime or interoperability tests |
+| T3 — integration matrix | Broad dependency changes, unresolved impact, shared core/runtime/build changes, CI/tooling changes, or changes spanning multiple domains | Full relevant Node/browser/runtime and external-reference matrix |
+| T4 — release gate | Release candidates, production integration, or explicit release verification | Full release validation and all required checks on the exact candidate SHA |
+
+A change may require multiple tiers. A documentation-only edit that changes a normative contract or audit mapping is not automatically T0. A test-only change can require T2/T3 when it changes shared fixtures, harnesses, generated test inventories or CI behavior.
+
+### Safety and completeness rules
+
+- Unknown or unresolved dependency impact fails closed to a broader tier; it must never silently select fewer tests.
+- Changes to package metadata, export maps, root entry points, generated bridges, build scripts, test runners, CI workflows, audit catalogs or the selector itself trigger broad validation until narrower rules are proven.
+- Shared foundations (dtype, storage, NDArray, Column, Table, Series, serialization and compute contracts) pull in direct dependants and relevant cross-format/runtime tests.
+- CJS and ESM source changes select both module-system tests. Browser-reachable changes select browser checks; Node-specific changes select supported Node checks. Cross-platform shared code selects both.
+- Interoperability changes select the relevant independent fixtures and optional-runtime jobs; a fixture-only change does not by itself prove runtime interoperability.
+- Type declaration changes select the TypeScript contract gate and the matching runtime/API checks. Type tests cannot replace runtime tests.
+- Selected test plans must be explainable: record changed paths, matched impact rules, selected commands/jobs, omitted suites with rationale, and unresolved edges.
+- A selector's own tests must include representative path classifications, transitive impact, generated-file relationships, platform boundaries, unknown-path fallback and malformed/missing metadata.
+- Full CI remains mandatory at defined integration/release checkpoints. Focused success must never be reported as full-suite success.
+- The test-run ledger records exact SHA, selected tier, test plan, executed jobs, skipped jobs and reasons. A later commit requires new evidence where affected.
+
+### Planned implementation
+
+**Current rollout:** `.github/workflows/ci.yml` has an `impact-plan` job in report-only mode. It runs planner regression tests, computes the current PR plan, replays four historical changed-file sets against exact parent/head commits and verified successful full-CI runs, and uploads both the current plan and historical replay report. The planner consumes conditional/wildcard package export targets, audit-catalog mappings, `conformance/api-test-map.json`, `conformance/public-api-overrides.json`, `compatibility.json`, explicit generated GLTF relationships and bounded source-verified foundation dependency rules. Its output includes affected API areas, focused tests, contract/conformance fixtures and selected CI jobs. Area-derived job rules ensure storage/dtype/NDArray changes that reach Tensor/ML also select Transformers.js interoperability, while tabular/storage changes select Arrow/PyArrow checks. Unknown paths and missing/malformed metadata still fail closed to the full job set. Four historical replays passed; 23 planner/replay regression tests and the latest exact-head full CI passed on `89e3ef62d4125cb6c5a119bd90c913d088ebb048`. The full matrix remains enabled and no jobs are skipped. QA-001 remains open for broader dependency-graph coverage, more representative historical diffs and proof of safe conditional job selection.
 
 ## Test layers
 
@@ -74,6 +115,12 @@ The browser matrix targets Chromium, Firefox, WebKit and Edge. It includes brows
 - Apache Arrow JS and PyArrow are installed in dedicated CI jobs and exercise bounded primitive buffer exchange.
 - These suites do not imply full upstream API, GPU, IPC, nested-type or cross-language zero-copy support.
 
+### TypeScript public contracts
+
+`npm run test:types` is a separate compile-time contract gate. It resolves declaration targets from `package.json` for every concrete ECMAScript shim, Node subpath, foundational Web polyfill and utility subpath, including wildcard fallbacks and browser-conditioned declarations. It fails on missing or nonexistent declaration targets and compiles the distinct declarations with pinned TypeScript 5.9.3. Explicit contract fixtures exercise positive signatures and selected negative cases with `@ts-expect-error`.
+
+This closes a gap in the previous declaration/runtime audit: named-export parity alone did not check signatures, overloads, generic behavior or invalid-call rejection. The existing declaration/runtime export-name audit remains narrow and should not be described as a complete type audit. The new compile suite is still scoped: Node-specific subpaths and unexercised declarations require additional explicit contracts before they can be called covered.
+
 ### Generated artifacts and documentation
 
 Generated outputs must be recreated by their owning scripts and verified with `npm run test:generated`. Do not hand-edit generated API reference output. When generation changes output unexpectedly, inspect the generator and source metadata first; do not normalize the generated diff blindly.
@@ -85,12 +132,12 @@ The existing audits provide useful complementary checks, but they have several s
 1. **Audit scope was distributed across source comments and generated reports.** A machine-readable catalog now centralizes commands, script/test/documentation paths, CI jobs and explicit non-claims.
 2. **Traceability can be mistaken for assertion coverage.** The API map links areas to files; it does not identify the exact assertions or branches that prove each symbol. This remains a manual review responsibility.
 3. **Runtime export parity has a narrower browser scope than its name may suggest.** Browser-conditioned entry points are resolved and executed in Node. Real browser jobs remain necessary.
-4. **Declaration parity is intentionally narrow.** It compares named exports for one browser utility root, not every package subpath or TypeScript type shape.
+4. **Declaration/runtime export-name parity is intentionally narrow.** It compares named exports for one browser utility root, not every package subpath or TypeScript type shape. A separate TypeScript contract gate now covers declaration resolution and compilation for ECMAScript, Web polyfill and utility exports.
 5. **Optional runtime tests can be skipped outside dedicated CI.** A skipped test is not a pass and should be reported as skipped/not run rather than as evidence of integration success.
 6. **Coverage and compatibility matrices are not interchangeable.** Coverage shows execution; feature inventories show declared status; neither alone proves full standards conformance.
 7. **Non-blocking browser steps must remain visibly non-blocking.** A successful workflow can still contain `continue-on-error` checks whose failures are not release blockers.
 
-The meta-audit validates catalog wiring and file/CI references. It does not automatically solve these semantic limitations; future improvements should add assertion-level evidence and expand declaration/runtime coverage deliberately.
+The meta-audit validates catalog wiring, executable test declarations, separate TypeScript contract-fixture references and CI-job references. It does not automatically solve these semantic limitations; future improvements should add assertion-level evidence and expand declaration/runtime coverage deliberately.
 
 ## Measured export-audit baseline
 
@@ -101,7 +148,7 @@ The runtime export audit on commit `6143cf4b982a5809ad52fd60443c96305437bbcb` re
 - 4 non-JavaScript package targets skipped.
 - 0 environment-dependent probes and 0 unexpected load failures.
 - 7 remaining CJS/ESM export-name differences, reported as **REVIEW**, not parity success.
-- Audit catalog integrity passed with 9 catalogued audits, 109 mapped API areas and 76 distinct mapped API test files.
+- Audit catalog integrity passed with 10 catalogued audits, 112 mapped API areas and 79 distinct mapped API test files.
 
 The remaining differences are concentrated in the package root, the browser entry, the Web root, and named aliases for the protobuf descriptor/protojson/textformat and feature-registry modules. They are intentionally left visible pending owner review; this document does not assert that they are harmless. In particular, awaiting a CommonJS Promise bridge only permits inspection of the resolved namespace—it does not make `require()` synchronous or equivalent to ESM import.
 
@@ -138,3 +185,19 @@ Every public or architecture-significant addition should include, as applicable:
 The canonical workflow is `.github/workflows/ci.yml`. The documentation job runs both `npm run test:generated` and `npm run test:traceability`, so generated-artifact checks, the audit meta-check and the structural API audits gate downstream jobs. The Node matrix is the blocking cross-version regression gate. Dedicated external-runtime jobs are evidence for their bounded interoperability surface. Browser steps marked `continue-on-error` are explicitly non-blocking.
 
 A PR should not be described as fully validated until all required checks for its exact head commit have completed. Report pending, skipped, non-blocking and failed checks separately.
+
+
+### Focused utility-test execution — conservative next step
+
+The impact planner may replace the full Node regression job only when **every changed path** is an isolated `test/util/*.test.cjs` or `test/util/*.test.mjs` file, the planner resolves at least one focused utility test, every resolved test is within that same supported path class, and no fallback or unresolved impact is present.
+
+In that case CI runs the selected test files directly with Node's test runner on Node 18, 20, 22 and 24. It first installs the locked dependencies and builds the generated URLPattern, protobuf and GLTF prerequisites. Other impact-selected jobs (for example alternate-runtime or Arrow/PyArrow checks) remain selected; only the full Node suite is replaced by the focused Node matrix.
+
+This first focused-execution boundary deliberately excludes:
+- runtime source changes, even when focused tests can be identified;
+- mixed documentation, declaration, source or test changes;
+- `test/web`, `test/io`, `test/scripts`, conformance and unclassified test paths;
+- missing or malformed test plans, missing files, unresolved metadata, planner errors or unknown paths.
+- Markdown files outside `docs/` and the explicitly recognized root documentation files (extensionless or `.md` only; for example a README under `src/` is excluded) are not documentation-only changes and retain broad validation. Root files such as `README.cjs` are not documentation and also retain broad validation.
+
+All excluded cases retain the full matrix. The focused job validates the selected utility test files across the supported Node versions; it does not claim full-suite coverage. It delegates execution to the existing `scripts/run-util-tests.cjs` serial per-file runner, preserving its 60-second per-file timeout and open-handle isolation instead of invoking multiple test files concurrently. The runner accepts only existing flat `test/util/*.test.cjs` or `*.test.mjs` paths; nested, missing and unsupported paths fail closed. Full integration and release checkpoints continue to run the full matrix. The focused-only job has not yet been observed in a completed GitHub Actions run; planner eligibility is covered by regression tests, while current cumulative PR validation correctly exercises the full Node matrix. Historical test-only candidate commits were found, but their exact-head CI runs were cancelled or incomplete and therefore are not accepted as replay evidence. Eligibility can expand only after focused execution is proven by exact-head CI and additional historical replay evidence.

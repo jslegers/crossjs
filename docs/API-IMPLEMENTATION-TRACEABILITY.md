@@ -16,7 +16,8 @@ Use each source for the question it can actually answer:
 | Inline `@publicApi` JSDoc and generated `docs/API.md` | Documented API names, signatures, source paths and package export inventory | Runtime availability in every host or behavioral completeness |
 | `compatibility.json` and generated `FEATURES.md` | Registry status and detection metadata for ECMAScript/Node/Web compatibility feature IDs | Test coverage or complete specification conformance; external ecosystem adapters use separate inventories |
 | `reports/public-api-audit.json` and generated Markdown | Per-package-export targets, runtime conditions, declaration targets, test-map associations and review signals | Assertion-level coverage or semantic completeness |
-| `conformance/audit-catalog.json` and `reports/audit-integrity.*` | Audit scope, command wiring, evidence paths, test files and CI-job references | Correctness of the audit algorithms or sufficiency of their assertions |
+| `conformance/typescript-contracts/` and `npm run test:types` | Compile-time contracts for all concrete ECMAScript shim, Node, Web polyfill and utility exports, including conditional/wildcard declaration resolution and explicit positive/negative type assertions | Runtime behavior, complete Node/Web declaration parity or full upstream API compatibility |
+| `conformance/audit-catalog.json` and `reports/audit-integrity.*` | Audit scope, command wiring, executable test files, separate contract-fixture paths and CI-job references | Correctness of the audit algorithms or sufficiency of their assertions |
 | `conformance/luciad-api-inventory.json` | LuciadRIA API compatibility scope, domain inventory and planned status | Existing Luciad implementation or symbol-complete inventory until explicitly populated |
 | `conformance/api-test-map.json` | Current API-area-to-test-file associations | That each symbol or branch is asserted by those tests |
 | Tests under `test/` | Behaviors actually exercised by those test cases | Untested behavior, other runtime versions, or universal compatibility |
@@ -75,7 +76,7 @@ important entry points by implementation boundary.
 | `crossjs/util` | Generated export map in `src/util/export-map.cjs`; CJS lazy namespace and generated ESM entry points | Portable utility baseline; the browser root entry intentionally has a smaller export set than the Node entry | `test/util/*`, `test/io/*`, `test/util/cjs-entrypoints-coverage.test.mjs` |
 | `crossjs/util/ml`, `crossjs/util/tensor` | `src/util/ml/` and `src/util/ml.cjs` | CPU-backed tensor and numerical helpers; optional acceleration is a separate host/provider concern | `test/util/ml.test.mjs`, `test/util/ml-tensor.test.mjs`, `test/util/ml-compute.test.mjs` |
 | `crossjs/util/nd-array`, `crossjs/util/table`, `crossjs/util/column` | `src/util/nd-array.*`, `table.*`, `column.*`, and shared storage modules | JavaScript typed-array / host memory; explicit views and copies; no universal device-resident storage | `test/util/nd-array.test.mjs`, `test/util/foundation.test.mjs`, `test/util/storage-column.test.mjs` |
-| `crossjs/util/series` | `src/util/series.*`, composing `Column` and `TableIndex` | Nullable indexed one-dimensional values; duplicate-label selection is supported, arithmetic alignment is limited to unique indexes; no pandas API parity | `test/util/series.test.mjs` |
+| `crossjs/util/series` | `src/util/series.*`, composing `Column` and `TableIndex` | Nullable indexed one-dimensional values; duplicate-label selection is supported, arithmetic aligns identical duplicate indexes positionally and otherwise uses outer alignment with Cartesian duplicate matches; no pandas API parity | `test/util/series.test.mjs` |
 | `crossjs/util/geodesy`, `crossjs/util/{quadtree,rtree,packed-rtree}` | `src/util/geodesy.*` plus the three spatial-index modules | Ellipsoid metadata, built-in geographic/geocentric CRS definitions, WKT1/WKT2 syntax-tree parsing/serialization, geodetic/geocentric conversion, Mercator/Transverse Mercator/equirectangular projections, UTM helpers and reversible pipelines. Spatial indexes remain planar; CRS operation support is deliberately narrow. | `test/util/geodesy.test.mjs`, `test/util/quadtree.test.mjs`, `test/util/rtree.test.mjs`, `test/util/packed-rtree.test.mjs` |
 | `crossjs/util/gpu`, `crossjs/util/webgpu` | GPU.js compatibility adapter and WebGPU/Dawn host adapters under `src/util/` | Optional GPU.js, WebGPU browser runtime, or platform-specific Dawn artifacts; provider/device creation is not implicit | `test/util/gpu-adapters.test.mjs`, `test/util/gpu-backend.test.mjs`, `test/web/webgpu-shared.test.mjs`, `test/node/webgpu-binaries.test.cjs` |
 | `crossjs/runtime`, `crossjs/util/runtime/*` | Runtime feature loader and VirtualFS / worker / package tools under `src/util/runtime/` | Depends on Node, browser, worker or injected host capabilities per adapter; not every native runtime API is emulated | `test/runtime-feature-loader.test.*`, `test/web/virtual-fs-contract*.test.mjs`, `test/node/fs-interoperability.test.mjs` |
@@ -107,7 +108,7 @@ root export is available from the browser root.
 
 The machine-readable
 [`conformance/api-test-map.json`](../conformance/api-test-map.json) currently
-maps 74 API areas to one or more test files. The generated
+maps 112 API areas to one or more test files. The generated
 [`reports/api-test-traceability.md`](../reports/api-test-traceability.md)
 is produced by `npm run test:traceability` when the report is generated.
 Treat the map as a set of test associations, not a coverage percentage.

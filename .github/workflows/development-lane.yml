@@ -1,0 +1,83 @@
+name: Development lane policy
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited]
+    branches: [main]
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: development-lane-policy-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  enforce-development-lane:
+    name: Development lane policy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate the single development lane
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const expectedHead = 'dev/architecture-audit-quality';
+            const base = 'main';
+            const { owner, repo } = context.repo;
+
+            const { data: openPulls } = await github.rest.pulls.list({
+              owner,
+              repo,
+              state: 'open',
+              base,
+              per_page: 100
+            });
+
+            const violations = [];
+            const developmentPulls = openPulls.filter(pr => pr.base.ref === base);
+
+            if (developmentPulls.length > 1) {
+              violations.push(
+                `Expected at most one open development PR into ${base}; found ${developmentPulls.length}: ${developmentPulls.map(pr => `#${pr.number} (${pr.head.ref})`).join(', ')}.`
+              );
+            }
+
+            for (const pr of developmentPulls) {
+              if (pr.head.ref !== expectedHead || pr.head.repo?.full_name !== `${owner}/${repo}`) {
+                violations.push(
+                  `PR #${pr.number} must come from the in-repository shared branch ${expectedHead}; found ${pr.head.repo?.full_name || 'unknown'}/${pr.head.ref}.`
+                );
+              }
+            }
+
+            if (context.eventName === 'pull_request_target') {
+              const current = context.payload.pull_request;
+              if (current.base.ref !== base) {
+                violations.push(`This policy only permits PRs targeting ${base}.`);
+              }
+              if (current.head.ref !== expectedHead || current.head.repo?.full_name !== `${owner}/${repo}`) {
+                violations.push(
+                  `PR #${current.number} must use ${owner}/${repo}:${expectedHead}; found ${current.head.repo?.full_name || 'unknown'}:${current.head.ref}.`
+                );
+              }
+              if (developmentPulls.length !== 1 || developmentPulls[0].number !== current.number) {
+                violations.push(
+                  `PR #${current.number} is not the sole open development PR into ${base}.`
+                );
+              }
+            }
+
+            if (violations.length) {
+              core.setFailed([
+                'CrossJS development lane policy violation:',
+                ...violations.map(message => `- ${message}`),
+                '',
+                'Integrate normal work into the single shared development branch and its existing PR.'
+              ].join('\n'));
+            } else {
+              core.info(`Development lane policy passed: ${developmentPulls.length} open PR(s) into ${base}; expected shared branch is ${expectedHead}.`);
+            }

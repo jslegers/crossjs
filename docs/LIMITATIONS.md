@@ -22,6 +22,10 @@ This inventory is intentionally conservative. A feature marked partial is not a 
 - Full DOM/CSSOM/layout/paint, a complete HTML5 parser, Canvas/WebGL software engines, Web Audio/media codecs, WebRTC/WebTransport, Push/Service Worker runtime, full IndexedDB and Cache API semantics, a complete cookie jar, all Fetch/CORS algorithms, full WHATWG Streams edge cases, full URLPattern, pure-JS SubtleCrypto and complete platform security policies remain out of scope or partial.
 - WebGPU and WebSocket prefer native implementations; optional Node adapters are host-dependent. The package does not emulate missing browser engines.
 
+### TypeScript declaration gaps
+
+The compile-time contract gate covers all concrete ECMAScript shim, Node, foundational Web polyfill and utility package exports, including their declared conditional and wildcard targets. It checks declaration-target existence and compiles the distinct declarations with TypeScript 5.9.3, with explicit signature assertions for selected APIs. It does not yet establish complete TypeScript parity for every `crossjs/node/*` and `crossjs/web/*` subpath, nor does compilation prove runtime behavior. Treat untested declarations and all uncovered host-specific subpaths as review work, not as verified contracts.
+
 ### Numerical data, compute and interoperability gaps
 
 The numerical and interoperability architecture is broader than the currently implemented surface. Existing `NumericStorage`, `NDArray`, `Column`, `Table`, ML helpers and the CPU-backed `Tensor` facade are foundations, not a complete scientific-computing or ML platform.

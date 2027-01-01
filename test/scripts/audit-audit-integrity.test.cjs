@@ -16,6 +16,7 @@ test('audit catalog references declared commands, real evidence and CI jobs', ()
   const result = validateAuditCatalog(catalog, pkg, workflow, apiMap);
   assert.equal(result.status, 'passed', result.errors.join('\n'));
   assert.ok(result.auditCount >= 8);
+  assert.ok(result.catalogContractFiles >= 2);
   assert.ok(result.mappedApiAreas > 0);
 });
 
@@ -24,7 +25,7 @@ test('meta-audit rejects duplicate IDs and missing npm commands', () => {
     schemaVersion: 1,
     audits: [
       { id: 'same', command: 'missing:command', scriptFile: 'scripts/nope.cjs',
-        testFiles: ['test/nope.test.cjs'], documentation: ['docs/nope.md'],
+        testFiles: ['test/nope.test.cjs'], contractFiles: ['conformance/nope.contract.mts'], documentation: ['docs/nope.md'],
         ciJobs: ['missing-job'], scope: 'test', doesNotProve: ['nothing'] },
       { id: 'same', command: 'missing:command', scriptFile: 'scripts/nope.cjs',
         testFiles: ['test/nope.test.cjs'], documentation: ['docs/nope.md'],
@@ -36,6 +37,7 @@ test('meta-audit rejects duplicate IDs and missing npm commands', () => {
   assert.ok(result.errors.some(error => error.includes('duplicated')));
   assert.ok(result.errors.some(error => error.includes('not declared')));
   assert.ok(result.errors.some(error => error.includes('evidence file missing')));
+  assert.ok(result.errors.some(error => error.includes('conformance/nope.contract.mts')));
   assert.ok(result.errors.some(error => error.includes('CI job does not exist')));
 });
 

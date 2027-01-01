@@ -13,7 +13,7 @@ The descriptor uses Arrow's primitive array buffer ordering and schema concepts:
 - explicit null counts and schema nullability;
 - borrowed contiguous numeric views by default, with materialization for strided, non-numeric and explicitly copied values.
 
-Supported field types are signed/unsigned 8-, 16- and 32-bit integers, float32/float64, boolean, UTF-8, millisecond timestamps without timezone, and signed/unsigned 64-bit integers represented by JavaScript BigInt. The CrossJS `uint8clamped` dtype is represented as Arrow uint8 with `crossjs.dtype` field metadata so its JavaScript clamping semantics are not silently lost.
+Supported field types are signed/unsigned 8-, 16- and 32-bit integers, float32/float64, boolean, UTF-8, millisecond timestamps without timezone, and signed/unsigned 64-bit integers represented by JavaScript BigInt. BigInt export validates the complete column against the selected signed or unsigned 64-bit domain and throws rather than silently wrapping out-of-range values. The CrossJS `uint8clamped` dtype is represented as Arrow uint8 with `crossjs.dtype` field metadata so its JavaScript clamping semantics are not silently lost.
 
 `copyBehavior` is reported per column:
 
@@ -71,3 +71,11 @@ Use Apache Arrow's own libraries for IPC, Flight, C Data Interface and unsupport
 ## Validation and evolution
 
 The utility suite covers CommonJS/ESM parity, schema and null preservation, UTF-8, booleans, numeric types, timestamps, BigInt, sliced offsets, borrowed versus copied memory, malformed validity/offsets and round trips. The optional Apache Arrow JS 21.2.0 suite validates primitive float32 and UTF-8 import/export, sliced offsets, validity versus NaN, chunked columns and record batches. The PyArrow 23.0.1 suite independently validates ESM and CommonJS primitive, chunked-array and record-batch exports and imports, including sliced input buffers with non-zero offsets. These checks cover only the documented primitive subset, not broad Arrow compatibility. IPC streams/files, Flight, the C Data Interface, dictionary encoding and nested types remain separate future milestones. Every addition must preserve the explicit copy/ownership contract and be tested against an independent Apache Arrow implementation before claiming ecosystem compatibility.
+
+
+### Integer schema validation
+
+Arrow integer fields must declare signedness explicitly as a boolean. CrossJS rejects malformed integer schemas rather than guessing unsigned semantics. The optional `crossjs.dtype=uint8clamped` metadata is accepted only with an unsigned 8-bit Arrow integer; attaching it to another integer width or signedness is rejected to prevent reinterpretation of the wrong bytes.
+
+
+The built-in ESM/CommonJS regression suite additionally checks JavaScript Date minimum/maximum millisecond boundaries, null preservation, and rejection of unsupported microsecond and timezone-aware timestamp descriptors and values outside the JavaScript Date range. These checks establish the current Date-backed boundary; they do not imply sub-millisecond timestamp support.

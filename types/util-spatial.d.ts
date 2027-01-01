@@ -41,5 +41,7 @@ export declare class PackedRTree<T = unknown> {
   collides(bounds: [number, number, number, number]): boolean;
   /** Nearest entry by Euclidean point-to-bounds distance; null when outside maxDistance or empty. */
   nearest(x: number, y: number, maxDistance?: number): RTreeEntry<T> | null;
+  /** Up to k entries ordered by Euclidean point-to-bounds distance. */
+  kNearest(x: number, y: number, k: number, maxDistance?: number): RTreeEntry<T>[];
   all(): RTreeEntry<T>[];
 }

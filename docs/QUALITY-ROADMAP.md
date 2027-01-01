@@ -21,6 +21,7 @@ The CI report artifact contains a human-readable `quality-summary.md` plus the u
 | `quality-summary.md` | Which Node checks ran, and what coverage was measured? | Full conformance across browsers or runtimes. |
 | `coverage/node-*/` | Which loaded source lines, functions and branches were exercised? | Correctness of unexecuted behavior. |
 | `test262-node*.json` and WPT reports | Which upstream conformance tests ran and how they performed? | Tests or environments that were not executed. |
+| `typescript-contracts.json` | Whether scoped package exports resolve to existing declarations and whether explicit TypeScript contracts compile | Runtime behavior, complete Node/Web declaration parity or full upstream API compatibility. |
 
 A missing report is **not run**, not a pass. Compare only reports produced by the same commit and runtime. Check the report's environment metadata before comparing percentages.
 
@@ -67,3 +68,7 @@ npm run test:coverage
 npm run test:bundle
 npm run test:runtimes
 ```
+
+## TypeScript contract quality gate
+
+The `test:types` gate is part of API traceability. It inventories concrete `crossjs/es/*`, `crossjs/node/*`, `crossjs/web/polyfills/*` and `crossjs/util/*` exports, checks direct and wildcard declaration targets, and compiles the declarations and explicit positive/negative contract fixtures using pinned TypeScript 5.9.3. Add a contract assertion when an API's public signature or overload behavior changes. Do not treat successful declaration compilation as runtime conformance evidence. Node-specific and broader Web subpaths remain explicit follow-up scope.

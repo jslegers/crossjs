@@ -121,3 +121,7 @@ npm run docs:verify
 ```
 
 A passing test suite is evidence for the covered cases, not a blanket claim of Node.js API compatibility. Consult [FEATURES.md](../FEATURES.md), [LIMITATIONS.md](LIMITATIONS.md) and [the generated Node API reference](../src/node/docs/API.md) before relying on an adapter.
+
+## TypeScript declaration scope
+
+Node declarations remain conditional on the package export map, with separate browser declarations where the runtime contract differs. The `npm run test:types` gate now inventories every concrete `crossjs/node/*` subpath alongside ECMAScript shims, foundational Web polyfills and utility exports. Explicit contracts cover the process facade/native process surface, StringDecoder and diagnostics_channel; all other Node declarations are resolved and compiled, but their full signature semantics still need focused assertions before claiming complete Node API parity.

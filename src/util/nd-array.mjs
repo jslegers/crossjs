@@ -226,7 +226,7 @@ class NDArray {
     const normalized = normalizeShape(shape);
     if (normalized.size !== this.size) throw new RangeError('reshape must preserve the number of elements');
     if (!this.isContiguous()) throw new TypeError('reshape requires contiguous storage; call copy() first');
-    return new NDArray(this.storage, normalized.shape, { dtype: this.dtype, offset: this.offset });
+    return new NDArray(this.storage, normalized.shape, { dtype: this.dtype, offset: this.offset, readonly: this.readonly });
   }
 
   transpose(axes) {

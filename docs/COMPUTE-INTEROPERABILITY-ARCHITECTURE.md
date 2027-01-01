@@ -2,7 +2,7 @@
 
 ## Status
 
-Living architecture and implementation roadmap. The implementation snapshot below records the current, tested foundations; later roadmap items remain proposals until their contracts, implementations and conformance evidence exist. See [the implementation inventory](IMPLEMENTATION-INVENTORY.md) for a broader repository-wide index and [the audit/testing strategy](AUDIT-AND-TESTING-STRATEGY.md) for evidence scope and limitations.
+Living architecture and implementation roadmap. The implementation snapshot below records the current, tested foundations; later roadmap items remain proposals until their contracts, implementations and conformance evidence exist. The shared method for designing contracts across all CrossJS components and hierarchy levels is documented in the [contract design procedure](CONTRACT-DESIGN-PROCEDURE.md). See [the implementation inventory](IMPLEMENTATION-INVENTORY.md) for a broader repository-wide index and [the audit/testing strategy](AUDIT-AND-TESTING-STRATEGY.md) for evidence scope and limitations.
 
 ## Goal
 
@@ -174,7 +174,7 @@ Build on shared storage rather than create independent buffers for every abstrac
 
 - `NDArray`: dense N-dimensional numerical view.
 - `Tensor`: initial ML-oriented shape/dtype facade over `NDArray` and `NumericStorage`, with view semantics and worker-transfer descriptors. It is CPU-backed; device-resident storage, operation graphs and gradient/autodiff metadata remain future work.
-- `Series` / `DataFrame`: typed, nullable columnar data with schema and row semantics. The initial CrossJS `Series` composes `Column` and `TableIndex`, and aligns unique-index arithmetic without claiming pandas API parity.
+- `Series` / `DataFrame`: typed, nullable columnar data with schema and row semantics. The initial CrossJS `Series` composes `Column` and `TableIndex`; arithmetic handles identical duplicate indexes positionally and otherwise uses outer alignment with Cartesian duplicate matches. This is a tested CrossJS-native subset, not pandas API parity.
 - `SparseArray` / `SparseTensor`: index/value storage and explicit sparse format (COO first; CSR/CSC as follow-ons).
 - `RaggedTensor`: values plus row-splits/offsets.
 - `LabeledArray`: NDArray plus named dimensions and coordinate metadata.
@@ -321,7 +321,7 @@ The current NDArray indexing increment includes `take(indices, axis?)`. With no 
 
 ### Tabular labels and index boundary
 
-The native `TableIndex` preserves ordered row labels and duplicates independently of positional row access. Pandas-style label selection is explicit (`Table.loc(label)` returns all matches); `row(position)` and `get(position, column)` remain positional. Full index alignment, hierarchical/MultiIndex semantics, index joins and pandas Series alignment remain planned rather than implied by this initial index contract.
+The native `TableIndex` preserves ordered row labels and duplicates independently of positional row access. Pandas-style label selection is explicit (`Table.loc(label)` returns all matches); `row(position)` and `get(position, column)` remain positional. `Series` arithmetic supports duplicate alignment: identical indexes pair positionally, while differing indexes use an outer join and Cartesian expansion for duplicate matches. Column-key `Table.join()` now retains source index labels for matched and left-only rows, and uses right labels for right-only rows in right/full joins. This is a CrossJS provenance policy rather than pandas merge parity. Hierarchical/MultiIndex semantics, index-based join keys, and broader pandas Series/DataFrame interchange remain planned.
 
 
 ### Independent PyArrow runtime conformance

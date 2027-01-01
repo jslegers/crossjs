@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const CjsNDArray = require('../../src/util/nd-array.cjs').NDArray;
 import { NDArray } from '../../src/util/nd-array.mjs';
 
 test('NDArray creates typed storage and reads/writes by multidimensional index', () => {
@@ -188,4 +191,14 @@ test('takeAlongAxis gathers values with NumPy-compatible shape rules', () => {
   assert.throws(() => values.takeAlongAxis([[0, 1]], 1), RangeError);
   assert.throws(() => values.takeAlongAxis([[0, 1, 3], [0, 1, 2]], 1), RangeError);
   assert.throws(() => values.takeAlongAxis([[0, 1, 2]], 1), RangeError);
+});
+
+test('reshape preserves read-only state for ESM and CJS arrays', () => {
+  for (const [label, ArrayType] of [['ESM', NDArray], ['CJS', CjsNDArray]]) {
+    const source = new ArrayType(new Float32Array([1, 2, 3, 4]), [2, 2], { readonly: true });
+    const reshaped = source.reshape([4]);
+    assert.equal(reshaped.readonly, true, label);
+    assert.deepEqual(reshaped.toArray(), [1, 2, 3, 4]);
+    assert.throws(() => reshaped.set(9, 0), /read-only/, label);
+  }
 });

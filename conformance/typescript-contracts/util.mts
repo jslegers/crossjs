@@ -1,0 +1,61 @@
+import {
+  NDArray, NDArrayNestedArray, NumericStorage, Column, TableColumn, TableIndex, Table, Series,
+  canCastNumericDType, parseCSV, readBytes
+} from '../../types/util';
+import { createProjection, createTransformPipeline, geodeticToGeocentric } from '../../types/util-geodesy';
+import { Quadtree, RTree, PackedRTree } from '../../types/util-spatial';
+import { PersistentVirtualFS, normalizePath } from '../../types/runtime';
+
+const array: NDArray = NDArray.from([1, 2, 3, 4], [2, 2], { dtype: 'float32' });
+const reversedArray: NDArray = array.reverse(1);
+const nestedArray: NDArrayNestedArray = array.toArray();
+const transposed: NDArray = array.transpose();
+const gathered: NDArray = array.take([0, 1], 0);
+const storage: NumericStorage = NumericStorage.allocate(4, { dtype: 'float32', ownership: 'shared', readonly: true });
+const readonlyStorage: NumericStorage = NumericStorage.from(storage, { copy: true, readonly: true });
+const transfer = readonlyStorage.toTransferable();
+const transferReadonly: boolean = transfer.descriptor.readonly;
+const transferred: NumericStorage = NumericStorage.fromTransferable({
+  ...transfer.descriptor,
+  readonly: true
+});
+const column: Column = Column.from([1, null, undefined], { dtype: 'float32', name: 'value' });
+const index = new TableIndex(['a', 'a', 'b']);
+const series = Series.from<number>([1, 2, 3], { index });
+const aligned: Series<number> = series.add(Series.from<number>([10], { index: ['a'] }));
+const explicitlyTypedArithmetic: Series<number> = series.add(1, { dtype: 'float32' });
+const table = Table.fromColumns({ value: column }, { index });
+const selected: Table = table.loc('a');
+const heterogeneous = Table.fromRows([
+  { label: 'alpha', enabled: true, exact: 9007199254740993n, when: new Date(0) },
+  { label: 'beta', enabled: false, exact: 9007199254740995n, when: new Date(1) }
+], { dtypes: { label: 'string', enabled: 'boolean', exact: 'bigint', when: 'date' } });
+const labelColumn: TableColumn = heterogeneous.column('label');
+const labelValue: unknown = labelColumn.get(0);
+const booleanValue: unknown = heterogeneous.get(0, 'enabled');
+const exactValue: unknown = heterogeneous.row(0).exact;
+const heterogeneousRows: Array<Record<string, unknown>> = heterogeneous.toRows();
+const slicedLabels: TableColumn = labelColumn.slice(0, 1);
+const castAllowed: boolean = canCastNumericDType('int32', 'float32', 'safe');
+const rows = parseCSV<{ value: string }>('value\n1');
+const bytes: Promise<Uint8Array> = readBytes(new Uint8Array([1, 2]));
+const projected = createProjection({ method: 'equirectangular' });
+const pipeline = createTransformPipeline([projected]);
+const pipelineStepResult: number[] = pipeline.steps[0].forward([1, 2]);
+const xyz: [number, number, number] = geodeticToGeocentric([0, 0, 0]);
+const quad = new Quadtree<number>([0, 0, 10, 10]);
+const tree = new RTree<number>();
+const packed = new PackedRTree<number>([]);
+const packedNearest = packed.kNearest(0, 0, 3);
+const fs: Promise<PersistentVirtualFS> = PersistentVirtualFS.open();
+const normalized: string = normalizePath('/a/../b');
+
+// Public contracts intentionally reject invalid dtype, ownership and index types.
+// @ts-expect-error unsupported numeric dtype
+NDArray.zeros([2], { dtype: 'float128' });
+// @ts-expect-error unsupported storage ownership
+NumericStorage.allocate(2, { ownership: 'unowned' });
+// @ts-expect-error arithmetic index labels must be declared label types
+new TableIndex([Symbol('not-a-supported-index-label')]);
+
+void [reversedArray, nestedArray, transposed, gathered, storage, readonlyStorage, transfer, transferReadonly, transferred, aligned, selected, labelColumn, labelValue, booleanValue, exactValue, heterogeneousRows, slicedLabels, heterogeneous, castAllowed, rows, bytes, projected, pipelineStepResult, xyz, quad, tree, packed, packedNearest, fs, normalized];

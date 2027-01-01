@@ -27,31 +27,38 @@
   ],
   "es.array.toReversed": [
     "test/web/rc16-api.test.mjs",
-    "test/web/ecmascript-conformance.test.mjs"
+    "test/web/ecmascript-conformance.test.mjs",
+    "conformance/typescript-contracts/polyfills.mts"
   ],
   "es.array.toSorted": [
     "test/web/rc16-api.test.mjs",
-    "test/web/ecmascript-conformance.test.mjs"
+    "test/web/ecmascript-conformance.test.mjs",
+    "conformance/typescript-contracts/polyfills.mts"
   ],
   "es.array.toSpliced": [
     "test/web/rc16-api.test.mjs",
-    "test/web/ecmascript-conformance.test.mjs"
+    "test/web/ecmascript-conformance.test.mjs",
+    "conformance/typescript-contracts/polyfills.mts"
   ],
   "es.array.with": [
     "test/web/rc16-api.test.mjs",
-    "test/web/ecmascript-conformance.test.mjs"
+    "test/web/ecmascript-conformance.test.mjs",
+    "conformance/typescript-contracts/polyfills.mts"
   ],
   "es.object.groupBy": [
     "test/web/rc16-api.test.mjs",
-    "test/web/ecmascript-conformance.test.mjs"
+    "test/web/ecmascript-conformance.test.mjs",
+    "conformance/typescript-contracts/polyfills.mts"
   ],
   "es.map.groupBy": [
     "test/web/rc16-api.test.mjs",
-    "test/web/ecmascript-conformance.test.mjs"
+    "test/web/ecmascript-conformance.test.mjs",
+    "conformance/typescript-contracts/polyfills.mts"
   ],
   "es.promise.try": [
     "test/web/rc16-api.test.mjs",
-    "test/web/ecmascript-conformance.test.mjs"
+    "test/web/ecmascript-conformance.test.mjs",
+    "conformance/typescript-contracts/polyfills.mts"
   ],
   "web.wasm": [
     "test/web/api-edge-conformance.test.mjs"
@@ -72,7 +79,8 @@
     "test/web/api-edge-conformance.test.mjs"
   ],
   "web.encoding": [
-    "test/web/api-edge-conformance.test.mjs"
+    "test/web/api-edge-conformance.test.mjs",
+    "conformance/typescript-contracts/polyfills.mts"
   ],
   "web.custom-elements": [
     "test/web/api-edge-conformance.test.mjs"
@@ -374,6 +382,16 @@
     "test/node/remaining-subpaths-native-parity.test.mjs"
   ],
   "util.series": [
-    "test/util/series.test.mjs"
+    "test/util/series.test.mjs",
+    "conformance/typescript-contracts/util.mts"
+  ],
+  "node.process": [
+    "conformance/typescript-contracts/node.mts"
+  ],
+  "node.string-decoder": [
+    "conformance/typescript-contracts/node.mts"
+  ],
+  "node.diagnostics-channel": [
+    "conformance/typescript-contracts/node.mts"
   ]
 }

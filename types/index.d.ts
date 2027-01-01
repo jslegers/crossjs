@@ -31,11 +31,15 @@ export declare const featureGroups: Record<string, string[]>;
 export declare const featureInstallers: Record<string, any>;
 export declare function uninstall(options?: InstallOptions): void;
 export declare function detect(target?: any): Record<string, boolean>;
-export declare function capabilities(target?: any): {
+export interface RootCapabilities {
+  version: string;
   environment: 'node' | 'browser' | 'unknown';
   features: Record<string, boolean>;
   native: Record<string, boolean>;
-};
+  /** Present on the ESM root when the Web feature report is available; absent on the CommonJS root. */
+  web?: Record<string, unknown> | null;
+}
+export declare function capabilities(target?: object): RootCapabilities;
 export declare class URLSearchParams implements Iterable<[string, string]> {
   constructor(init?: string | Record<string, string> | Iterable<[string, string]> | URLSearchParams);
   append(name: string, value: string): void; delete(name: string, value?: string): void;

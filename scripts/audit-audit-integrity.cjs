@@ -20,6 +20,7 @@ function validateAuditCatalog(input, packageJson, workflow, apiMap) {
   const ids = new Set();
   const commands = new Set();
   const testFiles = new Set();
+  const contractFiles = new Set();
 
   if (!input || input.schemaVersion !== 1) errors.push('catalog schemaVersion must be 1');
   if (!audits.length) errors.push('catalog must contain at least one audit');
@@ -47,9 +48,10 @@ function validateAuditCatalog(input, packageJson, workflow, apiMap) {
       }
     }
 
-    for (const file of [audit.scriptFile, ...(audit.testFiles || []), ...(audit.documentation || [])]) {
+    for (const file of [audit.scriptFile, ...(audit.testFiles || []), ...(audit.contractFiles || []), ...(audit.documentation || [])]) {
       if (file && !exists(file)) errors.push(audit.id + ': evidence file missing: ' + file);
     }
+    for (const file of audit.contractFiles || []) contractFiles.add(file);
     for (const file of audit.testFiles || []) {
       testFiles.add(file);
       if (exists(file)) {
@@ -88,6 +90,7 @@ function validateAuditCatalog(input, packageJson, workflow, apiMap) {
     uniqueAuditIds: ids.size,
     uniqueCommands: commands.size,
     catalogTestFiles: testFiles.size,
+    catalogContractFiles: contractFiles.size,
     mappedApiAreas,
     mappedApiTestFiles: mappedTestFiles.size,
     errors
@@ -108,6 +111,7 @@ function run() {
     '- Unique audit IDs: **' + result.uniqueAuditIds + '**',
     '- Unique npm commands: **' + result.uniqueCommands + '**',
     '- Catalogued test files: **' + result.catalogTestFiles + '**',
+    '- Catalogued contract fixtures: **' + result.catalogContractFiles + '**',
     '- API areas with mapped tests: **' + result.mappedApiAreas + '**',
     '- Unique mapped API test files: **' + result.mappedApiTestFiles + '**',
     '',
@@ -120,7 +124,7 @@ function run() {
   ].join('\n');
   fs.writeFileSync(path.join(reports, 'audit-integrity.md'), markdown);
   console.log('Audit catalog integrity: ' + result.status.toUpperCase());
-  console.log('  Audits: ' + result.auditCount + '; mapped API areas: ' + result.mappedApiAreas +
+  console.log('  Audits: ' + result.auditCount + '; contract fixtures: ' + result.catalogContractFiles + '; mapped API areas: ' + result.mappedApiAreas +
     '; mapped API test files: ' + result.mappedApiTestFiles);
   for (const error of result.errors) console.error('  ' + error);
   if (result.errors.length) process.exitCode = 1;
