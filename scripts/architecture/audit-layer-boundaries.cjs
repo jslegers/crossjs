@@ -35,11 +35,12 @@ function auditArchitecture({graph,allPaths,config,architecture,packageJson}){
   const a=byPath.get(e.from),fromVendor=isVendor(e.from),toVendor=isVendor(e.to);
   if(packageStatuses.has(e.status)){
    const sourceScope=e.from.startsWith('src/')?'published-source-candidate':e.from.startsWith('vendor/')?'vendor-staging':'development-or-other';
-   const item={from:e.from,package:e.package||null,specifier:e.specifier||null,status:e.status,optional:e.optional===true,kind:e.kind||null,sourceScope,publishedInPackage:sourceScope==='published-source-candidate'?included('src/'):sourceScope==='vendor-staging'?included('vendor/'):false};
+   const override=(config.packageImportOverrides||[]).find(rule=>e.from.startsWith(rule.fromPrefix)&&rule.package===(e.package||e.specifier));
+   const item={from:e.from,package:e.package||null,specifier:e.specifier||null,status:e.status,optional:e.optional===true,kind:e.kind||null,sourceScope,publishedInPackage:sourceScope==='published-source-candidate'?included('src/'):sourceScope==='vendor-staging'?included('vendor/'):false,resolution:override?override.resolution:'unresolved-or-not-audited',resolvedTo:override?override.resolvedTo:null,buildScript:override?override.buildScript:null};
    externalPackageEdges.push(item);
    if(a&&a.layer==='shared')sharedExternalPackageEdges.push(item);
   }
-  if(e.from.startsWith('src/')&&e.to&&e.to.startsWith('vendor/'))productionVendorBoundaryEdges.push({from:e.from,to:e.to,specifier:e.specifier,kind:e.kind,status:e.status});
+  if(e.from.startsWith('src/')&&e.to&&e.to.startsWith('vendor/'))productionVendorBoundaryEdges.push({from:e.from,to:e.to,specifier:e.specifier,kind:e.kind,status:e.status,evidence:'static-graph'});
   if(e.vendorBoundary||fromVendor||toVendor)vendor.push({from:e.from,to:e.to||null,specifier:e.specifier,kind:e.kind,status:e.status,fromVendor,toVendor});
   if(!e.to)continue;const b=byPath.get(e.to);if(!a||!b)continue;
   if(a.layer==='shared'&&b.layer!=='shared')shared.push({from:e.from,to:e.to,kind:e.kind});
@@ -47,6 +48,7 @@ function auditArchitecture({graph,allPaths,config,architecture,packageJson}){
   else if((!a.layer||!b.layer)&&(a.role==='runtime'||b.role==='runtime'))unclassified.push({from:e.from,fromLayer:a.layer,to:e.to,toLayer:b.layer,kind:e.kind});
   
  }
+ for(const mapping of config.computedLoaderMappings||[])if(byPath.has(mapping.from))productionVendorBoundaryEdges.push({...mapping,evidence:mapping.evidence||'manual-source-inspection',status:'computed-loader-mapping'});
  const packages=[];
  for(const field of ['dependencies','optionalDependencies','peerDependencies'])for(const [name,version] of Object.entries(packageJson[field]||{}))packages.push({name,version,manifestField:field,optional:field==='optionalDependencies'||packageJson.peerDependenciesMeta?.[name]?.optional===true,classification:'review-required'});
  const counts={};for(const f of files){const k=f.layer||f.classification;counts[k]=(counts[k]||0)+1;}
