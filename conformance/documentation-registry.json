@@ -781,8 +781,6 @@
       "authority": "human_authored_with_machine_references",
       "status": "draft",
       "source_paths": [
-        "docs/EARTH-PORT-ARCHITECTURE.md",
-        "docs/EARTH-ROADMAP.md",
         "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
         "docs/EARTH-GEOMETRY-CONTRACTS.md",
         "conformance/earth/component-architecture.json",
