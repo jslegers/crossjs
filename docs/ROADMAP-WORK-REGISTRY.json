@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:14:00.000Z",
+  "updated_at": "2027-01-01T17:16:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1520,14 +1520,14 @@
       ],
       "lease": null,
       "completion": {
-        "commit_sha": "3c05e263365f12cab883512fc378fcb4d5ee7c85",
-        "verified_on": "3c05e263365f12cab883512fc378fcb4d5ee7c85",
-        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53171576718",
-        "result": "Initial documentation authority registry, deterministic Markdown generator, integrity tests and dedicated CI workflow completed. Registry and generated output checks passed; focused tests passed."
+        "commit_sha": "f31d12e764e5fef421140c8b57edf563b81d2ff8",
+        "verified_on": "f31d12e764e5fef421140c8b57edf563b81d2ff8",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53171719891",
+        "result": "Initial documentation authority registry, deterministic Markdown generator, integrity tests and dedicated CI workflow completed. The inventory explicitly distinguishes the normative human-readable core architecture from its incomplete machine-readable companion. Registry and generated output checks passed; focused tests passed."
       },
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Created a 14-entry initial documentation authority/generation inventory covering historical research, decisions, architecture, roadmap, AI research, audits, migration, API traceability, standards inventories, test evidence, README, changelog and navigation. Added deterministic generated documentation, validation for unique IDs/output ownership/required fields/status/path existence, negative tests and a least-privilege CI workflow. Explicitly recorded remaining migration gaps and the Git commit self-reference limitation.",
+        "summary": "Created a 14-entry initial documentation authority/generation inventory covering historical research, decisions, architecture, roadmap, AI research, audits, migration, API traceability, standards inventories, test evidence, README, changelog and navigation. Added deterministic generated documentation, validation for unique IDs/output ownership/required fields/status/path existence, negative tests and a least-privilege CI workflow. Corrected the architecture authority classification: docs/CORE-ARCHITECTURE.md remains normative human-readable authority until the JSON companion can represent and generate the complete contract.",
         "changed_paths": [
           "conformance/documentation-registry.json",
           "docs/DOCUMENTATION-ARCHITECTURE.md",
@@ -1536,7 +1536,7 @@
           ".github/workflows/documentation-governance.yml",
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "Passed Documentation architecture integrity workflow run 53171576718 on exact head 3c05e263365f12cab883512fc378fcb4d5ee7c85. Registry validation and generated-publication freshness passed; all focused tests passed."
+        "verification": "Passed Documentation architecture integrity workflow run 53171719891 on exact head f31d12e764e5fef421140c8b57edf563b81d2ff8. Registry validation and generated-publication freshness passed; all focused tests passed."
       }
     }
   ]
