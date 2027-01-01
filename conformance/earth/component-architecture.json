@@ -162,7 +162,6 @@
   ],
   "artifacts": {
     "humanReadable": "docs/EARTH-PORT-ARCHITECTURE.md",
-    "typescriptDraft": "conformance/earth/typescript-contracts.d.ts",
     "roadmap": "docs/EARTH-ROADMAP.md",
     "discretizationContracts": "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
     "discretizationTypescript": "conformance/earth/discretization-contracts.d.ts",
@@ -188,7 +187,10 @@
     "adapterProfiles": "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
     "adapterProfileTypes": "conformance/earth/ecosystem-adapter-profiles.d.ts",
     "adapterProfileFixture": "conformance/earth/ecosystem-adapter-profiles.mts",
-    "adapterProfileRegistry": "conformance/earth/ecosystem-adapter-profiles.json"
+    "adapterProfileRegistry": "conformance/earth/ecosystem-adapter-profiles.json",
+    "contractDeclarationDirectory": "conformance/earth/",
+    "ecosystemCompatibilityDecisions": "conformance/earth/ecosystem-compatibility-decisions.json",
+    "ecosystemInteroperabilityFixture": "conformance/earth/ecosystem-interoperability-contracts.mts"
   },
   "integrationBoundaries": {
     "adapterBoundary": {
