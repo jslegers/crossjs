@@ -1058,7 +1058,7 @@
         "docs/ROADMAP-WORK-REGISTRY.json",
         "docs/API.md",
         "src/web/docs/API.md",
-        "src/web/storage-write-queue.js"
+        "src/web/internal/storage-write-queue.js"
       ],
       "acceptance": [
         "File-backed setItem/removeItem/clear mutations enqueue snapshots in order; an older write cannot overwrite a later state.",
@@ -1079,9 +1079,9 @@
       },
       "completion": null,
       "progress": {
-        "summary": "Reclaimed the expired PR #196 lease onto PR #197. Replaced the shared writeError slot with a sequence-bounded serialized write queue: each flush waits only for writes queued at invocation, later failures cannot affect earlier barriers, concurrent barriers independently observe their captured failures, and the queue continues after a failed write. Added deterministic deferred-writer tests, storage API JSDoc/declaration descriptions, generated Web API documentation and synchronized DEC-WEB-001.",
+        "summary": "Reclaimed the expired PR #196 lease onto PR #197. Replaced the shared writeError slot with a sequence-bounded serialized write queue in an internal helper module: each flush waits only for writes queued at invocation, later failures cannot affect earlier barriers, concurrent barriers independently observe their captured failures, and the queue continues after a failed write. Added deterministic deferred-writer tests, storage API JSDoc/declaration descriptions, generated Web API documentation and synchronized DEC-WEB-001.",
         "changed_paths": [
-          "src/web/storage-write-queue.js",
+          "src/web/internal/storage-write-queue.js",
           "src/web/storage-persist.js",
           "types/web.d.ts",
           "test/web/node-coverage-expansion.test.mjs",
