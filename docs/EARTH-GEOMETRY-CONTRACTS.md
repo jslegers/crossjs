@@ -83,3 +83,65 @@ The public default is immutable geometry values. Bulk coordinate storage may use
 - Whether linear ring closure is stored as a repeated final coordinate or represented implicitly in packed storage.
 
 No topology-repair guarantees should be promised until the selected algorithms have independent adversarial fixtures and numerical tests.
+
+
+## 9. TypeScript contract mapping
+
+The design-only declarations are maintained in
+`conformance/earth/geometry-contracts.d.ts`. They make the following
+boundaries explicit:
+
+- Every geometry has one CRS and one coordinate dimension. Every contained
+  coordinate must conform to both; collection members must agree with the
+  collection boundary.
+- A linear ring is represented explicitly and has its own closure and minimum
+  position validation. Polygon ring role is positional: first exterior,
+  subsequent holes.
+- Structural validity and topological validity are independent. A topological
+  result of `null` means the check was not requested or is unsupported; it
+  must not be interpreted as valid.
+- Measurement requires a declared model. Geographic coordinates require a
+  geodesic model and an ellipsoid; planar measurement is valid only in a
+  linear coordinate space. Area units are distinct from length units.
+- Bounds remain tied to their source CRS and can report axes that cross a
+  declared wrap discontinuity. A transformed bound must not be calculated by
+  transforming only two corners where the mapping is nonlinear.
+- Transformations return a new geometry and fail atomically. No implicit
+  reprojection, ring repair, winding normalization or coordinate reordering is
+  performed by construction.
+
+## 10. Refinements and acceptance rules
+
+1. Validate that the CRS axis count equals the geometry dimension and every
+   coordinate tuple dimension.
+2. Validate that every coordinate carries a semantically equivalent CRS
+   definition; object identity is not the equality rule.
+3. Require at least two positions for a line string and at least four for a
+   closed linear ring. The ring's first and final positions must be equal
+   under exact equality by default.
+4. A tolerance-based closure check is explicit and must not rewrite the ring.
+5. Ring winding is preserved by construction. Orientation checks and
+   normalization are separate operations.
+6. Empty geometries and degenerate geometries must be distinguished; their
+   supported representation and bounds behaviour need explicit definitions
+   before implementation.
+7. A collection with mixed CRS or dimensions is rejected in the initial
+   contract. Explicit transformation is required before collection creation.
+8. Geographic measurement must not interpret angular ordinates as linear
+   distances or areas.
+9. Bounds across wrap discontinuities must report their wrapped axes rather
+   than presenting a misleading min/max interval.
+10. A geometry transform either returns a complete new geometry or fails; it
+    never returns partial transformed members as success.
+
+## 11. Deliberately deferred
+
+- Topology repair and its change-report model.
+- Exact robustness guarantees for self-intersection and ring containment.
+- Heterogeneous-dimension geometry collections.
+- Packed coordinate storage and zero-copy geometry views.
+- Empty geometry encoding and serialization conventions.
+- Geodesic area algorithms and their numerical error guarantees.
+
+These remain deferred until independent fixtures and executable reference
+implementations establish their observable behaviour.
