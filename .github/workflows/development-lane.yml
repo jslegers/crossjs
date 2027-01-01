@@ -40,6 +40,21 @@ jobs:
             const violations = [];
             const developmentPulls = openPulls.filter(pr => pr.base.ref === base);
 
+            // The pull_request event payload is authoritative for the PR that
+            // triggered this run. GitHub's list endpoint can briefly lag an
+            // opened/reopened event, so include the current PR if it is not
+            // present yet. Other open PRs returned by the API remain visible
+            // and still cause the single-lane check to fail.
+            if (context.eventName === 'pull_request') {
+              const current = context.payload.pull_request;
+              if (
+                current.base.ref === base &&
+                !developmentPulls.some(pr => pr.number === current.number)
+              ) {
+                developmentPulls.push(current);
+              }
+            }
+
             if (developmentPulls.length > 1) {
               violations.push(
                 `Expected at most one open development PR into ${base}; found ${developmentPulls.length}: ${developmentPulls.map(pr => `#${pr.number} (${pr.head.ref})`).join(', ')}.`
