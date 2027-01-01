@@ -14,50 +14,52 @@
     "files": [
       {
         "path": "drafts/session-33a1e866/ecosystem-contract/PROPOSAL.md",
-        "sha256_git_blob": "2b577abdc22fb93d6eb84c140069273d8571e813",
         "lines": 1263,
         "disposition": "accepted-with-modification",
-        "notes": "Full narrative, generated TypeScript and validator excerpts, target research, pilot, agent protocol and reconciliation assumptions reviewed. The canonical publication retains the sound principles but excludes prohibited adapter-brand references and narrows the initial pilot."
+        "notes": "Full narrative, generated TypeScript and validator excerpts, target research, pilot, agent protocol and reconciliation assumptions reviewed. The canonical publication retains the sound principles but excludes prohibited adapter-brand references and narrows the initial pilot.",
+        "git_blob_sha": "2b577abdc22fb93d6eb84c140069273d8571e813"
       },
       {
         "path": "drafts/session-33a1e866/ecosystem-contract/proposal.json",
-        "sha256_git_blob": "412eb114b81b5fc6ca748c4ed7391ab829b9eed9",
         "lines": 547,
         "disposition": "accepted-with-modification",
-        "notes": "Parsed successfully. Machine-readable architecture, claim vocabulary, evidence protocol, source-reuse policy, RAPIDS candidate and vector-to-inference pilot were inspected. Priority scores remain low-confidence research signals only."
+        "notes": "Parsed successfully. Machine-readable architecture, claim vocabulary, evidence protocol, source-reuse policy, RAPIDS candidate and vector-to-inference pilot were inspected. Priority scores remain low-confidence research signals only.",
+        "git_blob_sha": "412eb114b81b5fc6ca748c4ed7391ab829b9eed9"
       },
       {
         "path": "drafts/session-33a1e866/ecosystem-contract/contract.ts",
-        "sha256_git_blob": "1a2fc26494d015fe02341ddda695088690956c76",
         "disposition": "accepted-with-modification",
-        "notes": "Type model reviewed in full. Strong typed profile, layer, claim, observation, API mapping and reuse structures; requires stricter status-specific semantics and a pinned compiler test."
+        "notes": "Type model reviewed in full. Strong typed profile, layer, claim, observation, API mapping and reuse structures; requires stricter status-specific semantics and a pinned compiler test.",
+        "git_blob_sha": "1a2fc26494d015fe02341ddda695088690956c76",
+        "lines": 351
       },
       {
         "path": "drafts/session-33a1e866/ecosystem-contract/generate-markdown.mjs",
-        "sha256_git_blob": "ebec431091dd9d514b77ea324b9e2cbc5fa9200a",
         "disposition": "accepted-with-modification",
-        "notes": "Deterministic source-to-Markdown pipeline and generator implementation reviewed. Validation is shallow relative to the nested fields consumed by rendering; output provenance header omits the validator source."
+        "notes": "Deterministic source-to-Markdown pipeline and generator implementation reviewed. Validation is shallow relative to the nested fields consumed by rendering; output provenance header omits the validator source.",
+        "git_blob_sha": "ebec431091dd9d514b77ea324b9e2cbc5fa9200a",
+        "lines": 467
       },
       {
         "path": "drafts/session-33a1e866/ecosystem-contract/generate-markdown.test.mjs",
-        "sha256_git_blob": "aadfe1e7c9435ee52213149a207a2cc0ef3d2103",
-        "lines": 130,
+        "lines": 129,
         "disposition": "accepted-with-modification",
-        "notes": "Ten generator/proposal tests inspected. Good layer, pilot, reuse, task-list and generated-content checks; missing malformed nested shape, duplicate identifiers, required render-field and source/type synchronization tests."
+        "notes": "Ten generator/proposal tests inspected. Good layer, pilot, reuse, task-list and generated-content checks; missing malformed nested shape, duplicate identifiers, required render-field and source/type synchronization tests.",
+        "git_blob_sha": "aadfe1e7c9435ee52213149a207a2cc0ef3d2103"
       },
       {
         "path": "drafts/session-33a1e866/ecosystem-contract/profile-validation.mjs",
-        "sha256_git_blob": "803258ec488b57f3a7a1e238e4f7ee06c5808e2f",
-        "lines": 400,
+        "lines": 510,
         "disposition": "accepted-with-modification",
-        "notes": "Entire dependency-free runtime validator inspected. It is a useful prototype but does not yet enforce several invariants claimed by the proposal, especially fixture reference integrity, usesShared, component/claim ownership and lifecycle target resolution."
+        "notes": "Entire dependency-free runtime validator inspected. It is a useful prototype but does not yet enforce several invariants claimed by the proposal, especially fixture reference integrity, usesShared, component/claim ownership and lifecycle target resolution.",
+        "git_blob_sha": "803258ec488b57f3a7a1e238e4f7ee06c5808e2f"
       },
       {
         "path": "drafts/session-33a1e866/ecosystem-contract/profile-validation.test.mjs",
-        "sha256_git_blob": "64f86f030f0e50197073c1e10eed4260a07ab79f",
         "lines": 257,
         "disposition": "accepted-with-modification",
-        "notes": "Twelve positive/negative validator tests inspected. Useful baseline coverage but does not test the identified gaps or all status-specific rules."
+        "notes": "Twelve positive/negative validator tests inspected. Useful baseline coverage but does not test the identified gaps or all status-specific rules.",
+        "git_blob_sha": "64f86f030f0e50197073c1e10eed4260a07ab79f"
       }
     ]
   },
