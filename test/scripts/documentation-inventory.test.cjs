@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
-const {audit,generate}=require('../../scripts/docs/documentation-inventory.cjs');
+const {audit,generate,isCandidate}=require('../../scripts/docs/documentation-inventory.cjs');
 const root=path.resolve(__dirname,'../..');
 test('every documentation-like artifact has one or more owners or an explicit policy exclusion',()=>{
   const report=audit(root);
@@ -31,4 +31,13 @@ test('new unowned documentation artifacts fail coverage validation',()=>{
 test('generated inventory is current',()=>{
   const result=generate(root,true);
   assert.equal(result.unowned_count,0);
+});
+
+test('candidate discovery includes source documentation and repository readmes',()=>{
+  assert.equal(isCandidate('docs/CORE-ARCHITECTURE.md'),true);
+  assert.equal(isCandidate('src/util/docs/API.md'),true);
+  assert.equal(isCandidate('bench/README.md'),true);
+  assert.equal(isCandidate('browser-tests/web/README.md'),true);
+  assert.equal(isCandidate('vendor/node_modules/acorn/README.md'),true);
+  assert.equal(isCandidate('src/util/storage.mjs'),false);
 });
