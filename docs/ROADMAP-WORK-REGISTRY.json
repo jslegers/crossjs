@@ -935,7 +935,8 @@
           "F-ARCH-030: zipToObject accepted unconstrained keys and Iterable<V>, although runtime requires property keys and treats only arrays as positional value lists; added precise array/scalar/callback overloads including undefined for short arrays.",
           "F-ARCH-031: indexOf, lastIndexOf and contains were declared Iterable-only although runtime uses Array.from and accepts array-like inputs; widened declarations and callback source types.",
           "F-ARCH-032: Arrays.sort runtime accepts (array, fromIndex, comparator) but declarations omitted the comparator-as-third-argument overload; added overload in both utility declaration entry points.",
-          "F-ARCH-034: createTransformPipeline accepted an empty array and steps with no transform methods in its declaration, while runtime rejects both. Added a non-empty tuple input and a union requiring forward/project plus inverse/unproject, with positive and negative TypeScript fixtures and a runtime rejection test."
+          "F-ARCH-034: createTransformPipeline accepted an empty array and steps with no transform methods in its declaration, while runtime rejects both. Added a non-empty tuple input and a union requiring forward/project plus inverse/unproject, with positive and negative TypeScript fixtures and a runtime rejection test.",
+          "F-ARCH-035: XY-series runtime normalizes iterable x/y values with Array.from, but declarations allowed only arrays/array-like values and described materialized outputs as the input union. Added iterable inputs and explicit array-result types with strict Set-based fixtures."
         ],
         "changed_paths": [
           "types/index.d.ts",
