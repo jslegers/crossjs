@@ -69,6 +69,14 @@ function validateSnapshot(data) {
     if (new Set(issueIds).size !== issueIds.length) errors.push('Duplicate repository issue-comment ID.');
     const inlineIds = (discussionArchive.inline_review_comments || []).map((x) => x.id);
     if (new Set(inlineIds).size !== inlineIds.length) errors.push('Duplicate inline review-comment ID.');
+    const reviewInventory = discussionArchive.pr_review_inventory || [];
+    const expectedPrs = new Set(data.pullRequestArchive.records.map((x) => x.number));
+    const reviewedPrs = new Set(reviewInventory.map((x) => x.pr_number));
+    if (reviewInventory.length !== expectedPrs.size || reviewedPrs.size !== expectedPrs.size) errors.push('PR review endpoint inventory does not cover every archived PR exactly once.');
+    for (const item of reviewInventory) if (!expectedPrs.has(item.pr_number) || item.review_endpoint_checked !== true) errors.push('Invalid PR review endpoint inventory entry: ' + item.pr_number);
+    if (reviewInventory.reduce((n, x) => n + (x.submitted_reviews || 0), 0) !== discussionArchive.submitted_reviews.length) errors.push('Submitted review inventory count mismatch.');
+    if (reviewInventory.reduce((n, x) => n + (x.review_threads || 0), 0) !== discussionArchive.review_threads.length) errors.push('Review-thread inventory count mismatch.');
+    if (discussionCapture.review_endpoints_checked_for_prs !== expectedPrs.size || discussionCapture.review_endpoint_prs_not_yet_checked !== 0 || discussionCapture.complete_review_history !== true) errors.push('Repository PR review endpoint inventory is not marked complete.');
   }
   const ids = new Set();
   for (const d of data.decisions.records) {
