@@ -34,6 +34,7 @@ const ellipsoid: EarthEllipsoidDefinition = {
 };
 
 const geographicPosition: EarthGeographicPosition = {
+  crs: geographicCRS,
   longitude: 4.35,
   latitude: 50.85,
   angularUnit: 'degree'
