@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:56:00.000Z",
+  "updated_at": "2027-01-01T18:43:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1197,14 +1197,14 @@
         "pr": 197
       },
       "progress": {
-        "summary": "Added the first executable report-only provenance audit at scripts/dependencies/audit-provenance.cjs and four focused tests under test/vendor/. The audit separates source text matches, package allowlist inclusion, unverified tarball evidence, and peer declarations whose matching provenance records say internalized. It preserves the Undici runtime boundary as a blocker candidate and flags gpu.js/indexeddb peers for review without removing them. The validator permits vendored-npm staging records without usedBy only when packageName and explicit staging status are present. Wired the suite into npm run test:vendor; exact-head CI validation is pending. Added a Node capability evidence section: Node 18 has host Fetch APIs, Node WebSocket starts at 20.10 and is stable from 22.4, while CrossJS already owns EventSource. This narrows the likely internalization target to the WebSocket capability rather than all of Undici; preserving Node 18 behavior remains mandatory.",
+        "summary": "Added the first executable report-only provenance audit at scripts/dependencies/audit-provenance.cjs and focused tests under test/vendor/. The audit distinguishes source literal references, resolved target existence, package allowlist inclusion, unverified tarball evidence, and peer declarations whose matching provenance records say internalized. It flags gpu.js/indexeddb peers for review without removing them. The Undici loader target is absent from the tracked tree, vendor/package.json and vendor/package-lock.json despite vendor/manifest.json claiming vendored-and-loaded; it is now reported as a broken/unresolved loader, not a confirmed working dependency. Node capability research narrows the possible replacement to WebSocket while preserving Node 18 behavior; no source behavior or package policy was changed.",
         "changed_paths": [
           "scripts/dependencies/audit-provenance.cjs",
           "test/vendor/dependency-provenance.test.cjs",
           "package.json",
           "docs/DEPENDENCY-INTERNALIZATION-PLAN.md"
         ],
-        "verification": "The provenance manifest structure and staged-only usedBy exception were checked against all 22 current vendor records. The exact-head full CI run is still in progress/cancelled by subsequent commits; documentation-inventory workflow also exposed a separate stale generated inventory caused by a parallel DF-001 JSON artifact, reported to the documentation agent. Focused test execution remains pending."
+        "verification": "All 22 vendor provenance records checked for required fields; staging-only vendored-npm records without usedBy are accepted only with packageName and explicit staging status. Git tree confirms no vendor/node_modules/undici path; vendor package manifest and lockfile confirm no Undici dependency. Exact-head test run for the focused vendor suite remains pending; documentation architecture integrity passed on the preceding head after DF-001 test correction."
       }
     },
     {
