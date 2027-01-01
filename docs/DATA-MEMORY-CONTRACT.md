@@ -30,7 +30,7 @@ The shared contract distinguishes:
 ## Temporal and timestamp semantics
 
 - The current logical date type is JavaScript Date, which represents an epoch-millisecond instant. It has millisecond precision and no retained IANA timezone or original local-zone identity; ISO JSON serialization is UTC.
-- Date values are held in ValueColumn rather than NumericStorage. Valid Date inputs are snapshotted on construction and set, and Date values returned through get/toArray are cloned. Invalid Date values are rejected. Raw public value arrays remain mutable aliases; read-only is not deep immutability.
+- Date values are held in ValueColumn rather than NumericStorage. Valid Date inputs are snapshotted on construction and set, and Date values returned through get/toArray are cloned. Invalid Date values are rejected. Raw public value arrays remain mutable aliases; read-only is not deep immutability. TableIndex.labels is frozen structurally but its Date elements remain mutable through direct property access; getAt/toArray return clones.
 - TableIndex snapshots Date labels and compares them by epoch milliseconds.
 - Arrow timestamp interchange is restricted to timezone-null/naive millisecond timestamps. Import rejects other units, timezone metadata and values outside the JavaScript Date range; export writes the Date epoch milliseconds. No microsecond/nanosecond precision or timezone identity is preserved or claimed.
 - The date DTypeInfo entry is a logical timestamp descriptor, not a NumericStorage typed-array dtype. Duration, time-of-day, timezone-aware zoned timestamps and high-precision timestamps remain separate future types; they must not be silently coerced to Date.

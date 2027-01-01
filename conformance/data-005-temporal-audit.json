@@ -2,7 +2,7 @@
   "schema_version": 1,
   "audit_id": "DATA-005",
   "title": "Temporal and high-precision timestamp audit",
-  "status": "first-draft",
+  "status": "verified-first-draft",
   "branch": "dev/architecture-audit-quality",
   "pr": 196,
   "contract": {
@@ -71,6 +71,14 @@
       "title": "Arrow timestamp declaration is canonical-output shaped",
       "evidence": "Runtime importer accepts timezone omitted or null; declared descriptor shape requires timezone:null; exporter always emits timezone:null.",
       "recommendation": "Record permissive-input versus canonical-output distinction for TS-022."
+    },
+    {
+      "id": "D005-F05",
+      "severity": "low",
+      "status": "documented-open",
+      "title": "Public raw arrays remain shallow Date aliases",
+      "evidence": "ValueColumn.values is a public raw array; TableIndex.labels is a frozen array but its Date elements remain mutable. Safe get/toArray/getAt accessors clone Date values.",
+      "recommendation": "Document raw arrays as low-level escape hatches; evaluate encapsulation only with compatibility/versioning review."
     }
   ],
   "draft_decisions": [
@@ -113,10 +121,33 @@
     }
   ],
   "verification": {
-    "status": "pending",
+    "status": "passed",
+    "implementation_commit": "b4ede45a0c1681d3dff131645e42bc2de26fd587",
+    "verified_merge_commit": "4a4ddd50fb1c2b97d89a6c8ca0b6da775d28c153",
+    "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53158201820",
+    "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53158201784",
+    "test_run_ledger_artifact": "test-run-ledger-53158201820-1",
     "tests": [
-      "node --test test/util/storage-column.test.mjs"
+      "test/util/storage-column.test.mjs",
+      "test/util/table.test.mjs",
+      "test/util/series.test.mjs",
+      "full Node test suite on Node 18/20/22/24"
     ],
-    "full_ci": "pending"
+    "matrix": [
+      "Node 18",
+      "Node 20",
+      "Node 22",
+      "Node 24",
+      "Chromium",
+      "Firefox",
+      "WebKit",
+      "Edge",
+      "Apache Arrow JS",
+      "PyArrow",
+      "Transformers.js",
+      "Cloudflare Workers",
+      "Node runtime integration"
+    ],
+    "note": "Full CI concluded success after Node 18 job retry (attempt 2). The first Node 18 attempt timed out in a pre-existing file-storage persistence test; the retry passed. The published test-run ledger artifact still records attempt 1."
   }
 }

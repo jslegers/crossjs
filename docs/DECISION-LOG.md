@@ -222,7 +222,7 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Motivation: Date is mutable and invalid instances can defer failure to serialization; snapshots prevent accidental external mutation through common access paths.
 - Alternatives: store Date references directly; convert all dates to numeric epoch values; clone valid Date inputs and outputs.
 - Evidence: DATA-005 temporal audit and ESM/CJS Date snapshot, invalid-date and cross-realm tests.
-- Consequences: valid dates remain ValueColumn objects; get/toArray no longer expose internal Date references; the raw public values array remains a shallow alias.
+- Consequences: valid dates remain ValueColumn objects; get/toArray no longer expose internal Date references; the raw public values array remains a shallow alias; TableIndex.labels is also a frozen but shallow Date alias.
 - Revisit when: a broader immutable mixed-value representation is designed.
 
 ## DEC-DATA-012 — Keep Arrow timestamp support restricted to timezone-null milliseconds

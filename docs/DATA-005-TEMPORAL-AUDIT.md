@@ -29,7 +29,7 @@ This audit traces the logical date dtype, ValueColumn Date storage, TableIndex D
 
 ValueColumn previously stored Date references directly and returned the same objects from get/toArray. Mutating a caller's original Date or a returned Date could silently change a table cell, including through a read-only ValueColumn. Invalid Date objects were accepted at construction and failed later during JSON/Arrow serialization.
 
-The draft snapshots Date inputs on construction/set, returns clones from get/toArray, validates Date range at entry, and recognizes genuine cross-realm Date objects using the intrinsic Date getTime brand operation. The public raw values array remains an alias, so this is not deep immutability.
+The draft snapshots Date inputs on construction/set, returns clones from get/toArray, validates Date range at entry, and recognizes genuine cross-realm Date objects using the intrinsic Date getTime brand operation. The public raw values array remains an alias, so this is not deep immutability. TableIndex also exposes a frozen labels array whose Date elements are still mutable through direct labels access; getAt/toArray return clones, but direct labels is a shallow alias.
 
 ### D005-F02 — Date and Arrow timestamp precision/timezone boundaries are explicit
 
@@ -69,3 +69,13 @@ The runtime importer accepts timezone omitted or null, while the declared Arrow 
 - test/util/storage-column.test.mjs: Date boundaries, Arrow precision/timezone rejection, out-of-range import, and new Date snapshot/invalid/cross-realm tests.
 
 The draft adds ESM/CJS tests for valid Date snapshot behavior, invalid Date rejection and cross-realm Date recognition. Full CI evidence will be recorded after verification.
+
+
+### D005-F05 — TableIndex labels and ValueColumn values remain shallow public aliases
+
+**Severity:** low mutability caveat.
+**Status:** documented; no public property redesign in this draft.
+
+ValueColumn.values remains a public raw array. TableIndex.labels is a frozen array, but Date elements themselves are mutable. Direct mutation through these raw properties can bypass the safer get/toArray/getAt accessors. The draft keeps the existing public properties for compatibility and documents their shallow-alias behavior rather than silently changing property identity or shape.
+
+**Recommendation:** treat raw arrays as low-level escape hatches. A future encapsulation change should be evaluated as an observable API change and may need a new accessor or major-version policy.

@@ -549,7 +549,7 @@
       "consequences": [
         "Valid dates remain ValueColumn objects",
         "get/toArray no longer expose internal Date references",
-        "raw public values remains a shallow alias"
+        "raw ValueColumn.values and TableIndex.labels remain shallow public aliases; safe accessors clone Date values"
       ],
       "revisit_when": [
         "A broader immutable mixed-value representation is designed"
