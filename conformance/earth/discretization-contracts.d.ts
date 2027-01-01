@@ -6,10 +6,11 @@ import type { EarthCRSDefinition, EarthCoordinateValue, EarthUnitId } from './co
 import type { EarthLineString, EarthLinearRing } from './geometry-contracts.js';
 
 export type EarthMeasurementSpace = 'source' | 'target' | 'screen';
+export type EarthDiscretizationUnit = EarthUnitId | 'pixel' | 'device-pixel';
 
 export interface EarthDiscretizationTolerance {
   readonly value: number;
-  readonly unit: EarthUnitId;
+  readonly unit: EarthDiscretizationUnit;
   readonly space: EarthMeasurementSpace;
 }
 
@@ -51,7 +52,7 @@ export interface EarthDiscretizedPath {
   readonly parts: readonly EarthDiscretizedPart[];
   readonly vertexCount: number;
   readonly maximumEstimatedError: number;
-  readonly errorUnit: EarthUnitId;
+  readonly errorUnit: EarthDiscretizationUnit;
   readonly errorSpace: EarthMeasurementSpace;
   /** True only when the requested error and segment constraints were met. */
   readonly withinTolerance: boolean;
