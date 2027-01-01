@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:43:00.000Z",
+  "updated_at": "2027-01-01T17:52:00.000Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -536,6 +536,36 @@
         "npm run test:traceability"
       ],
       "notes": "First-draft inventory only. The audit separates implemented behavior from gaps and proposes layer ownership without authorizing source relocation or broad GIS parity claims."
+    },
+    {
+      "id": "DOC-DF-001",
+      "title": "Table, Series and TableIndex behavior audit",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "src/util/table.cjs",
+        "src/util/table.mjs",
+        "src/util/series.cjs",
+        "src/util/series.mjs",
+        "src/util/column.cjs",
+        "types/util.d.ts",
+        "test/util/series.test.mjs",
+        "test/util/storage-column.test.mjs",
+        "conformance/pandas-series-alignment/reference-fixtures.json",
+        "test/scripts/dataframe-series-audit.test.cjs",
+        "package.json"
+      ],
+      "output_paths": [
+        "conformance/df-001-dataframe-series-index-audit.json",
+        "docs/DF-001-DATAFRAME-SERIES-INDEX-AUDIT.md"
+      ],
+      "generator": "Evidence-backed manual synthesis; structured audit JSON is the machine-readable record",
+      "update_trigger": "Update when Table, Series, TableIndex, Column, Arrow/CSV behavior, public declarations, focused tests or target-layer contracts change.",
+      "validation": [
+        "node --test test/scripts/dataframe-series-audit.test.cjs",
+        "npm run test:traceability"
+      ],
+      "notes": "First-draft behavior inventory. It records null/missing/NaN, duplicate-label alignment and interchange limits without claiming full pandas or Polars parity."
     }
   ],
   "known_gaps": [
