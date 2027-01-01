@@ -17,6 +17,8 @@ The ordered layers are:
 5. **L4 `interoperability`:** formats and bridges (Arrow, ONNX, GeoJSON, Parquet, external providers/adapters).
 6. **L5 `ecosystems`:** public APIs/workflows of NumPy, pandas, PyTorch, Transformers.js, CesiumJS, LuciadRIA, etc.
 
+Physics is an independent L3 domain alongside numerical computing, geometry, geospatial and visualization. It is not a GIS or rendering submodule. Keep physical models, units/dimensions, coordinate frames, simulation time, integration, forces/fields, constraints, collision/contact and solver semantics independent of renderers, wall-clock scheduling, input devices and host providers. GIS and visualization compose with physics through explicit contracts; they do not own its state or clock. Distinguish rigid-body, particle/field, ODE, fluid/continuum and FEM capabilities rather than claiming one generic engine covers all.
+
 A component may depend on its own layer, lower layers and `shared`. It must never depend on a higher layer. Same-layer edges must be explicit and acyclic. `shared` is a layerless independent root: it may be used by any layer, but it may import from no layer.
 
 Do not infer a module's layer from its language or current directory. Classify by responsibility and dependency direction. The layers are logical; do not reorganize source directories until the module inventory and migration plan justify it.
