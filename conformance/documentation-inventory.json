@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 214,
-  "owned_count": 197,
+  "candidate_count": 216,
+  "owned_count": 199,
   "excluded_count": 17,
   "unowned_count": 0,
   "records": [
@@ -283,7 +283,16 @@
       "path": "conformance/ecosystem-compatibility-contract.json",
       "owners": [
         "DOC-STANDARDS-001",
-        "DOC-ECO-CONTRACT-001"
+        "DOC-ECO-CONTRACT-001",
+        "DOC-ECO-CONTRACT-REVIEW-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/ecosystem-contract-full-review.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-ECO-CONTRACT-REVIEW-001"
       ],
       "disposition": "owned"
     },
@@ -817,7 +826,8 @@
     {
       "path": "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md",
       "owners": [
-        "DOC-ECO-CONTRACT-001"
+        "DOC-ECO-CONTRACT-001",
+        "DOC-ECO-CONTRACT-REVIEW-001"
       ],
       "disposition": "owned"
     },
@@ -825,6 +835,13 @@
       "path": "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
       "owners": [
         "DOC-ECO-CONTRACT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+      "owners": [
+        "DOC-ECO-CONTRACT-REVIEW-001"
       ],
       "disposition": "owned"
     },
