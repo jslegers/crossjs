@@ -535,6 +535,51 @@
         "DATA-004 null/missing/NaN audit",
         "Operation behavior matrix and ESM/CommonJS tests"
       ]
+    },
+    {
+      "id": "DEC-DATA-011",
+      "status": "trial",
+      "decision": "Keep Date as a millisecond instant and snapshot/validate Date values in ValueColumn.",
+      "motivation": "Date is mutable and invalid instances can defer failure to serialization; snapshots prevent accidental external mutation through common access paths.",
+      "alternatives": [
+        "Store Date references directly",
+        "Convert all dates to numeric epoch values",
+        "Clone valid Date inputs and outputs"
+      ],
+      "consequences": [
+        "Valid dates remain ValueColumn objects",
+        "get/toArray no longer expose internal Date references",
+        "raw public values remains a shallow alias"
+      ],
+      "revisit_when": [
+        "A broader immutable mixed-value representation is designed"
+      ],
+      "evidence": [
+        "DATA-005 temporal and timestamp audit",
+        "Date snapshot/precision/timezone ESM/CJS tests"
+      ]
+    },
+    {
+      "id": "DEC-DATA-012",
+      "status": "trial",
+      "decision": "Keep Arrow timestamp support restricted to timezone-null milliseconds and reject unsupported precision/timezone descriptors.",
+      "motivation": "JavaScript Date cannot represent sub-millisecond precision or retain timezone identity.",
+      "alternatives": [
+        "Truncate high-precision values",
+        "Ignore timezone metadata",
+        "Reject unsupported descriptors and define future types separately"
+      ],
+      "consequences": [
+        "No silent precision/timezone loss",
+        "Arrow interoperability subset remains narrow and explicit"
+      ],
+      "revisit_when": [
+        "A dedicated high-precision/zoned timestamp representation is designed"
+      ],
+      "evidence": [
+        "DATA-005 temporal and timestamp audit",
+        "Date snapshot/precision/timezone ESM/CJS tests"
+      ]
     }
   ]
 }

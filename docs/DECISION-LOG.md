@@ -214,3 +214,22 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Evidence: DATA-004 audit of Table/Series codecs and CSV/Arrow behavior.
 - Consequences: no implicit wire-format changes in this draft; JSON marker collision remains an explicit open defect; CSV is not promoted as lossless interchange.
 - Revisit when: a versioned Table/Series serialization milestone is scheduled.
+
+
+## DEC-DATA-011 — Keep Date as a millisecond instant and snapshot ValueColumn values
+- Status: trial.
+- Decision: keep Date as a millisecond instant and snapshot/validate Date values in ValueColumn.
+- Motivation: Date is mutable and invalid instances can defer failure to serialization; snapshots prevent accidental external mutation through common access paths.
+- Alternatives: store Date references directly; convert all dates to numeric epoch values; clone valid Date inputs and outputs.
+- Evidence: DATA-005 temporal audit and ESM/CJS Date snapshot, invalid-date and cross-realm tests.
+- Consequences: valid dates remain ValueColumn objects; get/toArray no longer expose internal Date references; the raw public values array remains a shallow alias.
+- Revisit when: a broader immutable mixed-value representation is designed.
+
+## DEC-DATA-012 — Keep Arrow timestamp support restricted to timezone-null milliseconds
+- Status: trial.
+- Decision: keep Arrow timestamp support restricted to timezone-null milliseconds and reject unsupported precision/timezone descriptors.
+- Motivation: JavaScript Date cannot represent sub-millisecond precision or retain timezone identity.
+- Alternatives: truncate high-precision values; ignore timezone metadata; reject unsupported descriptors and define future types separately.
+- Evidence: DATA-005 temporal audit and Arrow timestamp boundary tests.
+- Consequences: no silent precision/timezone loss; Arrow interoperability subset remains narrow and explicit.
+- Revisit when: a dedicated high-precision/zoned timestamp representation is designed.

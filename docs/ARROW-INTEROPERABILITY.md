@@ -79,3 +79,7 @@ Arrow integer fields must declare signedness explicitly as a boolean. CrossJS re
 
 
 The built-in ESM/CommonJS regression suite additionally checks JavaScript Date minimum/maximum millisecond boundaries, null preservation, and rejection of unsupported microsecond and timezone-aware timestamp descriptors and values outside the JavaScript Date range. These checks establish the current Date-backed boundary; they do not imply sub-millisecond timestamp support.
+
+## Temporal boundary
+
+CrossJS Date values are epoch-millisecond instants with no retained timezone identity. The Arrow subset accepts only timezone-null millisecond timestamp fields and checks the JavaScript Date range on import. Microsecond/nanosecond units and timezone-bearing descriptors are rejected rather than truncated or silently relabeled. Export uses the Date epoch milliseconds and does not claim timezone-aware timestamp fidelity. Date JSON uses ISO-8601 UTC strings; this preserves the instant at millisecond precision, not the original display timezone.

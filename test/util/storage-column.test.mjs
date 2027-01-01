@@ -664,6 +664,33 @@ test('Arrow buffer tables preserve primitive schemas, nulls and UTF-8 values in 
   }
 });
 
+test('Date ValueColumn values are valid snapshots across construction, get and toArray in ESM and CJS', () => {
+  for (const T of [Table, commonjsTable]) {
+    const expected = new Date('2024-01-02T03:04:05.000Z').getTime();
+    const input = new Date(expected);
+    const table = T.fromRows([{ when: input }]);
+    input.setTime(0);
+    assert.equal(table.column('when').dtype, 'date');
+    assert.equal(table.get(0, 'when').getTime(), expected);
+
+    const returned = table.get(0, 'when');
+    returned.setTime(1);
+    assert.equal(table.get(0, 'when').getTime(), expected);
+
+    const values = table.column('when').toArray();
+    values[0].setTime(2);
+    assert.equal(table.get(0, 'when').getTime(), expected);
+
+    assert.throws(() => T.fromRows([{ when: new Date(NaN) }]), /Date column values must be valid/);
+    assert.throws(() => table.column('when').set(0, new Date(NaN)), /Date column values must be valid/);
+
+    const foreignDate = runInNewContext("new Date('2024-01-02T03:04:05.000Z')");
+    const foreignTable = T.fromRows([{ when: foreignDate }]);
+    assert.equal(foreignTable.column('when').dtype, 'date');
+    assert.equal(foreignTable.get(0, 'when').getTime(), expected);
+  }
+});
+
 test('Arrow timestamps preserve JavaScript Date boundaries and reject unsupported precision or timezone in ESM and CJS', () => {
   const minimum = new Date(-8640000000000000);
   const maximum = new Date(8640000000000000);

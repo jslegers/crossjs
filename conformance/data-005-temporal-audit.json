@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "audit_id": "DATA-005",
+  "title": "Temporal and high-precision timestamp audit",
+  "status": "first-draft",
+  "branch": "dev/architecture-audit-quality",
+  "pr": 196,
+  "contract": {
+    "logical_type": "JavaScript Date",
+    "meaning": "Epoch-millisecond instant",
+    "precision": "Milliseconds",
+    "timezone": "No retained timezone identity; ISO serialization is UTC",
+    "range_ms": {
+      "min": -8640000000000000,
+      "max": 8640000000000000
+    },
+    "storage": "ValueColumn object values; not NumericStorage typed-array storage",
+    "table_index": "Date labels are cloned and compared by epoch milliseconds"
+  },
+  "arrow": {
+    "export": "Timezone-null millisecond timestamp from Date epoch milliseconds",
+    "import": "Only timezone-null/omitted millisecond timestamps; safe integer and Date range validated",
+    "rejected": [
+      "MICROSECOND",
+      "NANOSECOND",
+      "timezone-bearing timestamp descriptors",
+      "values outside JavaScript Date range"
+    ],
+    "not_claimed": [
+      "timezone identity preservation",
+      "sub-millisecond precision",
+      "Arrow IPC/Flight timestamp completeness"
+    ]
+  },
+  "future_types": [
+    "Timestamp with higher precision",
+    "Timezone-aware/zoned timestamp",
+    "Duration",
+    "Time of day",
+    "Calendar-aware date"
+  ],
+  "findings": [
+    {
+      "id": "D005-F01",
+      "severity": "medium",
+      "status": "fixed-in-draft",
+      "title": "ValueColumn Date values were mutable aliases and invalid dates were accepted",
+      "evidence": "ValueColumn stored Date references directly and returned them from get/toArray; invalid Date could fail only later in JSON/Arrow serialization.",
+      "change": "Snapshot valid Date inputs on construction/set, clone Date values from get/toArray, reject invalid Date and recognize cross-realm Date by intrinsic getTime brand."
+    },
+    {
+      "id": "D005-F02",
+      "severity": "high",
+      "status": "documented-tested",
+      "title": "Date and Arrow timestamp precision/timezone boundaries are explicit",
+      "evidence": "Arrow importer accepts only millisecond timezone-null timestamps and checks JavaScript Date range; tests reject microsecond/timezone-bearing descriptors and out-of-range values.",
+      "recommendation": "Preserve strict rejection; never truncate precision or silently discard timezone metadata."
+    },
+    {
+      "id": "D005-F03",
+      "severity": "roadmap-gap",
+      "status": "deferred",
+      "title": "Temporal types beyond Date are absent",
+      "evidence": "No duration, time-of-day, timezone-aware, calendar-aware or sub-millisecond runtime type exists.",
+      "recommendation": "Keep future types separate from Date and design representation/conversion before implementation."
+    },
+    {
+      "id": "D005-F04",
+      "severity": "low",
+      "status": "documented",
+      "title": "Arrow timestamp declaration is canonical-output shaped",
+      "evidence": "Runtime importer accepts timezone omitted or null; declared descriptor shape requires timezone:null; exporter always emits timezone:null.",
+      "recommendation": "Record permissive-input versus canonical-output distinction for TS-022."
+    }
+  ],
+  "draft_decisions": [
+    {
+      "id": "DEC-DATA-011",
+      "status": "trial",
+      "decision": "Keep Date as a millisecond instant and snapshot/validate Date values in ValueColumn.",
+      "motivation": "Date is mutable and invalid instances can defer failure to serialization; snapshots prevent accidental external mutation through common access paths.",
+      "alternatives": [
+        "Store Date references directly",
+        "Convert all dates to numeric epoch values",
+        "Clone valid Date inputs and outputs"
+      ],
+      "consequences": [
+        "Valid dates remain ValueColumn objects",
+        "get/toArray no longer expose internal Date references",
+        "raw public values remains a shallow alias"
+      ],
+      "revisit_when": [
+        "A broader immutable mixed-value representation is designed"
+      ]
+    },
+    {
+      "id": "DEC-DATA-012",
+      "status": "trial",
+      "decision": "Keep Arrow timestamp support restricted to timezone-null milliseconds and reject unsupported precision/timezone descriptors.",
+      "motivation": "JavaScript Date cannot represent sub-millisecond precision or retain timezone identity.",
+      "alternatives": [
+        "Truncate high-precision values",
+        "Ignore timezone metadata",
+        "Reject unsupported descriptors and define future types separately"
+      ],
+      "consequences": [
+        "No silent precision/timezone loss",
+        "Arrow interoperability subset remains narrow and explicit"
+      ],
+      "revisit_when": [
+        "A dedicated high-precision/zoned timestamp representation is designed"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pending",
+    "tests": [
+      "node --test test/util/storage-column.test.mjs"
+    ],
+    "full_ci": "pending"
+  }
+}

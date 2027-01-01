@@ -9,6 +9,18 @@ const { Column } = ____column;
 const { NumericStorage } = ____storage;
 const { NUMERIC_DTYPES, getDTypeInfo } = ____dtype;
 
+const DATE_GET_TIME = Date.prototype.getTime;
+function isDate(value) { try { DATE_GET_TIME.call(value); return true; } catch { return false; } }
+function dateMilliseconds(value, message = 'Date values must be valid') {
+  const time = DATE_GET_TIME.call(value);
+  if (!Number.isFinite(time)) throw new TypeError(message);
+  return time;
+}
+function cloneDate(value, message = 'Date values must be valid') { return new Date(dateMilliseconds(value, message)); }
+function cloneValue(value) { return isDate(value) ? cloneDate(value, 'Date column values must be valid') : value; }
+
+
+
 function entriesOf(columns) {
   if (columns instanceof Map) return Array.from(columns.entries());
   if (!columns || typeof columns !== 'object' || Array.isArray(columns)) throw new TypeError('columns must be an object or Map');
@@ -112,7 +124,7 @@ function arrowEncodeColumn(column, options = {}) {
     const values = new BigInt64Array(column.length);
     for (let i = 0; i < column.length; i++) {
       const value = column.get(i);
-      values[i] = value === null ? 0n : BigInt(value instanceof Date ? value.getTime() : Number(value));
+      values[i] = value === null ? 0n : BigInt(isDate(value) ? dateMilliseconds(value) : Number(value));
     }
     buffers.push(validity, new Uint8Array(values.buffer));
   }
@@ -242,7 +254,7 @@ function valueToken(value) {
 
 class ValueColumn {
   constructor(values, options = {}) {
-    this.values = Array.from(values);
+    this.values = Array.from(values, cloneValue);
     this.name = options.name || null;
     this.length = this.values.length;
     this.dtype = options.dtype || inferValueType(this.values);
@@ -250,17 +262,17 @@ class ValueColumn {
     this.memoryDomain = 'host'; this.ownership = 'owned';
     this.readonly = options.readonly === true;
   }
-  get(i) { if (!Number.isInteger(i)) throw new TypeError('index must be an integer'); const n=i<0?i+this.length:i; if(n<0||n>=this.length) throw new RangeError('index out of range'); return this.values[n]; }
-  set(i,v) { if(this.readonly) throw new TypeError('column is read-only'); const n=i<0?i+this.length:i; if(n<0||n>=this.length) throw new RangeError('index out of range'); this.values[n]=v; return this; }
-  toArray() { return this.values.slice(); }
+  get(i) { if (!Number.isInteger(i)) throw new TypeError('index must be an integer'); const n=i<0?i+this.length:i; if(n<0||n>=this.length) throw new RangeError('index out of range'); return cloneValue(this.values[n]); }
+  set(i,v) { if(this.readonly) throw new TypeError('column is read-only'); const n=i<0?i+this.length:i; if(n<0||n>=this.length) throw new RangeError('index out of range'); this.values[n]=cloneValue(v); return this; }
+  toArray() { return this.values.map(cloneValue); }
   slice(start=0,end=this.length,step=1) { if(![start,end,step].every(Number.isInteger)||step<=0) throw new RangeError('invalid slice'); start=start<0?Math.max(this.length+start,0):Math.min(start,this.length); end=end<0?Math.max(this.length+end,0):Math.min(end,this.length); const out=[]; for(let i=start;i<end;i+=step) out.push(this.values[i]); return new ValueColumn(out,{name:this.name,dtype:this.dtype,readonly:this.readonly}); }
   get nullCount() { return this.values.reduce((n,v)=>n+(v===null?1:0),0); }
   get missingCount() { return this.values.reduce((n,v)=>n+(v===undefined?1:0),0); }
 
-  toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>v instanceof Date?{__crossjsDate:v.toISOString()}:v===undefined?{__crossjsMissing:true}:typeof v==='number'&&!Number.isFinite(v)?{__crossjsNumber:String(v)}:typeof v==='bigint'?{__crossjsBigInt:String(v)}:v) }; }
+  toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>isDate(v)?{__crossjsDate:cloneDate(v).toISOString()}:v===undefined?{__crossjsMissing:true}:typeof v==='number'&&!Number.isFinite(v)?{__crossjsNumber:String(v)}:typeof v==='bigint'?{__crossjsBigInt:String(v)}:v) }; }
 }
 function inferValueType(values) {
-  const types = new Set(values.filter(v=>v!==null&&v!==undefined).map(v=>v instanceof Date?'date':typeof v));
+  const types = new Set(values.filter(v=>v!==null&&v!==undefined).map(v=>isDate(v)?'date':typeof v));
   if (!types.size) return 'float64';
   if (types.size===1 && types.has('number')) return 'float64';
   if (types.size===1 && ['string','boolean','bigint','date'].includes([...types][0])) return [...types][0];
@@ -303,16 +315,16 @@ function asColumn(value, name, dtype) {
  */
 
 function cloneIndexLabel(value) {
-  if (value instanceof Date) { const time=value.getTime(); if(!Number.isFinite(time))throw new TypeError('index Date labels must be valid'); return new Date(time); }
+  if (isDate(value)) return cloneDate(value, 'index Date labels must be valid');
   if(value===null||value===undefined||['string','number','bigint','boolean'].includes(typeof value))return value;
   throw new TypeError('index labels must be primitive scalars or Date objects');
 }
 function indexLabelsEqual(left,right) {
-  if(left instanceof Date||right instanceof Date)return left instanceof Date&&right instanceof Date&&left.getTime()===right.getTime();
+  if(isDate(left)||isDate(right))return isDate(left)&&isDate(right)&&dateMilliseconds(left)===dateMilliseconds(right);
   return left===right||(typeof left==='number'&&typeof right==='number'&&Number.isNaN(left)&&Number.isNaN(right));
 }
 function encodeIndexLabel(value) {
-  if(value instanceof Date)return {__crossjsDate:value.toISOString()};
+  if(isDate(value))return {__crossjsDate:cloneDate(value).toISOString()};
   if(value===undefined)return {__crossjsMissing:true};
   if(typeof value==='number'&&!Number.isFinite(value))return {__crossjsNumber:String(value)};
   if(typeof value==='bigint')return {__crossjsBigInt:String(value)};
@@ -682,7 +694,7 @@ class Table {
     const delimiter = options.delimiter || ',';
     if (typeof delimiter !== 'string' || delimiter.length !== 1) throw new TypeError('delimiter must be one character');
     const quote = (value) => {
-      const s = value == null ? '' : value instanceof Date ? value.toISOString() : String(value);
+      const s = value == null ? '' : isDate(value) ? cloneDate(value).toISOString() : String(value);
       return /[\r\n"]/.test(s) || s.includes(delimiter) ? '"' + s.replace(/"/g, '""') + '"' : s;
     };
     return [this.names.map(quote).join(delimiter), ...this.toRows().map(row => this.names.map(name => quote(row[name])).join(delimiter))].join(options.lineEnding || '\n');

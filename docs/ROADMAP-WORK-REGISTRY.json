@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:14:37.055Z",
+  "updated_at": "2027-01-01T15:25:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -235,7 +235,14 @@
         "src/util/**",
         "types/**",
         "test/util/**",
-        "docs/ARROW-INTEROPERABILITY.md"
+        "docs/ARROW-INTEROPERABILITY.md",
+        "docs/DATA-005-TEMPORAL-AUDIT.md",
+        "conformance/data-005-temporal-audit.json",
+        "docs/DATA-MEMORY-CONTRACT.md",
+        "docs/ARROW-INTEROPERABILITY.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "test/util/storage-column.test.mjs"
       ],
       "acceptance": [
         "Existing temporal behavior and unsupported cases are explicit.",
@@ -251,7 +258,22 @@
         "pr": 196
       },
       "completion": null,
-      "owner": "ChatGPT"
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed source-backed temporal audit. Added intrinsic Date brand recognition, valid-Date snapshotting on ValueColumn construction/set, cloned Date values from get/toArray, and invalid Date rejection. Added ESM/CJS tests for external/get/toArray mutation isolation, invalid Date rejection and cross-realm Date support. Documented Date millisecond/UTC semantics, strict Arrow timestamp boundaries, absent temporal types and the Arrow declaration input/output nuance.",
+        "changed_paths": [
+          "src/util/table.cjs",
+          "src/util/table.mjs",
+          "test/util/storage-column.test.mjs",
+          "docs/DATA-MEMORY-CONTRACT.md",
+          "docs/ARROW-INTEROPERABILITY.md",
+          "docs/DATA-005-TEMPORAL-AUDIT.md",
+          "conformance/data-005-temporal-audit.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "Pending targeted tests and full CI."
+      }
     },
     {
       "id": "DF-001",
@@ -853,38 +875,6 @@
         "Positive and negative TypeScript fixtures cover each supported overload or escape hatch."
       ],
       "lease": null,
-      "completion": null
-    },
-    {
-      "id": "ECO-001",
-      "title": "Expand ecosystem and compatibility target inventory across Julia, R, native C/C++ and ML inference",
-      "priority": "P1",
-      "status": "claimed",
-      "depends_on": [
-        "STRAT-001"
-      ],
-      "scope": "Extend the candidate landscape and target profiles using source-backed evidence. Separate libraries/frameworks, standards/formats, runtimes, databases/services and build/deployment infrastructure. Include Julia and R ecosystems, native C/C++ distribution/build systems, and ONNX Runtime as an inference runtime; retain provisional status and avoid cross-metric popularity scores.",
-      "file_scope": [
-        "conformance/ecosystem-landscape.json",
-        "conformance/compatibility-targets.json"
-      ],
-      "acceptance": [
-        "Landscape categories distinguish public APIs/libraries from standards/formats, runtimes, databases/services and deployment/build infrastructure.",
-        "Julia and R candidates are represented with official project/documentation sources and explicit language/platform roles.",
-        "Native C/C++ dependency distribution/build infrastructure is represented without treating registry breadth as adoption.",
-        "ONNX and ONNX Runtime are separate targets with model-format versus execution-runtime responsibilities.",
-        "Target profiles describe public workflow families, boundaries and risks; all rankings remain provisional.",
-        "Both JSON files parse and read back with unique target/category identifiers and valid source URLs."
-      ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-eco001-20270101-continue",
-        "claimed_at": "2027-01-01T15:14:37.055Z",
-        "heartbeat_at": "2027-01-01T15:14:37.055Z",
-        "expires_at": "2027-01-01T16:44:37.055Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
-      },
       "completion": null
     }
   ]
