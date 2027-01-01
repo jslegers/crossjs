@@ -1409,6 +1409,95 @@
       "sources": [
         "https://xtensor.readthedocs.io/"
       ]
+    },
+    {
+      "id": "rapidsai-node",
+      "name": "RAPIDS.ai Node (node-rapids)",
+      "category": "gpu-accelerated-data-science-ecosystem",
+      "baseline": "node-rapids 26.4.0 / RAPIDS 26.04.00 repository baseline; pin exact commit and CUDA/RAPIDS matrix before conformance",
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "C++",
+        "CUDA"
+      ],
+      "platforms": [
+        "Node.js",
+        "Electron",
+        "Linux",
+        "WSL2",
+        "NVIDIA CUDA GPUs"
+      ],
+      "priority": "candidate-high",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "RMM device memory management and resource ownership",
+        "cuDF Series/DataFrame and columnar GPU operations",
+        "cuML machine-learning workflows",
+        "cuGraph graph analytics",
+        "cuSpatial geospatial operations",
+        "CUDA runtime and device capability integration",
+        "WebGL/OpenGL visualization bindings and deck.gl workflows",
+        "GPU/CPU data interchange and host/device transfer semantics"
+      ],
+      "risks": [
+        "The repository is a TypeScript/JavaScript binding layer over substantial C++/CUDA native libraries; it is not a pure-JavaScript implementation and does not provide portable CPU/browser parity.",
+        "README documents Linux and WSL2 support and native N-API integration; pre-packaged builds are distributed through Docker images, so binary/toolkit/runtime distribution is a major constraint.",
+        "Only a subset of upstream cuDF/cuGraph/cuML/cuSpatial APIs is bound; use BINDINGS.md and pinned source as the observable scope baseline rather than assuming full upstream parity.",
+        "Directly reusable TypeScript/JavaScript binding and orchestration code must be audited for dependencies, generated code, native ABI assumptions and license notices; C++/CUDA implementations are provider/reference material, not portable JS ports.",
+        "Separate CrossJS-owned array/table/tensor/geometry semantics from RAPIDS-specific GPU execution, device memory, stream and allocator behavior; do not make NVIDIA CUDA a mandatory CrossJS runtime."
+      ],
+      "sources": [
+        "https://github.com/rapidsai/node",
+        "https://github.com/rapidsai/node/blob/main/BINDINGS.md",
+        "https://github.com/rapidsai/node/blob/main/USAGE.md"
+      ]
+    },
+    {
+      "id": "pvtsutils",
+      "name": "Peculiar Ventures TypeScript Utilities (@peculiar/utils; formerly pvtsutils)",
+      "category": "javascript-utility-primitives",
+      "baseline": "@peculiar/utils 4.2.0 (repository master; formerly pvtsutils; pin exact commit and API baseline before conformance)",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "ESM",
+        "TypeScript",
+        "bundlers (verify browser support separately)"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "byte-sequence search, comparison, concatenation and slicing helpers",
+        "base64 and base64url codecs",
+        "hex encoding, parsing, formatting and normalization",
+        "UTF-8, UTF-16 and binary text conversion helpers",
+        "signed and unsigned integer byte codecs, including BigInt-safe decode",
+        "extensible converter registry and encode/decode/transcode workflows",
+        "generic PEM formatting and parsing helpers",
+        "legacy pvtsutils/Convert compatibility facade"
+      ],
+      "risks": [
+        "The repository/package has evolved from pvtsutils to @peculiar/utils; v4.2.0 is ESM-only and requires Node.js ^20.19.0 or >=22.12.0, so legacy package identity and CJS expectations must be treated separately.",
+        "MIT licensing permits reuse with required copyright/license preservation, but every source file and dependency must still be reviewed before internalization.",
+        "Byte and encoding helpers may fit shared/foundation; converter and PEM format semantics may fit interoperability. Do not copy the whole package into one layer or let its API dictate CrossJS internal contracts.",
+        "Integer codecs must preserve safe-number versus BigInt behavior, endianness, signed two's-complement and width rules; test edge cases before reuse.",
+        "Confirm browser/runtime assumptions, TextEncoder/TextDecoder dependencies, package export behavior and TypeScript declaration compatibility before selecting code for direct porting."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/pvtsutils",
+        "https://github.com/PeculiarVentures/pvtsutils/blob/master/README.md",
+        "https://github.com/PeculiarVentures/pvtsutils/blob/master/LICENSE"
+      ]
     }
   ],
   "status_vocabulary": [
