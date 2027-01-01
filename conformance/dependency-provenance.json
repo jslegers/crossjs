@@ -30,12 +30,14 @@
     "vendorRuntimeReferences": 2,
     "unregisteredVendorRuntimeReferences": 0,
     "brokenVendorLoaderTargets": 1,
-    "undiciManifestMismatch": true,
+    "undiciManifestMismatch": false,
     "externalPeerDependencies": 2,
     "internalizedPeerCandidates": 2,
     "vendorIncludedByPackageAllowlist": true,
     "structuralErrors": 0,
-    "unregisteredVendorDependencyClosurePackages": 0
+    "unregisteredVendorDependencyClosurePackages": 0,
+    "undiciLoaderTargetMissing": true,
+    "undiciOptionalPeerUndeclared": true
   },
   "publication": {
     "vendorIncludedByPackageAllowlist": true,
@@ -125,10 +127,15 @@
     "unregisteredVendorPackages": []
   },
   "undici": {
-    "manifestStatus": "vendored-and-loaded",
+    "manifestStatus": "unresolved-loader-target",
     "declaredInVendorPackage": false,
     "presentInVendorLock": false,
-    "trackedEntryExists": false
+    "trackedEntryExists": false,
+    "optionalPeerDeclared": false,
+    "fallbackCallSites": [
+      "src/web/fetch-http.js",
+      "src/web/websocket.js"
+    ]
   },
   "peerDependencies": [
     {
