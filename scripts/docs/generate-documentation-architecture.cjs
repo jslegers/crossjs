@@ -16,6 +16,15 @@ const ALLOWED_AUTHORITY = new Set([
   'machine_registry_and_ci','human_authored_with_machine_references',
   'human_authored_release_record','human_authored_navigation'
 ]);
+const AUTHORITY_STATUSES = {
+  machine_registry: new Set(['generated_and_validated','machine_source_manual_markdown_sync','machine_registry_with_manual_publications','machine_source_with_manual_narrative']),
+  human_readable_normative_source: new Set(['human_authored_summary']),
+  source_and_generated_inventory: new Set(['generated_and_validated','partially_generated_and_audited']),
+  machine_registry_and_ci: new Set(['mixed_machine_and_ci_evidence']),
+  human_authored_with_machine_references: new Set(['human_authored_summary']),
+  human_authored_release_record: new Set(['human_authored_release_record']),
+  human_authored_navigation: new Set(['manual_navigation'])
+};
 function read(root, file) { return JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')); }
 function isInside(root, target) {
   const relative = path.relative(root, target);
@@ -90,6 +99,7 @@ function validate(root, data) {
     }
     if (!ALLOWED_AUTHORITY.has(entry.authority)) errors.push('Unknown documentation authority: ' + label + ' (' + entry.authority + ')');
     if (!ALLOWED_STATUS.has(entry.status)) errors.push('Unknown documentation status: ' + label + ' (' + entry.status + ')');
+    if (AUTHORITY_STATUSES[entry.authority] && !AUTHORITY_STATUSES[entry.authority].has(entry.status)) errors.push('Documentation authority/status mismatch: ' + label + ' (' + entry.authority + ' => ' + entry.status + ')');
     for (const field of ['source_paths','output_paths']) {
       if (!Array.isArray(entry[field]) || !entry[field].length || entry[field].some(p => typeof p !== 'string' || !p.trim())) {
         errors.push('Missing or invalid ' + field + ': ' + label);
