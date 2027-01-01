@@ -3,7 +3,7 @@ on:
   # Use the conservative impact plan for pull requests and main updates.
   # Unknown, mixed, source, tooling and integration changes retain the full matrix.
   push:
-    branches: [main]
+    branches: [main, dev/architecture-audit-quality]
   pull_request:
   workflow_dispatch:
 
