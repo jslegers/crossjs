@@ -1,0 +1,48 @@
+import type {
+  EarthDataCatalog, EarthDataProvider, EarthElevationSource, EarthFeature,
+  EarthFeatureSource, EarthLayerDescriptor, EarthRasterSource, EarthServiceCatalog,
+  EarthTileSource
+} from './ecosystem-interoperability-contracts.js';
+
+declare const catalog: EarthDataCatalog;
+declare const provider: EarthDataProvider;
+declare const services: EarthServiceCatalog;
+declare const features: EarthFeatureSource;
+declare const raster: EarthRasterSource;
+declare const elevation: EarthElevationSource;
+declare const tiles: EarthTileSource;
+declare const layer: EarthLayerDescriptor;
+
+async function verifyPortableSources(): Promise<void> {
+  const page = await catalog.list({ limit: 20 });
+  void page.items[0];
+
+  const description = await services.describe();
+  for (const binding of description.bindings) {
+    if (provider.supports(binding.kind)) {
+      if (binding.kind === 'features') await provider.openFeatureSource?.(binding);
+      if (binding.kind === 'raster') await provider.openRasterSource?.(binding);
+      if (binding.kind === 'elevation') await provider.openElevationSource?.(binding);
+      if (binding.kind === 'tiles') await provider.openTileSource?.(binding);
+    }
+  }
+
+  for await (const feature of features.query({ limit: 10 })) {
+    const id: string | number = feature.id;
+    void id;
+  }
+  const rasterInfo = await raster.describe();
+  const block = await raster.read({ x: 0, y: 0, width: 1, height: 1 });
+  const elevationInfo = await elevation.describe();
+  const samples = await elevation.sample([{ x: 0, y: 0 }]);
+  const tile = await tiles.getTile({ matrixSetId: 'world', matrixId: '0', column: 0, row: 0 });
+  void [rasterInfo, block, elevationInfo, samples, tile, layer.content];
+}
+
+declare const feature: EarthFeature;
+void feature;
+void verifyPortableSources;
+
+// @ts-expect-error layer opacity is state, not part of a layer descriptor
+const invalidLayer: EarthLayerDescriptor = { ...layer, opacity: 0.5 };
+void invalidLayer;
