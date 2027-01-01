@@ -12,7 +12,7 @@
 
 Both licenses are strong copyleft and are **incompatible** with CrossJS’s MIT license. They must never be treated as reusable source.
 
-## Non-negotiable policy (same posture as Luciad)
+## Non-negotiable policy
 
 1. **Black-box / clean-room only**  
    Study only publicly documented feature sets, observable APIs, documented workflows and publicly described behavior.  
@@ -22,7 +22,7 @@ Both licenses are strong copyleft and are **incompatible** with CrossJS’s MIT 
    CrossJS must not incorporate any code, data structures, algorithms, module layouts, internal class hierarchies, node definitions, Gradio wiring, or other implementation details from either project.
 
 3. **Coincidental similarity only**  
-   Any resemblance between a future CrossJS surface and either product must be the result of independently implementing the same *publicly documented feature set*, not of examining or porting their codebases. This is the same rule applied to LuciadRIA.
+   Any resemblance between a future CrossJS surface and either product must be the result of independently implementing the same *publicly documented feature set*, not of examining or porting their codebases. This rule applies consistently to all external ecosystem candidates.
 
 4. **License boundary**  
    - CrossJS remains MIT.  
@@ -53,4 +53,4 @@ Both licenses are strong copyleft and are **incompatible** with CrossJS’s MIT 
 
 - Landscape entry: `conformance/ecosystem-landscape.json` → category `generative-image-workflows`.  
 - General rules: `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` §2 (behavioral compatibility, implementation independence) and license-risk scoring.  
-- Precedent: `docs/LUCIAD-API-COMPATIBILITY.md` (clean-room, documentation-driven, no proprietary source).
+- General rules: `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` §2 (behavioral compatibility, implementation independence and license-risk scoring).
