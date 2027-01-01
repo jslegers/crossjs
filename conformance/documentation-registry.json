@@ -663,7 +663,7 @@
     "Several JSON-to-Markdown pairs are still manually synchronized and must be converted to deterministic generation.",
     "The AI-first research Markdown remains partly manually authored despite having a machine-readable companion.",
     "Commit and PR archive refresh is not yet automated on every development-branch update.",
-    "Full branch, tag, release, issue-comment and PR-review archival is not yet certified complete.",
+    "The point-in-time current-ref inventory records two branches, zero tags and zero releases; all 112 repository issue comments and submitted-review endpoints for all 197 PRs were captured at the documented timestamp. Deleted or abandoned refs and automatic refresh of future commit/discussion/review changes remain outside the snapshot.",
     "The first-pass inventory covers Markdown, JSON and YAML under docs, conformance, .github, source documentation folders and selected repository READMEs; source comments and generated API surfaces require separate inventories.",
     "The automated coverage inventory includes Markdown, JSON and YAML artifacts under docs/, conformance/ and .github/, plus selected root-level project documents; documentation embedded in source comments or other file extensions is outside this inventory's scope.",
     "A small number of internal adapter-specific documentation artifacts are intentionally excluded from the public inventory by narrow, reasoned path patterns."
