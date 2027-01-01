@@ -7,12 +7,14 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Newer runs supersede older runs of the same event on the same branch.
-# Keep push and pull_request events separate: push plans may safely focus on the
-# last pushed commit, while pull_request plans must consider the cumulative diff.
+# Keep push and pull_request events separate: push plans analyse the last
+# pushed commit, while pull_request plans analyse the cumulative branch diff.
+# Let an in-flight push finish so a later agent commit cannot cancel its evidence;
+# newer PR updates still supersede older cumulative-diff runs. GitHub retains only
+# one pending run per group, so repeated pushes do not build an unbounded queue.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}-${{ github.event_name }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
