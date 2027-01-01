@@ -6,18 +6,18 @@
 
 ## Abstract
 
-This paper reconstructs the evolution of CrossJS from its repository history, pull-request records, selected review discussions and existing machine-readable audits. It treats CrossJS as both a software library and a research environment for AI-first engineering. The captured baseline contains **4,328 main-branch commits plus 79 development-branch commits (4,407 total)**, **197 pull requests** (185 merged, 1 open at capture), and 48 comments/review records across selected high-value PR discussions. Complete commit messages and PR descriptions are preserved in machine-readable archives so a future repository reset does not erase their contents.
+This paper reconstructs the evolution of CrossJS from its repository history, pull-request records, selected review discussions and existing machine-readable audits. It treats CrossJS as both a software library and a research environment for AI-first engineering. The captured baseline contains **4,328 main-branch commits plus 342 development-branch commits (4,670 total)**, **197 pull requests** (185 merged, 1 open at capture), and 48 comments/review records across selected high-value PR discussions. Complete commit messages and PR descriptions are preserved in machine-readable archives so a future repository reset does not erase their contents.
 
 ## 1. Scope and evidence
 
 The research combines Git commit metadata and full messages, PR metadata and descriptions, selected PR discussion timelines, current architecture/decision/audit/roadmap records, and source-backed implementation, test, conformance and CI evidence.
 
-The snapshot spans 2026-12-29T00:55:47Z to 2027-01-01T17:04:13Z. The development delta is captured through f8c807b47e010f5804c3ba865bea4dcc14dc5ea7 (2027-01-01T17:04:13Z). Git author metadata is not proof of human versus AI authorship. Attribution is made only where a direct instruction or explicit record supports it.
+The snapshot spans 2026-12-29T00:55:47Z to 2027-01-01T18:34:45Z. The development delta is captured through 3803fa60bb6a0887949afb2296fd96a1dab4bde9 (2027-01-01T18:34:45Z). Git author metadata is not proof of human versus AI authorship. Attribution is made only where a direct instruction or explicit record supports it.
 
 ### Evidence archive
 
 - Complete main baseline commit messages: conformance/history/commit-history-main-001.json, commit-history-main-002.json and commit-history-main-003.json (4328 records).
-- Shared development branch delta: conformance/history/commit-history-dev-after-main-2027-01-01.json (79 additional records after the main baseline).
+- Shared development branch delta: conformance/history/commit-history-dev-after-main-2027-01-01.json (342 additional records after the main baseline).
 - Complete PR descriptions and metadata: conformance/history/pull-request-history.json (197 records).
 - Selected discussions: conformance/history/key-pull-request-discussions.json (48 records across 5 PRs).
 - Curated synthesis: conformance/project-history.json, conformance/project-decisions.json and conformance/ai-development-research.json.
@@ -27,7 +27,7 @@ This is a snapshot, not yet a complete archive of every branch, tag, release, is
 
 ## 2. Commit-message analysis
 
-The captured main baseline has 4328 unique commit records; a further 79 development-branch commits are separately archived. Subject prefixes (main baseline): other=416, docs=991, chore=59, fix=547, test=667, perf=17, build=402, feat=610, types=160, ci=90, refactor=127, roadmap=5, audit=4, merge=7, revert=1, conformance=1, rebase=14, bench=8, vendor=71, compat=2, api=1, meta=2, web=106, deps=4, webgpu=6, undici=1, examples=1, report=8. Keyword incidence (non-exclusive): docs=1058, test=831, fix=680, feat=788, build=450, audit=125, architecture=53, roadmap=71, strategy=27, contract=141, traceability=63, quality=44, research=13, vendor=246, compatibility=348, node=821, web=429, data=212, numpy=23, pandas=21, arrow=77, geospatial=16, benchmark=7, typescript=83, ecmascript=41, buffer=72, series=56, tensor=93, runtime=274, coverage=135. These are descriptive counts, not measures of engineering value or authorship. Recorded Git identities: John Slegers=4327, github-actions[bot]=1. The repeated Git author identity does not establish who actually authored each change.
+The captured main baseline has 4328 unique commit records; a further 342 development-branch commits are separately archived. Subject prefixes (main baseline): other=416, docs=991, chore=59, fix=547, test=667, perf=17, build=402, feat=610, types=160, ci=90, refactor=127, roadmap=5, audit=4, merge=7, revert=1, conformance=1, rebase=14, bench=8, vendor=71, compat=2, api=1, meta=2, web=106, deps=4, webgpu=6, undici=1, examples=1, report=8. Keyword incidence (non-exclusive): docs=1058, test=831, fix=680, feat=788, build=450, audit=125, architecture=53, roadmap=71, strategy=27, contract=141, traceability=63, quality=44, research=13, vendor=246, compatibility=348, node=821, web=429, data=212, numpy=23, pandas=21, arrow=77, geospatial=16, benchmark=7, typescript=83, ecmascript=41, buffer=72, series=56, tensor=93, runtime=274, coverage=135. These are descriptive counts, not measures of engineering value or authorship. Recorded Git identities: John Slegers=4327, github-actions[bot]=1. The repeated Git author identity does not establish who actually authored each change.
 
 The existing decision log contains 26 records (proposed=15, trial=10, accepted=1), while the audit catalog contains 10 registered audits. The historical synthesis registry is additive and does not silently replace those existing records.
 
@@ -599,7 +599,7 @@ The four-layer architecture (data/memory, numerical compute, ML interoperability
 
 ## 10. Research limitations and confidence
 
-- The main-branch commit archive is complete for the captured 4,328-record baseline. A 79-record development-branch delta is captured through the recorded tip, but its own archive-creation commit and later commits are not included. Other branches, tags and releases are not yet archived.
+- The main-branch commit archive is complete for the captured 4,328-record baseline. A 342-record development-branch delta is captured through the recorded tip, but its own archive-creation commit and later commits are not included. Other branches, tags and releases are not yet archived.
 - All 197 PR descriptions are archived; complete discussion timelines are currently captured only for selected PRs #196, #195, #193, #155 and #197.
 - Historical phases are a first-pass synthesis. Commit-level attribution and decision mapping remain to be completed.
 - A merged PR proves integration, not that every proposal in its body became a permanent architectural rule.
@@ -612,7 +612,7 @@ Before deleting or replacing the repository, verify that the archive includes ev
 
 ## 12. Next research work
 
-1. Finish commit-level thematic and decision mapping across the 4,328 main-baseline messages and 79 captured development-branch messages.
+1. Finish commit-level thematic and decision mapping across the 4,328 main-baseline messages and 342 captured development-branch messages.
 2. Capture the development archive creation commit and subsequent commits, then archive all remaining branches, tags, releases and PR discussions.
 3. Link every significant decision to exact commits, PR comments, source modules and tests.
 4. Integrate incremental history capture and documentation synchronization into the every-commit CI pipeline.
