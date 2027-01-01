@@ -26,7 +26,7 @@
     "tarballEvidenceRequired": "npm pack --dry-run --ignore-scripts --json"
   },
   "summary": {
-    "vendorManifestRecords": 22,
+    "vendorManifestRecords": 24,
     "vendorRuntimeReferences": 2,
     "unregisteredVendorRuntimeReferences": 0,
     "brokenVendorLoaderTargets": 1,
