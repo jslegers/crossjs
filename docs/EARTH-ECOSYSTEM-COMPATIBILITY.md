@@ -87,6 +87,8 @@ The first design-only contract file is conformance/earth/ecosystem-interoperabil
 - lazily traversable scene-tile hierarchies with spatial volumes, geometric error, refinement semantics and separately retrievable content;
 - point-cloud descriptors, typed attributes, spatial queries and streamed chunks;
 - layer descriptors and portable content-source unions;
+- camera/view transforms, scene snapshots, layer composition and atomic scene updates;
+- terrain tile sources with explicit CRS, vertical reference and height-grid semantics;
 - protocol-neutral service descriptions and optional provider bindings.
 
 It deliberately does not define server deployment, service administration, user management or processing-job orchestration.
