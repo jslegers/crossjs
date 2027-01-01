@@ -46,6 +46,7 @@ for (const file of [
   'src/web/vendor/@webqit/realdom/src/index.js',
   'src/web/vendor/@webqit/realdom/LICENSE',
   'src/web/vendor/@webqit/realdom/UPSTREAM.json',
+  'src/web/vendor/@webqit/realdom/CROSSJS-PATCHES.md',
   'src/web/vendor/@webqit/observer/LICENSE',
   'src/web/vendor/@webqit/observer/UPSTREAM.json',
   'src/web/vendor/@webqit/util/LICENSE',
@@ -65,14 +66,7 @@ if (nodeMajor >= 20) {
   const asset = webrtc.assets.find(item => item.target === 'linux-x64-glibc');
   if (!asset) throw new Error('WebRTC manifest does not declare the linux-x64-glibc CI target');
   const relativePath = 'binaries/webrtc/linux-x64-glibc/' + webrtc.module;
-  const local = path.join(root, relativePath);
-  if (!fs.existsSync(local) || fs.statSync(local).size === 0) {
-    throw new Error('Expected WebRTC native provider artifact is absent or empty: ' + relativePath);
-  }
-  const packedFile = requirePacked(relativePath);
-  if (packedFile.size !== fs.statSync(local).size) {
-    throw new Error('Packed WebRTC native provider size does not match local artifact: ' + relativePath);
-  }
+  verifySha256(relativePath, asset.size, asset.sha256);
 }
 
 console.log('Provider package contents verified: ' + pack.files.length + ' files; RealDOM source/licenses and host native provider artifacts are present.');
