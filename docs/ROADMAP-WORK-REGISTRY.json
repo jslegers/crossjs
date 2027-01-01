@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:58:00Z",
+  "updated_at": "2027-01-02T01:02:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2824,15 +2824,24 @@
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Refined the design-only Core and Geodesy contracts: explicit CRS axis metadata, finite/dimension validation expectations, discriminated ellipsoid shape, explicit dimension mapping, stable projection failure codes, inverse availability, and all-or-error batch semantics. Extended the existing strict TypeScript compiler invocation to include the Core/Geodesy and Geometry contract declaration files; added a focused test that guards this compiler coverage. Kept all Earth declarations outside the package export surface.",
+        "summary": "Refined the design-only Core and Geodesy contracts: explicit CRS axis metadata, finite/dimension validation expectations, discriminated ellipsoid shape, explicit dimension mapping, stable projection failure codes, inverse availability, and all-or-error batch semantics. Extended the existing strict TypeScript compiler invocation to include the Core/Geodesy and Geometry contract declaration files; added a focused test that guards this compiler coverage. Kept all Earth declarations outside the package export surface.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.",
         "changed_paths": [
           "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
           "conformance/earth/core-geodesy-contracts.d.ts",
           "conformance/earth/core-geodesy-decisions.json",
           "scripts/test-typescript-contracts.cjs",
-          "test/scripts/typescript-contracts.test.cjs"
+          "test/scripts/typescript-contracts.test.cjs",
+          "docs/EARTH-PORT-ARCHITECTURE.md",
+          "conformance/earth/component-architecture.json",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "conformance/documentation-registry.json",
+          "package.json",
+          "package-lock.json",
+          "README.md",
+          "src/index.cjs",
+          "index.mjs"
         ],
-        "verification": "The focused declarations are included in a strict compiler pass without --skipLibCheck via npm run test:types. Awaiting workflow execution; no compiler or full CI pass is claimed."
+        "verification": "The strict TypeScript suite is included in npm run test:types, including core/geodesy, geometry, discretization, tessellation, spatial, ecosystem interoperability, scene/terrain and adapter-profile fixtures. Exact-head compiler execution and full CI are pending; no latest-head pass is claimed."
       }
     },
     {
@@ -2871,15 +2880,24 @@
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Refined the design-only geometry declarations and decision record. Geometry contracts now cover CRS/dimension consistency, explicit ring structure, distinct structural/topological validity, measurement-unit distinctions, wrapped bounds, atomic transformations, and factories for every declared geometry type. The strict TypeScript harness now includes the Earth Core/Geodesy and Geometry declaration files.",
+        "summary": "Refined the design-only geometry declarations and decision record. Geometry contracts now cover CRS/dimension consistency, explicit ring structure, distinct structural/topological validity, measurement-unit distinctions, wrapped bounds, atomic transformations, and factories for every declared geometry type. The strict TypeScript harness now includes the Earth Core/Geodesy and Geometry declaration files.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.",
         "changed_paths": [
           "docs/EARTH-GEOMETRY-CONTRACTS.md",
           "conformance/earth/geometry-contracts.d.ts",
           "conformance/earth/geometry-decisions.json",
           "scripts/test-typescript-contracts.cjs",
-          "test/scripts/typescript-contracts.test.cjs"
+          "test/scripts/typescript-contracts.test.cjs",
+          "docs/EARTH-PORT-ARCHITECTURE.md",
+          "conformance/earth/component-architecture.json",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "conformance/documentation-registry.json",
+          "package.json",
+          "package-lock.json",
+          "README.md",
+          "src/index.cjs",
+          "index.mjs"
         ],
-        "verification": "The strict TypeScript harness now invokes a second TypeScript 5.9.3 compiler pass without --skipLibCheck for both Earth design declaration files. The focused test asserts that this full-check pass is present. No compiler or CI pass is claimed until the workflow executes."
+        "verification": "The strict TypeScript suite is included in npm run test:types, including core/geodesy, geometry, discretization, tessellation, spatial, ecosystem interoperability, scene/terrain and adapter-profile fixtures. Exact-head compiler execution and full CI are pending; no latest-head pass is claimed."
       }
     },
     {
@@ -2928,7 +2946,7 @@
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Drafted the Discretization TypeScript contract and decision record. Tolerance now carries value, unit and measurement space; segment length is independent; discontinuity and anti-meridian policies are explicit; outputs report ordered parts, error metadata and limit-reached incompleteness. Registered the docs and added the declarations to the strict Earth contract compiler input. Updated the shared compile-time usage fixture to match the refined CRS-bound geographic-position and discriminated ellipsoid contracts; removed an unnecessary external naming assertion from the Earth smoke test. Updated the repository documentation inventory and roadmap-derived release metadata for the newly registered artifacts and work items.",
+        "summary": "Drafted the Discretization TypeScript contract and decision record. Tolerance now carries value, unit and measurement space; segment length is independent; discontinuity and anti-meridian policies are explicit; outputs report ordered parts, error metadata and limit-reached incompleteness. Registered the docs and added the declarations to the strict Earth contract compiler input. Updated the shared compile-time usage fixture to match the refined CRS-bound geographic-position and discriminated ellipsoid contracts; removed an unnecessary external naming assertion from the Earth smoke test. Updated the repository documentation inventory and roadmap-derived release metadata for the newly registered artifacts and work items.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.",
         "changed_paths": [
           "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
           "conformance/earth/discretization-contracts.d.ts",
@@ -2942,9 +2960,14 @@
           "test/scripts/typescript-contracts.test.cjs",
           "conformance/earth/contracts.mts",
           "test/earth/earth-scaffold.test.cjs",
-          "package.json"
+          "package.json",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "package-lock.json",
+          "README.md",
+          "src/index.cjs",
+          "index.mjs"
         ],
-        "verification": "The dedicated Earth type-check script is already included in npm run test:types. The existing strict contract script additionally compiles Core/Geodesy, Geometry, Discretization and the usage fixture without --skipLibCheck. No successful compiler or CI run has yet been observed. Documentation inventory currently reports 235 candidates, 220 owned, 15 excluded and 0 unowned. Release metadata remains experimental at 0.1.0-0.dev.0 and reflects 63 work items (26 done, 37 incomplete)."
+        "verification": "The strict TypeScript suite is included in npm run test:types, including core/geodesy, geometry, discretization, tessellation, spatial, ecosystem interoperability, scene/terrain and adapter-profile fixtures. Exact-head compiler execution and full CI are pending; no latest-head pass is claimed."
       }
     },
     {
