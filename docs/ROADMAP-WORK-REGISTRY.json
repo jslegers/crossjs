@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:15:00.000Z",
+  "updated_at": "2027-01-01T00:18:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -416,7 +416,11 @@
         "scripts/impact/**",
         "test/scripts/impact/**",
         ".github/workflows/ci.yml",
-        "conformance/impact-history.json"
+        "conformance/impact-history.json",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md",
+        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+        "docs/TEST-RUN-LEDGER.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
       ],
       "acceptance": [
         "A deterministic planner classifies every changed path or selects a fail-closed broad fallback.",
@@ -431,8 +435,8 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-qa001-20270101-0013",
         "claimed_at": "2027-01-01T00:15:00.000Z",
-        "heartbeat_at": "2027-01-01T00:15:00.000Z",
-        "expires_at": "2027-01-01T01:45:00.000Z",
+        "heartbeat_at": "2027-01-01T00:18:00.000Z",
+        "expires_at": "2027-01-01T01:48:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
