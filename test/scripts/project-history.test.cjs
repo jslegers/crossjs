@@ -8,7 +8,7 @@ const { validateSnapshot } = require('../../scripts/docs/project-history/generat
 function fixture() {
   return {
     history: {
-      capture: { commit_history: { total_records: 1, pages: 1 }, pull_request_history: { total_records: 1 }, existing_decision_log: { records: 1 }, audit_catalog: { audits: 1 }, development_branch_delta: { total_records: 0 } },
+      capture: { commit_history: { total_records: 1, pages: 1, total_unique_known_at_delta_capture: 1 }, pull_request_history: { total_records: 1 }, existing_decision_log: { records: 1 }, audit_catalog: { audits: 1 }, development_branch_delta: { total_records: 0 } },
       historical_phases: [{ id: 'P1', title: 'Phase', evidence: ['PR #1'] }]
     },
     decisions: {
