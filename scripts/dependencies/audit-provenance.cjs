@@ -22,7 +22,7 @@ function findVendorRuntimeReferences(root) {
   for (const file of walk(path.join(root, 'src'), root)) {
     const lines = fs.readFileSync(file.absolute, 'utf8').split(/\r?\n/);
     lines.forEach((line, index) => {
-      if (/vendor(?:\\\\|\\/)node_modules/.test(line)) {
+      if (line.includes('vendor/node_modules')) {
         references.push({ path: file.relative, line: index + 1, excerpt: line.trim().slice(0, 240) });
       }
     });
