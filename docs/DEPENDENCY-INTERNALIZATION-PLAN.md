@@ -132,3 +132,20 @@ Sources: [Node.js v22.4.0 global API history](https://nodejs.org/download/releas
 **Implication:** do not internalize all of Undici just to keep Fetch working on supported Node versions. The first replacement prototype should use feature-detected host Fetch APIs for the HTTP path and isolate the remaining WebSocket fallback as its own capability. Node 18 and Node 20.0–20.9 still need an explicit WebSocket strategy if the current behavior is to be preserved; Node 20.10–22.3 require tests with experimental WebSocket enabled/disabled; Node 22.4+ provides a stable native implementation. Do not infer support from version strings—probe the actual target capability.
 
 The implementation decision remains open until the native path and a narrowly internalized WebSocket alternative pass the same contract suite on the supported Node matrix. No feature removal or minimum-Node-version increase is authorized by this audit.
+
+
+## 7. Machine-readable provenance report
+
+The deterministic report at \`conformance/dependency-provenance.json\` is generated from the root package manifest, the vendor manifest and lockfile, and literal loader references in JavaScript/TypeScript source.
+
+Regenerate and validate it with:
+
+\`\`\`sh
+node scripts/dependencies/audit-provenance.cjs --write
+node scripts/dependencies/audit-provenance.cjs --check
+node --test test/vendor/dependency-provenance.test.cjs
+\`\`\`
+
+The generated report preserves upstream commit pins and notes, separates package-allowlist inclusion from verified tarball contents, and records the known limitations of literal source scanning. It is an evidence snapshot, not an authority that overrides the source manifests. A passing \`--check\` proves only deterministic agreement with those inputs; it does not prove production reachability, a clean npm tarball, license compliance, or absence of all external JavaScript dependencies.
+
+The source scan includes JavaScript and TypeScript extensions. Computed loader expressions and runtime reachability still require reconciliation with the dependency graph and manual inspection. The Undici mismatch and the \`gpu.js\`/\`indexeddb\` peer declarations remain findings for follow-up, not automatic deletion instructions.
