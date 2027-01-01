@@ -35,6 +35,8 @@ jobs:
       - name: Generate dependency graph for impact analysis
         run: node scripts/ci/generate-dependency-graph.cjs
       - name: Test impact planner
+        env:
+          CROSSJS_REQUIRE_DEPENDENCY_GRAPH: '1'
         run: node --test test/scripts/impact/*.test.cjs
       - name: Generate explainable CI impact plan
         id: plan
