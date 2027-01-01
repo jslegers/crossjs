@@ -650,7 +650,7 @@
       "priority": "P1",
       "status": "claimed",
       "depends_on": [],
-      "scope": "Create a deterministic, explainable test-impact planner using changed paths, package exports, generated-artifact relationships, static/dynamic dependency edges, API-to-test traceability and audit metadata. Classify validation tiers, validate plans against historical changes and full-suite evidence, then wire conservative job selection into CI.",
+      "scope": "Create a deterministic, explainable test-impact planner using changed paths, package exports, generated-artifact relationships, static/dynamic dependency edges, API-to-test traceability and audit metadata. Classify validation tiers, validate plans against historical changes and full-suite evidence, then wire conservative job selection into CI. A one-time isolated utility-test-only change in test/util/primitives.test.mjs may be used to demonstrate the focused Node workflow; this path was previously used by completed PRIM-001 and has no active lease.",
       "file_scope": [
         "scripts/impact/**",
         "test/scripts/impact/**",
@@ -659,7 +659,8 @@
         "docs/AUDIT-AND-TESTING-STRATEGY.md",
         "docs/CHATGPT-ENGINEERING-ROADMAP.md",
         "docs/TEST-RUN-LEDGER.md",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "test/util/primitives.test.mjs"
       ],
       "acceptance": [
         "A deterministic planner classifies every changed path or selects a fail-closed broad fallback.",
@@ -681,7 +682,7 @@
       },
       "completion": null,
       "progress": {
-        "summary": "Impact planner now consumes GRAPH-001 reverse dependency edges and has an explicit CI preflight requirement: the generated dependency graph must exist before impact tests, while local runs may still skip the generated-snapshot integration test. Remaining acceptance gaps are a demonstrated focused-only run and further successful historical replay evidence.",
+        "summary": "Integrated GRAPH-001 dependency evidence into the impact planner, verified the generated graph in CI, and hardened graph snapshot integrity validation. The planner preflight now fails if CI does not produce a valid graph, while ad-hoc local runs may omit the generated artifact. Remaining acceptance gaps are a genuine focused-only workflow execution and further successful historical replay evidence.",
         "findings": [
           "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
@@ -707,9 +708,11 @@
           "The impact planner now traverses reverse dependency edges transitively, handles cycles, records dependencyGraphDependants in per-file and top-level plan output, and has fixture-based transitive regression coverage.",
           "An integration regression test loads the real generated graph when present and verifies storage-to-column/series/Tensor dependant closure; local runs without the generated artifact skip this optional integration test.",
           "Added a fifth historical impact case: isolated utility-test-only commit 17de30ad277afd6b10068e2df880fd2e9ac120e1, base b93966b46d0e7a5a96d4a2e0f43459bd6b2b4cf3, successful full CI run 53008726986, all required job categories observed.",
-          "An isolated utility-test commit 84b1bd1558ed65dbaca99ccea45e239133511ac4 generated a selective-focused-node-tests plan with test/util/primitives.test.mjs as the only changed path. Focused Node 18, 20 and 24 runs passed; Node 22 remains to be rerun.",
+          "Correction: commit 84b1bd1558ed65dbaca99ccea45e239133511ac4 changed only test/util/primitives.test.mjs, but its pull-request workflow compared main base 9da03de46fd0f42472e78da33de65b70e48383d2 to the cumulative PR head. The focused job was skipped and full-matrix jobs were cancelled; it did not demonstrate focused execution. No Node 18/20/24 focused pass is claimed. A new push-event demonstration is still required.",
           "Current graph preflight run 53196642618 failed before planner tests because esbuild found a syntax error at scripts/dependencies/audit-provenance.cjs:61:46. This file is in the active ARCH-MIG-003 lease scope; no edits were made there. The failed impact-plan job correctly triggers the full matrix.",
-          "GRAPH-001 integration was traced end-to-end: the CI impact-plan job installs locked tooling, generates reports/dependency-graph.json, then runs the planner tests; the planner loads the report and expands reverse/transitive src/ dependants into API test areas. The generated snapshot is intentionally a CI artifact rather than a tracked source file. Hardened the generated-snapshot test so missing graph output is a hard failure under GitHub Actions (process.env.CI) and remains a skip only for ad-hoc local unit runs."
+          "GRAPH-001 integration was traced end-to-end: the CI impact-plan job installs locked tooling, generates reports/dependency-graph.json, then runs the planner tests; the planner loads the report and expands reverse/transitive src/ dependants into API test areas. The generated snapshot is intentionally a CI artifact rather than a tracked source file. Hardened the generated-snapshot test so missing graph output is a hard failure under GitHub Actions (process.env.CI) and remains a skip only for ad-hoc local unit runs.",
+          "GRAPH-001 end-to-end integration passed on commit e39d4d2ddb9422b9d70cc2e48fa7f23fe2b99895: CI generated a 1,298-file / 3,295-edge dependency graph; all 42 impact-planner tests passed with zero skips, including generated graph transitive-dependant closure and malformed/inconsistent snapshot rejection. Historical impact replay step also completed successfully.",
+          "Graph loader now validates schemaVersion, summary file/edge counts, unique normalized node paths and every edge's source/target membership before constructing reverse adjacency. Invalid or truncated snapshots are ignored and the planner retains conservative hand-maintained rules; unknown utility paths still fail closed."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
@@ -724,13 +727,14 @@
           "conformance/impact-history.json",
           "scripts/impact/replay-history.cjs",
           "test/scripts/compatibility-targets.test.cjs",
-          "conformance/documentation-inventory.json"
+          "conformance/documentation-inventory.json",
+          "test/util/primitives.test.mjs"
         ],
-        "verification": "The pre-existing CI evidence 53077539924 / API accuracy 53077539992 is not sufficient to validate the newer graph-generation preflight: its impact job log came from an older workflow revision and did not execute the graph-generation step. A subsequent push run for commit 0c743298 was cancelled by a newer branch update. The new CI-required graph guard is committed as 6b5861c84fcf4a92279018c41bb51f3986445aba; exact-head CI and API accuracy are pending.",
+        "verification": "On exact head e39d4d2ddb9422b9d70cc2e48fa7f23fe2b99895, push CI run 53197013454 and PR CI run 53197017984 both passed the impact-plan job: graph generation and all 42 planner tests passed with zero skips; the documentation job also passed. PR API accuracy run 53197017943 passed. Several downstream full-matrix jobs were cancelled during concurrent branch updates, so neither CI run is recorded as a full-matrix pass. Push API accuracy run 53197013667 was cancelled.",
         "remaining": [
-          "Demonstrate the focused-node matrix on an eligible isolated utility-test change without creating another branch or PR.",
+          "Demonstrate the focused-node matrix on a true push containing only an eligible test/util/*.test.cjs or *.test.mjs change; verify Node 18/20/22/24 focused jobs all pass.",
           "Find additional successful historical utility-test-only CI evidence if available.",
-          "Run exact-head CI with the dependency-graph generation preflight and verify the graph-backed integration test executes without skip."
+          "Record exact-head full CI and API accuracy outcomes after the next stable branch checkpoint."
         ]
       },
       "owner": "ChatGPT"
