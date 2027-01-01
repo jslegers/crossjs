@@ -17,6 +17,8 @@ test('dependency provenance audit distinguishes staging, runtime and publication
   assert.ok(report.summary.vendorManifestRecords > 0);
   assert.equal(report.publication.vendorIncludedByPackageAllowlist, true);
   assert.equal(report.publication.tarballInclusionVerified, false);
+  assert.equal(report.publication.policyCompliant, false);
+  assert.equal(report.publication.policyStatus, 'vendor-staging-included-by-package-allowlist');
   assert.match(report.evidence.tarballEvidenceRequired, /npm pack/);
   assert.ok(report.runtime.limitations.length >= 3);
 });
@@ -35,6 +37,7 @@ test('confirmed Undici loader remains a visible production-boundary finding', ()
   assert.equal(report.undici.trackedEntryExists, false);
   assert.equal(report.undici.optionalPeerDeclared, false);
   assert.deepEqual(report.undici.fallbackCallSites, ['src/web/fetch-http.js', 'src/web/websocket.js']);
+  assert.equal(report.runtime.vendorNodeModulesReferences.find(reference => reference.path === 'src/web/undici-vendor.js'), undefined);
   assert.equal(report.summary.undiciManifestMismatch, false);
   assert.equal(report.summary.undiciLoaderTargetMissing, true);
   assert.equal(report.summary.undiciOptionalPeerUndeclared, true);
@@ -53,7 +56,11 @@ test('RealDOM vendor loader is tracked as a runtime dependency with provenance',
   assert.equal(realdom.installedPackageVersion, '2.1.40');
   assert.equal(realdom.lockVersion, '2.1.40');
   assert.equal(realdom.packageLicense, 'MIT');
+  assert.equal(realdom.provenanceComplete, true);
+  assert.equal(realdom.policyStatus, 'production-policy-violation-vendor-staging-runtime-reference');
   assert.equal(report.summary.unregisteredVendorRuntimeReferences, 0);
+  assert.equal(report.summary.vendorRuntimePolicyFindings, 2);
+  assert.equal(report.summary.provenanceCompleteVendorRuntimeReferences, 1);
   assert.deepEqual(report.runtime.unregisteredVendorReferences, []);
 });
 
