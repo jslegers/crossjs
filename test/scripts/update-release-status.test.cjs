@@ -15,7 +15,7 @@ function policy(overrides = {}) {
       alpha: { requires_all_priorities_done: ['P0', 'P1', 'P2'] },
       beta: { requires_all_priorities_done: ['P0', 'P1', 'P2', 'P3'] },
       'release-candidate': { maintainer_approved: false, required_work_items: [] },
-      stable: { maintainer_approved: false }
+      stable: { maintainer_approved: false, required_work_items: [] }
     }, ...overrides };
 }
 
@@ -71,7 +71,7 @@ test('stable requires explicit stable approval after the release-candidate gate'
   const result = deriveRelease(policy({ maturity_gates: {
     ...policy().maturity_gates,
     'release-candidate': { maintainer_approved: true, required_work_items: ['CORE-1'] },
-    stable: { maintainer_approved: true }
+    stable: { maintainer_approved: true, required_work_items: ['CORE-1'] }
   } }), items);
   assert.equal(result.status, 'stable');
   assert.equal(result.version, '0.1.0');
