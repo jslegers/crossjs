@@ -2,6 +2,8 @@ import type { EarthAdapterCapability, EarthEcosystemAdapterProfileSet } from './
 
 declare const profileSet: EarthEcosystemAdapterProfileSet;
 const ecosystemCount: number = profileSet.profiles.length;
+const sharedMappingCount: number = profileSet.sharedMappings.length;
+const threeDTiles = profileSet.sharedMappings.find(mapping => mapping.id === 'EARTH-SHARED-3DTILES-001');
 const cesium = profileSet.profiles.find(profile => profile.ecosystem === 'cesiumjs');
 const cleanRoomOnly = profileSet.profiles
   .filter(profile => profile.implementationPolicy === 'clean-room-public-api-only');
@@ -9,4 +11,4 @@ const capabilities: readonly EarthAdapterCapability[] =
   profileSet.profiles.flatMap(profile => profile.mappings.map(mapping => mapping.capability));
 // @ts-expect-error an unrecognized ecosystem must not enter the profile contract
 const invalidEcosystem: EarthEcosystemAdapterProfileSet['profiles'][number]['ecosystem'] = 'luciad-cpp';
-void [ecosystemCount, cesium, cleanRoomOnly, capabilities, invalidEcosystem];
+void [ecosystemCount, sharedMappingCount, threeDTiles, cesium, cleanRoomOnly, capabilities, invalidEcosystem];
