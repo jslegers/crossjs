@@ -1,6 +1,6 @@
 /** File-backed localStorage for Node (zero deps, node:fs) */
 import { isNode } from "./node-adapters.js";
-import { createSerialWriteQueue } from "./storage-write-queue.js";
+import { createSerialWriteQueue } from "./internal/storage-write-queue.js";
 
 /**
  * Create an in-memory Storage-compatible fallback.
