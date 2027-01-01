@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:54:48.018Z",
+  "generatedAt": "2027-01-01T22:56:50.222Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -13633,7 +13633,23 @@
       "bytes": 12281,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides immutable Unit, Option, Result and tagged Variant primitives with validation, map/flatMap, unwrap and fallback operations.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/primitives/index.cjs",
+        "src/util/primitives/index.d.ts",
+        "test/util/primitives"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits index.mjs.",
+      "note": "Foundational value types; keep runtime implementation and declaration contracts synchronized."
     },
     {
       "path": "src/util/primitives/index.d.ts",
@@ -13641,7 +13657,23 @@
       "bytes": 5919,
       "extension": "ts",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Declares the TypeScript Option, Result, Variant and UNIT contracts for the shared primitives module.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/primitives/index.d.ts",
+        "src/util/primitives/index.cjs",
+        "src/util/primitives/index.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Declaration-only contract for the generated CJS/ESM primitive implementation.",
+      "note": "Keep type-level readonly/discriminated-union semantics aligned with runtime values."
     },
     {
       "path": "src/util/primitives/index.mjs",
@@ -13649,7 +13681,24 @@
       "bytes": 12883,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the generated ESM Unit, Option, Result and Variant primitive API.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/primitives/index.cjs",
+        "src/util/primitives/index.mjs",
+        "scripts/generate-esm.cjs",
+        "src/util/primitives/index.d.ts"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of index.cjs by scripts/generate-esm.cjs.",
+      "note": "Generated foundation module; do not edit independently."
     },
     {
       "path": "src/util/protobufjs.browser.mjs",
@@ -13657,7 +13706,24 @@
       "bytes": 370,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the browser ESM ProtobufJS namespace wrapper over the full browser-safe protobuf.js graph.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs.browser.mjs",
+        "src/util/protobufjs/index.browser.mjs",
+        "src/util/protobufjs/browser/full.mjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Browser-specific ESM aggregate over the internalized protobuf.js browser build.",
+      "note": "Browser interop wrapper; avoid Node createRequire and preserve browser build feature coverage."
     },
     {
       "path": "src/util/protobufjs.cjs",
@@ -13665,7 +13731,23 @@
       "bytes": 216,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the public CommonJS ProtobufJS-compatible Protocol Buffers namespace wrapper.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs.cjs",
+        "src/util/protobufjs/index.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS public wrapper over the internalized protobuf.js runtime.",
+      "note": "Preserve protobuf.js upstream BSD license and separate Long/protojson notices."
     },
     {
       "path": "src/util/protobufjs.mjs",
@@ -13673,7 +13755,24 @@
       "bytes": 500,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interop",
+      "targetLayers": [
+        "interop"
+      ],
+      "targetLayer": "interop",
+      "responsibility": "Provides the generated ESM public ProtobufJS-compatible Protocol Buffers namespace wrapper.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/protobufjs.cjs",
+        "src/util/protobufjs.mjs",
+        "scripts/generate-esm.cjs",
+        "src/util/protobufjs/index.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of protobufjs.cjs by scripts/generate-esm.cjs.",
+      "note": "Generated interop wrapper; preserve CJS/ESM public namespace parity."
     },
     {
       "path": "src/util/protobufjs/debug.browser.mjs",
@@ -16418,7 +16517,25 @@
       "bytes": 402,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Delegates compression/decompression to the canonical util.io codec implementation.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/compression.cjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional shared ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/compression.mjs",
@@ -16426,7 +16543,25 @@
       "bytes": 375,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides the ESM compression/decompression facade over util.io codecs.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/compression.mjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional shared ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/crypto.cjs",
@@ -16434,7 +16569,25 @@
       "bytes": 534,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Exposes a thin adapter over a native Web Crypto provider without implementing cryptographic primitives.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/crypto.cjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/crypto.mjs",
@@ -16442,7 +16595,25 @@
       "bytes": 806,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Generated ESM facade for the native Web Crypto provider adapter.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/crypto.mjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of crypto.cjs by scripts/generate-esm.cjs.",
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/feature-loader.cjs",
@@ -16477,7 +16648,25 @@
       "bytes": 5973,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Resolves declared runtime features by capability, status and explicit loader, returning structured out-of-scope/not-implemented errors.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/feature-loader.mjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/feature-loaders.mjs",
@@ -16485,7 +16674,25 @@
       "bytes": 2583,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Defines the explicit lazy loader table for supported ECMAScript, Node and runtime feature modules.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/feature-loaders.mjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/feature-registry.cjs",
@@ -16519,7 +16726,25 @@
       "bytes": 11061,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Defines the authoritative runtime feature registry, including domain, status, CJS/ESM paths, globals and native feature mappings.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/feature-registry.mjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/index.cjs",
@@ -16527,7 +16752,25 @@
       "bytes": 639,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Aggregates VirtualFS, workers, crypto, compression, sandbox, package installer, persistent filesystem and feature runtime APIs.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/index.mjs",
@@ -16535,7 +16778,25 @@
       "bytes": 1080,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the ESM aggregate for the CrossJS runtime foundation modules.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/index.mjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/package-installer.cjs",
@@ -16543,7 +16804,25 @@
       "bytes": 22011,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Installs npm registry tarballs into VirtualFS with SRI verification, archive limits, safe extraction, dependency/peer resolution and no code evaluation.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/package-installer.cjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/package-installer.mjs",
@@ -16551,7 +16830,25 @@
       "bytes": 18171,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the ESM npm tarball installer with bounded extraction, SRI verification and explicit lifecycle-hook policy.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/package-installer.mjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/persistent-fs.cjs",
@@ -16559,7 +16856,25 @@
       "bytes": 2474,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides snapshot-backed persistence for VirtualFS using memory or IndexedDB stores.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/persistent-fs.cjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/persistent-fs.mjs",
@@ -16567,7 +16882,25 @@
       "bytes": 2970,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the ESM snapshot-backed VirtualFS persistence adapter using memory or IndexedDB.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/persistent-fs.mjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/sandbox.cjs",
@@ -16575,7 +16908,25 @@
       "bytes": 3038,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Creates a cross-origin iframe execution bridge with source/origin validation, handshake and request correlation.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/sandbox.cjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/sandbox.mjs",
@@ -16583,7 +16934,25 @@
       "bytes": 2248,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides the ESM cross-origin iframe sandbox bridge with exact-origin message validation and lifecycle control.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/sandbox.mjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/virtual-fs.cjs",
@@ -16591,7 +16960,25 @@
       "bytes": 28606,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Implements the in-memory POSIX-path-oriented filesystem subset with files, directories, links, watchers, snapshots and sync/async entrypoints.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/virtual-fs.cjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/virtual-fs.mjs",
@@ -16599,7 +16986,25 @@
       "bytes": 26293,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the ESM VirtualFS implementation and path adapter over the CrossJS Node path compatibility module.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/virtual-fs.mjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/worker.cjs",
@@ -16607,7 +17012,25 @@
       "bytes": 2339,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Creates a correlated request/reply client for Worker-like endpoints and exposes native structuredClone transfer semantics.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/worker.cjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/runtime/worker.mjs",
@@ -16615,7 +17038,25 @@
       "bytes": 1477,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides the ESM correlated Worker client and transferable ownership helper.",
+      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
+      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/util/runtime/worker.mjs",
+        "src/util/runtime/index.cjs",
+        "src/util/runtime/index.mjs",
+        "package.json",
+        "test/util/runtime"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
     },
     {
       "path": "src/util/series.cjs",
@@ -25403,6 +25844,16 @@
       },
       "upstream": "TensorFlow.js selected tensor operations (Apache-2.0)",
       "limitations": "CrossJS Tensor/compute facades are distinguished from the selected TensorFlow.js operation source/bundles. Full backend provider implementation and upstream version/commit provenance remain separate acceptance."
+    },
+    "runtimeFoundationReview": {
+      "reviewed": 25,
+      "owners": {
+        "foundation": 14,
+        "shared": 2,
+        "env": 6,
+        "interop": 3
+      },
+      "limitations": "The runtime package installer, VirtualFS, feature registry, persistence, worker and sandbox provider boundaries are assigned individually. Native/worker/iframe capabilities remain explicit host dependencies; the installer does not claim npm/Arborist parity or evaluate downloaded code."
     }
   }
 }
