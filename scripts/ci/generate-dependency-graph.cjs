@@ -186,9 +186,9 @@ function computedLoadSites(source, file) {
   const tokens = tokenizeForDynamicLoads(source), sites = [];
   for (let index = 0; index < tokens.length; index++) {
     const token = tokens[index], next = tokens[index + 1], after = tokens[index + 2];
-    if (token.type === 'template' && token.interpolation && /\b(?:require|import)\s*\(/.test(token.value))
+    if (token.type === 'template' && token.interpolation && /\$\{[^}]*\b(?:require|import)\s*\(/.test(token.value))
       sites.push({ from: file, kind: 'template-expression-review', line: token.line,
-        reason: 'Template interpolation contains loader-like text; inspect the expression manually.' });
+        reason: 'Template interpolation contains a loader call; inspect the expression manually.' });
     if (token.type !== 'identifier') continue;
     if (token.value === 'import' && next?.value === '(' && after?.type !== 'string')
       sites.push({ from: file, kind: 'computed-dynamic-import', line: token.line, expression: after?.value || 'unknown' });
