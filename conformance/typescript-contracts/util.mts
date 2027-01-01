@@ -55,4 +55,4 @@ NumericStorage.allocate(2, { ownership: 'unowned' });
 // @ts-expect-error arithmetic index labels must be declared label types
 new TableIndex([Symbol('not-a-supported-index-label')]);
 
-void [transposed, gathered, storage, readonlyStorage, transfer, transferReadonly, transferred, aligned, selected, labelColumn, labelValue, booleanValue, exactValue, heterogeneousRows, slicedLabels, heterogeneous, castAllowed, rows, bytes, projected, xyz, quad, tree, packed, fs, normalized];
+void [transposed, gathered, storage, readonlyStorage, transfer, transferReadonly, transferred, aligned, selected, labelColumn, labelValue, booleanValue, exactValue, heterogeneousRows, slicedLabels, heterogeneous, castAllowed, rows, bytes, projected, xyz, quad, tree, packed, packedNearest, fs, normalized];
