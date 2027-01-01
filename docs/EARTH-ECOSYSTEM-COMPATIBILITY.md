@@ -29,6 +29,7 @@ LuciadFusion is not a reason to make Earth server-centric. Prioritize a Fusion c
 - Geometry, feature schemas, feature identity, properties, filtering and spatial queries.
 - Raster grids, coverage windows, imagery and elevation data.
 - Tile matrix sets, addressing, level of detail, availability, streaming and caching metadata.
+- Hierarchical scene tiles, point clouds, mesh payloads and 3D content streaming.
 - Scene/layer descriptions, visibility, attribution and lifecycle-neutral data access.
 - Protocol-neutral descriptions and adapters for interoperable geospatial services and formats.
 
@@ -102,7 +103,7 @@ The following official documentation portals are the initial evidence index. Rec
 | LuciadLightspeed | https://dev.luciad.com/portal/reference/LuciadLightspeed/index.html | Developer portal documentation stream observed as 2026.1; verify exact API patch version per profile. |
 | LuciadFusion | https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html | Documentation stream observed as 2026.1; verify exact API/REST reference version per profile. |
 
-Luciad documentation is used only for the public-documentation and clean-room analysis described above. No Luciad implementation codebase, source, samples or proprietary assets are used by these contracts. The Fusion documentation specifically identifies client-consumable WMS, WFS, WCS, WMTS, CSW and OGC 3D Tiles services, as well as LTS elevation/coverage delivery, point-cloud and reality-mesh streaming, and I3S. These are treated as evidence for shared data and streaming capabilities, not as a reason to reproduce Fusion server operations.
+Luciad documentation is used only for the public-documentation and clean-room analysis described above. No Luciad implementation codebase, source, samples or proprietary assets are used by these contracts. The Fusion documentation specifically identifies client-consumable WMS, WFS, WCS, WMTS, CSW and OGC 3D Tiles services, as well as LTS elevation/coverage delivery, point-cloud and reality-mesh streaming, and I3S. These are treated as evidence for shared data and streaming capabilities, not as a reason to reproduce Fusion server operations. See the official [Fusion components overview](https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html), [component architecture and data capabilities](https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/guide/lf_tiers.html), and [Studio versus Web Server Suite architecture](https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/tutorial/fusion/choose_technology.html).
 
 ## Open questions
 
