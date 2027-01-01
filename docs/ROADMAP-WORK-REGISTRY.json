@@ -1600,15 +1600,15 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-hist001-20270101",
         "claimed_at": "2027-01-01T16:50:00.000Z",
-        "heartbeat_at": "2027-01-01T17:25:00.000Z",
-        "expires_at": "2027-01-01T18:55:00.000Z",
+        "heartbeat_at": "2027-01-01T18:37:38Z",
+        "expires_at": "2027-01-01T19:07:38Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 197
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "First draft: machine-first historical research architecture, full captured main commit messages and PR descriptions, development branch delta, snapshots of existing decision/audit registries, 16 curated historical decision records, AI-first research registry, four generated research publications, research index and README alignment. Deterministic generation and focused CI validation pass.",
+        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta has been refreshed to a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with six API pages fetched, the main baseline boundary verified, unique SHAs checked and first-parent continuity verified. Archive validation now enforces captured-tip, pagination, uniqueness, ancestry and baseline consistency. The project-history workflow passed generated-document validation and focused tests on commit 34d0ad1ebd35142ae5ba4cd892edb8dc236ab1fb. This is a point-in-time checkpoint, not a complete all-branches/tags/releases/PR-discussion archive.",
         "changed_paths": [
           "README.md",
           "docs/RESEARCH-INDEX.md",
@@ -1626,7 +1626,7 @@
           "conformance/history/commit-history-dev-after-main-2027-01-01.json",
           "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
         ],
-        "verification": "Project history workflow run 53170996359 passed both archive/generated-document validation and focused tests on head d4f53b4670ef2106004239594b0775206e9a9417, including the 4,328-record main baseline, 79-record development delta, 197 PR records, legacy decision/audit snapshots, cross-references and generated Markdown drift. Earlier project-history run 53170661118 also passed. Full CI/API checks and complete all-branch archival remain separate outstanding work."
+        "verification": "Project history workflow run 53181736028 passed both `node scripts/docs/project-history/generate.cjs --check` and `node --test test/scripts/project-history.test.cjs` on commit 34d0ad1ebd35142ae5ba4cd892edb8dc236ab1fb. The immutable development checkpoint is d700c3f233664a128ec2f071ebd5c54f1aa9367d with 353 unique records; first-parent chain is contiguous and the oldest archived commit parents the declared main baseline. API accuracy run 53181735998 was cancelled; full CI remains separate and not yet established for the current PR head."
       }
     },
     {
