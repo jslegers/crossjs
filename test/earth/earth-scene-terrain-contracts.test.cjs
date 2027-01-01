@@ -9,7 +9,7 @@ test('Earth scene and terrain contracts remain host-neutral', () => {
   for (const name of ['EarthViewState', 'EarthViewTransform', 'EarthSceneModel', 'EarthTerrainSource', 'EarthTerrainTile']) {
     assert.match(declaration, new RegExp('interface ' + name + '\\b'));
   }
-  assert.doesNotMatch(declaration, /HTMLCanvasElement|HTMLElement|WebGLRenderingContext|GPUDevice|window\\./);
+  assert.doesNotMatch(declaration, /HTMLCanvasElement|HTMLElement|WebGLRenderingContext|GPUDevice|window\./);
 });
 
 test('Earth scene and terrain contracts have a dedicated strict compiler entry point', () => {
