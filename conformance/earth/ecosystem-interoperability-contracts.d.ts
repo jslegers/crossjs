@@ -10,6 +10,7 @@ import type { EarthGeometryBounds } from './geometry-contracts.js';
 export type EarthResourceId = string & { readonly __earthResourceId: unique symbol };
 export type EarthLayerId = string & { readonly __earthLayerId: unique symbol };
 export type EarthFeatureId = string | number;
+export type EarthSpatialLinearUnit = 'metre' | 'kilometre' | 'foot';
 
 export interface EarthAttribution { readonly title: string; readonly uri?: string; readonly required?: boolean; }
 export interface EarthResourceLink { readonly rel: string; readonly href: string; readonly mediaType?: string; readonly title?: string; readonly method?: 'GET' | 'POST'; }
@@ -86,12 +87,12 @@ export interface EarthRasterSource {
 
 export interface EarthElevationDescriptor extends EarthResourceMetadata {
   readonly kind: 'elevation'; readonly crs: EarthCRSDefinition;
-  readonly horizontalExtent: EarthSpatialExtent; readonly verticalUnit: EarthUnitId;
+  readonly horizontalExtent: EarthSpatialExtent; readonly verticalUnit: EarthSpatialLinearUnit;
   readonly verticalReference?: string; readonly noDataValue?: number;
   readonly availability: EarthDataAvailability;
 }
 export type EarthElevationSample =
-  | { readonly state: 'value'; readonly elevation: number; readonly unit: EarthUnitId; readonly verticalReference?: string }
+  | { readonly state: 'value'; readonly elevation: number; readonly unit: EarthSpatialLinearUnit; readonly verticalReference?: string }
   | { readonly state: 'no-data' }
   | { readonly state: 'outside-coverage' };
 export interface EarthElevationSource {
@@ -144,8 +145,8 @@ export interface EarthDataProvider {
 /** Portable spatial volume variants for streamed scene content. */
 export type EarthSpatialVolume =
   | { readonly kind: 'bounds'; readonly bounds: EarthGeometryBounds }
-  | { readonly kind: 'sphere'; readonly crs: EarthCRSDefinition; readonly unit: EarthUnitId; readonly center: readonly [number, number, number]; readonly radius: number }
-  | { readonly kind: 'oriented-box'; readonly crs: EarthCRSDefinition; readonly unit: EarthUnitId; readonly center: readonly [number, number, number]; readonly halfAxes: readonly [number, number, number, number, number, number, number, number, number] };
+  | { readonly kind: 'sphere'; readonly crs: EarthCRSDefinition; readonly unit: EarthSpatialLinearUnit; readonly center: readonly [number, number, number]; readonly radius: number }
+  | { readonly kind: 'oriented-box'; readonly crs: EarthCRSDefinition; readonly unit: EarthSpatialLinearUnit; readonly center: readonly [number, number, number]; readonly halfAxes: readonly [number, number, number, number, number, number, number, number, number] };
 
 export type EarthTileRefinement = 'replace' | 'add';
 export interface EarthSceneTileDescriptor {
@@ -153,7 +154,7 @@ export interface EarthSceneTileDescriptor {
   readonly volume: EarthSpatialVolume;
   /** Geometric error and its unit are explicit; the value is non-negative. */
   readonly geometricError: number;
-  readonly geometricErrorUnit: EarthUnitId;
+  readonly geometricErrorUnit: EarthSpatialLinearUnit;
   readonly refinement: EarthTileRefinement;
   readonly contentMediaTypes: readonly string[];
   readonly children?: readonly EarthSceneTileDescriptor[];
