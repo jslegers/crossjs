@@ -1,32 +1,22 @@
 /**
- * Optional Node HTTP adapters.
- * CrossJS owns its Web API behavior. Network transports are host-native first;
- * Undici is loaded as an optional peer provider.
+ * Deprecated Undici adapter compatibility surface.
+ *
+ * CrossJS no longer loads external Undici JavaScript at runtime. HTTP and
+ * WebSocket resolution use host-native APIs only; missing capabilities are
+ * reported explicitly by their resolvers.
  */
-import { isNode } from "./node-adapters.js";
-import { createOptionalLoader } from "../util/optional-import.mjs";
-const undiciSpecifier = "undici";
-const importUndici = () => import(undiciSpecifier);
-const undici = createOptionalLoader(module => ({ module, source: "optional-undici-peer" }));
+const REMOVED_PROVIDER_ERROR =
+  "External Undici loading is disabled by CrossJS; use a host-native Fetch or WebSocket provider.";
 
-export async function loadExternalUndici(importer = importUndici) {
-  if (!isNode()) return { module: null, source: null, error: "Undici peer provider is Node-only" };
-  return undici.load(importer);
+export async function loadExternalUndici() {
+  return { module: null, source: null, error: REMOVED_PROVIDER_ERROR };
 }
-export async function getExternalUndiciFetch(importer = importUndici) {
-  const { module, source, error } = await loadExternalUndici(importer);
-  if (!module || typeof module.fetch !== "function") throw new Error(error || "Optional undici.fetch peer is unavailable");
-  return {
-    fetch: module.fetch.bind(module), Request: module.Request, Response: module.Response,
-    Headers: module.Headers, FormData: module.FormData, WebSocket: module.WebSocket,
-    EventSource: module.EventSource, source
-  };
+export async function getExternalUndiciFetch() {
+  throw new Error(REMOVED_PROVIDER_ERROR);
 }
-export async function getExternalUndiciWebSocket(importer = importUndici) {
-  const { module, source, error } = await loadExternalUndici(importer);
-  if (!module || typeof module.WebSocket !== "function") throw new Error(error || "Optional undici.WebSocket peer is unavailable");
-  return { WebSocket: module.WebSocket, source };
+export async function getExternalUndiciWebSocket() {
+  throw new Error(REMOVED_PROVIDER_ERROR);
 }
-export function resetExternalUndiciCache(importer = importUndici) {
-  undici.forget(importer);
+export function resetExternalUndiciCache() {
+  // Kept as a no-op for deprecated compatibility aliases.
 }
