@@ -69,6 +69,14 @@ test('ByteSpan.slice rejects non-integer bounds',()=>{
   assert.throws(()=>span.slice(0.5, 2), TypeError);
   assert.throws(()=>span.slice(0, 1.5), TypeError);
 });
+test('ByteSpan.slice offsets are relative to the borrowed span view',()=>{
+  const bytes = new Uint8Array([0,1,2,3,4,5]);
+  const span = p.ByteSpan.from(bytes.subarray(2, 5));
+  const slice = span.slice(1, 3);
+  assert.deepEqual([...slice.toUint8Array()], [3,4]);
+  assert.equal(slice.byteOffset, 3);
+  assert.equal(slice.ownership, 'borrowed');
+});
 test('BitSet.clone creates an independent snapshot',()=>{
   const source = p.BitSet.allocate(34).set(1).set(33);
   const clone = source.clone();
