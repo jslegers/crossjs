@@ -10,18 +10,66 @@
       "id": "gis-core",
       "label": "GIS/geospatial foundations",
       "candidates": [
-        ["GDAL/OGR", "C/C++", "Geospatial IO and formats", "https://gdal.org/"],
-        ["GEOS", "C++", "Geometry/topology", "https://libgeos.org/"],
-        ["PROJ", "C/C++", "CRS and transformations", "https://proj.org/"],
-        ["Shapely", "Python", "Geometry operations", "https://shapely.readthedocs.io/"],
-        ["GeoPandas", "Python", "Geospatial dataframes", "https://geopandas.org/"],
-        ["Rasterio", "Python", "Raster IO", "https://rasterio.readthedocs.io/"],
-        ["pyproj", "Python", "CRS transformations", "https://pyproj4.github.io/pyproj/stable/"],
-        ["PostGIS", "SQL/C", "Spatial database", "https://postgis.net/documentation/"],
-        ["GeoServer", "Java", "Geospatial services", "https://geoserver.org/"],
-        ["QGIS", "C++/Python", "Desktop GIS", "https://qgis.org/"],
-        ["LuciadFusion", "Java", "Server-side geospatial data management, conversion, publication and delivery", "https://dev.luciad.com/portal/"],
-        ["LuciadLightspeed", "Java", "Desktop/native GIS SDK and high-performance visualization workflows", "https://dev.luciad.com/portal/"]
+        [
+          "GDAL/OGR",
+          "C/C++",
+          "Geospatial IO and formats",
+          "https://gdal.org/"
+        ],
+        [
+          "GEOS",
+          "C++",
+          "Geometry/topology",
+          "https://libgeos.org/"
+        ],
+        [
+          "PROJ",
+          "C/C++",
+          "CRS and transformations",
+          "https://proj.org/"
+        ],
+        [
+          "Shapely",
+          "Python",
+          "Geometry operations",
+          "https://shapely.readthedocs.io/"
+        ],
+        [
+          "GeoPandas",
+          "Python",
+          "Geospatial dataframes",
+          "https://geopandas.org/"
+        ],
+        [
+          "Rasterio",
+          "Python",
+          "Raster IO",
+          "https://rasterio.readthedocs.io/"
+        ],
+        [
+          "pyproj",
+          "Python",
+          "CRS transformations",
+          "https://pyproj4.github.io/pyproj/stable/"
+        ],
+        [
+          "PostGIS",
+          "SQL/C",
+          "Spatial database",
+          "https://postgis.net/documentation/"
+        ],
+        [
+          "GeoServer",
+          "Java",
+          "Geospatial services",
+          "https://geoserver.org/"
+        ],
+        [
+          "QGIS",
+          "C++/Python",
+          "Desktop GIS",
+          "https://qgis.org/"
+        ]
       ],
       "kind": "library-ecosystem"
     },
@@ -29,14 +77,48 @@
       "id": "web-mapping-3d",
       "label": "Web mapping/globe",
       "candidates": [
-        ["Leaflet", "JavaScript", "Interactive web maps", "https://leafletjs.com/"],
-        ["OpenLayers", "JavaScript/TypeScript", "Web mapping and OGC", "https://openlayers.org/"],
-        ["MapLibre GL JS", "TypeScript", "GPU vector-tile maps", "https://maplibre.org/maplibre-gl-js/docs/"],
-        ["CesiumJS", "JavaScript", "3D globe/terrain/3D Tiles", "https://cesium.com/learn/cesiumjs/ref-doc/"],
-        ["LuciadRIA", "JavaScript/TypeScript", "Enterprise geospatial visualization", "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/index.html"],
-        ["deck.gl", "JavaScript/TypeScript", "GPU geospatial visualization", "https://deck.gl/"],
-        ["Turf.js", "JavaScript", "GeoJSON analysis", "https://turfjs.org/"],
-        ["D3-geo", "JavaScript", "Spherical geometry/projections", "https://d3js.org/d3-geo"]
+        [
+          "Leaflet",
+          "JavaScript",
+          "Interactive web maps",
+          "https://leafletjs.com/"
+        ],
+        [
+          "OpenLayers",
+          "JavaScript/TypeScript",
+          "Web mapping and OGC",
+          "https://openlayers.org/"
+        ],
+        [
+          "MapLibre GL JS",
+          "TypeScript",
+          "GPU vector-tile maps",
+          "https://maplibre.org/maplibre-gl-js/docs/"
+        ],
+        [
+          "CesiumJS",
+          "JavaScript",
+          "3D globe/terrain/3D Tiles",
+          "https://cesium.com/learn/cesiumjs/ref-doc/"
+        ],
+        [
+          "deck.gl",
+          "JavaScript/TypeScript",
+          "GPU geospatial visualization",
+          "https://deck.gl/"
+        ],
+        [
+          "Turf.js",
+          "JavaScript",
+          "GeoJSON analysis",
+          "https://turfjs.org/"
+        ],
+        [
+          "D3-geo",
+          "JavaScript",
+          "Spherical geometry/projections",
+          "https://d3js.org/d3-geo"
+        ]
       ],
       "kind": "library-ecosystem"
     },
@@ -44,14 +126,54 @@
       "id": "numerical-science",
       "label": "Numerical/scientific computing",
       "candidates": [
-        ["NumPy", "Python", "N-dimensional arrays", "https://numpy.org/doc/stable/"],
-        ["SciPy", "Python", "Scientific algorithms", "https://docs.scipy.org/doc/scipy/"],
-        ["Eigen", "C++", "Linear algebra", "https://eigen.tuxfamily.org/"],
-        ["xtensor", "C++", "Multidimensional arrays", "https://xtensor.readthedocs.io/"],
-        ["Armadillo", "C++", "Numerical computing", "https://arma.sourceforge.net/"],
-        ["JAX", "Python", "Accelerated array computing", "https://docs.jax.dev/"],
-        ["Dask", "Python", "Parallel/out-of-core computing", "https://docs.dask.org/"],
-        ["xarray", "Python", "Labeled scientific datasets", "https://docs.xarray.dev/"]
+        [
+          "NumPy",
+          "Python",
+          "N-dimensional arrays",
+          "https://numpy.org/doc/stable/"
+        ],
+        [
+          "SciPy",
+          "Python",
+          "Scientific algorithms",
+          "https://docs.scipy.org/doc/scipy/"
+        ],
+        [
+          "Eigen",
+          "C++",
+          "Linear algebra",
+          "https://eigen.tuxfamily.org/"
+        ],
+        [
+          "xtensor",
+          "C++",
+          "Multidimensional arrays",
+          "https://xtensor.readthedocs.io/"
+        ],
+        [
+          "Armadillo",
+          "C++",
+          "Numerical computing",
+          "https://arma.sourceforge.net/"
+        ],
+        [
+          "JAX",
+          "Python",
+          "Accelerated array computing",
+          "https://docs.jax.dev/"
+        ],
+        [
+          "Dask",
+          "Python",
+          "Parallel/out-of-core computing",
+          "https://docs.dask.org/"
+        ],
+        [
+          "xarray",
+          "Python",
+          "Labeled scientific datasets",
+          "https://docs.xarray.dev/"
+        ]
       ],
       "kind": "library-ecosystem"
     },
@@ -59,16 +181,66 @@
       "id": "data-science",
       "label": "Tabular/columnar data",
       "candidates": [
-        ["pandas", "Python", "Series/DataFrame/indexes", "https://pandas.pydata.org/docs/"],
-        ["Polars", "Rust/Python", "Columnar dataframe/query", "https://docs.pola.rs/"],
-        ["Apache Arrow", "C++/multi-language", "Columnar memory/interchange", "https://arrow.apache.org/docs/"],
-        ["DuckDB", "C++/multi-language", "Analytical database", "https://duckdb.org/docs/"],
-        ["DataFusion", "Rust", "Query execution", "https://datafusion.apache.org/"],
-        ["Arquero", "JavaScript", "In-memory table transforms", "https://uwdata.github.io/arquero/"],
-        ["Danfo.js", "JavaScript", "Dataframe API", "https://danfo.jsdata.org/"],
-        ["Apache Parquet", "Multi-language", "Columnar storage", "https://parquet.apache.org/"],
-        ["Apache ORC", "Multi-language", "Columnar storage", "https://orc.apache.org/"],
-        ["Zarr", "Python/multi-language", "Chunked N-dimensional arrays", "https://zarr.dev/"]
+        [
+          "pandas",
+          "Python",
+          "Series/DataFrame/indexes",
+          "https://pandas.pydata.org/docs/"
+        ],
+        [
+          "Polars",
+          "Rust/Python",
+          "Columnar dataframe/query",
+          "https://docs.pola.rs/"
+        ],
+        [
+          "Apache Arrow",
+          "C++/multi-language",
+          "Columnar memory/interchange",
+          "https://arrow.apache.org/docs/"
+        ],
+        [
+          "DuckDB",
+          "C++/multi-language",
+          "Analytical database",
+          "https://duckdb.org/docs/"
+        ],
+        [
+          "DataFusion",
+          "Rust",
+          "Query execution",
+          "https://datafusion.apache.org/"
+        ],
+        [
+          "Arquero",
+          "JavaScript",
+          "In-memory table transforms",
+          "https://uwdata.github.io/arquero/"
+        ],
+        [
+          "Danfo.js",
+          "JavaScript",
+          "Dataframe API",
+          "https://danfo.jsdata.org/"
+        ],
+        [
+          "Apache Parquet",
+          "Multi-language",
+          "Columnar storage",
+          "https://parquet.apache.org/"
+        ],
+        [
+          "Apache ORC",
+          "Multi-language",
+          "Columnar storage",
+          "https://orc.apache.org/"
+        ],
+        [
+          "Zarr",
+          "Python/multi-language",
+          "Chunked N-dimensional arrays",
+          "https://zarr.dev/"
+        ]
       ],
       "kind": "library-ecosystem"
     },
@@ -76,17 +248,72 @@
       "id": "machine-learning",
       "label": "ML/AI",
       "candidates": [
-        ["PyTorch", "Python/C++", "Tensor/deep learning", "https://pytorch.org/docs/stable/"],
-        ["TensorFlow", "Python/C++", "ML framework", "https://www.tensorflow.org/api_docs"],
-        ["JAX", "Python", "Accelerated numerical/ML", "https://docs.jax.dev/"],
-        ["scikit-learn", "Python", "Classical ML", "https://scikit-learn.org/stable/"],
-        ["XGBoost", "C++/Python", "Gradient boosting", "https://xgboost.readthedocs.io/"],
-        ["LightGBM", "C++/Python", "Gradient boosting", "https://lightgbm.readthedocs.io/"],
-        ["Transformers.js", "JavaScript/TypeScript", "Browser/Node inference", "https://huggingface.co/docs/transformers.js"],
-        ["TensorFlow.js", "JavaScript/TypeScript", "Web/Node ML runtime", "https://www.tensorflow.org/js"],
-        ["ONNX Runtime", "C/C++/multi-language", "Inference runtime", "https://onnxruntime.ai/docs/"],
-        ["ONNX", "Multi-language", "Model interchange", "https://onnx.ai/"],
-        ["Keras", "Python", "Multi-backend neural-network API and model workflows", "https://keras.io/api/"]
+        [
+          "PyTorch",
+          "Python/C++",
+          "Tensor/deep learning",
+          "https://pytorch.org/docs/stable/"
+        ],
+        [
+          "TensorFlow",
+          "Python/C++",
+          "ML framework",
+          "https://www.tensorflow.org/api_docs"
+        ],
+        [
+          "JAX",
+          "Python",
+          "Accelerated numerical/ML",
+          "https://docs.jax.dev/"
+        ],
+        [
+          "scikit-learn",
+          "Python",
+          "Classical ML",
+          "https://scikit-learn.org/stable/"
+        ],
+        [
+          "XGBoost",
+          "C++/Python",
+          "Gradient boosting",
+          "https://xgboost.readthedocs.io/"
+        ],
+        [
+          "LightGBM",
+          "C++/Python",
+          "Gradient boosting",
+          "https://lightgbm.readthedocs.io/"
+        ],
+        [
+          "Transformers.js",
+          "JavaScript/TypeScript",
+          "Browser/Node inference",
+          "https://huggingface.co/docs/transformers.js"
+        ],
+        [
+          "TensorFlow.js",
+          "JavaScript/TypeScript",
+          "Web/Node ML runtime",
+          "https://www.tensorflow.org/js"
+        ],
+        [
+          "ONNX Runtime",
+          "C/C++/multi-language",
+          "Inference runtime",
+          "https://onnxruntime.ai/docs/"
+        ],
+        [
+          "ONNX",
+          "Multi-language",
+          "Model interchange",
+          "https://onnx.ai/"
+        ],
+        [
+          "Keras",
+          "Python",
+          "Multi-backend neural-network API and model workflows",
+          "https://keras.io/api/"
+        ]
       ],
       "kind": "library-ecosystem"
     },
@@ -96,20 +323,60 @@
       "kind": "library-ecosystem",
       "license_policy": "Both primary candidates use strong copyleft (GPL-3.0 / AGPL-3.0). CrossJS may only pursue black-box / clean-room compatibility based on publicly documented feature sets and observable behavior. No source code, internal structure, algorithms or private data structures may be copied. Any surface similarity must be coincidental and driven by identical public feature sets, not implementation.",
       "candidates": [
-        ["ComfyUI", "Python", "Node-graph modular diffusion pipeline GUI, API and backend (GPL-3.0; clean-room / black-box only)", "https://github.com/comfy-org/comfyui"],
-        ["AUTOMATIC1111/stable-diffusion-webui", "Python", "Gradio-based Stable Diffusion web UI (AGPL-3.0; clean-room / black-box only)", "https://github.com/AUTOMATIC1111/stable-diffusion-webui"]
+        [
+          "ComfyUI",
+          "Python",
+          "Node-graph modular diffusion pipeline GUI, API and backend (GPL-3.0; clean-room / black-box only)",
+          "https://github.com/comfy-org/comfyui"
+        ],
+        [
+          "AUTOMATIC1111/stable-diffusion-webui",
+          "Python",
+          "Gradio-based Stable Diffusion web UI (AGPL-3.0; clean-room / black-box only)",
+          "https://github.com/AUTOMATIC1111/stable-diffusion-webui"
+        ]
       ]
     },
     {
       "id": "visualization",
       "label": "Scientific visualization/graphics",
       "candidates": [
-        ["VTK", "C++/Python", "Scientific visualization", "https://vtk.org/"],
-        ["ParaView", "C++/Python", "Large-scale visualization", "https://www.paraview.org/"],
-        ["Three.js", "JavaScript", "3D graphics", "https://threejs.org/docs/"],
-        ["D3", "JavaScript", "Visualization primitives", "https://d3js.org/"],
-        ["Plotly", "Python/JavaScript", "Interactive charts", "https://plotly.com/"],
-        ["OpenCV", "C++/Python", "Computer vision/image processing", "https://docs.opencv.org/"]
+        [
+          "VTK",
+          "C++/Python",
+          "Scientific visualization",
+          "https://vtk.org/"
+        ],
+        [
+          "ParaView",
+          "C++/Python",
+          "Large-scale visualization",
+          "https://www.paraview.org/"
+        ],
+        [
+          "Three.js",
+          "JavaScript",
+          "3D graphics",
+          "https://threejs.org/docs/"
+        ],
+        [
+          "D3",
+          "JavaScript",
+          "Visualization primitives",
+          "https://d3js.org/"
+        ],
+        [
+          "Plotly",
+          "Python/JavaScript",
+          "Interactive charts",
+          "https://plotly.com/"
+        ],
+        [
+          "OpenCV",
+          "C++/Python",
+          "Computer vision/image processing",
+          "https://docs.opencv.org/"
+        ]
       ],
       "kind": "library-ecosystem"
     },
@@ -117,11 +384,36 @@
       "id": "runtime-platforms",
       "label": "Language and execution runtimes/platform APIs",
       "candidates": [
-        ["ECMAScript", "JavaScript", "Language standard and runtime semantics", "https://tc39.es/ecma262/"],
-        ["Node.js APIs", "JavaScript", "Server runtime APIs", "https://nodejs.org/api/"],
-        ["Web Platform APIs", "JavaScript", "Browser runtime APIs", "https://developer.mozilla.org/en-US/docs/Web/API"],
-        ["WebAssembly", "Multi-language", "Portable compilation and execution", "https://webassembly.org/"],
-        ["WebGPU", "JavaScript/native", "GPU programming and execution API", "https://www.w3.org/TR/webgpu/"]
+        [
+          "ECMAScript",
+          "JavaScript",
+          "Language standard and runtime semantics",
+          "https://tc39.es/ecma262/"
+        ],
+        [
+          "Node.js APIs",
+          "JavaScript",
+          "Server runtime APIs",
+          "https://nodejs.org/api/"
+        ],
+        [
+          "Web Platform APIs",
+          "JavaScript",
+          "Browser runtime APIs",
+          "https://developer.mozilla.org/en-US/docs/Web/API"
+        ],
+        [
+          "WebAssembly",
+          "Multi-language",
+          "Portable compilation and execution",
+          "https://webassembly.org/"
+        ],
+        [
+          "WebGPU",
+          "JavaScript/native",
+          "GPU programming and execution API",
+          "https://www.w3.org/TR/webgpu/"
+        ]
       ],
       "kind": "runtime-platform"
     },
@@ -129,11 +421,36 @@
       "id": "php-integration",
       "label": "PHP/service-side interoperability",
       "candidates": [
-        ["PHP", "PHP", "Application runtime", "https://www.php.net/manual/"],
-        ["PostGIS", "SQL/C", "Spatial database", "https://postgis.net/documentation/"],
-        ["GDAL/OGR", "C/C++", "Native geospatial IO via bindings/services", "https://gdal.org/"],
-        ["GeoJSON", "Standard", "Language-neutral geographic interchange", "https://www.rfc-editor.org/rfc/rfc7946"],
-        ["Apache Arrow", "Multi-language", "Columnar interchange; PHP maturity to research", "https://arrow.apache.org/"]
+        [
+          "PHP",
+          "PHP",
+          "Application runtime",
+          "https://www.php.net/manual/"
+        ],
+        [
+          "PostGIS",
+          "SQL/C",
+          "Spatial database",
+          "https://postgis.net/documentation/"
+        ],
+        [
+          "GDAL/OGR",
+          "C/C++",
+          "Native geospatial IO via bindings/services",
+          "https://gdal.org/"
+        ],
+        [
+          "GeoJSON",
+          "Standard",
+          "Language-neutral geographic interchange",
+          "https://www.rfc-editor.org/rfc/rfc7946"
+        ],
+        [
+          "Apache Arrow",
+          "Multi-language",
+          "Columnar interchange; PHP maturity to research",
+          "https://arrow.apache.org/"
+        ]
       ],
       "kind": "service-and-binding-ecosystem"
     },
@@ -142,17 +459,72 @@
       "label": "Standards, data formats and memory interchange",
       "kind": "standard-format",
       "candidates": [
-        ["Apache Arrow format", "Multi-language", "Columnar data format and IPC", "https://arrow.apache.org/docs/format/Columnar.html"],
-        ["Arrow C Data Interface", "C/multi-language", "In-process columnar memory interchange", "https://arrow.apache.org/docs/format/CDataInterface.html"],
-        ["ONNX", "Multi-language", "Machine-learning model graph and tensor interchange format", "https://onnx.ai/"],
-        ["GeoJSON", "Standard", "Geographic feature interchange", "https://www.rfc-editor.org/rfc/rfc7946"],
-        ["Apache Parquet", "Multi-language", "Columnar file format", "https://parquet.apache.org/"],
-        ["Apache ORC", "Multi-language", "Columnar file format", "https://orc.apache.org/"],
-        ["Zarr", "Multi-language", "Chunked N-dimensional array storage", "https://zarr.dev/"],
-        ["FlatBuffers", "C++/multi-language", "Schema-based binary serialization", "https://flatbuffers.dev/"],
-        ["Protocol Buffers", "Multi-language", "Schema-based serialization", "https://protobuf.dev/"],
-        ["HDF5", "C/C++/Python", "Scientific data container format", "https://www.hdfgroup.org/solutions/hdf5/"],
-        ["NetCDF", "C/C++/Fortran/Python", "Scientific array-oriented data format", "https://www.unidata.ucar.edu/software/netcdf/"]
+        [
+          "Apache Arrow format",
+          "Multi-language",
+          "Columnar data format and IPC",
+          "https://arrow.apache.org/docs/format/Columnar.html"
+        ],
+        [
+          "Arrow C Data Interface",
+          "C/multi-language",
+          "In-process columnar memory interchange",
+          "https://arrow.apache.org/docs/format/CDataInterface.html"
+        ],
+        [
+          "ONNX",
+          "Multi-language",
+          "Machine-learning model graph and tensor interchange format",
+          "https://onnx.ai/"
+        ],
+        [
+          "GeoJSON",
+          "Standard",
+          "Geographic feature interchange",
+          "https://www.rfc-editor.org/rfc/rfc7946"
+        ],
+        [
+          "Apache Parquet",
+          "Multi-language",
+          "Columnar file format",
+          "https://parquet.apache.org/"
+        ],
+        [
+          "Apache ORC",
+          "Multi-language",
+          "Columnar file format",
+          "https://orc.apache.org/"
+        ],
+        [
+          "Zarr",
+          "Multi-language",
+          "Chunked N-dimensional array storage",
+          "https://zarr.dev/"
+        ],
+        [
+          "FlatBuffers",
+          "C++/multi-language",
+          "Schema-based binary serialization",
+          "https://flatbuffers.dev/"
+        ],
+        [
+          "Protocol Buffers",
+          "Multi-language",
+          "Schema-based serialization",
+          "https://protobuf.dev/"
+        ],
+        [
+          "HDF5",
+          "C/C++/Python",
+          "Scientific data container format",
+          "https://www.hdfgroup.org/solutions/hdf5/"
+        ],
+        [
+          "NetCDF",
+          "C/C++/Fortran/Python",
+          "Scientific array-oriented data format",
+          "https://www.unidata.ucar.edu/software/netcdf/"
+        ]
       ]
     },
     {
@@ -160,11 +532,36 @@
       "label": "Julia numerical, scientific and data ecosystem",
       "kind": "library-ecosystem",
       "candidates": [
-        ["DataFrames.jl", "Julia", "Tabular dataframes and data manipulation", "https://dataframes.juliadata.org/stable/"],
-        ["Tables.jl", "Julia", "Common tabular interface across packages", "https://tables.juliadata.org/"],
-        ["SciMLBase", "Julia", "Common interfaces for scientific machine learning and differential equation solvers", "https://docs.sciml.ai/SciMLBase/stable/"],
-        ["StaticArrays.jl", "Julia", "Statically sized arrays", "https://github.com/JuliaArrays/StaticArrays.jl"],
-        ["Arrow.jl", "Julia", "Arrow format interoperability", "https://arrow.apache.org/julia/"]
+        [
+          "DataFrames.jl",
+          "Julia",
+          "Tabular dataframes and data manipulation",
+          "https://dataframes.juliadata.org/stable/"
+        ],
+        [
+          "Tables.jl",
+          "Julia",
+          "Common tabular interface across packages",
+          "https://tables.juliadata.org/"
+        ],
+        [
+          "SciMLBase",
+          "Julia",
+          "Common interfaces for scientific machine learning and differential equation solvers",
+          "https://docs.sciml.ai/SciMLBase/stable/"
+        ],
+        [
+          "StaticArrays.jl",
+          "Julia",
+          "Statically sized arrays",
+          "https://github.com/JuliaArrays/StaticArrays.jl"
+        ],
+        [
+          "Arrow.jl",
+          "Julia",
+          "Arrow format interoperability",
+          "https://arrow.apache.org/julia/"
+        ]
       ]
     },
     {
@@ -172,11 +569,36 @@
       "label": "R data science and geospatial ecosystem",
       "kind": "library-ecosystem",
       "candidates": [
-        ["data.table", "R", "High-performance tabular aggregation, joins and IO", "https://r-datatable.com/"],
-        ["sf", "R", "Simple Features vector geospatial data and operations", "https://r-spatial.github.io/sf/"],
-        ["terra", "R", "Vector/raster spatial data analysis", "https://rspatial.github.io/terra/"],
-        ["stars", "R", "Spatiotemporal arrays and raster data", "https://r-spatial.github.io/stars/"],
-        ["dplyr", "R", "Grammar of data manipulation", "https://dplyr.tidyverse.org/"]
+        [
+          "data.table",
+          "R",
+          "High-performance tabular aggregation, joins and IO",
+          "https://r-datatable.com/"
+        ],
+        [
+          "sf",
+          "R",
+          "Simple Features vector geospatial data and operations",
+          "https://r-spatial.github.io/sf/"
+        ],
+        [
+          "terra",
+          "R",
+          "Vector/raster spatial data analysis",
+          "https://rspatial.github.io/terra/"
+        ],
+        [
+          "stars",
+          "R",
+          "Spatiotemporal arrays and raster data",
+          "https://r-spatial.github.io/stars/"
+        ],
+        [
+          "dplyr",
+          "R",
+          "Grammar of data manipulation",
+          "https://dplyr.tidyverse.org/"
+        ]
       ]
     },
     {
@@ -184,10 +606,30 @@
       "label": "Native C/C++ build, dependency and deployment infrastructure",
       "kind": "build-deployment-infrastructure",
       "candidates": [
-        ["vcpkg", "C/C++", "Cross-platform C/C++ package manager and curated port registry", "https://learn.microsoft.com/en-us/vcpkg/"],
-        ["Conan", "C/C++", "C/C++ package and binary dependency manager", "https://docs.conan.io/"],
-        ["Spack", "C/C++/Fortran", "Configurable multi-version package manager for HPC and native software", "https://spack.readthedocs.io/"],
-        ["CMake", "C/C++", "Cross-platform build-system and dependency integration", "https://cmake.org/cmake/help/latest/"]
+        [
+          "vcpkg",
+          "C/C++",
+          "Cross-platform C/C++ package manager and curated port registry",
+          "https://learn.microsoft.com/en-us/vcpkg/"
+        ],
+        [
+          "Conan",
+          "C/C++",
+          "C/C++ package and binary dependency manager",
+          "https://docs.conan.io/"
+        ],
+        [
+          "Spack",
+          "C/C++/Fortran",
+          "Configurable multi-version package manager for HPC and native software",
+          "https://spack.readthedocs.io/"
+        ],
+        [
+          "CMake",
+          "C/C++",
+          "Cross-platform build-system and dependency integration",
+          "https://cmake.org/cmake/help/latest/"
+        ]
       ]
     },
     {
@@ -195,10 +637,30 @@
       "label": "Databases and geospatial/data services",
       "kind": "database-service",
       "candidates": [
-        ["PostGIS", "SQL/C", "Spatial database extension for PostgreSQL", "https://postgis.net/documentation/"],
-        ["DuckDB", "SQL/C++", "Embedded analytical database", "https://duckdb.org/docs/"],
-        ["GeoServer", "Java", "OGC geospatial data server", "https://geoserver.org/"],
-        ["GDAL/OGR", "C/C++", "Geospatial data access library and command-line services", "https://gdal.org/"]
+        [
+          "PostGIS",
+          "SQL/C",
+          "Spatial database extension for PostgreSQL",
+          "https://postgis.net/documentation/"
+        ],
+        [
+          "DuckDB",
+          "SQL/C++",
+          "Embedded analytical database",
+          "https://duckdb.org/docs/"
+        ],
+        [
+          "GeoServer",
+          "Java",
+          "OGC geospatial data server",
+          "https://geoserver.org/"
+        ],
+        [
+          "GDAL/OGR",
+          "C/C++",
+          "Geospatial data access library and command-line services",
+          "https://gdal.org/"
+        ]
       ]
     },
     {
@@ -206,11 +668,36 @@
       "label": "Rust numerical, geometry and ML interoperability ecosystem",
       "kind": "library-ecosystem",
       "candidates": [
-        ["ndarray", "Rust", "Multidimensional arrays and numerical operations", "https://docs.rs/ndarray/latest/ndarray/"],
-        ["geo / geo-types", "Rust", "Geometry models and geospatial algorithms", "https://docs.rs/geo/latest/geo/"],
-        ["GeoArrow", "Rust/multi-language", "Arrow-native geospatial interchange", "https://geoarrow.org/"],
-        ["Burn", "Rust", "Deep-learning framework and tensor workflows", "https://burn.dev/"],
-        ["Candle", "Rust", "Tensor and ML inference framework", "https://github.com/huggingface/candle"]
+        [
+          "ndarray",
+          "Rust",
+          "Multidimensional arrays and numerical operations",
+          "https://docs.rs/ndarray/latest/ndarray/"
+        ],
+        [
+          "geo / geo-types",
+          "Rust",
+          "Geometry models and geospatial algorithms",
+          "https://docs.rs/geo/latest/geo/"
+        ],
+        [
+          "GeoArrow",
+          "Rust/multi-language",
+          "Arrow-native geospatial interchange",
+          "https://geoarrow.org/"
+        ],
+        [
+          "Burn",
+          "Rust",
+          "Deep-learning framework and tensor workflows",
+          "https://burn.dev/"
+        ],
+        [
+          "Candle",
+          "Rust",
+          "Tensor and ML inference framework",
+          "https://github.com/huggingface/candle"
+        ]
       ]
     },
     {
@@ -218,9 +705,12 @@
       "label": "Java geospatial and enterprise GIS",
       "kind": "library-ecosystem",
       "candidates": [
-        ["GeoTools", "Java", "Geospatial toolkit", "https://geotools.org/"],
-        ["LuciadFusion", "Java", "Server-side geospatial data management", "https://dev.luciad.com/portal/"],
-        ["LuciadLightspeed", "Java", "Desktop/native GIS SDK", "https://dev.luciad.com/portal/"]
+        [
+          "GeoTools",
+          "Java",
+          "Geospatial toolkit",
+          "https://geotools.org/"
+        ]
       ]
     }
   ]
