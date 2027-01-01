@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T22:50:25.769Z",
+  "generatedAt": "2027-01-01T22:52:43.334Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
   "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
@@ -10,10 +10,10 @@
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Every JS/TS and native implementation source is included in runtimeModules; documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1220,
-    "runtimeModules": 1027,
-    "jsTsModules": 980,
+    "runtimeModules": 1020,
+    "jsTsModules": 973,
     "nativeModules": 47,
-    "supportingArtifacts": 193
+    "supportingArtifacts": 200
   },
   "columns": [
     "path",
@@ -7359,7 +7359,23 @@
       "bytes": 36367,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the CrossJS lifecycle/destruction coordinator and dependency-ordered teardown list used by Node-only utility components.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/destructible/destructible.cjs",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/destructible/list.cjs",
@@ -7367,7 +7383,23 @@
       "bytes": 1218,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the CrossJS lifecycle/destruction coordinator and dependency-ordered teardown list used by Node-only utility components.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/destructible/list.cjs",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/index.cjs",
@@ -7375,7 +7407,23 @@
       "bytes": 2380,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Aggregates the 34 pinned BigEasy utility packages into the public CommonJS bigeasy namespace.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/index.cjs",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/index.mjs",
@@ -7383,7 +7431,23 @@
       "bytes": 712,
       "extension": "mjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides the Node-only ESM bridge for the public BigEasy utility namespace using CommonJS interop.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/index.mjs",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module is a Node host bridge or host-specific error provider. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/amalgamate/amalgamate.js",
@@ -7391,7 +7455,24 @@
       "bytes": 30020,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the amalgamate package component (amalgamate.js): Merge staging Strata b-trees containing MVCC versioned records into a primary Strata b-tree.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/amalgamate/amalgamate.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/amalgamate/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.82 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/amalgamate/locker.js",
@@ -7399,7 +7480,24 @@
       "bytes": 10149,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the amalgamate package component (locker.js): Merge staging Strata b-trees containing MVCC versioned records into a primary Strata b-tree.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/amalgamate/locker.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/amalgamate/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.82 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/amalgamate/rotator.js",
@@ -7407,7 +7505,24 @@
       "bytes": 10742,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the amalgamate package component (rotator.js): Merge staging Strata b-trees containing MVCC versioned records into a primary Strata b-tree.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/amalgamate/rotator.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/amalgamate/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.82 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/ascension/ascension.js",
@@ -7415,15 +7530,24 @@
       "bytes": 3246,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
-    },
-    {
-      "path": "src/util/bigeasy/packages/ascension/readme.t.js",
-      "blobSha": "d7dbac02d724ab02a4d5b1f412202b1bb034a0ae",
-      "bytes": 3230,
-      "extension": "js",
-      "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the ascension package component (ascension.js): Comparator function builder.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/ascension/ascension.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/ascension/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 3.0.0-alpha.13 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/avenue/consume.js",
@@ -7431,7 +7555,24 @@
       "bytes": 1493,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the avenue package component (consume.js): An async/await event queue.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/avenue/consume.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/avenue/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.6.18 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/avenue/queue.js",
@@ -7439,7 +7580,24 @@
       "bytes": 3522,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the avenue package component (queue.js): An async/await event queue.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/avenue/queue.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/avenue/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.6.18 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/avenue/shifter.js",
@@ -7447,7 +7605,24 @@
       "bytes": 7829,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the avenue package component (shifter.js): An async/await event queue.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/avenue/shifter.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/avenue/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.6.18 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/avenue/transformer.js",
@@ -7455,7 +7630,24 @@
       "bytes": 1372,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the avenue package component (transformer.js): An async/await event queue.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/avenue/transformer.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/avenue/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.6.18 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/appendable.js",
@@ -7463,15 +7655,24 @@
       "bytes": 186,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
-    },
-    {
-      "path": "src/util/bigeasy/packages/b-tree/bin/stratify.bin.js",
-      "blobSha": "b36dce9d66c4c99cab68077865a72aa6cc1e5529",
-      "bytes": 507,
-      "extension": "js",
-      "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (appendable.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/appendable.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/cursor.js",
@@ -7479,7 +7680,24 @@
       "bytes": 4354,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (cursor.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/cursor.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/efcb/appender.js",
@@ -7487,7 +7705,24 @@
       "bytes": 516,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (efcb/appender.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/efcb/appender.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/efcb/commit.js",
@@ -7495,7 +7730,24 @@
       "bytes": 8781,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (efcb/commit.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/efcb/commit.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/efcb/cursor.js",
@@ -7503,7 +7755,24 @@
       "bytes": 4435,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (efcb/cursor.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/efcb/cursor.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/efcb/find.js",
@@ -7511,7 +7780,24 @@
       "bytes": 359,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (efcb/find.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/efcb/find.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/efcb/journalist.js",
@@ -7519,7 +7805,24 @@
       "bytes": 9483,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (efcb/journalist.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/efcb/journalist.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/efcb/page.js",
@@ -7527,7 +7830,24 @@
       "bytes": 1188,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (efcb/page.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/efcb/page.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/efcb/recorder.js",
@@ -7535,7 +7855,24 @@
       "bytes": 823,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (efcb/recorder.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/efcb/recorder.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/efcb/splitter.js",
@@ -7543,7 +7880,24 @@
       "bytes": 2302,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (efcb/splitter.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/efcb/splitter.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/efcb/strata.js",
@@ -7551,7 +7905,24 @@
       "bytes": 4710,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (efcb/strata.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/efcb/strata.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/error.js",
@@ -7559,7 +7930,24 @@
       "bytes": 573,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (error.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/error.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/filesystem.js",
@@ -7567,7 +7955,24 @@
       "bytes": 36937,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides the Node filesystem-backed storage adapter for the pure-JavaScript asynchronous B-tree.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/filesystem.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module is a Node host bridge or host-specific error provider. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/find.js",
@@ -7575,7 +7980,24 @@
       "bytes": 376,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (find.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/find.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/fnv.js",
@@ -7583,7 +8005,24 @@
       "bytes": 159,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (fnv.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/fnv.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/partition.js",
@@ -7591,7 +8030,24 @@
       "bytes": 836,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (partition.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/partition.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/sheaf.js",
@@ -7599,7 +8055,24 @@
       "bytes": 45291,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (sheaf.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/sheaf.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/storage.js",
@@ -7607,7 +8080,24 @@
       "bytes": 1937,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (storage.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/storage.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/strata.js",
@@ -7615,7 +8105,24 @@
       "bytes": 2953,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (strata.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/strata.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/utilities.js",
@@ -7623,7 +8130,24 @@
       "bytes": 4336,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (utilities.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/utilities.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/writeahead.js",
@@ -7631,7 +8155,24 @@
       "bytes": 23376,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the b tree package component (writeahead.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/b-tree/writeahead.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/b-tree/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.128 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/constrain/constrain.js",
@@ -7639,7 +8180,24 @@
       "bytes": 1023,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the constrain package component (constrain.js): Create a comparator strategy based on LevelUP API iterator parameters.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/constrain/constrain.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/constrain/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.7 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/constrain/iterator.js",
@@ -7647,7 +8205,24 @@
       "bytes": 1370,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the constrain package component (iterator.js): Create a comparator strategy based on LevelUP API iterator parameters.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/constrain/iterator.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/constrain/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.7 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/designate/designate.js",
@@ -7655,7 +8230,24 @@
       "bytes": 3520,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the designate package component (designate.js): Iterate an MVCC b-tree cursor selecting the most recent version of a record.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/designate/designate.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/designate/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.24 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/destructible/index.js",
@@ -7663,7 +8255,23 @@
       "bytes": 306,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the destructible package component (index.js): Internal utility component in the BigEasy package collection.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/destructible/index.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/dilute/dilute.js",
@@ -7671,7 +8279,24 @@
       "bytes": 935,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the dilute package component (dilute.js): A Strata MVCC iterator that filters the results of a Strata MVCC iterator.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/dilute/dilute.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/dilute/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.9 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/dilute/redux/dilute.js",
@@ -7679,7 +8304,24 @@
       "bytes": 924,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the dilute package component (redux/dilute.js): A Strata MVCC iterator that filters the results of a Strata MVCC iterator.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/dilute/redux/dilute.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/dilute/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.9 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/eject/eject.js",
@@ -7687,23 +8329,24 @@
       "bytes": 1448,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
-    },
-    {
-      "path": "src/util/bigeasy/packages/errno/build.js",
-      "blobSha": "fce89260c13e8aa0acfe09a2259200d7ec3dd516",
-      "bytes": 1139,
-      "extension": "js",
-      "kind": "js-ts",
-      "currentRoot": "util"
-    },
-    {
-      "path": "src/util/bigeasy/packages/errno/cli.js",
-      "blobSha": "61d179bbe651d3684e6e2f5612bb1211fde2494c",
-      "bytes": 440,
-      "extension": "js",
-      "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the eject package component (eject.js): Convert a single set of events on an EventEmitter into a Promise.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/eject/eject.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/eject/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.3.2 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/errno/custom.js",
@@ -7711,7 +8354,23 @@
       "bytes": 1673,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides the libuv/Node errno constants and custom error-code mapping used by Node file and journal operations.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/errno/custom.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module is a Node host bridge or host-specific error provider. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/errno/errno.js",
@@ -7719,15 +8378,23 @@
       "bytes": 5610,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
-    },
-    {
-      "path": "src/util/bigeasy/packages/errno/test.js",
-      "blobSha": "1c046357bc1248765871aa75445dd473ef312a04",
-      "bytes": 2642,
-      "extension": "js",
-      "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Provides the libuv/Node errno constants and custom error-code mapping used by Node file and journal operations.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/errno/errno.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module is a Node host bridge or host-specific error provider. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/extant/extant.js",
@@ -7735,7 +8402,24 @@
       "bytes": 276,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the extant package component (extant.js): Return the first value that is not null-like (SQL COALESCE semantics).",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/extant/extant.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/extant/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.5 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/fracture/fracture.js",
@@ -7743,7 +8427,24 @@
       "bytes": 15241,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the fracture package component (fracture.js): An error-first callback work queue that splits work on a hashed key.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/fracture/fracture.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/fracture/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.3.0-alpha.74 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/hash.fnv/fnv.js",
@@ -7751,7 +8452,24 @@
       "bytes": 324,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the hash.fnv package component (fnv.js): A pure-JavaScript minimalist implementation of the FNV hash.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/hash.fnv/fnv.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/hash.fnv/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 1.0.10 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/homogenize/homogenize.js",
@@ -7759,7 +8477,24 @@
       "bytes": 3616,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the homogenize package component (homogenize.js): Iterate a collection of MVCC b-tree cursors choosing the most recent version of a record from each tree.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/homogenize/homogenize.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/homogenize/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.29 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/interrupt/interrupt.js",
@@ -7767,7 +8502,24 @@
       "bytes": 67277,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the interrupt package component (interrupt.js): Nested exceptions with elaborate stack traces for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/interrupt/interrupt.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/interrupt/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 11.0.0-alpha.26 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/interrupt/location.js",
@@ -7775,7 +8527,24 @@
       "bytes": 337,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the interrupt package component (location.js): Nested exceptions with elaborate stack traces for Node.js.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/interrupt/location.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/interrupt/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 11.0.0-alpha.26 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/journalist/fnv.js",
@@ -7783,7 +8552,24 @@
       "bytes": 173,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the journalist package component (fnv.js): Journaled file system operations that form a transaction.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/journalist/fnv.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/journalist/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.31 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/journalist/journalist.js",
@@ -7791,7 +8577,24 @@
       "bytes": 16926,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the journalist package component (journalist.js): Journaled file system operations that form a transaction.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/journalist/journalist.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/journalist/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.31 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/keyify/keyify.js",
@@ -7799,7 +8602,24 @@
       "bytes": 1180,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the keyify package component (keyify.js): Create a canonical string key from a JSON object.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/keyify/keyify.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/keyify/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 3.0.1 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/magazine/magazine.js",
@@ -7807,7 +8627,24 @@
       "bytes": 12299,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the magazine package component (magazine.js): An LRU cache for memory paging and content caching.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/magazine/magazine.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/magazine/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 6.0.0-alpha.10 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/memento/memento.js",
@@ -7815,7 +8652,24 @@
       "bytes": 78228,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the memento package component (memento.js): A Paxos-backed replicated state-machine key-value store.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/memento/memento.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/memento/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.51 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/memento/partition.js",
@@ -7823,7 +8677,24 @@
       "bytes": 358,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the memento package component (partition.js): A Paxos-backed replicated state-machine key-value store.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/memento/partition.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/memento/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.51 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/mvcc/mvcc.js",
@@ -7831,7 +8702,24 @@
       "bytes": 56,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the mvcc package component (mvcc.js): Common constants for multi-version concurrency control utilities for a Strata b-tree.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/mvcc/mvcc.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/mvcc/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.5 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/nop/index.js",
@@ -7839,7 +8727,23 @@
       "bytes": 55,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the nop package component (index.js): A no-op function utility.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/nop/index.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/operation/operation.js",
@@ -7847,7 +8751,24 @@
       "bytes": 4742,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the operation package component (operation.js): Handle-based async/await file operations.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/operation/operation.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/operation/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 6.0.0-alpha.13 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/perhaps/perhaps.js",
@@ -7855,7 +8776,24 @@
       "bytes": 2527,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the perhaps package component (perhaps.js): A future wrapper around a Promise.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/perhaps/perhaps.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/perhaps/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.0.13 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/prr/prr.js",
@@ -7863,7 +8801,23 @@
       "bytes": 1573,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the prr package component (prr.js): Property redefinition helper.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/prr/prr.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/reciprocate/reciprocate.js",
@@ -7871,7 +8825,24 @@
       "bytes": 2890,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the reciprocate package component (reciprocate.js): An async/await trampoline.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/reciprocate/reciprocate.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/reciprocate/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.0.10 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/rescue/compile.js",
@@ -7879,7 +8850,24 @@
       "bytes": 1284,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the rescue package component (compile.js): Conditionally catch a JavaScript exception based on type and properties.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/rescue/compile.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/rescue/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 7.0.0-alpha.19 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/rescue/error.js",
@@ -7887,7 +8875,24 @@
       "bytes": 530,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the rescue package component (error.js): Conditionally catch a JavaScript exception based on type and properties.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/rescue/error.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/rescue/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 7.0.0-alpha.19 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/rescue/find.js",
@@ -7895,7 +8900,24 @@
       "bytes": 4651,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the rescue package component (find.js): Conditionally catch a JavaScript exception based on type and properties.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/rescue/find.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/rescue/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 7.0.0-alpha.19 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/rescue/parse.js",
@@ -7903,7 +8925,24 @@
       "bytes": 9180,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the rescue package component (parse.js): Conditionally catch a JavaScript exception based on type and properties.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/rescue/parse.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/rescue/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 7.0.0-alpha.19 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/rescue/prune.js",
@@ -7911,7 +8950,24 @@
       "bytes": 375,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the rescue package component (prune.js): Conditionally catch a JavaScript exception based on type and properties.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/rescue/prune.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/rescue/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 7.0.0-alpha.19 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/rescue/rescue.js",
@@ -7919,7 +8975,24 @@
       "bytes": 1890,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the rescue package component (rescue.js): Conditionally catch a JavaScript exception based on type and properties.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/rescue/rescue.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/rescue/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 7.0.0-alpha.19 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/rescue/tree.js",
@@ -7927,7 +9000,24 @@
       "bytes": 1103,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the rescue package component (tree.js): Conditionally catch a JavaScript exception based on type and properties.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/rescue/tree.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/rescue/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 7.0.0-alpha.19 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/riffle/riffle.js",
@@ -7935,7 +9025,24 @@
       "bytes": 2598,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the riffle package component (riffle.js): Forward and reverse iteration of a Strata b-tree.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/riffle/riffle.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/riffle/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.99 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/satiate/satiate.js",
@@ -7943,7 +9050,24 @@
       "bytes": 1230,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the satiate package component (satiate.js): Return a minimum-size set of items from an MVCC iterator.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/satiate/satiate.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/satiate/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.0.6 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/semblance/semblance.js",
@@ -7951,7 +9075,24 @@
       "bytes": 1901,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the semblance package component (semblance.js): A mock HTTP server.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/semblance/semblance.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/semblance/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 3.0.1 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/sequester/sequester.js",
@@ -7959,7 +9100,24 @@
       "bytes": 3825,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the sequester package component (sequester.js): A read/write lock for evented operations.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/sequester/sequester.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/sequester/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.3 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/skip/array.js",
@@ -7967,7 +9125,24 @@
       "bytes": 1680,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the skip package component (array.js): Optimized retrieval of a set of records from a Strata b-tree.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/skip/array.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/skip/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.2.60 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/skip/index.js",
@@ -7975,7 +9150,24 @@
       "bytes": 72,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the skip package component (index.js): Optimized retrieval of a set of records from a Strata b-tree.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/skip/index.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/skip/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.2.60 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/skip/strata.js",
@@ -7983,7 +9175,24 @@
       "bytes": 3434,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the skip package component (strata.js): Optimized retrieval of a set of records from a Strata b-tree.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/skip/strata.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/skip/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.2.60 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/splice/splice.js",
@@ -7991,23 +9200,24 @@
       "bytes": 1999,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
-    },
-    {
-      "path": "src/util/bigeasy/packages/sprintf-js/.eslintrc.js",
-      "blobSha": "decb502478c7a5d667d072b619764b61b55272e1",
-      "bytes": 407,
-      "extension": "js",
-      "kind": "js-ts",
-      "currentRoot": "util"
-    },
-    {
-      "path": "src/util/bigeasy/packages/sprintf-js/gulpfile.js",
-      "blobSha": "28542b7ddb2f92674e791af9a3c708a8dd070491",
-      "bytes": 1268,
-      "extension": "js",
-      "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the splice package component (splice.js): Merge an ordered collection of records into a Strata b-tree.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/splice/splice.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/splice/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 3.0.0-alpha.81 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/sprintf-js/src/angular-sprintf.js",
@@ -8015,7 +9225,23 @@
       "bytes": 663,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Provides the AngularJS integration wrapper for the internalized sprintf formatter.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/sprintf-js/src/angular-sprintf.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/sprintf-js/src/sprintf.js",
@@ -8023,7 +9249,23 @@
       "bytes": 9250,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the sprintf js package component (src/sprintf.js): JavaScript sprintf implementation.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/sprintf-js/src/sprintf.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/stacktrace-parser/index.cjs",
@@ -8031,7 +9273,23 @@
       "bytes": 3239,
       "extension": "cjs",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the stacktrace parser package component (index.cjs): Parses JavaScript stack trace strings.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/stacktrace-parser/index.cjs",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package transitive dependency (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/transcript/player.js",
@@ -8039,7 +9297,24 @@
       "bytes": 3648,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the transcript package component (player.js): Append-only log that supports JSON or binary formats.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/transcript/player.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/transcript/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.7 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/transcript/recorder.js",
@@ -8047,7 +9322,24 @@
       "bytes": 956,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the transcript package component (recorder.js): Append-only log that supports JSON or binary formats.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/transcript/recorder.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/transcript/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.7 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/transcript/transcript.js",
@@ -8055,7 +9347,24 @@
       "bytes": 78,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the transcript package component (transcript.js): Append-only log that supports JSON or binary formats.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/transcript/transcript.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/transcript/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.7 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/turnstile/check.js",
@@ -8063,7 +9372,24 @@
       "bytes": 637,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the turnstile package component (check.js): An evented, throttled work queue.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/turnstile/check.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/turnstile/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 6.0.0-alpha.83 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/turnstile/queue.js",
@@ -8071,7 +9397,24 @@
       "bytes": 651,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the turnstile package component (queue.js): An evented, throttled work queue.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/turnstile/queue.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/turnstile/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 6.0.0-alpha.83 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/turnstile/set.js",
@@ -8079,7 +9422,24 @@
       "bytes": 771,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the turnstile package component (set.js): An evented, throttled work queue.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/turnstile/set.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/turnstile/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 6.0.0-alpha.83 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/turnstile/turnstile.js",
@@ -8087,7 +9447,24 @@
       "bytes": 10615,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the turnstile package component (turnstile.js): An evented, throttled work queue.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/turnstile/turnstile.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/turnstile/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 6.0.0-alpha.83 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/twiddle/twiddle.js",
@@ -8095,7 +9472,24 @@
       "bytes": 325,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the twiddle package component (twiddle.js): Rewrite a record or key returned from an MVCC iterator.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/twiddle/twiddle.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/twiddle/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 2.0.0-alpha.10 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/verbatim/_verbatim.js",
@@ -8103,7 +9497,24 @@
       "bytes": 3843,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the verbatim package component (_verbatim.js): JavaScript serialization of typed objects with cyclical references.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/verbatim/_verbatim.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/verbatim/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.9 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/verbatim/verbatim.js",
@@ -8111,7 +9522,24 @@
       "bytes": 3657,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the verbatim package component (verbatim.js): JavaScript serialization of typed objects with cyclical references.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/verbatim/verbatim.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/verbatim/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.1.9 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/vivifyer/vivifyer.js",
@@ -8119,7 +9547,24 @@
       "bytes": 621,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the vivifyer package component (vivifyer.js): A map that creates a default object if one does not exist.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/vivifyer/vivifyer.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/vivifyer/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 3.0.2 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/whittle/whittle.js",
@@ -8127,7 +9572,24 @@
       "bytes": 516,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the whittle package component (whittle.js): A comparator decorator that extracts values for comparison.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/whittle/whittle.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/whittle/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.0.6 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bigeasy/packages/writeahead/writeahead.js",
@@ -8135,7 +9597,24 @@
       "bytes": 12300,
       "extension": "js",
       "kind": "js-ts",
-      "currentRoot": "util"
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Implements the writeahead package component (writeahead.js): Internal utility component in the BigEasy package collection.",
+      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
+      "evidenceStatus": "internalized-package-manifest-and-source-module-reviewed",
+      "sourceEvidence": [
+        "src/util/bigeasy/packages/writeahead/writeahead.js",
+        "src/util/bigeasy/manifest.json",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/packages/writeahead/package.json"
+      ],
+      "generatedSourceOutputRelationship": "Internalized upstream JavaScript source retained without a CrossJS generation step; no generated output relationship is claimed.",
+      "note": "Pinned internalized BigEasy package 0.0.51 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json."
     },
     {
       "path": "src/util/bytes.cjs",
@@ -19539,6 +21018,18 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/util/bigeasy/packages/ascension/readme.t.js",
+      "blobSha": "d7dbac02d724ab02a4d5b1f412202b1bb034a0ae",
+      "bytes": 3230,
+      "extension": "js",
+      "kind": "other",
+      "currentRoot": "util",
+      "artifactRole": "test-or-build-tooling",
+      "responsibility": "Package-local test fixture for the Ascension comparator-builder package; not a production runtime module.",
+      "evidenceStatus": "package-local-tooling-role-reviewed",
+      "confidence": "High. The file is explicitly a test, build configuration or CLI entrypoint and is not imported by the package runtime entrypoint."
+    },
+    {
       "path": "src/util/bigeasy/packages/avenue/package.json",
       "blobSha": "f6514544ffe5ec652d2cae7a52631208a3b0b551",
       "bytes": 854,
@@ -19549,6 +21040,18 @@
       "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/util/bigeasy/packages/b-tree/bin/stratify.bin.js",
+      "blobSha": "b36dce9d66c4c99cab68077865a72aa6cc1e5529",
+      "bytes": 507,
+      "extension": "js",
+      "kind": "other",
+      "currentRoot": "util",
+      "artifactRole": "cli-tooling",
+      "responsibility": "Command-line executable for stratifying B-tree data; not imported by the public runtime entrypoint.",
+      "evidenceStatus": "package-local-tooling-role-reviewed",
+      "confidence": "High. The file is explicitly a test, build configuration or CLI entrypoint and is not imported by the package runtime entrypoint."
     },
     {
       "path": "src/util/bigeasy/packages/b-tree/efcb/package.json",
@@ -19635,6 +21138,30 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/util/bigeasy/packages/errno/build.js",
+      "blobSha": "fce89260c13e8aa0acfe09a2259200d7ec3dd516",
+      "bytes": 1139,
+      "extension": "js",
+      "kind": "other",
+      "currentRoot": "util",
+      "artifactRole": "test-or-build-tooling",
+      "responsibility": "Build-time generator for the errno package data; not loaded by the production runtime.",
+      "evidenceStatus": "package-local-tooling-role-reviewed",
+      "confidence": "High. The file is explicitly a test, build configuration or CLI entrypoint and is not imported by the package runtime entrypoint."
+    },
+    {
+      "path": "src/util/bigeasy/packages/errno/cli.js",
+      "blobSha": "61d179bbe651d3684e6e2f5612bb1211fde2494c",
+      "bytes": 440,
+      "extension": "js",
+      "kind": "other",
+      "currentRoot": "util",
+      "artifactRole": "cli-tooling",
+      "responsibility": "Command-line entrypoint for errno lookup/debugging; not a production library module.",
+      "evidenceStatus": "package-local-tooling-role-reviewed",
+      "confidence": "High. The file is explicitly a test, build configuration or CLI entrypoint and is not imported by the package runtime entrypoint."
+    },
+    {
       "path": "src/util/bigeasy/packages/errno/package.json",
       "blobSha": "95f348fc6163dddcf9b2bdd15a1207367118599b",
       "bytes": 629,
@@ -19645,6 +21172,18 @@
       "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/util/bigeasy/packages/errno/test.js",
+      "blobSha": "1c046357bc1248765871aa75445dd473ef312a04",
+      "bytes": 2642,
+      "extension": "js",
+      "kind": "other",
+      "currentRoot": "util",
+      "artifactRole": "test-or-build-tooling",
+      "responsibility": "Package-local errno test module; not part of the production runtime.",
+      "evidenceStatus": "package-local-tooling-role-reviewed",
+      "confidence": "High. The file is explicitly a test, build configuration or CLI entrypoint and is not imported by the package runtime entrypoint."
     },
     {
       "path": "src/util/bigeasy/packages/extant/package.json",
@@ -19935,6 +21474,18 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/util/bigeasy/packages/sprintf-js/.eslintrc.js",
+      "blobSha": "decb502478c7a5d667d072b619764b61b55272e1",
+      "bytes": 407,
+      "extension": "js",
+      "kind": "other",
+      "currentRoot": "util",
+      "artifactRole": "test-or-build-tooling",
+      "responsibility": "Lint configuration for the internalized sprintf-js package.",
+      "evidenceStatus": "package-local-tooling-role-reviewed",
+      "confidence": "High. The file is explicitly a test, build configuration or CLI entrypoint and is not imported by the package runtime entrypoint."
+    },
+    {
       "path": "src/util/bigeasy/packages/sprintf-js/bower.json",
       "blobSha": "ddc1ea5bd76c2ab411f1c177979c56fc9cdf3d9e",
       "bytes": 505,
@@ -19945,6 +21496,18 @@
       "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/util/bigeasy/packages/sprintf-js/gulpfile.js",
+      "blobSha": "28542b7ddb2f92674e791af9a3c708a8dd070491",
+      "bytes": 1268,
+      "extension": "js",
+      "kind": "other",
+      "currentRoot": "util",
+      "artifactRole": "test-or-build-tooling",
+      "responsibility": "Legacy Gulp build configuration for sprintf-js; not part of the production runtime.",
+      "evidenceStatus": "package-local-tooling-role-reviewed",
+      "confidence": "High. The file is explicitly a test, build configuration or CLI entrypoint and is not imported by the package runtime entrypoint."
     },
     {
       "path": "src/util/bigeasy/packages/sprintf-js/package.json",
@@ -21633,13 +23196,15 @@
       "limitations": "Native modules were assigned provisional env provider ownership from source and build-boundary evidence. Per-file dependency closure, native ABI/platform matrix, provenance notices, packaging and fallback behavior remain ARCH-MIG-003 acceptance work."
     },
     "supportingArtifactReview": {
-      "reviewed": 193,
+      "reviewed": 200,
       "roles": {
         "license-notice": 25,
         "documentation": 48,
         "example": 33,
         "native-build-configuration": 4,
         "package-or-provenance-metadata": 55,
+        "test-or-build-tooling": 5,
+        "cli-tooling": 2,
         "supporting-data": 2,
         "reference-or-source-fragment": 7,
         "generated-schema-descriptor": 8,
@@ -21799,6 +23364,19 @@
       },
       "upstream": "@cesium/gltf@0.2.1 (Apache-2.0)",
       "limitations": "The glTF source closure is classified as interop, with the portable serialization/ZIP/Bzip2 I/O layer assigned to shared. Upstream schema declarations and helper modules are source-internalized; full glTF extension coverage and runtime tests remain separate acceptance."
+    },
+    "bigeasyReview": {
+      "reviewed": 91,
+      "publicPackages": 35,
+      "transitivePackages": [
+        "errno",
+        "nop",
+        "prr",
+        "sprintf-js",
+        "stacktrace-parser"
+      ],
+      "supportingArtifactsReclassified": 7,
+      "limitations": "BigEasy package descriptions, upstream versions/licenses and per-file source paths are now explicit. Filesystem/errno host bridges are assigned to env; the remaining utility and data-structure behavior is assigned to shared. Full dependency closure and per-package consumer tests remain separate acceptance."
     }
   }
 }
