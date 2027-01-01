@@ -15,7 +15,7 @@ The important architecture boundary is that these capabilities have different se
 - The small Cesium-compatible glTF/core helper surface is an ecosystem compatibility facade.
 - The spatial indexes are generic planar algorithms; they do not know which CRS or units their coordinates represent.
 
-Do not merge these into one generic “GIS” layer or claim that the presence of a spatial index establishes GeoPandas, Shapely, Luciad or Cesium compatibility.
+Do not merge these into one generic “GIS” layer or claim that the presence of a spatial index establishes GeoPandas, Shapely or Cesium compatibility.
 
 ## 1. Existing implementation
 
@@ -85,12 +85,8 @@ These tests provide useful behavior evidence, but are not an exhaustive coverage
 | Shapely / GEOS | Ellipsoid and coordinate primitives; planar spatial indexes | General geometry model, topology, validity, overlay, precision and GEOS behavior |
 | Rasterio / GDAL | No direct raster dataset API in this audited surface | Raster bands/windows, drivers, masks, nodata, metadata and reprojection workflows |
 | xarray | No direct labeled multidimensional data API here | Named dimensions, coordinates, alignment, lazy/chunked execution and NetCDF/Zarr workflows |
-| LuciadFusion | No server-side GIS workflow | Catalogue, conversion, publication, service delivery and lifecycle |
-| LuciadLightspeed | No Java desktop GIS host | Desktop view/layer lifecycle, editing, rendering and native SDK workflows |
-| LuciadRIA / CesiumJS | Small glTF helper and Cesium-core compatibility surface | Browser map/globe, scene, layer, interaction, data-source and rendering semantics |
 | Turf.js / D3-geo | A small projection subset | Turf operation surface and D3-geo spherical stream/projection semantics |
 
-These profiles should remain separate. The fact that CrossJS can parse glTF or index 2D boxes is not evidence that it can host a Cesium scene, publish a LuciadFusion service or reproduce a LuciadLightspeed desktop workflow.
 
 ## 4. Candidate ownership in the six-layer architecture
 

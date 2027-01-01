@@ -248,18 +248,6 @@
       "fit": "Not represented by the audited modules; labeled dimensions, coordinates, alignment and lazy/chunked array semantics require a separate table/array audit."
     },
     {
-      "target": "LuciadFusion",
-      "fit": "No server-side catalogue, conversion, publication or service-delivery workflow is evidenced."
-    },
-    {
-      "target": "LuciadLightspeed",
-      "fit": "No Java desktop GIS host, view/layer lifecycle or native visualization SDK workflow is evidenced."
-    },
-    {
-      "target": "LuciadRIA / CesiumJS",
-      "fit": "The glTF helper subset is useful interoperability/compatibility evidence but does not establish browser GIS or globe/scene API parity."
-    },
-    {
       "target": "Turf.js / D3-geo",
       "fit": "Some projection mathematics exists, but Turf-style geospatial operations and D3-geo spherical stream/projection semantics are not established."
     }
@@ -280,8 +268,7 @@
     "Separate CRS/coordinate/projection domain contracts from WKT interoperability parsing and serialization.",
     "Keep spatial indexes CRS-agnostic unless a separately named CRS-aware adapter contract is approved.",
     "Separate glTF format/schema interoperability from the explicit Cesium-compatible facade and internal core helper subset.",
-    "Add projected CRS and coordinate-operation semantics only after datum, axis, unit, accuracy, grid and error behavior are specified.",
-    "Do not claim Shapely, Rasterio, xarray, LuciadFusion, LuciadLightspeed, LuciadRIA or CesiumJS parity from these modules."
+    "Add projected CRS and coordinate-operation semantics only after datum, axis, unit, accuracy, grid and error behavior are specified."
   ],
   "evidence_paths": [
     "src/util/geodesy.cjs",

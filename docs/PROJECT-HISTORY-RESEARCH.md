@@ -540,8 +540,8 @@ The audit catalog makes each audit scope and non-proofs explicit. These are audi
 | [#140](https://github.com/jslegers/crossjs/pull/140) | docs: add API-to-implementation traceability | merged | docs/api-implementation-traceability |  |
 | [#141](https://github.com/jslegers/crossjs/pull/141) | Feat/geospatial foundations | merged | feat/geospatial-foundations |  |
 | [#142](https://github.com/jslegers/crossjs/pull/142) | docs: align geospatial roadmap with implemented foundations | merged | docs/geospatial-capability-alignment |  |
-| [#143](https://github.com/jslegers/crossjs/pull/143) | feat(audit): public API traceability and compatibility inventory | merged | audit/public-api-traceability-luciad |  |
-| [#144](https://github.com/jslegers/crossjs/pull/144) | Audit/public api traceability | merged | audit/public-api-traceability-luciad-rebased |  |
+| [#143](https://github.com/jslegers/crossjs/pull/143) | feat(audit): public API traceability and compatibility inventory | merged | audit/public-api-traceability |  |
+| [#144](https://github.com/jslegers/crossjs/pull/144) | Audit/public api traceability | merged | audit/public-api-traceability-rebased |  |
 | [#145](https://github.com/jslegers/crossjs/pull/145) | Docs/geospatial capability alignment | merged | docs/geospatial-capability-alignment |  |
 | [#146](https://github.com/jslegers/crossjs/pull/146) | Docs/four layer architecture readme | merged | docs/four-layer-architecture-readme |  |
 | [#147](https://github.com/jslegers/crossjs/pull/147) | Docs: align README with four-layer architecture | merged | docs/four-layer-architecture-readme-pr146 |  |

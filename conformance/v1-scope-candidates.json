@@ -29,8 +29,7 @@
         "pandas",
         "pytorch",
         "arrow",
-        "cesiumjs",
-        "luciad-ria"
+        "cesiumjs"
       ],
       "status": "candidate",
       "proposal": "Foundational; implement a useful draft and refine after evidence.",
@@ -96,7 +95,6 @@
       "name": "Geometry, CRS and geodesy core",
       "targets": [
         "cesiumjs",
-        "luciad-ria",
         "geopandas",
         "postgis",
         "d3-geo"
@@ -111,7 +109,6 @@
       "id": "V1-006",
       "name": "Feature, GeoJSON and spatial query foundations",
       "targets": [
-        "luciad-ria",
         "cesiumjs",
         "geopandas",
         "postgis"
@@ -150,19 +147,6 @@
       "proposal": "One end-to-end globe/geometry/data-source/scene workflow after inventory and feasibility study.",
       "dependencies": [
         "V1-005"
-      ]
-    },
-    {
-      "id": "V1-009",
-      "name": "LuciadRIA compatibility slice",
-      "targets": [
-        "luciad-ria"
-      ],
-      "status": "candidate",
-      "proposal": "One model/feature/layer/view workflow preserving Luciad observable semantics.",
-      "dependencies": [
-        "V1-005",
-        "V1-006"
       ]
     },
     {

@@ -133,7 +133,6 @@
           "pytorch",
           "transformersjs",
           "cesiumjs",
-          "luciad ria",
           "openlayers",
           "polars"
         ]

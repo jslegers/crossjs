@@ -161,7 +161,7 @@ The exact path `drafts/session-33a1e866/ecosystem-contract/` is not present in t
 
 **Accepted design details**
 - Preserve normative order `env -> compat -> foundation -> domain -> interoperability -> ecosystems` and the layerless `shared` root. Hardware/runtime providers belong in env; formats/protocols/model/service bridges belong in interoperability. Logical layers do not require separate packages.
-- Model products by workflow and keep LuciadFusion (server), LuciadLightspeed (desktop/native), LuciadRIA (browser), CesiumJS and ArcGIS Maps SDK profiles distinct. Avoid false 1:1 vendor equivalence.
+- Model geospatial products by workflow and keep server, desktop/native and browser-mapping surfaces distinct from CesiumJS and ArcGIS Maps SDK profiles. Avoid false 1:1 vendor equivalence.
 - Scope SciPy by submodule/workflow (for example spatial, sparse, signal, FFT, interpolation and stats), not blanket parity.
 - Keep PyTorch, TensorFlow/Keras, scikit-learn and JAX distinct; prioritize model/tensor interchange and bounded inference/preprocessing before broad training API parity. TensorFlow.js is distinct from Python TensorFlow.
 - Treat pandas, GeoPandas, Shapely, Rasterio and xarray as distinct data-model/workflow targets. xarray is a valuable labeled multidimensional-array candidate for earth observation and scientific workloads.
@@ -174,7 +174,7 @@ The exact path `drafts/session-33a1e866/ecosystem-contract/` is not present in t
 - These are candidate profiles, not parity commitments, ranking by popularity or implementation approvals.
 - Commercial product scope, access, licensing and test-fixture availability must be established before Fusion/Lightspeed compatibility work.
 - Keep provider implementations in env and translation adapters in interoperability; do not create an `interoperability/providers` bucket that mixes ownership.
-- Use the exact profile identifiers and current target registries; avoid duplicate or differently spelled aliases such as `luciad ria`.
+- Use the exact profile identifiers and current target registries; avoid duplicate or differently spelled aliases.
 - Research claims need pinned versions, dated upstream evidence and executable behavior fixtures before promotion from watchlist to committed compatibility target.
 
 **Not accepted without further evidence**

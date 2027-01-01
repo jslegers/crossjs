@@ -33,7 +33,7 @@ The main-branch baseline contains 1,087 tracked files under `src/`: 43 under `sr
 | ARCH-MIG-008 | Establish L2 `foundation` | 004, 005, 007 | Domain-neutral types, errors, dtype metadata, memory/storage, collections, lifecycle and capabilities have one owner and tested semantics. |
 | ARCH-MIG-009 | Establish L3 `domain` | 004, 008 | Numerical, arrays, tables, tensors, geometry, geospatial, spatial and visualization semantics are CrossJS-owned; same-layer graph acyclic. |
 | ARCH-MIG-010 | Establish L4 `interoperability` | 004, 008, 009 | Arrow, ONNX, GeoJSON, WKB/WKT, Parquet and service bridges translate to/from CrossJS contracts and explicitly handle lossy conversion. |
-| ARCH-MIG-011 | Establish L5 `ecosystems` | 004, 006, 009, 010 | Selected NumPy, pandas, PyTorch, Transformers.js, CesiumJS, LuciadRIA APIs map to domain contracts with versioned evidence-bounded profiles. |
+| ARCH-MIG-011 | Establish L5 `ecosystems` | 004, 006, 009, 010 | Selected NumPy, pandas, PyTorch, Transformers.js and approved geospatial APIs map to domain contracts with versioned evidence-bounded profiles. |
 | ARCH-MIG-012 | Preserve package exports and declarations continuously | Incremental across 005–011 | Existing exports/conditions remain valid or have approved migration; CJS/ESM/browser/Node/worker/type tests pass. |
 | ARCH-MIG-013 | Ratchet architecture/dependency enforcement | 001–004, 012 | Verified layer/shared/cycle/platform/vendor/JS-dependency/provider rules become blocking only after report-only findings and false positives are understood; exceptions narrow, owned and expiring. |
 | ARCH-MIG-014 | Production qualification and closeout | 002–013 | Exact-head tests, compatibility, performance, security, licensing, platform, docs and independent review complete; no unresolved critical/high findings; human and AI agree production-ready. |
@@ -107,7 +107,7 @@ The detailed source-backed findings, trade-offs and limitations are recorded in 
 ### Research-driven ecosystem contract refinements
 
 - Preserve the normative six-layer order `env -> compat -> foundation -> domain -> interoperability -> ecosystems` and layerless `shared`. Hardware/runtime providers belong to env; formats, protocols, model and service translation belong to interoperability. These are logical ownership areas, not necessarily separate packages.
-- Model ecosystem targets by public workflows and versioned sub-surfaces, not vendor equivalence or blanket parity. Keep LuciadFusion (server), LuciadLightspeed (desktop/native), LuciadRIA (browser), CesiumJS and ArcGIS Maps SDK profiles distinct.
+- Model ecosystem targets by public workflows and versioned sub-surfaces, not vendor equivalence or blanket parity. Keep geospatial server, desktop GIS and browser mapping profiles distinct; do not infer one from another or claim blanket parity.
 - Decompose SciPy into bounded submodules/workflows. Keep PyTorch, TensorFlow/Keras, scikit-learn, JAX and TensorFlow.js distinct. Prioritize tensor/model interchange and bounded inference/preprocessing before broad training API parity.
 - Track pandas, GeoPandas, Shapely, Rasterio and xarray as distinct data-model/workflow targets. Prioritize Arrow/Parquet interoperability before claiming Polars/DuckDB lazy-query semantics.
 - Keep OpenLayers, MapLibre GL JS, deck.gl, Turf.js and D3-geo distinct. Track C++, Julia, Rust, R and Java first as reference/provider/interoperability ecosystems; promote only with demand and executable conformance evidence.

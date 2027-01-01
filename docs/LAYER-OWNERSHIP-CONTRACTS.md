@@ -201,7 +201,7 @@ This is a logical dependency rule, not a requirement that every consumer import 
 - No broad parity claim without operation-level conformance evidence.
 - Known differences, unsupported operations and version boundaries are published.
 
-**Examples:** NumPy, pandas, bounded SciPy submodules, PyTorch, TensorFlow/Keras, JAX, Transformers.js, CesiumJS, LuciadRIA, LuciadFusion, LuciadLightspeed, ArcGIS, OpenLayers, MapLibre, deck.gl, Polars, DuckDB, GeoPandas, Shapely, Rasterio and xarray.
+**Examples:** NumPy, pandas, bounded SciPy submodules, PyTorch, TensorFlow/Keras, JAX, Transformers.js, CesiumJS, ArcGIS, OpenLayers, MapLibre, deck.gl, Polars, DuckDB, GeoPandas, Shapely, Rasterio and xarray.
 
 ### 3.7 shared — layerless independent root
 
@@ -258,7 +258,7 @@ A WKT parser belongs to interoperability; CRS identity, datum, projection and co
 
 ### 4.3 Language compatibility versus ecosystem compatibility
 
-Compat reproduces language/runtime/platform behavior (Node, Web, ECMAScript, Python language components, etc.). Ecosystems reproduces selected library/framework APIs and workflows (NumPy, pandas, PyTorch, CesiumJS, Luciad, etc.). A language runtime is not an ecosystem facade, and an ecosystem facade is not a new domain engine.
+Compat reproduces language/runtime/platform behavior (Node, Web, ECMAScript, Python language components, etc.). Ecosystems reproduces selected library/framework APIs and workflows (NumPy, pandas, PyTorch, CesiumJS, etc.). A language runtime is not an ecosystem facade, and an ecosystem facade is not a new domain engine.
 
 ## 5. Global invariants
 

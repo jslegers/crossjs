@@ -10,7 +10,7 @@ Evolve `crossjs/util` into a shared, cross-runtime data and compute foundation f
 
 CrossJS owns its canonical data types, memory semantics and execution contracts. External libraries and runtimes integrate through adapters; they are not architectural dependencies.
 
-For geospatial interoperability, follow the dedicated [multi-engine geospatial compatibility architecture](GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md). LuciadRIA and CesiumJS are co-primary targets; ArcGIS Maps SDK for JavaScript and D3-geo are explicit additional targets. The geometry/CRS core remains renderer-independent, and each ecosystem retains its own native object and lifecycle semantics.
+For geospatial interoperability, follow the dedicated [multi-engine geospatial compatibility architecture](GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md). CesiumJS and ArcGIS Maps SDK for JavaScript are the primary web-mapping targets; D3-geo is a focused additional target. The geometry/CRS core remains renderer-independent, and each ecosystem retains its own native object and lifecycle semantics.
 
 The primary optimization target is to avoid unnecessary materialization and host/device transfers. A logical array, column, tensor or geometry buffer should retain its identity and storage relationship as it moves through compatible operations. Where a backend cannot access the current memory domain directly, the boundary must be explicit, observable and measurable.
 
@@ -215,7 +215,7 @@ Rendering APIs own graphics resources and synchronization; numerical APIs own lo
 
 ## Non-goals and guardrails
 
-- Do not depend on pymath2, NumPy, PyTorch, TensorFlow.js, ONNX Runtime, Three.js, Cesium, LuciadRIA, D3 or any other ecosystem as a required runtime dependency.
+- Do not depend on pymath2, NumPy, PyTorch, TensorFlow.js, ONNX Runtime, Three.js, Cesium, D3 or any other ecosystem as a required runtime dependency.
 - Do not claim zero-copy across incompatible memory domains.
 - Do not make GPU availability a requirement for correctness.
 - Do not add a second NDArray, storage, dtype or execution registry alongside the existing utility foundation.

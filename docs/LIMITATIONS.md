@@ -43,8 +43,7 @@ Treat the current source exports, declarations, tests and generated API referenc
 
 ### External ecosystem API compatibility
 
-- **LuciadRIA:** no Luciad-specific package export, compatibility facade, model/view/controller implementation or Luciad parity test suite is currently shipped. Existing geodesy, CRS, spatial-index, geometry and glTF utilities are reusable foundations only; they do not establish Luciad API compatibility. The complete LuciadRIA JavaScript/TypeScript public API is a planned target, tracked separately in [LUCIAD-API-COMPATIBILITY.md](LUCIAD-API-COMPATIBILITY.md) and `conformance/luciad-api-inventory.json`.
-- LuciadRIA Toolbox and LuciadFusion server APIs are separate product surfaces and are not implicitly covered by the LuciadRIA core target.
+- **Commercial GIS ecosystems:** no broad compatibility claim is made without a separately approved, versioned profile and runtime conformance evidence. Existing geodesy, CRS, spatial-index, geometry and glTF utilities are reusable foundations only.
 - Other external renderer and visualization integrations must be classified as implemented, partial, experimental or planned independently. A backend adapter or capability probe does not establish parity with the upstream library.
 
 ### Runtime and security gaps

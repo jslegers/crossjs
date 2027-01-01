@@ -306,7 +306,7 @@ This is the most valuable first deep vertical slice because data, compute, ML, G
 2. Spatial-index query and mutation semantics.
 3. Tabular and Arrow interchange.
 4. Transformers.js, PyTorch/NumPy and ONNX Runtime tensor boundaries.
-5. GIS engine facades (LuciadRIA, CesiumJS, ArcGIS) and D3-geo.
+5. GIS engine facades (CesiumJS, ArcGIS) and D3-geo.
 6. Visualization and 3D resource/lifecycle boundaries.
 
 ### Campaign E — Standards and compatibility shims

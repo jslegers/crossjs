@@ -35,7 +35,7 @@ The architecture consists of six ordered layers plus a separate layerless shared
 | L2 | `foundation` — shared technical foundations | Cross-domain primitives and infrastructure | Types, errors, dtype metadata, memory/storage abstractions, collections, resource lifecycle, capability contracts |
 | L3 | `domain` — CrossJS-owned semantic engines | Authoritative meaning and implementation of domain abstractions | Numerical computing, arrays, tables, tensors, geometry, CRS/geodesy, spatial indexing, visualization |
 | L4 | `interoperability` — formats and bridges | Translation and boundary integration between CrossJS contracts and external systems | Arrow, ONNX, GeoJSON, WKB/WKT, Parquet, external providers and SDK adapters |
-| L5 | `ecosystems` — ecosystem-facing compatibility | Familiar public APIs and workflows of selected libraries/frameworks | NumPy, pandas, PyTorch, Transformers.js, CesiumJS, LuciadRIA, OpenLayers, Polars |
+| L5 | `ecosystems` — ecosystem-facing compatibility | Familiar public APIs and workflows of selected libraries/frameworks | NumPy, pandas, PyTorch, Transformers.js, CesiumJS, OpenLayers, Polars |
 
 ### 2.1 Dependency direction
 

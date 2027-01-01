@@ -36,7 +36,6 @@ The normative CrossJS architecture remains:
 | [mljs](https://github.com/mljs) | Organization-wide inventory followed by focused numerical/ML packages such as matrices, PCA, distances, clustering, optimization, signal processing and model algorithms; modularity, browser/Node support, API consistency and package maintenance. |
 | [Eduardo Leão](https://github.com/eduardoleao052) | Inventory the public repository portfolio first; select only repositories with demonstrable relevance to CrossJS architecture, interoperability, numerical/geospatial computing, portability or engineering automation. |
 | [Felipe Carrillo](https://github.com/felipecarrillo100?tab=repositories) | Inventory the complete public repository portfolio first; examine relevant wrappers, cross-platform bridges, React/UI integrations, standards-based symbol/data work and small focused libraries without assuming all repositories are relevant. |
-| [luciadria-react-app](https://github.com/jslegers/luciadria-react-app) | Inspect the actual source, declarations, dependency versions, React integration, build setup and compatibility assumptions. Treat the current repository as an integration example, not as evidence of a maintained production architecture until verified. |
 
 ### B. Hugging Face ecosystem
 
@@ -127,7 +126,6 @@ The canonical work registry is `docs/ROADMAP-WORK-REGISTRY.json`. This roadmap i
 - https://github.com/mljs
 - https://github.com/eduardoleao052
 - https://github.com/felipecarrillo100?tab=repositories
-- https://github.com/jslegers/luciadria-react-app
 - https://github.com/huggingface
 - https://huggingface.co/docs
 - https://huggingface.co/docs/datasets

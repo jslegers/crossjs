@@ -414,7 +414,6 @@
       "category": "domain-adapters",
       "reference": "../docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
       "focus": [
-        "LuciadRIA and CesiumJS",
         "ArcGIS Maps SDK",
         "D3-geo",
         "CRS and geodesy",

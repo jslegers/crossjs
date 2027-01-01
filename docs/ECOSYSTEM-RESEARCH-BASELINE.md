@@ -30,7 +30,7 @@
 - **NumPy, SciPy and pandas:** foundational scientific Python interfaces with extensive downstream reach; high-value compatibility targets for data, GIS and ML workflows.
 - **PyTorch, TensorFlow, scikit-learn and JAX:** distinct ML roles, not interchangeable APIs. Initial scope should favor tensor/data interchange and selected workflows over full training-framework parity.
 - **CesiumJS, OpenLayers, Leaflet and MapLibre GL JS:** different workflows (3D globe, GIS-rich maps, lightweight maps, vector-tile rendering); keep separate profiles.
-- **LuciadRIA:** enterprise GIS relevance should be assessed through workflows, migration leverage and lawful documentation access, not public download metrics.
+- **Commercial GIS APIs:** relevance should be assessed through workflows, migration leverage and lawful documentation access, not public download metrics.
 - **PHP:** assess via Composer dependents/releases, native-extension/service dependencies and shared formats rather than assuming a Python-like library market.
 
 ## Current research queue (not ranked top-N)
@@ -38,7 +38,7 @@
 - Numerical/data: NumPy, pandas, SciPy, Apache Arrow, Polars, DuckDB.
 - ML: scikit-learn, PyTorch, TensorFlow, JAX, ONNX Runtime/ONNX, Transformers.js.
 - GIS foundations: GDAL/OGR, PROJ, GEOS, PostGIS, GeoPandas, Shapely, Rasterio.
-- Web geospatial: CesiumJS, OpenLayers, Leaflet, MapLibre GL JS, deck.gl, Turf.js, LuciadRIA.
+- Web geospatial: CesiumJS, OpenLayers, Leaflet, MapLibre GL JS, deck.gl and Turf.js.
 - Visualization: VTK, Three.js, D3, Plotly.
 - Runtime/interchange: ECMAScript, Node.js, Web APIs, WebAssembly, WebGPU, Arrow C Data Interface, Parquet, Zarr.
 
@@ -65,7 +65,7 @@ These are 2–3 year hypotheses, not predictions. A five-year forecast needs add
 4. Split PyPI time series at 2026-08-24.
 5. For native C/C++, include system package managers, downstream bindings and service dependencies.
 6. Treat missing evidence as unknown/null, not zero.
-7. Use public API/workflow evidence and lawful access for commercial APIs such as LuciadRIA.
+7. Use public API/workflow evidence and lawful access for commercial APIs.
 
 ## Evidence gaps
 

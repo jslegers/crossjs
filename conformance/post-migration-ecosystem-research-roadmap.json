@@ -90,16 +90,6 @@
       ]
     },
     {
-      "name": "luciadria-react-app",
-      "url": "https://github.com/jslegers/luciadria-react-app",
-      "focus": [
-        "source and declarations",
-        "React integration",
-        "dependency/build setup",
-        "runtime compatibility assumptions"
-      ]
-    },
-    {
       "name": "Hugging Face",
       "url": "https://github.com/huggingface",
       "focus": [
