@@ -10,6 +10,7 @@ const profiles = JSON.parse(fs.readFileSync(profilePath, 'utf8'));
 test('Earth adapter profiles cover the four declared ecosystems without claiming compatibility', () => {
   assert.equal(profiles.id, 'EARTH-ECOSYSTEM-ADAPTER-PROFILES-001');
   assert.equal(profiles.status, 'draft');
+  assert.ok(Array.isArray(profiles.sharedMappings));
   assert.deepEqual(profiles.profiles.map(profile => profile.ecosystem).sort(),
     ['cesiumjs', 'luciad-fusion', 'luciad-lightspeed', 'luciad-ria']);
   for (const profile of profiles.profiles) {
@@ -41,4 +42,18 @@ test('Earth adapter profile types have a dedicated strict compiler entry point',
   assert.match(script, /--strict/);
   assert.match(script, /ecosystem-adapter-profiles\.d\.ts/);
   assert.match(script, /ecosystem-adapter-profiles\.mts/);
+});
+
+test('the first shared OGC 3D Tiles mapping preserves semantics and records open gaps', () => {
+  const mapping = profiles.sharedMappings.find(item => item.id === 'EARTH-SHARED-3DTILES-001');
+  assert.ok(mapping);
+  assert.equal(mapping.standardVersion, '1.1 (OGC 22-025r4)');
+  assert.equal(mapping.compatibilityClaim, 'none');
+  assert.deepEqual(mapping.participatingEcosystems.sort(),
+    ['cesiumjs', 'luciad-fusion', 'luciad-lightspeed', 'luciad-ria']);
+  for (const gap of ['3DTILES-GAP-001', '3DTILES-GAP-002', '3DTILES-GAP-003', '3DTILES-GAP-004', '3DTILES-GAP-005']) {
+    assert.ok(mapping.knownGaps.some(item => item.id === gap), 'missing known gap ' + gap);
+  }
+  assert.ok(mapping.semantics.some(item => item.sourceConcept.includes('geometricError')));
+  assert.ok(mapping.semantics.some(item => item.sourceConcept.includes('refinement')));
 });
