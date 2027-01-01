@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:56:00.000Z",
+  "updated_at": "2027-01-01T22:57:30.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2783,7 +2783,9 @@
         "conformance/earth/core-geodesy-contract-decisions.json",
         "conformance/earth/core-geodesy-contracts.d.ts",
         "docs/EARTH-PORT-ARCHITECTURE.md",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "scripts/test-typescript-contracts.cjs",
+        "test/scripts/typescript-contracts.test.cjs"
       ],
       "acceptance": [
         "TypeScript contracts encode CRS axes, units and dimensions without implicit axis inference.",
@@ -2797,17 +2799,23 @@
         "owner": "ChatGPT",
         "session_id": "earth-core-geodesy-contracts-20270101",
         "claimed_at": "2027-01-01T22:56:00Z",
-        "heartbeat_at": "2027-01-01T22:56:00Z",
-        "expires_at": "2027-01-02T00:26:00Z",
+        "heartbeat_at": "2027-01-01T22:57:30Z",
+        "expires_at": "2027-01-02T00:27:30Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 203
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Claimed the first focused Earth contract refinement after confirming no existing EARTH work item and no active lease overlap. Existing architecture and broad TypeScript draft are preserved.",
-        "changed_paths": [],
-        "verification": "In progress."
+        "summary": "Refined the design-only Core and Geodesy contracts: explicit CRS axis metadata, finite/dimension validation expectations, discriminated ellipsoid shape, explicit dimension mapping, stable projection failure codes, inverse availability, and all-or-error batch semantics. Extended the existing strict TypeScript compiler invocation to include the Core/Geodesy and Geometry contract declaration files; added a focused test that guards this compiler coverage. Kept all Earth declarations outside the package export surface.",
+        "changed_paths": [
+          "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
+          "conformance/earth/core-geodesy-contracts.d.ts",
+          "conformance/earth/core-geodesy-decisions.json",
+          "scripts/test-typescript-contracts.cjs",
+          "test/scripts/typescript-contracts.test.cjs"
+        ],
+        "verification": "The declaration compiler integration is committed. A push-triggered Development lane policy workflow is in progress on head 0e5d286096ab27612e09d5597c44f9dd6772cd20. No TypeScript compiler result or full CI result is claimed yet; PR-event workflow query returned no runs."
       }
     }
   ]
