@@ -68,7 +68,36 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     };
   });
 
-  const runtimeReferences = findVendorRuntimeReferences(root);
+  const runtimeReferences = findVendorRuntimeReferences(root).map(reference => {
+    const packageMatch = reference.targetPath?.match(/^vendor\/node_modules\/((?:@[^/]+\/)?[^/]+)/);
+    const packageName = packageMatch?.[1] || null;
+    const manifestRecord = packages.find(item => item.name === packageName || item.packageName === packageName);
+    const packageManifestPath = packageName
+      ? path.join(root, 'vendor/node_modules', packageName, 'package.json')
+      : null;
+    let installedPackage = null;
+    if (packageManifestPath && fs.existsSync(packageManifestPath)) {
+      try {
+        installedPackage = JSON.parse(fs.readFileSync(packageManifestPath, 'utf8'));
+      } catch {
+        installedPackage = null;
+      }
+    }
+    const lockRecord = packageName ? vendorLock.packages?.[`node_modules/${packageName}`] : null;
+    return {
+      ...reference,
+      packageName,
+      manifestRecordPresent: Boolean(manifestRecord),
+      manifestStatus: manifestRecord?.status || null,
+      installedPackageVersion: installedPackage?.version || null,
+      packageLicense: installedPackage?.license || null,
+      packageRepository: installedPackage?.repository?.url || null,
+      lockVersion: lockRecord?.version || null
+    };
+  });
+  const unregisteredVendorReferences = runtimeReferences.filter(reference =>
+    reference.packageName && !reference.manifestRecordPresent
+  );
   const vendorAllowlisted = (packageJson.files || []).some(entry => entry === 'vendor' || entry === 'vendor/');
   const structuralErrors = [];
   for (const [index, record] of packages.entries()) {
@@ -108,6 +137,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     summary: {
       vendorManifestRecords: packages.length,
       vendorRuntimeReferences: runtimeReferences.length,
+      unregisteredVendorRuntimeReferences: unregisteredVendorReferences.length,
       brokenVendorLoaderTargets: runtimeReferences.filter(item => item.targetExists === false).length,
       undiciManifestMismatch: undici.manifestStatus === 'vendored-and-loaded' &&
         !undici.declaredInVendorPackage && !undici.presentInVendorLock && !undici.trackedEntryExists,
@@ -123,6 +153,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     },
     runtime: {
       vendorNodeModulesReferences: runtimeReferences,
+      unregisteredVendorReferences,
       status: runtimeReferences.some(item => item.targetExists === false)
         ? 'unresolved-loader-targets-present'
         : runtimeReferences.length ? 'loader-targets-present-needs-reachability-review' : 'no-static-text-matches',
