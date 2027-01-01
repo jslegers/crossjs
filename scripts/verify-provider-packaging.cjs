@@ -7,14 +7,10 @@ const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const packPath = process.argv[2];
 if (!packPath) throw new Error('Usage: node scripts/verify-provider-packaging.cjs <npm-pack-json>');
+const parseNpmPackOutput = require('./lib/parse-npm-pack-output.cjs');
 const rawPackOutput = fs.readFileSync(path.resolve(packPath), 'utf8');
-const jsonStart = rawPackOutput.indexOf('[');
-const jsonEnd = rawPackOutput.lastIndexOf(']');
-if (jsonStart < 0 || jsonEnd < jsonStart) {
-  throw new Error('npm pack output does not contain a JSON files array');
-}
-const packOutput = JSON.parse(rawPackOutput.slice(jsonStart, jsonEnd + 1));
-const pack = Array.isArray(packOutput) ? packOutput[0] : packOutput;
+const packOutput = parseNpmPackOutput(rawPackOutput);
+const pack = packOutput[0];
 if (!pack || !Array.isArray(pack.files)) throw new Error('npm pack output does not contain a files array');
 const packed = new Map(pack.files.map(file => [file.path.replace(/\\/g, '/'), file]));
 
