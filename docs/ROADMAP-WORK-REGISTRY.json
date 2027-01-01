@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:18:00.000Z",
+  "updated_at": "2027-01-01T02:25:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -435,14 +435,14 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-qa001-20270101-0013",
         "claimed_at": "2027-01-01T00:15:00.000Z",
-        "heartbeat_at": "2027-01-01T02:18:00.000Z",
-        "expires_at": "2027-01-01T03:48:00.000Z",
+        "heartbeat_at": "2027-01-01T02:25:00.000Z",
+        "expires_at": "2027-01-01T03:55:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
       "completion": null,
       "progress": {
-        "summary": "Exact-head CI and API accuracy passed on 37ac95886290d080e6d50399646b0d9456c8de1b. Full Node/browser/worker/runtime/Arrow/PyArrow/Transformers matrix ran; focused job correctly skipped because cumulative diff was not eligible. The actual focused-only execution remains to be demonstrated on a test/util-only diff.",
+        "summary": "Exact-head full CI and API accuracy passed on 37ac958. The planner and full-matrix fallback are verified. Focused-only workflow execution remains the principal outstanding validation; candidate historical test-only commits had cancelled/incomplete CI and are not counted as evidence.",
         "findings": [
           "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
@@ -456,7 +456,10 @@
           "The focused job builds URLPattern, protobuf and GLTF prerequisites and runs selected test files on Node 18/20/22/24.",
           "Mixed changes, source changes, unsupported test paths, unknown paths and planner errors retain the full matrix.",
           "Safety review found that a generic Markdown extension rule could classify a source-path README as documentation-only. Removed the extension-only shortcut from both path classification and selective eligibility; added a regression for src/util/README.md.",
-          "A second docs-only edge was closed: the root-name rule now accepts only extensionless or .md forms of README, CHANGELOG, CONTRIBUTING and AGENTS; README.cjs and other non-Markdown lookalikes fail closed."
+          "A second docs-only edge was closed: the root-name rule now accepts only extensionless or .md forms of README, CHANGELOG, CONTRIBUTING and AGENTS; README.cjs and other non-Markdown lookalikes fail closed.",
+          "Exact-head CI 53061290527 and API accuracy 53061290621 passed on 37ac95886290d080e6d50399646b0d9456c8de1b. Full Node 18/20/22/24, all four browsers, Cloudflare Worker, runtimes, Arrow, PyArrow and Transformers.js jobs passed.",
+          "The focused utility matrix was skipped on the cumulative PR diff, and the full Node matrix ran successfully. This confirms conservative fallback but does not demonstrate focused-only execution.",
+          "Inspected historical utility-test-only candidates 1ba7ce0, bf00748, d38b9d8 and b2af884; available exact-head push runs were cancelled or failed/incomplete, so none qualify for successful historical replay evidence."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
@@ -467,12 +470,12 @@
           "docs/TEST-RUN-LEDGER.md",
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "PASS: CI run 53061290527 and API accuracy run 53061290621 on exact head 37ac95886290d080e6d50399646b0d9456c8de1b. CI jobs passed: impact plan, documentation, Node 18/20/22/24, Chromium/Firefox/WebKit/Edge, Cloudflare Worker, runtimes, Apache Arrow, PyArrow, Transformers.js, report and ledger publication. Focused utility matrix skipped by design because changed files include planner/workflow/docs. AI review run 53061290556 failed due policy access denial; no AI review report.",
+        "verification": "PASS: full CI run 53061290527 and API accuracy run 53061290621 on exact head 37ac95886290d080e6d50399646b0d9456c8de1b. Focused-only workflow execution is NOT YET VERIFIED. AI review failed due Copilot policy denial.",
         "remaining": [
-          "Demonstrate the focused-node job on an eligible isolated test/util/*.test.cjs or *.test.mjs-only change; this cumulative PR diff correctly selects the full matrix instead.",
-          "Replay historical utility-test-only diffs against exact full-CI baselines and compare selected jobs with observed test dependencies.",
+          "Obtain a completed eligible focused-node matrix run on an isolated test/util-only diff without adding a feature branch or second PR.",
+          "Find and replay additional historical utility-test-only changes only where exact-head full CI completed successfully; cancelled/incomplete runs are not evidence.",
           "Integrate GRAPH-001 dependency evidence; unresolved/dynamic edges must retain broad fallback.",
-          "Once focused execution is validated, evaluate other isolated test classes without weakening fail-closed behavior."
+          "Then decide whether QA-001 can be closed or requires further safety constraints."
         ]
       }
     },
