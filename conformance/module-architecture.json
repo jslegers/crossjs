@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "status": "report-only-initial-draft",
+  "authority": "conformance/core-architecture.json",
+  "classificationPrinciple": "Classify by responsibility/evidence, not directory or language alone. Initial path rules are provisional audit hints.",
+  "sourceExtensions": [
+    ".js",
+    ".mjs",
+    ".cjs",
+    ".ts",
+    ".mts",
+    ".cts",
+    ".c",
+    ".cc",
+    ".cpp",
+    ".h",
+    ".hh",
+    ".hpp",
+    ".rs",
+    ".py",
+    ".php",
+    ".clj",
+    ".cljs",
+    ".java",
+    ".kt",
+    ".swift",
+    ".go",
+    ".zig",
+    ".cu",
+    ".cuh"
+  ],
+  "excludedPathSegments": [
+    "docs",
+    "examples"
+  ],
+  "rules": [
+    {
+      "id": "shared-root",
+      "prefix": "src/shared/",
+      "role": "runtime",
+      "layer": "shared",
+      "classification": "provisional",
+      "confidence": "low"
+    },
+    {
+      "id": "native-canvas-source",
+      "prefix": "src/node/canvas/src/",
+      "role": "runtime",
+      "layer": "env",
+      "classification": "provisional",
+      "confidence": "medium"
+    },
+    {
+      "id": "environment-root",
+      "prefix": "src/env/",
+      "role": "runtime",
+      "layer": "env",
+      "classification": "provisional",
+      "confidence": "low"
+    },
+    {
+      "id": "compat-ecmascript",
+      "prefix": "src/es/",
+      "role": "runtime",
+      "layer": "compat",
+      "classification": "provisional",
+      "confidence": "medium"
+    },
+    {
+      "id": "compat-node",
+      "prefix": "src/node/",
+      "role": "runtime",
+      "layer": "compat",
+      "classification": "provisional",
+      "confidence": "low"
+    },
+    {
+      "id": "compat-web",
+      "prefix": "src/web/",
+      "role": "runtime",
+      "layer": "compat",
+      "classification": "provisional",
+      "confidence": "low"
+    },
+    {
+      "id": "legacy-util-mixed",
+      "prefix": "src/util/",
+      "role": "runtime",
+      "layer": null,
+      "classification": "unclassified",
+      "confidence": "none"
+    }
+  ],
+  "roleRules": [
+    {
+      "id": "source-docs",
+      "contains": "/docs/",
+      "role": "documentation"
+    },
+    {
+      "id": "source-examples",
+      "contains": "/examples/",
+      "role": "example"
+    },
+    {
+      "id": "canvas-build",
+      "prefix": "src/node/canvas/build.cjs",
+      "role": "build-tooling"
+    },
+    {
+      "id": "canvas-build-util",
+      "prefix": "src/node/canvas/util/",
+      "role": "build-tooling"
+    },
+    {
+      "id": "package-entry",
+      "prefix": "src/index.",
+      "role": "package-entry"
+    }
+  ],
+  "vendorPrefixes": [
+    "src/node/canvas/",
+    "src/es/core-js.bundle.js",
+    "src/util/bigeasy/",
+    "src/util/protobufjs/",
+    "src/web/polyfills/urlpattern/dist/",
+    "src/web/webrtc/vendor/"
+  ],
+  "futureRoots": [
+    "src/env/",
+    "src/compat/",
+    "src/shared/",
+    "src/foundation/",
+    "src/domain/",
+    "src/interoperability/",
+    "src/ecosystems/"
+  ],
+  "enforcement": {
+    "mode": "report-only",
+    "failOnUpwardDependency": false,
+    "failOnSharedDependency": false,
+    "failOnUnclassified": false,
+    "failOnVendorReview": false
+  }
+}

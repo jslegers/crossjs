@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "status": "active-draft",
+  "sourceBaseline": {
+    "branch": "main",
+    "commit": "274564dbd6dc171899c7d264cd399b1ac2641abc",
+    "trackedFilesUnderSrc": 1087,
+    "countsByLegacyRoot": {
+      "es": 43,
+      "node": 257,
+      "web": 262,
+      "util": 524
+    },
+    "notes": [
+      "Counts include tracked source/support files, not only JavaScript modules.",
+      "src/util remains deliberately unclassified pending module audit.",
+      "dev was fast-forwarded to this main baseline."
+    ]
+  },
+  "governingArchitecture": "docs/CORE-ARCHITECTURE.md",
+  "deliveryProtocol": "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
+  "initialTooling": {
+    "script": "scripts/architecture/audit-layer-boundaries.cjs",
+    "test": "test/scripts/architecture/audit-layer-boundaries.test.cjs",
+    "configuration": "conformance/module-architecture.json",
+    "mode": "report-only"
+  },
+  "milestones": [
+    {
+      "id": "ARCH-MIG-001",
+      "title": "Report-only architecture inventory and boundary auditor",
+      "depends_on": [],
+      "status": "draft-in-progress",
+      "acceptance": [
+        "Static edges checked against normative layer order.",
+        "Shared-root imports checked for zero layer dependencies.",
+        "Cycles, unclassified modules, vendor edges, unresolved loaders and package dependency candidates reported.",
+        "Initial path rules provisional; src/util remains unclassified.",
+        "No fail for unverified findings; tests fail only for auditor defects.",
+        "No source move or public API change."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-002",
+      "title": "Complete bottom-up module ownership inventory",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Every runtime/native module has an owner or explicit unresolved decision.",
+        "Classification module-level and evidence-linked.",
+        "Generated, tests, examples, tooling, package entries and vendor material distinguished.",
+        "Top-down/bottom-up conflicts recorded."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-003",
+      "title": "Audit JavaScript internalization and non-JavaScript providers",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "No external JS runtime dependency in production paths.",
+        "Every vendored JS source classified as staging, internalized first-party code or policy violation.",
+        "Every native dependency optional and classified as impossible-in-JS or accelerator with fallback where required.",
+        "Provenance/license/integrity/platform records exist."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-004",
+      "title": "Reconcile target ownership and migration order",
+      "depends_on": [
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "DATA-001",
+        "DATA-002",
+        "DATA-003",
+        "DATA-004",
+        "DATA-005",
+        "DF-001",
+        "ML-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "One semantic owner per contract.",
+        "Dependencies legal or explicitly excepted.",
+        "Cross-domain contracts compose without duplicate semantics.",
+        "Facade and rollback plan for every move."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-005",
+      "title": "Establish L0 env",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Provider capability/lifecycle/failure contracts explicit.",
+        "Base JS works without optional providers.",
+        "No provider owns domain semantics.",
+        "Binary/platform matrix and provenance validated."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-006",
+      "title": "Establish L1 compat",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Language/platform APIs separated from host mechanics.",
+        "Versioned observable compatibility contracts.",
+        "Language compatibility distinct from ecosystem APIs.",
+        "Legacy exports retained through facades."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-007",
+      "title": "Establish layerless shared root",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Shared modules import no layer.",
+        "No runtime/domain/ecosystem assumptions.",
+        "Private helpers not exported.",
+        "Moves tested for cycles and behavior."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-008",
+      "title": "Establish L2 foundation",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-007"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Domain-neutral primitives have one owner.",
+        "Storage location distinct from execution target.",
+        "Logical dtype distinct from physical storage.",
+        "Ownership, mutability, lifetime, copying and transfer tested."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-009",
+      "title": "Establish L3 domain",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008"
+      ],
+      "status": "available",
+      "acceptance": [
+        "CrossJS owns canonical semantics.",
+        "Legal lower-layer and acyclic same-layer dependencies.",
+        "Alternative implementations share conformance contract.",
+        "No silent casts/copies/transfers/semantic fallback."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-010",
+      "title": "Establish L4 interoperability",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Adapters translate to/from CrossJS contracts.",
+        "Lossy conversions explicit.",
+        "Formats do not own domain semantics.",
+        "Optional integrations isolated/testable."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-011",
+      "title": "Establish L5 ecosystems",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-006",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Versioned compatibility profiles.",
+        "APIs map onto domain contracts.",
+        "Behavioral/workflow/interoperability evidence.",
+        "Unsupported surface explicit."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-012",
+      "title": "Preserve package exports and declarations continuously",
+      "depends_on": [
+        "ARCH-MIG-005",
+        "ARCH-MIG-006",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Exports remain valid or approved migration.",
+        "CJS/ESM/browser/Node/worker and types aligned.",
+        "External-consumer smoke tests pass.",
+        "Deprecations explicit/versioned."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-013",
+      "title": "Ratchet architecture/dependency enforcement",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "ARCH-MIG-004",
+        "ARCH-MIG-012"
+      ],
+      "status": "available",
+      "acceptance": [
+        "No upward/shared violation except approved expiring exception.",
+        "Cycles/platform leaks owned/dispositioned.",
+        "No external JS production dependency or staging import.",
+        "Native-provider metadata and optionality validated.",
+        "False-positive/resolver limitations documented."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-014",
+      "title": "Production qualification and closeout",
+      "depends_on": [
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-006",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011",
+        "ARCH-MIG-012",
+        "ARCH-MIG-013"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Exact-head applicable tests and CI pass.",
+        "Performance claims reproducible/workload-specific.",
+        "No unresolved critical/high findings.",
+        "Limitations and risks documented.",
+        "Human and AI agree production-ready; merge/release separate gates."
+      ]
+    }
+  ],
+  "sequencingRules": [
+    "ARCH-MIG-001 and GRAPH-001 may run in parallel only on disjoint files.",
+    "ARCH-MIG-002 and ARCH-MIG-003 may run in parallel with disjoint scopes.",
+    "No physical move before ARCH-MIG-004.",
+    "Package facades/declarations updated continuously.",
+    "Architecture checks remain report-only until classifications and false positives are understood."
+  ],
+  "invariants": [
+    "one semantic owner per contract",
+    "downward-only layer dependencies",
+    "shared imports no layer",
+    "zero external JavaScript production dependencies",
+    "optional non-JS providers only in approved categories",
+    "pure JS fallback for performance accelerators",
+    "preserve exports and runtime behavior",
+    "no wholesale directory moves",
+    "tests/evidence accompany every move",
+    "ordinary human review follows first draft except early escalation cases"
+  ]
+}

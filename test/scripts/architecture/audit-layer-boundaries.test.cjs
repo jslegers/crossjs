@@ -1,0 +1,44 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {isRuntimeSource,classifyPath,auditArchitecture,renderMarkdown}=require('../../../scripts/architecture/audit-layer-boundaries.cjs');
+const config=require('../../../conformance/module-architecture.json');
+const architecture=require('../../../conformance/core-architecture.json');
+
+test('inventory excludes docs/examples but includes native source',()=>{
+ assert.equal(isRuntimeSource('src/util/storage.cjs'),true);
+ assert.equal(isRuntimeSource('src/node/canvas/src/Canvas.cc'),true);
+ assert.equal(isRuntimeSource('src/es/docs/API.md'),false);
+ assert.equal(isRuntimeSource('src/web/examples/demo.mjs'),false);
+ assert.equal(isRuntimeSource('docs/CORE-ARCHITECTURE.md'),false);
+});
+test('most-specific path rule wins and mixed util remains unclassified',()=>{
+ assert.equal(classifyPath('src/node/canvas/src/Canvas.cc',config).layer,'env');
+ assert.equal(classifyPath('src/node/buffer.mjs',config).layer,'compat');
+ assert.equal(classifyPath('src/util/storage.cjs',config).classification,'unclassified');
+ assert.equal(classifyPath('src/shared/internal/curry.cjs',config).layer,'shared');
+});
+test('upward, shared, unclassified, vendor and package observations are reported in report-only mode',()=>{
+ const graph={files:[{path:'src/compat/a.mjs'},{path:'src/domain/b.mjs'},{path:'src/shared/c.mjs'},{path:'src/foundation/d.mjs'},{path:'src/util/legacy.mjs',vendor:true}],edges:[
+ {from:'src/compat/a.mjs',to:'src/domain/b.mjs',kind:'import-statement'},
+ {from:'src/domain/b.mjs',to:'src/compat/a.mjs',kind:'import-statement'},
+ {from:'src/shared/c.mjs',to:'src/foundation/d.mjs',kind:'import-statement'},
+ {from:'src/domain/b.mjs',to:'src/util/legacy.mjs',kind:'require-call',vendorBoundary:true}],
+ cycles:[{members:['a','b']}],unresolved:[{kind:'computed-require'}]};
+ const r=auditArchitecture({graph,allPaths:graph.files.map(f=>f.path),config,architecture,packageJson:{dependencies:{},optionalDependencies:{},peerDependencies:{'gpu.js':'^2.24.1',indexeddb:'0.0.1'},peerDependenciesMeta:{'gpu.js':{optional:true}}}});
+ assert.equal(r.status,'report-only');assert.equal(r.policyEnforced,false);
+ assert.equal(r.upwardDependencies.length,1);assert.equal(r.sharedDependencyViolations.length,1);
+ assert.equal(r.unclassifiedDependencyEdges.length,1);assert.equal(r.vendorEdges.length,1);
+ assert.equal(r.productionPackageCandidates.length,2);assert.equal(r.summary.cycles,1);
+ assert.equal(r.summary.unresolvedLoaderSites,1);assert.match(renderMarkdown(r),/Interpretation limits/);
+});
+test('layer ordering comes from normative architecture registry',()=>{
+ const altered=JSON.parse(JSON.stringify(architecture));altered.dependency_model.ordered_layers.reverse();
+ const graph={files:[{path:'src/compat/a.mjs'},{path:'src/domain/b.mjs'}],edges:[{from:'src/compat/a.mjs',to:'src/domain/b.mjs',kind:'import-statement'}],cycles:[],unresolved:[]};
+ const r=auditArchitecture({graph,allPaths:graph.files.map(f=>f.path),config,architecture:altered,packageJson:{dependencies:{},optionalDependencies:{},peerDependencies:{}}});
+ assert.equal(r.upwardDependencies.length,0);
+});
+test('report-only markdown does not claim compliance or authorize moves',()=>{
+ const r=auditArchitecture({graph:{files:[],edges:[],cycles:[],unresolved:[]},allPaths:[],config,architecture,packageJson:{dependencies:{},optionalDependencies:{},peerDependencies:{}}});
+ assert.match(renderMarkdown(r),/report-only/);assert.match(renderMarkdown(r),/not a conformance verdict or authorization/);
+});
