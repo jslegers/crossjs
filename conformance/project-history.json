@@ -26,7 +26,7 @@
       ],
       "limitation": "This is a complete snapshot of the main branch as observed during capture. It does not include subsequent commits on the development branch; the archive must be refreshed before a repository reset or release.",
       "baseline_commit_sha": "274564dbd6dc171899c7d264cd399b1ac2641abc",
-      "total_unique_known_at_delta_capture": 4407
+      "total_unique_known_at_delta_capture": 4670
     },
     "pull_request_history": {
       "complete": true,
@@ -191,11 +191,24 @@
       "branch": "dev/architecture-audit-quality",
       "baseline_commit": "274564dbd6dc171899c7d264cd399b1ac2641abc",
       "file": "conformance/history/commit-history-dev-after-main-2027-01-01.json",
-      "total_records": 79,
-      "captured_tip": "f8c807b47e010f5804c3ba865bea4dcc14dc5ea7",
-      "captured_tip_date": "2027-01-01T17:04:13Z",
-      "completeness": "All commits newer than the main baseline observed in the first 100-commit API page at capture; the baseline commit itself is excluded.",
-      "self_reference_limitation": "This archive file's own creation commit and subsequent commits cannot be embedded in the same commit tree without creating another uncaptured commit. A later checkpoint or final external export must include this commit and all subsequent history."
+      "total_records": 342,
+      "captured_tip": "3803fa60bb6a0887949afb2296fd96a1dab4bde9",
+      "captured_tip_date": "2027-01-01T19:31:42Z",
+      "completeness": "Complete through the immutable captured tip 3803fa60bb6a0887949afb2296fd96a1dab4bde9: 342 unique commits after the main baseline. Retrieved using explicit pagination pinned to the tip SHA; baseline located at page 4, zero-based index 42; additional pages 5 and 6 verified; first-parent chain is contiguous through the baseline. This is a point-in-time snapshot; subsequent commits, including the archive-refresh commit, require a later checkpoint.",
+      "self_reference_limitation": "The archive-refresh commit and any commits after its pinned captured tip cannot be included in the same commit tree without creating another uncaptured commit. Maintain a later checkpoint or final external export.",
+      "pagination": {
+        "captured_ref_sha": "3803fa60bb6a0887949afb2296fd96a1dab4bde9",
+        "per_page": 100,
+        "pages_fetched": 6,
+        "baseline_page": 4,
+        "baseline_index_zero_based": 42,
+        "verification_pages": [
+          5,
+          6
+        ],
+        "first_parent_chain": "verified-contiguous",
+        "unique_records": 342
+      }
     }
   },
   "interpretation_policy": {
