@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:52:36.064Z",
+  "updated_at": "2027-01-01T21:58:11.233Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -662,7 +662,7 @@
       "id": "QA-001",
       "title": "Build impact-aware test planning and conservative CI job selection",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Create a deterministic, explainable test-impact planner using changed paths, package exports, generated-artifact relationships, static/dynamic dependency edges, API-to-test traceability and audit metadata. Classify validation tiers, validate plans against historical changes and full-suite evidence, then wire conservative job selection into CI. A one-time isolated utility-test-only change in test/util/primitives.test.mjs may be used to demonstrate the focused Node workflow; this path was previously used by completed PRIM-001 and has no active lease.",
       "file_scope": [
@@ -685,18 +685,20 @@
         "CI only skips a job when the planner proves it is outside the impact set; broad integration and release checkpoints retain full-matrix validation.",
         "The ledger records exact SHA, selected tier, plan, executed/skipped jobs and reasons."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-qa001-resume-20270101-2028",
-        "claimed_at": "2027-01-01T20:28:00.000Z",
-        "heartbeat_at": "2027-01-01T21:15:07.841Z",
-        "expires_at": "2027-01-01T22:45:07.841Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
+      "lease": null,
+      "completion": {
+        "completed_at": "2027-01-01T21:58:11.233Z",
+        "commit_sha": "8182d783998d48727401353c38c6e0cd95a1d7fe",
+        "verified_on": "8182d783998d48727401353c38c6e0cd95a1d7fe",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53205207144",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53205207098",
+        "documentation_run": "https://github.com/jslegers/crossjs/actions/runs/53205207099",
+        "ledger_job_id": 164762568403,
+        "ledger_artifact_id": 18428126215,
+        "result": "QA-001's requested final qualification is complete: current-head full CI, API accuracy/browser parity, documentation governance, dependency provenance and test-run ledger publication all passed. The ledger artifact was inspected and contains the exact run identity and job outcomes; the dependency-complete gate consumed the generated file successfully."
       },
-      "completion": null,
       "progress": {
-        "summary": "Graph-backed impact planning, strict dependency graph validation, 42 planner tests and five historical replay cases pass. The focused Node 18/20/22/24 matrix and separate runtimes job passed in the isolated utility-test demonstration. Documentation governance and public API generation/traceability now pass; duplicate feature-branch push triggers have been disabled so the PR workflow can provide a single authoritative full-current-head run. Current full PR CI is still in progress.",
+        "summary": "Graph-backed impact planning, strict dependency graph validation, all 42 planner tests, five historical replay cases and the final full CI matrix are verified. API accuracy and browser parity pass. The test-run ledger is generated after checkout, accepted by the dependency-complete gate and published as an artifact. QA-001 is complete on PR #202.",
         "findings": [
           "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
@@ -773,12 +775,8 @@
           ".github/workflows/project-history.yml",
           "docs/MIGRATION-AND-DOCUMENTATION-STATUS.md"
         ],
-        "verification": "The focused Node 18/20/22/24 matrix and separate runtimes job passed in workflow run 53199416734. Documentation architecture integrity run 53199952748 passed package dry-run, registry and inventory checks (215/200/15/0), compatibility-target tests and graph publication. API documentation generation and API traceability checks passed in run 53199957509; browser jobs were cancelled during concurrent updates. Current PR CI on the latest head is the remaining authoritative checkpoint.",
-        "remaining": [
-          "Verify the single current-head PR CI run completes after duplicate feature-branch push triggers were disabled.",
-          "Verify current-head API accuracy and browser parity jobs complete without concurrency cancellation.",
-          "Close QA-001 only after stable current-head CI/API evidence and ledger publication are confirmed."
-        ]
+        "verification": "Exact PR #202 head 8182d783998d48727401353c38c6e0cd95a1d7fe: CI run 53205207144 completed successfully across Node 18/20/22/24, Chromium/Firefox/WebKit/Edge, Arrow, PyArrow, Transformers.js, alternate runtimes and Cloudflare Worker; impact-plan/historical replay, documentation, provenance, report and ledger jobs all passed. API accuracy run 53205207098 passed API docs generation, npm run test:api, public API traceability/type contracts and browser parity in all three engines. Documentation workflow 53205207099 passed registry, inventory and generated-publication checks. Ledger job 164762568403 generated reports/test-run-ledger.json after checkout, passed the dependency-complete gate and uploaded artifact 18428126215. The focused utility-only job was conservatively skipped on the cumulative diff; the full Node matrix ran and passed, including test/util/interoperability-ecosystems.test.mjs.",
+        "remaining": []
       },
       "owner": "ChatGPT"
     },
@@ -1344,15 +1342,15 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-arch-mig-003-forceclaim-20270101",
         "claimed_at": "2027-01-01T21:19:43.426Z",
-        "heartbeat_at": "2027-01-01T21:22:19.203Z",
+        "heartbeat_at": "2027-01-01T21:58:11.233Z",
         "expires_at": "2027-01-01T22:52:19.203Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 197,
+        "pr": 202,
         "takeover": true,
         "previous_session_id": "chatgpt-archmig003-resume-20270101"
       },
       "progress": {
-        "summary": "Added the first executable report-only provenance audit at scripts/dependencies/audit-provenance.cjs and focused tests under test/vendor/. The audit distinguishes source literal references, resolved target existence, package allowlist inclusion, unverified tarball evidence, and peer declarations whose matching provenance records say internalized. It flags gpu.js/indexeddb peers for review without removing them. The Undici loader target is absent from the tracked tree, vendor/package.json and vendor/package-lock.json despite vendor/manifest.json claiming vendored-and-loaded; it is now reported as a broken/unresolved loader, not a confirmed working dependency. Node capability research narrows the possible replacement to WebSocket while preserving Node 18 behavior; no source behavior or package policy was changed. Resumed after stale lease verification in a disjoint scope; the shared migration-plan document remains reserved for ARCH-MIG-002 and is excluded from this session's write scope. Added a deterministic machine-readable report at conformance/dependency-provenance.json, generated by scripts/dependencies/audit-provenance.cjs with --write/--check. The report retains per-record upstream commits and notes, separates package allowlist inclusion from verified tarball evidence, records peer candidates without deleting declarations, and makes source-scan limitations explicit. Expanded literal loader scanning to JavaScript and TypeScript extensions and added focused tests for TypeScript loader detection and generated snapshot freshness. Initial CI caught escaped template delimiters in the generator; corrected them. Architecture audit workflow passed on exact PR head 5cb9cc19058ab3f9e426ca0380fd225ab39a790c. Focused vendor provenance test and full CI result remain pending. Expanded the dependency-provenance write scope to include vendor/manifest.json after confirming no other active work item claims that path. The source scan identified a second direct loader: src/web/dom-realtime.js loads @webqit/realdom@2.1.40 (MIT), whose lockfile closure includes @webqit/observer@3.8.22 (already recorded as delta-api) and @webqit/util@0.8.19 (not recorded). The generated report now exposes loader package metadata, lock integrity and recursive dependency-closure provenance, including the missing RealDOM/util manifest records. No runtime source changes. Expanded the report to capture both direct vendor loaders and their lockfile dependency closures. The RealDOM loader in src/web/dom-realtime.js resolves to @webqit/realdom@2.1.40 (MIT); its closure is @webqit/observer@3.8.22 (already recorded as delta-api) and @webqit/util@0.8.19. Added explicit RealDOM and util provenance records to vendor/manifest.json, including package-lock integrity references and honest notes that source internalization remains pending. The Undici loader in src/web/http-adapters.js is still unresolved: vendor/node_modules/undici/index.js is absent, it is absent from vendor/package.json and vendor/package-lock.json, and the root package does not declare it as an optional peer. Updated its manifest status from vendored-and-loaded to unresolved-loader-target and documented its Fetch/WebSocket fallback call sites. No runtime source behavior or package dependency declarations changed. Force-claim takeover on 2027-01-01: corrected the Undici fallback-callsite scanner to exclude the deprecated src/web/undici-vendor.js re-export alias; added independent provenanceComplete and policyStatus fields so RealDOM is explicitly provenance-complete but still a production vendor-staging policy violation, while the missing Undici target remains unresolved; added summary counters and updated the generated report snapshot. Added a dedicated vendor-provenance CI job independent of documentation/API docs so the focused provenance test can execute on the exact head. These are audit/test/CI changes only; no runtime source, public exports, dependency declarations, vendor source or package allowlist changed. Exact-head test execution is pending.",
+        "summary": "Added the first executable report-only provenance audit at scripts/dependencies/audit-provenance.cjs and focused tests under test/vendor/. The audit distinguishes source literal references, resolved target existence, package allowlist inclusion, unverified tarball evidence, and peer declarations whose matching provenance records say internalized. It flags gpu.js/indexeddb peers for review without removing them. The Undici loader target is absent from the tracked tree, vendor/package.json and vendor/package-lock.json despite vendor/manifest.json claiming vendored-and-loaded; it is now reported as a broken/unresolved loader, not a confirmed working dependency. Node capability research narrows the possible replacement to WebSocket while preserving Node 18 behavior; no source behavior or package policy was changed. Resumed after stale lease verification in a disjoint scope; the shared migration-plan document remains reserved for ARCH-MIG-002 and is excluded from this session's write scope. Added a deterministic machine-readable report at conformance/dependency-provenance.json, generated by scripts/dependencies/audit-provenance.cjs with --write/--check. The report retains per-record upstream commits and notes, separates package allowlist inclusion from verified tarball evidence, records peer candidates without deleting declarations, and makes source-scan limitations explicit. Expanded literal loader scanning to JavaScript and TypeScript extensions and added focused tests for TypeScript loader detection and generated snapshot freshness. Initial CI caught escaped template delimiters in the generator; corrected them. Architecture audit workflow passed on exact PR head 5cb9cc19058ab3f9e426ca0380fd225ab39a790c. Focused vendor provenance test and full CI result remain pending. Expanded the dependency-provenance write scope to include vendor/manifest.json after confirming no other active work item claims that path. The source scan identified a second direct loader: src/web/dom-realtime.js loads @webqit/realdom@2.1.40 (MIT), whose lockfile closure includes @webqit/observer@3.8.22 (already recorded as delta-api) and @webqit/util@0.8.19 (not recorded). The generated report now exposes loader package metadata, lock integrity and recursive dependency-closure provenance, including the missing RealDOM/util manifest records. No runtime source changes. Expanded the report to capture both direct vendor loaders and their lockfile dependency closures. The RealDOM loader in src/web/dom-realtime.js resolves to @webqit/realdom@2.1.40 (MIT); its closure is @webqit/observer@3.8.22 (already recorded as delta-api) and @webqit/util@0.8.19. Added explicit RealDOM and util provenance records to vendor/manifest.json, including package-lock integrity references and honest notes that source internalization remains pending. The Undici loader in src/web/http-adapters.js is still unresolved: vendor/node_modules/undici/index.js is absent, it is absent from vendor/package.json and vendor/package-lock.json, and the root package does not declare it as an optional peer. Updated its manifest status from vendored-and-loaded to unresolved-loader-target and documented its Fetch/WebSocket fallback call sites. No runtime source behavior or package dependency declarations changed. Force-claim takeover on 2027-01-01: corrected the Undici fallback-callsite scanner to exclude the deprecated src/web/undici-vendor.js re-export alias; added independent provenanceComplete and policyStatus fields so RealDOM is explicitly provenance-complete but still a production vendor-staging policy violation, while the missing Undici target remains unresolved; added summary counters and updated the generated report snapshot. Added a dedicated vendor-provenance CI job independent of documentation/API docs so the focused provenance test can execute on the exact head. These are audit/test/CI changes only; no runtime source, public exports, dependency declarations, vendor source or package allowlist changed. Exact-head test execution is pending. The regenerated dependency-provenance report and focused tests passed on final PR #202 head 8182d783998d48727401353c38c6e0cd95a1d7fe in CI run 53205207144 (vendor-provenance job 164761358024). The broader audit's remaining production-internalization acceptance criteria remain open; this report/test subtask is verified.",
         "changed_paths": [
           "scripts/dependencies/audit-provenance.cjs",
           "test/vendor/dependency-provenance.test.cjs",
@@ -1362,7 +1360,7 @@
           "vendor/manifest.json",
           ".github/workflows/ci.yml"
         ],
-        "verification": "The report snapshot was updated deterministically to match the generator's revised fields; test assertions now cover the deprecated alias exclusion, provenance completeness vs policy compliance, and package allowlist status. A dedicated Node 22 vendor-provenance CI job was added and included in the test-run ledger. GitHub Actions exact-head execution is pending; do not mark complete until the new job passes and remaining dependency reachability/tarball/provider evidence is reconciled."
+        "verification": "Focused dependency provenance audit tests passed in CI run 53205207144, job 164761358024 on exact PR #202 head 8182d783998d48727401353c38c6e0cd95a1d7fe. The job built prerequisites and ran the provenance audit tests successfully. The generated conformance/dependency-provenance.json snapshot matched the generator. This verifies the requested report regeneration and focused tests; it does not close the broader JS internalization audit."
       },
       "takeover_history": [
         {
@@ -1972,13 +1970,17 @@
       "lease": null,
       "owner": "Unassigned",
       "progress": {
-        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "summary": "The broader reusable CI/dependency-complete gate milestone remains available and unclaimed. Its ledger-ordering subtask is implemented: checkout runs before ledger generation, then the gate validates the generated reports/test-run-ledger.json and the same file is uploaded.",
         "changed_paths": [
           "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
           "docs/ARCHITECTURE-MIGRATION-PLAN.md",
-          "conformance/architecture-migration-plan.json"
+          "conformance/architecture-migration-plan.json",
+          ".github/workflows/ci.yml",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json",
+          "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "Documentation-only roadmap entry; implementation evidence pending."
+        "verification": "The ledger-ordering subtask passed on exact PR #202 head 8182d783998d48727401353c38c6e0cd95a1d7fe in CI run 53205207144, ledger job 164762568403. Checkout completed first; ledger generation succeeded; the dependency-complete gate succeeded; artifact upload succeeded. Artifact 18428126215 contains test-run-ledger.json with run ID 53205207144 and the recorded job outcomes. This does not claim the entire ENG-CI-001 milestone is complete."
       }
     },
     {
@@ -2704,13 +2706,13 @@
           "docs/DECISION-LOG.json",
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "On PR #202 head dbd4ba20da74dcd2c463e4c0e9112694bedee0fb, the Node 24 regression run executed test/util/interoperability-ecosystems.test.mjs and passed the subtest 'interoperability matrix distinguishes adapter kinds from maturity' (job 164760356547). The full Node job subsequently failed in the separately owned TS-022 TypeScript declaration fixture; this does not invalidate the focused interoperability result."
+        "verification": "The full Node 18/20/22/24 regression matrix passed on final PR #202 head 8182d783998d48727401353c38c6e0cd95a1d7fe in CI run 53205207144. The focused interoperability subtest was included in the full unit suite; the candidate maturity assertion and canonical classification validation pass. API accuracy and all other CI jobs also pass."
       },
       "completion": {
         "commit_sha": "de05372f3b262c6425b81954f18ab53987c13aa4",
-        "verified_on": "dbd4ba20da74dcd2c463e4c0e9112694bedee0fb",
-        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53204811304",
-        "result": "Canonical interoperability classifications are consistent across all ecosystem profiles; the candidate maturity assertion and matrix test pass. The overall CI run remains blocked by the independently owned TS-022 declaration fixture."
+        "verified_on": "8182d783998d48727401353c38c6e0cd95a1d7fe",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53205207144",
+        "result": "Canonical interoperability classifications are consistent across all ecosystem profiles. The candidate maturity assertion and full Node 18/20/22/24 regression suite pass on the final verified PR #202 head."
       }
     }
   ]
