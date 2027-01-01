@@ -408,3 +408,29 @@ A targeted follow-up inspected the Web namespace's CJS bridge, ESM composition r
 5. **The package's public surface is a separate ownership axis.** API manifests, barrel exports, CJS bridges, declaration files and platform conditions must be inventoried alongside module semantics. A module's target layer does not by itself determine how consumers reach it.
 
 This pass does not classify every file under src/web/cjs, every polyfill source, all canvas/native sources, or every package condition. It narrows the CJS/ESM ambiguity but leaves the full export/declaration graph and generated-artifact reconciliation open.
+
+
+### Eighth reviewed sample: Canvas software semantics, optional Cairo provider and native build boundary
+
+This pass inspects the Canvas public facade, dependency-free renderer, generated geometry implementation and Node native addon loader/build. It establishes a clear separation between Canvas compatibility semantics and environment-specific acceleration.
+
+| Current module(s) | Provisional target owner | Evidence from implementation | Confidence / unresolved boundary |
+|---|---|---|---|
+| src/web/canvas.js | compat facade with env-selected native provider | Exposes Canvas API helpers, prefers host canvas, lazily loads the Node addon through an optional loader, and exports SoftwareCanvas as fallback. | High. Keep host selection and lazy native loading out of lower layers. Clarify capability ordering and whether callers can explicitly select software/native backends. |
+| src/web/canvas-2d.js, canvas-color.js, canvas-png.js | compat software Canvas subset; generic raster/byte primitives may be candidates for domain/shared only after contract review | Implements software rasterization, ImageData, paths, fills/strokes, transforms, clipping, pixel data and PNG; explicitly rejects text, images, gradients, patterns, shadows, filters and most compositing. | High. This is a deliberately bounded subset, not a complete Canvas 2D engine. Rasterization/color/PNG semantics may be useful domain capabilities, but the public Canvas behavior remains compat-owned. |
+| src/web/canvas/DOMMatrix.js; src/web/geometry.js | compat Geometry API adaptation; generated output | build-canvas.cjs transforms node-canvas DOMMatrix/DOMPoint source into ESM, replaces Node util inspection, patches 3D preservation and changes CommonJS exports. | High. Source includes TODOs about matrixTransform accepting the wrong input shape and incomplete CSS transform parsing; keep those known gaps visible. Preserve upstream MIT notice and generator patch reproducibility. |
+| src/web/canvas/node/** | env native Canvas/Cairo provider, with compat adapter surface | Node adapter imports native bindings, wraps Canvas/Image/2D context and image/PDF/PNG/JPEG stream implementations, and exposes node-canvas-compatible factory functions. | High. Requires Node filesystem and native binary loading; must not be eagerly imported in browser bundles. |
+| src/node/canvas/src/**, binding.gyp, build.cjs, LICENSE | env native implementation/build inputs | Tracked C++ Node-API addon sources and node-gyp build script compile the Canvas backend; optional --prebuild copies platform/architecture binary into a prebuilds directory. | High. Native provider lifecycle, platform matrix, toolchain prerequisites, license/provenance and artifact checksums/package inclusion need their own contract. |
+| src/web/canvas/node/lib/bindings.js | env native binary resolver | Selects a prebuilt platform/architecture canvas.node or local build/Release/canvas.node, then applies DOM tag/string compatibility patches. | High. The path is relative to src/node/canvas; record this cross-directory runtime dependency explicitly and ensure package allowlists include the binary and required dynamic libraries. |
+| scripts/build-canvas.cjs | build-tooling | Generates src/web/geometry.js from the tracked upstream DOMMatrix source with checked textual patches and a --check stale-output mode. | High. Build tooling, not runtime; changes to upstream source can break patch application, and generated geometry must be verified in CI. |
+| test/native/canvas-cairo.mjs, test/web/canvas.test.mjs, canvas-2d.test.mjs, node-canvas-dom-matrix.test.mjs | test/conformance evidence | Separate native Cairo, Canvas facade/software and DOMMatrix test surfaces exist. | Medium. Presence of tests does not establish full parity; map tests to supported operations and explicit unsupported behavior. |
+
+#### Canvas boundary conclusions
+
+1. **Canvas has three distinct implementations/contracts:** host-native browser Canvas, optional Node/Cairo native addon, and dependency-free software subset. They must not be represented as one interchangeable provider.
+2. **The software renderer is a real fallback, but not a full Canvas replacement.** Unsupported methods deliberately throw; preserve capability reporting and unsupported-feature behavior rather than silently pretending to render.
+3. **Native code belongs to env.** C++ Node-API sources, node-gyp build inputs and platform-specific .node binaries are environment providers. The public Canvas API and software compatibility subset remain in compat.
+4. **Generated geometry is not the native addon.** DOMMatrix/DOMPoint JavaScript output is generated from tracked upstream JS and should be classified separately from C++ native artifacts.
+5. **The source tree has cross-root runtime coupling.** src/web/canvas/node/lib/bindings.js resolves native binaries under src/node/canvas. The architecture auditor must model this dependency rather than assuming directory boundaries match layers.
+
+This is a representative Canvas boundary audit, not a complete C++ API/ABI, Cairo dependency, prebuild matrix or npm tarball audit. Remaining work includes inspecting binding.gyp and native dependencies, validating platform artifact hashes and package contents, and reconciling Canvas capability declarations with software/native test coverage.
