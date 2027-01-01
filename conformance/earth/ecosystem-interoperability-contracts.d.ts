@@ -76,7 +76,8 @@ export interface EarthRasterWindow { readonly x: number; readonly y: number; rea
 export interface EarthRasterBlock {
   readonly x: number; readonly y: number; readonly width: number; readonly height: number;
   /** Each value buffer corresponds positionally to one selected band and contains width*height samples. */
-  readonly bands: readonly number[]; readonly values: readonly ArrayBufferView[]; readonly complete: true;
+  readonly bands: readonly number[]; readonly values: readonly ArrayBufferView[];
+  readonly sampleOrder: 'row-major'; readonly complete: true;
 }
 export interface EarthRasterSource {
   describe(options?: { readonly signal?: AbortSignal }): Promise<EarthRasterDescriptor>;
@@ -85,12 +86,12 @@ export interface EarthRasterSource {
 
 export interface EarthElevationDescriptor extends EarthResourceMetadata {
   readonly kind: 'elevation'; readonly crs: EarthCRSDefinition;
-  readonly horizontalExtent: EarthSpatialExtent; readonly verticalUnit: string;
+  readonly horizontalExtent: EarthSpatialExtent; readonly verticalUnit: EarthUnitId;
   readonly verticalReference?: string; readonly noDataValue?: number;
   readonly availability: EarthDataAvailability;
 }
 export type EarthElevationSample =
-  | { readonly state: 'value'; readonly elevation: number; readonly unit: string; readonly verticalReference?: string }
+  | { readonly state: 'value'; readonly elevation: number; readonly unit: EarthUnitId; readonly verticalReference?: string }
   | { readonly state: 'no-data' }
   | { readonly state: 'outside-coverage' };
 export interface EarthElevationSource {
@@ -143,15 +144,16 @@ export interface EarthDataProvider {
 /** Portable spatial volume variants for streamed scene content. */
 export type EarthSpatialVolume =
   | { readonly kind: 'bounds'; readonly bounds: EarthGeometryBounds }
-  | { readonly kind: 'sphere'; readonly center: readonly [number, number, number]; readonly radius: number }
-  | { readonly kind: 'oriented-box'; readonly center: readonly [number, number, number]; readonly halfAxes: readonly [number, number, number, number, number, number, number, number, number] };
+  | { readonly kind: 'sphere'; readonly crs: EarthCRSDefinition; readonly unit: EarthUnitId; readonly center: readonly [number, number, number]; readonly radius: number }
+  | { readonly kind: 'oriented-box'; readonly crs: EarthCRSDefinition; readonly unit: EarthUnitId; readonly center: readonly [number, number, number]; readonly halfAxes: readonly [number, number, number, number, number, number, number, number, number] };
 
 export type EarthTileRefinement = 'replace' | 'add';
 export interface EarthSceneTileDescriptor {
   readonly id: string;
   readonly volume: EarthSpatialVolume;
-  /** Geometric error is measured in the scene source CRS linear unit. */
+  /** Geometric error and its unit are explicit; the value is non-negative. */
   readonly geometricError: number;
+  readonly geometricErrorUnit: EarthUnitId;
   readonly refinement: EarthTileRefinement;
   readonly contentMediaTypes: readonly string[];
   readonly children?: readonly EarthSceneTileDescriptor[];
