@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:23:00.000Z",
+  "updated_at": "2027-01-01T17:24:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1543,7 +1543,7 @@
       "id": "DOC-GOV-003",
       "title": "Harden documentation registry validation and coverage automation",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "DOC-GOV-001",
         "DOC-GOV-002"
@@ -1565,15 +1565,7 @@
         "Negative tests cover malformed entries, missing paths, empty globs, duplicate ownership, path traversal and stale output.",
         "CI validates the inventory and generated documentation on the exact PR head; no production/public API changes."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-docgov002-20270101-1735",
-        "claimed_at": "2027-01-01T17:35:00.000Z",
-        "heartbeat_at": "2027-01-01T17:35:00.000Z",
-        "expires_at": "2027-01-01T19:05:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
-      },
+      "lease": null,
       "owner": "ChatGPT",
       "progress": {
         "summary": "Hardened the initial registry validator with repository-root path checks, recursive glob expansion, non-empty match validation, generator-path existence checks, authority/status validation, output ownership and controlled source/output overlap. Added negative tests for glob, path traversal, duplicate ownership, generator and authority failures. Coordinated with the parallel inventory workstream, repaired malformed registry JSON, expanded the inventory to source documentation and repository READMEs, added explicit vendor exclusions, synchronized generated outputs and repaired the documentation workflow. The exact-head documentation governance workflow now passes all three steps.",
@@ -1588,7 +1580,13 @@
           "docs/DOCUMENTATION-INVENTORY.md",
           ".github/workflows/documentation-governance.yml"
         ],
-        "verification": "Documentation architecture integrity workflow run 53172614648 passed registry/generated-publication validation, repository-wide inventory check and both focused test files. Current inventory: 195 candidate artifacts, 178 owned, 17 explicitly excluded, 0 unowned. Full CI/API accuracy for the exact latest PR head remain separate."
+        "verification": "Passed Documentation architecture integrity workflow run 53172685789 on exact head 2e2d1e7e10b6545711a73d4a254f28ad71e1cbaf: registry/generated-publication validation, repository-wide inventory check and both focused test files."
+      },
+      "completion": {
+        "commit_sha": "2e2d1e7e10b6545711a73d4a254f28ad71e1cbaf",
+        "verified_on": "2e2d1e7e10b6545711a73d4a254f28ad71e1cbaf",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53172685789",
+        "result": "First hardening draft complete. Recursive glob/path validation, authority/status consistency, generator existence and output ownership checks are implemented with negative tests. The repository documentation inventory is synchronized at 195 candidates, 178 owned, 17 explicitly excluded and zero unowned. Documentation governance CI passed. This is a validated first draft; broader source-comment/API-documentation coverage and conversion of manual JSON/Markdown pairs remain separate work."
       }
     }
   ]
