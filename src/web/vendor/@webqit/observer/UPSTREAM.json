@@ -1,0 +1,9 @@
+{
+  "name": "@webqit/observer",
+  "version": "3.8.22",
+  "upstream": "https://github.com/webqit/observer",
+  "license": "MIT",
+  "sourceTarball": "https://registry.npmjs.org/@webqit/observer/-/observer-3.8.22.tgz",
+  "integrity": "sha512-zBifzm0S/4395qEE5RDAOTHrIiQxVvxqec1O1w8D3Zz1E++oHEKtTDs1gVkJLFstQZGyKekxKKY3DCSf4e4IKQ==",
+  "internalization": "Runtime source closure copied into CrossJS-owned src/web/vendor/@webqit/observer."
+}
