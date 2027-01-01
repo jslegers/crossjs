@@ -67,7 +67,7 @@ jobs:
       - name: Install build-time tooling for dependency graph verification
         run: npm ci
       - name: Inspect package contents without publishing
-        run: npm pack --dry-run --json > "$RUNNER_TEMP/crossjs-pack-dry-run.json"
+        run: npm pack --dry-run --ignore-scripts --json > "$RUNNER_TEMP/crossjs-pack-dry-run.json"
       - name: Publish package-content audit
         uses: actions/upload-artifact@v4
         with:
