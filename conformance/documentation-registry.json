@@ -515,4 +515,4 @@
       "reason": "Internal adapter-specific symbol inventories are retained as implementation evidence but intentionally excluded from the public documentation inventory."
     }
   ]
-}\n
+}
