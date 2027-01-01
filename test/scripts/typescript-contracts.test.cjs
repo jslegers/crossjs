@@ -99,3 +99,11 @@ test('checks Earth design declarations without skipLibCheck', () => {
   assert.match(script, /const earthArgs =/);
   assert.match(script, /earthDesignDeclarations: 'strict-check-passed'/);
 });
+
+
+test('includes Earth usage fixtures in the full declaration check', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-typescript-contracts.cjs'), 'utf8');
+  assert.match(script, /conformance\/earth\/contracts\.mts/);
+});
