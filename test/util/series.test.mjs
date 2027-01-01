@@ -14,6 +14,18 @@ const { Series: CjsSeries } = require('../../src/util/series.cjs');
 const { Series: PackageCjsSeries } = require('crossjs/util/series');
 const commonjsUtil = require('../../src/util/index.cjs');
 
+test('Series arithmetic interoperates across ESM and CommonJS module copies', () => {
+  const esm = new Series([1, 2], { index: ['a', 'b'], dtype: 'float64' });
+  const cjs = new CjsSeries([10, 20], { index: ['a', 'b'], dtype: 'float64' });
+  assert.deepEqual(esm.add(cjs).toArray(), [11, 22]);
+  assert.deepEqual(cjs.add(esm).toArray(), [11, 22]);
+  assert.equal(esm.index.equals(cjs.index), true);
+
+  const cjsColumn = commonjsUtil.Column.from([4, 5], { name: 'score' });
+  const fromForeignColumn = new Series(cjsColumn, { index: ['a', 'b'] });
+  assert.deepEqual(fromForeignColumn.toArray(), [4, 5]);
+});
+
 test('Series is exported consistently from ESM, browser and CommonJS utility namespaces', () => {
   assert.equal(PackageSeries, Series);
   assert.equal(RootSeries, Series);

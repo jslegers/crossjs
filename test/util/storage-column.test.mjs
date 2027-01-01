@@ -1277,6 +1277,33 @@ test('Table preserves null, missing and NaN independently and rejects lossy Arro
 });
 
 
+test('Table, Column, ValueColumn and TableIndex interoperate across ESM and CommonJS module copies', () => {
+  const esmIndex = new TableIndex(['a', 'b'], { name: 'row' });
+  const cjsIndex = new commonjsTableIndex(['a', 'b'], { name: 'row' });
+  assert.equal(esmIndex.equals(cjsIndex), true);
+  assert.equal(cjsIndex.equals(esmIndex), true);
+  assert.equal(esmIndex.equals(new TableIndex(['a', 'c'])), false);
+
+  const cjsIndexed = Table.fromRows([{ value: 1 }, { value: 2 }], { index: cjsIndex });
+  assert.equal(cjsIndexed.index, cjsIndex);
+
+  const esmColumn = Column.from([1, 2], { name: 'value' });
+  const cjsFromEsmColumn = commonjsTable.fromColumns({ value: esmColumn });
+  assert.deepEqual(cjsFromEsmColumn.column('value').toArray(), [1, 2]);
+
+  const cjsColumn = commonjsUtilNamespace.Column.from([3, 4], { name: 'value' });
+  const esmFromCjsColumn = Table.fromColumns({ value: cjsColumn });
+  assert.deepEqual(esmFromCjsColumn.column('value').toArray(), [3, 4]);
+
+  const esmValueColumn = Table.fromRows([{ value: 'x' }, { value: 'y' }]).column('value');
+  const cjsFromEsmValueColumn = commonjsTable.fromColumns({ value: esmValueColumn });
+  assert.deepEqual(cjsFromEsmValueColumn.column('value').toArray(), ['x', 'y']);
+
+  const left = Table.fromRows([{ id: 1, left: 'L' }]);
+  const right = commonjsTable.fromRows([{ id: 1, right: 'R' }]);
+  assert.deepEqual(left.join(right, { on: 'id' }).toRows(), [{ id: 1, left: 'L', right: 'R' }]);
+});
+
 test('TableIndex preserves duplicate labels and Table label selection across operations', () => {
   for (const [T, I] of [[Table, TableIndex], [commonjsTable, commonjsTableIndex]]) {
     const labels = new I(['north', 'south', 'north'], { name: 'station' });

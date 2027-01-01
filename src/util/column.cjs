@@ -8,6 +8,7 @@ function indexOf(i,n){if(!Number.isInteger(i))throw new TypeError('index must be
  * @publicApi
  * @module util.column
  */
+const COLUMN_BRAND = Symbol.for('crossjs.Column');
 class Column {
   constructor(storage,options={}) {
     this.storage=storage instanceof NumericStorage?storage:new NumericStorage(storage,options);
@@ -41,4 +42,5 @@ class Column {
   toJSON(){return {name:this.name,dtype:this.dtype,values:this.toArray().map(value=>value===undefined?{__crossjsMissing:true}:typeof value==='number'&&!Number.isFinite(value)?{__crossjsNumber:String(value)}:value)};}
   static fromJSON(v,options={}){if(!v||!Array.isArray(v.values))throw new TypeError('invalid column JSON');return Column.from(v.values.map(value=>value&&value.__crossjsMissing===true?undefined:value&&value.__crossjsNumber?Number(value.__crossjsNumber):value),{dtype:options.dtype||v.dtype,name:options.name??v.name});}
 }
+Object.defineProperty(Column.prototype, COLUMN_BRAND, { value: true });
 module.exports={Column};

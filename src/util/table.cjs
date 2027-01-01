@@ -13,6 +13,12 @@ function dateMilliseconds(value, message = 'Date values must be valid') {
 }
 function cloneDate(value, message = 'Date values must be valid') { return new Date(dateMilliseconds(value, message)); }
 function cloneValue(value) { return isDate(value) ? cloneDate(value, 'Date column values must be valid') : value; }
+const COLUMN_BRAND = Symbol.for('crossjs.Column');
+const VALUE_COLUMN_BRAND = Symbol.for('crossjs.ValueColumn');
+const TABLE_INDEX_BRAND = Symbol.for('crossjs.TableIndex');
+const TABLE_BRAND = Symbol.for('crossjs.Table');
+function isTableIndex(value) { return value instanceof TableIndex || Boolean(value && value[TABLE_INDEX_BRAND] === true); }
+function isTable(value) { return value instanceof Table || Boolean(value && value[TABLE_BRAND] === true); }
 
 
 
@@ -266,6 +272,7 @@ class ValueColumn {
 
   toJSON() { return { name:this.name, dtype:this.dtype, values:this.values.map(v=>isDate(v)?{__crossjsDate:cloneDate(v).toISOString()}:v===undefined?{__crossjsMissing:true}:typeof v==='number'&&!Number.isFinite(v)?{__crossjsNumber:String(v)}:typeof v==='bigint'?{__crossjsBigInt:String(v)}:v) }; }
 }
+Object.defineProperty(ValueColumn.prototype, VALUE_COLUMN_BRAND, { value: true });
 function inferValueType(values) {
   const types = new Set(values.filter(v=>v!==null&&v!==undefined).map(v=>isDate(v)?'date':typeof v));
   if (!types.size) return 'float64';
@@ -284,17 +291,17 @@ function normalizeName(name) {
   return name;
 }
 function asColumn(value, name, dtype) {
-  if (value instanceof ValueColumn) {
+  if (value instanceof ValueColumn || Boolean(value && value[VALUE_COLUMN_BRAND] === true)) {
     if (value.name === name && (!dtype || value.dtype === dtype)) return value;
     return new ValueColumn(value.toArray(), { name, dtype: dtype || value.dtype, readonly: value.readonly });
   }
-  if (value instanceof Column) {
+  if (value instanceof Column || Boolean(value && value[COLUMN_BRAND] === true)) {
     if (value.name === name) return value;
-    return new Column(value.storage, {
-      name, offset: value.offset, stride: value.stride, length: value.length,
+    return new Column(value.data, {
+      name, dtype: value.dtype, ownership: value.ownership, readonly: value.readonly,
+      offset: value.offset, stride: value.stride, length: value.length,
       nullMask: value.nullMask, maskOffset: value.maskOffset, maskStride: value.maskStride,
-      missingMask: value.missingMask, missingOffset: value.missingOffset, missingStride: value.missingStride,
-      readonly: value.readonly
+      missingMask: value.missingMask, missingOffset: value.missingOffset, missingStride: value.missingStride
     });
   }
   if (value == null || typeof value[Symbol.iterator] !== 'function') throw new TypeError('column ' + name + ' must be a Column or iterable');
@@ -367,13 +374,14 @@ class TableIndex {
   take(indices){if(!Array.isArray(indices))throw new TypeError('index positions must be an array');return new TableIndex(indices.map(position=>this.getAt(position)),{name:this.name});}
   toArray(){return this.#labels.map(cloneIndexLabel);}
   *[Symbol.iterator](){for(const label of this.#labels)yield cloneIndexLabel(label);}
-  equals(other){return other instanceof TableIndex&&this.length===other.length&&this.#labels.every((value,i)=>indexLabelsEqual(value,other.#labels[i]));}
+  equals(other){if(!isTableIndex(other)||typeof other.toArray!=='function')return false;const labels=other.toArray();return Array.isArray(labels)&&this.length===labels.length&&this.#labels.every((value,i)=>indexLabelsEqual(value,labels[i]));}
   toJSON(){return {type:'crossjs.table-index',version:1,name:this.name,values:this.#labels.map(encodeIndexLabel)};}
   static fromJSON(value){
     if(!value||value.type!=='crossjs.table-index'||value.version!==1||!Array.isArray(value.values))throw new TypeError('invalid TableIndex JSON');
     return new TableIndex(value.values.map(decodeIndexLabel),{name:value.name});
   }
 }
+Object.defineProperty(TableIndex.prototype, TABLE_INDEX_BRAND, { value: true });
 
 class Table {
   constructor(columns, options = {}) {
@@ -389,7 +397,7 @@ class Table {
     }
     if (rowCount === undefined) rowCount = 0;
     if (!Number.isSafeInteger(rowCount) || rowCount < 0) throw new RangeError('rowCount must be a non-negative safe integer');
-    const index=options.index==null?new TableIndex(Array.from({length:rowCount},(_,i)=>i)):options.index instanceof TableIndex?options.index:new TableIndex(options.index,{name:options.index&&options.index.name});
+    const index=options.index==null?new TableIndex(Array.from({length:rowCount},(_,i)=>i)):isTableIndex(options.index)?options.index:new TableIndex(options.index,{name:options.index&&options.index.name});
     if(index.length!==rowCount)throw new RangeError('index length must match table rowCount');
     this._columns=normalized;
     Object.defineProperty(this,'index',{value:index,enumerable:true,writable:false,configurable:false});
@@ -634,7 +642,7 @@ class Table {
   }
 
   join(other, options = {}) {
-    if (!(other instanceof Table)) throw new TypeError('other must be a Table');
+    if (!isTable(other)) throw new TypeError('other must be a Table');
     const how = options.how || 'inner';
     if (!['inner', 'left', 'right', 'full'].includes(how)) throw new TypeError('join how must be inner, left, right or full');
     const keys = options.on == null ? this.names.filter((name) => other.has(name)) : (Array.isArray(options.on) ? options.on : [options.on]);
@@ -861,4 +869,5 @@ class Table {
   }
 }
 
+Object.defineProperty(Table.prototype, TABLE_BRAND, { value: true });
 module.exports = { Table, TableIndex };

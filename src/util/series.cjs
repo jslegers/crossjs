@@ -4,6 +4,8 @@ const { Table, TableIndex } = require('./table.cjs');
 const { isNumericDType, promoteNumericDTypes } = require('./dtype.cjs');
 
 const SERIES_COLUMN = '__crossjs_series_value__';
+const SERIES_BRAND = Symbol.for('crossjs.Series');
+function isSeries(value) { return value instanceof Series || Boolean(value && value[SERIES_BRAND] === true); }
 function labelKey(value) {
   if (value instanceof Date) return 'date:' + value.getTime();
   return typeof value + ':' + String(value);
@@ -111,7 +113,7 @@ class Series {
   rename(name) { return new Series(this._column, { index: this.index, name }); }
 
   _binary(other, operation, options = {}) {
-    if (other instanceof Series) {
+    if (isSeries(other)) {
       const leftLabels = this.index.toArray();
       const rightLabels = other.index.toArray();
       const sameIndex = leftLabels.length === rightLabels.length
@@ -182,4 +184,5 @@ class Series {
     return { type: 'crossjs.series', version: 1, name: this.name, dtype: this.dtype, index: this.index.toJSON(), values };
   }
 }
+Object.defineProperty(Series.prototype, SERIES_BRAND, { value: true });
 module.exports = { Series };
