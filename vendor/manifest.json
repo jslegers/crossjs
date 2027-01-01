@@ -7,13 +7,9 @@
       "version": "6.21.3",
       "license": "MIT",
       "upstream": "https://github.com/nodejs/undici",
-      "usedBy": [
-        "src/web/http-adapters.js",
-        "src/web/fetch-http.js",
-        "src/web/websocket.js"
-      ],
-      "status": "optional-peer-provider",
-      "notes": "Undici is not bundled or loaded from vendor/node_modules. CrossJS declares undici@^6.21.3 as an optional peer provider and loads it lazily by package specifier only on Node when host APIs are missing. Consumers requiring the Node 18/20 WebSocket fallback must supply the peer. No local tarball or lock integrity is claimed."
+      "usedBy": [],
+      "status": "not-used; external-runtime-fallback-removed",
+      "notes": "Undici is retained as a provenance/research record only. CrossJS no longer declares or dynamically imports it at runtime; Fetch and WebSocket resolvers use host-native providers and report unavailable capabilities explicitly. No Undici tarball, vendor installation or runtime dependency is claimed."
     },
     {
       "name": "webgpu",
