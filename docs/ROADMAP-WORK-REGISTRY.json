@@ -1057,7 +1057,8 @@
         "CHANGELOG.md",
         "docs/ROADMAP-WORK-REGISTRY.json",
         "docs/API.md",
-        "src/web/docs/API.md"
+        "src/web/docs/API.md",
+        "src/web/storage-write-queue.js"
       ],
       "acceptance": [
         "File-backed setItem/removeItem/clear mutations enqueue snapshots in order; an older write cannot overwrite a later state.",
@@ -1078,14 +1079,19 @@
       },
       "completion": null,
       "progress": {
-        "summary": "Reclaimed after expired PR #196 lease. Review found a flush-barrier race: a later write can populate shared writeError before an earlier flush reads it. Implementing sequence-bounded write outcomes and deterministic deferred-writer tests.",
+        "summary": "Reclaimed the expired PR #196 lease onto PR #197. Replaced the shared writeError slot with a sequence-bounded serialized write queue: each flush waits only for writes queued at invocation, later failures cannot affect earlier barriers, concurrent barriers independently observe their captured failures, and the queue continues after a failed write. Added deterministic deferred-writer tests, storage API JSDoc/declaration descriptions, generated Web API documentation and synchronized DEC-WEB-001.",
         "changed_paths": [
+          "src/web/storage-write-queue.js",
           "src/web/storage-persist.js",
           "types/web.d.ts",
           "test/web/node-coverage-expansion.test.mjs",
-          "CHANGELOG.md"
+          "src/web/docs/API.md",
+          "docs/DECISION-LOG.json",
+          "docs/DECISION-LOG.md",
+          "CHANGELOG.md",
+          "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "Focused queue and storage persistence tests pending; full CI/API verification pending."
+        "verification": "Implementation and deterministic tests committed; exact-head focused web tests, full CI and API accuracy pending."
       }
     },
     {
