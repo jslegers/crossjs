@@ -30,7 +30,11 @@ function validateSnapshot(data) {
     if (!data.decisions.status_vocabulary.includes(d.status)) errors.push('Invalid decision status: ' + d.id);
     if (!data.decisions.attribution_vocabulary.includes(d.attribution)) errors.push('Invalid attribution: ' + d.id);
   }
-  for (const d of data.decisions.records) if (d.superseded_by && !ids.has(d.superseded_by)) errors.push('Unknown successor: ' + d.superseded_by);
+  const legacyIds = new Set(data.decisionLogSnapshot.snapshot.records.map((d) => d.id));
+  for (const d of data.decisions.records) {
+    if (d.superseded_by && !ids.has(d.superseded_by) && !legacyIds.has(d.superseded_by)) errors.push('Unknown successor: ' + d.superseded_by);
+    for (const related of d.related_decision_ids || []) if (!ids.has(related) && !legacyIds.has(related)) errors.push('Unknown related decision: ' + related);
+  }
   for (const p of data.history.historical_phases) if (!p.id || !p.title || !p.evidence.length) errors.push('Incomplete historical phase.');
   for (const p of data.research.principles) if (p.decision_ref && !ids.has(p.decision_ref)) errors.push('Unknown decision reference: ' + p.decision_ref);
   return { errors, commitCount: commits.length, uniqueCommitCount: seen.size, pullRequestCount: data.pullRequestArchive.records.length };
