@@ -21,6 +21,12 @@ test('platform and vendor classification preserve repository boundaries', () => 
   assert.equal(platformOf('src/web/indexeddb/factory.js'), 'node');
   assert.equal(platformOf('src/web/platform.js'), 'platform-adapter');
   assert.equal(platformOf('src/util/destructible.mjs'), 'node');
+  assert.equal(platformOf('src/util/random.mjs'), 'node');
+  assert.equal(platformOf('src/util/random-browser.mjs'), 'web');
+  assert.equal(platformOf('src/util/runtime/feature-loaders.mjs'), 'platform-adapter');
+  assert.equal(platformOf('src/util/gpu.mjs'), 'platform-adapter');
+  assert.equal(platformOf('src/web/cjs/worker-node.cjs'), 'node');
+  assert.equal(platformOf('src/web/node-adapters.js'), 'platform-adapter');
   assert.equal(platformOf('src/util/storage.cjs'), 'shared');
   assert.equal(platformOf('scripts/ci/check.cjs'), 'tooling');
   assert.equal(isVendor('src/util/vendor/library/index.js'), true);
@@ -93,19 +99,24 @@ test('graph records generated, vendor, platform and computed boundaries', () => 
     ['src/node/b.cjs', "require('../web/a.js');"],
     ['src/util/bridge.cjs', "require('./vendor/v.cjs'); require('../web/a.js');"],
     ['src/util/vendor/v.cjs', '// GENERATED from vendor source\nmodule.exports = {};'],
-    ['src/util/io/bridge.cjs', "require('./gltf/index.cjs'); require(loaderName);"]
+    ['src/util/io/bridge.cjs', "require('./gltf/index.cjs'); require(loaderName);"],
+    ['src/web/adapter.js', 'export const adapter = true;'],
+    ['src/util/gpu.mjs', "import('../web/adapter.js');"]
   ]);
   const metafile = { inputs: {
-    'src/web/a.js': { imports: [{ path: '../node/b.cjs', kind: 'require-call' }, { path: '/browser.mjs', kind: 'dynamic-import' }, { path: './**/*.cjs', kind: 'require-call' }] },
+    'src/web/a.js': { imports: [{ path: '../node/b.cjs', kind: 'require-call' }, { path: './adapter.js', kind: 'import-statement' }, { path: '/browser.mjs', kind: 'dynamic-import' }, { path: './**/*.cjs', kind: 'require-call' }] },
     'src/node/b.cjs': { imports: [{ path: '../web/a.js', kind: 'require-call' }] },
     'src/util/bridge.cjs': { imports: [{ path: './vendor/v.cjs', kind: 'require-call' }, { path: '../web/a.js', kind: 'require-call' }] },
-    'src/util/io/bridge.cjs': { imports: [{ path: './gltf/index.cjs', kind: 'require-call' }] }
+    'src/util/io/bridge.cjs': { imports: [{ path: './gltf/index.cjs', kind: 'require-call' }] },
+    'src/util/gpu.mjs': { imports: [{ path: '../web/adapter.js', kind: 'dynamic-import' }] }
   } };
   const graph = buildGraph({ files, metafile, sources,
     packageJson: { dependencies: {}, devDependencies: {}, optionalDependencies: {}, peerDependencies: {} } });
-  assert.equal(graph.summary.files, 6);
+  assert.equal(graph.summary.files, 8);
   assert.equal(graph.cycles.length, 1);
   assert.equal(graph.platformBoundaryCandidates.length, 2);
+  assert.equal(graph.platformAdapterEdges.length, 1);
+  assert.equal(graph.platformBoundaryCandidates.some(edge => edge.from === 'src/web/a.js' && edge.to === 'src/web/adapter.js'), false);
   assert.equal(graph.summary.globPatterns, 1);
   assert.equal(graph.summary.rootRelativeUrls, 1);
   assert.equal(graph.unresolved.some(site => site.specifier === '/browser.mjs' || site.specifier === './**/*.cjs'), false);
