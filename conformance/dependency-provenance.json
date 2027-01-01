@@ -36,10 +36,11 @@
     "undiciManifestMismatch": false,
     "undiciLoaderTargetMissing": false,
     "undiciOptionalPeerUndeclared": false,
-    "externalPeerDependencies": 3,
+    "externalPeerDependencies": 2,
     "internalizedPeerCandidates": 2,
     "vendorIncludedByPackageAllowlist": true,
-    "structuralErrors": 0
+    "structuralErrors": 0,
+    "undiciFallbackRemoved": true
   },
   "publication": {
     "vendorIncludedByPackageAllowlist": true,
@@ -60,15 +61,12 @@
     ]
   },
   "undici": {
-    "manifestStatus": "optional-peer-provider",
+    "manifestStatus": "not-used; external-runtime-fallback-removed",
     "declaredInVendorPackage": false,
     "presentInVendorLock": false,
     "trackedEntryExists": false,
-    "optionalPeerDeclared": true,
-    "fallbackCallSites": [
-      "src/web/fetch-http.js",
-      "src/web/websocket.js"
-    ]
+    "optionalPeerDeclared": false,
+    "fallbackCallSites": []
   },
   "peerDependencies": [
     {
@@ -84,13 +82,6 @@
       "manifestStatus": "internalized",
       "internalizedCandidate": true,
       "disposition": "review-for-obsolete-peer-declaration"
-    },
-    {
-      "name": "undici",
-      "range": "^6.21.3",
-      "manifestStatus": "optional-peer-provider",
-      "internalizedCandidate": false,
-      "disposition": "retain-pending-contract-review"
     }
   ],
   "vendorPackages": [
@@ -101,13 +92,9 @@
       "license": "MIT",
       "upstream": "https://github.com/nodejs/undici",
       "upstreamCommit": null,
-      "status": "optional-peer-provider",
-      "usedBy": [
-        "src/web/http-adapters.js",
-        "src/web/fetch-http.js",
-        "src/web/websocket.js"
-      ],
-      "notes": "Undici is not bundled or loaded from vendor/node_modules. CrossJS declares undici@^6.21.3 as an optional peer provider and loads it lazily by package specifier only on Node when host APIs are missing. Consumers requiring the Node 18/20 WebSocket fallback must supply the peer. No local tarball or lock integrity is claimed."
+      "status": "not-used; external-runtime-fallback-removed",
+      "usedBy": [],
+      "notes": "Undici is retained as a provenance/research record only. CrossJS no longer declares or dynamically imports it at runtime; Fetch and WebSocket resolvers use host-native providers and report unavailable capabilities explicitly. No Undici tarball, vendor installation or runtime dependency is claimed."
     },
     {
       "name": "webgpu",
