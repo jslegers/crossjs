@@ -8,7 +8,8 @@ import type {
   EarthOrdinateTuple,
   EarthDimensionPolicy,
   EarthTransformOptions,
-  EarthCoordinateTransform
+  EarthCoordinateTransform,
+  EarthUnitId
 } from './core-geodesy-contracts.js';
 
 export type EarthGeometryType =
@@ -78,7 +79,7 @@ export interface EarthGeometryValidationOptions {
   readonly structural?: boolean;
   readonly topological?: boolean;
   readonly closureTolerance?: number;
-  readonly toleranceUnit?: string;
+  readonly toleranceUnit?: EarthUnitId;
   readonly signal?: AbortSignal;
 }
 
@@ -89,7 +90,7 @@ export interface EarthGeometryValidation {
 }
 
 export type EarthMeasurementModel =
-  | { readonly kind: 'planar'; readonly unit: string }
+  | { readonly kind: 'planar'; readonly unit: EarthUnitId }
   | { readonly kind: 'geodesic'; readonly ellipsoidId: string; readonly unit: string }
   | { readonly kind: 'projected'; readonly unit: string; readonly expectedError?: number };
 
