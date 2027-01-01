@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:12:00.000Z",
+  "updated_at": "2027-01-01T18:20:00.000Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -605,6 +605,34 @@
         "npm run test:traceability"
       ],
       "notes": "First-draft inventory. ML Tensor/Compute modules are intentionally owned by the separate ML-001 workstream; SciPy targets remain submodule-scoped."
+    },
+    {
+      "id": "DOC-ARCH-CONTRACT-001",
+      "title": "Six-layer ownership and boundary contracts",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/CORE-ARCHITECTURE.md",
+        "conformance/core-architecture.json",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md",
+        "conformance/gis-001-geometry-crs-audit.json",
+        "conformance/df-001-dataframe-series-index-audit.json",
+        "conformance/sci-001-scientific-computing-audit.json",
+        "conformance/ml-001-tensor-compute-audit.json",
+        "test/scripts/layer-ownership-contracts.test.cjs",
+        "package.json"
+      ],
+      "output_paths": [
+        "conformance/layer-ownership-contracts.json",
+        "docs/LAYER-OWNERSHIP-CONTRACTS.md"
+      ],
+      "generator": "Evidence-backed top-down contract synthesis; structured JSON is the machine-readable record",
+      "update_trigger": "Update when DEC-ARCH-001, the six-layer dependency model, bottom-up module inventories or middle-layer ownership decisions change.",
+      "validation": [
+        "node --test test/scripts/layer-ownership-contracts.test.cjs",
+        "npm run audit:dependency-graph"
+      ],
+      "notes": "First-draft ownership contracts. It does not authorize source relocation, package splitting or a breaking API change; MID-001 through MID-005 require top-down/bottom-up reconciliation."
     }
   ],
   "known_gaps": [
