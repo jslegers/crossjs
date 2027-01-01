@@ -1,7 +1,8 @@
 import type {
-  EarthCameraPose, EarthLayerDescriptor, EarthMapToScreenResult, EarthSceneModel, EarthSceneOperation,
+  EarthCameraPose, EarthMapToScreenResult, EarthSceneModel, EarthSceneOperation,
   EarthScreenPoint, EarthTerrainSource, EarthViewState, EarthViewTransform
 } from './scene-terrain-contracts.js';
+import type { EarthLayerDescriptor } from './ecosystem-interoperability-contracts.js';
 
 declare const view: EarthViewState;
 declare const transform: EarthViewTransform;
