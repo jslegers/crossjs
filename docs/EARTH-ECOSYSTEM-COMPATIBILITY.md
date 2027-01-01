@@ -83,7 +83,7 @@ The first design-only contract file is conformance/earth/ecosystem-interoperabil
 - raster grid georeferencing, bands, no-data values and window reads;
 - elevation descriptors, vertical references and explicit no-data/out-of-coverage samples;
 - tile matrix sets, addresses, payloads and expiry/ETag metadata;
-- streamed scene-tile hierarchies with spatial volumes, geometric error and refinement semantics;
+- lazily traversable scene-tile hierarchies with spatial volumes, geometric error, refinement semantics and separately retrievable content;
 - point-cloud descriptors, typed attributes, spatial queries and streamed chunks;
 - layer descriptors and portable content-source unions;
 - protocol-neutral service descriptions and optional provider bindings.
