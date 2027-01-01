@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:04:00.000Z",
+  "updated_at": "2027-01-01T23:06:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2799,8 +2799,8 @@
         "owner": "ChatGPT",
         "session_id": "earth-core-geodesy-contracts-20270101",
         "claimed_at": "2027-01-01T22:56:00Z",
-        "heartbeat_at": "2027-01-01T23:04:00Z",
-        "expires_at": "2027-01-02T00:34:00Z",
+        "heartbeat_at": "2027-01-01T23:06:00Z",
+        "expires_at": "2027-01-02T00:36:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 203
       },
@@ -2846,8 +2846,8 @@
         "owner": "ChatGPT",
         "session_id": "earth-geometry-contracts-20270101",
         "claimed_at": "2027-01-01T22:58:00Z",
-        "heartbeat_at": "2027-01-01T23:04:00Z",
-        "expires_at": "2027-01-02T00:34:00Z",
+        "heartbeat_at": "2027-01-01T23:06:00Z",
+        "expires_at": "2027-01-02T00:36:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 203
       },
@@ -2887,7 +2887,8 @@
         "conformance/earth/component-architecture.json",
         "conformance/documentation-registry.json",
         "conformance/documentation-inventory.json",
-        "docs/DOCUMENTATION-INVENTORY.md"
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "test/earth/earth-scaffold.test.cjs"
       ],
       "acceptance": [
         "Tolerance states numeric value, unit and measurement space.",
@@ -2902,15 +2903,15 @@
         "owner": "ChatGPT",
         "session_id": "earth-discretization-contracts-20270101",
         "claimed_at": "2027-01-01T23:02:00Z",
-        "heartbeat_at": "2027-01-01T23:04:00Z",
-        "expires_at": "2027-01-02T00:34:00Z",
+        "heartbeat_at": "2027-01-01T23:06:00Z",
+        "expires_at": "2027-01-02T00:36:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 203
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Drafted the Discretization TypeScript contract and decision record. Tolerance now carries value, unit and measurement space; segment length is independent; discontinuity and anti-meridian policies are explicit; outputs report ordered parts, error metadata and limit-reached incompleteness. Registered the docs and added the declarations to the strict Earth contract compiler input.",
+        "summary": "Drafted the Discretization TypeScript contract and decision record. Tolerance now carries value, unit and measurement space; segment length is independent; discontinuity and anti-meridian policies are explicit; outputs report ordered parts, error metadata and limit-reached incompleteness. Registered the docs and added the declarations to the strict Earth contract compiler input. Updated the shared compile-time usage fixture to match the refined CRS-bound geographic-position and discriminated ellipsoid contracts; removed an unnecessary external naming assertion from the Earth smoke test.",
         "changed_paths": [
           "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
           "conformance/earth/discretization-contracts.d.ts",
@@ -2922,9 +2923,10 @@
           "docs/EARTH-PORT-ARCHITECTURE.md",
           "scripts/test-typescript-contracts.cjs",
           "test/scripts/typescript-contracts.test.cjs",
-          "conformance/earth/contracts.mts"
+          "conformance/earth/contracts.mts",
+          "test/earth/earth-scaffold.test.cjs"
         ],
-        "verification": "The strict compiler input includes the Core/Geodesy, Geometry and Discretization declaration files plus a usage fixture. The separate Earth TypeScript smoke check is also wired into npm run test:types. No compiler or CI pass is claimed yet; the latest workflow status is pending/absent for the current branch head."
+        "verification": "The dedicated Earth type-check script is already included in npm run test:types. The existing strict contract script additionally compiles Core/Geodesy, Geometry, Discretization and the usage fixture without --skipLibCheck. No successful compiler or CI run has yet been observed."
       }
     }
   ]
