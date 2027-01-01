@@ -17,7 +17,8 @@ The snapshot spans 2026-12-29T00:55:47Z to 2027-01-01T18:36:19Z. The development
 ### Evidence archive
 
 - Complete main baseline commit messages: conformance/history/commit-history-main-001.json, commit-history-main-002.json and commit-history-main-003.json (4328 records).
-- Shared development branch delta: conformance/history/commit-history-dev-after-main-2027-01-01.json (353 additional records after the main baseline).\n- Current repository refs: conformance/history/repository-refs-2027-01-01.json (2 branches, 0 tags, 0 releases at capture).
+- Shared development branch delta: conformance/history/commit-history-dev-after-main-2027-01-01.json (353 additional records after the main baseline).
+- Current repository refs: conformance/history/repository-refs-2027-01-01.json (2 branches, 0 tags, 0 releases at capture).
 - Complete PR descriptions and metadata: conformance/history/pull-request-history.json (197 records).
 - Selected discussions: conformance/history/key-pull-request-discussions.json (88 records across 5 PRs).
 - Curated synthesis: conformance/project-history.json, conformance/project-decisions.json and conformance/ai-development-research.json.
