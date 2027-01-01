@@ -109,3 +109,9 @@ createTransformPipeline([]);
 // @ts-expect-error each step must supply forward/project and inverse/unproject functions
 createTransformPipeline([{ name: 'incomplete' }]);
 void customPipeline;
+
+import { sortXY as sortIterableXY } from '../../types/util-array';
+const sortedIterableXY = sortIterableXY({ x: new Set([2, 1]), y: new Set(['b', 'a']) });
+const sortedIterableX: number[] = sortedIterableXY.x;
+const sortedIterableY: string[] = sortedIterableXY.y;
+void [sortedIterableX, sortedIterableY];
