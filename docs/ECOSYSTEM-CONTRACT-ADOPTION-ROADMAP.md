@@ -42,4 +42,13 @@ A milestone is complete only when its exit evidence is linked, tests pass on the
 
 ## Mandatory immediate follow-on: full source-draft review
 
-Immediately after the current documentation integration milestone (`ECO-CONTRACT-003`) is complete, the next task is `ECO-CONTRACT-REVIEW-001`: a complete review of every file in `drafts/session-33a1e866/ecosystem-contract/` on `main`. This review must cover the proposal, JSON schema/record, TypeScript contract, generator, and all tests. It must trace material requirements into the adopted CrossJS contract and architecture, record accepted/modified/deferred/rejected/unresolved dispositions, and explain every reservation with a concrete alternative. It must produce synchronized Markdown and machine-readable review records. It is explicitly ordered before the RAPIDS profile, conformance, composition and provider milestones; it must not be postponed behind implementation work.
+<badge color="success">Completed — static review</badge>
+
+The required immediate follow-on, `ECO-CONTRACT-REVIEW-001`, has been completed. All seven files in `drafts/session-33a1e866/ecosystem-contract/` were read in full from `main@9da03de46fd0f42472e78da33de65b70e48383d2`.
+
+- [Full human-readable review](ECOSYSTEM-CONTRACT-FULL-REVIEW.md)
+- [Machine-readable review record](../conformance/ecosystem-contract-full-review.json)
+
+The review records 16 findings, concrete alternatives, accepted/modified/deferred/rejected dispositions and six unresolved design questions. The source-draft generator tests, profile-validator tests and TypeScript compilation were inspected but **not executed**; the review does not claim they passed.
+
+**Sequencing clarification:** The shared work-registry item `ECO-CONTRACT-003` is complete for documentation ownership integration. The broader roadmap milestone `ECO-CONTRACT-003` remains proposed until `ECO-CONTRACT-001` and `ECO-CONTRACT-002` are completed. The next implementation gate is therefore schema/claim reconciliation, followed by validator and TypeScript hardening—not a RAPIDS profile or provider implementation.
