@@ -1,6 +1,8 @@
 name: Development lane policy
 
 on:
+  push:
+    branches: [dev/architecture-audit-quality]
   pull_request:
     types: [opened, reopened, synchronize, edited]
     branches: [main]
@@ -10,13 +12,62 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
 
 concurrency:
-  group: development-lane-policy-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: development-lane-${{ github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
+  ensure-development-pr:
+    name: Ensure development PR exists
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a PR when the previous one has been merged
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const head = context.ref.replace(/^refs\\/heads\\//, '');
+            const base = 'main';
+
+            const { data: openPulls } = await github.rest.pulls.list({
+              owner,
+              repo,
+              state: 'open',
+              base,
+              head: owner + ':' + head,
+              per_page: 100
+            });
+
+            if (openPulls.length > 1) {
+              core.setFailed('Expected at most one open PR from ' + head + ' into ' + base + '; found ' + openPulls.length + '.');
+              return;
+            }
+
+            if (openPulls.length === 1) {
+              core.info('Development PR #' + openPulls[0].number + ' is already open; the push updates it.');
+              return;
+            }
+
+            const { data: pull } = await github.rest.pulls.create({
+              owner,
+              repo,
+              head,
+              base,
+              title: 'CrossJS development lane',
+              body: [
+                '## Shared development lane',
+                '',
+                'This pull request is automatically created when the shared development branch receives new work and no development PR is currently open.',
+                '',
+                'Review the current CI and test status before merging. Humans may merge this PR into `main` at their discretion; subsequent pushes will open a fresh PR.'
+              ].join('\\n')
+            });
+
+            core.info('Created development PR #' + pull.number + ': ' + pull.html_url);
+
   enforce-development-lane:
     name: Development lane policy
     runs-on: ubuntu-latest
