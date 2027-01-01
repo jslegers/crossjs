@@ -19,6 +19,9 @@
     "runtime.mjs",
     "src/",
     "vendor/",
+    "!vendor/node_modules/@webqit/realdom/",
+    "!vendor/node_modules/@webqit/observer/",
+    "!vendor/node_modules/@webqit/util/",
     "binaries/",
     "!src/web/docs/releases/",
     "!src/web/docs/CHANGELOG-upstream.md",
@@ -1313,7 +1316,7 @@
   "peerDependencies": {
     "gpu.js": "^2.24.1",
     "indexeddb": "0.0.1",
-    "undici": "^5.28.5"
+    "undici": "^6.21.3"
   },
   "peerDependenciesMeta": {
     "gpu.js": {
