@@ -139,3 +139,22 @@ The organisation-wide repository census, recommendations, layer ownership, licen
 - No production external JS dependency. Any reused JS dependencies must be internalized with exact source provenance, notices, license and generated-code review.
 - Peculiar PDF and ACME TypeScript source is AGPL-3.0; no source reuse without an explicit legal/product licensing decision. Standards-based independent implementations remain possible.
 - Do not use the historical asmcrypto.js as the default cryptographic provider; prefer platform crypto APIs and independently audited providers.
+
+
+## Physics as a first-class domain
+
+Physics is an independent L3 domain capability. It is not owned by GIS, geometry or visualization. GIS can supply spatial reference frames, terrain and environmental data; visualization can display simulation snapshots and provide interaction; neither should define the physics model or own its clock/state.
+
+The physics domain should be decomposed into independently specified capabilities: physical quantities and units; coordinate frames and time; kinematics and dynamics; 2D/3D rigid-body mechanics; particle systems; field/potential models; numerical ODE integration; and specialist fluid, continuum, FEM, granular and celestial models. These require distinct validation and must not be implied by generic mechanics support.
+
+Keep rendering, scene graphs, user input, animation-frame scheduling, wall-clock timers, device APIs and acceleration providers outside physics semantics. A simulation must run headlessly. Rendering consumes snapshots/events; the scheduler advances an explicit simulation clock. Distinguish simulation time from wall-clock time and rendering cadence.
+
+Matter.js is a strong behavioral reference for portable 2D rigid-body mechanics (MIT, package 0.20.0), including bodies/composites, polygon geometry, collision detection/resolution, contacts, friction/restitution, constraints, sleeping, raycasts and time scaling. It is not a general multiphysics engine or 3D solver. Reproduce selected observable behavior with CrossJS-owned internals; do not import it as a production dependency.
+
+pSEngine is useful as a reference for educational simulation authoring and presentation workflows: time-stepped animation, canvas/p5.js drawing, mathematical notation and examples such as electric fields and solar-system motion. GitHub metadata and LICENSE say GPL-3.0 while package.json says MIT and README summarizes a permissive condition. Treat source as GPL-3.0 and do not reuse it until the rights holder resolves this conflict in writing. Its package metadata points at a legacy MecanicaScience URL, uses old webpack tooling, and latest observed commit is from 2022. Its README does not establish solver accuracy or general-purpose physics coverage. Reference-only, not a port target.
+
+| ID | Milestone | Dependencies | Exit criteria |
+|---|---|---|---|
+| PHYS-001 | Physics domain contracts, solver taxonomy and engine conformance | ARCH-MIG-004, ARCH-MIG-008, ARCH-MIG-009 | Physics is independent L3 domain; units/dimensions, frames, simulation time, state, forces/fields, integration, constraints, collision/contact and solver capabilities are specified; model/render/scheduler/provider boundaries are explicit; Matter.js 2D rigid-body profile and pSEngine reference-only profile are bounded; deterministic pure-JS baselines and numerical fixtures exist; GIS/visualization composition is tested; license conflicts are resolved before any source reuse. |
+
+Do not begin with a wholesale Matter.js port. First agree the physics contracts and target capability tiers, then implement a small independent pure-JS reference core and compare it with Matter.js on a bounded 2D rigid-body suite. Add WASM SIMD/WebGPU/native backends only after correctness, determinism and end-to-end performance have been measured.
