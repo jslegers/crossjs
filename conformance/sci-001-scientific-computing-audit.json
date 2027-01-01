@@ -80,8 +80,8 @@
       ],
       "architecture_candidates": {
         "foundation": [
-          "dtype registry and numeric storage",
-          "Column/ValueColumn structural contract",
+          "dtype registry and NumericStorage",
+          "reusable low-level nullable/missing mask and buffer primitives if split out",
           "memory ownership, aliasing and transfer descriptors"
         ],
         "interoperability": [
@@ -89,6 +89,9 @@
         ],
         "env": [
           "device/provider-specific memory only when a distinct provider contract exists"
+        ],
+        "domain": [
+          "Column/ValueColumn semantic facades that compose NDArray and NumericStorage"
         ]
       }
     },
