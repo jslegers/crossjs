@@ -348,3 +348,12 @@ The index should link to the authoritative specification rather than copy it. St
 Every contract milestone must state problem, scope, non-goals and acceptance criteria; identify affected hierarchy levels and semantic owners; document dependencies and compatibility differences; update runtime and declarations together when public behavior changes; add positive, negative and boundary tests; include CJS/ESM and real platform checks where applicable; test copy/borrow/share, lifetime, transfer and synchronization where applicable; update ecosystem/feature metadata and API traceability; regenerate generated docs through owning scripts; report exact evidence and unrun checks accurately; and pass independent review for semantic conflicts, boundary gaps and unsupported compatibility claims.
 
 This procedure complements the [audit and testing strategy](AUDIT-AND-TESTING-STRATEGY.md), [implementation inventory](IMPLEMENTATION-INVENTORY.md) and [AI development Definition of Done](AI-DEVELOPMENT.md). It does not replace them.
+
+## Six-layer ownership matrix
+
+The normative layer order and dependency direction are defined by [CORE-ARCHITECTURE.md](CORE-ARCHITECTURE.md) and [conformance/core-architecture.json](../conformance/core-architecture.json). The current top-down first draft of per-layer responsibilities, boundary contracts and unresolved middle-layer ownership questions is [LAYER-OWNERSHIP-CONTRACTS.md](LAYER-OWNERSHIP-CONTRACTS.md), with its machine-readable companion at [conformance/layer-ownership-contracts.json](../conformance/layer-ownership-contracts.json).
+
+Use that matrix as the working contract map while the bottom-up module inventories are completed. It is intentionally not normative yet: proposed ownership must be reconciled against actual source behavior, public declarations, dependency edges and conformance evidence. In particular, keep the env/compat, compat/foundation, foundation/domain, domain/interoperability and interoperability/ecosystems seams explicit. Resolve or formally defer the recorded middle-layer questions before source relocation.
+
+The six logical layers do not imply six npm packages. Preserve current public exports and subpaths during incremental migration. A first-draft contract is not production-ready until the required evidence, independent review and explicit human agreement are complete.
+
