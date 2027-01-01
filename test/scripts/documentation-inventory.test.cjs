@@ -39,5 +39,7 @@ test('candidate discovery includes source documentation and repository readmes',
   assert.equal(isCandidate('bench/README.md'),true);
   assert.equal(isCandidate('browser-tests/web/README.md'),true);
   assert.equal(isCandidate('vendor/node_modules/acorn/README.md'),true);
+  assert.equal(isCandidate('dist/browser/src/util/examples/manifest.json'),false);
+  assert.equal(isCandidate('dist/esm/vendor/node_modules/@webqit/realdom/README.md'),false);
   assert.equal(isCandidate('src/util/storage.mjs'),false);
 });
