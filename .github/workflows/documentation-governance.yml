@@ -2,6 +2,8 @@ name: Documentation architecture integrity
 on:
   pull_request:
     paths:
+      - "package.json"
+      - "package-lock.json"
       - "conformance/documentation-registry.json"
       - "conformance/compatibility-targets.json"
       - "conformance/ecosystem-landscape.json"
@@ -53,6 +55,15 @@ jobs:
           node-version: "24"
       - name: Install build-time tooling for dependency graph verification
         run: npm ci
+      - name: Inspect package contents without publishing
+        run: npm pack --dry-run --json > "$RUNNER_TEMP/crossjs-pack-dry-run.json"
+      - name: Publish package-content audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: crossjs-package-content-${{ github.sha }}
+          path: "$RUNNER_TEMP/crossjs-pack-dry-run.json"
+          if-no-files-found: error
+          retention-days: 14
       - name: Validate registry and generated publication
         run: node scripts/docs/generate-documentation-architecture.cjs --check
       - name: Verify repository-wide documentation inventory
