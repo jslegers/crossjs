@@ -26,6 +26,11 @@ test('confirmed Undici loader remains a visible production-boundary finding', ()
   assert.equal(undici.specifier, '../../vendor/node_modules/undici/index.js');
   assert.equal(undici.targetPath, 'vendor/node_modules/undici/index.js');
   assert.equal(undici.targetExists, false);
+  assert.equal(report.undici.manifestStatus, 'vendored-and-loaded');
+  assert.equal(report.undici.declaredInVendorPackage, false);
+  assert.equal(report.undici.presentInVendorLock, false);
+  assert.equal(report.undici.trackedEntryExists, false);
+  assert.equal(report.summary.undiciManifestMismatch, true);
 });
 
 test('already-internalized peer declarations are flagged for review, not silently removed', () => {
