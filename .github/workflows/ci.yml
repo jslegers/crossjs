@@ -219,8 +219,11 @@ jobs:
           if-no-files-found: ignore
   focused-node:
     name: Focused utility tests (Node ${{ matrix.node }})
-    needs: [impact-plan, documentation]
-    if: ${{ needs.impact-plan.result == 'success' && contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'focused-node') }}
+    # This job builds its own generated prerequisites and is independent of
+    # documentation validation; a docs-only failure must not suppress a focused
+    # utility regression run selected by the impact planner.
+    needs: impact-plan
+    if: ${{ !cancelled() && needs.impact-plan.result == 'success' && contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'focused-node') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
