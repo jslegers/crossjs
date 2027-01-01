@@ -140,7 +140,8 @@ function computedLoadSites(source, file) {
     if (token.type !== 'identifier') continue;
     if (token.value === 'import' && next?.value === '(' && after?.type !== 'string')
       sites.push({ from: file, kind: 'computed-dynamic-import', line: token.line, expression: after?.value || 'unknown' });
-    if (token.value === 'require' && next?.value === '(' && after?.type !== 'string')
+    if (token.value === 'require' && !['.', '?.'].includes(tokens[index - 1]?.value) &&
+        next?.value === '(' && after?.type !== 'string')
       sites.push({ from: file, kind: 'computed-require', line: token.line, expression: after?.value || 'unknown' });
     if (token.value === 'require' && next?.value === '.' && after?.value === 'resolve' && tokens[index + 3]?.value === '(' &&
         tokens[index + 4]?.type !== 'string')
