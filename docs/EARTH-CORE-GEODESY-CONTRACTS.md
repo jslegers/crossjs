@@ -122,3 +122,62 @@ Callers should be able to branch on error codes without parsing messages. Error 
 - Exact projection set, chosen from target workflows and acceptance fixtures.
 
 These decisions should be settled through small executable examples and tests. Do not expand the public surface merely to cover hypothetical use cases.
+
+
+## 9. TypeScript contract mapping
+
+The focused design-only declarations are in
+`conformance/earth/core-geodesy-contracts.d.ts`. They refine the concepts
+above into the following boundaries:
+
+- `EarthCRSDefinition` owns the ordered axis descriptors. Coordinate ordinates
+  follow that order exactly; an axis name or coordinate range never authorizes
+  an implicit swap.
+- `EarthCoordinateValue` is the scalar value representation. Its tuple length
+  must equal the CRS axis count, and every ordinate must be finite.
+- `EarthEllipsoidDefinition` and `EarthEllipsoidParameters` separate defining
+  parameters from derived parameters. Validation must reject ambiguous or
+  physically invalid combinations; the current optional-property shape is
+  provisional and should become a discriminated definition before it is
+  treated as stable.
+- `EarthTransformDefinition` declares source, target, dimensional policy and
+  optional accuracy metadata. Scalar transforms are synchronous; batch
+  transforms are asynchronous and accept cancellation.
+- `EarthProjection` exposes domain membership and a structured result for
+  forward and inverse operations. Inverse availability is explicit and must
+  agree with the projection definition.
+- CRS and ellipsoid registries are explicit services. Unknown identifiers
+  return no definition; they must never trigger guessed fallback definitions.
+
+### 9.1 Required contract refinements before implementation
+
+The declarations are a working draft, not yet internally final. Before
+implementation begins, the following points must be resolved:
+
+1. Make ellipsoid defining parameters mutually exclusive with a discriminated
+   union, including an explicit sphere case.
+2. Validate axis-kind/unit compatibility (angular with angular units, linear
+   with length units, temporal with time units, scale with unity).
+3. Make the batch transform failure policy explicit. The initial recommendation
+   remains all-or-error, with no partially successful result.
+4. Define whether a projection's structured failure result or stable typed
+   errors are the canonical failure surface; avoid maintaining two competing
+   error taxonomies.
+5. Define how dimension policy maps source axes to target axes, especially for
+   height and temporal ordinates. A list of values alone is insufficient to
+   express named-axis supply safely.
+6. Ensure cancellation is observable and never resolves as a successful
+   transformation.
+7. Define coordinate epoch validation and the policy for dynamic reference
+   frames before claiming time-dependent CRS support.
+
+These are tracked as explicit design questions rather than silently resolved
+by implementation convenience.
+
+## 10. Decision record
+
+The machine-readable companion is
+`conformance/earth/core-geodesy-contract-decisions.json`. It records the
+current provisional decisions, rationale, acceptance criteria and unresolved
+questions. Both artifacts remain design-only and are not exported from the
+package.
