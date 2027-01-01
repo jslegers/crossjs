@@ -50,12 +50,12 @@ declare const feature: EarthFeature;
 void feature;
 void verifyPortableSources;
 
-// @ts-expect-error layer opacity is state, not part of a layer descriptor
 const invalidLayer: EarthLayerDescriptor = {
   id: layer.id,
   title: layer.title,
   visibleByDefault: layer.visibleByDefault,
   content: layer.content,
+  // @ts-expect-error opacity belongs to layer state, not its descriptor
   opacity: 0.5
 };
 void invalidLayer;
