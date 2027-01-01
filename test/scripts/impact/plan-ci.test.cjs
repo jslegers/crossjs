@@ -268,3 +268,10 @@ test('source markdown files cannot enter documentation-only mode', () => {
   assert.ok(plan.executionJobs.includes('node'));
   assert.ok(plan.fallback, 'unclassified source markdown must fail closed');
 });
+
+test('root files with non-Markdown extensions cannot enter docs-only mode', () => {
+  const plan = buildPlan(['README.cjs'], { catalog, ...impactMetadata });
+  assert.equal(plan.mode, 'full-matrix');
+  assert.equal(plan.safeToNarrow, false);
+  assert.ok(plan.fallback);
+});
