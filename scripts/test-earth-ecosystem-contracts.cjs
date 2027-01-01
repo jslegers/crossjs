@@ -10,6 +10,7 @@ const args = ['--yes', '--package', 'typescript@5.9.3', '--', 'tsc',
   path.join(root, 'conformance/earth/core-geodesy-contracts.d.ts'),
   path.join(root, 'conformance/earth/geometry-contracts.d.ts'),
   path.join(root, 'conformance/earth/ecosystem-interoperability-contracts.d.ts'),
+  path.join(root, 'conformance/earth/scene-terrain-contracts.d.ts'),
   path.join(root, 'conformance/earth/ecosystem-interoperability-contracts.mts')];
 const result = spawnSync(command, args, { cwd: root, encoding: 'utf8', shell: process.platform === 'win32' });
 if (result.stdout) process.stdout.write(result.stdout);
