@@ -69,3 +69,5 @@ It is a job-level record. For any job that tolerates step failures, inspect its 
 | F-ARCH-026 — PackedRTree.kNearest() declaration parity | `1459fff7fb84cd48f050b8d65e4e2000861efabc` — pending exact-head CI | NOT RUN | Added the generic kNearest() declaration and positive TypeScript fixture. Existing ESM/CommonJS runtime tests cover ordering, max-distance filtering and invalid k values. New declaration/fixture validation has not yet run on this exact head. |
 
 | F-ARCH-027 — NDArray.toArray() nested result declaration | `9c953dbc92557cbea1d8a2240cbe07915a16d73e` — pending exact-head CI | NOT RUN | Added recursive `NDArrayNestedArray` and corrected `NDArray.toArray()` return type; positive TypeScript fixture covers a rank-two array. Runtime implementation was inspected; TypeScript/CI has not run on this exact head. |
+
+| F-ARCH-028 — TransformPipeline step declaration parity | `7a43f5d1a90d516a31f62ed09fd683832fa4dcbf` — pending exact-head CI | NOT RUN | Added TransformPipelineStep with forward/inverse operations and a positive TypeScript fixture. Runtime pipeline normalization exposes these methods; TypeScript/CI has not run on this exact head. |
