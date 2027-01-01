@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 206,
-  "owned_count": 189,
+  "candidate_count": 207,
+  "owned_count": 190,
   "excluded_count": 17,
   "unowned_count": 0,
   "records": [
@@ -903,6 +903,13 @@
       "path": "docs/PACKAGE-RUNTIME-CONTRACTS.md",
       "owners": [
         "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+      "owners": [
+        "DOC-COMPAT-GUIDANCE-001"
       ],
       "disposition": "owned"
     },
