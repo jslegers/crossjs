@@ -101,7 +101,7 @@
     "test:runtimes": "npm run build:urlpattern-polyfill && npm run build:gltf && node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
     "generate": "node scripts/build-util-vendor.cjs && node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-feature-registry.cjs && node scripts/build-gltf.mjs && node scripts/generate-util-export-map.cjs && node scripts/generate-esm.cjs && node scripts/build-protobufjs.mjs",
-    "test:generated": "node scripts/build-gltf.mjs && npm run build:protobufjs && node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-feature-registry.cjs --check && node scripts/generate-util-export-map.cjs --check && node scripts/generate-esm.cjs --check && node --test test/scripts/verify-generated-docs.test.cjs && npm run docs:verify && node scripts/build-protobufjs.mjs --check && node scripts/build-gltf.mjs --check && node conformance/generate-ecmascript-inventory.cjs --check && node conformance/generate-web-platform-inventory.cjs --check",
+    "test:generated": "node scripts/build-gltf.mjs && npm run build:protobufjs && node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-feature-registry.cjs --check && node scripts/generate-util-export-map.cjs --check && node scripts/generate-esm.cjs --check && node --test test/scripts/verify-generated-docs.test.cjs test/scripts/update-release-status.test.cjs && npm run docs:verify && node scripts/build-protobufjs.mjs --check && node scripts/build-gltf.mjs --check && node conformance/generate-ecmascript-inventory.cjs --check && node conformance/generate-web-platform-inventory.cjs --check",
     "bench": "node bench/suite.mjs",
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
@@ -119,7 +119,7 @@
     "examples:node": "node src/node/examples/02-node-apis.mjs",
     "examples:bigeasy": "node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
     "test:crypto": "npm run build:gltf && node --test test/node-crypto.test.mjs",
-    "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs && npm run docs:links",
+    "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs && npm run docs:links && npm run release:status:check",
     "build:urlpattern-polyfill": "node scripts/build-urlpattern-polyfill.mjs",
     "build:protobufjs": "node scripts/build-protobufjs.mjs",
     "build:gltf": "node scripts/build-gltf.mjs",
@@ -136,7 +136,9 @@
     "test:external-runtime": "node --test test/util/ml-transformersjs-runtime.test.mjs test/util/arrow-apache-arrow-runtime.test.mjs test/util/tensor-interoperability-conformance.test.mjs",
     "test:types": "node --test test/scripts/typescript-contracts.test.cjs && node scripts/test-typescript-contracts.cjs",
     "audit:dependency-graph": "node scripts/ci/generate-dependency-graph.cjs",
-    "test:dependency-graph": "node --test test/scripts/dependency-graph.test.cjs"
+    "test:dependency-graph": "node --test test/scripts/dependency-graph.test.cjs",
+    "release:status": "node scripts/update-release-status.cjs",
+    "release:status:check": "node scripts/update-release-status.cjs --check"
   },
   "engines": {
     "node": ">=18"
