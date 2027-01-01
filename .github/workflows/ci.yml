@@ -19,6 +19,7 @@ jobs:
     name: Impact-aware plan and safe docs/type selection
     outputs:
       execution_jobs: ${{ steps.plan.outputs.execution_jobs }}
+      focused_tests: ${{ steps.plan.outputs.focused_tests }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -54,11 +55,13 @@ jobs:
             '- Execution jobs: ' + plan.executionJobs.join(', '),
             '- Jobs skipped by this plan: ' + (plan.safeToNarrow ? plan.omittedJobs.join(', ') : 'none (full matrix retained)'),
             '',
-            'Selective execution is currently limited to documentation/type-only changes; all other changes retain the full matrix.',
+            '- Focused utility tests: ' + (plan.focusedNodeTests || []).join(', '),
+            'Selective execution is limited to documentation/type-only changes or isolated test/util Node tests; mixed, source, unknown and unsupported changes retain the full matrix.',
             ''
           ];
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n'));
           fs.appendFileSync(process.env.GITHUB_OUTPUT, 'execution_jobs=' + JSON.stringify(plan.executionJobs) + '\n');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'focused_tests=' + JSON.stringify(plan.focusedNodeTests || []) + '\n');
           NODE
       - name: Replay historical impact plans against full CI evidence
         run: node scripts/impact/replay-history.cjs > reports/ci-impact-history-replay.json
@@ -199,6 +202,40 @@ jobs:
           name: node-quality-${{ matrix.node }}
           path: reports/
           if-no-files-found: ignore
+  focused-node:
+    name: Focused utility tests (Node ${{ matrix.node }})
+    needs: [impact-plan, documentation]
+    if: ${{ needs.impact-plan.result == 'success' && contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'focused-node') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - name: Build generated prerequisites used by utility modules
+        run: npm run build:urlpattern-polyfill && npm run build:protobufjs && npm run build:gltf
+      - name: Run planner-selected utility regression tests
+        env:
+          FOCUSED_TESTS_JSON: ${{ needs.impact-plan.outputs.focused_tests }}
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const { spawnSync } = require('node:child_process');
+          const files = JSON.parse(process.env.FOCUSED_TESTS_JSON || '[]');
+          if (!Array.isArray(files) || files.length === 0 ||
+              files.some(file => !/^test\/util\/.+\.test\.(?:cjs|mjs)$/.test(file) || !fs.existsSync(file))) {
+            throw new Error('Focused test plan is empty, malformed, unsupported or references a missing file.');
+          }
+          const result = spawnSync(process.execPath, ['--test', ...files], { stdio: 'inherit' });
+          if (result.error) throw result.error;
+          process.exitCode = result.status === null ? 1 : result.status;
+          NODE
   browsers:
     needs: [impact-plan, documentation]
     if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'browsers')) }}
@@ -354,6 +391,7 @@ jobs:
       - apache-arrow-runtime
       - pyarrow-runtime
       - node
+      - focused-node
       - browsers
       - transformersjs-runtime
       - runtimes
