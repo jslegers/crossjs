@@ -1,0 +1,36 @@
+name: Architecture layer audit
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: architecture-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  report-only-layer-audit:
+    name: Report-only architecture inventory
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked development tools
+        run: npm ci
+      - name: Test architecture audit logic
+        run: node --test test/scripts/architecture/audit-layer-boundaries.test.cjs
+      - name: Generate report-only architecture inventory
+        run: node scripts/architecture/audit-layer-boundaries.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: architecture-layer-audit-${{ github.sha }}
+          path: |
+            reports/architecture-layer-audit.json
+            reports/architecture-layer-audit.md
+          if-no-files-found: error
+          retention-days: 30

@@ -7,7 +7,6 @@ const path = require('node:path');
 const root = path.join(__dirname, '..', '..');
 const pkg = require(path.join(root, 'package.json'));
 const report = require(path.join(root, 'reports', 'public-api-audit.json'));
-const luciad = require(path.join(root, 'conformance', 'luciad-api-inventory.json'));
 
 test('public API audit covers every declared package export', () => {
   assert.equal(report.packageExportCount, Object.keys(pkg.exports).length);
@@ -40,21 +39,6 @@ test('optional acceleration and host integrations remain explicitly experimental
     assert.equal(byExport.get(name).status, 'experimental', name + ' is not promoted to implemented');
     assert.ok(byExport.get(name).runtimeRequirements.length > 0);
   }
-});
-
-test('LuciadRIA is tracked as a full planned target without claiming implementation', () => {
-  assert.equal(luciad.product, 'LuciadRIA');
-  assert.equal(luciad.implementationStatus, 'planned');
-  assert.equal(luciad.inventoryStatus, 'domain-inventory-only');
-  assert.equal(luciad.symbolInventoryStatus, 'not-yet-enumerated');
-  assert.ok(luciad.capabilities.length >= 20);
-  assert.ok(luciad.capabilities.every(capability =>
-    capability.status === 'planned' &&
-    capability.implementation.length === 0 &&
-    capability.tests.length === 0
-  ));
-  assert.equal(report.luciad.implementationStatus, 'planned');
-  assert.equal(report.luciad.capabilityCount, luciad.capabilities.length);
 });
 
 test('placeholder findings are traceable to real source lines', () => {

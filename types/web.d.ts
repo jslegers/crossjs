@@ -59,8 +59,14 @@ export function createWebCryptoAdapter(target?: typeof globalThis, provider?: Cr
 export function ensureWebCrypto(target?: typeof globalThis, provider?: Crypto): Promise<{ source: 'native' | 'injected'; crypto: Crypto }>;
 export function tryLoadDawn(...args: any[]): Promise<any>;
 export function createNodeWorker(...args: any[]): Promise<any>;
-export interface PersistableStorage extends Storage { flush(): Promise<void>; }
+/** Storage-compatible adapter with an explicit asynchronous persistence barrier. */
+export interface PersistableStorage extends Storage {
+  /** Waits for writes queued before the call; rejects if any captured write failed. */
+  flush(): Promise<void>;
+}
+/** Create an in-memory adapter; flush() resolves immediately. */
 export function createMemoryStoragePersist(): PersistableStorage;
+/** Create a Node file-backed adapter; mutations are persisted in order. */
 export function createFileStorage(filePath: string): Promise<PersistableStorage>;
 export function createIndexedDB(options?: { target?: typeof globalThis; directory?: string; backend?: 'auto' | 'native' | 'node'; destructible?: any; importer?: (specifier: string) => Promise<any> }): Promise<{ indexedDB: any; close(): Promise<void> }>;
 export function createCustomElementRegistry(...args: any[]): any;

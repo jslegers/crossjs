@@ -2961,5 +2961,4 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 
 ## External compatibility inventories
 
-- **LuciadRIA:** complete public JavaScript/TypeScript API compatibility is a planned target; no Luciad-specific package export or implementation is currently shipped. See [LuciadRIA compatibility inventory](./LUCIAD-API-COMPATIBILITY.md).
 - **Numerical, scientific and ML ecosystems:** Transformers.js, PyTorch, NumPy, pandas, SciPy, scikit-learn, Polars, Apache Arrow, ONNX Runtime and WebGPU are tracked as explicit interoperability targets, not wholesale reimplementations. See [the interoperability architecture](./COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) and [machine-readable ecosystem matrix](../conformance/interoperability-ecosystems.json).

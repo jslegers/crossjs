@@ -4,7 +4,8 @@
  * @publicApi
  * @module util.string
  */
-function words(v){return String(v).replace(/([a-z0-9])([A-Z])/g,'$1 $2').match(/[\p{L}\p{N}]+/gu)||[];}
+// The second split ends an acronym (HTTPServer), but keeps plurals such as IDs whole.
+function words(v){return String(v).replace(/([A-Z]+)([A-Z](?!s(?![a-z]))[a-z])/g,'$1 $2').replace(/([a-z0-9])([A-Z])/g,'$1 $2').match(/[\p{L}\p{N}]+/gu)||[];}
 function capitalize(v){const s=String(v);return s?s[0].toLocaleUpperCase()+s.slice(1):s;}
 function titleCase(v){return words(v).map(capitalize).join(' ');}
 function camelCase(v){return words(v).map((x,i)=>i?capitalize(x.toLowerCase()):x.toLowerCase()).join('');}

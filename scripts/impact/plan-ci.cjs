@@ -72,6 +72,104 @@ const DEPENDENCY_AREA_RULES = [
   }
 ];
 
+/**
+ * Optional GRAPH-001 dependency graph (reports/dependency-graph.json).
+ * When present and well-formed, reverse edges expand affected areas for a changed
+ * runtime file. When absent or malformed the planner falls back to the hand-maintained
+ * DEPENDENCY_AREA_RULES list (current behaviour). Never throws; always fail-closed.
+ */
+function loadDependencyGraph(rootDir) {
+  const candidates = [
+    path.join(rootDir, 'reports', 'dependency-graph.json'),
+    path.join(rootDir, 'conformance', 'dependency-graph.json')
+  ];
+  for (const file of candidates) {
+    try {
+      if (!fs.existsSync(file)) continue;
+      const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (!raw || typeof raw !== 'object' || raw.schemaVersion !== 1) continue;
+      const edges = raw.edges;
+      const files = raw.files;
+      const summary = raw.summary;
+      if (!Array.isArray(edges) || !Array.isArray(files) || !summary ||
+          summary.files !== files.length || summary.edges !== edges.length) continue;
+
+      // Reject truncated or internally inconsistent snapshots rather than using
+      // a plausible-looking subset of edges for selective test planning.
+      const filePaths = new Set();
+      let validSnapshot = true;
+      for (const node of files) {
+        if (!node || typeof node.path !== 'string' || !node.path ||
+            normalizePath(node.path) !== node.path || filePaths.has(node.path)) {
+          validSnapshot = false;
+          break;
+        }
+        filePaths.add(node.path);
+      }
+      if (!validSnapshot) continue;
+      for (const edge of edges) {
+        if (!edge || typeof edge.from !== 'string' || !filePaths.has(edge.from) ||
+            (edge.to !== undefined && (typeof edge.to !== 'string' || !filePaths.has(edge.to)))) {
+          validSnapshot = false;
+          break;
+        }
+      }
+      if (!validSnapshot) continue;
+
+      // Build reverse adjacency: target -> set of source files that import it
+      const reverse = new Map();
+      for (const edge of edges) {
+        const to = normalizePath(edge.to);
+        const from = normalizePath(edge.from);
+        if (!to) continue;
+        // Only keep runtime-relevant edges
+        if (!to.startsWith('src/') || !from.startsWith('src/')) continue;
+        if (!reverse.has(to)) reverse.set(to, new Set());
+        reverse.get(to).add(from);
+      }
+      if (reverse.size === 0) continue;
+      return { source: file, reverse, edgeCount: edges.length, fileCount: files.length };
+    } catch (_) {
+      // Malformed artifact: ignore and keep hard-coded rules.
+    }
+  }
+  return null;
+}
+
+function areasFromGraphDependants(file, graph, metadata, output) {
+  if (!graph || !graph.reverse) return [];
+  const root = normalizePath(file);
+  const visited = new Set([root]);
+  const queue = [root];
+  const dependants = new Set();
+
+  // Traverse importer -> importer recursively. A changed dependency can affect
+  // a public module several layers away, not only its direct importers.
+  while (queue.length) {
+    const target = queue.shift();
+    for (const rawDep of graph.reverse.get(target) || []) {
+      const dep = normalizePath(rawDep);
+      if (!dep.startsWith('src/') || visited.has(dep)) continue;
+      visited.add(dep);
+      dependants.add(dep);
+
+      // Map a dependant source path onto known API-test areas when possible.
+      const key = sourceModuleKey(dep).replace(/^src\//, '').replace(/\//g, '.');
+      addArea(key, metadata, output);
+      // Also try util.* shorthand for common util modules.
+      if (dep.startsWith('src/util/')) {
+        const utilKey = 'util.' + sourceModuleKey(dep).slice('src/util/'.length).replace(/\//g, '.');
+        addArea(utilKey, metadata, output);
+      }
+      queue.push(dep);
+    }
+  }
+
+  if (dependants.size) output.dependencyRules.add('graph-reverse-edges');
+  for (const dep of dependants) output.graphDependants.add(dep);
+  return Array.from(dependants).sort();
+}
+
 function normalizePath(value) {
   return String(value || '').replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, '');
 }
@@ -168,7 +266,8 @@ function resolveTestImpact(file, exportTargets, metadata = {}) {
     tests: new Set(),
     contractFixtures: new Set(),
     conformanceFixtures: new Set(),
-    dependencyRules: new Set()
+    dependencyRules: new Set(),
+    graphDependants: new Set()
   };
   if (file.startsWith('test/')) output.tests.add(file);
   if (file.startsWith('conformance/typescript-contracts/')) output.contractFixtures.add(file);
@@ -193,12 +292,18 @@ function resolveTestImpact(file, exportTargets, metadata = {}) {
     for (const area of rule.areas) addArea(area, metadata, output);
   }
 
+  // Optional GRAPH-001 expansion (fail-closed when artifact missing/malformed)
+  if (metadata.dependencyGraph) {
+    areasFromGraphDependants(file, metadata.dependencyGraph, metadata, output);
+  }
+
   return {
     affectedAreas: Array.from(output.areas).sort(),
     focusedTests: Array.from(output.tests).sort(),
     contractFixtures: Array.from(output.contractFixtures).sort(),
     conformanceFixtures: Array.from(output.conformanceFixtures).sort(),
-    dependencyRules: Array.from(output.dependencyRules).sort()
+    dependencyRules: Array.from(output.dependencyRules).sort(),
+    dependencyGraphDependants: Array.from(output.graphDependants).sort()
   };
 }
 
@@ -341,6 +446,7 @@ function buildPlan(changedFiles, options = {}) {
   const conformanceFixtures = new Set();
   const affectedAreas = new Set();
   const dependencyRules = new Set();
+  const dependencyGraphDependants = new Set();
   let tier = 'T0';
   const rank = { T0: 0, T1: 1, T2: 2, T3: 3 };
 
@@ -367,6 +473,7 @@ function buildPlan(changedFiles, options = {}) {
     for (const value of decision.conformanceFixtures) conformanceFixtures.add(value);
     for (const value of decision.affectedAreas) affectedAreas.add(value);
     for (const value of decision.dependencyRules) dependencyRules.add(value);
+    for (const value of decision.dependencyGraphDependants || []) dependencyGraphDependants.add(value);
     decisions.push(decision);
     if (rank[decision.tier] > rank[tier]) tier = decision.tier;
     addJobs(jobs, decision.jobs);
@@ -421,6 +528,7 @@ function buildPlan(changedFiles, options = {}) {
     conformanceFixtures: Array.from(conformanceFixtures).sort(),
     affectedAreas: Array.from(affectedAreas).sort(),
     dependencyRules: Array.from(dependencyRules).sort(),
+    dependencyGraphDependants: Array.from(dependencyGraphDependants).sort(),
     decisions,
     fallback: fallbackReasons.length > 0,
     fallbackReasons,
@@ -454,12 +562,14 @@ function main(argv) {
   let metadata;
   try {
     const readJson = file => JSON.parse(fs.readFileSync(path.join(__dirname, '../../', file), 'utf8'));
+    const rootDir = path.join(__dirname, '../..');
     metadata = {
       packageJson: readJson('package.json'),
       apiTestMap: readJson('conformance/api-test-map.json'),
       publicApiOverrides: readJson('conformance/public-api-overrides.json'),
       compatibility: readJson('compatibility.json'),
-      catalog: readJson(args.catalogPath || 'conformance/audit-catalog.json')
+      catalog: readJson(args.catalogPath || 'conformance/audit-catalog.json'),
+      dependencyGraph: loadDependencyGraph(rootDir)
     };
     if (!metadata.packageJson.exports) throw new Error('package exports map is unavailable');
     if (!metadata.catalog || !Array.isArray(metadata.catalog.audits)) throw new Error('audit catalog must contain an audits array');
@@ -502,5 +612,7 @@ module.exports = {
   resolveTestImpact,
   classifyPath,
   buildPlan,
-  readChangedFiles
+  readChangedFiles,
+  loadDependencyGraph,
+  areasFromGraphDependants
 };

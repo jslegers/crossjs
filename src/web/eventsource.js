@@ -117,8 +117,12 @@ export function createEventSource(url, init = {}) {
 
       let dataBuffer = "";
       let eventType = "";
+      let idBuffer = lastEventId;
       let textBuffer = "";
       const dispatch = () => {
+        // The ID is committed only for complete events, so a reconnect cannot skip a cut-off one.
+        lastEventId = idBuffer;
+        es.lastEventId = idBuffer;
         if (dataBuffer) {
           const type = eventType || "message";
           const event = {
@@ -147,8 +151,7 @@ export function createEventSource(url, init = {}) {
         if (field === "data") dataBuffer += value + "\n";
         else if (field === "event") eventType = value;
         else if (field === "id" && !value.includes("\0")) {
-          lastEventId = value;
-          es.lastEventId = value;
+          idBuffer = value;
         } else if (field === "retry" && /^\d+$/.test(value)) {
           reconnectionTime = Number(value);
         }
@@ -162,10 +165,6 @@ export function createEventSource(url, init = {}) {
           const separatorLength = textBuffer[index] === "\r" && textBuffer[index + 1] === "\n" ? 2 : 1;
           processLine(textBuffer.slice(0, index));
           textBuffer = textBuffer.slice(index + separatorLength);
-        }
-        if (final && textBuffer) {
-          processLine(textBuffer);
-          textBuffer = "";
         }
       };
 
@@ -187,7 +186,6 @@ export function createEventSource(url, init = {}) {
         consume(await response.text(), true);
       }
       if (closed) return;
-      dispatch();
       emit("error", { message: "EventSource connection closed" });
       scheduleReconnect();
     } catch (error) {

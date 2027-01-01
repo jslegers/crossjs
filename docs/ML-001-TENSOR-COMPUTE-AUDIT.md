@@ -2,7 +2,7 @@
 
 **Status:** evidence-backed implementation draft; not a 1.0.0 API freeze.
 **Work item:** ML-001
-**Branch / PR:** `dev/architecture-audit-quality` / [PR #196](https://github.com/jslegers/crossjs/pull/196)
+**Branch / PR:** `dev/architecture-audit-quality` / [PR #197](https://github.com/jslegers/crossjs/pull/197)
 
 ## Scope and method
 
@@ -103,6 +103,13 @@ The build script generates selected TensorFlow.js utility functions and selected
 
 Inputs to the CrossJS metrics are eagerly copied to arrays and finite-number validation is applied to numeric vector metrics. Empty MAE/MSE and short/constant Pearson inputs return null; constant-target R² returns null; cosine similarity returns zero when either vector has zero norm. The custom distance matrix is symmetric by construction and sets its diagonal to zero without invoking the custom distance function for self-pairs. These are CrossJS semantics, not an assertion of scikit-learn or SciPy parity.
 
+### ML001-F08 — Compute handler results are not validated against operation contracts
+
+**Severity:** medium architectural contract gap.  
+**Status:** documented.
+
+ComputeRegistry.execute selects a compatible handler and returns its result without validating result dtype, shape, memory domain, ownership or operation-specific postconditions. This is acceptable for a low-level registry draft only while callers own validation. Before Tensor dispatch is integrated, operation contracts must define input/output/effect schemas and the provider boundary must validate the declared result.
+
 ## Draft decisions and alternatives
 
 1. **DEC-ML-001 — Keep Tensor explicitly CPU-only until dispatch is implemented.** Motivation: the current methods call NDArray directly and do not route through ComputeRegistry. Alternatives: imply GPU execution from provider availability, or add explicit provider dispatch only after operation/effect and transfer contracts exist. Revisit when MID-001 defines operation and provider boundaries.
@@ -124,6 +131,6 @@ Inputs to the CrossJS metrics are eagerly copied to arrays and finite-number val
 
 ## Verification
 
-- Focused tests: `test/util/ml-tensor.test.mjs`, `test/util/ml-compute.test.mjs`, `test/util/ml.test.mjs`, `test/util/ml-tensor-worker.test.mjs`, `test/util/tensor-interoperability-conformance.test.mjs`, `test/util/ml-transformersjs-runtime.test.mjs`.
-- The new cross-entrypoint Tensor test is required in both ESM and CommonJS directions.
-- Full CI and API accuracy are pending for this commit. No stable API or 1.0.0 contract is claimed.
+- Focused tests: `test/util/ml-tensor.test.mjs`, `test/util/ml-compute.test.mjs`, `test/util/ml-tensor-worker.test.mjs`, `test/util/ml-transformers-js-optional.test.mjs`, `test/util/ml-transformersjs-runtime.test.mjs` and `test/util/tensor-interoperability-conformance.test.mjs`.
+- Audit evidence test: `test/scripts/ml-audit-evidence.test.cjs` verifies that the declared test and type files exist and that the report does not claim GPU dispatch or external tensor-standard parity.
+- The cross-entrypoint Tensor test covers both ESM and CommonJS directions. Full CI and API accuracy remain pending for this commit. No stable API or 1.0.0 contract is claimed.

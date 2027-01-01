@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "title": "AI-first development research program",
+  "status": "active",
+  "primary_interface": "ChatGPT agents operating through the GitHub integration",
+  "repository_as_source_of_truth": true,
+  "principles": [
+    {
+      "id": "AI-PRINCIPLE-001",
+      "title": "Quality is a hard constraint",
+      "statement": "Optimize verified engineering throughput, not raw code output or elapsed time. Correctness, compatibility, security, reproducibility, maintainability and honest uncertainty are non-negotiable."
+    },
+    {
+      "id": "AI-PRINCIPLE-002",
+      "title": "Implementation-led incremental design",
+      "statement": "Build useful working drafts early, then refine with tests, observed behavior, benchmarks and review. Keep consequential decisions provisional until evidence justifies acceptance.",
+      "decision_ref": "HIST-DEC-002"
+    },
+    {
+      "id": "AI-PRINCIPLE-003",
+      "title": "Repository-native durable context",
+      "statement": "Architecture, roadmap, task ownership, decisions and evidence must live in inspectable repository artifacts rather than relying on ephemeral chat context."
+    },
+    {
+      "id": "AI-PRINCIPLE-004",
+      "title": "Bounded autonomous work",
+      "statement": "Agents may continue through sufficiently specified milestones without routine human supervision, but must stop at unresolved consequential decisions, permission boundaries, security concerns or missing evidence."
+    },
+    {
+      "id": "AI-PRINCIPLE-005",
+      "title": "One integration lane",
+      "statement": "Follow the active one-branch/one-PR policy, use file-scope claims and optimistic concurrency, and never force-update shared work."
+    },
+    {
+      "id": "AI-PRINCIPLE-006",
+      "title": "Independent verification",
+      "statement": "Separate implementation from verification where practical; distinguish focused tests, full CI, API accuracy, external conformance and unverified checks."
+    },
+    {
+      "id": "AI-PRINCIPLE-007",
+      "title": "Documentation is tested",
+      "statement": "Machine-readable project knowledge and generated human documentation are maintained with the same discipline as code and tests."
+    }
+  ],
+  "research_questions": [
+    "Which repository structures let agents recover architecture and current state accurately with minimal context and tool calls?",
+    "Which task specifications, leases and file-scope protocols minimize agent collisions and duplicated work?",
+    "Which GitHub integration operations are reliable for inspection, edits, commits, PR coordination and CI diagnosis?",
+    "How should milestones be decomposed to enable parallel work without shared-file contention?",
+    "Which validation strategy maximizes useful evidence per unit of CI cost without weakening release gates?",
+    "How can implementer and independent reviewer roles be separated or cross-checked?",
+    "Which failures can be diagnosed and repaired autonomously, and where should automation stop?",
+    "How can generated documentation, API inventories, architecture registries and roadmap status remain synchronized?",
+    "How much human intervention is required per verified work item, and what intervention is avoidable?",
+    "Which workflow improvements generalize across milestones rather than optimizing one task?"
+  ],
+  "experimental_protocol": [
+    "State the bottleneck and falsifiable hypothesis.",
+    "Record a baseline from comparable work items.",
+    "Change one process or tooling variable where practical.",
+    "Apply the change to real roadmap work.",
+    "Capture exact artifacts, commands, tool outcomes and CI evidence.",
+    "Compare throughput and quality metrics.",
+    "Inspect failure modes, selection bias and confounding factors.",
+    "Retain, revise or revert based on evidence.",
+    "Record limitations and replication instructions."
+  ],
+  "metrics": [
+    {
+      "id": "verified-throughput",
+      "unit": "verified work items per time window",
+      "caveat": "Stratify by task size and risk; count only Definition-of-Done completions."
+    },
+    {
+      "id": "cycle-time",
+      "unit": "claim/start to verified completion",
+      "caveat": "Segment by task size, risk and waiting on CI."
+    },
+    {
+      "id": "human-intervention",
+      "unit": "human interventions and approval points per work item",
+      "caveat": "Separate required governance from avoidable toil."
+    },
+    {
+      "id": "agent-tool-friction",
+      "unit": "tool calls, retries, context reloads and failed operations",
+      "caveat": "A workflow friction proxy, not a measure of intelligence."
+    },
+    {
+      "id": "collision-rate",
+      "unit": "overlapping edits, stale claims, ref conflicts and duplicate work",
+      "caveat": "Control for file-scope complexity."
+    },
+    {
+      "id": "quality",
+      "unit": "escaped defects, regressions, review findings and post-merge fixes",
+      "caveat": "Never trade quality away for speed."
+    },
+    {
+      "id": "verification-completeness",
+      "unit": "applicable checks run, pass, fail, skipped or unavailable",
+      "caveat": "A skipped check is not a pass."
+    },
+    {
+      "id": "rework",
+      "unit": "repair iterations and reverted changes",
+      "caveat": "Interpret alongside task complexity and discovery quality."
+    },
+    {
+      "id": "evidence-quality",
+      "unit": "claims supported by reproducible artifacts",
+      "caveat": "Do not accept self-reported completion without proof."
+    },
+    {
+      "id": "ci-efficiency",
+      "unit": "validation cost relative to relevant defect detection",
+      "caveat": "Focused checks must not replace required full gates."
+    },
+    {
+      "id": "context-efficiency",
+      "unit": "repeated repository reads and stale-context corrections",
+      "caveat": "Collect only when reliably observable."
+    }
+  ],
+  "operating_model": {
+    "source_of_truth": "Git repository and exact branch/PR state",
+    "artifacts": [
+      "AGENTS.md",
+      ".github/ai-development-policy.json",
+      "docs/ROADMAP-WORK-REGISTRY.json",
+      "conformance/project-decisions.json",
+      "conformance/project-history.json",
+      "tests",
+      "conformance fixtures",
+      "audit reports",
+      "CI workflow runs and artifacts"
+    ],
+    "autonomy_boundaries": [
+      "No unapproved breaking public API or 1.0.0 promise",
+      "No merge/release or repository administration without explicit authority",
+      "Stop on unresolved high-impact design choices or security/privacy concerns",
+      "Do not claim a check passed unless exact-head evidence exists"
+    ],
+    "coordination": "One active shared development branch and one integration PR, with non-overlapping file scopes and registry blob-SHA concurrency control."
+  },
+  "current_observations": [
+    {
+      "id": "OBS-001",
+      "date": "2027-01-01",
+      "observation": "The repository has a machine-readable roadmap work registry with leases and a single integration lane.",
+      "evidence": [
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "PR #193"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "OBS-002",
+      "date": "2027-01-01",
+      "observation": "The project has an explicit AI-first research program, but candidate metrics are not yet a measured baseline.",
+      "evidence": [
+        "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "OBS-003",
+      "date": "2027-01-01",
+      "observation": "Concurrent pushes during full CI repeatedly cancelled or delayed matrix validation; batching changes and waiting for stable heads is an active coordination lesson.",
+      "evidence": [
+        "PR #196 discussion"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "OBS-004",
+      "date": "2027-01-01",
+      "observation": "A work registry is itself a shared write hotspot; optimistic blob-SHA concurrency is necessary but does not remove the need for serialization and scope discipline.",
+      "evidence": [
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "PR #196 discussion"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "unresolved": [
+    "Establish a measured baseline for human intervention, tool-call overhead, collision rate, cycle time, rework and defect escape.",
+    "Evaluate whether repository-local documentation generation is more reliable than duplicated manually maintained Markdown/JSON.",
+    "Measure the cost and benefit of a shared branch/PR versus independent agent branches under the current GitHub integration.",
+    "Define a repeatable exact-head CI evidence ingestion process.",
+    "Evaluate how complete commit and PR discussion archival can be automated without excessive repository churn."
+  ]
+}

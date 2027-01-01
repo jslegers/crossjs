@@ -74,8 +74,15 @@ export declare function createProjection(options: {
   standardParallel?: number; angularUnit?: 'degree' | 'radian';
 }): Projection;
 export declare function createUTMProjection(zone: number, options?: { hemisphere?: 'north' | 'south'; ellipsoid?: string | EllipsoidDefinition }): Projection;
-export declare function createTransformPipeline(steps: Array<Projection | {
-  name?: string; forward?: (coordinate: number[]) => number[]; inverse?: (coordinate: number[]) => number[];
-  project?: (coordinate: number[]) => number[]; unproject?: (coordinate: number[]) => number[];
-}>): TransformPipeline;
+export type CoordinateTransform = (coordinate: number[]) => number[];
+export type TransformPipelineStepInput = {
+  name?: string;
+  method?: string;
+  forward?: CoordinateTransform;
+  inverse?: CoordinateTransform;
+  project?: CoordinateTransform;
+  unproject?: CoordinateTransform;
+} & ({ forward: CoordinateTransform } | { project: CoordinateTransform })
+  & ({ inverse: CoordinateTransform } | { unproject: CoordinateTransform });
+export declare function createTransformPipeline(steps: [TransformPipelineStepInput, ...TransformPipelineStepInput[]]): TransformPipeline;
 export declare function transformWithPipeline(coordinate: number[], pipeline: TransformPipeline, options?: { direction?: 'forward' | 'inverse' }): number[];

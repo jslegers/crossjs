@@ -8,7 +8,7 @@ The target is a coherent set of CrossJS-owned data structures and numerical prim
 
 ## Geospatial compatibility targets
 
-The geospatial and geometry work must align with the [multi-engine geospatial compatibility architecture](GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md) and its machine-readable [target matrix](../conformance/geospatial-compatibility-targets.json). LuciadRIA and CesiumJS are co-primary compatibility targets; ArcGIS Maps SDK for JavaScript is an additional GIS target; D3-geo is a focused target for spherical geometry, projections, streams and geographic paths. Do not make any one vendor's object model canonical, and do not reduce these distinct ecosystems to a lowest-common-denominator API.
+The geospatial and geometry work must align with the [multi-engine geospatial compatibility architecture](GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md) and its machine-readable [target matrix](../conformance/geospatial-compatibility-targets.json). CesiumJS and ArcGIS Maps SDK for JavaScript are the primary web-mapping targets; D3-geo is a focused target for spherical geometry, projections, streams and geographic paths. Do not make any one vendor's object model canonical, and do not reduce these distinct ecosystems to a lowest-common-denominator API.
 
 ## Implementation strategy alignment
 

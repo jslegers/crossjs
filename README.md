@@ -20,18 +20,21 @@ Node.js 18 or newer is supported. Optional transports are loaded only when neede
 
 ## Architecture
 
-The shared data, memory, numerical compute and ML interoperability direction is documented in the [compute and interoperability architecture](docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md). The cross-library method for designing and tracing contracts from public APIs down to runtime and storage boundaries is defined in the [contract design procedure](docs/CONTRACT-DESIGN-PROCEDURE.md). Its four layers cover data/memory, numerical compute, ML interoperability and domain adapters, while explicitly separating tested foundations from planned work. The [implementation inventory](docs/IMPLEMENTATION-INVENTORY.md) summarizes current capabilities and evidence; the [audit and testing strategy](docs/AUDIT-AND-TESTING-STRATEGY.md) explains what the audits and test suites do—and do not—prove. The [machine-readable ecosystem matrix](conformance/interoperability-ecosystems.json) tracks external targets and maturity. Geospatial foundations and compatibility boundaries are documented in the [multi-engine geospatial architecture](docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md).
+The normative logical architecture is the six-layer env → compat → foundation → domain → interoperability → ecosystems model plus a layerless shared root, defined in the [core architecture](docs/CORE-ARCHITECTURE.md). The [architecture evolution protocol](docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md) governs changes, while the [architecture migration plan](docs/ARCHITECTURE-MIGRATION-PLAN.md) tracks the separate, incremental source-tree migration; adopting the logical model does not mean that physical migration is complete. The [contract design procedure](docs/CONTRACT-DESIGN-PROCEDURE.md) traces consumer-facing APIs to runtime and storage contracts. The [implementation inventory](docs/IMPLEMENTATION-INVENTORY.md) summarizes current capabilities and evidence; the [audit and testing strategy](docs/AUDIT-AND-TESTING-STRATEGY.md) explains what the audits and test suites do—and do not—prove. The [machine-readable ecosystem matrix](conformance/interoperability-ecosystems.json) tracks external targets and maturity. Geospatial foundations and compatibility boundaries are documented in the [multi-engine geospatial architecture](docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md). The [research and documentation index](docs/RESEARCH-INDEX.md) links the project history, design-decision reference, machine-readable research records and AI-first development methodology.
 
-### Four interoperable architectural layers
+### Six-layer logical architecture
 
 | Layer | Scope |
 |---|---|
-| **1. Data and memory** | Typed arrays, NDArray, tensors, tables, columnar storage, memory views, ownership and lifetime contracts, and zero-copy exchange where runtimes permit it. |
-| **2. Numerical compute** | Linear algebra, statistics, broadcasting, automatic differentiation, operation planning and CPU/GPU backends. |
-| **3. ML interoperability** | Tensor conventions, model inputs and outputs, embeddings, tokenization, inference pipelines and model formats. |
-| **4. Domain adapters** | Geospatial, scientific computing, visualization, tabular analytics and machine-learning integrations. |
+| **L0 — Environment and providers** | Host bindings, runtime and OS detection, hardware capabilities, native providers, binaries and lifecycle boundaries. |
+| **L1 — Compatibility** | ECMAScript, Node.js, Web-platform and other language/platform compatibility surfaces, including native components where appropriate. |
+| **Shared root — Layerless** | Generic public utilities and private helpers that do not depend on any layer. |
+| **L2 — Foundation** | Domain-neutral types, errors, dtype metadata, memory/storage, collections and lifecycle contracts. |
+| **L3 — Domain engines** | Canonical numerical, array, table, tensor, geometry, geospatial, spatial and visualization semantics. |
+| **L4 — Interoperability** | Format, protocol, data-exchange and service adapters that translate to and from CrossJS contracts. |
+| **L5 — Ecosystem compatibility** | Versioned compatibility surfaces for selected external libraries, frameworks and workflows. |
 
-These layers share logical datasets, storage and execution contracts wherever possible. Adapters translate ecosystem-specific APIs and semantics onto the shared foundations; they do not make the core depend on a particular vendor or framework. Interoperability may use shared views, borrowed memory, explicit copies or device transfers depending on runtime and memory-domain constraints. The architecture is a target and roadmap, not a claim that every listed capability is already implemented. The first implemented columnar exchange milestone is a dependency-free subset of Arrow-compatible primitive buffer layouts; see the [Arrow interoperability contract](docs/ARROW-INTEROPERABILITY.md) for supported types, ownership behavior and explicit limitations.
+The six-layer logical architecture is accepted; the physical source-tree migration is incremental and remains subject to module classification, compatibility preservation and evidence-based milestone gates. Dependencies must follow the normative layer order, with the shared root remaining layer-independent. Adapters translate ecosystem-specific APIs and semantics onto canonical CrossJS foundations; they do not make the core depend on a particular vendor or framework. Interoperability may use shared views, borrowed memory, explicit copies or device transfers depending on runtime and memory-domain constraints. The architecture is not a claim that every listed capability is already implemented. The first implemented columnar exchange milestone is a dependency-free subset of Arrow-compatible primitive buffer layouts; see the [Arrow interoperability contract](docs/ARROW-INTEROPERABILITY.md) for supported types, ownership behavior and explicit limitations.
 
 ### Shared compute, data and interoperability architecture
 
@@ -106,7 +109,7 @@ Visualization should consume the same logical arrays and geometry buffers used b
 
 Rendering APIs remain responsible for graphics resources and synchronization; numerical APIs remain responsible for logical values and operation semantics. Their bridge must make resource lifetime, formats and transfer behavior explicit.
 
-The four layers are cross-cutting responsibilities, not separate packages. They share logical datasets and storage wherever possible; adapters translate ecosystem-specific APIs and semantics onto provider-neutral contracts. Shared implementations belong primarily under `src/util`, with browser- and Node-specific bindings in `src/web` and `src/node`.
+The six layers are cross-cutting responsibilities, not separate packages. They share logical datasets and storage wherever possible; adapters translate ecosystem-specific APIs and semantics onto provider-neutral contracts. The shared root remains layer-independent. Legacy source paths are not normative layer boundaries; module ownership and physical migration are governed by the [core architecture](docs/CORE-ARCHITECTURE.md) and [migration plan](docs/ARCHITECTURE-MIGRATION-PLAN.md).
 
 #### Roadmap and implementation status
 

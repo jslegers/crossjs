@@ -15,7 +15,9 @@ The ordered layers are:
 3. **L2 `foundation`:** types, errors, memory/storage, collections, lifecycle and capabilities.
 4. **L3 `domain`:** canonical CrossJS semantics and engines (arrays, tables, tensors, numerical, geometry, geospatial, visualization).
 5. **L4 `interoperability`:** formats and bridges (Arrow, ONNX, GeoJSON, Parquet, external providers/adapters).
-6. **L5 `ecosystems`:** public APIs/workflows of NumPy, pandas, PyTorch, Transformers.js, CesiumJS, LuciadRIA, etc.
+6. **L5 `ecosystems`:** public APIs/workflows of NumPy, pandas, PyTorch, Transformers.js, CesiumJS, etc.
+
+Physics is an independent L3 domain alongside numerical computing, geometry, geospatial and visualization. It is not a GIS or rendering submodule. Keep physical models, units/dimensions, coordinate frames, simulation time, integration, forces/fields, constraints, collision/contact and solver semantics independent of renderers, wall-clock scheduling, input devices and host providers. GIS and visualization compose with physics through explicit contracts; they do not own its state or clock. Distinguish rigid-body, particle/field, ODE, fluid/continuum and FEM capabilities rather than claiming one generic engine covers all.
 
 A component may depend on its own layer, lower layers and `shared`. It must never depend on a higher layer. Same-layer edges must be explicit and acyclic. `shared` is a layerless independent root: it may be used by any layer, but it may import from no layer.
 

@@ -10,7 +10,9 @@ const {
   generatedRelationsFor,
   resolveTestImpact,
   classifyPath,
-  buildPlan
+  buildPlan,
+  loadDependencyGraph,
+  areasFromGraphDependants
 } = require('../../../scripts/impact/plan-ci.cjs');
 
 const catalog = {
@@ -282,4 +284,164 @@ test('root files with non-Markdown extensions cannot enter docs-only mode', () =
   assert.equal(plan.mode, 'full-matrix');
   assert.equal(plan.safeToNarrow, false);
   assert.ok(plan.fallback);
+});
+
+test('loadDependencyGraph returns null when artifact is absent', () => {
+  const graph = loadDependencyGraph('/tmp/nonexistent-crossjs-root-' + Date.now());
+  assert.equal(graph, null);
+});
+
+test('loadDependencyGraph ignores malformed JSON', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-graph-'));
+  fs.mkdirSync(path.join(dir, 'reports'));
+  fs.writeFileSync(path.join(dir, 'reports', 'dependency-graph.json'), '{not-json');
+  assert.equal(loadDependencyGraph(dir), null);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('loadDependencyGraph rejects incomplete or inconsistent snapshots', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-graph-invalid-'));
+  fs.mkdirSync(path.join(dir, 'reports'));
+  const invalidArtifacts = [
+    {
+      schemaVersion: 1,
+      files: [{ path: 'src/util/storage.cjs' }],
+      edges: [{ from: 'src/util/column.cjs', to: 'src/util/storage.cjs' }],
+      summary: { files: 1, edges: 1 }
+    },
+    {
+      schemaVersion: 1,
+      files: [{ path: 'src/util/storage.cjs' }],
+      edges: [],
+      summary: { files: 0, edges: 0 }
+    }
+  ];
+  for (const artifact of invalidArtifacts) {
+    fs.writeFileSync(path.join(dir, 'reports', 'dependency-graph.json'), JSON.stringify(artifact));
+    assert.equal(loadDependencyGraph(dir), null);
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('loadDependencyGraph builds reverse edges from a well-formed artifact', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-graph-'));
+  fs.mkdirSync(path.join(dir, 'reports'));
+  const artifact = {
+    schemaVersion: 1,
+    files: [
+      'src/util/column.cjs', 'src/util/table.cjs', 'src/util/storage.cjs',
+      'src/util/dtype.cjs', 'scripts/build.cjs', 'src/util/nd-array.cjs'
+    ].map(path => ({ path })),
+    edges: [
+      { from: 'src/util/column.cjs', to: 'src/util/storage.cjs' },
+      { from: 'src/util/table.cjs', to: 'src/util/storage.cjs' },
+      { from: 'src/util/column.cjs', to: 'src/util/dtype.cjs' },
+      { from: 'scripts/build.cjs', to: 'src/util/storage.cjs' },
+      { from: 'src/util/nd-array.cjs' }
+    ],
+    summary: { files: 6, edges: 5 }
+  };
+  fs.writeFileSync(path.join(dir, 'reports', 'dependency-graph.json'), JSON.stringify(artifact));
+  const graph = loadDependencyGraph(dir);
+  assert.ok(graph);
+  assert.equal(graph.edgeCount, 5);
+  assert.ok(graph.reverse.has('src/util/storage.cjs'));
+  const deps = graph.reverse.get('src/util/storage.cjs');
+  assert.ok(deps.has('src/util/column.cjs'));
+  assert.ok(deps.has('src/util/table.cjs'));
+  assert.equal(deps.has('scripts/build.cjs'), false);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('resolveTestImpact records graph-reverse-edges when a graph is supplied', () => {
+  const graph = {
+    reverse: new Map([
+      ['src/util/storage.cjs', new Set(['src/util/column.cjs', 'src/util/table.cjs'])]
+    ])
+  };
+  const metadata = {
+    apiTestMap: {
+      'util.column': ['test/util/column.test.mjs'],
+      'util.table': ['test/util/table.test.mjs']
+    },
+    dependencyGraph: graph
+  };
+  const impact = resolveTestImpact('src/util/storage.cjs', [], metadata);
+  assert.ok(impact.dependencyRules.includes('graph-reverse-edges'));
+  assert.ok(impact.dependencyRules.includes('numeric-storage-dependants'));
+});
+
+test('graph reverse-edge expansion follows transitive dependants and terminates on cycles', () => {
+  const graph = {
+    reverse: new Map([
+      ['src/util/storage.cjs', new Set(['src/util/column.cjs'])],
+      ['src/util/column.cjs', new Set(['src/util/series.cjs'])],
+      ['src/util/series.cjs', new Set(['src/util/ml/tensor.cjs'])],
+      ['src/util/ml/tensor.cjs', new Set(['src/util/storage.cjs'])]
+    ])
+  };
+  const metadata = {
+    apiTestMap: {
+      'util.column': ['test/util/column.test.mjs'],
+      'util.series': ['test/util/series.test.mjs'],
+      'util.ml.tensor': ['test/util/tensor.test.mjs']
+    },
+    dependencyGraph: graph
+  };
+  const impact = resolveTestImpact('src/util/storage.cjs', [], metadata);
+  assert.deepEqual(impact.dependencyGraphDependants, [
+    'src/util/column.cjs',
+    'src/util/ml/tensor.cjs',
+    'src/util/series.cjs'
+  ]);
+  assert.ok(impact.dependencyRules.includes('graph-reverse-edges'));
+  assert.ok(impact.affectedAreas.includes('util.column'));
+  assert.ok(impact.affectedAreas.includes('util.series'));
+  assert.ok(impact.affectedAreas.includes('util.ml.tensor'));
+  assert.ok(impact.focusedTests.includes('test/util/column.test.mjs'));
+  assert.ok(impact.focusedTests.includes('test/util/series.test.mjs'));
+  assert.ok(impact.focusedTests.includes('test/util/tensor.test.mjs'));
+});
+
+test('generated graph snapshot expands real transitive storage dependants when available', t => {
+  const graph = loadDependencyGraph(process.cwd());
+  if (!graph) {
+    // CI must generate the dependency graph before this test. Only ad-hoc local
+    // unit runs may omit the generated report; never let CI silently skip the
+    // real graph-to-impact integration check.
+    if (process.env.CROSSJS_REQUIRE_DEPENDENCY_GRAPH === '1') {
+      assert.fail('The impact-plan preflight must generate reports/dependency-graph.json before planner tests.');
+    }
+    t.skip('The impact-plan preflight generates the graph; other test contexts may not have it.');
+    return;
+  }
+  assert.ok(graph.edgeCount > 0);
+  const impact = resolveTestImpact('src/util/storage.cjs', [], {
+    apiTestMap: {
+      'util.column': [],
+      'util.series': [],
+      'util.ml.tensor': []
+    },
+    dependencyGraph: graph
+  });
+  assert.ok(impact.dependencyGraphDependants.includes('src/util/column.cjs'));
+  assert.ok(impact.dependencyGraphDependants.includes('src/util/series.cjs'));
+  assert.ok(impact.dependencyGraphDependants.includes('src/util/ml/tensor.cjs'));
+  assert.ok(impact.dependencyRules.includes('graph-reverse-edges'));
+});
+
+test('buildPlan remains conservative when graph is absent', () => {
+  const plan = buildPlan(['src/util/storage.cjs'], { catalog });
+  assert.equal(plan.fallback, false);
+  assert.ok(plan.dependencyRules.includes('numeric-storage-dependants'));
+  assert.ok(plan.selectedJobs.includes('node'));
 });

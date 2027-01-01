@@ -29,3 +29,99 @@ test('zip closes iterators already acquired when a later input is invalid',()=>{
   assert.throws(()=>[...p.zipIterables(first, {})],TypeError);
   assert.equal(closed,true);
 });
+test('ByteSpan.from preserves DataView byte windows and explicit copy ownership',()=>{
+  const buffer = new ArrayBuffer(8);
+  const bytes = new Uint8Array(buffer);
+  bytes.set([0,1,2,3,4,5,6,7]);
+  const view = new DataView(buffer, 2, 3);
+  const borrowed = p.ByteSpan.from(view);
+  const owned = p.ByteSpan.from(view, { copy: true });
+  assert.equal(borrowed.byteOffset, 2);
+  assert.equal(borrowed.byteLength, 3);
+  assert.deepEqual([...borrowed.toUint8Array()], [2,3,4]);
+  assert.equal(owned.ownership, 'owned');
+  bytes[2] = 9;
+  assert.equal(borrowed.toUint8Array()[0], 9);
+  assert.equal(owned.toUint8Array()[0], 2);
+});
+test('ByteSpan.slice clamps negative bounds and retains borrowed-view semantics',()=>{
+  const bytes = new Uint8Array([0,1,2,3,4]);
+  const span = p.ByteSpan.from(bytes);
+  const slice = span.slice(-3, -1);
+  assert.deepEqual([...slice.toUint8Array()], [2,3]);
+  assert.equal(slice.ownership, 'borrowed');
+  bytes[2] = 9;
+  assert.equal(slice.toUint8Array()[0], 9);
+});
+test('ByteSpan.slice clamps out-of-range and inverted bounds to empty borrowed views',()=>{
+  const span = p.ByteSpan.from(new Uint8Array([0,1,2,3,4]));
+  const pastEnd = span.slice(9, 12);
+  assert.equal(pastEnd.byteLength, 0);
+  assert.equal(pastEnd.byteOffset, 5);
+  assert.equal(pastEnd.ownership, 'borrowed');
+  const inverted = span.slice(4, 2);
+  assert.equal(inverted.byteLength, 0);
+  assert.equal(inverted.byteOffset, 4);
+  assert.equal(inverted.ownership, 'borrowed');
+});
+test('ByteSpan.slice rejects non-integer bounds',()=>{
+  const span = p.ByteSpan.from(new Uint8Array([0,1,2]));
+  assert.throws(()=>span.slice(0.5, 2), TypeError);
+  assert.throws(()=>span.slice(0, 1.5), TypeError);
+});
+test('ByteSpan.slice offsets are relative to the borrowed span view',()=>{
+  const bytes = new Uint8Array([0,1,2,3,4,5]);
+  const span = p.ByteSpan.from(bytes.subarray(2, 5));
+  const slice = span.slice(1, 3);
+  assert.deepEqual([...slice.toUint8Array()], [3,4]);
+  assert.equal(slice.byteOffset, 3);
+  assert.equal(slice.ownership, 'borrowed');
+});
+test('ByteSpan.slice defaults to the span end and keeps the view borrowed',()=>{
+  const bytes = new Uint8Array([0,1,2,3]);
+  const span = p.ByteSpan.from(bytes.subarray(1, 4));
+  const slice = span.slice(1);
+  assert.deepEqual([...slice.toUint8Array()], [2,3]);
+  bytes[2] = 9;
+  assert.equal(slice.toUint8Array()[0], 9);
+  assert.equal(slice.ownership, 'borrowed');
+});
+test('ByteSpan preserves zero-length subviews and their byte offsets',()=>{
+  const bytes = new Uint8Array([0,1,2]);
+  const span = p.ByteSpan.from(bytes.subarray(2, 2));
+  assert.equal(span.byteLength, 0);
+  assert.equal(span.byteOffset, 2);
+  const slice = span.slice();
+  assert.equal(slice.byteLength, 0);
+  assert.equal(slice.byteOffset, 2);
+  assert.equal(slice.ownership, 'borrowed');
+});
+test('ByteSpan negative slice bounds are relative to a nonzero-offset view',()=>{
+  const bytes = new Uint8Array([0,1,2,3,4,5]);
+  const span = p.ByteSpan.from(bytes.subarray(2, 5));
+  const slice = span.slice(-2, -1);
+  assert.deepEqual([...slice.toUint8Array()], [3]);
+  assert.equal(slice.byteOffset, 3);
+  assert.equal(slice.ownership, 'borrowed');
+});
+test('BitSet.clone creates an independent snapshot',()=>{
+  const source = p.BitSet.allocate(34).set(1).set(33);
+  const clone = source.clone();
+  source.set(1, false).set(2);
+  assert.equal(clone.get(1), true);
+  assert.equal(clone.get(2), false);
+  assert.equal(clone.get(33), true);
+  assert.equal(clone.count(), 2);
+});
+
+test('ByteSpan.slice clamps both negative and oversized bounds to the full span',()=>{
+  const bytes = new Uint8Array([0,1,2,3]);
+  const span = p.ByteSpan.from(bytes.subarray(1, 3));
+  const slice = span.slice(-20, 20);
+  assert.deepEqual([...slice.toUint8Array()], [1,2]);
+  assert.equal(slice.byteOffset, 1);
+  assert.equal(slice.byteLength, 2);
+  assert.equal(slice.ownership, 'borrowed');
+  bytes[1] = 9;
+  assert.equal(slice.toUint8Array()[0], 9);
+});

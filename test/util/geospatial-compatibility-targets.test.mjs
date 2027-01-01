@@ -6,11 +6,10 @@ import { fileURLToPath } from 'node:url';
 const inventoryPath = fileURLToPath(new URL('../../conformance/geospatial-compatibility-targets.json', import.meta.url));
 const inventory = JSON.parse(readFileSync(inventoryPath, 'utf8'));
 
-test('LuciadRIA and CesiumJS are co-primary geospatial targets', () => {
+test('CesiumJS is the primary geospatial target', () => {
   const targets = new Map(inventory.targets.map(target => [target.id, target]));
-  assert.equal(targets.get('luciad-ria').tier, 'primary');
   assert.equal(targets.get('cesiumjs').tier, 'primary');
-  assert.equal(inventory.architecture.primaryTargets.length, 2);
+  assert.deepEqual(inventory.architecture.primaryTargets, ['cesiumjs']);
 });
 
 test('ArcGIS and D3-geo are explicit additional compatibility targets', () => {

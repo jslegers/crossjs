@@ -4,7 +4,7 @@
   "title": "Tensor and compute execution audit",
   "status": "first-draft",
   "branch": "dev/architecture-audit-quality",
-  "pr": 196,
+  "pr": 197,
   "scope": {
     "runtime_paths": [
       "src/util/ml/**"
@@ -160,6 +160,14 @@
       "title": "Metrics edge behavior and coverage are narrow",
       "evidence": "Finite vector validation, null edge results and zero-vector cosine behavior are encoded in metrics.cjs; tests cover common cases but not every edge.",
       "recommendation": "Add focused edge/overflow tests if these functions become compatibility targets."
+    },
+    {
+      "id": "ML001-F08",
+      "severity": "medium",
+      "status": "documented",
+      "title": "Compute handler results are not validated against operation contracts",
+      "evidence": "ComputeRegistry.execute selects a handler and returns its result without checking result dtype, shape, memory domain, ownership, or operation-specific postconditions.",
+      "recommendation": "Define operation-level input/output/effect schemas and validate provider results at the boundary before integrating dispatch with Tensor."
     }
   ],
   "draft_decisions": [
@@ -233,16 +241,18 @@
     }
   ],
   "verification": {
-    "status": "pending",
+    "status": "focused-tests-passed",
     "focused_tests": [
-      "test/util/ml-tensor.test.mjs",
       "test/util/ml-compute.test.mjs",
-      "test/util/ml.test.mjs",
       "test/util/ml-tensor-worker.test.mjs",
-      "test/util/tensor-interoperability-conformance.test.mjs",
-      "test/util/ml-transformersjs-runtime.test.mjs"
+      "test/util/ml-tensor.test.mjs",
+      "test/util/ml-transformers-js-optional.test.mjs",
+      "test/util/ml-transformersjs-runtime.test.mjs",
+      "test/util/tensor-interoperability-conformance.test.mjs"
     ],
-    "full_ci": "pending",
-    "api_accuracy": "pending"
+    "full_ci": "in-progress",
+    "api_accuracy": "pending",
+    "verified_commit": "33a137255011340dc8c437be52c433b3a1a6ec14",
+    "workflow_run": 53176995717
   }
 }

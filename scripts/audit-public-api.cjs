@@ -6,7 +6,6 @@ const pkg = require(path.join(root, 'package.json'));
 const compatibility = require(path.join(root, 'compatibility.json'));
 const testMap = require(path.join(root, 'conformance/api-test-map.json'));
 const policy = require(path.join(root, 'conformance/public-api-overrides.json'));
-const luciad = require(path.join(root, 'conformance/luciad-api-inventory.json'));
 const apiDocsPath = path.join(root, 'docs/API.md');
 const apiDocs = fs.existsSync(apiDocsPath) ? fs.readFileSync(apiDocsPath, 'utf8') : '';
 const tick = String.fromCharCode(96);
@@ -213,8 +212,6 @@ for (const [name, definition] of Object.entries(pkg.exports || {})) {
 }
 const statusCounts = {};
 for (const entry of entries) statusCounts[entry.status] = (statusCounts[entry.status] || 0) + 1;
-const luciadStatusCounts = {};
-for (const capability of luciad.capabilities || []) luciadStatusCounts[capability.status] = (luciadStatusCounts[capability.status] || 0) + 1;
 const report = {
   schemaVersion: 1,
   generatedAt: 'deterministic',
@@ -227,15 +224,6 @@ const report = {
   missingTargetCount: errors.length,
   warningCount: warnings.length,
   entries: entries,
-  luciad: {
-    product: luciad.product,
-    targetRelease: luciad.targetRelease,
-    inventoryStatus: luciad.inventoryStatus,
-    implementationStatus: luciad.implementationStatus,
-    capabilityCount: (luciad.capabilities || []).length,
-    statusCounts: luciadStatusCounts,
-    reference: luciad.officialReference
-  },
   errors: errors,
   warnings: warnings
 };
@@ -275,16 +263,6 @@ const markdown = [
   '|---|---|---|---|---|---|---|---|---|',
   ...rows,
   '',
-  '## LuciadRIA compatibility target',
-  '',
-  '- Product: **' + luciad.product + '**',
-  '- Target release: **' + luciad.targetRelease + '**',
-  '- Domain inventory rows: **' + (luciad.capabilities || []).length + '**',
-  '- Inventory status: **' + luciad.inventoryStatus + '**',
-  '- Implementation status: **' + luciad.implementationStatus + '**',
-  '- Luciad is tracked separately from ECMAScript/Node/Web compatibility features; no Luciad package export or implementation is inferred from shared geodesy/geometry utilities.',
-  '- See [Luciad API compatibility inventory](../docs/LUCIAD-API-COMPATIBILITY.md) and [machine-readable inventory](../conformance/luciad-api-inventory.json).',
-  '',
   '## Structural errors',
   '',
   ...(errors.length ? errors.map(function (error, index) { return (index + 1) + '. ' + error; }) : ['No unresolved package export targets.']),
@@ -313,5 +291,4 @@ if (process.argv.includes('--check')) {
 }
 console.log('Public API audit: ' + (errors.length ? 'FAIL' : 'PASS'));
 console.log('  Package exports: ' + entries.length + '; review required: ' + report.reviewRequiredCount + '; warnings: ' + warnings.length);
-console.log('  LuciadRIA: ' + (luciad.capabilities || []).length + ' domain rows (' + luciad.inventoryStatus + ')');
 if (errors.length) process.exit(1);

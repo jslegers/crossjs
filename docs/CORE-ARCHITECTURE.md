@@ -35,7 +35,7 @@ The architecture consists of six ordered layers plus a separate layerless shared
 | L2 | `foundation` — shared technical foundations | Cross-domain primitives and infrastructure | Types, errors, dtype metadata, memory/storage abstractions, collections, resource lifecycle, capability contracts |
 | L3 | `domain` — CrossJS-owned semantic engines | Authoritative meaning and implementation of domain abstractions | Numerical computing, arrays, tables, tensors, geometry, CRS/geodesy, spatial indexing, visualization |
 | L4 | `interoperability` — formats and bridges | Translation and boundary integration between CrossJS contracts and external systems | Arrow, ONNX, GeoJSON, WKB/WKT, Parquet, external providers and SDK adapters |
-| L5 | `ecosystems` — ecosystem-facing compatibility | Familiar public APIs and workflows of selected libraries/frameworks | NumPy, pandas, PyTorch, Transformers.js, CesiumJS, LuciadRIA, OpenLayers, Polars |
+| L5 | `ecosystems` — ecosystem-facing compatibility | Familiar public APIs and workflows of selected libraries/frameworks | NumPy, pandas, PyTorch, Transformers.js, CesiumJS, OpenLayers, Polars |
 
 ### 2.1 Dependency direction
 
@@ -264,8 +264,19 @@ This document is the core logical architecture. Domain documents remain authorit
 - [Architecture evolution protocol](ARCHITECTURE-EVOLUTION-PROTOCOL.md) governs changes and additions to architecture.
 - [ChatGPT core architecture instructions](CHATGPT-CORE-ARCHITECTURE.md) is the concise agent-oriented execution contract.
 - [AI-first development research](AI-FIRST-DEVELOPMENT-RESEARCH.md) governs research into AI-first repository development.
+- [Human–AI iterative delivery protocol](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md) governs the roadmap → executable first draft → evidence-based dialogue → production-readiness cycle for all future work.
+- [Architecture migration plan](ARCHITECTURE-MIGRATION-PLAN.md) defines the staged transition from legacy source layout to the normative layers.
 - [Contract design procedure](CONTRACT-DESIGN-PROCEDURE.md) governs contract discovery and design.
 - [Ecosystem-driven compatibility strategy](ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md) governs external target research and compatibility work.
 - [Compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) governs data, memory, compute and provider semantics.
 - [Geospatial compatibility architecture](GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md) governs geospatial semantics.
 - `conformance/core-architecture.json` is the machine-readable architecture registry. Update it with approved architectural changes.
+
+
+## Physics as a first-class domain
+
+Physics belongs in L3 domain as an independent simulation domain, alongside and interoperable with numerical computing, geometry, geospatial and visualization. It is not a submodule of GIS or rendering. It may consume foundation quantities, dtypes, storage, collections, numerical primitives, lifecycle and compute capabilities; it may compose with geometry/geospatial coordinates and visualization through explicit contracts. Those domains must not become prerequisites for the physics core.
+
+Keep physical model semantics independent from environment clocks, browser animation frames, input devices, renderers, WebGPU/CUDA/WASM providers and native engines. Define explicit contracts for dimensions/units, coordinate frames, simulation time, state, force/field models, integration, constraints, collision/contact and solver capabilities. A physics world should be runnable headlessly and reproducibly; renderers subscribe to state or snapshots rather than owning simulation state.
+
+Treat rigid-body mechanics, particle systems, field-based models, ordinary differential equation solvers, fluid/continuum mechanics and finite-element methods as distinct capability families. Do not promise one monolithic engine or imply that a 2D collision engine covers general scientific physics. Cross-domain integrations must state coordinate transforms, unit conversions, time bases, numerical tolerances and ownership explicitly.

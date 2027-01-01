@@ -3,239 +3,31 @@
   "status": "profile-seed-draft",
   "targets": [
     {
-      "id": "numpy",
-      "name": "NumPy",
-      "category": "numerical-array",
-      "baseline": "TBD: pin stable release",
-      "languages": [
-        "Python"
-      ],
-      "platforms": [
-        "CPython",
-        "native numerical libraries"
-      ],
-      "priority": "candidate-high",
-      "status": "not-inventoried",
-      "existing_refs": [
-        "conformance/interoperability-ecosystems.json"
-      ],
-      "families": [
-        "array construction",
-        "shape/dimensions",
-        "dtype/casting",
-        "indexing/slicing",
-        "views/copies",
-        "broadcasting",
-        "ufuncs/reductions",
-        "linear algebra",
-        "random",
-        "FFT",
-        "errors/warnings"
-      ],
-      "risks": [
-        "Behavior varies by release and dtype",
-        "Python buffer/object semantics require explicit bridge boundaries"
-      ]
-    },
-    {
-      "id": "pandas",
-      "name": "pandas",
-      "category": "tabular-dataframe",
+      "id": "arquero",
+      "name": "Arquero",
+      "category": "javascript-tabular-data",
       "baseline": "TBD",
       "languages": [
-        "Python"
+        "JavaScript"
       ],
       "platforms": [
-        "CPython"
-      ],
-      "priority": "candidate-high",
-      "status": "not-inventoried",
-      "existing_refs": [
-        "conformance/interoperability-ecosystems.json"
-      ],
-      "families": [
-        "Series",
-        "DataFrame",
-        "Index",
-        "alignment",
-        "duplicate labels",
-        "nullable dtypes",
-        "groupby",
-        "joins",
-        "reshape",
-        "time series",
-        "IO"
-      ],
-      "risks": [
-        "Index alignment is semantic, not storage detail",
-        "Missing-value behavior varies by operation"
-      ]
-    },
-    {
-      "id": "polars",
-      "name": "Polars",
-      "category": "tabular-query",
-      "baseline": "TBD",
-      "languages": [
-        "Rust",
-        "Python"
-      ],
-      "platforms": [
-        "native",
-        "Python"
+        "browser",
+        "Node.js"
       ],
       "priority": "candidate-medium",
       "status": "not-inventoried",
       "existing_refs": [],
       "families": [
-        "Series/DataFrame",
-        "lazy query",
+        "table",
+        "verbs",
         "expressions",
-        "columnar execution",
-        "streaming",
-        "null semantics",
-        "joins",
         "grouping",
-        "IO"
+        "joins",
+        "columns",
+        "Arrow interop"
       ],
       "risks": [
-        "Lazy execution differs from eager pandas"
-      ]
-    },
-    {
-      "id": "cesiumjs",
-      "name": "CesiumJS",
-      "category": "web-geospatial-3d",
-      "baseline": "TBD: pin package and reference snapshot",
-      "languages": [
-        "JavaScript",
-        "TypeScript"
-      ],
-      "platforms": [
-        "browser",
-        "Node tooling"
-      ],
-      "priority": "candidate-high",
-      "status": "domain-inventory-only",
-      "existing_refs": [
-        "conformance/geospatial-compatibility-targets.json"
-      ],
-      "families": [
-        "Cartesian/Cartographic",
-        "Ellipsoid",
-        "Geometry",
-        "Bounding volumes",
-        "Scene/camera",
-        "Entity/Primitive",
-        "terrain/imagery",
-        "3D Tiles",
-        "DataSource",
-        "time-dynamic properties",
-        "picking"
-      ],
-      "risks": [
-        "Browser graphics and async lifecycle are core semantics",
-        "Do not flatten vendor rendering APIs"
-      ]
-    },
-    {
-      "id": "luciad-ria",
-      "name": "LuciadRIA",
-      "category": "enterprise-web-gis",
-      "baseline": "2026.1.05 existing inventory; recheck current baseline",
-      "languages": [
-        "JavaScript",
-        "TypeScript"
-      ],
-      "platforms": [
-        "browser"
-      ],
-      "priority": "candidate-high",
-      "status": "domain-inventory-only",
-      "existing_refs": [
-        "conformance/geospatial-compatibility-targets.json",
-        "conformance/luciad-api-inventory.json"
-      ],
-      "families": [
-        "MVC",
-        "models/stores/features",
-        "geometry",
-        "CRS",
-        "views/maps",
-        "layers",
-        "painters/styles",
-        "raster/elevation/tiles",
-        "controllers/events",
-        "editing/query"
-      ],
-      "risks": [
-        "Commercial docs/license constraints",
-        "Public symbols not yet enumerated"
-      ]
-    },
-    {
-      "id": "pytorch",
-      "name": "PyTorch",
-      "category": "machine-learning-framework",
-      "baseline": "TBD",
-      "languages": [
-        "Python",
-        "C++"
-      ],
-      "platforms": [
-        "CPU",
-        "CUDA",
-        "accelerators"
-      ],
-      "priority": "candidate-high",
-      "status": "interoperability-planned",
-      "existing_refs": [
-        "conformance/interoperability-ecosystems.json"
-      ],
-      "families": [
-        "tensor metadata",
-        "dtype/device",
-        "strides/storage offset",
-        "views/aliasing",
-        "operator semantics",
-        "autograd boundaries",
-        "serialization",
-        "stream/synchronization"
-      ],
-      "risks": [
-        "Full framework parity requires separate decision",
-        "Device transfer and stream semantics are nontrivial"
-      ]
-    },
-    {
-      "id": "transformers-js",
-      "name": "Transformers.js",
-      "category": "javascript-ml-inference",
-      "baseline": "TBD",
-      "languages": [
-        "JavaScript",
-        "TypeScript"
-      ],
-      "platforms": [
-        "browser",
-        "Node.js",
-        "WebGPU"
-      ],
-      "priority": "candidate-high",
-      "status": "partial-interoperability-baseline",
-      "existing_refs": [
-        "conformance/interoperability-ecosystems.json"
-      ],
-      "families": [
-        "tensor IO",
-        "tokenizer boundaries",
-        "model IO",
-        "inference integration",
-        "CPU/GPU residency"
-      ],
-      "risks": [
-        "Adapter is not model-zoo/API clone scope",
-        "Optional runtime and accelerator support vary"
+        "Functional transform semantics differ from pandas"
       ]
     },
     {
@@ -277,60 +69,361 @@
       ]
     },
     {
-      "id": "maplibre-gl-js",
-      "name": "MapLibre GL JS",
-      "category": "web-mapping-rendering",
-      "baseline": "TBD",
+      "id": "asn1js",
+      "name": "ASN1.js (asn1js)",
+      "category": "asn1-ber-der-encoding",
+      "baseline": "asn1js 4.1.0; pin exact upstream commit and BER/DER profile",
       "languages": [
-        "TypeScript"
+        "TypeScript",
+        "JavaScript"
       ],
       "platforms": [
-        "browser"
+        "Node.js",
+        "browsers",
+        "ESM"
       ],
-      "priority": "candidate-medium",
-      "status": "not-inventoried",
-      "existing_refs": [],
+      "priority": "candidate-high",
       "families": [
-        "Map lifecycle",
-        "style specification",
-        "sources/layers",
-        "camera",
-        "events",
-        "expressions",
-        "vector tiles",
-        "rendering"
+        "ASN.1 BER decoding",
+        "ASN.1 BER encoding",
+        "DER canonical encoding",
+        "universal and constructed types",
+        "OID and integer representation",
+        "malformed and adversarial input limits"
       ],
       "risks": [
-        "Rendering backend and style-spec compatibility need separate boundaries"
+        "BSD-3-Clause; retain copyright notices and audit @peculiar/utils.",
+        "BER support is broad; CrossJS should specify exact BER/DER subset, canonicalization and resource limits.",
+        "Do not conflate ASN.1 syntax with X.509/PKI domain-specific structures."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/ASN1.js",
+        "https://github.com/PeculiarVentures/ASN1.js/blob/master/README.md",
+        "https://github.com/PeculiarVentures/ASN1.js/blob/master/LICENSE"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
       ]
     },
     {
-      "id": "openlayers",
-      "name": "OpenLayers",
-      "category": "web-mapping",
-      "baseline": "TBD",
+      "id": "bytestreamjs",
+      "name": "ByteStream.js (bytestreamjs)",
+      "category": "binary-stream-and-bit-buffer",
+      "baseline": "bytestreamjs 3.0.0; pin exact upstream commit before conformance",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browsers",
+        "ESM"
+      ],
+      "priority": "candidate-high",
+      "families": [
+        "byte and bit cursors",
+        "bit-level reads/writes",
+        "byte-level reads/writes",
+        "ArrayBuffer and Uint8Array interoperability",
+        "bounds and offset semantics",
+        "endianness and integer codecs"
+      ],
+      "risks": [
+        "BSD-3-Clause; preserve notices and audit all source/dependencies before internalization.",
+        "Modern ESM package requires Node ^20.19.0 or >=22.12.0; verify browser bundles independently.",
+        "Use as a behavioral reference for CrossJS-owned buffer/stream contracts, not as the internal architecture."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/ByteStream.js",
+        "https://github.com/PeculiarVentures/ByteStream.js/blob/master/README.md",
+        "https://github.com/PeculiarVentures/ByteStream.js/blob/master/LICENSE"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "cesiumjs",
+      "name": "CesiumJS",
+      "category": "web-geospatial-3d",
+      "baseline": "TBD: pin package and reference snapshot",
       "languages": [
         "JavaScript",
         "TypeScript"
       ],
       "platforms": [
+        "browser",
+        "Node tooling"
+      ],
+      "priority": "candidate-high",
+      "status": "domain-inventory-only",
+      "existing_refs": [
+        "conformance/geospatial-compatibility-targets.json"
+      ],
+      "families": [
+        "Cartesian/Cartographic",
+        "Ellipsoid",
+        "Geometry",
+        "Bounding volumes",
+        "Scene/camera",
+        "Entity/Primitive",
+        "terrain/imagery",
+        "3D Tiles",
+        "DataSource",
+        "time-dynamic properties",
+        "picking"
+      ],
+      "risks": [
+        "Browser graphics and async lifecycle are core semantics",
+        "Do not flatten vendor rendering APIs"
+      ]
+    },
+    {
+      "id": "cpp-eigen",
+      "name": "Eigen",
+      "category": "cpp-numerical-linear-algebra",
+      "baseline": "TBD: pin Eigen release and compiler/build matrix",
+      "languages": [
+        "C++"
+      ],
+      "platforms": [
+        "native",
+        "WASM where supported"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "matrix/vector layout and expressions",
+        "linear algebra operations",
+        "decomposition and solver workflows",
+        "alignment and SIMD behavior",
+        "native/JS memory interchange"
+      ],
+      "risks": [
+        "C++ expression templates, ABI and ownership are not direct JavaScript API targets",
+        "Treat as native provider and differential numerical reference; measure build and binary costs"
+      ],
+      "sources": [
+        "https://eigen.tuxfamily.org/"
+      ]
+    },
+    {
+      "id": "cpp-xtensor",
+      "name": "xtensor",
+      "category": "cpp-multidimensional-array",
+      "baseline": "TBD: pin xtensor release and compiler/build matrix",
+      "languages": [
+        "C++"
+      ],
+      "platforms": [
+        "native",
+        "WASM where supported"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "multidimensional array model",
+        "views and broadcasting",
+        "expression evaluation",
+        "adaptors and strides",
+        "native/JS buffer interchange"
+      ],
+      "risks": [
+        "C++ templates, expression evaluation and ownership differ from NumPy's Python API",
+        "Use as an implementation/provider reference and selected workflow differential target",
+        "This profile is a provider/reference target, not a C++ API clone commitment."
+      ],
+      "sources": [
+        "https://xtensor.readthedocs.io/"
+      ]
+    },
+    {
+      "id": "d3-geo",
+      "name": "D3-geo",
+      "category": "javascript-spherical-geometry-projection",
+      "baseline": "TBD: pin d3-geo release",
+      "languages": [
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
         "browser"
       ],
       "priority": "candidate-medium",
       "status": "not-inventoried",
-      "existing_refs": [],
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
       "families": [
-        "Map/View",
-        "Layer/Source",
-        "Projection",
-        "Feature/Geometry",
-        "formats",
-        "interactions",
-        "controls",
-        "renderers"
+        "spherical geometry streams",
+        "projection definitions and clipping",
+        "path generation",
+        "graticules and geographic bounds",
+        "rotation and precision"
       ],
       "risks": [
-        "Broad mature API; scope should be workflow weighted"
+        "Spherical projection and stream semantics are distinct from planar GIS geometry APIs",
+        "Keep projection behavior independent from map rendering engines"
+      ],
+      "sources": [
+        "https://d3js.org/d3-geo"
+      ]
+    },
+    {
+      "id": "deck-gl",
+      "name": "deck.gl",
+      "category": "web-gpu-geospatial-visualization",
+      "baseline": "TBD: pin deck.gl release and renderer integration",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "platforms": [
+        "browser",
+        "WebGL",
+        "WebGPU where supported by selected integration"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "layer lifecycle and props",
+        "data accessors and attribute generation",
+        "picking and interaction",
+        "coordinate systems and projections",
+        "GPU data attributes and updates",
+        "view state and multi-view"
+      ],
+      "risks": [
+        "GPU rendering and lifecycle are core observable semantics",
+        "Do not flatten into generic map/layer compatibility with CesiumJS or OpenLayers",
+        "Renderer and WebGL/WebGPU support must be version-pinned"
+      ],
+      "sources": [
+        "https://deck.gl/docs"
+      ]
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "category": "embedded-analytical-database",
+      "baseline": "TBD: pin DuckDB release and client API versions",
+      "languages": [
+        "SQL",
+        "C++",
+        "Python",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browser/WASM",
+        "native",
+        "Python"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "SQL semantics and types",
+        "table/Arrow interchange",
+        "Parquet and file scans",
+        "query parameters and result materialization",
+        "transactions and connection lifecycle",
+        "extensions and execution capabilities"
+      ],
+      "risks": [
+        "Database SQL and transaction semantics are not equivalent to in-memory dataframe APIs",
+        "Lazy execution and query planning require their own behavioral tests",
+        "Native/WASM extension availability differs by platform"
+      ],
+      "sources": [
+        "https://duckdb.org/docs/"
+      ]
+    },
+    {
+      "id": "fontjs",
+      "name": "Font.js (fontjs)",
+      "category": "font-binary-format",
+      "baseline": "fontjs 4.0.0; pin exact upstream commit and font table coverage before conformance",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browsers",
+        "ESM"
+      ],
+      "priority": "candidate-medium",
+      "families": [
+        "TrueType sfnt parsing and writing",
+        "font table inspection and editing",
+        "cmap and glyph mapping",
+        "metrics and glyph outlines",
+        "font subsetting",
+        "font validation and malformed-input handling"
+      ],
+      "risks": [
+        "BSD-3-Clause; audit @peculiar/utils and bytestreamjs dependencies and internalize JS code if reused.",
+        "TrueType support does not imply OpenType CFF, WOFF/WOFF2, variable fonts, shaping or rasterization parity.",
+        "Keep font file syntax separate from text layout and rendering semantics."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/Font.js",
+        "https://github.com/PeculiarVentures/Font.js/blob/master/README.md",
+        "https://github.com/PeculiarVentures/Font.js/blob/master/LICENSE"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "gammacv",
+      "name": "GammaCV",
+      "category": "web-computer-vision",
+      "baseline": "gammacv 0.5.3 repository baseline; pin exact commit and algorithm coverage",
+      "languages": [
+        "JavaScript",
+        "WebGL"
+      ],
+      "platforms": [
+        "browsers",
+        "WebGL"
+      ],
+      "priority": "candidate-low",
+      "families": [
+        "image processing graph execution",
+        "edge detection and filtering",
+        "histogram and normalization",
+        "HOG and feature extraction",
+        "color segmentation"
+      ],
+      "risks": [
+        "MIT; verify bundled shader and third-party asset provenance.",
+        "WebGL graph architecture is not equivalent to CrossJS's compute/provider contracts.",
+        "Benchmark selected kernels against pure JS, WASM SIMD and WebGPU before choosing providers."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/GammaCV",
+        "https://github.com/PeculiarVentures/GammaCV/blob/master/README.md",
+        "https://github.com/PeculiarVentures/GammaCV/blob/master/LICENSE.md"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
       ]
     },
     {
@@ -362,117 +455,71 @@
       ]
     },
     {
-      "id": "scikit-learn",
-      "name": "scikit-learn",
-      "category": "classical-machine-learning",
-      "baseline": "TBD",
+      "id": "java-jts",
+      "name": "JTS Topology Suite",
+      "category": "java-geospatial-geometry",
+      "baseline": "TBD: pin JTS release",
+      "languages": [
+        "Java"
+      ],
+      "platforms": [
+        "JVM"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "geometry model and factories",
+        "topological predicates and operations",
+        "precision model",
+        "spatial indexing",
+        "WKB/WKT/GeoJSON integration"
+      ],
+      "risks": [
+        "Use as a differential geometry/topology reference and Java service boundary, not a broad Java API clone",
+        "Precision and validity semantics need pinned-version fixtures"
+      ],
+      "sources": [
+        "https://locationtech.github.io/jts/"
+      ]
+    },
+    {
+      "id": "jax",
+      "name": "JAX",
+      "category": "python-accelerated-array-computing",
+      "baseline": "TBD: pin JAX/jaxlib and accelerator provider versions",
       "languages": [
         "Python"
       ],
       "platforms": [
-        "CPython",
-        "native extensions"
+        "CPU",
+        "CUDA",
+        "TPU",
+        "XLA"
       ],
       "priority": "candidate-medium",
       "status": "not-inventoried",
-      "existing_refs": [],
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
       "families": [
-        "estimators",
-        "fit/predict",
-        "transformers",
-        "pipelines",
-        "preprocessing",
-        "metrics",
-        "model selection",
-        "serialization"
+        "array and dtype semantics",
+        "jit compilation",
+        "automatic differentiation",
+        "vectorization and batching",
+        "parallelization/sharding",
+        "PRNG key semantics",
+        "device placement and synchronization"
       ],
       "risks": [
-        "Estimator conventions and validation matter"
-      ]
-    },
-    {
-      "id": "arquero",
-      "name": "Arquero",
-      "category": "javascript-tabular-data",
-      "baseline": "TBD",
-      "languages": [
-        "JavaScript"
+        "Tracing, compilation and transformation semantics differ from eager NumPy",
+        "Backend/device availability is environment-dependent",
+        "Focus on data/tensor interchange and selected workflows, not broad API parity"
       ],
-      "platforms": [
-        "browser",
-        "Node.js"
-      ],
-      "priority": "candidate-medium",
-      "status": "not-inventoried",
-      "existing_refs": [],
-      "families": [
-        "table",
-        "verbs",
-        "expressions",
-        "grouping",
-        "joins",
-        "columns",
-        "Arrow interop"
-      ],
-      "risks": [
-        "Functional transform semantics differ from pandas"
-      ]
-    },
-    {
-      "id": "vtk",
-      "name": "VTK",
-      "category": "scientific-visualization",
-      "baseline": "TBD",
-      "languages": [
-        "C++",
-        "Python"
-      ],
-      "platforms": [
-        "native",
-        "web/WASM"
-      ],
-      "priority": "candidate-medium",
-      "status": "not-inventoried",
-      "existing_refs": [],
-      "families": [
-        "datasets",
-        "mesh topology",
-        "filters",
-        "pipeline",
-        "rendering",
-        "volume visualization",
-        "IO"
-      ],
-      "risks": [
-        "Large scope; prioritize interoperable data and pipeline contracts"
-      ]
-    },
-    {
-      "id": "postgis",
-      "name": "PostGIS",
-      "category": "spatial-database",
-      "baseline": "TBD",
-      "languages": [
-        "SQL",
-        "C"
-      ],
-      "platforms": [
-        "PostgreSQL"
-      ],
-      "priority": "candidate-high",
-      "status": "not-inventoried",
-      "existing_refs": [],
-      "families": [
-        "geometry/geography",
-        "spatial predicates",
-        "measurements",
-        "indexes",
-        "raster",
-        "SQL operators",
-        "EWKB/WKB/GeoJSON"
-      ],
-      "risks": [
-        "Database semantics differ from in-memory API compatibility"
+      "sources": [
+        "https://docs.jax.dev/"
       ]
     },
     {
@@ -511,111 +558,134 @@
       ]
     },
     {
-      "id": "r-data-table",
-      "name": "data.table",
-      "category": "r-tabular-dataframe",
-      "baseline": "1.18.6.1 (CRAN listing accessed 2027-01-01)",
+      "id": "julia-tables",
+      "name": "Tables.jl",
+      "category": "julia-tabular-interoperability",
+      "baseline": "TBD: pin Tables.jl release",
       "languages": [
-        "R"
+        "Julia"
       ],
       "platforms": [
-        "R runtime",
-        "native C"
+        "Julia runtime",
+        "Arrow.jl"
       ],
       "priority": "candidate-medium",
       "status": "not-inventoried",
-      "existing_refs": [],
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
       "families": [
-        "data.table and data.frame compatibility",
-        "by/grouped aggregation",
-        "keyed and ordered joins",
-        "reference semantics and in-place updates",
-        "secondary indices",
-        "fread/fwrite",
-        "list columns",
-        "NA and type coercion"
+        "table/column access protocol",
+        "row and column table representations",
+        "schema and metadata",
+        "DataFrames.jl interoperability",
+        "Arrow interchange"
       ],
       "risks": [
-        "R copy-on-modify and reference mutation semantics must be modelled explicitly",
-        "High-performance native implementation is not a requirement to reproduce internals"
+        "Treat as a language-neutral table interoperability reference, not a JavaScript API clone",
+        "Julia iteration and type behavior need explicit bridge contracts"
       ],
       "sources": [
-        "https://cran.r-project.org/web/packages/data.table/index.html",
-        "https://r-datatable.com/"
+        "https://tables.juliadata.org/",
+        "https://arrow.apache.org/julia/"
       ]
     },
     {
-      "id": "r-sf",
-      "name": "sf",
-      "category": "r-geospatial-vector",
-      "baseline": "1.1-4 (CRAN listing accessed 2027-01-01)",
+      "id": "keras",
+      "name": "Keras",
+      "category": "python-neural-network-api",
+      "baseline": "TBD: pin Keras release and backend configuration",
       "languages": [
-        "R"
+        "Python"
       ],
       "platforms": [
-        "R runtime",
-        "GDAL",
-        "GEOS",
-        "PROJ",
-        "s2"
+        "JAX",
+        "TensorFlow",
+        "PyTorch"
       ],
       "priority": "candidate-medium",
       "status": "not-inventoried",
-      "existing_refs": [],
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
       "families": [
-        "sf/sfc/sfg public classes and geometry list columns",
-        "simple-features geometry types and dimensions",
-        "CRS metadata and transformations",
-        "GEOS planar operations",
-        "s2 ellipsoidal operations",
-        "GDAL vector IO",
-        "WKB/WKT serialization",
-        "spatial joins and predicates"
+        "model/layer construction",
+        "compile/fit/evaluate/predict workflows",
+        "serialization and model interchange",
+        "preprocessing layers",
+        "backend and device boundaries"
       ],
       "risks": [
-        "R S3/S4 dispatch and list-column conventions are language-specific",
-        "GEOS planar versus s2 geodetic behavior must not be conflated"
+        "Keras API behavior depends on selected backend and release",
+        "Prioritize model interchange, preprocessing and inference before training API emulation",
+        "Do not conflate Keras with TensorFlow's lower-level runtime"
       ],
       "sources": [
-        "https://r-spatial.github.io/sf/",
-        "https://cran.r-project.org/web/packages/sf/"
+        "https://keras.io/api/",
+        "https://keras.io/guides/"
       ]
     },
     {
-      "id": "r-terra",
-      "name": "terra",
-      "category": "r-geospatial-raster-vector",
-      "baseline": "1.9-67 (CRAN listing accessed 2027-01-01)",
+      "id": "maplibre-gl-js",
+      "name": "MapLibre GL JS",
+      "category": "web-mapping-rendering",
+      "baseline": "TBD",
       "languages": [
-        "R",
-        "C++"
+        "TypeScript"
       ],
       "platforms": [
-        "R runtime",
-        "GDAL",
-        "GEOS",
-        "PROJ"
+        "browser"
       ],
       "priority": "candidate-medium",
       "status": "not-inventoried",
       "existing_refs": [],
       "families": [
-        "SpatRaster and SpatVector",
-        "raster/vector IO and metadata",
-        "cell extraction and replacement",
-        "raster algebra and focal operations",
-        "zonal/global/local analysis",
-        "resampling and reprojection",
-        "large-file and chunked processing",
-        "model prediction and interpolation"
+        "Map lifecycle",
+        "style specification",
+        "sources/layers",
+        "camera",
+        "events",
+        "expressions",
+        "vector tiles",
+        "rendering"
       ],
       "risks": [
-        "Raster block processing and external-file lifetimes are observable workflow concerns",
-        "Native dependencies and licensing need target-specific review"
+        "Rendering backend and style-spec compatibility need separate boundaries"
+      ]
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "numerical-array",
+      "baseline": "TBD: pin stable release",
+      "languages": [
+        "Python"
       ],
-      "sources": [
-        "https://rspatial.github.io/terra/",
-        "https://cran.r-project.org/web/packages/terra/"
+      "platforms": [
+        "CPython",
+        "native numerical libraries"
+      ],
+      "priority": "candidate-high",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "array construction",
+        "shape/dimensions",
+        "dtype/casting",
+        "indexing/slicing",
+        "views/copies",
+        "broadcasting",
+        "ufuncs/reductions",
+        "linear algebra",
+        "random",
+        "FFT",
+        "errors/warnings"
+      ],
+      "risks": [
+        "Behavior varies by release and dtype",
+        "Python buffer/object semantics require explicit bridge boundaries"
       ]
     },
     {
@@ -699,6 +769,1277 @@
         "https://onnxruntime.ai/docs/",
         "https://onnxruntime.ai/docs/execution-providers/",
         "https://onnxruntime.ai/docs/reference/high-level-design.html"
+      ]
+    },
+    {
+      "id": "openlayers",
+      "name": "OpenLayers",
+      "category": "web-mapping",
+      "baseline": "TBD",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "platforms": [
+        "browser"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "Map/View",
+        "Layer/Source",
+        "Projection",
+        "Feature/Geometry",
+        "formats",
+        "interactions",
+        "controls",
+        "renderers"
+      ],
+      "risks": [
+        "Broad mature API; scope should be workflow weighted"
+      ]
+    },
+    {
+      "id": "pandas",
+      "name": "pandas",
+      "category": "tabular-dataframe",
+      "baseline": "TBD",
+      "languages": [
+        "Python"
+      ],
+      "platforms": [
+        "CPython"
+      ],
+      "priority": "candidate-high",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "Series",
+        "DataFrame",
+        "Index",
+        "alignment",
+        "duplicate labels",
+        "nullable dtypes",
+        "groupby",
+        "joins",
+        "reshape",
+        "time series",
+        "IO"
+      ],
+      "risks": [
+        "Index alignment is semantic, not storage detail",
+        "Missing-value behavior varies by operation"
+      ]
+    },
+    {
+      "id": "peculiar-acme",
+      "name": "Peculiar ACME TypeScript monorepo",
+      "category": "acme-certificate-lifecycle-protocol",
+      "baseline": "acme-ts 2.0.0 repository baseline; pin exact commit and RFC 8555 profiles",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "HTTP services"
+      ],
+      "priority": "candidate-low",
+      "families": [
+        "ACME client workflow",
+        "ACME server protocol objects",
+        "account and order lifecycle",
+        "challenge validation",
+        "certificate issuance and revocation",
+        "data repository adapters"
+      ],
+      "risks": [
+        "AGPL-3.0; no source reuse without explicit licensing decision.",
+        "Server framework, DynamoDB and persistence adapters are not CrossJS core responsibilities.",
+        "Prioritize RFC behavior and client interoperability; server implementation is a separate product scope."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/acme-ts",
+        "https://github.com/PeculiarVentures/acme-ts/blob/master/README.md",
+        "https://github.com/PeculiarVentures/acme-ts/blob/master/LICENSE"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "peculiar-attestation",
+      "name": "Peculiar attestation libraries",
+      "category": "hardware-key-attestation",
+      "baseline": "attestation monorepo v3.0.0; pin exact commit and provider-specific attestation profiles",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "PKCS#11",
+        "HSMs",
+        "YubiKey"
+      ],
+      "priority": "candidate-low",
+      "families": [
+        "attestation provider interfaces",
+        "HSM key attestation parsing",
+        "Yubico PIV attestation",
+        "attestation certificate chain verification",
+        "evidence extraction and result types"
+      ],
+      "risks": [
+        "MIT repository license; verify every package and trust-root dataset.",
+        "Vendor-specific claims and evidence must remain separate from generic certificate parsing.",
+        "A valid chain alone does not establish that an attestation claim is trustworthy or policy-compliant."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/attestation",
+        "https://github.com/PeculiarVentures/attestation/blob/main/README.md"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "peculiar-cef",
+      "name": "CEF encrypted file container format",
+      "category": "encrypted-file-interchange",
+      "baseline": "CEF repository main baseline; pin exact spec revision and test vectors before conformance",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browsers",
+        "WebCrypto"
+      ],
+      "priority": "candidate-low",
+      "families": [
+        "COSE encrypted and signed structures",
+        "CBOR serialization",
+        "multiple recipients",
+        "encrypted manifest and metadata privacy",
+        "AES-GCM payload protection",
+        "PQC algorithm agility"
+      ],
+      "risks": [
+        "BSD-3-Clause; review specification and implementation separately.",
+        "Cryptographic composition, nonce management, recipient handling and metadata leakage require independent security review.",
+        "Do not treat a format README or demo as a finalized normative specification."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/cef",
+        "https://github.com/PeculiarVentures/cef/blob/main/README.md",
+        "https://github.com/PeculiarVentures/cef/blob/main/LICENSE"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "peculiar-crypto-provider",
+      "name": "Peculiar WebCrypto implementations and compatibility tools",
+      "category": "webcrypto-provider-compatibility",
+      "baseline": "@peculiar/webcrypto current repository baseline; webcrypto-core v2 and legacy webcrypto-liner/node-webcrypto-ossl separately tracked",
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "C++"
+      ],
+      "platforms": [
+        "Node.js",
+        "browsers",
+        "native providers"
+      ],
+      "priority": "candidate-medium",
+      "families": [
+        "WebCrypto Crypto and SubtleCrypto behavior",
+        "algorithm capability matrices",
+        "key import/export semantics",
+        "provider input validation",
+        "Node native crypto integration",
+        "legacy browser compatibility"
+      ],
+      "risks": [
+        "@peculiar/webcrypto README labels it research/experimentation and calls for further security review.",
+        "webcrypto-liner is historical; node-webcrypto-ossl is archived/deprecated.",
+        "asmcrypto.js is MIT but last updated in 2020 and custom RNG was removed; do not use as default crypto provider.",
+        "WebCrypto API compatibility does not mean every algorithm is supported identically across providers."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/webcrypto",
+        "https://github.com/PeculiarVentures/webcrypto-core",
+        "https://github.com/PeculiarVentures/webcrypto-liner",
+        "https://github.com/PeculiarVentures/asmcrypto.js"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "peculiar-json-schema",
+      "name": "@peculiar/json-schema",
+      "category": "json-schema-validation-and-serialization",
+      "baseline": "@peculiar/json-schema 3.0.0; pin exact commit and behavior baseline",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "ESM",
+        "bundlers"
+      ],
+      "priority": "candidate-medium",
+      "families": [
+        "decorator-driven class schema declarations",
+        "JSON parsing into typed objects",
+        "serialization from typed objects",
+        "property naming and conversion",
+        "validation and descriptive errors"
+      ],
+      "risks": [
+        "MIT license; preserve notices and audit dependencies.",
+        "Its decorator/class API is not the JSON Schema standard; prioritize standard dialect semantics separately.",
+        "Legacy TypeScript decorators and modern ESM engine requirements may constrain consumers."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/json-schema",
+        "https://github.com/PeculiarVentures/json-schema/blob/master/README.md",
+        "https://github.com/PeculiarVentures/json-schema/blob/master/LICENSE"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "peculiar-pdf",
+      "name": "Peculiar PDF monorepo (@peculiar/pdf-*)",
+      "category": "pdf-document-format-and-signing",
+      "baseline": "@peculiar/pdf-* 2.0.1 repository baseline; pin exact commit and package-level API scope",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browsers via bundler",
+        "WebCrypto"
+      ],
+      "priority": "candidate-high",
+      "families": [
+        "PDF object model and parsing",
+        "document creation and editing",
+        "incremental updates and cross-reference tables",
+        "forms and JSON form data",
+        "font embedding and text rendering integration",
+        "PDF repair and validation",
+        "PDF signing and encryption"
+      ],
+      "risks": [
+        "Repository license is AGPL-3.0; do not copy source without explicit legal and product licensing decision.",
+        "Large format scope; parsing, rendering, editing, repair and signatures are distinct capabilities and milestones.",
+        "Depends on PKI/ASN.1/font/crypto components; audit transitive JS dependencies and avoid semantic duplication.",
+        "Browser support requires bundling and explicit memory/resource limits for untrusted PDFs."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/pdf",
+        "https://github.com/PeculiarVentures/pdf/blob/main/README.md",
+        "https://github.com/PeculiarVentures/pdf/blob/main/LICENSE"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "peculiar-ssh",
+      "name": "@peculiar/ssh",
+      "category": "ssh-key-and-certificate-format",
+      "baseline": "@peculiar/ssh 3.0.0; pin exact commit and algorithm matrix",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browsers",
+        "WebCrypto"
+      ],
+      "priority": "candidate-low",
+      "families": [
+        "SSH public/private key parsing and serialization",
+        "SPKI/PKCS8 conversion",
+        "SSH signature creation and verification",
+        "SSH certificate encoding and parsing",
+        "algorithm registry"
+      ],
+      "risks": [
+        "MIT; audit @peculiar/utils and all transitive dependencies.",
+        "Keep SSH wire formats separate from crypto provider implementation and algorithm availability.",
+        "SSH certificate semantics and OpenSSH extensions need explicit compatibility fixtures."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/ssh",
+        "https://github.com/PeculiarVentures/ssh/blob/main/README.md"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "peculiar-x509",
+      "name": "@peculiar/x509",
+      "category": "x509-certificate-and-trust",
+      "baseline": "@peculiar/x509 3.1.1; pin exact commit and trust-validation profile",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browsers",
+        "WebCrypto"
+      ],
+      "priority": "candidate-medium",
+      "families": [
+        "X.509 certificate parsing and generation",
+        "PKCS#10 CSR parsing and generation",
+        "CRL parsing and validation",
+        "certificate chain validation",
+        "public-key and extension handling"
+      ],
+      "risks": [
+        "MIT; preserve notices and audit @peculiar ASN.1 packages and runtime identity constraints.",
+        "Separate parsing, signature verification, path building, trust anchors and revocation policy.",
+        "Current package uses @peculiar ASN.1 schema packages and @peculiar/utils; do not create duplicate incompatible ASN.1 object identities."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/x509",
+        "https://github.com/PeculiarVentures/x509/blob/master/README.md"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "pkcs11-ecosystem",
+      "name": "Peculiar PKCS#11 / Graphene / Fortify ecosystem",
+      "category": "hardware-crypto-provider",
+      "baseline": "PKCS#11 2.40 references; pin each provider and device firmware/driver matrix",
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "C++"
+      ],
+      "platforms": [
+        "Node.js native addons",
+        "Windows",
+        "macOS",
+        "Linux",
+        "HSMs",
+        "smart cards",
+        "local Fortify service"
+      ],
+      "priority": "candidate-medium",
+      "families": [
+        "PKCS#11 slots, sessions and object handles",
+        "key generation/signing/decryption provider operations",
+        "hardware-backed key and certificate storage",
+        "local certificate-store access",
+        "Fortify localhost service integration",
+        "provider capability and device discovery"
+      ],
+      "risks": [
+        "Hardware and OS integrations require native libraries, drivers, PC/SC or a local service; no pure browser/WASM equivalent for direct device access.",
+        "pkcs11js and webcrypto-local use native C++/Node addons; Graphene is a wrapper over PKCS#11 modules.",
+        "Some Peculiar provider READMEs warn that implementations are research/experimentation and need further security review.",
+        "Keep provider-specific handles, PIN/login, session lifetime and user consent explicit; never silently export hardware keys."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/pkcs11js",
+        "https://github.com/PeculiarVentures/graphene",
+        "https://github.com/PeculiarVentures/node-webcrypto-p11",
+        "https://github.com/PeculiarVentures/webcrypto-local",
+        "https://github.com/PeculiarVentures/fortify-releases"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "pkijs",
+      "name": "PKI.js (pkijs)",
+      "category": "pki-cryptographic-formats",
+      "baseline": "pkijs 4.1.0; pin exact upstream commit and selected RFC workflows",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browsers",
+        "WebCrypto"
+      ],
+      "priority": "candidate-medium",
+      "families": [
+        "X.509 certificate structures",
+        "PKCS#10 certificate requests",
+        "CMS signed and enveloped data",
+        "OCSP request/response",
+        "Time-Stamp Protocol",
+        "PKI message parsing and serialization"
+      ],
+      "risks": [
+        "BSD-3-Clause; source reuse requires dependency audit and attribution.",
+        "Current package depends on @noble/hashes, @peculiar/utils and bytestreamjs and peers on asn1js; CrossJS must internalize used JS dependencies.",
+        "Cryptographic operations must use CrossJS crypto provider contracts; no bespoke crypto implementation implied.",
+        "Trust policy and certificate-path validation must be explicit, not inferred from successful ASN.1 parsing."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/PKI.js",
+        "https://github.com/PeculiarVentures/PKI.js/blob/master/README.md",
+        "https://github.com/PeculiarVentures/PKI.js/blob/master/LICENSE"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "polars",
+      "name": "Polars",
+      "category": "tabular-query",
+      "baseline": "TBD",
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "platforms": [
+        "native",
+        "Python"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "Series/DataFrame",
+        "lazy query",
+        "expressions",
+        "columnar execution",
+        "streaming",
+        "null semantics",
+        "joins",
+        "grouping",
+        "IO"
+      ],
+      "risks": [
+        "Lazy execution differs from eager pandas"
+      ]
+    },
+    {
+      "id": "postgis",
+      "name": "PostGIS",
+      "category": "spatial-database",
+      "baseline": "TBD",
+      "languages": [
+        "SQL",
+        "C"
+      ],
+      "platforms": [
+        "PostgreSQL"
+      ],
+      "priority": "candidate-high",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "geometry/geography",
+        "spatial predicates",
+        "measurements",
+        "indexes",
+        "raster",
+        "SQL operators",
+        "EWKB/WKB/GeoJSON"
+      ],
+      "risks": [
+        "Database semantics differ from in-memory API compatibility"
+      ]
+    },
+    {
+      "id": "pvtsutils",
+      "name": "Peculiar Ventures TypeScript Utilities (@peculiar/utils; formerly pvtsutils)",
+      "category": "javascript-utility-primitives",
+      "baseline": "@peculiar/utils 4.2.0 (repository master; formerly pvtsutils; pin exact commit and API baseline before conformance)",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "ESM",
+        "TypeScript",
+        "bundlers (verify browser support separately)"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "byte-sequence search, comparison, concatenation and slicing helpers",
+        "base64 and base64url codecs",
+        "hex encoding, parsing, formatting and normalization",
+        "UTF-8, UTF-16 and binary text conversion helpers",
+        "signed and unsigned integer byte codecs, including BigInt-safe decode",
+        "extensible converter registry and encode/decode/transcode workflows",
+        "generic PEM formatting and parsing helpers",
+        "legacy pvtsutils/Convert compatibility facade"
+      ],
+      "risks": [
+        "The repository/package has evolved from pvtsutils to @peculiar/utils; v4.2.0 is ESM-only and requires Node.js ^20.19.0 or >=22.12.0, so legacy package identity and CJS expectations must be treated separately.",
+        "MIT licensing permits reuse with required copyright/license preservation, but every source file and dependency must still be reviewed before internalization.",
+        "Byte and encoding helpers may fit shared/foundation; converter and PEM format semantics may fit interoperability. Do not copy the whole package into one layer or let its API dictate CrossJS internal contracts.",
+        "Integer codecs must preserve safe-number versus BigInt behavior, endianness, signed two's-complement and width rules; test edge cases before reuse.",
+        "Confirm browser/runtime assumptions, TextEncoder/TextDecoder dependencies, package export behavior and TypeScript declaration compatibility before selecting code for direct porting."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/pvtsutils",
+        "https://github.com/PeculiarVentures/pvtsutils/blob/master/README.md",
+        "https://github.com/PeculiarVentures/pvtsutils/blob/master/LICENSE"
+      ]
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "machine-learning-framework",
+      "baseline": "TBD",
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "accelerators"
+      ],
+      "priority": "candidate-high",
+      "status": "interoperability-planned",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "tensor metadata",
+        "dtype/device",
+        "strides/storage offset",
+        "views/aliasing",
+        "operator semantics",
+        "autograd boundaries",
+        "serialization",
+        "stream/synchronization"
+      ],
+      "risks": [
+        "Full framework parity requires separate decision",
+        "Device transfer and stream semantics are nontrivial"
+      ]
+    },
+    {
+      "id": "r-data-table",
+      "name": "data.table",
+      "category": "r-tabular-dataframe",
+      "baseline": "1.18.6.1 (CRAN listing accessed 2027-01-01)",
+      "languages": [
+        "R"
+      ],
+      "platforms": [
+        "R runtime",
+        "native C"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "data.table and data.frame compatibility",
+        "by/grouped aggregation",
+        "keyed and ordered joins",
+        "reference semantics and in-place updates",
+        "secondary indices",
+        "fread/fwrite",
+        "list columns",
+        "NA and type coercion"
+      ],
+      "risks": [
+        "R copy-on-modify and reference mutation semantics must be modelled explicitly",
+        "High-performance native implementation is not a requirement to reproduce internals"
+      ],
+      "sources": [
+        "https://cran.r-project.org/web/packages/data.table/index.html",
+        "https://r-datatable.com/"
+      ]
+    },
+    {
+      "id": "r-sf",
+      "name": "sf",
+      "category": "r-geospatial-vector",
+      "baseline": "1.1-4 (CRAN listing accessed 2027-01-01)",
+      "languages": [
+        "R"
+      ],
+      "platforms": [
+        "R runtime",
+        "GDAL",
+        "GEOS",
+        "PROJ",
+        "s2"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "sf/sfc/sfg public classes and geometry list columns",
+        "simple-features geometry types and dimensions",
+        "CRS metadata and transformations",
+        "GEOS planar operations",
+        "s2 ellipsoidal operations",
+        "GDAL vector IO",
+        "WKB/WKT serialization",
+        "spatial joins and predicates"
+      ],
+      "risks": [
+        "R S3/S4 dispatch and list-column conventions are language-specific",
+        "GEOS planar versus s2 geodetic behavior must not be conflated"
+      ],
+      "sources": [
+        "https://r-spatial.github.io/sf/",
+        "https://cran.r-project.org/web/packages/sf/"
+      ]
+    },
+    {
+      "id": "r-stars",
+      "name": "stars",
+      "category": "r-spatiotemporal-arrays",
+      "baseline": "TBD: pin stars and sf versions",
+      "languages": [
+        "R",
+        "C"
+      ],
+      "platforms": [
+        "R runtime",
+        "GDAL",
+        "PROJ"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "stars array model",
+        "dimensions and coordinate metadata",
+        "spatiotemporal raster workflows",
+        "subsetting and aggregation",
+        "GDAL-backed IO",
+        "sf interoperability"
+      ],
+      "risks": [
+        "Labeled spatiotemporal array semantics differ from simple raster and ndarray models",
+        "Native dependency versions and dimension metadata must be pinned",
+        "Prefer format and workflow interoperability over R API emulation"
+      ],
+      "sources": [
+        "https://r-spatial.github.io/stars/"
+      ]
+    },
+    {
+      "id": "r-terra",
+      "name": "terra",
+      "category": "r-geospatial-raster-vector",
+      "baseline": "1.9-67 (CRAN listing accessed 2027-01-01)",
+      "languages": [
+        "R",
+        "C++"
+      ],
+      "platforms": [
+        "R runtime",
+        "GDAL",
+        "GEOS",
+        "PROJ"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "SpatRaster and SpatVector",
+        "raster/vector IO and metadata",
+        "cell extraction and replacement",
+        "raster algebra and focal operations",
+        "zonal/global/local analysis",
+        "resampling and reprojection",
+        "large-file and chunked processing",
+        "model prediction and interpolation"
+      ],
+      "risks": [
+        "Raster block processing and external-file lifetimes are observable workflow concerns",
+        "Native dependencies and licensing need target-specific review"
+      ],
+      "sources": [
+        "https://rspatial.github.io/terra/",
+        "https://cran.r-project.org/web/packages/terra/"
+      ]
+    },
+    {
+      "id": "rapidsai-node",
+      "name": "RAPIDS.ai Node (node-rapids)",
+      "category": "gpu-accelerated-data-science-ecosystem",
+      "baseline": "node-rapids 26.4.0 / RAPIDS 26.04.00 repository baseline; pin exact commit and CUDA/RAPIDS matrix before conformance",
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "C++",
+        "CUDA"
+      ],
+      "platforms": [
+        "Node.js",
+        "Electron",
+        "Linux",
+        "WSL2",
+        "NVIDIA CUDA GPUs"
+      ],
+      "priority": "candidate-high",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "RMM device memory management and resource ownership",
+        "cuDF Series/DataFrame and columnar GPU operations",
+        "cuML machine-learning workflows",
+        "cuGraph graph analytics",
+        "cuSpatial geospatial operations",
+        "CUDA runtime and device capability integration",
+        "WebGL/OpenGL visualization bindings and deck.gl workflows",
+        "GPU/CPU data interchange and host/device transfer semantics"
+      ],
+      "risks": [
+        "The repository is a TypeScript/JavaScript binding layer over substantial C++/CUDA native libraries; it is not a pure-JavaScript implementation and does not provide portable CPU/browser parity.",
+        "README documents Linux and WSL2 support and native N-API integration; pre-packaged builds are distributed through Docker images, so binary/toolkit/runtime distribution is a major constraint.",
+        "Only a subset of upstream cuDF/cuGraph/cuML/cuSpatial APIs is bound; use BINDINGS.md and pinned source as the observable scope baseline rather than assuming full upstream parity.",
+        "Directly reusable TypeScript/JavaScript binding and orchestration code must be audited for dependencies, generated code, native ABI assumptions and license notices; C++/CUDA implementations are provider/reference material, not portable JS ports.",
+        "Separate CrossJS-owned array/table/tensor/geometry semantics from RAPIDS-specific GPU execution, device memory, stream and allocator behavior; do not make NVIDIA CUDA a mandatory CrossJS runtime."
+      ],
+      "sources": [
+        "https://github.com/rapidsai/node",
+        "https://github.com/rapidsai/node/blob/main/BINDINGS.md",
+        "https://github.com/rapidsai/node/blob/main/USAGE.md"
+      ]
+    },
+    {
+      "id": "rasterio",
+      "name": "Rasterio",
+      "category": "python-raster-io",
+      "baseline": "TBD: pin Rasterio and GDAL versions",
+      "languages": [
+        "Python",
+        "C",
+        "C++"
+      ],
+      "platforms": [
+        "CPython",
+        "GDAL",
+        "PROJ"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "dataset open/close and resource lifetime",
+        "band and windowed reads/writes",
+        "affine transforms and CRS metadata",
+        "masks, nodata and validity",
+        "resampling and reprojection",
+        "block/chunk IO",
+        "raster drivers and metadata"
+      ],
+      "risks": [
+        "GDAL build and driver availability affect behavior",
+        "Windowing, masks, nodata and resource lifetime must be tested separately",
+        "Avoid silently inferring CRS or converting nodata to null"
+      ],
+      "sources": [
+        "https://rasterio.readthedocs.io/en/stable/",
+        "https://gdal.org/"
+      ]
+    },
+    {
+      "id": "rust-geo",
+      "name": "geo and geo-types",
+      "category": "rust-geospatial-geometry",
+      "baseline": "TBD: pin geo and geo-types crate releases",
+      "languages": [
+        "Rust"
+      ],
+      "platforms": [
+        "native",
+        "WASM"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "geometry data model",
+        "geometric algorithms",
+        "coordinate and bounding primitives",
+        "GeoJSON/GeoArrow interchange",
+        "WASM/native provider boundary"
+      ],
+      "risks": [
+        "Rust ownership and trait semantics are not direct JS API compatibility targets",
+        "Prioritize geometry contracts and interchange over language API cloning"
+      ],
+      "sources": [
+        "https://docs.rs/geo/latest/geo/",
+        "https://docs.rs/geo-types/latest/geo_types/"
+      ]
+    },
+    {
+      "id": "rust-ndarray",
+      "name": "ndarray",
+      "category": "rust-numerical-array",
+      "baseline": "TBD: pin ndarray crate release",
+      "languages": [
+        "Rust"
+      ],
+      "platforms": [
+        "native",
+        "WASM"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "array shape and layout",
+        "views and slicing",
+        "iteration and broadcasting",
+        "matrix operations",
+        "ndarray/Arrow interchange"
+      ],
+      "risks": [
+        "Rust ownership, borrowing and lifetimes do not map directly to JavaScript API behavior",
+        "Treat as a layout/interoperability and provider reference, not a Rust facade clone"
+      ],
+      "sources": [
+        "https://docs.rs/ndarray/latest/ndarray/"
+      ]
+    },
+    {
+      "id": "scikit-learn",
+      "name": "scikit-learn",
+      "category": "classical-machine-learning",
+      "baseline": "TBD",
+      "languages": [
+        "Python"
+      ],
+      "platforms": [
+        "CPython",
+        "native extensions"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "estimators",
+        "fit/predict",
+        "transformers",
+        "pipelines",
+        "preprocessing",
+        "metrics",
+        "model selection",
+        "serialization"
+      ],
+      "risks": [
+        "Estimator conventions and validation matter"
+      ]
+    },
+    {
+      "id": "scipy",
+      "name": "SciPy",
+      "category": "python-scientific-algorithms",
+      "baseline": "TBD: pin SciPy and NumPy releases per selected submodule fixture suite",
+      "languages": [
+        "Python",
+        "C",
+        "C++",
+        "Fortran"
+      ],
+      "platforms": [
+        "CPython",
+        "NumPy",
+        "native numerical libraries"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "scipy.spatial",
+        "scipy.sparse",
+        "scipy.signal",
+        "scipy.fft",
+        "scipy.interpolate",
+        "scipy.stats"
+      ],
+      "risks": [
+        "A suite-wide parity claim is explicitly out of scope; each submodule requires its own workflow inventory and conformance fixtures",
+        "Numerical results may depend on dtype, backend, algorithm choice and tolerance",
+        "Start with GIS/ML-relevant workflows and differential tests against pinned releases"
+      ],
+      "sources": [
+        "https://docs.scipy.org/doc/scipy/",
+        "https://numpy.org/doc/stable/"
+      ]
+    },
+    {
+      "id": "shapely",
+      "name": "Shapely",
+      "category": "python-geometry",
+      "baseline": "TBD: pin Shapely and GEOS versions",
+      "languages": [
+        "Python",
+        "C"
+      ],
+      "platforms": [
+        "CPython",
+        "GEOS"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "geometry construction and type model",
+        "topological predicates",
+        "set-theoretic operations",
+        "measurement and distance",
+        "precision and validity",
+        "STRtree spatial indexing",
+        "WKB/WKT/GeoJSON IO"
+      ],
+      "risks": [
+        "GEOS version and precision behavior are observable compatibility inputs",
+        "Do not infer CRS or conflate planar geometry with geodesic operations",
+        "Use GEOS as differential/provider reference without copying its internal architecture"
+      ],
+      "sources": [
+        "https://shapely.readthedocs.io/en/stable/",
+        "https://libgeos.org/"
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "category": "machine-learning-framework",
+      "baseline": "TBD: pin TensorFlow release and supported runtime/provider matrix",
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "platforms": [
+        "CPU",
+        "GPU",
+        "TPU",
+        "browser via TensorFlow.js"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "tensor metadata and dtype/device",
+        "model input/output and serialization",
+        "selected inference workflows",
+        "preprocessing and data pipelines",
+        "execution/provider capability boundaries",
+        "graph and eager execution distinctions"
+      ],
+      "risks": [
+        "TensorFlow and TensorFlow.js are separate products and API surfaces",
+        "Full training-framework parity is not implied by tensor/model interoperability",
+        "Native provider and device behavior must remain explicit"
+      ],
+      "sources": [
+        "https://www.tensorflow.org/api_docs",
+        "https://www.tensorflow.org/js"
+      ]
+    },
+    {
+      "id": "transformers-js",
+      "name": "Transformers.js",
+      "category": "javascript-ml-inference",
+      "baseline": "TBD",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "platforms": [
+        "browser",
+        "Node.js",
+        "WebGPU"
+      ],
+      "priority": "candidate-high",
+      "status": "partial-interoperability-baseline",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ],
+      "families": [
+        "tensor IO",
+        "tokenizer boundaries",
+        "model IO",
+        "inference integration",
+        "CPU/GPU residency"
+      ],
+      "risks": [
+        "Adapter is not model-zoo/API clone scope",
+        "Optional runtime and accelerator support vary"
+      ]
+    },
+    {
+      "id": "turf-js",
+      "name": "Turf.js",
+      "category": "javascript-geospatial-analysis",
+      "baseline": "TBD: pin Turf.js release",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browser"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "GeoJSON feature model",
+        "measurement and distance",
+        "bearing and destination",
+        "predicates and boolean operations",
+        "buffer and geometric transformations",
+        "units and spherical assumptions"
+      ],
+      "risks": [
+        "Coordinate order, units and spherical/planar assumptions must be explicit",
+        "Do not conflate Turf functions with GEOS/Shapely topology or CRS-aware GIS engines"
+      ],
+      "sources": [
+        "https://turfjs.org/"
+      ]
+    },
+    {
+      "id": "vtk",
+      "name": "VTK",
+      "category": "scientific-visualization",
+      "baseline": "TBD",
+      "languages": [
+        "C++",
+        "Python"
+      ],
+      "platforms": [
+        "native",
+        "web/WASM"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [],
+      "families": [
+        "datasets",
+        "mesh topology",
+        "filters",
+        "pipeline",
+        "rendering",
+        "volume visualization",
+        "IO"
+      ],
+      "risks": [
+        "Large scope; prioritize interoperable data and pipeline contracts"
+      ]
+    },
+    {
+      "id": "xarray",
+      "name": "xarray",
+      "category": "python-labeled-multidimensional-data",
+      "baseline": "TBD: pin xarray, NumPy and optional backend versions",
+      "languages": [
+        "Python"
+      ],
+      "platforms": [
+        "CPython",
+        "NumPy",
+        "Dask",
+        "Zarr",
+        "NetCDF"
+      ],
+      "priority": "candidate-medium",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/ecosystem-landscape.json"
+      ],
+      "families": [
+        "DataArray and Dataset",
+        "named dimensions and coordinates",
+        "alignment and broadcasting",
+        "indexes and coordinate transforms",
+        "groupby and resampling",
+        "lazy/chunked execution",
+        "NetCDF/Zarr/CF metadata IO"
+      ],
+      "risks": [
+        "Labeled dimensions and coordinate alignment are semantic, not just ndarray shape",
+        "Lazy execution and chunk layout must not be claimed from eager arrays",
+        "Prioritize earth-observation, climate and multidimensional GIS workflows"
+      ],
+      "sources": [
+        "https://docs.xarray.dev/en/stable/",
+        "https://zarr.dev/",
+        "https://www.unidata.ucar.edu/software/netcdf/"
+      ]
+    },
+    {
+      "id": "xmldsigjs",
+      "name": "XMLDSIGjs / XAdESjs monorepo",
+      "category": "xml-digital-signatures",
+      "baseline": "xmldsigjs monorepo 3.2.0; pin exact commit and selected XMLDSIG/XAdES profiles",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browsers",
+        "WebCrypto"
+      ],
+      "priority": "candidate-low",
+      "families": [
+        "XML core and schema mapping",
+        "XML canonicalization",
+        "XML Digital Signature parsing and generation",
+        "signature transforms and references",
+        "XAdES signature profiles"
+      ],
+      "risks": [
+        "MIT; audit XML parser dependencies and browser/Node differences.",
+        "XML signature wrapping, external references, canonicalization and XXE are high-risk; strict policies and security tests required.",
+        "xadesjs and xml-core standalone repositories are archived and merged here; avoid duplicate legacy profiles."
+      ],
+      "sources": [
+        "https://github.com/PeculiarVentures/xmldsigjs",
+        "https://github.com/PeculiarVentures/xmldsigjs/blob/master/README.md"
+      ],
+      "status": "not-inventoried",
+      "existing_refs": [
+        "conformance/interoperability-ecosystems.json"
+      ]
+    },
+    {
+      "id": "matter-js",
+      "name": "Matter.js",
+      "category": "javascript-2d-rigid-body-physics",
+      "baseline": "Matter.js 0.20.0 package baseline; pin exact upstream commit and test vectors before conformance",
+      "languages": [
+        "JavaScript"
+      ],
+      "platforms": [
+        "Node.js",
+        "browsers"
+      ],
+      "priority": "candidate-high",
+      "status": "not-inventoried",
+      "existing_refs": [
+        "docs/PHYSICS-ARCHITECTURE-RESEARCH.md"
+      ],
+      "families": [
+        "2D rigid bodies and compound bodies",
+        "convex/concave polygon geometry and hulls",
+        "broad/mid/narrow-phase collision detection",
+        "contact resolution, friction, restitution and stacking",
+        "constraints and joints",
+        "gravity, sleeping, static bodies and time scaling",
+        "raycasting and region queries",
+        "world composition and simulation events"
+      ],
+      "risks": [
+        "MIT; preserve notices if source is reused, but prefer independent implementation and no production external JS dependency.",
+        "2D rigid-body engine, not a general multiphysics, fluid, continuum, FEM or 3D engine.",
+        "Rendering, DOM input, runner timing and physics core must be evaluated separately.",
+        "Numerical stability and determinism require workload-specific tests; do not infer them from demos."
+      ],
+      "sources": [
+        "https://github.com/liabru/matter-js",
+        "https://github.com/liabru/matter-js/blob/master/README.md",
+        "https://github.com/liabru/matter-js/blob/master/package.json",
+        "https://github.com/liabru/matter-js/blob/master/LICENSE"
+      ]
+    },
+    {
+      "id": "physics-simulation-engine",
+      "name": "Physics Simulation Engine (pSEngine)",
+      "category": "javascript-educational-physics-simulation",
+      "baseline": "Package metadata 3.1.0; latest observed source commit 592000c6d4e9a7160b618514a7d28d1fa847f7bc (2022-06-04); pin source snapshot before conformance",
+      "languages": [
+        "JavaScript"
+      ],
+      "platforms": [
+        "browser",
+        "Node.js build tooling"
+      ],
+      "priority": "candidate-low",
+      "status": "reference-only",
+      "existing_refs": [
+        "docs/PHYSICS-ARCHITECTURE-RESEARCH.md"
+      ],
+      "families": [
+        "educational physics/math simulations",
+        "time-stepped animation and simulation lifecycle",
+        "2D canvas/p5.js rendering integration",
+        "mathematical notation/MathJax presentation",
+        "examples including electric fields and solar-system motion"
+      ],
+      "risks": [
+        "GitHub metadata and LICENSE say GPL-3.0, while package.json declares MIT and README paraphrases a permissive notice requirement; treat source as GPL-3.0 pending written clarification and do not copy/internalize.",
+        "Package metadata references a legacy MecanicaScience repository URL and old webpack 4 / webpack-dev-server 3 tooling.",
+        "Latest observed source commit is from 2022; maintenance and API stability need reassessment.",
+        "README establishes an educational simulation/animation framework, not a validated general-purpose physics solver or numerical accuracy guarantees.",
+        "p5.js and MathJax are presentation dependencies, not physics-domain contracts."
+      ],
+      "sources": [
+        "https://github.com/explorablescience/PhysicsSimulationEngine",
+        "https://github.com/explorablescience/PhysicsSimulationEngine/blob/master/README.md",
+        "https://github.com/explorablescience/PhysicsSimulationEngine/blob/master/package.json",
+        "https://github.com/explorablescience/PhysicsSimulationEngine/blob/master/LICENSE"
       ]
     }
   ],

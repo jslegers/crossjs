@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "status": "active-draft",
+  "sourceBaseline": {
+    "branch": "main",
+    "commit": "274564dbd6dc171899c7d264cd399b1ac2641abc",
+    "trackedFilesUnderSrc": 1087,
+    "countsByLegacyRoot": {
+      "es": 43,
+      "node": 257,
+      "web": 262,
+      "util": 524
+    },
+    "notes": [
+      "Counts include tracked source/support files, not only JavaScript modules.",
+      "src/util remains deliberately unclassified pending module audit.",
+      "dev was fast-forwarded to this main baseline."
+    ]
+  },
+  "governingArchitecture": "docs/CORE-ARCHITECTURE.md",
+  "deliveryProtocol": "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
+  "initialTooling": {
+    "script": "scripts/architecture/audit-layer-boundaries.cjs",
+    "test": "test/scripts/architecture/audit-layer-boundaries.test.cjs",
+    "configuration": "conformance/module-architecture.json",
+    "mode": "report-only"
+  },
+  "milestones": [
+    {
+      "id": "ARCH-MIG-001",
+      "title": "Report-only architecture inventory and boundary auditor",
+      "depends_on": [],
+      "status": "draft-in-progress",
+      "acceptance": [
+        "Static edges checked against normative layer order.",
+        "Shared-root imports checked for zero layer dependencies.",
+        "Cycles, unclassified modules, vendor edges, unresolved loaders and package dependency candidates reported.",
+        "Initial path rules provisional; src/util remains unclassified.",
+        "No fail for unverified findings; tests fail only for auditor defects.",
+        "No source move or public API change."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-002",
+      "title": "Complete bottom-up module ownership inventory",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Every runtime/native module has an owner or explicit unresolved decision.",
+        "Classification module-level and evidence-linked.",
+        "Generated, tests, examples, tooling, package entries and vendor material distinguished.",
+        "Top-down/bottom-up conflicts recorded."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-003",
+      "title": "Audit JavaScript internalization and non-JavaScript providers",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "No external JS runtime dependency in production paths.",
+        "Every vendored JS source classified as staging, internalized first-party code or policy violation.",
+        "Every native dependency optional and classified as impossible-in-JS or accelerator with fallback where required.",
+        "Provenance/license/integrity/platform records exist."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-004",
+      "title": "Reconcile target ownership and migration order",
+      "depends_on": [
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "DATA-001",
+        "DATA-002",
+        "DATA-003",
+        "DATA-004",
+        "DATA-005",
+        "DF-001",
+        "ML-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "One semantic owner per contract.",
+        "Dependencies legal or explicitly excepted.",
+        "Cross-domain contracts compose without duplicate semantics.",
+        "Facade and rollback plan for every move."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-005",
+      "title": "Establish L0 env",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Provider capability/lifecycle/failure contracts explicit.",
+        "Base JS works without optional providers.",
+        "No provider owns domain semantics.",
+        "Binary/platform matrix and provenance validated."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-006",
+      "title": "Establish L1 compat",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Language/platform APIs separated from host mechanics.",
+        "Versioned observable compatibility contracts.",
+        "Language compatibility distinct from ecosystem APIs.",
+        "Legacy exports retained through facades."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-007",
+      "title": "Establish layerless shared root",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Shared modules import no layer.",
+        "No runtime/domain/ecosystem assumptions.",
+        "Private helpers not exported.",
+        "Moves tested for cycles and behavior."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-008",
+      "title": "Establish L2 foundation",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-007"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Domain-neutral primitives have one owner.",
+        "Storage location distinct from execution target.",
+        "Logical dtype distinct from physical storage.",
+        "Ownership, mutability, lifetime, copying and transfer tested."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-009",
+      "title": "Establish L3 domain",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008"
+      ],
+      "status": "available",
+      "acceptance": [
+        "CrossJS owns canonical semantics.",
+        "Legal lower-layer and acyclic same-layer dependencies.",
+        "Alternative implementations share conformance contract.",
+        "No silent casts/copies/transfers/semantic fallback."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-010",
+      "title": "Establish L4 interoperability",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Adapters translate to/from CrossJS contracts.",
+        "Lossy conversions explicit.",
+        "Formats do not own domain semantics.",
+        "Optional integrations isolated/testable."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-011",
+      "title": "Establish L5 ecosystems",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-006",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Versioned compatibility profiles.",
+        "APIs map onto domain contracts.",
+        "Behavioral/workflow/interoperability evidence.",
+        "Unsupported surface explicit."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-012",
+      "title": "Preserve package exports and declarations continuously",
+      "depends_on": [
+        "ARCH-MIG-005",
+        "ARCH-MIG-006",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Exports remain valid or approved migration.",
+        "CJS/ESM/browser/Node/worker and types aligned.",
+        "External-consumer smoke tests pass.",
+        "Deprecations explicit/versioned."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-013",
+      "title": "Ratchet architecture/dependency enforcement",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "ARCH-MIG-004",
+        "ARCH-MIG-012",
+        "ARCH-MIG-015"
+      ],
+      "status": "available",
+      "acceptance": [
+        "No upward/shared violation except approved expiring exception.",
+        "Cycles/platform leaks owned/dispositioned.",
+        "No external JS production dependency or staging import.",
+        "Native-provider metadata and optionality validated.",
+        "False-positive/resolver limitations documented."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-014",
+      "title": "Production qualification and closeout",
+      "depends_on": [
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-006",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011",
+        "ARCH-MIG-012",
+        "ARCH-MIG-013",
+        "ARCH-MIG-015"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Exact-head applicable tests and CI pass.",
+        "Performance claims reproducible/workload-specific.",
+        "No unresolved critical/high findings.",
+        "Limitations and risks documented.",
+        "Human and AI agree production-ready; merge/release separate gates."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-015",
+      "title": "Post-reconciliation technical remediation and provider qualification",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "status": "available",
+      "scope": "After ARCH-MIG-004 reconciles ownership and migration order, resolve the outstanding technical findings surfaced by ARCH-MIG-002/003 without widening or destabilizing those audit milestones. Remediate production JS/vendor loading and packaging, classify and qualify native providers, close computed-loader/package-import reachability gaps, and address cross-layer contract defects explicitly assigned by the reconciliation.",
+      "acceptance": [
+        "Every ARCH-MIG-002/003 unresolved finding is mapped to a reconciled owner, disposition (fix, accepted limitation, or explicitly deferred item), severity, dependency and evidence link.",
+        "Undici's unresolved loader target is either removed/replaced by host-native capabilities or independently internalized under CrossJS ownership; Node-version behavior and fallback/error semantics are tested.",
+        "RealDOM and its dependency closure are either internalized with provenance, notices and behavior tests, or removed/replaced; no production path relies on vendor staging.",
+        "Computed loaders and external package imports are reconciled against package exports and production reachability; every remaining edge is evidenced as production, build, test, development or unresolved.",
+        "Actual npm pack lifecycle output and consumer-install smoke tests prove vendor staging is excluded while all required generated/runtime assets remain available.",
+        "Dawn/WebGPU, WebRTC, Canvas, WebGL/headless-gl, Wasmtime and other native/provider paths have source/binary provenance, license, integrity, supported platform/ABI matrix, optionality, capability detection, absence/failure semantics and fallback behavior documented and tested.",
+        "Provider categories distinguish impossible-in-JS host functionality from performance accelerators; pure-JS baseline is retained where required and no silent semantic fallback is introduced.",
+        "WASI and other cross-layer contract defects identified during inventory are resolved or explicitly dispositioned, including secure random fallback, memory availability during instantiation, clock semantics, filesystem stubs and declaration/runtime signature parity.",
+        "Focused tests run independently of unrelated documentation gates; generated provenance snapshots are current and exact-head CI evidence is recorded.",
+        "No remediation changes public exports or observable behavior without an approved compatibility/facade and rollback plan."
+      ]
+    }
+  ],
+  "sequencingRules": [
+    "ARCH-MIG-001 and GRAPH-001 may run in parallel only on disjoint files.",
+    "ARCH-MIG-002 and ARCH-MIG-003 may run in parallel with disjoint scopes.",
+    "No physical move before ARCH-MIG-004.",
+    "Package facades/declarations updated continuously.",
+    "Architecture checks remain report-only until classifications and false positives are understood."
+  ],
+  "invariants": [
+    "one semantic owner per contract",
+    "downward-only layer dependencies",
+    "shared imports no layer",
+    "zero external JavaScript production dependencies",
+    "optional non-JS providers only in approved categories",
+    "pure JS fallback for performance accelerators",
+    "preserve exports and runtime behavior",
+    "no wholesale directory moves",
+    "tests/evidence accompany every move",
+    "ordinary human review follows first draft except early escalation cases",
+    "Physics is a first-class domain capability, not a GIS or visualization submodule.",
+    "Physics models and solvers are independent of rendering, wall-clock scheduling, input devices and host providers.",
+    "Numerical units, coordinate frames, simulation time, integration and determinism are explicit contracts.",
+    "Optional accelerated physics providers never change model semantics and have a portable baseline."
+  ],
+  "firstDraftEvidence": {
+    "auditTest": {
+      "commit": "3f0d5980c9364de22ceeb82470a0ed8c549d0aff",
+      "result": "passed"
+    },
+    "apiAccuracy": {
+      "commit": "4b2a592ae45d1c78118e8b1a6a7d78be9554a551",
+      "result": "passed"
+    },
+    "architectureAudit": {
+      "runId": 53168278917,
+      "result": "passed",
+      "artifact": "https://github.com/jslegers/crossjs/actions/runs/53168278917/artifacts/18413231560",
+      "summary": {
+        "runtimeSourceFiles": 903,
+        "classifiedFiles": 493,
+        "unclassifiedFiles": 406,
+        "vendorFiles": 242,
+        "upwardDependencies": 0
+      }
+    },
+    "fullCi": {
+      "runId": 53168278716,
+      "result": "cancelled",
+      "cancelledMatrix": [
+        "node (18)",
+        "node (20)",
+        "node (24)"
+      ],
+      "note": "Not a pass; rerun required on a later exact head."
+    },
+    "latestRefinement": "External package import edges, optional peer imports and shared-root external imports are now included in the auditor; exact-head CI pending.",
+    "refinedAudit": {
+      "head": "e6301ff6f3842288efc5aa5b12720ad9b8236b09",
+      "runId": 53171089614,
+      "result": "passed",
+      "summary": {
+        "runtimeSourceFiles": 903,
+        "classifiedFiles": 493,
+        "unclassifiedFiles": 406,
+        "vendorFiles": 242,
+        "upwardDependencies": 0,
+        "unclassifiedDependencyEdges": 612,
+        "cycles": 7,
+        "unresolvedLoaderSites": 101,
+        "externalPackageImports": 181,
+        "publishedSourcePackageImports": 53,
+        "publishedVendorPackageImports": 78,
+        "developmentPackageImports": 50,
+        "productionVendorBoundaryEdges": 1
+      },
+      "packageBoundary": {
+        "includesSrc": true,
+        "includesVendor": true,
+        "vendorStagingTrackedFiles": 336
+      },
+      "confirmedBlocker": "src/web/http-adapters.js computed dynamic import of vendor/node_modules/undici/index.js; vendor/ is included in root package files allowlist.",
+      "interpretation": "Counts are source/import-edge observations. They are not unique dependency counts or proof of runtime reachability; 17 @cesium/core imports are build-time aliased to local source."
+    }
+  },
+  "dependencyInternalizationPlan": "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
+  "researchMilestones": [
+    {
+      "id": "ENG-CI-001",
+      "title": "RAPIDS-informed reusable CI, dependency-complete gate and artifact provenance",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Reusable workflow boundaries and ownership are documented without replacing the impact planner.",
+        "A stable final gate runs after all mandatory jobs and distinguishes intentional exclusions from unexpected skips.",
+        "A dependency-closure test proves every mandatory job is an ancestor of the gate.",
+        "Cross-PR artifacts are bound to exact source SHA, target, toolchain, ABI and configuration; mismatches are rejected.",
+        "Retries are bounded and limited to transient/idempotent operations; compiler cache keys and trust boundaries are validated.",
+        "Workflow/action refs are immutable reviewed pins; permissions are least privilege; fork secrets and cache poisoning are addressed.",
+        "Exact-head workflow tests and failure-injection tests cover failed, cancelled, skipped and missing jobs."
+      ]
+    },
+    {
+      "id": "ENG-DOC-001",
+      "title": "Multi-language documentation extraction, evidence linking and preview pipeline",
+      "depends_on": [
+        "DOC-GOV-001",
+        "DOC-GOV-003",
+        "ARCH-CONTRACT-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Existing canonical registries/contracts remain authoritative; no competing registry is introduced.",
+        "JS/TS, C/C++, Rust, WASM exports and JSON schemas have defined extractors and normalized metadata contracts.",
+        "Native API generation can be an independently cached artifact consumed by site assembly.",
+        "API and contract pages link to conformance tests and exact evidence.",
+        "Examples are executable or explicitly marked non-executable with platform/runtime requirements.",
+        "Link validation, PR previews, versioned publication and reproducible builds are tested.",
+        "Sphinx or another renderer is a presentation layer, not semantic authority."
+      ]
+    },
+    {
+      "id": "GPU-MEM-001",
+      "title": "RMM-informed provider-neutral memory-resource and execution-lifecycle contracts",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-008",
+        "DATA-003",
+        "ML-001"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Allocation/resource, pool, alignment, ownership, lifetime, accounting and release contracts are specified.",
+        "Storage location/domain is distinct from execution target/device.",
+        "CPU/JS, SharedArrayBuffer, WASM, WebGPU and optional CUDA provider capabilities are independently described.",
+        "Synchronization, queue/stream ordering, transfer, mapping and failure semantics are explicit.",
+        "No implicit copies, readbacks, synchronization or fallback are permitted unless contractually specified.",
+        "Pure JS baseline works without CUDA or other optional native providers.",
+        "Conformance tests cover lifetime, aliasing, exhaustion, alignment, ordering and provider capability mismatches."
+      ]
+    },
+    {
+      "id": "GPU-ALG-001",
+      "title": "Portable GPU algorithm feasibility: tree inference and image-processing primitives",
+      "depends_on": [
+        "GPU-MEM-001",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011"
+      ],
+      "status": "available",
+      "acceptance": [
+        "First bounded study implements independent tree-inference semantics with JS CPU reference and shared fixtures.",
+        "Model imports, missing-value/default-branch, categorical split, feature ordering, precision, output and version behavior are documented.",
+        "WASM CPU and optional WebGPU implementations pass the same differential conformance suite.",
+        "Benchmarks separate kernel time, transfer/upload, warmup, compilation and end-to-end latency across batch/model sizes.",
+        "GPU is selected only when measured workload/device thresholds justify it; CPU/WASM fallback is always available.",
+        "A separate cuCIM-inspired image-processing feasibility study distinguishes algorithms from codecs/I/O and records format, license and provenance limits.",
+        "No CUDA, proprietary SDK or optional native provider is required for baseline functionality."
+      ]
+    },
+    {
+      "id": "PV-BINARY-001",
+      "title": "Peculiar byte-stream and primitive codec conformance",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Inventory current CrossJS byte buffers, streams, bit readers/writers, integer codecs and encoding helpers before designing new APIs.",
+        "Compare ByteStream.js 3.0.0, pvutils and @peculiar/utils 4.2.0 behavior with exact version/commit fixtures.",
+        "Specify bounds, offset, endian, signed integer, BigInt, encoding, view/copy, mutation and error semantics.",
+        "Implement an independent pure-JS baseline; selectively internalize only audited BSD/MIT code with full provenance if this is better than a clean implementation.",
+        "Add differential/property tests for boundary values, malformed input, aliasing and large buffers.",
+        "No external JavaScript production dependency is introduced."
+      ]
+    },
+    {
+      "id": "PV-FONT-001",
+      "title": "Peculiar Font.js TrueType format feasibility and bounded implementation",
+      "depends_on": [
+        "PV-BINARY-001",
+        "ARCH-MIG-010"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Decide and document whether font parsing/editing/subsetting is in CrossJS product scope.",
+        "Define supported TrueType table profile and explicit exclusions (CFF, WOFF/WOFF2, variable fonts, shaping, rasterization).",
+        "Create font fixture corpus covering valid, malformed, composite glyph, cmap and metrics cases with redistribution review.",
+        "Implement independent JS parser/writer and subset operations for selected tables; BSD-3-Clause source reuse only after provenance review.",
+        "Verify deterministic output, bounds/resource limits and round-trip semantics."
+      ]
+    },
+    {
+      "id": "PV-PDF-001",
+      "title": "PDF format scope and independent implementation feasibility",
+      "depends_on": [
+        "PV-BINARY-001",
+        "PV-PKI-001",
+        "PV-FONT-001",
+        "ARCH-MIG-010"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Gather concrete PDF workflows and prioritize inspect/parse/create/edit/repair/render/forms/sign/encrypt separately.",
+        "Document PDF object, stream, xref, incremental update, filter, font and encryption contracts with adversarial input limits.",
+        "Do not reuse AGPL-3.0 Peculiar PDF source unless a separate legal/product decision explicitly approves it.",
+        "Prototype an independent bounded parser/serializer and differential-test against trusted fixtures, including malformed and signed PDFs.",
+        "Define PDF signature validation as a composition of PDF byte ranges, CMS/PKI and trust-policy contracts.",
+        "Browser and Node resource behavior and optional rendering providers are explicit."
+      ]
+    },
+    {
+      "id": "PV-PKI-001",
+      "title": "Peculiar ASN.1, X.509 and PKI interoperability foundation",
+      "depends_on": [
+        "PV-BINARY-001",
+        "ARCH-MIG-010"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Define bounded BER/DER support, canonical DER rules, parser resource limits and malformed-input behavior.",
+        "Implement required ASN.1 types and schemas independently for selected X.509/CSR/CRL/CMS workflows.",
+        "Specify X.509 parsing, signature verification, path building, trust anchors, revocation and time validity as distinct operations.",
+        "Implement selected PKCS#10, X.509, CRL, CMS, OCSP and TSP profiles only with pinned RFC versions and fixtures.",
+        "Use CrossJS crypto provider contracts for all cryptographic operations; no bespoke crypto implementation is implied.",
+        "Differential tests include independent implementations, malformed ASN.1 and certificate chain fixtures; source reuse requires BSD license/provenance audit and JS dependency internalization."
+      ]
+    },
+    {
+      "id": "PV-CRYPTO-001",
+      "title": "WebCrypto compatibility and cryptographic provider conformance",
+      "depends_on": [
+        "ARCH-MIG-003",
+        "ARCH-MIG-005",
+        "ARCH-MIG-006"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Define CrossJS WebCrypto-compatible public surface and provider capability negotiation without binding to one implementation.",
+        "Create algorithm, key import/export, key usage, extractability, error and subtle-operation conformance matrices for browser and Node providers.",
+        "Use browser WebCrypto and Node native crypto as baseline providers where supported.",
+        "Treat @peculiar/webcrypto as research reference only until independent security review; treat webcrypto-liner/node-webcrypto-ossl as legacy.",
+        "Do not use asmcrypto.js as default provider; any primitive requires current vectors, constant-time analysis, side-channel and independent security review.",
+        "WASM providers are optional and do not receive a security exemption; cryptographic random generation must use secure host entropy."
+      ]
+    },
+    {
+      "id": "PV-HARDWARE-001",
+      "title": "Optional PKCS#11, smart-card, HSM and local-service provider adapters",
+      "depends_on": [
+        "PV-CRYPTO-001",
+        "PV-PKI-001",
+        "ARCH-MIG-005"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Define provider-neutral capabilities for slots, sessions, key handles, signing, certificate storage, attestation and device discovery.",
+        "Keep PKCS#11, PC/SC, HID, USB, NFC, BLE, native addons and Fortify/local-agent integration in env providers.",
+        "Implement protocol/API facades only where a public compatibility target is justified; preserve provider-specific handle/session lifecycle.",
+        "No direct browser/WASM access to host PKCS#11 or physical devices is claimed; local service security, origin policy, user consent and authentication are explicit.",
+        "Hardware keys are non-exportable unless provider policy explicitly says otherwise; no silent software fallback.",
+        "Qualify with emulators and a documented real-device matrix; vendor-specific security claims are separately validated."
+      ]
+    },
+    {
+      "id": "PV-CV-001",
+      "title": "Peculiar GammaCV vision-kernel comparison and portability study",
+      "depends_on": [
+        "GPU-MEM-001",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Inventory overlapping CrossJS image/array kernels and GammaCV operations before implementing anything.",
+        "Select a small workload with reproducible fixtures (e.g. blur, edge detection, histogram or HOG) and define numeric tolerances.",
+        "Implement or reuse a pure-JS reference and compare optional WASM SIMD/WebGPU providers.",
+        "Measure upload/transfer, compilation, warmup and end-to-end latency across image sizes; do not assume GPU wins.",
+        "Review bundled shader/third-party provenance and preserve a no-WebGL/no-WebGPU baseline."
+      ]
+    },
+    {
+      "id": "PHYS-001",
+      "title": "Physics domain contracts, solver taxonomy and engine conformance",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009"
+      ],
+      "status": "available",
+      "acceptance": [
+        "Establish physics as a first-class L3 domain that composes with, but is not owned by, GIS or visualization.",
+        "Define independent contracts for units/dimensions, coordinate frames, time stepping, state, forces/fields, constraints, collision/contact, integration and solver capabilities.",
+        "Separate model semantics from renderer, scheduler, input devices, environment providers and execution backends.",
+        "Specify determinism, numerical tolerances, stability, precision, reproducibility, serialization and error/resource limits.",
+        "Use Matter.js as a 2D rigid-body behavioral target; use pSEngine as an educational simulation/workflow reference only.",
+        "Resolve pSEngine GPL-3.0 LICENSE versus MIT package.json conflict before any source reuse; no external JavaScript runtime dependency.",
+        "Implement pure-JS reference kernels and shared conformance fixtures before considering WASM SIMD/WebGPU/native acceleration.",
+        "Demonstrate cross-domain composition with geospatial coordinates/terrain and visualization adapters without upward dependencies."
+      ]
+    }
+  ]
+}

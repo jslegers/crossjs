@@ -584,8 +584,8 @@
     {
       "id": "DEC-WEB-001",
       "title": "Serialize file-backed Storage writes and expose flush",
-      "status": "proposed",
-      "decision": "Use a serialized write queue for file-backed Web Storage and expose an explicit asynchronous flush boundary; the memory fallback provides a no-op flush.",
+      "status": "trial",
+      "decision": "Serialize file-backed Storage snapshots in mutation order. Each flush() call waits only for writes enqueued before that call and rejects if any write in that captured range failed; later writes cannot affect an earlier barrier. Concurrent flush calls independently observe failures in their captured ranges. The memory fallback provides a no-op flush().",
       "motivation": "Independent unawaited file writes can complete out of order and allow an older snapshot to overwrite newer state. A flush operation makes persistence completion and asynchronous errors observable without making the Web Storage mutation methods asynchronous.",
       "alternatives": [
         "Keep independent writes and poll in tests",
@@ -595,9 +595,11 @@
       "consequences": [
         "setItem/removeItem/clear remain synchronous mutations",
         "Writes are queued in mutation order",
-        "Callers can await flush",
-        "Persistence failures are surfaced by flush",
-        "Memory storage has a no-op flush"
+        "flush() is a sequence-bounded asynchronous persistence barrier",
+        "Failures are surfaced by every concurrent barrier whose captured range includes them",
+        "Later writes cannot cause an earlier flush() call to reject",
+        "The queue continues after a failed write so later snapshots can persist",
+        "The memory fallback has a no-op flush()"
       ],
       "revisit_when": [
         "Storage persistence is replaced by a transactional/atomic backend",
@@ -605,7 +607,9 @@
       ],
       "evidence": [
         "CI run 53158201820 Node 18 first-attempt persistence timeout",
-        "src/web/storage-persist.js unawaited independent fs.writeFile calls"
+        "src/web/storage-persist.js unawaited independent fs.writeFile calls",
+        "test/web/node-coverage-expansion.test.mjs deferred-writer tests for later-write isolation and concurrent flush barriers",
+        "src/web/storage-write-queue.js sequence-bounded failure tracking"
       ]
     },
     {
@@ -641,6 +645,30 @@
         "New runtime, hardware, language or distribution constraints invalidate a dependency-policy assumption",
         "Measured AI-first workflow evidence supports a change to the development operating model",
         "The maintainer explicitly revises the project mission or architectural invariants"
+      ]
+    },
+    {
+      "id": "DEC-PUB-001",
+      "title": "Keep unapproved adapter details out of public compatibility documentation",
+      "status": "accepted",
+      "decision": "Unapproved or user-designated-undocumented adapters may remain in internal source code and internal tests, but must not be named or exposed through public documentation, package manifests, conformance target registries, generated inventories or published compatibility claims until explicit maintainer approval.",
+      "motivation": "Prevent accidental public support claims and preserve roadmap discretion while distinguishing internal implementation experiments from the committed compatibility surface.",
+      "alternatives": [
+        "Publish every discovered adapter as a planned compatibility target",
+        "Remove the underlying adapter implementation",
+        "Retain internal implementation and tests while withholding public documentation and metadata until approval"
+      ],
+      "consequences": [
+        "Public documentation, package contents and conformance registries must not advertise unapproved adapters.",
+        "Internal implementation and internal tests remain unaffected unless separately directed.",
+        "Any future publication requires explicit maintainer approval and a corresponding decision record."
+      ],
+      "revisit_when": [
+        "The maintainer explicitly approves public support and compatibility claims for a previously undocumented adapter."
+      ],
+      "evidence": [
+        "Explicit maintainer instruction to keep future adapter support undocumented until approved",
+        "Documentation and conformance publication-boundary cleanup on PR #197"
       ]
     }
   ]

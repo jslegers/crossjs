@@ -10,9 +10,9 @@ This document defines how AI coding agents and maintainers execute normal CrossJ
 - Keep all work on the one shared development branch and at most one open PR required by [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 - Escalate to a human only for consequential ambiguity, architectural/public API decisions, permission boundaries, residual high risk, or release authorization.
 
-## Draft-first incremental design
+## Human–AI iterative delivery protocol
 
-Prefer an executable first draft over speculative exhaustive pre-design. Before implementation, define only the observable behavior, safety constraints, scope and tests needed for a meaningful slice. Refine the contract using implementation results, differential tests, interoperability experiments, benchmarks and independent review. This does not excuse undocumented behavior, skipped tests or premature stable API commitments.
+Follow [HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md) for all roadmap and architecture work. The default sequence is: (1) document unambiguous, dependency-linked milestones; (2) implement a meaningful executable first draft; (3) defer ordinary human review until that draft and initial evidence exist; (4) initiate structured human–AI dialogue grounded in implementation findings, pros/cons, alternatives and actual test/benchmark/interoperability evidence; and (5) iterate until human and AI agree the work is production-ready, then repeat. When uncertain between pure-JavaScript designs, implement independent alternatives behind one interface and compare them using identical smoke, differential, workload and interoperability tests. Escalate before the first draft only for legal, safety, security, permission, irreversible or consequential public-contract decisions. This protocol never authorizes merge, release or deployment.
 
 Record consequential decisions in the linked Markdown and JSON decision logs. Preserve provisional status and revisit triggers; implementation evidence may supersede an earlier proposal. Use the A–F protocol for ecosystem compatibility work.
 

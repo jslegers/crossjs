@@ -47,12 +47,8 @@
     "docs/SOURCE-LAYOUT.md",
     "docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md",
     "docs/UTIL-EXPANSION-ROADMAP.md",
-    "docs/LUCIAD-API-COMPATIBILITY.md",
-    "conformance/luciad-api-inventory.json",
     "reports/public-api-audit.md",
     "reports/public-api-audit.json",
-    "docs/LUCIAD-API-SYMBOL-INVENTORY.md",
-    "conformance/luciad-api-symbol-inventory.json",
     "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
     "conformance/geospatial-compatibility-targets.json",
     "conformance/interoperability-ecosystems.json",
@@ -115,7 +111,7 @@
     "test:util": "npm run build:gltf && node scripts/run-util-tests.cjs",
     "examples:util": "node src/util/examples/collections.mjs && node src/util/examples/foundation.mjs && node src/util/examples/nd-array.mjs && node src/util/examples/table.mjs && node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs && node src/util/examples/geodesy.mjs",
     "test:io": "npm run build:gltf && node --test test/io/*.test.mjs",
-    "test:vendor": "npm run build:gltf && node --test test/vendor-boundaries.test.mjs test/vendor-research-packages.test.mjs test/vendor-staging.test.mjs",
+    "test:vendor": "npm run build:gltf && node --test test/vendor-boundaries.test.mjs test/vendor-research-packages.test.mjs test/vendor-staging.test.mjs && node --test test/vendor/dependency-provenance.test.cjs",
     "build:canvas": "node src/node/canvas/build.cjs",
     "test:canvas-native": "node --test test/native/canvas-cairo.mjs",
     "docs:components": "node scripts/generate-component-docs.cjs",
@@ -622,7 +618,7 @@
         "types": "./types/util-browser.d.ts",
         "default": "./src/util/index-browser.mjs"
       },
-      "types": "./types/util.d.ts",
+      "types": "./types/util-root.d.ts",
       "node": {
         "import": "./src/util/index.mjs",
         "require": "./src/util/index.cjs"

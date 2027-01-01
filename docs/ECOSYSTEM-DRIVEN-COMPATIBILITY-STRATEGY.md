@@ -85,6 +85,19 @@ Research languages and environments where they materially affect adoption or int
 
 Include libraries, frameworks, standards, file formats, protocols, databases, runtimes and services. A library may be important as a compatibility target, a source of semantic requirements, an adapter endpoint or an interchange dependency; those roles are not interchangeable.
 
+### 3.1 Target profile boundaries from the current ecosystem review
+
+The machine-readable candidate profiles in [compatibility-targets.json](../conformance/compatibility-targets.json) are research and conformance-planning records, not blanket parity promises or a popularity ranking.
+
+- **Geospatial products remain separate:** Browser GIS frameworks, server-side data-management and publication platforms, desktop/native GIS SDKs, and globe/3D scene engines expose different public workflows and host lifecycles. Inventory each independently before choosing API-subset compatibility, a client/service adapter or format interoperability. The current geodesy, spatial-index and glTF baseline is recorded in [GIS-001](GIS-001-GEOMETRY-CRS-AUDIT.md).
+- **Scientific Python is decomposed:** NumPy remains a high-leverage array contract. SciPy is represented by bounded submodule candidates (spatial, sparse, signal, FFT, interpolation and statistics), not a suite-wide parity commitment. The current NumPy/numerical foundation and missing SciPy families are inventoried in [SCI-001](SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md), alongside [DATA-001](DATA-001-DTYPE-AUDIT.md) and [DATA-002](DATA-002-SHAPE-INDEXING-AUDIT.md). Shapely, Rasterio and xarray have distinct geometry, raster-IO and labeled multidimensional-data workflows.
+- **ML targets are not interchangeable:** PyTorch, TensorFlow, Keras, JAX, scikit-learn, ONNX and ONNX Runtime represent different model-authoring, tensor, preprocessing, interchange and inference contracts. Prefer shared tensor/model interoperability and selected inference/preprocessing slices before considering broad training-framework emulation.
+- **Analytical and visualization targets stay distinct:** pandas/Polars/Arquero/DuckDB differ in eager/lazy/query semantics; OpenLayers, MapLibre GL JS, deck.gl, Turf.js and D3-geo represent different mapping, GPU visualization, geometry utility and spherical projection workflows.
+- **Other language ecosystems initially emphasize boundaries:** Julia, R, Rust, C++ and Java candidates should first inform shared data/geometry/tensor contracts, native providers, format exchange and differential fixtures. Do not promise language-level API clones where ownership, lifetimes, host models or runtime semantics do not translate.
+
+The implementation order is a leverage and verification strategy, not an adoption ranking: establish shared data/geometry contracts and format interoperability; deepen existing JavaScript geospatial targets; add selected GeoPandas/Shapely/Rasterio/xarray and NumPy/SciPy workflows; then qualify ML inference/model interchange and commercial server/desktop GIS profiles against concrete user workflows.
+
+
 ## 4. Ecosystem research protocol
 
 Every target candidate receives a durable evidence record. A target record must include:
@@ -437,7 +450,7 @@ The recommended initial sequence is:
 2. Define the common target-record schema, scoring rubric and evidence provenance format.
 3. Build the first ecosystem landscape across GIS, data science, ML, visualization and data infrastructure.
 4. Select an initial top-five shortlist per category, expanding only where evidence justifies it.
-5. Build compatibility profiles for the highest-leverage targets, beginning with NumPy, pandas, CesiumJS, LuciadRIA and key ML/visualization ecosystems.
+5. Build compatibility profiles for the highest-leverage targets, beginning with NumPy, pandas, CesiumJS and key ML/visualization ecosystems.
 6. Create API/behavior inventories and contract coverage maps for those targets.
 7. Continue the primitive and bottom-up audit in parallel, but keep primitive decisions provisional until they are tested against top-down requirements.
 8. Reconcile the first shared data, compute and geospatial middle layers and record ADRs.
@@ -453,3 +466,22 @@ CrossJS succeeds when users can adopt familiar interfaces with minimal migration
 The guiding rule is:
 
 **Match what users can observe. Independently engineer everything they cannot—and never sacrifice correctness or interoperability merely to imitate an upstream implementation.**
+
+
+## 15. Evidence-backed ecosystem compatibility contracts
+
+The proposed [ecosystem compatibility contract](ECOSYSTEM-COMPATIBILITY-CONTRACT.md) refines Gate G2 into a version- and platform-scoped profile: target baseline, included/excluded public surface, layer and semantic ownership, upstream API/type mappings, atomic compatibility claims, reproducible conformance cases, evidence and implementation provenance. Its machine-readable adoption record is [`conformance/ecosystem-compatibility-contract.json`](../conformance/ecosystem-compatibility-contract.json).
+
+A compatibility claim is not established by an API name, TypeScript declaration, package installation, source resemblance or architecture document. Record observable inputs, calls, outputs/errors and side effects; distinguish official documentation, source review, black-box observations, CrossJS tests, design decisions, license review and benchmarks. Keep profile status separate from per-claim verification. Unverified behavior is not a pass.
+
+The contract follows the normative six-layer ownership model: ecosystem facades in `ecosystems`, canonical semantics in `domain`, formats and bridges in `interoperability`, and runtime/hardware providers in `env`. No external JavaScript production dependency is permitted. Source reuse is evaluated per component with file-level license, provenance, notice, integrity, dependency and architectural-fit evidence.
+
+The [adoption roadmap](ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md) proposes schema/validator hardening, documentation registration, a pinned RAPIDS/cuDF profile, a narrow CPU-side cuDF/Arrow conformance slice, later cross-domain composition, and only then optional provider evaluation. This sequence is an addendum, not a second work registry; the shared work registry remains authoritative for ownership, leases and status.
+
+The draft's multi-domain vector-to-inference workflow remains a useful eventual integration test, but is deferred as the first conformance pilot because it couples too many upstream contracts. Begin with a narrow target-specific slice and compose it after the constituent semantics are independently evidenced. The RAPIDS candidate scores remain low-confidence local research signals, not an ecosystem-wide ranking.
+
+The proposal remains provisional until its runtime validator is hardened, its TypeScript contract is compiled with pinned tooling, its generated publication is registered, and target-specific conformance evidence exists. These gates do not change the existing release or maintainer-approval requirements.
+
+## 16. Publication boundary for unapproved adapters
+
+An adapter may remain as internal implementation or test scaffolding while it is under research, but it is not part of the public compatibility surface until explicitly approved. Do not list unapproved adapters in public documentation, package manifests, conformance target registries, generated inventories or published compatibility claims. This boundary is recorded by [DEC-PUB-001](DECISION-LOG.md#dec-pub-001).

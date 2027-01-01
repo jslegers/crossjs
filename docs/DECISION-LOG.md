@@ -236,13 +236,13 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 
 
 ## DEC-WEB-001 — Serialize file-backed Storage writes and expose flush
-- Status: proposed.
-- Decision: use a serialized write queue for file-backed Web Storage and expose an explicit asynchronous flush boundary; the memory fallback provides a no-op flush.
-- Motivation: independent unawaited file writes can complete out of order and allow an older snapshot to overwrite newer state. A flush operation makes persistence completion and asynchronous errors observable without making the Web Storage mutation methods asynchronous.
-- Alternatives: keep independent writes and poll in tests; make setItem/removeItem/clear asynchronous; serialize queued snapshots and expose flush.
-- Consequences: setItem/removeItem/clear remain synchronous mutations; writes are queued in mutation order; callers can await flush; persistence failures are surfaced by flush; memory storage has a no-op flush.
+- Status: trial.
+- Decision: serialize file-backed Storage snapshots in mutation order. Each flush() call waits only for writes enqueued before that call and rejects if any write in that captured range failed; later writes cannot affect an earlier barrier. Concurrent flush calls independently observe failures in their captured ranges. The memory fallback provides a no-op flush().
+- Motivation: independent unawaited file writes can complete out of order and allow an older snapshot to overwrite newer state. A sequence-bounded flush operation makes persistence completion and asynchronous errors observable without making Web Storage mutation methods asynchronous.
+- Alternatives: keep independent writes and poll in tests; make setItem/removeItem/clear asynchronous; serialize queued snapshots with a per-call flush barrier.
+- Consequences: setItem/removeItem/clear remain synchronous mutations; writes are queued in mutation order; each flush() is a barrier over its captured write sequence; later failures cannot reject an earlier barrier; concurrent barriers do not consume one another's errors; the queue continues after a failed write; memory storage has a no-op flush.
 - Revisit when: storage persistence is replaced by a transactional/atomic backend or a broader durability contract is defined.
-- Evidence: Node 18 first-attempt failure in CI run 53158201820 and inspection of src/web/storage-persist.js.
+- Evidence: Node 18 first-attempt failure in CI run 53158201820; current implementation in src/web/storage-persist.js and src/web/storage-write-queue.js; deterministic deferred-writer tests in test/web/node-coverage-expansion.test.mjs.
 
 
 ## DEC-ARCH-001 — Normative layered core architecture and AI-first research mission
@@ -253,3 +253,12 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Evidence: maintainer-approved architecture discussion; `docs/CORE-ARCHITECTURE.md`; `docs/CHATGPT-CORE-ARCHITECTURE.md`; `conformance/core-architecture.json`; `docs/AI-FIRST-DEVELOPMENT-RESEARCH.md`.
 - Consequences: every milestone records layer ownership, dependency direction, provider/dependency eligibility, compatibility and evidence. Architectural changes follow the synchronized top-down/bottom-up evolution protocol. Source migration requires inventory and an incremental plan. JavaScript production code is internalized; non-JavaScript providers are optional and provenance-controlled. AI workflow experiments measure throughput and human involvement without weakening correctness, security or evidence.
 - Revisit when: implementation evidence shows a layer boundary prevents a materially better design; runtime/hardware/distribution constraints invalidate dependency assumptions; measured workflow evidence supports changing the AI-first operating model; or the maintainer explicitly revises project mission or invariants.
+
+## DEC-PUB-001 — Keep unapproved adapter details out of public compatibility documentation
+- Status: accepted.
+- Decision: unapproved or user-designated-undocumented adapters may remain in internal source code and internal tests, but must not be named or exposed through public documentation, package manifests, conformance target registries, generated inventories or published compatibility claims until explicit maintainer approval.
+- Motivation: prevent accidental public support claims and preserve roadmap discretion while distinguishing internal implementation experiments from the committed compatibility surface.
+- Alternatives: publish every discovered adapter as a planned compatibility target; remove the underlying adapter implementation; retain internal implementation and tests while withholding public documentation and metadata until approval.
+- Rationale: retaining internal implementation preserves future engineering options without creating an unintended public support commitment.
+- Consequences: public documentation, package contents and conformance registries must not advertise unapproved adapters; internal implementation and tests remain unaffected unless separately directed; future publication requires explicit maintainer approval and a corresponding decision record.
+- Revisit when: the maintainer explicitly approves public support and compatibility claims for a previously undocumented adapter.

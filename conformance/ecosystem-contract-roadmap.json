@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "id": "ECO-CONTRACT-ROADMAP-001",
+  "status": "proposed-addendum",
+  "authority": {
+    "architecture": "docs/CORE-ARCHITECTURE.md",
+    "strategy": "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+    "workRegistry": "docs/ROADMAP-WORK-REGISTRY.json",
+    "humanReadable": "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md"
+  },
+  "integration": {
+    "branch": "dev/architecture-audit-quality",
+    "pullRequest": 197,
+    "policy": "Use the existing shared development branch and PR; no feature branch or parallel development PR.",
+    "coordination": "The shared work registry remains authoritative. Check active leases and file-scope overlap before claiming or editing."
+  },
+  "principles": [
+    "Evidence-producing incremental delivery.",
+    "Preserve six-layer architecture, observable public behavior and implementation independence.",
+    "No physical source relocation or public API change is implied.",
+    "No external JavaScript production dependency.",
+    "Provider-specific acceleration remains optional and cannot define domain semantics.",
+    "Do not promote unverified claims or repository-level license metadata into proof."
+  ],
+  "milestones": [
+    {
+      "id": "ECO-CONTRACT-001",
+      "title": "Reconcile schema and claim vocabulary",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "status": "blocked-on-architecture-migration",
+      "acceptance": [
+        "Review schema fields and claim/evidence matrix.",
+        "Define version/platform scope and API/type traceability.",
+        "Record open questions and decisions in Markdown and JSON."
+      ],
+      "handoff": {
+        "resume_trigger": "ARCH-MIG-004 is marked done in docs/ROADMAP-WORK-REGISTRY.json and its module ownership map and migration order are available for review.",
+        "next_agent_action": "Claim ECO-CONTRACT-001 in the shared work registry, then reconcile the adopted contract schema, claim/evidence vocabulary and profile scope against the completed six-layer module ownership map. Preserve the existing contract's compatibility/extension/internal-optimization distinctions and behavioural-compatibility-with-implementation-independence principle.",
+        "required_inputs": [
+          "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md",
+          "conformance/ecosystem-compatibility-contract.json",
+          "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+          "conformance/ecosystem-contract-full-review.json",
+          "docs/ARCHITECTURE-MODULE-MAP.md",
+          "conformance/module-architecture.json",
+          "docs/CORE-ARCHITECTURE.md"
+        ],
+        "required_outputs": [
+          "Updated contract and schema only where supported by architecture evidence",
+          "Synchronized Markdown and machine-readable decision records",
+          "Explicit disposition and rationale for all six unresolved questions and 16 review findings",
+          "Updated roadmap and shared work-registry status/dependencies"
+        ],
+        "guardrails": [
+          "Do not begin ECO-CONTRACT-002 until ECO-CONTRACT-001 is complete.",
+          "Do not start RAPIDS profile, conformance or provider implementation ahead of the contract gates.",
+          "Do not approve source reuse based on package-level licensing alone; require file-level provenance and license evidence.",
+          "Keep the CPU/portable baseline independent of optional GPU providers.",
+          "Do not publish unsupported compatibility claims; bound claims to version, platform and surface.",
+          "Do not add public references to the previously excluded adapter brand."
+        ],
+        "review_artifacts": "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md and conformance/ecosystem-contract-full-review.json",
+        "coordination": "Continue on dev/architecture-audit-quality and PR #197. Check and claim the shared work registry before editing; do not overlap active migration leases."
+      }
+    },
+    {
+      "id": "ECO-CONTRACT-002",
+      "title": "Harden runtime validator and TypeScript contract",
+      "depends_on": [
+        "ECO-CONTRACT-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Deterministic positive and negative tests cover references, layer graph, claim states, fixture integrity, platform scope, lifecycle and source provenance.",
+        "TypeScript contract compiles with repository-pinned tooling.",
+        "Validator and type contract have consistency tests."
+      ]
+    },
+    {
+      "id": "ECO-CONTRACT-003",
+      "title": "Register generated documentation",
+      "depends_on": [
+        "ECO-CONTRACT-001",
+        "ECO-CONTRACT-002"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Canonical source/output ownership is registered.",
+        "Generator output is deterministic and drift-checked.",
+        "Documentation registry and tests identify source, output and generator."
+      ]
+    },
+    {
+      "id": "ECO-PROFILE-001",
+      "title": "Create pinned RAPIDS/cuDF research profile",
+      "depends_on": [
+        "ECO-CONTRACT-001",
+        "ECO-CONTRACT-002",
+        "ECO-CONTRACT-003"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Exact versions and commits and platform matrix are pinned.",
+        "Scoped public API/type map and exclusions are explicit.",
+        "Reference observations are reproducible and evidence-linked."
+      ]
+    },
+    {
+      "id": "ECO-CONFORMANCE-001",
+      "title": "Implement narrow CPU-side cuDF/Arrow conformance slice",
+      "depends_on": [
+        "ECO-PROFILE-001",
+        "DF-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Selected operations have ordinary, null/NaN, dtype, order, error and mutation/copy fixtures.",
+        "Arrow/interchange boundaries are tested.",
+        "Claims are bounded to the observed target version, platform and surface.",
+        "No CUDA or RAPIDS production dependency is required."
+      ]
+    },
+    {
+      "id": "ECO-COMPOSE-001",
+      "title": "Compose cross-domain vector-to-inference workflow",
+      "depends_on": [
+        "ECO-CONFORMANCE-001",
+        "GIS-001",
+        "ML-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Stable feature identity and ordering are preserved.",
+        "CRS, dtype, null/missing/NaN and array layout policies are explicit.",
+        "Deterministic CPU inference and result mapping are tested.",
+        "Each constituent contract remains independently attributable."
+      ]
+    },
+    {
+      "id": "ECO-PROVIDER-001",
+      "title": "Evaluate optional RAPIDS/CUDA provider integration",
+      "depends_on": [
+        "ECO-CONFORMANCE-001",
+        "ARCH-MIG-005"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Capability, lifecycle, error and fallback matrix is tested.",
+        "End-to-end benchmarks include setup, transfer and synchronization costs.",
+        "Portable baseline remains complete and native provider remains optional."
+      ]
+    },
+    {
+      "id": "ECO-CONTRACT-REVIEW-001",
+      "title": "Complete full source-draft review immediately after documentation integration",
+      "depends_on": [
+        "ECO-CONTRACT-003"
+      ],
+      "status": "completed-static-review",
+      "acceptance": [
+        "Review every file under drafts/session-33a1e866/ecosystem-contract on main, including PROPOSAL.md, proposal.json, contract.ts, generator source and all generator/validator tests.",
+        "Trace each substantive proposal requirement to the adopted CrossJS contract, architecture, conformance schema, validator and roadmap; identify omissions and contradictions.",
+        "Re-run or independently verify the draft's generator and profile-validation tests where the repository/tooling permits, and distinguish verified results from static review.",
+        "Record each material detail as accepted, accepted with modification, deferred, rejected or unresolved, with source-file/section evidence and rationale.",
+        "For every rejected or modified detail, state the reservation and a concrete alternative; do not silently omit disagreements.",
+        "Update the human-readable contract/review report and machine-readable decision record in the same change.",
+        "Start this review as the next work item after ECO-CONTRACT-003 completes; do not defer it behind RAPIDS profile or conformance implementation."
+      ],
+      "completion": {
+        "reviewRecord": "conformance/ecosystem-contract-full-review.json",
+        "humanReadableReport": "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+        "sourceBaseline": "main@9da03de46fd0f42472e78da33de65b70e48383d2",
+        "filesReviewed": 7,
+        "findings": 16,
+        "testsExecuted": false,
+        "notes": "All seven source files were read in full. Generator and validator tests and TypeScript compilation were inspected but not executed; no test pass is claimed."
+      }
+    }
+  ],
+  "sequencing": {
+    "firstExecutableSlice": "Schema/validator hardening and tests.",
+    "firstEcosystemSlice": "Pinned cuDF public API and Arrow interchange profile with CPU-only CrossJS baseline.",
+    "laterComposition": "Vector-to-inference scenario after constituent contracts are stable.",
+    "gpuProvider": "Deferred until CPU semantics and environment/provider lifecycle contracts are verified.",
+    "resumeAfterMigration": "When ARCH-MIG-004 completes, the next agent should pick up ECO-CONTRACT-001 using the handoff attached to that milestone. No separate branch or PR is required."
+  },
+  "reservations": [
+    {
+      "id": "ECO-RES-001",
+      "subject": "Cross-domain vector-to-inference as first pilot",
+      "alternative": "Split into target-specific conformance slices, then compose."
+    },
+    {
+      "id": "ECO-RES-002",
+      "subject": "Treating interim RAPIDS scores as ecosystem-wide rankings",
+      "alternative": "Use a shared evidence rubric before cross-target ranking."
+    }
+  ],
+  "reviewScheduling": {
+    "requiredImmediateFollowOn": "ECO-CONTRACT-REVIEW-001",
+    "trigger": "Completion of ECO-CONTRACT-003",
+    "ordering": "Before ECO-PROFILE-001, ECO-CONFORMANCE-001, ECO-COMPOSE-001 or ECO-PROVIDER-001 begins.",
+    "completedAt": "2027-01-01",
+    "reviewRecord": "conformance/ecosystem-contract-full-review.json",
+    "humanReadableReport": "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+    "clarification": "The shared work-registry ECO-CONTRACT-003 documentation-integration task is complete. The broader roadmap milestone ECO-CONTRACT-003 remains proposed until ECO-CONTRACT-001 and ECO-CONTRACT-002 are completed; this source review does not bypass those dependencies."
+  }
+}

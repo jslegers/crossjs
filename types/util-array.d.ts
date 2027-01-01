@@ -1,7 +1,10 @@
 /** Public declarations for crossjs/util/array. */
 export declare function groupBy<T,K>(values:Iterable<T>,keyOf:(value:T,index:number)=>K):Map<K,T[]>;
-export declare function zip<T extends readonly Iterable<unknown>[]>(...values:T):unknown[][];
-export declare function zipToObject<K extends PropertyKey,V>(keys:Iterable<K>,values:Iterable<V>|V|((key:K,index:number)=>V)):Record<K,V>;
+export type ZipRow<T extends readonly Iterable<unknown>[]> = { [K in keyof T]: T[K] extends Iterable<infer Value> ? Value : never };
+type ArrayInputValue<S> = S extends Iterable<infer Value> ? Value : S extends ArrayLike<infer Value> ? Value : never;
+export declare function zip<T extends readonly Iterable<unknown>[]>(...values:T):Array<ZipRow<T>>;
+export declare function zipToObject<K extends PropertyKey,V>(keys:Iterable<K>,values:readonly V[]):Record<K,V|undefined>;
+export declare function zipToObject<K extends PropertyKey,V>(keys:Iterable<K>,values:V|((key:K,index:number)=>V)):Record<K,V>;
 export declare function sum(values:Iterable<number>,selector?:(value:number,index:number)=>number):number;
 export declare function mean(values:Iterable<number>):number|null;
 export declare function first<T>(values:Iterable<T>,fallback?:T):T|undefined;
@@ -29,25 +32,27 @@ export declare function rescale(values:Iterable<number>,lower?:number,upper?:num
 export declare function sequentialFill(length:number,start?:number,step?:number):number[];
 export declare function toArray<T>(value:Iterable<T>|ArrayLike<T>,offset?:number):T[];
 export declare function isArrayLike(value:unknown):value is ArrayLike<unknown>;
-export declare function forEach<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:unknown)=>void,thisArg?:unknown):unknown;
-export declare function map<T,U>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:unknown)=>U,thisArg?:unknown):U[];
-export declare function filter<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:unknown)=>unknown,thisArg?:unknown):T[];
-export declare function every<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:unknown)=>unknown,thisArg?:unknown):boolean;
+export declare function forEach<S extends Iterable<unknown>|ArrayLike<unknown>>(values:S,callback:(value:ArrayInputValue<S>,index:number,source:S)=>void,thisArg?:unknown):S;
+export declare function map<S extends Iterable<unknown>|ArrayLike<unknown>,U>(values:S,callback:(value:ArrayInputValue<S>,index:number,source:S)=>U,thisArg?:unknown):U[];
+export declare function filter<S extends Iterable<unknown>|ArrayLike<unknown>>(values:S,callback:(value:ArrayInputValue<S>,index:number,source:S)=>unknown,thisArg?:unknown):ArrayInputValue<S>[];
+export declare function every<S extends Iterable<unknown>|ArrayLike<unknown>>(values:S,callback:(value:ArrayInputValue<S>,index:number,source:S)=>unknown,thisArg?:unknown):boolean;
 export declare function some<T>(values:Iterable<T>|ArrayLike<T>,callback:(value:T,index:number,source:unknown)=>unknown,thisArg?:unknown):boolean;
-export declare function indexOf<T>(values:Iterable<T>,value:T,fromIndex?:number):number;
-export declare function lastIndexOf<T>(values:Iterable<T>,value:T,fromIndex?:number):number;
-export declare function contains<T>(values:Iterable<T>,value:T):boolean;
-export interface XYSeries<X=number,Y=number>{x:X[]|ArrayLike<X>;y:Y[]|ArrayLike<Y>}
-export declare function sortXY<X,Y>(series:XYSeries<X,Y>):XYSeries<X,Y>;
-export declare function uniqueXY<X,Y>(series:XYSeries<X,Y>,options?:{keep?:'first'|'last'}):XYSeries<X,Y>;
+export declare function indexOf<T>(values:Iterable<T>|ArrayLike<T>,value:T,fromIndex?:number):number;
+export declare function lastIndexOf<T>(values:Iterable<T>|ArrayLike<T>,value:T,fromIndex?:number):number;
+export declare function contains<T>(values:Iterable<T>|ArrayLike<T>,value:T):boolean;
+export interface XYSeries<X=number,Y=number>{x:Iterable<X>|ArrayLike<X>;y:Iterable<Y>|ArrayLike<Y>}
+export interface XYSeriesResult<X=number,Y=number>{x:X[];y:Y[]}
+export declare function sortXY<X,Y>(series:XYSeries<X,Y>):XYSeriesResult<X,Y>;
+export declare function uniqueXY<X,Y>(series:XYSeries<X,Y>,options?:{keep?:'first'|'last'}):XYSeriesResult<X,Y>;
 export declare function closestXY<X extends number,Y>(series:XYSeries<X,Y>,target:number):{x:X;y:Y;index:number}|null;
-export declare function filterXY<X,Y>(series:XYSeries<X,Y>,predicate:(x:X,y:Y,index:number)=>unknown):XYSeries<X,Y>;
+export declare function filterXY<X,Y>(series:XYSeries<X,Y>,predicate:(x:X,y:Y,index:number)=>unknown):XYSeriesResult<X,Y>;
 export declare function maxXY<X,Y extends number>(series:XYSeries<X,Y>):{x:X;y:Y;index:number}|null;
 export declare function covarianceXY(series:XYSeries<number,number>,options?:{sample?:boolean}):number|null;
 export declare function numSort(a:number,b:number):number;
 
 export declare class Arrays {
   static sort<T>(array:T[], comparator?:((a:T,b:T)=>number)|{compare(a:T,b:T):number}):T[];
+  static sort<T>(array:T[], fromIndex:number, comparator?:((a:T,b:T)=>number)|{compare(a:T,b:T):number}):T[];
   static sort<T>(array:T[], fromIndex:number, toIndex?:number, comparator?:((a:T,b:T)=>number)|{compare(a:T,b:T):number}):T[];
   static asList<T>(values:Iterable<T>): import('./util.d.ts').ArrayList<T>;
 }

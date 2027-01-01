@@ -1,10 +1,11 @@
 import {
-  NDArray, NDArrayNestedArray, NumericStorage, Column, TableColumn, TableIndex, Table, Series,
-  canCastNumericDType, parseCSV, readBytes,
+  NDArray, NDArrayNestedArray, TableIndex, Table, Series,
+  parseCSV, readBytes,
   Option, Result, Variant, ByteSpan, BitSet, Range, Slice, Interval,
   checkedAdd, enumerate, zipIterables
-} from '../../types/util';
-import { createProjection, createTransformPipeline, geodeticToGeocentric } from '../../types/util-geodesy';
+} from '../../types/util-root';
+import { NumericStorage, Column, TableColumn, canCastNumericDType } from '../../types/util-foundation';
+import { createProjection, createTransformPipeline, TransformPipelineStepInput, geodeticToGeocentric } from '../../types/util-geodesy';
 import { Quadtree, RTree, PackedRTree } from '../../types/util-spatial';
 import { PersistentVirtualFS, normalizePath } from '../../types/runtime';
 
@@ -71,3 +72,47 @@ const interval: Interval = new Interval(0, 1, { closed: 'left' });
 const indexed: IterableIterator<[number, string]> = enumerate(['x']);
 const zipped: IterableIterator<[number, string]> = zipIterables([1], ['x']);
 void [maybe, checked, tagged, span, bits, range, slice, interval, indexed, zipped, reversedArray, nestedArray, transposed, gathered, storage, readonlyStorage, transfer, transferReadonly, transferred, aligned, selected, labelColumn, labelValue, booleanValue, exactValue, heterogeneousRows, slicedLabels, heterogeneous, castAllowed, rows, bytes, projected, pipelineStepResult, xyz, quad, tree, packed, packedNearest, fs, normalized];
+
+import { zip as zipArrays, zipToObject, indexOf as arrayIndexOf, lastIndexOf as arrayLastIndexOf, contains as arrayContains, forEach as arrayForEach, Arrays as ArrayUtilities } from '../../types/util-array';
+const paired = zipArrays([1, 2] as const, new Set(['a', 'b'] as const));
+const pairedNumber: 1 | 2 = paired[0][0];
+const pairedLetter: 'a' | 'b' = paired[0][1];
+const partialLookup = zipToObject(['first', 'second'] as const, [10, 20] as const);
+const maybeLookupValue: 10 | 20 | undefined = partialLookup.first;
+const generatedLookup = zipToObject(['first', 'second'] as const, (key, index) => key.length + index);
+const generatedLookupValue: number = generatedLookup.first;
+const scalarLookup = zipToObject(['first'] as const, 42);
+const scalarLookupValue: number = scalarLookup.first;
+const arrayLike: ArrayLike<string> = { 0: 'a', 1: 'b', length: 2 };
+const arrayLikeIndex: number = arrayIndexOf(arrayLike, 'b');
+const arrayLikeLastIndex: number = arrayLastIndexOf(arrayLike, 'a');
+const arrayLikeContains: boolean = arrayContains(arrayLike, 'a');
+const sameArrayLike: ArrayLike<string> = arrayForEach(arrayLike, (value, index, source) => {
+  const item: string = value;
+  const length: number = source.length;
+  void [item, index, length];
+});
+const sortedRange = [3, 1, 2];
+ArrayUtilities.sort(sortedRange, 0, (x, y) => x - y);
+ArrayUtilities.sort(sortedRange, 0, 2, (x, y) => x - y);
+// @ts-expect-error object keys are not valid JavaScript property keys
+zipToObject([{}], 1);
+void [pairedNumber, pairedLetter, maybeLookupValue, generatedLookupValue, scalarLookupValue, arrayLikeIndex, arrayLikeLastIndex, arrayLikeContains, sameArrayLike];
+
+const customPipelineStep: TransformPipelineStepInput = {
+  name: 'custom',
+  forward: coordinate => coordinate.map(value => value + 1),
+  inverse: coordinate => coordinate.map(value => value - 1)
+};
+const customPipeline = createTransformPipeline([customPipelineStep]);
+// @ts-expect-error transform pipelines require at least one step
+createTransformPipeline([]);
+// @ts-expect-error each step must supply forward/project and inverse/unproject functions
+createTransformPipeline([{ name: 'incomplete' }]);
+void customPipeline;
+
+import { sortXY as sortIterableXY } from '../../types/util-array';
+const sortedIterableXY = sortIterableXY({ x: new Set([2, 1]), y: new Set(['b', 'a']) });
+const sortedIterableX: number[] = sortedIterableXY.x;
+const sortedIterableY: string[] = sortedIterableXY.y;
+void [sortedIterableX, sortedIterableY];

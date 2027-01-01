@@ -1,0 +1,654 @@
+{
+  "snapshot_schema_version": 1,
+  "captured_at": "2027-01-01",
+  "source_path": "docs/DECISION-LOG.json",
+  "source_blob_sha": "aea6cfe348aa51007e583061e9ed299eefe27e66",
+  "source_record_count": 26,
+  "snapshot": {
+    "schema_version": 1,
+    "status_vocabulary": [
+      "proposed",
+      "trial",
+      "accepted",
+      "rejected",
+      "superseded"
+    ],
+    "records": [
+      {
+        "id": "DEC-STRAT-001",
+        "title": "Observable compatibility, implementation independence",
+        "status": "proposed",
+        "decision": "Reproduce selected upstream public interfaces and observable behavior; independently design internals and do not copy private implementation details.",
+        "motivation": "Preserve familiarity and migration ease while enabling superior performance and interoperability.",
+        "alternatives": [
+          "Clone upstream architecture",
+          "CrossJS-only APIs",
+          "Compatibility facades over an independent foundation"
+        ],
+        "evidence": [
+          "Maintainer direction in PR #196",
+          "Ecosystem compatibility strategy"
+        ],
+        "consequences": [
+          "Separate observable contract from implementation notes",
+          "Keep compatibility/native/extension surfaces distinct"
+        ],
+        "revisit_when": [
+          "Observable behavior appears to require an internal detail",
+          "An optimization changes observable timing, precision, errors or lifecycle"
+        ]
+      },
+      {
+        "id": "DEC-STRAT-002",
+        "title": "Implementation-led incremental design",
+        "status": "proposed",
+        "decision": "Build meaningful working drafts early and refine using implementation, tests, observed behavior, benchmarks and review.",
+        "motivation": "Design consequences are often unclear before implementation.",
+        "alternatives": [
+          "Exhaustive pre-design",
+          "Unstructured code-first development",
+          "Bounded draft-first iteration with explicit contracts"
+        ],
+        "evidence": [
+          "Maintainer instruction in PR #196",
+          "PRIM-001 draft-first request"
+        ],
+        "consequences": [
+          "Draft decisions remain provisional",
+          "Implementation evidence can revise assumptions"
+        ],
+        "revisit_when": [
+          "Draft-first repeatedly causes avoidable rework",
+          "Record keeping becomes disproportionate"
+        ]
+      },
+      {
+        "id": "DEC-STRAT-003",
+        "title": "Dual human/machine decision records",
+        "status": "proposed",
+        "decision": "Maintain linked Markdown and JSON decision records with stable IDs.",
+        "motivation": "Support human review, agent collaboration, automation and reassessment.",
+        "alternatives": [
+          "Markdown only",
+          "JSON only",
+          "Dual linked records"
+        ],
+        "evidence": [
+          "Maintainer instruction in PR #196"
+        ],
+        "consequences": [
+          "Update both records together",
+          "Validate IDs and statuses"
+        ],
+        "revisit_when": [
+          "A generated single-source approach removes drift without reducing readability"
+        ]
+      },
+      {
+        "id": "DEC-STRAT-004",
+        "title": "Ecosystem-driven target selection",
+        "status": "proposed",
+        "decision": "Assess cross-language candidates historically, currently and prospectively before final ranking.",
+        "motivation": "Optimize for user demand and interoperability rather than current implementation bias.",
+        "alternatives": [
+          "Current-code-led selection",
+          "Popularity-only ranking",
+          "Evidence-backed multidimensional assessment"
+        ],
+        "evidence": [
+          "Existing interoperability ecosystem matrix",
+          "Existing geospatial target registry"
+        ],
+        "consequences": [
+          "Record provenance and uncertainty",
+          "Do not publish unverified rankings"
+        ],
+        "revisit_when": [
+          "Category taxonomy or ecosystem landscape changes materially"
+        ]
+      },
+      {
+        "id": "DEC-STRAT-005",
+        "title": "Top-down and bottom-up convergence",
+        "status": "proposed",
+        "decision": "Reconcile consumer requirements with source-backed lower-layer guarantees before middle-layer contracts become normative.",
+        "motivation": "Avoid infeasible abstractions and low-level designs that lose user-visible semantics.",
+        "alternatives": [
+          "Top-down only",
+          "Bottom-up only",
+          "Parallel passes with explicit convergence"
+        ],
+        "evidence": [
+          "Contract design procedure",
+          "DATA and MID work items"
+        ],
+        "consequences": [
+          "Record both evidence directions",
+          "Keep unresolved seams provisional"
+        ],
+        "revisit_when": [
+          "A domain demonstrates dual-pass overhead without benefit"
+        ]
+      },
+      {
+        "id": "DEC-STRAT-006",
+        "title": "Separate compatibility, native and extension surfaces",
+        "status": "proposed",
+        "decision": "Keep upstream compatibility facades, CrossJS-native APIs and CrossJS extensions distinguishable.",
+        "motivation": "Enable improvements without silently changing upstream observable semantics.",
+        "alternatives": [
+          "Blended API",
+          "Compatibility-only API",
+          "Distinct interoperable surfaces"
+        ],
+        "evidence": [
+          "Maintainer direction",
+          "Ecosystem strategy"
+        ],
+        "consequences": [
+          "Document surface ownership",
+          "Expose non-equivalent optimizations explicitly"
+        ],
+        "revisit_when": [
+          "User evidence demonstrates separation harms discoverability"
+        ]
+      },
+      {
+        "id": "DEC-STRAT-007",
+        "title": "Target-specific multidimensional compatibility",
+        "status": "proposed",
+        "decision": "Report API, behavior, semantics, workflows, platforms and interoperability separately per target/version; performance separately.",
+        "motivation": "Symbol coverage alone does not predict drop-in migration success.",
+        "alternatives": [
+          "Single percentage",
+          "Unweighted checklist",
+          "Weighted multidimensional scorecards"
+        ],
+        "evidence": [
+          "Ecosystem strategy"
+        ],
+        "consequences": [
+          "90% claims require representative workflows",
+          "Performance claims need comparable benchmarks"
+        ],
+        "revisit_when": [
+          "A validated metric better predicts migration success"
+        ]
+      },
+      {
+        "id": "DEC-STRAT-008",
+        "title": "Maintainer approval for 1.0.0 promises",
+        "status": "proposed",
+        "decision": "Agents may research and propose; stable promises and release scope require explicit maintainer approval.",
+        "motivation": "Public compatibility commitments are consequential and costly to reverse.",
+        "alternatives": [
+          "Agent-selected release scope",
+          "Maintainer approval gate"
+        ],
+        "evidence": [
+          "Repository autonomy policy"
+        ],
+        "consequences": [
+          "Candidate scope remains nonbinding",
+          "Experimental and deferred capabilities remain explicit"
+        ],
+        "revisit_when": [
+          "Maintainer changes project governance"
+        ]
+      },
+      {
+        "id": "DEC-STRAT-009",
+        "title": "Separate ecosystem adoption metrics and preserve provenance",
+        "status": "proposed",
+        "decision": "Do not combine developer survey percentages, GitHub contributor counts, package downloads, dependents, cumulative installs or website fingerprints into one popularity score. Record population, denominator, time window, platform, source and caveats; preserve unknown as null.",
+        "motivation": "Each source measures a different population and is affected by distinct sampling, automation, mirrors, caches and distribution channels.",
+        "alternatives": [
+          "Single blended popularity score",
+          "Package-download-only ranking",
+          "Separate evidence dimensions with provenance"
+        ],
+        "evidence": [
+          "Stack Overflow Developer Survey 2026",
+          "GitHub Octoverse 2025",
+          "GDAL 2025 user survey",
+          "PyPI 2026 download-count correction",
+          "Python Packaging User Guide",
+          "Stack Overflow Developer Survey 2026 R/Julia language data",
+          "R Observatory CRAN mirror usage methodology",
+          "JetBrains State of C++ 2025 (n=1,800)",
+          "JetBrains / The PHP Foundation State of PHP 2026 (approximately 6,500 respondents)",
+          "Edge AI and Vision Alliance Computer Vision and Physical AI Developer Survey 2026",
+          "Julia project package count and Julia package-server telemetry methodology",
+          "Microsoft vcpkg May 2026 curated registry snapshot",
+          "PostGIS public-record deployment catalogue (716 entries, 92 countries)",
+          "CNCF Annual Cloud Native Survey 2025, published January 2026 (Q39 n=497; Q40 n=482)",
+          "Edge AI and Vision Alliance 2026 neural-network inference framework trend",
+          "Grab Engineering production model-serving migration case study (2025-10-21)"
+        ],
+        "consequences": [
+          "Candidate rankings remain multidimensional",
+          "Split PyPI series at 2026-08-24",
+          "Do not treat missing evidence as zero",
+          "Collect native C/C++ and PHP through their own channels",
+          "Native C/C++ use must include system package managers and vendored source, not only registries",
+          "Specialist and domain-specific survey populations must not be generalized to all developers",
+          "Julia package breadth and cumulative downloads must be separated from active package use and maintenance health",
+          "Native registry catalogue breadth must be separated from installed use and platform distribution",
+          "Documented production case catalogues and individual case studies are not representative market-share surveys",
+          "Model training, model consumption, interchange and inference are distinct compatibility workflows"
+        ],
+        "revisit_when": [
+          "A validated cross-platform metric with a defensible shared population becomes available"
+        ]
+      },
+      {
+        "id": "DEC-PRIM-001",
+        "title": "Additive language-neutral primitive draft",
+        "status": "trial",
+        "decision": "Add an exploratory additive set of algebraic values, byte spans, bitsets, range descriptors, checked numeric operations and lazy iterator helpers.",
+        "motivation": "Provide composable building blocks for higher data, compute and adapter layers without duplicating native JavaScript or existing CrossJS abstractions.",
+        "alternatives": [
+          "Adopt a broad foreign-language runtime model",
+          "Wrap native Map and records with new classes",
+          "Wait for complete middle-layer design",
+          "Prototype a bounded additive primitive set"
+        ],
+        "evidence": [
+          "Existing CrossJS bytes, dtype, collections, NDArray and Column source/tests",
+          "PRIM-001 exploratory draft"
+        ],
+        "consequences": [
+          "Range is half-open and does not change existing inclusive range()",
+          "BitSet does not replace Column masks",
+          "Checked arithmetic is opt-in and does not change NDArray promotion",
+          "ByteSpan borrowing is default and copying is explicit"
+        ],
+        "revisit_when": [
+          "DATA-001 through DATA-004 or MID-001 identify conflicting guarantees",
+          "Consumer tests reveal missing semantics",
+          "CJS/ESM/type parity or performance evidence suggests changes"
+        ]
+      },
+      {
+        "id": "DEC-PRIM-002",
+        "title": "Namespace algebraic values to preserve existing utility names",
+        "status": "trial",
+        "decision": "Expose Option, Result and Variant as frozen namespaces; avoid bare some/none/ok/err exports.",
+        "motivation": "The existing utility aggregate already exports some from its asynchronous helper module; shadowing it would silently break a public API.",
+        "alternatives": [
+          "Overwrite the existing some binding",
+          "Rename the legacy helper",
+          "Use namespaced constructors and preserve the legacy binding"
+        ],
+        "evidence": [
+          "Existing src/util/modules.cjs and src/util/export-map.cjs",
+          "CJS and ESM aggregate export contract"
+        ],
+        "consequences": [
+          "Option.some, Result.ok and Variant.of are namespaced",
+          "Existing util.some remains unchanged",
+          "Explicit top-level helpers use optionSome and resultOk naming"
+        ],
+        "revisit_when": [
+          "A future major-version API policy explicitly permits reorganizing the legacy utility surface"
+        ]
+      },
+      {
+        "id": "DEC-PRIM-003",
+        "title": "Defer generic conversion and capability runtime abstractions",
+        "status": "trial",
+        "decision": "Reuse existing structural traits for capability contracts and keep conversion behavior explicit at adapter boundaries; do not add a generic CapabilitySet or ConversionDescriptor primitive in this draft.",
+        "motivation": "Provider capability is separate from operation meaning, and conversion behavior belongs to adapters until the middle-layer contract identifies shared semantics and an actual consumer.",
+        "alternatives": [
+          "Add a universal capability registry and conversion descriptor now",
+          "Duplicate the existing trait system",
+          "Keep adapter-specific contracts and revisit after MID-001"
+        ],
+        "evidence": [
+          "Existing src/util/traits.cjs structural contract API",
+          "Current adapter boundaries",
+          "Joint contract vocabulary separating provider capability from operation meaning"
+        ],
+        "consequences": [
+          "No competing capability model is introduced",
+          "Adapters retain explicit conversion semantics where relevant",
+          "Future common abstractions require consumer evidence"
+        ],
+        "revisit_when": [
+          "MID-001 or concrete adapter consumers identify stable cross-domain semantics not represented cleanly by existing traits and adapter contracts"
+        ]
+      },
+      {
+        "id": "DEC-DATA-001",
+        "status": "trial",
+        "decision": "Use the canonical own-property dtype predicate in NumericStorage and retain the nine-dtype NumericStorage/NDArray numeric set.",
+        "motivation": "Inherited Object properties must never pass a closed dtype whitelist; runtime and declarations must share one canonical supported set.",
+        "alternatives": [
+          "Keep truthiness lookup",
+          "Add local hasOwnProperty checks",
+          "Reuse isNumericDType as the single validator"
+        ],
+        "consequences": [
+          "Invalid prototype names throw the documented TypeError",
+          "ESM and CommonJS behavior is tested",
+          "No public dtype set changes"
+        ],
+        "revisit_when": [
+          "A future dtype registry changes representation or lookup semantics"
+        ],
+        "evidence": [
+          "DATA-001 dtype audit",
+          "ESM and CommonJS regression tests"
+        ]
+      },
+      {
+        "id": "DEC-DATA-002",
+        "status": "proposed",
+        "decision": "Defer logical BigInt/Date width metadata changes until width is defined as logical, in-memory, or interchange representation.",
+        "motivation": "ValueColumn logical values and Arrow wire encodings have different physical representations.",
+        "alternatives": [
+          "Keep current width fields undocumented",
+          "Set BigInt width to null immediately",
+          "Separate logical descriptors from representation descriptors"
+        ],
+        "consequences": [
+          "Current metadata remains observable for compatibility during the draft",
+          "Adapters must not assume ValueColumn uses fixed-width typed storage"
+        ],
+        "revisit_when": [
+          "MID-001 defines representation ownership or an adapter consumes these fields"
+        ],
+        "evidence": [
+          "DATA-001 dtype audit",
+          "Table ValueColumn and Arrow representation inspection"
+        ]
+      },
+      {
+        "id": "DEC-DATA-003",
+        "status": "proposed",
+        "decision": "Keep current CrossJS promotion behavior while explicitly leaving staged-composition semantics open.",
+        "motivation": "Variadic promotion and promotion of an intermediate result dtype can differ because the intermediate dtype has a wider domain than the original operand set.",
+        "alternatives": [
+          "Require associativity and change variadic behavior",
+          "Keep current policy and document no associativity guarantee",
+          "Use operation-specific promotion descriptors"
+        ],
+        "consequences": [
+          "No implicit API behavior change",
+          "MID-001/OperationSpec must decide the operation contract"
+        ],
+        "revisit_when": [
+          "Chained arithmetic conformance or user workflows require a defined composition guarantee"
+        ],
+        "evidence": [
+          "DATA-001 promotion composition analysis"
+        ]
+      },
+      {
+        "id": "DEC-DATA-004",
+        "title": "Keep generated strides safe for empty shapes",
+        "status": "trial",
+        "decision": "When a zero-sized shape has an overflowing suffix stride product, reset that product to zero while preserving safe suffix strides.",
+        "motivation": "No element is reachable in a zero-sized array, so an unaddressable suffix product must not make an otherwise valid shape fail.",
+        "alternatives": [
+          "Reject such shapes",
+          "Use all-zero strides for every empty shape",
+          "Preserve safe suffix strides and reset only overflowing products"
+        ],
+        "evidence": [
+          "DATA-002 shape and indexing audit",
+          "ESM/CommonJS zero-size shape regression tests"
+        ],
+        "consequences": [
+          "Valid empty shapes remain constructible",
+          "Every exposed stride is a safe integer",
+          "Empty arrays remain contiguous by definition"
+        ],
+        "revisit_when": [
+          "A stable external layout contract requires a different canonical empty-stride representation"
+        ]
+      },
+      {
+        "id": "DEC-DATA-005",
+        "title": "Keep low-level NDArray view offsets storage-relative provisionally",
+        "status": "proposed",
+        "decision": "Retain current view() offsets relative to shared NumericStorage and document that they are not confined to the source view's reachable span.",
+        "motivation": "Current behavior supports explicit low-level layout views, but the method name may imply parent-span confinement.",
+        "alternatives": [
+          "Constrain to the source view span",
+          "Retain storage-relative offsets",
+          "Split parent-bounded view and storage-view APIs"
+        ],
+        "evidence": [
+          "DATA-002 source inspection of NDArray.view() and constructor bounds validation"
+        ],
+        "consequences": [
+          "No observable behavior change",
+          "Middle-layer consumers must choose intended view semantics explicitly"
+        ],
+        "revisit_when": [
+          "MID-001 identifies a consumer requiring parent-view confinement or a separate storage-view API"
+        ]
+      },
+      {
+        "id": "DEC-DATA-006",
+        "status": "trial",
+        "decision": "Recognize genuine cross-realm ArrayBuffer instances with an intrinsic byteLength getter brand check.",
+        "motivation": "The public ArrayBufferLike input contract and cross-realm typed-array support should not reject a genuine raw buffer solely because instanceof is realm-local.",
+        "alternatives": [
+          "Keep instanceof behavior",
+          "Copy all cross-realm buffers through an external conversion",
+          "Use intrinsic brand getter"
+        ],
+        "consequences": [
+          "Cross-realm raw ArrayBuffer can be borrowed or copied explicitly",
+          "SharedArrayBuffer detection remains separate"
+        ],
+        "revisit_when": [
+          "A different host runtime requires another supported buffer brand"
+        ],
+        "evidence": [
+          "DATA-003 ownership and transfer audit",
+          "Cross-realm ArrayBuffer/SAB ESM and CJS tests"
+        ]
+      },
+      {
+        "id": "DEC-DATA-007",
+        "status": "trial",
+        "decision": "Reject invalid explicit allocation and transferable descriptor values rather than coercing them to defaults.",
+        "motivation": "Only omitted values should receive defaults; null, NaN and invalid ownership labels must fail validation.",
+        "alternatives": [
+          "Preserve truthiness defaults",
+          "Coerce invalid values",
+          "Distinguish undefined from explicit invalid values"
+        ],
+        "consequences": [
+          "Invalid byteOffset/length/ownership fails predictably",
+          "Static allocate requires an explicit non-negative safe integer"
+        ],
+        "revisit_when": [
+          "The public option contract intentionally adds nullable or coercible forms"
+        ],
+        "evidence": [
+          "DATA-003 ownership and transfer audit",
+          "Invalid allocation and descriptor validation tests"
+        ]
+      },
+      {
+        "id": "DEC-DATA-008",
+        "status": "proposed",
+        "decision": "Keep storage memory domains (host/shared) distinct from compute provider execution-placement labels (cpu/webgpu).",
+        "motivation": "Allocation backing and execution placement are independent axes and cannot be compared directly.",
+        "alternatives": [
+          "Conflate both under memoryDomain",
+          "Rename compute field immediately",
+          "Document distinct vocabularies and map in adapters"
+        ],
+        "consequences": [
+          "No public rename in this draft",
+          "Adapters must make explicit capability mapping"
+        ],
+        "revisit_when": [
+          "MID-001 designs provider capability and memory transfer contracts"
+        ],
+        "evidence": [
+          "DATA-003 ownership and transfer audit",
+          "NumericStorage, Tensor and ComputeRegistry source comparison"
+        ]
+      },
+      {
+        "id": "DEC-DATA-009",
+        "status": "trial",
+        "decision": "Keep null, missing and NaN as three distinct logical states across numeric columns and table operations.",
+        "motivation": "Null and missing encode different absence states while NaN is a valid numeric payload; collapsing them changes filtering, aggregation, sorting and interchange.",
+        "alternatives": [
+          "Collapse undefined into null",
+          "Treat NaN as missing",
+          "Keep independent states"
+        ],
+        "consequences": [
+          "Separate masks/counts remain canonical",
+          "NDArray conversion requires explicit fill",
+          "Arrow missing export remains rejected"
+        ],
+        "revisit_when": [
+          "A consumer requires a deliberate normalization adapter"
+        ],
+        "evidence": [
+          "DATA-004 null/missing/NaN audit",
+          "Operation behavior matrix and ESM/CommonJS tests"
+        ]
+      },
+      {
+        "id": "DEC-DATA-010",
+        "status": "proposed",
+        "decision": "Treat Table CSV as lossy text projection and defer marker-safe mixed-object JSON to a versioned serialization contract.",
+        "motivation": "CSV has no universal null/missing/empty-string representation, and current JSON marker objects can collide with ordinary mixed object values.",
+        "alternatives": [
+          "Introduce CSV null/missing/type markers now",
+          "Version a JSON tagged-value envelope immediately",
+          "Document current limitations and design a focused serialization version"
+        ],
+        "consequences": [
+          "No implicit wire-format changes in this draft",
+          "JSON marker collision remains an explicit open defect",
+          "CSV is not promoted as a lossless interchange"
+        ],
+        "revisit_when": [
+          "A versioned Table/Series serialization milestone is scheduled"
+        ],
+        "evidence": [
+          "DATA-004 null/missing/NaN audit",
+          "Operation behavior matrix and ESM/CommonJS tests"
+        ]
+      },
+      {
+        "id": "DEC-DATA-011",
+        "status": "trial",
+        "decision": "Keep Date as a millisecond instant and snapshot/validate Date values in ValueColumn.",
+        "motivation": "Date is mutable and invalid instances can defer failure to serialization; snapshots prevent accidental external mutation through common access paths.",
+        "alternatives": [
+          "Store Date references directly",
+          "Convert all dates to numeric epoch values",
+          "Clone valid Date inputs and outputs"
+        ],
+        "consequences": [
+          "Valid dates remain ValueColumn objects",
+          "get/toArray no longer expose internal Date references",
+          "raw ValueColumn.values and TableIndex.labels remain shallow public aliases; safe accessors clone Date values"
+        ],
+        "revisit_when": [
+          "A broader immutable mixed-value representation is designed"
+        ],
+        "evidence": [
+          "DATA-005 temporal and timestamp audit",
+          "Date snapshot/precision/timezone ESM/CJS tests"
+        ]
+      },
+      {
+        "id": "DEC-DATA-012",
+        "status": "trial",
+        "decision": "Keep Arrow timestamp support restricted to timezone-null milliseconds and reject unsupported precision/timezone descriptors.",
+        "motivation": "JavaScript Date cannot represent sub-millisecond precision or retain timezone identity.",
+        "alternatives": [
+          "Truncate high-precision values",
+          "Ignore timezone metadata",
+          "Reject unsupported descriptors and define future types separately"
+        ],
+        "consequences": [
+          "No silent precision/timezone loss",
+          "Arrow interoperability subset remains narrow and explicit"
+        ],
+        "revisit_when": [
+          "A dedicated high-precision/zoned timestamp representation is designed"
+        ],
+        "evidence": [
+          "DATA-005 temporal and timestamp audit",
+          "Date snapshot/precision/timezone ESM/CJS tests"
+        ]
+      },
+      {
+        "id": "DEC-WEB-001",
+        "title": "Serialize file-backed Storage writes and expose flush",
+        "status": "proposed",
+        "decision": "Use a serialized write queue for file-backed Web Storage and expose an explicit asynchronous flush boundary; the memory fallback provides a no-op flush.",
+        "motivation": "Independent unawaited file writes can complete out of order and allow an older snapshot to overwrite newer state. A flush operation makes persistence completion and asynchronous errors observable without making the Web Storage mutation methods asynchronous.",
+        "alternatives": [
+          "Keep independent writes and poll in tests",
+          "Make setItem/removeItem/clear asynchronous",
+          "Serialize queued snapshots and expose flush"
+        ],
+        "consequences": [
+          "setItem/removeItem/clear remain synchronous mutations",
+          "Writes are queued in mutation order",
+          "Callers can await flush",
+          "Persistence failures are surfaced by flush",
+          "Memory storage has a no-op flush"
+        ],
+        "revisit_when": [
+          "Storage persistence is replaced by a transactional/atomic backend",
+          "A broader durability contract is defined"
+        ],
+        "evidence": [
+          "CI run 53158201820 Node 18 first-attempt persistence timeout",
+          "src/web/storage-persist.js unawaited independent fs.writeFile calls"
+        ]
+      },
+      {
+        "id": "DEC-ARCH-001",
+        "title": "Normative layered core architecture and AI-first research mission",
+        "status": "accepted",
+        "decision": "Adopt the six-layer env → compat → foundation → domain → interoperability → ecosystems logical architecture plus a layerless shared root. Include native components from any language in compat; place hardware/OS/runtime-specific providers and binaries in env. Prohibit external JavaScript production dependencies and permit only optional non-JavaScript dependencies for impossible-in-JavaScript capabilities or significant acceleration with a complete pure-JavaScript fallback. Treat CrossJS as both an enterprise-quality library and an empirical research project into safe ChatGPT-first development through GitHub integration with minimal routine human involvement.",
+        "motivation": "Provide coherent responsibility and dependency boundaries for all roadmap work while optimizing both software quality and the development process itself.",
+        "alternatives": [
+          "Retain the earlier four-component es/node/web/util conceptual model",
+          "Treat hardware and native providers as part of language compatibility",
+          "Permit general third-party JavaScript production dependencies",
+          "Optimize AI automation for speed without a quality/evidence constraint",
+          "Use a layerless shared root with no dependency restrictions"
+        ],
+        "evidence": [
+          "Maintainer direction in the architecture discussion and explicit request to document the resulting architecture as the core for every roadmap milestone",
+          "docs/CORE-ARCHITECTURE.md",
+          "docs/CHATGPT-CORE-ARCHITECTURE.md",
+          "conformance/core-architecture.json",
+          "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
+        ],
+        "consequences": [
+          "Every roadmap milestone must identify affected layers, owning contracts, dependency direction, provider eligibility, compatibility and validation evidence.",
+          "All architectural additions and modifications follow the synchronized top-down/bottom-up RFC and evolution procedure.",
+          "Source-tree migration is not implied; inventory and incremental migration planning are required first.",
+          "Production JavaScript functionality must be internalized; vendor is development-only staging.",
+          "Optional non-JavaScript providers require provenance, licensing, platform and feature-parity records.",
+          "AI-first workflow experiments must measure throughput and human involvement without weakening correctness, security or evidence."
+        ],
+        "revisit_when": [
+          "A concrete implementation or workload demonstrates that a layer boundary prevents a materially better architecture",
+          "New runtime, hardware, language or distribution constraints invalidate a dependency-policy assumption",
+          "Measured AI-first workflow evidence supports a change to the development operating model",
+          "The maintainer explicitly revises the project mission or architectural invariants"
+        ]
+      }
+    ]
+  }
+}

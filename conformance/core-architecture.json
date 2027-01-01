@@ -5,7 +5,9 @@
     "human_readable": "docs/CORE-ARCHITECTURE.md",
     "agent_instructions": "docs/CHATGPT-CORE-ARCHITECTURE.md",
     "evolution_protocol": "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
-    "ai_first_research": "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
+    "ai_first_research": "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md",
+    "human_ai_delivery_protocol": "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
+    "architecture_migration_plan": "docs/ARCHITECTURE-MIGRATION-PLAN.md"
   },
   "mission": {
     "product": "A high-end, enterprise-quality, cross-platform compatibility and interoperability library.",
@@ -83,7 +85,8 @@
         "owns": [
           "canonical domain models",
           "domain operation semantics",
-          "domain engines"
+          "domain engines",
+          "physical and simulation model semantics"
         ],
         "examples": [
           "numerical",
@@ -93,7 +96,8 @@
           "geometry",
           "geospatial",
           "spatial",
-          "visualization"
+          "visualization",
+          "physics"
         ]
       },
       {
@@ -129,7 +133,6 @@
           "pytorch",
           "transformersjs",
           "cesiumjs",
-          "luciad ria",
           "openlayers",
           "polars"
         ]
@@ -253,7 +256,11 @@
       "conformance/core-architecture.json",
       "docs/DECISION-LOG.md",
       "docs/DECISION-LOG.json",
-      "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+      "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+      "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
+      "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+      "conformance/architecture-migration-plan.json",
+      "conformance/module-architecture.json"
     ],
     "enforcement": "Start report-only where inventory/resolution is immature; ratchet to blocking CI after false positives and exceptions are understood.",
     "source_tree_reorganization": "Requires bottom-up inventory and an incremental migration plan; not implied by logical layer definitions."

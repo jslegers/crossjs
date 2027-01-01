@@ -21,7 +21,10 @@ function differenceInMilliseconds(a,b){return toDate(a)-toDate(b);} function dif
 function differenceInCalendarDays(a,b){const x=startOfDay(a),y=startOfDay(b);return Math.round((Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())-Date.UTC(y.getFullYear(),y.getMonth(),y.getDate()))/86400000);} function differenceInDays(a,b){return differenceInCalendarDays(a,b);}
 function differenceInMonths(a,b){a=toDate(a);b=toDate(b);let n=(a.getFullYear()-b.getFullYear())*12+a.getMonth()-b.getMonth();const anchor=addMonths(b,n);if(n>0&&anchor>a)n--;else if(n<0&&anchor<a)n++;return n;}
 function eachDayOfInterval({start,end}){let d=startOfDay(start);end=startOfDay(end);if(d>end)throw new RangeError('Invalid interval');const a=[];for(;d<=end;d=addDays(d,1))a.push(new Date(d));return a;}
-function formatISO(v){return toDate(v).toISOString();} function parseISO(v){if(typeof v!=='string')throw new TypeError('Expected string');return toDate(v);}
+function formatISO(v){return toDate(v).toISOString();} function parseISO(v){if(typeof v!=='string')throw new TypeError('Expected string');
+  // Date rolls impossible calendar days (2027-02-30) into the next month, so check them first.
+  const m=/^([+-]\d{6}|\d{4})-(\d{2})-(\d{2})/.exec(v);if(m){const y=+m[1],mo=+m[2],day=+m[3],leap=y%4===0&&(y%100!==0||y%400===0);if(day>[31,leap?29:28,31,30,31,30,31,31,30,31,30,31][mo-1])throw new RangeError('Invalid time value');}
+  return toDate(v);}
 function min(xs){let r;for(const x of xs){const d=toDate(x);if(!r||d<r)r=d;}return r;} function max(xs){let r;for(const x of xs){const d=toDate(x);if(!r||d>r)r=d;}return r;}
 module.exports={toDate,compareAsc,isValid,isBefore,isAfter,isSameDay,startOfDay,endOfDay,startOfWeek,endOfWeek,startOfMonth,endOfMonth,startOfYear,endOfYear,addDays,addMonths,addYears,differenceInMilliseconds,differenceInSeconds,differenceInMinutes,differenceInHours,differenceInDays,differenceInCalendarDays,differenceInMonths,eachDayOfInterval,formatISO,parseISO,min,max};
 })(module, module.exports);

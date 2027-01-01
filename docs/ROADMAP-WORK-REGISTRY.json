@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:00:00.000Z",
+  "updated_at": "2027-01-01T21:22:19.203Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 196,
+    "pull_request": 197,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -20,9 +20,23 @@
       "Renew heartbeat and expires_at at least every 30 minutes using a freshly fetched blob SHA.",
       "Before coding, inspect recent commits and the current PR head; avoid duplicating work already completed by another session.",
       "Commit only within the shared branch. Coordinate overlapping file changes and serialize branch writes; do not create another branch or PR.",
-      "On completion set status=done, record commit_sha and evidence. On pause set available or blocked and clear the lease. Do not leave an abandoned claim active."
+      "On completion set status=done, record commit_sha and evidence. On pause set available or blocked and clear the lease. Do not leave an abandoned claim active.",
+      "For a user-authorized force-claim, follow force_claim_policy: archive the previous lease in takeover_history, record the override reason and replace the lease using the latest registry blob SHA."
     ],
-    "concurrent_write_rule": "The registry blob SHA is an optimistic concurrency token for claim updates. GitHub contents updates using a stale blob SHA should conflict rather than silently overwrite another claim. Agents must refetch and retry; never force-update the registry."
+    "concurrent_write_rule": "The registry blob SHA is an optimistic concurrency token for claim updates. GitHub contents updates using a stale blob SHA should conflict rather than silently overwrite another claim. Agents must refetch and retry; never force-update the registry.",
+    "force_claim_policy": {
+      "enabled": true,
+      "authorization": "A direct, explicit repository-owner instruction in the current conversation authorizes a force-claim of the named work item(s), including an unexpired lease. No additional approval from the displaced claimant is required.",
+      "safeguards": [
+        "Fetch the latest registry blob and preserve the displaced lease verbatim in takeover_history before replacing it.",
+        "Record takeover actor, UTC timestamp, reason, previous owner/session/expiry, new owner/session, branch and PR.",
+        "Immediately inspect recent commits, PR comments, changed paths and current worktree/branch state before editing; preserve and build on existing work rather than reverting it.",
+        "Do not overwrite or delete uncommitted work that cannot be observed through GitHub; announce takeover in the shared PR and request the displaced claimant stop work.",
+        "Keep the existing file_scope and shared-branch serialization rules; force-claim changes ownership only and does not authorize unrelated scope expansion.",
+        "If the registry update conflicts, refetch and reapply without losing another claimant's updates."
+      ],
+      "default_ttl_minutes": 90
+    }
   },
   "status_values": [
     "available",
@@ -280,16 +294,19 @@
       "id": "DF-001",
       "title": "Inventory DataFrame/Series/index semantics",
       "priority": "P2",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "DATA-004"
       ],
       "scope": "Map Table, Series and TableIndex behavior to pandas/Polars concepts; audit alignment, duplicate labels, categorical and hierarchical index gaps.",
       "file_scope": [
-        "src/util/table.*",
-        "src/util/series.*",
-        "types/util*.d.ts",
-        "test/util/**",
+        "src/util/table.cjs",
+        "src/util/table.mjs",
+        "src/util/series.cjs",
+        "src/util/series.mjs",
+        "types/util.d.ts",
+        "test/util/series.test.mjs",
+        "test/util/storage-column.test.mjs",
         "docs/DF-001-DATAFRAME-SERIES-INDEX-AUDIT.md",
         "conformance/df-001-dataframe-series-index-audit.json"
       ],
@@ -298,36 +315,47 @@
         "Candidate contract gaps have concrete source/test evidence.",
         "No broad pandas/Polars parity claim."
       ],
-      "lease": {
-        "session_id": "chatgpt-df001-20270101-1540",
-        "claimed_at": "2027-01-01T15:40:00.000Z",
-        "heartbeat_at": "2027-01-01T15:40:00.000Z",
-        "expires_at": "2027-01-01T17:10:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
+      "lease": null,
+      "completion": {
+        "commit_sha": "6596524b2928f3d40e6ab31333912091cf25858b",
+        "verified_on": "6596524b2928f3d40e6ab31333912091cf25858b",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53175664791",
+        "result": "Completed a source-backed Table, Series and TableIndex behavior audit with machine-readable and human-readable reports. The audit records duplicate-label and outer-alignment behavior, null/missing/NaN semantics, join/index provenance, CSV/Arrow loss boundaries, BigInt typing gaps, and separate pandas/Polars compatibility boundaries. Added a test verifying evidence paths and critical contract claims; all documentation governance tests, dependency graph generation and package-content audit passed."
       },
-      "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Beginning source-backed inventory of Table, Series and TableIndex semantics, including alignment, duplicate labels, index operations, categorical/hierarchical gaps and compatibility mapping to pandas/Polars. Will add ESM/CJS tests for any behavior gaps found and keep draft decisions in a dedicated Markdown/JSON audit while the shared decision log is owned by WEB-001.",
-        "changed_paths": [],
-        "verification": "Pending source and test audit."
+        "summary": "Completed DF-001. Table is an eager columnar abstraction backed by Column/ValueColumn; TableIndex is an independent ordered label axis with duplicate labels; Series arithmetic uses positional pairing for equal indexes and outer alignment with Cartesian duplicate matches for differing indexes. Null/missing/NaN remain distinct. Identified gaps: toObject duplicate-label loss, BigInt arithmetic declarations, index-name semantics, lack of index joins/MultiIndex and no lazy query engine. Arrow is a custom buffer/chunk/record-batch projection, not Arrow IPC/C Data Interface; CSV is lossy.",
+        "changed_paths": [
+          "conformance/df-001-dataframe-series-index-audit.json",
+          "docs/DF-001-DATAFRAME-SERIES-INDEX-AUDIT.md",
+          "test/scripts/dataframe-series-audit.test.cjs",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          ".github/workflows/documentation-governance.yml"
+        ],
+        "verification": "Documentation architecture integrity workflow run 53175664791 passed on exact head 6596524b2928f3d40e6ab31333912091cf25858b, including DF-001 evidence validation, documentation registry and inventory freshness, compatibility-target tests, dependency-graph tests/generation, and package-content audit."
       }
     },
     {
       "id": "GIS-001",
       "title": "Inventory GIS geometry and CRS capabilities against contracts",
       "priority": "P2",
-      "status": "available",
+      "status": "done",
       "depends_on": [],
-      "scope": "Inspect geodesy, projections, spatial indexes, glTF and tests for geometry/CRS primitives; map capabilities to GIS requirements without claiming LuciadRIA/Cesium parity.",
+      "scope": "Inspect geodesy, projections, spatial indexes, glTF and tests for geometry/CRS primitives; map capabilities to GIS requirements without claiming vendor-specific web GIS SDK/Cesium parity.",
       "file_scope": [
         "src/util/geodesy.*",
         "src/util/*tree*",
         "src/util/io/gltf/**",
         "types/util-geodesy.d.ts",
         "types/util-spatial.d.ts",
-        "test/**"
+        "test/util/geodesy*",
+        "test/util/*tree*",
+        "test/util/io/gltf/**",
+        "docs/GIS-001-GEOMETRY-CRS-AUDIT.md",
+        "conformance/gis-001-geometry-crs-audit.json"
       ],
       "acceptance": [
         "Inventory is source/test-backed.",
@@ -335,13 +363,32 @@
         "No speculative public API is introduced."
       ],
       "lease": null,
-      "completion": null
+      "completion": {
+        "commit_sha": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "verified_on": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53174937876",
+        "result": "Completed an evidence-backed audit of geodesy/CRS, 2D spatial indexes and the internalized glTF/Cesium helper subset. Added machine-readable and human-readable reports, a test validating evidence paths and case counts, and documentation registry ownership. Captures 53 existing test cases and explicit capability gaps; no source relocation or broad GIS parity claim."
+      },
+      "progress": {
+        "summary": "Completed GIS-001. Current geodesy supports geographic↔geocentric conversion and a small projection set, not a general CRS operation engine; RTree/Quadtree/PackedRTree are 2D CRS-agnostic planar indexes; glTF is a parsing/helper subset rather than full CesiumJS/3D Tiles. Added contract questions and proposed layer ownership. The package dry-run confirms 83 upstream glTF files are included, and the public declarations depend on the upstream SchemaTypes subtree.",
+        "changed_paths": [
+          "conformance/gis-001-geometry-crs-audit.json",
+          "docs/GIS-001-GEOMETRY-CRS-AUDIT.md",
+          "test/scripts/gis-geometry-audit.test.cjs",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md"
+        ],
+        "verification": "GIS-001 audit evidence test passed as part of Documentation architecture integrity workflow run 53174937876 on exact head b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81. The test verifies all referenced evidence files exist and the 53-case total reconciles."
+      }
     },
     {
       "id": "GRAPH-001",
       "title": "Generate complete static and dynamic dependency graph",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Extract CJS/ESM imports, re-exports, dynamic imports and computed require sites; label platform, generated, optional and vendor boundaries.",
       "file_scope": [
@@ -360,30 +407,22 @@
         "Unresolved/dynamic edges are represented separately.",
         "Cycles and platform leaks are source-verified before remediation."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-graph001-20270101-1616",
-        "claimed_at": "2027-01-01T15:16:00.000Z",
-        "heartbeat_at": "2027-01-01T15:45:00.000Z",
-        "expires_at": "2027-01-01T17:15:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
+      "lease": null,
+      "completion": {
+        "commit_sha": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "verified_on": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53174937876",
+        "result": "Completed a deterministic tracked-file JavaScript dependency graph with source-role-aware package import classification, builtins, self-references, bundler runtime helpers, explicit build-time aliases, runtime-only package candidates, and cycle ownership categories. The latest artifact records 1,281 JS modules, 3,232 edges, 101 unresolved sites (81 computed), 7 vendor-only cycles, 0 statically resolved runtime external-package edges, and 1 separately classified manually confirmed computed Undici loader into vendor staging. Focused graph tests passed and the report was published as a CI artifact."
       },
-      "completion": null,
       "progress": {
-        "summary": "Implemented the first reproducible source dependency graph generator and fixture tests. It uses esbuild metafile imports for static/re-export/literal dynamic edges, a lexical scan for computed loader sites, manifest-aware external classification, generated/vendor/platform labels, relative target resolution, SCC detection and platform-boundary candidates. Wired into test:traceability and the documentation CI artifact. Exact-head CI is pending; no graph totals or architecture conclusions are claimed yet.",
+        "summary": "Completed the tracked-file graph generator and report. Source roles are separated (runtime, generated-runtime, build-tooling, test, conformance, vendor-staging, etc.). Node builtins and esbuild '<runtime>' helpers are not counted as external packages; package self-references are separate; the 17 @cesium/core imports in the upstream glTF source are mapped to the existing build-time alias in scripts/build-gltf.mjs. External package counts are split by source role and runtime-only unique packages. Cycles are categorized as vendor-only, mixed or CrossJS-owned.",
         "changed_paths": [
           "scripts/ci/generate-dependency-graph.cjs",
           "test/scripts/dependency-graph.test.cjs",
-          "package.json",
-          ".github/workflows/ci.yml",
-          "docs/SOURCE-LAYOUT.md",
-          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
-          "docs/ROADMAP-WORK-REGISTRY.json",
-          "reports/dependency-graph.json",
-          "reports/dependency-graph.md"
+          ".github/workflows/documentation-governance.yml",
+          "docs/SOURCE-LAYOUT.md"
         ],
-        "verification": "Initial exact-head CI run 53158021556 on 89bf12d4a8c6b22b57f303370abc1e226650b1e6 failed one scanner fixture: module.require() was double-counted as generic require(). Corrected generic require detection in e0e809c46ac5efa71a95368e4965d2fd6241517d; run 53158129669 is pending. The initial failure is recorded in docs/TEST-RUN-LEDGER.md. No graph totals are claimed yet.",
+        "verification": "Documentation architecture integrity workflow run 53174937876 passed on exact head b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81, including graph tests, graph generation and artifact publication. Latest graph artifact is from this run.",
         "remaining": [
           "Run and inspect the first generated graph artifact; verify esbuild metafile behavior and file coverage.",
           "Resolve or explicitly classify every unresolved relative/generated edge and computed loader site.",
@@ -460,7 +499,7 @@
       "id": "ML-001",
       "title": "Audit tensor and compute execution contracts",
       "priority": "P2",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "DATA-001",
         "DATA-002",
@@ -481,26 +520,25 @@
         "Copy/sync/lifetime behavior is tested.",
         "Backend capabilities and limitations are accurately typed and documented."
       ],
-      "lease": {
-        "session": "chatgpt-ml001-20270101-1705",
-        "claimed_at": "2027-01-01T16:05:00.000Z",
-        "heartbeat_at": "2027-01-01T16:13:30.000Z",
-        "expires": "2027-01-01T17:43:30.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
+      "lease": null,
+      "completion": {
+        "commit_sha": "33a137255011340dc8c437be52c433b3a1a6ec14",
+        "verified_on": "33a137255011340dc8c437be52c433b3a1a6ec14",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53176995717",
+        "result": "Completed and independently verified the first-draft Tensor/Compute audit on PR #197. Corrected stale PR metadata and a nonexistent test path, added audit evidence validation, and ran all six focused ML/tensor interoperability test files. The audit records CPU-only Tensor behavior, ESM/CJS cross-entrypoint composition, transfer/copy semantics, standalone ComputeRegistry selection, provider/storage vocabulary mismatch, missing Tensor dispatch, and selected upstream helper subsets. Focused tests passed; full CI/API accuracy remain separate gates."
       },
-      "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Completed runtime inventory and first draft findings. Fixed ESM/CommonJS Tensor composition with a shared brand and validated zero-copy NDArray view reconstruction; added bidirectional wrapping, alias/copy, add and matmul tests. Added draft audit and machine-readable decisions.",
+        "summary": "Completed ML-001 first-draft verification. Tensor remains a CPU-only NDArray facade; ESM/CommonJS composition now works through a shared brand and validated view reconstruction. ComputeRegistry is deterministic but standalone, not wired to Tensor or GPU providers, and uses an unresolved memoryDomains vocabulary. Tensor interchange is a versioned CrossJS CPU descriptor, not DLPack/Arrow Tensor. Selected Transformers.js/TensorFlow.js helpers are subsets, not full compatibility. Added result-contract validation gap.",
         "changed_paths": [
-          "src/util/ml/tensor.cjs",
-          "src/util/ml/tensor.mjs",
-          "test/util/ml-tensor.test.mjs",
+          "conformance/ml-001-tensor-compute-audit.json",
           "docs/ML-001-TENSOR-COMPUTE-AUDIT.md",
-          "conformance/ml-001-tensor-compute-audit.json"
+          "test/scripts/ml-audit-evidence.test.cjs",
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          ".github/workflows/documentation-governance.yml"
         ],
-        "verification": "Pending focused tests and full CI."
+        "verification": "Documentation architecture integrity workflow run 53176995717 passed on exact head 33a137255011340dc8c437be52c433b3a1a6ec14, including audit evidence validation and six focused ML/tensor interoperability test files. Full CI and API accuracy are still separate checks."
       }
     },
     {
@@ -624,9 +662,9 @@
       "id": "QA-001",
       "title": "Build impact-aware test planning and conservative CI job selection",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
-      "scope": "Create a deterministic, explainable test-impact planner using changed paths, package exports, generated-artifact relationships, static/dynamic dependency edges, API-to-test traceability and audit metadata. Classify validation tiers, validate plans against historical changes and full-suite evidence, then wire conservative job selection into CI.",
+      "scope": "Create a deterministic, explainable test-impact planner using changed paths, package exports, generated-artifact relationships, static/dynamic dependency edges, API-to-test traceability and audit metadata. Classify validation tiers, validate plans against historical changes and full-suite evidence, then wire conservative job selection into CI. A one-time isolated utility-test-only change in test/util/primitives.test.mjs may be used to demonstrate the focused Node workflow; this path was previously used by completed PRIM-001 and has no active lease.",
       "file_scope": [
         "scripts/impact/**",
         "test/scripts/impact/**",
@@ -635,7 +673,8 @@
         "docs/AUDIT-AND-TESTING-STRATEGY.md",
         "docs/CHATGPT-ENGINEERING-ROADMAP.md",
         "docs/TEST-RUN-LEDGER.md",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "test/util/primitives.test.mjs"
       ],
       "acceptance": [
         "A deterministic planner classifies every changed path or selects a fail-closed broad fallback.",
@@ -646,10 +685,18 @@
         "CI only skips a job when the planner proves it is outside the impact set; broad integration and release checkpoints retain full-matrix validation.",
         "The ledger records exact SHA, selected tier, plan, executed/skipped jobs and reasons."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-qa001-resume-20270101-2028",
+        "claimed_at": "2027-01-01T20:28:00.000Z",
+        "heartbeat_at": "2027-01-01T21:15:07.841Z",
+        "expires_at": "2027-01-01T22:45:07.841Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197
+      },
       "completion": null,
       "progress": {
-        "summary": "Exact-head full CI and API accuracy passed on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. Focused runner safety correction is validated; remaining acceptance gaps are a demonstrated focused-only run and further historical replay evidence. Prior lease expired and was reconciled; no work is lost.",
+        "summary": "Graph-backed impact planning, strict dependency graph validation, 42 planner tests and five historical replay cases pass. The focused Node 18/20/22/24 matrix and separate runtimes job passed in the isolated utility-test demonstration. Documentation governance and public API generation/traceability now pass; duplicate feature-branch push triggers have been disabled so the PR workflow can provide a single authoritative full-current-head run. Current full PR CI is still in progress.",
         "findings": [
           "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
@@ -668,7 +715,36 @@
           "The focused utility matrix was skipped on the cumulative PR diff, and the full Node matrix ran successfully. This confirms conservative fallback but does not demonstrate focused-only execution.",
           "Inspected historical utility-test-only candidates 1ba7ce0, bf00748, d38b9d8 and b2af884; available exact-head push runs were cancelled or failed/incomplete, so none qualify for successful historical replay evidence.",
           "Source inspection found that the first focused CI implementation bypassed scripts/run-util-tests.cjs, which serializes files and applies a 60-second per-file timeout. The focused job now delegates to the existing runner to preserve those semantics.",
-          "Focused runner validates flat test/util/*.test.cjs and *.test.mjs paths, file existence and containment; nested/missing/unsupported paths fail closed. Added runner validation tests and planner nested-path fallback coverage."
+          "Focused runner validates flat test/util/*.test.cjs and *.test.mjs paths, file existence and containment; nested/missing/unsupported paths fail closed. Added runner validation tests and planner nested-path fallback coverage.",
+          "Documentation inventory was refreshed and its ordering aligned with the generator's code-unit sort; the repository-wide inventory check passed on subsequent CI runs (217 candidates, 200 owned, 17 excluded, 0 unowned).",
+          "Extended compatibility-target validation to accept the existing candidate-low priority and reference-only status values; the documentation workflow's combined compatibility/dependency test step then passed on exact head afca8ea99e43608933d681669eecb15f8edd16de.",
+          "CI now installs locked graph-generation tooling and runs scripts/ci/generate-dependency-graph.cjs before impact planning. The generator successfully produced a 1,298-module, 3,292-edge graph in documentation workflow run 53196284572.",
+          "The impact planner now traverses reverse dependency edges transitively, handles cycles, records dependencyGraphDependants in per-file and top-level plan output, and has fixture-based transitive regression coverage.",
+          "An integration regression test loads the real generated graph when present and verifies storage-to-column/series/Tensor dependant closure; local runs without the generated artifact skip this optional integration test.",
+          "Added a fifth historical impact case: isolated utility-test-only commit 17de30ad277afd6b10068e2df880fd2e9ac120e1, base b93966b46d0e7a5a96d4a2e0f43459bd6b2b4cf3, successful full CI run 53008726986, all required job categories observed.",
+          "Correction: commit 84b1bd1558ed65dbaca99ccea45e239133511ac4 changed only test/util/primitives.test.mjs, but its pull-request workflow compared main base 9da03de46fd0f42472e78da33de65b70e48383d2 to the cumulative PR head. The focused job was skipped and full-matrix jobs were cancelled; it did not demonstrate focused execution. No Node 18/20/24 focused pass is claimed. A new push-event demonstration is still required.",
+          "Current graph preflight run 53196642618 failed before planner tests because esbuild found a syntax error at scripts/dependencies/audit-provenance.cjs:61:46. This file is in the active ARCH-MIG-003 lease scope; no edits were made there. The failed impact-plan job correctly triggers the full matrix.",
+          "GRAPH-001 integration was traced end-to-end: the CI impact-plan job installs locked tooling, generates reports/dependency-graph.json, then runs the planner tests; the planner loads the report and expands reverse/transitive src/ dependants into API test areas. The generated snapshot is intentionally a CI artifact rather than a tracked source file. Hardened the generated-snapshot test so missing graph output is a hard failure under GitHub Actions (process.env.CI) and remains a skip only for ad-hoc local unit runs.",
+          "GRAPH-001 end-to-end integration passed on commit e39d4d2ddb9422b9d70cc2e48fa7f23fe2b99895: CI generated a 1,298-file / 3,295-edge dependency graph; all 42 impact-planner tests passed with zero skips, including generated graph transitive-dependant closure and malformed/inconsistent snapshot rejection. Historical impact replay step also completed successfully.",
+          "Graph loader now validates schemaVersion, summary file/edge counts, unique normalized node paths and every edge's source/target membership before constructing reverse adjacency. Invalid or truncated snapshots are ignored and the planner retains conservative hand-maintained rules; unknown utility paths still fail closed.",
+          "CI concurrency refinement was committed before the isolated push attempt: push and pull_request events use separate concurrency groups; in-flight push checks are not cancelled by later pushes, while newer PR runs may supersede older cumulative-diff runs. The focused-node job depends only on the impact-plan job, so a documentation failure should not gate it.",
+          "The isolated utility push run 53198255381 for commit fd68a1d1ac1889495685e2db654c7c0b55877563 did not execute: GitHub ultimately marked it cancelled and returned no jobs. This is not a focused matrix failure or pass. The run was superseded while queued by subsequent branch activity; no Node 18/20/22/24 focused evidence exists.",
+          "The associated push API accuracy run 53198255389 failed at 'Generate and verify API documentation before validation'; npm run test:api and public API traceability were skipped. Browser API parity (WebKit, Firefox and Chromium) jobs passed. This is an independent documentation/API-generation gate failure, not evidence about the focused utility test.",
+          "PR CI run 53198260627 for fd68a1d1ac1889495685e2db654c7c0b55877563 used base 9da03de46fd0f42472e78da33de65b70e48383d2 and therefore evaluated a cumulative broad diff, not the one-file push. Its impact-plan job passed, documentation failed at generated source/API documentation verification, and focused-node was skipped; the remaining broad jobs were cancelled. Do not treat this PR run as a focused-matrix attempt.",
+          "Run 53198260627 generated and validated the dependency graph, passed all 42 impact-planner tests with zero skips, and passed the historical replay step. Artifact ci-impact-plan-53198260627 (artifact 18424188141) contains a passing five-entry replay report: F-ARCH-017-018, F-ARCH-020-021, QA-001 v1, QA-001 v2, and isolated utility-test series 17de30a. Every entry reports passed=true, with no missing selected jobs, no omitted failed jobs, and no problems.",
+          "Historical replay qualification is now five cases, including the successful isolated utility-test evidence from commit 17de30ad277afd6b10068e2df880fd2e9ac120e1 / base b93966b46d0e7a5a96d4a2e0f43459bd6b2b4cf3 / full CI run 53008726986. This does not substitute for the still-required focused-node execution on the current workflow.",
+          "Re-qualified all five historical replay manifest entries against their exact expected commit SHAs and workflow run IDs. fetch_commit_workflow_runs returned each expected run for its recorded head; fetch_workflow_run_jobs confirmed every required job completed successfully for runs 53037867988, 53040353458, 53043003113, 53043579969 and 53008726986. The first four include the full matrix plus report and ledger publication; the isolated utility-test historical run 53008726986 includes documentation, Node 18/20/22/24, all browser engines, Arrow JS, PyArrow, Transformers.js, alternate runtimes and Cloudflare Worker, all successful.",
+          "Correction to earlier focused-run status: after the queued isolated push workflow was rerun sequentially, Node 18, Node 20, Node 22 and Node 24 focused jobs all completed successfully for exact one-file utility-test commit 84b1bd1558ed65dbaca99ccea45e239133511ac4 in workflow run 53195405855. The separate runtimes job remained cancelled by later branch activity.",
+          "Graph-backed planner, generated dependency snapshot integration, all 42 planner tests and five-entry historical replay passed on exact head adc30b9fd9d102c86f83de271efb52cc05c12d78 in run 53196749078; the replay artifact contained five passing cases with no missing selected jobs or omitted failed jobs.",
+          "Public documentation boundary cleanup removed dedicated adapter docs and conformance inventories, removed related profiles from public registries, removed package file entries, and removed the corresponding section/dependency from scripts/audit-public-api.cjs. Internal adapter implementation was not changed.",
+          "Documentation architecture integrity passed on head 70cff0a80c1e93ce201ea513f7324938d1b9beff: package dry-run, registry validation, repository-wide inventory, compatibility-target tests, dependency-graph tests and graph publication all succeeded. Inventory: 214 candidates, 199 owned, 15 excluded, 0 unowned.",
+          "Project-history documentation workflow passed on head 70cff0a80c1e93ce201ea513f7324938d1b9beff after sanitizing historical publication text while retaining commit/PR evidence identifiers.",
+          "A fresh one-file push commit e1dbb2b4451091a2f0cadc824e5f7b1946b626ea changed only test/util/primitives.test.mjs (ByteSpan full-range bound-clamping regression). Its push CI run 53199416734 used exact parent base 45d28c0c7033c875c363b19fde311ba336e2eae5 and exact head e1dbb2b4451091a2f0cadc824e5f7b1946b626ea. The impact-plan artifact 18425004280 confirms changedFiles contains only test/util/primitives.test.mjs, tier T1, mode selective-focused-node-tests, safeToNarrow=true, safeToRunFocusedNodeTests=true, fallback=false, and executionJobs includes focused-node. It omitted broad browser, Arrow, PyArrow, Transformers.js, Cloudflare and report jobs.",
+          "Most importantly, in run 53199416734 the documentation job failed at npm run docs:verify because generated docs/API.md differed from HEAD, while all four independent focused jobs completed successfully: Node 18 job 164742954976 PASS; Node 20 job 164742954958 PASS; Node 22 job 164742954884 PASS; Node 24 job 164742954878 PASS. The focused jobs started and passed despite the documentation failure, proving the focused-node dependency decoupling works on a real push event.",
+          "Run 53199416734 impact-plan job passed, including dependency graph generation, all planner tests and five-case historical replay. The separate runtimes job 164743035743 was still in progress at registry update time; no result is claimed yet. Other broad jobs were skipped as the plan intended.",
+          "The earlier exact isolated push run 53195405855 also passed all four focused Node versions, with the selected runtimes job cancelled by subsequent branch activity. Run 53199416734 is the stronger current-workflow evidence because docs failed and the four focused jobs nevertheless passed.",
+          "Final job recheck for run 53199416734: the separate runtimes job 164743035743 also completed successfully. The ledger publication job 164743146923 succeeded. Final run job outcomes: impact-plan PASS; documentation FAIL; focused Node 18/20/22/24 PASS; runtimes PASS; ledger publication PASS; all other broad jobs SKIPPED by plan. Thus the intended selective execution completed, and the documentation failure did not suppress either focused Node or runtime validation.",
+          "Feature-branch push triggers were restricted to main in ci.yml, api-accuracy.yml and project-history.yml after the isolated focused-run demonstration, preventing duplicate push/PR matrices from cancelling authoritative PR runs."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
@@ -679,15 +755,32 @@
           "docs/TEST-RUN-LEDGER.md",
           "docs/ROADMAP-WORK-REGISTRY.json",
           "scripts/run-util-tests.cjs",
-          "test/scripts/impact/run-util-tests.test.cjs"
+          "test/scripts/impact/run-util-tests.test.cjs",
+          "conformance/impact-history.json",
+          "scripts/impact/replay-history.cjs",
+          "test/scripts/compatibility-targets.test.cjs",
+          "conformance/documentation-inventory.json",
+          "test/util/primitives.test.mjs",
+          "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json",
+          "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+          "conformance/geospatial-compatibility-targets.json",
+          "conformance/documentation-registry.json",
+          "package.json",
+          "scripts/audit-public-api.cjs",
+          ".github/workflows/api-accuracy.yml",
+          ".github/workflows/project-history.yml",
+          "docs/MIGRATION-AND-DOCUMENTATION-STATUS.md"
         ],
-        "verification": "Full CI run 53077539924 and API accuracy run 53077539992 passed on exact head da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. Focused utility matrix skipped by conservative full-matrix fallback. QA-001 remains open and available for a future isolated focused-run demonstration and dependency graph integration.",
+        "verification": "The focused Node 18/20/22/24 matrix and separate runtimes job passed in workflow run 53199416734. Documentation architecture integrity run 53199952748 passed package dry-run, registry and inventory checks (215/200/15/0), compatibility-target tests and graph publication. API documentation generation and API traceability checks passed in run 53199957509; browser jobs were cancelled during concurrent updates. Current PR CI on the latest head is the remaining authoritative checkpoint.",
         "remaining": [
-          "Demonstrate the focused-node matrix on an eligible isolated utility-test change without creating another branch or PR.",
-          "Find additional successful historical utility-test-only CI evidence if available.",
-          "Integrate GRAPH-001 dependency evidence."
+          "Verify the single current-head PR CI run completes after duplicate feature-branch push triggers were disabled.",
+          "Verify current-head API accuracy and browser parity jobs complete without concurrency cancellation.",
+          "Close QA-001 only after stable current-head CI/API evidence and ledger publication are confirmed."
         ]
-      }
+      },
+      "owner": "ChatGPT"
     },
     {
       "id": "SCI-001",
@@ -700,9 +793,29 @@
       ],
       "scope": "Inventory numerical algorithms, linear algebra, FFT, sparse structures, optimization, integration and statistics against SciPy/NumPy concepts.",
       "file_scope": [
-        "src/util/**",
-        "types/**",
-        "test/**"
+        "src/util/nd-array.cjs",
+        "src/util/nd-array.mjs",
+        "src/util/dtype.cjs",
+        "src/util/dtype.mjs",
+        "src/util/storage.cjs",
+        "src/util/storage.mjs",
+        "src/util/column.cjs",
+        "src/util/column.mjs",
+        "src/util/number.cjs",
+        "src/util/number.mjs",
+        "src/util/random.cjs",
+        "src/util/random.mjs",
+        "types/util.d.ts",
+        "test/util/nd-array.test.mjs",
+        "test/util/storage-column.test.mjs",
+        "test/util/random.test.mjs",
+        "test/util/number.test.mjs",
+        "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md",
+        "conformance/sci-001-scientific-computing-audit.json",
+        "src/util/array.cjs",
+        "src/util/array.mjs",
+        "test/util/array-ml-dojo.test.mjs",
+        "test/util/array-es-implementations.test.mjs"
       ],
       "acceptance": [
         "Existing capability inventory cites implementation and tests.",
@@ -710,7 +823,35 @@
         "No SciPy parity claim without conformance evidence."
       ],
       "lease": null,
-      "completion": null
+      "completion": {
+        "commit_sha": "90ed4f79353c60d8c1fee26a2d8866d86ac77e90",
+        "verified_on": "90ed4f79353c60d8c1fee26a2d8866d86ac77e90",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53176334843",
+        "result": "Completed an evidence-backed audit of NDArray, numeric dtype/storage, scalar number helpers and secure random utilities. Added machine-readable and human-readable reports and a test validating evidence paths and capability gaps. The report distinguishes the nine NumericStorage typed-array dtypes from logical BigInt/table values, records float64-default elementwise semantics and rank-2 matmul, and identifies missing FFT/sparse/signal/interpolation/integration/optimization/statistics families. It deliberately excludes Tensor/Compute modules owned by ML-001."
+      },
+      "progress": {
+        "summary": "Reopened SCI-001 after the implementation inventory surfaced a mixed src/util/array module. Expanded the audit to cover generic array helpers, statistical/XY helpers and ECMAScript Array proposal algorithms. This is a responsibility-splitting finding, not a claim that FFT exists; source inspection found no FFT/Fourier/convolution implementation in the audited array or ML paths.",
+        "changed_paths": [
+          "conformance/sci-001-scientific-computing-audit.json",
+          "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md",
+          "test/scripts/scientific-computing-audit.test.cjs",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+          ".github/workflows/documentation-governance.yml",
+          "src/util/array.cjs",
+          "src/util/array.mjs",
+          "test/util/array-ml-dojo.test.mjs",
+          "test/util/array-es-implementations.test.mjs"
+        ],
+        "verification": "Pending exact-head rerun of array utility tests and documentation governance after audit scope expansion.",
+        "findings": [
+          "Stale lease released after expiry; retained progress and made available for a fresh claim."
+        ]
+      },
+      "owner": null
     },
     {
       "id": "STRAT-001",
@@ -808,7 +949,7 @@
       "id": "TS-022",
       "title": "Complete declaration-to-runtime signature audit",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "TS-021"
       ],
@@ -818,21 +959,27 @@
         "conformance/typescript-contracts/**",
         "scripts/ci/**",
         "test/lazy-root.test.cjs",
-        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
-        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
-        "docs/TEST-RUN-LEDGER.md",
-        "docs/ROADMAP-WORK-REGISTRY.json",
-        "test/util/series.test.mjs"
+        "test/util/series.test.mjs",
+        "test/util/arrays.test.mjs",
+        "test/util/geodesy.test.mjs"
       ],
       "acceptance": [
         "Every audited declaration has source evidence and a runtime behavior reference.",
         "Positive and negative fixtures cover corrected signatures.",
         "No runtime behavior is changed solely to satisfy declarations."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-ts022-resume-20270101-2116",
+        "claimed_at": "2027-01-01T21:18:08.180Z",
+        "heartbeat_at": "2027-01-01T21:18:08.180Z",
+        "expires_at": "2027-01-01T22:48:08.180Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197
+      },
       "completion": null,
       "progress": {
-        "summary": "Completed a further source-backed pass over root and Series declaration signatures. The prior root capabilities and Series dtype-option corrections are included in exact-head full CI and API accuracy passes. Remaining root module-format differences, dynamic Series result typing and broad any cleanup are explicitly partitioned to TS-024, TS-025 and TS-023 rather than being papered over in a shared declaration.",
+        "summary": "Expanded declaration/runtime audit to array utility and geodesy pipeline contracts. Corrected tuple and property-key typing, array-like support, callback source/return typing, Arrays.sort overloads, and non-empty transform-pipeline step requirements. Added strict TypeScript fixtures and runtime regression coverage. Reclaimed after the previous lease expired; continuing the source-to-declaration mapping and strict positive/negative fixture audit.",
         "findings": [
           "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
           "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
@@ -848,7 +995,14 @@
           "F-ARCH-026: PackedRTree.kNearest(x, y, k, maxDistance?) is implemented and covered by ESM/CommonJS runtime tests but missing from types/util-spatial.d.ts. Added the matching generic declaration and positive TypeScript fixture.",
           "F-ARCH-027: NDArray.toArray() returns a scalar for rank zero and recursively nested arrays for higher ranks, but its declaration was number | number[]. Added recursive NDArrayNestedArray and corrected the return type; positive rank-two TypeScript fixture added.",
           "F-ARCH-028: TransformPipeline.steps exposed runtime step objects with name/forward/inverse, while the declaration exposed only { name }. Added TransformPipelineStep and a positive TypeScript fixture invoking a step's forward().",
-          "CI checkpoint on 3b6fa276e29e79baa2ba86ef5da5ef66102390b7: documentation/type gate failed with TS2551 because the first F-ARCH-026 edit had not inserted kNearest into PackedRTree (it was already present on RTree). Corrected the PackedRTree class specifically in 7e1c1e77d733b9f2ba4a3fe6ac97d1ef954cb636; a new exact-head CI run is pending. Failure recorded in the ledger."
+          "CI checkpoint on 3b6fa276e29e79baa2ba86ef5da5ef66102390b7: documentation/type gate failed with TS2551 because the first F-ARCH-026 edit had not inserted kNearest into PackedRTree (it was already present on RTree). Corrected the PackedRTree class specifically in 7e1c1e77d733b9f2ba4a3fe6ac97d1ef954cb636; a new exact-head CI run is pending. Failure recorded in the ledger.",
+          "F-ARCH-029: types/util-array.d.ts declared zip as unknown[][] despite runtime preserving positional values; added mapped tuple row type and strict inference fixtures.",
+          "F-ARCH-030: zipToObject accepted unconstrained keys and Iterable<V>, although runtime requires property keys and treats only arrays as positional value lists; added precise array/scalar/callback overloads including undefined for short arrays.",
+          "F-ARCH-031: indexOf, lastIndexOf and contains were declared Iterable-only although runtime uses Array.from and accepts array-like inputs; widened declarations and callback source types.",
+          "F-ARCH-032: Arrays.sort runtime accepts (array, fromIndex, comparator) but declarations omitted the comparator-as-third-argument overload; added overload in both utility declaration entry points.",
+          "F-ARCH-034: createTransformPipeline accepted an empty array and steps with no transform methods in its declaration, while runtime rejects both. Added a non-empty tuple input and a union requiring forward/project plus inverse/unproject, with positive and negative TypeScript fixtures and a runtime rejection test.",
+          "F-ARCH-035: XY-series runtime normalizes iterable x/y values with Array.from, but declarations allowed only arrays/array-like values and described materialized outputs as the input union. Added iterable inputs and explicit array-result types with strict Set-based fixtures.",
+          "Stale lease released after expiry; retained progress and made available for a fresh claim."
         ],
         "changed_paths": [
           "types/index.d.ts",
@@ -863,7 +1017,11 @@
           "docs/TEST-RUN-LEDGER.md",
           "docs/ROADMAP-WORK-REGISTRY.json",
           "types/util-spatial.d.ts",
-          "types/util-geodesy.d.ts"
+          "types/util-geodesy.d.ts",
+          "types/util-array.d.ts",
+          "types/util-foundation.d.ts",
+          "test/util/arrays.test.mjs",
+          "test/util/geodesy.test.mjs"
         ],
         "verification": "Root capabilities and Series dtype-option corrections passed exact-head CI 53077539924 and API accuracy 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. F-ARCH-025/027/028 remain pending exact-head CI. F-ARCH-026 first failed at the TypeScript gate on 3b6fa276 due to the missing PackedRTree member; corrected declaration is committed and awaits rerun. No runtime behavior changed.",
         "remaining": [
@@ -872,7 +1030,8 @@
           "Re-run exact-head CI after any declaration or fixture changes and record the exact SHA."
         ]
       },
-      "note": "Previous lease expired at 2027-01-01T06:50:00Z without renewal; released for safe re-claim under ROADMAP-WORKFLOW.md. No completion is implied."
+      "note": "Previous lease expired at 2027-01-01T06:50:00Z without renewal; released for safe re-claim under ROADMAP-WORKFLOW.md. No completion is implied.",
+      "owner": "ChatGPT"
     },
     {
       "id": "TS-023",
@@ -998,7 +1157,7 @@
       "id": "WEB-001",
       "title": "Serialize file-backed Storage persistence and expose flush",
       "priority": "P1",
-      "status": "claimed",
+      "status": "available",
       "depends_on": [],
       "scope": "Ensure file-backed Web Storage writes cannot overtake one another, expose a deterministic flush boundary, and surface asynchronous persistence failures.",
       "file_scope": [
@@ -1010,7 +1169,8 @@
         "CHANGELOG.md",
         "docs/ROADMAP-WORK-REGISTRY.json",
         "docs/API.md",
-        "src/web/docs/API.md"
+        "src/web/docs/API.md",
+        "src/web/internal/storage-write-queue.js"
       ],
       "acceptance": [
         "File-backed setItem/removeItem/clear mutations enqueue snapshots in order; an older write cannot overwrite a later state.",
@@ -1019,25 +1179,1464 @@
         "Tests deterministically verify sequential and batched mutations, reload persistence, and write failures without timing-based polling.",
         "Type declarations describe the persisted-storage and flush contracts accurately."
       ],
-      "owner": "ChatGPT",
-      "lease": {
-        "session_id": "chatgpt-web001-20270101-1532",
-        "claimed_at": "2027-01-01T15:33:02.092Z",
-        "heartbeat_at": "2027-01-01T15:33:02.092Z",
-        "expires_at": "2027-01-01T17:02:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
-      },
+      "owner": null,
+      "lease": null,
       "completion": null,
       "progress": {
-        "summary": "Implemented the first draft of serialized file-backed persistence: synchronous Storage mutations snapshot state into a single ordered write queue; flush() awaits queued writes and surfaces the first asynchronous write error; memory storage exposes a no-op flush(). Replaced timing-based polling in the persistence test with flush/read assertions and added write-failure recovery coverage.",
+        "summary": "Reclaimed the expired PR #196 lease onto PR #197. Replaced the shared writeError slot with a sequence-bounded serialized write queue in an internal helper module: each flush waits only for writes queued at invocation, later failures cannot affect earlier barriers, concurrent barriers independently observe their captured failures, and the queue continues after a failed write. Added deterministic deferred-writer tests, storage API JSDoc/declaration descriptions, generated Web API documentation and synchronized DEC-WEB-001.",
         "changed_paths": [
+          "src/web/internal/storage-write-queue.js",
           "src/web/storage-persist.js",
           "types/web.d.ts",
           "test/web/node-coverage-expansion.test.mjs",
-          "CHANGELOG.md"
+          "src/web/docs/API.md",
+          "docs/DECISION-LOG.json",
+          "docs/DECISION-LOG.md",
+          "CHANGELOG.md",
+          "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "Targeted and full CI pending."
+        "verification": "Implementation and deterministic tests committed; exact-head focused web tests, full CI and API accuracy pending.",
+        "findings": [
+          "Stale lease released after expiry; retained progress and made available for a fresh claim."
+        ]
+      }
+    },
+    {
+      "id": "ARCH-MIG-001",
+      "title": "Report-only architecture inventory and boundary auditor",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [],
+      "scope": "Build deterministic module classification and dependency-boundary audit, initial classification config, regression fixtures and report-only CI workflow.",
+      "file_scope": [
+        "scripts/architecture/**",
+        "test/scripts/architecture/**",
+        "conformance/module-architecture.json",
+        "conformance/architecture-migration-plan.json",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
+        ".github/workflows/architecture-audit.yml",
+        "docs/AI-DEVELOPMENT.md",
+        "AGENTS.md",
+        ".github/ai-development-policy.json",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Auditor reuses existing dependency graph and normative layer registry.",
+        "Tests cover legal/downward edges, upward edges, shared purity, unclassified modules and vendor/provider observations.",
+        "Dedicated least-privilege CI workflow executes tests and uploads deterministic report.",
+        "No source moves, production dependency changes or public API changes.",
+        "Roadmap and human–AI protocol synchronized with work registry."
+      ],
+      "lease": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed the first report-only architecture inventory and boundary auditor. It reuses the dependency graph and normative layer registry, drives sourceExtensions/excludedPathSegments from config, separates source/package scopes, distinguishes vendor-only cycles, reports package inclusion separately from runtime reachability, and records the manually confirmed computed Undici-to-vendor boundary. The 406 unclassified modules and 629 edges involving them remain deliberate inventory work for ARCH-MIG-002, not a compliance pass.",
+        "changed_paths": [
+          "scripts/architecture/audit-layer-boundaries.cjs",
+          "test/scripts/architecture/audit-layer-boundaries.test.cjs",
+          "conformance/module-architecture.json",
+          ".github/workflows/architecture-audit.yml",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Architecture layer audit workflow run 53177710322 passed on exact head 0dfa33e9ef87147d13d1a0be8526bec3de3bee37 and published deterministic artifact 18416654007. Regression tests cover config-driven classification, upward/shared violations, unclassified edges, vendor/package scopes, optional peer candidates, and the Undici loader mapping. No source relocation or production dependency change was performed."
+      },
+      "completion": {
+        "commit_sha": "0dfa33e9ef87147d13d1a0be8526bec3de3bee37",
+        "verified_on": "0dfa33e9ef87147d13d1a0be8526bec3de3bee37",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53177710322",
+        "result": "First report-only auditor and provisional classification registry completed. This is not a full module ownership inventory or production conformance verdict; 406 files remain unclassified and the audit remains non-enforcing."
+      }
+    },
+    {
+      "id": "ARCH-MIG-002",
+      "title": "Complete bottom-up module ownership inventory",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "scope": "Classify every runtime/native module by responsibility, layer, contract, consumers, public/internal status, runtime/platform, generated/vendor state, confidence and evidence.",
+      "file_scope": [
+        "conformance/module-architecture.json",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+        "conformance/module-ownership-inventory.json"
+      ],
+      "acceptance": [
+        "Every runtime/native module has an owner or explicit unresolved decision.",
+        "Classification is module-level and evidence-linked, not guessed from directory name.",
+        "Generated code, tests, examples, build tools, package entries and vendor material are distinguished.",
+        "Top-down/bottom-up conflicts recorded."
+      ],
+      "owner": "ChatGPT",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-arch-mig-002-forceclaim-20270101",
+        "claimed_at": "2027-01-01T21:19:43.426Z",
+        "heartbeat_at": "2027-01-01T21:22:19.203Z",
+        "expires_at": "2027-01-01T22:52:19.203Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197,
+        "takeover": true,
+        "previous_session_id": "chatgpt-archmig002-20270101-1852"
+      },
+      "progress": {
+        "summary": "Expanded the implementation inventory with the completed GRAPH-001 JavaScript source-role baseline: 1,281 JS modules partitioned into 449 runtime, 92 generated-runtime, 444 vendor-staging, 178 test, 49 build-tooling, 28 example, 18 conformance, 9 package-entry, 8 benchmark and 6 support/other. Recorded root-level distribution, external package/builtin/self-reference counts, unresolved/computed loader counts, vendor-only cycles and platform boundary candidates. Explicitly states graph scope excludes other source languages/types and that directory/role counts do not constitute target-layer ownership. Initial core semantic ownership map remains provisional. ARCH-MIG-002 is still in progress: a complete module-by-module owner/evidence inventory, including native/TS and generated provenance, is not yet complete. Added the first reviewed module-level ownership sample for 20 src/util production-role modules, with implementation evidence, provisional target owners, confidence and explicit unresolved boundaries. The sample separates domain semantics (NDArray, columns, Series/Table, Tensor, geospatial indexes), foundation primitives (dtype/storage), split compute contracts/providers, environment acquisition (WebGPU), compatibility/provenance review (GPU.js wrapper), and conditional layerless shared utilities. This is a sample only: the full runtime/native/generated module inventory remains incomplete. Added a second reviewed module-level sample covering representative Node, Web and ECMAScript compatibility modules. Recorded compat-versus-env splits for native Node passthroughs, process/filesystem adapters, Fetch, Web Crypto, WebGPU and IndexedDB, plus ECMAScript fallback semantics. Explicitly retained the need to inspect CJS/ESM and browser-conditioned siblings independently; the sample does not imply full sibling parity or complete classification. Added a third reviewed module-level sample covering cross-cutting utilities, I/O, ML metrics, runtime feature loading, additional Node host APIs and Web compatibility helpers. It records split ownership where byte primitives differ from format codecs, secure entropy differs from deterministic random utilities, optional capability contracts differ from environment module resolution, and Node compatibility surfaces delegate to OS/network/worker providers. The reviewed samples now span generic shared candidates, foundation contracts, domain semantics, interoperability formats, compat surfaces and env provider boundaries. This remains a representative inventory, not a complete classification of all production and generated modules. Added a fourth reviewed module-level sample covering representative ESM Web compatibility and host-provider modules. The sample distinguishes compat facades from env providers, generic shared candidates, explicit subset/stub APIs, and composition-root orchestration. It records same-realm-only BroadcastChannel/MessageChannel/Locks, limited observers/permissions/DOMParser/XHR/EventSource behavior, Storage/Fetch/Worker/WASM/WebRTC/WebGL provider boundaries, and a critical runtime import from vendor/node_modules/undici plus a bundled Node WebRTC backend under a vendor subtree. The vendor imports are architectural runtime dependencies and require provenance, licensing, package-content and internalization review; they are not cleared by the static external-package graph. This remains an ESM sample: CJS/generated siblings and URLPattern/WebRTC vendor trees are not yet fully inventoried. Added a targeted provenance/package-tree reconciliation. Verified that the Node WebRTC backend is built from tracked, pinned MPL-2.0 TypeScript/C++ sources and that package preparation generates its JS output and checksum-verifies native binaries; its nested vendor output directory still needs policy/naming reconciliation. Separately confirmed a concrete Undici inconsistency: src/web/http-adapters.js imports vendor/node_modules/undici/index.js and vendor/manifest.json claims Undici 6.21.3 is vendored-and-loaded, but vendor/package.json and vendor/package-lock.json do not declare/lock it and the tracked vendor/node_modules tree has no Undici package. Recorded this as an unresolved runtime-resolution/package-content finding; clean npm-pack and no-native-Fetch fallback verification are still required. Added a fifth reviewed module-level sample covering representative Node compatibility families. Inspected native Node passthroughs, browser unavailable stubs, POSIX path and OS placeholders, process facade, VirtualFS-backed fs versus native fs/promises, worker_threads, native network/crypto/runtime APIs, CrossJS-owned Punycode/querystring/readline/StringDecoder/timers/util subsets, and Deno-derived diagnostics-channel/MIME sources with generated bootstrap wrappers. Recorded per-family compat/env/shared splits, explicit subset and unavailable semantics, CJS/ESM parity caveats, provenance obligations, and the notable fs versus fs/promises contract mismatch. This is a broad representative Node-family review, not a complete 215-file per-file inventory; remaining browser/ESM variants, generated outputs, canvas native build, package export conditions and declarations remain open. Added a sixth reviewed module-level sample covering the ECMAScript compatibility namespace. Inspected the CJS-source/ESM-generated convention in scripts/generate-esm.cjs, representative Array/Object/Map/Function/Iterator/Number/Promise/String polyfills, and the special opt-in bundled core-js 3.51.0 integration. Recorded compat ownership, realm-specific installation semantics, synchronous-only iterator-helper scope, the core-js globalThis-only limitation and license/provenance obligations. Explicitly noted the generator's scoped mapping and that it is not a universal CJS-to-ESM rule. This is a representative namespace audit, not a full method-by-method Test262 conformance review. Added a seventh reviewed sample clarifying Web public entrypoint and generation boundaries. Inspected Web ESM barrels and core entrypoint, API manifest with intentional missing-feature declarations, install orchestration, Node environment adapters, async CommonJS-to-ESM bridges (which return promises), URLPattern TypeScript-to-ESM/CJS build pipeline, and WebGPU/WebRTC native-provider separation. Recorded that src/web/cjs wrappers are async import bridges rather than duplicate synchronous CJS implementations, and that barrels/installers are composition roots rather than semantic owners. Remaining full CJS wrapper, canvas/native, package export and declaration inventory is still open. Added an eighth reviewed module-level sample covering Canvas ownership and native-provider boundaries. Inspected the public Canvas facade, dependency-free software 2D renderer and explicit unsupported operations, generated DOMMatrix/DOMPoint source and its patching generator, Node/Cairo adapter and native binary resolver, tracked C++ Node-API addon/build inputs, and relevant native/web tests. Recorded the split between compat Canvas semantics and env-native host/Cairo providers, cross-directory binary resolution, source provenance and generated output, and the fact that the software renderer is intentionally a bounded subset rather than full Canvas parity. Native ABI, dependency, prebuild matrix and package-content audits remain open. Added a ninth reviewed module-level sample covering WebAssembly, WASI and WebGPU. Inspected the host-WebAssembly facade, limited JavaScript WASI import object, Wasmtime bridge and optional native-binding discovery, Node WASI passthrough/browser unavailable stubs, WebGPU capability facade, generated CJS/ESM utility, Node Dawn adapter and prototype patch, GPU.js vendored wrapper, API manifest and public declarations. Recorded compat/env/foundation/interoperability ownership boundaries, local native binary packaging obligations, and the distinction between GPU.js, WebGPU and CrossJS numerical execution. Identified concrete contract risks for ARCH-MIG-004: Math.random fallback in WASI random_get falsely succeeds without secure entropy; WASI memory is attached only after instantiate (start-section imports can run earlier); clock IDs are ignored; filesystem/path WASI calls are stubs; and types/web.d.ts runWasiModule signature does not match implementation options. These are inventory findings only; no runtime source or declarations changed. Added a tenth reviewed sample reconciling WebGL, GPU.js and Dawn packaging. Inspected the native-first WebGL resolver (browser host canvas vs optional Node headless-gl), optional dynamic import not declared in root dependency metadata, GPU.js bundled source and optional peer metadata, and the Dawn binary manifest/README. Recorded that WebGL is a facade over native providers rather than a software engine; the optional `gl` loader has an unresolved external-JS/internalization and reproducibility boundary; GPU.js bundled runtime vs optional peer metadata needs clarification; and Dawn's pinned five-target artifact manifest has size/SHA-256 checks but still requires prepack/tarball qualification. No source, dependency metadata, declarations or binaries changed. Expanded the ecosystem compatibility scope with two explicit profiles in conformance/compatibility-targets.json and conformance/interoperability-ecosystems.json: RAPIDS.ai Node (node-rapids) as a broad optional GPU data-science/geospatial ecosystem target, and Peculiar Ventures utilities (pvtsutils/current @peculiar/utils) as a focused cross-cutting primitives/API target. Reviewed upstream repository metadata, README, package metadata, module structure, RAPIDS BINDINGS.md and pvtsutils source directories/license. Recorded the key reuse distinction: RAPIDS is a TypeScript/JavaScript Node binding layer over C++/CUDA native providers, with Docker-based native distribution and partial upstream API coverage; pvtsutils has evolved to @peculiar/utils 4.2.0, is TypeScript, MIT, ESM-only and declares no runtime dependencies. Added architecture boundaries for optional CUDA/env providers, selective audited JS/TS reuse, pvtsutils helper ownership split across shared/foundation/interoperability/compat, and pinned-version differential conformance. No upstream code was copied and no runtime source changed. Force-claim takeover on 2027-01-01: created conformance/module-ownership-inventory.json from the recursive tracked Git tree at source head 52a627722ec2bf617a1307400ccd2405e1c0c386. The baseline enumerates all 1,088 tracked src/ files: 904 runtime implementation modules (857 JS/TS and 47 native source/header files) plus 184 supporting artifacts. Every runtime module has an explicit unresolved decision and fields for responsibility, consumers, public exposure, host/platform, generated-source relationship, provenance/license and confidence; no directory-wide src/util ownership is inferred. Linked the coverage register from docs/IMPLEMENTATION-INVENTORY.md. This establishes the full per-file denominator and visible unknowns, but is not yet a completed ownership classification; ARCH-MIG-002 remains in progress. Linked the existing reviewed module-sample tables in docs/IMPLEMENTATION-INVENTORY.md to individual rows in the new register: 117 of 904 runtime files now carry provisional owner/responsibility/confidence evidence, including explicit split-owner candidates; 787 remain unresolved. The matching is path-specific (including explicit wildcard siblings), and the register retains source-document line references. This does not infer CJS/ESM parity or generated-source relationships beyond individually matched paths.",
+        "changed_paths": [
+          "conformance/compatibility-targets.json",
+          "conformance/interoperability-ecosystems.json",
+          "docs/IMPLEMENTATION-INVENTORY.md",
+          "conformance/module-ownership-inventory.json",
+          "conformance/module-architecture.json"
+        ],
+        "verification": "Recursive Git tree was fetched with truncated=false at source head 52a627722ec2bf617a1307400ccd2405e1c0c386. Independently counted 1,088 tracked src/ blobs: 904 runtime JS/TS/native modules (857 + 47) and 184 supporting artifacts. Machine-readable baseline records each runtime path, blob SHA, size, extension, kind and legacy root; all 904 are explicitly unresolved pending source-level tracing. No runtime source, public exports or declarations changed. Exact-head CI is pending. Parsed 140 module-sample table rows from docs/IMPLEMENTATION-INVENTORY.md and matched 117 unique tracked runtime modules by exact/wildcard path. Inventory sampleCoverage records the source document, row count, matched count, remaining unresolved count and limitations. The other 787 runtime files remain explicitly unresolved."
+      },
+      "updated_at": "2027-01-01T20:45:00.000Z",
+      "takeover_history": [
+        {
+          "actor": "ChatGPT",
+          "authorized_by": "Explicit user instruction in current conversation: force-claim ARCH-MIG-002 and ARCH-MIG-003.",
+          "timestamp": "2027-01-01T21:19:43.426Z",
+          "reason": "Owner-authorized force-claim under the newly added force_claim_policy; prior lease was still active and was superseded.",
+          "previous_lease": {
+            "owner": "ChatGPT",
+            "session_id": "chatgpt-archmig002-20270101-1852",
+            "claimed_at": "2027-01-01T17:52:00.000Z",
+            "heartbeat_at": "2027-01-01T20:45:00.000Z",
+            "expires_at": "2027-01-01T22:15:00.000Z",
+            "branch": "dev/architecture-audit-quality",
+            "pr": 197
+          }
+        }
+      ]
+    },
+    {
+      "id": "ARCH-MIG-003",
+      "title": "Audit JavaScript internalization and non-JavaScript providers",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "scope": "Inventory package dependencies, peer/optional dependencies, runtime imports, production bundle/tarball reachability, vendor source, licenses, provenance and native provider categories.",
+      "file_scope": [
+        "conformance/dependency-provenance.json",
+        "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
+        "test/vendor/**",
+        "scripts/dependencies/**",
+        "vendor/manifest.json"
+      ],
+      "acceptance": [
+        "No external JS runtime dependency remains in production paths.",
+        "Every vendored JS source is classified as dev-only staging, internalized first-party code or policy violation.",
+        "Every native dependency is optional and classified as impossible-in-JS or performance accelerator with fallback where required.",
+        "Binary/source distribution, integrity, platform and security posture are recorded."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-arch-mig-003-forceclaim-20270101",
+        "claimed_at": "2027-01-01T21:19:43.426Z",
+        "heartbeat_at": "2027-01-01T21:22:19.203Z",
+        "expires_at": "2027-01-01T22:52:19.203Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 197,
+        "takeover": true,
+        "previous_session_id": "chatgpt-archmig003-resume-20270101"
+      },
+      "progress": {
+        "summary": "Added the first executable report-only provenance audit at scripts/dependencies/audit-provenance.cjs and focused tests under test/vendor/. The audit distinguishes source literal references, resolved target existence, package allowlist inclusion, unverified tarball evidence, and peer declarations whose matching provenance records say internalized. It flags gpu.js/indexeddb peers for review without removing them. The Undici loader target is absent from the tracked tree, vendor/package.json and vendor/package-lock.json despite vendor/manifest.json claiming vendored-and-loaded; it is now reported as a broken/unresolved loader, not a confirmed working dependency. Node capability research narrows the possible replacement to WebSocket while preserving Node 18 behavior; no source behavior or package policy was changed. Resumed after stale lease verification in a disjoint scope; the shared migration-plan document remains reserved for ARCH-MIG-002 and is excluded from this session's write scope. Added a deterministic machine-readable report at conformance/dependency-provenance.json, generated by scripts/dependencies/audit-provenance.cjs with --write/--check. The report retains per-record upstream commits and notes, separates package allowlist inclusion from verified tarball evidence, records peer candidates without deleting declarations, and makes source-scan limitations explicit. Expanded literal loader scanning to JavaScript and TypeScript extensions and added focused tests for TypeScript loader detection and generated snapshot freshness. Initial CI caught escaped template delimiters in the generator; corrected them. Architecture audit workflow passed on exact PR head 5cb9cc19058ab3f9e426ca0380fd225ab39a790c. Focused vendor provenance test and full CI result remain pending. Expanded the dependency-provenance write scope to include vendor/manifest.json after confirming no other active work item claims that path. The source scan identified a second direct loader: src/web/dom-realtime.js loads @webqit/realdom@2.1.40 (MIT), whose lockfile closure includes @webqit/observer@3.8.22 (already recorded as delta-api) and @webqit/util@0.8.19 (not recorded). The generated report now exposes loader package metadata, lock integrity and recursive dependency-closure provenance, including the missing RealDOM/util manifest records. No runtime source changes. Expanded the report to capture both direct vendor loaders and their lockfile dependency closures. The RealDOM loader in src/web/dom-realtime.js resolves to @webqit/realdom@2.1.40 (MIT); its closure is @webqit/observer@3.8.22 (already recorded as delta-api) and @webqit/util@0.8.19. Added explicit RealDOM and util provenance records to vendor/manifest.json, including package-lock integrity references and honest notes that source internalization remains pending. The Undici loader in src/web/http-adapters.js is still unresolved: vendor/node_modules/undici/index.js is absent, it is absent from vendor/package.json and vendor/package-lock.json, and the root package does not declare it as an optional peer. Updated its manifest status from vendored-and-loaded to unresolved-loader-target and documented its Fetch/WebSocket fallback call sites. No runtime source behavior or package dependency declarations changed. Force-claim takeover on 2027-01-01: corrected the Undici fallback-callsite scanner to exclude the deprecated src/web/undici-vendor.js re-export alias; added independent provenanceComplete and policyStatus fields so RealDOM is explicitly provenance-complete but still a production vendor-staging policy violation, while the missing Undici target remains unresolved; added summary counters and updated the generated report snapshot. Added a dedicated vendor-provenance CI job independent of documentation/API docs so the focused provenance test can execute on the exact head. These are audit/test/CI changes only; no runtime source, public exports, dependency declarations, vendor source or package allowlist changed. Exact-head test execution is pending.",
+        "changed_paths": [
+          "scripts/dependencies/audit-provenance.cjs",
+          "test/vendor/dependency-provenance.test.cjs",
+          "package.json",
+          "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
+          "conformance/dependency-provenance.json",
+          "vendor/manifest.json",
+          ".github/workflows/ci.yml"
+        ],
+        "verification": "The report snapshot was updated deterministically to match the generator's revised fields; test assertions now cover the deprecated alias exclusion, provenance completeness vs policy compliance, and package allowlist status. A dedicated Node 22 vendor-provenance CI job was added and included in the test-run ledger. GitHub Actions exact-head execution is pending; do not mark complete until the new job passes and remaining dependency reachability/tarball/provider evidence is reconciled."
+      },
+      "takeover_history": [
+        {
+          "actor": "ChatGPT",
+          "authorized_by": "Explicit user instruction in current conversation: force-claim ARCH-MIG-002 and ARCH-MIG-003.",
+          "timestamp": "2027-01-01T21:19:43.426Z",
+          "reason": "Owner-authorized force-claim under the newly added force_claim_policy; prior lease was still active and was superseded.",
+          "previous_lease": {
+            "owner": "ChatGPT",
+            "session_id": "chatgpt-archmig003-resume-20270101",
+            "claimed_at": "2027-01-01T20:18:27.552Z",
+            "heartbeat_at": "2027-01-01T20:50:31.804Z",
+            "expires_at": "2027-01-01T22:20:31.804Z",
+            "branch": "dev/architecture-audit-quality",
+            "pr": 197
+          }
+        }
+      ],
+      "owner": "ChatGPT",
+      "updated_at": "2027-01-01T21:20:39.285Z"
+    },
+    {
+      "id": "ARCH-MIG-004",
+      "title": "Reconcile target module ownership and migration order",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "DATA-001",
+        "DATA-002",
+        "DATA-003",
+        "DATA-004",
+        "DATA-005",
+        "DF-001",
+        "ML-001"
+      ],
+      "scope": "Reconcile consumer contracts and implementation evidence into target layer map, module contracts, dependency exceptions and facade-based move plan.",
+      "file_scope": [
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "conformance/module-architecture.json",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
+      ],
+      "acceptance": [
+        "One authoritative semantic owner per contract.",
+        "Every dependency legal or explicitly excepted.",
+        "Cross-domain contracts compose without duplicate dtype/storage/tensor/table/geometry semantics.",
+        "Facade and rollback plan for every move."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-005",
+      "title": "Establish L0 env provider boundaries",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "scope": "Extract environment detection, host bindings, CPU/GPU/native providers, OS/architecture-specific implementations, binary manifests and capability loading.",
+      "file_scope": [
+        "src/env/**",
+        "test/env/**",
+        "types/env*.d.ts",
+        "docs/ENVIRONMENT-PROVIDERS.md"
+      ],
+      "acceptance": [
+        "Provider capability/lifecycle/failure contracts explicit.",
+        "Base JS works without optional providers.",
+        "No provider owns domain semantics.",
+        "Platform/binary matrix and provenance are testable."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-006",
+      "title": "Establish L1 compat language/platform components",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005"
+      ],
+      "scope": "Gradually organize ECMAScript, Node and Web compatibility; define extension model for Python, PHP, Clojure, C++ and Rust native components as justified.",
+      "file_scope": [
+        "src/compat/**",
+        "test/compat/**",
+        "types/compat*.d.ts",
+        "docs/COMPATIBILITY-LAYERS.md"
+      ],
+      "acceptance": [
+        "Language/platform APIs separated from host mechanics.",
+        "Observable compatibility profiles specify supported versions.",
+        "Language compatibility distinct from ecosystem APIs.",
+        "Legacy exports retained through facades."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-007",
+      "title": "Establish layerless shared root",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "scope": "Extract only genuinely generic public utilities and private helpers into a layer-independent root.",
+      "file_scope": [
+        "src/shared/**",
+        "test/shared/**",
+        "types/shared*.d.ts",
+        "docs/SHARED-COMPONENTS.md"
+      ],
+      "acceptance": [
+        "Shared modules import no layer.",
+        "No runtime/domain/ecosystem assumptions.",
+        "Private helpers not exported.",
+        "Moves tested for cycles and behavior."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-008",
+      "title": "Establish L2 foundation contracts",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-007"
+      ],
+      "scope": "Extract types, errors, dtype metadata, memory/storage, collections, lifecycle and capability contracts.",
+      "file_scope": [
+        "src/foundation/**",
+        "test/foundation/**",
+        "types/foundation*.d.ts",
+        "docs/FOUNDATION-CONTRACTS.md"
+      ],
+      "acceptance": [
+        "Domain-neutral primitives have one owner.",
+        "Storage location distinct from execution target.",
+        "Logical dtype distinct from physical storage.",
+        "Ownership, mutability, lifetime, copying and transfer tested."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-009",
+      "title": "Establish L3 domain engines",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008"
+      ],
+      "scope": "Organize numerical, arrays, tables, tensors, geometry, geospatial, spatial and visualization engines.",
+      "file_scope": [
+        "src/domain/**",
+        "test/domain/**",
+        "types/domain*.d.ts",
+        "docs/DOMAIN-SEMANTICS.md"
+      ],
+      "acceptance": [
+        "CrossJS owns canonical semantics.",
+        "Legal lower-layer and acyclic same-layer dependencies.",
+        "Alternative implementations share one conformance contract.",
+        "No silent casts/copies/transfers/semantic fallback."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-010",
+      "title": "Establish L4 interoperability adapters",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009"
+      ],
+      "scope": "Organize Arrow, ONNX, GeoJSON, WKB/WKT, Parquet and external format/service adapters.",
+      "file_scope": [
+        "src/interoperability/**",
+        "test/interoperability/**",
+        "types/interoperability*.d.ts",
+        "docs/INTEROPERABILITY-ADAPTERS.md"
+      ],
+      "acceptance": [
+        "Adapters translate to/from CrossJS contracts.",
+        "Lossy conversions explicit.",
+        "Formats do not own domain semantics.",
+        "Optional integrations isolated/testable."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-011",
+      "title": "Establish L5 ecosystem compatibility",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-006",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010"
+      ],
+      "scope": "Organize selected NumPy, pandas, PyTorch, Transformers.js, CesiumJS, vendor-specific web GIS SDK and other ecosystem APIs/workflows.",
+      "file_scope": [
+        "src/ecosystems/**",
+        "test/ecosystems/**",
+        "types/ecosystems*.d.ts",
+        "docs/ECOSYSTEM-COMPATIBILITY.md"
+      ],
+      "acceptance": [
+        "Versioned compatibility profiles.",
+        "APIs map onto domain contracts.",
+        "Behavioral/workflow/interoperability evidence.",
+        "Unsupported surface explicit."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-012",
+      "title": "Preserve package exports and declarations throughout migration",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-005",
+        "ARCH-MIG-006",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011"
+      ],
+      "scope": "Maintain old subpaths as facades, update conditional exports and declaration targets incrementally, validate external consumer resolution.",
+      "file_scope": [
+        "package.json",
+        "types/**",
+        "index.cjs",
+        "index.mjs",
+        "src/index.cjs",
+        "test/package-exports/**",
+        "docs/PACKAGE-RUNTIME-CONTRACTS.md"
+      ],
+      "acceptance": [
+        "Existing exports remain valid or approved migration.",
+        "CJS/ESM/browser/Node/worker and types aligned.",
+        "External-consumer smoke tests pass.",
+        "Deprecations explicit/versioned."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-013",
+      "title": "Ratchet architecture and dependency enforcement",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "ARCH-MIG-004",
+        "ARCH-MIG-012",
+        "ARCH-MIG-015"
+      ],
+      "scope": "Move validated architecture checks from report-only to warnings and blocking CI with narrow temporary exceptions.",
+      "file_scope": [
+        "scripts/architecture/**",
+        "test/scripts/architecture/**",
+        "conformance/module-architecture.json",
+        ".github/workflows/architecture-audit.yml",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md"
+      ],
+      "acceptance": [
+        "No upward/shared violation except approved expiring exception.",
+        "Cycles/platform leaks owned and dispositioned.",
+        "No external JS production dependency or staging import.",
+        "Native-provider metadata and optionality validated.",
+        "False-positive/resolver limitations documented."
+      ]
+    },
+    {
+      "id": "ARCH-MIG-014",
+      "title": "Production-readiness qualification and migration closeout",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-006",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011",
+        "ARCH-MIG-012",
+        "ARCH-MIG-013",
+        "ARCH-MIG-015"
+      ],
+      "scope": "Qualify architecture migration for compatibility, correctness, performance, security, licensing, platform support, documentation and maintainability.",
+      "file_scope": [
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/SOURCE-LAYOUT.md",
+        "docs/TEST-RUN-LEDGER.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
+      ],
+      "acceptance": [
+        "Exact-head applicable tests and CI pass.",
+        "Performance claims reproducible/workload-specific.",
+        "No unresolved critical/high findings.",
+        "Limitations and residual risks documented.",
+        "Human and AI explicitly agree production-ready; merge/release remain separate gates."
+      ]
+    },
+    {
+      "id": "HIST-001",
+      "title": "Reconstruct project design history and establish machine-first documentation architecture",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [],
+      "scope": "Preserve and analyze the complete CrossJS Git commit history, pull-request metadata and discussions, existing audit artifacts, machine-readable decisions, roadmap evolution and other repository evidence. Reconstruct significant human/AI design choices with provenance and status; define a machine-first historical research schema and generate a detailed human-readable wiki/research paper. Establish deterministic validation and generation so commit/PR metadata and decision history remain recoverable independently of Git history. Do not modify source architecture or overlap the active architecture migration implementation.",
+      "file_scope": [
+        "docs/PROJECT-HISTORY-RESEARCH.md",
+        "docs/ARCHITECTURE-EVOLUTION-HISTORY.md",
+        "docs/DESIGN-DECISION-REFERENCE.md",
+        "docs/HISTORICAL-RESEARCH-METHODOLOGY.md",
+        "conformance/project-history.json",
+        "conformance/project-decisions.json",
+        "conformance/ai-development-research.json",
+        "conformance/history/**",
+        "scripts/docs/project-history/**",
+        "test/scripts/project-history.test.cjs",
+        ".github/workflows/project-history.yml",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "README.md",
+        "docs/RESEARCH-INDEX.md",
+        "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md",
+        "scripts/docs/documentation-inventory.cjs",
+        "test/scripts/documentation-inventory.test.cjs",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "conformance/documentation-registry.json",
+        "docs/DOCUMENTATION-ARCHITECTURE.md"
+      ],
+      "acceptance": [
+        "Capture complete repository commit metadata and full commit messages with stable SHA references and pagination/completeness evidence.",
+        "Inventory all pull requests and recover relevant descriptions, review discussions and design rationale without inventing attribution.",
+        "Separate current normative decisions from historical, superseded, rejected, provisional and unresolved decisions.",
+        "Represent design decisions, evidence, provenance, consequences, dependencies and evolution in validated machine-readable records.",
+        "Generate detailed human-readable research/wiki documents from authoritative machine-readable sources.",
+        "Provide deterministic checks for missing history, duplicate IDs, broken evidence links, invalid decision transitions and generated-document drift.",
+        "Document the historical research methodology, limitations, completeness status and exact source baseline.",
+        "Keep file scope disjoint from ARCH-MIG-001 and other active work except the shared registry coordination file."
+      ],
+      "lease": null,
+      "completion": {
+        "completed_at": "2027-01-01T21:17:16.591Z",
+        "commit_sha": "b95cca355cce4f1b2a66433af8b94eaad41e822e",
+        "verified_on": "b95cca355cce4f1b2a66433af8b94eaad41e822e",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53200889463",
+        "result": "Historical research architecture, source archives, decision provenance, generated publications and deterministic project-history validation are complete. The project-history workflow and tests pass; the repository-wide documentation inventory has zero unowned artifacts."
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Machine-first historical research architecture and four generated publications are complete. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. The global discussion archive captures 112 repository issue comments; the curated five-PR set contains 97 comments. Submitted-review endpoints were checked for all 197 PRs; one inline review comment, one submitted review and one review thread were found on PR #120. Commit provenance maps 21 exact source commits across 13 of 16 curated decisions. Documentation ownership inventory covers 215 artifacts (200 owned, 15 policy-excluded, zero unowned); generated dist output is excluded from authored-document discovery. RAPIDS and Peculiar Ventures research publications are registered under dedicated compatibility/research ownership entries.",
+        "changed_paths": [
+          "README.md",
+          "docs/RESEARCH-INDEX.md",
+          "docs/PROJECT-HISTORY-RESEARCH.md",
+          "docs/ARCHITECTURE-EVOLUTION-HISTORY.md",
+          "docs/DESIGN-DECISION-REFERENCE.md",
+          "docs/HISTORICAL-RESEARCH-METHODOLOGY.md",
+          "conformance/project-history.json",
+          "conformance/project-decisions.json",
+          "conformance/ai-development-research.json",
+          "conformance/history/**",
+          "scripts/docs/project-history/generate.cjs",
+          "test/scripts/project-history.test.cjs",
+          ".github/workflows/project-history.yml",
+          "conformance/history/commit-history-dev-after-main-2027-01-01.json",
+          "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
+        ],
+        "verification": "Project history documentation workflow run 53200889463 passed on exact head b95cca355cce4f1b2a66433af8b94eaad41e822e: archive validation, generated documentation freshness and all project-history tests passed. Documentation inventory and architecture checks passed on prior exact head d5cac19fd899ba5896e4003236b37ce898da8d21 (215 candidates, 200 owned, 15 excluded, 0 unowned). Historical snapshot boundaries, source pagination and evidence mappings remain explicitly recorded."
+      }
+    },
+    {
+      "id": "DOC-GOV-001",
+      "title": "Establish machine-first documentation authority and generation governance",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [],
+      "scope": "Create a repository-wide machine-readable inventory of documentation authority, source-to-output relationships, generation status, validation, update triggers and migration gaps. Establish deterministic validation and a human-readable generated documentation architecture. Keep this work disjoint from source-tree architecture migration and the HIST-001 historical archive implementation.",
+      "file_scope": [
+        "conformance/documentation-registry.json",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "scripts/docs/generate-documentation-architecture.cjs",
+        "test/scripts/documentation-architecture.test.cjs",
+        ".github/workflows/documentation-governance.yml",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Every initial documentation domain has an explicit authoritative source, output, status, generator or manual-maintenance declaration, validation and update trigger.",
+        "Machine-readable registry validates unique IDs, unique output ownership, required metadata and existing source/output/generator paths.",
+        "Human-readable documentation architecture is generated deterministically from the registry.",
+        "Focused tests detect duplicate ownership, invalid status and generated-document drift.",
+        "A dedicated least-privilege CI workflow validates registry integrity and generated output.",
+        "Known migration gaps are explicit; the initial inventory does not falsely claim complete repository coverage."
+      ],
+      "lease": null,
+      "completion": {
+        "commit_sha": "f31d12e764e5fef421140c8b57edf563b81d2ff8",
+        "verified_on": "f31d12e764e5fef421140c8b57edf563b81d2ff8",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53171719891",
+        "result": "Initial documentation authority registry, deterministic Markdown generator, integrity tests and dedicated CI workflow completed. The inventory explicitly distinguishes the normative human-readable core architecture from its incomplete machine-readable companion. Registry and generated output checks passed; focused tests passed."
+      },
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Created a 14-entry initial documentation authority/generation inventory covering historical research, decisions, architecture, roadmap, AI research, audits, migration, API traceability, standards inventories, test evidence, README, changelog and navigation. Added deterministic generated documentation, validation for unique IDs/output ownership/required fields/status/path existence, negative tests and a least-privilege CI workflow. Corrected the architecture authority classification: docs/CORE-ARCHITECTURE.md remains normative human-readable authority until the JSON companion can represent and generate the complete contract.",
+        "changed_paths": [
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "scripts/docs/generate-documentation-architecture.cjs",
+          "test/scripts/documentation-architecture.test.cjs",
+          ".github/workflows/documentation-governance.yml",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "Passed Documentation architecture integrity workflow run 53171719891 on exact head f31d12e764e5fef421140c8b57edf563b81d2ff8. Registry validation and generated-publication freshness passed; all focused tests passed."
+      }
+    },
+    {
+      "id": "DOC-GOV-003",
+      "title": "Harden documentation registry validation and coverage automation",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [
+        "DOC-GOV-001",
+        "DOC-GOV-002"
+      ],
+      "scope": "Turn the initial documentation registry into a trustworthy repository-wide authority and generation system. Audit registry coverage against the actual repository tree; make path/glob and generator validation real; validate schema, ownership, authority/status consistency, source/output collisions and generated drift; establish deterministic generators and focused tests for the highest-value machine-source/manual-publication pairs without overwriting narrative authorities.",
+      "file_scope": [
+        "conformance/documentation-registry.json",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "scripts/docs/generate-documentation-architecture.cjs",
+        "test/scripts/documentation-architecture.test.cjs",
+        ".github/workflows/documentation-governance.yml",
+        "scripts/docs/documentation-inventory.cjs",
+        "test/scripts/documentation-inventory.test.cjs"
+      ],
+      "acceptance": [
+        "A reproducible inventory identifies documentation-like files and classifies registry coverage, with explicit exclusions and no silent omissions.",
+        "Registry validation checks required schema, unique IDs, path existence including glob matches, generator existence, output ownership, source/output conflicts and status/authority consistency.",
+        "Generated output is deterministic and check mode detects drift without modifying files.",
+        "Negative tests cover malformed entries, missing paths, empty globs, duplicate ownership, path traversal and stale output.",
+        "CI validates the inventory and generated documentation on the exact PR head; no production/public API changes."
+      ],
+      "lease": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Hardened the initial registry validator with repository-root path checks, recursive glob expansion, non-empty match validation, generator-path existence checks, authority/status validation, output ownership and controlled source/output overlap. Added negative tests for glob, path traversal, duplicate ownership, generator and authority failures. Coordinated with the parallel inventory workstream, repaired malformed registry JSON, expanded the inventory to source documentation and repository READMEs, added explicit vendor exclusions, synchronized generated outputs and repaired the documentation workflow. The exact-head documentation governance workflow now passes all three steps.",
+        "changed_paths": [
+          "scripts/docs/generate-documentation-architecture.cjs",
+          "test/scripts/documentation-architecture.test.cjs",
+          "scripts/docs/documentation-inventory.cjs",
+          "test/scripts/documentation-inventory.test.cjs",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          ".github/workflows/documentation-governance.yml"
+        ],
+        "verification": "Documentation architecture integrity workflow run 53174937876 passed on exact head b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81, including registry/generated publication, repository-wide inventory, target and graph tests, graph generation and package-content audit."
+      },
+      "completion": {
+        "commit_sha": "2e2d1e7e10b6545711a73d4a254f28ad71e1cbaf",
+        "verified_on": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53174937876",
+        "result": "First hardening draft complete. Recursive glob/path validation, authority/status consistency, generator existence and output ownership checks are implemented with negative tests. The repository documentation inventory is synchronized at 195 candidates, 178 owned, 17 explicitly excluded and zero unowned. Documentation governance CI passed. This is a validated first draft; broader source-comment/API-documentation coverage and conversion of manual JSON/Markdown pairs remain separate work."
+      }
+    },
+    {
+      "id": "ECO-002",
+      "title": "Expand compatibility profiles from geospatial, scientific and ML target review",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [
+        "ECO-001"
+      ],
+      "scope": "Translate ecosystem research into explicit machine-readable compatibility profiles while keeping server, desktop GIS and browser-mapping product classes distinct. Decompose broad scientific/ML targets into bounded, evidence-testable workflows; record non-JS language ecosystems as interoperability/reference targets rather than blanket API parity commitments. Do not publish unapproved adapter-specific profiles.",
+      "file_scope": [
+        "conformance/compatibility-targets.json",
+        "conformance/ecosystem-landscape.json",
+        "test/scripts/compatibility-targets.test.cjs"
+      ],
+      "acceptance": [
+        "Geospatial server, desktop GIS and browser-mapping product classes are kept distinct; no unapproved adapter-specific profile is published.",
+        "SciPy is scoped by selected submodules; TensorFlow, Keras and JAX remain distinct profiles.",
+        "Shapely, Rasterio and xarray have explicit bounded profiles; DuckDB and web visualization targets are separately represented.",
+        "Rust, Julia, R, C++ and Java candidates are explicitly framed as interoperability/reference paths where API cloning is not justified.",
+        "No target is presented as an approved parity promise or popularity ranking; unique IDs and required metadata are validated by tests."
+      ],
+      "lease": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Expanded the target registry from 21 to 38 public profiles and the ecosystem landscape from 13 to 16 categories. Added bounded scientific/ML, data, visualization and language-interoperability profiles. Three unapproved vendor-specific GIS profiles and their public documentation/inventory artifacts were subsequently removed under DEC-PUB-001; the internal adapter implementation was left unchanged.",
+        "changed_paths": [
+          "conformance/compatibility-targets.json",
+          "conformance/ecosystem-landscape.json",
+          "test/scripts/compatibility-targets.test.cjs",
+          "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+          "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+          ".github/workflows/documentation-governance.yml",
+          "conformance/geospatial-compatibility-targets.json",
+          "docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md",
+          "conformance/documentation-registry.json",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json",
+          "package.json",
+          "scripts/audit-public-api.cjs"
+        ],
+        "verification": "The public compatibility-target and ecosystem-landscape tests passed in Documentation architecture integrity workflow run 53198992467 on exact head 70cff0a80c1e93ce201ea513f7324938d1b9beff. The package-content audit found 1,599 package files and no removed adapter-specific documentation paths. Documentation inventory check passed with 215 candidates, 200 owned, 15 explicitly excluded and 0 unowned. API accuracy verification of the public API audit script is pending on the subsequent exact head."
+      },
+      "completion": {
+        "commit_sha": "8d9e8d1bcd1f0415d64510d538deec8ca20df92b",
+        "verified_on": "b5a2fbb3f1deebf8f8b159f9a5f27e970adfac81",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53174937876",
+        "result": "Published target registry now contains 38 bounded profiles across 16 ecosystem categories. Unapproved vendor-specific GIS profiles and their dedicated public documentation/inventory artifacts were removed under DEC-PUB-001; internal adapter implementation was not changed. The package dry-run and documentation inventory pass."
+      }
+    },
+    {
+      "id": "ARCH-CONTRACT-001",
+      "title": "Top-down six-layer ownership and boundary contract first draft",
+      "status": "done",
+      "depends_on": [
+        "GIS-001",
+        "DF-001",
+        "SCI-001",
+        "ML-001"
+      ],
+      "file_scope": [
+        "conformance/layer-ownership-contracts.json",
+        "docs/LAYER-OWNERSHIP-CONTRACTS.md",
+        "test/scripts/layer-ownership-contracts.test.cjs",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md",
+        "conformance/documentation-registry.json",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        ".github/workflows/documentation-governance.yml"
+      ],
+      "acceptance": [
+        "Machine-readable contract order matches the normative six-layer architecture.",
+        "Every layer records owns/must-not-own, allowed dependencies, examples and required boundary contracts.",
+        "Layerless shared root is independent and cannot import a layer.",
+        "Cross-layer contracts specify required fields and invariants.",
+        "Open middle-layer questions MID-001 through MID-005 are recorded with candidate resolutions.",
+        "Vendor/package/runtime risks are connected to bottom-up evidence.",
+        "Focused contract tests and documentation governance checks pass.",
+        "No source relocation, package split or breaking API change is performed by this first-draft task."
+      ],
+      "lease": null,
+      "progress": {
+        "summary": "Completed the first top-down six-layer contract draft. The contract matrix separates env providers, compat language/platform behavior, foundation value/storage/capability/lifecycle primitives, domain semantics, interoperability formats, ecosystem facades and the layerless shared root. It records 12 boundary contracts and five open middle-layer questions to reconcile against bottom-up evidence.",
+        "changed_paths": [
+          "conformance/layer-ownership-contracts.json",
+          "docs/LAYER-OWNERSHIP-CONTRACTS.md",
+          "test/scripts/layer-ownership-contracts.test.cjs",
+          "docs/CONTRACT-DESIGN-PROCEDURE.md",
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          ".github/workflows/documentation-governance.yml"
+        ],
+        "verification": "Documentation architecture integrity workflow run 53177635112 passed on exact head c2d4a7fc00a0c8376ddbc53d25db89756a3be726. It validated registry and inventory, all GIS/DF/SCI/ML audit tests, layer contract tests, dependency graph generation and npm pack dry-run."
+      },
+      "completion": {
+        "commit_sha": "c2d4a7fc00a0c8376ddbc53d25db89756a3be726",
+        "verified_on": "c2d4a7fc00a0c8376ddbc53d25db89756a3be726",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53177635112",
+        "result": "First draft completed and validated. This is not a production-ready or human-approved final contract. MID-001 through MID-005 remain open, and source migration remains blocked on reconciliation."
+      }
+    },
+    {
+      "id": "ENG-CI-001",
+      "title": "RAPIDS-informed reusable CI, dependency-complete gate and artifact provenance",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-001",
+        "GRAPH-001"
+      ],
+      "scope": "Apply reusable workflow composition, final required-job gate, dependency closure, exact-SHA artifact provenance/reuse, bounded retries, compiler caching, immutable pins and least-privilege security.",
+      "file_scope": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        ".github/workflows/**",
+        "scripts/ci/**",
+        "test/ci/**",
+        "conformance/ci/**"
+      ],
+      "acceptance": [
+        "Research evidence and constraints are documented before implementation.",
+        "First draft is independently tested and linked to reproducible evidence.",
+        "No external JavaScript production dependency is introduced.",
+        "Optional native/performance providers preserve a pure JavaScript baseline.",
+        "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
+        "Human review follows the first draft; first draft is not production-ready approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "changed_paths": [
+          "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation-only roadmap entry; implementation evidence pending."
+      }
+    },
+    {
+      "id": "ENG-DOC-001",
+      "title": "Multi-language documentation extraction and evidence-linked publication",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "DOC-GOV-001",
+        "DOC-GOV-003",
+        "ARCH-CONTRACT-001"
+      ],
+      "scope": "Extend the machine-first documentation architecture with JS/TS, C/C++, Rust, WASM and schema extractors, evidence links, reusable native API artifacts, previews and versioned publication.",
+      "file_scope": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "conformance/documentation-registry.json",
+        "scripts/docs/**",
+        "test/scripts/**",
+        ".github/workflows/documentation-governance.yml"
+      ],
+      "acceptance": [
+        "Research evidence and constraints are documented before implementation.",
+        "First draft is independently tested and linked to reproducible evidence.",
+        "No external JavaScript production dependency is introduced.",
+        "Optional native/performance providers preserve a pure JavaScript baseline.",
+        "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
+        "Human review follows the first draft; first draft is not production-ready approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "changed_paths": [
+          "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation-only roadmap entry; implementation evidence pending."
+      }
+    },
+    {
+      "id": "GPU-MEM-001",
+      "title": "RMM-informed provider-neutral memory-resource and execution-lifecycle contracts",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-008",
+        "DATA-003",
+        "ML-001"
+      ],
+      "scope": "Specify provider-neutral resource allocation, pools, alignment, ownership, lifetime, memory location versus execution target, synchronization, transfers and JS/WASM/WebGPU/optional CUDA capability contracts.",
+      "file_scope": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "conformance/layer-ownership-contracts.json",
+        "docs/DATA-MEMORY-CONTRACT.md",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and constraints are documented before implementation.",
+        "First draft is independently tested and linked to reproducible evidence.",
+        "No external JavaScript production dependency is introduced.",
+        "Optional native/performance providers preserve a pure JavaScript baseline.",
+        "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
+        "Human review follows the first draft; first draft is not production-ready approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "changed_paths": [
+          "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation-only roadmap entry; implementation evidence pending."
+      }
+    },
+    {
+      "id": "GPU-ALG-001",
+      "title": "Portable GPU algorithm feasibility: tree inference and image-processing primitives",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "GPU-MEM-001",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-011"
+      ],
+      "scope": "Implement an independent JS reference for bounded decision-tree inference; qualify WASM and optional WebGPU with differential tests and end-to-end benchmarks; separately assess cuCIM-inspired image algorithms, codecs and I/O.",
+      "file_scope": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "src/**",
+        "test/**",
+        "bench/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and constraints are documented before implementation.",
+        "First draft is independently tested and linked to reproducible evidence.",
+        "No external JavaScript production dependency is introduced.",
+        "Optional native/performance providers preserve a pure JavaScript baseline.",
+        "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
+        "Human review follows the first draft; first draft is not production-ready approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "changed_paths": [
+          "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation-only roadmap entry; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-BINARY-001",
+      "title": "Peculiar byte-stream and primitive codec conformance",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008"
+      ],
+      "scope": "Audit existing byte/stream primitives against ByteStream.js and @peculiar/utils; define bounds, integer, encoding, ownership and mutation semantics; implement independently in pure JS.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-FONT-001",
+      "title": "Peculiar Font.js TrueType format feasibility and bounded implementation",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "PV-BINARY-001",
+        "ARCH-MIG-010"
+      ],
+      "scope": "Decide font support scope and implement selected TrueType table parsing/subsetting/writing with fixtures, deterministic round trips and explicit format exclusions.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-PDF-001",
+      "title": "PDF format scope and independent implementation feasibility",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "PV-BINARY-001",
+        "PV-PKI-001",
+        "PV-FONT-001",
+        "ARCH-MIG-010"
+      ],
+      "scope": "Define CrossJS PDF workflows and format contracts; evaluate an independent bounded parser/serializer; do not copy AGPL-3.0 source absent explicit legal approval.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-PKI-001",
+      "title": "Peculiar ASN.1, X.509 and PKI interoperability foundation",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "PV-BINARY-001",
+        "ARCH-MIG-010"
+      ],
+      "scope": "Define BER/DER limits and implement selected ASN.1, X.509, CSR, CRL, CMS, OCSP and TSP profiles against pinned standards and differential fixtures.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-CRYPTO-001",
+      "title": "WebCrypto compatibility and cryptographic provider conformance",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-003",
+        "ARCH-MIG-005",
+        "ARCH-MIG-006"
+      ],
+      "scope": "Define WebCrypto-compatible API and provider capability matrix; qualify browser and Node providers with algorithm/key/error vectors; require independent review for custom cryptography.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-HARDWARE-001",
+      "title": "Optional PKCS#11, smart-card, HSM and local-service provider adapters",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "PV-CRYPTO-001",
+        "PV-PKI-001",
+        "ARCH-MIG-005"
+      ],
+      "scope": "Define optional native/device provider contracts for PKCS#11, PC/SC, HID, smart cards, HSMs and Fortify-style local agents, with explicit session, consent and key-lifecycle security.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "conformance/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PV-CV-001",
+      "title": "Peculiar GammaCV vision-kernel comparison and portability study",
+      "priority": "P3",
+      "status": "available",
+      "depends_on": [
+        "GPU-MEM-001",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010"
+      ],
+      "scope": "Compare selected image/vision kernels against CrossJS and qualify pure JS, WASM SIMD and optional WebGPU with end-to-end benchmarks and no-GPU fallback.",
+      "file_scope": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "src/**",
+        "test/**",
+        "bench/**"
+      ],
+      "acceptance": [
+        "Research evidence and standards baseline are pinned before implementation.",
+        "Public behavior and semantic edge cases are specified with executable fixtures.",
+        "No external JavaScript production dependency is introduced; reused JS dependencies are internalized and provenance-audited.",
+        "Pure-JS baseline remains available; WASM/native providers are optional and capability-gated.",
+        "License, security, source provenance, platform limits and failure modes are explicitly reviewed.",
+        "First draft is independently tested; human review follows and is not production-readiness approval."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Created from PeculiarVentures organization-wide research; not claimed or implemented.",
+        "changed_paths": [
+          "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+          "conformance/compatibility-targets.json",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation and roadmap registration only; implementation evidence pending."
+      }
+    },
+    {
+      "id": "PHYS-001",
+      "title": "Define physics domain architecture and engine conformance baseline",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009"
+      ],
+      "scope": "Define CrossJS physics as a first-class domain and specify portable contracts for physical quantities, units, coordinate frames, simulation clocks, state, forces/fields, integration, constraints, collision/contact and solver capabilities. Assess Matter.js and pSEngine as distinct reference targets; establish deterministic pure-JS conformance baselines and GIS/visualization integration.",
+      "file_scope": [
+        "docs/PHYSICS-ARCHITECTURE-RESEARCH.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/CORE-ARCHITECTURE.md",
+        "conformance/compatibility-targets.json",
+        "conformance/architecture-migration-plan.json",
+        "conformance/physics/**",
+        "test/physics/**"
+      ],
+      "acceptance": [
+        "Physics is represented as an independent L3 domain, not nested under GIS or visualization.",
+        "Contracts distinguish physical units/dimensions, spatial reference frames, simulation time and wall-clock time.",
+        "Rigid-body mechanics, particle/field models, numerical ODE integration and future continuum/fluid models are scoped separately.",
+        "Rendering, scheduling, input, host providers and execution backends are adapters/providers, not physics semantics.",
+        "Matter.js behavior profile is bounded to 2D rigid-body mechanics; pSEngine is reference-only pending license and maintenance review.",
+        "Pure-JS baseline and numerical/determinism/error fixtures are specified before optional accelerators.",
+        "Cross-domain GIS/visualization examples compose without dependency cycles or semantic duplication."
+      ],
+      "lease": null
+    },
+    {
+      "id": "ECO-CONTRACT-003",
+      "title": "Complete ecosystem contract documentation integration and generated ownership",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [
+        "DOC-GOV-003",
+        "ARCH-CONTRACT-001"
+      ],
+      "scope": "Integrate the proposed ecosystem compatibility contract and adoption roadmap into CrossJS documentation governance. Register the Markdown and JSON artifacts with unambiguous ownership, regenerate and verify the documentation architecture and inventory, and reconcile the shared roadmap so the required full source-draft review is the immediate next task.",
+      "file_scope": [
+        "conformance/documentation-registry.json",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "conformance/ecosystem-contract-roadmap.json",
+        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+        ".github/workflows/documentation-governance.yml"
+      ],
+      "acceptance": [
+        "All ecosystem contract and roadmap Markdown/JSON artifacts have exactly one appropriate documentation owner.",
+        "Generated documentation architecture and documentation inventory match their authoritative registries.",
+        "The shared work registry includes the documentation integration item and the mandatory immediate follow-on full source-draft review.",
+        "All edits remain on dev/architecture-audit-quality and PR #197; no conflicting active lease is bypassed.",
+        "Exact-head documentation integrity checks are recorded; no unrun or failed check is represented as passing."
+      ],
+      "lease": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed ecosystem contract documentation ownership integration, generated architecture/inventory refresh, and governance workflow path filters. Also registered the separate post-migration ecosystem research roadmap discovered during full-tree inventory. Generated checks and documentation-specific tests pass; the combined workflow has one unrelated existing `gammacv` profile metadata failure.",
+        "changed_paths": [
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "conformance/ecosystem-contract-roadmap.json",
+          "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+          ".github/workflows/documentation-governance.yml"
+        ],
+        "verification": "Run 53193769718 (PR) and 53193767496 (push), exact head 60cbeca115905e5d5e9e1ae6a1ade0909abab54e: generator check passed (30 entries); inventory check passed (214 candidates/197 owned/17 excluded/0 unowned); docs architecture and inventory tests passed. Combined suite 48/49; only compatibility-targets.test.cjs fails on gammacv. No claim that the whole workflow passed."
+      },
+      "completion": {
+        "commit_sha": "60cbeca115905e5d5e9e1ae6a1ade0909abab54e",
+        "verified_on": "60cbeca115905e5d5e9e1ae6a1ade0909abab54e",
+        "ci_runs": [
+          "https://github.com/jslegers/crossjs/actions/runs/53193769718",
+          "https://github.com/jslegers/crossjs/actions/runs/53193767496"
+        ],
+        "result": "Documentation registry validation and generated architecture freshness passed; repository-wide documentation inventory passed with 214 candidates, 197 owned, 17 explicitly excluded and zero unowned. Documentation architecture and inventory tests passed in both governance runs. The combined governance workflow remains red solely because the pre-existing compatibility-target metadata test fails on profile `gammacv` (48/49 tests passed); this unrelated failure is explicitly not represented as a documentation pass."
+      }
+    },
+    {
+      "id": "ECO-CONTRACT-REVIEW-001",
+      "title": "Complete full source-draft review immediately after documentation integration",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [
+        "ECO-CONTRACT-003"
+      ],
+      "scope": "Immediately after ECO-CONTRACT-003 completes, perform a complete review of every file in drafts/session-33a1e866/ecosystem-contract on main. Audit the proposal, machine-readable schema, TypeScript contract, generator and all tests against the adopted CrossJS contract, normative architecture and evidence rules. Record accepted, modified, deferred, rejected and unresolved details, with source evidence, rationale, reservations and concrete alternatives.",
+      "file_scope": [
+        "drafts/session-33a1e866/ecosystem-contract/**",
+        "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md",
+        "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+        "conformance/ecosystem-compatibility-contract.json",
+        "conformance/ecosystem-contract-full-review.json",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+        "conformance/ecosystem-contract-roadmap.json",
+        "conformance/documentation-registry.json",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        ".github/workflows/documentation-governance.yml"
+      ],
+      "acceptance": [
+        "Every file in the exact source-draft directory is inspected; no partial or related-material substitute is represented as complete.",
+        "Proposal statements are traced to the adopted CrossJS contract and architecture, with missing/contradictory details identified.",
+        "Generator and profile-validation tests are run or independently assessed; evidence and limitations are explicit.",
+        "Each material detail has a disposition: accepted, accepted-with-modification, deferred, rejected or unresolved.",
+        "Every reservation includes a concrete alternative and rationale.",
+        "Markdown and machine-readable review/decision records are updated together.",
+        "The review starts immediately after ECO-CONTRACT-003 and before the RAPIDS profile/conformance/provider milestones."
+      ],
+      "lease": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Completed the full source-draft review immediately after documentation integration. All seven files reviewed, 16 findings with concrete alternatives recorded, six design questions left explicitly unresolved, and Markdown/JSON review artifacts registered in the documentation architecture. Source-draft tests/typecheck remain unexecuted; no compatibility or source-reuse approval was granted.",
+        "changed_paths": [
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+          "conformance/ecosystem-contract-full-review.json",
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          ".github/workflows/documentation-governance.yml"
+        ],
+        "verification": "Run 53194170557: documentation registry/generated publication validation passed; repository-wide inventory passed (216/199/17/0); combined test step failed on the unrelated gammacv compatibility-target metadata test. Static review confirmed proposal JSON parse and generator embedding. Ten generator and twelve validator tests inspected but not run."
+      },
+      "completion": {
+        "commit_sha": "918809da1daec8fd822293495858710a67ccfb2c",
+        "review_record": "conformance/ecosystem-contract-full-review.json",
+        "human_readable_report": "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+        "source_baseline": "main@9da03de46fd0f42472e78da33de65b70e48383d2",
+        "files_reviewed": 7,
+        "findings": 16,
+        "unresolved_questions": 6,
+        "tests_executed": false,
+        "verification_runs": [
+          "https://github.com/jslegers/crossjs/actions/runs/53194170557"
+        ],
+        "result": "All seven source-draft files were read in full; proposal.json parsed; generated Markdown was confirmed to embed contract.ts and profile-validation.mjs; ten generator tests and twelve profile-validator tests were inspected. Documentation registry/generated architecture and repository inventory checks passed on the same registry/output state (216 candidates, 199 owned, 17 excluded, zero unowned). The combined governance test step failed on the unrelated gammacv compatibility-target profile metadata test. Source-draft tests and TypeScript compilation were not executed and are not claimed as passing."
+      }
+    },
+    {
+      "id": "DOC-PUBLIC-BOUNDARY-001",
+      "title": "Keep internal adapter details outside public documentation and package metadata",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [
+        "ECO-002"
+      ],
+      "scope": "Apply the maintainer-directed publication boundary for unapproved adapters: remove adapter-specific public documentation, conformance profiles, generated inventory sections and package references while preserving the underlying internal implementation.",
+      "file_scope": [
+        "docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md",
+        "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "docs/MIGRATION-AND-DOCUMENTATION-STATUS.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "docs/API.md",
+        "FEATURES.md",
+        "conformance/compatibility-targets.json",
+        "conformance/ecosystem-landscape.json",
+        "conformance/geospatial-compatibility-targets.json",
+        "conformance/documentation-registry.json",
+        "conformance/documentation-inventory.json",
+        "package.json",
+        "scripts/audit-public-api.cjs",
+        "scripts/generate-docs.cjs",
+        "test/scripts/audit-public-api.test.cjs",
+        "test/scripts/compatibility-targets.test.cjs",
+        "test/util/geospatial-compatibility-targets.test.mjs"
+      ],
+      "acceptance": [
+        "No unapproved adapter-specific names or inventories remain in current public documentation, package metadata or conformance target registries.",
+        "Dedicated adapter documentation and conformance inventory artifacts are removed from the public publication surface.",
+        "Public API audit generation no longer depends on unpublished adapter inventory files or emits adapter-specific sections.",
+        "Internal adapter implementation is not removed or disabled.",
+        "Documentation registry and generated inventory are consistent, with zero unowned documentation candidates.",
+        "Package dry-run contains no removed adapter-specific documentation or inventory paths."
+      ],
+      "lease": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Removed dedicated adapter compatibility documents and conformance inventories, removed related profiles from public compatibility registries, scrubbed current architecture/research and historical publications, removed package file entries, and removed adapter-specific public API audit/generator dependencies. Added DEC-PUB-001 and a general publication-boundary rule. Internal adapter implementation remains unchanged. Documentation inventory and package-content audits pass; API documentation generation and API traceability checks passed.",
+        "changed_paths": [
+          "docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md",
+          "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json",
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "conformance/compatibility-targets.json",
+          "conformance/ecosystem-landscape.json",
+          "conformance/geospatial-compatibility-targets.json",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "package.json",
+          "scripts/audit-public-api.cjs",
+          ".github/workflows/api-accuracy.yml",
+          ".github/workflows/ci.yml",
+          ".github/workflows/project-history.yml",
+          "scripts/generate-docs.cjs",
+          "FEATURES.md",
+          "test/scripts/audit-public-api.test.cjs",
+          "docs/MIGRATION-AND-DOCUMENTATION-STATUS.md"
+        ],
+        "verification": "Documentation architecture integrity run 53199952748 passed registry validation, package dry-run, documentation inventory, compatibility-target tests, dependency-graph tests and graph publication. The refreshed inventory contains 215 candidates, 200 owned, 15 explicitly excluded and 0 unowned. Package-content audit artifact 18423994031 contains 1,599 files and no removed adapter-specific paths. API docs generation and API traceability checks passed in run 53199957509; unrelated browser jobs were cancelled by concurrent workflow activity."
+      },
+      "completion": {
+        "completed_at": "2027-01-01T21:15:07.841Z",
+        "commit_sha": "d5cac19fd899ba5896e4003236b37ce898da8d21",
+        "verified_on": "d5cac19fd899ba5896e4003236b37ce898da8d21",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53199952748",
+        "result": "Public adapter documentation and metadata boundary is enforced. Documentation inventory, package dry-run, compatibility-target tests, public API generation and traceability checks passed; internal adapter implementation remains unchanged."
+      }
+    },
+    {
+      "id": "ARCH-MIG-015",
+      "title": "Post-reconciliation technical remediation and provider qualification",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004"
+      ],
+      "scope": "After ARCH-MIG-004, disposition and remediate the outstanding technical findings from ARCH-MIG-002/003: Undici and RealDOM production loading, vendor publication/tarball boundaries, computed-loader and package-import reachability, native provider provenance/platform/absence semantics, focused test coverage, and WASI/cross-layer contract defects.",
+      "file_scope": [
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
+        "conformance/architecture-migration-plan.json",
+        "conformance/dependency-provenance.json",
+        "vendor/manifest.json",
+        "package.json",
+        "src/web/http-adapters.js",
+        "src/web/dom-realtime.js",
+        "src/web/**",
+        "src/node/**",
+        "types/**",
+        "scripts/dependencies/**",
+        "test/vendor/**",
+        "test/web/**",
+        "test/node/**",
+        ".github/workflows/**"
+      ],
+      "acceptance": [
+        "Every ARCH-MIG-002/003 unresolved finding is mapped to a reconciled owner, disposition, severity, dependency and evidence link.",
+        "Undici's unresolved loader target is removed/replaced by host-native capabilities or independently internalized; Node-version and fallback/error semantics are tested.",
+        "RealDOM and its dependency closure are internalized with provenance/notices/behavior tests or removed/replaced; no production path relies on vendor staging.",
+        "Computed loaders and external package imports are reconciled against package exports and production reachability; all remaining edges are classified with evidence.",
+        "Actual npm pack lifecycle output and consumer-install smoke tests prove vendor staging is excluded while required generated/runtime assets remain available.",
+        "Native providers have provenance, licenses, integrity, platform/ABI matrix, optionality, capability detection, absence/failure semantics and required fallback behavior documented and tested.",
+        "Provider categories distinguish impossible-in-JS host functionality from performance accelerators; pure-JS baseline is retained where required.",
+        "WASI/cross-layer defects identified during inventory are fixed or explicitly dispositioned, including secure randomness, memory availability during instantiation, clock semantics, filesystem stubs and declaration/runtime signature parity.",
+        "Focused provenance tests run independently of unrelated documentation gates; generated snapshots are current and exact-head CI evidence is recorded.",
+        "Public exports and observable behavior remain stable unless an approved compatibility facade and rollback plan explicitly authorizes change."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Deferred remediation milestone created from ARCH-MIG-002/003 findings. It intentionally does not block completion of ARCH-MIG-002, ARCH-MIG-003 or ARCH-MIG-004; it must begin only after ownership reconciliation.",
+        "changed_paths": [
+          "conformance/architecture-migration-plan.json",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "Roadmap registration only. No runtime source, dependency or package behavior changed."
       }
     },
     {

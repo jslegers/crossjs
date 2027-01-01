@@ -1,17 +1,18 @@
 name: CI
 on:
-  # Use the conservative impact plan for pull requests and main updates.
-  # Unknown, mixed, source, tooling and integration changes retain the full matrix.
+  # Push CI is reserved for main. Feature branches are validated by their PR workflow
+  # to avoid duplicate push/PR matrices; unknown, mixed, source and tooling changes
+  # still retain the full matrix through the conservative impact planner.
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
 
-# A newer commit on the same branch supersedes its older queued or running CI.
-# Use the PR source branch for pull_request events and the branch ref for pushes.
+# Pull-request runs analyse the cumulative branch diff. A new PR update supersedes
+# an older PR run; feature-branch push events are intentionally disabled above.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
@@ -27,7 +28,13 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
+      - name: Install locked dependency-graph tooling
+        run: npm ci
+      - name: Generate dependency graph for impact analysis
+        run: node scripts/ci/generate-dependency-graph.cjs
       - name: Test impact planner
+        env:
+          CROSSJS_REQUIRE_DEPENDENCY_GRAPH: '1'
         run: node --test test/scripts/impact/*.test.cjs
       - name: Generate explainable CI impact plan
         id: plan
@@ -214,8 +221,11 @@ jobs:
           if-no-files-found: ignore
   focused-node:
     name: Focused utility tests (Node ${{ matrix.node }})
-    needs: [impact-plan, documentation]
-    if: ${{ needs.impact-plan.result == 'success' && contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'focused-node') }}
+    # This job builds its own generated prerequisites and is independent of
+    # documentation validation; a docs-only failure must not suppress a focused
+    # utility regression run selected by the impact planner.
+    needs: impact-plan
+    if: ${{ !cancelled() && needs.impact-plan.result == 'success' && contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'focused-node') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -246,6 +256,22 @@ jobs:
           if (result.error) throw result.error;
           process.exitCode = result.status === null ? 1 : result.status;
           NODE
+  vendor-provenance:
+    name: Vendor dependency provenance (Node 22)
+    # Keep ARCH-MIG-003's deterministic provenance checks independent of docs/API docs.
+    needs: impact-plan
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Build generated prerequisites used by vendor tests
+        run: npm run build:gltf
+      - name: Run dependency provenance audit tests
+        run: node --test test/vendor/dependency-provenance.test.cjs
   browsers:
     needs: [impact-plan, documentation]
     if: ${{ !cancelled() && (needs.impact-plan.result != 'success' || contains(fromJSON(needs.impact-plan.outputs.execution_jobs || '[]'), 'browsers')) }}
@@ -402,6 +428,7 @@ jobs:
       - pyarrow-runtime
       - node
       - focused-node
+      - vendor-provenance
       - browsers
       - transformersjs-runtime
       - runtimes
@@ -454,6 +481,9 @@ jobs:
           ].join('\n');
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
           NODE
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Dependency-complete gate (ENG-CI-001 first draft)
+        run: node scripts/ci/check-dependency-complete-gate.cjs --ledger reports/test-run-ledger.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: test-run-ledger-${{ github.run_id }}-${{ github.run_attempt }}

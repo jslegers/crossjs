@@ -153,4 +153,3 @@ The Web symbols above are public API entry points, not a claim of full standards
 
 ## External ecosystem API targets
 
-- **LuciadRIA:** complete public JavaScript/TypeScript API compatibility is a planned target, tracked separately from the ES/Node/Web feature registry. No Luciad-specific implementation is currently shipped. See docs/LUCIAD-API-COMPATIBILITY.md.

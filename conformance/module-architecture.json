@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "status": "report-only-initial-draft",
+  "authority": "conformance/core-architecture.json",
+  "classificationPrinciple": "Classify by responsibility/evidence, not directory or language alone. Initial path rules are provisional audit hints.",
+  "sourceExtensions": [
+    ".js",
+    ".mjs",
+    ".cjs",
+    ".ts",
+    ".mts",
+    ".cts",
+    ".c",
+    ".cc",
+    ".cpp",
+    ".h",
+    ".hh",
+    ".hpp",
+    ".rs",
+    ".py",
+    ".php",
+    ".clj",
+    ".cljs",
+    ".java",
+    ".kt",
+    ".swift",
+    ".go",
+    ".zig",
+    ".cu",
+    ".cuh"
+  ],
+  "excludedPathSegments": [
+    "docs",
+    "examples"
+  ],
+  "rules": [
+    {
+      "id": "shared-root",
+      "prefix": "src/shared/",
+      "role": "runtime",
+      "layer": "shared",
+      "classification": "provisional",
+      "confidence": "low"
+    },
+    {
+      "id": "native-canvas-source",
+      "prefix": "src/node/canvas/src/",
+      "role": "runtime",
+      "layer": "env",
+      "classification": "provisional",
+      "confidence": "medium"
+    },
+    {
+      "id": "environment-root",
+      "prefix": "src/env/",
+      "role": "runtime",
+      "layer": "env",
+      "classification": "provisional",
+      "confidence": "low"
+    },
+    {
+      "id": "compat-ecmascript",
+      "prefix": "src/es/",
+      "role": "runtime",
+      "layer": "compat",
+      "classification": "provisional",
+      "confidence": "medium"
+    },
+    {
+      "id": "compat-node",
+      "prefix": "src/node/",
+      "role": "runtime",
+      "layer": "compat",
+      "classification": "provisional",
+      "confidence": "low"
+    },
+    {
+      "id": "compat-web",
+      "prefix": "src/web/",
+      "role": "runtime",
+      "layer": "compat",
+      "classification": "provisional",
+      "confidence": "low"
+    },
+    {
+      "id": "legacy-util-mixed",
+      "prefix": "src/util/",
+      "role": "runtime",
+      "layer": null,
+      "classification": "unclassified",
+      "confidence": "none"
+    },
+    {
+      "id": "future-compat",
+      "prefix": "src/compat/",
+      "role": "runtime",
+      "layer": "compat",
+      "classification": "provisional",
+      "confidence": "low",
+      "rationale": "Reserved target root; classification is provisional until module contracts and ownership are audited."
+    },
+    {
+      "id": "future-foundation",
+      "prefix": "src/foundation/",
+      "role": "runtime",
+      "layer": "foundation",
+      "classification": "provisional",
+      "confidence": "low",
+      "rationale": "Reserved target root; classification is provisional until module contracts and ownership are audited."
+    },
+    {
+      "id": "future-domain",
+      "prefix": "src/domain/",
+      "role": "runtime",
+      "layer": "domain",
+      "classification": "provisional",
+      "confidence": "low",
+      "rationale": "Reserved target root; classification is provisional until module contracts and ownership are audited."
+    },
+    {
+      "id": "future-interoperability",
+      "prefix": "src/interoperability/",
+      "role": "runtime",
+      "layer": "interoperability",
+      "classification": "provisional",
+      "confidence": "low",
+      "rationale": "Reserved target root; classification is provisional until module contracts and ownership are audited."
+    },
+    {
+      "id": "future-ecosystems",
+      "prefix": "src/ecosystems/",
+      "role": "runtime",
+      "layer": "ecosystems",
+      "classification": "provisional",
+      "confidence": "low",
+      "rationale": "Reserved target root; classification is provisional until module contracts and ownership are audited."
+    }
+  ],
+  "roleRules": [
+    {
+      "id": "source-docs",
+      "contains": "/docs/",
+      "role": "documentation"
+    },
+    {
+      "id": "source-examples",
+      "contains": "/examples/",
+      "role": "example"
+    },
+    {
+      "id": "canvas-build",
+      "prefix": "src/node/canvas/build.cjs",
+      "role": "build-tooling"
+    },
+    {
+      "id": "canvas-build-util",
+      "prefix": "src/node/canvas/util/",
+      "role": "build-tooling"
+    },
+    {
+      "id": "package-entry",
+      "prefix": "src/index.",
+      "role": "package-entry"
+    }
+  ],
+  "vendorPrefixes": [
+    "src/node/canvas/",
+    "src/es/core-js.bundle.js",
+    "src/util/bigeasy/",
+    "src/util/protobufjs/",
+    "src/web/polyfills/urlpattern/dist/",
+    "src/web/webrtc/vendor/"
+  ],
+  "futureRoots": [
+    "src/env/",
+    "src/compat/",
+    "src/shared/",
+    "src/foundation/",
+    "src/domain/",
+    "src/interoperability/",
+    "src/ecosystems/"
+  ],
+  "enforcement": {
+    "mode": "report-only",
+    "failOnUpwardDependency": false,
+    "failOnSharedDependency": false,
+    "failOnUnclassified": false,
+    "failOnVendorReview": false
+  },
+  "computedLoaderMappings": [
+    {
+      "from": "src/web/http-adapters.js",
+      "expression": "undiciSpecifier",
+      "to": "vendor/node_modules/undici/index.js",
+      "kind": "computed-dynamic-import",
+      "evidence": "manual-source-inspection",
+      "reason": "The module defines undiciSpecifier as ../../vendor/node_modules/undici/index.js and passes it to import()."
+    }
+  ],
+  "packageImportOverrides": [
+    {
+      "fromPrefix": "src/util/io/gltf/upstream/",
+      "package": "@cesium/core",
+      "resolution": "build-time-alias-to-local-source",
+      "resolvedTo": "src/util/io/gltf/core.mjs",
+      "buildScript": "scripts/build-gltf.mjs",
+      "evidence": "The esbuild aliasCore plugin resolves @cesium/core to the local CrossJS compatibility subset before generating CJS/ESM bundles."
+    }
+  ],
+  "moduleInventory": {
+    "path": "conformance/module-ownership-inventory.json",
+    "sourceHead": "52a627722ec2bf617a1307400ccd2405e1c0c386",
+    "sourceTreeSha": "ca9a63c3aa7f3512cd6e32b620674ba7b332c26c",
+    "counts": {
+      "trackedSrcFiles": 1088,
+      "runtimeModules": 904,
+      "jsTsModules": 857,
+      "nativeModules": 47,
+      "supportingArtifacts": 184
+    },
+    "classificationStatus": "coverage-complete-ownership-unresolved",
+    "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted."
+  }
+}

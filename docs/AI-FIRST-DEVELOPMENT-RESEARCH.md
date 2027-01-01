@@ -3,6 +3,8 @@
 **Status:** Ongoing engineering research program.  
 **Primary workflow:** ChatGPT agents operating through the GitHub integration/plugin against repository-native artifacts, one shared development branch and one integration PR when that is the active repository policy.
 
+**Machine-readable research companion:** [`conformance/ai-development-research.json`](../conformance/ai-development-research.json). The historical evidence and design rationale are documented in the [project history research paper](PROJECT-HISTORY-RESEARCH.md), [design decision reference](DESIGN-DECISION-REFERENCE.md), and [research index](RESEARCH-INDEX.md). The machine-readable companion is intended to become the canonical source for structured principles, questions, experiments and metrics; this Markdown document remains a readable research narrative during the initial migration.
+
 ## 1. Research mission
 
 CrossJS is not only a software library. It is also a practical research environment for discovering how complex, high-quality software can be developed with highly automated, streamlined, AI-first workflows and minimal routine human involvement.
@@ -151,3 +153,8 @@ Every new automation must have a threat model, permission model, deterministic b
 ## 11. Success criterion
 
 The research succeeds when comparable complex milestones can be completed with fewer routine human interventions and less coordination/verification overhead, while maintaining or improving defect rates, compatibility evidence, reviewability, security and long-term maintainability. The outcome should be a repeatable engineering method, not merely a sequence of successful AI-generated patches.
+
+
+## 12. Delivery protocol in active use
+
+All roadmap and architecture work now follows [HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md): document precise milestones, implement a useful executable first draft, defer ordinary human review until initial evidence exists, initiate a structured human–AI dialogue about what was learned and the trade-offs, and iterate until human and AI agree the milestone is production-ready. Where pure-JavaScript implementation choice is uncertain, compare multiple independent implementations using shared conformance, smoke, differential and interoperability tests plus representative benchmarks. This sequencing does not waive early safety/legal/permission escalation or separate merge/release approval gates.

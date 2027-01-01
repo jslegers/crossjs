@@ -34,6 +34,7 @@ function evaluateReplay(entry, plan) {
     contractFixtures: plan.contractFixtures || [],
     affectedAreas: plan.affectedAreas || [],
     dependencyRules: plan.dependencyRules || [],
+    dependencyGraphDependants: plan.dependencyGraphDependants || [],
     missingSelectedJobs,
     omittedFailedJobs,
     problems

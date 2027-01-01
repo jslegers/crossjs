@@ -1,0 +1,178 @@
+# CrossJS layered architecture migration plan
+
+**Status:** Active incremental plan. See the [core architecture](CORE-ARCHITECTURE.md), [human–AI delivery protocol](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md) and [machine-readable milestones](../conformance/architecture-migration-plan.json).
+
+## Baseline
+
+The main-branch baseline contains 1,087 tracked files under `src/`: 43 under `src/es/`, 257 under `src/node/`, 262 under `src/web/`, and 524 under `src/util/`. These are path counts, not module counts. `src/util/` is a mixed legacy component and remains unclassified until each module is inspected. The existing dependency-graph generator is the preferred source for static imports/re-exports, literal loader calls, computed loader sites, generated boundaries, package classifications, cycles and platform-boundary candidates.
+
+## Non-negotiable constraints
+
+1. Preserve public exports, declarations, observable behavior and runtime conditions.
+2. No flag-day moves; every relocation is small, reversible and validated.
+3. Classify by responsibility/evidence, not directory or language alone.
+4. `shared` must import no layer and is not a dumping ground.
+5. OS/runtime/hardware/native providers belong in `env`; language-native compatibility belongs in `compat`.
+6. Audit all vendored JS, peers, optional integrations and production reachability. Existing presence is not proof of policy compliance.
+7. Non-JS providers are optional and must satisfy one of the two approved core-architecture categories.
+8. Preserve dtype, memory ownership, null/missing, geometry/CRS, error and fallback semantics.
+9. Architecture checks start report-only. Unknowns remain visible, not guessed.
+10. Apply the human–AI iterative delivery protocol to every milestone.
+
+## Detailed migration milestones
+
+| ID | Milestone | Dependencies | Exit criteria |
+|---|---|---|---|
+| ARCH-MIG-001 | Report-only architecture inventory and boundary auditor | — | Deterministic report of layer direction, shared imports, cycles, unclassified modules, vendor edges, unresolved loaders and package dependency candidates; tests cover auditor logic; no source move/API change. |
+| ARCH-MIG-002 | Complete bottom-up module ownership inventory | 001, GRAPH-001 | Every runtime/native module has an owner/layer or explicit unresolved decision; responsibility, consumers, public status, runtime/platform, generated/vendor state, confidence and evidence recorded. |
+| ARCH-MIG-003 | Audit JS internalization and non-JS providers | 001, GRAPH-001 | Every JS package/vendor source is dev-only staging, internalized first-party code or a production-policy violation; every native dependency has optionality, category, provenance, license, binary/source and platform evidence. |
+| ARCH-MIG-004 | Reconcile top-down contracts and bottom-up ownership | 002, 003, DATA-001–005, DF-001, ML-001 | One semantic owner per contract; legal dependency graph; exceptions documented; facade and rollback plan for every move. |
+| ARCH-MIG-005 | Establish L0 `env` | 004 | Environment detection, host bindings, CPU/GPU/CUDA/WebGPU, OS/architecture providers, native binary manifests, lifecycle and failure contracts explicit and optional. |
+| ARCH-MIG-006 | Establish L1 `compat` | 004, 005 | ECMAScript/Node/Web separated from host mechanics; Python/PHP/Clojure/C++/Rust components added only with scoped profiles; legacy exports retained. |
+| ARCH-MIG-007 | Establish layerless `shared` | 004 | Generic public utilities/private helpers import no layer, assume no host, and private helpers do not leak publicly. |
+| ARCH-MIG-008 | Establish L2 `foundation` | 004, 005, 007 | Domain-neutral types, errors, dtype metadata, memory/storage, collections, lifecycle and capabilities have one owner and tested semantics. |
+| ARCH-MIG-009 | Establish L3 `domain` | 004, 008 | Numerical, arrays, tables, tensors, geometry, geospatial, spatial and visualization semantics are CrossJS-owned; same-layer graph acyclic. |
+| ARCH-MIG-010 | Establish L4 `interoperability` | 004, 008, 009 | Arrow, ONNX, GeoJSON, WKB/WKT, Parquet and service bridges translate to/from CrossJS contracts and explicitly handle lossy conversion. |
+| ARCH-MIG-011 | Establish L5 `ecosystems` | 004, 006, 009, 010 | Selected NumPy, pandas, PyTorch, Transformers.js and approved geospatial APIs map to domain contracts with versioned evidence-bounded profiles. |
+| ARCH-MIG-012 | Preserve package exports and declarations continuously | Incremental across 005–011 | Existing exports/conditions remain valid or have approved migration; CJS/ESM/browser/Node/worker/type tests pass. |
+| ARCH-MIG-013 | Ratchet architecture/dependency enforcement | 001–004, 012 | Verified layer/shared/cycle/platform/vendor/JS-dependency/provider rules become blocking only after report-only findings and false positives are understood; exceptions narrow, owned and expiring. |
+| ARCH-MIG-014 | Production qualification and closeout | 002–013 | Exact-head tests, compatibility, performance, security, licensing, platform, docs and independent review complete; no unresolved critical/high findings; human and AI agree production-ready. |
+| ARCH-MIG-015 | Post-reconciliation technical remediation and provider qualification | 004 | Resolve outstanding 002/003 findings after ownership reconciliation: JS/vendor loading, package/tarball boundaries, loader/import reachability, native provider provenance/failure semantics and cross-layer defects. Preserve exports and validate focused tests and exact-head CI. |
+
+### Sequencing
+
+- ARCH-MIG-001 and GRAPH-001 may run in parallel only on disjoint files.
+- ARCH-MIG-002 and 003 may run in parallel only with disjoint scopes.
+- No physical moves before ARCH-MIG-004 reconciles ownership.
+- Package facades/declarations are updated continuously, not postponed.
+- Report-only checks do not imply current compliance.
+- A milestone is not done because documentation exists or code compiles; its acceptance criteria and evidence must be satisfied.
+
+## Initial classification
+
+Initial rules are provisional audit hints: `src/es/` → compat; `src/node/` and `src/web/` → compat subject to env splits; native C/C++ under `src/node/canvas/src/` → provisional env; `src/util/` → unclassified mixed legacy source; `src/shared/` → shared. Package entries, tests, examples, docs, scripts and generated outputs are supporting roles.
+
+## Dependency and vendor audit
+
+The manifest has no `dependencies` or `optionalDependencies`, but declares JavaScript-looking peers `gpu.js` and `indexeddb`. Inspect metadata, imports, reachability, optionality and published artifacts before deciding whether these are valid optional integrations or policy violations.
+
+The tree contains vendored/generated material including core-js, protobufjs, bigeasy, URLPattern, WebRTC-related assets and node-canvas native sources. Inclusion under `src/` or an npm `files` allowlist does not prove JS internalization. Record upstream/version, license, provenance, notices, build generation, production reachability, replacement strategy and behavioral tests. Do not delete/relocate before reachability, license, contract, notices and regression evidence are established.
+
+## Migration mechanics
+
+Introduce layer roots gradually; separate npm packages are not required. Move modules only after ownership and dependency contracts are agreed. Keep old package subpaths as facades/re-exports; preserve conditional exports, CJS/ESM, declarations, side effects and runtime behavior. Update source generators, not generated outputs. Keep package installers as composition surfaces. Extract the lowest stable contract rather than adding bidirectional imports. Update SOURCE-LAYOUT, IMPLEMENTATION-INVENTORY, API traceability, package exports, declarations, feature metadata, docs and tests as evidence warrants.
+
+## Overall definition of done
+
+Every runtime/native module has an evidence-backed owner; dependencies flow downward; shared imports no layer; production JS imports no external JS package or staged vendor code; every non-JS provider is optional and policy-compliant; public exports and runtime conditions are preserved or explicitly versioned; tests/conformance/interoperability/platform/security/license/benchmark evidence support claims; CI enforces only verified invariants; and the human–AI delivery protocol has been followed.
+
+
+## ARCH-MIG-001 first-draft evidence
+
+- The report-only auditor and its initial regression suite passed on commit `3f0d5980c9364de22ceeb82470a0ed8c549d0aff`.
+- API accuracy passed on draft head `4b2a592ae45d1c78118e8b1a6a7d78be9554a551`.
+- The architecture audit workflow passed and published [the report artifact](https://github.com/jslegers/crossjs/actions/runs/53168278917/artifacts/18413231560).
+- Initial report: **903** runtime/native source files; **493** classified by provisional rules; **406** unclassified; **242** vendor/provenance-review files; **0** upward dependency observations among currently classified modules.
+- This is not a compliance claim: the mixed legacy `src/util/` tree and other modules remain unclassified. Static import edges do not prove runtime reachability.
+- Full CI on the first PR head was cancelled before all Node matrix jobs completed (Node 18, 20 and 24 were cancelled); this is not a pass. A fresh exact-head run is required before the first draft is considered broadly validated.
+- The auditor has since been extended to enumerate external package import edges (including optional peers and dev-dependency leakage); that refinement awaits its own CI result.
+
+
+## ARCH-MIG-003 early findings
+
+A separate [dependency internalization plan](DEPENDENCY-INTERNALIZATION-PLAN.md) records the first concrete production-boundary findings. In particular, root `package.json` includes `vendor/` in its published files allowlist, and `src/web/http-adapters.js` dynamically loads Undici 6.21.3 from `vendor/node_modules`. This is a confirmed policy blocker, not merely an unverified package candidate. The top-level vendor tree currently contains 336 tracked files and includes staging-only npm packages and research snapshots.
+
+Do not remove `vendor/` from package publication until the Undici runtime path has been replaced by host-native capabilities or internalized under CrossJS ownership, all other runtime references are checked, and package tarball/consumer tests prove that the staging tree is unnecessary. The same audit identifies already-internalized GPU.js and IndexedDB implementations, internalized WebGPU/WebRTC wrappers with native binary providers, and a build-time Cesium glTF alias to a local compatibility subset.
+
+
+## Refined ARCH-MIG-001 audit report
+
+The report-only auditor now separates package import edges by source scope and records manually verified computed-loader mappings and build-time aliases. On PR head `e6301ff6f3842288efc5aa5b12720ad9b8236b09`, the dedicated architecture audit workflow passed (run [53171089614](https://github.com/jslegers/crossjs/actions/runs/53171089614)).
+
+The refined report records 903 runtime/native source files, 493 provisionally classified, 406 unclassified, 242 vendor/provenance-review files, 7 cycles, 101 unresolved/computed loader sites and 612 edges touching unclassified modules. It reports no upward edges among currently classified modules, which is not a compliance claim. It also distinguishes 53 package-import edges from source under `src/`, 78 from top-level vendor staging and 50 from development/tooling paths. One manually verified computed runtime import from `src/web/http-adapters.js` into `vendor/node_modules/undici` is confirmed. See [Dependency internalization plan](DEPENDENCY-INTERNALIZATION-PLAN.md).
+
+The next meaningful migration work is therefore not a wholesale directory move. It is the bottom-up module ownership inventory (ARCH-MIG-002) and a focused production dependency/vendor audit (ARCH-MIG-003), with particular attention to the Undici runtime path and the fact that `vendor/` is currently included in the package allowlist.
+
+
+## RAPIDS-informed engineering and portability milestones
+
+The detailed source-backed findings, trade-offs and limitations are recorded in [RAPIDS portability and engineering research](RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md). These milestones extend the architecture migration; they do not authorize copying upstream code, adding native dependencies or promising ecosystem parity.
+
+| ID | Milestone | Dependencies | Exit criteria |
+|---|---|---|---|
+| ENG-CI-001 | Reusable CI, dependency-complete gate and artifact provenance | ARCH-MIG-001, GRAPH-001 | Reusable workflow boundaries preserve the impact planner; a stable final gate runs after all mandatory jobs; dependency-closure validation proves all required jobs feed the gate; intentional skips are distinguished from failures/unexpected skips; cross-PR artifacts are pinned to exact source SHA/platform/toolchain/ABI/configuration; retries are bounded and transient-only; compiler caches have safe keys/trust boundaries; action refs are immutable and permissions least-privilege; failure-injection tests cover fail/cancel/skip/missing cases. |
+| ENG-DOC-001 | Multi-language documentation extraction and evidence-linked publication | DOC-GOV-001, DOC-GOV-003, ARCH-CONTRACT-001 | Canonical contracts/registries remain authoritative; JS/TS, C/C++, Rust, WASM and schema extractors normalize into documented metadata; native API artifacts can be reused in site assembly; API/contract claims link to conformance tests and exact evidence; executable examples declare runtime/platform; link checks, PR previews, versioned publication and reproducible builds pass. Sphinx or another renderer remains presentation-only. |
+| GPU-MEM-001 | RMM-informed provider-neutral memory-resource and execution-lifecycle contracts | ARCH-MIG-004/005/008, DATA-003, ML-001 | Specify allocation/resource, pools, alignment, ownership, lifetime, accounting and release; separate storage location from execution target; define JS, shared-memory, WASM, WebGPU and optional CUDA capabilities; specify synchronization/queue ordering/transfer/mapping/failure; forbid silent copies/readbacks/fallback; pure JS baseline works without CUDA; conformance covers lifetime, aliasing, alignment, exhaustion and ordering. |
+| GPU-ALG-001 | Portable GPU algorithm feasibility: tree inference and image-processing primitives | GPU-MEM-001, ARCH-MIG-009/010/011 | Build an independent JS CPU reference for bounded decision-tree inference; define model import, missing/default branch, categorical split, feature ordering, precision and outputs; qualify WASM and optional WebGPU against shared differential fixtures; benchmark end-to-end including transfers and warmup; select GPU only when measured; separately study cuCIM-inspired algorithms versus codec/I/O complexity, licenses and provenance; baseline requires no CUDA/native provider. |
+
+### Research-driven ecosystem contract refinements
+
+- Preserve the normative six-layer order `env -> compat -> foundation -> domain -> interoperability -> ecosystems` and layerless `shared`. Hardware/runtime providers belong to env; formats, protocols, model and service translation belong to interoperability. These are logical ownership areas, not necessarily separate packages.
+- Model ecosystem targets by public workflows and versioned sub-surfaces, not vendor equivalence or blanket parity. Keep geospatial server, desktop GIS and browser mapping profiles distinct; do not infer one from another or claim blanket parity.
+- Decompose SciPy into bounded submodules/workflows. Keep PyTorch, TensorFlow/Keras, scikit-learn, JAX and TensorFlow.js distinct. Prioritize tensor/model interchange and bounded inference/preprocessing before broad training API parity.
+- Track pandas, GeoPandas, Shapely, Rasterio and xarray as distinct data-model/workflow targets. Prioritize Arrow/Parquet interoperability before claiming Polars/DuckDB lazy-query semantics.
+- Keep OpenLayers, MapLibre GL JS, deck.gl, Turf.js and D3-geo distinct. Track C++, Julia, Rust, R and Java first as reference/provider/interoperability ecosystems; promote only with demand and executable conformance evidence.
+- Do not infer browser/WASM portability from a C++/Python API or a language binding. Separate algorithm portability from codecs, native I/O, host APIs, hardware execution and distribution constraints.
+
+The Copilot review material recovered during this task is documented with explicit acceptance and caveats in the research document. The exact `drafts/session-33a1e866/ecosystem-contract/` directory was not present in the current branch tree or other repository branch at review time; the recovered pasted Markdown is related ecosystem-contract material but is not proven to be that exact session draft. A line-by-line review of the named folder remains pending until that folder is restored or supplied.
+
+
+## PeculiarVentures ecosystem audit milestones
+
+The organisation-wide repository census, recommendations, layer ownership, licensing and portability findings are recorded in [PeculiarVentures ecosystem audit](PECULIARVENTURES-ECOSYSTEM-AUDIT.md). Fifteen candidate compatibility profiles were added to `conformance/compatibility-targets.json`; these are behavioral targets, not approvals to import upstream source.
+
+| ID | Milestone | Dependencies | Exit criteria |
+|---|---|---|---|
+| PV-BINARY-001 | Byte-stream and primitive codec conformance | ARCH-MIG-004/007/008 | Audit current CrossJS byte/stream primitives; compare ByteStream.js and @peculiar/utils; specify bounds, offsets, endianness, integer/BigInt, encoding, ownership, mutation and error semantics; implement pure-JS baseline; provenance/license-audit any source reuse. |
+| PV-FONT-001 | TrueType font format feasibility and bounded implementation | PV-BINARY-001, ARCH-MIG-010 | Decide font support scope; define table profile and explicit exclusions; test malformed and valid fonts; implement independent parser/writer/subsetter for selected tables; deterministic round trips and resource limits. |
+| PV-PDF-001 | PDF format scope and independent implementation feasibility | PV-BINARY-001, PV-PKI-001, PV-FONT-001, ARCH-MIG-010 | Separate inspect/parse/create/edit/repair/render/forms/sign/encrypt workflows; document PDF object/xref/stream/incremental update contracts; avoid AGPL-3.0 source reuse absent explicit legal approval; differential fixtures and adversarial input limits. |
+| PV-PKI-001 | ASN.1, X.509 and PKI interoperability foundation | PV-BINARY-001, ARCH-MIG-010 | Define bounded BER/DER and canonical DER; implement selected ASN.1/X.509/CSR/CRL/CMS/OCSP/TSP profiles; separate parsing, signature verification, path building, trust and revocation; crypto via provider contracts; differential fixtures. |
+| PV-CRYPTO-001 | WebCrypto compatibility and crypto provider conformance | ARCH-MIG-003/005/006 | Define WebCrypto-compatible public surface and provider capabilities; qualify browser and Node providers with algorithm/key/error vectors; treat @peculiar/webcrypto as research-only until independent review; custom crypto requires current vectors and security review. |
+| PV-HARDWARE-001 | Optional PKCS#11, smart-card, HSM and local-service providers | PV-CRYPTO-001, PV-PKI-001, ARCH-MIG-005 | Define provider contracts; keep PKCS#11/PCSC/HID/USB/NFC/BLE/native addons/local agents in env; explicit session, consent, key-handle and failure semantics; no direct browser/WASM hardware claim; emulator and real-device qualification. |
+| PV-CV-001 | GammaCV vision-kernel portability study | GPU-MEM-001, ARCH-MIG-009/010 | Select overlapping image kernels; define numerical tolerances; compare pure JS, WASM SIMD and optional WebGPU; benchmark end-to-end including transfers and warmup; no-GPU fallback and shader provenance. |
+
+### Accepted design constraints from the audit
+
+- Keep `shared` limited to small host-independent primitives; byte cursor and bitstream abstractions must not bypass existing foundation memory/stream contracts.
+- Keep ASN.1, PDF, font, X.509, CMS, XMLDSIG, SSH, ACME, COSE/CBOR, Protobuf, PIV/SCP/CTAP and barcode wire formats in interoperability. Domain owns higher-level document/text/vision semantics only if those domains are explicitly accepted.
+- WebCrypto and PKCS#11 familiar public surfaces may be compat facades; browser/Node crypto, native PKCS#11 modules, PC/SC, smart-card readers, Fortify/local agents and WebGL/WebGPU are env providers.
+- Pure JavaScript remains the baseline for portable algorithms. WASM is optional and does not make crypto automatically secure or constant-time. Browser APIs cannot directly replace host HSM, PKCS#11 or smart-card access.
+- No production external JS dependency. Any reused JS dependencies must be internalized with exact source provenance, notices, license and generated-code review.
+- Peculiar PDF and ACME TypeScript source is AGPL-3.0; no source reuse without an explicit legal/product licensing decision. Standards-based independent implementations remain possible.
+- Do not use the historical asmcrypto.js as the default cryptographic provider; prefer platform crypto APIs and independently audited providers.
+
+
+## Physics as a first-class domain
+
+Physics is an independent L3 domain capability. It is not owned by GIS, geometry or visualization. GIS can supply spatial reference frames, terrain and environmental data; visualization can display simulation snapshots and provide interaction; neither should define the physics model or own its clock/state.
+
+The physics domain should be decomposed into independently specified capabilities: physical quantities and units; coordinate frames and time; kinematics and dynamics; 2D/3D rigid-body mechanics; particle systems; field/potential models; numerical ODE integration; and specialist fluid, continuum, FEM, granular and celestial models. These require distinct validation and must not be implied by generic mechanics support.
+
+Keep rendering, scene graphs, user input, animation-frame scheduling, wall-clock timers, device APIs and acceleration providers outside physics semantics. A simulation must run headlessly. Rendering consumes snapshots/events; the scheduler advances an explicit simulation clock. Distinguish simulation time from wall-clock time and rendering cadence.
+
+Matter.js is a strong behavioral reference for portable 2D rigid-body mechanics (MIT, package 0.20.0), including bodies/composites, polygon geometry, collision detection/resolution, contacts, friction/restitution, constraints, sleeping, raycasts and time scaling. It is not a general multiphysics engine or 3D solver. Reproduce selected observable behavior with CrossJS-owned internals; do not import it as a production dependency.
+
+pSEngine is useful as a reference for educational simulation authoring and presentation workflows: time-stepped animation, canvas/p5.js drawing, mathematical notation and examples such as electric fields and solar-system motion. GitHub metadata and LICENSE say GPL-3.0 while package.json says MIT and README summarizes a permissive condition. Treat source as GPL-3.0 and do not reuse it until the rights holder resolves this conflict in writing. Its package metadata points at a legacy MecanicaScience URL, uses old webpack tooling, and latest observed commit is from 2022. Its README does not establish solver accuracy or general-purpose physics coverage. Reference-only, not a port target.
+
+| ID | Milestone | Dependencies | Exit criteria |
+|---|---|---|---|
+| PHYS-001 | Physics domain contracts, solver taxonomy and engine conformance | ARCH-MIG-004, ARCH-MIG-008, ARCH-MIG-009 | Physics is independent L3 domain; units/dimensions, frames, simulation time, state, forces/fields, integration, constraints, collision/contact and solver capabilities are specified; model/render/scheduler/provider boundaries are explicit; Matter.js 2D rigid-body profile and pSEngine reference-only profile are bounded; deterministic pure-JS baselines and numerical fixtures exist; GIS/visualization composition is tested; license conflicts are resolved before any source reuse. |
+
+Do not begin with a wholesale Matter.js port. First agree the physics contracts and target capability tiers, then implement a small independent pure-JS reference core and compare it with Matter.js on a bounded 2D rigid-body suite. Add WASM SIMD/WebGPU/native backends only after correctness, determinism and end-to-end performance have been measured.
+
+
+## ARCH-MIG-015 — post-reconciliation technical remediation
+
+This is a deliberately deferred milestone. It **does not block completion of ARCH-MIG-002, ARCH-MIG-003 or ARCH-MIG-004**. Those milestones must finish the evidence inventories and reconcile ownership first; ARCH-MIG-015 then turns the resulting findings into owned remediation work.
+
+The current findings to carry forward include:
+
+- **Undici:** unresolved/missing loader target in the Web Fetch adapter, with Node-version and fallback behavior requiring an explicit tested contract.
+- **RealDOM:** production loading from vendor staging and its transitive `@webqit/observer` / `@webqit/util` closure; provenance completeness is not production-policy compliance.
+- **Package publication:** `vendor/` is in the package allowlist. Verify a real lifecycle-aware `npm pack --dry-run --json` and consumer install before changing the allowlist; prove required generated/runtime assets remain available.
+- **Reachability:** reconcile computed loaders and external package imports against exports and production entrypoints. Classify every remaining edge as production, build, test, development or unresolved with evidence.
+- **Native/provider qualification:** document and test Dawn/WebGPU, WebRTC, Canvas/Cairo, WebGL/headless-gl, Wasmtime and related providers for source/binary provenance, licenses, integrity, platform/ABI support, optionality, capability detection, missing-provider behavior and fallback semantics.
+- **Cross-layer contracts:** disposition the inventory findings around WASI secure randomness, memory availability during instantiation, clock IDs, filesystem stubs and runtime/declaration signature parity.
+- **Validation independence:** ensure focused vendor/provenance tests run independently of unrelated documentation jobs; regenerate snapshots and retain exact-head evidence.
+
+No source relocation, vendor deletion or behavior change is authorized by this milestone's creation. Each remediation requires an ARCH-MIG-004 ownership decision, a scoped change, regression evidence, and a facade/rollback plan where public behavior is affected. The milestone is a prerequisite for architecture enforcement and production closeout where its findings affect those gates.

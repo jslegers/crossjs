@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "id": "DF-001",
+  "title": "Bottom-up Table, Series and TableIndex behavior audit",
+  "status": "first-draft-evidence-backed",
+  "scope": "Audits the existing eager Table, Series, TableIndex, column and Arrow/CSV behavior against pandas/Polars concepts. It does not claim full pandas or Polars compatibility.",
+  "principles": [
+    "Preserve the distinction between null, missing/undefined and valid NaN.",
+    "Treat index labels as a separate ordered axis, not as row positions or column storage.",
+    "Document duplicate-label behavior explicitly; never assume labels are unique.",
+    "Separate eager table operations from lazy query-plan semantics.",
+    "Treat CSV and Arrow interchange as explicit projections with documented information-loss boundaries."
+  ],
+  "modules": [
+    {
+      "id": "table-index",
+      "paths": [
+        "src/util/table.cjs",
+        "types/util.d.ts"
+      ],
+      "implemented": [
+        "Immutable ordered TableIndex labels, independent from column buffers and row positions.",
+        "Supported labels: string, number (including NaN and infinities), bigint, boolean, Date, null and undefined.",
+        "Date labels are cloned; special labels are encoded explicitly in versioned JSON.",
+        "positionOf returns the first matching position; positionsOf returns every matching position.",
+        "slice and take preserve order and duplicate labels; index names are carried through these operations.",
+        "TableIndex.equals compares labels but does not compare the optional index name."
+      ],
+      "limits": [
+        "No categorical, hierarchical/MultiIndex, interval, timezone-aware or arbitrary-object index type.",
+        "No first-class index union/intersection/reindex/sort/join API.",
+        "The index name is metadata and is not included in equals semantics.",
+        "The default index is a materialized numeric TableIndex rather than a dedicated RangeIndex abstraction."
+      ],
+      "architecture_candidates": {
+        "foundation": [
+          "ordered label axis and index value contracts",
+          "index JSON representation"
+        ],
+        "domain": [
+          "alignment and label-based selection semantics"
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "paths": [
+        "src/util/table.cjs",
+        "src/util/table.mjs",
+        "src/util/column.cjs",
+        "types/util.d.ts"
+      ],
+      "implemented": [
+        "Eager columnar Table built from named Column or iterable values, with rowCount, columnCount, names and an independent TableIndex.",
+        "Numeric Column and heterogeneous ValueColumn behavior; TableDType includes numeric types plus string, boolean, date, bigint and mixed.",
+        "Construction from columns/rows, selection, drop, positional slice/take, row filtering, column addition/rename, sort, distinct and grouped aggregation.",
+        "Inner/left/right/full joins on one or more column keys; duplicate key matches produce Cartesian row matches.",
+        "Join output preserves the left source index label for matched/left rows and the right source label for right-only rows.",
+        "Grouping supports composite keys; aggregation operations are count, sum, mean, min and max.",
+        "JSON version 2 preserves TableIndex and special values; fromJSON accepts versions 1 and 2."
+      ],
+      "limits": [
+        "Table is eager; no lazy query plan, optimizer, streaming execution or Polars-style lazy frame contract is implemented.",
+        "Joins are column-key joins, not index joins; missing/null join keys do not match, while NaN is a valid key.",
+        "groupBy returns an array of key/Table groups; aggregate materializes a new Table with a default index rather than a hierarchical grouped index.",
+        "No categorical dtype, MultiIndex, pivot/unstack/stack, resample, rolling/window, as-of join or query expression engine is evidenced.",
+        "Table._columns is an underscore-prefixed but externally reachable Map; the Table object does not freeze this Map.",
+        "CSV is a lossy text projection: null and missing both serialize as blank, blank input becomes null, and index/type metadata are not preserved.",
+        "Column currently imports NDArray and therefore cannot be placed in foundation unchanged if NDArray remains domain-owned; split low-level storage/mask primitives from the Column semantic facade or keep Column in domain."
+      ],
+      "architecture_candidates": {
+        "foundation": [
+          "NumericStorage/dtype and reusable low-level nullable/missing mask/buffer primitives (if separated from Column)"
+        ],
+        "domain": [
+          "Column/ValueColumn semantic objects",
+          "Table operations, joins, grouping and label semantics"
+        ],
+        "interoperability": [
+          "CSV and Arrow projections"
+        ]
+      }
+    },
+    {
+      "id": "series",
+      "paths": [
+        "src/util/series.cjs",
+        "src/util/series.mjs",
+        "types/util.d.ts"
+      ],
+      "implemented": [
+        "One-dimensional labelled Series composed from the shared Column and TableIndex contracts.",
+        "Explicit positional getAt/iloc and label-based loc/at; duplicate labels return a Series from loc and cause at to reject ambiguity.",
+        "Selection, slice, take, filter, map and rename preserve index labels.",
+        "Scalar arithmetic and Series arithmetic for add/subtract/multiply/divide.",
+        "Equal complete indexes pair positionally, including duplicate labels; differing indexes use an outer label alignment with Cartesian products for duplicate matches and missing values for unmatched labels.",
+        "Null, missing/undefined and NaN propagate distinctly through arithmetic.",
+        "JSON version 1 preserves index, Date, BigInt, missing, NaN and infinities."
+      ],
+      "limits": [
+        "The alignment order is implementation-defined by left first-seen label groups followed by right-only labels; it is not a general pandas Index engine.",
+        "No general Series join/reindex/align, categorical index, MultiIndex, rolling/window, groupby, resample, or broad ufunc/operator dispatch surface is evidenced.",
+        "toObject stringifies labels into object keys, so duplicate labels overwrite earlier values and distinct label types can collide; it is not a lossless representation.",
+        "The TypeScript arithmetic signatures are narrower than the runtime value model: methods accept Series<number> and return Series<number> while TableDType also includes bigint. BigInt Series arithmetic needs an explicit contract and declaration review.",
+        "When aligning Series with different indexes, the result index name is inherited from the left Series even if it is null and the right index has a name."
+      ],
+      "architecture_candidates": {
+        "foundation": [
+          "low-level column storage/mask primitives",
+          "generic ordered-label primitives"
+        ],
+        "domain": [
+          "Column/ValueColumn and Series semantic objects",
+          "Series label alignment and arithmetic semantics"
+        ],
+        "ecosystems": [
+          "pandas-like Series compatibility facade after behavior and typing gaps are resolved"
+        ]
+      }
+    },
+    {
+      "id": "arrow-csv-interchange",
+      "paths": [
+        "src/util/table.cjs",
+        "types/util.d.ts"
+      ],
+      "implemented": [
+        "Custom Arrow-compatible primitive buffer descriptors with schema, validity and value buffers.",
+        "Chunked buffer and record-batch descriptors with stable schemas and explicit chunk/batch boundaries.",
+        "Borrowed contiguous numeric views versus materialized copies are described in the interchange metadata.",
+        "BigInt values are range-checked for signed/unsigned 64-bit export; timestamps are represented as millisecond timestamps with null timezone.",
+        "Lossy export of missing values is rejected rather than silently collapsing missing into null."
+      ],
+      "limits": [
+        "The API explicitly is not Arrow IPC or the Arrow C Data Interface.",
+        "Arrow interchange cannot preserve CrossJS null and missing as two distinct validity states; current export rejects lossy missing-value cases.",
+        "Timestamp interchange is limited to millisecond precision and null timezone in the declared Arrow primitive schema.",
+        "CSV does not preserve index labels, dtype metadata, or the null-versus-missing distinction."
+      ],
+      "architecture_candidates": {
+        "interoperability": [
+          "Arrow-compatible buffer, chunk and record-batch adapters",
+          "CSV and JSON interchange"
+        ]
+      }
+    }
+  ],
+  "test_evidence": {
+    "suites": [
+      {
+        "path": "test/util/series.test.mjs",
+        "coverage": [
+          "ESM/CommonJS and package namespace parity",
+          "duplicate label lookup",
+          "unique and duplicate index arithmetic alignment",
+          "outer alignment and Cartesian duplicate matches",
+          "null/missing/NaN propagation",
+          "JSON round-trip",
+          "independent pandas duplicate-alignment fixtures"
+        ]
+      },
+      {
+        "path": "test/util/storage-column.test.mjs",
+        "coverage": [
+          "Table construction and schema",
+          "selection/slice/filter/column addition",
+          "JSON round-trip",
+          "null/missing/NaN distinctions",
+          "TableIndex duplicate labels and serialization",
+          "inner/left/right/full joins",
+          "duplicate join matches and source-index provenance",
+          "missing join keys and BigInt keys",
+          "grouping, aggregation, sorting and distinct",
+          "CSV/Arrow interchange and read-only views"
+        ]
+      }
+    ],
+    "caveat": "The storage-column suite also tests Column, NDArray and Arrow behavior; this audit identifies the Table-specific cases by their test bodies and titles, not by claiming that the whole file is exclusively a Table suite."
+  },
+  "target_alignment": [
+    {
+      "target": "pandas DataFrame / Series / Index",
+      "fit": "A meaningful eager subset exists: Table, Series and TableIndex, duplicate-label alignment, joins, nullable/missing values and Arrow buffer projections. Full pandas parity is not established; index families, many operations, type semantics and ordering differences remain."
+    },
+    {
+      "target": "Polars DataFrame / LazyFrame",
+      "fit": "The eager columnar Table provides a structural comparison point, but lazy query plans, expression APIs, optimizer behavior, streaming and Polars-specific execution semantics are absent."
+    },
+    {
+      "target": "GeoPandas",
+      "fit": "Table/Series and TableIndex provide tabular foundations, but geometry dtype, GeoSeries/GeoDataFrame CRS propagation and spatial operations are not present in this audited surface."
+    },
+    {
+      "target": "xarray",
+      "fit": "Labeled one-dimensional Series and TableIndex are not equivalent to named multidimensional dimensions, coordinates, alignment and lazy/chunked array behavior."
+    },
+    {
+      "target": "Apache Arrow",
+      "fit": "CrossJS has explicit Arrow-compatible primitive buffer/chunk/record-batch descriptors, but not Arrow IPC or C Data Interface and cannot preserve missing separately from null."
+    }
+  ],
+  "contract_questions": [
+    "Is TableIndex equality label-only, or should name and index metadata participate?",
+    "What exact order is required for outer Series alignment, especially duplicate labels and mixed incomparable label types?",
+    "Should Table/Series expose a lossless entries representation and reject duplicate-label toObject projections?",
+    "How should BigInt arithmetic be typed and promoted, especially division and mixed number/BigInt operands?",
+    "Are null and missing join keys intentionally non-matching across all join types, and should NaN match NaN?",
+    "Should Table.join support index-based joins separately from column-key joins?",
+    "What is the intended output index contract for groupBy/aggregate?",
+    "Should CSV export/import preserve index and missing values through explicit options or remain a documented lossy projection?",
+    "Which Arrow interchange standard is the target: custom buffers, Arrow JS vectors, IPC, C Data Interface or a selected subset?",
+    "Which eager operations are the stable domain contract before a separate lazy/query-plan layer is considered?"
+  ],
+  "migration_recommendations": [
+    "Keep Column and TableIndex structural contracts in foundation, with table/series alignment and relational operations in domain.",
+    "Keep Arrow/CSV/JSON format adapters in interoperability and make lossy projections explicit.",
+    "Create a separate ecosystem facade for pandas/Polars behavior; do not make the core Table adopt lazy semantics by implication.",
+    "Resolve BigInt declaration/runtime semantics and toObject duplicate-label loss before claiming stronger pandas compatibility.",
+    "Preserve null/missing/NaN distinctions and duplicate-index behavior as explicit contract tests.",
+    "Do not move source until the top-down layer contracts and this bottom-up evidence inventory agree."
+  ],
+  "evidence_paths": [
+    "src/util/table.cjs",
+    "src/util/table.mjs",
+    "src/util/series.cjs",
+    "src/util/series.mjs",
+    "src/util/column.cjs",
+    "types/util.d.ts",
+    "test/util/series.test.mjs",
+    "test/util/storage-column.test.mjs",
+    "conformance/pandas-series-alignment/reference-fixtures.json",
+    "package.json"
+  ]
+}

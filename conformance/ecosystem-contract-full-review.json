@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "id": "ECO-CONTRACT-FULL-REVIEW-001",
+  "status": "review-complete-proposed-corrections",
+  "reviewedAt": "2027-01-01",
+  "source": {
+    "repository": "jslegers/crossjs",
+    "branch": "main",
+    "commit": "9da03de46fd0f42472e78da33de65b70e48383d2",
+    "directory": "drafts/session-33a1e866/ecosystem-contract"
+  },
+  "scope": {
+    "filesReviewed": 7,
+    "files": [
+      {
+        "path": "drafts/session-33a1e866/ecosystem-contract/PROPOSAL.md",
+        "lines": 1263,
+        "disposition": "accepted-with-modification",
+        "notes": "Full narrative, generated TypeScript and validator excerpts, target research, pilot, agent protocol and reconciliation assumptions reviewed. The canonical publication retains the sound principles but excludes prohibited adapter-brand references and narrows the initial pilot.",
+        "git_blob_sha": "2b577abdc22fb93d6eb84c140069273d8571e813"
+      },
+      {
+        "path": "drafts/session-33a1e866/ecosystem-contract/proposal.json",
+        "lines": 547,
+        "disposition": "accepted-with-modification",
+        "notes": "Parsed successfully. Machine-readable architecture, claim vocabulary, evidence protocol, source-reuse policy, RAPIDS candidate and vector-to-inference pilot were inspected. Priority scores remain low-confidence research signals only.",
+        "git_blob_sha": "412eb114b81b5fc6ca748c4ed7391ab829b9eed9"
+      },
+      {
+        "path": "drafts/session-33a1e866/ecosystem-contract/contract.ts",
+        "disposition": "accepted-with-modification",
+        "notes": "Type model reviewed in full. Strong typed profile, layer, claim, observation, API mapping and reuse structures; requires stricter status-specific semantics and a pinned compiler test.",
+        "git_blob_sha": "1a2fc26494d015fe02341ddda695088690956c76",
+        "lines": 351
+      },
+      {
+        "path": "drafts/session-33a1e866/ecosystem-contract/generate-markdown.mjs",
+        "disposition": "accepted-with-modification",
+        "notes": "Deterministic source-to-Markdown pipeline and generator implementation reviewed. Validation is shallow relative to the nested fields consumed by rendering; output provenance header omits the validator source.",
+        "git_blob_sha": "ebec431091dd9d514b77ea324b9e2cbc5fa9200a",
+        "lines": 467
+      },
+      {
+        "path": "drafts/session-33a1e866/ecosystem-contract/generate-markdown.test.mjs",
+        "lines": 129,
+        "disposition": "accepted-with-modification",
+        "notes": "Ten generator/proposal tests inspected. Good layer, pilot, reuse, task-list and generated-content checks; missing malformed nested shape, duplicate identifiers, required render-field and source/type synchronization tests.",
+        "git_blob_sha": "aadfe1e7c9435ee52213149a207a2cc0ef3d2103"
+      },
+      {
+        "path": "drafts/session-33a1e866/ecosystem-contract/profile-validation.mjs",
+        "lines": 510,
+        "disposition": "accepted-with-modification",
+        "notes": "Entire dependency-free runtime validator inspected. It is a useful prototype but does not yet enforce several invariants claimed by the proposal, especially fixture reference integrity, usesShared, component/claim ownership and lifecycle target resolution.",
+        "git_blob_sha": "803258ec488b57f3a7a1e238e4f7ee06c5808e2f"
+      },
+      {
+        "path": "drafts/session-33a1e866/ecosystem-contract/profile-validation.test.mjs",
+        "lines": 257,
+        "disposition": "accepted-with-modification",
+        "notes": "Twelve positive/negative validator tests inspected. Useful baseline coverage but does not test the identified gaps or all status-specific rules.",
+        "git_blob_sha": "64f86f030f0e50197073c1e10eed4260a07ab79f"
+      }
+    ]
+  },
+  "summary": {
+    "accepted": [
+      "Versioned profiles scoped to exact upstream versions and explicit platform/runtime matrices.",
+      "Observable behavior as the compatibility authority; API names, declarations, imports and source inspection alone are insufficient.",
+      "The normative six-layer architecture and layerless shared root.",
+      "Atomic compatibility claims and separate verification states.",
+      "Reproducible conformance cases recording inputs, calls, outputs/errors, observable effects and comparison policies.",
+      "Clean-room, licensed-source and hybrid implementation choices at component/source-unit granularity.",
+      "Optional native/GPU providers with an independently usable portable baseline and explicit capability absence.",
+      "The RAPIDS Node binding work as a candidate research profile only, not a broad compatibility commitment."
+    ],
+    "acceptedWithModification": [
+      "Evidence taxonomy and mappings must distinguish static source inspection from runtime black-box observation.",
+      "The runtime validator must be hardened before canonical adoption; the current implementation is a prototype.",
+      "Source reuse records need complete dependency/provenance closure and generated-code status, not just file paths and digests.",
+      "Unsupported and documented-difference claims need stronger rationale and impact fields.",
+      "The vector-to-inference scenario should be deferred until target-specific contracts are independently verified."
+    ],
+    "deferred": [
+      "The RAPIDS target-specific profile and cuDF/Arrow conformance slice until exact platform/version evidence and lower-layer contracts are ready.",
+      "GPU/RMM/native provider adoption until a portable CPU baseline and measured benefit exist.",
+      "The cross-domain vector-to-inference composition until constituent target contracts are stable.",
+      "Any actual upstream source reuse until legal, file-level, dependency and provenance review is complete.",
+      "Promotion of any compatibility claim until reference and CrossJS runtime evidence are linked to the same case."
+    ],
+    "rejected": [
+      "Treating low-confidence source-draft priority scores as a cross-ecosystem ranking.",
+      "Treating package-level license metadata as permission to copy all files or transitive dependencies.",
+      "Treating TypeScript compilation, API similarity, successful import or source inspection as runtime compatibility evidence.",
+      "Starting with a multi-target, multi-domain integration pilot before narrower contracts are validated."
+    ]
+  },
+  "findings": [
+    {
+      "id": "ECO-R01",
+      "severity": "high",
+      "disposition": "accepted-with-modification",
+      "area": "fixture identity and references",
+      "sourceFiles": [
+        "profile-validation.mjs",
+        "profile-validation.test.mjs",
+        "contract.ts"
+      ],
+      "finding": "Fixture records are shape-checked but no profile-wide fixture index is built. Duplicate fixture IDs are not rejected and fixture references in captured values/effects are not checked against declared case inputs or a canonical fixture registry.",
+      "alternative": "Build a profile-wide fixture registry with unique IDs, canonical repository-relative URIs and digests. Resolve every input, captured fixture, array values fixture and resultingFixture reference; reject dangling or conflicting references. Allow explicit external artifact URIs only through a separately typed evidence/artifact locator."
+    },
+    {
+      "id": "ECO-R02",
+      "severity": "high",
+      "disposition": "accepted-with-modification",
+      "area": "shared-root contract",
+      "sourceFiles": [
+        "contract.ts",
+        "profile-validation.mjs",
+        "profile-validation.test.mjs"
+      ],
+      "finding": "LayerContract declares usesShared for non-shared layers, but runtime validation ignores it and does not check that the value is boolean. The shared branch correctly rejects declared layer dependencies but also does not validate a usesShared field.",
+      "alternative": "Define usesShared as either a derived indicator or an asserted dependency. If asserted, require a boolean, require false for shared, and cross-check actual shared helper references against the component graph. If derived, remove it from authored profile input and compute it from resolved dependencies."
+    },
+    {
+      "id": "ECO-R03",
+      "severity": "high",
+      "disposition": "accepted-with-modification",
+      "area": "dependency and semantic ownership",
+      "sourceFiles": [
+        "contract.ts",
+        "profile-validation.mjs",
+        "profile-validation.test.mjs"
+      ],
+      "finding": "The validator checks that dependsOn names lower layers and that sameLayerDependencies point to existing same-layer components and are acyclic. It does not represent or validate concrete lower-layer component edges, reconcile semanticOwner with the owning domain contract, or establish that a component's layer claim is architecturally valid.",
+      "alternative": "Normalize all dependencies to component IDs plus declared edge kind; derive and validate layer direction from component owners. Add explicit semanticOwner references to canonical CrossJS contract IDs, and validate every referenced owner and consumer. Retain the current layer-order check as an early diagnostic."
+    },
+    {
+      "id": "ECO-R04",
+      "severity": "high",
+      "disposition": "accepted-with-modification",
+      "area": "claim status semantics",
+      "sourceFiles": [
+        "contract.ts",
+        "profile-validation.mjs",
+        "profile-validation.test.mjs",
+        "proposal.json"
+      ],
+      "finding": "UNSUPPORTED claims do not require a claim-level reason or scope. DOCUMENTED_DIFFERENCE requires knownDifferences but does not structurally require rationale or migration impact, despite the prose definition. Status and verification combinations are only partly constrained.",
+      "alternative": "Give UNSUPPORTED required reason, excluded scope and optional replacement/workaround. Give DOCUMENTED_DIFFERENCE required rationale, affected users/operations and migration impact. Define an explicit allowed status-by-verification matrix; preserve not-tested/blocked states without implying parity."
+    },
+    {
+      "id": "ECO-R05",
+      "severity": "high",
+      "disposition": "accepted-with-modification",
+      "area": "evidence semantics",
+      "sourceFiles": [
+        "proposal.json",
+        "contract.ts",
+        "profile-validation.mjs",
+        "profile-validation.test.mjs"
+      ],
+      "finding": "upstream-source-observation currently maps to source-review evidence. This may describe static source inspection, but the label is ambiguous and can be mistaken for runtime observation. The runtime validator correctly requires black-box-run for reference-observed and both black-box-run and crossjs-test for differentially-verified, but evidence is not linked to the exact cases it supports.",
+      "alternative": "Rename the source class to upstream-source-inspection, reserve upstream-runtime-observation for black-box-run, and retain differential-experiment for paired reference/CrossJS runs. Add explicit evidence-to-case IDs and scope references; validate target version/platform where relevant. Keep license-review and design-decision as separate non-runtime evidence classes."
+    },
+    {
+      "id": "ECO-R06",
+      "severity": "high",
+      "disposition": "accepted-with-modification",
+      "area": "API mapping ownership",
+      "sourceFiles": [
+        "contract.ts",
+        "profile-validation.mjs",
+        "profile-validation.test.mjs"
+      ],
+      "finding": "API mapping claimIds are checked for existence and conformanceCaseIds must belong to one of the referenced claims, but the validator does not require those claims' ownerComponent to equal the component containing the mapping. A mapping can therefore be backed by another component's claim.",
+      "alternative": "For each mapping, require every referenced claim.ownerComponent to equal the containing component ID, or introduce an explicit cross-component claim relationship with a declared rationale and validated ownership graph."
+    },
+    {
+      "id": "ECO-R07",
+      "severity": "high",
+      "disposition": "accepted-with-modification",
+      "area": "source reuse and supply chain",
+      "sourceFiles": [
+        "contract.ts",
+        "profile-validation.mjs",
+        "proposal.json"
+      ],
+      "finding": "Reused source records contain source/copy paths, license ID, evidence, notices, digests and layer fit, but omit dependency closure, generated/vendor status, exact path-to-digest mapping and explicit redistribution/patent review. The schema validates digest syntax, not the integrity relationship.",
+      "alternative": "Use a per-source-unit record containing immutable upstream revision, source path, copied path, source and copied digest, license/notice evidence, generated status, dependency closure/SBOM, redistribution and patent review, and destination layer. Require a reviewed closure for every copied unit; keep no-reuse as the default."
+    },
+    {
+      "id": "ECO-R08",
+      "severity": "medium",
+      "disposition": "accepted-with-modification",
+      "area": "profile and evidence metadata",
+      "sourceFiles": [
+        "profile-validation.mjs",
+        "contract.ts",
+        "profile-validation.test.mjs"
+      ],
+      "finding": "IDs are only checked for non-empty text; dates are not parsed; homepage/API/evidence/fixture URIs are not validated; optional platform fields are not type-checked; scope.excluded is not validated; duplicate platform rows and unknown fields are not handled explicitly.",
+      "alternative": "Add a versioned structural schema and runtime validation for ID grammar, ISO date/time, URL or repository-relative URI policy, optional platform field types, scope.excluded, unique platform profiles and unknown-key behavior. Keep the URI policy explicit so local fixtures and remote evidence are both supported safely."
+    },
+    {
+      "id": "ECO-R09",
+      "severity": "medium",
+      "disposition": "accepted-with-modification",
+      "area": "conformance invocation and lifecycle",
+      "sourceFiles": [
+        "contract.ts",
+        "profile-validation.mjs",
+        "profile-validation.test.mjs"
+      ],
+      "finding": "Invocation targets are arbitrary strings; await/iterate/dispose steps are not checked against constructed or returned resources or valid sequence transitions. Error observations can be empty, and resource lifecycle semantics are not enforced.",
+      "alternative": "Define a small invocation symbol table and lifecycle state model: constructed/returned/awaitable/iterable/disposable resources, valid target references, one-time disposal and post-disposal behavior. Require meaningful error evidence and preserve opaque runtime values through referenced fixtures."
+    },
+    {
+      "id": "ECO-R10",
+      "severity": "medium",
+      "disposition": "accepted-with-modification",
+      "area": "array metadata and comparison boundaries",
+      "sourceFiles": [
+        "contract.ts",
+        "profile-validation.mjs",
+        "profile-validation.test.mjs"
+      ],
+      "finding": "Shape dimensions and integer strides/offset are checked individually, but shape product, fixture element count, stride bounds/meaning and offset bounds are not reconciled. Numeric tolerances are only checked as finite and non-negative; no declared numeric comparison semantics or evidence linkage is validated.",
+      "alternative": "Define dtype-specific element sizing and layout rules, validate shape/stride/offset against fixture metadata where available, and document negative-stride/view support. Specify numeric comparison semantics (absolute/relative combination, NaN/Infinity, signed zero, complex values) and test boundary cases rather than imposing arbitrary tolerance maxima."
+    },
+    {
+      "id": "ECO-R11",
+      "severity": "medium",
+      "disposition": "accepted-with-modification",
+      "area": "generator validation",
+      "sourceFiles": [
+        "generate-markdown.mjs",
+        "generate-markdown.test.mjs"
+      ],
+      "finding": "validateProposal checks many high-level fields but does not validate all nested fields used by renderMarkdown, including publicApiImpact, migrationAndReleaseImpact, assumptions, deferredIntegration and several target subsections. It also does not enforce unique target IDs or complete URL/metadata shapes. The generator header says Markdown is generated from proposal.json and contract.ts although profile-validation.mjs is also embedded.",
+      "alternative": "Adopt a versioned JSON Schema or equivalent exhaustive validator for every rendered field; add negative tests for missing nested render inputs and duplicate IDs. Change the generated header/provenance to name proposal.json, contract.ts and profile-validation.mjs, and retain deterministic byte-for-byte freshness checks."
+    },
+    {
+      "id": "ECO-R12",
+      "severity": "high",
+      "disposition": "accepted-with-modification",
+      "area": "TypeScript and runtime contract parity",
+      "sourceFiles": [
+        "contract.ts",
+        "profile-validation.mjs",
+        "generate-markdown.test.mjs",
+        "profile-validation.test.mjs"
+      ],
+      "finding": "The TypeScript model is not compiled by the source-draft tests. The repository's existing TypeScript test script pins TypeScript 5.9.3 for package declaration checks, but it does not include this draft contract. TypeScript's JsonValue number type also cannot express finite-only numbers, so runtime rejection remains necessary.",
+      "alternative": "Add a dedicated TypeScript 5.9.3 strict compile test for contract.ts and positive/negative type fixtures; add schema-to-runtime parity tests for every discriminated union and status rule. Keep runtime checks for finite numeric values and other invariants not expressible in TypeScript."
+    },
+    {
+      "id": "ECO-R13",
+      "severity": "medium",
+      "disposition": "accepted-with-modification",
+      "area": "proposal generator tests",
+      "sourceFiles": [
+        "generate-markdown.test.mjs",
+        "profile-validation.test.mjs"
+      ],
+      "finding": "The ten generator tests and twelve profile-validator tests cover useful positive/negative paths, but do not cover fixture duplication/dangling references, usesShared, component/claim ownership, unsupported rationale, documented-difference impact, malformed metadata, lifecycle target references, dependency closure or type compilation.",
+      "alternative": "Retain the existing tests and add one focused test per validator invariant, plus table-driven tests for every claim status and verification state. Include regression fixtures for each previously identified defect."
+    },
+    {
+      "id": "ECO-R14",
+      "severity": "medium",
+      "disposition": "accepted-with-modification",
+      "area": "pilot sequencing",
+      "sourceFiles": [
+        "PROPOSAL.md",
+        "proposal.json"
+      ],
+      "finding": "The vector-to-inference pilot combines geospatial, CRS, tabular, array-layout and inference contracts across multiple upstream targets, so failures have too many possible causes for a first conformance pilot.",
+      "alternative": "Defer composition. First run a pinned, narrow cuDF/Arrow CPU-baseline research slice with explicit null/NaN, dtype, order, conversion and lifecycle cases; compose the vector-to-inference scenario only after each constituent profile is independently evidenced."
+    },
+    {
+      "id": "ECO-R15",
+      "severity": "medium",
+      "disposition": "deferred",
+      "area": "RAPIDS target prioritization",
+      "sourceFiles": [
+        "PROPOSAL.md",
+        "proposal.json"
+      ],
+      "finding": "The single RAPIDS candidate has detailed but source-draft-level observations and low-confidence priority scores. The target's native CUDA requirements and selective Node binding inventory do not justify a broad compatibility or implementation commitment.",
+      "alternative": "Retain candidate-research-only status. Revalidate each claim against the pinned upstream commit and official public references; inventory exact operations and runtime matrix before creating a target profile. Treat priority values as local research signals, not rankings."
+    },
+    {
+      "id": "ECO-R16",
+      "severity": "medium",
+      "disposition": "accepted-with-modification",
+      "area": "public documentation boundary",
+      "sourceFiles": [
+        "PROPOSAL.md",
+        "proposal.json"
+      ],
+      "finding": "The source draft includes legacy adapter-brand references that conflict with the user's instruction to keep that adapter support undocumented. The adopted public contract correctly omits those references.",
+      "alternative": "Keep adapter implementation/support intact, but exclude the prohibited brand and product references from generated public documentation, examples and public compatibility profiles. Track any internal integration separately without public naming."
+    }
+  ],
+  "validation": {
+    "proposalJsonParse": "passed",
+    "sourceFileReview": "all seven files read in full",
+    "generatedMarkdownContainsContractAndValidatorSource": "confirmed",
+    "generatorTests": "not-executed",
+    "profileValidatorTests": "not-executed",
+    "typescriptCompile": "not-executed",
+    "executionLimitation": "The source draft is on main and no repository execution environment was available in this review session; GitHub source was inspected directly. No test or typecheck pass is claimed.",
+    "testInventory": {
+      "generatorTestsInspected": 10,
+      "profileValidatorTestsInspected": 12
+    },
+    "existingCompiler": "Repository's existing TypeScript contract script invokes TypeScript 5.9.3 via npx, but does not include this draft's contract.ts.",
+    "reviewExecution": "Static review complete; tests and compiler execution remain outstanding and are explicitly not claimed."
+  },
+  "conclusion": "Accept the draft's central architecture and evidence model with the corrections listed above. Treat profile-validation.mjs as a prototype, not a canonical gate. The RAPIDS profile and vector-to-inference pilot remain research/deferred work; no compatibility or source-reuse claim is approved. The next implementation step should harden the profile schema/validator, add TypeScript compilation and invariant tests, then run a narrow target-specific pilot.",
+  "unresolved": [
+    {
+      "topic": "Evidence source-class naming",
+      "question": "Should upstream-source-observation mean static source inspection or runtime observation?",
+      "alternatives": [
+        "Rename it upstream-source-inspection and reserve upstream-runtime-observation for black-box-run evidence.",
+        "Keep the current name but define source-review as static inspection and prohibit it from satisfying runtime verification."
+      ]
+    },
+    {
+      "topic": "usesShared semantics",
+      "question": "Should usesShared be an asserted profile field or derived from the component dependency graph?",
+      "alternatives": [
+        "Keep and validate it against actual graph edges.",
+        "Remove authored usesShared and derive it during validation."
+      ]
+    },
+    {
+      "topic": "Fixture and evidence URI policy",
+      "question": "Which fixture URIs are permitted and how are external evidence artifacts pinned?",
+      "alternatives": [
+        "Use repository-relative fixture paths with strict root containment and separately typed immutable external evidence URLs.",
+        "Use a controlled artifact store with immutable IDs and digests for both fixture and evidence artifacts."
+      ]
+    },
+    {
+      "topic": "Claim status/verification matrix",
+      "question": "Which status and verification combinations are permitted, particularly for unsupported and documented-difference claims?",
+      "alternatives": [
+        "Publish a normative matrix and enforce status-specific required fields.",
+        "Use separate claim disposition and evidence-verification records so unsupported scope is not conflated with observed behavior."
+      ]
+    },
+    {
+      "topic": "Numeric comparison semantics",
+      "question": "How should absolute/relative tolerances combine, and how should NaN, infinity, signed zero and complex values be compared?",
+      "alternatives": [
+        "Define per-dtype comparison policies with explicit exceptional-value rules.",
+        "Use named comparison-policy IDs backed by separately versioned executable comparators."
+      ]
+    },
+    {
+      "topic": "Reuse review thresholds",
+      "question": "What minimum dependency-closure and redistribution/patent evidence is required for each source unit?",
+      "alternatives": [
+        "Require a reviewed SBOM/closure plus license, notice, provenance and redistribution review.",
+        "Keep source reuse disabled until a maintainer-approved legal review checklist is adopted."
+      ]
+    }
+  ]
+}

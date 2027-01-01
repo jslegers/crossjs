@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "ENG-CI-001-dependency-complete-gate",
+  "title": "Dependency-complete CI gate policy",
+  "status": "first-draft",
+  "workflow": ".github/workflows/ci.yml",
+  "gate_job": "test-ledger",
+  "principles": [
+    "The impact planner selects applicable jobs; the gate decides whether every required applicable check completed acceptably.",
+    "The gate must depend on every mandatory job so GitHub Actions will not skip the gate when a required ancestor fails to schedule.",
+    "Fail closed on required failure, cancellation, or unexplained skip; do not treat skipped optional jobs as success.",
+    "No external JavaScript production dependency is introduced by this gate.",
+    "First draft is not production-ready approval; human review follows."
+  ],
+  "required_jobs": [
+    "impact-plan",
+    "documentation",
+    "apache-arrow-runtime",
+    "pyarrow-runtime",
+    "node",
+    "focused-node",
+    "vendor-provenance",
+    "browsers",
+    "transformersjs-runtime",
+    "runtimes",
+    "cloudflare-worker",
+    "report"
+  ],
+  "acceptable_results": ["success", "skipped"],
+  "failure_results": ["failure", "cancelled", "timed_out"],
+  "skip_policy": {
+    "description": "A skipped job is acceptable only when the impact planner intentionally excluded it or when a hard workflow if-condition explains the skip. Unexplained skips fail the gate.",
+    "intentional_skip_sources": [
+      "impact-plan execution_jobs output",
+      "job-level if conditions that evaluate false after a successful impact-plan"
+    ],
+    "always_required_when_selected": true
+  },
+  "provenance_fields": [
+    "commit",
+    "runId",
+    "runAttempt",
+    "event",
+    "ref",
+    "jobs"
+  ],
+  "non_goals": [
+    "Replace the impact planner (QA-001).",
+    "Force the full expensive matrix on every change.",
+    "Introduce production JavaScript dependencies.",
+    "Claim production-ready CI without human review."
+  ]
+}

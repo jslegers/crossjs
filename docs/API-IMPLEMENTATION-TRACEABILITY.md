@@ -18,7 +18,6 @@ Use each source for the question it can actually answer:
 | `reports/public-api-audit.json` and generated Markdown | Per-package-export targets, runtime conditions, declaration targets, test-map associations and review signals | Assertion-level coverage or semantic completeness |
 | `conformance/typescript-contracts/` and `npm run test:types` | Compile-time contracts for all concrete ECMAScript shim, Node, Web polyfill and utility exports, including conditional/wildcard declaration resolution and explicit positive/negative type assertions | Runtime behavior, complete Node/Web declaration parity or full upstream API compatibility |
 | `conformance/audit-catalog.json` and `reports/audit-integrity.*` | Audit scope, command wiring, executable test files, separate contract-fixture paths and CI-job references | Correctness of the audit algorithms or sufficiency of their assertions |
-| `conformance/luciad-api-inventory.json` | LuciadRIA API compatibility scope, domain inventory and planned status | Existing Luciad implementation or symbol-complete inventory until explicitly populated |
 | `conformance/api-test-map.json` | Current API-area-to-test-file associations | That each symbol or branch is asserted by those tests |
 | Tests under `test/` | Behaviors actually exercised by those test cases | Untested behavior, other runtime versions, or universal compatibility |
 | `docs/LIMITATIONS.md` and component compatibility guides | Known gaps and host constraints | A guarantee that no additional gaps exist |
@@ -251,9 +250,7 @@ test results.
 
 ## External API compatibility targets
 
-LuciadRIA is a first-class compatibility target, but it is not currently implemented. The current repository tree has no Luciad-specific source module, package export, TypeScript facade or Luciad parity tests. Existing geodesy, geometry, spatial-index and glTF utilities are reusable foundations only. See [the LuciadRIA inventory](LUCIAD-API-COMPATIBILITY.md) and its machine-readable source at `conformance/luciad-api-inventory.json`.
 
-The target is the complete public LuciadRIA JavaScript/TypeScript API, tracked independently from `compatibility.json` because that file describes CrossJS's ES/Node/Web feature registry. The symbol-level inventory must be enumerated from a pinned LuciadRIA API reference release before implementation claims are made. LuciadRIA Toolbox and LuciadFusion server APIs remain separately scoped.
 
 ## Known implementation boundaries
 

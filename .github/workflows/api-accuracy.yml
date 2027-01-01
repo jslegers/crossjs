@@ -1,9 +1,9 @@
 name: API accuracy
 
 on:
+  # Feature branches are validated by the PR workflow; push CI is reserved for main.
   push:
-    branches:
-      - "**"
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
