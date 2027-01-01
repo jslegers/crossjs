@@ -16,6 +16,22 @@ There are no separate top-level `io` or `runtime` components. Archive codecs and
 
 The shared-data strategy is incremental: evolve the existing `NumericStorage`, `NDArray`, `Column` and `Table` primitives; align tensor operations with those foundations; then introduce provider contracts and move selected kernels behind them. Do not create parallel tensor, dtype, storage or dataframe namespaces to mirror external ecosystems. Keep JavaScript as the portable correctness baseline and make WASM, WebGPU, WebGL and Node-native integrations optional. A provider's availability is not evidence that a particular operation is implemented or accelerated.
 
+## Transition to the six-layer architecture
+
+The four-directory layout above describes the **current legacy physical organization**, not the final ownership model. The normative target is the six-layer architecture documented in [CORE-ARCHITECTURE.md](CORE-ARCHITECTURE.md):
+
+- L0 `env`: host, OS, runtime and hardware providers.
+- L1 `compat`: language/platform/library compatibility components, including native components implemented in languages other than JavaScript.
+- L2 `foundation`: shared types, errors, memory, storage, collections and lifecycle contracts.
+- L3 `domain`: CrossJS-owned numerical, tabular, tensor, geometry, CRS and visualization semantics.
+- L4 `interoperability`: formats, protocols, provider bridges and cross-ecosystem adapters.
+- L5 `ecosystems`: selected public API and workflow compatibility facades.
+- `shared`: a layerless root available to every layer and itself independent of all layers.
+
+These are logical ownership and dependency boundaries, not a requirement to create separate npm packages. The current `src/es`, `src/node`, `src/web` and `src/util` paths must not be mechanically equated with the target layers. In particular, `src/util` contains modules that may ultimately belong to several different layers.
+
+**Migration rule:** do not relocate source wholesale yet. First reconcile the top-down contracts with the bottom-up module inventory and dependency graph, classify generated/vendor/platform-specific code, and agree module ownership. Then move small, validated slices while preserving existing public exports, package subpaths, declarations and runtime behavior. The report-only architecture and dependency audits are evidence tools; they are not yet enforcement gates.
+
 ## Dependency boundaries
 
 - `es`, `node`, and `web` contain standards and platform-specific compatibility implementations. ECMAScript feature modules are independently installable; the ES2023 immutable Array helpers are standalone and do not depend on the shared utility array module.
