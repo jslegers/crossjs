@@ -29,5 +29,14 @@
     "minor": "Advance only for a maintainer-approved pre-1.0 feature release with a recorded milestone scope.",
     "major": "1.0.0 requires an explicitly approved stable compatibility scope and stable release gate.",
     "prerelease": "Use SemVer-ordered identifiers (dev, alpha, beta, rc) for experimental, alpha, beta and release-candidate maturity; prerelease_number changes only through explicit release preparation."
+  },
+  "workflow": {
+    "after_roadmap_or_maturity_policy_change": "npm run release:status",
+    "verification": "npm run release:status:check",
+    "generated_outputs": [
+      "package.json",
+      "package-lock.json",
+      "README.md"
+    ]
   }
 }
