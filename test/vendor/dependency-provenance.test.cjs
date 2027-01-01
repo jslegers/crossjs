@@ -52,6 +52,26 @@ test('RealDOM vendor loader is tracked as a runtime dependency but lacks a prove
   assert.deepEqual(report.runtime.unregisteredVendorReferences.map(reference => reference.packageName), ['@webqit/realdom']);
 });
 
+test('RealDOM transitive runtime closure is reconciled against the vendor provenance manifest', () => {
+  const report = buildReport(root);
+  const realdom = report.runtime.vendorNodeModulesReferences.find(reference =>
+    reference.packageName === '@webqit/realdom'
+  );
+  assert.ok(realdom);
+  assert.deepEqual(realdom.dependencyClosure.map(record => record.name), [
+    '@webqit/realdom',
+    '@webqit/observer',
+    '@webqit/util'
+  ]);
+  assert.equal(realdom.dependencyClosure.find(record => record.name === '@webqit/observer').manifestRecordPresent, true);
+  assert.equal(realdom.dependencyClosure.find(record => record.name === '@webqit/util').manifestRecordPresent, false);
+  assert.deepEqual(report.runtime.unregisteredVendorPackages.map(record => record.name), [
+    '@webqit/realdom',
+    '@webqit/util'
+  ]);
+  assert.equal(report.summary.unregisteredVendorDependencyClosurePackages, 2);
+});
+
 test('already-internalized peer declarations are flagged for review, not silently removed', () => {
   const report = buildReport(root);
   const candidates = report.peerDependencies.filter(item => item.internalizedCandidate);
