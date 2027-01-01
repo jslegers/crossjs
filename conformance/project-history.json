@@ -24,7 +24,8 @@
         "full commit message",
         "html URL"
       ],
-      "limitation": "This is a complete snapshot of the main branch as observed during capture. It does not include subsequent commits on the development branch; the archive must be refreshed before a repository reset or release."
+      "limitation": "This is a complete snapshot of the main branch as observed during capture. It does not include subsequent commits on the development branch; the archive must be refreshed before a repository reset or release.",
+      "baseline_commit_sha": "274564dbd6dc171899c7d264cd399b1ac2641abc"
     },
     "pull_request_history": {
       "complete": true,
@@ -179,6 +180,11 @@
       "vendor/dependencies": 29,
       "types/quality/CI": 45,
       "note": "Categories are keyword-based and overlapping; they are descriptive discovery aids, not mutually exclusive classification or quality scores."
+    },
+    "normative_baseline_commit": {
+      "sha": "274564dbd6dc171899c7d264cd399b1ac2641abc",
+      "date": "2027-01-01T16:20:57Z",
+      "branch": "main"
     }
   },
   "interpretation_policy": {
