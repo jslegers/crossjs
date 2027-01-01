@@ -23,6 +23,7 @@ This registry makes documentation ownership explicit. Machine-readable records a
 | DOC-README-001 | Public project overview | human_authored_with_machine_references | human_authored_summary | README.md<br>conformance/core-architecture.json<br>package.json | README.md | — |
 | DOC-CHANGELOG-001 | Release and change summary | human_authored_release_record | human_authored_release_record | CHANGELOG.md<br>package.json | CHANGELOG.md | — |
 | DOC-RESEARCH-INDEX-001 | Research and documentation navigation | human_authored_navigation | manual_navigation | docs/RESEARCH-INDEX.md<br>conformance/documentation-registry.json | docs/RESEARCH-INDEX.md | — |
+| DOC-GOV-001 | Documentation authority registry and generated architecture guide | machine_registry | generated_and_validated | conformance/documentation-registry.json | docs/DOCUMENTATION-ARCHITECTURE.md | scripts/docs/generate-documentation-architecture.cjs |
 
 ## Required update lifecycle
 

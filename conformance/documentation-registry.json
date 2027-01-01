@@ -292,6 +292,24 @@
       "status": "manual_navigation",
       "update_trigger": "Every addition, relocation or retirement of a canonical research artifact.",
       "migration_target": "Generate document catalog links and descriptions from this registry."
+    },
+    {
+      "id": "DOC-GOV-001",
+      "title": "Documentation authority registry and generated architecture guide",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/documentation-registry.json"
+      ],
+      "output_paths": [
+        "docs/DOCUMENTATION-ARCHITECTURE.md"
+      ],
+      "generator": "scripts/docs/generate-documentation-architecture.cjs",
+      "validation": [
+        "node scripts/docs/generate-documentation-architecture.cjs --check",
+        "node --test test/scripts/documentation-architecture.test.cjs"
+      ],
+      "status": "generated_and_validated",
+      "update_trigger": "Every change to documentation ownership, authority, generation, validation or migration status."
     }
   ],
   "known_gaps": [
