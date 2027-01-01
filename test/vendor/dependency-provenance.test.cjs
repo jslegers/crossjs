@@ -71,6 +71,11 @@ test('TypeScript source files are included in literal vendor-loader scans', () =
 });
 
 test('generated provenance snapshot is current and the CLI check succeeds', () => {
+  const expected = JSON.stringify(buildReport(root), null, 2) + '\\n';
+  const actual = fs.readFileSync(path.join(root, 'conformance/dependency-provenance.json'), 'utf8');
+  let offset = 0;
+  while (offset < expected.length && offset < actual.length && expected[offset] === actual[offset]) offset += 1;
+  assert.equal(actual, expected, 'snapshot differs at offset ' + offset + ': expected=' + JSON.stringify(expected.slice(Math.max(0, offset - 80), offset + 160)) + '; actual=' + JSON.stringify(actual.slice(Math.max(0, offset - 80), offset + 160)));
   assert.deepEqual(checkReport(root), { valid: true });
   const result = spawnSync(process.execPath, [
     path.join(root, 'scripts/dependencies/audit-provenance.cjs'),
