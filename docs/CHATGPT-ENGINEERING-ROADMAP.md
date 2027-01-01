@@ -250,3 +250,5 @@ See [ROADMAP-WORKFLOW.md](ROADMAP-WORKFLOW.md) for the claim/lease protocol and 
 
 - Added `TransformPipelineStep` to describe the runtime `name`, `forward()` and `inverse()` members exposed by `TransformPipeline.steps`.
 - Added a positive TypeScript fixture invoking a pipeline step. No runtime change; exact-head CI is pending.
+
+**F-ARCH-026 verification correction:** The first TypeScript gate correctly failed because `kNearest()` had not actually been inserted into the `PackedRTree` declaration. The method is now present in the correct class. The failure is retained in the test ledger and a new exact-head CI run is pending.
