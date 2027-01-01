@@ -4,7 +4,7 @@
 
 Earth is a modular geospatial engine for JavaScript environments. Its public contracts describe observable behaviour and data exchange independently of internal algorithms or execution backends.
 
-This document is a design baseline, not a claim that the listed components are implemented. The TypeScript contract draft in `conformance/earth/typescript-contracts.d.ts` and the component decision record in `conformance/earth/component-architecture.json` are the machine-readable companions.
+This document is a design baseline, not a claim that the listed components are implemented. The component architecture record in `conformance/earth/component-architecture.json` is the machine-readable architecture companion. Focused TypeScript declarations, typed fixtures and decision records are maintained per contract under `conformance/earth/`.
 
 ## Design goals
 
@@ -131,6 +131,16 @@ The first focused contracts are maintained separately so they can be refined wit
 - [Spatial contracts](EARTH-SPATIAL-CONTRACTS.md) — conservative bounds, broad-/narrow-phase queries, index snapshots, ordering and completeness.
 
 Their TypeScript declarations and machine-readable decision records live under `conformance/earth/`. These are design artifacts only; they are not exported by the package and are not yet supported public API.
+
+## Scene, terrain and ecosystem boundaries
+
+Scene and terrain are composed from portable contracts rather than vendor-specific object models. The scene contract owns camera/view state, layer lifecycle, visibility and snapshots; terrain contracts own tile and height-grid descriptions, explicit horizontal and vertical references, sample ordering and no-data semantics. Data-provider and feature/raster/elevation abstractions are defined separately from scene composition. These are design contracts, not implemented runtime APIs.
+
+Ecosystem adapters sit outside the Earth core. An adapter may depend on portable Earth contracts and translate an ecosystem's observable public behaviour at the boundary; Earth core components must never depend on an ecosystem SDK. Adapter-specific state, resource handles and lifecycle remain inside the adapter. Compatibility requirements, CrossJS extensions and independent implementation choices must be recorded separately.
+
+Current first-class compatibility candidates are CesiumJS, LuciadRIA, LuciadLightspeed and LuciadFusion. CesiumJS implementation references may be used within their applicable licenses. For Luciad products, compatibility work is limited to public API documentation and black-box observation; implementation code, samples and proprietary assets are not implementation inputs. No compatibility claim follows from documentation alone. LuciadFusion work prioritizes shared, client-consumable data delivery, catalogue and service semantics; server administration, deployment and orchestration are lower priority and must not shape the portable core.
+
+The first shared interchange profile is OGC 3D Tiles 1.1. The current draft maps hierarchy, geometric error, refinement, bounding volumes and multiple content resources into neutral scene-tile contracts. It explicitly tracks gaps for tile transforms, viewer request volumes, implicit tiling and availability, metadata/feature identity, and renderer-neutral view-dependent refinement. The ten planned conformance cases remain planned; no black-box or conformance-tested status is claimed. See [ecosystem adapter profiles](EARTH-ECOSYSTEM-ADAPTER-PROFILES.md), [scene and terrain contracts](EARTH-SCENE-TERRAIN-CONTRACTS.md), and [ecosystem compatibility contracts](EARTH-ECOSYSTEM-COMPATIBILITY.md).
 
 ## Implementation sequence
 
