@@ -19,12 +19,20 @@ export interface EarthBoundsQuery extends EarthSpatialQueryBase {
   readonly bounds: EarthGeometryBounds;
   readonly relation?: 'intersects' | 'contains' | 'within';
 }
-export interface EarthGeometryQuery extends EarthSpatialQueryBase {
-  readonly kind: 'geometry';
-  readonly geometry: EarthGeometry;
-  readonly relation: EarthSpatialRelation;
-  readonly precision: 'broad-phase' | 'exact';
-}
+export type EarthGeometryQuery = EarthSpatialQueryBase & (
+  | {
+      readonly kind: 'geometry';
+      readonly geometry: EarthGeometry;
+      readonly relation: Exclude<EarthSpatialRelation, 'disjoint'>;
+      readonly precision: 'broad-phase';
+    }
+  | {
+      readonly kind: 'geometry';
+      readonly geometry: EarthGeometry;
+      readonly relation: EarthSpatialRelation;
+      readonly precision: 'exact';
+    }
+);
 export interface EarthNearestQuery extends EarthSpatialQueryBase {
   readonly kind: 'nearest';
   readonly geometry: EarthGeometry;
@@ -33,8 +41,13 @@ export interface EarthNearestQuery extends EarthSpatialQueryBase {
   readonly measurement: EarthMeasurementModel;
 }
 export type EarthSpatialQuery = EarthBoundsQuery | EarthGeometryQuery | EarthNearestQuery;
+export interface EarthSpatialMatch<T = unknown> {
+  readonly item: EarthSpatialItem<T>;
+  /** Present for nearest queries; expressed in the query measurement unit. */
+  readonly distance?: number;
+}
 export interface EarthSpatialQueryResult<T = unknown> {
-  readonly items: readonly EarthSpatialItem<T>[];
+  readonly matches: readonly EarthSpatialMatch<T>[];
   readonly snapshotVersion: number;
   readonly complete: boolean;
   readonly truncated: boolean;
@@ -50,7 +63,9 @@ export interface EarthSpatialIndex<T = unknown> {
   readonly strategy: 'dynamic' | 'packed-static';
   readonly version: number;
   readonly size: number;
+  /** Packed-static indexes reject mutations. Duplicate IDs fail unless replace is true. */
   insert(item: EarthSpatialItem<T>, options?: { readonly replace?: boolean }): number;
+  /** Updating an unknown ID fails without changing state or version. */
   update(item: EarthSpatialItem<T>): number;
   remove(id: string): boolean;
   clear(): number;
