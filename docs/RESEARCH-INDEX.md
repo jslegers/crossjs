@@ -22,8 +22,8 @@ This index separates normative architecture, historical research, machine-readab
 | `conformance/history/commit-history-main-*.json` | Complete captured main-branch commit metadata and full messages (4,328 records) |
 | `conformance/history/commit-history-dev-after-main-2027-01-01.json` | 353-record shared development-branch checkpoint after the captured main baseline |
 | `conformance/history/pull-request-history.json` | Complete captured PR descriptions and metadata, with PR #197's original and refreshed descriptions preserved |
-| `conformance/history/key-pull-request-discussions.json` | 92 selected issue comments across five high-value PRs; review threads/reviews checked for PR #197 and none found |
-| `conformance/history/repository-discussion-comments-2027-01-01.json` | All 107 repository issue comments, one inline review comment, one submitted review and one review thread; review endpoints checked across all 197 PRs |
+| `conformance/history/key-pull-request-discussions.json` | 97 selected issue comments across five high-value PRs; review threads/reviews checked for PR #197 and none found |
+| `conformance/history/repository-discussion-comments-2027-01-01.json` | All 112 repository issue comments, one inline review comment, one submitted review and one review thread; review endpoints checked across all 197 PRs |
 | `docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md` | Evidence-backed research on RAPIDS portability, CI workflows, memory/resource contracts and optional GPU integration; not an implementation claim |
 | `conformance/history/repository-refs-2027-01-01.json` | Point-in-time inventory of two current branches, zero tags and zero releases |
 | `conformance/history/decision-log-snapshot-2027-01-01.json` | Exact 26-record baseline snapshot of the existing decision log |
