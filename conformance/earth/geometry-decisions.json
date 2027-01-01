@@ -32,6 +32,31 @@
       "id": "GEOM-006",
       "decision": "Geometry transformations return new values and fail atomically.",
       "why": "Prevents aliasing surprises and partially transformed successful results."
+    },
+    {
+      "id": "GEOM-007",
+      "decision": "The initial geometry collection contract requires a common CRS and coordinate dimension across all members.",
+      "why": "A single collection-level CRS and dimension must describe every contained coordinate without hidden per-member interpretation."
+    },
+    {
+      "id": "GEOM-008",
+      "decision": "Linear and area measurement units are distinct, and the measurement model is explicit.",
+      "why": "Prevents angular ordinates from being treated as linear values and avoids ambiguous area units."
+    },
+    {
+      "id": "GEOM-009",
+      "decision": "Bounds report wrap-discontinuity axes when a simple minimum/maximum interval would be misleading.",
+      "why": "A conventional min/max extent cannot faithfully represent every wrapped coordinate interval."
+    },
+    {
+      "id": "GEOM-010",
+      "decision": "Geometry transformations return a complete new geometry or fail without exposing partial output.",
+      "why": "Atomicity prevents callers from observing a mixed-coordinate geometry after a failed transform."
+    },
+    {
+      "id": "GEOM-011",
+      "decision": "Construction preserves coordinate order, closure representation and winding; normalization and repair are separate operations.",
+      "why": "Implicit rewriting makes data changes difficult to reason about and validate."
     }
   ],
   "openQuestions": [
@@ -39,7 +64,10 @@
     "Exact versus tolerance-based ring closure validation.",
     "Initial topology robustness and repair guarantees.",
     "Repair result/change-report shape.",
-    "Repeated endpoint versus implicit ring closure in packed storage."
+    "Repeated endpoint versus implicit ring closure in packed storage.",
+    "Define empty geometry representation and bounds semantics.",
+    "Select independent adversarial fixtures for topology robustness and repair.",
+    "Determine whether future collections should support heterogeneous dimensions."
   ],
   "acceptanceTests": [
     "finite coordinate validation",
@@ -55,6 +83,7 @@
   ],
   "artifacts": {
     "markdown": "docs/EARTH-GEOMETRY-CONTRACTS.md",
-    "typescript": "conformance/earth/geometry-contracts.d.ts"
+    "typescript": "conformance/earth/geometry-contracts.d.ts",
+    "decisions": "conformance/earth/geometry-decisions.json"
   }
 }
