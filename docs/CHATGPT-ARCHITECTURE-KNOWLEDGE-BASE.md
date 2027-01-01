@@ -494,3 +494,11 @@ The runtime NDArray class exposes `reverse(axis = 0)`, implemented as a negative
 The runtime `PackedRTree` class implements `kNearest(x, y, k, maxDistance?)`, and the existing spatial regression suite exercises ordering, zero and oversized k values, max-distance filtering, and invalid arguments in both ESM and CommonJS. The public `types/util-spatial.d.ts` declaration exposed `nearest()` but omitted `kNearest()`. Added the matching generic return signature and a positive TypeScript fixture. No runtime implementation change was made.
 
 **Verification:** Declaration and fixture were fetched back from the shared branch. TypeScript compilation and exact-head CI are pending; no passing result is claimed.
+
+### F-ARCH-027 — NDArray.toArray() declaration flattened multidimensional results
+
+**Status:** Declaration and positive fixture coverage added; exact-head CI pending.
+
+The runtime `NDArray.toArray()` recursively materializes values according to the array rank: rank-zero arrays return a number, while rank-one and higher arrays return nested arrays. The declaration returned only `number | number[]`, which did not model rank-two or higher results. Added the recursive `NDArrayNestedArray` type and changed the return type to that alias. Added a positive TypeScript fixture assigning a rank-two array's result to the recursive type. No runtime change was made.
+
+**Verification:** Runtime implementation and declaration/fixture changes were inspected from the shared branch. Exact-head TypeScript/CI is pending; no passing result is claimed.
