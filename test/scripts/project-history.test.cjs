@@ -41,6 +41,32 @@ test('detects missing or duplicate commit records and archive count drift', () =
   assert.ok(result.errors.some((e) => e.includes('Commit archive count mismatch')));
 });
 
+test('validates development archive pagination evidence and first-parent continuity', () => {
+  const data = fixture();
+  data.history.capture.development_branch_delta.total_records = 2;
+  data.history.capture.commit_history.total_unique_known_at_delta_capture = 3;
+  data.developmentArchive = {
+    source: {
+      captured_ref_sha: 'def',
+      base_commit: 'abc',
+      pages: { first: 1, last: 1, per_page: 100 },
+      completeness: {
+        complete_through_captured_tip: true,
+        records: 2,
+        unique_shas: 2,
+        parent_chain_contiguous: true
+      }
+    },
+    records: [
+      { sha: 'def', parents: ['ghi'], message: 'newest', author: { date: '2027-01-03' } },
+      { sha: 'ghi', parents: ['abc'], message: 'oldest', author: { date: '2027-01-02' } }
+    ]
+  };
+  assert.deepEqual(validateSnapshot(data).errors, []);
+  data.developmentArchive.records[0].parents = ['broken'];
+  assert.ok(validateSnapshot(data).errors.some((e) => e.includes('parent-chain break')));
+});
+
 test('detects duplicate decisions and broken successor/principle references', () => {
   const data = fixture();
   data.decisions.records.push({ ...data.decisions.records[0], superseded_by: 'MISSING' });
