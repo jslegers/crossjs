@@ -51,7 +51,7 @@ function deriveRelease(policy, roadmap) {
   if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(baseVersion || '')) throw new Error('Release policy base_version must be a plain SemVer version.');
   const number = policy.prerelease_number;
   if (!Number.isSafeInteger(number) || number < 0) throw new Error('Release policy prerelease_number must be a non-negative integer.');
-  const identifier = ({ experimental: 'dev', alpha: 'alpha', beta: 'beta', 'release-candidate': 'rc' })[status];
+  const identifier = ({ experimental: '0.dev', alpha: 'alpha', beta: 'beta', 'release-candidate': 'rc' })[status];
   const version = status === 'stable' ? baseVersion : baseVersion + '-' + identifier + '.' + number;
   const blockers = status === 'release-candidate' || status === 'stable' ? [] :
     incomplete.filter(item => (item.priority || 'P1') === 'P0' || (item.priority || 'P1') === 'P1' || (status === 'alpha' && (item.priority || 'P1') === 'P2')).map(item => item.id).sort();
