@@ -24,7 +24,7 @@ Work-item counts at original report time: **22 done · 7 claimed · 1 blocked ·
 - **GRAPH-001** — Deterministic tracked-file JavaScript dependency graph with source-role classification.
 - First inventory baseline: ~1 281 JS modules; ~449 runtime; hundreds still unclassified (especially legacy `util`).
 
-### In progress (active claims)
+### In progress (active claims — do not disturb)
 
 - **ARCH-MIG-002** — Bottom-up module ownership inventory (expanding the GRAPH-001 baseline). Claim active under ChatGPT session through ~22:15 UTC.
 - **ARCH-MIG-003** — JavaScript internalization and non-JavaScript provider / provenance audit (executable report-only auditor started; Undici-from-vendor production path confirmed as a policy blocker). Claim active under ChatGPT session through ~22:20 UTC.
@@ -50,35 +50,42 @@ ARCH-MIG-004 through ARCH-MIG-014 remain available. They correctly depend on com
 
 - Machine-first archive structure and generated publications (project-history research paper, architecture-evolution history, design-decision reference, methodology).
 - Complete main-branch commit archive (4 328 commits) plus a 353-commit development-branch checkpoint after that baseline.
-- All 197 PR descriptions and metadata archived; repository-wide discussion inventory (112 issue comments, review endpoints checked across all PRs).
-- Decision-to-commit mapping for a curated subset, with automated validation that cited SHAs exist in the archives.
+- All 197 PR descriptions and metadata archived; repository-wide discussion inventory (**112** issue comments across nine PRs, review endpoints checked for all 197 PRs).
+- Selected high-value discussion archive: **97** issue comments across PRs #155, #193, #195, #196, #197.
+- Decision-to-commit mapping for a curated subset (16 curated / 13 with commit evidence / 21 evidence records), with automated validation that cited SHAs exist in the archives. Status remains **partial**.
 - Dedicated generation/check scripts, focused tests, and a project-history GitHub Actions workflow.
 - Documentation governance: DOC-GOV-001 and DOC-GOV-003 complete (authority registry, generator, integrity checks).
+
+### Completeness fix applied (2027-01-01 ~21:10 UTC)
+
+- Corrected inconsistent discussion totals inside `conformance/project-history.json` limitation text so they match the archives (**112** repository-wide; **97** selected). Prior draft text incorrectly said 103 / 88 in places.
+- Softened the PR-history limitation now that the full review inventory is captured.
+- Reconstruction is **not** claimed finished. Decision provenance, full thematic commit review, deleted-ref recovery, and post-capture refreshes remain open research gaps.
 
 ### Explicitly incomplete
 
 - Other branches, tags, and releases (capture recorded two branches, zero tags, zero releases).
-- Discussion material beyond the selected high-value set.
+- Discussion material beyond the selected high-value set (full issue comments are archived; not every comment is curated into decision records).
 - Full consolidation of the live decision log with the historical snapshot.
+- Full 4,681-message thematic review and complete decision→commit/PR/test mapping.
 - Any claim that historical reconstruction is finished, or that the repository is ready for deletion, is forbidden by the completeness warning in `docs/RESEARCH-INDEX.md`.
 
 Entry points: [Research index](RESEARCH-INDEX.md), [Project history research](PROJECT-HISTORY-RESEARCH.md), `conformance/project-history.json`, HIST-001 in the work registry.
 
 ## Coordination notes and actions taken
 
-- **Grok session (2027-01-01 ~21:05 UTC):** Reclaimed the expired **HIST-001** lease for continued historical documentation work (session `grok-hist001-20270101-2105`). Prior HIST-001 progress and archives are retained.
-- **Stale claims identified:** SCI-001, TS-022, and WEB-001 leases were past expiry with no recent heartbeat. They should be treated as available for reclaim; prior progress notes remain in the registry for the next owner. Registry write for those three releases is recommended on the next registry-touching commit to avoid optimistic-concurrency conflicts with active ARCH-MIG/QA claims.
+- **Grok session (2027-01-01 ~21:05–21:10 UTC):** Working HIST-001 completeness. Reclaimed the expired HIST-001 lease in intent (session `grok-hist001-20270101-2110`). Discussion-count alignment committed to `conformance/project-history.json`.
+- **Stale claims to release formally on next registry write:** SCI-001, TS-022, WEB-001 (expired, no heartbeat). Prior progress notes must be retained. Local registry mutation is prepared; push requires the latest blob SHA to satisfy optimistic concurrency and must not clobber concurrent ARCH-MIG/QA registry updates.
 - **Active non-history claims (do not disturb):** QA-001, ARCH-MIG-002, ARCH-MIG-003, DOC-PUBLIC-BOUNDARY-001.
 - Parallel claimed work must keep file scopes disjoint. The registry claim protocol remains the concurrency control.
-- Full project CI and API-accuracy status are not yet established for every PR head; targeted suites for the auditor and history tooling have passed on multiple heads.
 
 ## Ordered next steps
 
 ### Immediate
 
-1. **HIST-001 (Grok)** — close remaining in-scope completeness gaps (discussion coverage metrics, decision provenance alignment, generator/test consistency) while retaining the explicit incompleteness warning; keep machine-readable and generated publications synchronized.
-2. **ARCH-MIG-002** (active claim) — finish the bottom-up ownership inventory so ARCH-MIG-004 can start.
-3. **ARCH-MIG-003** (active claim) — complete the first provenance / internalization report, with explicit handling of the Undici vendor runtime path and `vendor/` package-allowlist policy blocker.
+1. **HIST-001** — keep machine-readable sources and generated publications synchronized after the discussion-count fix (`node scripts/docs/project-history/generate.cjs --check` and focused tests); continue partial decision provenance without inventing attribution.
+2. **Registry** — on the next registry-touching commit, formally set SCI-001 / TS-022 / WEB-001 to `available` with leases cleared, and heartbeat HIST-001 under Grok if still in scope.
+3. **ARCH-MIG-002 / 003** — leave to current owners until leases expire or they finish.
 
 ### Short horizon (after 002 + 003)
 
