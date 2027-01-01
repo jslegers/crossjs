@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:18:00.000Z",
+  "updated_at": "2027-01-01T00:22:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -435,14 +435,14 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-qa001-20270101-0013",
         "claimed_at": "2027-01-01T00:15:00.000Z",
-        "heartbeat_at": "2027-01-01T00:18:00.000Z",
-        "expires_at": "2027-01-01T01:48:00.000Z",
+        "heartbeat_at": "2027-01-01T00:22:00.000Z",
+        "expires_at": "2027-01-01T01:52:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 195
       },
       "completion": null,
       "progress": {
-        "summary": "Planner v5 adds a fail-closed focused execution path for isolated test/util Node test changes. The workflow replaces the full Node suite with the selected test files across Node 18/20/22/24 while retaining other impact-selected jobs. Verification is pending exact-head CI.",
+        "summary": "Planner v6 adds focused utility test execution and closes a fail-open Markdown path classification: only docs/ and recognized root documentation files qualify for docs-only selection; source-path Markdown now fails closed. Exact-head CI is pending.",
         "findings": [
           "19 planner regression tests and 4 replay-safety tests passed (23/23) on exact head 89e3ef62d4125cb6c5a119bd90c913d088ebb048.",
           "Four historical parent/head diffs replayed successfully against exact successful CI runs 53037867988, 53040353458, 53043003113 and 53043579969.",
@@ -454,7 +454,8 @@
           "Current branch head before this milestone was 170984bcb8b4950cc7f83f7177a0ac99567105a5; exact-head CI run 53047372488 completed successfully with the prior report-only/docs-types planner and full matrix.",
           "Focused execution eligibility is restricted to changed test/util *.test.cjs and *.test.mjs files with all resolved focused tests in the same path class.",
           "The focused job builds URLPattern, protobuf and GLTF prerequisites and runs selected test files on Node 18/20/22/24.",
-          "Mixed changes, source changes, unsupported test paths, unknown paths and planner errors retain the full matrix."
+          "Mixed changes, source changes, unsupported test paths, unknown paths and planner errors retain the full matrix.",
+          "Safety review found that a generic Markdown extension rule could classify a source-path README as documentation-only. Removed the extension-only shortcut from both path classification and selective eligibility; added a regression for src/util/README.md."
         ],
         "changed_paths": [
           "scripts/impact/plan-ci.cjs",
@@ -465,13 +466,13 @@
           "docs/TEST-RUN-LEDGER.md",
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "Planner tests and focused workflow have not yet executed on this milestone's exact head. Status NOT RUN pending exact-head CI.",
+        "verification": "The prior focused-planner tests passed 28/28 on 76a78296f0bd61b00183e802ee73f6d64f6a363d. The Markdown fail-closed regression is newly added and has not yet run. Exact-head CI for the latest changes is pending.",
         "remaining": [
-          "Verify planner unit tests and the focused Node matrix on exact-head CI.",
-          "Inspect generated prerequisites and test execution behavior across Node 18/20/22/24.",
+          "Verify the planner suite including the new Markdown regression on exact-head CI.",
+          "Confirm full CI fallback for the cumulative planner/workflow change.",
+          "A real focused-node execution is not exercised by this cumulative PR diff because the planner/CI files themselves require full validation; validate the focused-only path after the PR baseline is merged or via a separately controlled integration scenario.",
           "Replay historical utility-test-only diffs against exact full-CI baselines before broadening selective execution.",
-          "Integrate GRAPH-001 dependency evidence; unresolved/dynamic edges must retain broad fallback.",
-          "Consider additional isolated test classes only after their runner prerequisites and runtime boundaries are proven."
+          "Integrate GRAPH-001 dependency evidence; unresolved/dynamic edges must retain broad fallback."
         ]
       }
     },
