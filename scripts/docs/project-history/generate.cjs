@@ -75,6 +75,7 @@ function validateSnapshot(data) {
     if (!d.id || ids.has(d.id)) errors.push('Missing or duplicate decision ID: ' + d.id);
     ids.add(d.id);
     if (!d.title || !d.decision || !d.motivation || !d.evidence || !d.evidence.length) errors.push('Decision incomplete: ' + d.id);
+    for (const e of d.evidence || []) if (e.kind === 'commit') { if (!/^[0-9a-f]{40}$/i.test(e.ref || '')) errors.push('Invalid commit evidence SHA: ' + d.id); else if (!seen.has(e.ref)) errors.push('Commit evidence is not present in the captured archives: ' + d.id + ' ' + e.ref); }
     if (!data.decisions.status_vocabulary.includes(d.status)) errors.push('Invalid decision status: ' + d.id);
     if (!data.decisions.attribution_vocabulary.includes(d.attribution)) errors.push('Invalid attribution: ' + d.id);
   }
