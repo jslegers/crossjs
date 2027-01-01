@@ -179,7 +179,7 @@
       "id": "DATA-004",
       "title": "Audit null, missing, NaN and nullable-value semantics",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Trace null, undefined, NaN, masks, nullCount/missingCount, arithmetic, joins, sorting, aggregation, JSON and Arrow conversion.",
       "file_scope": [
@@ -201,15 +201,14 @@
         "Round-trip and negative tests cover supported interchange paths.",
         "Declarations expose nullable values without collapsing distinct states."
       ],
-      "lease": {
-        "session_id": "chatgpt-data004-20270101-1502",
-        "claimed_at": "2027-01-01T15:02:00.000Z",
-        "heartbeat_at": "2027-01-01T15:02:00.000Z",
-        "expires_at": "2027-01-01T16:32:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
+      "lease": null,
+      "completion": {
+        "commit_sha": "734fdb0fbd2f7de38c8bc50e29cc4dc143cd1854",
+        "verified_on": "451f89b2a4b4cee9b1337e183f42ca03a950d380",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53156246128",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53156246102",
+        "result": "DATA-004 null/missing/NaN audit first draft and behavior tests complete; full CI and API accuracy passed. The mixed-object JSON marker collision remains explicitly open for a versioned serialization design; Table CSV is documented as lossy."
       },
-      "completion": null,
       "owner": "ChatGPT",
       "progress": {
         "summary": "Completed source-backed null/missing/NaN behavior audit. Added ESM/CJS tests for distinct groupBy/distinct categories, nullish join-key behavior versus NaN keys, NaN aggregation, lossy Table CSV semantics, mixed primitive JSON round-trips, Series missing precedence and Series JSON preservation. Documented operation matrix, Arrow's missing-value rejection, CSV lossiness and the open marker-shaped mixed-object JSON collision.",
@@ -222,7 +221,7 @@
           "docs/DECISION-LOG.md",
           "docs/DECISION-LOG.json"
         ],
-        "verification": "Pending targeted tests and full CI."
+        "verification": "Passed CI run 53156246128 on PR merge commit 451f89b2a4b4cee9b1337e183f42ca03a950d380: full focused utility test suite including storage-column and series; generated source/docs and TypeScript contracts; full Node 18/20/22/24 tests and coverage; Chromium/Firefox/WebKit/Edge browser jobs; Node runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration. API accuracy run 53156246102 passed. Test-run ledger artifact test-run-ledger-53156246128-1 published."
       }
     },
     {

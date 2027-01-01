@@ -94,4 +94,4 @@ The public declarations retain nullable distinctions:
 - test/util/series.test.mjs: Series nullable arithmetic and JSON.
 - test/util/io-csv.test.mjs: generic CSV helper behavior, separate from Table's CSV projection.
 
-The draft adds ESM/CommonJS tests for distinct grouping/join behavior, NaN aggregation, lossy Table CSV behavior, mixed primitive JSON round-trips and Series missing/NaN JSON/arithmetic behavior. Full CI evidence will be recorded after verification.
+The draft adds ESM/CommonJS tests for distinct grouping/join behavior, NaN aggregation, lossy Table CSV behavior, mixed primitive JSON round-trips and Series missing/NaN JSON/arithmetic behavior. Full CI passed on PR merge commit 451f89b2a4b4cee9b1337e183f42ca03a950d380, including the complete focused utility suite, Node 18/20/22/24, generated docs and declarations, Chromium/Firefox/WebKit/Edge, Node runtime, Cloudflare Worker, Arrow JS, PyArrow and Transformers.js. API accuracy also passed.

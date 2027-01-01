@@ -2,7 +2,7 @@
   "schema_version": 1,
   "audit_id": "DATA-004",
   "title": "Null, missing and NaN semantics audit",
-  "status": "first-draft",
+  "status": "verified-first-draft",
   "branch": "dev/architecture-audit-quality",
   "pr": 196,
   "states": [
@@ -117,11 +117,44 @@
     }
   ],
   "verification": {
-    "status": "pending",
-    "tests": [
-      "node --test test/util/storage-column.test.mjs",
-      "node --test test/util/series.test.mjs"
+    "status": "passed",
+    "implementation_commit": "734fdb0fbd2f7de38c8bc50e29cc4dc143cd1854",
+    "verified_merge_commit": "451f89b2a4b4cee9b1337e183f42ca03a950d380",
+    "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53156246128",
+    "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53156246102",
+    "test_run_ledger_artifact": "test-run-ledger-53156246128-1",
+    "focused_tests": [
+      "test/util/storage-column.test.mjs",
+      "test/util/series.test.mjs",
+      "test/util/nd-array.test.mjs",
+      "test/util/primitives.test.mjs",
+      "test/util/ml-compute.test.mjs",
+      "test/util/ml-tensor.test.mjs",
+      "test/util/tensor.test.mjs",
+      "test/util/collections.test.mjs",
+      "test/util/foundation.test.mjs",
+      "test/util/traits.test.mjs",
+      "test/util/when.test.mjs",
+      "test/util/timing.test.mjs",
+      "test/util/lazy-aggregate.test.mjs",
+      "test/util/cache-timing-errors.test.mjs",
+      "test/util/cjs-entrypoints-coverage.test.mjs"
     ],
-    "full_ci": "pending"
+    "matrix": [
+      "Node 18",
+      "Node 20",
+      "Node 22",
+      "Node 24",
+      "Chromium",
+      "Firefox",
+      "WebKit",
+      "Edge",
+      "Apache Arrow JS",
+      "PyArrow",
+      "Transformers.js",
+      "Cloudflare Workers",
+      "Node runtime integration"
+    ],
+    "note": "The impact-aware plan selected the full focused utility test suite, including storage-column and series tests; all CI jobs passed."
   }
 }
