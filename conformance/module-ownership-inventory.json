@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "coverage-baseline-incomplete-classification",
-  "generatedAt": "2027-01-01T23:03:41.755Z",
+  "generatedAt": "2027-01-01T23:04:33.094Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "38a889437ccdf7fc644cfefeb6e3301ffe013bfb",
-  "sourceTreeSha": "2869a5d9caee2a58d8d5d4dd06ceebc8727e7942",
+  "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
+  "sourceTreeSha": "c3a1407f1fecd937bca40d041f3033b121f1ee50",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Every JS/TS and native implementation source is included in runtimeModules; documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1220,
@@ -28692,6 +28692,117 @@
       },
       "supportingArtifactsReclassified": 3,
       "limitations": "Canvas native wrappers and build helpers are separated from the first-party software Canvas subset; DOM, EventTarget, Web API installers and edge/Node adapters have explicit owners. Software Canvas and minimal DOM/Streams are deliberately partial compatibility subsets."
+    },
+    "ownershipCoverage": {
+      "runtimeModules": 1017,
+      "ownerAssigned": 1017,
+      "unresolved": 0,
+      "supportingArtifacts": 203,
+      "topDownBottomUpConflicts": 8,
+      "reconciledConflicts": 8
     }
-  }
+  },
+  "topDownBottomUpConflicts": [
+    {
+      "id": "node-prefix-vs-host-modules",
+      "topDownRule": "compat-node",
+      "scope": "src/node/",
+      "topDownOwner": "compat",
+      "bottomUpOwners": [
+        "compat",
+        "env",
+        "shared"
+      ],
+      "resolution": "Module-level source evidence overrides the provisional prefix rule: Node built-in passthroughs and native providers are env; portable Node API facades are compat; selected utility modules are shared. Keep compat-node as a fallback only for unreviewed future files.",
+      "status": "reconciled"
+    },
+    {
+      "id": "web-prefix-vs-provider-and-interop-modules",
+      "topDownRule": "compat-web",
+      "scope": "src/web/",
+      "topDownOwner": "compat",
+      "bottomUpOwners": [
+        "compat",
+        "env",
+        "interop",
+        "domain",
+        "foundation"
+      ],
+      "resolution": "Module-level evidence splits Web compatibility semantics, Node/edge providers, CJS/ESM interop bridges, RealDOM domain implementation and Web foundation aggregators. The prefix rule is not an authoritative owner for reviewed modules.",
+      "status": "reconciled"
+    },
+    {
+      "id": "legacy-util-mixed-root",
+      "topDownRule": "legacy-util-mixed",
+      "scope": "src/util/",
+      "topDownOwner": null,
+      "bottomUpOwners": [
+        "shared",
+        "foundation",
+        "domain",
+        "interop",
+        "env"
+      ],
+      "resolution": "Bottom-up module records now assign utility primitives, runtime foundation, ML/spatial semantics, I/O/protobuf interop and host providers individually. No single src/util owner is inferred.",
+      "status": "reconciled"
+    },
+    {
+      "id": "realdom-source-vs-web-facade",
+      "topDownRule": "compat-web",
+      "scope": "src/web/vendor/@webqit/",
+      "topDownOwner": "compat",
+      "bottomUpOwners": [
+        "domain",
+        "shared"
+      ],
+      "resolution": "RealDOM DOM semantics are domain; observer and util dependencies are shared. src/web/dom-realtime.js remains a separate interop adapter.",
+      "status": "reconciled"
+    },
+    {
+      "id": "webrtc-provider-vs-web-facade",
+      "topDownRule": "compat-web",
+      "scope": "src/web/webrtc/upstream/",
+      "topDownOwner": "compat",
+      "bottomUpOwners": [
+        "env"
+      ],
+      "resolution": "Pinned Node/libdatachannel implementation is an env provider; src/web/webrtc.js is the separate browser-native-first interop facade.",
+      "status": "reconciled"
+    },
+    {
+      "id": "canvas-software-vs-native-provider",
+      "topDownRule": "compat-web",
+      "scope": "src/web/canvas/",
+      "topDownOwner": "compat",
+      "bottomUpOwners": [
+        "compat",
+        "env"
+      ],
+      "resolution": "First-party software Canvas subset and color/PNG helpers are compat; node-canvas bindings and native addon loader are env; src/web/canvas.js selects providers.",
+      "status": "reconciled"
+    },
+    {
+      "id": "ml-domain-vs-tensor-upstream",
+      "topDownRule": "legacy-util-mixed",
+      "scope": "src/util/ml/",
+      "topDownOwner": null,
+      "bottomUpOwners": [
+        "domain",
+        "interop"
+      ],
+      "resolution": "CrossJS Tensor/compute/metrics facades are domain; selected TensorFlow.js tensor operations and their generated bundles are interop.",
+      "status": "reconciled"
+    },
+    {
+      "id": "protobufjs-and-gltf-interop",
+      "topDownRule": "legacy-util-mixed",
+      "scope": "src/util/protobufjs/ and src/util/io/gltf/",
+      "topDownOwner": null,
+      "bottomUpOwners": [
+        "interop"
+      ],
+      "resolution": "Protocol Buffers and glTF format readers/types are interop contracts; their upstream source and licenses remain explicitly recorded.",
+      "status": "reconciled"
+    }
+  ]
 }
