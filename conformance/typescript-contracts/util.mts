@@ -4,7 +4,7 @@ import {
   Option, Result, Variant, ByteSpan, BitSet, Range, Slice, Interval,
   checkedAdd, enumerate, zipIterables
 } from '../../types/util';
-import { createProjection, createTransformPipeline, geodeticToGeocentric } from '../../types/util-geodesy';
+import { createProjection, createTransformPipeline, TransformPipelineStepInput, geodeticToGeocentric } from '../../types/util-geodesy';
 import { Quadtree, RTree, PackedRTree } from '../../types/util-spatial';
 import { PersistentVirtualFS, normalizePath } from '../../types/runtime';
 
@@ -97,3 +97,15 @@ ArrayUtilities.sort(sortedRange, 0, 2, (x, y) => x - y);
 // @ts-expect-error object keys are not valid JavaScript property keys
 zipToObject([{}], 1);
 void [pairedNumber, pairedLetter, maybeLookupValue, generatedLookupValue, scalarLookupValue, arrayLikeIndex, arrayLikeLastIndex, arrayLikeContains, sameArrayLike];
+
+const customPipelineStep: TransformPipelineStepInput = {
+  name: 'custom',
+  forward: coordinate => coordinate.map(value => value + 1),
+  inverse: coordinate => coordinate.map(value => value - 1)
+};
+const customPipeline = createTransformPipeline([customPipelineStep]);
+// @ts-expect-error transform pipelines require at least one step
+createTransformPipeline([]);
+// @ts-expect-error each step must supply forward/project and inverse/unproject functions
+createTransformPipeline([{ name: 'incomplete' }]);
+void customPipeline;
