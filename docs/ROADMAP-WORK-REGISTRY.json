@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:15:07.841Z",
+  "updated_at": "2027-01-01T21:15:36.095Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1658,7 +1658,7 @@
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. The global discussion archive captures 112 repository issue comments; the curated five-PR set contains 97 comments. Submitted-review endpoints were checked for all 197 PRs; one inline review comment, one submitted review and one review thread were found on PR #120. Commit provenance maps 21 exact source commits across 13 of 16 curated decisions. Documentation ownership inventory covers 207 artifacts (190 owned, 17 policy-excluded, zero unowned); generated dist output is excluded from authored-document discovery. RAPIDS and Peculiar Ventures research publications are registered under dedicated compatibility/research ownership entries.",
+        "summary": "Machine-first historical research architecture and four generated publications are in place. The main baseline (4,328 commits) is preserved; the development delta is a 353-commit checkpoint pinned to immutable tip d700c3f233664a128ec2f071ebd5c54f1aa9367d, with explicit pagination, baseline-boundary, unique-SHA and first-parent verification. Current refs snapshot: two branches, zero tags and zero releases. The global discussion archive captures 112 repository issue comments; the curated five-PR set contains 97 comments. Submitted-review endpoints were checked for all 197 PRs; one inline review comment, one submitted review and one review thread were found on PR #120. Commit provenance maps 21 exact source commits across 13 of 16 curated decisions. Documentation ownership inventory covers 215 artifacts (200 owned, 15 policy-excluded, zero unowned); generated dist output is excluded from authored-document discovery. RAPIDS and Peculiar Ventures research publications are registered under dedicated compatibility/research ownership entries.",
         "changed_paths": [
           "README.md",
           "docs/RESEARCH-INDEX.md",
@@ -1813,7 +1813,7 @@
           "package.json",
           "scripts/audit-public-api.cjs"
         ],
-        "verification": "The public compatibility-target and ecosystem-landscape tests passed in Documentation architecture integrity workflow run 53198992467 on exact head 70cff0a80c1e93ce201ea513f7324938d1b9beff. The package-content audit found 1,599 package files and no removed adapter-specific documentation paths. Documentation inventory check passed with 214 candidates, 199 owned, 15 explicitly excluded and 0 unowned. API accuracy verification of the public API audit script is pending on the subsequent exact head."
+        "verification": "The public compatibility-target and ecosystem-landscape tests passed in Documentation architecture integrity workflow run 53198992467 on exact head 70cff0a80c1e93ce201ea513f7324938d1b9beff. The package-content audit found 1,599 package files and no removed adapter-specific documentation paths. Documentation inventory check passed with 215 candidates, 200 owned, 15 explicitly excluded and 0 unowned. API accuracy verification of the public API audit script is pending on the subsequent exact head."
       },
       "completion": {
         "commit_sha": "8d9e8d1bcd1f0415d64510d538deec8ca20df92b",
@@ -2516,8 +2516,8 @@
       },
       "completion": {
         "completed_at": "2027-01-01T21:15:07.841Z",
-        "commit_sha": "2cd97131cf51701dbaf43364cee2260d05ab3f5a",
-        "verified_on": "d5cac2e4a6f7a3d8d0dcebe5c2c7d4a",
+        "commit_sha": "d5cac19fd899ba5896e4003236b37ce898da8d21",
+        "verified_on": "d5cac19fd899ba5896e4003236b37ce898da8d21",
         "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53199952748",
         "result": "Public adapter documentation and metadata boundary is enforced. Documentation inventory, package dry-run, compatibility-target tests, public API generation and traceability checks passed; internal adapter implementation remains unchanged."
       }
