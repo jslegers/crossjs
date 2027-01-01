@@ -163,9 +163,20 @@ function writeReport(root = path.resolve(__dirname, '../..')) {
 function checkReport(root = path.resolve(__dirname, '../..')) {
   const output = path.join(root, REPORT_PATH);
   if (!fs.existsSync(output)) return { valid: false, reason: 'missing' };
-  return fs.readFileSync(output, 'utf8') === reportText(root)
-    ? { valid: true }
-    : { valid: false, reason: 'stale' };
+  const actual = fs.readFileSync(output, 'utf8');
+  const expected = reportText(root);
+  if (actual === expected) return { valid: true };
+  let firstDifference = 0;
+  while (firstDifference < actual.length && firstDifference < expected.length && actual[firstDifference] === expected[firstDifference]) firstDifference += 1;
+  return {
+    valid: false,
+    reason: 'stale',
+    firstDifference,
+    actualLength: actual.length,
+    expectedLength: expected.length,
+    actualExcerpt: actual.slice(Math.max(0, firstDifference - 80), firstDifference + 160),
+    expectedExcerpt: expected.slice(Math.max(0, firstDifference - 80), firstDifference + 160)
+  };
 }
 
 if (require.main === module) {
@@ -179,6 +190,7 @@ if (require.main === module) {
     const result = checkReport(root);
     if (!result.valid) {
       process.stderr.write('Generated dependency provenance report is ' + result.reason + ': ' + REPORT_PATH + '\n');
+      if (result.firstDifference !== undefined) process.stderr.write(JSON.stringify(result, null, 2) + '\n');
       process.exitCode = 1;
     } else if (report.structuralErrors.length) {
       process.stderr.write(report.structuralErrors.join('\n') + '\n');
