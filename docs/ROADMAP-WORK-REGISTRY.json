@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:25:00.000Z",
+  "updated_at": "2027-01-01T21:15:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2249,6 +2249,37 @@
         ],
         "verification": "Documentation and roadmap registration only; implementation evidence pending."
       }
+    },
+    {
+      "id": "PHYS-001",
+      "title": "Define physics domain architecture and engine conformance baseline",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009"
+      ],
+      "scope": "Define CrossJS physics as a first-class domain and specify portable contracts for physical quantities, units, coordinate frames, simulation clocks, state, forces/fields, integration, constraints, collision/contact and solver capabilities. Assess Matter.js and pSEngine as distinct reference targets; establish deterministic pure-JS conformance baselines and GIS/visualization integration.",
+      "file_scope": [
+        "docs/PHYSICS-ARCHITECTURE-RESEARCH.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/CORE-ARCHITECTURE.md",
+        "conformance/compatibility-targets.json",
+        "conformance/architecture-migration-plan.json",
+        "conformance/physics/**",
+        "test/physics/**"
+      ],
+      "acceptance": [
+        "Physics is represented as an independent L3 domain, not nested under GIS or visualization.",
+        "Contracts distinguish physical units/dimensions, spatial reference frames, simulation time and wall-clock time.",
+        "Rigid-body mechanics, particle/field models, numerical ODE integration and future continuum/fluid models are scoped separately.",
+        "Rendering, scheduling, input, host providers and execution backends are adapters/providers, not physics semantics.",
+        "Matter.js behavior profile is bounded to 2D rigid-body mechanics; pSEngine is reference-only pending license and maintenance review.",
+        "Pure-JS baseline and numerical/determinism/error fixtures are specified before optional accelerators.",
+        "Cross-domain GIS/visualization examples compose without dependency cycles or semantic duplication."
+      ],
+      "lease": null
     }
   ]
 }
