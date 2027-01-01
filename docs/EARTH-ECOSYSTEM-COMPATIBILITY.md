@@ -60,6 +60,13 @@ Priority 3 work remains eligible for a later optional adapter or integration pac
 
 The same data-source contract should be usable with a local file, in-memory source, browser request, Node.js transport, desktop host or remote service where the environment supplies the relevant provider. Core contracts must not assume a browser window, DOM, WebGL, WebGPU, Node filesystem APIs or a particular server runtime.
 
+
+## Standards versus product-specific protocols
+
+Prefer standards-based compatibility profiles for shared interchange: OGC 3D Tiles, I3S, WMS, WFS, WCS, WMTS, CSW, GeoPackage and other independently specified formats/protocols. Keep protocol details in adapters; core contracts expose normalized feature, raster, imagery, elevation, tile, scene-tile and catalogue semantics.
+
+LuciadFusion also documents product-specific delivery protocols and formats, including LTS, HSPC, ECWP and panoramic services. These are optional adapter candidates only. Their presence does not justify adding product-specific protocol concepts to Earth core. Before prioritizing one, verify whether it unlocks a reusable capability or meaningful interoperability with the other ecosystems, and record its format/protocol provenance and independent test evidence.
+
 ## Compatibility evidence method
 
 For each candidate capability, keep these stages separate:
