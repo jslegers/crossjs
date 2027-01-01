@@ -36,6 +36,22 @@ test('confirmed Undici loader remains a visible production-boundary finding', ()
   assert.equal(report.summary.undiciManifestMismatch, true);
 });
 
+test('RealDOM vendor loader is tracked as a runtime dependency but lacks a provenance record', () => {
+  const report = buildReport(root);
+  const realdom = report.runtime.vendorNodeModulesReferences.find(reference =>
+    reference.path === 'src/web/dom-realtime.js'
+  );
+  assert.ok(realdom);
+  assert.equal(realdom.targetExists, true);
+  assert.equal(realdom.packageName, '@webqit/realdom');
+  assert.equal(realdom.manifestRecordPresent, false);
+  assert.equal(realdom.installedPackageVersion, '2.1.40');
+  assert.equal(realdom.lockVersion, '2.1.40');
+  assert.equal(realdom.packageLicense, 'MIT');
+  assert.equal(report.summary.unregisteredVendorRuntimeReferences, 1);
+  assert.deepEqual(report.runtime.unregisteredVendorReferences.map(reference => reference.packageName), ['@webqit/realdom']);
+});
+
 test('already-internalized peer declarations are flagged for review, not silently removed', () => {
   const report = buildReport(root);
   const candidates = report.peerDependencies.filter(item => item.internalizedCandidate);
