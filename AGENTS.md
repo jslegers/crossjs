@@ -12,7 +12,7 @@ Work AI-first: inspect, plan, implement, test, self-correct, and report. Do not 
 
 ## Mandatory repository workflow
 
-- Read `CONTRIBUTING.md` and `docs/AI-DEVELOPMENT.md` before making changes.
+- Read `CONTRIBUTING.md`, `docs/AI-DEVELOPMENT.md` and `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` before roadmap or compatibility work.
 - Use only the active shared development branch and its single open PR into `main`. The current lane is `dev/architecture-audit-quality` / PR #195. Never create a feature branch, worktree branch, fork PR, or competing PR for normal work.
 - Inspect the current branch, PR, working tree, recent commits, and relevant files before editing. Preserve all unrelated and in-progress changes.
 - Coordinate overlapping work on the shared branch. Make focused, logically grouped commits with descriptive messages.
@@ -111,7 +111,7 @@ Keep the report concise and evidence-based.
 
 ## Multi-agent roadmap coordination
 
-- Before starting roadmap implementation, read `docs/ROADMAP-WORKFLOW.md` and `docs/ROADMAP-WORK-REGISTRY.json`.
+- Before starting roadmap implementation, read `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md`, `docs/ROADMAP-WORKFLOW.md` and `docs/ROADMAP-WORK-REGISTRY.json`.
 - Claim exactly one available work item in the registry before editing. The registry claim is valid only after the GitHub update succeeds using the latest fetched blob SHA.
 - Respect dependencies, file scopes, lease expiry and heartbeat rules. A stale claim must be checked against recent commits and the current PR diff before being reclaimed.
 - Keep parallel implementation scopes disjoint. If a scope expands or overlaps another claim, stop and coordinate before editing.
@@ -122,3 +122,10 @@ Keep the report concise and evidence-based.
 ## Autonomy policy
 
 Before selecting or expanding work, read `.github/ai-development-policy.json` and follow its `autonomy` section. The current operating level is L2 (proactive), with bounded scope, low risk tolerance and strict evidence requirements. Routine dependency-ready work may be selected and completed without repeated maintainer prompts. The explicit approval gates in the policy always apply; the autonomy level does not grant permissions or authorize merges, releases, deployments, breaking API changes, security-policy changes or repository administration. Review autonomy calibration at each milestone; recommend changes, but do not silently increase permissions or thresholds.
+
+## Ecosystem compatibility strategy
+
+- Treat selected upstream libraries as specifications of public, observable APIs and behavior. Reproduce the declared interfaces and semantics; do not copy private properties, internal classes, data structures, memory layouts or algorithms merely to imitate upstream internals.
+- Independently design CrossJS internals for performance, interoperability, portability, composability and maintainability. Compatibility constraints apply at the public boundary, not to private implementation choices.
+- Keep compatibility surfaces, CrossJS-native APIs and CrossJS extensions distinguishable. A claimed optimization must preserve the observable contract or be exposed as an explicit extension/option.
+- Follow `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` for target research, compatibility profiles, representation evaluation, 1.0.0 scope and audits.
