@@ -27,9 +27,15 @@ function deriveRelease(policy, roadmap) {
   const incompleteByPriority = Object.fromEntries([...priorities].map(priority => [
     priority, incomplete.filter(item => item.priority === priority).map(item => item.id).sort()
   ]));
+  const gates = policy.maturity_gates || {};
+  const gateReady = name => {
+    const required = gates[name] && gates[name].requires_all_priorities_done;
+    if (!Array.isArray(required)) throw new Error('Missing priority gate configuration: ' + name);
+    return required.every(priority => priorities.has(priority) && incompleteByPriority[priority].length === 0);
+  };
   let status;
-  if (['P0', 'P1'].some(priority => incompleteByPriority[priority].length)) status = 'experimental';
-  else if (incompleteByPriority.P2.length) status = 'alpha';
+  if (!gateReady('experimental')) status = 'experimental';
+  else if (!gateReady('alpha')) status = 'alpha';
   else status = 'beta';
 
   const rcGate = policy.maturity_gates && policy.maturity_gates['release-candidate'];
@@ -62,7 +68,7 @@ function renderReadme(release) {
   const labels = { experimental: 'Experimental', alpha: 'Alpha', beta: 'Beta', 'release-candidate': 'Release candidate', stable: 'Stable' };
   const label = labels[release.status];
   if (!label) throw new Error('Unsupported release status: ' + release.status);
-  return [START, '> **' + label + ' · \`' + release.version + '\`**', '>',
+  return [START, '> **' + label + ' · ' + String.fromCharCode(96) + release.version + String.fromCharCode(96) + '**', '>',
     '> Release maturity is derived from the [roadmap work registry](docs/ROADMAP-WORK-REGISTRY.json) using the [release policy](conformance/release-policy.json).',
     END].join('\n');
 }
