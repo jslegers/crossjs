@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - "conformance/documentation-registry.json"
+      - "conformance/compatibility-targets.json"
+      - "conformance/ecosystem-landscape.json"
+      - "test/scripts/compatibility-targets.test.cjs"
       - "conformance/documentation-inventory.json"
       - "scripts/docs/generate-documentation-architecture.cjs"
       - "scripts/docs/documentation-inventory.cjs"
@@ -43,5 +46,5 @@ jobs:
         run: node scripts/docs/generate-documentation-architecture.cjs --check
       - name: Verify repository-wide documentation inventory
         run: node scripts/docs/documentation-inventory.cjs --check
-      - name: Run documentation governance tests
-        run: node --test test/scripts/documentation-architecture.test.cjs test/scripts/documentation-inventory.test.cjs
+      - name: Run documentation and compatibility-target governance tests
+        run: node --test test/scripts/documentation-architecture.test.cjs test/scripts/documentation-inventory.test.cjs test/scripts/compatibility-targets.test.cjs
