@@ -161,6 +161,9 @@
   "artifacts": {
     "humanReadable": "docs/EARTH-PORT-ARCHITECTURE.md",
     "typescriptDraft": "conformance/earth/typescript-contracts.d.ts",
-    "roadmap": "docs/EARTH-ROADMAP.md"
+    "roadmap": "docs/EARTH-ROADMAP.md",
+    "discretizationContracts": "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
+    "discretizationTypescript": "conformance/earth/discretization-contracts.d.ts",
+    "discretizationDecisions": "conformance/earth/discretization-decisions.json"
   }
 }
