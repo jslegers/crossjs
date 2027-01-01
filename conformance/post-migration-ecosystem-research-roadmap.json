@@ -118,7 +118,8 @@
         "evaluation",
         "serving",
         "Spaces/Gradio",
-        "CI/docs/security/provenance"
+        "CI/docs/security/provenance",
+        "transformers-mic executable model integration contracts, pinned fixtures and reviewed expectations"
       ]
     }
   ],
