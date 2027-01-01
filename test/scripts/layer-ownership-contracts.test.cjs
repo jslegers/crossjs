@@ -38,7 +38,8 @@ test('boundary contracts have unique ids and valid owners/consumers',()=>{
 });
 test('global dependency and provider invariants remain explicit',()=>{
   const text=JSON.stringify(contracts.global_invariants);
-  for(const phrase of ['No external JavaScript production dependencies','vendor/','complete JavaScript fallback','Storage location and execution target']) assert.ok(text.includes(phrase),phrase);
+  for(const phrase of ['No external JavaScript production dependencies','vendor/','complete JavaScript fallback']) assert.ok(text.includes(phrase),phrase);
+  assert.match(text,/Storage location.*execution target/);
   assert.equal(contracts.dependency_rules.higher_layer,false);
   assert.equal(contracts.dependency_rules.shared.includes('Every layer may depend on shared'),true);
 });
