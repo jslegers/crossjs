@@ -53,6 +53,13 @@ test('rejects incomplete or inconsistent current repository ref inventories', ()
   assert.ok(result.errors.some((e) => e.includes('Duplicate repository branch name')));
 });
 
+test('rejects decision commit evidence that is not present in the captured commit archives', () => {
+  const data = fixture();
+  data.decisions.records[0].evidence.push({ kind: 'commit', ref: 'f'.repeat(40), detail: 'not captured' });
+  const result = validateSnapshot(data);
+  assert.ok(result.errors.some((e) => e.includes('Commit evidence is not present in the captured archives')));
+});
+
 test('rejects duplicate or mismatched repository discussion comment archives', () => {
   const data = fixture();
   data.discussionCommentsArchive.issue_comments.push({ id: 1 }, { id: 1 });
