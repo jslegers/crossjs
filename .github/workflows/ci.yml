@@ -229,7 +229,7 @@ jobs:
           const { spawnSync } = require('node:child_process');
           const files = JSON.parse(process.env.FOCUSED_TESTS_JSON || '[]');
           if (!Array.isArray(files) || files.length === 0 ||
-              files.some(file => !/^test\/util\/.+\.test\.(?:cjs|mjs)$/.test(file) || !fs.existsSync(file))) {
+              files.some(file => !/^test\/util\/[^/]+\.test\.(?:cjs|mjs)$/.test(file) || !fs.existsSync(file))) {
             throw new Error('Focused test plan is empty, malformed, unsupported or references a missing file.');
           }
           const result = spawnSync(process.execPath, ['scripts/run-util-tests.cjs', ...files], { stdio: 'inherit' });
