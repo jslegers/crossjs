@@ -924,6 +924,53 @@
           ]
         }
       ]
+    },
+    {
+      "id": "MID-006",
+      "question": "How should the mixed src/util/array.cjs module split generic helpers, ECMAScript Array proposal algorithms and numerical/statistical/XY operations while preserving the public util/array subpath?",
+      "evidence": [
+        "SCI-001",
+        "ARCH-MIG-002"
+      ],
+      "candidate_resolution": "Move pure generic array/iterable helpers to shared, ECMAScript Array proposal algorithms to compat, and numerical/statistical/XY helpers to domain; preserve the current public util/array subpath as a facade/barrel.",
+      "alternatives": [
+        {
+          "id": "A",
+          "proposal": "Keep the entire module in shared.",
+          "advantages": [
+            "One reusable implementation for generic and compatibility consumers.",
+            "Minimal initial file movement."
+          ],
+          "tradeoffs": [
+            "Shared would contain statistical and XY domain semantics.",
+            "Compat would inherit a broad mixed dependency."
+          ]
+        },
+        {
+          "id": "B",
+          "proposal": "Keep the entire module in domain.",
+          "advantages": [
+            "Numerical/statistical helpers stay near domain operations.",
+            "No split required initially."
+          ],
+          "tradeoffs": [
+            "ECMAScript compatibility installers would depend upward on domain.",
+            "Generic array helpers would be unavailable as a clean layerless utility surface."
+          ]
+        },
+        {
+          "id": "C",
+          "proposal": "Split shared, compat and domain implementations behind the existing public subpath.",
+          "advantages": [
+            "Matches actual responsibility boundaries.",
+            "Compat can reuse pure shared algorithms without importing domain code.",
+            "Numerical/statistical behavior remains in domain."
+          ],
+          "tradeoffs": [
+            "Requires careful export and declaration preservation and may temporarily add a facade module."
+          ]
+        }
+      ]
     }
   ],
   "maturity_states": [
