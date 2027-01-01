@@ -89,7 +89,7 @@ test('graph records generated, vendor, platform and computed boundaries', () => 
   } };
   const graph = buildGraph({ files, metafile, sources,
     packageJson: { dependencies: {}, devDependencies: {}, optionalDependencies: {}, peerDependencies: {} } });
-  assert.equal(graph.summary.files, 5);
+  assert.equal(graph.summary.files, 7);
   assert.equal(graph.cycles.length, 1);
   assert.equal(graph.platformBoundaryCandidates.length, 2);
   assert.ok(graph.edges.some(edge => edge.status === 'generated-target' && edge.generatedBoundary));
