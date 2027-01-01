@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 220,
-  "owned_count": 205,
+  "candidate_count": 223,
+  "owned_count": 208,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -17,7 +17,8 @@
     {
       "path": ".github/prompts/ci-failure-diagnosis.prompt.yml",
       "owners": [
-        "DOC-AI-GUIDANCE-001"
+        "DOC-AI-GUIDANCE-001",
+        "DOC-REPOSITORY-GOV-001"
       ],
       "disposition": "owned"
     },
@@ -38,6 +39,14 @@
     },
     {
       "path": ".github/workflows/architecture-audit.yml",
+      "owners": [
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/ci-failure-queue.yml",
       "owners": [
         "DOC-TESTEVIDENCE-001",
         "DOC-REPOSITORY-GOV-001"
@@ -196,6 +205,14 @@
       "path": "conformance/ci/dependency-complete-gate-policy.json",
       "owners": [
         "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/ci/failure-queue.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-REPOSITORY-GOV-001"
       ],
       "disposition": "owned"
     },
@@ -589,6 +606,13 @@
       "path": "conformance/web-platform-inventory.json",
       "owners": [
         "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+      "owners": [
+        "DOC-REPOSITORY-GOV-001"
       ],
       "disposition": "owned"
     },
@@ -1066,6 +1090,7 @@
       "owners": [
         "DOC-ROADMAP-001",
         "DOC-ROADMAP-GUIDANCE-001",
+        "DOC-REPOSITORY-GOV-001",
         "DOC-PHYS-001",
         "DOC-MIGRATION-STATUS-001"
       ],
