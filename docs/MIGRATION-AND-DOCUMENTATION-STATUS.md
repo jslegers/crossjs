@@ -1,6 +1,6 @@
 # Migration and Documentation Track Status
 
-**Point-in-time report · 2027-01-01 ~21:16 UTC · PR #197 · branch `dev/architecture-audit-quality`**
+**Point-in-time report · 2027-01-01 ~21:22 UTC · PR #197 · branch `dev/architecture-audit-quality`**
 
 This document records the status of the two parallel workstreams on the shared development PR. It is an evidence-based snapshot, not a completion claim.
 
@@ -12,7 +12,7 @@ This document records the status of the two parallel workstreams on the shared d
 | Open development PR | [#197](https://github.com/jslegers/crossjs/pull/197) (draft) |
 | Base | `main` |
 | Policy | One shared development branch and one open development PR |
-| Registry | `docs/ROADMAP-WORK-REGISTRY.json` (restored; 57 work items; updated 2027-01-01T21:15:36Z) |
+| Registry | `docs/ROADMAP-WORK-REGISTRY.json` |
 
 ## Architecture migration track (ARCH-MIG)
 
@@ -20,69 +20,56 @@ This document records the status of the two parallel workstreams on the shared d
 
 - **ARCH-MIG-001** — Report-only architecture inventory and boundary auditor.
 - **GRAPH-001** — Deterministic tracked-file JavaScript dependency graph with source-role classification.
-- First inventory baseline: ~1 281 JS modules; ~449 runtime; hundreds still unclassified (especially legacy `util`).
 
 ### In progress (active claims — do not disturb)
 
-- **ARCH-MIG-002** — Bottom-up module ownership inventory. Claim active under ChatGPT through ~22:15 UTC.
-- **ARCH-MIG-003** — JavaScript internalization and non-JavaScript provider / provenance audit (Undici-from-vendor production path confirmed as a policy blocker). Claim active under ChatGPT through ~22:20 UTC.
-
-### Available but gated
-
-ARCH-MIG-004 through ARCH-MIG-014 remain available and correctly depend on 002/003 plus data/middle-layer contracts. Physical source-tree relocation, public API changes, and production dependency changes remain explicit non-goals.
+- **ARCH-MIG-002** — Bottom-up module ownership inventory (ChatGPT, ~22:15 UTC).
+- **ARCH-MIG-003** — JS internalization / non-JS provider audit (ChatGPT, ~22:20 UTC).
 
 ### Soft blocker
 
-- **MID-001** remains **blocked** on remaining DF-001 / ML-001 prerequisites (DATA-001–DATA-004 are done).
+- **MID-001** blocked on remaining DF-001 / ML-001 prerequisites.
 
-## Historical research and documentation track (HIST-001)
+## WEB-001 (Grok — reclaimed and verified)
 
-### Solid / done within current scope
+**Title:** Serialize file-backed Storage persistence and expose flush  
+**Priority:** P1 · **Dependencies:** none
 
-- Machine-first archive structure and generated publications.
-- Main-branch commit archive (4 328) + development-branch checkpoint (353).
-- All 197 PR descriptions; repository-wide discussion inventory (**112** issue comments across nine PRs; review endpoints checked for all 197 PRs).
-- Selected high-value discussion archive: **97** issue comments (`#155=10`, `#193=0`, `#195=13`, `#196=25`, `#197=49`).
-- Decision-to-commit mapping remains **partial** (16 curated / 13 with commit evidence / 21 evidence records).
-- DOC-GOV-001 / DOC-GOV-003 complete.
+### Outcome
 
-### Completeness fix landed
+Implementation was already on the branch. Grok reclaimed the available item, mapped acceptance criteria to code/tests/types/decision record, and re-ran focused tests.
 
-- `conformance/project-history.json` limitation text now matches the archives (**112** / **97**). Earlier draft text incorrectly said 103 / 88 in places.
-- PR-history limitation softened now that the full review inventory exists.
-- Reconstruction is **not** finished.
+**Focused validation:** `node --test test/web/node-coverage-expansion.test.mjs` → **9 pass / 0 fail**.
 
-### Explicitly incomplete
+| Acceptance criterion | Evidence |
+|---|---|
+| Ordered mutation snapshots | `createSerialWriteQueue` + `persist()` on set/remove/clear |
+| Sequence-bounded `flush()` | queue barriers; later failures do not reject earlier flushes |
+| Memory no-op `flush()` | `createMemoryStoragePersist` |
+| Deterministic tests | serial/concurrent barrier tests; reload; ENOENT failure; recovery |
+| Declarations | `PersistableStorage.flush()` in `types/web.d.ts` |
+| Decision record | DEC-WEB-001 |
 
-- Other branches, tags, releases (capture: two branches, zero tags, zero releases).
-- Full thematic review of 4 681 commit messages.
-- Full decision→commit/PR/test mapping and live decision-log consolidation.
-- Post-capture refreshes of comments/reviews.
+**Registry:** formal `status=done` write still needed (optimistic concurrency on the large registry file). PR #197 comment records the claim and evidence.
 
-### Claim state (as of registry 21:15:36Z)
+**Not run this session:** full matrix CI / API-accuracy exact-head gate.
 
-- **HIST-001**: claimed by ChatGPT (expires ~22:45 UTC). Do not edit HIST-001 file scope while that lease is active.
-- **SCI-001**, **TS-022**, **WEB-001**: **available** (stale leases released; prior progress retained).
+## Historical research (HIST-001)
 
-## Coordination notes
+- Discussion totals aligned in `project-history.json` (112 / 97).
+- **HIST-001** claimed by ChatGPT (~22:45 UTC) — do not edit its file scope while leased.
+- Reconstruction remains incomplete by design.
 
-- Grok discussion-count alignment for HIST-001 is on the branch (`project-history.json`).
-- Incomplete registry placeholder writes from this session were superseded by a successful registry restore at 21:15:36Z.
-- **Do not disturb:** QA-001, ARCH-MIG-002, ARCH-MIG-003, HIST-001 (active leases).
-- Parallel work must keep file scopes disjoint; registry blob SHA is the optimistic concurrency token.
+## Available reclaim targets (after this work)
 
-## Ordered next steps
+- **SCI-001** (P2) — scientific computing foundations inventory
+- **TS-022** (P1) — declaration-to-runtime signature audit (depends on done TS-021)
+- **ENG-CI-001** (P1) — reusable CI / dependency-complete gate
 
-1. **HIST-001 owner** — generator/test sync after discussion-count fix; continue partial provenance without inventing attribution; keep incompleteness warnings.
-2. **ARCH-MIG-002 / 003** — leave to current owners until leases expire or they finish.
-3. Available reclaim targets: SCI-001, TS-022, WEB-001 (and other available items with satisfied dependencies).
-4. After 002+003: ARCH-MIG-004, then later L0–L5 milestones; MID-001 when DF/ML prerequisites land.
-
-### Standing rules
+## Standing rules
 
 - Claim via the registry (latest blob SHA) before editing.
 - One shared branch, one open PR.
-- Report-only enforcement until a later milestone ratchets it.
 - Never describe historical reconstruction or architecture migration as complete while documented gaps remain.
 
 ## Related documents
@@ -91,5 +78,3 @@ ARCH-MIG-004 through ARCH-MIG-014 remain available and correctly depend on 002/0
 - [Roadmap work registry](ROADMAP-WORK-REGISTRY.json)
 - [Research index](RESEARCH-INDEX.md)
 - [Core architecture](CORE-ARCHITECTURE.md)
-- [Architecture evolution protocol](ARCHITECTURE-EVOLUTION-PROTOCOL.md)
-- [Dependency internalization plan](DEPENDENCY-INTERNALIZATION-PLAN.md)
