@@ -65,7 +65,7 @@ export interface EarthRasterBand {
 }
 export interface EarthRasterGridDefinition {
   readonly width: number; readonly height: number; readonly crs: EarthCRSDefinition;
-  /** Affine coefficients [a,b,c,d,e,f]: x=a*column+b*row+c; y=d*column+e*row+f. Input uses pixel-corner coordinates. */
+  /** Affine coefficients [a,b,c,d,e,f]: ordinate0=a*column+b*row+c; ordinate1=d*column+e*row+f. Input uses pixel-corner coordinates. */
   readonly pixelToCoordinate: readonly [number, number, number, number, number, number];
   readonly bands: readonly EarthRasterBand[]; readonly pixelInterpretation: 'area' | 'point';
 }
@@ -102,6 +102,7 @@ export interface EarthElevationSource {
 }
 
 export interface EarthTileMatrix {
+  /** Origin ordinates follow the matrix-set CRS axis order. */
   readonly id: string; readonly scaleDenominator: number; readonly cellSize: number; readonly cellSizeUnit: EarthUnitId;
   readonly tileWidth: number; readonly tileHeight: number;
   readonly matrixWidth: number; readonly matrixHeight: number;
@@ -195,7 +196,7 @@ export interface EarthPointCloudQuery {
   readonly signal?: AbortSignal;
 }
 export interface EarthPointCloudChunk {
-  /** Positions contain exactly pointCount triples; each named attribute contains pointCount items. */
+  /** Positions contain exactly pointCount triples in the declared CRS axis order; each named attribute contains pointCount items. */
   readonly pointCount: number;
   readonly positions: Float32Array | Float64Array;
   /** Attribute buffers contain pointCount records and do not duplicate positions. */
