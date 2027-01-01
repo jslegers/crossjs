@@ -504,3 +504,65 @@ This sample also identified implementation correctness and declaration mismatche
 5. **The GPU backend selector is not yet a stable cross-layer contract.** Its current public API should be compared with ComputeRegistry, operation specs, memory-domain semantics, provider capabilities and failure behavior before any move into foundation or env.
 
 No runtime source, public exports, dependency metadata, declarations or native binaries were changed in this inventory pass.
+
+
+## Ecosystem scope expansion: RAPIDS.ai Node and pvtsutils
+
+Two additional external targets have been added to `conformance/compatibility-targets.json` and `conformance/interoperability-ecosystems.json`. These are ecosystem/behavioral profiles, not commitments to import their full implementation or make their dependencies mandatory.
+
+### RAPIDS.ai Node (`rapidsai/node`)
+
+**Scope role:** broad ecosystem-level GPU data science, analytics and geospatial interoperability target.
+
+The repository README describes `node-rapids` as Node.js native addons for NVIDIA RAPIDS on Linux and WSL2. Its principal packages are:
+
+- `@rapidsai/rmm`: GPU memory management and resource ownership.
+- `@rapidsai/cudf`: GPU DataFrame/columnar operations.
+- `@rapidsai/cuml`: GPU machine learning.
+- `@rapidsai/cugraph`: GPU graph analytics.
+- `@rapidsai/cuspatial`: GPU geospatial operations.
+- Supporting `@rapidsai/cuda`, `@rapidsai/glfw`, `@rapidsai/webgl` and deck.gl demos.
+
+**Overlap with CrossJS:** arrays and columnar/table semantics, memory/storage ownership, numerical and ML workflows, graph operations, geometry/geospatial processing, GPU execution, device memory and visualization. This is a valuable end-to-end ecosystem target because it exercises several CrossJS domains together rather than one isolated API.
+
+**Implementation and reuse boundary:**
+
+- The repository is TypeScript/JavaScript at its public binding layer, but its central implementations are C++/CUDA native addons using Node-API. It is not a pure-JavaScript GPU implementation.
+- The root repository is a private monorepo; its README says pre-packaged builds are currently distributed through public Docker images because native dependency distribution is complex.
+- The root repository declares Apache-2.0. Preserve notices and verify each module/subtree's license and provenance independently before porting.
+- Selective reuse of TypeScript/JavaScript binding, API-shaping, orchestration, tests, and examples is plausible after dependency and provenance review. C++/CUDA code is a native-provider/reference candidate, not something to describe as directly portable JS.
+- `BINDINGS.md` is an explicit coverage matrix and shows that only a subset of upstream cuDF methods is currently bound. Treat that matrix and a pinned source revision as the target surface; do not infer full cuDF/cuML/cuGraph/cuSpatial parity.
+- Keep NVIDIA CUDA/RAPIDS optional and isolated in `env`. CrossJS's own array/table/geometry semantics, device/memory contracts and provider-independent operation meanings remain owned by their respective layers. A RAPIDS adapter must not make CUDA a mandatory runtime or redefine those semantics.
+
+**Version baseline:** repository package metadata reports `node-rapids 26.4.0` and RAPIDS `26.04.00`; pin the exact repository commit, CUDA/driver/toolkit versions, supported GPU architectures and OS matrix before conformance work.
+
+### Peculiar Ventures utilities (`PeculiarVentures/pvtsutils`)
+
+**Scope role:** focused cross-cutting primitive/API compatibility and selective source-reuse target.
+
+The repository has evolved from the `pvtsutils` name to the `@peculiar/utils` package (reviewed package version `4.2.0`). Its current modular API covers:
+
+- Byte-sequence search, comparison, concatenation and slicing.
+- Base64, base64url, hex, UTF-8, UTF-16 and binary encodings.
+- Signed and unsigned integer byte codecs, including BigInt-safe decoding.
+- A converter registry with encode/decode/transcode workflows.
+- Generic PEM formatting/parsing helpers.
+- A legacy compatibility entrypoint for historical `pvtsutils` consumers.
+
+**Implementation and reuse boundary:**
+
+- The source is TypeScript, the package declares no runtime dependencies, and the repository declares MIT. Selective porting is a realistic candidate, provided the copyright/license notice is retained and tests establish behavioral equivalence.
+- The current v4 package is ESM-only and declares Node.js `^20.19.0 || >=22.12.0`; CrossJS should not inherit that packaging or engine floor as a project-wide requirement.
+- The current README describes the package as stateless byte/encoding/converter/PEM utilities, explicitly not structured binary readers. Do not expand its target scope into ASN.1, PDF or general binary parsing.
+- Candidate ownership is deliberately split: byte/text helpers may belong in `shared`; integer and buffer semantics in `foundation`; converter registry/PEM format adapters in `interoperability`; legacy public API compatibility in `compat`. This is a classification hypothesis, not a decision to transplant the package wholesale.
+- Browser support and host assumptions should be tested independently; do not infer browser portability solely from TypeScript or ESM packaging.
+
+**Version baseline:** `@peculiar/utils 4.2.0` on the repository's `master` branch at review time; pin an exact commit and package tarball before building fixtures.
+
+### How these targets should influence CrossJS
+
+1. **RAPIDS is a system-level integration target.** Use it to validate that CrossJS contracts can support serious GPU-backed tabular, numerical, ML, graph and geospatial workflows through optional provider adapters. Its breadth makes it useful for finding gaps between currently separate CrossJS domains.
+2. **pvtsutils is a primitive-level behavioral target.** Use it to identify reusable low-level helpers and test edge semantics, while independently deciding which layer owns each primitive.
+3. **Source reuse is an implementation option, not the architecture.** CrossJS should preserve observable public behavior where compatibility is intended, but maintain independent internal contracts, dependency direction, error semantics and portability.
+4. **No code has been imported or copied as part of this scope update.** Both profiles remain candidates with status `not-inventoried`; source-level reuse, license/provenance checks, differential tests and package/runtime audits are future work.
+
