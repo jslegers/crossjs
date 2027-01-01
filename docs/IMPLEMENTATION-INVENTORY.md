@@ -14,6 +14,14 @@ The inventory is intentionally evidence-oriented:
 
 Use the generated [API reference](API.md) and [feature registry](../FEATURES.md) for the current public surface. Use the [API-to-implementation traceability map](API-IMPLEMENTATION-TRACEABILITY.md), [audit and testing strategy](AUDIT-AND-TESTING-STRATEGY.md), and machine-readable [ecosystem matrix](../conformance/interoperability-ecosystems.json) for evidence and status.
 
+## Complete source-file ownership coverage baseline
+
+The machine-readable [per-file module ownership coverage baseline](../conformance/module-ownership-inventory.json) enumerates every tracked file under `src/` at its recorded source-tree revision. It separates **904 runtime implementation modules** (857 JavaScript/TypeScript files and 47 native C/C++ source/header files) from **184 supporting artifacts** (including documentation, examples, protocol schemas, build inputs, manifests and other assets). The inventory records each path, Git blob SHA, byte size, extension, source kind and legacy root.
+
+This is a coverage register, not a claim that ownership is already reconciled. Every runtime module currently carries an explicit `unresolved` ownership decision with responsibility, consumers, public exposure, host/platform, generated-source relationship, provenance/license and confidence marked as not yet traced. In particular, the 406 legacy `src/util/` modules are not collapsed into one owner. CJS/ESM/TS generated relationships and native provider/build boundaries must be reviewed from source and package evidence before the corresponding rows can be closed.
+
+The supporting-artifact inventory keeps the non-JS/native denominator visible rather than silently dropping schemas, native build manifests or generated data. ARCH-MIG-002 remains in progress until every runtime module has an evidence-backed owner or a fully reasoned unresolved disposition, and supporting artifacts have been classified for their role and relationship to runtime modules.
+
 ## Platform and package architecture
 
 The current source tree still uses four legacy implementation directories. They are a historical organization, not the target architecture and must not be interpreted as layer ownership:
