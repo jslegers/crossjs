@@ -36,6 +36,31 @@ All entries currently stop at stage 1. No adapter compatibility is claimed.
 
 “Candidate” means public documentation indicates relevant functionality; it does not assert equivalent semantics or complete API coverage.
 
+## First shared standards profile: OGC 3D Tiles 1.1
+
+The first cross-ecosystem mapping is the open OGC 3D Tiles 1.1 standard (22-025r4). It covers hierarchical 3D content and point clouds and is documented across CesiumJS, LuciadRIA, LuciadLightspeed and LuciadFusion. The standard defines content delivery and tile hierarchy, not a mandatory visualization algorithm; Earth therefore maps the data contract without inheriting a vendor renderer or internal tile-selection implementation. [OGC 3D Tiles standard](https://www.ogc.org/standards/3DTiles/).
+
+Initial mappings:
+
+- Tile hierarchy and lazy child loading → `EarthSceneTileDescriptor` and `EarthSceneTileSource.getChildren`.
+- Non-negative geometric error in metres → `geometricError` plus explicit `geometricErrorUnit: 'metre'`. Screen-space error remains a view-dependent selection concern.
+- `ADD` / `REPLACE` refinement → neutral `add` / `replace`, preserving inherited refinement when omitted.
+- Region / oriented box / sphere → CRS-bound `EarthSpatialVolume` variants. Region coordinates require explicit WGS 84, radian and vertical-unit conversion; never treat them as degree-valued coordinates.
+- Per-content bounding volumes → `EarthSceneTilePayload.bounds`, separate from the tile-wide enclosing volume.
+- Multiple content resources → separate opaque payloads with preserved media types.
+
+The OGC specification defines geometric error in metres, additive and replacement refinement, and region, box and sphere bounding volumes. It also defines implicit quadtree/octree tiling and subtree availability. [3D Tiles 1.1 specification](https://docs.ogc.org/cs/22-025r4/22-025r4.html).
+
+**Known contract gaps before a conformant adapter can be claimed:**
+
+1. Tile-local and parent-to-child 4×4 transforms.
+2. Viewer request volumes.
+3. Explicit implicit-tiling subdivision and subtree/content availability.
+4. 3D Tiles metadata classes, property tables and feature identifiers.
+5. A renderer-neutral view-dependent screen-space-error policy.
+
+These gaps are recorded as `3DTILES-GAP-001` through `3DTILES-GAP-005` in the machine-readable profile. They are intentionally not hidden behind lossy conversions. This mapping is documentation evidence only; black-box observations, version-pinned fixtures and conformance tests are still required for each ecosystem.
+
 ## Ecosystem profiles
 
 ### CesiumJS
