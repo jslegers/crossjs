@@ -269,6 +269,31 @@
       "revisit_when": [
         "A future major-version API policy explicitly permits reorganizing the legacy utility surface"
       ]
+    },
+    {
+      "id": "DEC-PRIM-003",
+      "title": "Defer generic conversion and capability runtime abstractions",
+      "status": "trial",
+      "decision": "Reuse existing structural traits for capability contracts and keep conversion behavior explicit at adapter boundaries; do not add a generic CapabilitySet or ConversionDescriptor primitive in this draft.",
+      "motivation": "Provider capability is separate from operation meaning, and conversion behavior belongs to adapters until the middle-layer contract identifies shared semantics and an actual consumer.",
+      "alternatives": [
+        "Add a universal capability registry and conversion descriptor now",
+        "Duplicate the existing trait system",
+        "Keep adapter-specific contracts and revisit after MID-001"
+      ],
+      "evidence": [
+        "Existing src/util/traits.cjs structural contract API",
+        "Current adapter boundaries",
+        "Joint contract vocabulary separating provider capability from operation meaning"
+      ],
+      "consequences": [
+        "No competing capability model is introduced",
+        "Adapters retain explicit conversion semantics where relevant",
+        "Future common abstractions require consumer evidence"
+      ],
+      "revisit_when": [
+        "MID-001 or concrete adapter consumers identify stable cross-domain semantics not represented cleanly by existing traits and adapter contracts"
+      ]
     }
   ]
 }

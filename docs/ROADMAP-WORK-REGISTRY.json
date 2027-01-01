@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:44:13.000Z",
+  "updated_at": "2027-01-01T11:52:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -343,7 +343,7 @@
       "id": "PRIM-001",
       "title": "Language-neutral primitive types and core operations",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "coordination_dependencies": [
         "DATA-001",
@@ -352,7 +352,7 @@
         "DATA-004",
         "MID-001"
       ],
-      "scope": "Exploratory draft of language-neutral primitive types and core operations: algebraic values, memory spans/byte views, bitsets/validity maps, ranges/slices, checked numeric operations, ordered records/collections and structural iteration/conversion/capability protocols. Draft-first; not a v1.0.0 freeze. Provider-dependent types without a sound representation or consumer remain documented proposals rather than placeholders. Reconcile with bottom-up DATA audits and MID-001 before promoting any contract to stable. Include generated CJS/ESM utility export integration and the linked Markdown/JSON decision log; declarations remain separately coordinated with TS-022. Root util declarations are included now that the stale TS-022 lease was safely released; preserve any existing uncommitted TS-022 work by checking the branch before editing.",
+      "scope": "Exploratory draft of language-neutral primitive types and core operations: algebraic values, memory spans/byte views, bitsets/validity maps, ranges/slices, checked numeric operations and iteration. Audit/reuse native records, existing collections, structural traits and adapter-specific conversion/capability contracts; defer generic conversion/capability runtime abstractions until a concrete consumer and MID-001 ownership contract justify them. Draft-first; not a v1.0.0 freeze. Provider-dependent types without a sound representation or consumer remain documented proposals rather than placeholders. Reconcile with bottom-up DATA audits and MID-001 before promoting any contract to stable. Includes generated CJS/ESM/browser utility export integration, package subpath exports and synchronized Markdown/JSON decisions. Root declarations were added only after the stale TS-022 lease was safely released.",
       "file_scope": [
         "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
         "src/util/primitives/**",
@@ -370,27 +370,48 @@
         "types/util.d.ts",
         "conformance/typescript-contracts/util.mts",
         "src/util/index-browser.mjs",
-        "types/util-browser.d.ts"
+        "types/util-browser.d.ts",
+        "src/util/index.mjs"
       ],
       "acceptance": [
         "Working draft implementation with focused tests; TypeScript declaration and export integration are separately scoped after TS-022 releases or narrows its types/** claim.",
         "Each primitive distinguishes observable guarantees from implementation freedom.",
         "Alternatives, motivation, evidence, provisional status and revisit triggers are logged in both decision records.",
-        "No overlap with active TS-022 types/** scope.",
+        "No overlap with active TS-022 types/** scope; the expired lease was released under the registry protocol before declaration edits.",
         "No fake placeholder implementations for provider-dependent types.",
         "Review findings from DATA-001 through DATA-004 and MID-001 are reflected before stable contract promotion."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-prim001-20270101-1133",
-        "claimed_at": "2027-01-01T11:33:00.000Z",
-        "heartbeat_at": "2027-01-01T11:44:13.000Z",
-        "expires_at": "2027-01-01T13:14:13.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 196
+      "lease": null,
+      "completion": {
+        "commit_sha": "895532ee121bc41c80bc97b248838437efa5be46",
+        "verified_on": "895532ee121bc41c80bc97b248838437efa5be46",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53134046129",
+        "result": "FIRST IMPLEMENTATION DRAFT COMPLETE. Full CI passed: Node 18/20/22/24 full test suites and per-version coverage; generated source/API documentation; TypeScript public contracts; browser API parity (Chromium, Firefox, WebKit); browser/runtime, Node, Arrow JS, PyArrow, Transformers.js and Cloudflare Worker integration jobs. API accuracy workflow also passed. This remains an exploratory draft; DATA-001..004 and MID-001 reconciliation is required before stable contract promotion."
       },
-      "completion": null,
-      "note": "Available for an exploratory draft in parallel with bottom-up audits. Coordination dependencies are mandatory reconciliation inputs, not claim-blocking prerequisites; no normative 1.0 contract may be frozen before joint review."
+      "note": "The prior TS-022 lease expired at 2027-01-01T06:50:00Z without renewal and was safely released before shared declaration edits. TS-022 remains available; no completion is implied. Generic conversion/capability abstractions are deliberately deferred pending MID-001 and concrete consumer evidence.",
+      "progress": {
+        "summary": "Implemented the additive first draft of Option/Result/Variant, ByteSpan, BitSet, Range/Slice/Interval, checked numeric operations and lazy enumerate/zip iterator helpers. Wired CJS, ESM and browser utility aggregate exports plus the crossjs/util/primitives package subpath; added root and browser TypeScript declarations; wrote runtime and type-contract tests; documented deferred families and dual-format design decisions.",
+        "changed_paths": [
+          "src/util/primitives/index.cjs",
+          "src/util/primitives/index.mjs",
+          "src/util/primitives/index.d.ts",
+          "test/util/primitives.test.mjs",
+          "src/util/modules.cjs",
+          "src/util/export-map.cjs",
+          "src/util/index.mjs",
+          "src/util/index-browser.mjs",
+          "scripts/generate-esm.cjs",
+          "package.json",
+          "types/util.d.ts",
+          "types/util-browser.d.ts",
+          "conformance/typescript-contracts/util.mts",
+          "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
+          "docs/API.md",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "GitHub Actions CI passed on commit 895532ee121bc41c80bc97b248838437efa5be46 (run 53134046129): generated source and API documentation verification; npm run test:api; npm run test:traceability; TypeScript public contracts (128 scoped exports, 145 declaration targets); complete test suites and per-version coverage on Node 18, 20, 22 and 24; browser API parity on Chromium, Firefox and WebKit; CI browser jobs on Chromium, Firefox, WebKit and Edge; Node/runtime, Cloudflare Worker, Apache Arrow JS, PyArrow and Transformers.js integration. API accuracy workflow 53134046100 passed."
+      }
     },
     {
       "id": "QA-001",

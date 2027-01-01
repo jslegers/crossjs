@@ -98,3 +98,13 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Evidence: source-backed module order and current util export map; CJS/ESM aggregate contract.
 - Consequences: Option.some, Result.ok and Variant.of are discoverable without a breaking collision; direct named helpers use optionSome/resultOk names.
 - Revisit when: a future major-version API policy explicitly permits renaming or reorganizing the legacy utility surface.
+
+
+## DEC-PRIM-003 — Defer generic conversion and capability runtime abstractions
+- Status: trial.
+- Decision: reuse existing structural traits for capability contracts and keep conversion behavior explicit at adapter boundaries; do not add a generic CapabilitySet or ConversionDescriptor primitive in this draft.
+- Motivation: provider capability is separate from operation meaning, and conversion behavior belongs to adapters until the middle-layer contract identifies shared semantics and an actual consumer.
+- Alternatives: add a universal capability registry and conversion descriptor now; duplicate the trait system; keep adapter-specific contracts and revisit after MID-001.
+- Evidence: existing src/util/traits.cjs structural contract API; current adapter boundaries; joint contract vocabulary that separates provider capability from operation meaning.
+- Consequences: no competing capability model is introduced; adapters retain explicit lossless/lossy/materializing/transfer semantics where relevant; future common abstractions require consumer evidence.
+- Revisit when: MID-001 or concrete adapter consumers identify stable cross-domain semantics that cannot be represented cleanly by existing traits and adapter contracts.

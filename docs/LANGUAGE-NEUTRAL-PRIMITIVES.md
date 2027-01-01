@@ -15,6 +15,7 @@ This layer supplies small value and protocol building blocks shared by higher-le
 | Numeric safety | numericLimits and checked operations | Integer bounds and finite float domain checked; overflow is returned as Result.err | Existing CrossJS numeric dtypes only; no promotion or implicit casting policy changed |
 | Iteration | enumerate, zipIterables, closeIterator | Lazy iteration; zip stops at shortest input and closes acquired iterators | Uses native iterator protocol; no custom collection hierarchy |
 | Records / maps | Native records and Map; existing TreeMap | No duplicate wrapper API | Revisit only when a consumer requires additional observable semantics |
+| Capability / conversion | Reuse existing structural traits and adapter-specific conversion contracts | No generic capability registry or conversion descriptor is introduced in this draft | Revisit after MID-001 assigns ownership and a concrete consumer demonstrates shared semantics |
 | Temporal / identifiers | Deferred | No new public contract | Precision, timezone, UUID/ID representation and collision requirements need concrete consumers |
 | Provider-dependent numbers | Deferred | No fake Decimal, Rational, Complex, Float16/BFloat16 or device-memory placeholders | Add only with sound representation, provider contract and tested consumer |
 
@@ -29,6 +30,7 @@ The public algebraic surface is namespaced as Option, Result and Variant. This a
 - Range is half-open and must not change the existing inclusive range() helper.
 - Checked arithmetic is opt-in and does not change NDArray promotion, casting or overflow behavior.
 - zipIterables closes acquired iterators when exhausted or externally closed; iterator return() failures can propagate during early termination.
+- Existing structural traits remain the mechanism for capability contracts. Provider capability is distinct from operation meaning; conversion details remain explicit at adapter boundaries until shared semantics are justified.
 
 ## Observable compatibility vs internal implementation freedom
 
