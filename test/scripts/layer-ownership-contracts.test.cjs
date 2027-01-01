@@ -4,10 +4,12 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const contracts=require('../../conformance/layer-ownership-contracts.json');
+const core=require('../../conformance/core-architecture.json');
 
 test('six-layer contract order and dependency direction are valid',()=>{
   const expected=['env','compat','foundation','domain','interoperability','ecosystems'];
   assert.deepEqual(contracts.ordered_layers.map(x=>x.id),expected);
+  assert.deepEqual(contracts.ordered_layers.map(x=>({id:x.id,order:x.order})),core.dependency_model.ordered_layers.map(x=>({id:x.id,order:x.order})));
   const order=new Map(contracts.ordered_layers.map(x=>[x.id,x.order]));
   assert.equal(new Set(expected).size,expected.length);
   for(const layer of contracts.ordered_layers){
