@@ -20,11 +20,20 @@ function walk(directory, root, output = []) {
 function findVendorRuntimeReferences(root) {
   const references = [];
   for (const file of walk(path.join(root, 'src'), root)) {
-    const lines = fs.readFileSync(file.absolute, 'utf8').split(/\r?\n/);
+    const lines = fs.readFileSync(file.absolute, 'utf8').split(/\\r?\\n/);
     lines.forEach((line, index) => {
-      if (line.includes('vendor/node_modules')) {
-        references.push({ path: file.relative, line: index + 1, excerpt: line.trim().slice(0, 240) });
-      }
+      if (!line.includes('vendor/node_modules')) return;
+      const match = line.match(/["']([^"']*vendor\\/node_modules\\/[^"']+)["']/);
+      const specifier = match ? match[1] : null;
+      const absoluteTarget = specifier ? path.resolve(path.dirname(file.absolute), specifier) : null;
+      references.push({
+        path: file.relative,
+        line: index + 1,
+        specifier,
+        targetPath: absoluteTarget ? path.relative(root, absoluteTarget).split(path.sep).join('/') : null,
+        targetExists: absoluteTarget ? fs.existsSync(absoluteTarget) : null,
+        excerpt: line.trim().slice(0, 240)
+      });
     });
   }
   return references;
@@ -75,6 +84,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     summary: {
       vendorManifestRecords: packages.length,
       vendorRuntimeReferences: runtimeReferences.length,
+      brokenVendorLoaderTargets: runtimeReferences.filter(item => item.targetExists === false).length,
       externalPeerDependencies: Object.keys(peerDependencies).length,
       internalizedPeerCandidates: peerCandidates.filter(item => item.internalizedCandidate).length,
       vendorIncludedByPackageAllowlist: vendorAllowlisted,
@@ -87,7 +97,9 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     },
     runtime: {
       vendorNodeModulesReferences: runtimeReferences,
-      status: runtimeReferences.length ? 'blocker-candidates-present' : 'no-static-text-matches'
+      status: runtimeReferences.some(item => item.targetExists === false)
+        ? 'unresolved-loader-targets-present'
+        : runtimeReferences.length ? 'loader-targets-present-needs-reachability-review' : 'no-static-text-matches'
     },
     peerDependencies: peerCandidates,
     vendorPackages: packages.map(record => ({
