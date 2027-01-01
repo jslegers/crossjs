@@ -21,7 +21,7 @@ The coordinate's ordinate order follows the CRS axis order exactly. No API silen
 
 Use canonical unit identifiers rather than free-form strings. The first contract vocabulary includes radians, degrees, metres, kilometres and feet. Additional units can be added without changing existing identifiers.
 
-A CRS axis carries its unit. A coordinate does not repeat units on every ordinate. Convenience types such as longitude/latitude may carry an explicit angular-unit tag because they are not generic CRS coordinate tuples.
+A CRS axis carries its unit. A coordinate does not repeat units on every ordinate. Convenience types such as longitude/latitude still carry a CRS and may additionally carry an explicit angular-unit tag because they are not generic CRS coordinate tuples.
 
 ### 1.3 Dimensions are preserved
 
@@ -181,3 +181,7 @@ The machine-readable companion is
 current provisional decisions, rationale, acceptance criteria and unresolved
 questions. Both artifacts remain design-only and are not exported from the
 package.
+
+## Contract type-check
+
+The draft declarations are type-checked through `node scripts/test-earth-typescript-contracts.cjs`; this check is included in `npm run test:types`. It validates representative CRS, coordinate, ellipsoid and geometry assignments, including negative compile-time cases. Passing this check does not imply runtime implementation or behavioural conformance.
