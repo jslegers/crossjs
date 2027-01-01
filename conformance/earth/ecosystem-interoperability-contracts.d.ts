@@ -6,6 +6,7 @@
 import type { EarthCRSDefinition, EarthCoordinateValue, EarthUnitId } from './core-geodesy-contracts.js';
 import type { EarthGeometry } from './geometry-contracts.js';
 import type { EarthGeometryBounds } from './geometry-contracts.js';
+import type { EarthTerrainSource } from './scene-terrain-contracts.js';
 
 export type EarthResourceId = string & { readonly __earthResourceId: unique symbol };
 export type EarthLayerId = string & { readonly __earthLayerId: unique symbol };
