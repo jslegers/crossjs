@@ -399,8 +399,7 @@
         "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
         "docs/ECOSYSTEM-RESEARCH-BASELINE.md",
         "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
-        "docs/NODE-COMPATIBILITY.md",
-        "docs/ENVIRONMENT-PROVIDERS.md"
+        "docs/NODE-COMPATIBILITY.md"
       ],
       "generator": null,
       "validation": [
@@ -411,7 +410,7 @@
         "npm run test:node-parity",
         "npm run test:api"
       ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes. Include the environment-provider publication whenever Node/browser provider capability, conditional exports, declarations, or fallback semantics change. The Node environment provider/facade/fallback contract or its declarations/tests change."
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes. Include the environment-provider publication whenever Node/browser provider capability, conditional exports, declarations, or fallback semantics change. The Node environment provider/facade/fallback contract or its declarations/tests change. Environment provider contracts are owned by DOC-ENV-PROVIDERS-001."
     },
     {
       "id": "DOC-REFERENCE-001",
