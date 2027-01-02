@@ -2358,7 +2358,7 @@ A bounded two-dimensional point quadtree. Coordinates are finite numbers; bounds
 **Module:** `util.random`
 **Source:** `src/util/random.cjs`
 
-Standalone random utilities.
+Host-bound secure random identifier helpers.
 
 ### Class: `RTree`
 
