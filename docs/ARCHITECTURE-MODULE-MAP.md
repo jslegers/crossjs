@@ -6,7 +6,7 @@
 
 ## 1. Evidence baseline
 
-The canonical inventory is pinned to source commit `8004c0c4a989917792042dc1d0aca909305174d4` (root tree `66b8abf0921f3d6a302d6a24e0754755ef6c25d0`).
+The canonical inventory is pinned to source commit `15f4ae6410141df68d47a281e7a58487ad52a96c` (root tree `50b7b7dcf3fde3a1902f35a9d9790b060fbbe015`).
 
 - 1,245 tracked files under `src/`.
 - 1,007 runtime modules: 960 JS/TS and 47 native source/header files.
