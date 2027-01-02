@@ -123,7 +123,8 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.equal(webrtc.version, '1.1.0');
   assert.equal(webrtc.upstreamCommit, 'ddb7a263b5e480dcc7f86f2aacb2689f0c37c535');
   assert.equal(webrtc.license, 'MPL-2.0');
-  assert.match(webrtc.abi, /Node-API v8/);
+  assert.equal(webrtc.abi, 'Node-API v8');
+  assert.ok(webrtc.metadataGaps.includes('platform runtime requirements and transitive shared-library closure are not structured in the binary manifest'));
   assert.equal(webrtc.assets.length, 8);
   assert.ok(webrtc.assets.every(asset => asset.size > 0 && /^[0-9a-f]{64}$/.test(asset.sha256)));
   assert.match(webrtc.unavailableBehavior, /returns null/);
