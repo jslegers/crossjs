@@ -299,7 +299,7 @@
         "src/web/webgpu/node.mjs",
         "src/web/webgpu.js"
       ],
-      "notes": "node-webgpu v0.6.2 release is pinned to commit 9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513. Its package.json declares MIT; the tagged source tree has no standalone MIT LICENSE file. The packaged Dawn native component has a separate retained BSD-3-Clause notice at src/web/webgpu/LICENSE.dawn. Binary assets are size/SHA-256 pinned in binaries/webgpu/manifest.json; Dawn source revision is not independently pinned."
+      "notes": "node-webgpu v0.6.2 release is pinned to commit 9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513. Its package.json declares MIT; the release tree has no standalone MIT LICENSE file. The packaged Dawn native component has a separate retained BSD-3-Clause notice at src/web/webgpu/LICENSE.dawn. Binary assets are size/SHA-256 pinned in binaries/webgpu/manifest.json; Dawn source revision is not independently pinned."
     },
     {
       "name": "gpu.js",
