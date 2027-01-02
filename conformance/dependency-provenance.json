@@ -3,6 +3,7 @@
   "generatedBy": "scripts/dependencies/audit-provenance.cjs",
   "sourceInputs": [
     "package.json",
+    "conformance/package-boundary-evidence.json",
     "vendor/manifest.json",
     "vendor/package.json",
     "vendor/package-lock.json",
@@ -32,8 +33,42 @@
       ".mts",
       ".ts"
     ],
-    "tarballEvidence": null,
-    "tarballEvidenceRequired": "npm pack --dry-run --json with normal lifecycle scripts, followed by consumer-install smoke tests"
+    "tarballEvidence": {
+      "schemaVersion": 1,
+      "verified": true,
+      "method": "npm pack --json with normal prepack lifecycle; npm install from the resulting tarball with consumer lifecycle scripts disabled",
+      "packageName": "crossjs",
+      "packageVersion": "0.1.0-0.dev.0",
+      "tarball": "crossjs-0.1.0-0.dev.0.tgz",
+      "tarballSize": 60381730,
+      "tarballSha256": "707ea5496498fc54f2c2d1d7816d46b5850ea26ad17ecef59d486e5dce254d79",
+      "fileCount": 1501,
+      "topLevelVendorIncluded": false,
+      "topLevelVendorFileCount": 0,
+      "internalizedRealDomEntry": "src/web/vendor/@webqit/realdom/src/index.js",
+      "internalizedRealDomIncluded": true,
+      "consumerInstall": {
+        "succeeded": true,
+        "cjsRoot": true,
+        "cjsUtilSubpath": true,
+        "esmRoot": true,
+        "esmUtilSubpath": true
+      },
+      "consumerOutput": {
+        "commonjs": "{\"version\":\"0.1.0-0.dev.0\",\"cjsRoot\":true,\"cjsUtil\":true}",
+        "esm": "{\"version\":\"0.1.0-0.dev.0\",\"esmRoot\":true,\"esmUtil\":true}"
+      },
+      "lifecycle": {
+        "prepackExecuted": true,
+        "consumerInstallScriptsDisabled": true
+      },
+      "sourceHeadSha": "2f3c21861ae3b9d87a0d22c4e30bc444a8aad6b8",
+      "workflowRunId": 53272548259,
+      "workflowJobId": 164976738286,
+      "workflowUrl": "https://github.com/jslegers/crossjs/actions/runs/53272548259",
+      "verifiedAt": "2027-01-02T08:32:41Z"
+    },
+    "tarballEvidenceRequired": "npm pack --json with normal prepack lifecycle scripts, followed by clean consumer-install smoke tests"
   },
   "summary": {
     "vendorManifestRecords": 25,
@@ -57,10 +92,10 @@
   },
   "publication": {
     "vendorIncludedByPackageAllowlist": false,
-    "tarballInclusionVerified": false,
+    "tarballInclusionVerified": true,
     "policyCompliant": true,
     "policyStatus": "vendor-staging-excluded-by-package-allowlist",
-    "note": "The files allowlist is not tarball evidence. Verify with npm pack --dry-run and a consumer-install test."
+    "note": "Verified with npm pack --json, top-level vendor exclusion, source-internalized RealDOM inclusion, and CommonJS/ESM consumer installation."
   },
   "runtime": {
     "vendorNodeModulesReferences": [],
