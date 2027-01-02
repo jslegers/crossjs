@@ -299,3 +299,21 @@ Non-goals for MID-001:
 | Composition tests prove higher abstractions preserve lower guarantees | **Not yet qualified**; see section 7 |
 
 MID-001 remains a design draft until the required composition tests are mapped to actual test files, missing cases are added, and exact-head CI evidence is recorded. Any proposal that changes observable behavior, adds public API, changes storage/device ownership, or introduces provider lifecycle behavior must go through the architecture evolution and human–AI iterative delivery procedures before implementation.
+
+
+## Review authorization and current-head evidence — 2027-01-02
+
+The repository owner approved proceeding with the MID-001 and ENG-CI-001 design directions, with the explicit condition that findings be recorded in the repository before implementation. This section records that authorization and the refreshed evidence snapshot; it does not represent completion or acceptance of production behavior.
+
+### MID-001 review disposition
+
+- The owner approved the proposed structural-contract direction: LogicalColumn and TensorView remain structural contracts, not new runtime classes.
+- The owner approved continuing within the documented semantic ownership boundaries, including the separation of logical dtype, physical representation, allocation domain, execution target and logical layout.
+- The approved direction does not authorize silent behavior changes, new public exports, device-residency claims, or implicit fallback. Those remain explicit non-goals unless a later evidence-backed design decision requires a separately reviewed change.
+- Before changing runtime behavior, implementation work must re-check the normative architecture and current source, convert only genuinely uncovered composition gaps into focused tests, and preserve the existing public contract where the draft is silent.
+
+### Shared-branch snapshot
+
+At the time this review was recorded, PR #203 was open against `main`, with branch head `6faf946c453a9a1a500b1a402082518ea2729db0`. The branch had advanced beyond the earlier `917eb659...` snapshot. The current-head CI run was queued (run `53223833229`); Development lane policy and Architecture layer audit had completed successfully (runs `53223833214` and `53223833217`), Documentation architecture integrity was in progress (run `53223833233`), and API accuracy was cancelled (run `53223833226`). These are workflow states, not a successful full-CI claim. Re-query exact-head runs before relying on any result.
+
+The existing composition matrix remains a qualification target. Existing tests are source evidence only until executed against the exact current head. MID-001 is authorized to proceed to focused qualification and implementation only within this scope; its acceptance criteria remain open until exact-head evidence is recorded.
