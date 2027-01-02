@@ -23658,16 +23658,28 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Provides the legacy Web core-js compatibility entry by delegating ECMAScript polyfills to the ES domain and exposing detect/install/version.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; explicit subset limits are separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/core-js.cjs",
         "src/es/core-js.cjs",
         "src/es/core-js.LICENSE",
-        "package.json"
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "test/web/platform-coverage.test.mjs",
+        "src/web/vendor/@webqit/realdom/UPSTREAM.json",
+        "src/web/vendor/@webqit/realdom/LICENSE",
+        "src/web/vendor/@webqit/observer/LICENSE",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/es/core-js.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS compatibility facade over the ES core-js bundle.",
-      "note": "Web API polyfills are not bundled here; preserve separation between ES compatibility and native-first Web APIs."
+      "generatedSourceOutputRelationship": "Hand-maintained alias to canonical ES core-js bundle; no duplicate source generation.",
+      "note": "Web API polyfills are not bundled here; preserve separation between ES compatibility and native-first Web APIs.",
+      "publicExposure": "Explicit package export ./web/core-js maps to ./src/web/core-js.cjs; CommonJS bridge is in src/web/cjs.",
+      "consumers": "Public package subpath ./web/core-js; also used by web root/browser-apis aggregate where listed.",
+      "hostPlatform": "CommonJS compatibility alias to canonical src/es/core-js.cjs; no duplicate Web polyfill implementation.",
+      "vendorProvenanceLicense": "CrossJS-authored alias under repository MIT license; core-js upstream license/revision is recorded by src/es/core-js."
     },
     {
       "path": "src/web/core-js.mjs",
@@ -23683,16 +23695,28 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Provides the ESM legacy Web core-js compatibility entry by delegating ECMAScript polyfills to the ES domain.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; explicit subset limits are separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/core-js.mjs",
         "src/es/core-js.mjs",
         "src/es/core-js.LICENSE",
-        "package.json"
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "test/web/platform-coverage.test.mjs",
+        "src/web/vendor/@webqit/realdom/UPSTREAM.json",
+        "src/web/vendor/@webqit/realdom/LICENSE",
+        "src/web/vendor/@webqit/observer/LICENSE",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/es/core-js.cjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained ESM compatibility facade over the ES core-js bundle.",
-      "note": "Preserve async install semantics and keep Web APIs outside core-js."
+      "generatedSourceOutputRelationship": "Hand-maintained alias to canonical ES core-js bundle; no duplicate source generation.",
+      "note": "Preserve async install semantics and keep Web APIs outside core-js.",
+      "publicExposure": "Explicit package export ./web/core-js maps to ./src/web/core-js.mjs; CommonJS bridge is in src/web/cjs.",
+      "consumers": "Public package subpath ./web/core-js; also used by web root/browser-apis aggregate where listed.",
+      "hostPlatform": "ESM compatibility alias to canonical src/es/core-js.mjs; no duplicate Web polyfill implementation.",
+      "vendorProvenanceLicense": "CrossJS-authored alias under repository MIT license; core-js upstream license/revision is recorded by src/es/core-js."
     },
     {
       "path": "src/web/core.js",
@@ -23708,16 +23732,29 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Provides the lightweight ESM Web core entry aggregating opt-in installers and common pure-JavaScript Web APIs.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; explicit subset limits are separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/core.js",
         "src/web/install.js",
         "src/web/api-manifest.js",
-        "package.json"
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "test/web/platform-coverage.test.mjs",
+        "src/web/vendor/@webqit/realdom/UPSTREAM.json",
+        "src/web/vendor/@webqit/realdom/LICENSE",
+        "src/web/vendor/@webqit/observer/LICENSE",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/es/core-js.cjs",
+        "src/es/core-js.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained ESM namespace aggregator.",
-      "note": "Foundation-facing Web entrypoint; importing does not mutate host globals."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package bridge is separate.",
+      "note": "Foundation-facing Web entrypoint; importing does not mutate host globals.",
+      "publicExposure": "Explicit package export ./web/core maps to ./src/web/core.js; CommonJS bridge is in src/web/cjs.",
+      "consumers": "Public package subpath ./web/core; also used by web root/browser-apis aggregate where listed.",
+      "hostPlatform": "Lightweight ESM aggregator for installAll and common pure-JS Web APIs; no platform/Undici fallback or full DOM engine.",
+      "vendorProvenanceLicense": "CrossJS-authored aggregation facade under repository MIT license; imported modules retain provenance."
     },
     {
       "path": "src/web/custom-elements.js",
@@ -23733,8 +23770,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Provides an in-memory custom-element registry and minimal shadow-root-like object without layout.",
-      "confidence": "High. This is not a DOM lifecycle, HTML parser, style/layout or full Shadow DOM implementation; native browser behavior remains authoritative.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; explicit subset limits are separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -23745,9 +23782,24 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/custom-elements.js"
+        "src/web/custom-elements.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "test/web/platform-coverage.test.mjs",
+        "src/web/vendor/@webqit/realdom/UPSTREAM.json",
+        "src/web/vendor/@webqit/realdom/LICENSE",
+        "src/web/vendor/@webqit/observer/LICENSE",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/es/core-js.cjs",
+        "src/es/core-js.mjs"
       ],
-      "reviewedSourceBlobSha": "a9318b82fbc0cb43adc332edd3fae5e853edaada"
+      "reviewedSourceBlobSha": "a9318b82fbc0cb43adc332edd3fae5e853edaada",
+      "publicExposure": "Explicit package export ./web/custom-elements maps to ./src/web/custom-elements.js; CommonJS bridge is in src/web/cjs.",
+      "consumers": "Public package subpath ./web/custom-elements; also used by web root/browser-apis aggregate where listed.",
+      "hostPlatform": "In-memory CustomElementRegistry/Shadow DOM subset; no layout, style engine or full browser lifecycle parity.",
+      "vendorProvenanceLicense": "CrossJS-authored compatibility implementation under repository MIT license; design is standards-informed, not copied from a third-party DOM engine.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/dom-min.js",
@@ -23763,15 +23815,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements a minimal pure-JavaScript DOM Document/Element/Text/Comment/DocumentFragment subset for SSR and tests.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; explicit subset limits are separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/dom-min.js",
         "src/web/dom-traversal.js",
-        "test/web/dom"
+        "test/web/dom",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "test/web/platform-coverage.test.mjs",
+        "src/web/vendor/@webqit/realdom/UPSTREAM.json",
+        "src/web/vendor/@webqit/realdom/LICENSE",
+        "src/web/vendor/@webqit/observer/LICENSE",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/es/core-js.cjs",
+        "src/es/core-js.mjs"
       ],
-      "generatedSourceOutputRelationship": "First-party CrossJS implementation informed by linkedom; no upstream code is claimed.",
-      "note": "Not a browser engine: no layout, CSSOM, canvas, WebGL or full HTML parser conformance."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package bridge is separate.",
+      "note": "Not a browser engine: no layout, CSSOM, canvas, WebGL or full HTML parser conformance.",
+      "publicExposure": "Explicit package export ./web/dom-min maps to ./src/web/dom-min.js; CommonJS bridge is in src/web/cjs.",
+      "consumers": "Public package subpath ./web/dom-min; also used by web root/browser-apis aggregate where listed.",
+      "hostPlatform": "Minimal pure-JS Document/Element/Text/Fragment tree with no layout, CSSOM, canvas, WebGL or full HTML parsing.",
+      "vendorProvenanceLicense": "CrossJS-authored original implementation informed by linkedom design (MIT); no linkedom source implementation is copied or vendored."
     },
     {
       "path": "src/web/dom-parser.js",
@@ -23787,8 +23853,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements DOMParser-like construction using dom-min.js; XML content types are routed through the same HTML parser.",
-      "confidence": "High. XML parsing is not implemented despite accepting XML-like MIME types; document as HTML-only/best-effort rather than standards parity.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; explicit subset limits are separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -23799,9 +23865,24 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/dom-parser.js"
+        "src/web/dom-parser.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "test/web/platform-coverage.test.mjs",
+        "src/web/vendor/@webqit/realdom/UPSTREAM.json",
+        "src/web/vendor/@webqit/realdom/LICENSE",
+        "src/web/vendor/@webqit/observer/LICENSE",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/es/core-js.cjs",
+        "src/es/core-js.mjs"
       ],
-      "reviewedSourceBlobSha": "7a83febe108aecfeaef21d608af05ac50193594c"
+      "reviewedSourceBlobSha": "7a83febe108aecfeaef21d608af05ac50193594c",
+      "publicExposure": "Explicit package export ./web/dom-parser maps to ./src/web/dom-parser.js; CommonJS bridge is in src/web/cjs.",
+      "consumers": "Public package subpath ./web/dom-parser; also used by web root/browser-apis aggregate where listed.",
+      "hostPlatform": "DOMParser text/html subset over CrossJS dom-min; XML is best-effort HTML parsing, not standards-compliant XML.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no external parser runtime.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/dom-realtime.js",
@@ -23817,18 +23898,30 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides an opt-in reactive DOM adapter over the source-internalized RealDOM 2.1.40 runtime with capability checks, polyfill controls and destroy lifecycle.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; explicit subset limits are separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/dom-realtime.js",
         "src/web/vendor/@webqit/realdom/UPSTREAM.json",
         "src/web/vendor/@webqit/realdom/LICENSE",
         "src/web/vendor/@webqit/observer/UPSTREAM.json",
         "src/web/vendor/@webqit/util/UPSTREAM.json",
-        "test/web/dom-realtime.test.mjs"
+        "test/web/dom-realtime.test.mjs",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "test/web/platform-coverage.test.mjs",
+        "src/web/vendor/@webqit/observer/LICENSE",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/es/core-js.cjs",
+        "src/es/core-js.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CrossJS adapter over the internalized RealDOM/observer/util source closure.",
-      "note": "RealDOM import is source-local under src/web/vendor/@webqit; no production path to top-level vendor/node_modules remains."
+      "generatedSourceOutputRelationship": "Hand-maintained lazy ESM adapter over internalized RealDOM source; no generator mapping.",
+      "note": "RealDOM import is source-local under src/web/vendor/@webqit; no production path to top-level vendor/node_modules remains.",
+      "publicExposure": "Explicit package export ./web/dom-realtime maps to ./src/web/dom-realtime.js; CommonJS bridge is in src/web/cjs.",
+      "consumers": "Public package subpath ./web/dom-realtime; also used by web root/browser-apis aggregate where listed.",
+      "hostPlatform": "Lazy optional RealDOM adapter. Import does not load or patch the host; installRealDOM requires real DOM primitives and exposes destroy lifecycle.",
+      "vendorProvenanceLicense": "CrossJS-authored adapter plus source-internalized @webqit/realdom 2.1.40 closure under MIT; observer/util notices, integrity metadata and patch notes retained. No vendor/node_modules runtime path."
     },
     {
       "path": "src/web/dom-traversal.js",
@@ -23844,15 +23937,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Provides safe opt-in matches, closest and querySelectorAll compatibility helpers without replacing native DOM implementations.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; explicit subset limits are separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/dom-traversal.js",
         "src/web/dom-min.js",
-        "test/web/dom"
+        "test/web/dom",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "test/web/platform-coverage.test.mjs",
+        "src/web/vendor/@webqit/realdom/UPSTREAM.json",
+        "src/web/vendor/@webqit/realdom/LICENSE",
+        "src/web/vendor/@webqit/observer/LICENSE",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/es/core-js.cjs",
+        "src/es/core-js.mjs"
       ],
-      "generatedSourceOutputRelationship": "First-party CrossJS DOM helper.",
-      "note": "Preserve native-first behavior and explicit unsupported-selector errors."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package bridge is separate.",
+      "note": "Preserve native-first behavior and explicit unsupported-selector errors.",
+      "publicExposure": "No direct package subpath export; exposed through the public ./web/browser-apis and ./web aggregate.",
+      "consumers": "Internal Web API helper imported by src/web/browser-apis.js and src/web/index.mjs.",
+      "hostPlatform": "Native Element.matches/closest helpers with bounded parent traversal fallback; requires DOM-like Element objects and does not implement a DOM tree.",
+      "vendorProvenanceLicense": "CrossJS-authored helper under repository MIT license."
     },
     {
       "path": "src/web/edge/worker.mjs",
@@ -23913,8 +24020,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Prefers native TextEncoder/TextDecoder and falls back to an in-package UTF-8 polyfill.",
-      "confidence": "High. The polyfill is intentionally UTF-8 scoped; preserve explicit encoding limitations.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; explicit subset limits are separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -23925,9 +24032,24 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/encoding.js"
+        "src/web/encoding.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "test/web/platform-coverage.test.mjs",
+        "src/web/vendor/@webqit/realdom/UPSTREAM.json",
+        "src/web/vendor/@webqit/realdom/LICENSE",
+        "src/web/vendor/@webqit/observer/LICENSE",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/es/core-js.cjs",
+        "src/es/core-js.mjs"
       ],
-      "reviewedSourceBlobSha": "31ca17583eced0127e12b30780073240844b3570"
+      "reviewedSourceBlobSha": "31ca17583eced0127e12b30780073240844b3570",
+      "publicExposure": "No direct package subpath export; exposed through the public ./web/browser-apis and ./web aggregate.",
+      "consumers": "Internal Web API helper imported by src/web/browser-apis.js and src/web/index.mjs.",
+      "hostPlatform": "Native TextEncoder/TextDecoder preferred; fallback is internal UTF-8-only pure-JS polyfill; no full Encoding Standard parity.",
+      "vendorProvenanceLicense": "CrossJS-authored facade under repository MIT license; polyfill source is separately recorded.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/events.js",
@@ -34866,8 +34988,8 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 937,
-      "remainingRuntimeModules": 56,
+      "fullyReconciledRuntimeModules": 946,
+      "remainingRuntimeModules": 47,
       "newlyReconciledFamily": "WebRTC/WebGPU/WebGL/WebCrypto/WASI/Wasmtime/Worker provider facades and edge entrypoint",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
@@ -35249,8 +35371,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 937,
-      "remainingRuntimeModules": 56,
+      "fullyReconciledRuntimeModules": 946,
+      "remainingRuntimeModules": 47,
       "fields": [
         "consumers",
         "publicExposure",
@@ -35598,6 +35720,11 @@
       "reviewed": 11,
       "finding": "Core Web API facades, browser aggregate, Cache API adapter and bounded software Canvas implementation have explicit consumer/export/provider/provenance boundaries.",
       "limitations": "Minimal DOM/software Canvas implementations are bounded subsets, not full browser standards engines."
+    },
+    "webDomAndCoreReview": {
+      "reviewed": 9,
+      "finding": "Core Web alias, minimal DOM, custom-elements subset, parser, traversal/encoding facades and lazy RealDOM adapter have explicit consumer/provider/provenance boundaries.",
+      "limitations": "Minimal DOM and custom-elements are not full browser engines; RealDOM remains an optional real-DOM adapter."
     }
   },
   "topDownBottomUpConflicts": [
