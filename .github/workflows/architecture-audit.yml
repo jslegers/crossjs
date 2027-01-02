@@ -1,5 +1,10 @@
 name: Architecture layer audit
 on:
+  push:
+    branches: [dev/architecture-audit-quality]
+    paths-ignore:
+      - conformance/ci/failure-queue.json
+      - docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md
   pull_request:
     branches: [main]
     paths-ignore:
