@@ -14,19 +14,31 @@ function classifyPath(file,config){
  const rule=(config.rules||[]).filter(r=>file.startsWith(r.prefix)).sort((a,b)=>b.prefix.length-a.prefix.length)[0];
  return rule?{path:file,role:rule.role,layer:rule.layer,classification:rule.classification,confidence:rule.confidence,ruleId:rule.id,vendorReview:false}:{path:file,role:'runtime-source',layer:null,classification:'unclassified',confidence:'none',ruleId:null,vendorReview:false};
 }
-function auditArchitecture({graph,allPaths,config,architecture,packageJson}){
+function classifyWithInventory(file,config,moduleInventory){
+ const runtime=(moduleInventory?.runtimeModules||[]).find(item=>item.path===file);
+ if(runtime){
+  const layers=Array.isArray(runtime.targetLayers)?runtime.targetLayers.filter(Boolean):runtime.targetLayer?[runtime.targetLayer]:[];
+  return {path:file,role:'runtime',layer:layers.length===1?layers[0]:null,layers,classification:layers.length===1?'classified':layers.length?'multi-owner':'layerless',confidence:runtime.confidence||'none',ruleId:'module-ownership-inventory',vendorReview:false,ownerDecision:runtime.targetOwnerDecision||null,ownershipStatus:runtime.ownershipStatus||null,evidenceStatus:runtime.evidenceStatus||null};
+ }
+ const supporting=(moduleInventory?.supportingArtifacts||[]).find(item=>item.path===file);
+ if(supporting)return {path:file,role:supporting.artifactRole||'supporting-artifact',layer:null,layers:[],classification:'supporting',confidence:supporting.confidence||'not-applicable',ruleId:'module-ownership-inventory-supporting',vendorReview:false};
+ return classifyPath(file,config);
+}
+function auditArchitecture({graph,allPaths,config,architecture,packageJson,moduleInventory=null}){
  const order=new Map(architecture.dependency_model.ordered_layers.map(l=>[l.id,l.order]));
  const graphFiles=new Map((graph.files||[]).map(f=>[f.path,f]));
+ const runtimeInventory=new Map((moduleInventory?.runtimeModules||[]).map(item=>[item.path,item]));
+ const supportingInventory=new Map((moduleInventory?.supportingArtifacts||[]).map(item=>[item.path,item]));
  const files=allPaths.filter(f=>isRuntimeSource(f)).map(f=>{
-  const x=classifyPath(f,config),g=graphFiles.get(f);
+  const x=classifyWithInventory(f,config,moduleInventory),g=graphFiles.get(f);
   x.generated=g?g.generated===true:false;
-  x.vendor=(g?g.vendor===true:false)||(config.vendorPrefixes||[]).some(p=>f.startsWith(p))||/(?:^|\/)vendor(?:\/|$)/.test(f);
-  x.vendorReview=x.vendor;x.productionShippedCandidate=true;
+  x.vendor=(g?g.vendor===true:false)||(config.vendorPrefixes||[]).some(p=>f.startsWith(p))||/(?:^|\\/)vendor(?:\\/|$)/.test(f);
+  x.vendorReview=x.vendor;x.productionShippedCandidate=x.role==='runtime';
   if(x.vendor)x.provenanceStatus='review-required';
   return x;
  });
  const byPath=new Map(files.map(f=>[f.path,f]));
- const upward=[],shared=[],unclassified=[],vendor=[],externalPackageEdges=[],sharedExternalPackageEdges=[],productionVendorBoundaryEdges=[];
+ const upward=[],shared=[],unclassified=[],ambiguousOwnershipEdges=[],vendor=[],externalPackageEdges=[],sharedExternalPackageEdges=[],productionVendorBoundaryEdges=[];
  const packageStatuses=new Set(['dependency','optional-package','peer-package','dev-dependency','undeclared-or-unclassified-package']);
  const packageFiles=packageJson.files||[];
  const included=(dir)=>packageFiles.some(entry=>entry===dir||entry===dir.slice(0,-1)||entry.startsWith(dir));
@@ -38,21 +50,33 @@ function auditArchitecture({graph,allPaths,config,architecture,packageJson}){
    const override=(config.packageImportOverrides||[]).find(rule=>e.from.startsWith(rule.fromPrefix)&&rule.package===(e.package||e.specifier));
    const item={from:e.from,package:e.package||null,specifier:e.specifier||null,status:e.status,optional:e.optional===true,kind:e.kind||null,sourceScope,publishedInPackage:sourceScope==='published-source-candidate'?included('src/'):sourceScope==='vendor-staging'?included('vendor/'):false,resolution:override?override.resolution:'unresolved-or-not-audited',resolvedTo:override?override.resolvedTo:null,buildScript:override?override.buildScript:null};
    externalPackageEdges.push(item);
-   if(a&&a.layer==='shared')sharedExternalPackageEdges.push(item);
+   if(a&&(a.layers||[]).includes('shared'))sharedExternalPackageEdges.push(item);
   }
   if(e.from.startsWith('src/')&&e.to&&e.to.startsWith('vendor/'))productionVendorBoundaryEdges.push({from:e.from,to:e.to,specifier:e.specifier,kind:e.kind,status:e.status,evidence:'static-graph'});
   if(e.vendorBoundary||fromVendor||toVendor)vendor.push({from:e.from,to:e.to||null,specifier:e.specifier,kind:e.kind,status:e.status,fromVendor,toVendor});
-  if(!e.to)continue;const b=byPath.get(e.to);if(!a||!b)continue;
-  if(a.layer==='shared'&&b.layer!=='shared')shared.push({from:e.from,to:e.to,kind:e.kind});
-  else if(a.layer&&b.layer&&a.layer!=='shared'&&b.layer!=='shared'&&order.has(a.layer)&&order.has(b.layer)&&order.get(a.layer)<order.get(b.layer))upward.push({from:e.from,fromLayer:a.layer,to:e.to,toLayer:b.layer,kind:e.kind});
-  else if((!a.layer||!b.layer)&&(a.role==='runtime'||b.role==='runtime'))unclassified.push({from:e.from,fromLayer:a.layer,to:e.to,toLayer:b.layer,kind:e.kind});
-  
+  if(!e.to)continue;
+  const b=byPath.get(e.to);if(!a||!b||a.role!=='runtime'||b.role!=='runtime')continue;
+  const fromLayers=a.layers|| (a.layer?[a.layer]:[]);
+  const toLayers=b.layers|| (b.layer?[b.layer]:[]);
+  if(fromLayers.length>1||toLayers.length>1){
+   const pairs=[];
+   for(const fromLayer of fromLayers)for(const toLayer of toLayers){
+    const fromOrder=order.get(fromLayer),toOrder=order.get(toLayer);
+    pairs.push({fromLayer,toLayer,upward:fromLayer!=='shared'&&toLayer!=='shared'&&fromOrder!==undefined&&toOrder!==undefined&&fromOrder<toOrder,sharedViolation:fromLayer==='shared'&&toLayer!=='shared'});
+   }
+   ambiguousOwnershipEdges.push({from:e.from,to:e.to,fromLayers,toLayers,kind:e.kind,potentialUpward:pairs.some(pair=>pair.upward),potentialSharedViolation:pairs.some(pair=>pair.sharedViolation)});
+   continue;
+  }
+  const fromLayer=fromLayers[0]||null,toLayer=toLayers[0]||null;
+  if(fromLayer==='shared'&&toLayer!=='shared')shared.push({from:e.from,to:e.to,kind:e.kind});
+  else if(fromLayer&&toLayer&&fromLayer!=='shared'&&toLayer!=='shared'&&order.has(fromLayer)&&order.has(toLayer)&&order.get(fromLayer)<order.get(toLayer))upward.push({from:e.from,fromLayer,to:e.to,toLayer,kind:e.kind});
+  else if((!fromLayer||!toLayer))unclassified.push({from:e.from,fromLayer,to:e.to,toLayer,kind:e.kind});
  }
  for(const mapping of config.computedLoaderMappings||[])if(byPath.has(mapping.from))productionVendorBoundaryEdges.push({...mapping,evidence:mapping.evidence||'manual-source-inspection',status:'computed-loader-mapping'});
  const packages=[];
  for(const field of ['dependencies','optionalDependencies','peerDependencies'])for(const [name,version] of Object.entries(packageJson[field]||{}))packages.push({name,version,manifestField:field,optional:field==='optionalDependencies'||packageJson.peerDependenciesMeta?.[name]?.optional===true,classification:'review-required'});
  const counts={};for(const f of files){const k=f.layer||f.classification;counts[k]=(counts[k]||0)+1;}
- return {schemaVersion:1,generatedAt:'deterministic',status:'report-only',policyEnforced:false,source:'git-tracked runtime/native source files and existing dependency graph',summary:{runtimeSourceFiles:files.length,classifiedFiles:files.filter(f=>f.layer).length,unclassifiedFiles:files.filter(f=>f.classification==='unclassified').length,supportingFiles:files.filter(f=>f.classification==='supporting').length,vendorFiles:files.filter(f=>f.vendor).length,upwardDependencies:upward.length,sharedDependencyViolations:shared.length,unclassifiedDependencyEdges:unclassified.length,vendorEdges:vendor.length,cycles:(graph.cycles||[]).length,unresolvedLoaderSites:(graph.unresolved||[]).length,productionPackageCandidates:packages.length,externalPackageImports:externalPackageEdges.length,publishedSourcePackageImports:externalPackageEdges.filter(x=>x.sourceScope==='published-source-candidate').length,publishedVendorPackageImports:externalPackageEdges.filter(x=>x.sourceScope==='vendor-staging'&&x.publishedInPackage).length,developmentPackageImports:externalPackageEdges.filter(x=>!x.publishedInPackage).length,sharedExternalPackageImports:sharedExternalPackageEdges.length,productionVendorBoundaryEdges:productionVendorBoundaryEdges.length},countsByLayer:counts,files,upwardDependencies:upward,sharedDependencyViolations:shared,unclassifiedDependencyEdges:unclassified,vendorEdges:vendor,externalPackageEdges,sharedExternalPackageEdges,productionVendorBoundaryEdges,packageContentPolicy:{includesSrc:included('src/'),includesVendor:included('vendor/'),vendorStagingTrackedFiles:allPaths.filter(file=>file.startsWith('vendor/')).length},cycles:graph.cycles||[],unresolvedLoaderSites:graph.unresolved||[],productionPackageCandidates:packages,interpretationLimits:['Initial path rules are provisional, not approved module ownership.','src/util remains deliberately unclassified because it has multiple responsibilities.','Static import edges do not prove conditional runtime reachability.','Computed/unresolved loaders are review sites, not invented edges.','Vendor detection is a provenance signal, not proof of license violation or production use.','Package candidates require content/runtime inspection.','This report does not authorize source moves or public export changes.']};
+ return {schemaVersion:1,generatedAt:'deterministic',status:'report-only',policyEnforced:false,source:'git-tracked runtime/native source files classified by the canonical per-module ownership inventory, with provisional path rules only as fallback',summary:{runtimeSourceFiles:files.length,inventoryRuntimeModules:runtimeInventory.size,inventorySupportingArtifacts:supportingInventory.size,classifiedFiles:files.filter(f=>(f.layers||[]).length>0).length,unclassifiedFiles:files.filter(f=>f.role==='runtime'&&f.classification==='unclassified').length,supportingFiles:files.filter(f=>f.classification==='supporting').length,multiOwnerFiles:files.filter(f=>f.classification==='multi-owner').length,layerlessRuntimeFiles:files.filter(f=>f.role==='runtime'&&f.classification==='layerless').length,upwardDependencies:upward.length,sharedDependencyViolations:shared.length,ambiguousOwnershipEdges:ambiguousOwnershipEdges.length,potentialUpwardEdgesAcrossSplits:ambiguousOwnershipEdges.filter(x=>x.potentialUpward).length,potentialSharedViolationsAcrossSplits:ambiguousOwnershipEdges.filter(x=>x.potentialSharedViolation).length,unclassifiedDependencyEdges:unclassified.length,vendorEdges:vendor.length,cycles:(graph.cycles||[]).length,unresolvedLoaderSites:(graph.unresolved||[]).length,productionPackageCandidates:packages.length,externalPackageImports:externalPackageEdges.length,publishedSourcePackageImports:externalPackageEdges.filter(x=>x.sourceScope==='published-source-candidate').length,publishedVendorPackageImports:externalPackageEdges.filter(x=>x.sourceScope==='vendor-staging'&&x.publishedInPackage).length,developmentPackageImports:externalPackageEdges.filter(x=>!x.publishedInPackage).length,sharedExternalPackageImports:sharedExternalPackageEdges.length,productionVendorBoundaryEdges:productionVendorBoundaryEdges.length},countsByLayer:counts,files,upwardDependencies:upward,sharedDependencyViolations:shared,ambiguousOwnershipEdges,unclassifiedDependencyEdges:unclassified,vendorEdges:vendor,externalPackageEdges,sharedExternalPackageEdges,productionVendorBoundaryEdges,packageContentPolicy:{includesSrc:included('src/'),includesVendor:included('vendor/'),vendorStagingTrackedFiles:allPaths.filter(file=>file.startsWith('vendor/')).length},cycles:graph.cycles||[],unresolvedLoaderSites:graph.unresolved||[],productionPackageCandidates:packages,interpretationLimits:['Canonical module-level ownership overrides provisional prefix rules; path rules are fallback only for unreviewed files.','Multi-owner modules remain explicit; static file-level edges involving them are reported as ambiguous rather than assigned to an invented owner.','A clean static layer-edge report does not prove conditional runtime reachability or complete behavioral conformance.','Computed/unresolved loaders are review sites, not invented edges.','Vendor detection is a provenance signal, not proof of license violation or production use.','Package candidates require content/runtime inspection.','This report does not authorize source moves or public export changes.']};
 }
 function renderMarkdown(r){
  const rows=Object.entries(r.countsByLayer).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>'| '+k+' | '+v+' |');
@@ -61,9 +85,9 @@ function renderMarkdown(r){
 async function main(){
  const graph=await dependencyGraph.generate(ROOT),allPaths=trackedPaths(ROOT);
  const architecture=JSON.parse(fs.readFileSync(path.join(ROOT,'conformance/core-architecture.json'),'utf8'));
- const config=JSON.parse(fs.readFileSync(path.join(ROOT,'conformance/module-architecture.json'),'utf8'));
+ const config=JSON.parse(fs.readFileSync(path.join(ROOT,'conformance/module-architecture.json'),'utf8'));\n const moduleInventory=JSON.parse(fs.readFileSync(path.join(ROOT,'conformance/module-ownership-inventory.json'),'utf8'));
  const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
- const report=auditArchitecture({graph,allPaths,config,architecture,packageJson:pkg});
+ const report=auditArchitecture({graph,allPaths,config,architecture,packageJson:pkg,moduleInventory});
  fs.mkdirSync(path.join(ROOT,'reports'),{recursive:true});
  fs.writeFileSync(path.join(ROOT,'reports/architecture-layer-audit.json'),JSON.stringify(report,null,2)+'\n');
  fs.writeFileSync(path.join(ROOT,'reports/architecture-layer-audit.md'),renderMarkdown(report));
@@ -71,4 +95,4 @@ async function main(){
  console.log('Layer counts: '+JSON.stringify(report.countsByLayer));
 }
 if(require.main===module)main().catch(e=>{console.error(e&&e.stack||e);process.exitCode=1;});
-module.exports={trackedPaths,isRuntimeSource,classifyPath,auditArchitecture,renderMarkdown};
+module.exports={trackedPaths,isRuntimeSource,classifyPath,classifyWithInventory,auditArchitecture,renderMarkdown};
