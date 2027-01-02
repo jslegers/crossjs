@@ -1,7 +1,7 @@
 # Middle-layer contract reconciliation
 
 **Milestone:** MID-001  
-**Status:** Design draft; implementation and composition qualification not claimed  
+**Status:** Design reconciliation and CPU composition qualification complete; final owner closure review pending  
 **Scope:** Reconcile existing data, operation and provider contracts without introducing runtime classes or changing public behavior.
 
 This document is a source-backed design synthesis for the middle layer between CrossJS foundation primitives and domain-facing arrays, columns, tables, series and tensors. It is subordinate to [CORE-ARCHITECTURE.md](CORE-ARCHITECTURE.md), [DATA-MEMORY-CONTRACT.md](DATA-MEMORY-CONTRACT.md), [COMPUTE-INTEROPERABILITY-ARCHITECTURE.md](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md), and the [contract design procedure](CONTRACT-DESIGN-PROCEDURE.md). It does not declare new public APIs or imply that a future provider or device backend exists.
@@ -32,13 +32,13 @@ No one axis should be inferred from another.
 
 | Contract area | Current implementation and guarantee | Current limitation / non-claim |
 |---|---|---|
-| Dtype | `src/util/dtype.cjs` defines numeric typed-array dtypes and logical descriptors for bigint, string, boolean, date and mixed. Numeric promotion and casting are explicit CrossJS policies. | The logical descriptors do not imply that every dtype is backed by NumericStorage or supported by every operation/provider. Promotion is not full NumPy parity. |
-| Numeric storage | `src/util/storage.cjs` defines contiguous typed-array storage, `host`/`shared` allocation domains, `owned`/`borrowed`/`shared` relationship labels, read-only metadata, views, cloning and versioned transfer descriptors. | Read-only is an API guard, not immutable memory. Public aliases can mutate borrowed/shared/backing buffers. Shared memory does not imply synchronization. |
+| Dtype | Canonical numeric dtype metadata and promotion/casting semantics are owned by `src/foundation/dtype.cjs`; `src/util/dtype.cjs` is an identity-preserving compatibility facade. The registry also describes logical bigint, string, boolean, date and mixed values, while NumericStorage supports only mapped numeric typed-array dtypes. | Logical descriptors do not imply that every dtype is backed by NumericStorage or supported by every operation/provider. Promotion is not full NumPy parity. |
+| Numeric storage | Canonical `NumericStorage` semantics are owned by `src/foundation/storage.cjs`; `src/util/storage.cjs` is an identity-preserving compatibility facade. Storage defines contiguous typed-array representation, `host`/`shared` allocation domains, `owned`/`borrowed`/`shared` relationships, read-only metadata, views, cloning and versioned transfer descriptors. | Read-only is an API guard, not immutable memory. Public aliases can mutate borrowed/shared/backing buffers. Shared memory does not imply synchronization. |
 | Array layout | `src/util/nd-array.cjs` composes storage with shape, element strides and offset; supports negative strides, broadcasting and storage-sharing views; materializing operations allocate independent storage. | Current implementation is numeric and CPU/host-storage based. A view is not necessarily contiguous. Reshape does not silently materialize. |
 | Nullable numeric column | `src/util/column.cjs` composes storage and a one-dimensional offset/stride with separate null and missing masks. | It is not a general mixed-value column. Raw storage and mask aliases remain externally mutable. Conversion to NDArray rejects null/missing unless caller opts into a fill policy. |
-| General value column | `ValueColumn` in `src/util/table.cjs` copies values into an owned host-side sequence, snapshots Date values and clones Dates on reads. | It is not typed-array/device storage and has no zero-copy numeric-view guarantee. |
+| General value column | `ValueColumn` in `src/util/table.cjs` copies values into an owned host-side sequence, snapshots Date values and clones Dates on reads. Explicit non-numeric logical dtypes (including `bigint`) remain ValueColumn values rather than being forced into NumericStorage. | It is not typed-array/device storage and has no zero-copy numeric-view guarantee. |
 | Index/table | `TableIndex` preserves ordered labels and duplicates; `Table` owns schema/row-count/index composition and column access. | Table is eager. Index is a label axis separate from physical column storage; duplicate labels are allowed. |
-| Series | `src/util/series.cjs` composes a column with a TableIndex. Equal complete indexes pair positionally; differing indexes use outer alignment and duplicate-label Cartesian matching. | This is a bounded CrossJS contract, not a blanket pandas/Polars compatibility claim. |
+| Series | `src/util/series.cjs` composes a column with a TableIndex. Equal complete indexes pair positionally; differing indexes use outer alignment and duplicate-label Cartesian matching. BigInt Series arithmetic preserves exact BigInt values and the `bigint` dtype for BigInt/BigInt operations and BigInt scalar operations; division follows JavaScript BigInt integer-division semantics. | This is a bounded CrossJS contract, not a blanket pandas/Polars compatibility claim. |
 | Tensor | `src/util/ml/tensor.cjs` is a facade over NDArray and exposes CPU storage. Interchange descriptors preserve array layout and storage metadata. | No device-resident Tensor storage, DLPack or GPU tensor interchange is established. |
 | Compute/provider | `src/util/ml/compute.cjs` registers explicit operation handlers and capability lists; selection is deterministic by preference, priority and registration order. `execute` awaits the selected handler. | It is not wired into Tensor/NDArray operations, has no standard OperationSpec, no automatic fallback after handler failure, and its `memoryDomains` labels currently describe execution matching, not NumericStorage allocation domains. |
 
@@ -281,8 +281,9 @@ The matrix is a qualification target, not a claim that all tests have been run.
 Non-goals for MID-001:
 
 - No new runtime class or public export.
-- No physical source-tree migration.
-- No change to dtype promotion, null/missing semantics, Series alignment, Tensor device reporting or ComputeRegistry fallback behavior.
+- MID-001 does not authorize or perform source-tree migration; source ownership moves are governed by the separate ARCH-MIG milestones.
+- No additional runtime or public behavior changes are authorized by this design reconciliation. Current explicit BigInt Series arithmetic behavior and the foundation/util facade ownership boundary are recorded in section 2 and the current-head evidence below.
+- No change to the existing null/missing distinction, index-alignment rules, Tensor CPU-only boundary or ComputeRegistry no-hidden-fallback behavior.
 - No promise of NumPy, pandas, Polars, PyTorch, Arrow or GPU backend parity.
 - No device allocation implementation or benchmark claim.
 
@@ -296,7 +297,7 @@ Non-goals for MID-001:
 | LogicalColumn and TensorView accepted/rejected with rationale | **Owner-approved** as structural contracts with rationale in section 4 |
 | Lossless, lossy-with-opt-in, materializing and unsupported conversions explicit | **Documented and owner-approved** in section 5 |
 | Operation/provider capability, async completion, synchronization, fallback and failure behavior specified | **Documented** in section 6, with future-provider boundaries explicit |
-| Composition tests prove higher abstractions preserve lower guarantees | **Executed and passed** on exact head `052063fe`; see section 10 |
+| Composition tests prove higher abstractions preserve lower guarantees | **Executed and passed** in Node 18/20/22/24 on the current code/test blobs; see section 11. The overall CI run remains red only for an unrelated generated dependency-provenance snapshot failure. |
 
 MID-001 remains a design-only reconciliation. The current CPU/storage/tabular/Tensor compositions are qualified by the exact-head tests and CI evidence in section 10. Future-provider/device lifecycle behavior remains deferred. Any proposal that changes observable behavior, adds public API, changes storage/device ownership, or introduces provider lifecycle behavior must go through the architecture evolution and human–AI iterative delivery procedures before implementation; owner closure review remains pending.
 
@@ -426,3 +427,59 @@ The main CI run's separate impact-aware “Focused utility tests” matrix job w
 ### Qualification disposition
 
 No current composition gap was exposed by the six suites or the full CI/API checks. No MID-001 runtime source, public declaration or mapped composition-test changes were necessary. The current implemented CPU/storage/tabular/Tensor behavior is qualified; OperationSpec, device-resource lifecycle/synchronization and provider layout/resource matching remain explicit future-provider non-goals. The verification gate is complete. MID-001 remains available for the repository owner's final design-closure review rather than being marked complete without that review.
+
+
+## 11. MID-001 requalification after foundation extraction — 2027-01-02
+
+**Current shared-branch head at requalification:** `a9b3c8ee96e67324f769761c0bb0036c06adba2c`, PR #234. The exact full Node/API workflow evidence below ran on code head `c08233cb312da391d62c743301811821d638f013`; comparison confirms that all source and six MID-001 test paths listed here are unchanged between that validation head and the current branch head. Later commits changed governance, decision and roadmap records, not these implementation/test files.
+
+### Source ownership and semantic deltas
+
+The foundation migration moved canonical dtype and storage implementations without changing their public compatibility paths:
+
+| Responsibility | Canonical implementation | Compatibility/composition path | Current blob SHA |
+|---|---|---|---|
+| Dtype registry and numeric casting/promotion | `src/foundation/dtype.cjs` | `src/util/dtype.cjs` delegates to foundation | `573624443b7d51d4018971c1dd51621ca7a4c638` |
+| NumericStorage and transfer semantics | `src/foundation/storage.cjs` | `src/util/storage.cjs` delegates to foundation | `0ed118add72157f7008ffeacedabb2b70f754e0e` |
+| Numeric Column and validity masks | `src/util/column.cjs` | unchanged public util path | `85a38973ec4259d002732331a28fe9ef70406b5f` |
+| NDArray layout and views | `src/util/nd-array.cjs` | unchanged public util path | `dbf61ae0302113687efe3367056d5b5bcd961062` |
+| Table and ValueColumn | `src/util/table.cjs` | explicit numeric dtype selects Numeric Column; non-numeric logical dtype selects ValueColumn | `10e040cb89c58f782389e0f0e3c99480b4cf2e93` |
+| Series alignment and arithmetic | `src/util/series.cjs` | BigInt Series arithmetic preserves exact BigInt dtype; BigInt division follows JavaScript integer-division semantics | `f973395d9e7f068c352c311b68474131e36fefcb` |
+| Tensor facade/interchange | `src/util/ml/tensor.cjs` | remains CPU-backed and composes NDArray/NumericStorage | `19a4f498d7d750290f51d3d3b8a057ab3f0f9e17` |
+| ComputeRegistry | `src/util/ml/compute.cjs` | deterministic standalone operation registry; no implicit Tensor integration | `2c75cb93422cde7a4069470ca6ccb2f4a7cbf2b5` |
+
+The source move does not collapse logical dtype, physical representation, allocation domain or execution target. The util dtype/storage paths remain compatibility facades; they do not create a second implementation. The current Table construction logic also distinguishes explicit logical dtype from the NumericStorage whitelist, so a BigInt logical column is not represented as a numeric typed-array storage. Series tests now assert exact BigInt values and dtype across addition, subtraction, multiplication, division and index-aligned operations.
+
+### Current composition-test sources
+
+All six composition suites were re-fetched at the current branch head:
+
+| Composition | Test file | Current blob SHA |
+|---|---|---|
+| Storage, columns, tables, dtype and Arrow buffers | `test/util/storage-column.test.mjs` | `29ffa020529b6b2d667de0e6d907722920266552` |
+| NDArray layout and views | `test/util/nd-array.test.mjs` | `f4a833b5ee4dcf3871c04f05fb5f44220f9eed11` |
+| Series alignment and BigInt arithmetic | `test/util/series.test.mjs` | `91b324c283876c9345aa3e6339854019c38368b8` |
+| ComputeRegistry selection and execution | `test/util/ml-compute.test.mjs` | `86484136d378cc7e8363098df6864321b92da1f7` |
+| Tensor and CPU interchange | `test/util/ml-tensor.test.mjs` | `cd7dbed222231dfcb758f8b4ca83dd9b65a485ca` |
+| Worker interchange | `test/util/ml-tensor-worker.test.mjs` | `816e5d5e833bf2647f8aea00a15c7c7d4ad9544e` |
+
+The storage suite explicitly asserts foundation ownership and util-facade identity, plus separation of logical dtype, physical typed-array constructor, memory domain and execution target. The Series suite explicitly covers BigInt arithmetic and dtype preservation. The remaining suites continue to cover the existing view/alias, validity, index, Tensor interchange, worker and ComputeRegistry contracts.
+
+### Exact-code-tree execution evidence
+
+Full CI run [#53286486340](https://github.com/jslegers/crossjs/actions/runs/53286486340) on code head `c08233cb312da391d62c743301811821d638f013` executed the full Node test chain on all four supported Node versions. The six MID-001 suites passed in each Node job:
+
+- Node 18 job `165021844834`
+- Node 20 job `165021844776`
+- Node 22 job `165021844822`
+- Node 24 job `165021844803`
+
+Each Node job had one unrelated failing assertion, test 1433, **“generated provenance snapshot is current and the CLI check succeeds”**. The vendor/native-provider provenance job `165021624240` also failed because the recorded npm tarball evidence/snapshot was stale after package-included source changes. No MID-001 composition suite failed. These are genuine full-CI failures and are not represented as passing full CI; package-boundary evidence refresh remains with ARCH-MIG-008/015 ownership.
+
+API accuracy run [#53286486309](https://github.com/jslegers/crossjs/actions/runs/53286486309) passed the `test-api` job `165021285639` and Chromium `165021285756`, Firefox `165021285769` and WebKit `165021286039` parity jobs. Documentation architecture integrity run `53286486323` and architecture layer audit run `53286486331` passed on the same code tree. The architecture audit remained report-only and is not a claim that vendor review or production enforcement is complete.
+
+### Qualification disposition
+
+The source migration is now reflected in the ownership model: foundation owns dtype and NumericStorage semantics, while legacy util paths remain identity-preserving facades. Current tests validate this boundary and the current BigInt Series behavior. All six MID-001 composition suites executed and passed across Node 18/20/22/24, and API accuracy passed. No MID-001 runtime change, new public declaration or new runtime class is required. OperationSpec, device-resource lifecycle/synchronization and provider layout/resource matching remain future-provider non-goals.
+
+Technical acceptance evidence is complete. Final design closure remains subject to the repository owner's explicit review of the reconciled design and this updated source snapshot. No new runtime behavior, provider API, public export or source relocation is authorized by this qualification.
