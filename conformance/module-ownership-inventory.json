@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-02T03:16:11.594Z",
+  "generatedAt": "2027-01-02T03:17:16.582Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "29329a414976f403b0bd8b495970a5af8323a752",
-  "sourceTreeSha": "b736937a3176913713bfa042c9d11be99d4dfd25",
+  "sourceHead": "a16b1fa8edece6954e2494e0657b1bfc670c815b",
+  "sourceTreeSha": "7fbcaa6decca2f3214b0b1fab910d88123e1158c",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1233,
@@ -5471,8 +5471,8 @@
     },
     {
       "path": "src/node/os.mjs",
-      "blobSha": "61abc3bb4619636ca8254c085b81ffdd13c02fdb",
-      "bytes": 182,
+      "blobSha": "6785086d2797963c7289383f8feba8c5c04b3918",
+      "bytes": 188,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "node",
@@ -5498,7 +5498,7 @@
       "publicExposure": "Explicit package export ./node/os: import -> ./src/node/os.mjs; this path remains stable.",
       "hostPlatform": "Node-only passthrough to native node:os through the env provider. Browser/worker consumers continue to route to the separate constrained metadata facade with neutral sentinels.",
       "vendorProvenanceLicense": "CrossJS-authored OS compatibility facade under repository MIT license. The provider delegates to the host Node built-in and does not copy/vendor the Node runtime implementation.",
-      "reviewedSourceBlobSha": "61abc3bb4619636ca8254c085b81ffdd13c02fdb"
+      "reviewedSourceBlobSha": "6785086d2797963c7289383f8feba8c5c04b3918"
     },
     {
       "path": "src/node/path-browser.cjs",
