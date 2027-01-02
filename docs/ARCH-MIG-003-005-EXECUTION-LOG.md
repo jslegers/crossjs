@@ -479,3 +479,15 @@ The shared branch advanced after the previous verification note with a concurren
 - Full CI run **53241664436** remained pending with no jobs started.
 
 These are active shared-branch blockers, not evidence of a defect in the Node OS provider. The branch also contains concurrent TS-022/EARTH-001 and documentation-audit work under other claims. Preserve those changes and their ownership; do not rewrite or revert them as part of ARCH-MIG-005. Until the documentation record is corrected, the Earth type-contract error is resolved by its owner, and full CI passes, ARCH-MIG-005 remains in progress and no further env module is moved.
+
+
+### Follow-up after concurrent documentation fixes
+
+The shared-branch documentation owner subsequently corrected the new TS contract documentation entry and regenerated its inventory publication. On head `639f539b29f16814282ecf6408b347b137849d14`:
+
+- Architecture layer audit run **53242009880** passed.
+- Documentation architecture integrity run **53242009842** passed, including repository-wide documentation inventory validation. The earlier DOC-TS-CONTRACT-001 status/output-path and missing DOC-STANDARDS-001 ownership failures are therefore resolved on this head.
+- API accuracy run **53242009862** completed all three browser parity jobs successfully (Chromium, Firefox and WebKit), but its `test-api` job still fails in strict TypeScript contracts at `conformance/earth/contracts.mts:46` with the same literal-CRS assignability error. The API workflow is red for that independent Earth contract issue.
+- Full CI run **53242009858** remains pending without jobs started.
+
+The env source/generator/test changes have reached the API workflow's generated-documentation verification stage without a generated-doc mismatch; the remaining `test-api` failure is the Earth type-contract issue above. ARCH-MIG-005 remains open pending resolution of that shared-branch P1 failure and successful full CI. No further source move is made in this tranche.
