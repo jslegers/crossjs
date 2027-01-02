@@ -34,7 +34,7 @@ Adopt RAPIDS-informed engineering patterns without importing RAPIDS code or addi
 - Required job result in `{failure, cancelled, timed_out}` → gate fails.
 - Required job missing from ledger → gate fails.
 - Missing provenance fields (`commit`, `runId`, …) → gate fails.
-- `skipped` remains acceptable for impact-excluded jobs (job-level `if` conditions). Distinguishing unexplained skips from intentional ones is a follow-up hardening step.
+- **Known gap:** the current checker accepts `skipped` for every required job. It does not yet inspect `impact-plan.outputs.execution_jobs`, so it can accept a selected job that was unexpectedly skipped. The policy's intentional-skip rule is a target, not current behavior.
 
 ### Explicit non-goals
 
