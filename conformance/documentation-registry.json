@@ -804,7 +804,11 @@
         "test/earth/earth-scene-terrain-contracts.test.cjs",
         "test/earth/earth-adapter-profiles.test.cjs",
         "src/earth/adapters/ogc-3d-tiles.cjs",
-        "test/earth/ogc-3d-tiles-adapter.test.cjs"
+        "test/earth/ogc-3d-tiles-adapter.test.cjs",
+        "conformance/earth/scene-tile-transform-contracts.d.ts",
+        "conformance/earth/scene-tile-transform-contracts.mts",
+        "conformance/earth/implicit-tiling-contracts.d.ts",
+        "conformance/earth/implicit-tiling-contracts.mts"
       ],
       "output_paths": [
         "docs/EARTH-*-CONTRACTS.md",
