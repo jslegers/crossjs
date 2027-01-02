@@ -200,8 +200,8 @@
   ],
   "moduleInventory": {
     "path": "conformance/module-ownership-inventory.json",
-    "sourceHead": "d106b42edf569dcc7730456e7225cc456a924eb9",
-    "sourceTreeSha": "0f994ab2ba74c556d13cfef860a52b7711f0a886",
+    "sourceHead": "9d16520e93397e1e3a20f8a325772ab54106275c",
+    "sourceTreeSha": "23428af2b6ea75834566fda94181177ac765cb26",
     "counts": {
       "trackedSrcFiles": 1229,
       "runtimeModules": 991,
@@ -213,14 +213,14 @@
     "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted.",
     "ownershipReconciliation": {
       "inventory": "conformance/module-ownership-inventory.json",
-      "runtimeModules": 991,
-      "ownerAssigned": 991,
+      "runtimeModules": 993,
+      "ownerAssigned": 993,
       "unresolved": 0,
       "supportingArtifacts": 238,
       "topDownBottomUpConflicts": 8,
       "reconciledConflicts": 8,
       "precedence": "Evidence-backed module-level ownership overrides provisional prefix-level rules; prefix rules remain fallback for future unclassified modules.",
-      "singleOwnerModules": 930,
+      "singleOwnerModules": 932,
       "multiOwnerModules": 41,
       "layerlessCompositionRoots": 20
     },
@@ -232,7 +232,7 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciled": 991,
+      "fullyReconciled": 993,
       "remaining": 0,
       "status": "field-complete; evidence-strength-and-semantic-reconciliation-open",
       "note": "All 991 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain: exact upstream revisions for TensorFlow.js/Transformers.js, BigEasy IndexedDB, event-target-shim and the modified path-to-regexp lexer; node-webgpu MIT license-text and Dawn source-revision evidence; optional gl/Wasmtime provider policy/declarations; and exact-head dependency graph, packaging, native provider and CI verification. GPU.js 2.24.2 provenance and full MIT license are now closed. Field population is not final layer ownership, legal closure or behavioral conformance."
@@ -254,11 +254,11 @@
       "vendorOnlyCycles": 9,
       "externalPackageImports": 120,
       "runtimeExternalPackageImports": 0,
-      "sourceTreeSha": "02b7dddcfc0378e6e7f744ba22119b9e5fc14f2b",
+      "sourceTreeSha": "fe8739e9ed7c6d05dc8ee6b5c2cac71091fce06b",
       "verifiedAuditHead": "8f3e6ab99489ba5b2a78ee92f850767c9e181485",
       "workflowRun": 53237175027,
       "artifactId": 18441016324,
-      "status": "verified-report-only"
+      "status": "pending-exact-head-audit-after-async-hooks-extraction"
     }
   },
   "dependencyEdgeOverrides": [
