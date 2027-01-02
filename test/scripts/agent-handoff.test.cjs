@@ -395,6 +395,8 @@ test('ten-contributor pilot preserves all capsules and identifies duplicate subm
   }
 
   const first = capsules[0];
+  git(first.clone, ['fetch', 'origin', branch]);
+  git(first.clone, ['reset', '--hard', 'origin/' + branch]);
   const duplicate = createHandoff({
     repoRoot: first.clone,
     taskId: 'PILOT-001',
