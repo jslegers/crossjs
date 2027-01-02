@@ -36,12 +36,11 @@ test('upward, shared, unclassified, vendor and package observations are reported
  assert.equal(r.productionPackageCandidates.length,2);assert.equal(r.externalPackageEdges.length,3);assert.equal(r.externalPackageEdges.find(x=>x.package==='gpu.js').sourceScope,'published-source-candidate');assert.equal(r.externalPackageEdges.find(x=>x.package==='@fastify/busboy').sourceScope,'vendor-staging');assert.equal(r.externalPackageEdges.find(x=>x.package==='@fastify/busboy').publishedInPackage,true);assert.equal(r.externalPackageEdges.find(x=>x.package==='@cesium/core').resolution,'build-time-alias-to-local-source');assert.equal(r.summary.cycles,1);
  assert.equal(r.summary.unresolvedLoaderSites,1);assert.match(renderMarkdown(r),/External package imports/);assert.match(renderMarkdown(r),/Interpretation limits/);
 });
-test('manual computed-loader evidence exposes the Undici staging runtime path',()=>{
+test('removed Undici runtime loading has no stale computed-loader staging evidence',()=>{
  const graph={files:[{path:'src/web/http-adapters.js'}],edges:[],cycles:[],unresolved:[{from:'src/web/http-adapters.js',kind:'computed-dynamic-import',line:9,expression:'undiciSpecifier'}]};
  const r=auditArchitecture({graph,allPaths:['src/web/http-adapters.js','vendor/node_modules/undici/index.js'],config,architecture,packageJson:{files:['src/','vendor/'],dependencies:{},optionalDependencies:{},peerDependencies:{}}});
- assert.equal(r.productionVendorBoundaryEdges.length,1);
- assert.equal(r.productionVendorBoundaryEdges[0].to,'vendor/node_modules/undici/index.js');
- assert.equal(r.productionVendorBoundaryEdges[0].status,'computed-loader-mapping');
+ assert.equal(config.computedLoaderMappings.length,0);
+ assert.equal(r.productionVendorBoundaryEdges.length,0);
 });
 test('layer ordering comes from normative architecture registry',()=>{
  const altered=JSON.parse(JSON.stringify(architecture));
