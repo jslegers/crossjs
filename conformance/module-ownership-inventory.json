@@ -23765,16 +23765,36 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides a minimal Cloudflare/edge Worker fetch-handler smoke entry that installs core Abort, Encoding and Headers primitives and reports host capabilities.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sourceEvidence": [
         "src/web/edge/worker.mjs",
         "src/web/abort.js",
         "src/web/encoding.js",
-        "src/web/headers.js"
+        "src/web/headers.js",
+        "package.json",
+        "src/web/webrtc.js",
+        "src/web/webgpu.js",
+        "src/web/webgl.js",
+        "src/web/webcrypto.js",
+        "src/web/wasm.js",
+        "src/web/wasmtime-bridge.js",
+        "src/web/worker-node.js",
+        "src/web/node-adapters.js",
+        "src/web/platform.js",
+        "binaries/webrtc/manifest.json",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs",
+        "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained edge runtime entrypoint.",
-      "note": "Edge-specific provider entry; do not import the full Node/native provider graph."
+      "generatedSourceOutputRelationship": "Hand-maintained edge runtime entrypoint; no generated source relationship.",
+      "note": "Edge-specific provider entry; do not import the full Node/native provider graph.",
+      "consumers": "Minimal edge/Cloudflare Worker fetch-handler smoke entry importing Abort, Encoding and Headers installers; used by edge runtime validation, not a package export.",
+      "publicExposure": "No direct package export; internal provider/build/runtime entry only.",
+      "hostPlatform": "Cloudflare/edge Worker global environment with fetch, Response, Headers, AbortController and TextEncoder; it does not import Node modules or provide a general Worker polyfill.",
+      "vendorProvenanceLicense": "CrossJS-authored edge smoke entry under repository MIT license."
     },
     {
       "path": "src/web/encoding.js",
@@ -24887,16 +24907,34 @@
       ],
       "targetLayer": "env",
       "responsibility": "Detects Node runtime and exposes normalized global/constructor adapters for browser-oriented Web polyfill modules.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sourceEvidence": [
         "src/web/node-adapters.js",
         "src/node/process.mjs",
         "src/node/worker_threads.mjs",
-        "test/web"
+        "test/web",
+        "package.json",
+        "src/web/webrtc.js",
+        "src/web/webgpu.js",
+        "src/web/webgl.js",
+        "src/web/webcrypto.js",
+        "src/web/wasm.js",
+        "src/web/wasmtime-bridge.js",
+        "src/web/worker-node.js",
+        "src/web/platform.js",
+        "binaries/webrtc/manifest.json",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs"
       ],
-      "generatedSourceOutputRelationship": "First-party Node host adapter.",
-      "note": "Keep Node-specific globals behind this environment boundary."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM host adapter; CJS package entry is a Promise-based bridge.",
+      "note": "Keep Node-specific globals behind this environment boundary.",
+      "consumers": "Public Node adapter utilities; consumed by worker-node.js and platform.js to detect Node and expose normalized host globals.",
+      "publicExposure": "Explicit package export ./web/node-adapters: import -> ./src/web/node-adapters.js; CommonJS require -> ./src/web/cjs/node-adapters.cjs.",
+      "hostPlatform": "Host detection and read-only global capability projection over existing Node/browser/edge globals; it does not install providers or load external packages.",
+      "vendorProvenanceLicense": "CrossJS-authored adapter under repository MIT license."
     },
     {
       "path": "src/web/observers.js",
@@ -25005,8 +25043,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Coordinates runtime detection, HTTP, WebSocket, WASI, streams, WebGPU, DOM helpers and global installation.",
-      "confidence": "Medium. This is a cross-provider composition root; avoid letting it become a dependency of lower layers. Its final ownership may require splitting capability orchestration from public installation API.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -25017,9 +25055,29 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/platform.js"
+        "src/web/platform.js",
+        "package.json",
+        "src/web/webrtc.js",
+        "src/web/webgpu.js",
+        "src/web/webgl.js",
+        "src/web/webcrypto.js",
+        "src/web/wasm.js",
+        "src/web/wasmtime-bridge.js",
+        "src/web/worker-node.js",
+        "src/web/node-adapters.js",
+        "binaries/webrtc/manifest.json",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs",
+        "test/web"
       ],
-      "reviewedSourceBlobSha": "ede755982bb393688842f7b225c1c984ce85764e"
+      "reviewedSourceBlobSha": "ede755982bb393688842f7b225c1c984ce85764e",
+      "consumers": "Public cross-platform bootstrap/orchestration facade; composes Node adapters, Fetch/WebSocket, Wasm/WASI, installers, streams, WebGPU and DOM helpers.",
+      "publicExposure": "Explicit package export ./web/platform: import -> ./src/web/platform.js; CommonJS require -> ./src/web/cjs/platform.cjs.",
+      "hostPlatform": "Cross-runtime orchestration over host-native providers and opt-in compatibility installers. Current source resolvers are native-only for Fetch/WebSocket; stale platformMatrix comments still mention optional external Undici and must be corrected to match the removed fallback.",
+      "vendorProvenanceLicense": "CrossJS-authored platform orchestrator under repository MIT license; it composes separately owned adapters and does not bundle external provider code.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM orchestration module; CJS package entry is a Promise-based bridge."
     },
     {
       "path": "src/web/polyfills/abort-controller.cjs",
@@ -29313,8 +29371,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Wraps the host WebAssembly engine, exposes a bounded WebAssembly API facade, and supplies a CrossJS-owned WASI Preview 1-like import-object subset using injected host I/O, clock and entropy capabilities.",
-      "confidence": "High for the split: host compilation/instantiation belongs to env, Web API-facing compatibility belongs to compat, and WASI protocol adaptation belongs to interop; this is not a software interpreter or full WASI runtime.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -29339,10 +29397,30 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/wasm.js"
+        "src/web/wasm.js",
+        "package.json",
+        "src/web/webrtc.js",
+        "src/web/webgpu.js",
+        "src/web/webgl.js",
+        "src/web/webcrypto.js",
+        "src/web/wasmtime-bridge.js",
+        "src/web/worker-node.js",
+        "src/web/node-adapters.js",
+        "src/web/platform.js",
+        "binaries/webrtc/manifest.json",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs",
+        "test/web"
       ],
       "reviewedSourceBlobSha": "f26b47021aeaa4685abb21c7ed7cb5bf85134c2d",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Public WebAssembly/WASI facade; used by wasmtime-bridge.js and other Web runtime consumers.",
+      "publicExposure": "Explicit package export ./web/wasm: import -> ./src/web/wasm.js; CommonJS require -> ./src/web/cjs/wasm.cjs.",
+      "hostPlatform": "Uses the host WebAssembly engine only; supplies a deliberately bounded WASI Preview 1-like import object with injected args/env/stdin/stdout/stderr/clock/random capabilities. No software interpreter or embedded Wasmtime is provided.",
+      "vendorProvenanceLicense": "CrossJS-authored WebAssembly/WASI adapter under repository MIT license; host WebAssembly engine is external to CrossJS.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM facade and WASI subset; CJS package entry is a Promise-based bridge."
     },
     {
       "path": "src/web/wasmtime-bridge.js",
@@ -29359,8 +29437,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Adapts CrossJS WASI imports and host WebAssembly execution to command-style module invocation; it does not embed Wasmtime and any external native runtime probe remains an optional environment integration boundary.",
-      "confidence": "High for the adapter/provider split; no Wasmtime parity or embedded runtime is claimed.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -29378,10 +29456,30 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/wasmtime-bridge.js"
+        "src/web/wasmtime-bridge.js",
+        "package.json",
+        "src/web/webrtc.js",
+        "src/web/webgpu.js",
+        "src/web/webgl.js",
+        "src/web/webcrypto.js",
+        "src/web/wasm.js",
+        "src/web/worker-node.js",
+        "src/web/node-adapters.js",
+        "src/web/platform.js",
+        "binaries/webrtc/manifest.json",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs",
+        "test/web"
       ],
       "reviewedSourceBlobSha": "edc773dc2bada366519c63cc64ca9ec3896da3ee",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Public Wasmtime/WASI bridge; composes src/web/wasm.js host WebAssembly and CrossJS WASI subset, and can optionally probe external Node bindings.",
+      "publicExposure": "Explicit package export ./web/wasmtime-bridge: import -> ./src/web/wasmtime-bridge.js; CommonJS require -> ./src/web/cjs/wasmtime-bridge.cjs.",
+      "hostPlatform": "Host WebAssembly + CrossJS WASI subset is the zero-dependency path. Optional imports 'wasmtime' and '@bytecodealliance/wasmtime' are external native bindings; CrossJS does not embed Wasmtime or download a runtime.",
+      "vendorProvenanceLicense": "CrossJS-authored bridge under repository MIT license. Optional Wasmtime npm bindings are not bundled and are not declared in root peerDependencies/optional peer metadata, leaving an optional provider declaration gap.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM bridge; CJS package entry is a Promise-based bridge."
     },
     {
       "path": "src/web/webcrypto.js",
@@ -29398,8 +29496,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Exposes Web Crypto capability and provider adapters, explicitly without pure-JS cryptographic primitives.",
-      "confidence": "High. Keep provider selection and capability discovery in env; preserve Web Crypto observable behavior in compat.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -29410,9 +29508,29 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/webcrypto.js"
+        "src/web/webcrypto.js",
+        "package.json",
+        "src/web/webrtc.js",
+        "src/web/webgpu.js",
+        "src/web/webgl.js",
+        "src/web/wasm.js",
+        "src/web/wasmtime-bridge.js",
+        "src/web/worker-node.js",
+        "src/web/node-adapters.js",
+        "src/web/platform.js",
+        "binaries/webrtc/manifest.json",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs",
+        "test/web"
       ],
-      "reviewedSourceBlobSha": "202177d3b570126c127f1d617ffd168b662c00d6"
+      "reviewedSourceBlobSha": "202177d3b570126c127f1d617ffd168b662c00d6",
+      "consumers": "Public Web Crypto facade; delegates provider discovery and adapter creation to util.crypto, and lazily imports node:crypto only in a detected Node runtime when native global Web Crypto is absent.",
+      "publicExposure": "Explicit package export ./web/webcrypto: import -> ./src/web/webcrypto.js; CommonJS require -> ./src/web/cjs/webcrypto.cjs.",
+      "hostPlatform": "Native browser Web Crypto or Node node:crypto.webcrypto built-in. No pure-JavaScript cryptographic primitive or external package is loaded; provider/algorithm support remains host-defined.",
+      "vendorProvenanceLicense": "CrossJS-authored facade under repository MIT license; cryptographic implementation is provided by native browser/Node host.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM provider facade; CJS package entry is a Promise-based bridge."
     },
     {
       "path": "src/web/webgl.js",
@@ -29429,8 +29547,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Exposes WebGL capability/context resolution over browser canvas providers and an optional separately installed Node headless-gl native provider.",
-      "confidence": "High for the split; the Node native addon is an optional environment capability and no software WebGL implementation is included.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -29448,10 +29566,30 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/webgl.js"
+        "src/web/webgl.js",
+        "package.json",
+        "src/web/webrtc.js",
+        "src/web/webgpu.js",
+        "src/web/webcrypto.js",
+        "src/web/wasm.js",
+        "src/web/wasmtime-bridge.js",
+        "src/web/worker-node.js",
+        "src/web/node-adapters.js",
+        "src/web/platform.js",
+        "binaries/webrtc/manifest.json",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs",
+        "test/web"
       ],
       "reviewedSourceBlobSha": "775935c5857283e58bbcd11ca7be6e03ebb08e2c",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Public WebGL resolver. Uses supplied/native browser Canvas or OffscreenCanvas first; Node may dynamically import optional headless-gl package 'gl' when explicitly selected/needed.",
+      "publicExposure": "Explicit package export ./web/webgl: import -> ./src/web/webgl.js; CommonJS require -> ./src/web/cjs/webgl.cjs.",
+      "hostPlatform": "Browser WebGL1/2 provider or optional Node headless-gl native provider. Context creation is lazy and dimensions/versions are validated. The optional gl package is an external native provider, not bundled; absent package returns unavailable.",
+      "vendorProvenanceLicense": "CrossJS-authored resolver under repository MIT license. Optional headless-gl provider is separately installed BSD-2-Clause; it is not internalized and is not declared in root peerDependencies/optional peer metadata, leaving a production dependency declaration gap.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM host/provider resolver; CJS package entry is a Promise-based bridge."
     },
     {
       "path": "src/web/webgpu.js",
@@ -29468,8 +29606,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Exposes the public WebGPU capability and installation facade while selecting browser navigator.gpu or the locally packaged Node Dawn provider.",
-      "confidence": "High; browser API semantics and host/native provider loading are separate responsibilities, and no pure-JavaScript WebGPU implementation is claimed.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -29487,10 +29625,30 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/webgpu.js"
+        "src/web/webgpu.js",
+        "package.json",
+        "src/web/webrtc.js",
+        "src/web/webgl.js",
+        "src/web/webcrypto.js",
+        "src/web/wasm.js",
+        "src/web/wasmtime-bridge.js",
+        "src/web/worker-node.js",
+        "src/web/node-adapters.js",
+        "src/web/platform.js",
+        "binaries/webrtc/manifest.json",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs",
+        "test/web"
       ],
       "reviewedSourceBlobSha": "2448f6abce17e72a20771ff55a40537880fcd68a",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Public WebGPU facade. Delegates browser capability/device operations to util.webgpu and loads the locally packaged Node Dawn provider only when browser navigator.gpu is absent.",
+      "publicExposure": "Explicit package export ./web/webgpu: import -> ./src/web/webgpu.js; CommonJS require -> ./src/web/cjs/webgpu.cjs.",
+      "hostPlatform": "Cross-runtime provider selector: browser native navigator.gpu or Node Dawn Node-API addon for five declared targets. GPU drivers and graphics stack remain host requirements; no pure-JS WebGPU engine is supplied.",
+      "vendorProvenanceLicense": "CrossJS-authored facade under repository MIT license. Node wrapper is based on dawn-gpu/node-webgpu 0.6.2; packaged Dawn native artifacts retain BSD-3-Clause Dawn notice at src/web/webgpu/LICENSE.dawn and per-file SHA-256/size manifest.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM WebGPU facade; CJS package bridge is a separate dynamic-import wrapper."
     },
     {
       "path": "src/web/webgpu/device-unmap.mjs",
@@ -29506,8 +29664,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Patches Dawn's native binding prototype; it is not a portable WebGPU semantic contract and should remain isolated behind the provider adapter.",
-      "confidence": "High; it patches a Dawn GPUDevice native binding lifecycle and is only loaded by the Node provider adapter.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -29518,9 +29676,30 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/webgpu/device-unmap.mjs"
+        "src/web/webgpu/device-unmap.mjs",
+        "package.json",
+        "src/web/webrtc.js",
+        "src/web/webgpu.js",
+        "src/web/webgl.js",
+        "src/web/webcrypto.js",
+        "src/web/wasm.js",
+        "src/web/wasmtime-bridge.js",
+        "src/web/worker-node.js",
+        "src/web/node-adapters.js",
+        "src/web/platform.js",
+        "binaries/webrtc/manifest.json",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs",
+        "test/web"
       ],
-      "reviewedSourceBlobSha": "c6894b5f08deb219f8e252186c301b8d969c665b"
+      "reviewedSourceBlobSha": "c6894b5f08deb219f8e252186c301b8d969c665b",
+      "consumers": "Private workaround imported only by src/web/webgpu/node.mjs; patches GPUDevice.createBuffer/destroy to unmap still-mapped buffers before device destruction.",
+      "publicExposure": "No direct package export; internal provider/build/runtime entry only.",
+      "hostPlatform": "Dawn-specific Node provider workaround using WeakMap, WeakRef and FinalizationRegistry; must remain isolated behind the Node Dawn adapter and is not a portable WebGPU semantic contract.",
+      "vendorProvenanceLicense": "CrossJS-authored workaround under repository MIT license; no third-party implementation source is copied.",
+      "generatedSourceOutputRelationship": "Hand-maintained provider-specific patch; no generator mapping."
     },
     {
       "path": "src/web/webgpu/node.mjs",
@@ -29536,8 +29715,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Loads the CrossJS-packaged Node Dawn binding through node:module and installs the provider-specific GPUDevice unmap workaround.",
-      "confidence": "High; this is Node-only native provider glue and must not be imported by browser entrypoints.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -29555,10 +29734,31 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/webgpu/node.mjs"
+        "src/web/webgpu/node.mjs",
+        "package.json",
+        "src/web/webrtc.js",
+        "src/web/webgpu.js",
+        "src/web/webgl.js",
+        "src/web/webcrypto.js",
+        "src/web/wasm.js",
+        "src/web/wasmtime-bridge.js",
+        "src/web/worker-node.js",
+        "src/web/node-adapters.js",
+        "src/web/platform.js",
+        "binaries/webrtc/manifest.json",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs",
+        "test/web"
       ],
       "reviewedSourceBlobSha": "d107cbf5020eb45ea44a8cd7a07f9ad0ea0b9edc",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Private Node provider entry imported by src/util/webgpu.cjs and src/web/webgpu.js; loads binaries/webgpu/index.cjs and applies the Dawn device-unmap patch.",
+      "publicExposure": "No direct package export; internal provider/build/runtime entry only.",
+      "hostPlatform": "Node-only ESM provider adapter using node:module createRequire and the locally packaged Node-API Dawn addon. Supports darwin-universal, linux-arm64, linux-x64, win32-arm64 and win32-x64; unsupported/missing binaries fail explicitly.",
+      "vendorProvenanceLicense": "CrossJS-authored Node adapter based on dawn-gpu/node-webgpu v0.6.2 release. Packaged Dawn binaries are BSD-3-Clause per src/web/webgpu/LICENSE.dawn; each asset is pinned by URL, byte size and SHA-256 in binaries/webgpu/manifest.json. Upstream source commit is not recorded, but binary release assets are content-pinned.",
+      "generatedSourceOutputRelationship": "Hand-maintained Node ESM adapter; it loads packaged binary artifacts and is not generated."
     },
     {
       "path": "src/web/webrtc.js",
@@ -29574,8 +29774,8 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Resolves browser-native WebRTC constructors first, then the pinned Node 20+ data-channel backend, and exposes a capability-aware WebRTC facade.",
-      "confidence": "Medium. Host selection order and provider import boundary are explicit; peer-present/absent and platform behavior still require exact-head CI evidence.",
-      "evidenceStatus": "web-provider-facade-source-reviewed",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -29589,10 +29789,27 @@
         "src/web/webrtc.js",
         "src/web/webrtc/upstream/README.md",
         "binaries/webrtc/manifest.json",
-        "test/web"
+        "test/web",
+        "package.json",
+        "src/web/webgpu.js",
+        "src/web/webgl.js",
+        "src/web/webcrypto.js",
+        "src/web/wasm.js",
+        "src/web/wasmtime-bridge.js",
+        "src/web/worker-node.js",
+        "src/web/node-adapters.js",
+        "src/web/platform.js",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained host/provider resolver; no generated source relationship is claimed.",
-      "note": "Browser-native WebRTC wins; Node provider is optional and limited to peer connections/data channels, not media tracks/codecs."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM host/provider resolver; CommonJS package surface is a Promise-based dynamic-import bridge.",
+      "note": "Browser-native WebRTC wins; Node provider is optional and limited to peer connections/data channels, not media tracks/codecs.",
+      "consumers": "Public WebRTC facade. Prefers host RTCPeerConnection; on Node 20+ only, lazily loads the pinned bundled Node provider and installs constructors without overwriting host implementations.",
+      "publicExposure": "Explicit package export ./web/webrtc: import -> ./src/web/webrtc.js; CommonJS require -> ./src/web/cjs/webrtc.cjs.",
+      "hostPlatform": "Cross-runtime compatibility/interoperability resolver. Browser uses native WebRTC. Node 20+ uses local bundled TypeScript/C++ provider (libdatachannel, Node-API v8); media tracks, transceivers and codecs are outside current provider scope.",
+      "vendorProvenanceLicense": "CrossJS-authored resolver under repository MIT license. Optional Node provider is pinned webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0, with retained upstream license/NOTICE and binary manifest."
     },
     {
       "path": "src/web/webrtc/upstream/src/certificate.ts",
@@ -31342,8 +31559,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Creates a Node worker via dynamic import of node:worker_threads and adapts message/error/terminate methods.",
-      "confidence": "High. It is an async factory and deliberately not a synchronous Worker constructor; no SharedWorker equivalence is implied.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -31354,9 +31571,29 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/worker-node.js"
+        "src/web/worker-node.js",
+        "package.json",
+        "src/web/webrtc.js",
+        "src/web/webgpu.js",
+        "src/web/webgl.js",
+        "src/web/webcrypto.js",
+        "src/web/wasm.js",
+        "src/web/wasmtime-bridge.js",
+        "src/web/node-adapters.js",
+        "src/web/platform.js",
+        "binaries/webrtc/manifest.json",
+        "binaries/webgpu/manifest.json",
+        "binaries/webgpu/README.md",
+        "src/web/webgpu/LICENSE.dawn",
+        "scripts/fetch-dawn-binaries.cjs",
+        "test/web"
       ],
-      "reviewedSourceBlobSha": "dcf85d6ac96f0161548f323714b3aeac604a8c03"
+      "reviewedSourceBlobSha": "dcf85d6ac96f0161548f323714b3aeac604a8c03",
+      "consumers": "Public Node worker adapter; creates node:worker_threads Worker and wraps message/error/postMessage/terminate into a browser-like endpoint.",
+      "publicExposure": "Explicit package export ./web/worker-node: import -> ./src/web/worker-node.js; CommonJS require -> ./src/web/cjs/worker-node.cjs.",
+      "hostPlatform": "Node-only adapter over built-in node:worker_threads; does not spawn workers in browser and directs browser callers to native global Worker.",
+      "vendorProvenanceLicense": "CrossJS-authored adapter under repository MIT license; node:worker_threads is a Node built-in, not an external dependency.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM Node worker adapter; CJS package entry is a Promise-based bridge."
     },
     {
       "path": "src/web/xhr.js",
@@ -34526,9 +34763,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 914,
-      "remainingRuntimeModules": 79,
-      "newlyReconciledFamily": "public native-first IndexedDB facade and all 16 local BigEasy IndexedDB Node backend modules",
+      "fullyReconciledRuntimeModules": 926,
+      "remainingRuntimeModules": 67,
+      "newlyReconciledFamily": "WebRTC/WebGPU/WebGL/WebCrypto/WASI/Wasmtime/Worker provider facades and edge entrypoint",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -34909,8 +35146,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 914,
-      "remainingRuntimeModules": 79,
+      "fullyReconciledRuntimeModules": 926,
+      "remainingRuntimeModules": 67,
       "fields": [
         "consumers",
         "publicExposure",
@@ -35243,6 +35480,16 @@
         "src/web/indexeddb/README.md still contains stale wording that support packages remain in vendor/node_modules; update documentation to match local src/util/bigeasy paths."
       ],
       "limitations": "Experimental limited Node persistence backend only; no complete IndexedDB spec parity claim."
+    },
+    "webProviderBoundaryReview": {
+      "reviewed": 12,
+      "finding": "WebRTC, WebGPU/Dawn, WebGL/headless-gl, Web Crypto, WebAssembly/WASI/Wasmtime, Node workers and platform orchestration are traced to exact public entrypoints and host/provider boundaries.",
+      "openFindings": [
+        "Optional headless-gl package 'gl' is dynamically imported but not declared in root optional peer metadata.",
+        "Optional Wasmtime packages 'wasmtime' and '@bytecodealliance/wasmtime' are dynamically imported but not declared in root optional peer metadata.",
+        "src/web/platform.js platformMatrix still mentions the removed optional Undici fallback and needs correction."
+      ],
+      "limitations": "No all-platform native provider execution or full Web API parity is claimed."
     }
   },
   "topDownBottomUpConflicts": [
