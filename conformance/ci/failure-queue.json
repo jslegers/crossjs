@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:54:27.280Z",
+  "updated_at": "2027-01-02T07:54:27.446Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -6700,6 +6700,34 @@
         "https://github.com/jslegers/crossjs/actions/runs/53268812923/job/164964408599"
       ],
       "recorded_at": "2027-01-02T07:54:27.280Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53268812922",
+      "status": "open",
+      "workflow": "Agent handoff capability",
+      "conclusion": "cancelled",
+      "run_id": 53268812922,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53268812922",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "432ed9d534465ed9e94ebf2eac0c9c1dfd9e2e5a",
+      "failed_jobs": [
+        "Verify repository-contained handoff"
+      ],
+      "job_results": [
+        {
+          "name": "Verify repository-contained handoff",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53268812922/job/164964395263"
+        }
+      ],
+      "summary": "Agent handoff capability concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53268812922/job/164964395263"
+      ],
+      "recorded_at": "2027-01-02T07:54:27.446Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
