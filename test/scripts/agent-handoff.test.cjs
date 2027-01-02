@@ -340,3 +340,111 @@ test('rejects symlinked handoff archive directories before writing outside the r
     fs.rmSync(external, { recursive: true, force: true });
   });
 });
+
+
+test('ten-contributor pilot preserves all capsules and identifies duplicate submissions', t => {
+  const started = Date.now();
+  const source = createRepository();
+  const remote = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-handoff-pilot-remote-'));
+  const contributors = [];
+  const branch = 'dev/architecture-audit-quality';
+  const capsules = [];
+  let rejectedPushes = 0;
+
+  git(remote, ['init', '--bare']);
+  git(source.root, ['push', remote, source.base + ':refs/heads/' + branch]);
+
+  for (let index = 0; index < 10; index++) {
+    const clone = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-handoff-pilot-agent-'));
+    contributors.push(clone);
+    const cloned = spawnSync('git', ['clone', '--branch', branch, remote, clone], {
+      encoding: 'utf8'
+    });
+    assert.equal(cloned.status, 0, cloned.stderr || cloned.stdout);
+    git(clone, ['config', 'user.name', 'CrossJS Pilot Agent']);
+    git(clone, ['config', 'user.email', 'crossjs-pilot@example.invalid']);
+
+    const filename = 'pilot-agent-' + index + '.txt';
+    fs.writeFileSync(path.join(clone, filename), 'contributor ' + index + '\\n');
+    git(clone, ['add', filename]);
+    git(clone, ['commit', '-m', 'pilot contributor ' + index]);
+    const head = git(clone, ['rev-parse', 'HEAD']);
+    const handoffId = 'pilot-agent-' + index;
+    const created = createHandoff({
+      repoRoot: clone,
+      taskId: 'PILOT-001',
+      handoffId,
+      contributor: 'agent-' + index,
+      base: source.base,
+      head
+    });
+    git(clone, ['add', created.relativePath]);
+    git(clone, ['commit', '-m', 'publish ' + handoffId]);
+
+    const firstPush = spawnSync('git', ['push', 'origin', branch], {
+      cwd: clone,
+      encoding: 'utf8'
+    });
+    if (firstPush.status !== 0) {
+      rejectedPushes++;
+      git(clone, ['fetch', 'origin', branch]);
+      git(clone, ['rebase', 'origin/' + branch]);
+      git(clone, ['push', 'origin', branch]);
+    }
+    capsules.push({ clone, path: created.relativePath, head, handoffId });
+  }
+
+  const first = capsules[0];
+  const duplicate = createHandoff({
+    repoRoot: first.clone,
+    taskId: 'PILOT-001',
+    handoffId: 'pilot-agent-0-duplicate',
+    contributor: 'agent-0-retry',
+    base: source.base,
+    head: first.head
+  });
+  git(first.clone, ['add', duplicate.relativePath]);
+  git(first.clone, ['commit', '-m', 'record duplicate pilot submission']);
+  git(first.clone, ['push', 'origin', branch]);
+
+  git(first.clone, ['fetch', 'origin', branch]);
+  git(first.clone, ['reset', '--hard', 'origin/' + branch]);
+  for (const capsule of capsules) {
+    assert.equal(validateHandoff({
+      repoRoot: first.clone,
+      capsulePath: capsule.path
+    }).status, 'passed');
+  }
+  assert.equal(validateHandoff({
+    repoRoot: first.clone,
+    capsulePath: duplicate.relativePath
+  }).status, 'passed');
+
+  const recordRoot = path.join(first.clone, '.agent', 'handoffs', 'records', 'PILOT-001');
+  const manifests = fs.readdirSync(recordRoot).map(id =>
+    JSON.parse(fs.readFileSync(path.join(recordRoot, id, 'manifest.json'), 'utf8'))
+  );
+  const identities = new Set();
+  const duplicateIdentities = [];
+  for (const manifest of manifests) {
+    const identity = manifest.taskId + ':' + manifest.headCommit;
+    if (identities.has(identity)) duplicateIdentities.push(identity);
+    identities.add(identity);
+  }
+  assert.equal(manifests.length, 11);
+  assert.equal(rejectedPushes, 9);
+  assert.equal(duplicateIdentities.length, 1);
+  t.diagnostic(
+    '10-contributor pilot: 10 publishers, ' + rejectedPushes +
+    ' stale-push retries, 11 capsules retained, 1 duplicate task/head identity detected; elapsed=' +
+    (Date.now() - started) + 'ms.'
+  );
+
+  t.after(() => {
+    fs.rmSync(source.root, { recursive: true, force: true });
+    fs.rmSync(remote, { recursive: true, force: true });
+    for (const directory of contributors) {
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  });
+});
