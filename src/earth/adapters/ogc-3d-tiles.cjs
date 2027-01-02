@@ -51,6 +51,19 @@ function composeOgc3DTilesTransforms(parentWorld, local) {
   return world;
 }
 
+function isOgcViewerRequestAllowed(viewerRequestVolume, cameraPosition, containsPoint) {
+  if (viewerRequestVolume === undefined) return true;
+  if (cameraPosition === undefined || typeof containsPoint !== 'function') {
+    fail('EARTH_3DTILES_VIEWER_REQUEST_CONTEXT_REQUIRED',
+      'A camera position and CRS-aware point-in-volume predicate are required to evaluate a viewer request volume.');
+  }
+  const result = containsPoint(cameraPosition, viewerRequestVolume);
+  if (typeof result !== 'boolean') {
+    fail('EARTH_3DTILES_INVALID_VIEWER_REQUEST_RESULT', 'Point-in-volume predicate must return a boolean.');
+  }
+  return result;
+}
+
 function createOgc3DTilesVolumeMapper(options = {}) {
   const crs = options.regionCRS;
   if (!isRecord(crs) || crs.kind !== 'geographic' || !Array.isArray(crs.axes) || crs.axes.length !== 3) {
@@ -387,4 +400,4 @@ function createOgc3DTilesAdapter(options = {}) {
   });
 }
 
-module.exports = { Earth3DTilesAdapterError, createOgc3DTilesAdapter, createOgc3DTilesVolumeMapper, composeOgc3DTilesTransforms };
+module.exports = { Earth3DTilesAdapterError, createOgc3DTilesAdapter, createOgc3DTilesVolumeMapper, composeOgc3DTilesTransforms, isOgcViewerRequestAllowed };
