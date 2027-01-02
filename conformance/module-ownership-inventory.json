@@ -10,10 +10,10 @@
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1225,
-    "runtimeModules": 993,
-    "jsTsModules": 946,
+    "runtimeModules": 992,
+    "jsTsModules": 945,
     "nativeModules": 47,
-    "supportingArtifacts": 232
+    "supportingArtifacts": 233
   },
   "columns": [
     "path",
@@ -26152,33 +26152,6 @@
       "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
     },
     {
-      "path": "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
-      "blobSha": "c20bd498a1ec06254483cfd23575ad1232eab49b",
-      "bytes": 961,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "web",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat",
-      "targetLayers": [
-        "compat"
-      ],
-      "targetLayer": "compat",
-      "responsibility": "Declares URLPattern component, option, key and result TypeScript contracts.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
-      "sourceEvidence": [
-        "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
-        "src/web/polyfills/urlpattern/UPSTREAM.md",
-        "src/web/polyfills/urlpattern/LICENSE",
-        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
-        "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
-      ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
-    },
-    {
       "path": "src/web/polyfills/urlpattern/url-pattern.ts",
       "blobSha": "8d651d9f9def4fdfecb7d581c1da160be9f6c06f",
       "bytes": 24332,
@@ -35086,6 +35059,34 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
+      "blobSha": "c20bd498a1ec06254483cfd23575ad1232eab49b",
+      "bytes": 961,
+      "extension": "ts",
+      "kind": "typescript-type-source",
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-supporting-artifact",
+      "targetOwnerDecision": "supporting artifact (compile-time URLPattern interfaces)",
+      "targetLayers": [],
+      "targetLayer": "supporting",
+      "responsibility": "TypeScript-only URLPatternInit/URLPatternResult/URLPatternOptions and component result interfaces imported only in type positions by the URLPattern implementation. No runtime value exports.",
+      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
+      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web",
+        "src/web/polyfills/urlpattern/url-pattern.ts",
+        "src/web/polyfills/urlpattern/url-pattern-parser.ts",
+        "src/web/polyfills/urlpattern/url-pattern-list.ts"
+      ],
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
+      "note": "This .ts file contains only interfaces/type aliases. TypeScript/esbuild erases its imports and it emits no runtime code; keep it in supporting artifacts alongside types.d.ts/index.d.ts rather than the executable runtime-module denominator."
+    },
+    {
       "path": "src/web/vendor/@webqit/observer/LICENSE",
       "blobSha": "51e3f9f426ead2837a334914c43af71f5768352d",
       "bytes": 1090,
@@ -35364,15 +35365,19 @@
         "generatedSourceOutputRelationship"
       ],
       "fullyReconciledRuntimeModules": 976,
-      "remainingRuntimeModules": 17,
+      "remainingRuntimeModules": 16,
       "newlyReconciledFamily": "WebRTC/WebGPU/WebGL/WebCrypto/WASI/Wasmtime/Worker provider facades and edge entrypoint",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
+    },
+    "typeOnlySourceReclassification": {
+      "path": "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
+      "reason": "type-only TypeScript source with no runtime value exports; imports are erased by the build"
     }
   },
   "sampleCoverage": {
     "sourceDocument": "docs/IMPLEMENTATION-INVENTORY.md",
     "tableRows": 140,
-    "matchedRuntimeModules": 993,
+    "matchedRuntimeModules": 992,
     "remainingUnresolvedRuntimeModules": 0,
     "limitations": "All runtime modules have an explicit provisional owner or explicit non-runtime metadata disposition. This does not close ARCH-MIG-002: per-file consumer/public exposure/host-platform/generated-source/provenance and dependency-edge evidence is still being reconciled where not yet recorded.",
     "nativeProviderReview": {
@@ -35723,8 +35728,8 @@
       "limitations": "Canvas native wrappers and build helpers are separated from the first-party software Canvas subset; DOM, EventTarget, Web API installers and edge/Node adapters have explicit owners. Software Canvas and minimal DOM/Streams are deliberately partial compatibility subsets."
     },
     "ownershipCoverage": {
-      "runtimeModules": 993,
-      "ownerAssigned": 993,
+      "runtimeModules": 992,
+      "ownerAssigned": 992,
       "unresolved": 0,
       "supportingArtifacts": 232,
       "topDownBottomUpConflicts": 8,
@@ -35747,7 +35752,7 @@
     },
     "deepEvidenceFieldCoverage": {
       "fullyReconciledRuntimeModules": 976,
-      "remainingRuntimeModules": 17,
+      "remainingRuntimeModules": 16,
       "fields": [
         "consumers",
         "publicExposure",
