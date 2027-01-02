@@ -624,6 +624,7 @@
     {
       "path": "conformance/native-api/sources.json",
       "owners": [
+        "DOC-STANDARDS-001",
         "DOC-NATIVE-API-001"
       ],
       "disposition": "owned"
