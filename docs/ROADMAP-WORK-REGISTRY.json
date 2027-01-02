@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:02:00Z",
+  "updated_at": "2027-01-02T01:14:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3050,9 +3050,18 @@
       "lease": null,
       "owner": null,
       "progress": {
-        "summary": "Four candidate ecosystem profiles and a shared OGC 3D Tiles 1.1 mapping are drafted. Ten conformance cases remain planned; no adapter compatibility claim is made.",
-        "changed_paths": [],
-        "verification": "Contract drafts and fixtures exist; implementation/conformance verification is pending."
+        "summary": "Four candidate ecosystem profiles and the OGC 3D Tiles 1.1 mapping remain draft. Added concrete neutral scene-tile descriptors, per-content payloads, CRS-bound spatial-volume variants, typed traversal fixture and structural regression assertions. Ten cross-ecosystem conformance cases remain planned; no adapter implementation or compatibility claim is made.",
+        "changed_paths": [
+          "conformance/earth/scene-terrain-contracts.d.ts",
+          "conformance/earth/scene-terrain-contracts.mts",
+          "conformance/earth/scene-terrain-decisions.json",
+          "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md",
+          "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+          "test/earth/earth-scene-terrain-contracts.test.cjs",
+          "test/earth/earth-adapter-profiles.test.cjs",
+          "conformance/documentation-registry.json"
+        ],
+        "verification": "Strict TypeScript compilation and exact-head CI are pending. Structural regression tests and compile-time fixtures are wired into the test:types path; do not treat them as executed until the corresponding workflow passes."
       }
     }
   ]
