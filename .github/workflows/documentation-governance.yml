@@ -8,6 +8,7 @@ on:
       - ".github/workflows/documentation-governance.yml"
       - "docs/**"
       - "conformance/**/*.json"
+      - "!conformance/ci/failure-queue.json"
       - "scripts/docs/**"
       - "test/scripts/**"
       - "vendor/manifest.json"
