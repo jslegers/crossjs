@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    paths-ignore:
+      - conformance/ci/failure-queue.json
   workflow_dispatch:
 
 concurrency:
