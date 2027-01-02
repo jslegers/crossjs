@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T10:04:31.479Z",
+  "updated_at": "2027-01-02T10:04:45.813Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -8628,7 +8628,7 @@
     },
     {
       "id": "CI-FAIL-53274067245",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53274067245,
@@ -8642,11 +8642,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:47:56.504Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancellation produced no validation result and is not an actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "e6398dd88d28cf1c88e36567a181c87fb57007fb",
+      "classified_at": "2027-01-02T10:04:45.813Z"
     },
     {
       "id": "CI-FAIL-53274259623",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53274259623,
@@ -8660,11 +8663,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:02:53.412Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancellation produced no validation result and is not an actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "e6398dd88d28cf1c88e36567a181c87fb57007fb",
+      "classified_at": "2027-01-02T10:04:45.813Z"
     },
     {
       "id": "CI-FAIL-53281980996",
-      "status": "open",
+      "status": "resolved",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53281980996,
@@ -8688,11 +8694,19 @@
       ],
       "recorded_at": "2027-01-02T10:03:04.670Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by exact successful Documentation architecture integrity verification: run 53282065576, job 165006820035, validated head 3bb6d8910b85f27eda56a6b5f258bbf08cd2f055. The generated architecture and inventory were refreshed from the authoritative documentation registry before this successful check.",
+      "resolved_at": "2027-01-02T10:04:45.813Z",
+      "resolution_evidence": {
+        "validated_head_sha": "3bb6d8910b85f27eda56a6b5f258bbf08cd2f055",
+        "run_id": 53282065576,
+        "job_id": 165006820035,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53282065576"
+      }
     },
     {
       "id": "CI-FAIL-53281980865",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53281980865,
@@ -8706,11 +8720,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:03:41.684Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancellation produced no validation result and is not an actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "e6398dd88d28cf1c88e36567a181c87fb57007fb",
+      "classified_at": "2027-01-02T10:04:45.813Z"
     },
     {
       "id": "CI-FAIL-53281976354",
-      "status": "open",
+      "status": "resolved",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53281976354,
@@ -8734,7 +8751,15 @@
       ],
       "recorded_at": "2027-01-02T10:04:31.479Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by exact successful Documentation architecture integrity verification: run 53282051519, job 165006772781, validated head dafbfd5200d452045bdcff2f233a9fb25075f089. The generated architecture and inventory were refreshed from the authoritative documentation registry before this successful check.",
+      "resolved_at": "2027-01-02T10:04:45.813Z",
+      "resolution_evidence": {
+        "validated_head_sha": "dafbfd5200d452045bdcff2f233a9fb25075f089",
+        "run_id": 53282051519,
+        "job_id": 165006772781,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53282051519"
+      }
     }
   ]
 }
