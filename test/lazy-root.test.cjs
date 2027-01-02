@@ -66,3 +66,41 @@ test('CommonJS and ESM root capability reports expose their declared module-spec
   assert.equal(Object.hasOwn(esm, 'web'), true);
   assert.ok(esm.web === null || typeof esm.web === 'object');
 });
+
+
+test('CommonJS and ESM root exports and result shapes retain their intentional differences', async () => {
+  const commonjs = require('../index.cjs');
+  const esm = await import('../index.mjs');
+
+  assert.equal(typeof commonjs.loadWeb, 'function');
+  assert.equal(typeof commonjs.installWeb, 'function');
+  assert.equal(typeof commonjs.ensureWeb, 'function');
+  assert.equal(Object.hasOwn(commonjs, 'web'), false);
+  assert.equal('installAll' in commonjs, false);
+
+  assert.equal(typeof esm.web, 'object');
+  assert.equal(typeof esm.installAll, 'function');
+  assert.equal(typeof esm.ensurePlatform, 'function');
+  assert.equal('loadWeb' in esm, false);
+  assert.equal('installWeb' in esm, false);
+
+  const cjsInstall = commonjs.install({ features: [], global: {} });
+  const esmInstall = esm.install({ features: [], global: {}, mode: 'polyfill' });
+  assert.deepEqual(Object.keys(cjsInstall).sort(), ['global', 'installed']);
+  assert.deepEqual(Object.keys(esmInstall).sort(), ['global', 'installed', 'mode']);
+  assert.equal(esmInstall.mode, 'polyfill');
+
+  assert.equal(commonjs.uninstall({ features: [], global: {} }), undefined);
+  assert.deepEqual(esm.uninstall(), { removed: [] });
+
+  const cjsCapabilities = commonjs.capabilities({});
+  const esmCapabilities = esm.capabilities({});
+  assert.equal(Object.hasOwn(cjsCapabilities, 'web'), false);
+  assert.equal(Object.hasOwn(esmCapabilities, 'web'), true);
+  assert.equal(esmCapabilities.web, null);
+
+  assert.equal('loadWeb' in commonjs, true);
+  assert.equal('loadWeb' in esm.default, false);
+  assert.equal('web' in esm.default, true);
+  assert.equal('installAll' in esm.default, true);
+});
