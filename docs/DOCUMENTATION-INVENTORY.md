@@ -4,8 +4,8 @@
 
 ## Coverage summary
 
-- Documentation-like artifacts inspected: 266
-- Owned by a registry entry: 264
+- Documentation-like artifacts inspected: 268
+- Owned by a registry entry: 266
 - Explicitly excluded by policy: 2
 - Unowned artifacts: 0
 
@@ -22,7 +22,7 @@
 | DOC-ARCHMIG-001 | 14 |
 | DOC-AUDIT-001 | 16 |
 | DOC-CHANGELOG-001 | 1 |
-| DOC-COMPAT-GUIDANCE-001 | 44 |
+| DOC-COMPAT-GUIDANCE-001 | 45 |
 | DOC-DECISION-001 | 2 |
 | DOC-DF-001 | 2 |
 | DOC-EARTH-CONTRACTS-001 | 15 |
@@ -46,14 +46,14 @@
 | DOC-README-001 | 2 |
 | DOC-REFERENCE-001 | 69 |
 | DOC-REL-STATUS-001 | 3 |
-| DOC-REPOSITORY-GOV-001 | 19 |
+| DOC-REPOSITORY-GOV-001 | 20 |
 | DOC-RESEARCH-AUDIT-001 | 5 |
 | DOC-RESEARCH-INDEX-001 | 2 |
 | DOC-ROADMAP-001 | 3 |
 | DOC-ROADMAP-GUIDANCE-001 | 9 |
 | DOC-SCI-001 | 2 |
 | DOC-STANDARDS-001 | 111 |
-| DOC-TESTEVIDENCE-001 | 11 |
+| DOC-TESTEVIDENCE-001 | 12 |
 | DOC-TS-CONTRACT-001 | 2 |
 | DOC-TS-POLICY-001 | 3 |
 | DOC-WEBXR-001 | 3 |
