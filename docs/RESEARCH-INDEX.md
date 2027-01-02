@@ -15,6 +15,7 @@ This index separates normative architecture, historical research, machine-readab
 
 - [Durable audit, research and design record policy](DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md) — mandatory rule that repository artifacts, not chat sessions, preserve all material research and audit evidence.
 - [Repository portability and durable-integrity audit](audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md) — point-in-time audit of tracked governance, live GitHub enforcement, fork/fresh-history survival and reconstruction requirements.
+- [Multi-agent concurrency operating model — initial findings and next steps](audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md) — records the ten-contributor operating model, the current single-branch policy conflict, and the recommended migration/concurrency work sequence.
 
 ## Machine-readable sources
 
