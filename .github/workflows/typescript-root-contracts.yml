@@ -45,6 +45,8 @@ jobs:
         run: |
           node --version
           npm --version
+      - name: Install lockfile-pinned build tooling
+        run: npm ci --no-audit --no-fund
       - name: Verify CommonJS and ESM root declarations
         run: node scripts/test-root-declarations.cjs
       - name: Build generated URLPattern runtime required by the root entry
