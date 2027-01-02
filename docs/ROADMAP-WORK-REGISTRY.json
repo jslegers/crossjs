@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:02:00Z",
+  "updated_at": "2027-01-02T03:14:03.678Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1072,7 +1072,7 @@
       "id": "TS-022",
       "title": "Complete declaration-to-runtime signature audit",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "TS-021"
       ],
@@ -1091,7 +1091,15 @@
         "Positive and negative fixtures cover corrected signatures.",
         "No runtime behavior is changed solely to satisfy declarations."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "ts-022-runtime-signature-audit-20270102",
+        "claimed_at": "2027-01-02T03:14:03.678Z",
+        "heartbeat_at": "2027-01-02T03:14:03.678Z",
+        "expires_at": "2027-01-02T04:44:03.678Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": null
+      },
       "completion": null,
       "progress": {
         "summary": "Expanded declaration/runtime audit to array utility and geodesy pipeline contracts. Corrected tuple and property-key typing, array-like support, callback source/return typing, Arrays.sort overloads, and non-empty transform-pipeline step requirements. Added strict TypeScript fixtures and runtime regression coverage. Reclaimed after the previous lease expired; continuing the source-to-declaration mapping and strict positive/negative fixture audit.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
@@ -1143,10 +1151,11 @@
           "Finish source-to-declaration mapping for remaining public root and utility signatures not covered by TS-023/024/025.",
           "Add or refine positive/negative fixtures for any additional confirmed signature gaps.",
           "Re-run exact-head CI after any declaration or fixture changes and record the exact SHA."
-        ]
+        ],
+        "last_claimed_at": "2027-01-02T03:14:03.678Z"
       },
       "note": "Previous lease expired at 2027-01-01T06:50:00Z without renewal; released for safe re-claim under ROADMAP-WORKFLOW.md. No completion is implied.",
-      "owner": "Unassigned"
+      "owner": "ChatGPT"
     },
     {
       "id": "TS-023",
@@ -3013,7 +3022,7 @@
       "id": "EARTH-001",
       "title": "Core and geodesy TypeScript contract refinement",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
       "scope": "Refine the proposed Core and Geodesy contracts for CRS-bound coordinates, axis/unit semantics, dimensional policy, ellipsoid definitions, transformation behaviour, projection domains and stable error codes. Keep all declarations design-only until implementations and conformance tests exist.",
       "file_scope": [
@@ -3033,9 +3042,17 @@
         "Human-readable and machine-readable decisions agree.",
         "Focused type checks and contract tests are run where repository tooling permits."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "earth-001-core-geodesy-20270102",
+        "claimed_at": "2027-01-02T03:14:03.678Z",
+        "heartbeat_at": "2027-01-02T03:14:03.678Z",
+        "expires_at": "2027-01-02T04:44:03.678Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": null
+      },
       "completion": null,
-      "owner": "Unassigned",
+      "owner": "ChatGPT",
       "progress": {
         "summary": "Refined the design-only Core and Geodesy contracts: explicit CRS axis metadata, finite/dimension validation expectations, discriminated ellipsoid shape, explicit dimension mapping, stable projection failure codes, inverse availability, and all-or-error batch semantics. Extended the existing strict TypeScript compiler invocation to include the Core/Geodesy and Geometry contract declaration files; added a focused test that guards this compiler coverage. Kept all Earth declarations outside the package export surface.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
         "changed_paths": [
@@ -3054,7 +3071,8 @@
           "src/index.cjs",
           "index.mjs"
         ],
-        "verification": "The strict TypeScript suite is included in npm run test:types, including core/geodesy, geometry, discretization, tessellation, spatial, ecosystem interoperability, scene/terrain and adapter-profile fixtures. Exact-head compiler execution and full CI are pending; no latest-head pass is claimed."
+        "verification": "The strict TypeScript suite is included in npm run test:types, including core/geodesy, geometry, discretization, tessellation, spatial, ecosystem interoperability, scene/terrain and adapter-profile fixtures. Exact-head compiler execution and full CI are pending; no latest-head pass is claimed.",
+        "last_claimed_at": "2027-01-02T03:14:03.678Z"
       }
     },
     {
