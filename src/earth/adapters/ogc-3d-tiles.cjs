@@ -108,6 +108,7 @@ function createOgc3DTilesAdapter(options = {}) {
   };
 
   const tileContentIndex = new Map();
+  const contentKey = (tileId, contentId) => JSON.stringify([tileId, contentId]);
 
   function normalizeTile(tile, tileId, inheritedRefinement) {
     if (!isRecord(tile)) fail('EARTH_3DTILES_INVALID_TILE', 'A tile must be an object.');
@@ -173,7 +174,7 @@ function createOgc3DTilesAdapter(options = {}) {
       contents: normalizedContents
     };
     for (const content of normalizedContents) {
-      tileContentIndex.set(tileId + '\\u0000' + content.id, content);
+      tileContentIndex.set(contentKey(tileId, content.id), content);
     }
     return descriptor;
   }
@@ -182,7 +183,7 @@ function createOgc3DTilesAdapter(options = {}) {
     if (typeof options.fetch !== 'function') {
       fail('EARTH_3DTILES_FETCH_UNAVAILABLE', 'Content retrieval requires an injected fetch implementation.');
     }
-    const descriptor = tileContentIndex.get(tileId + '\\u0000' + contentId);
+    const descriptor = tileContentIndex.get(contentKey(tileId, contentId));
     if (!descriptor) return undefined;
     if (requestOptions.signal && requestOptions.signal.aborted) {
       fail('EARTH_CANCELLED', 'Content retrieval was cancelled.', { tileId, contentId });
