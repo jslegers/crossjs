@@ -29363,18 +29363,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements certificate generation, parsing, PEM material handling and certificate-set validation for the native WebRTC provider.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/certificate.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/channel/delivery.ts",
@@ -29390,18 +29398,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Coordinates data-channel message delivery, acknowledgement and flow-control behavior.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/channel/delivery.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/channel/lifecycle.ts",
@@ -29417,18 +29433,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Coordinates data-channel creation, failure, close and teardown lifecycle transitions.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/channel/lifecycle.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/channel/message-scheduler.ts",
@@ -29444,18 +29468,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Schedules and batches outbound data-channel messages with bounded delivery timing.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/channel/message-scheduler.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/channel/receive-window.ts",
@@ -29471,18 +29503,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Tracks receive-window limits, message sequence and buffered data-channel delivery.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/channel/receive-window.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/channel/registry.ts",
@@ -29498,18 +29538,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Maintains native data-channel identity, id allocation and pending event registration.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/channel/registry.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/channel/send.ts",
@@ -29525,18 +29573,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements the send part of the pinned Node WebRTC provider and libdatachannel compatibility layer.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/channel/send.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/compatibility/local-peers.ts",
@@ -29552,18 +29608,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides local-peer compatibility pairing for in-process WebRTC peer connections and channel negotiation.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/compatibility/local-peers.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/compatibility/pairing.ts",
@@ -29579,18 +29643,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Coordinates compatibility pairing between local WebRTC peer endpoints.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/compatibility/pairing.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/configuration.ts",
@@ -29606,18 +29678,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Normalizes WebRTC peer-connection configuration and validates supported ICE servers and policies.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/configuration.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/constants.ts",
@@ -29633,18 +29713,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Defines protocol timing, SCTP, channel and ICE limits used by the provider.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/constants.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/data-channel.ts",
@@ -29660,18 +29748,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements the WebRTC RTCDataChannel API over the native libdatachannel binding.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/data-channel.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/errors.ts",
@@ -29687,18 +29783,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Maps native provider failures to DOMException/WebRTC-compatible error objects and codes.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/errors.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/events.ts",
@@ -29714,18 +29818,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements WebRTC event target and W3C-compatible event objects for the native provider.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/events.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/index.ts",
@@ -29741,18 +29853,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Aggregates the WebRTC constructors, events, transports, certificates and nonstandard provider extensions.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/index.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/addon.cc",
@@ -29809,18 +29929,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Declares and loads the Node-API native addon contract, including peer connection, data channel and certificate bindings.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/native/binding.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/certificate_pool.hpp",
@@ -30164,18 +30292,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Loads only the prebuilt WebRTC native addon for the detected platform target and reports explicit unsupported/missing-binary errors.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/native/load.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/module_pin.hpp",
@@ -30355,18 +30491,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Detects supported Node OS/CPU/libc targets and derives the platform-specific native addon path.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/native/target.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/teardown_tasks.hpp",
@@ -30464,18 +30608,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements documented nonstandard libdatachannel peer-connection extensions and ICE UDP mux hooks.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/nonstandard.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/peer-connection.ts",
@@ -30491,18 +30643,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements the W3C RTCPeerConnection API over the native libdatachannel backend, including signaling, ICE, SCTP and data-channel coordination.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/peer-connection.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/sdp.ts",
@@ -30518,18 +30678,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Parses, normalizes and constructs WebRTC SDP descriptions and ICE candidate values.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/sdp.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/signaling/descriptions.ts",
@@ -30545,18 +30713,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Validates and coordinates local/remote session description operations.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/signaling/descriptions.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/signaling/ice-candidates.ts",
@@ -30572,18 +30748,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Validates and applies remote ICE candidate values and sequencing.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/signaling/ice-candidates.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/signaling/legacy-callbacks.ts",
@@ -30599,18 +30783,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Adapts legacy callback-style WebRTC operations to the promise-based API contract.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/signaling/legacy-callbacks.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/signaling/operations.ts",
@@ -30626,18 +30818,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Coordinates serialized signaling and peer-connection state operations.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/signaling/operations.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/signaling/validate-remote.ts",
@@ -30653,18 +30853,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Validates remote session descriptions and ICE signaling transitions.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/signaling/validate-remote.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/stats.ts",
@@ -30680,18 +30888,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements WebRTC statistics report normalization and typed access.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/stats.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/timing.ts",
@@ -30707,18 +30923,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Defines provider timing and retry helpers for ICE/data-channel operations.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/timing.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/transports.ts",
@@ -30734,18 +30958,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements DTLS, ICE and SCTP transport facade objects over native provider state.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/transports.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/types.ts",
@@ -30761,18 +30993,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Declares WebRTC connection, ICE, data-channel and provider state types.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/types.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/webrtc/upstream/src/webidl.ts",
@@ -30788,18 +31028,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides Web IDL conversion, validation and interface-property semantics for WebRTC API values.",
-      "confidence": "High for provider ownership and source provenance: exact upstream package/version/commit/license, native build script and binary manifest are pinned; platform/ABI runtime coverage remains exact-head CI evidence.",
-      "evidenceStatus": "pinned-webrtc-provider-source-and-native-boundary-reviewed",
+      "confidence": "High for exact upstream revision/license, build output and public provider boundary from package/README/LICENSE/NOTICE/build script and binary manifest. Runtime native target qualification remains separate.",
+      "evidenceStatus": "pinned-upstream-consumer-public-facade-host-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/src/webidl.ts",
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/README.md",
         "src/web/webrtc/upstream/LICENSE",
         "scripts/build-webrtc.cjs",
-        "binaries/webrtc/manifest.json"
+        "binaries/webrtc/manifest.json",
+        "src/web/webrtc/NOTICE.md",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; no per-file generated mapping is claimed.",
-      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon."
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled and bundled to src/web/webrtc/vendor/dist/index.js by scripts/build-webrtc.cjs; this file is not independently generated into a one-to-one output.",
+      "note": "Pinned @webrtc-node/webrtc 1.1.0, commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, MPL-2.0. CrossJS-specific target.ts/load.ts changes remove detect-libc/npm optional-package runtime resolution and load only the matching bundled native addon.",
+      "consumers": "Internal upstream TypeScript source within the pinned @webrtc-node/webrtc v1.1.0 provider tree. It is compiled/bundled by scripts/build-webrtc.cjs into src/web/webrtc/vendor/dist/index.js; the generated bundle is imported by src/web/webrtc.js only for the Node 20+ native provider path.",
+      "publicExposure": "No direct package subpath exposes this upstream source file. The implementation is indirectly reachable through public ./web/webrtc, whose facade prefers host-native browser WebRTC and selects the bundled Node provider only when appropriate.",
+      "hostPlatform": "Node 20+ WebRTC provider source. The generated JS bundle coordinates the pinned Node-API v8 libdatachannel addon; it does not run as a browser implementation. Browser environments use native WebRTC globals instead.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0. Upstream LICENSE and CrossJS NOTICE are retained; native binary SHA-256 integrity is separately declared in binaries/webrtc/manifest.json."
     },
     {
       "path": "src/web/websocket.js",
@@ -34033,9 +34281,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 854,
-      "remainingRuntimeModules": 139,
-      "newlyReconciledFamily": "22 runtime foundation/provider modules including feature registry, VirtualFS, package installer, worker/sandbox and WebGPU",
+      "fullyReconciledRuntimeModules": 885,
+      "remainingRuntimeModules": 108,
+      "newlyReconciledFamily": "31 pinned WebRTC upstream TypeScript provider modules",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -34416,8 +34664,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 854,
-      "remainingRuntimeModules": 139,
+      "fullyReconciledRuntimeModules": 885,
+      "remainingRuntimeModules": 108,
       "fields": [
         "consumers",
         "publicExposure",
@@ -34722,6 +34970,14 @@
       "reviewed": 23,
       "finding": "Runtime feature registry/loaders, VirtualFS, persistent storage, package installer, worker and sandbox adapters, compression/crypto facades and WebGPU/Dawn provider resolver are traced to exact public wildcard/aggregate exports and source consumers.",
       "limitations": "This is ownership and boundary evidence only. Feature behavior, sandbox security, package installer hardening and native Dawn platform qualification remain separate conformance/CI gates."
+    },
+    "webrtcTypescriptProviderReview": {
+      "reviewed": 31,
+      "upstreamVersion": "1.1.0",
+      "upstreamCommit": "ddb7a263b5e480dcc7f86f2aacb2689f0c37c535",
+      "license": "MPL-2.0",
+      "finding": "All WebRTC TypeScript source modules are pinned to the same upstream revision and traced through the bundled JS provider output, Node-only facade and eight-target native addon manifest.",
+      "limitations": "This is provenance/build ownership evidence, not proof of each target binary's build or full browser/native WebRTC behavioral parity."
     }
   },
   "topDownBottomUpConflicts": [
