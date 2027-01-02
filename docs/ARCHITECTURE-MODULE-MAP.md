@@ -6,13 +6,13 @@
 
 ## 1. Evidence baseline
 
-The canonical inventory is pinned to source commit `ef80e544225376aca191044a7f7b79234fa09a68` (root tree `ef80e544225376aca191044a7f7b79234fa09a68`).
+The canonical inventory is pinned to source commit `77ebea81641e1c1a0876743e27a3ea7e1959e09f` (root tree `77ebea81641e1c1a0876743e27a3ea7e1959e09f`).
 
-- 1,253 tracked files under `src/`.
-- 1,015 runtime modules: 968 JS/TS and 47 native source/header files.
+- 1,256 tracked files under `src/`.
+- 1,017 runtime modules: 970 JS/TS and 47 native source/header files.
 - 238 supporting artifacts.
-- 954 runtime modules have one target layer; 41 have explicit multi-layer ownership; 20 are explicit layerless composition roots.
-- 1,012 runtime records are reviewed-provisional samples; 3 are explicitly marked split/composition-root cases.
+- 956 runtime modules have one target layer; 41 have explicit multi-layer ownership; 20 are explicit layerless composition roots.
+- 1,014 runtime records are reviewed-provisional samples; 3 are explicitly marked split/composition-root cases.
 - Eight top-down/bottom-up conflicts are reconciled in the canonical inventory.
 - The layer-membership counts below overlap because multi-layer modules are counted in each applicable layer. They are not additive module totals.
 
@@ -21,7 +21,7 @@ The canonical inventory is pinned to source commit `ef80e544225376aca191044a7f7b
 | `shared` | 247 | Layer-independent generic primitives and private helpers; no host or domain semantics | Generic array/async/function/object/string helpers, selected reusable lifecycle/collection utilities |
 | `env` (L0) | 230 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
 | `compat` (L1) | 251 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
-| `foundation` (L2) | 23 | Domain-neutral contracts and infrastructure | Dtype metadata/promotion, NumericStorage ownership/transfer, primitive types/errors, runtime capability contracts |
+| `foundation` (L2) | 25 | Domain-neutral contracts and infrastructure | Dtype metadata/promotion, NumericStorage ownership/transfer, primitive types/errors, runtime capability contracts |
 | `domain` (L3) | 37 | Canonical CrossJS data and compute semantics | NDArray, Column, Table, Series, Tensor, numerical and spatial semantics |
 | `interoperability` (L4) | 252 | Translation to/from formats and external protocols; no duplicate domain semantics | Arrow, glTF, protobuf, GPU.js and geospatial format adapters |
 | `ecosystems` (L5) | 0 | Versioned compatibility profiles over CrossJS contracts | Reserved target root; no current runtime module is assigned to this layer |
@@ -109,6 +109,7 @@ The first foundation source slice is now present on the shared development lane:
 - `src/foundation/primitives/index.cjs` owns the host-neutral value/data primitives (Unit, Option, Result, Variant, ByteSpan, BitSet, Range, Slice, Interval and checked iterator/numeric helpers).
 - `src/foundation/dtype.cjs` owns logical dtype metadata, typed-array recognition, promotion and cast policy.
 - `src/foundation/storage.cjs` owns NumericStorage, host/shared memory-domain metadata, ownership, mutability, copy/view/clone and transferable descriptors.
+- `src/foundation/feature-registry.json` owns immutable declarative capability metadata; generated CJS/ESM views are consumed by the separate runtime loader. The loader and dynamic import table remain outside foundation.
 - The six `src/util` paths remain foundation-owned legacy namespace facades; existing package export targets and declarations are unchanged. They are not classified as the language/platform `compat` layer because they add no Node/Web behavior.
 - The CJS implementations are canonical; `scripts/generate-esm.cjs` now emits the three foundation ESM modules and the legacy ESM facades. Exact generated-output comparison is byte-for-byte current.
 - Focused tests assert CJS/ESM identity and preserve existing ByteSpan, dtype and NumericStorage ownership/copy/transfer behavior.
