@@ -469,7 +469,7 @@
       "id": "MID-001",
       "title": "Jointly reconcile data, operation and provider middle-layer contracts",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "DATA-001",
         "DATA-002",
@@ -491,11 +491,19 @@
         "Operation/provider boundaries define capability checks, async completion, synchronization, fallback and failure behavior.",
         "Composition tests prove that higher abstractions preserve lower-layer guarantees."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "mid-001-resume-20270102",
+        "claimed_at": "2027-01-02T01:34:00Z",
+        "heartbeat_at": "2027-01-02T01:34:00Z",
+        "expires_at": "2027-01-02T03:04:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 207
+      },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Owner-approved structural-contract direction recorded. Reconciled current CPU/storage/tabular/Tensor semantics and rechecked the MID-C01–MID-C12 matrix against existing tests. Existing storage-column, NDArray, Series, ComputeRegistry, Tensor and worker-interchange suites cover the implemented compositions; no duplicate tests or runtime changes were justified. The design explicitly leaves OperationSpec, device-resource lifecycle/synchronization and provider layout/resource matching as future contracts. Exact-head test/CI execution remains the final qualification gate. Paused by owner direction on 2027-01-02: finishing the existing-codebase architecture migration takes precedence. Preserve current work/evidence; resume only where ARCH-MIG-004 or migration validation identifies a concrete dependency. ENG-CI-001's already-implemented gate/packaging corrections remain in the shared branch and must still be validated as migration CI infrastructure, but unrelated CI enhancements are deferred.",
+        "summary": "Owner-approved structural-contract direction recorded. Reconciled current CPU/storage/tabular/Tensor semantics and rechecked the MID-C01–MID-C12 matrix against existing tests. Existing storage-column, NDArray, Series, ComputeRegistry, Tensor and worker-interchange suites cover the implemented compositions; no duplicate tests or runtime changes were justified. The design explicitly leaves OperationSpec, device-resource lifecycle/synchronization and provider layout/resource matching as future contracts. Exact-head test/CI execution remains the final qualification gate. Paused by owner direction on 2027-01-02: finishing the existing-codebase architecture migration takes precedence. Preserve current work/evidence; resume only where ARCH-MIG-004 or migration validation identifies a concrete dependency. ENG-CI-001's already-implemented gate/packaging corrections remain in the shared branch and must still be validated as migration CI infrastructure, but unrelated CI enhancements are deferred. Resumed on 2027-01-02 at the repository owner's explicit request, under the existing shared development lane/PR #207. Scope remains limited to docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md; migration work continues independently. First resumed step is exact-head source/test and workflow requalification; no runtime changes or completion claims until evidence is recorded.",
         "evidence": [
           {
             "kind": "source",
@@ -567,7 +575,14 @@
           "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
         ],
         "verification": "Source/test mapping reviewed; no tests independently executed. The PR #205 exact-head CI run must include the mapped suites before completion."
-      }
+      },
+      "next_steps": [
+        "Revalidate the MID-C01–MID-C12 source/test mapping against current source and current exact PR #207 head",
+        "Run focused existing composition suites and identify only concrete uncovered gaps",
+        "Run/review exact-head CI and API-accuracy results; do not infer success from stale runs",
+        "Record evidence and any narrowly scoped design amendments in Markdown and machine-readable decision records where needed",
+        "Close MID-001 only when every acceptance criterion is evidenced; preserve future-provider/device lifecycle items as explicit non-goals"
+      ]
     },
     {
       "id": "ML-001",
