@@ -102,6 +102,9 @@ function readOgcSubtreeAvailability(availability, index) {
     fail('EARTH_3DTILES_INVALID_AVAILABILITY', 'Bitstream availability requires bytes, valid bit range and an in-range index.');
   }
   const absoluteBit = availability.bitOffset + index;
+  if (!Number.isSafeInteger(absoluteBit)) {
+    fail('EARTH_3DTILES_INVALID_AVAILABILITY', 'Availability bit offset exceeds the safe integer range.');
+  }
   const byteIndex = Math.floor(absoluteBit / 8);
   if (byteIndex >= availability.bytes.length) {
     fail('EARTH_3DTILES_INVALID_AVAILABILITY', 'Availability bit range exceeds the supplied byte buffer.');
