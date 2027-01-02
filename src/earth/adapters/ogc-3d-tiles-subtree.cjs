@@ -253,8 +253,6 @@ async function parseOgcSubtree(input, options = {}) {
       }
     }
   }
-  const address = options.address;
-  if (!address) fail('EARTH_3DTILES_SUBTREE_ADDRESS_REQUIRED', 'Subtree address is required.');
   const propertyTables = json.propertyTables === undefined ? [] : json.propertyTables;
   if (!Array.isArray(propertyTables)) fail('EARTH_3DTILES_INVALID_PROPERTY_TABLES', 'propertyTables must be an array.');
   const validateTableIndex = (index, label) => {
