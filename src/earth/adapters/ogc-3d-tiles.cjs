@@ -179,6 +179,9 @@ function createOgc3DTilesAdapter(options = {}) {
     });
 
     if (tile.implicitTiling !== undefined) {
+      if (transformRelativeTo !== 'tileset' || (Array.isArray(tile.children) && tile.children.length > 0)) {
+        fail('EARTH_3DTILES_INVALID_IMPLICIT_TILING_SCOPE', 'Implicit tiling is declared on the root tile and replaces explicit child declarations.', { tileId });
+      }
       const implicit = tile.implicitTiling;
       if (!isRecord(implicit) ||
           !['QUADTREE', 'OCTREE'].includes(implicit.subdivisionScheme) ||
