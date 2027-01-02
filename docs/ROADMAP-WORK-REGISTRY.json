@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:38:25.191Z",
+  "updated_at": "2027-01-02T01:20:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -495,15 +495,15 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-approved-mid-ci-20270102",
         "claimed_at": "2027-01-02T01:10:00Z",
-        "heartbeat_at": "2027-01-02T01:10:00Z",
-        "expires_at": "2027-01-02T02:40:00Z",
+        "heartbeat_at": "2027-01-02T01:20:00Z",
+        "expires_at": "2027-01-02T02:50:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 203
       },
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Completed the first source-backed middle-layer reconciliation draft in docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md. The draft assigns semantic ownership, accepts LogicalColumn and TensorView as structural contracts rather than runtime classes, separates logical dtype/physical storage/storage domain/execution target/layout, classifies conversions, and specifies OperationSpec/ProviderCapabilities boundaries plus async/failure/fallback semantics. Mapped the composition matrix to existing suites: storage-column, nd-array, series, ml-compute, ml-tensor and ml-tensor-worker. This is a design draft only; no runtime or public API changed. Remaining qualification: confirm no uncovered test gaps, exact-head CI, and any composition tests still required.\n\nOwner approval recorded 2027-01-02 after the findings and refreshed current-head evidence were documented in the milestone design document. Authorized to proceed within the existing scope on the shared branch and sole PR #203. Current PR head at authorization snapshot: 6faf946c453a9a1a500b1a402082518ea2729db0. Exact-head CI run 53223833229 was queued; no full CI pass is claimed.",
+        "summary": "Owner-approved structural-contract direction recorded. Reconciled current CPU/storage/tabular/Tensor semantics and rechecked the MID-C01–MID-C12 matrix against existing tests. Existing storage-column, NDArray, Series, ComputeRegistry, Tensor and worker-interchange suites cover the implemented compositions; no duplicate tests or runtime changes were justified. The design explicitly leaves OperationSpec, device-resource lifecycle/synchronization and provider layout/resource matching as future contracts. Exact-head test/CI execution remains the final qualification gate.",
         "evidence": [
           {
             "kind": "source",
@@ -568,14 +568,14 @@
           }
         ],
         "next_steps": [
-          "Reconcile composition matrix against current test source and normative architecture",
-          "Add only confirmed missing focused tests",
-          "Run targeted suites and verify exact-head CI",
-          "Record evidence and completion or explicitly retain remaining blockers"
+          "Run the mapped storage-column, NDArray, Series, ComputeRegistry, Tensor and worker-interchange suites on the final exact PR head",
+          "Review any failures for genuine uncovered composition gaps and add focused tests only where source evidence supports them",
+          "Record exact-head CI evidence; mark done only when all acceptance criteria are evidenced"
         ],
         "changed_paths": [
           "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
-        ]
+        ],
+        "verification": "Source/test mapping reviewed; no tests executed in this session. Exact-head CI is pending; no passing result is claimed."
       }
     },
     {
@@ -2128,14 +2128,14 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-approved-mid-ci-20270102",
         "claimed_at": "2027-01-02T01:10:00Z",
-        "heartbeat_at": "2027-01-02T01:10:00Z",
-        "expires_at": "2027-01-02T02:40:00Z",
+        "heartbeat_at": "2027-01-02T01:20:00Z",
+        "expires_at": "2027-01-02T02:50:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 203
       },
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Audited the existing dependency-complete gate, workflow, policy and tests. The historical ledger-ordering subtask remains verified on PR #202 head 8182d783998d48727401353c38c6e0cd95a1d7fe (CI 53205207144, ledger job 164762568403, artifact 18428126215). New source-backed gaps documented: skipped required jobs are accepted without consulting impact-plan execution_jobs; unknown result statuses are accepted; test/ci checker tests are not invoked by CI; planner focused-node replacement needs explicit handling; PR #203 head 5b359635ac45cdad34bc5ad3565460fb63c7847e had no visible CI run at the latest audit check; this documentation-only correction advances the head and requires another exact-head check; mutable action tags remain; reusable workflow composition, cross-run exact-SHA artifact reuse, compiler cache and bounded retry policy remain incomplete. Paused for required human review before shared CI implementation changes.\n\nOwner approval recorded 2027-01-02 after the findings and refreshed current-head evidence were documented in the milestone design document. Authorized to proceed within the existing scope on the shared branch and sole PR #203. Current PR head at authorization snapshot: 6faf946c453a9a1a500b1a402082518ea2729db0. Exact-head CI run 53223833229 was queued; no full CI pass is claimed.",
+        "summary": "Owner-approved implementation iteration 1 is committed on the shared branch: ledger evaluation consumes planner execution_jobs, rejects malformed/unknown planner selections and unknown result statuses, rejects skips for selected/always-required jobs, and validates node/focused-node replacement. Added positive/negative checker coverage and wired the checker tests into the impact-plan CI job. Replaced mutable action refs in CI, documentation governance, project-history, CI-failure-queue and development-lane workflows with upstream-verified immutable SHAs. Reusable workflow extraction, cross-run artifact reuse, compiler cache and bounded retries remain explicitly deferred. Exact-head CI validation is pending.",
         "evidence": [
           {
             "kind": "prior-verification",
@@ -2155,18 +2155,25 @@
           }
         ],
         "next_steps": [
-          "Implement fail-closed planner-aware ledger evaluation and unknown-status rejection",
-          "Add positive/negative tests and wire checker tests into CI",
-          "Verify and pin mutable actions to immutable upstream SHAs",
-          "Investigate exact-head CI and artifact provenance; record exact evidence",
-          "Run targeted tests and obtain exact-head CI"
+          "Obtain exact-head CI run and inspect the impact-plan checker-test job plus test-ledger result",
+          "Repair any implementation or workflow failures without weakening fail-closed semantics",
+          "Reconcile the current CI failure queue and update exact-SHA evidence",
+          "Keep deferred reusable workflow/artifact/cache/retry work separate unless acceptance evidence requires it"
         ],
         "changed_paths": [
           "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
           "conformance/ci/failure-queue.json",
-          "docs/ROADMAP-WORK-REGISTRY.json"
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "scripts/ci/check-dependency-complete-gate.cjs",
+          "conformance/ci/dependency-complete-gate-policy.json",
+          "test/ci/check-dependency-complete-gate.test.cjs",
+          ".github/workflows/ci.yml",
+          ".github/workflows/documentation-governance.yml",
+          ".github/workflows/project-history.yml",
+          ".github/workflows/ci-failure-queue.yml",
+          ".github/workflows/development-lane.yml"
         ],
-        "verification": "Audit only; no workflow/checker implementation changed. Existing exact-head evidence is historical and does not qualify the current PR head."
+        "verification": "Implementation committed; CI run on the latest head is pending. No test pass or completion is claimed."
       }
     },
     {
