@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:59:30Z",
+  "updated_at": "2027-01-02T11:00:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -4325,7 +4325,7 @@
       "id": "ARCH-MIG-017",
       "title": "Audit and design the shared/compatibility split for array utilities",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Source-backed design-only audit of src/util/array.cjs and its generated ESM/public/Web consumers. Separate generic iterable/statistical/array helpers from ECMAScript compatibility algorithms and installers. Preserve the existing public util entrypoints and behavior; do not edit runtime source in this work item. Implementation is a separate follow-on gated by completion of active compatibility and ownership-inventory migrations.",
       "file_scope": [
@@ -4340,19 +4340,15 @@
         "Define focused regression and generated-file validation requirements, including standalone ES shim independence.",
         "Record the implementation follow-on dependencies and non-overlapping file scope; do not modify runtime, package exports, generated files or module ownership inventory in this design-only item."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "arch-mig-017-array-boundary-audit-20270102-1058Z",
-        "claimed_at": "2027-01-02T10:58:00.000Z",
-        "heartbeat_at": "2027-01-02T10:58:00.000Z",
-        "expires_at": "2027-01-02T12:28:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 234
+      "lease": null,
+      "completion": {
+        "commit_sha": "b5588e3b4ab618294d7eac41c2c180eee2bf8375",
+        "verified_head": "a9b3c8ee96e67324f769761c0bb0036c06adba2c",
+        "result": "Read-only source/consumer/test audit completed and recorded in docs/ARCHITECTURE-MIGRATION-PLAN.md. No runtime, generated, package export, declaration or inventory files changed. The audit identifies the mixed shared/ECMAScript compatibility responsibilities, current duplicate algorithm implementations, the Array.isArray semantic divergence, and a staged extraction plan with explicit implementation gates."
       },
-      "completion": null,
-      "owner": "ChatGPT",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Newly registered from the 2027-01-02 migration audit. src/util/array.cjs (468 lines) currently combines generic iterable/statistical/XY helpers, a Java-inspired Arrays facade, ECMAScript non-mutating Array proposal methods, classic Array prototype/static algorithms and a non-enumerable __polyfillMethods registry. It imports ArrayList through the legacy util collections path. src/web/array.js imports the combined util module but only re-exports ECMAScript compatibility helpers. The file is provisionally classified as a shared candidate in the ownership inventory, despite containing explicit compatibility behavior. Design-only audit is disjoint from active ARCH-MIG-006/008 source scopes; implementation must wait for compatibility and inventory ownership boundaries to be available.",
+        "summary": "Newly registered from the 2027-01-02 migration audit. src/util/array.cjs (468 lines) currently combines generic iterable/statistical/XY helpers, a Java-inspired Arrays facade, ECMAScript non-mutating Array proposal methods, classic Array prototype/static algorithms and a non-enumerable __polyfillMethods registry. It imports ArrayList through the legacy util collections path. src/web/array.js imports the combined util module but only re-exports ECMAScript compatibility helpers. The file is provisionally classified as a shared candidate in the ownership inventory, despite containing explicit compatibility behavior. Design-only audit is disjoint from active ARCH-MIG-006/008 source scopes; implementation must wait for compatibility and inventory ownership boundaries to be available.\n\n2027-01-02T11:00Z: Completed the read-only array utility boundary audit. Source/test/package/export/generator evidence and the recommended staged split are recorded in docs/ARCHITECTURE-MIGRATION-PLAN.md under ARCH-MIG-017. Identified concrete duplication and semantic divergence between util Array helpers and standalone ES implementations, including util isArray's Object.prototype.toString fallback versus the standalone module's native Array.isArray preference. Recommended generic helpers move to shared, ECMAScript helpers be centralized under compat, util path remain a public composition facade, and Web facade depend directly on compat. Registered ARCH-MIG-019 as the follow-on implementation item gated by ARCH-MIG-006 and ARCH-MIG-008. No runtime changes made.",
         "evidence": [
           {
             "kind": "source",
@@ -4384,13 +4380,99 @@
             "sha": "939f379dbcc1d7169e0e7ee076c91b4ec11b385c"
           }
         ],
+        "changed_paths": [
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md"
+        ],
+        "next_steps": [
+          "ARCH-MIG-019 is registered as the implementation follow-on and remains blocked until ARCH-MIG-006 and ARCH-MIG-008 complete.",
+          "Do not implement the extraction while active compat or module-inventory scopes overlap.",
+          "After dependencies complete, preserve public exports, generated ESM, __polyfillMethods, Web facade identity and standalone ES shim isolation with exact-head tests."
+        ],
+        "verification": "Source blobs: src/util/array.cjs 0e20330894450d36edb436b13c2cbfcfef813be2; src/util/array.mjs 3636700d61fad050991f9182293388835b71fcf0; src/web/array.js 8dd3ceb4df9edd439f81aea61c6ead578b7a0991; generator scripts/generate-esm.cjs 939f379dbcc1d7169e0e7ee076c91b4ec11b385c. Relevant test blobs: array-es-implementations 767456857cd3adbb55c9d222f1d7b9f9470a5b43; array-ml-dojo 85300b7cac063a7a05e6c42da14883ea5d00945b; arrays 3415d2e097a8a6cc2af47e9d26584afb8e787734; ES standalone 1e1a2afc29333851bad053e4f8bbd565ddbe7a7a. Package paths and generated export mapping recorded in the migration plan. Audit is design-only; no code execution or runtime changes claimed."
+      }
+    },
+    {
+      "id": "ARCH-MIG-019",
+      "title": "Extract generic array helpers into shared and centralize ECMAScript compatibility helpers",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-006",
+        "ARCH-MIG-008",
+        "ARCH-MIG-017"
+      ],
+      "scope": "Implement the audited split of generic array utilities and ECMAScript compatibility algorithms while preserving the existing public util entrypoints and behavior. Generic iterable/statistical/array helpers belong in shared; ECMAScript algorithms belong in compat; the util path remains a public composition facade.",
+      "file_scope": [
+        "src/shared/array.cjs",
+        "src/shared/array.mjs",
+        "src/compat/ecmascript/array.cjs",
+        "src/compat/ecmascript/array.mjs",
+        "src/util/array.cjs",
+        "src/util/array.mjs",
+        "src/web/array.js",
+        "scripts/generate-esm.cjs",
+        "test/util/array-es-implementations.test.mjs",
+        "test/util/array-ml-dojo.test.mjs",
+        "test/util/arrays.test.mjs",
+        "test/node/es-array-standalone.test.mjs",
+        "conformance/module-ownership-inventory.json",
+        "conformance/module-architecture.json",
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md"
+      ],
+      "acceptance": [
+        "Generic iterable/statistical/array helpers and Arrays are implemented canonically under src/shared/array with no imports from a higher layer.",
+        "ECMAScript compatibility helpers are centralized under src/compat/ecmascript/array and reuse the existing standalone src/es array implementations rather than creating a third semantic implementation.",
+        "src/util/array.cjs/.mjs preserve all existing named/default exports, package subpaths, aggregate exports, and non-enumerable __polyfillMethods behavior.",
+        "src/web/array.js imports the compatibility-owned array helper surface directly and preserves existing exported function identity.",
+        "The generator produces deterministic ESM for shared, compat and util facade modules; --check passes.",
+        "Module ownership inventory and dependency graph record exact per-edge ownership for the shared, compat and facade boundaries with no blanket multi-owner exceptions or upward dependencies.",
+        "Tests cover generic helper behavior, CJS/ESM parity, util/Web identity, Array.isArray spoofing semantics, __polyfillMethods and standalone ES shim isolation.",
+        "No package export, public declaration, external dependency or observable behavior changes; exact-head API, generated-file, dependency-graph and full CI gates pass."
+      ],
+      "lease": null,
+      "completion": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Implementation follow-on to ARCH-MIG-017. The source audit and staged design are recorded in docs/ARCHITECTURE-MIGRATION-PLAN.md. Implementation is intentionally gated by ARCH-MIG-006 (compatibility target directory/ownership coordination) and ARCH-MIG-008 (module ownership inventory and dependency-edge reconciliation) to avoid overlapping active file scopes. The existing public util/array and util/arrays entrypoints must remain unchanged.",
+        "evidence": [
+          {
+            "kind": "design",
+            "path": "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+            "section": "ARCH-MIG-017"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/array.cjs",
+            "sha": "0e20330894450d36edb436b13c2cbfcfef813be2"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/array.mjs",
+            "sha": "3636700d61fad050991f9182293388835b71fcf0"
+          },
+          {
+            "kind": "source",
+            "path": "src/web/array.js",
+            "sha": "8dd3ceb4df9edd439f81aea61c6ead578b7a0991"
+          },
+          {
+            "kind": "tests",
+            "paths": [
+              "test/util/array-es-implementations.test.mjs",
+              "test/util/array-ml-dojo.test.mjs",
+              "test/util/arrays.test.mjs",
+              "test/node/es-array-standalone.test.mjs"
+            ]
+          }
+        ],
         "changed_paths": [],
         "next_steps": [
-          "Complete the read-only consumer/export/test audit and record a staged ownership split in docs/ARCHITECTURE-MIGRATION-PLAN.md.",
-          "Identify whether existing src/es standalone modules can remain independent while shared generic helpers move to src/shared and compatibility helpers move to a compat-owned implementation.",
-          "Register the follow-on implementation item with dependencies on ARCH-MIG-006 and the current module-ownership inventory reconciliation; do not overlap active leases."
+          "Wait for ARCH-MIG-006 and ARCH-MIG-008 to complete and release their source/inventory leases.",
+          "Claim the implementation slice only when all dependencies are done and the file-scope overlap audit passes.",
+          "Execute the audited extraction and exact-head validation without changing public API or semantics."
         ],
-        "verification": "Initial source and test inventory only; no runtime or package files changed."
+        "verification": "Design audit complete; implementation not started."
       }
     }
   ],
