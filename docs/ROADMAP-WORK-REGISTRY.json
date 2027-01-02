@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:37:37.230Z",
+  "updated_at": "2027-01-02T06:40:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3605,12 +3605,20 @@
       "id": "VENDOR-STAGING-RECONCILE-001",
       "title": "Reconcile vendor staging materialization and provenance metadata",
       "priority": "P2",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "VENDOR-STAGING-AUDIT-001"
       ],
-      "owner": "Unassigned",
-      "lease": null,
+      "owner": "ChatGPT",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "vendor-staging-reconcile-20270102",
+        "claimed_at": "2027-01-02T06:40:00Z",
+        "heartbeat_at": "2027-01-02T06:40:00Z",
+        "expires_at": "2027-01-02T08:10:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 224
+      },
       "scope": "Reconcile the canonical private vendor staging package/lockfile with the tracked vendor/node_modules materialization and make the vendor manifest's coverage intent explicit. Record immutable upstream source revisions for staged snapshots without adding upstream dependencies to CrossJS production or staging installs unless explicitly approved.",
       "file_scope": [
         "vendor/manifest.json",
@@ -3632,27 +3640,19 @@
         "No third-party runtime dependency is added to root package.json; package content, licenses, and provenance tests pass."
       ],
       "progress": {
-        "summary": "Created from the read-only audit. The tracked vendor/node_modules snapshot is partial relative to vendor/package.json and vendor/package-lock.json; js-pytorch tag v0.7.2 is now independently verified but its manifest field is not updated. No vendor files or dependencies changed during the audit.",
+        "summary": "Claimed after ECMA-TEST262-001 conformance gate closed. Starting from the read-only audit: canonical vendor package/lock metadata agrees, tracked vendor/node_modules is partial (11 package roots; hidden lock has 51 entries versus canonical 80; only 5/47 direct third-party dependencies represented), 36 direct staging dependencies lack individual manifest records, and js-pytorch v0.7.2 tag resolves to commit 7a3212f17eebb9eac6ccaa42a7cb7b88c4538ac0 while its manifest is stale. No install or vendor mutation has yet occurred.",
         "changed_paths": [],
-        "verification": "Pending; task is available and unclaimed."
+        "verification": "Baseline evidence: docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md. Scope remains private staging only; no root runtime dependency or @eduardoleao052/gpu installation."
       }
     },
     {
       "id": "ECMA-TEST262-001",
       "title": "Audit and classify the failing Test262 compatibility baseline",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "owner": "ChatGPT",
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "ecma-test262-001-20270102",
-        "claimed_at": "2027-01-02T06:29:05Z",
-        "heartbeat_at": "2027-01-02T06:32:08Z",
-        "expires_at": "2027-01-02T08:02:08Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 222
-      },
+      "lease": null,
       "scope": "Audit the selected 264-case Test262 subset across Node 18/20/22/24 and ESM/CommonJS. Extract failing case IDs, distinguish runtime support gaps from harness/runner/environment failures, establish the intended supported subset, and remediate only with explicit compatibility policy and regression evidence. Do not silently skip failures or claim full ECMAScript conformance.",
       "file_scope": [
         "conformance/run-test262.cjs",
@@ -3674,7 +3674,7 @@
         "Add targeted regression tests for fixed cases and rerun exact-head full CI; do not claim complete Test262 conformance unless the complete relevant suite is green."
       ],
       "progress": {
-        "summary": "Retrieved and parsed all four node-quality artifacts from CI run 53259256818. ESM/CJS failed-case maps and reasons are exactly identical per Node version; all 100–102 failures are ReferenceError: require is not defined across es.array.at, es.array.toReversed, es.array.toSorted, es.array.toSpliced and es.array.with. Root cause: runner injected src/util/collections.cjs, a shim requiring ../shared/collections.cjs in a VM wrapper without require. Fixed runner to inject src/shared/collections.cjs directly. Native failures separately classified as host baseline: four replaceAll primitive-Symbol.replace cases on every Node; Promise.withResolvers and Object/Map.groupBy missing on Node 18/20; Promise.try missing/incomplete on Node 18/20/22/24; Node 18 also lacks newer array methods and skips two RAB cases per mode. Added explicit ESM/CJS exit-code helper and four subprocess regression tests; CI runs the regression before Test262. Local regression suite passed 4/4. Exact-head CI after fix pending. Refreshed generated package.json release metadata after the registry update; the release-status checker failure was a stale generated summary, not a Test262 or runner defect.",
+        "summary": "Fixed the VM collection-shim injection defect and added explicit ESM/CJS status handling with four subprocess regressions. Exact merged-head CI run 53260876983 confirms zero ESM or CommonJS failures across Node 18/20/22/24. The selected 264-case subset has 2 Node18 skips per module system and 0 skips on Node20/22/24. Native-only host-runtime failures are classified separately (Node18 135, Node20 51, Node22 17, Node24 6); these are not CrossJS polyfill failures. The selected subset is green; this is not a claim of full ECMAScript conformance.",
         "changed_paths": [
           "conformance/run-test262.cjs",
           "conformance/test262/status.cjs",
@@ -3684,7 +3684,12 @@
           "docs/ROADMAP-WORK-REGISTRY.json",
           "package.json"
         ],
-        "verification": "Source reports from CI run 53259256818: node-quality-18 artifact 18449744123, node-quality-20 artifact 18450696012, node-quality-22 artifact 18450510821, node-quality-24 artifact 18450300915. ESM/CJS failure case+reason maps compared exactly equal per runtime. Regression test executed locally on Node 22.16.0: 4 passed, 0 failed. CI rerun pending."
+        "verification": "Run 53260876983, commit 156b96f1402d5682a194fdfade02b2ba371a9efe. Node18: ESM/CJS 262 passed, 0 failed, 2 skipped each; native 127 passed, 135 failed, 2 skipped. Node20: ESM/CJS 264 passed, 0 failed, 0 skipped each; native 213 passed, 51 failed. Node22: ESM/CJS 264 passed, 0 failed, 0 skipped each; native 247 passed, 17 failed. Node24: ESM/CJS 264 passed, 0 failed, 0 skipped each; native 258 passed, 6 failed. Four runner-status subprocess regressions pass in each Node matrix job. Full workflow remains red on separate documentation-inventory/release-metadata checks."
+      },
+      "completion": {
+        "commit_sha": "655a489e525cb06f5a664b50e312dd51585edbee",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53260876983",
+        "result": "The 264-case selected Test262 subset passes in both ESM and CommonJS on Node 18, 20, 22 and 24. Node 18 reports 262 passed / 2 skipped / 0 failed per module system; Node 20, 22 and 24 each report 264 passed / 0 skipped / 0 failed. Native-only host baselines are separately reported: Node 18 127 passed / 135 failed / 2 skipped; Node 20 213 / 51 / 0; Node 22 247 / 17 / 0; Node 24 258 / 6 / 0. No complete ECMAScript conformance claim is made. Full CI has unrelated documentation/release-metadata failures."
       }
     },
     {
