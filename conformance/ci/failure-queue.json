@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:43:15.185Z",
+  "updated_at": "2027-01-02T07:43:25.798Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -5833,7 +5833,7 @@
     },
     {
       "id": "CI-FAIL-53267660622",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Documentation architecture integrity",
       "conclusion": "cancelled",
       "run_id": 53267660622,
@@ -5857,11 +5857,14 @@
       ],
       "recorded_at": "2027-01-02T07:42:43.151Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled on an older shared development head; no validation result was produced. Future cancelled runs are excluded by the updated queue workflow.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "6e7e8de90d4eb5f9dfdb58f2b178c5fccf7f9000",
+      "classified_at": "2027-01-02T07:43:25.798Z"
     },
     {
       "id": "CI-FAIL-53267667418",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Development lane policy",
       "conclusion": "cancelled",
       "run_id": 53267667418,
@@ -5875,7 +5878,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:42:44.677Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled on an older shared development head; no validation result was produced. Future cancelled runs are excluded by the updated queue workflow.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "6e7e8de90d4eb5f9dfdb58f2b178c5fccf7f9000",
+      "classified_at": "2027-01-02T07:43:25.798Z"
     }
   ]
 }
