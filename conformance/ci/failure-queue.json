@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-01T21:46:00.000Z",
+  "updated_at": "2027-01-02T00:28:30.766Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 197,
+    "pull_request": 203,
     "base": "main"
   },
   "policy": {
@@ -15,6 +15,12 @@
     "resolution_rule": "Set status=resolved only when a new CI run on the shared branch covers the same failing jobs successfully, or when the failure is classified wontfix with maintainer acknowledgment recorded in notes.",
     "stale_claim": "Claims older than expires_at may be reclaimed by another agent using the same optimistic rules as the roadmap registry."
   },
-  "status_values": ["open", "claimed", "resolved", "wontfix", "duplicate"],
+  "status_values": [
+    "open",
+    "claimed",
+    "resolved",
+    "wontfix",
+    "duplicate"
+  ],
   "entries": []
 }

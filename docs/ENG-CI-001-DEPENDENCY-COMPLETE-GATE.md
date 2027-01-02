@@ -3,7 +3,7 @@
 **Status:** First draft · evidence-backed · **not** production-ready approval  
 **Work item:** ENG-CI-001  
 **Date:** 2027-01-01  
-**Branch:** `dev/architecture-audit-quality` · PR #197
+**Branch:** `dev/architecture-audit-quality` · PR #203
 
 ## Intent
 
@@ -67,3 +67,31 @@ node scripts/ci/check-dependency-complete-gate.cjs
 | Optional native/performance providers preserve pure JS baseline | N/A (CI-only change) |
 | Public semantics, failure modes, provenance explicit | Met in policy + checker |
 | Human review follows first draft | **Required** — not claimed complete |
+
+
+## Audit update — 2027-01-02
+
+The existing workflow and checker were re-read against the policy. The first draft is useful, but the following gaps prevent treating it as dependency-complete:
+
+1. **Skip policy is not enforced.** `evaluateLedger()` checks only missing jobs and `failure_results`. It accepts a skipped required job regardless of whether `impact-plan.outputs.execution_jobs` selected it. The policy's `skip_policy` object is not consumed by the checker.
+2. **Unknown result values are accepted.** Any result other than `missing` or one of `failure_results` currently passes. The checker must fail closed unless a result is in `acceptable_results`.
+3. **Checker tests are not wired into CI.** `test/ci/check-dependency-complete-gate.test.cjs` exists, but `.github/workflows/ci.yml`'s impact-plan job runs only `test/scripts/impact/*.test.cjs`; the dependency-gate test file is not invoked by that workflow.
+4. **Planner/required-job mapping needs explicit validation.** The planner's `execution_jobs` output includes the `test-ledger` gate job, and substitutes `focused-node` for `node` on the narrow focused-test path. The gate must allow the gate's own name, validate selected job names, and treat `node`/`focused-node` as mutually exclusive.
+5. **Current PR CI evidence is missing.** At the time of this audit, the current PR #203 head `e239ee6cd1473d8c39eba5aec03f4af82034763f` had no CI workflow run visible in Actions. The CI workflow is active and declares a `pull_request` trigger, but the branch's visible recent runs were only Development lane policy runs. The trigger behavior needs investigation before current-head CI can be claimed.
+6. **Immutable action pins are incomplete.** Mutable tags remain in `architecture-audit.yml`, `documentation-governance.yml`, `native-canvas.yml`, `project-history.yml`, `ci-failure-queue.yml`, `development-lane.yml`, and the Deno/Bun setup steps in `ci.yml`. Pinning must use verified upstream commit SHAs and retain version comments.
+7. **Reusable workflow composition and build optimization are not complete.** The current workflows repeat setup steps and do not yet use a reviewed `workflow_call` composition. No compiler cache or bounded transient-operation retry policy has been qualified. Do not add retries around deterministic test failures.
+8. **Artifact provenance is only partial.** The test ledger records commit SHA, workflow run ID/attempt, event/ref and job outcomes; its artifact is named with run ID/attempt and retained for 90 days. The report job downloads artifacts from the same run. Cross-run exact-SHA artifact retrieval/reuse and validation against an expected source SHA are not implemented.
+
+The ledger-ordering subtask has historical exact-head evidence on PR #202 head `8182d783998d48727401353c38c6e0cd95a1d7fe` (CI run `53205207144`, ledger job `164762568403`, artifact `18428126215`). This proves that checkout, ledger generation, the existing dependency gate and artifact upload succeeded on that historical head; it does not prove that the current gate enforces planner-aware skips or that the current PR head passed CI.
+
+### Required next iteration
+
+- Extend policy with the planner job/output, always-required jobs and replacement-job groups.
+- Make ledger evaluation fail closed for malformed/missing planner output, unknown selected jobs, selected/always-required skips and unknown result statuses.
+- Add positive and negative tests for docs-only, full-matrix, focused-node replacement, malformed plan, missing jobs, cancellation, failure and unknown statuses.
+- Invoke the gate checker tests from the CI impact-plan job.
+- Pin all third-party actions to verified immutable SHAs; keep permissions least-privilege.
+- Evaluate reusable workflow extraction, exact-SHA artifact reuse, safe bounded retries and compiler cache isolation as separate reviewed changes.
+- Resolve why the current PR head has no CI run before using a new run as acceptance evidence.
+
+No workflow implementation changes are made in this audit update. Human review of this first draft and the proposed scope is required before the next implementation iteration.
