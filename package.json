@@ -1343,18 +1343,17 @@
         "PV-CRYPTO-001",
         "PV-PKI-001",
         "TS-023",
-        "TS-024",
-        "TS-025"
+        "TS-024"
       ],
       "counts": {
         "total": 68,
-        "done": 34,
-        "incomplete": 34,
+        "done": 35,
+        "incomplete": 33,
         "byStatus": {
           "available": 27,
-          "claimed": 4,
+          "claimed": 3,
           "blocked": 3,
-          "done": 34
+          "done": 35
         }
       },
       "incompleteByPriority": {
@@ -1385,8 +1384,7 @@
           "PV-CRYPTO-001",
           "PV-PKI-001",
           "TS-023",
-          "TS-024",
-          "TS-025"
+          "TS-024"
         ],
         "P2": [
           "ARCH-MIG-011",
