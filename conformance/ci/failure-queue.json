@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T08:14:00.657Z",
+  "updated_at": "2027-01-02T08:15:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -7218,7 +7218,7 @@
     },
     {
       "id": "CI-FAIL-53269465408",
-      "status": "open",
+      "status": "resolved",
       "workflow": "API accuracy",
       "conclusion": "failure",
       "run_id": 53269465408,
@@ -7263,7 +7263,20 @@
       ],
       "recorded_at": "2027-01-02T08:02:00.162Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Follow-up in progress on descendant shared head: root export map now keeps runtime import/require targets as strings and docs/API.md root row is synchronized. API accuracy's browser-tests/api-export-parity.mjs nested-condition parser is within active ARCH-MIG-005 ownership; do not edit that file from ENG-CI-001. Resolve only after exact-head API accuracy and full CI pass.\nDescendant API accuracy run 53270167841 on aaede27edc2847c5a9c52f61ef02d77d8dfbda81 passed all jobs: test-api, Chromium, Firefox and WebKit. Current PR head acc2e17f796d7094948bab6b54707ca51019bc96 differs only in conformance/ci/failure-queue.json and docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md, but exact-head API run 53270264384 is action_required with no jobs. Keep open under exact-head resolution policy until an exact-current-head run succeeds."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Follow-up in progress on descendant shared head: root export map now keeps runtime import/require targets as strings and docs/API.md root row is synchronized. API accuracy's browser-tests/api-export-parity.mjs nested-condition parser is within active ARCH-MIG-005 ownership; do not edit that file from ENG-CI-001. Resolve only after exact-head API accuracy and full CI pass.\nDescendant API accuracy run 53270167841 on aaede27edc2847c5a9c52f61ef02d77d8dfbda81 passed all jobs: test-api, Chromium, Firefox and WebKit. Current PR head acc2e17f796d7094948bab6b54707ca51019bc96 differs only in conformance/ci/failure-queue.json and docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md, but exact-head API run 53270264384 is action_required with no jobs. Keep open under exact-head resolution policy until an exact-current-head run succeeds.\nResolved by exact-current-head API accuracy run 53270791431 on 7ae69b12d4e5e55fd5081f8f3861c896979e64ae. test-api and browser parity for Chromium, Firefox and WebKit all passed. The recursive conditional-target parser fix was delivered within the active ARCH-MIG-005 owner scope; package root runtime targets remain strings.",
+      "resolved_at": "2027-01-02T08:15:00.000Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7ae69b12d4e5e55fd5081f8f3861c896979e64ae",
+        "run_id": 53270791431,
+        "conclusion": "success",
+        "jobs": [
+          164970824208,
+          164970824500,
+          164970824572,
+          164970824682
+        ],
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53270791431"
+      }
     },
     {
       "id": "CI-FAIL-53269694100",
