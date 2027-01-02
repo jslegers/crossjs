@@ -779,6 +779,13 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/ARCH-MIG-003-005-EXECUTION-LOG.md",
+      "owners": [
+        "DOC-ARCH-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/ARCHITECTURE-EVOLUTION-HISTORY.md",
       "owners": [
         "DOC-HIST-001"

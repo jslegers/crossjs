@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:58:12.144Z",
+  "updated_at": "2027-01-02T02:04:00Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -76,7 +76,8 @@
       "authority": "human_readable_normative_source",
       "source_paths": [
         "docs/CORE-ARCHITECTURE.md",
-        "conformance/core-architecture.json"
+        "conformance/core-architecture.json",
+        "docs/ARCH-MIG-003-005-EXECUTION-LOG.md"
       ],
       "output_paths": [
         "docs/CORE-ARCHITECTURE.md"
