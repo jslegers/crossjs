@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:38:23.894Z",
+  "updated_at": "2027-01-02T10:52:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -4138,9 +4138,9 @@
       "id": "ARCH-ADOPTION-001",
       "title": "Conduct formal foundational-architecture adoption review",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [],
-      "owner": "Unassigned",
+      "owner": "ChatGPT",
       "scope": "Review docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md as a coherent platform proposal. Produce an explicit maintainer disposition under docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md; preserve current normative architecture until approval. Assess six-layer and shared-root model, domain independence, foundation contracts, provider resolution, interoperability, ecosystem profiles, contract ownership/dependencies, security/licensing/provenance/performance/conformance, and migration compatibility. Post-approval reconciliation is gated and must not be performed before explicit approval.",
       "file_scope": [
         "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md",
@@ -4163,12 +4163,21 @@
         "Only after approval, create separately measurable reconciliation work items; do not infer implementation or conformance from design approval."
       ],
       "progress": {
-        "summary": "Migrated from GitHub issue #204. The full original review request is preserved in conformance/governance/issue-204.json. The former issue's reference to PR #203 is historical and is not current coordination state. No architecture adoption decision has been made; current normative architecture remains authoritative.",
+        "summary": "Migrated from GitHub issue #204. The full original review request is preserved in conformance/governance/issue-204.json. The former issue's reference to PR #203 is historical and is not current coordination state. No architecture adoption decision has been made; current normative architecture remains authoritative.\n\n2027-01-02T10:52Z: Selected as the next executable P1 work item after ARCH-MIG-016 qualification. The remaining P1 migration sequence is currently gated by the active ARCH-MIG-008 foundation/package-boundary slice; ARCH-MIG-009 and later items depend on it. ARCH-ADOPTION-001 has no incomplete prerequisites and its artifact scope is disjoint from active ARCH-MIG-006/008 leases. Proceeding with evidence-based architecture adoption review without changing runtime implementation or public exports.",
         "changed_paths": [
           "conformance/governance/issue-204.json",
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
         "verification": "Archive JSON parsed successfully; original issue body and zero issue comments preserved. Formal review and maintainer disposition remain outstanding."
+      },
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-adoption-001-autonomous-20270102-1052Z",
+        "claimed_at": "2027-01-02T10:52:00.000Z",
+        "heartbeat_at": "2027-01-02T10:52:00.000Z",
+        "expires_at": "2027-01-02T12:22:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 234
       }
     },
     {
