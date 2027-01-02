@@ -5,8 +5,8 @@
   "generatedAt": "2027-01-02T07:15:00.000Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "d0b410c5cdfaa355e68bba435912ffb0f29ea292",
-  "sourceTreeSha": "60fd5caeae0ab8f53281fc49d5910f46f6db1762",
+  "sourceHead": "b2c8844a7a25c661f1b17014130eb09169acc352",
+  "sourceTreeSha": "4f58cd006d833c42f3224db9f480e9744bc3139e",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1245,
@@ -33767,8 +33767,8 @@
     },
     {
       "path": "src/util/docs/API.md",
-      "blobSha": "0ebdacf0bc5cd76fb5e01bf0079b309b94ad5065",
-      "bytes": 48333,
+      "blobSha": "8d6b1987ff334f9bfd997580aee389cfcb2cb388",
+      "bytes": 47741,
       "extension": "md",
       "kind": "other",
       "currentRoot": "util",
@@ -37046,8 +37046,8 @@
       "note": "Second shared-root extraction: moved host-neutral byte and object implementations to src/shared while retaining public util CJS/ESM compatibility facades."
     },
     {
-      "sourceHead": "d0b410c5cdfaa355e68bba435912ffb0f29ea292",
-      "sourceTreeSha": "60fd5caeae0ab8f53281fc49d5910f46f6db1762",
+      "sourceHead": "b2c8844a7a25c661f1b17014130eb09169acc352",
+      "sourceTreeSha": "4f58cd006d833c42f3224db9f480e9744bc3139e",
       "addedRuntimePaths": [
         "src/shared/bytes.cjs",
         "src/shared/bytes.mjs",
@@ -37061,14 +37061,17 @@
         "src/util/object.mjs"
       ],
       "milestone": "ARCH-MIG-007",
-      "note": "Second shared-root extraction: moved host-neutral byte and object implementations to src/shared while retaining public util CJS/ESM compatibility facades."
+      "note": "Second shared-root extraction: moved host-neutral byte and object implementations to src/shared while retaining public util CJS/ESM compatibility facades.",
+      "updatedSupportingPaths": [
+        "src/util/docs/API.md"
+      ]
     }
   ],
   "sourceBaselineRefresh": {
-    "previousSourceHead": "15f4ae6410141df68d47a281e7a58487ad52a96c",
-    "previousSourceTreeSha": "f9d0dd9f1cc080e22b554237104b17360c6b6c8c",
-    "sourceHead": "d0b410c5cdfaa355e68bba435912ffb0f29ea292",
-    "sourceTreeSha": "60fd5caeae0ab8f53281fc49d5910f46f6db1762",
+    "previousSourceHead": "d0b410c5cdfaa355e68bba435912ffb0f29ea292",
+    "previousSourceTreeSha": "60fd5caeae0ab8f53281fc49d5910f46f6db1762",
+    "sourceHead": "b2c8844a7a25c661f1b17014130eb09169acc352",
+    "sourceTreeSha": "4f58cd006d833c42f3224db9f480e9744bc3139e",
     "recursivelyReenumerated": true,
     "trackedSrcFiles": 1245,
     "runtimeModules": 1007,
@@ -37082,8 +37085,11 @@
       "src/util/object.cjs",
       "src/util/object.mjs"
     ],
+    "changedExistingSupportingRecords": [
+      "src/util/docs/API.md"
+    ],
     "removedSourcePaths": 0,
-    "note": "Exact recursive tracked src/ baseline rechecked at branch head d0b410c5cdfaa355e68bba435912ffb0f29ea292 / src tree 60fd5caeae0ab8f53281fc49d5910f46f6db1762. It contains 1,245 files: 1,007 runtime modules and 238 supporting artifacts. Four shared implementation modules and four legacy util facades are inventoried."
+    "note": "Exact recursive tracked src/ baseline rechecked at branch head b2c8844a7a25c661f1b17014130eb09169acc352 / src tree 4f58cd006d833c42f3224db9f480e9744bc3139e. It contains 1,245 files: 1,007 runtime modules and 238 supporting artifacts. The API reference for the unchanged util public paths was regenerated after adding JSDoc to the compatibility facade."
   },
   "openFindings": [
     {
