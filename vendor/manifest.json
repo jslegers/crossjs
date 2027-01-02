@@ -270,6 +270,55 @@
       "packageName": "geographiclib-geodesic",
       "status": "vendored-npm-staged",
       "notes": "Pinned in vendor/package.json for source/API investigation. Ellipsoidal geodesic direct/inverse calculations and accurate distance/azimuth. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "node-canvas",
+      "packageName": null,
+      "version": "3.2.5",
+      "license": "MIT",
+      "upstream": "https://github.com/Automattic/node-canvas",
+      "upstreamCommit": "6a78c3b3b21393cb3c03e9e2350138908a12424b",
+      "status": "source-internalized; optional-system-linked-native-provider",
+      "usedBy": [
+        "src/node/canvas/**",
+        "src/web/canvas.js"
+      ],
+      "notes": "Native node-canvas source is retained under src/node/canvas. The host addon is optional; the shared Canvas adapter falls back to SoftwareCanvas when native loading fails. This is a source-built system-linked provider, not a downloaded prebuilt binary.",
+      "nativeProvider": {
+        "kind": "native-source-build",
+        "optional": true,
+        "category": "performance-accelerator",
+        "buildCommand": "npm run build:canvas",
+        "buildScript": "src/node/canvas/build.cjs",
+        "runtimeAdapter": "src/web/canvas.js",
+        "runtimeLoader": "./canvas/node/index.js",
+        "unavailableBehavior": "Native addon load failure is caught; SoftwareCanvas remains available.",
+        "fallback": "src/web/canvas-2d.js:SoftwareCanvas",
+        "abi": "node-addon-api; exact N-API target is not declared",
+        "declaredBuildConditions": {
+          "nonWindowsRequiredLibraries": [
+            "pixman-1",
+            "cairo",
+            "libpng",
+            "pangocairo",
+            "freetype2"
+          ],
+          "optionalLibraries": [
+            "libjpeg",
+            "gif",
+            "librsvg-2.0"
+          ],
+          "windowsBundle": "GTK all-in-one bundle selected by GTK_Root",
+          "windowsOptionalLibraries": [
+            "jpeg",
+            "gif",
+            "rsvg"
+          ]
+        },
+        "qualifiedPlatforms": [],
+        "binaryAssets": [],
+        "qualificationStatus": "unqualified"
+      }
     }
   ]
 }
