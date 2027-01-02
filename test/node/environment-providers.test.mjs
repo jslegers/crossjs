@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
 import nativeAsyncHooks from 'node:async_hooks';
 import * as asyncHooks from '../../src/node/async_hooks.mjs';
@@ -121,6 +122,20 @@ test('browser provider entrypoints never statically import Node builtins', () =>
   ]) {
     const source = readFileSync(new URL('../../src/node/' + file, import.meta.url), 'utf8');
     assert.doesNotMatch(source, /(?:require\s*\(\s*|from\s*)['"]node:/, file + ' must not load a Node builtin');
+  }
+});
+
+test('browser and worker fallback sources do not import Node built-ins', () => {
+  const fallbacks = [
+    'async_hooks-browser.cjs', 'async_hooks-browser.mjs',
+    'os-browser.cjs', 'os-browser.mjs',
+    'path-browser.cjs', 'path-browser.mjs',
+    'test-browser.cjs', 'test-browser.mjs',
+    'util-types-browser.cjs', 'util-types-browser.mjs'
+  ];
+  for (const file of fallbacks) {
+    const source = readFileSync(new URL('../../src/node/' + file, import.meta.url), 'utf8');
+    assert.doesNotMatch(source, /(?:require\\s*\\(\\s*['"]node:|from\\s+['"]node:|import\\s*\\(\\s*['"]node:)/);
   }
 });
 
