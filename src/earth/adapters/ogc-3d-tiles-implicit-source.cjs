@@ -69,7 +69,7 @@ function createOgcImplicitTileSource(options = {}) {
   const tiling = options.implicitTiling;
   if (!tiling || !['quadtree', 'octree'].includes(tiling.subdivisionScheme) ||
       !Number.isSafeInteger(tiling.subtreeLevels) || tiling.subtreeLevels < 1 ||
-      !Number.isSafeInteger(tiling.availableLevels) || tiling.availableLevels < tiling.subtreeLevels ||
+      !Number.isSafeInteger(tiling.availableLevels) || tiling.availableLevels < 1 ||
       typeof tiling.subtreeUriTemplate !== 'string' || !Array.isArray(tiling.contentUriTemplates)) {
     fail('EARTH_3DTILES_INVALID_IMPLICIT_TILING', 'A valid implicit tiling descriptor is required.');
   }
