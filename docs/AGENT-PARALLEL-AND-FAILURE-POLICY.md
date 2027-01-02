@@ -164,3 +164,17 @@ This loop does not relax priority, dependency, ownership, validation, no-GitHub-
 - The recommended migration candidates were rechecked: `ARCH-MIG-006` depends on ARCH-MIG-005; `ARCH-MIG-007` overlaps ENG-CI-001's CI/inventory/registry paths; `ARCH-MIG-015` overlaps ENG-CI-001 and VENDOR-STAGING-RECONCILE-001. Their leases and file scopes were not disturbed.
 - Switched to `TS-023`, whose dependency `TS-022` is done and whose type-contract scope has no active file-scope conflict. Claim and release are recorded in `docs/ROADMAP-WORK-REGISTRY.json`; machine-readable selection details are recorded in `.github/ai-development-policy.json`.
 - No fresh audit/new item was necessary because an unblocked, dependency-ready work item was available. Re-run the selection loop after TS-023 or as blockers resolve.
+
+
+## Repository-first communication and human-intervention minimization (mandatory)
+
+The repository is the system of record; chat is only a notification surface. Agents must not use chat as a substitute for doing the work or recording it. Do not send routine progress narration, status-only updates, repeated summaries, permission-seeking prompts, or requests for human reassignment while safe autonomous work remains.
+
+For every material finding, decision, blocker, work-item switch, implementation, and validation result:
+1. Persist the evidence in the canonical machine-readable repository record and update its Markdown companion when useful.
+2. Continue the autonomous execution-order and failure-repair loops; do not pause to narrate the update.
+3. Notify the maintainer only when a meaningful milestone is complete, a consequential human-only decision/permission is required for the next action, or a fresh full audit proves no autonomous work remains.
+
+A human-only gate blocks only the affected action. It never authorizes waiting while another safe, disjoint task, repair, audit, or verification remains. Routine implementation, testing, debugging, documentation, work selection, and coordination are agent-owned. Do not ask the maintainer to approve ordinary implementation details already within the accepted architecture and task scope.
+
+When a notification is warranted, keep it concise and link/reference the committed repository evidence and exact validation. Never claim a finding is recorded until the repository write succeeds. This communication rule does not relax explicit approval requirements for breaking/public-contract changes, consequential architecture decisions, secrets/permissions, destructive actions, production merge, release, or deployment.
