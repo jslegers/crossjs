@@ -146,6 +146,9 @@ function buildNativeProviderInventory(root, vendorPackages) {
       version: dawn.version,
       upstreamCommit: dawn.upstreamCommit || dawnRecord?.upstreamCommit || null,
       license: dawnRecord?.license || null,
+      packageLicense: dawnRecord?.packageLicense || null,
+      binaryLicense: dawnRecord?.binaryLicense || null,
+      licenseNote: dawnRecord?.licenseNote || null,
       abi: dawn.abi || null,
       targets: dawn.assets.map(asset => asset.target),
       assets: dawn.assets.map(asset => ({ target: asset.target, filename: asset.filename, size: asset.size, sha256: asset.sha256 })),
@@ -153,6 +156,7 @@ function buildNativeProviderInventory(root, vendorPackages) {
         ...(!dawn.upstreamCommit && !dawnRecord?.upstreamCommit ? ['upstreamCommit'] : []),
         ...(!dawnRecord?.license ? ['license'] : []),
         ...(!dawn.abi ? ['abi'] : []),
+        ...(dawnRecord?.licenseNote ? ['node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately'] : []),
         'platform runtime and driver requirements are documented outside the binary manifest'
       ],
       integrity: 'Native binary size/SHA-256 verified before atomic placement.'
@@ -352,6 +356,12 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       license: record.license,
       upstream: record.upstream,
       upstreamCommit: record.upstreamCommit || null,
+      tag: record.tag || null,
+      sourceFile: record.sourceFile || null,
+      sourceBlobSha: record.sourceBlobSha || null,
+      licenseFile: record.licenseFile || null,
+      packageLicense: record.packageLicense || null,
+      binaryLicense: record.binaryLicense || null,
       status: record.status,
       usedBy: record.usedBy || [],
       notes: record.notes
