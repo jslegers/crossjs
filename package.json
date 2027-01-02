@@ -1352,9 +1352,9 @@
         "done": 28,
         "incomplete": 37,
         "byStatus": {
-          "available": 31,
+          "available": 29,
           "claimed": 6,
-          "blocked": 0,
+          "blocked": 2,
           "done": 28
         }
       },
