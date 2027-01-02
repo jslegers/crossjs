@@ -35,3 +35,10 @@ For each additional shared module:
 6. Revert the source move as one focused commit without removing the compatibility facade.
 
 The shared root is not a dumping ground for code that is merely used in multiple places. Any dependency on a host, layer contract, domain abstraction, external protocol or ecosystem disqualifies a module from shared ownership.
+
+
+## Layerless object and byte primitives
+
+`src/shared/bytes.cjs` owns byte-view normalization, concatenation and Base64 conversion. `src/shared/object.cjs` owns generic object path, selection, mapping, cloning and matching helpers. Both are import-free and use ECMAScript built-ins only.
+
+The existing `src/util/bytes.*` and `src/util/object.*` entrypoints remain compatibility facades. Public package exports and the utility aggregate are unchanged; no public `shared` namespace is introduced. CJS/ESM parity, facade function identity, view offsets, Base64 round trips, own-property behavior and immutable updates are covered by `test/shared/bytes-object.test.mjs`.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T06:54:40.046Z",
+  "updated_at": "2027-01-02T07:03:01.583Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1390,6 +1390,420 @@
         "https://github.com/jslegers/crossjs/actions/runs/53262461664/job/164945563987"
       ],
       "recorded_at": "2027-01-02T06:54:40.046Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53262766313",
+      "status": "open",
+      "workflow": "CI",
+      "conclusion": "failure",
+      "run_id": 53262766313,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53262766313",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "c6fd34bd7fca1b338758b87c7eac1acd96639e96",
+      "failed_jobs": [
+        "documentation",
+        "node (20)",
+        "node (24)",
+        "node (18)",
+        "node (22)",
+        "Publish test-run ledger"
+      ],
+      "job_results": [
+        {
+          "name": "documentation",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164945687427"
+        },
+        {
+          "name": "node (20)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164945740003"
+        },
+        {
+          "name": "node (24)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164945740004"
+        },
+        {
+          "name": "node (18)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164945740006"
+        },
+        {
+          "name": "node (22)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164945740214"
+        },
+        {
+          "name": "Publish test-run ledger",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164946350193"
+        }
+      ],
+      "summary": "CI concluded failure; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164945687427",
+        "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164945740003",
+        "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164945740004",
+        "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164945740006",
+        "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164945740214",
+        "https://github.com/jslegers/crossjs/actions/runs/53262766313/job/164946350193"
+      ],
+      "recorded_at": "2027-01-02T06:57:14.757Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263157312",
+      "status": "open",
+      "workflow": "Documentation architecture integrity",
+      "conclusion": "failure",
+      "run_id": 53263157312,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263157312",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "dcbae6cd27dd150e5688f8149fe9e7da2747444b",
+      "failed_jobs": [
+        "verify"
+      ],
+      "job_results": [
+        {
+          "name": "verify",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263157312/job/164946546155"
+        }
+      ],
+      "summary": "Documentation architecture integrity concluded failure; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53263157312/job/164946546155"
+      ],
+      "recorded_at": "2027-01-02T06:58:03.457Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263157315",
+      "status": "open",
+      "workflow": "API accuracy",
+      "conclusion": "failure",
+      "run_id": 53263157315,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263157315",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "dcbae6cd27dd150e5688f8149fe9e7da2747444b",
+      "failed_jobs": [
+        "test-api"
+      ],
+      "job_results": [
+        {
+          "name": "test-api",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263157315/job/164946546033"
+        }
+      ],
+      "summary": "API accuracy concluded failure; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53263157315/job/164946546033"
+      ],
+      "recorded_at": "2027-01-02T06:58:59.037Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263284720",
+      "status": "open",
+      "workflow": "Documentation architecture integrity",
+      "conclusion": "failure",
+      "run_id": 53263284720,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263284720",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "3f1602107b9865af8c76d8ba9d75af647b805c33",
+      "failed_jobs": [
+        "verify"
+      ],
+      "job_results": [
+        {
+          "name": "verify",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263284720/job/164946955252"
+        }
+      ],
+      "summary": "Documentation architecture integrity concluded failure; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53263284720/job/164946955252"
+      ],
+      "recorded_at": "2027-01-02T06:59:23.583Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263284729",
+      "status": "open",
+      "workflow": "CI",
+      "conclusion": "cancelled",
+      "run_id": 53263284729,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263284729",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "3f1602107b9865af8c76d8ba9d75af647b805c33",
+      "failed_jobs": [],
+      "job_results": [],
+      "summary": "CI concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [],
+      "recorded_at": "2027-01-02T07:00:10.986Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263284710",
+      "status": "open",
+      "workflow": "API accuracy",
+      "conclusion": "cancelled",
+      "run_id": 53263284710,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263284710",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "3f1602107b9865af8c76d8ba9d75af647b805c33",
+      "failed_jobs": [
+        "Browser API parity (webkit)",
+        "test-api"
+      ],
+      "job_results": [
+        {
+          "name": "Browser API parity (webkit)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263284710/job/164946955656"
+        },
+        {
+          "name": "test-api",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263284710/job/164946955709"
+        }
+      ],
+      "summary": "API accuracy concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53263284710/job/164946955656",
+        "https://github.com/jslegers/crossjs/actions/runs/53263284710/job/164946955709"
+      ],
+      "recorded_at": "2027-01-02T07:00:13.590Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263443665",
+      "status": "open",
+      "workflow": "Documentation architecture integrity",
+      "conclusion": "failure",
+      "run_id": 53263443665,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263443665",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "5b4d75a21eaf932e77a761211d2606d244462b3d",
+      "failed_jobs": [
+        "verify"
+      ],
+      "job_results": [
+        {
+          "name": "verify",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263443665/job/164947436853"
+        }
+      ],
+      "summary": "Documentation architecture integrity concluded failure; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53263443665/job/164947436853"
+      ],
+      "recorded_at": "2027-01-02T07:00:56.921Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263443712",
+      "status": "open",
+      "workflow": "CI",
+      "conclusion": "cancelled",
+      "run_id": 53263443712,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263443712",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "5b4d75a21eaf932e77a761211d2606d244462b3d",
+      "failed_jobs": [],
+      "job_results": [],
+      "summary": "CI concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [],
+      "recorded_at": "2027-01-02T07:01:53.808Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263443693",
+      "status": "open",
+      "workflow": "API accuracy",
+      "conclusion": "cancelled",
+      "run_id": 53263443693,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263443693",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "5b4d75a21eaf932e77a761211d2606d244462b3d",
+      "failed_jobs": [
+        "test-api",
+        "Browser API parity (webkit)",
+        "Browser API parity (firefox)"
+      ],
+      "job_results": [
+        {
+          "name": "test-api",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263443693/job/164947531137"
+        },
+        {
+          "name": "Browser API parity (webkit)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263443693/job/164947531453"
+        },
+        {
+          "name": "Browser API parity (firefox)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263443693/job/164947531516"
+        }
+      ],
+      "summary": "API accuracy concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53263443693/job/164947531137",
+        "https://github.com/jslegers/crossjs/actions/runs/53263443693/job/164947531453",
+        "https://github.com/jslegers/crossjs/actions/runs/53263443693/job/164947531516"
+      ],
+      "recorded_at": "2027-01-02T07:02:04.714Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263569325",
+      "status": "open",
+      "workflow": "Documentation architecture integrity",
+      "conclusion": "failure",
+      "run_id": 53263569325,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263569325",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "62537316103fd689f2a32de0fd207bf92560a730",
+      "failed_jobs": [
+        "verify"
+      ],
+      "job_results": [
+        {
+          "name": "verify",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263569325/job/164947816175"
+        }
+      ],
+      "summary": "Documentation architecture integrity concluded failure; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53263569325/job/164947816175"
+      ],
+      "recorded_at": "2027-01-02T07:02:22.946Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263373939",
+      "status": "open",
+      "workflow": "CI",
+      "conclusion": "failure",
+      "run_id": 53263373939,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263373939",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "1ea4393873f46176d4e3fcf88150bddf846a1050",
+      "failed_jobs": [
+        "documentation",
+        "node (22)",
+        "node (18)",
+        "node (20)",
+        "node (24)",
+        "Publish test-run ledger"
+      ],
+      "job_results": [
+        {
+          "name": "documentation",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164947387073"
+        },
+        {
+          "name": "node (22)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164947455502"
+        },
+        {
+          "name": "node (18)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164947455513"
+        },
+        {
+          "name": "node (20)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164947455528"
+        },
+        {
+          "name": "node (24)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164947455539"
+        },
+        {
+          "name": "Publish test-run ledger",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164948086380"
+        }
+      ],
+      "summary": "CI concluded failure; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164947387073",
+        "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164947455502",
+        "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164947455513",
+        "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164947455528",
+        "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164947455539",
+        "https://github.com/jslegers/crossjs/actions/runs/53263373939/job/164948086380"
+      ],
+      "recorded_at": "2027-01-02T07:02:49.377Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263569320",
+      "status": "open",
+      "workflow": "API accuracy",
+      "conclusion": "cancelled",
+      "run_id": 53263569320,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263569320",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "62537316103fd689f2a32de0fd207bf92560a730",
+      "failed_jobs": [
+        "Browser API parity (chromium)",
+        "test-api"
+      ],
+      "job_results": [
+        {
+          "name": "Browser API parity (chromium)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263569320/job/164947891016"
+        },
+        {
+          "name": "test-api",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263569320/job/164947891050"
+        }
+      ],
+      "summary": "API accuracy concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53263569320/job/164947891016",
+        "https://github.com/jslegers/crossjs/actions/runs/53263569320/job/164947891050"
+      ],
+      "recorded_at": "2027-01-02T07:03:01.583Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }

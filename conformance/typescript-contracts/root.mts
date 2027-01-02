@@ -1,4 +1,4 @@
-import { capabilities, version } from 'crossjs';
+import { capabilities, version, polyfills, install, type InstallOptions } from 'crossjs';
 
 const report = capabilities();
 const reportedVersion: string = report.version;
@@ -13,3 +13,12 @@ const webReport: Record<string, unknown> | null | undefined = report.web;
 const invalidEnvironment: 'deno' = report.environment;
 
 void [reportedVersion, currentVersion, environment, featureFlags, nativeFlags, webReport, invalidEnvironment];
+
+const dynamicInstaller: unknown = polyfills['node.events'];
+// @ts-expect-error Dynamic installer values must be narrowed before invocation.
+dynamicInstaller();
+const customGlobal = { Array };
+const installOptions: InstallOptions = { global: customGlobal };
+const installResult = install(installOptions);
+const installedGlobal: object = installResult.global;
+void [dynamicInstaller, installedGlobal];

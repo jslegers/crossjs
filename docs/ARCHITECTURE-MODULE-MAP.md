@@ -6,12 +6,12 @@
 
 ## 1. Evidence baseline
 
-The canonical inventory is pinned to source commit `4fdac101dca1d69666e4745b0883d5811bc8fdfe` (root tree `f6e66ea5d0e5c8daf7dab4c78baf98211db72cd3`).
+The canonical inventory is pinned to source commit `8004c0c4a989917792042dc1d0aca909305174d4` (root tree `66b8abf0921f3d6a302d6a24e0754755ef6c25d0`).
 
-- 1,241 tracked files under `src/`.
-- 1,003 runtime modules: 956 JS/TS and 47 native source/header files.
+- 1,245 tracked files under `src/`.
+- 1,007 runtime modules: 960 JS/TS and 47 native source/header files.
 - 238 supporting artifacts.
-- 940 runtime modules have one target layer; 41 have explicit multi-layer ownership; 20 are explicit layerless composition roots.
+- 946 runtime modules have one target layer; 41 have explicit multi-layer ownership; 20 are explicit layerless composition roots.
 - 989 runtime records are reviewed-provisional samples; 3 are explicitly marked split/composition-root cases.
 - Eight top-down/bottom-up conflicts are reconciled in the canonical inventory.
 - The layer-membership counts below overlap because multi-layer modules are counted in each applicable layer. They are not additive module totals.
@@ -129,3 +129,10 @@ This is a candidate plan, not authorization to skip ARCH-MIG-004 acceptance. Exe
 ## ARCH-MIG-007 first shared-root extraction
 
 The first source slice moves the generic collections implementation (`ArrayList`, `HashMap`, `HashSet`, `Stack`, `TreeMap`, `TreeSet`) to `src/shared/collections.cjs`, with a generated `src/shared/collections.mjs` companion. The old `src/util/collections.cjs` and generated ESM path remain thin compatibility facades; package exports and declarations are unchanged. The shared implementation has no runtime imports and uses only language built-ins. Direct shared imports and old-path identity are covered by `test/shared/collections.test.mjs`, loaded by the existing utility test runner. Exact-head dependency-graph, architecture, API and full CI qualification remains pending.
+
+
+### ARCH-MIG-007 second shared-root slice: bytes and object primitives
+
+The shared root now also owns `src/shared/bytes.cjs` and `src/shared/object.cjs`. Both implementations are import-free and use only ECMAScript built-ins: byte-view normalization/concatenation/Base64, and generic object path/pick/omit/mapping/cloning/matching behavior. Their generated ESM companions are produced by `scripts/generate-esm.cjs`.
+
+The public `crossjs/util/bytes` and `crossjs/util/object` CJS/ESM paths remain compatibility facades, and the utility aggregate, package export conditions and public names are unchanged. The shared helpers remain internal physical ownership boundaries; no `crossjs/shared` package namespace or aggregate is introduced. Direct imports, CJS/ESM identity, view offsets, Base64 round trips, object own-property semantics and immutable updates are covered by `test/shared/bytes-object.test.mjs`.
