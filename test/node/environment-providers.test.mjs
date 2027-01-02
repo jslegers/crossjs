@@ -120,7 +120,7 @@ test('browser provider entrypoints never statically import Node builtins', () =>
     'util-types-browser.cjs', 'util-types-browser.mjs'
   ]) {
     const source = readFileSync(new URL('../../src/node/' + file, import.meta.url), 'utf8');
-    assert.doesNotMatch(source, /(?:require\\s*\\(\\s*|from\\s*)['"]node:/, file + ' must not load a Node builtin');
+    assert.doesNotMatch(source, /(?:require\s*\(\s*|from\s*)['"]node:/, file + ' must not load a Node builtin');
   }
 });
 
