@@ -4,8 +4,14 @@ on:
   workflow_run:
     workflows:
       - CI
-      - Documentation governance
+      - Documentation architecture integrity
       - API accuracy
+      - Architecture layer audit
+      - Development lane policy
+      - Agent handoff capability
+      - Project history documentation
+      - Native canvas
+      - Full WPT conformance
     types: [completed]
 
 permissions:
@@ -63,6 +69,19 @@ jobs:
             const branch = configuredBranches[0];
             if (run.head_branch !== branch) {
               core.notice(`Ignoring failure on ${run.head_branch}; shared development branch is ${branch}.`);
+              return;
+            }
+
+            // Ignore runs that were superseded by a newer commit before their
+            // conclusion arrived; they cannot block the current development head.
+            const currentRef = await github.rest.git.getRef({
+              owner,
+              repo,
+              ref: `heads/${branch}`
+            });
+            const runHeadSha = run.pull_requests?.find(pr => pr.head?.ref === branch)?.head?.sha || run.head_sha;
+            if (runHeadSha !== currentRef.data.object.sha) {
+              core.notice(`Ignoring superseded run ${run.id}; current shared head is ${currentRef.data.object.sha}.`);
               return;
             }
 
