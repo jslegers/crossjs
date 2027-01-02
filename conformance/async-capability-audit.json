@@ -97,6 +97,48 @@
   "evidence": {
     "behaviorTests": "test/util/async.test.cjs",
     "cjsEsmParity": "test/util/async.test.cjs",
-    "exactHeadCiStatus": "pending"
+    "exactHeadCiStatus": "pending",
+    "testSha": "5b7fffbf12bfceabfdb261303d6659d31bb93bdb",
+    "testCoverageReview": "Expanded assertions explicitly prove promiseProps own-key semantics, retry's non-preemptive active-call cancellation boundary, and mapLimit's stop-scheduling-but-do-not-cancel-in-flight behavior."
+  },
+  "testCoverage": {
+    "promiseProps": [
+      "own enumerable string keys only",
+      "key order",
+      "nullish input",
+      "resolved values",
+      "rejection propagation"
+    ],
+    "sleep": [
+      "finite non-negative delay validation",
+      "pre-aborted signal",
+      "in-flight abort"
+    ],
+    "retry": [
+      "additional-attempt count and zero-based attempt index",
+      "retryIf=false propagation",
+      "invalid retry options",
+      "pre-abort",
+      "backoff cancellation",
+      "active operation is not preempted by later abort"
+    ],
+    "mapLimit": [
+      "positive integer limit validation",
+      "input-order results",
+      "bounded concurrency",
+      "stop scheduling after failure",
+      "already-running mapper continues after first failure"
+    ],
+    "flowAsync": [
+      "initial argument and this propagation",
+      "sync/async chaining",
+      "empty pipeline identity"
+    ],
+    "debounceAsync": [
+      "batch coalescing",
+      "last-call context and arguments",
+      "shared resolution",
+      "shared rejection"
+    ]
   }
 }
