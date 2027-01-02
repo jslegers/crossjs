@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:23:53.703Z",
+  "updated_at": "2027-01-02T07:25:10.497Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2509,6 +2509,69 @@
       "recorded_at": "2027-01-02T07:23:53.703Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53260876983",
+      "status": "open",
+      "workflow": "CI",
+      "conclusion": "failure",
+      "run_id": 53260876983,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53260876983",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "e29eea90f3c25faec8a3c109d5910e6c184d65aa",
+      "failed_jobs": [
+        "documentation",
+        "node (18)",
+        "node (20)",
+        "node (22)",
+        "node (24)",
+        "Publish test-run ledger"
+      ],
+      "job_results": [
+        {
+          "name": "documentation",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940220784"
+        },
+        {
+          "name": "node (18)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940304785"
+        },
+        {
+          "name": "node (20)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940304728"
+        },
+        {
+          "name": "node (22)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940304759"
+        },
+        {
+          "name": "node (24)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940304734"
+        },
+        {
+          "name": "Publish test-run ledger",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940909409"
+        }
+      ],
+      "summary": "Node matrix and documentation failed because generated documentation inventory snapshot did not match the repository tree.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940220784",
+        "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940304728",
+        "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940304734",
+        "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940304759",
+        "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940304785",
+        "https://github.com/jslegers/crossjs/actions/runs/53260876983/job/164940909409"
+      ],
+      "recorded_at": "2027-01-02T07:25:10.497Z",
+      "lease": null,
+      "notes": "Exact job-log evidence: test/scripts/documentation-inventory.test.cjs reported actual 275 candidates/260 owned/15 excluded versus stale snapshot 277/262/15. On the later current shared branch tree, source enumeration found 266 candidates: 264 registry-owned and 2 explicit vendor exclusions, zero unowned. Regenerated conformance/documentation-inventory.json and docs/DOCUMENTATION-INVENTORY.md to 266/264/2/0 in commits 57422d29fdcf74d5e857ca918f793ddcf3a3c88f and a5bdffbe246e9a811084f3b8153bdc4587802994. Documentation architecture Markdown was recomputed and matched registry output. Keep open until exact-head Documentation architecture integrity and full Node 18/20/22/24 CI plus test-run ledger pass."
     }
   ]
 }
