@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T08:46:09.954Z",
+  "updated_at": "2027-01-02T08:47:35.195Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -8390,7 +8390,7 @@
     },
     {
       "id": "CI-FAIL-53273713282",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53273713282,
@@ -8404,11 +8404,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:42:37.798Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: the workflow run was cancelled before producing any validation jobs. Cancellation is not a pass and is not an actionable test failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "97715b44e161539c75231cdc4ba8ee69d5210fb1",
+      "classified_at": "2027-01-02T08:47:35.195Z"
     },
     {
       "id": "CI-FAIL-53273789418",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53273789418,
@@ -8422,11 +8425,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:43:20.703Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: the workflow run was cancelled before producing any validation jobs. Cancellation is not a pass and is not an actionable test failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "97715b44e161539c75231cdc4ba8ee69d5210fb1",
+      "classified_at": "2027-01-02T08:47:35.195Z"
     },
     {
       "id": "CI-FAIL-53273783376",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53273783376,
@@ -8440,11 +8446,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:43:23.165Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: the workflow run was cancelled before producing any validation jobs. Cancellation is not a pass and is not an actionable test failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "97715b44e161539c75231cdc4ba8ee69d5210fb1",
+      "classified_at": "2027-01-02T08:47:35.195Z"
     },
     {
       "id": "CI-FAIL-53273789388",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Documentation architecture integrity",
       "conclusion": "cancelled",
       "run_id": 53273789388,
@@ -8458,11 +8467,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:43:22.869Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: the workflow run was cancelled before producing any validation jobs. Cancellation is not a pass and is not an actionable test failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "97715b44e161539c75231cdc4ba8ee69d5210fb1",
+      "classified_at": "2027-01-02T08:47:35.195Z"
     },
     {
       "id": "CI-FAIL-53273783356",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53273783356,
@@ -8476,11 +8488,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:43:22.843Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: the workflow run was cancelled before producing any validation jobs. Cancellation is not a pass and is not an actionable test failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "97715b44e161539c75231cdc4ba8ee69d5210fb1",
+      "classified_at": "2027-01-02T08:47:35.195Z"
     },
     {
       "id": "CI-FAIL-53273798547",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53273798547,
@@ -8494,11 +8509,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:44:48.678Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: the workflow run was cancelled before producing any validation jobs. Cancellation is not a pass and is not an actionable test failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "97715b44e161539c75231cdc4ba8ee69d5210fb1",
+      "classified_at": "2027-01-02T08:47:35.195Z"
     },
     {
       "id": "CI-FAIL-53273948972",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53273948972,
@@ -8512,7 +8530,101 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:46:09.954Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: the workflow run was cancelled before producing any validation jobs. Cancellation is not a pass and is not an actionable test failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "97715b44e161539c75231cdc4ba8ee69d5210fb1",
+      "classified_at": "2027-01-02T08:47:35.195Z"
+    },
+    {
+      "id": "CI-FAIL-53273019821",
+      "status": "open",
+      "workflow": "CI",
+      "conclusion": "failure",
+      "run_id": 53273019821,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53273019821",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "0dd32c0c60c60d5170555f8027db1530c5b96076",
+      "failed_jobs": [
+        "node (18)",
+        "node (20)",
+        "node (22)",
+        "node (24)"
+      ],
+      "job_results": [
+        {
+          "name": "node (18)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53273019821/job/164978755082"
+        },
+        {
+          "name": "node (20)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53273019821/job/164978755081"
+        },
+        {
+          "name": "node (22)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53273019821/job/164978755028"
+        },
+        {
+          "name": "node (24)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53273019821/job/164978755075"
+        }
+      ],
+      "summary": "Node matrix aggregate failed because the documentation architecture registry contained an unsupported authority/status pair. The compatibility profile regression and parity sub-runs passed on all four Node versions; the aggregate failure came from documentation-governance assertions.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53273019821/job/164978755082",
+        "https://github.com/jslegers/crossjs/actions/runs/53273019821/job/164978755081",
+        "https://github.com/jslegers/crossjs/actions/runs/53273019821/job/164978755028",
+        "https://github.com/jslegers/crossjs/actions/runs/53273019821/job/164978755075"
+      ],
+      "recorded_at": "2027-01-02T08:47:35.195Z",
+      "lease": null,
+      "notes": "Manually added because the default-branch queue workflow did not record this CI failure. Root cause was corrected in DOC-PACKAGE-BOUNDARY-001 (`machine_registry_and_ci` / `mixed_machine_and_ci_evidence`) and generated architecture/inventory were refreshed. Keep open until a full exact-head CI run passes on the corrected shared development head."
+    },
+    {
+      "id": "CI-FAIL-53273019870",
+      "status": "resolved",
+      "workflow": "Documentation architecture integrity",
+      "conclusion": "failure",
+      "run_id": 53273019870,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53273019870",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "0dd32c0c60c60d5170555f8027db1530c5b96076",
+      "failed_jobs": [
+        "verify"
+      ],
+      "job_results": [
+        {
+          "name": "verify",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53273019870/job/164977882198"
+        }
+      ],
+      "summary": "Documentation registry validation failed because DOC-PACKAGE-BOUNDARY-001 used unsupported authority/status values.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53273019870/job/164977882198"
+      ],
+      "recorded_at": "2027-01-02T08:47:35.195Z",
+      "lease": null,
+      "notes": "Resolved by correcting the registry authority/status to machine_registry_and_ci / mixed_machine_and_ci_evidence and regenerating the documentation architecture/inventory.",
+      "resolved_at": "2027-01-02T08:47:35.195Z",
+      "resolution_evidence": {
+        "validated_head_sha": "749b0e33a89fc32e2ba9aa89bd55890cf741127d",
+        "run_id": 53273286179,
+        "run_attempt": 1,
+        "job_id": 164978764026,
+        "conclusion": "success",
+        "checks": [
+          "documentation architecture registry validation",
+          "generated documentation architecture freshness",
+          "release:status:check"
+        ],
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53273286179"
+      }
     }
   ]
 }
