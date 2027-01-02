@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:39:32.463Z",
+  "updated_at": "2027-01-02T07:39:51.479Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -24,7 +24,7 @@
   "entries": [
     {
       "id": "CI-FAIL-53251053926",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "run_id": 53251053926,
       "run_url": "https://github.com/jslegers/crossjs/actions/runs/53251053926",
@@ -38,7 +38,7 @@
         "https://github.com/jslegers/crossjs/actions/runs/53251053926/job/164908572292"
       ],
       "lease": null,
-      "notes": "Package metadata regenerated at 59922bd; docs registry/API references at f22ee67; documentation architecture index regenerated at 251897f; docs/API sections reordered at acc966a; documentation inventory records now use the generator's default lexical path sort. Await green reruns. Documentation passed in CI run 53258217476, but Publish test-run ledger failed in that run; no successful evidence resolves the remaining ledger failure. Previous claim expired and is reopened for pickup.",
+      "notes": "Package metadata regenerated at 59922bd; docs registry/API references at f22ee67; documentation architecture index regenerated at 251897f; docs/API sections reordered at acc966a; documentation inventory records now use the generator's default lexical path sort. Await green reruns. Documentation passed in CI run 53258217476, but Publish test-run ledger failed in that run; no successful evidence resolves the remaining ledger failure. Previous claim expired and is reopened for pickup. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
       "related_runs": [
         {
           "run_id": 53251210606,
@@ -91,11 +91,115 @@
           ],
           "reason": "Documentation recovered; test-run ledger publication remains failed."
         }
-      ]
+      ],
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53258217476",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53258217476,
@@ -119,7 +223,7 @@
       ],
       "summary": "Node matrix failures are the selected Test262 subset failures; Publish test-run ledger also failed. Full project npm test passed on Node 18/20/22/24, while Test262 failed on all four. Case-level diagnosis is tracked by ECMA-TEST262-001.",
       "lease": null,
-      "notes": "The earlier Test262 harness failure portion is repaired: exact merged-head run 53260876983 executed `npm run test:test262` on Node 18/20/22/24 and reported ESM/CJS 264/264 pass on Node 20/22/24 and 262/264 with two documented unsupported Resizable ArrayBuffer skips on Node 18. Native host-baseline failures remain diagnostic-only by conformance/test262/status.cjs and are not polyfill failures. However the same full CI run 53260876983 still failed the four Node jobs because `test/scripts/documentation-inventory.test.cjs` found conformance/documentation-inventory.json stale (actual 275 candidates/260 owned; expected snapshot 277/262), and the documentation job also failed. Therefore this CI incident remains open for generated inventory and full-matrix revalidation; do not mark resolved based on Test262 alone. Relevant exact logs: Node jobs 164940304728, 164940304734, 164940304759, 164940304785; ledger job 164940909409.",
+      "notes": "The earlier Test262 harness failure portion is repaired: exact merged-head run 53260876983 executed `npm run test:test262` on Node 18/20/22/24 and reported ESM/CJS 264/264 pass on Node 20/22/24 and 262/264 with two documented unsupported Resizable ArrayBuffer skips on Node 18. Native host-baseline failures remain diagnostic-only by conformance/test262/status.cjs and are not polyfill failures. However the same full CI run 53260876983 still failed the four Node jobs because `test/scripts/documentation-inventory.test.cjs` found conformance/documentation-inventory.json stale (actual 275 candidates/260 owned; expected snapshot 277/262), and the documentation job also failed. Therefore this CI incident remains open for generated inventory and full-matrix revalidation; do not mark resolved based on Test262 alone. Relevant exact logs: Node jobs 164940304728, 164940304734, 164940304759, 164940304785; ledger job 164940909409. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
       "related_runs": [
         {
           "run_id": 53260664971,
@@ -133,7 +237,111 @@
           ],
           "reason": "Same unresolved selected Test262 and ledger failure family; covered by ECMA-TEST262-001."
         }
-      ]
+      ],
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53260867957",
@@ -1072,7 +1280,7 @@
     },
     {
       "id": "CI-FAIL-53261887173",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53261887173,
@@ -1152,7 +1360,111 @@
       ],
       "recorded_at": "2027-01-02T06:47:53.193Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53262160698",
@@ -1354,7 +1666,7 @@
     },
     {
       "id": "CI-FAIL-53262197069",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53262197069,
@@ -1413,7 +1725,111 @@
       ],
       "recorded_at": "2027-01-02T06:52:11.653Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53262766289",
@@ -1453,7 +1869,7 @@
     },
     {
       "id": "CI-FAIL-53262461664",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53262461664,
@@ -1512,11 +1928,115 @@
       ],
       "recorded_at": "2027-01-02T06:54:40.046Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53262766313",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53262766313,
@@ -1575,7 +2095,111 @@
       ],
       "recorded_at": "2027-01-02T06:57:14.757Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53263157312",
@@ -1889,7 +2513,7 @@
     },
     {
       "id": "CI-FAIL-53263373939",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53263373939,
@@ -1948,7 +2572,111 @@
       ],
       "recorded_at": "2027-01-02T07:02:49.377Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53263569320",
@@ -2419,7 +3147,7 @@
     },
     {
       "id": "CI-FAIL-53264196482",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53264196482,
@@ -2478,7 +3206,111 @@
       ],
       "recorded_at": "2027-01-02T07:11:30.111Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53264974158",
@@ -2821,7 +3653,7 @@
     },
     {
       "id": "CI-FAIL-53260876983",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53260876983,
@@ -2880,7 +3712,111 @@
       ],
       "recorded_at": "2027-01-02T07:25:10.497Z",
       "lease": null,
-      "notes": "Exact job-log evidence: test/scripts/documentation-inventory.test.cjs reported actual 275 candidates/260 owned/15 excluded versus stale snapshot 277/262/15. On the later current shared branch tree, source enumeration found 266 candidates: 264 registry-owned and 2 explicit vendor exclusions, zero unowned. Regenerated conformance/documentation-inventory.json and docs/DOCUMENTATION-INVENTORY.md to 266/264/2/0 in commits 57422d29fdcf74d5e857ca918f793ddcf3a3c88f and a5bdffbe246e9a811084f3b8153bdc4587802994. Documentation architecture Markdown was recomputed and matched registry output. Keep open until exact-head Documentation architecture integrity and full Node 18/20/22/24 CI plus test-run ledger pass. Test-run ledger job 164940909409 failed specifically at `check-dependency-complete-gate`: required jobs `documentation` and `node` had unaccepted result `failure`; the ledger itself was generated, and the gate correctly failed closed. The regenerated inventory outputs are intended to repair those upstream failures; exact-head ledger/gate revalidation is still required."
+      "notes": "Exact job-log evidence: test/scripts/documentation-inventory.test.cjs reported actual 275 candidates/260 owned/15 excluded versus stale snapshot 277/262/15. On the later current shared branch tree, source enumeration found 266 candidates: 264 registry-owned and 2 explicit vendor exclusions, zero unowned. Regenerated conformance/documentation-inventory.json and docs/DOCUMENTATION-INVENTORY.md to 266/264/2/0 in commits 57422d29fdcf74d5e857ca918f793ddcf3a3c88f and a5bdffbe246e9a811084f3b8153bdc4587802994. Documentation architecture Markdown was recomputed and matched registry output. Keep open until exact-head Documentation architecture integrity and full Node 18/20/22/24 CI plus test-run ledger pass. Test-run ledger job 164940909409 failed specifically at `check-dependency-complete-gate`: required jobs `documentation` and `node` had unaccepted result `failure`; the ledger itself was generated, and the gate correctly failed closed. The regenerated inventory outputs are intended to repair those upstream failures; exact-head ledger/gate revalidation is still required. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53265937793",
@@ -3997,7 +4933,7 @@
     },
     {
       "id": "CI-FAIL-53266604905",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53266604905,
@@ -4056,7 +4992,111 @@
       ],
       "recorded_at": "2027-01-02T07:34:54.079Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53267051982",
@@ -4171,7 +5211,7 @@
     },
     {
       "id": "CI-FAIL-53267200663",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53267200663,
@@ -4185,7 +5225,111 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:38:25.722Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53267252268",
@@ -4284,7 +5428,7 @@
     },
     {
       "id": "CI-FAIL-53267252236",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53267252236,
@@ -4298,7 +5442,111 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:38:38.269Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by full CI run 53266830899 on resulting shared development code head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation, vendor/native provenance, runtimes, Node 18/20/22/24, browser Edge/Chromium/Firefox/WebKit, report and Publish test-run ledger all succeeded; dependency-complete gate reported OK. Node Test262 ESM/CJS: Node18 262/264 with 2 skips, Node20/22/24 264/264. Ledger artifact test-run-ledger-53266830899-1 (18452373593). Subsequent commits are queue/roadmap evidence bookkeeping only; no source or generated release inputs changed.",
+      "resolved_at": "2027-01-02T07:39:51.479Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7839abcc0b1bd94c7f67940c5012847941725c13",
+        "run_id": 53266830899,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830899",
+        "jobs": {
+          "Impact-aware plan and safe selective validation": {
+            "id": 164958337821,
+            "conclusion": "success"
+          },
+          "documentation": {
+            "id": 164958455156,
+            "conclusion": "success"
+          },
+          "Vendor and native-provider provenance (Node 22)": {
+            "id": 164958455283,
+            "conclusion": "success"
+          },
+          "transformersjs-runtime": {
+            "id": 164958707041,
+            "conclusion": "success"
+          },
+          "apache-arrow-runtime": {
+            "id": 164958707079,
+            "conclusion": "success"
+          },
+          "runtimes": {
+            "id": 164958707091,
+            "conclusion": "success"
+          },
+          "pyarrow-runtime": {
+            "id": 164958707113,
+            "conclusion": "success"
+          },
+          "cloudflare-worker": {
+            "id": 164958707121,
+            "conclusion": "success"
+          },
+          "node (18)": {
+            "id": 164958707125,
+            "conclusion": "success",
+            "test262": {
+              "esm": "262/264",
+              "cjs": "262/264",
+              "skipped": 2
+            }
+          },
+          "node (20)": {
+            "id": 164958707144,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (22)": {
+            "id": 164958707150,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "node (24)": {
+            "id": 164958707140,
+            "conclusion": "success",
+            "test262": {
+              "esm": "264/264",
+              "cjs": "264/264"
+            }
+          },
+          "browsers (edge)": {
+            "id": 164958707157,
+            "conclusion": "success"
+          },
+          "browsers (chromium)": {
+            "id": 164958707158,
+            "conclusion": "success"
+          },
+          "browsers (firefox)": {
+            "id": 164958707198,
+            "conclusion": "success"
+          },
+          "browsers (webkit)": {
+            "id": 164958707261,
+            "conclusion": "success"
+          },
+          "report": {
+            "id": 164959471626,
+            "conclusion": "success"
+          },
+          "Publish test-run ledger": {
+            "id": 164959628788,
+            "conclusion": "success"
+          }
+        },
+        "dependency_complete_gate": "OK",
+        "ledger_artifact": {
+          "id": 18452373593,
+          "name": "test-run-ledger-53266830899-1",
+          "url": "https://api.github.com/repos/jslegers/crossjs/actions/artifacts/18452373593/zip"
+        }
+      }
     },
     {
       "id": "CI-FAIL-53267270821",
