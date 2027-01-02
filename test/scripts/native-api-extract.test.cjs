@@ -60,7 +60,7 @@ test('extracts Protocol Buffer packages, messages, fields, enums and RPCs', () =
   assert.ok(names.includes('Kind'));
   assert.ok(names.includes('Get'));
 });
-test('rejects duplicate IDs, missing source files and missing evidence', () => {
+test('rejects duplicate IDs, missing source files, missing evidence, missing license review and unpinned tools', () => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-native-api-'));
   try {
     fs.writeFileSync(path.join(temp, 'source.d.ts'), 'export type X = string;');
