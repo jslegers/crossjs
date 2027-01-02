@@ -247,7 +247,23 @@ The following tests are required before this milestone can be marked complete. T
 | MID-C11 | Conversion policy | Lossless, materializing, opt-in lossy and unsupported paths are distinguishable; null/missing/NaN, BigInt and Date boundaries are covered. |
 | MID-C12 | CJS/ESM and cross-realm composition | Public contracts compose across module systems and supported cross-realm descriptors without relying solely on instanceof where branded structural recognition is already required. |
 
-The existing focused tests cover portions of C01–C08 and current ComputeRegistry selection/execution behavior. They do not, by themselves, establish the entire matrix. The matrix is a qualification target, not a claim that all tests have been run.
+### Existing test mapping
+
+| Test ID | Existing suite(s) | Evidence already represented by tests | Remaining gap |
+|---|---|---|---|
+| MID-C01 | `test/util/storage-column.test.mjs`, `test/util/nd-array.test.mjs` | Shared NumericStorage, dtype/ownership metadata, read-only view preservation and copy/alias behavior. | Broader transfer failure/lifetime and external-alias cases remain separate lower-layer tests. |
+| MID-C02 | `test/util/nd-array.test.mjs` | Transpose/slice/reverse/broadcast views, contiguity, negative strides, materializing take/copy and logical iteration. | Provider-specific layout acceptance is not implemented. |
+| MID-C03 | `test/util/storage-column.test.mjs` | Column/NDArray shared storage and explicit null-fill policy. | More explicit missing-value and non-zero fill assertions can be added if not already covered by the current cases. |
+| MID-C04 | `test/util/storage-column.test.mjs` | Table construction from rows/columns, schema, projections, slices, empty schema, JSON and validity behavior. | Dedicated Date snapshot/mutation assertions are in the table suite; confirm their exact scope before claiming complete C04 coverage. |
+| MID-C05–C06 | `test/util/series.test.mjs` | Labelled indexes, duplicate lookup, null/missing precedence, equal/different index arithmetic and pandas duplicate-index fixtures. | No broader pandas/Polars parity is implied. |
+| MID-C07–C08 | `test/util/ml-tensor.test.mjs`, `test/util/ml-tensor-worker.test.mjs` | Tensor/NDArray composition, no-copy wrapping, strided layout, transfer descriptors, CJS/ESM and worker round trips. | No device-backed Tensor implementation exists to qualify. |
+| MID-C09–C10 | `test/util/ml-compute.test.mjs` | Deterministic capability selection, handler execution and explicit error propagation without hidden fallback. | No OperationSpec, layout/resource capability matching, synchronization or device lifecycle contract exists yet. |
+| MID-C11 | `test/util/storage-column.test.mjs`, `test/util/series.test.mjs`, Arrow runtime suites | Null/missing/NaN distinctions, numeric promotion/casting, Series arithmetic and bounded Arrow conversion. | Additional cross-domain conversion-policy fixtures may be needed when adapters are expanded. |
+| MID-C12 | `test/util/storage-column.test.mjs`, `test/util/series.test.mjs`, `test/util/ml-tensor.test.mjs`, `test/util/ml-tensor-worker.test.mjs` | CJS/ESM and cross-realm branded interop cases exist for core compositions. | Coverage is specific to the tested branded objects and transfer descriptors, not every future provider resource. |
+
+These suites are existing source evidence, not fresh test results from this design session. Exact-head CI is still required to qualify the current branch state. The gaps above should be turned into focused regression tests only where source inspection confirms they are not already covered; do not duplicate existing tests merely to match the matrix labels.
+
+The matrix is a qualification target, not a claim that all tests have been run.
 
 ## 8. Open decisions and explicit non-goals
 
