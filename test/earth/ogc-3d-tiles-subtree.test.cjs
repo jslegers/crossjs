@@ -111,7 +111,7 @@ test('subtree parser rejects available children without parents and content on u
   await assert.rejects(parseOgcSubtree(JSON.stringify({
     buffers: [{ uri: 'tiles.bin', byteLength: 8 }],
     bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 8 }],
-    tileAvailability: { constant: 1 },
+    tileAvailability: { bitstream: 0 },
     contentAvailability: [{ constant: 1 }],
     childSubtreeAvailability: { constant: 0 }
   }), { address, subdivisionScheme: 'quadtree', subtreeLevels: 2, contentCount: 1, fetch }),
