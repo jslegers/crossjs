@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:17:50Z",
+  "updated_at": "2027-01-02T08:01:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1791,12 +1791,12 @@
         "heartbeat_at": "2027-01-02T07:45:00Z",
         "expires_at": "2027-01-02T08:33:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 220,
+        "pr": null,
         "takeover": true
       },
       "updated_at": "2027-01-02T05:05:30Z",
       "progress": {
-        "summary": "Resumed after the prior lease expired and completed the registry/inventory reconciliation slice. Registered the repository-contained agent-handoff capability and four durable research/audit records; regenerated the documentation inventory and architecture publication (274 candidates, 259 owned, 15 explicit exclusions, zero unowned). Refreshed the module-ownership inventory source snapshot and the two changed table source blob records; synchronized implementation inventory counts (1,003 runtime modules: 956 JS/TS and 47 native) and module-map baseline. Added handoff npm aliases, updated handoff protocol documentation and created HANDOFF-001 for deferred production qualification. Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at exact PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Full CI run 53258217476 remains in progress. No vendor files/dependencies changed; main remains untouched. Read-only vendor/staging audit is complete and recorded in docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md; root dependency boundary and canonical staging lockfile are consistent, while the tracked vendor/node_modules snapshot is partial and js-pytorch's immutable tag commit is verified but not yet recorded in vendor metadata. No vendor files/dependencies changed; follow-up VENDOR-STAGING-RECONCILE-001 is available.",
+        "summary": "Resumed after the prior lease expired and completed the registry/inventory reconciliation slice. Registered the repository-contained agent-handoff capability and four durable research/audit records; regenerated the documentation inventory and architecture publication (274 candidates, 259 owned, 15 explicit exclusions, zero unowned). Refreshed the module-ownership inventory source snapshot and the two changed table source blob records; synchronized implementation inventory counts (1,003 runtime modules: 956 JS/TS and 47 native) and module-map baseline. Added handoff npm aliases, updated handoff protocol documentation and created HANDOFF-001 for deferred production qualification. Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at exact PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Full CI run 53258217476 remains in progress. No vendor files/dependencies changed; main remains untouched. Read-only vendor/staging audit is complete and recorded in docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md; root dependency boundary and canonical staging lockfile are consistent, while the tracked vendor/node_modules snapshot is partial and js-pytorch's immutable tag commit is verified but not yet recorded in vendor metadata. No vendor files/dependencies changed; follow-up VENDOR-STAGING-RECONCILE-001 is available. TS-025 is now qualified and done; the read-only vendor/staging audit is done, with VENDOR-STAGING-RECONCILE-001 available for the partial tracked staging tree and stale js-pytorch sourceRevision metadata. Full project npm test passed on Node 18/20/22/24, including Series runtime cases, but Test262 failed on all four Node versions; ECMA-TEST262-001 tracks the case-level audit. PR #220 was merged by jslegers and the dev/main trees are synchronized; no open PR remains.",
         "changed_paths": [
           "conformance/documentation-registry.json",
           "conformance/documentation-inventory.json",
@@ -1811,7 +1811,7 @@
           "docs/ROADMAP-WORK-REGISTRY.json",
           "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md"
         ],
-        "verification": "PR #218 was merged by repository maintainer jslegers at 57b8b977a96f430800187683e9b903bf632390af. Post-merge progress and evidence updates are on shared dev branch in auto-opened PR #220 (head af15d38fc3cb25f80aa0e8f439a15233b75de43f). Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at pre-merge head e29eea90f3c25faec8a3c109d5910e6c184d65aa; exact-head checks for PR #220 are currently running. No vendor files/dependencies changed."
+        "verification": "PR #218 was merged by repository maintainer jslegers at 57b8b977a96f430800187683e9b903bf632390af. Post-merge progress and evidence updates are on shared dev branch in auto-opened PR #220 (head af15d38fc3cb25f80aa0e8f439a15233b75de43f). Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at pre-merge head e29eea90f3c25faec8a3c109d5910e6c184d65aa; exact-head checks for PR #220 are currently running. No vendor files/dependencies changed. CI run 53258217476 completed failure only after the full npm test step passed all Node versions; the Test262 subset step failed with runtime-specific counts now recorded in F-ARCH-030 and ECMA-TEST262-001. PR #220 merge commit d73c810065eb73fda25f8d81e49e99360b885357 has the same tree as dev head 8375453764d0051a07cfca0655c290011cf0f14c."
       },
       "takeover_history": [
         {
@@ -3623,6 +3623,41 @@
         "summary": "Created from the read-only audit. The tracked vendor/node_modules snapshot is partial relative to vendor/package.json and vendor/package-lock.json; js-pytorch tag v0.7.2 is now independently verified but its manifest field is not updated. No vendor files or dependencies changed during the audit.",
         "changed_paths": [],
         "verification": "Pending; task is available and unclaimed."
+      }
+    },
+    {
+      "id": "ECMA-TEST262-001",
+      "title": "Audit and classify the failing Test262 compatibility baseline",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "owner": "Unassigned",
+      "lease": null,
+      "scope": "Audit the selected 264-case Test262 subset across Node 18/20/22/24 and ESM/CommonJS. Extract failing case IDs, distinguish runtime support gaps from harness/runner/environment failures, establish the intended supported subset, and remediate only with explicit compatibility policy and regression evidence. Do not silently skip failures or claim full ECMAScript conformance.",
+      "file_scope": [
+        "conformance/run-test262.cjs",
+        "conformance/fetch-suites.cjs",
+        "conformance/test262/**",
+        "test/test262/**",
+        "compatibility.json",
+        "conformance/compatibility*.json",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Record per-runtime and per-module-system counts from a reproducible exact-head CI run.",
+        "Extract and classify every failing case by feature, runtime, module system and root cause.",
+        "Determine whether shared ESM/CommonJS failures are implementation gaps, test-runner mapping errors or unsupported features, with evidence.",
+        "Align selected Test262 cases with explicit compatibility claims; any exclusion requires a documented reason and must not hide a regression.",
+        "Add targeted regression tests for fixed cases and rerun exact-head full CI; do not claim complete Test262 conformance unless the complete relevant suite is green."
+      ],
+      "progress": {
+        "summary": "Created from full CI run 53258217476. The full npm test suite passed on Node 18/20/22/24, but the selected 264-case Test262 step failed on all four. Node 24 native 258/264, ESM/CJS 162/264; Node 18 native 127/264 with 2 skipped, ESM/CJS 162/264 with 2 skipped; Node 22 native 247/264; Node 20 native 213/264. The shared ESM/CJS failure count is 100–102. No Test262 implementation or selection changes made.",
+        "changed_paths": [
+          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "Exact CI run 53258217476; case-level classification and remediation pending."
       }
     }
   ],
