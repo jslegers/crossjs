@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-02T03:58:06.364Z",
+  "generatedAt": "2027-01-02T04:07:34.000Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "f3f115b615708cc912cbb719e249c02aa9662341",
-  "sourceTreeSha": "786af7cec49261d64eecb0eb058aa9440b5d5b31",
+  "sourceHead": "424b9838b9426a23d0559864247a2b781e0adcbe",
+  "sourceTreeSha": "d0f1b6ab6f40ab452954fbbd6cc277911eac3cfa",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
-    "trackedSrcFiles": 1237,
-    "runtimeModules": 999,
-    "jsTsModules": 952,
+    "trackedSrcFiles": 1239,
+    "runtimeModules": 1001,
+    "jsTsModules": 954,
     "nativeModules": 47,
     "supportingArtifacts": 238
   },
@@ -473,6 +473,66 @@
       "hostPlatform": "Node-only passthrough to native node:path, preserving platform-aware posix and win32 semantics. Browser/worker consumers use the separate CrossJS portable POSIX path implementation.",
       "vendorProvenanceLicense": "CrossJS-authored node:path provider adapter under repository MIT license. It delegates to the host Node built-in and does not copy/vendor the native implementation.",
       "reviewedSourceBlobSha": "33d325c062c90c67e7d06bc0892583e55c52b140"
+    },
+    {
+      "path": "src/env/node/test.cjs",
+      "blobSha": "a55ec657d466983cfaca73f6d0360646b559c016",
+      "bytes": 283,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "env/node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Canonical Node host provider that directly returns the native node:test CommonJS API object.",
+      "confidence": "High",
+      "evidenceStatus": "native-builtin-source-reviewed;public-facade-identity-tests-added-pending",
+      "sourceEvidence": [
+        "src/env/node/test.cjs",
+        "src/node/test.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained Node native builtin passthrough; no generated source output.",
+      "note": "Node-only provider implementation for the native test runner. Browser/worker consumers remain on the separate explicit unavailable-operation facade.",
+      "consumers": "src/node/test.cjs compatibility facade.",
+      "publicExposure": "Internal env provider; not a package export target. Reached only through the preserved public compat facade.",
+      "hostPlatform": "Node-only passthrough to native node:test. Browser/worker consumers use the separate explicit unavailable-operation facade with ERR_FEATURE_UNAVAILABLE_ON_PLATFORM.",
+      "vendorProvenanceLicense": "CrossJS-authored node:test provider adapter under repository MIT license. It delegates to the host Node built-in and does not copy/vendor the native implementation.",
+      "reviewedSourceBlobSha": "a55ec657d466983cfaca73f6d0360646b559c016"
+    },
+    {
+      "path": "src/env/node/test.mjs",
+      "blobSha": "77f907190084391ff9d8d94412871b239ebd5097",
+      "bytes": 151,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "env/node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Canonical Node host provider re-exporting the native node:test ESM named and default exports.",
+      "confidence": "High",
+      "evidenceStatus": "native-builtin-source-reviewed;public-facade-identity-tests-added-pending",
+      "sourceEvidence": [
+        "src/env/node/test.mjs",
+        "src/node/test.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained Node native builtin passthrough; no generated source output.",
+      "note": "Node-only provider implementation for the native test runner. Browser/worker consumers remain on the separate explicit unavailable-operation facade.",
+      "consumers": "src/node/test.mjs compatibility facade.",
+      "publicExposure": "Internal env provider; not a package export target. Reached only through the preserved public compat facade.",
+      "hostPlatform": "Node-only passthrough to native node:test. Browser/worker consumers use the separate explicit unavailable-operation facade with ERR_FEATURE_UNAVAILABLE_ON_PLATFORM.",
+      "vendorProvenanceLicense": "CrossJS-authored node:test provider adapter under repository MIT license. It delegates to the host Node built-in and does not copy/vendor the native implementation.",
+      "reviewedSourceBlobSha": "77f907190084391ff9d8d94412871b239ebd5097"
     },
     {
       "path": "src/env/node/util-types.cjs",
@@ -7653,61 +7713,63 @@
     },
     {
       "path": "src/node/test.cjs",
-      "blobSha": "940781225e3b023662ae04a88c1d8fd3f6f2ec8c",
-      "bytes": 143,
+      "blobSha": "fe36b449642e64e651e57ecd9178d2a5f298b773",
+      "bytes": 154,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "env"
+        "compat"
       ],
-      "targetLayer": "env",
-      "responsibility": "Passes through the native Node.js test builtin API without reimplementing host semantics.",
-      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
-      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
+      "targetLayer": "compat",
+      "responsibility": "Public CommonJS compatibility facade preserving the existing ./node/test subpath and forwarding to the canonical env Node provider.",
+      "confidence": "High",
+      "evidenceStatus": "public-export-and-facade-source-reviewed;provider-identity-tests-added-pending",
       "sourceEvidence": [
         "src/node/test.cjs",
-        "src/node/test.mjs",
+        "src/env/node/test.cjs",
         "package.json",
         "test/node/exports.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
-      "consumers": "Public package subpath ./node/test resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
-      "publicExposure": "Explicit package export ./node/test: require -> ./src/node/test.cjs; browser condition selects the corresponding unavailable facade.",
-      "hostPlatform": "Node-only native built-in passthrough to node:test; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
-      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:test; no Node runtime implementation is copied or vendored."
+      "generatedSourceOutputRelationship": "Hand-maintained compatibility facade forwarding to the env provider; no generated source output.",
+      "note": "Legacy public node:test path retained as a compat facade; native implementation moved to src/env/node/test.cjs.",
+      "consumers": "Package CommonJS consumer entrypoint; delegates to src/env/node/test.cjs.",
+      "publicExposure": "Explicit package export ./node/test: require -> ./src/node/test.cjs; browser conditional targets remain stable.",
+      "hostPlatform": "Node-only passthrough to native node:test. Browser/worker consumers continue to route to the separate explicit unavailable-operation facade.",
+      "vendorProvenanceLicense": "CrossJS-authored Node test provider adapter and compatibility facade under repository MIT license. The provider delegates to the host Node built-in and does not copy/vendor the Node runtime implementation.",
+      "reviewedSourceBlobSha": "fe36b449642e64e651e57ecd9178d2a5f298b773"
     },
     {
       "path": "src/node/test.mjs",
-      "blobSha": "0c0e6fa589ed6091b539a49afd10b414b13355c1",
-      "bytes": 184,
+      "blobSha": "d566283dd709a7ba98accb03e1bc14b17a538573",
+      "bytes": 206,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "env"
+        "compat"
       ],
-      "targetLayer": "env",
-      "responsibility": "Passes through the native Node.js test builtin API without reimplementing host semantics.",
-      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
-      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
+      "targetLayer": "compat",
+      "responsibility": "Public ESM compatibility facade preserving the existing ./node/test subpath and forwarding to the canonical env Node provider.",
+      "confidence": "High",
+      "evidenceStatus": "public-export-and-facade-source-reviewed;provider-identity-tests-added-pending",
       "sourceEvidence": [
         "src/node/test.mjs",
-        "src/node/test.cjs",
+        "src/env/node/test.mjs",
         "package.json",
         "test/node/exports.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
-      "consumers": "Public package subpath ./node/test resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
-      "publicExposure": "Explicit package export ./node/test: import -> ./src/node/test.mjs; browser condition selects the corresponding unavailable facade.",
-      "hostPlatform": "Node-only native built-in passthrough to node:test; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
-      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:test; no Node runtime implementation is copied or vendored."
+      "generatedSourceOutputRelationship": "Hand-maintained compatibility facade forwarding to the env provider; no generated source output.",
+      "note": "Legacy public node:test path retained as a compat facade; native implementation moved to src/env/node/test.mjs.",
+      "consumers": "Package ESM consumer entrypoint; delegates to src/env/node/test.mjs.",
+      "publicExposure": "Explicit package export ./node/test: import -> ./src/node/test.mjs; browser conditional targets remain stable.",
+      "hostPlatform": "Node-only passthrough to native node:test. Browser/worker consumers continue to route to the separate explicit unavailable-operation facade.",
+      "vendorProvenanceLicense": "CrossJS-authored Node test provider adapter and compatibility facade under repository MIT license. The provider delegates to the host Node built-in and does not copy/vendor the Node runtime implementation.",
+      "reviewedSourceBlobSha": "d566283dd709a7ba98accb03e1bc14b17a538573"
     },
     {
       "path": "src/node/timers-promises-browser.cjs",
