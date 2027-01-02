@@ -1,6 +1,7 @@
 // GENERATED from src/shared/random.cjs by scripts/generate-esm.cjs. Do not edit.
 const module = { exports: {} };
 (function (module, exports) {
+
 /**
  * Host-neutral random identifier primitives.
  * Secure entropy acquisition belongs to environment/provider adapters.
