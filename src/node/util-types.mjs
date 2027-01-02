@@ -4,6 +4,6 @@
  * @module node.util.types
  * @publicApi
  */
-export * from 'node:util/types';
-import nativeApi from 'node:util/types';
+export * from '../env/node/util-types.mjs';
+import nativeApi from '../env/node/util-types.mjs';
 export default nativeApi;
