@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-01T23:53:58.861Z",
+  "generatedAt": "2027-01-02T00:32:34.278Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
-  "sourceTreeSha": "c3a1407f1fecd937bca40d041f3033b121f1ee50",
+  "sourceHead": "cf951b0e3ec746684cd900740cac855481279f45",
+  "sourceTreeSha": "71aea770327419824feb263726af605bd9a24da3",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
-    "trackedSrcFiles": 1220,
-    "runtimeModules": 988,
-    "jsTsModules": 941,
-    "nativeModules": 47,
+    "trackedSrcFiles": 1225,
+    "runtimeModules": 993,
+    "jsTsModules": 946,
+    "nativeModules": 0,
     "supportingArtifacts": 232
   },
   "columns": [
@@ -38,9 +38,159 @@
   },
   "runtimeModules": [
     {
+      "path": "src/earth/adapters/ogc-3d-tiles-implicit-source.cjs",
+      "blobSha": "bc38b8df96f321a77f4fae41c1d22435bdf3ee65",
+      "bytes": 13231,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "earth",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interoperability",
+      "targetLayers": [
+        "interoperability"
+      ],
+      "targetLayer": "interoperability",
+      "responsibility": "Creates a lazy OGC implicit-tile source that resolves quadtree/octree addresses, subtree roots, child addresses and availability-backed content using the OGC implicit-tiling helpers.",
+      "confidence": "Medium. Source and focused fixture tests establish the format/protocol responsibility and dependency direction. Full OGC 3D Tiles 1.1 conformance, cross-ecosystem fixtures and production API integration are not claimed.",
+      "evidenceStatus": "source-and-focused-ogc-fixture-test-reviewed; private-export-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/earth/adapters/ogc-3d-tiles-implicit-source.cjs",
+        "test/earth/ogc-3d-tiles-implicit-source.test.cjs",
+        "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+        "package.json",
+        "src/earth/index.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS implementation; no generated sibling or generated source relationship is declared.",
+      "note": "CrossJS-authored format/source adapter. The injected fetch boundary keeps resource transport separate from OGC data interpretation and Earth domain semantics.",
+      "consumers": "Consumes src/earth/adapters/ogc-3d-tiles-implicit.cjs and src/earth/adapters/ogc-3d-tiles-subtree.cjs; focused consumer test is test/earth/ogc-3d-tiles-implicit-source.test.cjs. No production package export is established.",
+      "publicExposure": "Private implementation module. No dedicated package.json export or public declaration is present; the focused test imports it by relative path. The current src/earth/index.cjs entrypoint does not re-export this adapter.",
+      "hostPlatform": "CommonJS JavaScript module. Resource retrieval is supplied through an injected fetch capability; no global network provider or Node-specific I/O implementation is owned.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under the repository MIT license. OGC 3D Tiles is a standards mapping reference; no third-party implementation source is copied into this module."
+    },
+    {
+      "path": "src/earth/adapters/ogc-3d-tiles-implicit.cjs",
+      "blobSha": "a7e334902083b11af13cb8f00c0d9858318fa756",
+      "bytes": 6138,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "earth",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interoperability",
+      "targetLayers": [
+        "interoperability"
+      ],
+      "targetLayer": "interoperability",
+      "responsibility": "Implements OGC 3D Tiles implicit quadtree/octree address validation, URI-template expansion, Morton availability indexing and subtree availability interpretation.",
+      "confidence": "Medium. Source and focused fixture tests establish the format/protocol responsibility and dependency direction. Full OGC 3D Tiles 1.1 conformance, cross-ecosystem fixtures and production API integration are not claimed.",
+      "evidenceStatus": "source-and-focused-ogc-fixture-test-reviewed; private-export-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/earth/adapters/ogc-3d-tiles-implicit.cjs",
+        "test/earth/ogc-3d-tiles-implicit.test.cjs",
+        "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+        "package.json",
+        "src/earth/index.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS implementation; no generated sibling or generated source relationship is declared.",
+      "note": "CrossJS-authored OGC implicit-tiling format/protocol logic; it does not own Earth scene or spatial semantics.",
+      "consumers": "Consumed by src/earth/adapters/ogc-3d-tiles-implicit-source.cjs and src/earth/adapters/ogc-3d-tiles-subtree.cjs; also exercised directly by test/earth/ogc-3d-tiles-implicit.test.cjs. No production package export is established.",
+      "publicExposure": "Private implementation module. No dedicated package.json export or public declaration is present; the focused test imports it by relative path. The current src/earth/index.cjs entrypoint does not re-export this adapter.",
+      "hostPlatform": "CommonJS JavaScript module using standard ECMAScript numeric and BigInt facilities. No Node built-in, browser API, native provider or direct network access is owned.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under the repository MIT license. OGC 3D Tiles is a standards mapping reference; no third-party implementation source is copied into this module."
+    },
+    {
+      "path": "src/earth/adapters/ogc-3d-tiles-metadata.cjs",
+      "blobSha": "feb64bf36098bda6ebe0d93c9a8f2ebb9633ff2c",
+      "bytes": 2172,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "earth",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interoperability",
+      "targetLayers": [
+        "interoperability"
+      ],
+      "targetLayer": "interoperability",
+      "responsibility": "Normalizes OGC 3D Tiles feature identity, feature-ID-set namespaces and associated metadata entities into stable neutral references.",
+      "confidence": "Medium. Source and focused fixture tests establish the format/protocol responsibility and dependency direction. Full OGC 3D Tiles 1.1 conformance, cross-ecosystem fixtures and production API integration are not claimed.",
+      "evidenceStatus": "source-and-focused-ogc-fixture-test-reviewed; private-export-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/earth/adapters/ogc-3d-tiles-metadata.cjs",
+        "test/earth/ogc-3d-tiles-metadata.test.cjs",
+        "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+        "package.json",
+        "src/earth/index.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS implementation; no generated sibling or generated source relationship is declared.",
+      "note": "CrossJS-authored metadata/format bridge. It preserves feature identity and metadata structure without defining vendor renderer selection or domain geometry.",
+      "consumers": "Focused consumer: test/earth/ogc-3d-tiles-metadata.test.cjs. No production importer or public package export is established.",
+      "publicExposure": "Private implementation module. No dedicated package.json export or public declaration is present; the focused test imports it by relative path. The current src/earth/index.cjs entrypoint does not re-export this adapter.",
+      "hostPlatform": "Portable CommonJS JavaScript using standard ECMAScript objects and JSON cloning; no host-native API or provider dependency.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under the repository MIT license. OGC 3D Tiles is a standards mapping reference; no third-party implementation source is copied into this module."
+    },
+    {
+      "path": "src/earth/adapters/ogc-3d-tiles-subtree.cjs",
+      "blobSha": "56452603aebc172c633feed55e59a4641edbded3",
+      "bytes": 18850,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "earth",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interoperability",
+      "targetLayers": [
+        "interoperability"
+      ],
+      "targetLayer": "interoperability",
+      "responsibility": "Parses OGC 3D Tiles JSON and binary subtree payloads, validates headers and chunk lengths, resolves buffer resources through an injected fetch function, and normalizes tile/content/child-subtree availability and metadata.",
+      "confidence": "Medium. Source and focused fixture tests establish the format/protocol responsibility and dependency direction. Full OGC 3D Tiles 1.1 conformance, cross-ecosystem fixtures and production API integration are not claimed.",
+      "evidenceStatus": "source-and-focused-ogc-fixture-test-reviewed; private-export-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/earth/adapters/ogc-3d-tiles-subtree.cjs",
+        "test/earth/ogc-3d-tiles-subtree.test.cjs",
+        "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+        "package.json",
+        "src/earth/index.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS implementation; no generated sibling or generated source relationship is declared.",
+      "note": "CrossJS-authored OGC subtree format decoder. It handles serialization and availability data while keeping resource transport injected and scene semantics in the Earth domain.",
+      "consumers": "Consumed by src/earth/adapters/ogc-3d-tiles-implicit-source.cjs and directly exercised by test/earth/ogc-3d-tiles-subtree.test.cjs. No production package export is established.",
+      "publicExposure": "Private implementation module. No dedicated package.json export or public declaration is present; the focused test imports it by relative path. The current src/earth/index.cjs entrypoint does not re-export this adapter.",
+      "hostPlatform": "CommonJS JavaScript module using ArrayBuffer, typed arrays, DataView, BigInt and TextDecoder. External buffer transport is injected; no host I/O provider or native dependency is owned.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under the repository MIT license. OGC 3D Tiles is a standards mapping reference; no third-party implementation source is copied into this module."
+    },
+    {
+      "path": "src/earth/adapters/ogc-3d-tiles.cjs",
+      "blobSha": "5c6779b26d4a4a7f47f358a953bfeeb738923113",
+      "bytes": 21186,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "earth",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "interoperability",
+      "targetLayers": [
+        "interoperability"
+      ],
+      "targetLayer": "interoperability",
+      "responsibility": "Normalizes OGC 3D Tiles tile descriptors, refinement, content resources, geometric-error units, bounding volumes, viewer-request volumes and tile transforms into renderer-neutral Earth-facing structures; spatial mapping is injected.",
+      "confidence": "Medium. Source and focused fixture tests establish the format/protocol responsibility and dependency direction. Full OGC 3D Tiles 1.1 conformance, cross-ecosystem fixtures and production API integration are not claimed.",
+      "evidenceStatus": "source-and-focused-ogc-fixture-test-reviewed; private-export-and-provider-boundary-reviewed",
+      "sourceEvidence": [
+        "src/earth/adapters/ogc-3d-tiles.cjs",
+        "test/earth/ogc-3d-tiles-adapter.test.cjs",
+        "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+        "package.json",
+        "src/earth/index.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CrossJS CommonJS implementation; no generated sibling or generated source relationship is declared.",
+      "note": "CrossJS-authored OGC format adapter. It translates standard tile structures into neutral records and deliberately injects spatial conversion rather than owning geodesy semantics.",
+      "consumers": "Focused consumer: test/earth/ogc-3d-tiles-adapter.test.cjs. No production importer or public package export is established; src/earth/index.cjs does not re-export this adapter.",
+      "publicExposure": "Private implementation module. No dedicated package.json export or public declaration is present; the focused test imports it by relative path. The current src/earth/index.cjs entrypoint does not re-export this adapter.",
+      "hostPlatform": "CommonJS JavaScript module with standard ECMAScript facilities. CRS-aware volume mapping and point-in-volume evaluation are injected; it does not own a renderer, host I/O or native provider.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under the repository MIT license. OGC 3D Tiles is a standards mapping reference; no third-party implementation source is copied into this module."
+    },
+    {
       "path": "src/earth/index.cjs",
-      "blobSha": "63cd8df3003853202c2b3e537cafb7212d01f487",
-      "bytes": 1904,
+      "blobSha": "2421830ddbb93ec0f160d178d4e8856a3399328b",
+      "bytes": 1805,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "earth",
@@ -1110,8 +1260,8 @@
     },
     {
       "path": "src/index.cjs",
-      "blobSha": "27233294a49d4742fe23b17c0243fb897b471e1c",
-      "bytes": 15383,
+      "blobSha": "1deb70944e6b4a1368a5df8013d674a8d62cc7b1",
+      "bytes": 15385,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "index.cjs",
@@ -20521,8 +20671,8 @@
     },
     {
       "path": "src/web/dom-realtime.js",
-      "blobSha": "3e6c82123d6e81f6a04f15d24c849c7102e58b4b",
-      "bytes": 4632,
+      "blobSha": "43cbb1162f07e16d744a0e7f9e915d88d923f177",
+      "bytes": 4640,
       "extension": "js",
       "kind": "js-ts",
       "currentRoot": "web",
@@ -29865,8 +30015,8 @@
     },
     {
       "path": "src/web/docs/API.md",
-      "blobSha": "82c64f3401727df59dc31988351e5e50c5fe53b0",
-      "bytes": 41382,
+      "blobSha": "79ffa536f84ef2015922a16eb9a73f7bceb50e26",
+      "bytes": 41784,
       "extension": "md",
       "kind": "other",
       "currentRoot": "web",
@@ -30651,16 +30801,16 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 418,
+      "fullyReconciledRuntimeModules": 423,
       "remainingRuntimeModules": 570,
-      "newlyReconciledFamily": "src/es (37 runtime modules)",
+      "newlyReconciledFamily": "src/es (37 modules) and src/earth/adapters (5 modules)",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
   "sampleCoverage": {
     "sourceDocument": "docs/IMPLEMENTATION-INVENTORY.md",
     "tableRows": 140,
-    "matchedRuntimeModules": 988,
+    "matchedRuntimeModules": 993,
     "remainingUnresolvedRuntimeModules": 0,
     "limitations": "All runtime modules have an explicit provisional owner or explicit non-runtime metadata disposition. This does not close ARCH-MIG-002: per-file consumer/public exposure/host-platform/generated-source/provenance and dependency-edge evidence is still being reconciled where not yet recorded.",
     "nativeProviderReview": {
@@ -31010,8 +31160,8 @@
       "limitations": "Canvas native wrappers and build helpers are separated from the first-party software Canvas subset; DOM, EventTarget, Web API installers and edge/Node adapters have explicit owners. Software Canvas and minimal DOM/Streams are deliberately partial compatibility subsets."
     },
     "ownershipCoverage": {
-      "runtimeModules": 988,
-      "ownerAssigned": 988,
+      "runtimeModules": 993,
+      "ownerAssigned": 993,
       "unresolved": 0,
       "supportingArtifacts": 232,
       "topDownBottomUpConflicts": 8,
@@ -31033,7 +31183,7 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 418,
+      "fullyReconciledRuntimeModules": 423,
       "remainingRuntimeModules": 570,
       "fields": [
         "consumers",
@@ -31042,6 +31192,26 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ]
+    },
+    "earthOgc3DTilesAdapterReview": {
+      "reviewed": 5,
+      "owner": "interoperability",
+      "modules": [
+        "src/earth/adapters/ogc-3d-tiles.cjs",
+        "src/earth/adapters/ogc-3d-tiles-implicit.cjs",
+        "src/earth/adapters/ogc-3d-tiles-implicit-source.cjs",
+        "src/earth/adapters/ogc-3d-tiles-metadata.cjs",
+        "src/earth/adapters/ogc-3d-tiles-subtree.cjs"
+      ],
+      "evidence": [
+        "test/earth/ogc-3d-tiles-adapter.test.cjs",
+        "test/earth/ogc-3d-tiles-implicit.test.cjs",
+        "test/earth/ogc-3d-tiles-implicit-source.test.cjs",
+        "test/earth/ogc-3d-tiles-metadata.test.cjs",
+        "test/earth/ogc-3d-tiles-subtree.test.cjs"
+      ],
+      "standardsReference": "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+      "limitations": "Source and focused fixtures cover the initial neutral mapping, implicit tiling, subtree decoding and feature metadata helpers. These modules are private, are not re-exported by src/earth/index.cjs, and do not establish full OGC 3D Tiles 1.1 conformance or a production public adapter API."
     }
   },
   "topDownBottomUpConflicts": [
@@ -31147,17 +31317,32 @@
       "status": "reconciled"
     }
   ],
-  "sourceDeltas": [
-    {
-      "head": "75ba16b6ec2617ab81645e6965ce341b4c2943e8",
-      "paths": [
-        "src/web/http-adapters.js",
-        "src/web/fetch-http.js",
-        "src/web/websocket.js",
-        "src/web/undici-vendor.js",
-        "src/web/xhr.js"
-      ],
-      "note": "Source files modified after sourceHead; per-file blob SHA and byte counts refreshed from current branch content, including the subsequent XHR documentation correction. Original complete recursive tree baseline remains sourceHead/sourceTreeSha."
-    }
-  ]
+  "sourceDeltas": [],
+  "sourceBaselineRefresh": {
+    "previousSourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
+    "previousSourceTreeSha": "c3a1407f1fecd937bca40d041f3033b121f1ee50",
+    "sourceHead": "cf951b0e3ec746684cd900740cac855481279f45",
+    "sourceTreeSha": "71aea770327419824feb263726af605bd9a24da3",
+    "recursivelyReenumerated": true,
+    "trackedSrcFiles": 1225,
+    "runtimeModules": 993,
+    "jsTsModules": 946,
+    "nativeModules": 0,
+    "supportingArtifacts": 232,
+    "addedRuntimeModules": [
+      "src/earth/adapters/ogc-3d-tiles.cjs",
+      "src/earth/adapters/ogc-3d-tiles-implicit.cjs",
+      "src/earth/adapters/ogc-3d-tiles-implicit-source.cjs",
+      "src/earth/adapters/ogc-3d-tiles-metadata.cjs",
+      "src/earth/adapters/ogc-3d-tiles-subtree.cjs"
+    ],
+    "changedExistingSourceRecords": [
+      "src/earth/index.cjs",
+      "src/index.cjs",
+      "src/web/dom-realtime.js",
+      "src/web/docs/API.md"
+    ],
+    "removedSourcePaths": 0,
+    "note": "Full recursive tracked src/ tree refreshed. Four existing source/artifact blob records were updated and five OGC 3D Tiles adapter modules were added as provisional interoperability owners with source, test, export, host and provenance evidence."
+  }
 }
