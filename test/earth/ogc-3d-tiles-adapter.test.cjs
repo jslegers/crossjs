@@ -91,4 +91,6 @@ test('OGC root refinement is required and content/contents are mutually exclusiv
     content: { uri: 'one.glb' },
     contents: [{ uri: 'two.glb' }]
   }) }), error => error.code === 'EARTH_3DTILES_CONTENT_FIELDS_CONFLICT');
+  assert.throws(() => adapter.normalizeRoot({ root: tile({ contents: [] }) }),
+    error => error.code === 'EARTH_3DTILES_INVALID_CONTENTS');
 });
