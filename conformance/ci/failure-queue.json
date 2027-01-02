@@ -2,18 +2,17 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T05:05:30Z",
+  "updated_at": "2027-01-02T06:34:54.336Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 215,
     "base": "main"
   },
   "policy": {
-    "priority": "Agents must inspect this queue before claiming a new roadmap milestone. Open entries with status open or claimed outrank ordinary available work unless the claim protocol records an explicit non-blocking reason.",
-    "pickup_rule": "An available agent may claim at most one open failure at a time by setting status=claimed, owner, session_id, claimed_at and expires_at (TTL 90 minutes), then investigate and repair on the shared development branch.",
-    "resolution_rule": "Set status=resolved only when a new CI run on the shared branch covers the same failing jobs successfully, or when the failure is classified wontfix with maintainer acknowledgment recorded in notes.",
-    "stale_claim": "Claims older than expires_at may be reclaimed by another agent using the same optimistic rules as the roadmap registry."
+    "priority": "Idle or blocked agents must prioritize open workflow failures blocking their assigned work or dependency chain; otherwise they must claim the highest-impact open failure that unblocks assigned work. Routine diagnosis, repair and validation require no human reassignment.",
+    "pickup_rule": "An idle or blocked agent claims at most one open failure at a time using optimistic concurrency and a 90-minute lease, then repairs it on the shared development branch while respecting active work-item leases and single-owner file scopes.",
+    "resolution_rule": "Set status=resolved only when affected checks pass on the resulting shared-development head and the exact successful run id and commit are recorded. Do not resolve on partial or unrelated green checks.",
+    "stale_claim": "Claims older than expires_at may be reclaimed using the same optimistic rules as the roadmap registry. Preserve active work-item ownership and coordinate overlapping file scopes."
   },
   "status_values": [
     "open",
@@ -25,13 +24,12 @@
   "entries": [
     {
       "id": "CI-FAIL-53251053926",
-      "status": "claimed",
+      "status": "open",
       "workflow": "CI",
       "run_id": 53251053926,
       "run_url": "https://github.com/jslegers/crossjs/actions/runs/53251053926",
       "head_sha": "d049069a54a21599b7bc0a1d03e0ad0a2f46488e",
       "failed_jobs": [
-        "documentation",
         "Publish test-run ledger"
       ],
       "summary": "Primary CI repair incident: release metadata, shared-root documentation ownership, generated API order and generated documentation inventory ordering. Fixes are committed; resolve only after exact-head CI and documentation/API checks pass.",
@@ -39,13 +37,8 @@
         "https://github.com/jslegers/crossjs/actions/runs/53251053926/job/164908278732",
         "https://github.com/jslegers/crossjs/actions/runs/53251053926/job/164908572292"
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-ci-fail-53251053926",
-        "claimed_at": "2027-01-02T05:00:00Z",
-        "expires_at": "2027-01-02T06:30:00Z"
-      },
-      "notes": "Package metadata regenerated at 59922bd; docs registry/API references at f22ee67; documentation architecture index regenerated at 251897f; docs/API sections reordered at acc966a; documentation inventory records now use the generator's default lexical path sort. Await green reruns.",
+      "lease": null,
+      "notes": "Package metadata regenerated at 59922bd; docs registry/API references at f22ee67; documentation architecture index regenerated at 251897f; docs/API sections reordered at acc966a; documentation inventory records now use the generator's default lexical path sort. Await green reruns. Documentation passed in CI run 53258217476, but Publish test-run ledger failed in that run; no successful evidence resolves the remaining ledger failure. Previous claim expired and is reopened for pickup.",
       "related_runs": [
         {
           "run_id": 53251210606,
@@ -86,8 +79,52 @@
           "head_sha": "251897f9182726ff1f130103c30099cc8a2189d4",
           "failed_job": "verify",
           "reason": "same documentation inventory ordering issue; corrected in this commit"
+        },
+        {
+          "run_id": 53258217476,
+          "head_sha": "e29eea90f3c25faec8a3c109d5910e6c184d65aa",
+          "failed_jobs": [
+            "Publish test-run ledger"
+          ],
+          "passed_jobs": [
+            "documentation"
+          ],
+          "reason": "Documentation recovered; test-run ledger publication remains failed."
         }
       ]
+    },
+    {
+      "id": "CI-FAIL-53258217476",
+      "status": "claimed",
+      "workflow": "CI",
+      "conclusion": "failure",
+      "run_id": 53258217476,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53258217476",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "e29eea90f3c25faec8a3c109d5910e6c184d65aa",
+      "failed_jobs": [
+        "node (18)",
+        "node (20)",
+        "node (22)",
+        "node (24)",
+        "Publish test-run ledger"
+      ],
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53258217476/job/164931857864",
+        "https://github.com/jslegers/crossjs/actions/runs/53258217476/job/164931857936",
+        "https://github.com/jslegers/crossjs/actions/runs/53258217476/job/164931857871",
+        "https://github.com/jslegers/crossjs/actions/runs/53258217476/job/164931857861",
+        "https://github.com/jslegers/crossjs/actions/runs/53258217476/job/164933015712"
+      ],
+      "summary": "Node matrix failures are the selected Test262 subset failures; Publish test-run ledger also failed. Full project npm test passed on Node 18/20/22/24, while Test262 failed on all four. Case-level diagnosis is tracked by ECMA-TEST262-001.",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "ecma-test262-001-20270102",
+        "claimed_at": "2027-01-02T06:29:05Z",
+        "expires_at": "2027-01-02T08:01:10Z"
+      },
+      "notes": "This failure event is covered by the active ECMA-TEST262-001 claim. Do not duplicate its case-level investigation; resolve only after exact-head Test262 and ledger evidence is available."
     }
   ]
 }
