@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:58:00Z",
+  "updated_at": "2027-01-02T03:01:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2261,7 +2261,7 @@
       "id": "ENG-DOC-001",
       "title": "Multi-language documentation extraction and evidence-linked publication",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "DOC-GOV-001",
         "DOC-GOV-003",
@@ -2292,18 +2292,10 @@
         "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
         "Human review follows the first draft; first draft is not production-ready approval."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "eng-doc-001-chatgpt-20270102-0251",
-        "claimed_at": "2027-01-02T02:51:00Z",
-        "heartbeat_at": "2027-01-02T02:57:00Z",
-        "expires_at": "2027-01-02T04:21:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 211
-      },
+      "lease": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Dependency-free multi-language extractor and evidence-linked native API catalog are implemented. The current and immutable versioned machine catalogs, Markdown publications, explicit license-review status and pinned-toolchain requirements are integrated into documentation governance. Rust/WASM remain fixture-tested pending real repository inputs.",
+        "summary": "First draft completed: dependency-free multi-language extractors, provenance/evidence-linked native API catalog, explicit license review, pinned toolchain requirements, immutable versioned JSON/Markdown, documentation governance and PR preview publication.",
         "changed_paths": [
           "scripts/docs/native-api-extract.cjs",
           "test/scripts/native-api-extract.test.cjs",
@@ -2323,7 +2315,10 @@
           "package.json",
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "Isolated extractor suite passed 11/11 tests; current and immutable versioned catalog generation/check passed. Exact-head repository CI is pending; human review remains required before production approval."
+        "verification": "Documentation architecture integrity run 53239070305 passed, including registry/release checks, native catalog freshness, all 11 extractor tests, repository-wide documentation inventory, compatibility/dependency graph tests and PR preview publication (artifact 18440943189). API accuracy, architecture layer audit and development lane policy passed. Full cross-runtime CI run 53239070241 remains pending; this does not change first-draft completion. Human review is required before production approval.",
+        "completed_at": "2027-01-02T03:01:00Z",
+        "human_review_status": "pending",
+        "production_approval": false
       }
     },
     {
