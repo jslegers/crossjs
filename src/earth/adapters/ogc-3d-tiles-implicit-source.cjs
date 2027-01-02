@@ -65,6 +65,23 @@ function childAddresses(address) {
   }
   return children;
 }
+function cloneAvailability(value) {
+  return value.kind === 'constant'
+    ? { kind: 'constant', available: value.available }
+    : { kind: 'bitstream', bytes: value.bytes.slice(), bitOffset: value.bitOffset, bitLength: value.bitLength };
+}
+function cloneSubtree(value) {
+  return {
+    address: { ...value.address },
+    tileAvailability: cloneAvailability(value.tileAvailability),
+    contentAvailability: value.contentAvailability.map(cloneAvailability),
+    childSubtreeAvailability: cloneAvailability(value.childSubtreeAvailability),
+    ...(value.propertyTables ? { propertyTables: JSON.parse(JSON.stringify(value.propertyTables)) } : {}),
+    ...(value.tileMetadata !== undefined ? { tileMetadata: value.tileMetadata } : {}),
+    ...(value.contentMetadata ? { contentMetadata: value.contentMetadata.slice() } : {}),
+    ...(value.subtreeMetadata ? { subtreeMetadata: JSON.parse(JSON.stringify(value.subtreeMetadata)) } : {})
+  };
+}
 function createOgcImplicitTileSource(options = {}) {
   const tiling = options.implicitTiling;
   if (!tiling || !['quadtree', 'octree'].includes(tiling.subdivisionScheme) ||
@@ -128,7 +145,7 @@ function createOgcImplicitTileSource(options = {}) {
     const { root } = subtreeAndLocalAddress(address, tiling.subtreeLevels);
     const key = [root.subdivisionScheme, root.level, root.x, root.y, root.z].join('/');
     if (requestOptions.signal && requestOptions.signal.aborted) fail('EARTH_CANCELLED', 'Subtree retrieval was cancelled.');
-    if (cache.has(key)) return cache.get(key);
+    if (cache.has(key)) return cloneSubtree(cache.get(key));
     const uri = expandOgcImplicitUriTemplate(tiling.subtreeUriTemplate, root);
     const url = resolve(uri, options.baseUrl, { kind: 'subtree', address: root });
     const { bytes } = await requestBytes(url, requestOptions.signal, 'subtree');
@@ -145,7 +162,7 @@ function createOgcImplicitTileSource(options = {}) {
       maxBufferByteLength: options.maxBufferByteLength
     });
     cache.set(key, subtree);
-    return subtree;
+    return cloneSubtree(subtree);
   }
   async function getTile(address, requestOptions = {}) {
     validateAddress(address, tiling.subdivisionScheme);
