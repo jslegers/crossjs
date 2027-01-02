@@ -777,6 +777,42 @@
         "A source file is split into one-owner modules and its per-edge override can be removed",
         "A new dependency edge appears and lacks a source-backed owner pair"
       ]
+    },
+    {
+      "id": "DEC-HANDOFF-001",
+      "title": "Repository-contained agent handoff capsules",
+      "status": "trial",
+      "decision": "Implement agent handoff as an internal CrossJS capability. Store versioned manifests, self-contained Git bundles, research/evidence artifacts and integration receipts in ordinary tracked Git history within the CrossJS repository. Provide repository-owned schema, creation, verification and recovery code without a required external repository, package, Git LFS service, object store or CI artifact.",
+      "motivation": "Contributor, session or workspace loss must not destroy unintegrated commits or institutional knowledge, while CrossJS remains self-contained, portable and reconstructible from its own history.",
+      "alternatives": [
+        "A separate private handoff repository",
+        "GitHub Actions artifacts",
+        "Local-only bundles",
+        "Patch-only transfer",
+        "Repository-contained handoff capsules"
+      ],
+      "evidence": [
+        "docs/AGENT-HANDOFF-CAPABILITY.md",
+        ".agent/handoffs/README.md",
+        "conformance/agent-handoff.schema.json",
+        "scripts/agent-handoff.cjs",
+        "test/scripts/agent-handoff.test.cjs",
+        "Focused GitHub Actions run 53257451045 at commit 4097e60bdb47892778cf4483e23c05dbc8be2604: Node.js syntax checks, schema JSON load and seven handoff tests passed on Node 22.24.0/Git 2.56.1."
+      ],
+      "consequences": [
+        "The first draft uses Node.js built-ins and Git only.",
+        "The handoff CLI does not create remote branches, push, merge or write to main.",
+        "Local creation is not durable until the capsule is committed, pushed to the shared development branch, fetched in a clean clone and recovered.",
+        "Bundle size, repository growth, publication races, provenance authentication, immutable-record enforcement and ten-contributor operation remain pilot obligations.",
+        "Package-script and roadmap-registry wiring must be coordinated with existing file owners before those shared files are edited."
+      ],
+      "revisit_when": [
+        "Exact-head tests or clean-clone recovery expose defects.",
+        "Bundle or repository growth is unacceptable.",
+        "Multi-contributor publication races lose or overwrite records.",
+        "Fresh clone, fork or export recovery fails.",
+        "Maintainers approve a revised storage or security model."
+      ]
     }
   ]
 }

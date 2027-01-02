@@ -3,6 +3,17 @@
 **Status:** mandatory project policy  
 **Applies to:** every AI agent, human contributor, automation, and repository integration
 
+## 0. Absolute migration priority and immediate pickup
+
+The existing-codebase architecture migration is the repository's highest-priority workstream. This priority is absolute until the migration is complete or the repository owner explicitly changes the direction.
+
+- When a migration blocker is resolved, the next available agent must immediately take the next unblocked migration work item. Do not leave available migration capacity idle while migration work can proceed.
+- No unrelated documentation initiative, architecture expansion, CI enhancement, ecosystem research, or feature work may take precedence over available migration work.
+- Every agent and human contributor must record material progress, blockers, decisions, evidence, rejected approaches and handoffs durably inside this repository. Chat is a collaboration surface, not the system of record.
+- Work only on the existing shared development branch and its single PR. Preserve single-owner file boundaries and serialize shared registry, inventory and package-metadata writes.
+- Do not introduce an external repository or package dependency for coordination or handoffs.
+- The vendor/staging audit is read-only and follows migration/TS-025 qualification. No vendor deletion, internalization or dependency-policy change is permitted before its findings are recorded.
+
 ## 1. Non-negotiable branch authority
 
 - `main` is a protected production baseline, not a development workspace.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:29:00Z",
+  "updated_at": "2027-01-02T07:12:00Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -122,6 +122,33 @@
       ],
       "status": "machine_source_with_manual_narrative",
       "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-AGENT-HANDOFF-001",
+      "title": "Repository-contained agent handoff capability",
+      "authority": "human_authored_with_machine_references",
+      "source_paths": [
+        "docs/AGENT-HANDOFF-CAPABILITY.md",
+        ".agent/handoffs/README.md",
+        "conformance/agent-handoff.schema.json",
+        "scripts/agent-handoff.cjs",
+        "test/scripts/agent-handoff.test.cjs",
+        ".github/workflows/agent-handoff.yml",
+        "docs/DECISION-LOG.json",
+        "docs/DECISION-LOG.md"
+      ],
+      "output_paths": [
+        "docs/AGENT-HANDOFF-CAPABILITY.md",
+        ".agent/handoffs/README.md"
+      ],
+      "generator": null,
+      "validation": [
+        "npm run handoff:verify -- <capsule-path>",
+        "node --test test/scripts/agent-handoff.test.cjs",
+        "Exact-head agent-handoff workflow and clean-clone recovery evidence"
+      ],
+      "status": "human_authored_summary",
+      "update_trigger": "Review this entry whenever the handoff schema, CLI, publication/recovery protocol, security boundary, test evidence, or adoption status changes."
     },
     {
       "id": "DOC-AUDIT-001",
@@ -446,9 +473,10 @@
         ".github/prompts/ci-failure-diagnosis.prompt.yml"
       ],
       "output_paths": [
-        "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
-        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
         "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+        "docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md",
+        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
+        "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
         "docs/OWNERSHIP-AND-ROLES.md"
       ],
       "generator": null,
@@ -919,9 +947,35 @@
       ],
       "status": "machine_source_with_manual_narrative",
       "update_trigger": "Update when TS-022 source-to-declaration mappings, runtime observations, dispositions or verification evidence change."
+    },
+    {
+      "id": "DOC-RESEARCH-AUDIT-001",
+      "title": "Durable research, audit and multi-agent operating records",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",
+        "docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md",
+        "docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md",
+        "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md"
+      ],
+      "output_paths": [
+        "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",
+        "docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md",
+        "docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md",
+        "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation registry and inventory validation",
+        "Review each audit's evidence, scope, date, limitations and follow-up references when updated"
+      ],
+      "update_trigger": "Update when research/audit evidence, operating policy, concurrency or isolation decisions, portability findings, or follow-up status changes."
     }
   ],
-  "known_gaps": [],
+  "known_gaps": [
+    "Agent handoff publication concurrency, clean-clone readback/recovery, multi-contributor pilot, retention and repository-growth qualification remain open."
+  ],
   "coverage_exclusions": [
     {
       "path_pattern": "vendor/**",

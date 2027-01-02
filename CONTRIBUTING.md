@@ -72,3 +72,9 @@ After merging, synchronize the shared development branch with the new `main` bas
 - No destructive history rewrites or overwriting collaborators' work.
 
 This protocol is the default for all future CrossJS development. Changing it requires an explicit maintainer decision and an update to this document.
+
+
+
+## Durable research and audit records
+
+All contributors and agents must follow [the durable audit, research and design record policy](docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md). Audits, research, experiments, design and architecture investigations that may inform future work must be recorded in the repository itself. Chat sessions and PR conversations are communication channels, never the canonical project history. Record findings incrementally, before downstream roadmap, documentation or implementation decisions rely on them. Preserve evidence, methods, assumptions, alternatives, negative results, uncertainty and follow-up work. Register and index new records through the established documentation process.

@@ -147,6 +147,58 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
     assert.equal(restored.name, 'n');
     assert.deepEqual(restored.index.toArray(), ['i', 'j', 'k']);
   });
+
+  test(label + ': Series arithmetic records string coercion, heterogeneous results and dtype inference', () => {
+    const strings = new SeriesClass(['6', '8'], { index: ['a', 'b'] });
+    const stringPeer = new SeriesClass(['2', '4'], { index: ['a', 'b'] });
+    const concatenated = strings.add(stringPeer);
+    assert.deepEqual(concatenated.toArray(), ['62', '84']);
+    assert.equal(concatenated.dtype, 'string');
+
+    const differences = strings.subtract(stringPeer);
+    assert.deepEqual(differences.toArray(), [4, 4]);
+    assert.equal(differences.dtype, 'float64');
+    const products = strings.multiply(stringPeer);
+    assert.deepEqual(products.toArray(), [12, 32]);
+    assert.equal(products.dtype, 'float64');
+    const quotients = strings.divide(stringPeer);
+    assert.deepEqual(quotients.toArray(), [3, 2]);
+    assert.equal(quotients.dtype, 'float64');
+
+    assert.deepEqual(strings.add(1).toArray(), ['61', '81']);
+    assert.equal(strings.add(1).dtype, 'string');
+    assert.deepEqual(strings.subtract(1).toArray(), [5, 7]);
+    assert.equal(strings.subtract(1).dtype, 'float64');
+    assert.throws(() => strings.add('1'), /numeric scalar or Series/);
+
+    const heterogeneous = new SeriesClass([1, 'x'], { index: ['a', 'b'] });
+    const heterogeneousPeer = new SeriesClass([2, 'y'], { index: ['a', 'b'] });
+    const heterogeneousSum = heterogeneous.add(heterogeneousPeer);
+    assert.deepEqual(heterogeneousSum.toArray(), [3, 'xy']);
+    assert.equal(heterogeneousSum.dtype, 'mixed');
+    const heterogeneousDifference = heterogeneous.subtract(heterogeneousPeer);
+    assert.equal(heterogeneousDifference.getAt(0), -1);
+    assert.ok(Number.isNaN(heterogeneousDifference.getAt(1)));
+    assert.equal(heterogeneousDifference.dtype, 'float64');
+  });
+
+  test(label + ': Series arithmetic exposes JavaScript BigInt mixing and division failures', () => {
+    const exact = new SeriesClass([7n, -7n], { dtype: 'bigint' });
+    assert.deepEqual(exact.divide(2n).toArray(), [3n, -3n]);
+    assert.equal(exact.divide(2n).dtype, 'bigint');
+    assert.throws(() => exact.add(1), TypeError);
+    assert.throws(() => exact.subtract(1), TypeError);
+    assert.throws(() => exact.multiply(1), TypeError);
+    assert.throws(() => exact.divide(1), TypeError);
+    assert.throws(() => exact.divide(0n), RangeError);
+
+    const numeric = new SeriesClass([1, 2], { dtype: 'int32' });
+    assert.throws(() => numeric.add(new SeriesClass([1n, 2n], { dtype: 'bigint' })), TypeError);
+    assert.throws(() => exact.add(numeric), TypeError);
+    const strings = new SeriesClass(['5'], { dtype: 'string' });
+    assert.deepEqual(strings.add(2n).toArray(), ['52']);
+    assert.throws(() => strings.subtract(2n), TypeError);
+  });
 }
 
 

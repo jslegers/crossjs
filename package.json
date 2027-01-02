@@ -137,7 +137,10 @@
     "audit:dependency-graph": "node scripts/ci/generate-dependency-graph.cjs",
     "test:dependency-graph": "node --test test/scripts/dependency-graph.test.cjs",
     "release:status": "node scripts/update-release-status.cjs",
-    "release:status:check": "node scripts/update-release-status.cjs --check"
+    "release:status:check": "node scripts/update-release-status.cjs --check",
+    "handoff:create": "node scripts/agent-handoff.cjs create",
+    "handoff:verify": "node scripts/agent-handoff.cjs verify",
+    "handoff:recover": "node scripts/agent-handoff.cjs recover"
   },
   "engines": {
     "node": ">=18"
@@ -1331,6 +1334,7 @@
         "EARTH-ECO-001",
         "EARTH-SCENE-001",
         "ENG-CI-001",
+        "GOV-001",
         "GPU-MEM-001",
         "MID-001",
         "MID-002",
@@ -1343,18 +1347,20 @@
         "TS-025"
       ],
       "counts": {
-        "total": 66,
+        "total": 68,
         "done": 34,
-        "incomplete": 32,
+        "incomplete": 34,
         "byStatus": {
           "available": 27,
-          "claimed": 3,
-          "blocked": 2,
+          "claimed": 4,
+          "blocked": 3,
           "done": 34
         }
       },
       "incompleteByPriority": {
-        "P0": [],
+        "P0": [
+          "GOV-001"
+        ],
         "P1": [
           "ARCH-MIG-005",
           "ARCH-MIG-006",
@@ -1385,6 +1391,7 @@
         "P2": [
           "ARCH-MIG-011",
           "GPU-ALG-001",
+          "HANDOFF-001",
           "PV-FONT-001",
           "PV-HARDWARE-001",
           "PV-PDF-001"

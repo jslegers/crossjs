@@ -13,6 +13,12 @@ This index separates normative architecture, historical research, machine-readab
 - [AI-first development research](AI-FIRST-DEVELOPMENT-RESEARCH.md) — research mission, hypotheses, experimental method and candidate metrics.
 - [Audit and testing strategy](AUDIT-AND-TESTING-STRATEGY.md) — scope and limits of current audits and validation.
 
+- [Durable audit, research and design record policy](DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md) — mandatory rule that repository artifacts, not chat sessions, preserve all material research and audit evidence.
+- [Repository portability and durable-integrity audit](audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md) — point-in-time audit of tracked governance, live GitHub enforcement, fork/fresh-history survival and reconstruction requirements.
+- [Multi-agent concurrency operating model — initial findings and next steps](audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md) — records the ten-contributor operating model, the current single-branch policy conflict, and the recommended migration/concurrency work sequence.
+- [Multi-agent isolation and integration design — candidate evaluation](audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md) — compares isolation models and proposes repository-contained, append-oriented handoff capsules on the existing development branch; the former separate-repository proposal is withdrawn, and implementation/pilot validation remain outstanding.
+- [Repository-contained agent handoff capability](AGENT-HANDOFF-CAPABILITY.md) — executable first draft of the in-repository manifest schema, Git-bundle creation, verification and clean-clone recovery protocol; exact-head tests and multi-contributor pilot remain outstanding.
+
 ## Machine-readable sources
 
 | Source | Purpose |

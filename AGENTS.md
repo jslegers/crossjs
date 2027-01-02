@@ -146,3 +146,7 @@ Before selecting or expanding work, read `.github/ai-development-policy.json` an
 - Independently design CrossJS internals for performance, interoperability, portability, composability and maintainability. Compatibility constraints apply at the public boundary, not to private implementation choices.
 - Keep compatibility surfaces, CrossJS-native APIs and CrossJS extensions distinguishable. A claimed optimization must preserve the observable contract or be exposed as an explicit extension/option.
 - Follow `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` for target research, compatibility profiles, representation evaluation, 1.0.0 scope and audits.
+
+## Durable audit, research and design records
+
+Follow `docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md` for every audit, investigation, research effort, experiment, design exploration and architecture analysis. The repository—not chat history, PR discussion, transient tool output or agent memory—is the canonical durable record. Persist findings incrementally on the shared development branch before using them to support documentation, architecture or roadmap work. Preserve evidence, sources, methods, assumptions, alternatives (including rejected options), uncertainties and follow-up actions. Update the appropriate indexes/registries using their ownership and coordination process. A task producing meaningful research is not complete until its durable artifact path and commit are recorded; if write access is unavailable, explicitly report that persistence is outstanding.

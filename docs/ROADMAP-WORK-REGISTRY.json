@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:05:30Z",
+  "updated_at": "2027-01-02T07:35:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 212,
+    "pull_request": 218,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -1230,7 +1230,7 @@
       "id": "TS-025",
       "title": "Audit Series arithmetic generic result types and BigInt semantics",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "TS-022"
       ],
@@ -1249,8 +1249,22 @@
         "Declarations preserve useful inference for common numeric cases and accurately model dynamic cases.",
         "Positive and negative TypeScript fixtures cover each supported overload or escape hatch."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "ts-025-qualification-20270102-0718",
+        "claimed_at": "2027-01-02T07:18:00Z",
+        "heartbeat_at": "2027-01-02T07:18:00Z",
+        "expires_at": "2027-01-02T08:48:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 218
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Claimed after dependency TS-022 was verified done. Starting source-backed runtime/type audit of Series add/subtract/multiply/divide across CommonJS and ESM, including number, BigInt, string, heterogeneous values, dtype options, missing values, thrown combinations, and strict positive/negative TypeScript fixtures. No runtime or declaration changes made yet.",
+        "changed_paths": [],
+        "verification": "Qualification pending; no acceptance claim."
+      }
     },
     {
       "id": "ECO-001",
@@ -1763,18 +1777,45 @@
       "owner": "ChatGPT",
       "lease": {
         "owner": "ChatGPT",
-        "session_id": "chatgpt-arch-mig-007-shared-20270102",
-        "claimed_at": "2027-01-02T04:54:00Z",
-        "heartbeat_at": "2027-01-02T04:54:00Z",
-        "expires_at": "2027-01-02T06:24:00Z",
+        "session_id": "arch-mig-007-resume-20270102-0703",
+        "claimed_at": "2027-01-02T07:03:00Z",
+        "heartbeat_at": "2027-01-02T07:03:00Z",
+        "expires_at": "2027-01-02T08:33:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": null,
-        "takeover": false
+        "pr": 218,
+        "takeover": true
       },
       "updated_at": "2027-01-02T05:05:30Z",
       "progress": {
-        "summary": "Generic collections migrated to src/shared with legacy util facades and direct identity tests. Architecture layer audit passed. Release metadata, documentation ownership, API source references/order and documentation-inventory lexical ordering have been repaired on the shared branch; exact-head docs/API/full CI reruns remain pending."
-      }
+        "summary": "Generic collections remain migrated to src/shared with legacy util facades and direct identity tests. Architecture layer audit previously passed. Reconciled the absolute migration-priority directive in the canonical development-first policy, machine-readable priority_decision and migration plan; corrected the registry's sole PR reference to #218; added GOV-001 with explicit enforcement acceptance criteria and blocked status. Documentation inventory outputs remain consistent at 274 candidates, 259 owned, 15 excluded and zero unowned, but were not regenerated in this session. Exact-head documentation integrity, API accuracy and full CI gates remain pending; release:status:check failed on prior head 759a6133c867ac0798336727a7c936cc03e15d8b because package.json is stale. No vendor/staging changes made.",
+        "changed_paths": [
+          "docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "Policy/registry/plan commits: 0120da7a7720ebf26a586bc7c49dadeacdb437df, 37983c8e797ea788fc7ee9558d66ca935000aae2, 4b904604e69b7cca5995b7d7c68457456e4b9ee8. Current shared PR head at last check bb96848ec9b07b809552ba9735aae181a0b89f6c (75 ahead, 0 behind main). No pull_request run is yet visible for that exact head; only Development lane policy push run 53258192802 is in progress. Do not treat prior-head results as qualification."
+      },
+      "takeover_history": [
+        {
+          "takeover_actor": "ChatGPT",
+          "takeover_at": "2027-01-02T07:03:00Z",
+          "reason": "Repository owner explicitly instructed continuation; recorded lease expired at 2027-01-02T06:24:00Z and no later renewal, branch commit, or PR comment was found.",
+          "previous_lease": {
+            "owner": "ChatGPT",
+            "session_id": "chatgpt-arch-mig-007-shared-20270102",
+            "claimed_at": "2027-01-02T04:54:00Z",
+            "heartbeat_at": "2027-01-02T04:54:00Z",
+            "expires_at": "2027-01-02T06:24:00Z",
+            "branch": "dev/architecture-audit-quality",
+            "pr": null,
+            "takeover": false
+          },
+          "new_owner": "ChatGPT",
+          "new_session_id": "arch-mig-007-resume-20270102-0703",
+          "branch": "dev/architecture-audit-quality",
+          "pr": 218
+        }
+      ]
     },
     {
       "id": "ARCH-MIG-008",
@@ -3399,11 +3440,87 @@
           "Refresh current source/declaration/test evidence, then reconcile the design and draft TypeScript sketch."
         ]
       }
+    },
+    {
+      "id": "HANDOFF-001",
+      "title": "Qualify repository-contained agent handoff publication and recovery",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "DOC-GOV-003"
+      ],
+      "scope": "Qualify the internal CrossJS handoff capability beyond its executable first draft: publication concurrency/retry on the single shared development branch, clean-clone readback and recovery, retention/integrity, contributor identity boundaries, repository-growth cost, and a multi-contributor pilot. Do not introduce a separate repository, package, external store, agent branch or PR.",
+      "file_scope": [
+        ".agent/handoffs/**",
+        "conformance/agent-handoff.schema.json",
+        "scripts/agent-handoff.cjs",
+        "test/scripts/agent-handoff.test.cjs",
+        ".github/workflows/agent-handoff.yml",
+        "docs/AGENT-HANDOFF-CAPABILITY.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
+      ],
+      "acceptance": [
+        "Two or more concurrent publishers can safely retry without overwriting or losing capsules on the shared development branch.",
+        "A capsule fetched into a clean clone verifies and recovers its declared commit sequence into the internal handoff ref without checkout or working-tree changes.",
+        "Retention and integrity expectations are explicit and tested; corrections are append-only and do not silently replace published capsules.",
+        "Bundle size and repository growth are measured against representative handoffs and documented.",
+        "A ten-contributor pilot records success/failure, recovery time, duplicate handling, and operator findings.",
+        "All claims are supported by exact-head CI and durable repository evidence; no claim of production-grade immutability or contributor authentication without corresponding controls."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Executable first draft implemented and documented in the repository: versioned manifest schema, Node/Git CLI create/verify/recover commands, seven disposable-repository tests, focused CI workflow, decision record, and repository-contained protocol. Focused workflow run 53257510753 passed at exact head ac0f6615917de5944cb6ce56f480fdbba45c2feb. Clean-clone remote readback, concurrent publication/retry, retention enforcement, repository-growth measurement and ten-contributor pilot remain unproven; this item tracks that qualification and does not upgrade the capability beyond provisional first-draft status.",
+        "changed_paths": [
+          ".agent/handoffs/README.md",
+          "conformance/agent-handoff.schema.json",
+          "scripts/agent-handoff.cjs",
+          "test/scripts/agent-handoff.test.cjs",
+          ".github/workflows/agent-handoff.yml",
+          "docs/AGENT-HANDOFF-CAPABILITY.md",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "Focused Agent handoff capability workflow 53257510753 passed at ac0f6615917de5944cb6ce56f480fdbba45c2feb. Exact-head validation of the registry/npm integration is pending."
+      }
+    },
+    {
+      "id": "GOV-001",
+      "title": "Install and verify mandatory protection for main",
+      "priority": "P0",
+      "status": "blocked",
+      "depends_on": [],
+      "scope": "Complete GitHub-enforced protection for main and prove the controls reject unsafe promotion paths. Written policy and CI checks are not substitutes for active repository ruleset enforcement.",
+      "file_scope": [
+        "docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md",
+        "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "An active GitHub ruleset targets main and requires pull requests; direct pushes are rejected.",
+        "The ruleset requires the complete named release-critical status checks, including CI, strict TypeScript, documentation/inventory, architecture, provenance and API accuracy; missing, skipped, pending, cancelled, stale or unrecognized checks fail closed.",
+        "The PR branch must be up to date with main before merge.",
+        "At least one authorized human reviewer is required; stale approvals are dismissed after new commits.",
+        "The bypass list is empty; no administrator, app, bot, deploy key or automation bypass can write or merge to main.",
+        "Force pushes and branch deletion are prohibited.",
+        "AI agents and GitHub Actions cannot write to or merge main.",
+        "Read-back evidence records ruleset ID, target, active enforcement, full rule configuration, required checks and bypass list.",
+        "Enforcement tests demonstrate rejection of failing checks, an out-of-date branch, absent human approval, direct pushes and force pushes.",
+        "Governance documentation and this registry contain timestamped exact evidence; the item remains open until all acceptance criteria pass."
+      ],
+      "lease": null,
+      "owner": "repository administrator",
+      "progress": {
+        "summary": "Partially installed but not qualified. Ruleset 31077728 is active and has an empty bypass list, but requires zero named status checks and does not dismiss stale approvals on push. Enforcement rejection tests have not been demonstrated. An authorized repository administrator must complete the configuration and provide read-back/test evidence.",
+        "changed_paths": [],
+        "verification": "Read-only ruleset inspection recorded in GitHub issue #219 comment 8300478135 on 2027-01-02. Current evidence is insufficient; GOV-001 remains blocked."
+      }
     }
   ],
   "priority_decision": {
-    "date": "2027-01-02T03:05:00Z",
-    "owner_direction": "Finish the migration of the existing codebase before unrelated architecture, CI enhancement, ecosystem research or feature expansion.",
+    "date": "2027-01-02T07:30:00Z",
+    "owner_direction": "Existing-codebase migration is the absolute highest-priority workstream. When any blocking dependency is resolved, the next available agent must immediately pick up the next unblocked migration item; do not leave available migration capacity idle. No unrelated work may take precedence. Record all material progress, blockers, decisions, evidence and handoffs durably in this repository. Use only the existing shared development branch and single development PR; preserve single-owner file boundaries. Do not introduce external repository or package dependencies for coordination.",
     "primary_work_items": [
       "ARCH-MIG-002",
       "ARCH-MIG-003",
@@ -3420,19 +3537,16 @@
       "ARCH-MIG-014"
     ],
     "integration_branch": "dev/architecture-audit-quality",
-    "sole_open_pr": 212,
+    "sole_open_pr": 218,
     "guardrails": [
-      "No physical source moves before ARCH-MIG-004 ownership reconciliation.",
-      "No wholesale directory moves; preserve exports, declarations and observable behavior.",
-      "CI changes only when required for trustworthy migration validation.",
-      "One shared branch and one PR; no parallel feature branches or PRs."
-    ],
-    "authorized_exception": {
-      "work_items": [
-        "ENG-DOC-001"
-      ],
-      "authorized_at": "2027-01-02T02:51:00Z",
-      "rationale": "Owner explicitly directed continuation of ENG-DOC-001 after draft reconciliation and vendor runtime-use audit. This is a narrow exception; migration-first remains the general priority."
-    }
+      "Migration work takes precedence over unrelated architecture, CI enhancement, ecosystem research, documentation-only initiatives and feature expansion.",
+      "Immediately assign the next unblocked migration item to available capacity when a blocker is resolved; no idle gap where work can proceed.",
+      "All changes remain on the single shared development branch and its single PR; no feature branches or competing PRs.",
+      "Respect explicit single-owner file boundaries and coordinate shared registry/inventory/package metadata writes.",
+      "Document requirements and decisions before implementation; record evidence and handoffs durably in CrossJS.",
+      "No external repository or package dependency may be introduced for agent coordination.",
+      "Do not modify vendor/staging content or dependency policy before the read-only vendor/staging audit is complete and recorded.",
+      "No direct writes to main; promotion only after exact-head quality gates and authorized human review."
+    ]
   }
 }

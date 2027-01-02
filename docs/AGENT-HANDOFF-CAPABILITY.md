@@ -1,0 +1,118 @@
+# CrossJS repository-contained agent handoff capability
+
+**Status:** executable first draft; internal format and CLI are provisional pending exact-head tests and maintainer review.  
+**Decision:** DEC-HANDOFF-001 (trial).  
+**Canonical store:** the CrossJS Git repository itself.
+
+## Purpose and invariants
+
+The handoff subsystem preserves independently produced commits and research artifacts when a contributor session, machine or workspace disappears before integration. It is an internal repository capability, not a separately installed agent tool or service.
+
+- The CrossJS repository is the sole canonical project store for code, handoff records, schemas, protocols and recovery implementation.
+- No second repository, package, Git LFS service, object store or CI artifact is required.
+- The only permitted remote development branch remains the existing shared development branch. Handoff capsules do not create agent branches or PRs.
+- No handoff command writes to main, creates a remote ref, pushes, merges or changes repository settings.
+- Capsules are ordinary tracked files in Git history. A local capsule is not durable until its commit is pushed to the shared development branch and fetched/verified from a clean clone.
+- A handoff is not an integration approval. Source changes still pass the normal development validation and human promotion process.
+- Never store credentials, secrets, private keys, tokens or sensitive user data in a capsule.
+
+## First-draft layout
+
+```text
+.agent/
+  handoffs/
+    README.md
+    records/
+      <task-id>/
+        <handoff-id>/
+          manifest.json
+          commits.bundle
+          artifacts/
+            <repository-relative-paths>
+conformance/
+  agent-handoff.schema.json
+scripts/
+  agent-handoff.cjs
+test/
+  scripts/
+    agent-handoff.test.cjs
+```
+
+The schema is versioned independently from the CLI. The manifest records task/contributor identity, repository identity, base/head commits, ordered commit IDs, changed paths, creation time, toolchain, bundle hash/size, and hashes/sizes of attached evidence files.
+
+## Commands
+
+Use the repository-owned npm aliases (or invoke the script directly); the capability has no runtime package dependencies:
+
+```sh
+npm run handoff:create -- --task-id ARCH-MIG-005 --contributor agent-session-id --base <base-commit> --head <head-commit> --artifact docs/research-notes.md
+npm run handoff:verify -- .agent/handoffs/records/ARCH-MIG-005/<handoff-id>
+npm run handoff:recover -- .agent/handoffs/records/ARCH-MIG-005/<handoff-id> --into /path/to/clean-crossjs-clone
+
+# Direct CLI equivalents:
+node scripts/agent-handoff.cjs create --task-id ARCH-MIG-005 --contributor agent-session-id --base <base-commit> --head <head-commit> --artifact docs/research-notes.md
+node scripts/agent-handoff.cjs verify .agent/handoffs/records/ARCH-MIG-005/<handoff-id>
+node scripts/agent-handoff.cjs recover .agent/handoffs/records/ARCH-MIG-005/<handoff-id> --into /path/to/clean-crossjs-clone
+```
+
+Create writes a local capsule only. Inspect it, then commit the capsule files on the shared development branch through the existing workflow. It never pushes or claims remote durability. After the capsule commit is pushed, a clean clone should verify the fetched capsule and recover the bundle into a disposable repository to establish readback/recovery evidence.
+
+Recover imports objects under refs/crossjs/handoffs/<handoff-id>. It does not create a branch, check out a commit, alter the index or working tree, or merge source changes. The integrator reviews recovered commits and integrates them through the shared development lane using the existing process.
+
+## Protocol
+
+1. Record task ID, contributor/session identity, exact base SHA and submitted head SHA.
+2. Create the capsule. The bundle includes both base and head reachability so a fresh clone need not already contain the contributor's objects.
+3. Attach compact research/evidence files using repository-relative paths. Large generated outputs should be represented by reproducible recipes, not silently moved to an external store.
+4. Verify the generated capsule locally. A mismatch or interrupted write is a failed checkpoint.
+5. Commit the capsule as an append-only record on the shared development branch. Do not edit an existing capsule; corrections create a new handoff ID and link to the earlier one.
+6. Push through the normal development workflow. A local commit is not a durable remote checkpoint.
+7. Fetch the exact capsule commit in a clean clone; verify hashes and recover the bundle. Record the readback result and integrated disposition.
+8. Preflight current development head, ownership claims, changed paths, semantic/API overlap, CI failure queue and PR diff before integration.
+9. Integrate source commits only on development. Record source commit(s), integrated commit, tests, conflicts and rationale.
+10. Human maintainers alone authorize promotion to main.
+
+## Recovery and failure semantics
+
+- Workspace loss before capsule publication: no durable checkpoint exists; local work may be unrecoverable. Contributors should checkpoint frequently.
+- Interrupted capsule creation: temporary output is removed; rerun with the same task and a new handoff ID.
+- Failed commit/push: report not durable; retry after refetching the latest development head. Never force-push.
+- Stale shared head: rebase/re-evaluate in the contributor's isolated clone, create a new capsule and retry. Never overwrite another capsule.
+- Corrupt or mismatched bundle/artifact: verification fails closed; preserve the failed record for diagnosis and create a corrected new capsule.
+- Duplicate submission: unique handoff IDs plus task/head identity permit detection; integration must be idempotent and reject already integrated source commits.
+- Session/agent disappearance after remote readback: recover from the capsule in an ordinary CrossJS clone.
+- Provider/account disaster: an independently held backup may be useful, but it is disaster recovery only; normal operation and project reconstruction do not depend on it.
+
+## Security and scope limitations
+
+The first draft uses Node.js built-ins and the Git executable only. It does not execute content from a capsule. It does not attempt automated semantic conflict detection, authenticate contributor identity beyond recorded metadata, enforce immutable GitHub refs, or guarantee server-side branch protection. Those controls remain governed by existing repository policy and must not be inferred from local CLI checks.
+
+The first draft stores a self-contained bundle of base/head reachable history. This favors recovery correctness and portability over minimal size; measure bundle and repository growth before adoption. It rejects symlink artifacts and repository path traversal. Runtime validation is included so the core capability has no external schema-validator dependency.
+
+## Initial task contract
+
+**Scope:** define the version-1 manifest, package commit objects and selected evidence in a self-contained Git bundle, verify all declared content, and recover objects into an internal non-branch ref in a clean clone. Keep the implementation inside this repository and use only Node.js built-ins plus the Git executable.
+
+**Non-goals for this first draft:** remote push/publish automation, agent identity authentication, automatic merge/cherry-pick, semantic conflict detection, server-side immutable storage enforcement, repository administration, CI artifact storage, and writing to production.
+
+**Acceptance criteria:**
+1. A contributor can create a capsule from an explicit ancestor base and head commit.
+2. The bundle contains advertised base/head refs and complete reachable history sufficient for recovery into an empty clone.
+3. Manifest schema and runtime validation reject malformed identifiers, unsafe paths, unknown fields, missing objects and hash/size mismatches.
+4. Evidence files are copied only from regular non-symlink repository files and are hash-verified.
+5. Recovery imports the exact declared commit sequence into refs/crossjs/handoffs/<id>, without creating a branch, checking out code or changing the working tree.
+6. Tests cover success, tampering, invalid identifiers, invalid ancestry, recovery into a clean repository and absence of temporary/branch refs.
+7. No external runtime dependency is introduced; all changes remain on the existing development branch.
+
+**Risks and deferred qualification:** bundles include base/head reachable history and may duplicate substantial history inside capsule files. Concurrent capsule commits on the one shared branch still need optimistic retry and must be tested with multiple publishers. The CLI is registered in the documentation authority registry and exposed through the `handoff:create`, `handoff:verify`, and `handoff:recover` npm aliases. A separate roadmap item tracks clean-clone readback, concurrent publication, retention, repository-growth measurement and the multi-contributor pilot.
+
+## Validation
+
+```sh
+npm run handoff:verify -- .agent/handoffs/records/<task-id>/<handoff-id>
+node --test test/scripts/agent-handoff.test.cjs
+```
+
+The tests use disposable local Git repositories and exercise creation, hash validation, clean-repository recovery without checkout, invalid identifiers, ancestry rejection, CLI option parsing and symlink rejection.
+
+**Focused CI evidence:** workflow run [53257451045](https://github.com/jslegers/crossjs/actions/runs/53257451045), commit `4097e60bdb47892778cf4483e23c05dbc8be2604`, Node.js 22.24.0 and Git 2.56.1. JavaScript syntax checks, schema JSON loading and all seven tests passed, including Git-safe identifier validation. This validates the first-draft CLI path only; it does not prove multi-contributor publication, immutable remote retention, production security or acceptable repository-growth costs.
