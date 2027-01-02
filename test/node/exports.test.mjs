@@ -52,6 +52,11 @@ test('Node async_hooks facade preserves native CommonJS and ESM identity', async
   const facadeEsm = await import('../../src/node/async_hooks.mjs');
   assert.equal(facadeEsm.default, nativeEsm.default);
   for (const name of Object.keys(nativeEsm)) assert.equal(facadeEsm[name], nativeEsm[name], `async_hooks export ${name}`);
+  assert.equal(pkg.exports['./node/async_hooks'].browser.import, './src/node/async_hooks-browser.mjs');
+  assert.equal(pkg.exports['./node/async_hooks'].browser.require, './src/node/async_hooks-browser.cjs');
+  const browserFacade = await import('../../src/node/async_hooks-browser.mjs');
+  assert.throws(() => browserFacade.createHook(() => {}), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' });
+  assert.throws(() => new browserFacade.AsyncLocalStorage(), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' });
 });
 
 test('Node OS facade preserves native CommonJS and ESM identity', async () => {
