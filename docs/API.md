@@ -2377,7 +2377,7 @@ One-dimensional labelled data backed by the shared Column and TableIndex contrac
 ### Module: `util.storage`
 
 **Module:** `util.storage`
-**Source:** `src/util/storage.cjs`
+**Source:** `src/foundation/storage.cjs`
 
 Shared typed numerical memory with explicit copy, ownership and transfer semantics.
 
