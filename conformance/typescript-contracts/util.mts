@@ -1,5 +1,5 @@
 import {
-  NDArray, NDArrayNestedArray, TableIndex, Table, Series, TreeMap, TreeSet, when, mapLimit, retry, mapValues, mapKeys, mapEntries, invert,
+  NDArray, NDArrayNestedArray, TableIndex, Table, Series, TreeMap, TreeSet, when, mapLimit, retry, mapValues, mapKeys, mapEntries, invert, get, set, pick, omit,
   parseCSV, readBytes,
   Option, Result, Variant, ByteSpan, BitSet, Range, Slice, Interval,
   checkedAdd, enumerate, zipIterables
@@ -109,6 +109,23 @@ const maybeInverted: string | undefined = inverted.alpha;
 // @ts-expect-error invert only creates keys from input values
 const definiteInverted: string = inverted.missing;
 void [mappedValues, maybeMappedValue, definiteMappedValue, mappedKeys, maybeMappedKeyValue, definiteMappedKeyValue, mappedEntries, maybeMappedEntry, definiteMappedEntry, inverted, maybeInverted, definiteInverted];
+
+const dynamicGet: unknown = get({ a: 'value' }, 'a');
+// @ts-expect-error dynamic property lookup is unknown without a schema
+const unsafeGet: number = get({ a: 'value' }, 'a');
+const safeSet: { a: number } = set({ a: 1 }, 'a', 2);
+const unsafeSet: unknown = set({ a: 1 }, 'a', 'wrong');
+const dynamicSet: unknown = set({ a: 1 }, 'nested.path', true);
+class ObjectUtilityFixture { own = 1; method() { return 1; } }
+const pickedOwn = pick(new ObjectUtilityFixture(), ['own']);
+const maybePickedOwn: number | undefined = pickedOwn.own;
+// @ts-expect-error pick copies only own properties; inherited methods may be absent
+const pickedInheritedMethod: () => number = pick(new ObjectUtilityFixture(), ['method']).method;
+const omitted = omit(new ObjectUtilityFixture(), []);
+// @ts-expect-error omit copies own enumerable string keys, not prototype methods
+const omittedInheritedMethod: () => number = omitted.method;
+void [dynamicGet, unsafeGet, safeSet, unsafeSet, dynamicSet, pickedOwn, maybePickedOwn, pickedInheritedMethod, omitted, omittedInheritedMethod];
+
 
 
 
