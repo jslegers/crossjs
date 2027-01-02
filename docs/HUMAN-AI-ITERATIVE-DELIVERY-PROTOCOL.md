@@ -17,11 +17,9 @@ Before implementation, create/refine a durable roadmap item specifying problem, 
 
 Proceed autonomously when repository evidence and accepted architecture provide sufficient direction. Implement actual working code, tests, examples or executable audits—not just more design documents. Exercise the intended contract end-to-end; include appropriate positive, negative and boundary tests; preserve public APIs unless approved otherwise; label provisional behavior honestly. Do not introduce unapproved dependencies, weaken security or perform irreversible actions.
 
-### 3. Defer ordinary human review until the first draft exists
+### 3. Do not make routine human review a workflow dependency
 
-Do not ask the maintainer to review a roadmap-only proposal when a useful first draft can safely be built. Complete the first implementation and collect initial evidence before asking for ordinary design feedback.
-
-Escalate earlier for legal/licensing, security/safety, data-loss, permission, irreversible external action, critical/high risk or consequential public-contract ambiguity. This sequencing rule does not waive governance.
+Do not ask the maintainer to review a roadmap-only proposal or routine implementation draft when useful work can safely proceed. Complete the first implementation, collect evidence, and record the decision brief in the repository. Continue autonomously through ordinary design and implementation choices. Escalate only for legal/licensing, security/safety, data-loss, permission, irreversible external action, critical/high risk or consequential public-contract ambiguity. This sequencing rule does not waive governance.
 
 ### 4. Record evidence and surface only consequential decisions
 
