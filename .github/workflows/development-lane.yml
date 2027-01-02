@@ -137,6 +137,21 @@ jobs:
               return;
             }
 
+            // A human may merge the shared PR before this push-triggered job
+            // reaches the create step. In that case the shared branch can be
+            // identical to main, and GitHub correctly refuses an empty PR.
+            const comparison = await github.rest.repos.compareCommitsWithBasehead({
+              owner,
+              repo,
+              basehead: `${base}...${head}`
+            });
+            if (comparison.data.ahead_by === 0 || comparison.data.status === 'identical' || comparison.data.status === 'behind') {
+              core.info(`No development commits remain ahead of ${base}; the shared lane is already integrated. Skipping PR creation.`);
+              core.summary.addRaw(`The shared development branch has no commits ahead of ${base}; no PR is required.`);
+              await core.summary.write();
+              return;
+            }
+
             try {
               const { data: pull } = await github.rest.pulls.create({
                 owner,
