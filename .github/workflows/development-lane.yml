@@ -7,9 +7,13 @@ on:
   delete: {}
   push:
     branches: ["**"]
+    paths-ignore:
+      - conformance/ci/failure-queue.json
   # Do not scope this to main: PRs targeting dev or another branch are invalid too.
   pull_request:
     types: [opened, reopened, synchronize, edited]
+    paths-ignore:
+      - conformance/ci/failure-queue.json
   schedule:
     - cron: "23 6 * * 1"
   workflow_dispatch:
