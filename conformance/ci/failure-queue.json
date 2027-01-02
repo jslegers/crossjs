@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T16:57:36.983Z",
+  "updated_at": "2027-01-02T16:57:48.769Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -13060,7 +13060,7 @@
     },
     {
       "id": "CI-FAIL-53327787066",
-      "status": "open",
+      "status": "claimed",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53327787066,
@@ -13083,8 +13083,16 @@
         "https://github.com/jslegers/crossjs/actions/runs/53327787066/job/165151141133"
       ],
       "recorded_at": "2027-01-02T16:54:20.097Z",
-      "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-015-provenance-repair-20270102-1624Z",
+        "claimed_at": "2027-01-02T16:57:48.769Z",
+        "heartbeat_at": "2027-01-02T16:57:48.769Z",
+        "expires_at": "2027-01-02T17:54:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "work_item": "ARCH-MIG-015"
+      },
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed as a stale generated `conformance/release-status.json` report after ENG-CI-003 was registered/claimed. The canonical `scripts/update-release-status.cjs` derivation was reproduced from the exact current roadmap/policy and the report regenerated in commit d05418f1306d35a00dd86bc5e8c5e06db08b105f (0.1.0-0.dev.0 / experimental; 82 total, 48 done, 34 incomplete; 23 available, 2 claimed, 9 blocked). Keep claimed until Documentation architecture integrity passes on a head containing this regenerated report."
     },
     {
       "id": "CI-FAIL-53327789108",
