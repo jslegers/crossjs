@@ -34,3 +34,15 @@ These declarations describe the current runtime; they do not normalize the forma
 - .github/workflows/typescript-root-contracts.yml runs the declaration and runtime checks on shared-development pushes and relevant pull requests without cancelling an active validation.
 
 Run npm run test:types:root for the focused NodeNext declaration check. The runtime parity test requires the lockfile dependencies and generated URLPattern asset; the workflow installs with npm ci and runs the existing URLPattern build before executing it.
+
+
+## Exact-head qualification evidence
+
+The dedicated Root TypeScript declarations workflow passed on shared-development commit `53c1af27aa4e9c5802e6ef5bd4d74f0413187512` in run [53269088046](https://github.com/jslegers/crossjs/actions/runs/53269088046):
+
+- TypeScript 5.9.3 NodeNext compilation passed for both root.mts and root.cts, including negative assertions.
+- The complete package TypeScript contract suite passed (128 scoped exports; 146 declaration targets).
+- The URLPattern build completed after lockfile-pinned npm ci.
+- All 5 runtime root tests passed, including CJS/ESM capability, export, default-object, install and uninstall differences.
+
+No runtime implementation was changed; the package export map now directs TypeScript to the declaration matching the selected runtime condition.
