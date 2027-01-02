@@ -43,6 +43,11 @@ for (const filePath of packed.keys()) {
     throw new Error('Development-only RealDOM staging package leaked into the published tarball: ' + filePath);
   }
 }
+for (const filePath of packed.keys()) {
+  if (filePath === 'vendor' || filePath.startsWith('vendor/')) {
+    throw new Error('Development-only top-level vendor staging tree leaked into the published tarball: ' + filePath);
+  }
+}
 
 for (const file of [
   'src/web/vendor/@webqit/realdom/src/index.js',
