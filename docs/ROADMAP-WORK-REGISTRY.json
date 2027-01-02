@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:33:50Z",
+  "updated_at": "2027-01-02T06:36:47.431Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": null,
+    "pull_request": 224,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -2319,14 +2319,14 @@
         "owner": "ChatGPT",
         "session_id": "eng-ci-001-idle-failure-repair-20270102",
         "claimed_at": "2027-01-02T06:33:50Z",
-        "heartbeat_at": "2027-01-02T06:33:50Z",
-        "expires_at": "2027-01-02T08:03:50Z",
+        "heartbeat_at": "2027-01-02T06:36:47.431Z",
+        "expires_at": "2027-01-02T08:06:47.431Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": null
+        "pr": 224
       },
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Owner-approved implementation iteration 1 is committed on the shared branch: ledger evaluation consumes planner execution_jobs, rejects malformed/unknown planner selections and unknown result statuses, rejects skips for selected/always-required jobs, and validates node/focused-node replacement. Added positive/negative checker coverage and wired the checker tests into the impact-plan CI job. Replaced mutable action refs in CI, documentation governance, project-history, CI-failure-queue and development-lane workflows with upstream-verified immutable SHAs. Reusable workflow extraction, cross-run artifact reuse, compiler cache and bounded retries remain explicitly deferred. Exact-head CI validation is pending. A first exact-head CI run passed the impact-planning job (including the newly wired gate unit tests) and vendor dependency provenance, but the documentation job correctly failed because package.json's generated release counts were stale after the roadmap status changes. Refreshed package.json from the canonical release generator logic and documented the finding; the next exact-head run must verify docs:verify and the test-ledger gate. Additional reliability correction: repeated shared-branch pushes cancelled active PR CI runs, and the fail-closed ledger correctly rejected those cancelled required jobs. Changed CI concurrency to cancel-in-progress=false so the active validation can finish while only the newest pending run is retained. Documented the cancellation evidence and behavior. Exact-head full CI remains pending. New full-matrix evidence identified a packaging-verifier bug: the verifier compared the extracted WebRTC addon to compressed archive size/hash metadata, although the fetcher had already verified the archive before extraction. Documented the finding and expanded ENG-CI-001 file_scope to include scripts/verify-provider-packaging.cjs before editing it. Fix will preserve archive verification and validate extracted file inclusion/size separately. PR #203 was merged by the repository owner; the shared branch's sole open integration PR is now #205. The extracted-WebRTC verifier correction is present in PR #205 head c4e742cb1b4fe6c9e860571c49be99b1fac93147. The earlier Node 20/22/24 failure was on the pre-fix merge ref and does not validate the correction. Exact-head CI for PR #205 is pending. The scoped WebRTC verifier fix is now implemented and documented: the fetcher validates the pinned compressed archive; the package verifier checks the extracted addon exists and that the npm-pack entry size matches the working-tree file, while Dawn retains raw-file SHA/size checks. The corrected verifier is present in PR #205. The pre-fix Node matrix failure is historical; exact-head CI after this change remains pending. Paused by owner direction on 2027-01-02: finishing the existing-codebase architecture migration takes precedence. Preserve current work/evidence; resume only where ARCH-MIG-004 or migration validation identifies a concrete dependency. ENG-CI-001's already-implemented gate/packaging corrections remain in the shared branch and must still be validated as migration CI infrastructure, but unrelated CI enhancements are deferred. Resumed narrowly to correct the failure-queue workflow as an operational dependency of the adopted idle-agent repair policy; this does not reopen deferred reusable-workflow/cache/retry enhancements.",
+        "summary": "Owner-approved implementation iteration 1 is committed on the shared branch: ledger evaluation consumes planner execution_jobs, rejects malformed/unknown planner selections and unknown result statuses, rejects skips for selected/always-required jobs, and validates node/focused-node replacement. Added positive/negative checker coverage and wired the checker tests into the impact-plan CI job. Replaced mutable action refs in CI, documentation governance, project-history, CI-failure-queue and development-lane workflows with upstream-verified immutable SHAs. Reusable workflow extraction, cross-run artifact reuse, compiler cache and bounded retries remain explicitly deferred. Exact-head CI validation is pending. A first exact-head CI run passed the impact-planning job (including the newly wired gate unit tests) and vendor dependency provenance, but the documentation job correctly failed because package.json's generated release counts were stale after the roadmap status changes. Refreshed package.json from the canonical release generator logic and documented the finding; the next exact-head run must verify docs:verify and the test-ledger gate. Additional reliability correction: repeated shared-branch pushes cancelled active PR CI runs, and the fail-closed ledger correctly rejected those cancelled required jobs. Changed CI concurrency to cancel-in-progress=false so the active validation can finish while only the newest pending run is retained. Documented the cancellation evidence and behavior. Exact-head full CI remains pending. New full-matrix evidence identified a packaging-verifier bug: the verifier compared the extracted WebRTC addon to compressed archive size/hash metadata, although the fetcher had already verified the archive before extraction. Documented the finding and expanded ENG-CI-001 file_scope to include scripts/verify-provider-packaging.cjs before editing it. Fix will preserve archive verification and validate extracted file inclusion/size separately. PR #203 was merged by the repository owner; the shared branch's sole open integration PR is now #205. The extracted-WebRTC verifier correction is present in PR #205 head c4e742cb1b4fe6c9e860571c49be99b1fac93147. The earlier Node 20/22/24 failure was on the pre-fix merge ref and does not validate the correction. Exact-head CI for PR #205 is pending. The scoped WebRTC verifier fix is now implemented and documented: the fetcher validates the pinned compressed archive; the package verifier checks the extracted addon exists and that the npm-pack entry size matches the working-tree file, while Dawn retains raw-file SHA/size checks. The corrected verifier is present in PR #205. The pre-fix Node matrix failure is historical; exact-head CI after this change remains pending. Paused by owner direction on 2027-01-02: finishing the existing-codebase architecture migration takes precedence. Preserve current work/evidence; resume only where ARCH-MIG-004 or migration validation identifies a concrete dependency. ENG-CI-001's already-implemented gate/packaging corrections remain in the shared branch and must still be validated as migration CI infrastructure, but unrelated CI enhancements are deferred. Resumed narrowly to correct the failure-queue workflow as an operational dependency of the adopted idle-agent repair policy; this does not reopen deferred reusable-workflow/cache/retry enhancements. Idle-agent policy is now recorded in AGENTS.md, the machine-readable AI policy and the parallel/failure policy. Reworked ci-failure-queue.yml to write machine-readable events directly to conformance/ci/failure-queue.json with same-repository/shared-branch checks, least privilege, bounded non-force retries, idempotency and self-trigger-loop prevention; removed PR/issue comment APIs. Reconciled expired and current failure entries, including the active ECMA-TEST262-001 event. PR #224 carries the follow-up hardening; exact-head CI qualification is pending.",
         "evidence": [
           {
             "kind": "prior-verification",
@@ -2362,11 +2362,19 @@
           ".github/workflows/ci-failure-queue.yml",
           ".github/workflows/development-lane.yml",
           "package.json",
-          "scripts/verify-provider-packaging.cjs"
+          "scripts/verify-provider-packaging.cjs",
+          "AGENTS.md",
+          ".github/ai-development-policy.json",
+          "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md"
         ],
-        "verification": "Planner-aware gate unit tests passed on prior heads. Docs generation and vendor provenance passed. The full matrix exposed and then received a WebRTC archive-vs-extracted-addon verifier correction. The latest exact PR #205 run has not yet reached the Node packaging checks/test-ledger; no full CI pass is claimed."
+        "verification": "Validated .github/ai-development-policy.json and conformance/ci/failure-queue.json with JSON.parse. Extracted the complete 166-line github-script body from the workflow and passed JavaScript syntax compilation. Static inspection confirms no github.rest.issues APIs or PR-comment handoff, least-privilege permissions (contents:write, actions:read), same-repository and configured-branch guards, correct base-tree SHA, non-force ref updates with bounded retries, and suppression of the workflow's own bookkeeping-triggered failure event. No local npm tests or exact-head CI run has yet validated this change; do not mark ENG-CI-001 done until PR #224's applicable checks pass."
       },
-      "updated_at": "2027-01-02T06:33:50Z"
+      "updated_at": "2027-01-02T06:36:47.431Z",
+      "next_steps": [
+        "Wait for exact-head PR #224 CI and workflow validation",
+        "Fix any failure-queue workflow or policy validation defects with evidence",
+        "After qualification, record completion and release the lease; then resume ARCH-MIG-007"
+      ]
     },
     {
       "id": "ENG-DOC-001",
