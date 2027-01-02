@@ -257,7 +257,7 @@ Every catalog record carries a source path, source version/kind, SHA-256 digest,
 
 The extractor uses Node built-ins only. It must not add a production JavaScript dependency, alter runtime provider selection, or displace the pure-JavaScript semantic baseline. Native toolchains remain optional documentation/build inputs; missing toolchains or generated artifacts must be reported as unavailable evidence rather than silently treated as success.
 
-**Priority exception (2027-01-02):** the repository owner explicitly authorized ENG-DOC-001 after draft reconciliation and the vendor-use audit. This is a narrow, documented exception to the migration-first work order; unrelated research, feature expansion and broad quality work remain deferred.
+**Priority directive (2027-01-02):** existing-codebase migration is the absolute highest-priority workstream. When a blocker is resolved, the next available agent immediately picks up the next unblocked migration item; no unrelated work takes precedence and no available migration capacity is left idle. Material progress, blockers, decisions, evidence and handoffs are recorded in-repository. The single shared development branch/PR and single-owner file boundaries remain mandatory. The read-only vendor/staging audit follows migration and TS-025 qualification; no vendor or dependency-policy changes precede its recorded findings. The canonical policy is `docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md`; the machine-readable directive and GOV-001 acceptance criteria are in `docs/ROADMAP-WORK-REGISTRY.json`.
 
 
 ## ARCH-MIG-007 execution record — 2027-01-02
