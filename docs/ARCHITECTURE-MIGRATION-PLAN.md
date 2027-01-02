@@ -196,6 +196,17 @@ No source relocation, vendor deletion or behavior change is authorized by this m
 - Keep ENG-CI-001 changes limited to correctness/reliability needed to obtain trustworthy migration validation. Do not spend the migration window on reusable-workflow extraction, generalized caching or unrelated CI features.
 - Park MID-001 follow-on contract redesign once its current source/test reconciliation is preserved; reopen only where ARCH-MIG-004 demonstrates a concrete ownership conflict.
 - Preserve the existing package API and behavior. No public breaking change, wholesale move, merge or release is implied by this priority decision.
-- The current ownership inventory is not yet a completion certificate: its recorded source head is older than the current shared branch, its per-file owner assignments remain provisional, and multi-layer/null target-layer rows require explicit reconciliation. Refresh its source baseline before relying on its counts as current.
+- The current ownership inventory is not yet a completion certificate: its recorded source head is older than the current shared branch, but a commit comparison through the priority-decision head found no changes under `src/`, so the recorded source tree remains current. Per-file owner assignments remain provisional, and multi-layer/null target-layer rows require explicit reconciliation.
 
 This priority decision supersedes the general sequencing in the engineering backlog until ARCH-MIG-014 is accepted or the owner changes direction.
+
+
+### ARCH-MIG-002 evidence reconciliation — 2027-01-02
+
+A commit comparison from the inventory's recorded `sourceHead` (`12463ad88770f554a336f72fbdff72610a8ce52d`) to shared-branch head `0662ef6af253b3c04efb59cef78491d070ecf10f` covered 47 commits and found **no changed paths under `src/`**. The inventory's source baseline therefore remains current for the present source tree; its age alone is not a reason to regenerate it. Subsequent commits in this priority update are documentation/registry-only.
+
+The comparison exposed a stale summary in `conformance/module-architecture.json` and `docs/IMPLEMENTATION-INVENTORY.md`: the canonical `conformance/module-ownership-inventory.json` contains 1,225 tracked `src/` files, **992 runtime modules** (945 JS/TS and 47 native source/header files), and **233 supporting artifacts**. The summary had reported 993/946/47/232. Corrected the architecture registry and implementation-inventory documentation to match the actual arrays.
+
+All 992 runtime rows have non-empty values for the five deeper evidence fields (consumers, public exposure, host/platform, provenance/license and generated-output relationship). The architecture registry's old 854/139 split was stale and has been corrected to 992/0 for field presence, explicitly not as a claim of equal evidence strength or finalized semantic ownership. All 992 module ownership decisions remain provisional pending ARCH-MIG-004.
+
+There are 41 rows with `targetLayer: null`; these are not 41 unowned modules. Their `targetOwnerDecision`/ `targetLayers` records describe multi-layer facade/provider splits, generated outputs or supporting/build metadata. Three additional rows are explicitly marked split or layerless composition roots. Reconciliation must inspect those semantic owner decisions and dependency edges rather than force every file into one layer. The root composition entry remains a cross-layer facade, not a semantic owner. No source move is authorized by this count correction.
