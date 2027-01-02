@@ -10,7 +10,7 @@ if (!packPath) throw new Error('Usage: node scripts/verify-provider-packaging.cj
 const parseNpmPackOutput = require('./lib/parse-npm-pack-output.cjs');
 const rawPackOutput = fs.readFileSync(path.resolve(packPath), 'utf8');
 const packOutput = parseNpmPackOutput(rawPackOutput);
-const pack = packOutput[0];
+const pack = Array.isArray(packOutput) ? packOutput[0] : packOutput;
 if (!pack || !Array.isArray(pack.files)) throw new Error('npm pack output does not contain a files array');
 const packed = new Map(pack.files.map(file => [file.path.replace(/\\/g, '/'), file]));
 
