@@ -707,5 +707,16 @@
     "All nine reported cycles are vendor-internal SCCs: three under source-internalized protobufjs/RealDOM/observer closures and six under top-level vendor staging. They are not cross-layer cycles, but require provenance/exception records; staging-only cycles must remain outside the package.",
     "The 29 source package imports are all in src/util/bigeasy/packages. Thirteen are in b-tree/efcb runtime candidates and are also the 13 shared external package imports; the remaining 16 are test/build/CLI/README files. All 29 are undeclared or unclassified and appear in the src package allowlist, so determine whether to exclude non-runtime files and internalize/reclassify the b-tree dependencies.",
     "The 23 unresolved source loader sites include six missing relative imports from src/util/audio.js, an unresolved readme.t.js and b-tree test fixture, a missing src/env.js import from src/util/random.js, computed zlib/feature-loader/WebGPU/Canvas/RealDOM/IndexedDB/Fetch/WebRTC/WebGL/Wasmtime loaders and a computed Node fs require. Each needs a static edge, explicit bounded dynamic-loader manifest, or dead-code exclusion."
+  ],
+  "verificationRuns": [
+    {
+      "workflowRun": 53233546374,
+      "head": "3029f63df3c77de0ba96a92a0dcc01311ccd9d47",
+      "artifactId": 18438568009,
+      "artifactName": "architecture-layer-audit-7700683e886ee70eeb651682b92d3aa37eb25b1d",
+      "artifactSha256": "f96521a7cfbaa98ecec1d348a10fbb2b31c4952b2c9d7c0b893b47e5769661b5",
+      "artifactBytes": 1394313,
+      "result": "success; byte-identical to baseline artifact; no source changes in docs-only commits"
+    }
   ]
 }

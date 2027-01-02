@@ -204,3 +204,17 @@ For every provider, record:
 ## Work discipline and next action
 
 No source file was moved in this session. That is intentional: the module map itself says no physical move before ARCH-MIG-004. Continue with outstanding ARCH-MIG-003 exact-head evidence, then close ARCH-MIG-004 graph/contract/rollback gates. Only after those are demonstrably complete should the first small env extraction begin. Do not mark a milestone complete from a document or workflow definition; require passing evidence on the exact head.
+
+
+## Verification addendum — 2027-01-02 02:06 UTC
+
+### Documentation inventory correction
+
+The documentation architecture integrity check at head 472740f300e123e8e0db2860cde42846665a8b5b failed because the new execution log's generated inventory owner was DOC-ARCH-001 while the registry source path was assigned to DOC-ARCHMIG-001. Corrected the inventory record and regenerated docs/DOCUMENTATION-INVENTORY.md using the same generator ordering/count rules. This was a registry ownership mismatch, not a missing artifact or source/runtime defect.
+
+At head 3029f63df3c77de0ba96a92a0dcc01311ccd9d47:
+- Documentation architecture integrity run 53233546365: success.
+- Architecture layer audit run 53233546374: success.
+- The architecture audit artifact 18438568009 is 1,394,313 bytes and SHA-256 f96521a7cfbaa98ecec1d348a10fbb2b31c4952b2c9d7c0b893b47e5769661b5, byte-identical to the earlier raw artifact. All graph counts therefore remain unchanged: 3 shared violations, 16 potential upward edges across split ownership, 81 ambiguous ownership edges, 4 layerless targets, 98 unresolved loaders, 29 published-source package imports, and 9 vendor-only cycles. This is a fresh successful audit of the docs-only head; it does not resolve the graph blockers.
+
+The full CI run 53233546342 was pending at the time of this addendum. API accuracy run 53233546409 was still running browser API parity and test-api jobs. Neither is represented as passing. ARCH-MIG-003 remains open until the package lifecycle, native Canvas conformance, and clean consumer-install evidence is obtained from completed jobs.
