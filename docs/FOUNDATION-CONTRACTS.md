@@ -100,7 +100,7 @@ The existing utility suites exercise the behavior and ownership contracts:
 
 The following inventory entries are classified as foundation or split-layer responsibilities but remain in their current locations pending separate source-level decomposition and dependency review:
 
-- `src/util/compute.cjs`: provider-neutral compute registry contract versus environment backend selection and domain operation meaning.
+- `src/util/ml/compute.cjs`: provider-neutral compute registry contract versus environment backend selection and domain operation meaning.
 - `src/util/runtime/feature-loader.cjs`: foundation feature-resolution contract versus environment-specific module loading.
 - `src/util/runtime/package-installer.*`: package-install algorithm over VirtualFS versus injected fetch, crypto and decompression providers.
 - `src/util/runtime/persistent-fs.*`: snapshot/persistence contract versus IndexedDB or other environment providers.
