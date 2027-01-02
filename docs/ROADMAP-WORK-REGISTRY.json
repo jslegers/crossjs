@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:10:00.000Z",
+  "updated_at": "2027-01-02T11:14:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -4508,7 +4508,7 @@
       "id": "ARCH-MIG-020",
       "title": "Establish test-first contracts for secure random helpers before shared/environment split",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Add deterministic, source-backed regression coverage for the existing random identifier API so its host-neutral algorithm and secure host entropy boundary can be separated safely in a later migration slice. Do not change runtime implementation or public exports.",
       "file_scope": [
@@ -4524,19 +4524,15 @@
         "Record that customRandom is host-neutral while secureBytes and convenience generators bind to environment crypto; no Math.random fallback is permitted.",
         "No runtime source, public declarations, package exports or external dependencies change; exact Node matrix test evidence is recorded."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "arch-mig-020-random-test-first-20270102-1102Z",
-        "claimed_at": "2027-01-02T11:02:00.000Z",
-        "heartbeat_at": "2027-01-02T11:02:00.000Z",
-        "expires_at": "2027-01-02T12:32:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 234
+      "lease": null,
+      "completion": {
+        "commit_sha": "71ea1590307145f5c03f562636352a0125bd2fa2",
+        "verified_head": "37d3921488a704a5518130d7089e06584f1a2c85",
+        "result": "Added test/util/random.test.mjs with five deterministic/contract tests. Focused utility tests passed on Node 18/20/22/24 in CI run 53289265487: jobs 165029974918, 165029975044, 165029974910 and 165029974937. No runtime source, public declarations, package exports or external dependencies changed."
       },
-      "completion": null,
-      "owner": "ChatGPT",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Newly registered from the 2027-01-02 migration audit. src/util/random.cjs is a small mixed-responsibility module: customRandom(randomBytes, alphabet, size) is host-neutral and fully injectable, while secureBytes selects Web Crypto or Node crypto and customAlphabet/nanoid bind to that host entropy provider. The module has no dedicated random/nanoid tests; existing crypto tests cover secureRandomBytes but not this public utility surface. The source inventory records shared/env split ownership. Test-first coverage is independent of active ARCH-MIG-006/008 source and inventory scopes.",
+        "summary": "Newly registered from the 2027-01-02 migration audit. src/util/random.cjs is a small mixed-responsibility module: customRandom(randomBytes, alphabet, size) is host-neutral and fully injectable, while secureBytes selects Web Crypto or Node crypto and customAlphabet/nanoid bind to that host entropy provider. The module has no dedicated random/nanoid tests; existing crypto tests cover secureRandomBytes but not this public utility surface. The source inventory records shared/env split ownership. Test-first coverage is independent of active ARCH-MIG-006/008 source and inventory scopes.\n\n2027-01-02T11:14Z: Added test/util/random.test.mjs (blob b935279cdeaaed95b96103e476b5fc55e35ed881) with five tests covering deterministic injected customRandom output, rejection sampling, validation, secureBytes length/type, customAlphabet/nanoid output constraints and CJS/ESM parity. The first full-matrix run caught a brittle test assertion about the internal byte batch size (the implementation requests 9 bytes due floating-point ceil behavior, not 8); corrected the test to assert the provider receives a sufficient batch without locking internal batch size. The corrected file passed the focused utility matrix on Node 18/20/22/24 in CI run 53289265487 (jobs 165029974918, 165029975044, 165029974910, 165029974937). No runtime or public API changes.",
         "evidence": [
           {
             "kind": "source",
@@ -4564,13 +4560,16 @@
             "sha": "b13535901abb08ceb15da6ad1bc3aa8a33bd5b14"
           }
         ],
-        "changed_paths": [],
-        "next_steps": [
-          "Add deterministic tests for injected customRandom behavior, invalid inputs, secureBytes, customAlphabet and nanoid.",
-          "Run the new file through the normal utility runner and exact Node 18/20/22/24 CI.",
-          "Record a separate follow-on source split after ARCH-MIG-008 inventory ownership is released."
+        "changed_paths": [
+          "test/util/random.test.mjs",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md"
         ],
-        "verification": "Source audit complete; no runtime or test files changed yet."
+        "next_steps": [
+          "Follow-on shared/environment source split should be separately registered and gated by ARCH-MIG-008 ownership reconciliation.",
+          "Preserve secure host entropy provider selection; never add a Math.random fallback.",
+          "Keep customRandom injectable and host-neutral, with current CJS/ESM/public API behavior unchanged."
+        ],
+        "verification": "Focused utility tests passed on all supported Node versions in run 53289265487: Node 18 job 165029974918 success; Node 20 job 165029975044 success; Node 22 job 165029974910 success; Node 24 job 165029974937 success. The focused job completed while documentation and vendor provenance jobs were still running, confirming independent execution."
       }
     },
     {
@@ -4720,7 +4719,7 @@
       "id": "ENG-CI-002",
       "title": "Run focused utility tests additively for mixed-impact changes",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Improve impact-aware CI so changed flat test/util files always receive independent focused Node 18/20/22/24 execution, even when mixed changes still require the full matrix. Focused execution must never narrow or replace the full matrix for mixed, unknown or unsupported changes.",
       "file_scope": [
@@ -4736,19 +4735,17 @@
         "Add tests for mixed util+source, util+web, and util+unknown paths; existing docs-only and isolated-util behavior remains unchanged.",
         "No workflow, public API, package or external dependency changes; exact planner test and focused utility job evidence recorded."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "eng-ci-002-additive-focused-tests-20270102-1110Z",
-        "claimed_at": "2027-01-02T11:10:00.000Z",
-        "heartbeat_at": "2027-01-02T11:10:00.000Z",
-        "expires_at": "2027-01-02T12:40:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 234
+      "lease": null,
+      "completion": {
+        "commit_sha": "5702e522b8403711795d700d0634b19423fa3f10",
+        "verified_head": "37d3921488a704a5518130d7089e06584f1a2c85",
+        "planner_run": "https://github.com/jslegers/crossjs/actions/runs/53288774231",
+        "focused_run": "https://github.com/jslegers/crossjs/actions/runs/53289265487",
+        "result": "Impact planner now adds focused-node for supported test/util files even when mixed/unknown changes still retain the full matrix. Isolated util-only changes still replace the Node matrix with focused-node. Planner test passed in Node 18/20/22/24; focused utility job ran independently of documentation and passed Node 18/20/22/24."
       },
-      "completion": null,
-      "owner": "ChatGPT",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Discovered from the current CI run for ARCH-MIG-020. The impact planner correctly retains the full matrix for mixed changes, but it also skips the independent Focused utility tests job when a test/util file is mixed with documentation/source changes. The workflow already has an additive-capable focused job that depends only on impact-plan; planner executionJobs currently only includes focused-node for isolated utility-test-only changes. This leaves targeted utility tests unexecuted when earlier full-suite gates fail (e.g. stale release metadata or dependency provenance).",
+        "summary": "Discovered from the current CI run for ARCH-MIG-020. The impact planner correctly retains the full matrix for mixed changes, but it also skips the independent Focused utility tests job when a test/util file is mixed with documentation/source changes. The workflow already has an additive-capable focused job that depends only on impact-plan; planner executionJobs currently only includes focused-node for isolated utility-test-only changes. This leaves targeted utility tests unexecuted when earlier full-suite gates fail (e.g. stale release metadata or dependency provenance).\n\n2027-01-02T11:14Z: Implemented additive focused utility execution. For mixed or unknown change sets, executionJobs retains the full JOBS matrix and additionally includes focused-node whenever supported flat test/util files are present. Only isolated util-test-only changes replace the node matrix. Updated planner tests to cover mixed util+source, util+web and util+unknown paths. The planner regression test passed in Node 18/20/22/24 in CI run 53288774231 (jobs 165029016873, 165029016855, 165029016914, 165029016923). The focused utility job then ran in parallel with documentation/vendor jobs and passed all four Node versions in run 53289265487 (jobs 165029974918, 165029975044, 165029974910, 165029974937). This confirms that an unrelated documentation failure no longer prevents the targeted utility test suite from executing.",
         "evidence": [
           {
             "kind": "workflow",
@@ -4773,14 +4770,16 @@
             "result": "Focused utility tests skipped because mixed changes forced full matrix; utility test file was present in the changed set."
           }
         ],
-        "changed_paths": [],
-        "next_steps": [
-          "Modify plan-ci.cjs so focusedNodeTests are additive to executionJobs whenever present, except docs-only paths that cannot contain utility tests.",
-          "Preserve safeToRunFocusedNodeTests replacement behavior for isolated utility test-only changes.",
-          "Update planner tests to assert mixed changes retain node/full matrix and also include focused-node.",
-          "Run planner tests and verify focused utility workflow job executes on the new random test file."
+        "changed_paths": [
+          "scripts/impact/plan-ci.cjs",
+          "test/scripts/impact/plan-ci.test.cjs"
         ],
-        "verification": "Failure diagnosis only; no planner changes yet."
+        "next_steps": [
+          "No further ENG-CI-002 changes required; retain full-matrix fail-closed behavior for mixed/unknown changes.",
+          "Continue monitoring and fixing unrelated workflow failures through their owning work items.",
+          "Use additive focused utility execution to validate future test/util changes even when broader CI gates are independently blocked."
+        ],
+        "verification": "Planner test 'focused utility tests are additive for mixed changes and never narrow the full matrix' passed in Node 18 job 165029016873, Node 20 job 165029016855, Node 22 job 165029016914 and Node 24 job 165029016923 (run 53288774231). Focused utility job completed successfully in Node 18 job 165029974918, Node 20 job 165029975044, Node 22 job 165029974910 and Node 24 job 165029974937 (run 53289265487), while documentation and vendor provenance jobs were still running. Full CI remains separately affected by release metadata and package provenance failures; these do not invalidate focused utility job evidence."
       }
     }
   ],
