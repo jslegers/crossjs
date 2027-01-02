@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 263,
-  "owned_count": 248,
+  "candidate_count": 264,
+  "owned_count": 249,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -1419,6 +1419,13 @@
       "path": "docs/TEST-RUN-LEDGER.md",
       "owners": [
         "DOC-TESTEVIDENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/TYPESCRIPT-RUNTIME-SIGNATURE-AUDIT.md",
+      "owners": [
+        "DOC-TS-CONTRACT-001"
       ],
       "disposition": "owned"
     },

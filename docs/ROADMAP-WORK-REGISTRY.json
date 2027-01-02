@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:27:30Z",
+  "updated_at": "2027-01-02T03:29:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1087,7 +1087,9 @@
         "test/util/geodesy.test.mjs",
         "conformance/documentation-registry.json",
         "conformance/documentation-inventory.json",
-        "docs/DOCUMENTATION-INVENTORY.md"
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "docs/TYPESCRIPT-RUNTIME-SIGNATURE-AUDIT.md",
+        "docs/DOCUMENTATION-ARCHITECTURE.md"
       ],
       "acceptance": [
         "Every audited declaration has source evidence and a runtime behavior reference.",

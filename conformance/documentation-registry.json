@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:27:30Z",
+  "updated_at": "2027-01-02T03:29:00Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -907,14 +907,16 @@
       "source_paths": [
         "conformance/typescript-contracts/runtime-signature-audit.json"
       ],
-      "output_paths": [],
+      "output_paths": [
+        "docs/TYPESCRIPT-RUNTIME-SIGNATURE-AUDIT.md"
+      ],
       "generator": null,
       "validation": [
         "JSON parse and evidence-path checks",
         "npm run test:types",
         "API accuracy and exact-head CI"
       ],
-      "status": "machine_source_manual_evidence",
+      "status": "machine_source_with_manual_narrative",
       "update_trigger": "Update when TS-022 source-to-declaration mappings, runtime observations, dispositions or verification evidence change."
     }
   ],

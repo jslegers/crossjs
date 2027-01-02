@@ -4,8 +4,8 @@
 
 ## Coverage summary
 
-- Documentation-like artifacts inspected: 262
-- Owned by a registry entry: 247
+- Documentation-like artifacts inspected: 264
+- Owned by a registry entry: 249
 - Explicitly excluded by policy: 15
 - Unowned artifacts: 0
 
@@ -52,7 +52,7 @@
 | DOC-SCI-001 | 2 |
 | DOC-STANDARDS-001 | 106 |
 | DOC-TESTEVIDENCE-001 | 10 |
-| DOC-TS-CONTRACT-001 | 1 |
+| DOC-TS-CONTRACT-001 | 2 |
 | DOC-WEBXR-001 | 3 |
 
 ## Explicit exclusions
