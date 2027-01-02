@@ -808,7 +808,9 @@
         "conformance/earth/scene-tile-transform-contracts.d.ts",
         "conformance/earth/scene-tile-transform-contracts.mts",
         "conformance/earth/implicit-tiling-contracts.d.ts",
-        "conformance/earth/implicit-tiling-contracts.mts"
+        "conformance/earth/implicit-tiling-contracts.mts",
+        "src/earth/adapters/ogc-3d-tiles-implicit.cjs",
+        "test/earth/ogc-3d-tiles-implicit.test.cjs"
       ],
       "output_paths": [
         "docs/EARTH-*-CONTRACTS.md",
