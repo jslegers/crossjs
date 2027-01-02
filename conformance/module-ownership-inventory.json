@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-02T10:21:45.056Z",
+  "generatedAt": "2027-01-02T10:24:11.503Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "77ebea81641e1c1a0876743e27a3ea7e1959e09f",
-  "sourceTreeSha": "77ebea81641e1c1a0876743e27a3ea7e1959e09f",
+  "sourceHead": "0fc87c129224678bdf76169708bc92c27ee2e5a6",
+  "sourceTreeSha": "0fc87c129224678bdf76169708bc92c27ee2e5a6",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1256,
@@ -21069,8 +21069,8 @@
     },
     {
       "path": "src/util/runtime/feature-registry.cjs",
-      "blobSha": "57df7e88b24042f7e56017e5fe849ad0c7616195",
-      "bytes": 11046,
+      "blobSha": "8fc00e00bb2f15223b4893ac8cf89812889740a6",
+      "bytes": 174,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "util",
@@ -21103,18 +21103,18 @@
         "src/util/runtime/feature-loader.cjs",
         "src/util/runtime/feature-loader.mjs"
       ],
-      "reviewedSourceBlobSha": "57df7e88b24042f7e56017e5fe849ad0c7616195",
+      "reviewedSourceBlobSha": "8fc00e00bb2f15223b4893ac8cf89812889740a6",
       "consumers": "Generated CommonJS feature metadata imported by feature-loader.cjs and root feature orchestration.",
       "publicExposure": "Available through ./util/runtime/* wildcard require; public runtime API exposes the registry through runtime index/feature loader.",
       "hostPlatform": "Host-neutral frozen metadata describing feature domains, status, CJS/ESM loader paths, globals and native mappings.",
-      "vendorProvenanceLicense": "Generated CrossJS metadata under repository MIT license; canonical source is src/util/runtime/feature-registry.json.",
+      "vendorProvenanceLicense": "Generated compatibility facade under repository MIT license; canonical source is src/foundation/feature-registry.json.",
       "generatedSourceOutputRelationship": "Generated compatibility facade importing the foundation-owned CJS/ESM registry; canonical data is src/foundation/feature-registry.json.",
       "note": "Legacy runtime registry path retained for compatibility; the runtime loader remains separate from the foundation metadata contract."
     },
     {
       "path": "src/util/runtime/feature-registry.mjs",
-      "blobSha": "d0e16544100149c487fb34c6eadd5215104f5437",
-      "bytes": 11061,
+      "blobSha": "e3026d15345b49d250561a51f93789d78421b08d",
+      "bytes": 201,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
@@ -21143,7 +21143,8 @@
       "consumers": "Generated ESM feature metadata imported by feature-loader.mjs.",
       "publicExposure": "Available through ./util/runtime/* wildcard import; public runtime API re-exports the registry.",
       "hostPlatform": "Host-neutral frozen metadata; it describes host capabilities but does not probe or instantiate them.",
-      "vendorProvenanceLicense": "Generated CrossJS metadata under repository MIT license; canonical source is src/util/runtime/feature-registry.json."
+      "vendorProvenanceLicense": "Generated compatibility facade under repository MIT license; canonical source is src/foundation/feature-registry.json.",
+      "reviewedSourceBlobSha": "e3026d15345b49d250561a51f93789d78421b08d"
     },
     {
       "path": "src/util/runtime/index.cjs",
