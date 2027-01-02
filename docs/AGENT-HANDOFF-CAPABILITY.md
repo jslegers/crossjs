@@ -128,12 +128,12 @@ Retention is deliberately conservative: committed capsules remain in Git history
 
 ### Repository-size measurement
 
-The focused workflow run [53267270739](https://github.com/jslegers/crossjs/actions/runs/53267270739), at workflow head `1dac0a58250cac3fc3a5b14bbf58f64b761f36bd`, measured a representative PR-sized handoff from base `c7bd18758791fa5da792b4658f3b48fae2fd4f63` to checked-out head `16457b1393e88b27c17838be8c5238f983a73ee3`:
+The focused workflow run [53267495588](https://github.com/jslegers/crossjs/actions/runs/53267495588), at PR head `b0bfa5230c9a9e528fbb9737d78fc11932918ac9`, measured a representative PR-sized handoff from base `c7bd18758791fa5da792b4658f3b48fae2fd4f63` to checked-out head `16457b1393e88b27c17838be8c5238f983a73ee3`:
 
 | Measurement | Result |
 |---|---:|
-| Git bundle | 12,328,278 bytes |
-| Capsule directory (bundle + manifest) | 12,329,994 bytes |
-| Staged Git object-store growth | 12,046,336 bytes |
+| Git bundle | 13,252,196 bytes |
+| Capsule directory (bundle + manifest) | 13,254,892 bytes |
+| Staged Git object-store growth | 12,972,032 bytes |
 
-The GitHub repository size reported during the same audit was 16,564 KB. The measured capsule is therefore a substantial fraction of the current repository footprint (roughly three quarters by these approximate size measures). This confirms that self-contained bundles provide strong recovery portability at a significant repository-growth cost. The benchmark is one representative shared-branch PR range, not a statistical distribution or a ten-contributor production pilot. Do not describe the format as storage-efficient or production-qualified. A future design review may compare a prerequisite-based bundle (assuming a clean CrossJS clone contains the declared base) with the current fully self-contained bundle; that would change the recovery contract and requires explicit maintainer acceptance before adoption.
+The GitHub repository size reported during the same audit was 16,564 KB. The measured capsule is therefore a substantial fraction of the current repository footprint (roughly four fifths by these approximate size measures). This confirms that self-contained bundles provide strong recovery portability at a significant repository-growth cost. The benchmark is one representative shared-branch PR range, not a statistical distribution. The same run's ten-contributor simulation published 11 capsules after 9 stale-push retries, detected one duplicate task/head identity, and completed the publication phase in 1,687 ms. The clean-clone recovery-time measurement was added in a subsequent test revision and is awaiting its exact-head run. Do not describe the format as storage-efficient or production-qualified. A future design review may compare a prerequisite-based bundle (assuming a clean CrossJS clone contains the declared base) with the current fully self-contained bundle; that would change the recovery contract and requires explicit maintainer acceptance before adoption.
