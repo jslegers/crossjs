@@ -139,3 +139,12 @@ The roadmap registry's recommended priority order is authoritative. A blocked or
 7. Log every claim, lease renewal/release, skipped candidate, switch, audit, finding, new item, blocker, decision, implementation commit and exact-head validation in repository-owned machine-readable records; maintain Markdown companions as appropriate. Chat, model memory, transient output and PR discussion are not canonical records.
 
 This loop does not relax priority, dependency, ownership, validation, no-GitHub-Issues, single-branch, no-main-write or human-owned-promotion rules.
+
+
+## Initial application record — 2027-01-02
+
+- Shared development branch was reconciled with then-current `main` through merge commit `e8463628e805d544fdf31ab03b9a734c246d8742`; no force update or additional branch was used. The existing shared PR is #226.
+- The recommended migration order selected `ARCH-MIG-005`: `ARCH-MIG-004` is complete, the previous lease expired, no scoped-file commits were found after 04:06:57Z, and no active implementation lease overlapped its env/test/type/documentation scope. The stale claim was reclaimed without discarding prior work or evidence.
+- `ARCH-MIG-007` was skipped because active `ENG-CI-001` owns overlapping CI queue, documentation inventory and registry paths. `ARCH-MIG-015` was skipped because its workflow/package/vendor/test scope overlaps active `ENG-CI-001` and `VENDOR-STAGING-RECONCILE-001` leases. `ARCH-MIG-006` depends on the selected item. Unrelated available TypeScript/architecture items were not promoted ahead of the repository's explicit migration priority.
+- No new work item was needed because an executable migration item existed. The selection, skip reasons, branch synchronization and claim are recorded in `.github/ai-development-policy.json` and `docs/ROADMAP-WORK-REGISTRY.json`.
+- Next: inspect the actual current env implementation and latest test-provider commits, reconcile evidence, and run exact-head validation before any further extraction.

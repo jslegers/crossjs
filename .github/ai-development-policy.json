@@ -429,7 +429,49 @@
         "exact-head-validation-evidence"
       ],
       "noIdleGap": true,
-      "maxConcurrentWorkItemClaimsPerAgent": 1
+      "maxConcurrentWorkItemClaimsPerAgent": 1,
+      "lastSelectionAudit": {
+        "timestamp": "2027-01-02T06:45:56.642Z",
+        "branch": "dev/architecture-audit-quality",
+        "pullRequest": 226,
+        "branchSyncCommit": "e8463628e805d544fdf31ab03b9a734c246d8742",
+        "recommendedWorkstream": "existing-codebase-migration",
+        "selectedItem": "ARCH-MIG-005",
+        "selectionReason": "First executable migration item in the registry priority order. ARCH-MIG-004 is done; ARCH-MIG-005's prior lease expired at 2027-01-02T05:36:20.507Z; no scoped-file commits were found after 2027-01-02T04:06:57Z; no active lease overlaps its implementation file scope.",
+        "skippedCandidates": [
+          {
+            "id": "ARCH-MIG-006",
+            "reason": "Depends on ARCH-MIG-005, which was the next executable item and has now been reclaimed."
+          },
+          {
+            "id": "ARCH-MIG-007",
+            "reason": "Its CI queue, documentation inventory and roadmap registry file scope overlaps active ENG-CI-001 ownership."
+          },
+          {
+            "id": "ARCH-MIG-015",
+            "reason": "Its workflow/package/vendor/test scope overlaps active ENG-CI-001 and VENDOR-STAGING-RECONCILE-001 leases."
+          },
+          {
+            "id": "TS-023",
+            "reason": "Unblocked but outside the explicitly highest-priority migration workstream."
+          },
+          {
+            "id": "TS-024",
+            "reason": "Outside migration priority and overlaps active ENG-CI-001 ownership of package.json."
+          },
+          {
+            "id": "ARCH-ADOPTION-001",
+            "reason": "Outside migration priority and includes shared roadmap/decision-log scope."
+          }
+        ],
+        "auditConclusion": "Executable migration work was available; no new work item was created. Continue ARCH-MIG-005. After qualification, re-evaluate the priority order and active leases; if no migration item is executable, audit for a disjoint migration slice before considering unrelated work.",
+        "currentClaim": {
+          "owner": "ChatGPT",
+          "session_id": "arch-mig-005-resume-20270102-0646",
+          "claimed_at": "2027-01-02T06:45:56.642Z",
+          "expires_at": "2027-01-02T08:15:56.642Z"
+        }
+      }
     }
   },
   "humanAiIterativeDelivery": {
