@@ -305,5 +305,25 @@
       "irreversible-external-side-effects",
       "accepting-critical-or-high-residual-risk"
     ]
+  },
+  "detailed_architecture_proposal": {
+    "path": "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md",
+    "status": "proposed-not-yet-adopted",
+    "scope": [
+      "unified-six-layer-platform",
+      "shared-foundation-contracts",
+      "scientific-computing-and-rapids-cudf-domain",
+      "earth-geospatial-domain",
+      "interoperability",
+      "ecosystem-compatibility",
+      "cross-domain-composition",
+      "provider-execution",
+      "conformance-and-evidence"
+    ],
+    "authority_rule": "The existing normative core architecture and approved decision records take precedence until formal adoption through the architecture evolution protocol.",
+    "implementation_claim": false,
+    "source_relocation_authorized": false,
+    "public_api_change_authorized": false,
+    "production_dependency_change_authorized": false
   }
 }
