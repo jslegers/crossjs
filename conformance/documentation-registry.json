@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:29:00Z",
+  "updated_at": "2027-01-02T00:00:00Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -446,9 +446,10 @@
         ".github/prompts/ci-failure-diagnosis.prompt.yml"
       ],
       "output_paths": [
-        "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
-        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
         "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+        "docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md",
+        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
+        "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
         "docs/OWNERSHIP-AND-ROLES.md"
       ],
       "generator": null,
