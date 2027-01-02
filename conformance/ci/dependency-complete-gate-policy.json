@@ -12,7 +12,7 @@
     "Every required job is a direct dependency of the gate so failures and skips remain observable.",
     "A skipped job is acceptable only when it was not selected by the planner and is not always-required.",
     "Unknown job names, malformed planner output and unknown result statuses fail closed.",
-    "The node/focused-node pair is mutually exclusive; focused-node replaces node only on the planner's narrow focused-test path.",
+    "The focused-node job replaces node only for isolated supported test/util-only changes; for mixed changes, focused-node is additive and the full Node matrix remains required.",
     "No external JavaScript production dependency is introduced by this gate."
   ],
   "required_jobs": [
@@ -56,19 +56,15 @@
     "cancelled",
     "timed_out"
   ],
-  "replacement_job_groups": [
-    [
-      "node",
-      "focused-node"
-    ]
-  ],
+  "replacement_job_groups": [],
   "skip_policy": {
-    "description": "A skipped job is acceptable only when absent from impact-plan.outputs.execution_jobs and not listed in always_required_jobs.",
+    "description": "A skipped job is acceptable only when absent from impact-plan.outputs.execution_jobs and not always-required. For isolated supported test/util-only changes, focused-node replaces node; for mixed changes, both may be selected because focused-node is additive.",
     "planner_job": "impact-plan",
     "planner_output": "execution_jobs",
     "intentional_skip_sources": [
       "impact-plan execution_jobs output",
-      "focused-node replaces node only when selected by the planner"
+      "focused-node replaces node only for isolated supported test/util-only changes",
+      "focused-node may be additive alongside node for mixed changes"
     ],
     "always_required_when_selected": true
   },
