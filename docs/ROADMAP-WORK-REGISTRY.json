@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:07:00Z",
+  "updated_at": "2027-01-02T07:18:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1230,7 +1230,7 @@
       "id": "TS-025",
       "title": "Audit Series arithmetic generic result types and BigInt semantics",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "TS-022"
       ],
@@ -1249,8 +1249,22 @@
         "Declarations preserve useful inference for common numeric cases and accurately model dynamic cases.",
         "Positive and negative TypeScript fixtures cover each supported overload or escape hatch."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "ts-025-qualification-20270102-0718",
+        "claimed_at": "2027-01-02T07:18:00Z",
+        "heartbeat_at": "2027-01-02T07:18:00Z",
+        "expires_at": "2027-01-02T08:48:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 218
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Claimed after dependency TS-022 was verified done. Starting source-backed runtime/type audit of Series add/subtract/multiply/divide across CommonJS and ESM, including number, BigInt, string, heterogeneous values, dtype options, missing values, thrown combinations, and strict positive/negative TypeScript fixtures. No runtime or declaration changes made yet.",
+        "changed_paths": [],
+        "verification": "Qualification pending; no acceptance claim."
+      }
     },
     {
       "id": "ECO-001",
