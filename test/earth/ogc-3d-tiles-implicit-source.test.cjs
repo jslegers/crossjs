@@ -34,6 +34,7 @@ test('implicit source connects subtree availability to child traversal and conte
     baseUrl: 'https://example.test/tileset.json',
     createTileDescriptor(address, context) {
       assert.deepEqual(context.worldTransform, rootWorldTransform);
+      if (context.subtree.childSubtreeAvailability.kind === 'bitstream') context.subtree.childSubtreeAvailability.bytes[0] = 0;
       return {
         id: [address.level, address.x, address.y].join('/'),
         worldTransform: context.worldTransform,
