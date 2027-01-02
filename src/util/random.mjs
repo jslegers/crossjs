@@ -7,7 +7,7 @@ const module = { exports: {} };
 const { secureRandomBytes } = ____crypto;
 const { DEFAULT_ALPHABET, customRandom } = _____shared_random;
 /**
- * Host-bound secure random identifier helpers.
+ * Standalone random utilities.
  * @publicApi
  * @module util.random
  */
