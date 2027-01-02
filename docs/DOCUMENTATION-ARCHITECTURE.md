@@ -15,6 +15,7 @@ This registry makes documentation ownership explicit. Machine-readable records a
 | DOC-ARCH-001 | Normative logical architecture (human-readable authority with machine-readable companion) | human_readable_normative_source | human_authored_summary | docs/CORE-ARCHITECTURE.md<br>conformance/core-architecture.json | docs/CORE-ARCHITECTURE.md | — |
 | DOC-ROADMAP-001 | Roadmap and work coordination | machine_registry | machine_registry_with_manual_publications | docs/ROADMAP-WORK-REGISTRY.json | docs/CHATGPT-ENGINEERING-ROADMAP.md<br>docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md | — |
 | DOC-AI-001 | AI-first development research | machine_registry | machine_source_with_manual_narrative | conformance/ai-development-research.json | docs/AI-FIRST-DEVELOPMENT-RESEARCH.md | — |
+| DOC-AGENT-HANDOFF-001 | Repository-contained agent handoff capability | human_authored_with_machine_references | human_authored_summary | docs/AGENT-HANDOFF-CAPABILITY.md<br>.agent/handoffs/README.md<br>conformance/agent-handoff.schema.json<br>scripts/agent-handoff.cjs<br>test/scripts/agent-handoff.test.cjs<br>.github/workflows/agent-handoff.yml<br>docs/DECISION-LOG.json<br>docs/DECISION-LOG.md | docs/AGENT-HANDOFF-CAPABILITY.md<br>.agent/handoffs/README.md | — |
 | DOC-AUDIT-001 | Audit catalogue and testing strategy | machine_registry | machine_source_manual_markdown_sync | conformance/audit-catalog.json<br>conformance/data-*-audit.json<br>conformance/ml-*-audit.json<br>test/scripts/ml-audit-evidence.test.cjs | docs/AUDIT-AND-TESTING-STRATEGY.md<br>docs/DATA-*-AUDIT.md<br>docs/ML-*-AUDIT.md<br>docs/DATA-MEMORY-CONTRACT.md<br>docs/ARROW-INTEROPERABILITY.md | — |
 | DOC-ARCHMIG-001 | Architecture migration plan and module classification | machine_registry | machine_source_manual_markdown_sync | conformance/architecture-migration-plan.json<br>conformance/module-architecture.json<br>conformance/module-ownership-inventory.json<br>conformance/architecture-migration-dashboard.json<br>conformance/architecture-dependency-audit-2027-01-02.json<br>docs/ARCH-MIG-003-005-EXECUTION-LOG.md | docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md<br>docs/ARCHITECTURE-MIGRATION-AUDIT-BASELINE.md<br>docs/ARCHITECTURE-MIGRATION-PLAN.md<br>docs/ARCHITECTURE-MODULE-MAP.md<br>docs/DEPENDENCY-INTERNALIZATION-PLAN.md<br>docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md<br>docs/SHARED-COMPONENTS.md<br>docs/internalization/** | — |
 | DOC-API-001 | Public API and implementation traceability | source_and_generated_inventory | partially_generated_and_audited | package.json<br>src/**<br>types/**<br>test/** | docs/API-IMPLEMENTATION-TRACEABILITY.md<br>docs/IMPLEMENTATION-INVENTORY.md<br>docs/API.md | scripts/audit-public-api.cjs and existing documentation generators |
@@ -51,6 +52,7 @@ This registry makes documentation ownership explicit. Machine-readable records a
 | DOC-FOUNDATION-ARCH-001 | Unified multi-domain foundational architecture proposal | human_authored_with_machine_references | human_authored_summary | docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md | docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md | — |
 | DOC-NATIVE-API-001 | Evidence-linked multi-language native API catalog | source_and_generated_inventory | partially_generated_and_audited | conformance/native-api/sources.json<br>conformance/strategy-records.schema.json<br>types/util-bigeasy.d.ts<br>src/node/canvas/src/Canvas.h<br>src/util/protobufjs/upstream/google/protobuf/api.proto<br>test/scripts/native-api-extract.test.cjs | conformance/native-api/versions/0.1.0-0.dev.0/catalog.json<br>conformance/native-api/catalog.json<br>docs/NATIVE-API-CATALOG.md<br>docs/api/0.1.0-0.dev.0/NATIVE-API-CATALOG.md | scripts/docs/native-api-extract.cjs |
 | DOC-TS-CONTRACT-001 | TypeScript declaration-to-runtime signature audit evidence | machine_registry | machine_source_with_manual_narrative | conformance/typescript-contracts/runtime-signature-audit.json | docs/TYPESCRIPT-RUNTIME-SIGNATURE-AUDIT.md | — |
+| DOC-RESEARCH-AUDIT-001 | Durable research, audit and multi-agent operating records | human_authored_with_machine_references | human_authored_summary | docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md<br>docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md<br>docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md<br>docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md | docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md<br>docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md<br>docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md<br>docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md | — |
 
 ## Required update lifecycle
 
@@ -79,7 +81,7 @@ A commit cannot contain its own final Git metadata. Archive snapshots therefore 
 
 ## Known gaps
 
-
+- Agent handoff publication concurrency, clean-clone readback/recovery, multi-contributor pilot, retention and repository-growth qualification remain open.
 
 ## Validation
 
