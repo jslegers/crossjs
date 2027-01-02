@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:49:30Z",
+  "updated_at": "2027-01-02T06:50:30Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1789,7 +1789,16 @@
         "src/util/docs/API.md",
         "test/shared/**",
         "test/util/collections.test.mjs",
-        "types/shared*.d.ts"
+        "types/shared*.d.ts",
+        "src/util/bytes.cjs",
+        "src/util/bytes.mjs",
+        "src/util/object.cjs",
+        "src/util/object.mjs",
+        "src/shared/bytes.cjs",
+        "src/shared/bytes.mjs",
+        "src/shared/object.cjs",
+        "src/shared/object.mjs",
+        "types/util.d.ts"
       ],
       "acceptance": [
         "Shared modules import no layer.",
@@ -1802,14 +1811,14 @@
         "owner": "ChatGPT",
         "session_id": "arch-mig-007-resume-20270102-0649",
         "claimed_at": "2027-01-02T06:49:30Z",
-        "heartbeat_at": "2027-01-02T06:49:30Z",
-        "expires_at": "2027-01-02T08:19:30Z",
+        "heartbeat_at": "2027-01-02T06:50:30Z",
+        "expires_at": "2027-01-02T08:20:30Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 226
       },
       "updated_at": "2027-01-02T05:05:30Z",
       "progress": {
-        "summary": "Resumed after the prior lease expired and completed the registry/inventory reconciliation slice. Registered the repository-contained agent-handoff capability and four durable research/audit records; regenerated the documentation inventory and architecture publication (274 candidates, 259 owned, 15 explicit exclusions, zero unowned). Refreshed the module-ownership inventory source snapshot and the two changed table source blob records; synchronized implementation inventory counts (1,003 runtime modules: 956 JS/TS and 47 native) and module-map baseline. Added handoff npm aliases, updated handoff protocol documentation and created HANDOFF-001 for deferred production qualification. Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at exact PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Full CI run 53258217476 remains in progress. No vendor files/dependencies changed; main remains untouched. Read-only vendor/staging audit is complete and recorded in docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md; root dependency boundary and canonical staging lockfile are consistent, while the tracked vendor/node_modules snapshot is partial and js-pytorch's immutable tag commit is verified but not yet recorded in vendor metadata. No vendor files/dependencies changed; follow-up VENDOR-STAGING-RECONCILE-001 is available. TS-025 is now qualified and done; the read-only vendor/staging audit is done, with VENDOR-STAGING-RECONCILE-001 available for the partial tracked staging tree and stale js-pytorch sourceRevision metadata. Full project npm test passed on Node 18/20/22/24, including Series runtime cases, but Test262 failed on all four Node versions; ECMA-TEST262-001 tracks the case-level audit. PR #220 was merged by jslegers and the dev/main trees are synchronized; no open PR remains. Paused to prioritize P1 Test262 runner diagnosis; remaining architecture-migration follow-up is still open and can be reclaimed. New autonomous continuation claimed because VENDOR-STAGING-RECONCILE-001 is blocked on an executable exact-head CI run. Scope narrowed to avoid active ENG-CI-001 overlap (failure queue, architecture migration plan, documentation inventory, package.json); continuing only on the disjoint shared-root source, ownership, module-map, API, and tests slice.",
+        "summary": "Resumed after the prior lease expired and completed the registry/inventory reconciliation slice. Registered the repository-contained agent-handoff capability and four durable research/audit records; regenerated the documentation inventory and architecture publication (274 candidates, 259 owned, 15 explicit exclusions, zero unowned). Refreshed the module-ownership inventory source snapshot and the two changed table source blob records; synchronized implementation inventory counts (1,003 runtime modules: 956 JS/TS and 47 native) and module-map baseline. Added handoff npm aliases, updated handoff protocol documentation and created HANDOFF-001 for deferred production qualification. Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at exact PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Full CI run 53258217476 remains in progress. No vendor files/dependencies changed; main remains untouched. Read-only vendor/staging audit is complete and recorded in docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md; root dependency boundary and canonical staging lockfile are consistent, while the tracked vendor/node_modules snapshot is partial and js-pytorch's immutable tag commit is verified but not yet recorded in vendor metadata. No vendor files/dependencies changed; follow-up VENDOR-STAGING-RECONCILE-001 is available. TS-025 is now qualified and done; the read-only vendor/staging audit is done, with VENDOR-STAGING-RECONCILE-001 available for the partial tracked staging tree and stale js-pytorch sourceRevision metadata. Full project npm test passed on Node 18/20/22/24, including Series runtime cases, but Test262 failed on all four Node versions; ECMA-TEST262-001 tracks the case-level audit. PR #220 was merged by jslegers and the dev/main trees are synchronized; no open PR remains. Paused to prioritize P1 Test262 runner diagnosis; remaining architecture-migration follow-up is still open and can be reclaimed. New autonomous continuation claimed because VENDOR-STAGING-RECONCILE-001 is blocked on an executable exact-head CI run. Scope narrowed to avoid active ENG-CI-001 overlap (failure queue, architecture migration plan, documentation inventory, package.json); continuing only on the disjoint shared-root source, ownership, module-map, API, and tests slice. Scope extended narrowly to the reviewed host-neutral `bytes` and `object` utility candidates already classified as target `shared` in the ownership inventory; compatibility facades, generated ESM, existing util declarations, shared tests, and source/ownership documentation are included. No package exports are changed.",
         "changed_paths": [
           "conformance/documentation-registry.json",
           "conformance/documentation-inventory.json",
