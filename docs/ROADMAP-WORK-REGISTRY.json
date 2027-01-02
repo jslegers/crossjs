@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:55:30Z",
+  "updated_at": "2027-01-02T10:57:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -469,7 +469,7 @@
       "id": "MID-001",
       "title": "Jointly reconcile data, operation and provider middle-layer contracts",
       "priority": "P1",
-      "status": "claimed",
+      "status": "blocked",
       "depends_on": [
         "DATA-001",
         "DATA-002",
@@ -491,19 +491,11 @@
         "Operation/provider boundaries define capability checks, async completion, synchronization, fallback and failure behavior.",
         "Composition tests prove that higher abstractions preserve lower-layer guarantees."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "mid-001-exact-head-qualification-20270102-1055Z",
-        "claimed_at": "2027-01-02T10:55:00.000Z",
-        "heartbeat_at": "2027-01-02T10:55:00.000Z",
-        "expires_at": "2027-01-02T12:25:00.000Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 234
-      },
+      "lease": null,
       "completion": null,
-      "owner": "ChatGPT",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Owner-approved structural-contract direction recorded. Reconciled current CPU/storage/tabular/Tensor semantics and rechecked the MID-C01–MID-C12 matrix against existing tests. Existing storage-column, NDArray, Series, ComputeRegistry, Tensor and worker-interchange suites cover the implemented compositions; no duplicate tests or runtime changes were justified. The design explicitly leaves OperationSpec, device-resource lifecycle/synchronization and provider layout/resource matching as future contracts. Exact-head test/CI execution remains the final qualification gate. Paused by owner direction on 2027-01-02: finishing the existing-codebase architecture migration takes precedence. Preserve current work/evidence; resume only where ARCH-MIG-004 or migration validation identifies a concrete dependency. ENG-CI-001's already-implemented gate/packaging corrections remain in the shared branch and must still be validated as migration CI infrastructure, but unrelated CI enhancements are deferred. Resumed on 2027-01-02 at the repository owner's explicit request, under the existing shared development lane/PR #207. Scope remains limited to docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md; migration work continues independently. First resumed step is exact-head source/test and workflow requalification; no runtime changes or completion claims until evidence is recorded. Resumption source requalification completed at the then-current head 30b847bb350d1ca79685cc73c016dec6c39d9591: all eight source blob hashes match the prior source evidence; six current test files were fetched and their test declarations reviewed against MID-C01–MID-C12. No duplicate test additions were justified by source inspection. No push/pull_request workflow runs were returned for that head, so test execution and CI qualification remain open. The Markdown reconciliation now records this exact evidence snapshot. Follow-up workflow check at head 7026593b7a5bf097a6c5f0712482d14c9d43c13a returned one successful Development lane policy push run (53230251421), but no pull_request run; this is not a test result. CI declares workflow_dispatch, while the connected GitHub integration has no workflow-dispatch action. The limitation and required verification are recorded in the reconciliation document.\n\n2027-01-02T10:55Z: Reclaimed MID-001 after verifying its previous lease expired at 03:09Z, all six dependencies are done, and its sole artifact file is disjoint from active ARCH-MIG-006/008 scopes. The earlier owner pause explicitly ended when ARCH-MIG-004 completed; no further owner input is required. Resume with exact-head source/test requalification and focused execution of the six composition suites. Migration remains top priority; MID-001 is the next P1 item with no incomplete prerequisites while ARCH-MIG-009+ are gated by ARCH-MIG-008.",
+        "summary": "Owner-approved structural-contract direction recorded. Reconciled current CPU/storage/tabular/Tensor semantics and rechecked the MID-C01–MID-C12 matrix against existing tests. Existing storage-column, NDArray, Series, ComputeRegistry, Tensor and worker-interchange suites cover the implemented compositions; no duplicate tests or runtime changes were justified. The design explicitly leaves OperationSpec, device-resource lifecycle/synchronization and provider layout/resource matching as future contracts. Exact-head test/CI execution remains the final qualification gate. Paused by owner direction on 2027-01-02: finishing the existing-codebase architecture migration takes precedence. Preserve current work/evidence; resume only where ARCH-MIG-004 or migration validation identifies a concrete dependency. ENG-CI-001's already-implemented gate/packaging corrections remain in the shared branch and must still be validated as migration CI infrastructure, but unrelated CI enhancements are deferred. Resumed on 2027-01-02 at the repository owner's explicit request, under the existing shared development lane/PR #207. Scope remains limited to docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md; migration work continues independently. First resumed step is exact-head source/test and workflow requalification; no runtime changes or completion claims until evidence is recorded. Resumption source requalification completed at the then-current head 30b847bb350d1ca79685cc73c016dec6c39d9591: all eight source blob hashes match the prior source evidence; six current test files were fetched and their test declarations reviewed against MID-C01–MID-C12. No duplicate test additions were justified by source inspection. No push/pull_request workflow runs were returned for that head, so test execution and CI qualification remain open. The Markdown reconciliation now records this exact evidence snapshot. Follow-up workflow check at head 7026593b7a5bf097a6c5f0712482d14c9d43c13a returned one successful Development lane policy push run (53230251421), but no pull_request run; this is not a test result. CI declares workflow_dispatch, while the connected GitHub integration has no workflow-dispatch action. The limitation and required verification are recorded in the reconciliation document.\n\n2027-01-02T10:55Z: Reclaimed MID-001 after verifying its previous lease expired at 03:09Z, all six dependencies are done, and its sole artifact file is disjoint from active ARCH-MIG-006/008 scopes. The earlier owner pause explicitly ended when ARCH-MIG-004 completed; no further owner input is required. Resume with exact-head source/test requalification and focused execution of the six composition suites. Migration remains top priority; MID-001 is the next P1 item with no incomplete prerequisites while ARCH-MIG-009+ are gated by ARCH-MIG-008.\n\n2027-01-02T10:57Z: Requalified MID-001 after ARCH-MIG-008 foundation extraction. Canonical dtype and NumericStorage implementations now live in src/foundation/dtype.cjs and src/foundation/storage.cjs; util paths are identity-preserving facades. Table explicit-dtype handling and Series BigInt arithmetic were rechecked and documented with current source/test blob hashes. Full Node 18/20/22/24 CI run 53286486340 executed all six MID-001 composition suites; no suite failed on any runtime. The overall Node jobs remain red only at unrelated generated provenance snapshot assertion 1433, and vendor-provenance job 165021624240 failed on stale package-boundary evidence. API accuracy run 53286486309 passed test-api plus Chromium/Firefox/WebKit. Updated docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md with current source ownership, semantic changes, exact blob hashes and validation evidence. Technical acceptance is complete; the document explicitly retains final owner design-closure review as a human decision gate. Lease released; no runtime, declaration or public API changes made.",
         "evidence": [
           {
             "kind": "source",
@@ -607,15 +599,14 @@
           }
         ],
         "next_steps": [
-          "Requalify the eight source blobs and six composition test files against the current shared branch head; compare recorded evidence.",
-          "Run the six mapped composition suites on current Node versions using the existing CI test selection or exact full CI; do not infer success from source review.",
-          "Review exact-head API accuracy and full CI outcomes, separating unrelated package provenance failures.",
-          "If all composition tests pass and existing coverage proves the acceptance criteria, record exact evidence and close MID-001; otherwise add only a minimal regression within the existing doc-only scope is not allowed, so record the concrete gap and open a separately scoped implementation item."
+          "Await repository-owner final design-closure review; no source or public API changes are authorized by MID-001.",
+          "Continue migration sequence while the owner review is pending. ARCH-MIG-008 remains the package-included foundation/provenance blocker; ARCH-MIG-009 depends on it.",
+          "After explicit owner closure, mark MID-001 done and retain future-provider OperationSpec/resource lifecycle work as separately gated milestones."
         ],
         "changed_paths": [
           "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
         ],
-        "verification": "Source/test source requalification complete. No focused test execution. At head 7026593b7a5bf097a6c5f0712482d14c9d43c13a only Development lane policy push run 53230251421 succeeded; no pull_request run. MID-001 not complete."
+        "verification": "Source/test blob requalification on current branch head a9b3c8ee96e67324f769761c0bb0036c06adba2c: canonical foundation dtype/storage, util facades, Column, NDArray, Table, Series, Tensor and ComputeRegistry blobs recorded in docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md section 11; all six mapped test files re-fetched. Full CI run 53286486340 on code head c08233cb312da391d62c743301811821d638f013 ran Node 18 job 165021844834, Node 20 job 165021844776, Node 22 job 165021844822 and Node 24 job 165021844803; all six MID-001 suites passed in all four jobs. Only unrelated failure in each Node job was generated provenance snapshot test 1433; vendor provenance job 165021624240 failed on stale package-boundary evidence. API accuracy run 53286486309 passed test-api job 165021285639 and Chromium 165021285756, Firefox 165021285769, WebKit 165021286039. Documentation integrity 53286486323 and architecture audit 53286486331 passed."
       },
       "next_steps": [
         "Obtain focused execution of the six mapped composition suites against the current shared branch head",
