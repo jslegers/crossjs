@@ -83,7 +83,7 @@ The root manifest no longer lists `gpu.js` or `indexeddb` as peer dependencies. 
 6. **Peer cleanup:** the obsolete `gpu.js` and `indexeddb` peer declarations have been removed after confirming that production code resolves the internalized CrossJS implementations. The GPU.js exact source pin and full MIT notice are now retained. Run exact-head runtime and consumer compatibility suites before closing this item.
 4. **Undici decision:** the external fallback was removed to satisfy the no-external-JavaScript production rule. Keep the native-only capability contract and test explicit unavailable behavior on Node versions without native WebSocket; do not reintroduce a package loader without a new architecture decision.
 5. **Vendor isolation:** `vendor/` has been removed from the root package `files` allowlist, and the provider-packaging verifier rejects any top-level `vendor/` path in the tarball. Keep `vendor/package.json` and lockfiles in the source checkout for development-only staging. Exact-head dependency-graph and npm-pack/consumer-install evidence remains an acceptance gate.
-6. **Peer cleanup:** the obsolete `gpu.js` and `indexeddb` peer declarations have been removed after confirming that production code resolves the internalized CrossJS implementations. Run the exact-head runtime and consumer compatibility suites before closing this item.
+7. **Optional native-provider imports:** `gl`, `wasmtime` and `@bytecodealliance/wasmtime` are dynamically imported candidates but have no root optional peer declarations. Confirm package identities, licenses, supported versions and the no-external-JavaScript/native-provider exception before keeping these loaders in production; otherwise remove or replace them with injected-only providers.
 7. **Production verification:** scan packed artifacts and runtime import graphs for top-level vendor paths and external JS packages. Test package installation without `vendor/`, all supported conditional exports, and optional native-provider absence.
 8. **Enforcement:** make the package-boundary check blocking only after it accurately distinguishes production code, generated/internalized source, development tooling and staging.
 
@@ -109,7 +109,7 @@ Current source-backed findings:
 - The root package has zero external JavaScript peer declarations. This does not mean there are no optional external provider imports: `gl`, `wasmtime` and `@bytecodealliance/wasmtime` remain candidate native-provider loaders with no optional peer declarations and require a policy/metadata decision.
 - Undici is no longer a production runtime dependency. The root package and lock no longer declare it, the Fetch/WebSocket resolver modules contain no external import, and the deprecated adapter aliases do not resolve a package. The report records Undici as a historical provenance/research item with no runtime call sites.
 - The root package `files` allowlist now excludes the entire top-level `vendor/` staging tree. The verifier rejects any such path in the package file list; exact-head lifecycle-aware npm-pack and consumer-install evidence remains pending.
-- The root package now has zero external JavaScript peer declarations. `gpu.js` and `indexeddb` are represented as internalized source components; exact-head CI and consumer-install evidence are still pending.
+- The root package has zero external JavaScript peer declarations. This is not equivalent to zero optional external imports: `gl` and Wasmtime candidates remain in source and need an explicit provider-policy/metadata disposition.
 
 The source scan is intentionally report-only: it detects literal paths and known loader call sites, not every computed import or runtime-reachable edge. Reconcile it with the dependency graph and source-level provider review. A clean literal scan is not proof of no external JavaScript runtime dependency.
 
@@ -155,7 +155,7 @@ ARCH-MIG-003 remains open until all of the following are evidenced on the exact 
 5. The root package has zero external JavaScript peer declarations. The internalized GPU.js and IndexedDB entrypoints resolve local source; exact-head npm-pack/consumer-install tests and optional native-provider metadata decisions remain required before closing ARCH-MIG-003.
 3. Dawn and WebRTC host artifacts pass manifest size/SHA checks and package inclusion checks on the supported Node matrix; platform limitations and missing-artifact behavior are explicit.
 4. Canvas build/provider prerequisites, optionality and absence behavior are tested on supported hosts.
-5. The root package has zero external JavaScript peer declarations; exact-head API/runtime and consumer-install tests confirm that the internalized GPU.js and IndexedDB entrypoints resolve without external packages.
+5. The root package has zero external JavaScript peer declarations. Before completion, exact-head API/runtime and consumer-install tests must demonstrate that internalized GPU.js and IndexedDB resolve locally and that optional native-provider imports are correctly declared, injected or absent.
 6. No external JavaScript runtime loader remains unreviewed; computed imports and dynamic providers are reconciled with the dependency graph.
 7. Exact-head CI is green. No local test or package-build result is substituted for CI evidence.
 
