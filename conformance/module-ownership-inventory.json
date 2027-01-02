@@ -19274,16 +19274,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the abort browser/runtime module at src/web/abort.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/abort.cjs",
         "src/web/abort.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/abort.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/abort: CommonJS require resolves to this bridge, while ESM import resolves to src/web/abort.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/abort in package.json: require -> ./src/web/cjs/abort.cjs; import -> ./src/web/abort.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/api-manifest.cjs",
@@ -19299,16 +19303,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the api-manifest browser/runtime module at src/web/api-manifest.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/api-manifest.cjs",
         "src/web/api-manifest.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/api-manifest.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/api-manifest: CommonJS require resolves to this bridge, while ESM import resolves to src/web/api-manifest.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/api-manifest in package.json: require -> ./src/web/cjs/api-manifest.cjs; import -> ./src/web/api-manifest.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/array.cjs",
@@ -19324,16 +19332,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the array browser/runtime module at src/web/array.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/array.cjs",
         "src/web/array.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/array.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/array: CommonJS require resolves to this bridge, while ESM import resolves to src/web/array.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/array in package.json: require -> ./src/web/cjs/array.cjs; import -> ./src/web/array.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/base64.cjs",
@@ -19349,16 +19361,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the base64 browser/runtime module at src/web/base64.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/base64.cjs",
         "src/web/base64.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/base64.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/base64: CommonJS require resolves to this bridge, while ESM import resolves to src/web/base64.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/base64 in package.json: require -> ./src/web/cjs/base64.cjs; import -> ./src/web/base64.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/blob.cjs",
@@ -19374,16 +19390,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the blob browser/runtime module at src/web/blob.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/blob.cjs",
         "src/web/blob.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/blob.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/blob: CommonJS require resolves to this bridge, while ESM import resolves to src/web/blob.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/blob in package.json: require -> ./src/web/cjs/blob.cjs; import -> ./src/web/blob.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/broadcast-channel.cjs",
@@ -19399,16 +19419,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the broadcast-channel browser/runtime module at src/web/broadcast-channel.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/broadcast-channel.cjs",
         "src/web/broadcast-channel.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/broadcast-channel.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/broadcast-channel: CommonJS require resolves to this bridge, while ESM import resolves to src/web/broadcast-channel.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/broadcast-channel in package.json: require -> ./src/web/cjs/broadcast-channel.cjs; import -> ./src/web/broadcast-channel.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/browser-apis.cjs",
@@ -19424,16 +19448,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the browser-apis browser/runtime module at src/web/browser-apis.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/browser-apis.cjs",
         "src/web/browser-apis.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/browser-apis.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/browser-apis: CommonJS require resolves to this bridge, while ESM import resolves to src/web/browser-apis.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/browser-apis in package.json: require -> ./src/web/cjs/browser-apis.cjs; import -> ./src/web/browser-apis.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/cache.cjs",
@@ -19449,16 +19477,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the cache browser/runtime module at src/web/cache.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/cache.cjs",
         "src/web/cache.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/cache.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/cache: CommonJS require resolves to this bridge, while ESM import resolves to src/web/cache.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/cache in package.json: require -> ./src/web/cjs/cache.cjs; import -> ./src/web/cache.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/canvas.cjs",
@@ -19474,16 +19506,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the canvas browser/runtime module at src/web/canvas.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/canvas.cjs",
         "src/web/canvas.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/canvas.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/canvas: CommonJS require resolves to this bridge, while ESM import resolves to src/web/canvas.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/canvas in package.json: require -> ./src/web/cjs/canvas.cjs; import -> ./src/web/canvas.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/core.cjs",
@@ -19499,16 +19535,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the core browser/runtime module at src/web/core.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/core.cjs",
         "src/web/core.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/core.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/core: CommonJS require resolves to this bridge, while ESM import resolves to src/web/core.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/core in package.json: require -> ./src/web/cjs/core.cjs; import -> ./src/web/core.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/custom-elements.cjs",
@@ -19524,16 +19564,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the custom-elements browser/runtime module at src/web/custom-elements.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/custom-elements.cjs",
         "src/web/custom-elements.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/custom-elements.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/custom-elements: CommonJS require resolves to this bridge, while ESM import resolves to src/web/custom-elements.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/custom-elements in package.json: require -> ./src/web/cjs/custom-elements.cjs; import -> ./src/web/custom-elements.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/dom-min.cjs",
@@ -19549,16 +19593,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the dom-min browser/runtime module at src/web/dom-min.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/dom-min.cjs",
         "src/web/dom-min.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/dom-min.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/dom-min: CommonJS require resolves to this bridge, while ESM import resolves to src/web/dom-min.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/dom-min in package.json: require -> ./src/web/cjs/dom-min.cjs; import -> ./src/web/dom-min.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/dom-parser.cjs",
@@ -19574,16 +19622,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the dom-parser browser/runtime module at src/web/dom-parser.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/dom-parser.cjs",
         "src/web/dom-parser.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/dom-parser.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/dom-parser: CommonJS require resolves to this bridge, while ESM import resolves to src/web/dom-parser.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/dom-parser in package.json: require -> ./src/web/cjs/dom-parser.cjs; import -> ./src/web/dom-parser.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/dom-realtime.cjs",
@@ -19599,16 +19651,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the dom-realtime browser/runtime module at src/web/dom-realtime.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/dom-realtime.cjs",
         "src/web/dom-realtime.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/dom-realtime.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/dom-realtime: CommonJS require resolves to this bridge, while ESM import resolves to src/web/dom-realtime.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/dom-realtime in package.json: require -> ./src/web/cjs/dom-realtime.cjs; import -> ./src/web/dom-realtime.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/dom-traversal.cjs",
@@ -19624,16 +19680,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the dom-traversal browser/runtime module at src/web/dom-traversal.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/dom-traversal.cjs",
         "src/web/dom-traversal.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/dom-traversal.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/dom-traversal: CommonJS require resolves to this bridge, while ESM import resolves to src/web/dom-traversal.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/dom-traversal in package.json: require -> ./src/web/cjs/dom-traversal.cjs; import -> ./src/web/dom-traversal.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/encoding.cjs",
@@ -19649,16 +19709,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the encoding browser/runtime module at src/web/encoding.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/encoding.cjs",
         "src/web/encoding.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/encoding.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/encoding: CommonJS require resolves to this bridge, while ESM import resolves to src/web/encoding.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/encoding in package.json: require -> ./src/web/cjs/encoding.cjs; import -> ./src/web/encoding.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/events.cjs",
@@ -19674,16 +19738,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the events browser/runtime module at src/web/events.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/events.cjs",
         "src/web/events.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/events.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/events: CommonJS require resolves to this bridge, while ESM import resolves to src/web/events.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/events in package.json: require -> ./src/web/cjs/events.cjs; import -> ./src/web/events.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/eventsource.cjs",
@@ -19699,16 +19767,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the eventsource browser/runtime module at src/web/eventsource.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/eventsource.cjs",
         "src/web/eventsource.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/eventsource.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/eventsource: CommonJS require resolves to this bridge, while ESM import resolves to src/web/eventsource.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/eventsource in package.json: require -> ./src/web/cjs/eventsource.cjs; import -> ./src/web/eventsource.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/fetch-http.cjs",
@@ -19724,16 +19796,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the fetch-http browser/runtime module at src/web/fetch-http.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/fetch-http.cjs",
         "src/web/fetch-http.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/fetch-http.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/fetch-http: CommonJS require resolves to this bridge, while ESM import resolves to src/web/fetch-http.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/fetch-http in package.json: require -> ./src/web/cjs/fetch-http.cjs; import -> ./src/web/fetch-http.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/formdata.cjs",
@@ -19749,16 +19825,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the formdata browser/runtime module at src/web/formdata.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/formdata.cjs",
         "src/web/formdata.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/formdata.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/formdata: CommonJS require resolves to this bridge, while ESM import resolves to src/web/formdata.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/formdata in package.json: require -> ./src/web/cjs/formdata.cjs; import -> ./src/web/formdata.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/headers.cjs",
@@ -19774,16 +19854,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the headers browser/runtime module at src/web/headers.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/headers.cjs",
         "src/web/headers.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/headers.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/headers: CommonJS require resolves to this bridge, while ESM import resolves to src/web/headers.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/headers in package.json: require -> ./src/web/cjs/headers.cjs; import -> ./src/web/headers.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/indexeddb.cjs",
@@ -19799,16 +19883,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the indexeddb browser/runtime module at src/web/indexeddb.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/indexeddb.cjs",
         "src/web/indexeddb.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/indexeddb.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/indexeddb: CommonJS require resolves to this bridge, while ESM import resolves to src/web/indexeddb.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/indexeddb in package.json: require -> ./src/web/cjs/indexeddb.cjs; import -> ./src/web/indexeddb.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/install.cjs",
@@ -19824,16 +19912,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the install browser/runtime module at src/web/install.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/install.cjs",
         "src/web/install.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/install.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/install: CommonJS require resolves to this bridge, while ESM import resolves to src/web/install.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/install in package.json: require -> ./src/web/cjs/install.cjs; import -> ./src/web/install.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/locks.cjs",
@@ -19849,16 +19941,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the locks browser/runtime module at src/web/locks.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/locks.cjs",
         "src/web/locks.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/locks.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/locks: CommonJS require resolves to this bridge, while ESM import resolves to src/web/locks.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/locks in package.json: require -> ./src/web/cjs/locks.cjs; import -> ./src/web/locks.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/message-channel.cjs",
@@ -19874,16 +19970,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the message-channel browser/runtime module at src/web/message-channel.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/message-channel.cjs",
         "src/web/message-channel.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/message-channel.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/message-channel: CommonJS require resolves to this bridge, while ESM import resolves to src/web/message-channel.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/message-channel in package.json: require -> ./src/web/cjs/message-channel.cjs; import -> ./src/web/message-channel.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/node-adapters.cjs",
@@ -19899,16 +19999,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the node-adapters browser/runtime module at src/web/node-adapters.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/node-adapters.cjs",
         "src/web/node-adapters.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/node-adapters.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/node-adapters: CommonJS require resolves to this bridge, while ESM import resolves to src/web/node-adapters.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/node-adapters in package.json: require -> ./src/web/cjs/node-adapters.cjs; import -> ./src/web/node-adapters.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/observers.cjs",
@@ -19924,16 +20028,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the observers browser/runtime module at src/web/observers.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/observers.cjs",
         "src/web/observers.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/observers.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/observers: CommonJS require resolves to this bridge, while ESM import resolves to src/web/observers.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/observers in package.json: require -> ./src/web/cjs/observers.cjs; import -> ./src/web/observers.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/performance-api.cjs",
@@ -19949,16 +20057,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the performance-api browser/runtime module at src/web/performance-api.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/performance-api.cjs",
         "src/web/performance-api.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/performance-api.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/performance-api: CommonJS require resolves to this bridge, while ESM import resolves to src/web/performance-api.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/performance-api in package.json: require -> ./src/web/cjs/performance-api.cjs; import -> ./src/web/performance-api.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/permissions-stub.cjs",
@@ -19974,16 +20086,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the permissions-stub browser/runtime module at src/web/permissions-stub.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/permissions-stub.cjs",
         "src/web/permissions-stub.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/permissions-stub.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/permissions-stub: CommonJS require resolves to this bridge, while ESM import resolves to src/web/permissions-stub.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/permissions-stub in package.json: require -> ./src/web/cjs/permissions-stub.cjs; import -> ./src/web/permissions-stub.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/platform.cjs",
@@ -19999,16 +20115,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the platform browser/runtime module at src/web/platform.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/platform.cjs",
         "src/web/platform.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/platform.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/platform: CommonJS require resolves to this bridge, while ESM import resolves to src/web/platform.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/platform in package.json: require -> ./src/web/cjs/platform.cjs; import -> ./src/web/platform.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/queue-microtask.cjs",
@@ -20024,16 +20144,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the queue-microtask browser/runtime module at src/web/queue-microtask.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/queue-microtask.cjs",
         "src/web/queue-microtask.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/queue-microtask.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/queue-microtask: CommonJS require resolves to this bridge, while ESM import resolves to src/web/queue-microtask.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/queue-microtask in package.json: require -> ./src/web/cjs/queue-microtask.cjs; import -> ./src/web/queue-microtask.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/request-animation-frame.cjs",
@@ -20049,16 +20173,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the request-animation-frame browser/runtime module at src/web/request-animation-frame.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/request-animation-frame.cjs",
         "src/web/request-animation-frame.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/request-animation-frame.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/request-animation-frame: CommonJS require resolves to this bridge, while ESM import resolves to src/web/request-animation-frame.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/request-animation-frame in package.json: require -> ./src/web/cjs/request-animation-frame.cjs; import -> ./src/web/request-animation-frame.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/resolver-cache.cjs",
@@ -20074,16 +20202,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the resolver-cache browser/runtime module at src/web/resolver-cache.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/resolver-cache.cjs",
         "src/web/resolver-cache.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/resolver-cache.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/resolver-cache: CommonJS require resolves to this bridge, while ESM import resolves to src/web/resolver-cache.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/resolver-cache in package.json: require -> ./src/web/cjs/resolver-cache.cjs; import -> ./src/web/resolver-cache.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/storage-persist.cjs",
@@ -20099,16 +20231,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the storage-persist browser/runtime module at src/web/storage-persist.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/storage-persist.cjs",
         "src/web/storage-persist.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/storage-persist.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/storage-persist: CommonJS require resolves to this bridge, while ESM import resolves to src/web/storage-persist.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/storage-persist in package.json: require -> ./src/web/cjs/storage-persist.cjs; import -> ./src/web/storage-persist.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/storage.cjs",
@@ -20124,16 +20260,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the storage browser/runtime module at src/web/storage.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/storage.cjs",
         "src/web/storage.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/storage.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/storage: CommonJS require resolves to this bridge, while ESM import resolves to src/web/storage.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/storage in package.json: require -> ./src/web/cjs/storage.cjs; import -> ./src/web/storage.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/streams-min.cjs",
@@ -20149,16 +20289,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the streams-min browser/runtime module at src/web/streams-min.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/streams-min.cjs",
         "src/web/streams-min.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/streams-min.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/streams-min: CommonJS require resolves to this bridge, while ESM import resolves to src/web/streams-min.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/streams-min in package.json: require -> ./src/web/cjs/streams-min.cjs; import -> ./src/web/streams-min.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/streams.cjs",
@@ -20174,16 +20318,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the streams browser/runtime module at src/web/streams.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/streams.cjs",
         "src/web/streams.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/streams.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/streams: CommonJS require resolves to this bridge, while ESM import resolves to src/web/streams.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/streams in package.json: require -> ./src/web/cjs/streams.cjs; import -> ./src/web/streams.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/structured-clone.cjs",
@@ -20199,16 +20347,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the structured-clone browser/runtime module at src/web/structured-clone.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/structured-clone.cjs",
         "src/web/structured-clone.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/structured-clone.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/structured-clone: CommonJS require resolves to this bridge, while ESM import resolves to src/web/structured-clone.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/structured-clone in package.json: require -> ./src/web/cjs/structured-clone.cjs; import -> ./src/web/structured-clone.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/undici-vendor.cjs",
@@ -20224,16 +20376,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the undici-vendor browser/runtime module at src/web/undici-vendor.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/undici-vendor.cjs",
         "src/web/undici-vendor.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/undici-vendor.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/undici-vendor: CommonJS require resolves to this bridge, while ESM import resolves to src/web/undici-vendor.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/undici-vendor in package.json: require -> ./src/web/cjs/undici-vendor.cjs; import -> ./src/web/undici-vendor.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/url.cjs",
@@ -20249,16 +20405,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the url browser/runtime module at src/web/url.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/url.cjs",
         "src/web/url.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/url.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/url: CommonJS require resolves to this bridge, while ESM import resolves to src/web/url.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/url in package.json: require -> ./src/web/cjs/url.cjs; import -> ./src/web/url.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/urlpattern-full.cjs",
@@ -20274,16 +20434,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the urlpattern-full browser/runtime module at src/web/urlpattern-full.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/urlpattern-full.cjs",
         "src/web/urlpattern-full.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/urlpattern-full.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/urlpattern-full: CommonJS require resolves to this bridge, while ESM import resolves to src/web/urlpattern-full.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/urlpattern-full in package.json: require -> ./src/web/cjs/urlpattern-full.cjs; import -> ./src/web/urlpattern-full.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/wasm.cjs",
@@ -20299,16 +20463,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the wasm browser/runtime module at src/web/wasm.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/wasm.cjs",
         "src/web/wasm.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/wasm.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/wasm: CommonJS require resolves to this bridge, while ESM import resolves to src/web/wasm.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/wasm in package.json: require -> ./src/web/cjs/wasm.cjs; import -> ./src/web/wasm.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/wasmtime-bridge.cjs",
@@ -20324,16 +20492,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the wasmtime-bridge browser/runtime module at src/web/wasmtime-bridge.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/wasmtime-bridge.cjs",
         "src/web/wasmtime-bridge.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/wasmtime-bridge.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/wasmtime-bridge: CommonJS require resolves to this bridge, while ESM import resolves to src/web/wasmtime-bridge.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/wasmtime-bridge in package.json: require -> ./src/web/cjs/wasmtime-bridge.cjs; import -> ./src/web/wasmtime-bridge.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/webcrypto.cjs",
@@ -20349,16 +20521,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the webcrypto browser/runtime module at src/web/webcrypto.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/webcrypto.cjs",
         "src/web/webcrypto.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/webcrypto.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/webcrypto: CommonJS require resolves to this bridge, while ESM import resolves to src/web/webcrypto.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/webcrypto in package.json: require -> ./src/web/cjs/webcrypto.cjs; import -> ./src/web/webcrypto.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/webgl.cjs",
@@ -20374,16 +20550,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the webgl browser/runtime module at src/web/webgl.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/webgl.cjs",
         "src/web/webgl.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/webgl.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/webgl: CommonJS require resolves to this bridge, while ESM import resolves to src/web/webgl.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/webgl in package.json: require -> ./src/web/cjs/webgl.cjs; import -> ./src/web/webgl.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/webgpu.cjs",
@@ -20399,16 +20579,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the webgpu browser/runtime module at src/web/webgpu.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/webgpu.cjs",
         "src/web/webgpu.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/webgpu.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/webgpu: CommonJS require resolves to this bridge, while ESM import resolves to src/web/webgpu.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/webgpu in package.json: require -> ./src/web/cjs/webgpu.cjs; import -> ./src/web/webgpu.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/webrtc.cjs",
@@ -20424,16 +20608,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the webrtc browser/runtime module at src/web/webrtc.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/webrtc.cjs",
         "src/web/webrtc.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/webrtc.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/webrtc: CommonJS require resolves to this bridge, while ESM import resolves to src/web/webrtc.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/webrtc in package.json: require -> ./src/web/cjs/webrtc.cjs; import -> ./src/web/webrtc.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/websocket.cjs",
@@ -20449,16 +20637,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the websocket browser/runtime module at src/web/websocket.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/websocket.cjs",
         "src/web/websocket.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/websocket.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/websocket: CommonJS require resolves to this bridge, while ESM import resolves to src/web/websocket.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/websocket in package.json: require -> ./src/web/cjs/websocket.cjs; import -> ./src/web/websocket.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/worker-node.cjs",
@@ -20474,16 +20666,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the worker-node browser/runtime module at src/web/worker-node.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/worker-node.cjs",
         "src/web/worker-node.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/worker-node.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/worker-node: CommonJS require resolves to this bridge, while ESM import resolves to src/web/worker-node.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/worker-node in package.json: require -> ./src/web/cjs/worker-node.cjs; import -> ./src/web/worker-node.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/cjs/xhr.cjs",
@@ -20499,16 +20695,20 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS dynamic-import bridge for the xhr browser/runtime module at src/web/xhr.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High for interop ownership: the one-line dynamic import target is explicit and the target module is tracked.",
-      "evidenceStatus": "cjs-to-esm-bridge-target-reviewed",
+      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
+      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/cjs/xhr.cjs",
         "src/web/xhr.js",
         "package.json",
         "test/web"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to the adjacent ESM implementation; no generated source relationship is claimed.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/xhr.js; the bridge is not generated and does not duplicate the target implementation.",
+      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "consumers": "Consumers of public package subpath ./web/xhr: CommonJS require resolves to this bridge, while ESM import resolves to src/web/xhr.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
+      "publicExposure": "Explicit conditional package export ./web/xhr in package.json: require -> ./src/web/cjs/xhr.cjs; import -> ./src/web/xhr.js.",
+      "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored CommonJS bridge under the repository MIT license. It delegates to the paired ESM target; any target-specific upstream provenance remains recorded on that target."
     },
     {
       "path": "src/web/core-js.cjs",
@@ -20893,9 +21093,9 @@
         "env"
       ],
       "targetLayer": null,
-      "responsibility": "Resolves host-native Fetch first, then calls the Undici adapter on Node; installs compatible Headers and exposes Request/Response/FormData/WebSocket provider values.",
-      "confidence": "Medium. Its current Undici fallback path imports a file under vendor/node_modules; this is a runtime dependency boundary requiring explicit internalization, licensing, package-tarball and no-vendor-runtime review.",
-      "evidenceStatus": "current-source-reviewed-after-inventory-baseline",
+      "responsibility": "Resolves host-native Fetch only, installs compatible Headers and exposes host Request/Response/FormData/WebSocket values; it reports explicit unavailability when the host has no Fetch and has no external Undici fallback.",
+      "confidence": "High for the current host/provider boundary based on the re-fetched source and package map; behavioral parity remains separately gated.",
+      "evidenceStatus": "current-source-export-host-and-provenance-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20907,11 +21107,20 @@
       ],
       "sourceEvidence": [
         "src/web/fetch-http.js",
-        "src/web/fetch-http.js",
         "src/web/websocket.js",
-        "src/web/http-adapters.js"
+        "src/web/http-adapters.js",
+        "package.json",
+        "test/web/http-adapters.test.mjs",
+        "src/web/undici-vendor.js",
+        "src/web/cjs/undici-vendor.cjs"
       ],
-      "reviewedSourceBlobSha": "a43fb9511e70a86908f90206f3ab0fa98bb5a502"
+      "reviewedSourceBlobSha": "a43fb9511e70a86908f90206f3ab0fa98bb5a502",
+      "consumers": "Public consumers use package subpaths ./web/fetch-http or ./web/fetch; both import conditions resolve to this module and both require conditions resolve to src/web/cjs/fetch-http.cjs. src/web/xhr.js also imports resolveHttpFetch as its fallback path.",
+      "publicExposure": "Explicit package exports ./web/fetch-http and ./web/fetch map import to src/web/fetch-http.js and require to src/web/cjs/fetch-http.cjs.",
+      "hostPlatform": "Host-global Fetch provider only. It binds target.fetch and exposes host Request/Response/FormData/WebSocket values; compatible Headers installation is a separate compatibility helper. Missing host Fetch throws explicitly. No Undici or other external network stack is loaded.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation or compatibility facade under the repository MIT license; no external Undici implementation is loaded.",
+      "generatedSourceOutputRelationship": "Hand-maintained source module; no generated source relationship is claimed.",
+      "note": "Fetch-facing compatibility facade plus host-provider resolution. External Undici fallback was removed; the deprecated Undici alias remains isolated in http-adapters.js."
     },
     {
       "path": "src/web/fetch.js",
@@ -20927,9 +21136,9 @@
         "env"
       ],
       "targetLayer": null,
-      "responsibility": "Prefers a supplied host global Fetch and fails explicitly when absent; it does not implement a full HTTP stack.",
-      "confidence": "High. No embedded network stack or CORS reimplementation is established.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "responsibility": "Provides pure Fetch compatibility helpers over a supplied host-global Fetch and Headers compatibility helpers; it does not implement a network stack or load an external transport package.",
+      "confidence": "High for the current host/provider boundary based on the re-fetched source and package map; behavioral parity remains separately gated.",
+      "evidenceStatus": "current-source-export-host-and-provenance-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20940,9 +21149,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/fetch.js"
+        "src/web/fetch.js",
+        "package.json",
+        "test/web/http-adapters.test.mjs",
+        "src/web/undici-vendor.js",
+        "src/web/cjs/undici-vendor.cjs"
       ],
-      "reviewedSourceBlobSha": "7dd49bc7fd236b14298537a33a5f240c5be0403d"
+      "reviewedSourceBlobSha": "7dd49bc7fd236b14298537a33a5f240c5be0403d",
+      "consumers": "Internal consumer: src/web/fetch-http.js imports getFetch, resolveFetch and createFetchAdapter. The public ./web/fetch package subpath maps to the higher-level src/web/fetch-http.js facade, not directly to this helper.",
+      "publicExposure": "Private internal helper; no dedicated package export points to src/web/fetch.js. The similarly named public ./web/fetch export resolves to src/web/fetch-http.js.",
+      "hostPlatform": "Uses the Fetch function on the supplied ECMAScript global/target. A consumer may supply a Fetch polyfill, but CrossJS performs no package resolution and owns no network transport provider.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation or compatibility facade under the repository MIT license; no external Undici implementation is loaded.",
+      "generatedSourceOutputRelationship": "Hand-maintained source module; no generated source relationship is claimed.",
+      "note": "Portable Fetch helper; the optional polyfill mentioned in its error text is consumer-supplied and is not a CrossJS production dependency."
     },
     {
       "path": "src/web/formdata.js",
@@ -21037,15 +21256,14 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Split: env module/provider resolution and compat Fetch/WebSocket adapter",
+      "targetOwnerDecision": "compat deprecated compatibility stub",
       "targetLayers": [
-        "compat",
-        "env"
+        "compat"
       ],
-      "targetLayer": null,
-      "responsibility": "Uses Node detection and an optional loader to dynamically import ../../vendor/node_modules/undici/index.js; exports Fetch and WebSocket provider adapters.",
-      "confidence": "High confidence in the boundary finding. vendor/manifest.json claims Undici 6.21.3 is vendored-and-loaded, but vendor/package.json and vendor/package-lock.json do not declare or lock Undici, and the tracked vendor/node_modules tree has no Undici package. The referenced runtime path is therefore unresolved by the checked-in vendor installation contract; verify/fix before claiming the fallback works.",
-      "evidenceStatus": "current-source-reviewed-after-inventory-baseline",
+      "targetLayer": "compat",
+      "responsibility": "Retains the deprecated external-Undici adapter function names as an explicit unavailable stub. loadExternalUndici returns a disabled-provider result; Fetch/WebSocket getters reject; cache reset is a no-op. No package resolution occurs.",
+      "confidence": "High for the current host/provider boundary based on the re-fetched source and package map; behavioral parity remains separately gated.",
+      "evidenceStatus": "current-source-export-host-and-provenance-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21059,9 +21277,18 @@
         "src/web/http-adapters.js",
         "src/web/fetch-http.js",
         "src/web/websocket.js",
-        "src/web/http-adapters.js"
+        "package.json",
+        "test/web/http-adapters.test.mjs",
+        "src/web/undici-vendor.js",
+        "src/web/cjs/undici-vendor.cjs"
       ],
-      "reviewedSourceBlobSha": "6089f26144bd5dc7a4f49cf076d3db2db2f84805"
+      "reviewedSourceBlobSha": "6089f26144bd5dc7a4f49cf076d3db2db2f84805",
+      "consumers": "src/web/undici-vendor.js re-exports these names for the deprecated public alias; test/web/http-adapters.test.mjs directly verifies the unavailable behavior. No production Fetch/WebSocket resolver imports this module.",
+      "publicExposure": "Not a direct package export. Its deprecated names are exposed indirectly by public package subpath ./web/undici-vendor through src/web/undici-vendor.js and its CommonJS bridge.",
+      "hostPlatform": "No host provider. The module returns explicit unavailable errors and performs no dynamic import, filesystem access or native API resolution.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation or compatibility facade under the repository MIT license; no external Undici implementation is loaded.",
+      "generatedSourceOutputRelationship": "Hand-maintained source module; no generated source relationship is claimed.",
+      "note": "Compatibility-only tombstone for the removed Undici fallback. Keep it separate from env provider resolution; it is not a functioning transport implementation."
     },
     {
       "path": "src/web/index.cjs",
@@ -22624,9 +22851,9 @@
         "compat"
       ],
       "targetLayer": "compat",
-      "responsibility": "Re-exports historical Undici adapter names from http-adapters.js.",
-      "confidence": "High. Preserve deprecated aliases only as required by public API; this does not remove the runtime vendor import in the underlying adapter.",
-      "evidenceStatus": "current-source-reviewed-after-inventory-baseline",
+      "responsibility": "Re-exports historical Undici adapter names from the disabled compatibility stub; preserves the deprecated module surface without loading or bundling Undici.",
+      "confidence": "High for the current host/provider boundary based on the re-fetched source and package map; behavioral parity remains separately gated.",
+      "evidenceStatus": "current-source-export-host-and-provenance-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -22640,9 +22867,18 @@
         "src/web/undici-vendor.js",
         "src/web/fetch-http.js",
         "src/web/websocket.js",
-        "src/web/http-adapters.js"
+        "src/web/http-adapters.js",
+        "package.json",
+        "test/web/http-adapters.test.mjs",
+        "src/web/cjs/undici-vendor.cjs"
       ],
-      "reviewedSourceBlobSha": "95dd077a5384d056e9c2a4e74b69e0960943871f"
+      "reviewedSourceBlobSha": "95dd077a5384d056e9c2a4e74b69e0960943871f",
+      "consumers": "Public package subpath ./web/undici-vendor resolves to this ESM alias for import; src/web/cjs/undici-vendor.cjs is the require-side bridge.",
+      "publicExposure": "Explicit deprecated package export ./web/undici-vendor in package.json with import target src/web/undici-vendor.js and require target src/web/cjs/undici-vendor.cjs.",
+      "hostPlatform": "No provider resolution. It is an ESM compatibility alias that forwards to the unavailable stub; the CommonJS bridge loads this module for require consumers.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation or compatibility facade under the repository MIT license; no external Undici implementation is loaded.",
+      "generatedSourceOutputRelationship": "Hand-maintained source module; no generated source relationship is claimed.",
+      "note": "Deprecated API compatibility surface only. It does not imply Undici is bundled, installed, loaded or available as a runtime fallback."
     },
     {
       "path": "src/web/url.js",
@@ -27599,18 +27835,25 @@
         "env"
       ],
       "targetLayer": "env",
-      "responsibility": "Resolves host-native WebSocket first and uses the explicitly declared optional Undici peer only when Node lacks a native WebSocket provider.",
-      "confidence": "Medium. Host selection order and provider import boundary are explicit; peer-present/absent and platform behavior still require exact-head CI evidence.",
-      "evidenceStatus": "current-source-reviewed-after-inventory-baseline",
+      "responsibility": "Resolves a host-native WebSocket constructor from the supplied target, reports native/none capability, and throws an explicit unavailable error when no host provider exists.",
+      "confidence": "High for the current host/provider boundary based on the re-fetched source and package map; behavioral parity remains separately gated.",
+      "evidenceStatus": "current-source-export-host-and-provenance-reconciled",
       "sourceEvidence": [
         "src/web/websocket.js",
         "src/web/fetch-http.js",
-        "src/web/websocket.js",
-        "src/web/http-adapters.js"
+        "src/web/http-adapters.js",
+        "package.json",
+        "test/web/http-adapters.test.mjs",
+        "src/web/undici-vendor.js",
+        "src/web/cjs/undici-vendor.cjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained host/provider resolver; no generated source relationship is claimed.",
-      "note": "Host provider boundary; Undici is optional and consumer-supplied, not bundled or loaded from vendor/node_modules.",
-      "reviewedSourceBlobSha": "414120cbf7190bc79bd311c572de9e6a9263f9d7"
+      "generatedSourceOutputRelationship": "Hand-maintained source module; no generated source relationship is claimed.",
+      "note": "Environment provider resolver. It preserves host semantics and does not silently substitute an external implementation.",
+      "reviewedSourceBlobSha": "414120cbf7190bc79bd311c572de9e6a9263f9d7",
+      "consumers": "Public package subpath ./web/websocket resolves to this ESM provider resolver; src/web/cjs/websocket.cjs is the require-side bridge. The Fetch/HTTP aggregator also exposes the host WebSocket value when supplied by the target.",
+      "publicExposure": "Explicit conditional package export ./web/websocket in package.json with import target src/web/websocket.js and require target src/web/cjs/websocket.cjs.",
+      "hostPlatform": "Host-global WebSocket provider only. No Undici peer, package loader or bundled WebSocket implementation is used; missing capability is explicit.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation or compatibility facade under the repository MIT license; no external Undici implementation is loaded."
     },
     {
       "path": "src/web/worker-node.js",
@@ -27657,9 +27900,9 @@
         "env"
       ],
       "targetLayer": null,
-      "responsibility": "Implements a limited XMLHttpRequest facade using an injected Fetch, native global Fetch or resolveHttpFetch.",
-      "confidence": "Medium. Current implementation covers a narrow request/response lifecycle and must be tested for readyState ordering, abort, response types, credentials, progress and header restrictions before parity claims.",
-      "evidenceStatus": "current-source-reviewed-after-inventory-baseline",
+      "responsibility": "Implements a limited XMLHttpRequest facade over an injected Fetch, host-global Fetch or resolveHttpFetch; models a narrow request/response lifecycle and does not claim complete browser XHR parity.",
+      "confidence": "High for the current host/provider boundary based on the re-fetched source and package map; behavioral parity remains separately gated.",
+      "evidenceStatus": "current-source-export-host-and-provenance-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -27672,9 +27915,19 @@
       "sourceEvidence": [
         "src/web/xhr.js",
         "src/web/fetch-http.js",
-        "src/web/websocket.js"
+        "src/web/websocket.js",
+        "package.json",
+        "test/web/http-adapters.test.mjs",
+        "src/web/undici-vendor.js",
+        "src/web/cjs/undici-vendor.cjs"
       ],
-      "reviewedSourceBlobSha": "6f646c2320ad25565994f2f8af813dbefd56b438"
+      "reviewedSourceBlobSha": "6f646c2320ad25565994f2f8af813dbefd56b438",
+      "consumers": "Public package subpath ./web/xhr exposes the XHR compatibility facade. It delegates host transport resolution to src/web/fetch-http.js when no injected or global Fetch exists.",
+      "publicExposure": "Explicit package export ./web/xhr in package.json; require/import conditions select the corresponding CJS bridge and ESM implementation.",
+      "hostPlatform": "Uses injected Fetch first, then the host global Fetch, then the CrossJS host-native Fetch resolver. No external Undici fallback is loaded. Progress, credentials, response types and complete browser lifecycle semantics remain outside the current parity claim.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation or compatibility facade under the repository MIT license; no external Undici implementation is loaded.",
+      "generatedSourceOutputRelationship": "Hand-maintained source module; no generated source relationship is claimed.",
+      "note": "Compatibility facade over the environment Fetch provider; keep transport implementation and XHR observable semantics separately testable."
     }
   ],
   "supportingArtifacts": [
@@ -30801,9 +31054,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 423,
-      "remainingRuntimeModules": 570,
-      "newlyReconciledFamily": "src/es (37 modules) and src/earth/adapters (5 modules)",
+      "fullyReconciledRuntimeModules": 479,
+      "remainingRuntimeModules": 514,
+      "newlyReconciledFamily": "src/es (37 modules), src/earth/adapters (5 modules), src/web/cjs (50 bridges), and six Web Fetch/HTTP/WebSocket/XHR helper modules",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -31122,8 +31375,9 @@
     },
     "webCjsBridgeReview": {
       "reviewed": 50,
-      "owner": "interop",
-      "limitations": "All 50 CommonJS files are one-line dynamic-import bridges to explicit src/web ESM modules. They return Promises and do not provide synchronous CommonJS parity; that behavior is a module-format compatibility contract."
+      "publicConditionalExportsVerified": 50,
+      "evidence": "Exact package.json require/import mappings were checked for every src/web/cjs/*.cjs record; each require target matches the bridge and each import target matches its recorded ESM source.",
+      "limitations": "This reconciles module consumers, public exposure, host and provenance metadata. It does not establish full Web API behavioral parity or prove that every bridge has a dedicated per-entry test."
     },
     "webrtcProviderReview": {
       "reviewed": 32,
@@ -31183,8 +31437,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 423,
-      "remainingRuntimeModules": 570,
+      "fullyReconciledRuntimeModules": 479,
+      "remainingRuntimeModules": 514,
       "fields": [
         "consumers",
         "publicExposure",
