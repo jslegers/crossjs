@@ -24065,16 +24065,28 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Selects native Event and CustomEvent where available and otherwise exposes the internalized event-target-shim Event/EventTarget implementation and helper APIs.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/events.js",
         "src/web/events/upstream.mjs",
         "src/web/events/LICENSE",
-        "test/web/events"
+        "test/web/events",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "First-party native-first adapter over event-target-shim@6.0.2.",
-      "note": "Keep EventTarget shim behavior and native Event/CustomEvent selection distinct."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate.",
+      "note": "Keep EventTarget shim behavior and native Event/CustomEvent selection distinct.",
+      "publicExposure": "Explicit package export ./web/events maps to ./src/web/events.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web/events; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "Native-first WHATWG Event/EventTarget facade. Uses native Event/EventTarget/CustomEvent when present and internalized event-target-shim for missing constructors; no DOM tree propagation.",
+      "vendorProvenanceLicense": "CrossJS-authored adapter plus mysticatea/event-target-shim 6.0.2 (MIT); source license and upstream.json retained in src/web/events."
     },
     {
       "path": "src/web/events/upstream.cjs",
@@ -24090,15 +24102,27 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the event-target-shim@6.0.2 EventTarget, Event attribute and error/warning handler semantics.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/events/upstream.cjs",
         "src/web/events.js",
-        "src/web/events/LICENSE"
+        "src/web/events/LICENSE",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized event-target-shim@6.0.2 source; CJS and ESM copies are maintained as upstream format variants.",
-      "note": "MIT licensed upstream source; preserve attribution and keep both module formats behaviorally aligned."
+      "generatedSourceOutputRelationship": "Internalized upstream CommonJS source; ESM counterpart upstream.mjs is generated from this source.",
+      "note": "MIT licensed upstream source; preserve attribution and keep both module formats behaviorally aligned.",
+      "publicExposure": "No direct package subpath export; internal implementation/helper only.",
+      "consumers": "Imported by src/web/events.js; the local EventTarget implementation is also reused by IndexedDB request objects.",
+      "hostPlatform": "Internalized event-target-shim 6.0.2 CommonJS implementation. Standalone WHATWG EventTarget dispatch/listeners; no DOM tree propagation.",
+      "vendorProvenanceLicense": "Upstream mysticatea/event-target-shim 6.0.2, MIT; full license and version metadata retained at src/web/events/LICENSE and upstream.json. Immutable upstream commit is not recorded."
     },
     {
       "path": "src/web/events/upstream.mjs",
@@ -24114,15 +24138,27 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the event-target-shim@6.0.2 EventTarget, Event attribute and error/warning handler semantics.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/events/upstream.mjs",
         "src/web/events.js",
-        "src/web/events/LICENSE"
+        "src/web/events/LICENSE",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized event-target-shim@6.0.2 source; CJS and ESM copies are maintained as upstream format variants.",
-      "note": "MIT licensed upstream source; preserve attribution and keep both module formats behaviorally aligned."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of upstream.cjs by scripts/generate-esm.cjs.",
+      "note": "MIT licensed upstream source; preserve attribution and keep both module formats behaviorally aligned.",
+      "publicExposure": "No direct package subpath export; internal implementation/helper only.",
+      "consumers": "Imported by src/web/events.js; the local EventTarget implementation is also reused by IndexedDB request objects.",
+      "hostPlatform": "ESM build of the internalized event-target-shim 6.0.2 EventTarget implementation; no DOM tree propagation.",
+      "vendorProvenanceLicense": "Upstream mysticatea/event-target-shim 6.0.2, MIT; generated from upstream.cjs and retained license metadata."
     },
     {
       "path": "src/web/eventsource.js",
@@ -24139,8 +24175,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Implements SSE parsing, event dispatch, Last-Event-ID and reconnection using Fetch/AbortController and timers.",
-      "confidence": "Medium. Check WHATWG EventSource edge cases, credentials, retry parsing, event target semantics and cancellation races; no independent transport provider is implemented here.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24151,9 +24187,23 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/eventsource.js"
+        "src/web/eventsource.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "7443de1ae610d723ee49a4b730d836d8efdc8f06"
+      "reviewedSourceBlobSha": "7443de1ae610d723ee49a4b730d836d8efdc8f06",
+      "publicExposure": "Explicit package export ./web/eventsource maps to ./src/web/eventsource.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web/eventsource; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "First-party Server-Sent Events adapter over CrossJS native-first Fetch resolver; parses streaming UTF-8/SSE fields, Last-Event-ID and reconnection.",
+      "vendorProvenanceLicense": "CrossJS-authored adapter under repository MIT license; transport is host Fetch and not an external SSE runtime.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate."
     },
     {
       "path": "src/web/fetch-http.js",
@@ -24253,8 +24303,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements a pure-JS FormData subset, including entries/iteration and multipart serialization via TextEncoder and the local Blob helper.",
-      "confidence": "Medium. Validate Blob/File brand handling, filename normalization, duplicate-field order, multipart escaping and native parity; do not imply complete WHATWG FormData conformance.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24265,9 +24315,23 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/formdata.js"
+        "src/web/formdata.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "75a40a8314b9fb072286b6732e71a42e5eadcbb8"
+      "reviewedSourceBlobSha": "75a40a8314b9fb072286b6732e71a42e5eadcbb8",
+      "publicExposure": "Explicit package export ./web/formdata maps to ./src/web/formdata.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web/formdata; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "Pure-JS FormData subset with append/set/get/getAll/iteration and multipart serialization helpers; native FormData preferred by installer.",
+      "vendorProvenanceLicense": "CrossJS-authored compatibility implementation under repository MIT license; no third-party FormData source copied.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate."
     },
     {
       "path": "src/web/geometry.js",
@@ -24283,16 +24347,27 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Provides the browser-compatible DOMMatrix and DOMPoint geometry API generated from the node-canvas implementation.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/geometry.js",
         "src/web/canvas/DOMMatrix.js",
         "scripts/build-canvas.cjs",
-        "src/node/canvas/LICENSE"
+        "src/node/canvas/LICENSE",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated from src/web/canvas/DOMMatrix.js by scripts/build-canvas.cjs.",
-      "note": "Preserve node-canvas MIT attribution and verify browser geometry behavior."
+      "generatedSourceOutputRelationship": "Generated output from src/web/canvas/DOMMatrix.js by scripts/build-canvas.cjs.",
+      "note": "Preserve node-canvas MIT attribution and verify browser geometry behavior.",
+      "publicExposure": "No direct package subpath export; internal implementation/helper only.",
+      "consumers": "Internal dependency consumed by src/web/canvas-2d.js and src/web/canvas.js.",
+      "hostPlatform": "Generated DOMPoint/DOMMatrix geometry implementation consumed by canvas-2d and Node Canvas; standards-aligned geometry subset with known TODOs retained in source.",
+      "vendorProvenanceLicense": "Generated from node-canvas DOMMatrix source under MIT; copyright node-canvas authors and notice retained at src/node/canvas/LICENSE."
     },
     {
       "path": "src/web/headers.js",
@@ -24308,8 +24383,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements Fetch Headers normalization, validation and multivalue behavior in pure JavaScript, preferring native Headers when present.",
-      "confidence": "High. Validate against WHATWG Fetch behavior and avoid treating this as a full Fetch stack.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24320,9 +24395,23 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/headers.js"
+        "src/web/headers.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "339591741476c4d876be06c804c57343f2469661"
+      "reviewedSourceBlobSha": "339591741476c4d876be06c804c57343f2469661",
+      "publicExposure": "Explicit package export ./web/headers maps to ./src/web/headers.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web/headers; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "Pure-JS Fetch Headers subset with normalized names/values and map semantics; native Headers preferred.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate."
     },
     {
       "path": "src/web/http-adapters.js",
@@ -24380,16 +24469,27 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the CommonJS asynchronous bridge to the native ESM Web API namespace, exposing load/installAll/ensurePlatform.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/index.cjs",
         "src/web/index.mjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/browser-apis.js",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge; it returns Promise-based ESM API results.",
-      "note": "Interop contract is asynchronous; do not claim synchronous CommonJS parity."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate.",
+      "note": "Interop contract is asynchronous; do not claim synchronous CommonJS parity.",
+      "publicExposure": "Explicit package export ./web maps to ./src/web/index.cjs; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "Public root Web CommonJS bridge; exposes load() and async installAll/ensurePlatform wrappers that import the native ESM web index.",
+      "vendorProvenanceLicense": "CrossJS-authored CJS compatibility bridge under repository MIT license; no Web API implementation is duplicated."
     },
     {
       "path": "src/web/index.mjs",
@@ -24405,16 +24505,26 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Aggregates the browser-oriented Web API surface from browser-apis.js as the canonical ESM entrypoint.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/index.mjs",
         "src/web/browser-apis.js",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained ESM public namespace aggregator.",
-      "note": "Keep the Web public export map and browser-safe dependency graph synchronized."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate.",
+      "note": "Keep the Web public export map and browser-safe dependency graph synchronized.",
+      "publicExposure": "Explicit package export ./web maps to ./src/web/index.mjs; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "Public root ESM namespace aggregator re-exporting browser-apis.js.",
+      "vendorProvenanceLicense": "CrossJS-authored ESM export aggregator under repository MIT license; individual modules retain their own provenance."
     },
     {
       "path": "src/web/indexeddb.js",
@@ -25015,16 +25125,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements opt-in native-first Web API installers and feature reporting for DOM, Canvas, Streams, URLPattern, storage, messaging and observers.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/install.js",
         "src/web/api-manifest.js",
         "src/web/core.js",
-        "test/web"
+        "test/web",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "First-party CrossJS Web compatibility installer.",
-      "note": "Importing is side-effect-free; only explicit install calls may mutate the target realm."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate.",
+      "note": "Importing is side-effect-free; only explicit install calls may mutate the target realm.",
+      "publicExposure": "Explicit package export ./web/install maps to ./src/web/install.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web/install; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "Public opt-in installer aggregator for Abort, EventTarget, encoding, Headers, clone, FormData, Blob, Canvas, URLPattern, streams, DOM, BroadcastChannel, locks and XHR.",
+      "vendorProvenanceLicense": "CrossJS-authored orchestration under repository MIT license; installers delegate to individually owned modules."
     },
     {
       "path": "src/web/internal/storage-write-queue.js",
@@ -25040,8 +25163,8 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Implements a generic ordered asynchronous write queue with stable flush barriers and retained failure acknowledgement.",
-      "confidence": "Medium. It is currently scoped under Web internals; move only after confirming it has no storage/Web semantics or host assumptions and defining whether it is public or private shared utility.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -25052,9 +25175,23 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/internal/storage-write-queue.js"
+        "src/web/internal/storage-write-queue.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "abfe36bcc1d073e8244948c4dc8c96915426dd15"
+      "reviewedSourceBlobSha": "abfe36bcc1d073e8244948c4dc8c96915426dd15",
+      "publicExposure": "No direct package subpath export; internal implementation/helper only.",
+      "consumers": "Internal helper imported by src/web/storage-persist.js to serialize persistent storage writes.",
+      "hostPlatform": "Internal promise-chain write serializer providing stable flush barriers and retained failure reporting for storage persistence.",
+      "vendorProvenanceLicense": "CrossJS-authored helper under repository MIT license; no host API or external queue dependency.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate."
     },
     {
       "path": "src/web/locks.js",
@@ -25071,8 +25208,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Implements an in-memory exclusive lock queue and a minimal navigator.locks facade.",
-      "confidence": "High. It is same-realm only, does not implement shared/exclusive read semantics, abort/signal options or cross-agent locking; classify as a bounded subset.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -25083,9 +25220,23 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/locks.js"
+        "src/web/locks.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "f54c523ebe5760fcdaa12b79295fdaa739c490dd"
+      "reviewedSourceBlobSha": "f54c523ebe5760fcdaa12b79295fdaa739c490dd",
+      "publicExposure": "Explicit package export ./web/locks maps to ./src/web/locks.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web/locks; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "Same-realm in-memory exclusive Web Locks subset; not cross-tab, cross-worker or cross-process mutual exclusion and not native navigator.locks.",
+      "vendorProvenanceLicense": "CrossJS-authored limited compatibility helper under repository MIT license.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate."
     },
     {
       "path": "src/web/message-channel.js",
@@ -25102,8 +25253,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Creates paired in-memory ports and dispatches messages through queueMicrotask.",
-      "confidence": "High. No structured clone, transferables, entanglement lifecycle or worker/process transport is provided; do not conflate with native MessageChannel.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -25114,9 +25265,23 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/message-channel.js"
+        "src/web/message-channel.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "b8dcbe2a5fbdb408b1bec0f86b3b00a4ef1c61b4"
+      "reviewedSourceBlobSha": "b8dcbe2a5fbdb408b1bec0f86b3b00a4ef1c61b4",
+      "publicExposure": "Explicit package export ./web/message-channel maps to ./src/web/message-channel.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web/message-channel; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "Same-realm pure-JS MessageChannel/MessagePort pair using queueMicrotask; no cross-worker/process transport or structured-clone transfer semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored limited compatibility helper under repository MIT license.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate."
     },
     {
       "path": "src/web/node-adapters.js",
@@ -25175,8 +25340,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Supplies manually notified MutationObserver and deterministic zero-size/always-intersecting Resize/Intersection subsets, plus no-op PerformanceObserver.",
-      "confidence": "High. These implementations do not observe layout, visibility or arbitrary DOM mutations; classify as explicit stubs and prevent capability reports from overstating support.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -25187,9 +25352,23 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/observers.js"
+        "src/web/observers.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "94260b0268a7a36aee8ff58d44b6768fe2dc2b99"
+      "reviewedSourceBlobSha": "94260b0268a7a36aee8ff58d44b6768fe2dc2b99",
+      "publicExposure": "Explicit package export ./web/observers maps to ./src/web/observers.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web/observers; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "Explicitly limited MutationObserver/ResizeObserver/IntersectionObserver/PerformanceObserver subsets; mutation notification is manually driven and resize geometry is synthetic, not layout observation.",
+      "vendorProvenanceLicense": "CrossJS-authored test/compatibility helpers under repository MIT license; no third-party observer implementation copied.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate."
     },
     {
       "path": "src/web/performance-api.js",
@@ -25206,8 +25385,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Provides a small performance.now/mark/measure facade based on Date.now.",
-      "confidence": "High. It lacks monotonic clock guarantees, timeOrigin and performance entry buffers; the host clock must be an injected environment capability if generalized.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -25218,9 +25397,23 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/performance-api.js"
+        "src/web/performance-api.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "12a5f9aed4ffd6a7796bd1093431c687643adf33"
+      "reviewedSourceBlobSha": "12a5f9aed4ffd6a7796bd1093431c687643adf33",
+      "publicExposure": "Explicit package export ./web/performance-api maps to ./src/web/performance-api.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web/performance-api; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "Small performance.now/mark/measure subset; Date.now-based elapsed time is not a monotonic high-resolution browser performance clock and entries are limited.",
+      "vendorProvenanceLicense": "CrossJS-authored compatibility subset under repository MIT license.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate."
     },
     {
       "path": "src/web/permissions-stub.js",
@@ -25237,8 +25430,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Returns prompt-state permission placeholders and a Notification constructor whose requestPermission resolves denied; explicitly notes WebRTC is not polyfilled.",
-      "confidence": "High. These are placeholders, not actual permission or notification providers; keep feature detection distinct from emulated API shape.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -25249,9 +25442,23 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/permissions-stub.js"
+        "src/web/permissions-stub.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/index.mjs",
+        "src/web/events/README.md",
+        "src/web/events/LICENSE",
+        "src/web/events/upstream.json",
+        "src/web/canvas/DOMMatrix.js",
+        "scripts/build-canvas.cjs",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "54cd3ff3729867f1a77640c94517eed33ea31cfa"
+      "reviewedSourceBlobSha": "54cd3ff3729867f1a77640c94517eed33ea31cfa",
+      "publicExposure": "Explicit package export ./web/permissions-stub maps to ./src/web/permissions-stub.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
+      "consumers": "Public package subpath ./web/permissions-stub; re-exported by ./web and/or browser-apis aggregate where applicable.",
+      "hostPlatform": "Explicit Permissions/Notification stubs for unsupported environments; returns prompt/denied placeholder states and does not grant or query actual permissions.",
+      "vendorProvenanceLicense": "CrossJS-authored unsupported-capability stubs under repository MIT license; not a security or permission provider.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate."
     },
     {
       "path": "src/web/platform.js",
@@ -34988,8 +35195,8 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 946,
-      "remainingRuntimeModules": 47,
+      "fullyReconciledRuntimeModules": 962,
+      "remainingRuntimeModules": 31,
       "newlyReconciledFamily": "WebRTC/WebGPU/WebGL/WebCrypto/WASI/Wasmtime/Worker provider facades and edge entrypoint",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
@@ -35371,8 +35578,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 946,
-      "remainingRuntimeModules": 47,
+      "fullyReconciledRuntimeModules": 962,
+      "remainingRuntimeModules": 31,
       "fields": [
         "consumers",
         "publicExposure",
@@ -35725,6 +35932,11 @@
       "reviewed": 9,
       "finding": "Core Web alias, minimal DOM, custom-elements subset, parser, traversal/encoding facades and lazy RealDOM adapter have explicit consumer/provider/provenance boundaries.",
       "limitations": "Minimal DOM and custom-elements are not full browser engines; RealDOM remains an optional real-DOM adapter."
+    },
+    "webEventsStorageAndObserverReview": {
+      "reviewed": 16,
+      "finding": "EventTarget shim provenance, EventSource, FormData/Headers, Web root/install composition, storage write queue, locks/message-channel, observer/performance/permission subsets and generated geometry are explicitly bounded and traced.",
+      "limitations": "Same-realm locks/channels and observer/permission/performance stubs are not full native browser semantics."
     }
   },
   "topDownBottomUpConflicts": [
